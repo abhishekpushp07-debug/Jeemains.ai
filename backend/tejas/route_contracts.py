@@ -323,7 +323,10 @@ def roles(dependant):
 def install_contracts(app):
     from fastapi.routing import iter_route_contexts
     from .request_contracts import rank_models
+    from .matched_api import CONTRACTS as MATCHED, MODELS as MATCHED_MODELS, LIMITS as MATCHED_LIMITS
     MODELS.update(rank_models())
+    SPEC.update(MATCHED)
+    MODELS.update(MATCHED_MODELS)
     registry = []
     for ctx in iter_route_contexts(app.routes):
         route = ctx.route
@@ -335,7 +338,7 @@ def install_contracts(app):
             raise RuntimeError('API route lacks an explicit local contract: ' + key)
         owner, tier, idem = SPEC[key]
         writes = bool(route.methods & {'POST', 'PUT', 'PATCH', 'DELETE'})
-        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'written.upload_image', 'written.excel')
+        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'written.upload_image', 'written.excel', 'matched_api.part')
         model = (MODELS.get(key, EmptyPayload) if writes and not upload else None)
         if writes and not upload and route.body_field and key not in MODELS:
             raise RuntimeError('Body-bearing route lacks an explicit input model: ' + key)
@@ -358,6 +361,7 @@ def install_contracts(app):
             limit = 512 * 1024
         elif key in ('timeline.flush_timeline', 'answers.save_answer', 'attempts.submit'):
             limit = 48 * 1024  # an answer save or submit may carry up to 200 time events
+        limit = MATCHED_LIMITS.get(key, limit)
         if not writes or upload:
             limit = 0
         registry.append(RouteContract(route, key, owner, tier, idem, roles(route.dependant), limit, model, writes and not upload))

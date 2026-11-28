@@ -1,0 +1,259 @@
+"""Matched (AITS JEE Main), Super Admin routes. Owner only. Reads and writes only tejas_matched_* (and reads the website's papers and
+question records). Students see nothing of it yet."""
+import re
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from pydantic import Field
+
+from . import matched_ai as A
+from . import matched_engine as E
+from . import matched_rubric as R
+from . import matched_store as S
+from .auth import owner
+from .request_contracts import Payload
+
+router = APIRouter(prefix='/api/admin/matched', tags=['Matched'])
+PAGE = 50
+Revision = Annotated[int, Field(ge=0, le=10**9)]
+
+
+class NewFile(Payload):
+    role: Literal['A', 'B', 'pack', 'atlas', 'cards']
+    filename: str = Field(min_length=1, max_length=200)
+    size: int = Field(ge=1, le=200 * 2**20)
+    sha256: str = Field(pattern=r'^[0-9a-f]{64}$')
+
+
+class FieldEdit(Payload):
+    value: int | str | None = Field(default=None)
+    clear: Literal['unknown', 'not_applicable'] | None = None
+    expected_revision: Revision
+
+
+class IssueChange(Payload):
+    state: Literal['needs_review', 'confirmed', 'disputed', 'resolved']
+    note: str = Field(default='', max_length=2000)
+    expected_revision: Revision
+
+
+class SettingsChange(Payload):
+    aim: int = Field(ge=1, le=75)
+    floor: int = Field(ge=1, le=75)
+    gate: Literal['A', 'B', 'C1', 'C2', 'D', 'S', 'T', 'F']
+    ai_on: bool
+    ai_daily: int = Field(ge=0, le=20000)
+    expected_revision: Revision
+
+
+class PaperNew(Payload):
+    set_id: str = Field(min_length=1, max_length=100)
+    origin: Literal['memory', 'nta']
+
+
+class PaperChange(Payload):
+    on: bool | None = None
+    origin: Literal['memory', 'nta'] | None = None
+
+
+class PairChange(Payload):
+    status: Literal['SUGGESTED', 'CONFIRMED', 'REMOVED']
+    owner_grade: Literal['A', 'B', 'C1', 'C2', 'D', 'E'] | None = None
+    note: str = Field(default='', max_length=1000)
+    expected_revision: Revision
+
+
+_OWN = 'owner_only_matched_admin_own_collections'
+CONTRACTS = {f'matched_api.{name}': (_OWN, tier, mode) for name, tier, mode in (
+    ('summary_view', 'normal', 'read'), ('new_file', 'control', 'owner_file_hash_identity'), ('part', 'control', 'immutable_part_hash'),
+    ('complete_file', 'control', 'leased_completion'), ('import_view', 'normal', 'read'), ('apply_import', 'control', 'leased_apply_single_flight'),
+    ('join_now', 'control', 'idempotent_recompute'), ('card_list', 'normal', 'read'), ('card_view', 'normal', 'read'),
+    ('edit_field', 'control', 'revision_checked_update'), ('unedit_field', 'control', 'revision_checked_update'), ('reread_card', 'control', 'idempotent_flag'),
+    ('issue_list', 'normal', 'read'), ('issue_change', 'control', 'revision_checked_update'), ('ladder_view', 'normal', 'read'),
+    ('paper_list', 'normal', 'read'), ('paper_new', 'control', 'upsert_by_paper'), ('paper_change', 'control', 'replace_fields_audited'),
+    ('paper_view', 'normal', 'read'), ('reread_real', 'control', 'idempotent_flag'), ('pair_change', 'control', 'revision_checked_update'),
+    ('settings_change', 'control', 'revision_checked_update'), ('ai_run', 'control', 'single_flight_lease'))}
+MODELS = {'matched_api.new_file': NewFile, 'matched_api.edit_field': FieldEdit, 'matched_api.issue_change': IssueChange,
+          'matched_api.settings_change': SettingsChange, 'matched_api.paper_new': PaperNew, 'matched_api.paper_change': PaperChange,
+          'matched_api.pair_change': PairChange}
+LIMITS = {'matched_api.edit_field': 48 * 1024, 'matched_api.issue_change': 8 * 1024, 'matched_api.pair_change': 8 * 1024}
+
+
+async def guard(coro):
+    try:
+        return await coro
+    except LookupError as e:
+        raise HTTPException(404, str(e)) from None
+    except S.StateError as e:
+        raise HTTPException(409, str(e)) from None
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from None
+
+
+def _key(key):
+    if not re.fullmatch(r'M\d{2}-Q\d{2}', key):
+        raise HTTPException(404, 'Card nahi mila.')
+    return key
+
+
+@router.get('/summary')
+async def summary_view(u=Depends(owner)):
+    A.kick()
+    return {**await S.summary(), 'ai': await A.status()}
+
+
+@router.post('/files')
+async def new_file(body: NewFile, u=Depends(owner)):
+    return await guard(S.open_file(body.role, body.filename, body.size, body.sha256, u['id']))
+
+
+@router.put('/files/{fid}/parts/{n}')
+async def part(fid: str, n: int, request: Request, sha256: str = Query(pattern=r'^[0-9a-f]{64}$'), u=Depends(owner)):
+    declared = request.headers.get('content-length')
+    if declared and (not declared.isdigit() or int(declared) > S.CHUNK):
+        raise HTTPException(413, 'Hissa 4 MB se bada hai.')
+    data = bytearray()
+    async for chunk in request.stream():
+        data += chunk
+        if len(data) > S.CHUNK:
+            raise HTTPException(413, 'Hissa 4 MB se bada hai.')
+    return {'received': await guard(S.put_part(fid, n, bytes(data), sha256))}
+
+
+@router.post('/files/{fid}/complete')
+async def complete_file(fid: str, u=Depends(owner)):
+    return await guard(S.complete(fid, u['id']))
+
+
+@router.get('/imports/{iid}')
+async def import_view(iid: str, s: str = Query('', max_length=20), page: int = Query(1, ge=1, le=400), u=Depends(owner)):
+    imp = await S.col('imports').find_one({'_id': iid})
+    if not imp:
+        raise HTTPException(404, 'Import nahi mila.')
+    items = [x for x in imp.pop('items', None) or [] if not s or x['s'] == s]
+    return {**imp, 'id': imp.pop('_id'), 'items': items[(page - 1) * 100:page * 100], 'items_total': len(items), 'page': page}
+
+
+@router.post('/imports/{iid}/apply')
+async def apply_import(iid: str, u=Depends(owner)):
+    return {'applied': await guard(S.apply(iid, u['id']))}
+
+
+@router.post('/join')
+async def join_now(u=Depends(owner)):
+    return await S.join(u['id'])
+
+
+@router.get('/cards')
+async def card_list(mock: int | None = Query(None, ge=1, le=50), subject: str = Query('', max_length=20), state: str = Query('', max_length=20),
+                    flag: str = Query('', max_length=40), q: str = Query('', max_length=80), page: int = Query(1, ge=1, le=200), u=Depends(owner)):
+    f = {}
+    if mock:
+        f['mock'] = mock
+    if subject in R.SUBJECTS:
+        f['brief.subject'] = subject
+    if state in ('attached', 'review'):
+        f['link.state'] = state
+    elif state == 'waiting':
+        f['link.state'] = {'$nin': ['attached', 'review']}
+    elif state in ('done', 'failed'):
+        f['read.state'] = state
+    if flag:
+        f['flags'] = flag
+    if q.strip():
+        rx = {'$regex': re.escape(q.strip()), '$options': 'i'}
+        f['$or'] = [{'aits_id': rx}, {'brief.path1_chapter': rx}, {'brief.path1_topic': rx}, {'family.family': rx}]
+    total = await S.col('cards').count_documents(f)
+    rows = await S.col('cards').find(f, {'mock': 1, 'q': 1, 'aits_id': 1, 'brief': 1, 'flags': 1, 'link.state': 1, 'read.state': 1, 'family.family': 1,
+                                          'revision': 1, 'sources.A.at': 1, 'sources.B.at': 1}).sort([('mock', 1), ('q', 1)]).skip((page - 1) * PAGE).limit(PAGE).to_list(PAGE)
+    return {'items': [{**c, 'key': c.pop('_id')} for c in rows], 'total': total, 'page': page, 'page_size': PAGE}
+
+
+async def _with_pairs(out):
+    out['pairs'] = [{**p, 'id': p.pop('_id')} async for p in S.col('pairs').find({'card': out['key']}, {'model1.reasons': 0}).limit(40)]
+    return out
+
+
+@router.get('/cards/{key}')
+async def card_view(key: str, u=Depends(owner)):
+    return await _with_pairs(await guard(S.card_detail(_key(key))))
+
+
+@router.put('/cards/{key}/fields/{field}')
+async def edit_field(key: str, field: str, body: FieldEdit, u=Depends(owner)):
+    return await _with_pairs(await guard(S.edit(_key(key), field, body.value, body.clear, body.expected_revision, u['id'])))
+
+
+@router.delete('/cards/{key}/fields/{field}')
+async def unedit_field(key: str, field: str, expected_revision: int = Query(ge=0, le=10**9), u=Depends(owner)):
+    return await _with_pairs(await guard(S.unedit(_key(key), field, expected_revision, u['id'])))
+
+
+@router.post('/cards/{key}/reread')
+async def reread_card(key: str, u=Depends(owner)):
+    await guard(A.reread_card(_key(key), u['id']))
+    return {'queued': True}
+
+
+@router.get('/issues')
+async def issue_list(state: str = Query('', max_length=20), kind: str = Query('', max_length=20), page: int = Query(1, ge=1, le=200), u=Depends(owner)):
+    f = {**({'state': state} if state else {'state': {'$in': ['needs_review', 'disputed']}}), **({'kind': kind} if kind else {})}
+    total = await S.col('issues').count_documents(f)
+    rows = await S.col('issues').find(f).sort([('kind', 1), ('card', 1)]).skip((page - 1) * PAGE).limit(PAGE).to_list(PAGE)
+    return {'items': [{**i, 'id': i.pop('_id')} for i in rows], 'total': total, 'page': page, 'page_size': PAGE}
+
+
+@router.put('/issues/{iid}')
+async def issue_change(iid: str, body: IssueChange, u=Depends(owner)):
+    return await guard(S.set_issue(iid, body.state, body.note, body.expected_revision, u['id']))
+
+
+@router.get('/ladder')
+async def ladder_view(u=Depends(owner)):
+    return await E.ladder()
+
+
+@router.get('/papers')
+async def paper_list(u=Depends(owner)):
+    return {'items': await E.candidates()}
+
+
+@router.post('/papers')
+async def paper_new(body: PaperNew, u=Depends(owner)):
+    return await guard(E.register(body.set_id, body.origin, u['id']))
+
+
+@router.put('/papers/{set_id}')
+async def paper_change(set_id: str, body: PaperChange, u=Depends(owner)):
+    return await guard(E.change_paper(set_id, body.on, body.origin, u['id']))
+
+
+@router.get('/papers/{set_id}')
+async def paper_view(set_id: str, u=Depends(owner)):
+    return await guard(E.paper_detail(set_id))
+
+
+@router.post('/reals/{rid}/reread')
+async def reread_real(rid: str, u=Depends(owner)):
+    await guard(A.reread_real(rid, u['id']))
+    return {'queued': True}
+
+
+@router.put('/pairs/{pid}')
+async def pair_change(pid: str, body: PairChange, u=Depends(owner)):
+    return await guard(E.change_pair(pid, body.status, body.owner_grade, body.note, body.expected_revision, u['id']))
+
+
+@router.put('/settings')
+async def settings_change(body: SettingsChange, u=Depends(owner)):
+    out = await guard(S.save_settings({k: getattr(body, k) for k in ('aim', 'floor', 'gate', 'ai_on', 'ai_daily')}, body.expected_revision, u['id']))
+    E._cache['at'] = 0
+    if out['ai_on']:
+        A.kick()
+    return out
+
+
+@router.post('/ai/run')
+async def ai_run(u=Depends(owner)):
+    A.kick()
+    return await A.status()

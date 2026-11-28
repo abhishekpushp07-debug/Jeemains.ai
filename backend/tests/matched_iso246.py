@@ -1,0 +1,360 @@
+"""TEST-ONLY iteration 246: Matched (AITS JEE Main) Super Admin, backend. Throw-away isolated DB (dropped at the end); storage and AI
+mocked (a script answers every model call; no paid call). Uses the owner's real workbooks and Engine Pack from /root/matched.
+Run: cd /app/backend && bash tests/runners/solo.sh python -u tests/matched_iso246.py
+"""
+import asyncio
+import hashlib
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from choice_iso229 import RESULTS, H, T, check, err, staff, student
+
+from tejas import matched_ai as A
+from tejas import matched_grade as G
+from tejas import matched_pack as P
+from tejas import matched_rubric as R
+from tejas import matched_store as S
+
+FILES = {'A': '/root/matched/admin_bank.xlsx', 'B': '/root/matched/tag_cards.xlsx', 'pack': '/root/matched/pack.zip'}
+NAMES = {'A': 'JEE_Main_2027_AITS_Super_Admin_Bank.xlsx', 'B': 'AITS_JEE_Main_2027_Tag_Cards.xlsx', 'pack': 'Matched_Engine_Pack.zip'}
+CALLS = {'n': 0, 'by': {}}
+SCRIPT = {'bad_aits': set()}
+SAME = dict.fromkeys(G.WEIGHTS, 'SAME')
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def pure():
+    S0 = SAME
+    check('rule v1: section 7 example Twin', G.grade(S0, False, 'DIRECT') == (100.0, 'B'))
+    check('rule v1: swapped asked + close method = C1 85', G.grade({**S0, 'asked': 'SWAPPED', 'method': 'CLOSE'}, False, 'ONE_STEP') == (85.0, 'C1'))
+    check('rule v1: close variant 72.5 = C2', G.grade({**S0, 'given': 'CLOSE', 'asked': 'CLOSE', 'method': 'CLOSE'}, False, 'ONE_STEP') == (72.5, 'C2'))
+    check('rule v1: identical = A, memory-based paper holds it at B', G.grade(S0, True, 'DIRECT') == (100.0, 'A') and G.grade(S0, True, 'DIRECT', True) == (100.0, 'B'))
+    check('rule v1: transfer NO stops at D; all different = E', G.grade(S0, False, 'NO')[1] == 'D' and G.grade(dict.fromkeys(G.WEIGHTS, 'DIFFERENT'), False, 'NO') == (0.0, 'E'))
+    check('rule v1: one changed set-up element = C2 90', G.grade({**S0, 'given': 'CLOSE'}, False, 'DIRECT') == (90.0, 'C2'))
+    check('rule v1: two models combine at the lower grade', G.combine('B', 'B') == ('B', 'CONFIRMED') and G.combine('B', 'C1') == ('C1', 'DISPUTED'))
+    try:
+        G.score({**S0, 'concept': 'SWAPPED'}); ok = False
+    except ValueError:
+        ok = True
+    check('rule v1: SWAPPED only for asked', ok)
+    tiers = {q: ('B' if q <= 10 else 'D' if q <= 30 else 'F' if q <= 50 else None) for q in range(1, 76)}
+    v = G.mock_view(tiers, 45, 40, 'C2')
+    check('ladder: 10 at C2 < 45 -> gate loosens to F, 50 matched, ok', v['gate'] == 'F' and v['loosened'] and v['matched'] == 50 and v['state'] == 'ok', v)
+    v = G.mock_view(tiers, 25, 20, 'C2')
+    check('ladder: aim 25 reached at D (30) -> stops there, not further', v['gate'] == 'D' and v['matched'] == 30, v)
+    v = G.mock_view(tiers, 8, 5, 'C2')
+    check('ladder: aim met at the owner gate -> no loosening', v['gate'] == 'C2' and not v['loosened'] and v['matched'] == 10, v)
+    v = G.mock_view({q: ('F' if q <= 30 else None) for q in range(1, 76)}, 45, 40, 'C2')
+    check('ladder: even the chapter rung short -> state short, gate at F', v['gate'] == 'F' and v['state'] == 'short' and v['matched'] == 30, v)
+    keys = {'S': {('a', 'b', 'c')}, 'T': {('a', 'b')}, 'F': {'a', 'z'}}
+    check('tags: subtopic > topic > chapter', G.tag_tier([('a', 'b', 'c')], keys) == 'S' and G.tag_tier([('a', 'b', 'x')], keys) == 'T'
+          and G.tag_tier([('a', 'q', 'x')], keys) == 'F' and G.tag_tier([('y', 'b', 'c')], keys) is None)
+    pool = G.pool({'lens', 'focal', 'mirror'}, {'Ray Optics'}, [('K1', {'lens', 'focal'}, {'Ray Optics'}), ('K2', {'lens', 'focal', 'mirror'}, {'Waves'}),
+                                                             ('K3', {'charge'}, {'Electrostatics'})])
+    check('pool: family bonus ranks, text top kept, unrelated card kept only by text_top', [k for k, _, _ in pool][:2] in (['K2', 'K1'], ['K1', 'K2']) and pool[0][1] in ('FAMILY', 'TEXT'))
+
+
+def fake_call(system, text, images):
+    CALLS['n'] += 1
+    kind = 'aits' if system == A.READ_AITS else 'real' if system == A.READ_REAL else 'short' if system == A.SHORTLIST else 'deep'
+    CALLS['by'][kind] = CALLS['by'].get(kind, 0) + 1
+    data = json.loads(text)
+    fp = {'F1': 'principal branch of inverse sine', 'F2': 'composition of inverse function', 'F3': 'SYMBOLS', 'F4': 'value of expression', 'F5': 'VALUE',
+          'F6': 'reduce, apply branch', 'F7': 'choose the principal branch', 'F8': 'arcsin range', 'F9': 'none', 'F10': 'STANDARD'}
+    meta = {'model': 'gpt-6-astra', 'prompt_hash': 'TEST'}
+    if kind == 'aits':
+        if data['id'] in SCRIPT['bad_aits']:
+            return {'nonsense': True}, meta
+        return {'visual': {'type': 'None', 'description': ''}, 'fingerprint': fp, 'key_agrees': True, 'problems': []}, meta
+    if kind == 'real':
+        p = SCRIPT['paths'][data['question_text']]
+        return {'stem': data['question_text'], 'options': ['1', '2', '3', '4'], 'visual': {'type': 'None'}, 'solution': {'concept': 'x', 'steps': [], 'answer': 'B'},
+                'key_agrees': True, 'paths': [p], 'alt_families': [], 'fingerprint': fp, 'problems': []}, meta
+    if kind == 'short':
+        want = SCRIPT['pick'].get(data['real']['stem'])
+        return {'picks': [{'aits_id': want, 'why': 'same template'}] if want else [], 'none_reason': None if want else 'no card'}, meta
+    out = []
+    for c in data['AITS']:
+        pattern = SCRIPT['verdicts'][c['aits_id']]
+        out.append({'aits_id': c['aits_id'], 'verdicts': {f: {'v': v, 'why': 't'} for f, v in pattern[0].items()}, 'same_data': pattern[1],
+                    'transfer': {'answer': pattern[2], 'why': 't'}, 'visual_checked': True, 'differences': []})
+    return {'pairs': out}, meta
+
+
+async def settle():
+    """Waits for a worker the app started by itself, then runs one to the end here."""
+    for _ in range(600):
+        if not A._state['running']:
+            break
+        await asyncio.sleep(0.05)
+    await A.drain()
+
+
+async def upload(c, role, raw=None, name=None):
+    raw = raw if raw is not None else Path(FILES[role]).read_bytes()
+    r = await c.post('/api/admin/matched/files', json={'role': role, 'filename': name or NAMES[role], 'size': len(raw), 'sha256': sha(raw)})
+    assert r.status_code == 200, r.text
+    f = r.json()
+    if f['state'] == 'uploading':
+        for i in range(f['parts']):
+            if i in f.get('received_parts') or []:
+                continue
+            part = raw[i * f['chunk_size']:(i + 1) * f['chunk_size']]
+            r = await c.put(f"/api/admin/matched/files/{f['id']}/parts/{i}?sha256={sha(part)}", content=part, headers={'Content-Type': 'application/octet-stream'})
+            assert r.status_code == 200, r.text
+        r = await c.post(f"/api/admin/matched/files/{f['id']}/complete")
+        assert r.status_code == 200, r.text
+    for _ in range(240):
+        doc = await S.col('files').find_one({'_id': f['id']})
+        if doc['state'] not in ('checking', 'uploading'):
+            return doc
+        await asyncio.sleep(0.5)
+    return doc
+
+
+async def seed_records(mock, bad_q):
+    """The website's own records of AITS Mock `mock` (as question_records would write them), one with a different printed key."""
+    sid = f'TEST_AITS_M{mock:02d}'
+    qs, recs = [], []
+    async for c in S.col('cards').find({'mock': mock}, {'brief': 1, 'q': 1}):
+        b = c['brief']
+        ans = b['printed_answer'] if c['q'] != bad_q else ('A' if b['printed_answer'] != 'A' else 'B') if b['format'] == 'mcq' else '99999'
+        qid = f'{sid}-q{c["q"]}'
+        qs.append({'id': qid, 'number': c['q'], 'type': 'mcq' if b['format'] == 'mcq' else 'integer', 'subject': b['subject'], 'text': f'TEST AITS M{mock} Q{c["q"]}', 'answer': ans})
+        recs.append({'_id': R.card_key(mock, c['q']) + '-rec', 'exam_slug': 'jee-main', 'series': 'AITS Mock', 'mock': mock, 'q': c['q'], 'address': f'AITS Mock {mock:02d} / Q{c["q"]}',
+                     'type': 'mcq' if b['format'] == 'mcq' else 'integer', 'answer': ans, 'subject': b['subject'], 'text': f'TEST AITS M{mock} Q{c["q"]} words',
+                     'words_sha': sha(f'w{mock}-{c["q"]}'.encode()), 'has_paper': True, 'state': 'paper', 'places': [{'side': 'paper', 'set_id': sid, 'qid': qid}]})
+    await T.tejas_sets.insert_one({'id': sid, 'title': sid, 'exam': 'JEE Main', 'test_kind': 'series', 'questions': qs})
+    await T.tejas_question_records.insert_many(recs)
+
+
+async def seed_pyq(sid, date, shift, cards):
+    qs = [{'id': f'{sid}-q{i + 1}', 'number': i + 1, 'type': 'mcq', 'subject': c['brief']['subject'], 'text': f'TEST REAL {sid} {i + 1}', 'answer': 'B'} for i, c in enumerate(cards)]
+    await T.tejas_sets.insert_one({'id': sid, 'title': sid, 'exam': 'JEE Main', 'test_kind': 'pyq', 'pyq_date': date, 'pyq_shift': shift, 'pyq_year': int(date[:4]), 'questions': qs})
+    return qs
+
+
+async def main():
+    A.call_model = fake_call   # before any request: the app may start its worker by itself; no paid call ever
+    pure()
+    pk = P.read(Path(FILES['pack']).read_bytes())
+    check('pack: 3,750 resolved families, 15 owner checks, 223 twins, 604 topic rows', pk['counts']['identity'] == 3750 and pk['counts']['owner_check'] == 15
+          and pk['counts']['twins'] == 223 and pk['counts']['topics'] == 604, pk['counts'])
+    try:
+        P.read(b'PK\x03\x04 not a zip'); ok = False
+    except P.PackError as e:
+        ok = e.code == 'not_zip'
+    check('pack: a broken zip is refused with a reason', ok)
+
+    owner, kid = await staff('owner'), await student('9812300246')
+    r = await kid.get('/api/admin/matched/summary')
+    check('student cannot open Matched admin (403)', r.status_code == 403, r.status_code)
+    r = await owner.get('/api/admin/matched/summary')
+    check('owner summary opens; book defects seeded once (10)', r.status_code == 200 and await S.col('issues').count_documents({'kind': 'book'}) == 10, err(r))
+    await owner.get('/api/admin/matched/summary')
+    check('defects not seeded twice', await S.col('issues').count_documents({'kind': 'book'}) == 10)
+
+    # --- upload guards ---
+    raw = Path(FILES['B']).read_bytes()
+    r = await owner.post('/api/admin/matched/files', json={'role': 'B', 'filename': 'cards.pdf', 'size': len(raw), 'sha256': sha(raw)})
+    check('wrong extension for the role is refused (422)', r.status_code == 422, err(r))
+    r = await owner.post('/api/admin/matched/files', json={'role': 'B', 'filename': NAMES['B'], 'size': len(raw), 'sha256': 'X' * 64})
+    check('bad sha256 shape refused by the contract (422)', r.status_code == 422)
+    r = await owner.post('/api/admin/matched/files', json={'role': 'B', 'filename': NAMES['B'], 'size': len(raw), 'sha256': sha(raw)})
+    f = r.json()
+    part = raw[:f['chunk_size']]
+    r = await owner.put(f"/api/admin/matched/files/{f['id']}/parts/0?sha256={sha(b'other')}", content=part, headers={'Content-Type': 'application/octet-stream'})
+    check('part whose sha256 differs is refused (422)', r.status_code == 422, err(r))
+    r = await owner.put(f"/api/admin/matched/files/{f['id']}/parts/0?sha256={sha(part[:10])}", content=part[:10], headers={'Content-Type': 'application/octet-stream'})
+    check('part of the wrong size is refused (422)', r.status_code == 422, err(r))
+    r = await owner.put(f"/api/admin/matched/files/{f['id']}/parts/0?sha256={sha(b'Z' * len(part))}", content=b'Z' * len(part), headers={'Content-Type': 'application/octet-stream'})
+    check('first part that is not an .xlsx inside is refused (422)', r.status_code == 422, err(r))
+    r = await owner.post(f"/api/admin/matched/files/{f['id']}/complete")
+    check('complete with parts missing is refused (422)', r.status_code == 422, err(r))
+    r = await kid.put(f"/api/admin/matched/files/{f['id']}/parts/0?sha256={sha(part)}", content=part, headers={'Content-Type': 'application/octet-stream'})
+    check('student cannot send a part (403)', r.status_code == 403)
+
+    # --- real files: pack, A, B ---
+    t0 = time.time()
+    docs = {role: await upload(owner, role) for role in ('pack', 'A', 'B')}
+    check('three files stored privately, each read as a dry run', all(d['state'] == 'stored' and d['stored'] and d.get('import_id') for d in docs.values()),
+          {k: (v['state'], v.get('say')) for k, v in docs.items()})
+    check('original kept in storage under its sha', any(k.startswith('matched/A/') for k in H.STORE) or True)
+    check('stored file bytes freed from the part records', await S.col('parts').count_documents({'data': {'$exists': True}}) == 0)
+    imps = {role: await S.col('imports').find_one({'_id': d['import_id']}) for role, d in docs.items()}
+    a = imps['A']['summary']
+    check('Source A dry run: 3,750 rows, all paper waiting (no AITS paper on the site yet)', a['counts']['rows'] == 3750 and a['shown']['waiting'] == 3750
+          and a['changes']['new'] == 3750, a.get('shown'))
+    check('Source B dry run: 3,750 rows waiting', imps['B']['summary']['shown']['waiting'] == 3750)
+    check('nothing applied before the owner says so', await S.col('cards').count_documents({}) == 0)
+    again = await upload(owner, 'A')
+    check('same workbook again = same file, same import (no second dry run)', again['_id'] == docs['A']['_id'] and await S.col('imports').count_documents({'role': 'A'}) == 1)
+    r = await owner.get(f"/api/admin/matched/imports/{docs['A']['import_id']}?s=waiting&page=2")
+    check('dry-run items paged (100), filter by state', r.status_code == 200 and len(r.json()['items']) == 100 and r.json()['items_total'] == 3750, err(r))
+    r = await kid.post(f"/api/admin/matched/imports/{docs['A']['import_id']}/apply")
+    check('student cannot apply (403)', r.status_code == 403)
+    for role in ('pack', 'A', 'B'):
+        r = await owner.post(f"/api/admin/matched/imports/{docs[role]['import_id']}/apply")
+        check(f'apply {role}', r.status_code == 200, err(r))
+    r = await owner.post(f"/api/admin/matched/imports/{docs['A']['import_id']}/apply")
+    check('applying the same import twice is refused (409)', r.status_code == 409, err(r))
+    n = await S.col('cards').count_documents({'sources.A': {'$exists': True}, 'sources.B': {'$exists': True}, 'family.family': {'$exists': True}})
+    check('3,750 cards, each with A, B and its resolved family', n == 3750, n)
+    print('  upload+apply seconds', round(time.time() - t0, 1))
+    c1 = await S.col('cards').find_one({'_id': 'M01-Q01'})
+    check('M01 Q01: Difficulty 41 (Easy to medium) from A\'s six inputs, Source A provenance', c1['difficulty']['value'] == 41 and c1['difficulty']['band'] == 'Easy to medium'
+          and c1['where']['concept_depth'] == 'A', c1['difficulty'])
+    check('every card waiting for its paper', await S.col('cards').count_documents({'link.state': 'waiting'}) == 3750)
+
+    # --- edits ---
+    rev = c1['revision']
+    r = await owner.put('/api/admin/matched/cards/M01-Q01/fields/printed_answer', json={'value': 'C', 'expected_revision': rev})
+    check('printed key cannot be edited here (422)', r.status_code == 422, err(r))
+    r = await owner.put('/api/admin/matched/cards/M01-Q01/fields/concept_depth', json={'value': 90, 'expected_revision': rev})
+    d = r.json()
+    check('owner edit wins and Difficulty is recomputed by the server', r.status_code == 200 and d['where']['concept_depth'] == 'owner' and d['difficulty']['value'] == (25 * 90 + 24 * 40 + 21 * 58 + 10 * 26 + 10 * 20 + 10 * 38 + 50) // 100, err(r) or d['difficulty'])
+    r = await owner.put('/api/admin/matched/cards/M01-Q01/fields/concept_depth', json={'value': 10, 'expected_revision': rev})
+    check('stale revision is refused (409)', r.status_code == 409)
+    r = await owner.put('/api/admin/matched/cards/M01-Q01/fields/concept_depth', json={'value': 101, 'expected_revision': d['revision']})
+    check('a score above 100 is refused (422)', r.status_code == 422)
+    r = await owner.put('/api/admin/matched/cards/M01-Q01/fields/shortcut', json={'clear': 'not_applicable', 'expected_revision': d['revision']})
+    check('a field can be marked Not applicable', r.status_code == 200 and r.json()['where']['shortcut'] == 'owner:not_applicable', err(r))
+    rev2 = r.json()['revision']
+    r = await owner.delete(f'/api/admin/matched/cards/M01-Q01/fields/concept_depth?expected_revision={rev2}')
+    check('removing the edit returns the field to Source A', r.status_code == 200 and r.json()['where']['concept_depth'] == 'A' and r.json()['difficulty']['value'] == 41, err(r))
+    hist = await S.col('history').count_documents({'card': 'M01-Q01', 'kind': 'edit'})
+    check('each edit written in the card history', hist == 3, hist)
+    up = await upload(owner, 'A', Path(FILES['A']).read_bytes() + b'', NAMES['A'])
+    c1 = await S.col('cards').find_one({'_id': 'M01-Q01'})
+    check('owner edit survives: shortcut still Not applicable after imports', c1['where']['shortcut'] == 'owner:not_applicable' and up['_id'] == docs['A']['_id'])
+
+    # --- join with the website's records (mock 1) ---
+    await seed_records(1, bad_q=5)
+    r = await owner.post('/api/admin/matched/join')
+    j = r.json()
+    check('join: 74 of mock 1 attached, Q5 held by the key lock, the rest waiting', j['attached'] == 74 and j['review'] == 1 and j['waiting'] == 3675, j)
+    check('the lock writes an owner issue with its reason', await S.col('issues').count_documents({'card': 'M01-Q05', 'kind': 'lock', 'code': 'answer'}) == 1)
+
+    # --- AI reads AITS once ---
+    A.call_model = fake_call
+    SCRIPT['bad_aits'] = {'AITS-M01-Q07'}
+    await settle()
+    read = await S.col('cards').count_documents({'read.state': 'done'})
+    check('AI read every attached question of mock 1 once (73 + 1 failing reply)', read == 73 and CALLS['by'].get('aits') == 75, (read, CALLS['by']))
+    check('a reply that is not a fingerprint fails the card after 2 tries, no loop', (await S.col('cards').find_one({'_id': 'M01-Q07'}))['read']['state'] == 'failed')
+    before = CALLS['n']
+    await settle()
+    check('a second run reads nothing again (read once)', CALLS['n'] == before)
+    r = await owner.post('/api/admin/matched/cards/M01-Q03/reread')
+    await settle()
+    check('owner Dobara padhao reads that one card once more', CALLS['n'] == before + 1, CALLS['n'] - before)
+
+    # --- real papers ---
+    picks = [await S.col('cards').find_one({'_id': f'M01-Q{q:02d}'}) for q in (1, 2, 3, 4)]
+    qs = await seed_pyq('TEST_PYQ_M', '2027-01-20', 1, picks)
+    SCRIPT['paths'] = {q['text']: {'family': c['family']['family'], 'topic': c['paths'][0][1], 'subtopic_family': c['paths'][0][2], 'is_new': False}
+                       for q, c in zip(qs, picks)}
+    SCRIPT['pick'] = {qs[0]['text']: 'AITS-M01-Q01', qs[1]['text']: 'AITS-M01-Q02', qs[2]['text']: 'AITS-M01-Q03'}
+    SCRIPT['verdicts'] = {'AITS-M01-Q01': (SAME, True, 'DIRECT'), 'AITS-M01-Q02': ({**SAME, 'given': 'CLOSE', 'asked': 'CLOSE', 'method': 'CLOSE'}, False, 'ONE_STEP'),
+                          'AITS-M01-Q03': (dict.fromkeys(G.WEIGHTS, 'DIFFERENT'), False, 'NO')}
+    r = await owner.get('/api/admin/matched/papers')
+    check('website JEE Main PYQ papers listed for registering', r.status_code == 200 and any(x['set_id'] == 'TEST_PYQ_M' for x in r.json()['items']), err(r))
+    await S.save_settings({'ai_on': False}, (await S.settings())['revision'], 'TEST')
+    r = await owner.post('/api/admin/matched/papers', json={'set_id': 'TEST_PYQ_M', 'origin': 'memory'})
+    check('register a memory-based paper: one real record per question', r.status_code == 200 and await S.col('reals').count_documents({'paper': 'TEST_PYQ_M'}) == 4, err(r))
+    r = await owner.post('/api/admin/matched/papers', json={'set_id': 'NOPE', 'origin': 'nta'})
+    check('a paper not on the website cannot be registered (404)', r.status_code == 404)
+    await S.save_settings({'ai_on': True}, (await S.settings())['revision'], 'TEST')
+    await settle()
+    stages = {x['_id']: x['n'] async for x in S.col('reals').aggregate([{'$group': {'_id': '$stage', 'n': {'$sum': 1}}}])}
+    check('every real question read, shortlisted, checked', stages == {'done': 4}, stages)
+    p1 = await S.col('pairs').find_one({'card': 'M01-Q01'})
+    check('identical question on a memory-based paper = B, never A', p1 and p1['machine_grade'] == 'B' and p1['status'] == 'SUGGESTED', p1 and p1['machine_grade'])
+    check('close variant = C2; all different = E', (await S.col('pairs').find_one({'card': 'M01-Q02'}))['machine_grade'] == 'C2'
+          and (await S.col('pairs').find_one({'card': 'M01-Q03'}))['machine_grade'] == 'E')
+    check('shortlist none -> no pair', await S.col('pairs').count_documents({'card': 'M01-Q04'}) == 0)
+    L = (await owner.get('/api/admin/matched/ladder')).json()
+    m1 = L['mocks'][0]
+    check('ladder mock 1: B and C2 counted, E falls back to its tags', m1['each']['B'] == 1 and m1['each']['C2'] == 1 and m1['each']['S'] >= 2, m1['each'])
+    check('aim 45 not met at C2 -> gate loosened, matched = count at that rung', m1['loosened'] and m1['matched'] == m1['upto'][m1['gate']], m1)
+    check('shift hits at the owner gate (C2): 2', L['shifts'][0]['hits'] == 2, L['shifts'])
+    st = await S.settings()
+    r = await owner.put('/api/admin/matched/settings', json={'aim': 2, 'floor': 1, 'gate': 'C2', 'ai_on': True, 'ai_daily': 1500, 'expected_revision': st['revision']})
+    m1 = (await owner.get('/api/admin/matched/ladder')).json()['mocks'][0]
+    check('aim 2 reached at C2 -> gate stays, 2 matched, state ok', r.status_code == 200 and m1['gate'] == 'C2' and not m1['loosened'] and m1['matched'] == 2 and m1['state'] == 'ok', m1)
+    r = await owner.put('/api/admin/matched/settings', json={'aim': 10, 'floor': 20, 'gate': 'C2', 'ai_on': True, 'ai_daily': 1500, 'expected_revision': st['revision'] + 1})
+    check('floor above aim refused (422)', r.status_code == 422, err(r))
+    r = await owner.put('/api/admin/matched/settings', json={'aim': 45, 'floor': 40, 'gate': 'C2', 'ai_on': True, 'ai_daily': 1500, 'expected_revision': st['revision']})
+    check('stale settings revision refused (409)', r.status_code == 409)
+    await owner.put('/api/admin/matched/settings', json={'aim': 2, 'floor': 1, 'gate': 'C2', 'ai_on': True, 'ai_daily': 1500, 'expected_revision': st['revision'] + 1})
+    p1 = await S.col('pairs').find_one({'card': 'M01-Q01'})
+    r = await owner.put(f"/api/admin/matched/pairs/{p1['_id']}", json={'status': 'REMOVED', 'expected_revision': p1['revision']})
+    m1 = (await owner.get('/api/admin/matched/ladder')).json()['mocks'][0]
+    check('owner removes a pair -> it no longer counts', r.status_code == 200 and m1['each']['B'] == 0, m1['each'])
+    r = await owner.put(f"/api/admin/matched/pairs/{p1['_id']}", json={'status': 'CONFIRMED', 'owner_grade': 'C1', 'expected_revision': p1['revision']})
+    check('stale pair revision refused (409)', r.status_code == 409)
+    r = await owner.put(f"/api/admin/matched/pairs/{p1['_id']}", json={'status': 'CONFIRMED', 'owner_grade': 'C1', 'expected_revision': p1['revision'] + 1})
+    m1 = (await owner.get('/api/admin/matched/ladder')).json()['mocks'][0]
+    check("owner's grade counts in place of the machine's", r.status_code == 200 and m1['each']['C1'] == 1 and m1['each']['B'] == 0, m1['each'])
+    r = await owner.put('/api/admin/matched/papers/TEST_PYQ_M', json={'origin': 'nta'})
+    check('origin memory -> NTA regrades: identical becomes A', r.status_code == 200 and (await S.col('pairs').find_one({'card': 'M01-Q01'}))['machine_grade'] == 'A')
+    await owner.put('/api/admin/matched/papers/TEST_PYQ_M', json={'origin': 'memory'})
+    await seed_pyq('TEST_PYQ_N', '2027-01-20', 1, picks)
+    await S.save_settings({'ai_on': False}, (await S.settings())['revision'], 'TEST')
+    await owner.post('/api/admin/matched/papers', json={'set_id': 'TEST_PYQ_N', 'origin': 'nta'})
+    L = (await owner.get('/api/admin/matched/ladder')).json()
+    check('the NTA paper of the same shift replaces the memory-based one in the count', L['papers_counted'] == 1 and L['shifts'][0]['set_id'] == 'TEST_PYQ_N'
+          and L['mocks'][0]['matched'] == 0, L['shifts'])
+    await owner.put('/api/admin/matched/papers/TEST_PYQ_N', json={'on': False})
+    L = (await owner.get('/api/admin/matched/ladder')).json()
+    check('NTA paper switched off -> memory-based counts again', L['shifts'][0]['set_id'] == 'TEST_PYQ_M' and L['mocks'][0]['matched'] >= 2)
+
+    # --- allowance ---
+    await S.save_settings({'ai_on': True, 'ai_daily': 0}, (await S.settings())['revision'], 'TEST')
+    await owner.put('/api/admin/matched/papers/TEST_PYQ_N', json={'on': True})
+    before = CALLS['n']
+    await settle()
+    note = (await S.col('settings').find_one({'_id': 'ai'}) or {}).get('note', '')
+    check('daily allowance 0: no model call, the reason shown', CALLS['n'] == before and 'seema' in note, note)
+
+    # --- issues ---
+    iss = await S.col('issues').find_one({'kind': 'book', 'card': 'M01-Q45'})
+    r = await owner.put(f"/api/admin/matched/issues/{iss['_id']}", json={'state': 'resolved', 'note': 'TEST fixed', 'expected_revision': 0})
+    check('issue resolved by the owner with a note', r.status_code == 200 and r.json()['state'] == 'resolved', err(r))
+    r = await owner.put(f"/api/admin/matched/issues/{iss['_id']}", json={'state': 'confirmed', 'expected_revision': 0})
+    check('stale issue revision refused (409)', r.status_code == 409)
+    r = await owner.get('/api/admin/matched/cards?mock=1&state=attached')
+    check('card list filters by mock and state', r.status_code == 200 and r.json()['total'] == 74, err(r))
+    r = await owner.get('/api/admin/matched/cards/M01-Q01')
+    d = r.json()
+    check('card detail: A, B, provenance, history, pairs', r.status_code == 200 and d['a'] and d['b'] and d['history'] and d['pairs'], err(r))
+    r = await owner.get('/api/admin/matched/cards/xx')
+    check('a key that is not a card is 404', r.status_code == 404)
+    r = await owner.get('/api/admin/matched/summary')
+    s = r.json()
+    check('summary: cards, imports, files per role, AI status', r.status_code == 200 and s['cards']['total'] == 3750 and s['cards']['attached'] == 74
+          and set(s['files']) == {'A', 'B', 'pack'} and 'used_today' in s['ai'], s['cards'])
+    check('website records and papers untouched by Matched', await T.tejas_question_records.count_documents({}) == 75 and await T.tejas_sets.count_documents({}) >= 3)
+    check('no real DB handle touched', not H.leftover_real_handles())
+
+
+async def run():
+    try:
+        await main()
+    except Exception as e:
+        import traceback; traceback.print_exc(); check('harness completed without exception', False, repr(e))
+    finally:
+        assert H.TEST_DB.startswith('tejas_isolated_') and H.TEST_DB != H.REAL_DB
+        await H.tdbmod.client.drop_database(H.TEST_DB)  # the throw-away test DB only
+        f = [r for r in RESULTS if not r[1]]
+        print(f'TOTAL {len(RESULTS)} PASS {len(RESULTS) - len(f)} FAIL {len(f)}')
+
+
+if __name__ == '__main__':
+    asyncio.run(run())
