@@ -278,7 +278,7 @@ export default function Player() {
         )}
 
         {/* A Matched paper (the JEE Main questions that matched ours): the JEE question this one matched, without options. Nothing for any other paper. */}
-        <MatchedWith paper={a.set_id} qid={q.id} width={column} />
+        <MatchedWith paper={a.set_id} kind={a.test_kind} qid={q.id} width={column} />
 
         {!a.confidence_observations?.[q.id] ? (
           <View testID="player-confidence" style={styles.conf}>

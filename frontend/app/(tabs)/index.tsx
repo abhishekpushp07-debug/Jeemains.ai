@@ -24,6 +24,7 @@ import { HomeDream } from "@/src/dream/HomeDream";
 import { HomeMisfire } from "@/src/misfire/HomeMisfire";
 import { useMatchedOn } from "@/src/matched/gate";
 import { HomeMatchedCard } from "@/src/matched/MatchedCard";
+import { useShiftTile } from "@/src/shift/api";
 import { ScreenMotion } from "@/src/motion";
 
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? "good night" : h < 12 ? "good morning" : h < 17 ? "good afternoon" : "good evening"; };
@@ -47,6 +48,8 @@ export default function Home() {
   const progress = useCached<any>(user ? `u.${user.id}.progress` : null, (signal) => api("/my/tests?tab=progress&page=1", { signal }));
   const catalog = useExams();
   const matched = useMatchedOn();
+  // JEE Main · 2027 Jan Attempt in COMEDK's place, while our server says so (src/shift/api.ts); COMEDK stays under Explore.
+  const shiftTile = useShiftTile();
   useListFocus(catalog.revalidate);
   const current = progress.data?.items?.[0];
   const counts = progress.data?.counts;
@@ -69,10 +72,15 @@ export default function Home() {
   const shown = (slug: string) => !catalog.exams || catalog.exams.some(e => e.slug === slug);
   const badge = (key: string, word: string) => counts?.[key] ? `${counts[key]} ${word}` : undefined;
 
+  const shiftItem: GridItem | null = shiftTile ? { id: "shift", icon: "calendar-clock", label: shiftTile.name, value: shiftTile.line, chip: shiftTile.chip, ribbon: shiftTile.ribbon, to: "/shift" } : null;
+  const examTiles: GridItem[] = (catalog.exams ?? BUILT_IN_TILES).map((e, i) => e.slug === "comedk" && shiftItem ? shiftItem
+    : TILE[e.slug] ? { ...TILE[e.slug], id: e.slug, label: e.name.toUpperCase(), to: `/exam/${e.slug}` }
+      : { id: e.slug, icon: examIcon(e.slug, i), label: e.name.toUpperCase(), value: "practice tests", to: `/exam/${e.slug}` });
   const exams: GridItem[] = [
     // The website's own exam list, in its order: a new exam gets its own tile, a hidden one disappears.
-    ...(catalog.exams ?? BUILT_IN_TILES).map((e, i) => TILE[e.slug] ? { ...TILE[e.slug], id: e.slug, label: e.name.toUpperCase(), to: `/exam/${e.slug}` }
-      : { id: e.slug, icon: examIcon(e.slug, i), label: e.name.toUpperCase(), value: "practice tests", to: `/exam/${e.slug}` }),
+    ...examTiles,
+    // The session's tile still shows when the owner has hidden COMEDK on the website.
+    ...(shiftItem && !examTiles.includes(shiftItem) ? [shiftItem] : []),
     // Student Choice: the JEE Main chapter-wise questions by the chapters the student ticks (their tests today; a paper
     // of chosen questions and a random mock once the website can make one). (The All India series has its big card
     // above, and "all india series" under Explore.)

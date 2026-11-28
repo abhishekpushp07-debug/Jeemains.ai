@@ -1,0 +1,30 @@
+{
+  "summary": "Pocket 3 (/shift screen) checked on the web preview with TEST account A (9000004281) only, at 390x844 and 340x740. Dream non-GET calls were faked in the browser, and every non-GET to /api/jl outside /auth was blocked and logged. None were sent. No paper was started. UI: 81/82 checks passed in tests/t1_shift_screen_pocket3.py and 5/5 in tests/t1_shift_screen_pocket3_extra.py. Real preview samples all draw correctly: labels, meta, score, rank '#123 / 4,560 ALL INDIA', attempts line, 'Rank thodi der mein', Start, Resume, Result and Re-attempt routes, 7 before-shift cards with no buttons, and shift-mine-unknown. Played states also pass: started (line, AAJ, lit day, notice, note, '18 matched' -> /matched/<id>), mine null -> Open paper, junk (bad shifts left out, rank>n hidden, resume without id -> Open paper, bad pills dropped), non-array days, HTML body and 500 (error box, retry recovers), pills (?id=2027-apr refetch), waiting card, long server text (no overflow), back button, signed-out redirect to /entry, and Home, Explore and /pyq regression. One minor UI bug: when the countdown reaches 0, the hero still shows 'Pehla shift shuru hone mein' with nothing under it. Backend regression: 32/32 after making 2 stale assertions in test_shift_papers_t1_extra.py sample-aware. Before that, 2 tests failed because they expected ready=0 / COMING SOON, while the preview samples (shown) give ready=5 / '5 papers ready' / no ribbon. That is the designed server behaviour. No deprecated Expo packages in the shift files.",
+  "backend_issues": {"critical": [], "minor": [
+    {"endpoint": "tests/test_shift_papers_t1_extra.py", "issue": "test_home_route_shape_and_header and test_session_body_today hard-coded ready=0 / ribbon 'COMING SOON' / line '20 Jan se'. They failed while the preview samples are shown (ready=5, line '5 papers ready', ribbon ''). Fixed by T1 so they accept both states."}
+  ]},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "shift hero / Countdown", "issue": "When the phone clock passes starts_at while the screen is open, Countdown returns null, but `before` in app/shift/index.tsx:33 is only computed when the screen renders. The hero is left with the label 'Pehla shift shuru hone mein' and nothing under it, and no shift-line, until a refetch or re-render. Reproduced with starts_at = now+4s (/tmp/t1s3_soon.jpg).", "testID": "shift-countdown-label", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/tests/t1_shift_screen_pocket3.py", "/app/tests/t1_shift_screen_pocket3_extra.py", "/app/backend/tests/test_shift_papers_t1_extra.py", "/app/test_reports/pytest/pytest_shift_pocket3.xml"],
+  "action_items": [
+    "Countdown at zero: re-render the screen when the countdown ends, e.g. an onDone callback from Countdown that sets state in ShiftScreen, or a shared `now` tick. The hero should then hide 'Pehla shift shuru hone mein' and show shift-line (and ideally revalidate)."
+  ],
+  "critical_code_review_comments": [
+    "index.tsx:33 `before` uses Date.now() at render time only (see ui_bugs).",
+    "ErrorBox shows above kept data when a reload fails (stale cards stay visible). This is acceptable and was verified.",
+    "Notes (s.note) are also drawn on 'before' and 'waiting' cards. This fits the plan ('one short line per shift').",
+    "Input cleaning in src/shift/api.ts is solid: ids are checked against a pattern, set_id is checked, rank<=n is enforced, string lengths are capped, days/shifts arrays are sliced. No crash on any junk or garbage tried."
+  ],
+  "updated_files": ["/app/backend/tests/test_shift_papers_t1_extra.py (2 assertions made sample-aware)", "/app/tests/t1_shift_screen_pocket3.py (new)", "/app/tests/t1_shift_screen_pocket3_extra.py (new)"],
+  "success_rate": {"backend": "100% (32/32 after test fix)", "frontend": "98.8% (86/87)"},
+  "seed_data_creation": "None. Samples from shift_sample.py were left as they were. No account was made or changed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "python3 /app/tests/t1_shift_screen_pocket3.py (~4 min, 2 widths + signed-out) and t1_shift_screen_pocket3_extra.py (~1 min). Both use TEST account A, fake Dream writes, and block /api/jl writes. Pill sm min height is 44 (button selectors must exclude '-label' children). The env key in frontend/.env is EXPO_PUBLIC_BACKEND_URL. The check 'countdown reaching 0' fails until the action item is fixed."
+}

@@ -33,6 +33,8 @@ const TAB_LOOK: Record<Tab, TabLook> = {
 const STATUS_LABEL: Record<string, string> = {
   active: "In progress", expired: "Time expired · finish grading", embargoed: "Result sealed", completed: "Scored", grading: "Preparing result",
 };
+// The kind of paper after the exam's name ("JEE Main · Shift paper"); an ordinary paper shows the exam alone.
+const KIND_WORD: Record<string, string> = { misfire: "Misfire Mock", shift: "Shift paper", matched: "Matched" };
 // Kept at module level so returning to this tab restores the same view.
 const memo = { tab: "completed" as Tab, q: "", exam: "" };
 
@@ -171,7 +173,7 @@ export default function MyTests() {
         <Press testID={"attempt-card-" + item.id} onPress={() => router.push(((item.resumable ? "/attempt/" : "/result/") + item.id) as any)} scaleTo={0.99} style={styles.attemptContent}>
           <View style={styles.statusRow}>
             <StatusLine testID={`attempt-status-${item.id}`} label={label} color={dot} ink={colors.custom_tabInk} />
-            <T testID={`attempt-exam-${item.id}`} size={11.5} color={colors.custom_tabInkSoft}>{item.exam}{item.test_kind === "misfire" ? " · Misfire Mock" : ""}</T>
+            <T testID={`attempt-exam-${item.id}`} size={11.5} color={colors.custom_tabInkSoft}>{item.exam}{KIND_WORD[item.test_kind] ? ` · ${KIND_WORD[item.test_kind]}` : ""}</T>
           </View>
           <T testID={`attempt-title-${item.id}`} w="heavy" size={17} color={colors.custom_tabInk}>{item.title}</T>
           <T testID={`attempt-meta-${item.id}`} size={12} color={colors.custom_tabInkSoft}>

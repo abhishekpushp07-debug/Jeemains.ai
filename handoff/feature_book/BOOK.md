@@ -1,14 +1,15 @@
 # JEELIVE.AI — Student Choice, Matched, Misfire, Rapid Fire and one account: the website hand-off
 
-For the JE Live website agent and the JE Live super admin. Written by the app side on 28 Nov 2026. Version 5.
+For the JE Live website agent and the JE Live super admin. Written by the app side on 29 Nov 2026. Version 6.
 
-The app side's final hand-off to jeelive.ai. The app's two new features, Student Choice and Matched: what a student sees, what the website has to build, what the super admin does after every JEE Main shift, every field, every limit, every sentence on screen. Then the three things that keep the website and the app one: Misfire (with Offline Misfire and the website's Misfire Mock, new in version 5), Rapid Fire in a browser, and one account. Then how the two sides work together: every door of the website the app uses, and how a change to one is agreed. And what has not been checked yet.
+The app side's final hand-off to jeelive.ai. The app's two new features, Student Choice and Matched: what a student sees, what the website has to build, what the super admin does after every JEE Main shift, every field, every limit, every sentence on screen. Then the three things that keep the website and the app one: Misfire (with Offline Misfire and the website's Misfire Mock, new in version 5), Rapid Fire in a browser, and one account. Then how the two sides work together: every door of the website the app uses, and how a change to one is agreed. And what has not been checked yet. New in version 6: JEE Main · 2027 Jan Attempt, every shift as its own mock (Part 8), and two new points for Matched.
 
 # Part 0 — Read this first
 
 ### Owner ke liye (short)
 
-- Yeh **website ko dene wala hand-off, version 5** hai (28 Nov 2026). Version 4 ki saari baatein isme hain; **naya kya hai**, woh theek neeche ke box mein hai.
+- Yeh **website ko dene wala hand-off, version 6** hai (29 Nov 2026). Version 5 ki saari baatein isme hain; **naya kya hai**, woh theek neeche ke box mein hai.
+- **Naya (29 Nov): JEE Main · 2027 Jan Attempt** (Part 8). Home par COMEDK ki jagah "2027 JAN ATTEMPT" tile; har shift (20–24 aur 28 Jan, din mein do) ka paper apna mock: pehle memory based, phir NTA official. Har paper ka apna All India rank aur Rank Card. Website ko **ek list door** aur papers banane hain (Part 8.3–8.6); dates, tile ke words aur expected rank app ke server par hain. Matched ke liye do nayi baatein: `test_kind` "matched", aur wahi shift ids (Part 8.8).
 - **Production:** is book ke bante waqt wahan koi banawati (sample) shift nahi mila.
 - Isme chheh cheezein hain: **Student Choice** (Part 1), **Matched** (Part 2), **Misfire** (Part 4: website ka hi, app sirf dikhata hai), **browser wala Rapid Fire** (Part 5: app ka, website sirf link lagati hai), **ek hi account** (Part 6: website ya app, kahin bhi sign up karo, dono jagah wahi phone + PIN chalta hai; yeh pehle se aisa hi hai), aur **saath kaam karne ke niyam** (Part 7, naya: app website ke kaun-kaun se darwaze use karta hai, aur website koi darwaza badalne se pehle kya kare, taaki students ke phone mein app kabhi na toote).
 - **Student Choice aaj chalta hai**: student chapters tick karta hai (naam likh kar dhoondh bhi sakta hai) aur har chune chapter ka poora test deta hai. Sawaal JEE Main ke chapter-wise sawaal hi hain; alag bank nahi hai.
@@ -24,7 +25,13 @@ The app side's final hand-off to jeelive.ai. The app's two new features, Student
 - **Students tak kab:** 26 Nov ke Publish (14:40 UTC) mein version 3 tak ka saara kaam server par pahunch gaya (pehli shift wala rule, AITS bar, 3 ghante wala sentence, naya rang, 26 Nov wala browser Rapid Fire). Aapka agla Publish 28 Nov ko hua: Offline Misfire ke banne ke baad, website wale Misfire Mock se pehle. Production mein aaj kya hai, woh is book ke bante waqt padha jaata hai (Part 0.2). Screens phone mein tabhi badalti hain jab naya app build install ho. Website wale Misfire Mock ka switch (door A ka `misfire`) agle Publish ke saath jayega.
 - Website agent ko yeh PDF (ya saath ki `BOOK.md`) dena hai. Super admin ke kaam ke hisse: Part 1.11, Part 2.8, Part 2.9 aur Part 6.5.
 
-### New in version 5 (28 Nov 2026): all that a reader of version 4 needs
+### New in version 6 (29 Nov 2026): all that a reader of version 5 needs
+
+1. **JEE Main · 2027 Jan Attempt** (Part 8, new). Every JEE Main shift of 20–24 and 28 Jan 2027 as its own mock: a Home tile in COMEDK's place, a screen of the 12 shifts, each shift's paper (memory based, then NTA official) with its own All India rank and a Rank Card. **The website builds one list door and the papers** (Part 8.3 to 8.6, with the JSON); the dates, the tile's words and the expected JEE Main rank live on the app's server. From 1 March 2027 the same tile carries the April session.
+2. **Matched: two new points** (Part 8.8): `test_kind` exactly `"matched"` on its paper, attempt, result and My Tests rows (a Matched paper never counts in the Dream College meter); and the 2027 Jan Attempt uses the same shift ids. Before the first real shift: one rehearsal shift with the card switched off.
+3. Rules 29 and 30 are new in Part 0.4. Parts 7.2 and 7.5 name the new door. Everything else says what version 5 said.
+
+### New in version 5 (28 Nov 2026)
 
 1. **Offline Misfire** (Part 4.7, new). Misfire's "Mock" tab is now "Offline Misfire": a mock of the student's own Misfire questions on the phone, also with no internet, from the papers the phone keeps. It is never a paper on the website. A right answer becomes "Samajh gaya" through the website's own Misfire doors when the line is back. **Nothing for the website to build**; three things to keep as they are.
 2. **The Misfire Mock made by the website** (Part 4.8, new). Built in the app and **shut** until door A says `"misfire": true`. The website makes the paper with door C (`mode: "misfire"`), lists every one with `GET /my/misfire/mocks`, and says in its result how many questions went to "Samajh gaya". The website and the app agreed every door, answer and sentence on 28 Nov 2026; Part 4.8 has them all, with the JSON.
@@ -35,7 +42,7 @@ The app side's final hand-off to jeelive.ai. The app's two new features, Student
 
 1. **Where things stand has changed** (Part 0.2). The owner published on 26 Nov 2026 (live at 14:40 UTC): the app's server in production now has everything of version 3. What is still only on the preview is said there, row by row.
 2. **Rapid Fire in a browser** (Part 5.2). In production its icons are empty boxes: the icon font never reached production. Found on 27 Nov 2026 and mended on the preview; students get it with the owner's next Publish. The same new copy rests its decoration and its celebrations on a slow device. **Nothing for the website to do.**
-3. **Part 7 is new: working together.** Every door of the website the app uses (64, checked against the app's code when this book is built), how the app's server reaches the website, **what the website must not change without telling the app side**, how a change is agreed, and the doors the app already asks for (among them the whole-series leaderboard of the All India series).
+3. **Part 7 is new: working together.** Every door of the website the app uses (65, checked against the app's code when this book is built), how the app's server reaches the website, **what the website must not change without telling the app side**, how a change is agreed, and the doors the app already asks for (among them the whole-series leaderboard of the All India series).
 4. **Two more rules in Part 0.4** (25 and 26): never a redirect or an HTML page on an API door; tell the app side before a door changes.
 5. **A made-up sample is never shown outside the app's own workspace** (Part 2.12). Before, this was only a rule for people; since 27 Nov 2026 the app's server keeps it by itself.
 6. Parts 1, 4 and 6 say what they said in version 3. In Part 2 only the lines about production and about the samples changed.
@@ -59,7 +66,7 @@ Two new features, three things the website must know so that the website and the
 
 **Working together** (Part 7). Every door of the website the app uses, how the app's server reaches the website, and how a change to a door is agreed. An app in a student's phone cannot be changed without a new build, so the website must know what the app reads.
 
-## 0.2 Where things stand on 28 Nov 2026
+## 0.2 Where things stand on 29 Nov 2026
 
 | What | State | Waits for |
 | --- | --- | --- |
@@ -79,10 +86,12 @@ Two new features, three things the website must know so that the website and the
 | A made-up sample is never shown outside the app's own workspace | **Built on 27 Nov 2026** (Part 2.12); in the owner's Publish of 28 Nov 2026 | nothing |
 | One account for the website and the app | **Works:** the app signs up and signs in only through the website's own doors | nothing new; the website keeps those doors (Part 6.3) |
 | The website's doors the app uses (Part 7) | **Listed and checked against the app's code** when this book is built | the website: read Part 7.4 before changing one |
+| JEE Main · 2027 Jan Attempt: Home tile, the screen of 12 shifts, the cards, the Rank Card (Part 8) | **Built and checked on the preview on 29 Nov 2026** (made-up sample shifts there only). Reaches students with the owner's Publish and the store build | the website: the list door and the papers (Part 8.3 to 8.6) |
+| Matched: `test_kind` "matched", the same shift ids (Part 8.8) | **Built in the app** on 29 Nov 2026 | the website: Part 8.8 |
 
 
 
-"In production" here means: the app's own server in production answers these addresses (checked on 28 Nov 2026, Part 3.7). The owner published on 26 Nov 2026 (live at 14:40 UTC; the one before at 05:33 UTC the same day), with everything of version 3 of this book, and again on 28 Nov 2026, after Offline Misfire (Part 4.7) was built and before the Misfire Mock (Part 4.8) was. What production answers today is read when this book is built (the rows above and Part 3.7). The Misfire Mock's switch on the app's server reaches production with the next Publish. **Screens reach a student only with a build:** a phone keeps the screens of the build installed on it until a newer build is installed. Whether an app build was made after that Publish was not checked by the app side.
+"In production" here means: the app's own server in production answers these addresses (checked on 29 Nov 2026, Part 3.7). The owner published on 26 Nov 2026 (live at 14:40 UTC; the one before at 05:33 UTC the same day), with everything of version 3 of this book, and again on 28 Nov 2026, after Offline Misfire (Part 4.7) was built and before the Misfire Mock (Part 4.8) was. What production answers today is read when this book is built (the rows above and Part 3.7). The Misfire Mock's switch on the app's server reaches production with the next Publish. **Screens reach a student only with a build:** a phone keeps the screens of the build installed on it until a newer build is installed. Whether an app build was made after that Publish was not checked by the app side.
 
 ## 0.3 Who does what
 
@@ -102,7 +111,7 @@ Two new features, three things the website must know so that the website and the
 
 **Working together (Part 7).** The website agent reads Part 7.4 before changing a door that Part 7.2 lists, and tells the app side first when the change is not a free one. The app side keeps the list true: the build of this book checks it against the app's code.
 
-## 0.4 Twenty-eight things nobody must get wrong
+## 0.4 Thirty things nobody must get wrong
 
 1. **Student Choice has no question bank of its own.** Its questions ARE the JEE Main chapter-wise questions. A chapter in Student Choice is a chapter-wise test of the website, under that test's own id. Do not build a second bank.
 2. **A question listed for choosing never carries its options, its answer or its solution** (door B). Options appear only inside the paper.
@@ -132,11 +141,13 @@ Two new features, three things the website must know so that the website and the
 26. **Tell the app side before a door of Part 7.2 changes.** A new field is always safe. A renamed or removed field, another address or method, or another meaning of a status is not: phones keep old app builds for months (Part 7.4).
 27. **Offline Misfire is the phone's; the Misfire Mock is the website's.** An Offline Misfire mock is never a set, an attempt or a result on the website (Part 4.7). A Misfire Mock always is one, with `test_kind` exactly `"misfire"` (Part 4.8). Neither may make a second Misfire item for a question that already has one.
 28. **`"misfire": true` in door A only when all of Part 4.8 is ready.** The app opens Misfire's "Mock" tab on every phone within about 2 minutes of reading it.
+29. **A published shift paper's questions never change** (Part 8.5). More questions, or NTA's official paper, is a new paper with a new `set_id`; a key correction re-scores the same paper. Nothing is deleted.
+30. **`test_kind` is exactly `"shift"` on a 2027 Jan Attempt paper and `"matched"` on a Matched paper**, on the paper's page, the attempt, the result and My Tests rows. The Dream College meter and the My Tests label decide by it (Parts 8.4 and 8.8).
 
 ## 0.5 How to read this book
 
-- **Website agent:** Part 1.5 to 1.9 and 1.13 (Student Choice), Part 2.3 to 2.7 and 2.11 (Matched), **all of Parts 4, 5, 6 and 7** (Misfire, Rapid Fire in a browser, one account, working together), then Part 3 as a reference. The JSON in the grey boxes is also in the `examples` folder of the download; every example in it was run through the app server's own code when this book was built.
-- **Super admin:** Part 0, Part 1.2 (what students see), Part 1.11, Part 2.2, above all **Part 2.8 (what to do after every shift)** and **Part 2.9 (mistakes and what the student would see)**, and Part 6.5 (deleting an account).
+- **Website agent:** Part 1.5 to 1.9 and 1.13 (Student Choice), Part 2.3 to 2.7 and 2.11 (Matched), **all of Parts 4, 5, 6, 7 and 8** (Misfire, Rapid Fire in a browser, one account, working together), then Part 3 as a reference. The JSON in the grey boxes is also in the `examples` folder of the download; every example in it was run through the app server's own code when this book was built.
+- **Super admin:** Part 0, Part 1.2 (what students see), Part 1.11, Part 2.2, above all **Part 2.8 (what to do after every shift)** and **Part 2.9 (mistakes and what the student would see)**, Part 6.5 (deleting an account), and **Part 8.9 (2027 Jan Attempt: what to do after every shift)**.
 - **Pictures** are from the app's web preview, at a phone's size, taken on 26 Nov 2026. The Matched pictures show three **made-up sample shifts** that exist on the preview only. The pictures of question picking and the random mock (Part 1.7) show **made-up questions marked "(Sample)"**, with the browser answering in place of the website's doors that do not exist yet.
 
 ## 0.6 Words used in this book
@@ -190,7 +201,7 @@ What Student Choice must never do: make up an attempt, a result or a paper on th
 
 **2. First screen** ("Student Choice", small line "Apne chapters, apni marzi").
 
-- At the top, a **dark-red card** like the result page's score card (a gloss, a glass shine from corner to corner, a coloured edge): the small line "JEE MAIN · CHAPTER-WISE SAWAAL", the title "Apne chapters, apni marzi.", one sentence, and three facts read from the website, in clear glass chips: how many chapters, how many questions, the marking. On 28 Nov 2026: **81 chapters, 3750 sawaal, +4 / −1**.
+- At the top, a **dark-red card** like the result page's score card (a gloss, a glass shine from corner to corner, a coloured edge): the small line "JEE MAIN · CHAPTER-WISE SAWAAL", the title "Apne chapters, apni marzi.", one sentence, and three facts read from the website, in clear glass chips: how many chapters, how many questions, the marking. On 29 Nov 2026: **81 chapters, 3750 sawaal, +4 / −1**.
 - The cards below stay white; their icons are red on soft pink.
 - Card **"Chapters chuno"**: "Physics, Chemistry aur Maths ke chapters tick karo. Har chune chapter ka poora test milega: ek-ek karke do." When chapters are already ticked it adds "3 chapters chune hue hain".
 - Card **"Aapke chapter tests"** (only when at least one chapter is ticked): straight to the ticked chapters' tests.
@@ -250,7 +261,7 @@ The box on step 1 looks in **all three subjects at once**, with every letter typ
 
 Results are ordered best fit first; equal fits stay in the website's order (Physics, Chemistry, Maths). The count line reads "3 chapters mile · teeno subjects mein dhoonda". The search uses only the chapters' **titles** as the website gives them: a new chapter is searchable as soon as it is in the list.
 
-Checked on 28 Nov 2026: 55 searches against the 81 real chapter names all give the expected chapters (`node /app/tests/choice_search_check.js`); 2000 searches take about 33 thousandths of a second on the build machine.
+Checked on 29 Nov 2026: 55 searches against the 81 real chapter names all give the expected chapters (`node /app/tests/choice_search_check.js`); 2000 searches take about 33 thousandths of a second on the build machine.
 
 ## 1.4 The owner's rules for a made paper
 
@@ -562,7 +573,7 @@ The four pictures below were taken with **the browser answering in place of door
 
 ## 1.8 Whole chapter tests by the 80 / 60 / 40 ratio, three hours at most: a change on the website
 
-The owner asked: "Make whole chapter tests follow the 80/60/40 time ratio once the website allows changing their time". Shown what the ratio alone gives (some tests longer than four hours), he added on 26 Nov 2026: **a longest time of three hours.** **The app cannot do it.** An attempt's deadline is the website's, taken from the set's `rules.minutes`. **Not done yet:** on 28 Nov 2026 every JEE Main chapter-wise test has 60 minutes, whatever its length.
+The owner asked: "Make whole chapter tests follow the 80/60/40 time ratio once the website allows changing their time". Shown what the ratio alone gives (some tests longer than four hours), he added on 26 Nov 2026: **a longest time of three hours.** **The app cannot do it.** An attempt's deadline is the website's, taken from the set's `rules.minutes`. **Not done yet:** on 29 Nov 2026 every JEE Main chapter-wise test has 60 minutes, whatever its length.
 
 **What to change on the website**
 
@@ -1164,7 +1175,7 @@ Rules of the two doors:
 - Plain JSON, or the usual envelope **with `meta`**.
 - **Pictures in a shift:** plain https links that open **without sign-in** and **do not expire**. Not the signed links of a paper: the app's server keeps its copy of a shift until the shift changes. A question of ours that exists only as cut pictures: give its question picture or pictures in `images`, its answer in `answer`, and its solution picture or pictures in `solution_images`.
 - Limits read by the app: 200 shifts, 150 matched questions a shift, 4 of ours for one question.
-- Until the doors exist they answer 404 and nothing changes in the app. That is the state on 28 Nov 2026.
+- Until the doors exist they answer 404 and nothing changes in the app. That is the state on 29 Nov 2026.
 
 ## 2.5 How the shifts reach the app
 
@@ -1204,7 +1215,7 @@ One switch decides both: Home's Matched card (in the All India series card's pla
 
 | The switch says | Meaning |
 | --- | --- |
-| `auto` | on **as soon as one shift is published** (the owner, 26 Nov 2026: on the day of JEE Main's first shift itself). "Published" means the shift is in the app server's list (`GET /api/matched` of the app's server), so about 5 minutes after the super admin publishes it. **And in any case from the day after the All India series' last day**, India time, also with no shift: the app's server reads that day from the website's own schedule (`last_date` of `GET /api/series/all-india-jee`) every 15 minutes and remembers it. On 28 Nov 2026 the website says the series runs **9 Dec 2026 to 27 Jan 2027**, so with no shift at all the card comes on at 00:00 on **28 Jan 2027**. If the only published shift is taken back while the series still runs, the All India card comes back |
+| `auto` | on **as soon as one shift is published** (the owner, 26 Nov 2026: on the day of JEE Main's first shift itself). "Published" means the shift is in the app server's list (`GET /api/matched` of the app's server), so about 5 minutes after the super admin publishes it. **And in any case from the day after the All India series' last day**, India time, also with no shift: the app's server reads that day from the website's own schedule (`last_date` of `GET /api/series/all-india-jee`) every 15 minutes and remembers it. On 29 Nov 2026 the website says the series runs **9 Dec 2026 to 27 Jan 2027**, so with no shift at all the card comes on at 00:00 on **28 Jan 2027**. If the only published shift is taken back while the series still runs, the All India card comes back |
 | `on` | on now, whatever is published and whatever the dates are |
 | `off` | never, also when shifts are published |
 
@@ -1377,7 +1388,7 @@ On a test setup. `<website>` is the website's API, `<app server>` the app's serv
 - **The All India bar on a real day of the series:** the series begins on 9 Dec 2026. On the preview the bar was seen before the series ("50 DAYS", "Starts 9 Dec", a tap opens the series hub) and, with the browser answering the schedule as a day of the series, as "DAY 46 / 50", "Live today · Start today's test" (at a phone's usual width and at a narrow one). Its tap into a paper was not pressed.
 - **The card turning on with the first shift, against production:** the rule is covered by automated tests of the app's server; on the preview the card is switched `on` by hand, so `auto` was not watched there.
 
-**The samples on the preview** (28 Nov 2026)
+**The samples on the preview** (29 Nov 2026)
 
 - Three made-up shifts are published on the **preview's** database, for the owner's eyes: `2027-01-22-s1` (6 matched questions), `2027-01-22-s2` (3), `2027-01-24-s1` (2). So that the button and the JEE question under ours can be seen, the first one names a real paper of the website as a stand-in (the chapter test "01 Sets and Relations").
 - Home's card is switched `on` by hand on the preview. (With the samples published it would be on under `auto` too, by the first-shift rule.)
@@ -1600,7 +1611,7 @@ None of these needs an app update, except taking the tile off Home.
 | Dream College meter | `frontend/src/dream/store.ts` (`isFullMock`), `frontend/app/result/[id].tsx`, `backend/dream.py` |
 | Matched, server | `backend/matched.py` (the pages, the copy of the website's shifts, the card's day), `backend/app_switches.py`, started in `backend/server.py` |
 | Matched, app | `frontend/app/matched/index.tsx`, `[id].tsx`; `frontend/src/matched/api.ts`, `gate.tsx`, `MatchedCard.tsx`, `looks.tsx`, `Pair.tsx`, `QuestionBlock.tsx`, `MatchedWith.tsx`, `parts.tsx`, `html.ts`; Home `frontend/app/(tabs)/index.tsx`; the All India bar under the card `frontend/src/components/series/HomeSeriesBar.tsx`; sign-in `frontend/app/entry.tsx`; public routes `frontend/app/_layout.tsx`; player `frontend/app/attempt/[id].tsx`; result `frontend/app/result/[id].tsx`; paper's page `frontend/app/set/[id].tsx` |
-| Tests | `backend/tests/test_choice.py` (12), `test_matched.py` (6), `test_matched_sync.py` (5), `test_samples_stay_home.py` (6): all 29 pass on 28 Nov 2026. Search: `node tests/choice_search_check.js`. Looks on the preview (read only): `python3 tests/home_series_bar_look.py`, `python3 tests/choice_cap_sentence_look.py`, `python3 tests/choice_colour_look.py` (390 and 320 points wide) |
+| Tests | `backend/tests/test_choice.py` (12), `test_matched.py` (6), `test_matched_sync.py` (5), `test_samples_stay_home.py` (6): all 29 pass on 29 Nov 2026. Search: `node tests/choice_search_check.js`. Looks on the preview (read only): `python3 tests/home_series_bar_look.py`, `python3 tests/choice_cap_sentence_look.py`, `python3 tests/choice_colour_look.py` (390 and 320 points wide) |
 | Misfire, app | `frontend/app/misfire/index.tsx`, `[id].tsx`, `solve.tsx`; `frontend/src/misfire/api.ts`, `AllTab.tsx`, `PapersTab.tsx`, `ChapterReport.tsx`, `SolveCard.tsx`, `NumPad.tsx`, `HomeMisfire.tsx`, `store.ts`, `usePaged.ts`, `parts.tsx`. It keeps no Misfire data of its own (Part 4), except Offline Misfire's mocks and its note of the "Samajh gaya" ids (Part 4.7) |
 | Offline Misfire (Part 4.7) | `frontend/app/misfire/mock/new.tsx`, `[id].tsx`; `frontend/app/offline/misfire/index.tsx`, `new.tsx`, `[id].tsx`; `frontend/src/misfire/mock/` (`build.ts`, `store.ts`, `marking.ts`, `pictures.ts`, `offline.ts`, `MocksTab.tsx`, `Ready.tsx`, `Player.tsx`, `Result.tsx`, `Closed.tsx`); `frontend/src/misfire/known.ts`; the offline door `frontend/src/offline/door.tsx`. Checks: `python3 tests/offline_misfire_check.py` (30), `python3 tests/misfire_mock_check.py` |
 | Misfire Mock (Part 4.8) | `frontend/src/misfire/web.ts`, `web/WebMocksTab.tsx`, `web/Understood.tsx`; the setup `frontend/app/misfire/mock/new.tsx` (`?web=1`); the tab `frontend/app/misfire/index.tsx`; the switch on the server `backend/choice.py` (`misfire_on`). Check: `python3 tests/misfire_web_check.py` (30) |
@@ -1610,7 +1621,7 @@ None of these needs an app update, except taking the tile off Home.
 | Working together (Part 7) | the app's calls: `frontend/src/api/client.ts` and the screens; the app's server: `backend/jl_proxy.py`, `jl_transport.py`, `website_shield.py`, `session_coordination.py`, `login_guard.py`, `client_ip.py`. The read-only walk: `python3 tests/website_doors_walk.py`. The list of Part 7.2 is checked against the app's code by `build_book.py` |
 | Samples stay in the workspace | `backend/workspace.py`; used by `backend/matched.py` and `backend/choice.py`; `backend/tests/test_samples_stay_home.py` (6) |
 | Samples (preview only) | `backend/tests/matched_sample.py show` or `hide`; `backend/tests/choice_sample.py show` or `hide` |
-| Earlier notes | `memory/WEBSITE_CHOICE_NOTE.md`, `memory/WEBSITE_MATCHED_NOTE.md`, `memory/MATCHED_CONTRACT.md`, `memory/WEBSITE_MISFIRE_MOCK_NOTE.md`. This book was written from the code on 28 Nov 2026 and takes their place for readers outside the app side |
+| Earlier notes | `memory/WEBSITE_CHOICE_NOTE.md`, `memory/WEBSITE_MATCHED_NOTE.md`, `memory/MATCHED_CONTRACT.md`, `memory/WEBSITE_MISFIRE_MOCK_NOTE.md`. This book was written from the code on 29 Nov 2026 and takes their place for readers outside the app side |
 | This book | `handoff/feature_book/`: `parts/` (the text), `examples/` (the JSON), `shots/` (the pictures), `build_book.py`, `take_shots.py`, `take_shots_more.py`, `take_shots_misfire.py` |
 
 ### Names of the screens' parts, for automated checks
@@ -1635,9 +1646,9 @@ A row of the chapter list is best found as `[role=checkbox][data-testid^=choice-
 
 **A hard rule for anyone testing on the app's preview:** the test learner there is the owner's own account on the real website. Never press Start, Begin, Resume or Submit with it, never open an attempt, never tap a chapter test whose button says Resume. Walks that need a started or finished paper use a test student on the website's test setup, or answers given by the browser in place of the website.
 
-## 3.7 The state on 28 Nov 2026, and how to check it again
+## 3.7 The state on 29 Nov 2026, and how to check it again
 
-Read by the build of this book, at 16:12 India time on 28 Nov 2026:
+Read by the build of this book, at 02:30 India time on 29 Nov 2026:
 
 | What was asked | The answer | What it means |
 | --- | --- | --- |
@@ -1647,12 +1658,13 @@ Read by the build of this book, at 16:12 India time on 28 Nov 2026:
 | The website: `GET /api/matched` | 404 | Matched: the list of shifts: not built yet |
 | The website: `GET /api/matched/2027-01-25-s1` | 404 | Matched: one shift: not built yet |
 | The website: `GET /api/choice/bank?exam=jee-main` | 401 | Student Choice: door A (asked signed out here; a signed-in student got 404 on 26 Nov 2026): the website answers; tell the app side |
+| The website: `GET /api/shift-papers` | 404 | 2027 Jan Attempt: the list door (Part 8.3): not built yet |
 | The website: `GET /api/series/all-india-jee` | 200, 2026-12-09 to 2027-01-27 | with no shift published, Home's card turns to Matched on 28 Jan 2027 (India time); a published shift turns it sooner, the switch at any time |
 | The app's server in production: `GET /api/arena` (Rapid Fire in a browser, Part 5) | 200 | the newest copy is live |
 | The app's server in production: the icon font of Rapid Fire in a browser | 200 | the icons are drawn |
 | The website: `GET /api/auth/session`, signed out | 200, `"user": null` | the website's sign-in doors answer; the app signs up and signs in only through them (Part 6) |
 
-Also true on 28 Nov 2026, seen through the app's preview: the website lists **81 chapter-wise tests** (Physics 30, Chemistry 24, Mathematics 27) with **3750 questions**, and every one of them has **60 minutes**.
+Also true on 29 Nov 2026, seen through the app's preview: the website lists **81 chapter-wise tests** (Physics 30, Chemistry 24, Mathematics 27) with **3750 questions**, and every one of them has **60 minutes**.
 
 To check again, from any machine:
 
@@ -2002,7 +2014,7 @@ Today a student who is signed in on the website types the phone and PIN once mor
 
 The owner (26 Nov 2026): a student who signs up on the website can sign in to the app, and one who signs up in the app can sign in on the website, whenever they like. The two together make **one user list**, and one sign-up gives the student everything on both sides.
 
-**This is already how it works.** It was checked from the app's code and its live answers on 28 Nov 2026:
+**This is already how it works.** It was checked from the app's code and its live answers on 29 Nov 2026:
 
 - **The app has no account system of its own.** Signing up, signing in, the session, renewing it, changing the PIN and signing out are all **the website's own doors**. The app's server passes them on unchanged to `https://jeelive.ai/api/…`.
 - So **an account made in the app is a website account**, and the same phone number and PIN sign in on jeelive.ai. **An account made on the website signs in to the app** at once. Nothing is copied from one side to the other: there is only one account, the website's.
@@ -2048,7 +2060,7 @@ The exam a student chose, papers, attempts, results, Misfire and the All India s
 - **The website has no door to delete an account.** The website account is deleted **by the owner on the website by hand**, within 30 days, from the list in the app's owner panel. While a request waits, the app does not sign that account in again.
 - If the website ever adds a delete door, tell the app side: the request can then be finished in one step.
 
-## 6.6 How it was checked (28 Nov 2026)
+## 6.6 How it was checked (29 Nov 2026)
 
 - The app's code: sign-up, sign-in, session, renewal, PIN and sign-out are only ever sent to the website's doors above (`frontend/src/auth.tsx`, `frontend/src/api/client.ts`, `backend/jl_proxy.py`). Rapid Fire takes its id from the website's `auth/me` (`backend/rf_access.py`).
 - The live answers: the website's `GET /api/auth/session` answers for a signed-out visitor (Part 3.7). The test learner's account is a website account: its papers, results and Misfire are the website's, and it signs in to the app and to the browser Rapid Fire with the same phone and PIN.
@@ -2060,7 +2072,7 @@ The exam a student chose, papers, attempts, results, Misfire and the All India s
 
 The website can be changed any day. **An app in a student's phone cannot:** it changes only when the student installs a new build, and phones keep an old build for months. So every answer of the website that the app reads is, in effect, a promise. This part lists those answers, so that the website's own work never breaks the app unseen:
 
-- **7.2** every door of the website the app uses today (64 of them);
+- **7.2** every door of the website the app uses today (65 of them);
 - **7.3** how the app's server reaches the website, and what it does with what comes back;
 - **7.4** what may change freely, what may not, and how a change is agreed;
 - **7.5** the doors the app already asks for that the website has not built;
@@ -2170,6 +2182,7 @@ The list of 7.2 is not written from memory: when this book is built, every door 
 | `GET /matched` | **(server)** Matched: the list, every 2 minutes | — | Part 2.4c |
 | `GET /matched/<id>` | **(server)** Matched: one shift | — | Part 2.4c |
 | `GET /series/all-india-jee/leaderboard` | the whole-series leaderboard | `?q=` | Part 7.5 |
+| `GET /shift-papers` | **(server)** 2027 Jan Attempt: the list, every 2 minutes signed out; with the student's session when the screen is opened | — | Part 8.3 |
 
 ## 7.3 How the app's server reaches the website
 
@@ -2248,6 +2261,7 @@ The app asks these today and gets 404. **Nothing breaks; a part of the app simpl
 | `GET /api/choice/bank?exam=jee-main`, `GET /api/choice/chapters/<set id>/questions`, `POST /api/choice/papers` | question picking and the random mock | Part 1.6 |
 | `GET /api/matched`, `GET /api/matched/<shift id>` | the real shifts of Matched | Part 2.4c |
 | `GET /api/series/all-india-jee/leaderboard` (and `?q=<name or Rank>`) | a "Poori series" tab on the AITS Leaderboard, with its Rank card and share card | below |
+| `GET /api/shift-papers` (signed out, and with the student's session) | the papers of the 2027 Jan Attempt screen, each student's Start / Resume / Result, the first score and its rank | Part 8.3 |
 | `"misfire": true` in `GET /api/choice/bank?exam=jee-main`; then `POST /api/choice/papers` with `mode: "misfire"`, `GET /api/my/misfire/mocks`, and `misfire` in a result | Misfire's "Mock" tab and the Misfire Mock. The last three are asked only once door A says `true`; all agreed with the website on 28 Nov 2026 | Part 4.8 |
 
 **The whole-series leaderboard** (the app side's earlier note, repeated here so that it is in one book). The same envelope and the same row as `GET /api/attempts/<id>/leaderboard`, plus three fields:
@@ -2275,7 +2289,7 @@ The app asks these today and gets 404. **Nothing breaks; a part of the app simpl
 
 ## 7.6 What was checked, and what was not
 
-**Checked on 28 Nov 2026**
+**Checked on 29 Nov 2026**
 
 - **The list against the code:** every door the app's screens name in their code is in 7.2 (the build of this book stops otherwise). The doors of the app's server were read from its code (`backend/jl_proxy.py`, `choice.py`, `matched.py`, `rf_access.py`, `pin_reset.py`, `account_deletion.py`, `owner_panel.py`).
 - **A read-only walk** (`tests/website_doors_walk.py`): 30 screens of the app's preview were opened as the test learner, and every call to the website was written down. Signing in was the one write; nothing was started, answered, saved or submitted. 21 doors were seen: 19 answered 200; `auth/refresh` answered 401 once, before sign-in, as it should; `series/all-india-jee/leaderboard` answered 404 (7.5).
@@ -2288,3 +2302,153 @@ The app asks these today and gets 404. **Nothing breaks; a part of the app simpl
 - **Whether the website counts `X-Forwarded-For`** from the app's server for its own limits today.
 - **The two sides under load.** No test has put many students through the app's server and the website together. No number of students at once is claimed for the pair.
 - **A change made the way 7.4 says** has not been walked yet: the first one is the test of the method.
+
+# Part 8 — JEE Main · 2027 Jan Attempt: every shift as its own mock (new in version 6)
+
+## 8.1 What a student sees
+
+- **Home.** In COMEDK's place, a tile "JEE MAIN · 2027 JAN ATTEMPT" with the line "20 Jan se" and a red diagonal ribbon "COMING SOON". Once papers are out, the line says "1 paper ready" / "N papers ready" and the ribbon goes. The tile, its words and the ribbon come from the app's server (8.2), not from the website. If the tile is switched off, Home shows COMEDK's tile exactly as before.
+- **The screen** (a tap on the tile). The session's days, 20–24 and 28 Jan 2027, with **two shifts a day: 12 cards from day one**, and a countdown to the first shift. Each card is in one of these states:
+
+| Card state | What it shows |
+| --- | --- |
+| before the shift ends, no paper | "Paper shift ke baad aayega" |
+| the shift is over, no paper yet | "Paper jald aa raha hai" |
+| a memory-based paper, part of the real one | "MEMORY BASED · 62 / 75 sawaal", and Start |
+| a memory-based paper, whole | "MEMORY BASED · 75 sawaal", and Start |
+| NTA's official paper | "NTA OFFICIAL", and Start |
+| started, not handed in | Resume |
+| handed in | the score of the student's **first** attempt, its All India rank ("#123 / 4,560"; "Rank thodi der mein" until the rank is ready), Result and Re-attempt |
+| Matched has questions of this shift | "18 matched": opens that shift in Matched (one way only) |
+
+- **The paper** is an ordinary website paper: the same start screen, timer, answers, submit and result as every paper. Nothing of the start screen changes.
+- **The result.** Under the analysis, the **Rank Card** of this paper: the All India rank of this mock, top %, how many students, the score, the day and the shift, "Memory based" or "NTA official", and a WhatsApp photo. For a **whole paper only (75 questions, 300 marks)** the card adds the **expected JEE Main percentile and rank** (the app's own estimate from 2026 data, never the website's) and a College predictor. Until the rank is ready: the score and one line ("Rank sabka time khatam hone par aayega").
+- **My Tests** shows these results with "JEE Main · Shift paper"; **no rank in My Tests**.
+- **The Dream College meter** counts a shift paper only when it is the whole paper (75 questions, 300 marks). A part paper (62 of 75) never counts.
+- **From 1 March 2027** the same tile and screen carry "2027 APR ATTEMPT" (2–7 Apr 2027); January stays under its own pill.
+
+- Picture `shots/y01_home_tile.jpg`: Home before the first paper: the tile and its ribbon, in COMEDK's place
+- Picture `shots/y02_shift_screen.jpg`: The screen: countdown, days and shift cards (made-up preview samples)
+- Picture `shots/y03_shift_cards.jpg`: 21 and 22 Jan: an NTA official paper handed in (its rank not ready yet), a memory-based paper being taken, a paper to start, a shift still to come
+- Picture `shots/y04_rank_card.jpg`: The Rank Card of a whole paper, with the expected JEE Main rank (a stand-in result)
+
+The pictures show **made-up sample shifts that exist on the app's preview only**. Each points at a real 2026 PYQ paper, so that the states can be seen; they are never shown outside the app's own workspace (Part 2.12 says how).
+
+## 8.2 What the app's server decides by itself (nothing for the website)
+
+The app's store build is made **before** the website builds its side, and phones get no app update until June 2027. So the app's server is the adapter: whatever the website sends is shaped there into the one form the screens draw.
+
+- **Lives on the app's server, changed with a Publish, no app update:** the dates and the shift slots (9 AM – 12 noon, 3 – 6 PM), the tile's name, chip and line, the ribbon, a notice on top of the screen, one short line under a shift, the words of each card state, the switches (the tile, the rank chip on a card, the expected rank on the Rank Card), and any difference in the names or shapes of what the website sends.
+- **A slot that turns out to have no B.E./B.Tech paper** is removed on the app's server. **A paper for a shift not in the dates** adds that shift by itself (up to a week around the session's days).
+- **Not needed from the website:** the exam dates, the Home tile's words, the expected JEE Main rank.
+- **Bad or unknown data** is left out and never shown wrongly; it cannot break a screen.
+
+## 8.3 What the website builds: one list door
+
+Suggested `GET /api/shift-papers` (another path is fine: tell the app side). It answers **without sign-in**, and with the student's sign-in it adds **their own state**. One row per shift that has a paper: **only the paper students should take now**.
+
+| Field | Meaning |
+| --- | --- |
+| `shift` | `2027-01-21-s1`: the exam day in India, `-s`, the shift number. **The same ids as Matched** |
+| `set_id` | the paper's id (letters, digits, `-`, `_`; 6 to 80 of them) |
+| `source` | `"memory"` or `"official"` |
+| `count`, `of` | questions in this paper, and in the real paper (62 and 75). `of` may be left out for a whole paper |
+| `minutes`, `maximum` | the paper's time and marks |
+| `title` | optional: the paper's name |
+| `updated_at` | unix seconds, **changed on every change** |
+| `attempt` (signed in) | the student's newest attempt: `id`, `status` (`active`, `expired`, `completed`, `grading`, `submitted`), `resumable`, `result_available`; or `null`. As in the PYQ list |
+| `latest_result_id`, `attempt_count` (signed in) | as in the PYQ list |
+| `first` (signed in) | the student's **first** finished attempt, the ranked one: `score`, `maximum`, `rank`, `n`. `rank` and `n` are `null` until the leaderboard is ready |
+| `tile` (top level, optional) | `"on"` or `"off"`: the super admin's switch for Home's tile |
+
+**Signed out** (what the app's server copies every 2 minutes):
+
+```json
+{
+  "tile": "on",
+  "papers": [
+    { "shift": "2027-01-20-s1", "set_id": "jee-main-2027-01-20-s1-memory-a", "source": "memory", "count": 62, "of": 75,
+      "minutes": 149, "maximum": 248, "updated_at": 1800432000, "title": "JEE Main 20 Jan 2027 · Shift 1 · Memory based" },
+    { "shift": "2027-01-20-s2", "set_id": "jee-main-2027-01-20-s2-official", "source": "official", "count": 75, "of": 75,
+      "minutes": 180, "maximum": 300, "updated_at": 1800950400, "title": "JEE Main 20 Jan 2027 · Shift 2 · NTA official" }
+  ]
+}
+```
+
+**Signed in** (read with the student's own session when the screen is opened):
+
+```json
+{
+  "tile": "on",
+  "papers": [
+    { "shift": "2027-01-20-s1", "set_id": "jee-main-2027-01-20-s1-memory-a", "source": "memory", "count": 62, "of": 75,
+      "minutes": 149, "maximum": 248, "updated_at": 1800432000, "title": "JEE Main 20 Jan 2027 · Shift 1 · Memory based",
+      "attempt": { "id": "6f1c2a9e-4b7d-4e21-9c3a-1d2e3f4a5b6c", "status": "completed", "resumable": false, "result_available": true },
+      "latest_result_id": "6f1c2a9e-4b7d-4e21-9c3a-1d2e3f4a5b6c",
+      "attempt_count": 2,
+      "first": { "score": 172, "maximum": 248, "rank": 123, "n": 4560 } },
+    { "shift": "2027-01-20-s2", "set_id": "jee-main-2027-01-20-s2-official", "source": "official", "count": 75, "of": 75,
+      "minutes": 180, "maximum": 300, "updated_at": 1800950400, "title": "JEE Main 20 Jan 2027 · Shift 2 · NTA official",
+      "attempt": null, "latest_result_id": null, "attempt_count": 0, "first": null }
+  ]
+}
+```
+
+Both examples were run through the app server's own code when this book was built (`backend/shift_papers.py`): the first row is drawn "MEMORY BASED · 62 / 75 sawaal", the second "NTA OFFICIAL"; the signed-in student sees Result and Re-attempt with "Score 172 / 248" and "#123 / 4,560" on the first card, and Start on the second.
+
+**What the app's server accepts** (so that a small difference never hides a paper): plain JSON or the website's envelope; the list under `papers` (or `items`, or `shifts`, or a bare list); `shift_id` for `shift`; `"Memory"` for `"memory"`; a whole number written `62.0`. An answer with **no list at all** is taken as no answer (nothing changes). A row without a usable `shift`, `set_id`, `source` or `count` is left out. Two rows for one shift: the one with the newer `updated_at` is shown. At most 200 rows are read. A 401 or 403 to the signed-in read makes the app renew the student's session and ask once more.
+
+## 8.4 The paper itself
+
+An **ordinary paper** of the website:
+
+- `test_kind` exactly **`"shift"`**, wherever a paper's kind is sent (the paper's page, the attempt, the result, My Tests rows).
+- `exam` "JEE Main". A title like "JEE Main 21 Jan 2027 · Shift 1 · Memory based".
+- Marking **+4 / −1 / 0**. A whole paper gets **180 minutes**; a part paper gets Maths 3.2, Physics 2.4, Chemistry 1.6 minutes a question, rounded **up** (the same rule as Part 0.4, point 5: 20 Physics + 21 Chemistry + 21 Maths = 149 minutes).
+- Open to every signed-in student by its id. It need not be in any catalogue.
+
+## 8.5 Rules
+
+- **A published paper's questions never change.** More questions, or NTA's official paper, is **a new paper with a new `set_id`**; the list names only the newest. (The app's server remembers every paper a shift ever had, so the result of an older paper keeps its Rank Card.)
+- **A paper that left the list** keeps its results, lets a running attempt finish, and refuses a new start with one sentence in `error.message` (the app shows it as written).
+- **A key correction re-scores the same paper** (no new paper).
+- **Nothing is deleted.** A shift the website stops listing is kept on the app's server as "not listed"; its card goes back to "Paper jald aa raha hai".
+
+## 8.6 Rank
+
+- The existing leaderboard door `GET /api/attempts/<id>/leaderboard` answers for these papers **in its existing shape** (Part 7.2). The Rank Card shows a rank only with `state` `"ready"`, a number `n`, and `you.rank` between 1 and `n`. Any other `state` shows its line, as on every paper.
+- **Only a student's first attempt is ranked.** For a re-attempt the door answers what it answers for a re-attempt of any paper today (for example `state` `"none"`), and the card shows that line ("Is test par Rank nahi banta"). A mistake retry (only the wrong and left questions) gets no Rank Card at all. `first` in the list (8.3) is the first attempt.
+- **A newer version of a paper has its own rank list** (it is another paper).
+
+## 8.7 Until the door exists, and how fast a change arrives
+
+- **Until the door exists** (today it answers 404), the screen shows the dates and every card says "Paper shift ke baad aayega", then "Paper jald aa raha hai". Nothing breaks. The day the door answers in this shape, the papers appear by themselves, **without an app update**.
+- **A change on the website reaches students within about 5 minutes** (the app's server copies the list every 2 minutes; its answers are kept up to a minute). A student's own state (Start / Resume / Result) is read fresh when the screen is opened (kept 20 seconds).
+
+## 8.8 Matched: what changes (29 Nov 2026)
+
+The message sent to the website for Matched, repeated here so that it is in one book:
+
+1. Keep as written (Part 2): shift id `2027-01-21-s1`; `updated_at` the same number in the list and in the shift, changed on every edit; `question_id` = the question's id inside the paper; the paper open to every signed-in student, +4 / −1; never delete a shift.
+2. Pictures in a shift: https links that open without sign-in and never expire.
+3. **New:** send `test_kind` **`"matched"`** on the paper's page, the attempt, the result and My Tests rows. The owner's decision: **a Matched paper never counts in the Dream College meter.** (With it, the JEE Main question under ours shows on every phone, also on one that never opened Matched.)
+4. **New:** the 2027 Jan Attempt shift papers use **these same shift ids**.
+5. Leave Home's card switch at `auto`.
+6. Before the first real shift: publish **one rehearsal shift with the card switched off**, tell the app side, and take it back after the check.
+
+## 8.9 The super admin, after every JEE Main shift
+
+1. When the memory-based paper is ready: publish it as a paper (8.4) and list it in the door (8.3) with `source` `"memory"`, its `count` and `of`.
+2. When more questions come in: a **new** paper with all of them, listed in place of the old one. Never add questions to a published paper.
+3. When NTA's official paper is out: a **new** paper with `source` `"official"`, listed in place of the memory-based one. The earlier results stay in the students' My Tests.
+4. A shift with no B.E./B.Tech paper: tell the app side; its card is removed on the app's server.
+5. Home's tile can be switched off with `tile: "off"` (and on again with `"on"`).
+
+## 8.10 What was checked, and what was not
+
+**Checked on 29 Nov 2026**, on the app's preview with made-up sample shifts and real 2026 papers standing in, TEST accounts only (nothing was written to a student's account or the Dream College meter): the tile and its ribbon (on, off, long words, at 390 and 340 px); the screen in every card state, the countdown reaching zero, the January / April pills; the Dream College rule and the My Tests label; the Rank Card (whole paper, part paper, rank not ready, a mistake retry, NTA official, at 390 and 340 px); Matched's JEE question under ours while a paper is being solved and in its solutions, on a phone that never opened Matched, a shift with pictures, sign-up from the sheet to the end, and the Home card turning on with the first shift. The app server's tests of this part (`backend/tests/test_shift_papers.py`): all 14 pass on 29 Nov 2026.
+
+**Not checked**
+
+- Anything on a real phone. The WhatsApp photo of the Rank Card is made by the phone; in a browser the card is shared as words.
+- The website's door, its papers and its leaderboard for them: they do not exist yet. **The first paper the website lists on a test setup is the first true end-to-end run: tell the app side before students see it** (Part 0.4, rule 20).

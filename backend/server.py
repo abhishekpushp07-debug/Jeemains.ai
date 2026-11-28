@@ -37,6 +37,7 @@ import later
 import log_redact
 import matched
 import owner_panel
+import shift_papers
 import sprints
 from arena_web import router as arena_web_router
 from branding import router as branding_router
@@ -122,6 +123,7 @@ api.include_router(class_levels.router)
 api.include_router(rf_bank.make_router(db, rf_user))
 api.include_router(matched.make_router(db))
 api.include_router(choice.make_router(db, jl_proxy.client))
+api.include_router(shift_papers.make_router(db, jl_proxy.client))
 app.include_router(api)
 install_access_guard(app, db)
 app.add_middleware(AssetAwareCompression, minimum_size=1024, compresslevel=4)
@@ -157,6 +159,7 @@ async def startup():
     asyncio.create_task(health_alerts.watch(db))
     asyncio.create_task(matched.watch_series(db, jl_proxy.client))
     asyncio.create_task(matched.watch_site(db, jl_proxy.client))
+    asyncio.create_task(shift_papers.watch_site(db, jl_proxy.client))
     asyncio.create_task(warm_up())
 
 

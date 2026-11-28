@@ -7,16 +7,17 @@ import { Glyph } from "@/src/components/Glyph";
 import { colors, radius, space } from "@/src/theme";
 import { fmtClock } from "@/src/navigation";
 
-/** CRED-style 2×2 grid: soft hairline tiles, icon in a circle, caps label, value with chevron. */
-export type GridItem = { id: string; icon: IconName; label: string; value: string; badge?: string; to: string };
+/** CRED-style 2×2 grid: soft hairline tiles, icon in a circle, caps label, value with chevron. `chip`: a small caps word
+ *  over the name ("JEE MAIN"); `ribbon`: a red band across the top right corner ("COMING SOON"). */
+export type GridItem = { id: string; icon: IconName; label: string; value: string; badge?: string; chip?: string; ribbon?: string; to: string };
 export function ExamGrid({ items }: { items: GridItem[] }) {
   const router = useRouter();
   const narrow = useWindowDimensions().width < 360;
   const rows = Array.from({ length: Math.ceil(items.length / 2) }, (_, r) => items.slice(r * 2, r * 2 + 2));
   return <View testID="home-exam-grid" style={styles.grid}>
     {rows.map((row, r) => <View key={r} style={styles.gridRow}>
-      {row.map(it => <Press key={it.id} testID={"home-tile-" + it.id} onPress={() => router.push(it.to as any)} accessibilityLabel={`${it.label}. ${it.value}`} scaleTo={0.97} style={styles.tilePress}>
-        <LinearGradient colors={[colors.custom_chipFrom, colors.custom_chipTo]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.tile, narrow && styles.tileNarrow]}>
+      {row.map(it => <Press key={it.id} testID={"home-tile-" + it.id} onPress={() => router.push(it.to as any)} accessibilityLabel={[it.chip, it.label, it.value, it.ribbon].filter(Boolean).join(". ")} scaleTo={0.97} style={styles.tilePress}>
+        <LinearGradient colors={[colors.custom_chipFrom, colors.custom_chipTo]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.tile, narrow && styles.tileNarrow, !!it.ribbon && styles.clip]}>
           <View style={styles.tileTop}>
             <View style={[styles.tileIcon, narrow && styles.tileIconNarrow]}><Glyph name={it.icon} size={narrow ? 22 : 26} color={colors.onSurface} stroke={1.4} /></View>
             {it.badge ? <LinearGradient testID={`home-tile-${it.id}-badge`} colors={[colors.custom_chipFrom, colors.custom_successSoft]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={styles.badge}>
@@ -24,13 +25,18 @@ export function ExamGrid({ items }: { items: GridItem[] }) {
             </LinearGradient> : null}
           </View>
           <View style={{ flex: 1 }} />
-          {/* A long name ("STUDENT CHOICE") is set a little smaller, so it stays on one line in half a screen. */}
-          <T testID={`home-tile-${it.id}-title`} w="heavy" size={(narrow ? 15 : 17) - (it.label.length > 11 ? 3 : 0)} color={colors.custom_royalMaroon} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}
+          {it.chip ? <T testID={`home-tile-${it.id}-chip`} w="heavy" size={narrow ? 9.5 : 10} color={colors.custom_chipBlood} style={styles.chipWord} numberOfLines={1}>{it.chip}</T> : null}
+          {/* A long name ("STUDENT CHOICE") is set a little smaller, so it stays on one line in half a screen; a longer one
+              ("2027 JAN ATTEMPT") smaller still. */}
+          <T testID={`home-tile-${it.id}-title`} w="heavy" size={it.label.length > 16 ? (narrow ? 10.5 : 12.5) : it.label.length > 14 ? (narrow ? 11.5 : 14) : (narrow ? 15 : 17) - (it.label.length > 11 ? 3 : 0)} color={colors.custom_royalMaroon} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}
             style={it.label.length > 11 ? styles.longName : styles.examName}>{it.label}</T>
           <View style={styles.valueRow}>
             <T testID={`home-tile-${it.id}-description`} w="semibold" size={narrow ? 12.5 : 13.5} color={colors.muted} numberOfLines={1} style={{ flexShrink: 1 }}>{it.value}</T>
             <Glyph name="chevron-right" size={15} color={colors.muted} />
           </View>
+          {it.ribbon ? <View testID={`home-tile-${it.id}-ribbon`} pointerEvents="none" style={[styles.ribbon, narrow && styles.ribbonNarrow]}>
+            <T w="heavy" size={narrow ? 8 : 9.5} color={colors.custom_chipBloodInk} style={narrow || it.ribbon.length > 11 ? styles.ribbonWordNarrow : styles.ribbonWord} numberOfLines={1}>{it.ribbon}</T>
+          </View> : null}
         </LinearGradient>
       </Press>)}
     </View>)}
@@ -96,6 +102,13 @@ const styles = StyleSheet.create({
   tileIcon: { width: 50, height: 50, borderRadius: 25, backgroundColor: colors.custom_card, borderWidth: 1, borderColor: colors.custom_cardLine, alignItems: "center", justifyContent: "center" },
   tileIconNarrow: { width: 42, height: 42, borderRadius: 21 },
   badge: { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
+  clip: { overflow: "hidden" },
+  chipWord: { letterSpacing: 1.6, marginBottom: 2 },
+  // The corner band: wide enough to run past both edges of the corner, which the tile's rounded clip cuts off.
+  ribbon: { position: "absolute", top: 22, right: -46, width: 170, paddingVertical: 5, backgroundColor: colors.custom_chipBlood, alignItems: "center", transform: [{ rotate: "45deg" }] },
+  ribbonNarrow: { top: 21, right: -38, width: 150, paddingVertical: 4 },
+  ribbonWord: { letterSpacing: 1.8 },
+  ribbonWordNarrow: { letterSpacing: 1.1 },
   caps: { letterSpacing: 2 },
   examName: { letterSpacing: 1 },
   longName: { letterSpacing: 0.3 },

@@ -45,6 +45,17 @@ async function remember(ids: (string | undefined)[]) {
 }
 export const isMatchedPaper = async (paper: string) => (await known()).has(paper);
 
+// A phone that never opened Matched still learns its papers: the public list is read once per run of the app (and its
+// papers are remembered above), the first time a paper this phone does not know is opened.
+// A failed read (no line) is tried again only after a minute, not on every question drawn.
+let listed: Promise<Set<string>> | null = null;
+export async function inMatchedList(paper: string) {
+  listed ||= getIndex(new AbortController().signal)
+    .then(d => new Set(d.shifts.map(s => s.paper_id).filter((id): id is string => !!id)))
+    .catch(() => { setTimeout(() => { listed = null; }, 60_000); return new Set<string>(); });
+  return (await listed).has(paper);
+}
+
 /** A Matched page the sign-in screen may lead back to (a shift, or the list). */
 export const isMatchedPath = (path?: string) => !!path && /^\/matched(\/\d{4}-\d{2}-\d{2}-s[1-9])?$/.test(path);
 

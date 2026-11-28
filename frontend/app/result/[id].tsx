@@ -26,6 +26,7 @@ import { isResultLocked, unlockResult } from "@/src/mission/gate";
 import { ShareGate } from "@/src/mission/ShareGate";
 import { DreamMeter } from "@/src/dream/DreamMeter";
 import { DreamCheerHost } from "@/src/dream/DreamCheer";
+import { ShiftRankCard } from "@/src/shift/RankCard";
 import { examOf, isFullMock, recordMock } from "@/src/dream/store";
 import { useAnalysis } from "@/src/analysis/useAnalysis";
 import { AnalysisBar, AnalysisBody, useAnalysisNav } from "@/src/analysis/Workspace";
@@ -250,7 +251,7 @@ function Solutions({ r, id, version, an, onAnalysis }: { r: any; id: string; ver
             review={{ correct: q.disposition === "bonus_all" || q.disposition === "dropped" ? [] : q.accepted_answers || [q.answer], response: q.response }} />
             : imagePaths(id, q, "question", version).map((path, i) => <AssetImage key={path} testID={`solution-qimage-${q.number}-${i}`} path={path} label={`Question ${q.number}`} />)}
           {/* A Matched paper: the JEE Main question this one matched, with its own answer and solution. Nothing for any other paper. */}
-          <MatchedWith paper={r.set_id} qid={q.id} width={reading} open />
+          <MatchedWith paper={r.set_id} kind={r.test_kind} qid={q.id} width={reading} open />
           <View style={{ flexDirection: "row", gap: space.sm }}>
             <View style={{ flex: 1, padding: space.md, borderRadius: 14, backgroundColor: colors.custom_bar, borderWidth: 1, borderColor: colors.custom_barLine }}><T size={11} color={colors.muted}>Your answer</T><T w="heavy" size={16} testID="solution-your-answer">{q.response ? q.source_option_labels?.[q.response] || q.response : "—"}</T></View>
             <View style={{ flex: 1, padding: space.md, borderRadius: 14, backgroundColor: colors.custom_successSoft }}><T size={11} color={colors.success}>Answer key</T><T w="heavy" size={16} color={colors.success} testID="solution-answer-key">{(q.accepted_answers || [q.answer]).map((v: string) => q.source_option_labels?.[v] || v).join(" / ")}</T></View>
@@ -489,10 +490,13 @@ export default function Result() {
         {ready ? <View testID="result-analysis-panel" style={tab === "analysis" ? learningStyles.panel : learningStyles.hidden}>
           <AnalysisBody id={id!} state={analysis} nav={nav} shown={tab === "analysis"} onOpen={openQuestion} onSolutions={() => show("solutions")}
             onRetry={s.incorrect || s.skipped ? () => { setRetryErr(""); setRetry("ask"); } : undefined}
-            slot={dream ? <>
-              <DreamMeter exam={dream} testID="result-dream" mockId={id} chart="full" onAdd={() => router.push({ pathname: "/(tabs)/rank", params: { tool: "college", at: String(Date.now()) } })} />
-              <DreamCheerHost exam={dream} mockId={id} />
-            </> : null} />
+            slot={<>
+              {exam === "jee" && typeof r.set_id === "string" && r.set_id ? <ShiftRankCard attemptId={id!} setId={r.set_id} questions={Number(r.count ?? r.questions?.length)} score={s.score} maximum={s.maximum} /> : null}
+              {dream ? <>
+                <DreamMeter exam={dream} testID="result-dream" mockId={id} chart="full" onAdd={() => router.push({ pathname: "/(tabs)/rank", params: { tool: "college", at: String(Date.now()) } })} />
+                <DreamCheerHost exam={dream} mockId={id} />
+              </> : null}
+            </>} />
           {analysis.error && !analysis.data ? <Summary r={r} /> : null}
         </View> : null}
         {ready && tab === "progress" ? <Remote path={`/attempts/${id}/journey`} render={(d) => d.state !== "available" ? <Unavailable testID="progress-unavailable" title="Progress journey unavailable" reason={d.reason} /> : (

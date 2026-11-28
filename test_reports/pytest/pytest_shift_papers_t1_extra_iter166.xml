@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="21" time="2.383" timestamp="2026-11-28T19:08:17.253941+00:00" hostname="agent-env-72bd2b29-877f-4f5d-97ea-00bd5071266c"><testcase classname="tests.test_shift_papers_t1_extra" name="test_shape_paper_number_edges" time="0.001" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_shape_paper_shift_ids" time="0.000" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_shape_paper_nan_or_inf_from_json_does_not_raise[nan]" time="0.000"><failure message="Failed: site_rows raised ValueError on count=nan">tests/test_shift_papers_t1_extra.py:49: in test_shape_paper_nan_or_inf_from_json_does_not_raise
+    out = sp.site_rows({"papers": [row(count=value), row(shift="2027-01-22-s1")]})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+shift_papers.py:166: in site_rows
+    shaped = shape_paper(row)
+             ^^^^^^^^^^^^^^^^
+shift_papers.py:124: in shape_paper
+    count, of = _whole(row.get("count"), 1, 300), _whole(row.get("of"), 1, 300)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+shift_papers.py:95: in _whole
+    return int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value == int(value) and low &lt;= value &lt;= top else None
+                                                                                                      ^^^^^^^^^^
+E   ValueError: cannot convert float NaN to integer
+
+During handling of the above exception, another exception occurred:
+tests/test_shift_papers_t1_extra.py:51: in test_shape_paper_nan_or_inf_from_json_does_not_raise
+    pytest.fail(f"site_rows raised {type(e).__name__} on count={value}")
+E   Failed: site_rows raised ValueError on count=nan</failure></testcase><testcase classname="tests.test_shift_papers_t1_extra" name="test_shape_paper_nan_or_inf_from_json_does_not_raise[inf]" time="0.000"><failure message="Failed: site_rows raised OverflowError on count=inf">tests/test_shift_papers_t1_extra.py:49: in test_shape_paper_nan_or_inf_from_json_does_not_raise
+    out = sp.site_rows({"papers": [row(count=value), row(shift="2027-01-22-s1")]})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+shift_papers.py:166: in site_rows
+    shaped = shape_paper(row)
+             ^^^^^^^^^^^^^^^^
+shift_papers.py:124: in shape_paper
+    count, of = _whole(row.get("count"), 1, 300), _whole(row.get("of"), 1, 300)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+shift_papers.py:95: in _whole
+    return int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value == int(value) and low &lt;= value &lt;= top else None
+                                                                                                      ^^^^^^^^^^
+E   OverflowError: cannot convert float infinity to integer
+
+During handling of the above exception, another exception occurred:
+tests/test_shift_papers_t1_extra.py:51: in test_shape_paper_nan_or_inf_from_json_does_not_raise
+    pytest.fail(f"site_rows raised {type(e).__name__} on count={value}")
+E   Failed: site_rows raised OverflowError on count=inf</failure></testcase><testcase classname="tests.test_shift_papers_t1_extra" name="test_other_numbers_nan_inf_do_not_raise[of]" time="0.000"><failure message="Failed: shape_paper raised ValueError on of=nan">tests/test_shift_papers_t1_extra.py:59: in test_other_numbers_nan_inf_do_not_raise
+    sp.shape_paper(row(**{field: value}))
+shift_papers.py:124: in shape_paper
+    count, of = _whole(row.get("count"), 1, 300), _whole(row.get("of"), 1, 300)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+shift_papers.py:95: in _whole
+    return int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value == int(value) and low &lt;= value &lt;= top else None
+                                                                                                      ^^^^^^^^^^
+E   ValueError: cannot convert float NaN to integer
+
+During handling of the above exception, another exception occurred:
+tests/test_shift_papers_t1_extra.py:61: in test_other_numbers_nan_inf_do_not_raise
+    pytest.fail(f"shape_paper raised {type(e).__name__} on {field}={value}")
+E   Failed: shape_paper raised ValueError on of=nan</failure></testcase><testcase classname="tests.test_shift_papers_t1_extra" name="test_other_numbers_nan_inf_do_not_raise[minutes]" time="0.000"><failure message="Failed: shape_paper raised ValueError on minutes=nan">tests/test_shift_papers_t1_extra.py:59: in test_other_numbers_nan_inf_do_not_raise
+    sp.shape_paper(row(**{field: value}))
+shift_papers.py:128: in shape_paper
+    "minutes": _whole(row.get("minutes"), 1, 1000), "maximum": _whole(row.get("maximum"), 1, 2000),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+shift_papers.py:95: in _whole
+    return int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value == int(value) and low &lt;= value &lt;= top else None
+                                                                                                      ^^^^^^^^^^
+E   ValueError: cannot convert float NaN to integer
+
+During handling of the above exception, another exception occurred:
+tests/test_shift_papers_t1_extra.py:61: in test_other_numbers_nan_inf_do_not_raise
+    pytest.fail(f"shape_paper raised {type(e).__name__} on {field}={value}")
+E   Failed: shape_paper raised ValueError on minutes=nan</failure></testcase><testcase classname="tests.test_shift_papers_t1_extra" name="test_other_numbers_nan_inf_do_not_raise[maximum]" time="0.000"><failure message="Failed: shape_paper raised ValueError on maximum=nan">tests/test_shift_papers_t1_extra.py:59: in test_other_numbers_nan_inf_do_not_raise
+    sp.shape_paper(row(**{field: value}))
+shift_papers.py:128: in shape_paper
+    "minutes": _whole(row.get("minutes"), 1, 1000), "maximum": _whole(row.get("maximum"), 1, 2000),
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+shift_papers.py:95: in _whole
+    return int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value == int(value) and low &lt;= value &lt;= top else None
+                                                                                                      ^^^^^^^^^^
+E   ValueError: cannot convert float NaN to integer
+
+During handling of the above exception, another exception occurred:
+tests/test_shift_papers_t1_extra.py:61: in test_other_numbers_nan_inf_do_not_raise
+    pytest.fail(f"shape_paper raised {type(e).__name__} on {field}={value}")
+E   Failed: shape_paper raised ValueError on maximum=nan</failure></testcase><testcase classname="tests.test_shift_papers_t1_extra" name="test_other_numbers_nan_inf_do_not_raise[updated_at]" time="0.000"><failure message="Failed: shape_paper raised OverflowError on updated_at=inf">tests/test_shift_papers_t1_extra.py:59: in test_other_numbers_nan_inf_do_not_raise
+    sp.shape_paper(row(**{field: value}))
+shift_papers.py:129: in shape_paper
+    "title": _text(row.get("title"), 160), "updated_at": _stamp(row.get("updated_at"))}
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+shift_papers.py:104: in _stamp
+    return int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value &gt; 0 else 0
+           ^^^^^^^^^^
+E   OverflowError: cannot convert float infinity to integer
+
+During handling of the above exception, another exception occurred:
+tests/test_shift_papers_t1_extra.py:61: in test_other_numbers_nan_inf_do_not_raise
+    pytest.fail(f"shape_paper raised {type(e).__name__} on {field}={value}")
+E   Failed: shape_paper raised OverflowError on updated_at=inf</failure></testcase><testcase classname="tests.test_shift_papers_t1_extra" name="test_shape_mine_actions" time="0.000" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_shape_first_edges" time="0.000" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_site_rows_shapes" time="0.000" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_build_ist_times_and_labels" time="0.001" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_build_window_and_counts_and_mine" time="0.001" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_hidden_slot_comes_back_with_a_paper" time="0.000" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_april_session_and_pills" time="0.000" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_sync_relist_replace_and_skip" time="0.001" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_sync_200_with_unknown_shape_hides_everything" time="0.000" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_home_route_shape_and_header" time="0.295" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_session_auth_and_validation" time="0.719" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_session_body_today" time="0.132" /><testcase classname="tests.test_shift_papers_t1_extra" name="test_app_switches_unchanged" time="0.131" /></testsuite></testsuites>

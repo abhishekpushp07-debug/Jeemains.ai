@@ -42,11 +42,12 @@ from dotenv import load_dotenv  # noqa: E402
 load_dotenv(BACKEND / ".env")
 import choice  # noqa: E402
 import matched  # noqa: E402
+import shift_papers  # noqa: E402
 
 NAME = "JEELIVE_Student_Choice_and_Matched_Book"
-VERSION = "5"
+VERSION = "6"
 PARTS = ["00_start", "10_choice_today", "11_choice_doors", "12_choice_rest", "20_matched_student", "21_matched_website", "22_matched_admin", "30_reference",
-         "40_misfire", "41_misfire_offline", "42_misfire_mock", "50_rapid_fire", "60_one_account", "70_together"]
+         "40_misfire", "41_misfire_offline", "42_misfire_mock", "50_rapid_fire", "60_one_account", "70_together", "80_shift_papers"]
 PDF, MD, ZIP = HERE / f"{NAME}.pdf", HERE / "BOOK.md", ROOT / "handoff" / f"{NAME}.zip"
 IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(IST)
@@ -192,7 +193,36 @@ def check_examples():
     assert all(re.match(matched.ID, r["set_id"]) for r in rows) and said["my_misfire_mocks_page_1"]["pages"] >= 1
     m = said["result_adds"]
     assert m["test_kind"] == "misfire" and isinstance(m["misfire"]["understood"], int) and 0 <= m["misfire"]["understood"] <= m["misfire"]["total"]
+    check_shift_examples(read)
     return shaped
+
+
+def check_shift_examples(read):
+    """Part 8.3: the 2027 Jan Attempt list door, signed out and signed in, through backend/shift_papers.py."""
+    public, signed = read("shift_papers_public.json"), read("shift_papers_signed_in.json")
+    rows = shift_papers.site_rows(public)
+    assert set(rows) == {"2027-01-20-s1", "2027-01-20-s2"} and shift_papers.tile_word(public) == "on", rows
+    part, whole = rows["2027-01-20-s1"][0], rows["2027-01-20-s2"][0]
+    assert part["count"] == 62 and part["of"] == 75 and part["maximum"] == 248 and part["minutes"] == paper_minutes(20, 21, 21) == 149, part
+    assert whole["source"] == "official" and whole["maximum"] == 300 and whole["minutes"] == paper_minutes(25, 25, 25) == 180, whole
+    assert all(m["action"] == "start" and m["first"] is None for _, m in rows.values())
+    mine = shift_papers.site_rows(signed)
+    took, new = mine["2027-01-20-s1"][1], mine["2027-01-20-s2"][1]
+    assert took["action"] == "result" and took["result_id"] == signed["papers"][0]["latest_result_id"] and took["attempts"] == 2, took
+    assert took["first"] == {"score": 172, "maximum": 248, "rank": 123, "n": 4560} and new["action"] == "start" and new["first"] is None, (took, new)
+    shown = shift_papers.build(shift_papers.SESSIONS[0], {s: p for s, (p, _) in mine.items()}, {s: m for s, (_, m) in mine.items()}, {},
+                               datetime(2027, 1, 21, 8, 0, tzinfo=IST))
+    first_day, second_day = shown["days"][0]["shifts"], shown["days"][1]["shifts"]
+    assert [s["label"] for s in first_day] == ["MEMORY BASED · 62 / 75 sawaal", "NTA OFFICIAL"] and second_day[0]["label"] == "Paper shift ke baad aayega", shown
+    assert shown["line"] == "2 papers ready" and not shown["ribbon"] and sum(len(d["shifts"]) for d in shown["days"]) == 12
+    assert not shift_papers.describe(part["set_id"], "2027-01-20-s1", part)["complete"] and shift_papers.describe(whole["set_id"], "2027-01-20-s2", whole)["complete"]
+
+
+def shift_tests_line():
+    run = subprocess.run([sys.executable, "-m", "pytest", "tests/test_shift_papers.py", "-q", "-p", "no:cacheprovider"], cwd=BACKEND, capture_output=True, text=True)
+    passed = re.search(r"(\d+) passed", run.stdout)
+    assert run.returncode == 0 and passed, run.stdout[-800:]
+    return f"all {passed[1]} pass on {TODAY}"
 
 
 def shaped_text(shaped):
@@ -281,7 +311,8 @@ def state():
                           "with the owner and the platform's support. Until then production runs on a copy of the preview's database |" if leaked else "")
     status, _ = ask(PRODUCTION + "/choice/bank")
     rows.append(("The app's server in production: `GET /api/choice/bank`, signed out", status, "the door is there, for signed-in students only" if status == 401 else "not as expected"))
-    for path, what in (("matched", "Matched: the list of shifts"), ("matched/2027-01-25-s1", "Matched: one shift"), ("choice/bank?exam=jee-main", "Student Choice: door A (asked signed out here; a signed-in student got 404 on 26 Nov 2026)")):
+    for path, what in (("matched", "Matched: the list of shifts"), ("matched/2027-01-25-s1", "Matched: one shift"), ("choice/bank?exam=jee-main", "Student Choice: door A (asked signed out here; a signed-in student got 404 on 26 Nov 2026)"),
+                       ("shift-papers", "2027 Jan Attempt: the list door (Part 8.3)")):
         status, _ = ask(f"{WEBSITE}/{path}")
         rows.append((f"The website: `GET /api/{path}`", status, f"{what}: not built yet" if status == 404 else f"{what}: the website answers; tell the app side"))
     status, body = ask(WEBSITE + "/series/all-india-jee")
@@ -374,7 +405,7 @@ def text(as_html):
     facts_text, facts = ratio_facts(rows)
     state_table, state_facts = state()
     values = {"TODAY": TODAY, "NOW": f"{NOW:%H:%M} India time on {TODAY}", "TIME_TABLE": time_table(), "SPLIT_TABLE": split_table(), "CHAPTER_TABLE": chapter_table(rows),
-              "RATIO_FACTS": facts_text, "SHAPED_SHIFT": shaped_text(check_examples()), "STATE_TABLE": state_table, "TESTS_LINE": tests_line(), "DOOR_COUNT": check_doors(),
+              "RATIO_FACTS": facts_text, "SHAPED_SHIFT": shaped_text(check_examples()), "STATE_TABLE": state_table, "TESTS_LINE": tests_line(), "SHIFT_TESTS_LINE": shift_tests_line(), "DOOR_COUNT": check_doors(),
               **facts, **state_facts}
     body = "# Part 0 — Read this first\n\n" + "\n\n".join((HERE / "parts" / f"{p}.md").read_text().strip() for p in PARTS) + "\n"
     body = re.sub(r"\{\{file:([^}]+)\}\}", lambda m: "```json\n" + (HERE / m.group(1)).read_text().strip() + "\n```", body)
@@ -402,7 +433,8 @@ def headings(body):
 LEAD = ("The app side's final hand-off to jeelive.ai. The app's two new features, Student Choice and Matched: what a student sees, "
         "what the website has to build, what the super admin does after every JEE Main shift, every field, every limit, every sentence on screen. "
         "Then the three things that keep the website and the app one: Misfire (with Offline Misfire and the website's Misfire Mock, new in version 5), Rapid Fire in a browser, and one account. "
-        "Then how the two sides work together: every door of the website the app uses, and how a change to one is agreed. And what has not been checked yet.")
+        "Then how the two sides work together: every door of the website the app uses, and how a change to one is agreed. And what has not been checked yet. "
+        "New in version 6: JEE Main · 2027 Jan Attempt, every shift as its own mock (Part 8), and two new points for Matched.")
 TITLE = "Student Choice, Matched, Misfire, Rapid Fire and one account"
 
 
@@ -423,6 +455,14 @@ README = f"""# {TITLE}: the website hand-off (v{VERSION}, {TODAY})
 
 For the JE Live website agent and the JE Live super admin. Written by the app side from the app's code on {TODAY}.
 Give the website agent `BOOK.md` (paste it into its chat) or the PDF. Nothing in it is a password, a key or a private link.
+
+New in version 6 (29 Nov 2026). A reader who has version 5 needs only the box "New in version 6" at the start of Part 0:
+- Part 8, JEE Main · 2027 Jan Attempt: a Home tile in COMEDK's place, a screen of the session's 12 shifts, each
+  shift's paper (memory based, then NTA official) as its own mock with its own All India rank and Rank Card. What the
+  website builds: one list door (examples/shift_papers_*.json), the paper with test_kind "shift", four rules, the rank.
+- Part 8.8, Matched: test_kind "matched" on its paper, attempt, result and My Tests rows (never in the Dream College
+  meter); the same shift ids for both features; one rehearsal shift with the card off before the first real one.
+- Rules 29 and 30 in Part 0.4; the new door in Parts 7.2 and 7.5.
 
 New in version 5 (28 Nov 2026). A reader who has version 4 needs only the box "New in version 5" at the start of Part 0:
 - Part 4.7, Offline Misfire: Misfire's "Mock" tab is now "Offline Misfire", a practice mock of the student's own

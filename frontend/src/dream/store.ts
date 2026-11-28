@@ -277,17 +277,25 @@ export function examOf(name?: string | null): DreamExam | null {
 }
 
 type MockIn = { id: string; exam?: string | null; score: number; maximum: number; questions?: number | null; title?: string; at?: number; kind?: string | null };
-/** Papers that are never a full mock, however long: a chapter test, a Student Choice paper and a Misfire Mock (made of
- *  the student's own mistakes) (the owner's rule, 26 Nov 2026: the Dream College meter runs on real full mocks only).
- *  `kind` = the paper's test_kind. */
-const NEVER_FULL = ["chapter", "choice", "misfire"];
+/** Papers that are never a full mock, however long: a chapter test, a Student Choice paper, a Misfire Mock (made of
+ *  the student's own mistakes) (the owner's rule, 26 Nov 2026: the Dream College meter runs on real full mocks only) and
+ *  a Matched paper (the owner's rule, 29 Nov 2026). `kind` = the paper's test_kind. */
+const NEVER_FULL = ["chapter", "choice", "misfire", "matched"];
 /** As long as a full paper: the full paper's question count (90% or more) and at least half its marks. */
 function fullLength(m: { exam?: string | null; maximum: number; questions?: number | null }) {
   const exam = examOf(m.exam);
   return !!exam && !!m.maximum && m.maximum >= FULL[exam] / 2 && Number(m.questions) >= FULL_QUESTIONS[exam] * 0.9;
 }
+/** A 2027 Jan/Apr Attempt shift paper counts only when it is the whole paper: every question of it, all its marks (a
+ *  memory-based part paper, even 70 of 75, never counts). */
+const SHIFT = "shift";
+const wholeShift = (m: { exam?: string | null; maximum: number; questions?: number | null }) => {
+  const exam = examOf(m.exam);
+  return !!exam && Number(m.maximum) === FULL[exam] && Number(m.questions) === FULL_QUESTIONS[exam];
+};
 /** A full mock: as long as a full paper, and not a chapter test or a Student Choice paper (those never count). */
 export function isFullMock(m: { exam?: string | null; maximum: number; questions?: number | null; kind?: string | null }) {
+  if (m.kind === SHIFT) return wholeShift(m);
   return !NEVER_FULL.includes(m.kind || "") && fullLength(m);
 }
 function mockOf(m: MockIn): Mock | null {
@@ -299,8 +307,9 @@ function mockOf(m: MockIn): Mock | null {
 /** Remembers a released full mock (see isFullMock), for this account on every device. */
 export async function recordMock(m: MockIn) {
   const mock = mockOf(m);
-  // A long chapter test (or Student Choice paper): an older version of the app counted it as a full mock.
-  const never = !mock && NEVER_FULL.includes(m.kind || "") && fullLength(m);
+  // A long chapter test (or Student Choice, Misfire or Matched paper, or a part shift paper): an older version of the
+  // app counted it as a full mock.
+  const never = !mock && (NEVER_FULL.includes(m.kind || "") || m.kind === SHIFT) && fullLength(m);
   if (!mock && !never) return;
   await ready;
   if (!owner) return;

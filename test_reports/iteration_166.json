@@ -1,0 +1,39 @@
+{
+  "summary": "Backend-only test of Pocket 1 (JEE Main 2027 Jan Attempt, server side: backend/shift_papers.py + 2 lines in server.py). The main agent's suites all pass: test_shift_papers 10/10 plus test_choice, test_matched and test_matched_sync, 33/33 together. A new T1 suite (tests/test_shift_papers_t1_extra.py, 21 tests) gives 15 passed and 6 failed. All 6 failures are one robustness bug: NaN/Infinity numbers from the website make the shaping functions raise. A real signed-in read with TEST account A through the app's server worked: rf grant 200, then GET /api/shift/session 200 with id 2027-jan, 6 days x 2 shifts, all 'before' / 'Paper shift ke baad aayega', line '20 Jan se', ribbon 'COMING SOON', mine_ok false, Cache-Control 'private, no-store'. ?id=2027-apr gives January, ?id=BAD gives 422, and the token gives 401 after revoke. GET /api/shift/home gives 200 {on:true, id:'2027-jan', name:'2027 JAN ATTEMPT', chip:'JEE MAIN', line:'20 Jan se', ribbon:'COMING SOON', ready:0}, and localhost:8001 sends 'public, max-age=60'. The website's door https://jeelive.ai/api/shift-papers returns 404 today. Real shift_papers has 0 docs and rf_meta has no shift:tile (read-only check), so nothing was written. /api/app/switches is unchanged and no frontend file changed: the untracked lock files are dated 27 Nov, before this pocket. Frontend not tested (not requested).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "shift_papers._whole / _stamp (used by shape_paper, shape_first, shape_mine; so sync_site and GET /api/shift/session)", "issue": "The website's answer is parsed with stdlib json.loads (jl_transport.Upstream.json), which accepts NaN and Infinity. A NaN in count/of/minutes/maximum/rank/n makes int(value) raise ValueError. An Infinity in updated_at or attempt_count raises OverflowError. One bad row makes site_rows raise: sync_site then copies NO rows (watch_site only logs it), and the signed-in read in mine_of has no try around it, so GET /api/shift/session returns 500 instead of leaving the row out. Fix: add math.isfinite(value) before int(value) in _whole and _stamp. _score is already safe. Reproduced: test_shift_papers_t1_extra.py::test_shape_paper_nan_or_inf_from_json_does_not_raise and ::test_other_numbers_nan_inf_do_not_raise."},
+      {"endpoint": "shift_papers.sync_site", "issue": "Design risk, not a bug against the spec: a 200 answer that is a dict without papers|items|shifts (for example the website renames its key to 'rows', or sends an error-shaped body) gives site_rows == {}, and every kept website paper becomes listed:false. Nothing is deleted, but every card falls back to 'Paper jald aa raha hai' until the next good answer. You could treat 'no recognised list key' as no answer (return False) and keep an explicit empty list as 'nothing listed'. Shown in test_sync_200_with_unknown_shape_hides_everything (prints listed False)."},
+      {"endpoint": "GET /api/shift/session (401 from verified_grant)", "issue": "Very minor: the plain 401 HTTPException (no grant / bad grant) has no Cache-Control: private, no-store header. Only the website_session 401 and the 200 carry PRIVATE. Harmless in practice."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_shift_papers.py",
+    "/app/backend/tests/test_shift_papers_t1_extra.py",
+    "/app/tests/t1_shift_session_live_read.py",
+    "/app/test_reports/pytest/pytest_shift_papers_iter166.xml",
+    "/app/test_reports/pytest/pytest_shift_papers_t1_extra_iter166.xml"
+  ],
+  "action_items": [
+    "Guard _whole and _stamp in backend/shift_papers.py with math.isfinite(value), so a NaN/Infinity row is left out instead of raising (this affects sync_site and the 500 on /api/shift/session). Then rerun tests/test_shift_papers_t1_extra.py, where all 21 should pass.",
+    "Optional: in sync_site, treat a 200 dict with no papers|items|shifts list as 'no answer' (return False), so a shape change on the website cannot hide every kept paper at once.",
+    "Optional: add headers=PRIVATE to the 401 raised in student() for consistency."
+  ],
+  "critical_code_review_comments": [
+    "Verified against the spec on plain dicts: shift id regex + real date (2027-02-29 rejected, 2028-02-29 accepted, s10 rejected); source case-insensitive and trimmed; count 1..300 (62.0 accepted; '62', True, 62.5, 301 rejected); of kept only when >= count; minutes/maximum/title/updated_at shaped.",
+    "shape_mine: resume when resumable True or (active and resumable not False); result when latest_result_id, or an attempt that is completed/grading/submitted/expired (result_id = latest or attempt id); otherwise start. attempt_count 0 with an attempt id gives attempts 1. shape_first gives rank and n both or neither, rank <= n, and 5.0 is accepted as 5.",
+    "build: 6 days x 2 shifts, labels/weekdays 20 Jan Wed ... 28 Jan Thu, IST times (Shift 2 starts at 09:30 UTC). At ends_at exactly the state turns 'waiting', one second before it is 'before'. The 7-day window is inclusive (13 Jan in, 12 Jan out, 4 Feb in). A hidden slot comes back if it gets a paper. An April paper never shows in January. mine shows only with a paper; matched counts are per shift.",
+    "session_for/pills: None before 2026-11-28; January until 2027-02-28; April from 2027-03-01 with pills [April, January]; asking for April before it opens gives January.",
+    "watch_site polls jeelive.ai/api/shift-papers every 120 s in every server process. Today it gets 404 and writes nothing, and 404 does not count against website_shield. As soon as the website opens the door, the preview DB's shift_papers will be written by the running server (expected by design; just be aware).",
+    "Adding files under backend/tests makes the backend reload (WatchFiles watches the whole backend dir). This is not new to this pocket."
+  ],
+  "updated_files": ["/app/backend/tests/test_shift_papers_t1_extra.py (new, test only)", "/app/tests/t1_shift_session_live_read.py (new, test only)"],
+  "success_rate": {"backend": "93% (48/54 pytest checks; the 6 failures are one NaN/Inf root cause) + live signed-in read 100%", "frontend": "not tested (not requested)"},
+  "seed_data_creation": "None. The live read used TEST account A's existing sid (/tmp/mf_live.json). One rf access grant was made and then revoked (401 after revoke). conftest's throw-away X-RF-User grants are removed by conftest at the end of the session.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest tests/test_shift_papers.py tests/test_shift_papers_t1_extra.py -q (EXPO_BACKEND_URL is filled by conftest). Use -n 0 -s to see the prints. Live signed-in read: python3 /app/tests/misfire_live_e2e_api.py call GET my/misfire/summary, then python3 /app/tests/t1_shift_session_live_read.py (it revokes its grant). The website's shift-papers door was 404 on 29 Nov 2026. The real shift_papers collection was empty and rf_meta had no shift:tile. Never write to them; use FakeDb from test_shift_papers.py.",
+  "rca_of_issue": "NaN/Inf: jl_transport.Upstream.json() = json.loads(content), which accepts the non-standard tokens NaN/Infinity/-Infinity as floats. _whole does `value == int(value)` and _stamp does `int(value)` without a finiteness check, so int(nan) raises ValueError and int(inf) raises OverflowError. This happens inside site_rows, which is called without a per-row try: in sync_site the whole pass aborts and in mine_of the request returns 500. Mitigation: `math.isfinite(value)` in both helpers."
+}
