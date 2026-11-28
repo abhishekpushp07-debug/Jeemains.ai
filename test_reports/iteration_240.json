@@ -1,0 +1,24 @@
+{
+  "summary": "Independent adversarial testing of Pocket 4 (JEELIVE.AI Matched auto-intake of 2027 Jan Attempt papers). Wrote /app/backend/tests/matched_intake_adv_t1_267.py with 20 adversarial checks that matched_intake_iso266 (53/53) does not cover. 20/20 PASS. Re-ran intake_ui.sh independently: 21/21 PASS on desktop and 390 px. No console errors, no failed API calls, no horizontal overflow. No backend or frontend issues surfaced; the two faults the main agent had already fixed (/summary + /papers both answer syncing; every finished AI step resets tries) hold up under the new adversarial pressure.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/matched_intake_adv_t1_267.py",
+    "/root/p2/ui266.log"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "matched_intake.retry() calls A.kick() unconditionally even when modified_count==0; harmless but wakes the worker for no reason. Not a bug, worth a note.",
+    "matched_intake.left() treats any non-'published' status (including 'scheduled' if the website ever uses that word literally) as 'draft'. Today the website writes status='published' with a future start_at for scheduled papers so this is fine, but if the status vocabulary ever grows the function needs to grow with it."
+  ],
+  "updated_files": [
+    "/app/backend/tests/matched_intake_adv_t1_267.py (NEW, 20 adversarial checks, PASS 20/20)"
+  ],
+  "success_rate": {"backend": "100% (adversarial 20/20; existing matched_intake_iso266 53/53 confirmed by main agent)", "frontend": "100% (ui_matched_intake266 21/21 re-run)"},
+  "test_credentials": "No permanent credentials. Owner/student sessions made in-harness via attempt_iso264.staff('owner') / student('phone') / client(). Browser bridge writes owner cookie to /tmp/uibridge266/bridge.json.",
+  "seed_data_creation": "All seeding is inside the throw-away isolated DB (tejas_isolated_*). The adversarial suite adds TEST_SCH, TEST_PAR, TEST_DBO, TEST_MOV, TEST_MA, TEST_MB, TEST_NMA, TEST_MMA, TEST_LIM, TEST_OLD_ADV; the DB is dropped at the end.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Pocket 4 Matched intake is solid. Adversarial coverage added by this run: Scheduled paper (future start_at), Live->Draft->Live round-trip keeps reads/no new AI call, two parallel GET /papers on a fresh paper (one gets the intake lease and the other answers syncing=true; exactly one record per question in the end), 'Dobara' on a paper with nothing stopped returns {queued: 0} and reads nothing again, 'Dobara' while AI switch Off keeps the questions queued with why='switch', question numbers moved up/down the paper without text change is not re-read, two memory-based papers same shift (Live over Off), NTA paper moved to Library frees the memory-based paper to count, daily AI allowance (ai_daily=0) shows a non-'switch' reason and marks nothing failed, hand-added old PYQ is never changed by intake or 15-minute run, every /api/admin/matched/* route 403 to student and 401 to anonymous, /api/attempt-papers/jan-2027 never leaks Matched fields (counted/work/pairs/site/stand_in/stopped), ladder never counts a gone paper. Run: cd /app/backend && bash tests/runners/solo.sh python -u tests/matched_intake_adv_t1_267.py (about 25 s).",
+  "rca of the issue": "N/A - no new bugs found."
+}
