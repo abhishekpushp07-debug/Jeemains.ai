@@ -1,9 +1,11 @@
-// Matched › Real papers: a website JEE Main PYQ paper is registered as memory-based or NTA; AI reads it once; the owner passes or removes each pair.
+// Matched › Real papers: the 2027 Jan Attempt papers come in by themselves (MatchedAuto); an old PYQ paper is added by hand for rehearsal.
+// AI reads each question once; the owner passes or removes each pair.
 import React,{useCallback,useEffect,useState} from 'react';
 import {Loader2,RotateCcw} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post,put} from '../../../lib/api';
 import {ErrorBox} from '../../../components/Shared';
+import {AutoRow} from './MatchedAuto';
 
 const GRADES=['A','B','C1','C2','D','E'];
 const NAME={A:'Same question',B:'Twin',C1:'Mirror',C2:'Close variant',D:'Same concept',E:'Not a match'};
@@ -21,10 +23,10 @@ function Detail({id}){
  useEffect(()=>{load();},[load]);
  if(!d)return <p className="ch-muted"><Loader2 size={14} className="spin"/>…</p>;
  const again=async rid=>{try{await post(`/admin/matched/reals/${rid}/reread`);load();}catch(e){toast.error(e.message);}};
- return <table className="mt-table" data-testid="matched-paper-detail"><thead><tr><th>Q</th><th>Subject</th><th>Haal</th><th>Chapter · topic</th><th>Jodiyan</th><th/></tr></thead>
+ return <div className="mt-scroll"><table className="mt-table" data-testid="matched-paper-detail"><thead><tr><th>Q</th><th>Subject</th><th>Haal</th><th>Chapter · topic</th><th>Jodiyan</th><th/></tr></thead>
   <tbody>{d.reals.map(r=><tr key={r.id}><td>{r.number}</td><td>{r.subject}</td><td>{r.stage}</td><td>{r.path?.family||'—'} · {r.path?.topic||''}</td>
    <td>{r.pairs.length?<ul className="mt-list">{r.pairs.map(p=><Pair key={p.id} p={p} done={load}/>)}</ul>:<span className="ch-muted">{r.stage==='done'?'Koi nahi':'—'}</span>}</td>
-   <td><button type="button" className="mt-icon" onClick={()=>again(r.id)} aria-label="AI dobara padhe" data-testid={'matched-real-reread-'+r.id}><RotateCcw size={14}/></button></td></tr>)}</tbody></table>;
+   <td><button type="button" className="mt-icon" onClick={()=>again(r.id)} aria-label="AI dobara padhe" data-testid={'matched-real-reread-'+r.id}><RotateCcw size={14}/></button></td></tr>)}</tbody></table></div>;
 }
 
 function Row({p,refresh}){
@@ -47,7 +49,15 @@ export default function MatchedPapers({refresh:outer}){
  const [d,setD]=useState(null),[error,setError]=useState(''),[tick,setTick]=useState(0);
  const refresh=()=>{setTick(t=>t+1);outer();};
  useEffect(()=>{api('/admin/matched/papers').then(setD).catch(e=>setError(e.message));},[tick]);
- return <div data-testid="matched-papers"><p className="ch-muted">Website ka JEE Main PYQ paper (Previous papers mein upload hua) yahan jodiye. Ek shift ka NTA paper aate hi count usi se hota hai.</p><ErrorBox error={error}/>
-  {!d?<p className="ch-muted"><Loader2 size={15} className="spin"/>…</p>:d.items.length?<ul className="mt-list">{d.items.map(p=><Row key={p.set_id} p={p} refresh={refresh}/>)}</ul>:<p className="ch-muted" data-testid="matched-no-papers">Website par abhi koi JEE Main PYQ paper nahi.</p>}
+ useEffect(()=>{if(!d?.syncing&&!d?.auto?.some(p=>p.counted&&p.work.waiting>0&&!p.why))return undefined;const t=setTimeout(()=>setTick(x=>x+1),4000);return()=>clearTimeout(t);},[d]);
+ if(!d)return <div data-testid="matched-papers"><ErrorBox error={error}/>{!error&&<p className="ch-muted"><Loader2 size={15} className="spin"/>…</p>}</div>;
+ const auto=d.auto||[];
+ return <div data-testid="matched-papers"><ErrorBox error={error}/>
+  <h2 className="ch-h2">2027 Jan Attempt ke paper</h2>
+  <p className="ch-muted">Master › JEE Main › 2027 Jan Attempt ka paper test bante hi (Live, Scheduled ya Off) yahan apne aap aata hai; koi button nahi dabana. AI har sawaal ek hi baar padhta hai. Ek shift ka NTA paper aate hi ginti usi se hoti hai.</p>
+  {auto.length?<ul className="mt-list" data-testid="matched-auto-list">{auto.map(p=><AutoRow key={p.set_id} p={p} refresh={refresh} Detail={Detail}/>)}</ul>:<p className="ch-muted" data-testid="matched-no-auto">Abhi 2027 Jan Attempt ka koi paper test nahi bana.</p>}
+  <h2 className="ch-h2">Purane PYQ paper (rehearsal)</h2>
+  <p className="ch-muted">Website ka purana JEE Main PYQ paper (PYQ Papers mein upload hua) yahan haath se jodiye. Ek shift ka NTA paper aate hi count usi se hota hai.</p>
+  {d.items.length?<ul className="mt-list">{d.items.map(p=><Row key={p.set_id} p={p} refresh={refresh}/>)}</ul>:<p className="ch-muted" data-testid="matched-no-papers">Website par abhi koi JEE Main PYQ paper nahi.</p>}
  </div>;
 }

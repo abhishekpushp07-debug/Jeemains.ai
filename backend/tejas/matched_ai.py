@@ -1,6 +1,6 @@
 """Matched: AI reads each question once. An AITS question is read when its mock is on the website (its card has joined): the AI writes
-its fingerprint from the question itself, with Source A's solution as data. A real JEE Main question (a website PYQ paper the owner
-registered as memory-based or NTA) gets one read-and-tag call, one shortlist call against at most 40 AITS cards and one deep check of at
+its fingerprint from the question itself, with Source A's solution as data. A real JEE Main question (a paper of the 2027 Jan Attempt
+that matched_intake took in, or an old PYQ paper the owner added by hand) gets one read-and-tag call, one shortlist call against at most 40 AITS cards and one deep check of at
 most 5; the server grades (rule v1). A read is kept by its content key and never repeated unless the question changes or the owner asks.
 Own daily allowance (owner setting) and own two workers: the students' AI budget and workers are never used."""
 import asyncio
@@ -214,6 +214,17 @@ def _paths(value, subject, alias):
     return out
 
 
+async def _step(r, to, fields):
+    """One finished step of a real question, written only while it still stands where this worker took it. Put aside for its shift
+    meanwhile (matched_intake parks it): the step is kept and it stays aside. Changed or gone meanwhile: nothing is written. True when it goes on."""
+    fields = {**fields, 'tries': 0, 'updated_at': now()}   # the step went through: the next one has its own two tries
+    done = await S.col('reals').update_one({'_id': r['_id'], 'stage': r['stage']}, {'$set': {**fields, 'stage': to}})
+    if not done.matched_count:
+        await S.col('reals').update_one({'_id': r['_id'], 'stage': 'parked', 'back': r['stage']}, {'$set': {**fields, 'back': to}})
+    r['tries'] = 0
+    return bool(done.matched_count)
+
+
 async def _read_real(r, alias):
     q = await _question(r['set_id'], r['qid'])
     if not q:
@@ -232,8 +243,7 @@ async def _read_real(r, alias):
             'alt_families': [S.family_of(alias, r['subject'], _text(x, 200)) for x in (value.get('alt_families') or [])[:2] if _text(x)],
             'fingerprint': fp, 'words': fp_words(fp) + G.words(value.get('stem')), 'problems': [_text(p, 300) for p in (value.get('problems') or [])[:6]],
             'at': now(), 'version': VERSION, **meta}
-    await S.col('reals').update_one({'_id': r['_id']}, {'$set': {'read': read, 'stage': 'read', 'tries': 0, 'updated_at': now()}})
-    return read
+    return read if await _step(r, 'read', {'read': read}) else None
 
 
 async def cards_of(subject):
@@ -256,7 +266,7 @@ async def _shortlist(r, pool_cards):
     pool = G.pool(set(read['words']), fams, [(k, w, f) for k, w, f, _ in pool_cards])
     by = {k: c for k, _, _, c in pool_cards}
     if not pool:
-        await S.col('reals').update_one({'_id': r['_id']}, {'$set': {'stage': 'done', 'shortlist': [], 'pool': 0, 'updated_at': now()}})
+        await _step(r, 'done', {'shortlist': [], 'pool': 0})
         return []
     text = json.dumps({'real': {k: read.get(k) for k in ('stem', 'options', 'visual', 'fingerprint')}, 'aits_cards': [_line(by[k]) for k, _, _ in pool]}, ensure_ascii=False)
     value, _ = await ask(SHORTLIST, text)
@@ -267,9 +277,8 @@ async def _shortlist(r, pool_cards):
         if hit and hit[1] not in seen and len(picks) < G.POOL['shortlist_max']:
             seen.add(hit[1])
             picks.append({'card': hit[1], 'pool_rank': hit[0] + 1, 'route': hit[2], 'why': _text(p.get('why'), 300)})
-    await S.col('reals').update_one({'_id': r['_id']}, {'$set': {'stage': 'shortlisted' if picks else 'done', 'shortlist': picks, 'pool': len(pool),
-                                                                 'none_reason': _text(value.get('none_reason'), 300), 'updated_at': now()}})
-    return picks
+    went = await _step(r, 'shortlisted' if picks else 'done', {'shortlist': picks, 'pool': len(pool), 'none_reason': _text(value.get('none_reason'), 300)})
+    return picks if went else []
 
 
 async def _aits_full(key):
@@ -304,7 +313,7 @@ async def _deep(r, paper):
                              'why': p['why'], 'status': 'SUGGESTED', 'owner_grade': None, 'note': '', 'created_at': t, 'revision': 0}}, upsert=True))
     if ops:
         await S.col('pairs').bulk_write(ops, ordered=False)
-    await S.col('reals').update_one({'_id': r['_id']}, {'$set': {'stage': 'done', 'checked': len(ops), 'updated_at': now()}})
+    await _step(r, 'done', {'checked': len(ops)})
 
 
 async def _real_next():
@@ -339,7 +348,7 @@ async def run_real(r, paper, alias, pools):
 
 async def _real_failed(r):
     tries = r.get('tries', 0) + 1
-    await S.col('reals').update_one({'_id': r['_id']}, {'$set': {'tries': tries, 'updated_at': now(), **({'stage': 'failed', 'failed_stage': r['stage']} if tries >= 2 else {})}})
+    await S.col('reals').update_one({'_id': r['_id'], 'stage': r['stage']}, {'$set': {'tries': tries, 'updated_at': now(), **({'stage': 'failed', 'failed_stage': r['stage']} if tries >= 2 else {})}})
 
 
 # ---------- the worker ----------

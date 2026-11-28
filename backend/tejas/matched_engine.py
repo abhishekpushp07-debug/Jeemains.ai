@@ -1,5 +1,6 @@
-"""Matched: the real JEE Main papers and the count. A real paper is a website PYQ paper the owner registers as memory-based or NTA; an
-exam shift is counted once, by its NTA paper when there is one. A mock's count: for each AITS question the strongest rung it reaches
+"""Matched: the real JEE Main papers and the count. A real paper is a paper of the 2027 Jan Attempt (matched_intake brings it in by
+itself) or an old website PYQ paper the owner adds by hand as memory-based or NTA (rehearsal); an exam shift is counted once, by its
+NTA paper when there is one. A mock's count: for each AITS question the strongest rung it reaches
 with any counted real question (the AI grade of a checked pair, else what the tags say: same subtopic, topic or chapter), then the gate
 of matched_grade.mock_view. An AITS day after the shift counts like any other. Only tejas_matched_* is written."""
 import time
@@ -9,13 +10,15 @@ from pymongo import ReturnDocument, UpdateOne
 from . import matched_grade as G
 from . import matched_rubric as R
 from . import matched_store as S
+from .attempt_papers import ATTEMPTS
 from .book_store import identity
 from .db import audit, db, now
 
 ORIGINS = ('memory', 'nta')
 PAIR_STATES = ('SUGGESTED', 'CONFIRMED', 'REMOVED')
 _cache = {'at': 0, 'key': None, 'value': None}
-SETS = {'test_kind': 'pyq', 'exam': 'JEE Main', 'is_deleted': {'$ne': True}}
+# Papers added by hand (rehearsal). An attempt's own papers (2027 Jan) are not in this list: matched_intake brings them in by itself.
+SETS = {'test_kind': 'pyq', 'exam': 'JEE Main', 'is_deleted': {'$ne': True}, 'catalog_section_id': {'$nin': list(ATTEMPTS)}}
 
 
 def subject_of(q):
@@ -24,7 +27,9 @@ def subject_of(q):
 
 
 def paper_view(p):
-    return {'set_id': p['_id'], **{k: p.get(k) for k in ('title', 'date', 'shift', 'origin', 'on', 'questions', 'created_at', 'updated_at')}}
+    site = p.get('site') or {}
+    return {'set_id': p['_id'], **{k: p.get(k) for k in ('title', 'date', 'shift', 'origin', 'on', 'questions', 'created_at', 'updated_at')},
+            'auto': bool(p.get('auto')), 'site': {'state': site.get('state') or '', 'gone': bool(site.get('gone')), 'why': site.get('why') or ''}}
 
 
 async def candidates():
@@ -73,6 +78,8 @@ async def change_paper(set_id, on, origin, actor):
     p = await S.col('papers').find_one({'_id': set_id})
     if not p:
         raise LookupError('Yeh paper Matched mein nahi hai.')
+    if origin and p.get('auto'):
+        raise ValueError('Is paper ki kism uski apni row se badalti hai: Master › JEE Main › 2027 Jan Attempt › Pehchaan. Matched khud usi ke saath chalta hai.')
     upd = {'updated_at': now(), 'by': actor, **({'on': on} if on is not None else {}), **({'origin': origin} if origin else {})}
     await S.col('papers').update_one({'_id': set_id}, {'$set': upd})
     if origin and origin != p.get('origin'):
@@ -95,7 +102,7 @@ async def paper_detail(set_id):
         x['grade'] = x.get('owner_grade') or x.get('machine_grade')
         pairs.setdefault(x['real'], []).append(x)
     reals = []
-    async for r in S.col('reals').find({'paper': set_id}, {'read.paths': 1, 'read.fingerprint.F1': 1, 'read.key_agrees': 1, 'read.problems': 1, 'number': 1,
+    async for r in S.col('reals').find({'paper': set_id, 'stage': {'$ne': 'gone'}}, {'read.paths': 1, 'read.fingerprint.F1': 1, 'read.key_agrees': 1, 'read.problems': 1, 'number': 1,
                                                           'subject': 1, 'format': 1, 'stage': 1, 'pool': 1, 'shortlist': 1, 'tries': 1}).sort('number', 1):
         mine = sorted(pairs.get(r['_id'], []), key=lambda x: G.GRADES.index(x['grade']) if x['grade'] in G.GRADES else 9)
         reals.append({**{k: r.get(k) for k in ('number', 'subject', 'format', 'stage', 'pool', 'tries')}, 'id': r['_id'],
@@ -132,17 +139,34 @@ def card_paths(c, subject, alias):
     return out
 
 
-async def counted_papers():
-    """One paper per exam shift: its NTA paper when one is registered and on, else its memory-based paper(s)."""
+def standing(ps):
+    """The papers that count for one exam shift, among those the owner keeps in the count. Papers added by hand: the NTA paper(s), else the
+    memory-based one(s). An attempt's own papers: exactly one that is still a test on the website; NTA before memory-based, then the one
+    that is Live, then the newest."""
+    there = [p for p in ps if p.get('auto') and not (p.get('site') or {}).get('gone')]
+    if there:
+        return [max(there, key=lambda p: (p.get('origin') == 'nta', (p.get('site') or {}).get('state') == 'live', (p.get('site') or {}).get('at') or 0, p['_id']))]
+    hand = [p for p in ps if not p.get('auto')]
+    return [x for x in hand if x.get('origin') == 'nta'] or hand
+
+
+def counted(papers):
     by = {}
-    async for p in S.col('papers').find({'on': True}):
-        by.setdefault((p.get('date'), p.get('shift')), []).append(p)
-    return [p for ps in by.values() for p in ([x for x in ps if x.get('origin') == 'nta'] or ps)]
+    for p in papers:
+        if p.get('on'):
+            by.setdefault((p.get('date'), p.get('shift')), []).append(p)
+    return [p for ps in by.values() for p in standing(ps)]
+
+
+async def counted_papers():
+    """One paper per exam shift: see standing()."""
+    return counted([p async for p in S.col('papers').find({'on': True})])
 
 
 async def ladder(fresh=False):
     st = await S.settings()
-    marks = sorted([(p['_id'], p.get('on'), p.get('origin'), p.get('date'), p.get('shift')) async for p in S.col('papers').find({}, {'on': 1, 'origin': 1, 'date': 1, 'shift': 1})])
+    marks = sorted([(p['_id'], p.get('on'), p.get('origin'), p.get('date'), p.get('shift'), repr(p.get('site')))
+                    async for p in S.col('papers').find({}, {'on': 1, 'origin': 1, 'date': 1, 'shift': 1, 'site.gone': 1, 'site.mark': 1})])
     key = (st['revision'], tuple(marks), await S.col('pairs').estimated_document_count(), await S.col('reals').estimated_document_count())
     if not fresh and _cache['key'] == key and time.monotonic() - _cache['at'] < 15:
         return _cache['value']
@@ -150,7 +174,8 @@ async def ladder(fresh=False):
     ids, alias = [p['_id'] for p in papers], await S.aliases()
     keys = {s: {'S': set(), 'T': set(), 'F': set()} for s in R.SUBJECTS}
     reals = {}
-    async for r in S.col('reals').find({'paper': {'$in': ids}, 'read.paths': {'$exists': True}}, {'subject': 1, 'read.paths': 1, 'paper': 1}):
+    # 'gone': a question that changed or left its paper since it was read (matched_intake); its read and its pairs are kept but not counted
+    async for r in S.col('reals').find({'paper': {'$in': ids}, 'read.paths': {'$exists': True}, 'stage': {'$ne': 'gone'}}, {'subject': 1, 'read.paths': 1, 'paper': 1}):
         reals[r['_id']] = r
         k = keys.get(r['subject'])
         for p in r['read']['paths'] if k else []:
@@ -164,7 +189,7 @@ async def ladder(fresh=False):
     best, real_best = {}, {}
     async for p in S.col('pairs').find({'paper': {'$in': ids}, 'status': {'$ne': 'REMOVED'}}, {'card': 1, 'machine_grade': 1, 'owner_grade': 1, 'real': 1}):
         g = p.get('owner_grade') or p.get('machine_grade')
-        if g in G.LADDER:
+        if g in G.LADDER and p['real'] in reals:
             best[p['card']] = G.better(best.get(p['card']), g)
             real_best[p['real']] = G.better(real_best.get(p['real']), g)
     tiers = {m: {} for m in range(1, R.MOCKS + 1)}

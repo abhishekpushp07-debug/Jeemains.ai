@@ -28,3 +28,9 @@
 - Fix: `tests/runners/solo.sh` (and its copy /root/p2/solo.sh) now raises the limit itself (`prlimit … --nofile=65536:1048576`) before it starts anything. Always start suites through solo.sh.
 - Two throw-away databases are still there from older failing suites (`tejas_isolated_book170_19f082e9`, `tejas_isolated_window177_66e69d`). Not dropped: that needs the owner's word.
 
+
+## 2026-11-28 night — Pocket 4 (Matched intake)
+- A page that starts work under a lease must be told when another request holds that lease. The Matched first page asked for /summary twice at once (React runs the effect twice in dev); one request held the `intake` lease and did the join, the other answered "0 card jude" and was the one the page kept. Fix: /summary and /papers answer `syncing: true` when the lease was held, and the page asks again in 4 s. Seen as 1 failing line in ui266 (20/21), then 21/21 three times.
+- A finished AI step must set `tries` back to 0 in ONE place (`matched_ai._step`), in the record and in the worker's copy. Before, only the read did, so one bad reply at the shortlist plus one at the deep check stopped a question that never had two bad replies at one step. Check Y in tests/matched_intake_iso266.py.
+- Flake, cause NOT proven: upload_delete_edge235 check 4B failed once (23:07 UTC, tries went 1 -> 3) inside the 71-suite run and passed 21/21 three times straight after, and in all 8 earlier logs. Reading only: `book_delete.sweep` puts `lease_until` back to 0 when a clean-up fails, so the second of two parallel `resume()` calls can claim it once the first has already failed. Pocket 4 did not change book_delete.py; no code changed for it. Failing log: /root/p2/in_reg_upload_delete_edge235.log.
+

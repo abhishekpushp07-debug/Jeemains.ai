@@ -8,6 +8,7 @@ from pydantic import Field
 
 from . import matched_ai as A
 from . import matched_engine as E
+from . import matched_intake as I
 from . import matched_rubric as R
 from . import matched_store as S
 from .auth import owner
@@ -72,7 +73,8 @@ CONTRACTS = {f'matched_api.{name}': (_OWN, tier, mode) for name, tier, mode in (
     ('issue_list', 'normal', 'read'), ('issue_change', 'control', 'revision_checked_update'), ('ladder_view', 'normal', 'read'),
     ('paper_list', 'normal', 'read'), ('paper_new', 'control', 'upsert_by_paper'), ('paper_change', 'control', 'replace_fields_audited'),
     ('paper_view', 'normal', 'read'), ('reread_real', 'control', 'idempotent_flag'), ('pair_change', 'control', 'revision_checked_update'),
-    ('settings_change', 'control', 'revision_checked_update'), ('ai_run', 'control', 'single_flight_lease'))}
+    ('settings_change', 'control', 'revision_checked_update'), ('ai_run', 'control', 'single_flight_lease'),
+    ('paper_retry', 'control', 'idempotent_flag'))}
 MODELS = {'matched_api.new_file': NewFile, 'matched_api.edit_field': FieldEdit, 'matched_api.issue_change': IssueChange,
           'matched_api.settings_change': SettingsChange, 'matched_api.paper_new': PaperNew, 'matched_api.paper_change': PaperChange,
           'matched_api.pair_change': PairChange}
@@ -98,8 +100,9 @@ def _key(key):
 
 @router.get('/summary')
 async def summary_view(u=Depends(owner)):
+    took = await I.safe_sync()
     A.kick()
-    return {**await S.summary(), 'ai': await A.status()}
+    return {**await S.summary(), 'ai': await A.status(), 'aits': await I.aits_line(), 'syncing': took is None}  # syncing: the page asks again in a moment
 
 
 @router.post('/files')
@@ -215,7 +218,13 @@ async def ladder_view(u=Depends(owner)):
 
 @router.get('/papers')
 async def paper_list(u=Depends(owner)):
-    return {'items': await E.candidates()}
+    took = await I.safe_sync()
+    return {'items': await E.candidates(), 'auto': await I.rows(), 'syncing': took is None}
+
+
+@router.post('/papers/{set_id}/retry')
+async def paper_retry(set_id: str, u=Depends(owner)):
+    return await guard(I.retry(set_id, u['id']))
 
 
 @router.post('/papers')
@@ -225,7 +234,9 @@ async def paper_new(body: PaperNew, u=Depends(owner)):
 
 @router.put('/papers/{set_id}')
 async def paper_change(set_id: str, body: PaperChange, u=Depends(owner)):
-    return await guard(E.change_paper(set_id, body.on, body.origin, u['id']))
+    out = await guard(E.change_paper(set_id, body.on, body.origin, u['id']))
+    await I.safe_sync()   # the paper that stands for the shift may be another one now
+    return out
 
 
 @router.get('/papers/{set_id}')

@@ -163,7 +163,7 @@ async def student_live(pw):
         await page.get_by_test_id('attempt-paper-list').wait_for(timeout=30000)
         say('list: one card a shift, newest date first', await cards(page) == ['attempt-paper-TEST_M2', 'attempt-paper-TEST_M1'] and (await text(page, 'attempt-total')).lower() == '2 papers', (await cards(page), await text(page, 'attempt-total')))  # the site's badges capitalise their words
         say('list: date, shift, kind, questions, time and marks on the card', '22 January 2027' in await text(page, 'attempt-paper-date-TEST_M1') and await text(page, 'attempt-shift-TEST_M1') == 'Shift 1'
-            and await text(page, 'attempt-origin-TEST_M1') == 'Memory-based' and all(x in await text(page, 'attempt-paper-meta-TEST_M1') for x in ('3 questions', '180 min', '+4 / −1')),
+            and await text(page, 'attempt-origin-TEST_M1') == 'Memory-based' and all([x in await text(page, 'attempt-paper-meta-TEST_M1') for x in ('3 questions', '180 min', '+4 / −1')]),
             await text(page, 'attempt-paper-TEST_M1'))
         say('list: the memory-based line', await text(page, 'attempt-memory-note-TEST_M1') == 'Students ki yaad se bana paper. NTA ka paper aate hi badal jayega.')
         say('list: the renamed paper shows its new shift', await text(page, 'attempt-shift-TEST_M2') == 'Shift 1' and '24 January 2027' in await text(page, 'attempt-paper-date-TEST_M2'))

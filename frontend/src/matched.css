@@ -59,6 +59,12 @@
 .mt-fp { display:grid; gap:4px; font-size:13.5px; list-style:none; padding:0; }
 .mt-pair { display:grid; gap:4px; font-size:13px; }
 .mt-issue input { width:100%; }
+.mt-aits { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; border-radius:16px; border:1px solid var(--line); background:var(--surface-card); font-size:14px; }
+.mt-aits p { margin:0; min-width:0; flex:1 1 280px; }
+.mt-auto-line { margin:8px 0 0; font-size:15px; }
+.mt-stops { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px; margin-top:8px; font-size:13px; }
+.mt-stops ul { display:grid; gap:2px; list-style:none; padding:0; margin:0; min-width:0; }
+.mt-list .mt-say { margin-top:8px; }
 @media (max-width:640px) {
  .mt-table { font-size:12.5px; }
  .mt-table th,.mt-table td { padding:6px; }

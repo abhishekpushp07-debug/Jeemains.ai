@@ -9,7 +9,7 @@ import json
 from datetime import datetime
 
 # Use the public backend URL from frontend .env
-BASE_URL = "https://jlive-ceo-inspect--0x57uoje.preview.emergentagent.com"
+BASE_URL = "https://jlive-matched--4gppsacg.preview.emergentagent.com"
 API_PREFIX = "/api"
 ADMIN_PREFIX = "/api/admin/jea"
 
