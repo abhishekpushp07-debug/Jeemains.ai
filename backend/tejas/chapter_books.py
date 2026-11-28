@@ -178,9 +178,11 @@ async def process_book(identity):
                 p=Path(directory)/'book.pdf';p.write_bytes(raw)
                 result=await organise_pdfs(p,chapter_book=True)
             if result.get('exam')=='JEE Main':
+                from .chapter_time import chapter_minutes
                 result['source_minutes']=result['minutes']
                 result['minutes']={'Physics':90,'Mathematics':120,'Chemistry':70}[result['subject']]
-                for chapter in result['chapters']: chapter['minutes']=result['minutes']
+                # each chapter's own time by the ratio (owner 28 Nov), 180 at most
+                for chapter in result['chapters']: chapter['minutes']=chapter_minutes(result['subject'],len(chapter['questions'])) or result['minutes']
             dest=r.get('destination')
             from .structure import RULE_EXAMS
             if dest and dest['exam_key'] in RULE_EXAMS and dest['exam_key']!=result.get('exam','BITSAT'):
@@ -195,7 +197,7 @@ async def process_book(identity):
                         for ref in q[key]:ref['file_id']=r['source']['id']
                 exam=result.get('exam','BITSAT')
                 worked=result.get('solution_kind')=='supplied_worked'
-                rules=valid_rules({'minutes':result.get('minutes',60),'correct':4 if exam=='JEE Main' else 3,'wrong':-1,'skipped':0})
+                rules=valid_rules({'minutes':c.get('minutes',result.get('minutes',60)),'correct':4 if exam=='JEE Main' else 3,'wrong':-1,'skipped':0})
                 rules['numeric_rule']='MCQ and integer responses both score +4 correct, −1 wrong and 0 unanswered. Teaching-rubric marks do not affect test scores.' if exam=='JEE Main' else 'Single-correct MCQ: select A, B, C or D. No numeric-entry questions.'
                 evidence=independent_evidence(r['source']['sha256'],parsed_sha,c,result['subject'])
                 s={'id':sid,'chapter_book_id':identity,'chapter_number':c['number'],'chapter_subject':result['subject'],
@@ -208,6 +210,7 @@ async def process_book(identity):
                 if dest:
                     s.update(catalog_section_id=dest['section_id'])
                     if dest['exam_key'] not in RULE_EXAMS:s['exam']=dest['exam_key']
+                if s['exam']=='JEE Main':s['minutes_rule']='ratio-v1'
                 await sets.update_one({'id':sid},{'$setOnInsert':s},upsert=True)
             await books.update_one(fence,{'$set':{'status':'ready','subject':result['subject'],'pages':result['pages'],'parsed_sha256':parsed_sha,
                 'exam':result.get('exam','BITSAT'),'minutes':result.get('minutes',60),'solution_kind':result.get('solution_kind','answer_key_only'),
