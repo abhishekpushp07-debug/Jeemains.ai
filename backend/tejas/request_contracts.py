@@ -24,13 +24,31 @@ class EmptyPayload(Payload):
     pass
 
 
+class MisfireCounts(Payload):
+    Physics: int = Field(default=0, ge=-100000, le=100000)
+    Chemistry: int = Field(default=0, ge=-100000, le=100000)
+    Mathematics: int = Field(default=0, ge=-100000, le=100000)
+
+
+ChapterNames = list[Annotated[str, Field(max_length=200)]] | None
+
+
+class MisfireChapters(Payload):
+    Physics: ChapterNames = Field(default=None, max_length=100)
+    Chemistry: ChapterNames = Field(default=None, max_length=100)
+    Mathematics: ChapterNames = Field(default=None, max_length=100)
+
+
 class ChoicePaperPayload(Payload):
-    """Door C of Student Choice; the business checks (and their plain sentences) live in choice.make_paper."""
+    """Door C of Student Choice; the business checks (and their plain sentences) live in choice.make_paper.
+    counts/chapters: mode "misfire" only (misfire_mock.make)."""
     exam: str = Field(max_length=40)
     request_key: str = Field(min_length=1, max_length=200)
     mode: str = Field(max_length=20)
     question_ids: list[Annotated[str, Field(max_length=120)]] | None = Field(default=None, max_length=400)
     count: int | None = Field(default=None, ge=-100000, le=100000)
+    counts: MisfireCounts | None = None
+    chapters: MisfireChapters | None = None
 
 
 class ChoiceMinutes(Payload):
@@ -47,6 +65,8 @@ class ChoiceSettingsPayload(Payload):
     max_per_subject: int | None = Field(default=None, ge=-1000, le=1000)
     minutes_per_question: ChoiceMinutes
     daily_limit: int = Field(ge=-1000, le=1000)
+    misfire: bool | None = None
+    misfire_daily_limit: int | None = Field(default=None, ge=-1000, le=1000)
 
 
 class CompareAttemptsPayload(Payload):

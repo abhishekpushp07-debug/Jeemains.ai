@@ -72,6 +72,7 @@ from tejas import (
     contacts,
     series_insights,
     choice,
+    misfire_mock,
 )
 from tejas.db import indexes, client
 from tejas.contracts import EnvelopeResponse, error_response, request_id
@@ -325,6 +326,7 @@ for module in [
     contacts,
     series_insights,
     choice,
+    misfire_mock,
 ]:
     app.include_router(module.router)
 

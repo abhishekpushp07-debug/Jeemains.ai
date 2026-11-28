@@ -57,7 +57,8 @@ async def sync(u):
     """Takes in up to BATCH new graded papers; returns how many are still waiting."""
     from .attempts import owned, delivered
     from .canonical import database_now
-    recent = await attempts.find({'user_id': u['id'], 'status': 'completed', 'mode': {'$nin': ['preview', 'retry']}, 'set_deleted': {'$ne': True}},
+    recent = await attempts.find({'user_id': u['id'], 'status': 'completed', 'mode': {'$nin': ['preview', 'retry']}, 'set_deleted': {'$ne': True},
+                                  'test_kind': {'$ne': 'misfire'}},  # a Misfire Mock never adds to the list or the chapter report
                                  {'_id': 0, 'id': 1, 'series_id': 1, 'competition_end': 1}).sort('submitted_at', -1).limit(300).to_list(300)
     ids = [r['id'] for r in recent]
     done = {r['_id'] for r in await synced.find({'_id': {'$in': ids}}, {'_id': 1}).to_list(len(ids))}
@@ -84,6 +85,11 @@ async def sync(u):
             await synced.update_one({'_id': aid}, {'$set': {'user_id': u['id'], 'at': now()}}, upsert=True)
         else:
             pending += 1
+    try:
+        from .misfire_mock import settle_waiting
+        await settle_waiting(u)
+    except Exception:  # noqa: BLE001  the list never fails for it; tried again on the next visit
+        pass
     return max(0, len(todo) - took - pending)
 
 

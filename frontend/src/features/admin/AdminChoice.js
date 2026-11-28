@@ -11,7 +11,7 @@ import {SHORT,SUBJECTS,minutesFor} from '../../lib/choice';
 import '../../choice.css';
 
 const asForm=s=>({pick:s.pick,random:s.random,max_questions:String(s.max_questions),max_per_subject:s.max_per_subject==null?'':String(s.max_per_subject),
- daily_limit:String(s.daily_limit),...Object.fromEntries(SUBJECTS.map(x=>[x,String(s.minutes[x])]))});
+ daily_limit:String(s.daily_limit),misfire:s.misfire===true,misfire_daily_limit:String(s.misfire_daily_limit??5),...Object.fromEntries(SUBJECTS.map(x=>[x,String(s.minutes[x])]))});
 
 function Num({label,value,onChange,testId,hint}){
  return <label className="ch-admin-field"><span>{label}</span><input inputMode="decimal" value={value} onChange={e=>onChange(e.target.value.replace(/[^0-9.]/g,'').slice(0,6))} data-testid={testId}/>{hint&&<small>{hint}</small>}</label>;
@@ -20,6 +20,17 @@ function Num({label,value,onChange,testId,hint}){
 function Stats({s}){
  return <div className="ch-admin-stats" data-testid="admin-choice-stats">{[['today','Aaj ke papers'],['creators_today','Aaj banane wale'],['total','Sab papers'],['creators','Sab students'],['pick','Chune sawaal'],['random','Random mock'],['started','Shuru hue']].map(([k,l])=>
   <div key={k}><strong data-testid={'admin-choice-stat-'+k}>{s[k]}</strong><span>{l}</span></div>)}</div>;
+}
+
+function MisfireMock({f,set,s}){
+ return <section className="ch-card ch-admin-form" data-testid="admin-misfire-mock"><h2 className="ch-h2">Misfire Mock</h2>
+  <p className="ch-muted">A student makes a timed JEE Main mock from his own open Misfire questions. Every right answer moves that question to "Samajh gaya". Off = website and app work exactly as before; mocks already made can still be finished.</p>
+  <div className="ch-admin-switch"><Switch checked={f.misfire} onCheckedChange={v=>set('misfire',v)} id="choice-misfire" data-testid="admin-misfire-switch"/><label htmlFor="choice-misfire"><b>Misfire Mock</b><small>Opens the Mock tab inside Misfire, on the website and in the app.</small></label></div>
+  <div className="ch-admin-grid"><Num label="Misfire Mocks a student may make a day" value={f.misfire_daily_limit} onChange={v=>set('misfire_daily_limit',v)} testId="admin-misfire-daily" hint="Separate from Student Choice · per IST day"/></div>
+  <p className="ch-muted">Minutes per question are the Student Choice minutes above. 25 + 25 + 25 questions = 180 min.</p>
+  <div className="ch-admin-stats" data-testid="admin-misfire-stats">{[['today','Aaj ke mocks'],['total','Sab mocks'],['creators','Sab students'],['finished','Result aaye']].map(([k,l])=>
+   <div key={k}><strong data-testid={'admin-misfire-stat-'+k}>{s?.[k]??0}</strong><span>{l}</span></div>)}</div>
+ </section>;
 }
 
 export default function AdminChoice(){
@@ -31,7 +42,8 @@ export default function AdminChoice(){
   setBusy(true);setError('');
   try{
    const body={expected_revision:d.settings.revision,pick:f.pick,random:f.random,max_questions:parseInt(f.max_questions,10)||0,max_per_subject:f.max_per_subject===''?null:parseInt(f.max_per_subject,10)||0,
-    daily_limit:parseInt(f.daily_limit,10)||0,minutes_per_question:Object.fromEntries(SUBJECTS.map(x=>[x,Number(f[x])||0]))};
+    daily_limit:parseInt(f.daily_limit,10)||0,minutes_per_question:Object.fromEntries(SUBJECTS.map(x=>[x,Number(f[x])||0])),
+    misfire:f.misfire,misfire_daily_limit:parseInt(f.misfire_daily_limit,10)||0};
    const r=await put('/admin/choice/jee-main',body);toast.success(r.message);setTick(v=>v+1);
   }catch(e){setError(e.message);}finally{setBusy(false);}
  }
@@ -54,6 +66,8 @@ export default function AdminChoice(){
    <button type="button" className="ch-btn" disabled={busy} onClick={save} data-testid="admin-choice-save">{busy?<Loader2 size={16} className="spin"/>:<Save size={16}/>}Save</button>
    <small className="ch-muted" data-testid="admin-choice-revision">Revision {d.settings.revision}{d.settings.updated_at?` · saved ${new Date(d.settings.updated_at*1000).toLocaleString('en-IN')}`:''}</small>
   </section>
+  <MisfireMock f={f} set={set} s={d.stats.misfire}/>
+  <button type="button" className="ch-btn" disabled={busy} onClick={save} data-testid="admin-misfire-save">{busy?<Loader2 size={16} className="spin"/>:<Save size={16}/>}Save</button>
   <section className="ch-card"><h2 className="ch-h2">Chapters students can choose from</h2><p className="ch-muted">Only live JEE Main chapter-wise tests appear; dropped and bonus questions are left out.</p>
    <div className="ch-admin-pool" data-testid="admin-choice-pool">{d.pool.map(s=><div key={s.name}><h3>{SHORT[s.name]} · {s.chapters.length} chapters · {s.chapters.reduce((n,c)=>n+c.count,0)} sawaal</h3>
     <ul>{s.chapters.map(c=><li key={c.id} data-testid={'admin-choice-chapter-'+c.id}><span>{c.number?c.number+'. ':''}{c.title}</span><small>{c.mcq} MCQ · {c.integer} num</small></li>)}</ul></div>)}</div>

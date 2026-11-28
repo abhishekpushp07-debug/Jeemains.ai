@@ -25,7 +25,8 @@ SUBJECTS = ('Physics', 'Chemistry', 'Mathematics')
 SHORT = {'Physics': 'Physics', 'Chemistry': 'Chemistry', 'Mathematics': 'Maths'}
 EXAMS = {'jee-main': 'JEE Main'}
 MINUTES = {'Physics': 2.4, 'Chemistry': 1.6, 'Mathematics': 3.2}
-DEFAULTS = {'pick': False, 'random': False, 'max_questions': 75, 'max_per_subject': None, 'minutes': MINUTES, 'daily_limit': 5}
+DEFAULTS = {'pick': False, 'random': False, 'max_questions': 75, 'max_per_subject': None, 'minutes': MINUTES, 'daily_limit': 5,
+            'misfire': False, 'misfire_daily_limit': 5}
 TOP, PAGE, MAX_PAGES, MAX_STEM, TEXT, DAY = 75, 50, 6, 4, 3000, 86400
 ID = re.compile(r'[A-Za-z0-9_-]{6,80}')
 KEY = re.compile(r'[A-Za-z0-9_-]{8,100}')
@@ -257,12 +258,14 @@ def stem_links(set_id, item, exp):
 
 @router.get('/choice/bank')
 async def bank(exam: str = Query('', max_length=40), u=Depends(current)):
-    """Which ways are open. 404 = both closed. Never 5xx: any trouble here reads as closed, so the app's chapter list never fails."""
+    """Which ways are open. 404 = all closed. Never 5xx: any trouble here reads as closed, so the app's chapter list never fails.
+    "misfire": true (Misfire Mock) is sent only while that switch is On, so with it Off the answer is exactly as before."""
     try:
         s = await settings_of(exam) if exam in EXAMS else None
-        if s and (s['pick'] or s['random']):
+        if s and (s['pick'] or s['random'] or s['misfire'] is True):
             return {'pick': bool(s['pick']), 'random': bool(s['random']), 'max_questions': int(s['max_questions']),
-                    'max_per_subject': s['max_per_subject'], 'minutes_per_question': dict(s['minutes'])}
+                    'max_per_subject': s['max_per_subject'], 'minutes_per_question': dict(s['minutes']),
+                    **({'misfire': True} if s['misfire'] is True else {})}
     except Exception:  # noqa: BLE001
         pass
     raise HTTPException(404, 'Student Choice abhi band hai.')
@@ -370,9 +373,10 @@ def draw(live, counts, cap):
     return out
 
 
-async def reserve(user_id, day, key, limit):
-    """One of today's papers for this student, counted once per request_key. False when today's papers are used up."""
-    _id = f'{user_id}:{day}'
+async def reserve(user_id, day, key, limit, scope=''):
+    """One of today's papers for this student, counted once per request_key. False when today's papers are used up.
+    scope ':misfire' keeps Misfire Mocks on their own count."""
+    _id = f'{user_id}:{day}{scope}'
     try:
         done = await days.update_one({'_id': _id, 'keys': {'$ne': key}, 'count': {'$lt': limit}},
                                      {'$inc': {'count': 1}, '$push': {'keys': key}, '$setOnInsert': {'user_id': user_id, 'day': day}}, upsert=True)
@@ -393,6 +397,9 @@ async def make_paper(data: ChoicePaperPayload, u=Depends(current)):
         raise HTTPException(422, NO_EXAM)
     if not KEY.fullmatch(data.request_key):
         raise HTTPException(422, BAD_KEY)
+    if data.mode == 'misfire':
+        from .misfire_mock import make
+        return await make(data, u)
     pid = paper_id(u['id'], data.request_key)
     found = await papers.find_one({'id': pid, 'user_id': u['id']}, {'_id': 0, 'id': 1})
     if found:
@@ -454,6 +461,10 @@ async def make_paper(data: ChoicePaperPayload, u=Depends(current)):
 
 # ------------------------------------------------------------------ the made paper, as attempts.py reads it
 
+SOURCES = {'choice': 'Student Choice: your own paper of JEE Main chapter-wise questions.',
+           'misfire': 'Misfire Mock: your own open Misfire questions, exactly as you saw them.'}
+LABELS = {'choice': 'JEE Main · Student Choice', 'misfire': 'JEE Main · Misfire Mock'}
+
 async def own_paper(id, u, projection=None):
     if not isinstance(id, str) or not ID.fullmatch(id):
         return None
@@ -461,9 +472,10 @@ async def own_paper(id, u, projection=None):
 
 
 def header_of(p):
+    kind = p.get('test_kind', 'choice')
     return {'id': p['id'], 'title': p['title'], 'exam': p['exam'], 'status': 'published', 'audience': 'all', 'rules': p['rules'],
-            'version': p.get('version', 1), 'revision': p.get('revision', 1), 'test_kind': 'choice', 'year': '',
-            'rights_report': bool(p.get('rights_report')), 'attribution': '', 'source': 'Student Choice: your own paper of JEE Main chapter-wise questions.',
+            'version': p.get('version', 1), 'revision': p.get('revision', 1), 'test_kind': kind, 'year': '',
+            'rights_report': bool(p.get('rights_report')), 'attribution': '', 'source': SOURCES[kind],
             'created_at': p['created_at']}
 
 
@@ -475,9 +487,11 @@ async def paper_page(id, u):
     blank = dict.fromkeys(('full_length', 'mock_number', 'series_id', 'series_date', 'series_window', 'pyq_year', 'chapter_book_id',
                            'chapter_number', 'chapter_subject', 'solution_kind', 'start_at', 'end_at', 'live_enabled', 'catalog_section_id'))
     return {**blank, 'id': p['id'], 'exam': p['exam'], 'year': '', 'status': 'published', 'rules': p['rules'], 'version': p.get('version', 1),
-            'attribution': '', 'created_at': p['created_at'], 'test_kind': 'choice', 'title': p['title'], 'source': 'JEE Main · Student Choice',
+            'attribution': '', 'created_at': p['created_at'], 'test_kind': p.get('test_kind', 'choice'), 'title': p['title'],
+            'source': LABELS[p.get('test_kind', 'choice')],
             'count': p['count'], 'approved_count': p['count'], 'subjects': [x for x in SUBJECTS if p['counts'].get(x)], 'types': p['types'],
-            'maximum': p['maximum'], 'catalog_path': None, 'choice': {'mode': p['mode'], 'counts': p['counts']}}
+            'maximum': p['maximum'], 'catalog_path': None, 'choice': {'mode': p['mode'], 'counts': p['counts']},
+            **({'misfire': {'number': p.get('number'), 'asked': p['asked'], 'given': p['counts']}} if p.get('test_kind') == 'misfire' else {})}
 
 
 async def build_questions(p):
@@ -633,14 +647,18 @@ async def home(u=Depends(current)):
 async def stats(exam):
     t = await database_now()
     today = ist_day(t)
-    base = {'exam_slug': exam}
+    base = {'exam_slug': exam, 'mode': {'$in': ['pick', 'random']}}
+    mocks = {'exam_slug': exam, 'mode': 'misfire'}
+    mock_makers = await papers.aggregate([{'$match': mocks}, {'$group': {'_id': '$user_id'}}, {'$count': 'n'}]).to_list(1)
     by_mode = {r['_id']: r['n'] async for r in papers.aggregate([{'$match': base}, {'$group': {'_id': '$mode', 'n': {'$sum': 1}}}])}
     creators = await papers.aggregate([{'$match': base}, {'$group': {'_id': '$user_id'}}, {'$count': 'n'}]).to_list(1)
     creators_today = await papers.aggregate([{'$match': {**base, 'day': today}}, {'$group': {'_id': '$user_id'}}, {'$count': 'n'}]).to_list(1)
     return {'today': await papers.count_documents({**base, 'day': today}), 'total': sum(by_mode.values()), 'pick': by_mode.get('pick', 0),
             'random': by_mode.get('random', 0), 'creators': (creators or [{}])[0].get('n', 0),
             'creators_today': (creators_today or [{}])[0].get('n', 0), 'started': await papers.count_documents({**base, 'frozen_at': {'$exists': True}}),
-            'day': today}
+            'day': today, 'misfire': {'today': await papers.count_documents({**mocks, 'day': today}), 'total': await papers.count_documents(mocks),
+                                      'creators': (mock_makers or [{}])[0].get('n', 0),
+                                      'finished': await db.tejas_misfire_mock_results.count_documents({})}}
 
 
 @router.get('/admin/choice/{exam}')
@@ -668,8 +686,13 @@ async def owner_save(exam: str, data: ChoiceSettingsPayload, u=Depends(owner)):
         raise HTTPException(422, f'The top per subject must be from 1 to {TOP}, or empty.')
     if not 1 <= data.daily_limit <= 50:
         raise HTTPException(422, 'Papers a student may make in a day must be from 1 to 50.')
+    if data.misfire_daily_limit is not None and not 1 <= data.misfire_daily_limit <= 50:
+        raise HTTPException(422, 'Misfire Mocks a student may make in a day must be from 1 to 50.')
     value = {'pick': data.pick, 'random': data.random, 'max_questions': data.max_questions, 'max_per_subject': data.max_per_subject,
-             'minutes': {s: round(float(getattr(data.minutes_per_question, s)), 2) for s in SUBJECTS}, 'daily_limit': data.daily_limit}
+             'minutes': {s: round(float(getattr(data.minutes_per_question, s)), 2) for s in SUBJECTS}, 'daily_limit': data.daily_limit,
+             # Misfire Mock: kept as it is when a save leaves it out
+             **({'misfire': data.misfire} if data.misfire is not None else {}),
+             **({'misfire_daily_limit': data.misfire_daily_limit} if data.misfire_daily_limit is not None else {})}
     t = now()
     try:
         done = await settings_coll.update_one({'_id': exam, 'revision': data.expected_revision} if data.expected_revision else

@@ -1,20 +1,23 @@
 // Misfire: every wrong or skipped question from every paper, in one place. Solve again; once right, "Samajh gaya".
 import React,{useCallback,useEffect,useState} from 'react';
+import {useSearchParams} from 'react-router-dom';
 import {Crosshair,Loader2} from 'lucide-react';
 import {api} from '../lib/api';
+import {useMockHome} from '../lib/misfireMock';
 import {MisfireItem} from '../components/misfire/MisfireItem';
 import {ChapterReport} from '../components/misfire/ChapterReport';
+import {MockTab} from '../components/misfire/MockTab';
 import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from '../components/ui/select';
 import '../misfire.css';
 
-const TABS=[['open','Galtiyan'],['fixed','Samajh gaya'],['chapters','Chapter report']];
+const TABS=[['open','Galtiyan'],['fixed','Samajh gaya'],['chapters','Chapter report'],['mock','Mock']];
 
 function useList(status,subject,chapter){
  const [d,setD]=useState(null),[items,setItems]=useState([]),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const load=useCallback(async page=>{setBusy(true);setError('');
   try{const x=await api('/my/misfire?'+new URLSearchParams({status,subject,chapter,page:String(page)}));setD(x);setItems(list=>page===1?x.items:[...list,...x.items]);return x;}
   catch(e){setError(e.message);return null;}finally{setBusy(false);}},[status,subject,chapter]);
- useEffect(()=>{if(status==='chapters')return undefined;let live=true;
+ useEffect(()=>{if(status==='chapters'||status==='mock')return undefined;let live=true;
   const first=()=>load(1).then(x=>{if(live&&x?.waiting>0)setTimeout(first,2500);});first();return()=>{live=false;};},[load,status]);
  return {d,items,setItems,busy,error,more:()=>load((d?.page||1)+1)};
 }
@@ -30,18 +33,21 @@ function Filters({subjects,subject,setSubject,chapters,chapter,setChapter}){
 }
 
 export default function Misfire(){
- const [tab,setTab]=useState('open'),[subject,setSubject]=useState(''),[chapter,setChapter]=useState(''),[sum,setSum]=useState(null);
+ const [params,setParams]=useSearchParams(),home=useMockHome(),on=home.d?.on===true;
+ const [tab,setTab]=useState(params.get('tab')==='mock'?'mock':'open'),[subject,setSubject]=useState(''),[chapter,setChapter]=useState(''),[sum,setSum]=useState(null);
  const list=useList(tab,subject,chapter);
  const counts=useCallback(()=>api('/my/misfire/summary').then(setSum).catch(()=>{}),[]);
  useEffect(()=>{counts();},[counts]);
+ useEffect(()=>{if(home.d&&!on&&tab==='mock')setTab('open');},[home.d,on,tab]);
+ const go=k=>{setTab(k);setChapter('');setParams(k==='mock'?{tab:'mock'}:{},{replace:true});if(k==='mock')home.reload();};
  const changed=id=>{list.setItems(x=>x.filter(m=>m.id!==id));counts();};
  const n={open:sum?.open,fixed:sum?.fixed};
  return <div className="container page mf-page" data-testid="misfire-page">
   <header className="mf-hero"><span className="mf-hero-icon"><Crosshair size={28}/></span><div><h1 data-testid="misfire-title">Misfire</h1>
    <p>Har paper ke galat aur chhode sawaal ek jagah. Dobara solve karo; sahi ho jaye toh "Samajh gaya" dabao aur sawaal list se hat jayega.</p></div></header>
-  <nav className="mf-tabs" role="tablist">{TABS.map(([k,word])=><button type="button" key={k} role="tab" aria-selected={tab===k} className={'mf-tab'+(tab===k?' is-on':'')}
-   onClick={()=>{setTab(k);setChapter('');}} data-testid={'misfire-tab-'+k}>{word}{n[k]!=null&&<b data-testid={'misfire-count-'+k}>{n[k]}</b>}</button>)}</nav>
-  {tab==='chapters'?<ChapterReport/>:<>
+  <nav className={'mf-tabs'+(on?' has-mock':'')} role="tablist">{TABS.filter(([k])=>k!=='mock'||on).map(([k,word])=><button type="button" key={k} role="tab" aria-selected={tab===k} className={'mf-tab'+(tab===k?' is-on':'')}
+   onClick={()=>go(k)} data-testid={'misfire-tab-'+k}>{word}{n[k]!=null&&<b data-testid={'misfire-count-'+k}>{n[k]}</b>}</button>)}</nav>
+  {tab==='mock'?<MockTab home={home}/>:tab==='chapters'?<ChapterReport/>:<>
    <Filters subjects={(sum?.subjects||[]).filter(s=>s[tab]>0)} subject={subject} setSubject={setSubject} chapters={list.d?.chapters||[]} chapter={chapter} setChapter={setChapter}/>
    {list.d?.waiting>0&&<p className="mf-muted" data-testid="misfire-waiting"><Loader2 size={14} className="spin"/>Aapke kuch papers abhi jud rahe hain…</p>}
    {list.error&&<p className="mf-bad" role="alert" data-testid="misfire-error">{list.error}</p>}

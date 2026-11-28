@@ -621,6 +621,10 @@ async def results(id: str, bg: BackgroundTasks, score_version: str = "original",
     a['review_states'] = await states_for(a)
     a['review_tracking_enabled'] = True
     from .analytics import build_analytics
+    mock_card = None
+    if a.get('test_kind') == 'misfire':
+        from .misfire_mock import card
+        mock_card = await card(a, result['questions'])
     return {
         **attempt_view(a),
         **result,
@@ -639,6 +643,7 @@ async def results(id: str, bg: BackgroundTasks, score_version: str = "original",
         ),
         "report_allowed": a.get("report_allowed", False),
         "attribution": a.get("attribution", ""),
+        **({'misfire': mock_card} if mock_card else {}),
     }
 
 

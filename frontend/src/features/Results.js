@@ -33,7 +33,7 @@ import { EmbargoedResult, DeletedResult } from '../components/results/EmbargoedR
 import { SolutionsPdf } from "../components/ReportButton";
 import {BitsatBranchView} from '../components/results/BitsatBranchView';
 import {useLearningMeters,JourneyView,ConfidenceView,HistoricalRankView} from '../components/results/LearningMeters';
-import { BarChart3,TrendingUp,Target,Trophy,BookOpen } from 'lucide-react';
+import { BarChart3,TrendingUp,Target,Trophy,BookOpen,Crosshair } from 'lucide-react';
 import { AiSolution, PeerQuestionStat } from '../components/results/AiSolution';
 import { useResultExtras } from '../components/results/useResultExtras';
 import { SeriesRankCard } from '../components/results/SeriesRankCard';
@@ -301,6 +301,7 @@ function ResultsView() {
           </div>
         </section>
       )}
+      {r.misfire&&<div className="result-misfire-card" data-testid="result-misfire-card"><Crosshair size={22}/><div><strong>Samajh gaya: <b data-testid="result-misfire-understood">{r.misfire.understood}</b> / <span data-testid="result-misfire-total">{r.misfire.total}</span></strong><p>Is mock ke sahi sawaal Misfire mein "Samajh gaya" mein chale gaye. Galat ya chhode sawaal waise hi khule hain.</p></div><Link className="btn btn-secondary" to="/misfire" data-testid="result-misfire-open">Misfire kholo</Link></div>}
       <div className="results-review-shortcuts" data-testid="results-review-shortcuts"><p data-testid="results-attempt-immutable-notice"><ShieldCheck size={16}/> Your submitted answers are sealed. Review notes won’t change your score.</p></div>
       {r.questions.every(q=>q.solution_kind==='answer_key_only')&&<p className="results-key-notice" data-testid="results-answer-keys-only-disclosure">The source supplies official keys, not worked solutions. Saved owner or AI explanations appear in Solutions where available.</p>}
       {(view !== 'analysis' || !analysis.data) && <div className="results-summary" data-testid="results-summary-tiles">
@@ -351,7 +352,7 @@ function ResultsView() {
       </section>
       {view==='progress'&&<JourneyView data={meters.journey} retry={meters.retry}/>}
       {view==='accuracy'&&<ConfidenceView data={meters.journey} retry={meters.retry} latestAccuracy={s.accuracy}/>}
-      {view==='rank'&&(r.test_kind==='choice'?<section className="result-view-panel result-choice-no-rank" data-testid="result-choice-no-rank"><Trophy size={22}/><h2>Is test par Rank nahi banta</h2><p>Student Choice ka paper aapka apna hai, har student ka alag. Isliye ispe rank ya class se tulna nahi hoti, aur yeh Dream College meter mein full mock nahi ginta. Score, analysis aur solutions poore milte hain.</p></section>:r.exam==='BITSAT'?<BitsatBranchView key={`${id}-${scoreVersion}`} data={meters.rank} retry={meters.retry}/>:<HistoricalRankView data={meters.rank} cohort={extras.cohort} retry={meters.retry}/>)}
+      {view==='rank'&&(r.test_kind==='misfire'?<section className="result-view-panel result-choice-no-rank" data-testid="result-misfire-no-rank"><Trophy size={22}/><h2>Is test par Rank nahi banta</h2><p>Misfire Mock aapke apne galat aur chhode sawaalon se bana hai, har student ka alag. Isliye ispe rank ya class se tulna nahi hoti, aur yeh Dream College meter mein full mock nahi ginta. Score, analysis aur solutions poore milte hain.</p></section>:r.test_kind==='choice'?<section className="result-view-panel result-choice-no-rank" data-testid="result-choice-no-rank"><Trophy size={22}/><h2>Is test par Rank nahi banta</h2><p>Student Choice ka paper aapka apna hai, har student ka alag. Isliye ispe rank ya class se tulna nahi hoti, aur yeh Dream College meter mein full mock nahi ginta. Score, analysis aur solutions poore milte hain.</p></section>:r.exam==='BITSAT'?<BitsatBranchView key={`${id}-${scoreVersion}`} data={meters.rank} retry={meters.retry}/>:<HistoricalRankView data={meters.rank} cohort={extras.cohort} retry={meters.retry}/>)}
       {view === 'solutions' && <section className="result-view-panel" data-testid="result-solutions-panel" aria-label="Question solutions">
       <SolutionNavigator subjects={subjects} subject={activeSubject} questions={qs} allQuestions={allQuestions} filter={filter} selected={activeQuestion?.id} onSubject={chooseSubject} onQuestion={openQuestion} tags={analysis.data?.copy?.tags}/>
       <div className="review-heading" id="results-review-heading">

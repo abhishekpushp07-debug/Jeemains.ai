@@ -281,6 +281,8 @@ SPEC = {
     'choice.home': ('own_student_choice_page', 'normal', 'read'),
     'choice.owner_view': ('owner_student_choice_settings', 'normal', 'read'),
     'choice.owner_save': ('owner_student_choice_settings', 'normal', 'revision_checked_update'),
+    'misfire_mock.mocks': ('own_student_misfire_mocks', 'normal', 'read'),
+    'misfire_mock.mock_home': ('own_graded_released_attempts_only', 'normal', 'read_lazy_index_own_attempts'),
     'dreams.celebration': ('own_released_attempt_scores_only', 'normal', 'read'),
 }
 

@@ -299,7 +299,7 @@ def student_view(tag, key):
 async def for_attempt(a):
     """question_id -> (state, solution, flag) from the tags saved on the paper's questions."""
     from .manual_solutions import fingerprint
-    if a.get('test_kind') == 'choice':
+    if a.get('test_kind') in ('choice', 'misfire'):
         from .choice import ai_tags
         found = await ai_tags(a)
         return {q['id']: student_view(found[q['id']][0], q.get('answer', ''))
