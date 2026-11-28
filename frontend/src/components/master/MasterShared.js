@@ -2,7 +2,7 @@ import React from 'react';
 import {AdminCrumbs} from '../admin/AdminShared';
 
 export const STATUS={draft:['Draft','hidden'],live:['Live','live'],scheduled:['Scheduled','scheduled'],off:['Off','paused'],ended:['Khatam','ended'],publishing:['Live ho raha hai…','processing']};
-export const KIND_LABEL={pyq:'PYQ',mocks:'Mock',chapters:'Chapter-wise',aits:'All India Test Series',custom:'Apna type'};
+export const KIND_LABEL={pyq:'PYQ',mocks:'Mock',chapters:'Chapter-wise',aits:'All India Test Series',attempt:'Asli paper (Memory-based / NTA)',custom:'Apna type'};
 export const SOURCE={book:'PDF se',chapter_book:'PDF se',import:'Paper upload',mock_book:'Mock book',pyq:'Verified PYQ',manual:'Purana editor'};
 export const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 export const fmtIST=t=>new Date(t*1000).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST';

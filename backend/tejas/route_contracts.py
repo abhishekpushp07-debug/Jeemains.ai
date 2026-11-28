@@ -324,9 +324,12 @@ def install_contracts(app):
     from fastapi.routing import iter_route_contexts
     from .request_contracts import rank_models
     from .matched_api import CONTRACTS as MATCHED, MODELS as MATCHED_MODELS, LIMITS as MATCHED_LIMITS
+    from .attempt_papers import CONTRACTS as ATTEMPT, MODELS as ATTEMPT_MODELS
     MODELS.update(rank_models())
     SPEC.update(MATCHED)
     MODELS.update(MATCHED_MODELS)
+    SPEC.update(ATTEMPT)
+    MODELS.update(ATTEMPT_MODELS)
     registry = []
     for ctx in iter_route_contexts(app.routes):
         route = ctx.route

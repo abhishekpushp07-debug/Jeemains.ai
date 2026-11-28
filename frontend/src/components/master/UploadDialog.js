@@ -8,6 +8,7 @@ import {mergePdfs,sendBook} from './uploadBook';
 import {StorageNotice} from './StorageBadge';
 import {BatchRows,newRows,runBatch} from './BatchUpload';
 import {Select,SelectTrigger,SelectValue,SelectContent,SelectItem} from '../ui/select';
+import {PaperFields,paperName,paperOk} from './PaperIdentity';
 import {toast} from 'sonner';
 
 // A plain "PDF chuniye" button opens the phone's or computer's file picker; tapping the text does the same.
@@ -23,9 +24,9 @@ function PdfBox({label,hint,file,onPick,disabled,testId,required,multiple}){
 
 export function UploadDialog({open,onClose,section,exam,replace,onStarted}){
  const [main,setMain]=useState(null),[key,setKey]=useState(null),[sols,setSols]=useState(null),[title,setTitle]=useState(''),[year,setYear]=useState(''),[rights,setRights]=useState(false),[subject,setSubject]=useState('');
- const [busy,setBusy]=useState(false),[msg,setMsg]=useState(''),[progress,setProgress]=useState(0),[batch,setBatch]=useState([]);const stopped=useRef(false);
- useEffect(()=>{if(open){setMain(null);setKey(null);setSols(null);setTitle('');setYear('');setRights(false);setSubject('');setMsg('');setProgress(0);setBatch([]);}},[open]);
- const chapters=section.layout==='chapters',pyq=section.kind==='pyq',many=batch.length>0;
+ const [busy,setBusy]=useState(false),[msg,setMsg]=useState(''),[progress,setProgress]=useState(0),[batch,setBatch]=useState([]),[paper,setPaper]=useState({});const stopped=useRef(false);
+ useEffect(()=>{if(open){setMain(null);setKey(null);setSols(null);setTitle('');setYear('');setRights(false);setSubject('');setMsg('');setProgress(0);setBatch([]);setPaper({});}},[open]);
+ const chapters=section.layout==='chapters',pyq=section.kind==='pyq',attempt=section.kind==='attempt',many=batch.length>0,attemptYear=section.attempt?.year;
  const count=replace==='all'?'har mock':replace?`${replace.split(',').length} mock`:'';
  function pickMain(list){
   const files=Array.isArray(list)?list:list?[list]:[];
@@ -40,22 +41,23 @@ export function UploadDialog({open,onClose,section,exam,replace,onStarted}){
  }
  async function send(){setBusy(true);stopped.current=false;try{
   if(many){await sendMany();return;}
-  const name=(title.trim()||main.name.replace(/\.pdf$/i,'')).slice(0,160);
+  const name=(title.trim()||(attempt?paperName(paper):main.name.replace(/\.pdf$/i,''))).slice(0,160);
   if(key||sols)setMsg('Aapki PDF jodi ja rahi hain…');
   const file=await mergePdfs([main,key,sols].filter(Boolean),main.name);
-  await sendBook({file,title:name,sectionId:section.id,replace,year:pyq?Number(year):null,subject:chapters?subject:'',stopped,onProgress:(m,p)=>{setMsg(m);setProgress(p);}});
+  await sendBook({file,title:name,sectionId:section.id,replace,year:pyq?Number(year):null,paper:attempt?paper:null,subject:chapters?subject:'',stopped,onProgress:(m,p)=>{setMsg(m);setProgress(p);}});
   toast.success('Upload ho gaya. Padhai background mein hoti hai; yeh screen band kar sakte hain.');onStarted();onClose();
  }catch(e){toast.error(e.message);setMsg(e.message);}finally{setBusy(false);}}
- const ok=rights&&(many?(!pyq||batch.every(r=>r.state==='done'||/^\d{4}$/.test(r.year))):main&&(!pyq||/^\d{4}$/.test(year)));
+ const ok=rights&&(many?(!pyq||batch.every(r=>r.state==='done'||/^\d{4}$/.test(r.year))):main&&(!pyq||/^\d{4}$/.test(year))&&(!attempt||paperOk(paper,attemptYear)));
  const left=batch.filter(r=>r.state!=='done').length;
  return <Dialog open={open} onOpenChange={v=>!v&&!busy&&onClose()}><DialogContent className="tejas-dialog admin-dialog master-dialog" data-testid="upload-dialog">
   <DialogTitle>{section.name} mein PDF upload karo</DialogTitle>
-  <DialogDescription>{chapters?'PDF ka har chapter apna alag test banta hai, layout chahe jo ho. Agar chapter kahan shuru hote hain yeh na mile, toh aap pages par mark karenge.':'PDF mein ek mock ho ya kai; har chhapa hua mock apna alag test banta hai.'} Har mock Draft ki tarah aata hai. Koi AI nahi lagta.</DialogDescription>
+  <DialogDescription>{attempt?'Ek PDF = ek shift ka paper. Answer key aur solutions isi PDF mein ya alag PDF mein.':chapters?'PDF ka har chapter apna alag test banta hai, layout chahe jo ho. Agar chapter kahan shuru hote hain yeh na mile, toh aap pages par mark karenge.':'PDF mein ek mock ho ya kai; har chhapa hua mock apna alag test banta hai.'} Har mock Draft ki tarah aata hai. Koi AI nahi lagta.</DialogDescription>
   {count&&<p className="admin-note warn" data-testid="upload-replace-note">{count} badle ja rahe hain. Purane tab tak Live rahenge jab tak naye Live na ho jayein, phir woh Library mein chale jayenge. Students ke score rahenge.</p>}
   {open&&<StorageNotice/>}
   <form className="admin-form" onSubmit={e=>{e.preventDefault();if(ok&&!busy)send();}}>
    <PdfBox label={many?`${batch.length} PDF chuni`:'Main PDF'} hint={replace?'Sawaal. Agar answer key aur solutions bhi isi mein hain, toh bas yahi chahiye. 100 MB tak.':'Sawaal, har PDF 100 MB tak. Kai PDF ek saath chuniye, woh ek ke baad ek jayengi.'}
-    file={main} onPick={pickMain} disabled={busy} testId="upload-main" required multiple={!replace}/>
+    file={main} onPick={pickMain} disabled={busy} testId="upload-main" required multiple={!replace&&!attempt}/>
+   {attempt&&<PaperFields v={paper} set={setPaper} year={attemptYear} disabled={busy} prefix="upload-paper"/>}
    {many?<><BatchRows rows={batch} setRows={setBatch} pyq={pyq} busy={busy}/>{!busy&&<Button type="button" variant="ghost" size="sm" onClick={()=>setBatch([])} data-testid="upload-batch-clear">Sab hatao</Button>}</>:<>
     <div className="master-field-row">
      <PdfBox label="Answer key PDF" hint="Sirf tab, jab key alag file mein ho." file={key} onPick={setKey} disabled={busy} testId="upload-key"/>

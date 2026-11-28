@@ -12,6 +12,7 @@ import {ScheduleDialog} from './ScheduleDialog';
 import {StatusLabel,SOURCE,fixLink,fmtIST,stuckLine,missedLine} from './MasterShared';
 import {TryAsStudent} from './TryAsStudent';
 import {DuplicateNote} from './Duplicates';
+import {PaperEdit} from './PaperIdentity';
 import {toast} from 'sonner';
 
 const key=m=>m.kind+':'+m.id;
@@ -68,12 +69,13 @@ function PicturesWait({m,busy,onRetry}){
  </div>;
 }
 
-function MockRow({m,i,checked,onCheck,busy,onPick,onRename,onRetry}){
+function MockRow({m,i,checked,onCheck,busy,onPick,onRename,onRetry,onChanged}){
  if(m.kind==='import')return <li className="admin-test-row master-mock-row" data-testid={'mock-row-'+m.id}><span className="admin-test-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div className="admin-row-main"><strong>{m.title}</strong><small>{m.count} sawaal · Purane paper ka upload</small></div><span className="admin-chip tone-hidden"><i aria-hidden="true"/>Draft</span><div className="admin-test-actions"><Button asChild size="sm" variant="outline"><Link to={'/studio/imports/'+m.id} data-testid={'mock-open-import-'+m.id}>Kholo</Link></Button></div></li>;
  return <li className="admin-test-row master-mock-row" data-testid={'mock-row-'+m.id}>
   <label className="master-check-hit"><input type="checkbox" className="admin-row-check" checked={checked} disabled={!!m.rereading} onChange={e=>onCheck(m,e.target.checked)} aria-label={'Chuno: '+m.title} data-testid={'mock-select-'+m.id}/></label>
   <span className="admin-test-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
   <div className="admin-row-main"><strong data-testid={'mock-title-'+m.id}>{m.locked&&<Lock size={13} className="master-lock" aria-label="Locked"/>}{m.title}</strong><small>{facts(m)}</small>
+   {m.paper_note&&<small className="admin-reason" data-testid={'mock-paper-note-'+m.id}>{m.paper_note}</small>}
    {m.pictures&&<small className="master-proof" data-testid={'mock-pictures-'+m.id}>Pictures: {m.pictures.proven} / {m.pictures.total} · Storage: {m.pictures.store==='supabase'?'Supabase':'Emergent'}</small>}
    {m.rereading&&<small className="master-reread" data-testid={'mock-rereading-'+m.id}><Loader2 size={13} className="spin" aria-hidden="true"/>dobara padhi ja rahi hai · {m.rereading.read_pages}/{m.rereading.pages} page</small>}
    {m.stuck&&<small className="admin-reason" data-testid={'mock-stuck-'+m.id}>{stuckLine(m.stuck)}</small>}
@@ -81,7 +83,7 @@ function MockRow({m,i,checked,onCheck,busy,onPick,onRename,onRetry}){
    <PicturesWait m={m} busy={busy} onRetry={onRetry}/>
    {m.replace_pending&&<small className="admin-replacing">“{m.replace_pending}” isko replace karega. Woh Live hote hi yeh Library mein chala jayega.</small>}<DuplicateNote m={m}/></div>
   <div className="master-row-status"><LiveSwitch m={m} busy={busy} onPick={onPick}/><StatusMenu m={m} busy={busy} onPick={onPick}/></div>
-  <div className="admin-test-actions">{m.status==='draft'&&m.count>0&&!m.rereading&&<TryAsStudent m={m}/>}<MainAction m={m}/>{m.kind==='set'&&!m.locked&&<Button size="icon" variant="ghost" aria-label={'Naam badlo: '+m.title} disabled={busy} onClick={()=>onRename(m)} data-testid={'mock-rename-'+m.id}><Pencil size={15}/></Button>}</div>
+  <div className="admin-test-actions">{m.status==='draft'&&m.count>0&&!m.rereading&&<TryAsStudent m={m}/>}<MainAction m={m}/>{m.paper&&<PaperEdit m={m} onDone={onChanged}/>}{m.kind==='set'&&!m.locked&&!m.paper&&<Button size="icon" variant="ghost" aria-label={'Naam badlo: '+m.title} disabled={busy} onClick={()=>onRename(m)} data-testid={'mock-rename-'+m.id}><Pencil size={15}/></Button>}</div>
  </li>;
 }
 
@@ -117,7 +119,7 @@ export function MockList({items,onChanged,onReplace}){
     <Button size="sm" variant="ghost" onClick={()=>setPicked(new Map())} data-testid="bulk-clear">Hatao</Button>
    </div>}
   </div>
-  <ol className="admin-list admin-test-list" data-testid="mock-list">{items.map((m,i)=><MockRow key={key(m)} m={m} i={i} checked={picked.has(key(m))} onCheck={check} busy={busy} onPick={pick} onRename={setRename} onRetry={retry}/>)}</ol>
+  <ol className="admin-list admin-test-list" data-testid="mock-list">{items.map((m,i)=><MockRow key={key(m)} m={m} i={i} checked={picked.has(key(m))} onCheck={check} busy={busy} onPick={pick} onRename={setRename} onRetry={retry} onChanged={onChanged}/>)}</ol>
   <ScheduleDialog open={!!schedule} count={schedule?.length||0} onClose={()=>setSchedule(null)} onSave={(at,live_exam)=>{const list=schedule;setSchedule(null);run('scheduled',list,{at,live_exam});}}/>
   <ConfirmDialog open={!!library} onClose={()=>setLibrary(null)} busy={busy} testId="library-confirm" title={`${library?.length||0} mock Library mein bhejein?`} text="Students ko website aur app par yeh dikhna band ho jayega. Sabke purane score rahenge. Library se kabhi bhi wapas la sakte hain. Verified PYQ papers jahan hain wahin rahenge." button="Library mein bhejo" onConfirm={()=>{const list=library;setLibrary(null);run('library',list);}}/>
   <DeleteUploadDialog target={remove} onClose={()=>setRemove(null)} onDone={()=>{invalidateCatalog();onChanged();}}/>

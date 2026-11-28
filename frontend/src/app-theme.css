@@ -160,6 +160,10 @@
 .pc-icon { display:grid; place-items:center; width:56px; height:56px; border-radius:50%; background:var(--surface-card); color:var(--ink); box-shadow:0 0 0 1px var(--line),0 4px 10px -6px rgb(0 0 0 / .2); }
 .dark .pc-icon { background:rgb(255 255 255 / .05); }
 .pc-chip { position:absolute; top:22px; right:22px; padding:5px 10px; border-radius:10px; background:var(--success-soft); color:var(--success); font-size:11px; font-weight:800; letter-spacing:.18em; }
+.pc-ribbon-wrap { position:absolute; inset:0; overflow:hidden; border-radius:inherit; pointer-events:none; }
+.pc-ribbon { position:absolute; top:26px; right:-48px; width:190px; padding:6px 0; overflow:hidden; transform:rotate(38deg); text-align:center; font-size:10.5px; font-weight:900; letter-spacing:.2em; color:#FFF; background:linear-gradient(100deg,#A80E28 0%,#E3213A 50%,#B5102C 100%); box-shadow:0 8px 16px -8px rgb(200 20 47 / .8),inset 0 1px 0 rgb(255 255 255 / .35); }
+.pc-ribbon::after { content:''; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,rgb(255 255 255 / .55) 50%,transparent 70%); transform:translateX(-100%); animation:pc-shine 2.8s ease-in-out infinite; }
+@keyframes pc-shine { 0%,45% { transform:translateX(-100%); } 100% { transform:translateX(100%); } }
 .pc-title { margin-top:auto; padding-top:36px; font-size:clamp(18px,2vw,22px); font-weight:800; letter-spacing:.08em; color:var(--brand-text); overflow-wrap:anywhere; }
 .pc-sub { display:inline-flex; align-items:center; gap:3px; margin-top:6px; font-size:16px; color:var(--text-muted); }
 .pc-sub svg { transition:transform .2s; }
@@ -306,6 +310,7 @@
  .practice-card { min-height:176px; padding:16px; border-radius:24px; }
  .pc-icon { width:50px; height:50px; }
  .pc-chip { top:16px; right:16px; font-size:10px; }
+ .pc-ribbon { top:24px; right:-46px; width:170px; padding:5px 0; font-size:9.5px; letter-spacing:.14em; }
  .pc-title { padding-top:26px; font-size:17px; }
  .pc-sub { font-size:14px; }
  .for-you { gap:6px; }
@@ -315,6 +320,6 @@
  .chip { min-height:42px; padding:0 16px; font-size:14px; }
 }
 @media (prefers-reduced-motion:reduce) {
- .feature-dark::before,.feature-dark::after,.sf-chip i,.bottom-tab-rapid img,.app-greeting,.series-feature,.practice-card,.rank-tool,.soon-card,.app-page-head,.player-header.feature-dark .player-timer.urgent { animation:none!important; }
+ .feature-dark::before,.feature-dark::after,.sf-chip i,.bottom-tab-rapid img,.app-greeting,.series-feature,.practice-card,.rank-tool,.soon-card,.app-page-head,.player-header.feature-dark .player-timer.urgent,.pc-ribbon::after { animation:none!important; }
  .practice-card,.fy-icon,.sf-cta,.chip { transition:none; }
 }

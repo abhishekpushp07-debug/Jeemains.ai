@@ -53,7 +53,8 @@ Color = Literal['teal', 'amber', 'violet', 'rose', 'lime', 'sky']
 Name = Annotated[str, Field(min_length=2, max_length=60)]
 Subject = Annotated[str, Field(min_length=1, max_length=40)]
 Identity = Annotated[str, Field(min_length=1, max_length=100)]
-_seen = {'at': -1e9, 'keys': frozenset(), 'sections': frozenset(), 'exam_by_key': {}, 'section_names': {}}
+_seen = {'at': -1e9, 'keys': frozenset(), 'sections': frozenset(), 'exam_by_key': {}, 'section_names': {},
+         'attempt_shown': {}, 'attempt_hidden': frozenset(), 'attempt_hidden_why': {}}
 
 
 class ExamInput(Payload):
@@ -141,7 +142,7 @@ def exam_view(e):
 
 
 def section_view(s):
-    return {k: s.get(k) for k in ('id', 'exam_slug', 'slug', 'name', 'description', 'layout', 'kind', 'builtin', 'hidden', 'order', 'defaults', 'series_id')}
+    return {k: s.get(k) for k in ('id', 'exam_slug', 'slug', 'name', 'description', 'layout', 'kind', 'builtin', 'hidden', 'order', 'defaults', 'series_id', 'attempt')}
 
 
 def default_rules(exam_key, kind):
@@ -164,6 +165,8 @@ async def seed():
                 'order': position, 'created_at': now()}}, upsert=True)
     from .series_admin import seed_jee
     await seed_jee()
+    from .attempt_papers import seed as seed_attempts
+    await seed_attempts()
     for e in await exams.find({'key': {'$in': list(EXAM_RULES)}}, {'_id': 0, 'slug': 1, 'key': 1}).to_list(10):
         async for s in sections.find({'exam_slug': e['slug'], 'defaults': {'$exists': False}}, {'_id': 1, 'kind': 1}):
             await sections.update_one({'_id': s['_id'], 'defaults': {'$exists': False}}, {'$set': {'defaults': default_rules(e['key'], s['kind'])}})
@@ -176,7 +179,10 @@ async def visibility(force=False):
         ids = await sections.distinct('id', {'exam_slug': {'$in': [e['slug'] for e in hidden]}}) if hidden else []
         names = {e['key']: (e['slug'], e.get('name') or e['key']) for e in await exams.find({}, {'_id': 0, 'slug': 1, 'key': 1, 'name': 1}).to_list(500)}
         places = {s['id']: s['name'] for s in await sections.find({}, {'_id': 0, 'id': 1, 'name': 1}).to_list(2000)}
-        _seen.update(at=time.monotonic(), keys=frozenset(e['key'] for e in hidden), sections=frozenset(ids), exam_by_key=names, section_names=places)
+        from .attempt_papers import resolve
+        shown, why = await resolve(await database_now())
+        _seen.update(at=time.monotonic(), keys=frozenset(e['key'] for e in hidden), sections=frozenset(ids), exam_by_key=names, section_names=places,
+                     attempt_shown=shown, attempt_hidden=frozenset(why), attempt_hidden_why=why)
     return _seen
 
 
@@ -195,16 +201,19 @@ def place_line(s):
 
 
 def hidden_clause(user):
-    if (user or {}).get('role') == 'owner' or not _seen['keys']:
+    if (user or {}).get('role') == 'owner':
         return None
-    return {'exam': {'$nin': sorted(_seen['keys'])}, 'catalog_section_id': {'$nin': sorted(_seen['sections'])}}
+    clause = {'exam': {'$nin': sorted(_seen['keys'])}, 'catalog_section_id': {'$nin': sorted(_seen['sections'])}} if _seen['keys'] else {}
+    if _seen['attempt_hidden']:
+        clause['id'] = {'$nin': sorted(_seen['attempt_hidden'])}  # an attempt paper another paper of its shift stands in for
+    return clause or None
 
 
 async def hidden_from(s, user):
     if (user or {}).get('role') == 'owner':
         return False
     seen = await visibility()
-    return s.get('exam') in seen['keys'] or s.get('catalog_section_id') in seen['sections']
+    return s.get('exam') in seen['keys'] or s.get('catalog_section_id') in seen['sections'] or s.get('id') in seen['attempt_hidden']
 
 
 async def exam_doc(slug, user=None):
@@ -247,7 +256,7 @@ def live_query(user, exam, section, search=''):
     return q
 
 
-async def destination(section_id, layouts=('list', 'chapters'), replace=None, year=None):
+async def destination(section_id, layouts=('list', 'chapters'), replace=None, year=None, paper=None):
     s = await sections.find_one({'_id': section_id}, {'_id': 0}) if section_id else None
     if not s:
         raise HTTPException(422, 'Choose the exam and mock type this upload belongs to.')
@@ -265,6 +274,9 @@ async def destination(section_id, layouts=('list', 'chapters'), replace=None, ye
         if not year:
             raise HTTPException(422, 'Enter the year of this PYQ paper.')
         dest.update(pyq=True, year=int(year))
+    if s['kind'] == 'attempt':
+        from .attempt_papers import ATTEMPTS, checked
+        dest.update(pyq=True, year=ATTEMPTS[s['id']]['year'], attempt=checked(s['id'], paper))
     if replace:
         present = [x['id'] for x in await section_tests(s, e['key']) if not locked(x)]
         ids = present if list(replace) == ['all'] else list(dict.fromkeys(replace))
@@ -377,6 +389,8 @@ async def student_exam(slug: str, u=Depends(current)):
     open_series = {c['section_id']: c['id'] for c in await visible_series()}
     found = []
     for s in await exam_sections(slug):
+        if s['kind'] == 'attempt':
+            continue  # an attempt's real papers open only from their own Home card
         if s['kind'] == 'aits':
             # A test series opens inside its own exam; only JEE Main also has the Home banner.
             if s['id'] in open_series:
@@ -589,6 +603,8 @@ async def update_test(id: str, body: TestPatch, u=Depends(owner)):
         notes.append('live=' + str(body.live))
     if body.section_id is not None:
         target = await section_doc(body.section_id)
+        if 'attempt' in (target['kind'], (await sections.find_one({'_id': s.get('catalog_section_id')}, {'kind': 1}) or {}).get('kind')):
+            raise HTTPException(409, 'Attempt ke asli paper apni jagah rehte hain. Wahan Upload PDF ya Write se paper banaiye.')
         if target['exam_slug'] != await exam_slug_of(s):
             raise HTTPException(409, 'Move tests within the same exam.')
         if target['kind'] == 'aits':

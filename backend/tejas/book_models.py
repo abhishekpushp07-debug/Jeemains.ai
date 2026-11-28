@@ -7,6 +7,12 @@ class Input(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True, allow_inf_nan=False)
 
 
+class AttemptPaper(Input):
+    date: str = Field(pattern=r'^\d{4}-\d{2}-\d{2}$')
+    shift: Literal[1, 2]
+    origin: Literal['memory', 'nta']
+
+
 class UploadInput(Input):
     filename: str = Field(min_length=1, max_length=180)
     title: str = Field(min_length=1, max_length=160)
@@ -23,6 +29,7 @@ class UploadInput(Input):
     replace_all: bool = False
     year: int | None = Field(default=None, ge=1990, le=2100)
     subject: str = Field(default='', max_length=40)
+    paper: AttemptPaper | None = None
 
     @model_validator(mode='after')
     def schedule(self):

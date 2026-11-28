@@ -221,6 +221,9 @@ async def type_mocks(sid: str, u=Depends(owner)):
     for it in items:
         if dupes.get(it['id']):
             it['duplicates'] = dupes[it['id']]
+    if s['kind'] == 'attempt':
+        from .attempt_papers import admin_rows
+        items = await admin_rows(sid, items)
     return {'section': section_view(s), 'exam': exam_view(e), 'items': items, 'uploads': uploads, 'server_now': t}
 
 
@@ -355,8 +358,15 @@ async def change_status(body: StatusInput, bg: BackgroundTasks, u=Depends(owner)
     if body.to == 'scheduled' and (not body.at or body.at <= t + 30):
         raise HTTPException(422, 'Choose a future date and time.')
     done, skipped, chapter, waits, checking = 0, [], {}, [], 0
+    blocked = {}
+    if body.to in ('live', 'scheduled'):
+        from .attempt_papers import clashes
+        blocked = await clashes(body.items, t)  # one Live paper per date + shift + kind of an attempt
     for item in [i for i in body.items if i.kind == 'set']:
         s = await sets.find_one({'$and': [{'id': item.id}, ADMIN_BASE]}, {'_id': 0})
+        if s and item.id in blocked:
+            skipped.append({'id': item.id, 'title': s.get('display_title') or s['title'], 'reason': blocked[item.id]})
+            continue
         if not s:
             skipped.append({'id': item.id, 'title': '', 'reason': 'Not found here any more. Reload.'})
             continue
@@ -378,7 +388,8 @@ async def change_status(body: StatusInput, bg: BackgroundTasks, u=Depends(owner)
         notes = await chapter_books_live(list(chapter), {x for v in chapter.values() for x in v}, u)
         done += sum(len(v) for v in chapter.values()) if not notes else 0
         skipped += [{'id': '', 'title': 'Chapter book', 'reason': n} for n in notes]
-    mocks = [i.id for i in body.items if i.kind == 'book_mock']
+    mocks = [i.id for i in body.items if i.kind == 'book_mock' and i.id not in blocked]
+    skipped += [{'id': i.id, 'title': '', 'reason': blocked[i.id]} for i in body.items if i.kind == 'book_mock' and i.id in blocked]
     if mocks:
         d, s2 = await mock_status(mocks, body, bg, u)
         done += d

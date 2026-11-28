@@ -75,6 +75,7 @@ from tejas import (
     misfire_mock,
     me_prefs,
     matched_api,
+    attempt_papers,
 )
 from tejas.db import indexes, client
 from tejas.contracts import EnvelopeResponse, error_response, request_id
@@ -337,6 +338,7 @@ for module in [
     misfire_mock,
     me_prefs,
     matched_api,
+    attempt_papers,
 ]:
     app.include_router(module.router)
 

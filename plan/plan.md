@@ -1,302 +1,168 @@
-# Matched + Tag Bank — AITS JEE Main ke har sawaal ka ek pakka card, asli JEE Main paper se milaan
+# 2027 JEE Main · Jan Attempt + Matched: paper ka ghar, upload se mock, phir % wali ginti
 
-AITS ke 3,750 sawaalon ka ek hi pakka "Tag Card" banta hai: aapki dono AI files (ChatGPT aur Claude) se, aapke formula se, aur aapki manzoori se. Yeh card hamesha ke liye save rehta hai.
-Exam ke din asli paper usi format me tag hota hai, AITS se milaya jata hai, aur aapki manzoori ke baad students ko Matched dikhta hai, website aur app dono par.
+Asli JEE Main 2027 (January) ke paper, memory-based aur NTA, ko apna alag ghar milta hai: Super Admin mein upload hote hi mock banta hai, aur Home par COMEDK ki jagah apne card se students ko dikhta hai.
+Wahi paper Matched mein apne aap pahunchta hai, AI har sawaal ek hi baar padhta hai, aur aage har AITS mock ke liye naam wali jodiyan aur unka match % banta hai.
 
 ## Kiske liye
-- **Owner (Super Admin):**
-  - tag files daalta hai, jhagde wale tag tay karta hai
-  - asli paper upload karta hai
-  - match pass karke publish karta hai
-- **Students (website + app):**
-  - 28 Jan 2027 se Matched dekhte hain
-  - baad me har sawaal ki analysis me tag bhi dekhte hain
+- **Owner (Super Admin):** paper upload, Fix, Live; Matched mein padhai aur ginti dekhna.
+- **Students (website):** Home ke naye card se asli paper dena. App aur Matched ka showcase baad ke phase mein.
 
 ## Core features aur experience
 
-### 1. Ek sawaal ka pakka card ("JLive Tag Card")
-Har AITS sawaal (aur aage har asli paper ka sawaal) ka ek hi card, ek hi format me.
+### 1. Do sawaalon ke jawab (yaad ke liye)
+**"Mock website se judna" ka matlab:** AITS mock ka PDF upload ho, uske sawaal padh liye jayein (Draft), aur "Jod banao" chale. Tab Matched ka card us sawaal se jud jata hai. Live hona zaroori nahi.
+- 3 taale khulne chahiye: subject, MCQ / numerical, printed key. Taala band rahe to card "Lock par ruka" list mein jata hai, wajah ke saath.
+- Figure wale sawaal ki picture AI ko tab milti hai jab mock test ban chuka ho (Live, Scheduled ya Off). Sirf Draft ho to AI shabdon se padhta hai.
 
-**A. Pehchaan:**
-- Subject, Mock ID, Question ID (Mock + chhapa hua Q no.), MCQ / Numerical
-- Teen chapter–topic–subtopic: Primary, Secondary, Third
+**Kya kahan upload hota hai:**
 
-**B. 22 score tag (har ek 0–100), aapki list ke hisaab se:**
-
-| # | Tag | # | Tag |
-| --- | --- | --- | --- |
-| 1 | Difficulty | 12 | Directness |
-| 2 | Concept depth | 13 | Time demand |
-| 3 | Reasoning load | 14 | Shortcut value |
-| 4 | Execution load | 15 | Chapter integration |
-| 5 | Recall demand | 16 | Historical chapter significance |
-| 6 | Interpretation | 17 | Internal repeat strength |
-| 7 | Trap risk | 18 | Precision and constraints |
-| 8 | Numerical emphasis | 19 | Numerical entry |
-| 9 | Graph presence | 20 | Taxonomy evidence |
-| 10 | Visual presence | 21 | Printed key alignment |
-| 11 | Graph reasoning | 22 | Search evidence completeness |
-
-**C. Difficulty server khud nikalta hai, aapke formula se:**
-- Difficulty = Round((25·C + 24·R + 21·E + 10·F + 10·I + 10·T) / 100)
-  - C = Concept depth, R = Reasoning, E = Execution, F = Recall, I = Interpretation, T = Trap
-- Band:
-
-| Score | Band |
+| Cheez | Jagah |
 | --- | --- |
-| 0–40 | Easy |
-| 41–55 | Easy to medium |
-| 56–65 | Medium |
-| 66–75 | Medium to hard |
-| 76–80 | Hard |
-| 81–85 | Hard to extremely hard |
-| 86–100 | Extremely hard |
+| AITS ke 50 mock (PDF) | Master › JEE Main › All India Test Series, jaise aaj. Matched mein dobara nahi. |
+| Asli JEE Main 2027 paper (memory-based / NTA) | Master › JEE Main › **2027 Jan Attempt** (naya). "PYQ Papers" mein nahi, Matched ke andar nahi. |
+| Tag files (Excel, Engine Pack, Atlas / Tag Cards PDF) | Matched › Upload, jaise aaj. |
 
-- File me likhi Difficulty sirf milaan ke liye rakhi jati hai. Formula se alag ho to us row par nishaan lagta hai.
+### 2. Home ka card: "2027 JEE MAIN · jan attempt"
+- Website ke Home aur pehle page (bina login wala) par COMEDK ka card hat-ta hai. Usi jagah naya card: **2027 JEE MAIN**, neeche "jan attempt".
+- Card par tirchha (diagonal) laal chamakdar ribbon: **COMING SOON**.
+- Ribbon apne aap hat-ta hai jis pal is section ka pehla paper students ke liye Live hota hai. Saare paper Off ho jayein to ribbon wapas aata hai.
+- Ribbon ke dauran card dabane par section ka page khulta hai, ek line ke saath: "Paper exam ke baad yahan aayenge."
+- COMEDK: sirf card aur uske link website se hat-te hain. COMEDK ke test, purane attempt aur result jaise hain waise rehte hain; kuch delete nahi hota.
 
-**D. Milaan ke 10 khaane (sirf matching ke liye):**
-- Chapter, Topic, Mukhya subtopic, Doosra idea, Mukhya formula, Saath ka formula, Hal ka raasta, Nirnayak kadam, Kya maanga hai, Sawaal ki banavat.
-- Kyun alag: 22 score tag batate hain sawaal kitna kathin aur kis tarah ka hai. Woh yeh nahi batate ki do sawaal "wahi" hain. Do alag sawaalon ki Difficulty 60 ho sakti hai. "Wahi sawaal hai ya nahi", yeh in 10 khaano se tay hota hai.
+### 3. Paper ka ghar (Super Admin)
+- Jagah: Master › JEE Main › **2027 Jan Attempt**.
+- "Upload PDF" ya "Write", jaise baaki mock types mein. Ek PDF = ek shift ka paper. Answer key aur solutions usi PDF mein ya alag PDF mein, jaise aaj.
+- Har paper ki pehchaan upload ke waqt: tareekh, Shift 1 / Shift 2, Memory-based / NTA. Naam apne aap banta hai, jaise "22 Jan 2027 · Shift 1 · Memory-based". Pehchaan baad mein paper ki row se badli ja sakti hai.
+- Raasta wahi: Draft → Fix → Live (ya Scheduled / Off). Answer key zaroori, pictures ka saboot zaroori, jaise aaj.
+- Memory-based paper mein jitne sawaal chhape hain utne ka hi test banta hai (75 se kam ho sakte hain).
+- Ek tareekh + shift + kism ka ek hi paper Live rehta hai.
+- NTA paper Live hote hi usi shift ka memory-based paper students se chhup jata hai. Row par likha rehta hai "NTA aa gaya · students se chhupa". NTA Off karne par memory-based wapas dikhta hai. Attempt aur result kabhi nahi mit-te.
 
-**E. Baaki jaankari (admin me dikhti hai):**
-- Claude wali file ke extra khaane: NCERT alignment, JEE 2027 match potential, PYQ repetition, Concept gist, Skill, Class, answer key, book aur page.
+### 4. Students ki paper list (website)
+- Home card → "2027 JEE Main · Jan Attempt" page. Paper tareekh ke hisaab se, naya upar; har shift ka ek card.
+- Card par badge **Memory-based** ya **NTA**; sawaal, 180 min, +4 / −1; Start / Resume / Result.
+- Memory-based par ek line: "Students ki yaad se bana paper. NTA ka paper aate hi badal jayega."
+- Test, result aur analysis waise hi jaise aaj PYQ paper par. Koi naya rank nahi banta.
+- Yeh paper JEE Main ke "PYQ Papers" mein nahi dikhte.
 
-**F. Har value ke saath likha rehta hai:**
-- kahan se aayi: Aap / ChatGPT file / Claude file / hamara AI
-- kab aayi
+### 5. Matched se apne aap judna, AI ek baar
+- Is section ka paper test bante hi (Live ya Off) Matched › Real papers mein apne aap aa jata hai, apni kism ke saath. Alag se "Memory / NTA jodo" nahi dabana.
+- AI har sawaal ek hi baar padhta hai: padhna, shortlist, gehri jaanch. Ek sawaal par zyada se zyada 3 call; 75 sawaal ka paper ≈ 225 call. Matched ki apni roz ki seema aur "AI apne aap padhe" switch pehle jaise.
+- Har paper ki haalat ki line: "Padhe 40 / 75 · shortlist 31 · jaanch 22 · ruke 1", ruke hue ki wajah aur "Dobara".
+- Kism badle, paper Off ho ya NTA aaye: Matched khud usi ke hisaab se chalta hai. "Count se hatao" switch rehta hai.
+- Matched ke pehle page par AITS ki ek line: kitne mock website par hain, kitne card jude, Jod taaza hai ya purana, "Dobara jodo" button ke saath.
+- Purane PYQ paper (jaise 21 Jan 2026 Shift 1) pehle ki tarah haath se jode ja sakte hain, rehearsal ke liye.
 
-### 2. Dono file kaise use hongi (aapka sawaal: "kaun sa daalu ya dono?")
-**Dono daalo. Har file ek "Source" banti hai, aur asli file hamesha ke liye save rehti hai.**
-- **Source A = ChatGPT wali "Super Admin Bank":** mukhya source. Aapka 22-tag format isi me hai.
-- **Source B = Claude wali "Tag Cards":** doosri raay. Iske jo khaane 22 me se kisi se milte hain, woh us khaane me baith jate hain.
+### 6. Ginti: naam wali jodi aur match % (Phase 2)
+- Har match ek naam wali jodi hai: "Mock 12 · Q34 ↔ 24 Jan 2027 · Shift 2 · Q51 · 82%".
+- Ek AITS sawaal ki ek hi jodi gini jaati hai: uski sabse zyada % wali. Ek real sawaal ek mock mein ek hi baar gina jata hai.
+- "Pakke" / "Milte-julte" jaise naam nahi; sirf %.
+- % server nikalta hai, AI kabhi nahi. AI sirf 7 khaano ka faisla deta hai:
 
-**Kaun si value upar (har khaane ke liye):** Aapka haath ka badlaav > Source A > Source B > hamara AI. Neeche wala kabhi upar wale ko nahi badalta.
-
-**Pehchaan (chapter, topic, subtopic):**
-- A aur B ek jaise hon to "pakka".
-- Alag hon to sawaal "Aap dekhiye" list me jata hai, dono saath dikhte hain. Aap A, B ya apna likha chun lete ho.
-- Jab tak aap tay na karo, card par A dikhta hai, par milaan dono me dhoondhta hai. Isse tag ke jhagde se koi match nahi chhootta.
-
-**Score tag:**
-- Pakki value A ki. B ki value bagal me dikhti hai.
-- 20 se zyada ka farq ho to nishaan lagta hai.
-- Difficulty A ke 6 khaano se formula se banti hai.
-
-**B ke khaane 22 me kahan baithte hain:**
-
-| Claude file ka khaana | 22 me kahan |
+| Khaana | Ank |
 | --- | --- |
-| Concept complexity | Concept depth |
-| Calculation load | Execution load |
-| Formula / memory dependence | Recall demand |
-| Trap / silly-mistake risk | Trap risk |
-| Theoretical – Numerical | Numerical emphasis |
-| Graph involved | Graph presence |
-| Figure / diagram dependence | Visual presence |
-| Time demand | Time demand |
-| Shortcut available | Shortcut value |
-| Multi-concept mixing | Chapter integration |
-| Chapter significance | Historical chapter significance |
-| Same topic / chapter in 50 mocks | Internal repeat strength |
-| Style (MCQ / NUM) | Numerical entry |
+| Idea (concept) | 20 |
+| Di hui situation | 20 |
+| Kya maanga hai | 15 |
+| Hal ka tareeka | 20 |
+| Nirnayak kadam | 15 |
+| Formula / niyam | 5 |
+| Sawaal ki banavat | 5 |
 
-- B me 8 khaane nahi hain: Reasoning, Interpretation, Graph reasoning, Directness, Precision, Taxonomy evidence, Printed key alignment, Search evidence. Yeh sirf A se aate hain (ya hamare AI se).
-- B ka "Level /100" A ki formula wali Difficulty se milaya jata hai. Band me 2 ya zyada ka farq ho to nishaan.
+- Wahi = poore ank, kareeb = aadhe, "diya aur maanga ulta" = do-tihai, alag = 0. Jod = match %.
+- Jis jodi ko AI ne gehrai se nahi jaancha (sirf tags se mili), uska % chapter, topic, subtopic aur idea ke shabdon se banta hai: sirf chapter ek = 20–29, topic bhi ek = 30–39, subtopic bhi ek = 40–50. 50 se upar kabhi nahi.
+- AI ne jis jodi ka idea "alag" kaha, woh tags ke bharose upar nahi gini jaati.
+- Har mock ka number: "47 / 75 (63%)", saath mein un jodiyon ka ausat %. Har shift ka number: "75 mein se 52 sawaal AITS mein mile".
+- **Bar** (kam se kam %): Owner tay karta hai, shuru mein 60. Aim 45, kam se kam 40, Settings mein.
+- **Bar apne aap neeche:** jis mock mein bar par aim se kam jodiyan hon, sirf us mock ka bar 10-10 karke neeche aata hai (50, 40, 30, 20) jab tak aim poora na ho. 20 (sirf chapter ek) se neeche kabhi nahi. Kisi jodi ka % nahi badalta; mock par likha rehta hai "bar 40% tak aaya".
+- Kam wale mock ke liye AI agle sabse kareebi ummeedvaron ko bhi gehrai se jaanchta hai (roz ki seema ke andar), taaki zyada jodiyon ka % AI ka jaancha ho.
+- Milaan AITS mock ke website par aane ka intezaar nahi karta: Excel ke tags aur solution se chalta hai. Mock aane par AI ek baar padh kar use behtar karta hai.
+- NTA aate hi us shift ki ginti NTA paper se. AITS ka din exam ke baad ka ho, tab bhi gina jata hai.
 
-**Dono AI kitna milte hain (bina AI, muft):**
-- Har subject aur chapter ke liye: chapter kitne % mile, band kitne % mile, score me ausat farq kitna.
-- Isse aapko pata chalta hai ki tag par kitna bharosa karein. (Claude ne khud likha: doosre model se chapter 97% mila, level 5–6 point neeche.)
+### 7. Jaanch ki mez aur report (Phase 2)
+- Jodi ki screen: real sawaal aur AITS sawaal saath-saath (picture ke saath), 7 khaano ka faisla wajah ke saath, farq ki list.
+- Pass / Hatao / "Khud jodo" (Owner AITS ID chun kar jodi banata hai) / "X% se upar sab pass".
+- Filter: mock, shift, subject, % ki seema, bina jodi wale sawaal.
+- NTA aane par memory-based wali pass ki hui jodiyan "pehle se manzoor" nishaan ke saath aati hain.
+- Rehearsal: 21 Jan 2026 Shift 1 par engine ka nateeja pack ke 75 haath wale grade se milaya jata hai.
+- Excel report: har mock ki jodiyan aur %, har shift ka coverage.
+- Doosra AI checker (doosri company ka model): 60% ya zyada wali jodiyon ko dobara jaanchta hai. Dono sehmat = Confirmed; alag = Owner ke paas.
 
-### 3. File ki row ko hamare sawaal se jodna
-- **Chabi:** Mock no. + chhapa hua Q no. → website par us AITS sawaal ka record.
-- **Taale:** subject same hona chahiye. File me answer key ho (Claude wali me hai), to woh hamari key se milni chahiye. Na mile to row "Nahi judi" list me jati hai, wajah ke saath. Isse galat number wali row galat sawaal par nahi baithti.
-- **Paper abhi upload nahi hua:** row "Paper ka intezaar" me save rehti hai. Us din ka paper upload hote hi apne aap jud jati hai.
-  - Isliye tag aaj hi daal sakte ho, chahe website par AITS ke paper abhi na hon.
-- **Wahi file dobara daalna:** sirf badli hui values badalti hain. Purani values itihaas me rehti hain. Aapke haath ke badlaav kabhi nahi mit-te.
-
-### 4. "Book ki galtiyan" list
-- Files ke notes aur taalon se mile shaq ek list me, sawaal ke link ke saath.
-- Claude ne yeh bataya hai:
-  - Mocks 01, 03, 05, 06, 07, 12 ka Q45: options (B) aur (D) chhapai me kate hue
-  - Mock 30 Q57 ki key (technetium wala) par shaq
-  - Mock 43 Q51 ki key (copper complex wala) par shaq
-- Aap inhe purane "Fix" se theek karte ho. Koi answer key apne aap nahi badalti.
-- Mock 01 = Day 1 (9 Dec). Iska Q45 us din se pehle dekh lena chahiye.
-
-### 5. "Yaad" hamesha ke liye
-- Card, dono source, aapke faisle, match aur manzoori: sab website ke database me save hote hain.
-- Naya session, naya agent, deploy aur app: sab yahi padhte hain.
-- Kisi bhi samay poora bank Excel me download kar sakte ho (pakka card + dono source). Yeh aapki apni copy hai.
-- Har AITS sawaal ki picture se padhai sirf ek baar hoti hai. Milaan saved shabdon aur saved card par chalta hai, picture dobara nahi padhi jati.
-
-### 6. Hamara AI tagger (usi format me)
-Kab chalta hai: asli paper ke liye, aur jahan dono file me kuch khaali ho.
-
-**Niyam kahan se:** AI ko wahi niyam diye jate hain: 22 tag ki paribhasha, formula, band, aur AITS se bani chapter–topic–subtopic list. Isse ek hi baat ke do naam nahi bante.
-
-**Use se pehle jaanch:**
-- 60 AITS sawaal (har subject ke 20), jinke A aur B tag pehle se hain, hamare AI se tag karwaye jate hain.
-- Screen par dikhta hai ki AI kitna mila, jaise "chapter 96% mila, level ±6".
-- Aap theek maano tabhi asli paper par AI chalta hai.
-
-**Kharcha:** har run se pehle call ki ginti dikhti hai. "Chalao" / "Roko".
-
-**Milaan ke 10 khaane:**
-- Jin AITS sawaalon ke yeh khaane kisi file me nahi hain, unke liye hamara AI ek baar bharta hai (poori AITS par ~3,750 call, ek hi baar).
-- Aap apne AI se yeh 10 khaane bhi sheet me bharwa do, to yeh kharcha bachta hai.
-
-### 7. Exam ke din ka paper
-- **Dhancha:** Attempt 1 (January) / Attempt 2 (April) → tareekh → Shift 1 / Shift 2 → "Yaad wala" ya "NTA wala".
-- **Upload:** PDF ya likh kar. NTA wale ke saath key.
-- **AI ka kaam:** paper padhta hai aur har sawaal ka poora solution likhta hai.
-- **Tag teen tarah se:**
-  - aap usi format ki sheet do (apne ChatGPT / Claude se bhi bana sakte ho)
-  - hamara AI lagaye
-  - ya dono, aapka upar
-- **Haalat ki line:** Upload hua → Padha ja raha hai (75 me 40) → Tag → Milaan → Manzoori baaki → Publish.
-
-### 8. Milaan
-Har asli sawaal ke liye:
-1. **Ummeedvar (bina AI, turant):**
-   - Usi subject ke AITS sawaal liye jate hain, jinke Primary / Secondary / Third chapter–topic–subtopic mile.
-   - Dhoondh A, B aur aapke, teeno tag me hoti hai.
-   - Saath me shabdon ki khoj, aur milaan ke 10 khaano ki ginti.
-   - MCQ / Numerical ek ho, picture / graph ho, yeh sahayak nishaan hain.
-2. **Doosra jaal (AI):** usi chapter ke AITS cards ki chhoti list. AI aise sawaal pakadta hai jinka tag alag shabdon me likha gaya.
-3. **Gehri jaanch (AI):**
-   - Asli sawaal poora diya jata hai, AITS ka saved card, saved shabd aur saved solution saath.
-   - Har jodi ke 10 khaane matlab se jaanche jate hain, har khaane ki wajah ke saath. Isse X / 10 aata hai.
-4. **Doosri raay:** doosri company ka model alag se jaanchta hai. Dono maanein to "pakka", ek maane to "shaq wala".
-
-- **Match ka niyam (pehle tay):** 10 me 7 ya zyada. Aap 8 kar sakte ho.
-- 22 score tag match tay nahi karte. Woh dono sawaalon ke saath dikhte hain (kathinai, time, trap).
-- **Gate (aapke 7 gate ka sujhav):** abhi baat-cheet me hai. Aap ke tay karne ke baad hi yahan likha jayega.
-
-### 9. Manzoori, Publish, NTA
-**Manzoori ki screen:**
-- Baayin taraf asli sawaal, daayin taraf AITS ka (Day, Q no.).
-- Har jodi par X / 10, mile aur na mile khaane, "pakka" ya "shaq wala", aur dono ka Difficulty band.
-
-**Button:**
-- Har jodi par "Pass" aur "Hatao"
-- "Chune hue pass karo", "Sab pass karo", "Sab pakke pass karo"
-- "Khud jodo"
-- Seema 7 ya 8
-
-**Filter:** subject, pakke, shaq wale, aur bina match ke sawaal.
-
-**Publish:**
-- Publish ke bina students ko kuch nahi dikhta.
-- "Wapas lo" chhupata hai. Publish hui shift kabhi delete nahi hoti.
-
-**NTA wala aane par:**
-- Us shift ka poora kaam dobara chalta hai.
-- Pehle pass hue match "pehle se manzoor" nishaan ke saath aate hain, ek tap se pass.
-- NTA wala publish hote hi yaad wala students se apne aap hat jata hai (record me rehta hai).
-
-**Hit tracker:**
-- Publish ke baad bank ki Excel me "Hit in JEE Main 2027? (Y/N)" aur "Matched real question (date, shift, Q no.)" apne aap bhar jate hain.
-- Yeh wahi khaane hain jo aapki Claude wali sheet me hain.
-
-### 10. Students ko kya dikhega (website + app)
-- **Card:** 28 Jan 2027, raat 12 baje IST se Home ka AITS card Matched ban jata hai. Kuch publish na hua ho to "Matched jald aa raha hai".
-- **Matched page:**
-  - attempt → tareekh → shift
-  - 75 me kitne match, subject-wise ginti
-  - paper "Yaad wala" hai ya "NTA wala"
-- **Har sawaal ki line:** "Day 12 · Q14 · 8 / 10", mile hue khaane, dono ka Difficulty band.
-- **Sawaal kholne par:** asli aur AITS saath-saath, dono ke solution, 10 khaano ki list.
-- **Practice paper:** har shift ka ek paper, matched AITS sawaalon se. +4/−1/0, time subject ke niyam se. Rank, class, compare aur Dream meter me nahi ginta.
-- **Analysis me tag (baad me, switch ke peeche):** AITS, chapter-wise aur Student Choice ki har sawaal wali analysis me Difficulty band, Time demand, Trap risk wagairah. Website aur app dono par, kyunki teeno ka sawaal ek hi record hai.
-- **AI aur bheed:** student ke kholne par koi AI nahi chalta. Publish ke samay jama nateeja dikhta hai.
+### 8. Showcase: students aur app (Phase 3)
+- Har shift par Publish / Wapas lo. Publish ke bina students ko Matched ka kuch nahi dikhta.
+- Website ka Matched page: shift → mock → jodiyan aur %, real aur AITS saath-saath. Wahi % jo Super Admin mein hai.
+- App: Home card ka badlaav aur Matched ke raaste, app team ke note ke saath.
+- Marketing ke liye PDF.
+- April attempt: apna card aur section, wahi machine.
 
 ## User flow
-**Owner, ab:**
-1. Super Admin › AITS › Matched Admin › "Tag files".
-2. ChatGPT wali file → Source A. Claude wali file → Source B.
-3. Report dekho: kitni row judi, kitni "Paper ka intezaar", kitni "Nahi judi" (wajah ke saath).
-4. "Dono AI kitna mile" dekho.
-5. "Aap dekhiye" me jhagde tay karo.
-6. "Book ki galtiyan" Fix me theek karo.
-
-**Owner, AITS ke din (9 Dec se):** din ka paper upload (jaise aaj) → us mock ki saved rows apne aap jud jati hain.
-
-**Owner, January se pehle:** hamare AI ki jaanch (60 sawaal) dekho → theek lage to switch On.
+**Owner, abhi:**
+1. Home par naya card "COMING SOON" ribbon ke saath dikhta hai; COMEDK ka card nahi.
+2. Master › JEE Main › 2027 Jan Attempt khulta hai, khaali.
+3. Preview mein ek AITS mock PDF aur ek real paper PDF upload hota hai: asli AI ke saath pehla trial.
 
 **Owner, exam ke din:**
-1. Tareekh, shift aur "Yaad wala" chuno, paper upload karo.
-2. Tag do: sheet, AI, ya dono.
-3. Milaan chalao.
-4. Manzoori screen par pass karo, phir Publish.
+1. 2027 Jan Attempt → Upload PDF → tareekh, shift, "Memory-based".
+2. Draft → Fix → Live (ya Off, agar students ko abhi nahi dikhana).
+3. Ribbon hat-ta hai; paper students ki list mein aata hai.
+4. Matched › Real papers mein paper apne aap; haalat ki line chalti hai.
 
-**Owner, NTA ke baad:** NTA wala upload → "pehle se manzoor" pass → Publish.
+**Owner, NTA aane par:** wahi shift, "NTA" → Live. Memory-based students se chhup jata hai; Matched NTA se ginta hai.
 
-**Student:** Home card → Matched → shift → sawaal → asli aur AITS saath-saath → practice paper.
+**Student:** Home → "2027 JEE MAIN" card → tareekh aur shift → Start → result aur analysis.
 
 ## UI/UX feel
-- Super Admin ki baaki screens jaisa saaf, kaam ka look.
-- Har row par seedhi haalat ki line, aur lambe kaam par progress bar.
-- Source ke chhote rangeen nishaan: Aap / A / B / AI.
-- A aur B saath-saath, farq wale khaane highlight.
-- Hinglish shabd.
-- Student page app ke showcase jaisa. Desktop aur 390 px phone dono par theek.
+- Home card baaki practice cards jaisa hi; upar se tirchha laal chamakdar ribbon. Ribbon ke bina card saaf.
+- Students ki list PYQ Papers wale page jaisi; Memory-based aur NTA ke alag rang ke badge.
+- Super Admin mein Master jaisa hi look; Hinglish shabd; har row par seedhi haalat ki line.
+- Desktop aur 390 px phone dono par bina side-scroll.
 
 ## Implementation phases
-Har phase chhote, alag packets me banta hai. Ek packet doosre ko nahi chhoota, aur har packet poori jaanch ke baad hi aage badhta hai. Deploy sirf aapke "deploy" likhne par.
+Har phase chhote, alag pockets mein banta hai. Ek pocket doosre ko nahi chhoota. Deploy sirf Owner ke "deploy" likhne par.
 
-**Phase 1 — Tag Bank (abhi banega).** Isme koi AI call nahi, aur students ko kuch nahi dikhta.
-- Super Admin › AITS › Matched Admin (sirf AITS JEE Main)
-- Pakka card ka format, aapka formula aur 7 band
-- Dono file Source A / B ki tarah upload. Asli file save, har khaana padha jata hai, B ke khaane 22 me baithte hain
-- Har row ko AITS sawaal se jodna (taalon ke saath). "Paper ka intezaar" aur paper aate hi apne aap judna
-- "Dono AI kitna mile" report, "Aap dekhiye" list, aapka haath ka badlaav, kaun si value upar ka niyam
-- "Book ki galtiyan" list, poore bank ka Excel download
+**Phase 1 — Upload aur mock banana (abhi banega).**
+- Pocket 1: Home aur pehle page par COMEDK ka card hata, "2027 JEE MAIN · jan attempt" card, COMING SOON ribbon.
+- Pocket 2: Super Admin mein paper ka ghar (tareekh, shift, kism; Draft → Fix → Live).
+- Pocket 3: students ki paper list; NTA aate hi memory-based chhupna; ribbon ka apne aap hatna.
+- Pocket 4: paper ka Matched mein apne aap aana, AI ek baar, haalat ki line, AITS ki Jod wali line.
+- Pocket 5: asli trial (ek AITS mock + ek real paper, asli AI) aur purani sab cheezon ki dobara jaanch.
 
-**Phase 2 — AI aur exam ka din (20 Jan 2027 se pehle).**
-- Hamara AI tagger usi format me, 60 sawaal ki jaanch ke baad
-- AITS ke milaan ke 10 khaane (jahan file me nahi)
-- Asli paper ka upload (yaad wala / NTA wala), tag (aap / AI / dono)
-- Milaan ke chaaron kadam, manzoori ki screen, Publish / Wapas lo
-- NTA aane par yaad wala hatna
+**Phase 2 — Matched ko gehra karna.**
+- Naam wali jodi, match %, "ek real sawaal ek mock mein ek baar", bar aur uska apne aap neeche aana.
+- Mock ke bina bhi milaan; kam wale mock ke liye AI ki extra jaanch.
+- Jaanch ki mez, "Khud jodo", ek saath pass, NTA par "pehle se manzoor".
+- Rehearsal, Excel report, doosra AI checker.
 
-**Phase 3 — Students aur app (28 Jan 2027 se pehle).**
-- Home card ka badalna, website ka Matched page
-- App ke raaste, app ke maange roop me (`GET /api/matched`, `GET /api/matched/<shift>`)
-- Har shift ka practice paper
-- Analysis me 22 tag (switch, shuru me Off)
-- Hit tracker, April (Attempt 2)
+**Phase 3 — Showcase.**
+- Publish / Wapas lo, website ka Matched page, app ke raaste aur card.
+- Marketing PDF, April attempt.
 
 ## Assumptions
-**Dono file:**
-- "JEE_Main_2027_AITS_Super_Admin_Bank.xlsx" = ChatGPT wali (22 tag). "AITS_JEE_Main_2027_Tag_Cards.xlsx" = Claude wali (27 tag). Claude ki PDF me wahi data hai jo uski sheet me, isliye sirf sheet li jayegi.
-- Claude wali sheet aaj padhi ja saki: "Cards" sheet me 3,750 rows. Usme Subject, 3 chapter–topic–subtopic, Level /100 aur band, tag 13–27, Concept gist, Answer key, Book, Question / Solution page, aur hit tracker ke khaane hain.
-- **ChatGPT wali sheet (5 MB) aaj mere file reader se nahi khuli.** Uske khaane aapke message se liye hain: Subject, Mock ID, Question ID, 3 chapter–topic–subtopic, 22 score. Phase 1 ka pehla packet ise poora padhega. Khaane alag nikle to wahi packet ruk kar aapko batayega.
-- **Final tag book (PDF):**
-  - Aap chat me de sakte ho, ya Phase 1 ke baad seedha Matched Admin me upload kar sakte ho.
-  - Machine par code se padhi jayegi, wahi tareeka jisse website ki PDF machine AITS aur chapter books padhti hai. Badi file se dikkat nahi.
-  - Saath me Excel bhi ho, to import Excel se hoga aur PDF se uski jaanch.
-  - Sirf PDF ho, to har card ke khaane PDF se nikal kar report dikhegi: kitne card padhe, kitne adhoore.
-- **ChatGPT ki "Question Atlas" PDF bhi abhi nahi padhi ja saki** (plan ke waqt sirf online reader chalta hai, aur woh badi file par fail hua). Phase 1 ka pehla packet PDF aur dono Excel machine par download karke poore padhega, aur bataega ki Excel me sab hai ya nahi.
+**Jagah aur paper:**
+- Upload ki jagah Master › JEE Main ke andar ek naya mock type hai, alag exam nahi. Paper andar se JEE Main ka paper hi rehta hai, isliye marks, time, result aur analysis JEE Main jaise.
+- Students in papers ko test ki tarah de sakte hain (login ke saath), jaise PYQ paper. Rank ke niyam PYQ paper wale.
+- 2027 ke yeh paper "PYQ Papers" mein nahi dikhte, sirf apne card se.
+- Ek PDF = ek shift ka paper. Tareekh Owner bharta hai; koi tay calendar nahi.
+- Memory-based paper ko bhi answer key chahiye (PDF mein ya Fix mein). Bina key ka paper Draft rehta hai aur Matched use nahi padhta.
+- Matched paper ko test banne ke baad padhta hai (Live ya Off), Draft se nahi, kyunki Draft ke sawaal abhi galat ho sakte hain.
 
-**Tag aur niyam:**
-- Aapka formula aur 7 band pakke hain. File me likhi Difficulty se pakki value nahi banti.
-- Kaun si value upar: aap > A (ChatGPT) > B (Claude) > hamara AI.
-- Milaan ke 10 khaane guide wale hain. Match ka niyam 7 / 10 (pehle tay), aap 8 kar sakte ho.
-- 22 score tag match tay nahi karte, sirf saath dikhte hain.
+**Card aur COMEDK:**
+- Card ka naam "2027 JEE MAIN", neeche "jan attempt"; COMEDK wali jagah par.
+- Ribbon pehle **Live** paper par hat-ta hai, Draft upload par nahi; warna card khaali page kholta.
+- COMEDK ka sirf card aur link website se hat-te hain. COMEDK ke page seedhe link se pehle jaise khulte hain. Alag switch nahi ban raha; wapas lana ek chhota badlaav hai.
+- App is phase mein nahi chhua jata: app mein COMEDK Phase 3 tak dikhta rahega.
+- Pehle page ke sawaal-jawab mein jahan COMEDK ka naam hai, wahan se hat-ta hai.
 
-**Kya nahi badalta:**
-- Mock, key, time, rank, analysis, LiveSeries ya chapter-wise tests me kuch nahi.
-- Koi answer key apne aap nahi badalti.
+**Matched:**
+- Naye section ka paper Matched mein bina button ke judta hai. Roz ki AI seema (1,500) aur switch nahi badalte.
+- AI ka kharcha Universal Key se: ek shift ≈ 225 call. Trial ≈ 300 call.
+- Trial ke liye Owner preview mein ek AITS mock PDF aur ek real paper PDF upload karta hai. Uske bina "asli AI ke saath chalta hai" nahi kaha jayega.
+- Ginti v2 (naam wali jodi, %) Phase 2 mein hai, abhi nahi. Tab tak Matched ki ginti aaj jaisi rehti hai aur students ko nahi dikhti.
+- Phase 2 ke number: bar 60 se shuru, 10-10 neeche, 20 par rukta hai; tags wali jodi 50 se upar nahi; aim 45 aur kam se kam 40 pehle jaise.
+- Jodi ke detail mein ek chhota nishaan batata hai ki % AI ki jaanch se aaya ya tags se. Yeh sirf Super Admin mein.
+- Doosra AI checker Phase 2 ke aakhir mein, Claude (Anthropic) se.
+- April attempt ka apna card aur section Phase 3 mein.
 
-**AITS ke paper:**
-- Website par AITS ke paper abhi upload nahi hue (28 Nov ko live par 0 taiyaar).
-- Tag aaj se save ho sakte hain. Paper aate hi apne aap judte hain.
-
-**AI:**
-- Hamara AI platform ki AI key (Emergent Universal Key) par chalta hai, roz ki seema ke saath. Har run se pehle ginti dikhti hai.
-- Doosri raay doosri company ke model se.
-
-**Baaki:**
-- Abhi sirf AITS JEE Main. Doosri AITS ka apna section baad me.
-- Saari "yaad" database me hai, chat me nahi. Excel download aapki backup copy hai.
-- Students ko AITS ke AI-likhe solution nahi dikhte. Asli paper khud test ki tarah nahi diya jata.
+**Jo nahi badalta:**
+- Login / PIN, AITS series, PYQ Papers, BITSAT, Student Choice, Misfire, tracking aur CEO dashboard.
+- Production ka data. Jaanch alag, mitne wale database par hoti hai.

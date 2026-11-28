@@ -43,6 +43,7 @@ const Mission = lazy(() => import('./features/Mission'));
 const Misfire = lazy(() => import('./features/Misfire'));
 const StudentChoice = lazy(() => import('./features/StudentChoice'));
 const PyqCatalogue = lazy(() => import('./features/PyqCatalogue'));
+const AttemptPapers = lazy(() => import('./features/AttemptPapers'));
 const LiveSeries = lazy(() => import('./features/LiveSeries'));
 const SeriesAnalysis = lazy(() => import('./features/SeriesAnalysis'));
 const Home = lazy(() => import("./features/Home"));
@@ -161,6 +162,7 @@ function Shell() {
             <Route path="/preview/s/:token" element={<SectionPreview />} />
             <Route path="/exams/:examSlug" element={<Protected><ExamHub /></Protected>} />
             <Route path="/exams/jee-main/pyq" element={<Protected><PyqCatalogue /></Protected>} />
+            <Route path="/exams/jee-main/jan-2027" element={<Protected><AttemptPapers /></Protected>} />
             <Route path="/exams/:examSlug/mocks" element={<Protected><ExamSection kind="mocks" /></Protected>} />
             <Route path="/exams/:examSlug/chapters" element={<Protected><ExamSection kind="chapters" /></Protected>} />
             <Route path="/exams/:examSlug/results" element={<Protected><ExamHistory /></Protected>} />

@@ -455,6 +455,9 @@ async def publish_ready(book,token,raw,only_mid=None):
             if 'catalog_base' not in book.payload:book.payload['catalog_base']=(dest.get('replace_order') or await next_order(dest['section_id']))-1
             data.update(catalog_section_id=dest['section_id'],catalog_order=book.payload['catalog_base']+mock.order)
             if dest.get('pyq'):data.update(test_kind='pyq',master_pyq=True,pyq_year=dest['year'],pyq_date='',pyq_shift=0)
+            if dest.get('attempt'):
+                from .attempt_papers import paper_for_book,set_fields
+                data.update(set_fields(await paper_for_book(book.id,dest)));data['title']=data['display_title']+suffix
         if data['competition']:
             if mock.release_override:raise ValueError('An expired competitive window needs a new edition and future schedule.')
             from .live_window import window as live_window

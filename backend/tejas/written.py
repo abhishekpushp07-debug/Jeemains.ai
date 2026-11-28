@@ -32,6 +32,7 @@ class WrittenInput(Payload):
     year: int | None = Field(default=None, ge=1990, le=2100)
     exam_date: str = Field(default='', pattern=r'^(\d{4}-\d{2}-\d{2})?$')
     shift: int | None = Field(default=None, ge=0, le=9)
+    origin: Literal['memory', 'nta'] | None = None
 
 
 class WrittenPatch(Payload):
@@ -264,6 +265,9 @@ async def create_written(sid: str, body: WrittenInput, u=Depends(owner)):
         if not body.year:
             raise HTTPException(422, 'Enter the year of this PYQ paper.')
         doc.update(test_kind='pyq', master_pyq=True, pyq_year=body.year, pyq_date=body.exam_date, pyq_shift=body.shift or 0)
+    if s['kind'] == 'attempt':
+        from .attempt_papers import written_fields
+        doc.update(written_fields(s, body))
     await sets.insert_one(dict(doc))
     await audit(u['id'], 'Written mock created (draft)', doc['id'], f"{e['name']} › {s['name']}")
     return {'id': doc['id']}

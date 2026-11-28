@@ -1,0 +1,22 @@
+.attempt-badges { display:inline-flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+.attempt-page .attempt-origin { font-size:.75rem; font-weight:800; letter-spacing:.04em; text-transform:none; }
+.attempt-page .attempt-origin.is-memory { color:#F5D189; background:#2B2316; border-color:#806431; }
+.attempt-page .attempt-origin.is-nta { color:#9BDBC3; background:#0F2A22; border-color:#2F7A5F; }
+.attempt-page .pyq-paper-card .attempt-memory-line { color:#E9D6A6; font-size:.875rem; }
+/* Light theme: the shared paper card is white there, so this page's words, marks and badges take the light inks. */
+.light .attempt-page .pyq-paper-card { --pyq-line:var(--line); --pyq-accent:#8A1538; }
+.light .attempt-page .pyq-tone-1 { --pyq-accent:#1F4FB8; }
+.light .attempt-page .pyq-tone-2 { --pyq-accent:#6B2BC9; }
+.light .attempt-page .pyq-tone-3 { --pyq-accent:#0E7C45; }
+.light .attempt-page .pyq-paper-card h2 { color:var(--ink); }
+.light .attempt-page .pyq-paper-card p { color:var(--text-muted); }
+.light .attempt-page .pyq-paper-meta span { color:var(--ink); }
+.light .attempt-page :is(.pyq-shift-badge,.pyq-status-badge) { background:var(--surface-alt); border-color:var(--line); }
+.light .attempt-page .pyq-status-badge { color:var(--text-muted); }
+.light .attempt-page .pyq-paper-card[data-state=active] .pyq-status-badge,.light .attempt-page .attempt-origin.is-memory { color:var(--warning); background:var(--warning-soft); border-color:var(--warning-line); }
+.light .attempt-page .pyq-paper-card[data-state=completed] .pyq-status-badge,.light .attempt-page .attempt-origin.is-nta { color:var(--success); background:var(--success-soft); border-color:var(--success-line); }
+.light .attempt-page .pyq-paper-card .attempt-memory-line { color:var(--warning); }
+.light .attempt-page .pyq-paper-actions a[data-ui-variant=outline] { color:var(--ink); background:#FFF; border-color:var(--line); }
+.light .attempt-page .pyq-paper-actions a[data-ui-variant=outline]:hover { color:var(--ink); background:var(--surface-alt); border-color:var(--ink); }
+.attempt-empty { display:flex; align-items:center; gap:.85rem; margin:2rem 0; padding:1.5rem 1.6rem; border:1px dashed var(--line); border-radius:20px; color:var(--text-muted); font-size:1rem; }
+.attempt-empty p { margin:0; }

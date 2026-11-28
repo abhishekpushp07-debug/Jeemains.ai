@@ -41,7 +41,9 @@ class PyqCatalogue(BaseModel):
 @router.get('/jee-main', response_model=PyqCatalogue)
 async def catalogue(response: Response, u=Depends(current)):
     response.headers['Cache-Control'] = 'private, no-store'
-    match = {**available(u, 'JEE Main'), 'test_kind': 'pyq', 'qa_only': {'$ne': True}, 'is_deleted': {'$ne': True}}
+    from .attempt_papers import ATTEMPTS
+    match = {**available(u, 'JEE Main'), 'test_kind': 'pyq', 'qa_only': {'$ne': True}, 'is_deleted': {'$ne': True},
+             'catalog_section_id': {'$nin': list(ATTEMPTS)}}  # an attempt's real papers open only from their own Home card
     fields = {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1, 'pyq_date': 1, 'pyq_year': 1, 'pyq_shift': 1,
               'rules.minutes': 1, 'rules.correct': 1, 'count': {'$size': '$questions'}}
     rows = await db.tejas_sets.find(match, fields).sort([('pyq_date', -1), ('pyq_shift', 1), ('id', 1)]).limit(500).to_list(500)

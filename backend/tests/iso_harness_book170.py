@@ -84,4 +84,12 @@ async def fake_solve(q, images):
 from tejas import book_ai  # noqa
 book_ai.ask = fake_ask
 book_ai.solve_and_check = fake_solve
+
+
+def _no_matched_ai(system, text, images):
+    raise RuntimeError('TEST: the Matched AI is not scripted in this suite; no paid call is ever made')
+
+
+from tejas import matched_ai  # noqa
+matched_ai.call_model = _no_matched_ai   # a suite that needs it puts its own script here
 app = server.app

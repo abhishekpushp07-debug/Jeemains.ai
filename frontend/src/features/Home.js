@@ -14,7 +14,7 @@ export default function Home(){
   <SectionLabel title="All India Series" to={SERIES_PATH} testId="home-series-view-all"/>
   <SeriesFeatureCard series={series}/>
   <SectionLabel title="Practice"/>
-  <PracticeGrid series={series}/>
+  <PracticeGrid/>
   <MisfireCard/>
   <ChoiceCard/>
   <SectionLabel title="For you" to="/profile" testId="home-for-you-view-all"/>

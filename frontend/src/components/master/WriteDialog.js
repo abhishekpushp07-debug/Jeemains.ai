@@ -6,24 +6,25 @@ import {Input} from '../ui/input';
 import {Select,SelectTrigger,SelectValue,SelectContent,SelectItem} from '../ui/select';
 import {post} from '../../lib/api';
 import {Field} from './MasterShared';
+import {PaperFields,paperName,paperOk} from './PaperIdentity';
 import {toast} from 'sonner';
 
 export function WriteDialog({open,onClose,section,exam,onCreated}){
  const d=section.defaults||{minutes:180,correct:4,wrong:-1};
- const [v,setV]=useState({}),[busy,setBusy]=useState(false);
- useEffect(()=>{if(open)setV({title:'',minutes:d.minutes,correct:d.correct,wrong:d.wrong,subject:exam.subjects[0]||'',chapter:'',year:'',exam_date:'',shift:''});},[open]);// eslint-disable-line react-hooks/exhaustive-deps
- const chapters=section.layout==='chapters',pyq=section.kind==='pyq',series=section.kind==='aits';
+ const [v,setV]=useState({}),[busy,setBusy]=useState(false),[paper,setPaper]=useState({});
+ useEffect(()=>{if(open){setV({title:'',minutes:d.minutes,correct:d.correct,wrong:d.wrong,subject:exam.subjects[0]||'',chapter:'',year:'',exam_date:'',shift:''});setPaper({});}},[open]);// eslint-disable-line react-hooks/exhaustive-deps
+ const chapters=section.layout==='chapters',pyq=section.kind==='pyq',series=section.kind==='aits',attempt=section.kind==='attempt';
  const set=k=>e=>setV({...v,[k]:e.target?e.target.value:e});
- const ok=(v.title||'').trim().length>=2&&(!chapters||(v.subject&&v.chapter?.trim()))&&(!pyq||/^\d{4}$/.test(v.year||''));
+ const ok=attempt?paperOk(paper,section.attempt?.year):(v.title||'').trim().length>=2&&(!chapters||(v.subject&&v.chapter?.trim()))&&(!pyq||/^\d{4}$/.test(v.year||''));
  async function save(){setBusy(true);try{
-  const r=await post(`/admin/master/types/${section.id}/written`,{title:v.title.trim(),...(series?{}:{minutes:Math.round(Number(v.minutes)),correct:Number(v.correct),wrong:Number(v.wrong)}),
+  const r=await post(`/admin/master/types/${section.id}/written`,{title:attempt?paperName(paper):v.title.trim(),...(attempt?{exam_date:paper.date,shift:paper.shift,origin:paper.origin}:{}),...(series?{}:{minutes:Math.round(Number(v.minutes)),correct:Number(v.correct),wrong:Number(v.wrong)}),
    ...(chapters?{subject:v.subject,chapter:v.chapter.trim()}:{}),...(pyq?{year:Number(v.year),exam_date:v.exam_date,...(v.shift?{shift:Number(v.shift)}:{})}:{})});
   onCreated(r.id);
  }catch(e){toast.error(e.message);}finally{setBusy(false);}}
  return <Dialog open={open} onOpenChange={x=>!x&&onClose()}><DialogContent className="tejas-dialog admin-dialog master-dialog" data-testid="write-dialog">
   <DialogTitle>{section.name} mein mock likho</DialogTitle><DialogDescription>Yeh Draft ki tarah shuru hota hai. Sawaal ek-ek karke jodiye ya poora paper paste kijiye.</DialogDescription>
   <form className="admin-form" onSubmit={e=>{e.preventDefault();if(ok&&!busy)save();}}>
-   <Field label={chapters?'Test ka naam':'Mock ka naam'} id="write-title"><Input id="write-title" value={v.title||''} maxLength={160} onChange={set('title')} placeholder={chapters?'jaise Laws of Motion · Test 1':'jaise Mock Test 12'} data-testid="write-title"/></Field>
+   {attempt?<PaperFields v={paper} set={setPaper} year={section.attempt?.year} disabled={busy} prefix="write-paper"/>:<Field label={chapters?'Test ka naam':'Mock ka naam'} id="write-title"><Input id="write-title" value={v.title||''} maxLength={160} onChange={set('title')} placeholder={chapters?'jaise Laws of Motion · Test 1':'jaise Mock Test 12'} data-testid="write-title"/></Field>}
    {chapters&&<div className="master-field-row">
     <Field label="Subject" id="write-subject"><Select value={v.subject} onValueChange={set('subject')}><SelectTrigger id="write-subject" data-testid="write-subject"><SelectValue/></SelectTrigger><SelectContent>{exam.subjects.map(s=><SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select></Field>
     <Field label="Chapter" id="write-chapter"><Input id="write-chapter" value={v.chapter||''} maxLength={120} onChange={set('chapter')} data-testid="write-chapter"/></Field>

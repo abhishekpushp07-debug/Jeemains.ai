@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
-import {Atom,GraduationCap,Landmark,CalendarCheck,BookMarked,ChevronRight,Clock3,Bookmark,BarChart3,Zap,CalendarDays,ArrowRight} from 'lucide-react';
+import {Atom,GraduationCap,CalendarClock,ListChecks,BookMarked,ChevronRight,Clock3,Bookmark,BarChart3,Zap,CalendarDays,ArrowRight} from 'lucide-react';
 import {api} from '../../lib/api';
 import {useAuth} from '../../lib/auth';
 import {useExamList} from '../../lib/catalog';
@@ -50,15 +50,22 @@ export function SeriesFeatureCard({series}){
 const BUILT=[
  {slug:'jee-main',title:'JEE MAIN',sub:'pyq papers',to:'/exams/jee-main/pyq',Icon:Atom,chip:'PYQ'},
  {slug:'bitsat',title:'BITSAT',sub:'mock tests',to:'/exams/bitsat/mocks',Icon:GraduationCap},
- {slug:'comedk',title:'COMEDK',sub:'mock tests',to:'/exams/comedk/mocks',Icon:Landmark},
+ {slug:'jee-main-jan-2027',title:'2027 JEE MAIN',sub:'jan attempt',to:'/exams/jee-main/jan-2027',Icon:CalendarClock,attempt:'jan-2027'},
+ {slug:'student-choice',title:'STUDENT CHOICE',sub:'apna paper banao',to:'/choice',Icon:ListChecks},
 ];
-const PracticeCard=({c,i})=><Link to={c.to} className="practice-card" style={{animationDelay:i*60+'ms'}} data-testid={'exam-home-exam-card-'+c.slug}><span className="pc-icon"><c.Icon size={26} strokeWidth={1.6}/></span>{c.chip&&<span className="pc-chip">{c.chip}</span>}<span className="pc-title">{c.title}</span><span className="pc-sub">{c.sub}<ChevronRight size={17}/></span></Link>;
+// The 2027 attempt card says COMING SOON until its first paper is Live for students (and again if all go Off).
+function useAttemptLive(slug){
+ const [live,setLive]=useState(false);
+ useEffect(()=>{const c=new AbortController();api('/attempt-papers/'+slug+'/status',{signal:c.signal}).then(d=>setLive(!!d.live)).catch(()=>{});return()=>c.abort();},[slug]);
+ return live;
+}
+const PracticeCard=({c,i})=><Link to={c.to} className="practice-card" style={{animationDelay:i*60+'ms'}} data-testid={'exam-home-exam-card-'+c.slug}><span className="pc-icon"><c.Icon size={26} strokeWidth={1.6}/></span>{c.chip&&<span className="pc-chip">{c.chip}</span>}{c.ribbon&&<span className="pc-ribbon-wrap"><span className="pc-ribbon" data-testid={'exam-home-ribbon-'+c.slug}>COMING SOON</span></span>}<span className="pc-title">{c.title}</span><span className="pc-sub">{c.sub}<ChevronRight size={17}/></span></Link>;
 
-export function PracticeGrid({series}){
+export function PracticeGrid(){
+ const attemptLive=useAttemptLive('jan-2027');
+ const built=BUILT.map(c=>c.attempt?{...c,ribbon:!attemptLive}:c);
  const custom=(useExamList()||[]).filter(e=>!e.builtin).map(e=>({slug:e.slug,title:e.name.toUpperCase(),sub:e.shown===false?'hidden · owner view':'tests',to:'/exams/'+e.slug,Icon:BookMarked}));
- const s=seriesState(series.data);
- const india={slug:'all-india',title:'ALL INDIA',sub:s.live?'live today':series.data&&series.data.today>series.data.last_date?'practice archive':!series.data?.today_slot?'opens '+JEE_SERIES_START_SHORT.toLowerCase():'series hub',to:SERIES_PATH,Icon:CalendarCheck,chip:'LIVE'};
- return <div className="practice-grid" data-testid="exam-home-exam-card-grid">{[...BUILT,india,...custom].map((c,i)=><PracticeCard key={c.slug} c={c} i={i}/>)}</div>;
+ return <div className="practice-grid" data-testid="exam-home-exam-card-grid">{[...built,...custom].map((c,i)=><PracticeCard key={c.slug} c={c} i={i}/>)}</div>;
 }
 
 export function ForYou(){
