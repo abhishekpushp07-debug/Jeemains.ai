@@ -1,0 +1,39 @@
+{
+  "summary": "Backend-only review of A4 (JEE Main chapter-wise time by ratio). Main agent suite chapter_time244 re-run 13/13, regression choice_iso229 91/91. New testing-agent edge suite tests/chapter_time_edge_245.py (isolated DB, dropped at end) 14/16: organiser path (chapter_books.process_book with a scripted organise_pdfs) PASS: JEE Main chapters 50->120, 16->39, 75->180 cap, Maths 10->32, 50->160, minutes_rule='ratio-v1' set, BITSAT book chapters keep 60 with no mark, the startup step changes 0 of them afterwards. Two concurrent apply_ratio runs: 30 sets changed once total, every revision exactly 2 (guard holds). Custom-exam / BITSAT chapter / JEE Main mock left alone; chapter_subject 'General' works it out from the most common question subject. A hand time set through the real PUT /api/studio/sets/{id} survives. Two FAILS are robustness edges (see backend_issues). The core feature works as asked. Preview DB read only: 78 JEE Main chapter sets all marked (P 90->120, C 70->80, M 120->160), 94 BITSAT at 60 with no mark, no running attempts on them. Not modified.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "tejas/chapter_time.py CHAPTERS filter", "issue": "Uses {'chapter_book_id': {'$exists': True}}, which also matches chapter_book_id: None or ''. structure.CHAPTER_FILTER treats those as MOCKS ($nin [None,'']). In the isolated check a JEE Main test_kind='mock' set with chapter_book_id=None was retimed 60->120 and marked. The preview DB has none today (all 78 matched sets are test_kind 'chapter'), but this is a latent risk. Fix: use {'$exists': True, '$nin': [None, '']} (reuse structure.CHAPTER_FILTER)."},
+      {"endpoint": "tejas/chapter_time.py apply_ratio", "issue": "s['rules']['minutes'] raises a KeyError on a matched set that has no rules or no rules.minutes. The whole loop stops, so every later set stays unconverted. The server-start try/except swallows the error, so this repeats silently at every start. Fix: skip that set (s.get('rules',{}).get('minutes') is None -> continue) and log it."},
+      {"endpoint": "tejas/chapter_time.py vs other creators (book_publish.base_set chapter branch, smart_imports test_kind='chapter')", "issue": "JEE Main chapter tests made after this change through these paths do not get minutes_rule. At the next server start their owner-confirmed time is replaced by the ratio (isolated check: a smart-import-style chapter test with 45 min became 120). This goes against 'a time the owner sets is never overwritten' for those paths. Either mark them at creation (decide ratio vs the owner's time), or limit apply_ratio to sets created before the rule (e.g. a created_at cutoff)."},
+      {"endpoint": "tejas/chapter_time.py + live_window", "issue": "A competition=True JEE Main chapter test gets last_start_at/end_at from the OLD minutes (apply_to_upcoming runs first). apply_ratio then raises rules.minutes without recomputing the window. Isolated check: minutes=120 but end_at - last_start_at = 60 min, so a late starter is capped by competition_end while the guard message promises the full 120. There are no such sets in the preview DB (all competition=False). Recompute the window, or skip sets that have competition/last_start_at."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ChapterBookStudio (features/ChapterBookStudio.js)", "issue": "Shows the book-level time: 'chapter-book-marking' says '50 questions · {book.minutes} min' and the publish confirm says 'Each student gets {book.minutes} minutes'. For JEE Main books, book.minutes is still the old 90/120/70 (process_book line 183/216), but every chapter now has its own ratio time (120/160/80 for 50 q). The owner is shown the wrong time. Not run in a browser, found by reading the code and the stored book.minutes=90 in the isolated check.", "selector": "[data-testid='chapter-book-marking']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/chapter_time_edge_245.py", "/app/backend/tests/chapter_time244.py"],
+  "action_items": [
+    "chapter_time.CHAPTERS: exclude chapter_book_id None/'' (match structure.CHAPTER_FILTER)",
+    "apply_ratio: skip and log sets without rules.minutes instead of raising (one bad doc currently blocks all later ones at every start)",
+    "Decide the rule for JEE Main chapter tests created later by book_publish / smart_imports (mark minutes_rule at creation), so the owner-confirmed time is not overwritten at the next start",
+    "For competition chapter tests, recompute last_start_at/end_at when minutes change, or skip them",
+    "ChapterBookStudio: for JEE Main books show per-chapter times (or store a ratio/range on the book) instead of book.minutes 90/120/70 in the marking line and the publish confirm"
+  ],
+  "critical_code_review_comments": [
+    "Startup hook is right: it runs after apply_to_upcoming inside try/except with a warning log, and there is no warning in the backend logs",
+    "Update guard {'id', minutes_rule: {$ne: RULE}} makes concurrent runs safe (verified with asyncio.gather)",
+    "Chapter-book sets are frozen by import_guard (PUT /api/studio/sets -> 409 immutable_import), so in practice 'owner sets a time by hand' is only possible on plain chapter tests, or in the DB directly",
+    "process_book line 183 still raises a KeyError for a JEE Main book whose subject is not P/C/M (older code, not from this change)"
+  ],
+  "updated_files": ["/app/backend/tests/chapter_time_edge_245.py"],
+  "success_rate": {"backend": "14/16 edge (88%); main suite 13/13; choice_iso229 91/91", "frontend": "not tested (backend-only request)"},
+  "seed_data_creation": "None in the preview DB. Each suite made and dropped its own tejas_isolated_book170_* DB. Leftover isolated DBs seen afterwards (not dropped by me, origin unclear or old): tejas_isolated_book170_19f082e9, tejas_isolated_window177_66e69d, tejas_isolated_window177_b7f564.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && bash /root/p2/solo.sh python -u tests/chapter_time_edge_245.py (16 checks plus INFO lines). It expects 2 FAILs until the CHAPTERS None filter and the missing-rules skip are fixed. The INFO lines show the later-created-path overwrite (45->120) and the competition window gap (60 vs 120). Preview DB was checked read-only via a Motor script: 78/78 JEE Main chapter sets marked, BITSAT 94 at 60."
+}

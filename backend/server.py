@@ -91,8 +91,8 @@ async def lifespan(app):
     from tejas.live_window import apply_to_upcoming
     await apply_to_upcoming()
     try:
-        from tejas.chapter_time import apply_ratio
-        await apply_ratio()
+        from tejas.chapter_time import apply_ratio_once
+        await apply_ratio_once()
     except Exception:  # noqa: BLE001  never stops the server from starting; tried again at the next start
         import logging
         logging.getLogger('tejas').warning('chapter-wise time by ratio not applied this start')
