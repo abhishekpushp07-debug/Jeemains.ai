@@ -7,6 +7,6 @@ rm -rf /tmp/uibridge240 && mkdir -p /tmp/uibridge240
 python -u tests/misfire_bridge240.py 1200 > /root/p2/bridge240.log 2>&1 &
 for i in $(seq 1 60); do sleep 3; grep -q READY /root/p2/bridge240.log && break; done
 grep -q READY /root/p2/bridge240.log || { echo "BRIDGE FAILED" > /root/p2/ui240.log; tail -n 30 /root/p2/bridge240.log >> /root/p2/ui240.log; exit 1; }
-timeout 600 python -u tests/ui_misfire240.py "${@:-desk admin mob}" > /root/p2/ui240.log 2>&1
+timeout 600 python -u tests/ui_misfire240.py ${@:-desk admin mob extra} > /root/p2/ui240.log 2>&1
 pkill -INT -f tests/misfire_bridge240.py
 for i in $(seq 1 20); do sleep 2; grep -q dropped /root/p2/bridge240.log && break; done

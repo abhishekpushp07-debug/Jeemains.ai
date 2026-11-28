@@ -628,3 +628,16 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 - Tests: tests/choice_iso229.py 91/91, tests/choice_adversarial_t1_232.py 80/80, UI walks ui229 35/35 + ui232 24/24, regression suites green (get_ready_iso188 1 inherited fail). Report: test_reports/iteration_235.json.
 - App-team note: memory/APP_NOTE_STUDENT_CHOICE_WEBSITE.md (two new sentences not in the book; Misfire Mock not built, not in the book).
 - Next: owner turns a switch on in Super Admin when ready; the app team runs its real phone flow with a test student first. Deploy only on the owner's word "deploy".
+
+
+
+## 2026-11-28 — Misfire Mock (JEE Main) built, website side (preview only, NOT deployed, switch Off)
+- Owner's words: "Start coding … Work always works in small pockets … Be very, very sensitive to what we have already built … Take all the decisions yourself." Plan: plan/plan.md. Exact app contract: memory/MISFIRE_MOCK_CONTRACT.md.
+- Pocket 1 owner control: `misfire` (default Off) + `misfire_daily_limit` (default 5, separate) in tejas_choice_settings via PUT /api/admin/choice/jee-main (left out = unchanged); door A adds `"misfire": true` only while On (all Off = 404 as before). Super Admin › Student Choice › Misfire Mock section + its own stats.
+- Pocket 2 making: door C mode "misfire" (counts 0–25 each, chapters by name) in tejas/misfire_mock.py; pool = his open P/C/M MCQ + numerical entries (JEE Main + BITSAT), deleted papers out, same question once (Student Choice copies too); copies from the sealed pack he saw; exact 5 sentences; same key = same mock, other body 409; own day count `{user}:{day}:misfire`; "Misfire Mock #n" numbered once by the saver.
+- Pocket 3 running: private paper in tejas_choice_papers (mode/test_kind misfire), +4/−1/0, P→C→M, MCQ first, minutes shared with Student Choice; out of rank, class, compare, Dream, Misfire list and chapter report.
+- Pocket 4 after the result: right answers of a fresh attempt move his original entries to fixed (fixed_by attempt), once per attempt (tejas_misfire_mock_results); wrong/left untouched; retry changes nothing and has no card; results carry `misfire: {understood, total}`; unopened results settle when he opens Misfire.
+- Pocket 5 lists: GET /api/my/misfire/mocks?page= (app + website, newest number first), GET /api/my/misfire/mock-home (website tab).
+- Pocket 6 website: Misfire › Mock tab (only while On; ?tab=mock), setup with counts, chapter chips, live total/minutes, list cards with Start/Resume/Result; paper page "Maange X, mile Y"; result "Samajh gaya n / m" card + no-rank tab; history badge.
+- Pocket 7 checks: misfire_iso240 115/115 (×4), misfire_adv_t1_241 91/91 (×3, testing agent), choice_iso229 91/91, choice_adversarial_t1_232 80/80, db_audit_iso194 71/71, UI walk 30/30 (desk, admin, 390 px, extra). Report: test_reports/iteration_236.json (one minor list-order bug, fixed). Real preview DB untouched (settings/papers/days/results all 0). Old unrelated failure: tests/test_start_window177_isolated.py (score_sealed no longer exists).
+- Next: app team runs its end-to-end test against the preview (Phase 2); deploy only on the owner's word "deploy", then the owner turns the switch On in production.

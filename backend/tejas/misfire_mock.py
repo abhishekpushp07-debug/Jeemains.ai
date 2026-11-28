@@ -292,7 +292,7 @@ async def mocks(page: int = Query(1, ge=1, le=1000), u=Depends(current)):
     """Every Misfire Mock he made, newest first, 20 a page, with its newest fresh attempt (null = not started yet)."""
     where = {'user_id': u['id'], 'mode': 'misfire'}
     total = await papers.count_documents(where)
-    rows = await papers.find(where, HEAD).sort([('created_at', -1), ('id', -1)]).skip((page - 1) * PAGE).limit(PAGE).to_list(PAGE)
+    rows = await papers.find(where, HEAD).sort([('number', -1), ('created_at', -1), ('id', -1)]).skip((page - 1) * PAGE).limit(PAGE).to_list(PAGE)
     t = await database_now()
     rows = [await numbered(p, saver=True) if not p.get('number') and t - p['created_at'] > 30 else p for p in rows]
     latest = {}

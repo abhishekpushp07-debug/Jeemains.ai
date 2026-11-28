@@ -142,12 +142,43 @@ async def mob(pw):
         await br.close()
 
 
+async def extra(pw):
+    br, page, bad, logs = await U.open_as(pw, 'riya', 'desk')
+    try:
+        await page.goto(BASE + '/misfire?tab=mock'); await page.get_by_test_id('mock-card-1').wait_for(timeout=30000)
+        await page.get_by_test_id('mock-card-action-1').click(); await page.get_by_test_id('result-misfire-card').wait_for(timeout=30000)
+        await page.get_by_role('tab', name=re.compile('Real-exam rank')).click(); await page.get_by_test_id('result-misfire-no-rank').wait_for(timeout=15000)
+        say('result: Real-exam rank tab says no rank for a Misfire Mock', 'Rank nahi banta' in await text(page, 'result-misfire-no-rank'))
+        await page.goto(BASE + '/misfire?tab=mock'); await page.get_by_test_id('mock-setup').wait_for(timeout=30000)
+        await page.get_by_test_id('mock-plus-chemistry').click(); await page.get_by_test_id('mock-make').click()
+        await page.wait_for_url(re.compile(r'/sets/'), timeout=30000); await page.get_by_test_id('set-preflight-start-button').click()
+        await page.wait_for_url(re.compile(r'/attempts/'), timeout=30000)
+        await page.goto(BASE + '/misfire?tab=mock'); await page.get_by_test_id('mock-card-2').wait_for(timeout=30000)
+        say('list: a running mock shows "Chal raha hai" and Resume', (await text(page, 'mock-card-state-2')) == 'Chal raha hai' and
+            (await text(page, 'mock-card-action-2')).startswith('Resume'), await text(page, 'mock-card-state-2'))
+        await page.get_by_test_id('mock-card-action-2').click(); await page.wait_for_url(re.compile(r'/attempts/'), timeout=20000)
+        say('list: Resume opens the same running paper', '/attempts/' in page.url)
+        await page.goto(BASE + '/misfire?tab=mock'); await page.get_by_test_id('mock-setup').wait_for(timeout=30000)
+        await page.get_by_test_id('mock-plus-physics').click()
+        async with bridge('owner') as o:
+            rev = unwrap(await o.get('/api/admin/choice/jee-main'))['settings']['revision']
+            r = await o.put('/api/admin/choice/jee-main', json={'expected_revision': rev, 'pick': False, 'random': False, 'max_questions': 75, 'max_per_subject': None,
+                                                                'minutes_per_question': {'Physics': 2.4, 'Chemistry': 1.6, 'Mathematics': 3.2}, 'daily_limit': 5, 'misfire': False})
+            assert r.status_code == 200, r.text[:200]
+        await asyncio.sleep(16)  # the website follows the owner's save within 15 seconds
+        await page.get_by_test_id('mock-make').click(); await page.get_by_test_id('mock-error').wait_for(timeout=20000)
+        say('make: the server sentence is shown word for word', (await text(page, 'mock-error')) == 'Misfire Mock abhi band hai.', await text(page, 'mock-error'))
+        await shot(page, 'desk_error')
+    finally:
+        await br.close()
+
+
 async def main():
     want = sys.argv[1:] or ['desk', 'mob']
     async with async_playwright() as pw:
         for name in want:
             try:
-                await {'desk': desk, 'admin': admin, 'mob': mob}[name](pw)
+                await {'desk': desk, 'admin': admin, 'mob': mob, 'extra': extra}[name](pw)
             except Exception as e:  # noqa: BLE001
                 say(f'{name} walk finished', False, repr(e)[:300])
     f = [r for r in U.RESULT if not r[1]]

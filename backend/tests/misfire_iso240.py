@@ -191,7 +191,7 @@ async def pocket2(owner, riya):
     check('P2 owner stats: Choice 1, Misfire 5 by 1 student', stt['total'] == 1 and stt['misfire']['total'] == 5 and stt['misfire']['today'] == 5 and
           stt['misfire']['creators'] == 1, stt)
     await settings(owner, misfire=True, misfire_daily_limit=6)
-    r = await mk(riya, counts={'Physics': 1})
+    r = await mk(riya, counts={'Mathematics': 1})
     check('P2 C: owner raises the limit to 6 -> #6', r.status_code == 200 and r.json()['number'] == 6, r.text[:200])
     CTX['m6'] = r.json()
     await settings(owner, misfire=False)
@@ -414,7 +414,7 @@ async def pocket5(owner, riya):
     h = (await riya.get('/api/my/misfire/mock-home')).json()
     subj = {s['name']: s for s in h.get('subjects', [])}
     check('P5 home: on, limit 50, 7 made today, own open questions by chapter', h.get('on') is True and h['daily_limit'] == 50 and h['made_today'] == 7 and
-          h['top'] == 25 and set(subj) == {'Physics', 'Chemistry', 'Mathematics'} and subj['Mathematics']['open'] == 32 and
+          h['top'] == 25 and set(subj) == {'Physics', 'Chemistry', 'Mathematics'} and subj['Mathematics']['open'] == 31 and
           all(c['name'] and c['count'] for s in subj.values() for c in s['chapters']), {k: (v['open'], len(v['chapters'])) for k, v in subj.items()})
     check('P5 home: chapter counts add up to the open questions', all(sum(c['count'] for c in s['chapters']) >= s['open'] for s in subj.values()))
     await settings(owner, misfire=False)

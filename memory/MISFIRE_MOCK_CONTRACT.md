@@ -1,4 +1,6 @@
-# Misfire Mock — agreed contract, website side (28 Nov 2026, from the app's note + reply). NOT BUILT YET.
+# Misfire Mock — agreed contract, website side (28 Nov 2026, from the app's note + reply). BUILT IN PREVIEW 28 Nov (switch Off, NOT deployed).
+Code: backend/tejas/misfire_mock.py (+ small hooks in choice.py, attempts.results, misfire.sync, cohorts, class_stats, dreams, my_tests,
+mock_solutions, exam_navigation). Tests: tests/misfire_iso240.py (115), tests/misfire_adv_t1_241.py (91), UI tests/ui_misfire240.py (30).
 
 Owner decisions: mock built on the website; own daily limit 5 (separate from Student Choice); Super Admin switch, default Off;
 a wrong/left mock question never becomes a second Misfire item; mock results NOT counted in Misfire chapter report; a question
