@@ -186,8 +186,20 @@ async def my_set(id: str, u=Depends(current)):
     return {**summary(s), 'catalog_path': await path_for(s)}
 
 
+PREFLIGHT_FAILED = {400: 'no_questions', 403: 'not_allowed', 404: 'not_available', 409: 'not_open_now', 422: 'invalid', 429: 'too_many'}
+
+
 @router.post("/sets/{id}/preflight")
 async def preflight(id: str, data: dict, u=Depends(current)):
+    try:
+        return await preflight_checks(id, data, u)
+    except HTTPException as e:
+        from .jl_track import track_server
+        track_server('preflight_failed', u.get('id'), {'set_id': id, 'reason': PREFLIGHT_FAILED.get(e.status_code, 'other')})
+        raise
+
+
+async def preflight_checks(id, data, u):
     from .papers import HEADER, paper
     s = await sets.find_one({'id': id}, HEADER)
     if not s:
@@ -326,6 +338,8 @@ async def start(id: str, data: Start, u=Depends(current)):
     inserted = True
     try:
         await insert_attempt(a, entry.pack_id, entry.response_schema)
+        from .jl_track import track_server
+        track_server('attempt_started', u['id'], {'set_id': a.get('set_id'), 'exam': a.get('exam'), 'mode': a.get('mode')}, key=a['id'])
     except DuplicateKeyError:
         inserted = False
         a = await attempts.find_one({'id': competition_id}, {'_id': 0}) if competition_id else None
@@ -371,7 +385,8 @@ async def read_attempt(id: str, u=Depends(current)):
 @router.post("/attempts/{id}/begin")
 async def begin(id: str, u=Depends(current)):
     """Begin now: ends the get-ready countdown early, so the student's full time starts from this moment."""
-    a = await clocked_one(attempts, {"id": id, "user_id": u["id"]}, {"_id": 0, "status": 1, "deadline": 1, "ready_until": 1, "rules.minutes": 1, "competition_end": 1})
+    a = await clocked_one(attempts, {"id": id, "user_id": u["id"]}, {"_id": 0, "status": 1, "deadline": 1, "ready_until": 1, "rules.minutes": 1, "competition_end": 1,
+                                                                  "set_id": 1, "exam": 1, "mode": 1})
     if not a:
         raise HTTPException(404, "Attempt not found.")
     t = a["_database_now"]
@@ -381,6 +396,9 @@ async def begin(id: str, u=Depends(current)):
             change["deadline"] = min(t + a["rules"]["minutes"] * 60, a.get("competition_end") or float("inf"))
         done = await attempts.find_one_and_update({"id": id, "user_id": u["id"], "status": "active", "ready_until": a["ready_until"]}, {"$set": change},
                                                   projection={"_id": 0, "ready_until": 1, "deadline": 1}, return_document=ReturnDocument.AFTER)
+        if done:
+            from .jl_track import track_server
+            track_server('attempt_started', u['id'], {'set_id': a.get('set_id'), 'exam': a.get('exam'), 'mode': a.get('mode')}, key=id)
         a.update(done or await attempts.find_one({"id": id, "user_id": u["id"]}, {"_id": 0, "ready_until": 1, "deadline": 1}))
     return {"ready_until": a.get("ready_until"), "deadline": a["deadline"], "server_now": t}
 
@@ -557,7 +575,10 @@ async def submit(id: str, bg: BackgroundTasks, response: Response, data: SubmitB
     if not a:
         raise HTTPException(404, "Attempt not found.")
     from .attempt_status import HEADER
-    a = await finalize(id, projection=HEADER)
+    a = await finalize(id, projection={**HEADER, "exam": 1, "mode": 1})
+    if a.get("status") == "completed":
+        from .jl_track import track_server
+        track_server('attempt_submitted', u['id'], {'set_id': a.get('set_id'), 'exam': a.get('exam'), 'mode': a.get('mode')}, key=id)
     # Dispatch is best effort; the seal/outbox survives a failure here.
     try:
         await ensure_grade(a, bg)

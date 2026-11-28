@@ -115,9 +115,19 @@ class SignupSource(Payload):
     landing: str | None = Field(default=None, max_length=80, pattern=r'^/[A-Za-z0-9/_-]*$')
 
 
+class MarketingPick(Payload):
+    """Sign-up: the four unticked boxes. Unknown keys are refused."""
+    whatsapp: bool = False
+    sms: bool = False
+    call: bool = False
+    email: bool = False
+
+
 class PhoneSignupPayload(PhonePayload):
     confirm_pin: str = Field(pattern=r'^[0-9]{4}$')
     source: SignupSource | None = None
+    ref: str | None = Field(default=None, max_length=64)  # a JLive Command invite code; one that does not look right is just dropped
+    marketing_consent: MarketingPick | None = None
 
     @model_validator(mode='after')
     def matching_pins(self):
@@ -438,6 +448,18 @@ class EventPayload(Payload):
 
 MODELS.update({'activity.record_event': EventPayload, 'contacts.save_contacts': ContactsPayload})
 MODELS.update({'choice.make_paper': ChoicePaperPayload, 'choice.owner_save': ChoiceSettingsPayload})
+
+
+class AnalyticsChoicePayload(Payload):
+    share: bool
+
+
+class MarketingConsentPayload(Payload):
+    channel: Literal['whatsapp', 'sms', 'call', 'email']
+    status: Literal['granted', 'denied']
+
+
+MODELS.update({'me_prefs.analytics': AnalyticsChoicePayload, 'me_prefs.marketing_consent': MarketingConsentPayload})
 from .book_delete import DeleteUpload  # noqa: E402
 MODELS['book_delete.delete_upload'] = DeleteUpload
 from .question_records import ShowChapters  # noqa: E402

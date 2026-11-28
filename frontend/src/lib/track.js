@@ -27,10 +27,31 @@ function visitor() {
   } catch { return undefined; }
 }
 
+// Existing events forwarded to JLive Command (jl.js) under its registry names; page_open is not (jl.js sends page_view itself).
+const JL = { rank_tool_open: ['rank_tool_opened', p => ({ tool: p && p.tool })], mission_share: ['share_sheet_opened', () => ({ from: 'mission' })],
+  contacts_pick: ['contacts_picked', () => ({})], pdf_download: ['report_pdf_downloaded', p => ({ report: p && p.report })] };
+
+/** One JLive Command event straight from the page (fire-and-forget). */
+export function jlTrack(name, props) {
+  try { window.jl && window.jl.track(name, props || {}); } catch (e) {}
+}
+
+/** Usage analytics on/off on this device (Profile); jl_optout is kept for the next page load. */
+export function jlConsent(share) {
+  try { if (window.jl) { if (share) window.jl.optIn(); else window.jl.optOut(); } } catch (e) {}
+  try { localStorage.setItem('jl_optout', share ? '0' : '1'); } catch (e) {}
+}
+
+/** The invite code jl.js kept from a ?ref= link, or undefined. */
+export function refCode() {
+  try { return (window.jl && window.jl.ref && window.jl.ref()) || undefined; } catch (e) { return undefined; }
+}
+
 export function track(name, props) {
   try {
     fetch(API + '/events', { method: 'POST', credentials: 'include', keepalive: true, headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, vid: visitor(), ...(props ? { props } : {}) }) }).catch(() => {});
+    const m = JL[name]; if (m) { try { window.jl && window.jl.track(m[0], m[1](props)); } catch (e) {} }
   } catch {}
 }
 

@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from .db import db, attempts, now, INDEX_PROBLEMS
 from .live_series import SERIES_ID, FIRST, LAST, TOTAL, IST
 from .phone import client_ip
+from .me_prefs import consent_of
 
 router = APIRouter(prefix='/api/ceo/v1', tags=['CEO dashboard (read-only)'])
 profiles, contacts, events = db.tejas_phone_profiles, db.tejas_invite_contacts, db.tejas_events
@@ -402,7 +403,7 @@ def _student(p, tests=None, shared=0):
             'signed_up_at': iso(p.get('created_at')), 'signup_channel': p.get('signup_channel'), 'signup_device': p.get('signup_device'),
             'signup_source': p.get('signup_source'), 'last_signin_at': iso(p.get('last_seen_at')), 'last_active_at': iso(p.get('last_active_at')),
             'blocked': bool(p.get('blocked_at')), 'attempts': tests.get('n', 0), 'completed': tests.get('done', 0),
-            'last_attempt_at': iso(tests.get('last')), 'contacts_shared': shared}
+            'last_attempt_at': iso(tests.get('last')), 'contacts_shared': shared, 'consent': consent_of(p)}
 
 
 PROFILE = {'_id': 0, 'pin_hash': 0, 'pin_version': 0}
@@ -413,7 +414,7 @@ async def students(page: int = Query(1, ge=1, le=100000), q: str = Query('', max
     out = await left_out()
     match = {'id': {'$nin': out['students']}, **_who(q)}
     total = await profiles.count_documents(match)
-    order = [('created_at', -1)] if sort == 'new' else [('last_active_at', -1), ('last_seen_at', -1)]
+    order = [('created_at', -1), ('id', 1)] if sort == 'new' else [('last_active_at', -1), ('last_seen_at', -1), ('id', 1)]
     rows = await profiles.find(match, PROFILE).sort(order).skip((page - 1) * PAGE).limit(PAGE).to_list(PAGE)
     ids = [p['id'] for p in rows]
     tests = {r['_id']: r async for r in attempts.aggregate([{'$match': {'user_id': {'$in': ids}}}, {'$group': {'_id': '$user_id', 'n': {'$sum': 1},

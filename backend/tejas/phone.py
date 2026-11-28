@@ -1,6 +1,7 @@
 import hashlib
 import ipaddress
 import logging
+import re
 from datetime import datetime, timezone, timedelta
 import phonenumbers
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -13,6 +14,10 @@ from .auth import BLOCKED, current, forget_student, hash_pin, new_session, owner
 from .documents import BaseDocument
 from .request_contracts import PhonePayload, PhoneSignupPayload, PinChangePayload, OwnerPinResetPayload
 from .rate_limits import increment, wrong_gate, count_wrong
+from .jl_track import track_server
+from .me_prefs import signup_consent
+
+REF = re.compile(r'^[A-Za-z0-9_-]{1,32}$')
 
 router = APIRouter(prefix="/api/auth", tags=["Student phone and PIN access"])
 
@@ -32,6 +37,8 @@ class PhoneProfile(BaseDocument):
     signup_channel: str | None = None
     signup_device: str | None = None
     signup_source: dict | None = None
+    signup_ref: str | None = None
+    marketing_consent: dict | None = None
 
 
 def signup_origin(request, source):
@@ -152,6 +159,7 @@ async def access(data: PhonePayload, request: Request, response: Response):
     await db.tejas_phone_profiles.update_one({'id': u['id'], 'pin_hash': u['pin_hash']}, {'$set': change})
     result = await new_session({**u, 'role': 'student', 'access_type': 'unverified_phone'}, response)
     await db.tejas_phone_limits.delete_one({'_id': keys[0][0]})
+    track_server('login_succeeded', u['id'], {'method': 'phone'})
     return result
 
 
@@ -163,13 +171,17 @@ async def signup(data: PhoneSignupPayload, request: Request, response: Response)
         raise HTTPException(409, 'This number already has an account. Sign in, or use Forgot PIN to set a new PIN.')
     stamp = now()
     pid = uid()
+    ref = data.ref if data.ref and REF.fullmatch(data.ref) else None
     profile = PhoneProfile.from_mongo({'_id': pid, 'id': pid, 'phone': phone,
         'pin_hash': await run_in_threadpool(hash_pin, data.pin), 'created_at': stamp,
-        'consent_at': stamp, 'last_seen_at': stamp, **signup_origin(request, data.source)})
+        'consent_at': stamp, 'last_seen_at': stamp, **signup_origin(request, data.source),
+        **({'signup_ref': ref} if ref else {}),
+        **({'marketing_consent': signup_consent(data.marketing_consent)} if data.marketing_consent else {})})
     try:
         await db.tejas_phone_profiles.insert_one(profile.to_mongo())
     except DuplicateKeyError:
         raise HTTPException(409, 'This number already has a profile. Sign in instead.')
+    track_server('account_created', pid, {'method': 'phone', 'exam': 'jee', 'ref': ref}, key=pid)
     return await new_session(profile.model_dump(by_alias=True, exclude={'id', 'pin_hash'}), response)
 
 

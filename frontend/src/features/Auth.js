@@ -13,10 +13,24 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { postWhenFree } from "../lib/api";
-import { withSource } from "../lib/track";
+import { withSource, refCode } from "../lib/track";
 import { useAuth } from "../lib/auth";
 import { Field, ErrorBox } from "../components/Shared";
 import { useNoIndex, usePageTitle } from "../lib/pageMeta";
+import { Checkbox } from "../components/ui/checkbox";
+import "../components/profile/profile-settings.css";
+
+const UPDATES = [['whatsapp', 'WhatsApp'], ['sms', 'SMS'], ['call', 'calls'], ['email', 'email']];
+export const ANALYTICS_NOTE = 'We use first-party analytics (no ads, no third-party trackers) to understand how JLive is used and to improve it. You can turn this off any time in Profile > Share usage analytics.';
+
+/** Four optional boxes, never pre-ticked. */
+function UpdatesConsent({ value, onChange }) {
+  return <fieldset className="signup-updates" data-testid="signup-marketing-consent"><legend>Updates (optional)</legend>
+    {UPDATES.map(([k, word]) => <label key={k} className="signup-update" htmlFor={'signup-consent-' + k}>
+      <Checkbox id={'signup-consent-' + k} checked={value[k]} onCheckedChange={v => onChange({ ...value, [k]: v === true })} data-testid={'signup-consent-' + k} />
+      <span>Send me updates on {word}</span></label>)}
+  </fieldset>;
+}
 export default function Auth({ staff = false }) {
   useNoIndex();
   usePageTitle(staff ? "Sign in" : null);
@@ -34,6 +48,7 @@ export default function Auth({ staff = false }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [updates, setUpdates] = useState({ whatsapp: false, sms: false, call: false, email: false });
   async function submit(e) {
     e.preventDefault();
     setMissing(false);
@@ -42,7 +57,7 @@ export default function Auth({ staff = false }) {
     setError("");
     try {
       const [path, body] = staff ? ['/auth/login', { email, password }]
-        : signup ? ['/auth/phone/signup', { phone, pin, confirm_pin: confirmPin, ...withSource() }]
+        : signup ? ['/auth/phone/signup', { phone, pin, confirm_pin: confirmPin, ...withSource(), ref: refCode(), marketing_consent: updates }]
         : reset ? ['/auth/pin/reset', { phone, new_pin: pin, confirm_pin: confirmPin }]
         : ['/auth/phone', { phone, pin }];
       const u = await postWhenFree(path, body);
@@ -171,6 +186,7 @@ export default function Auth({ staff = false }) {
                 PIN protects access to your saved practice; it does not verify phone ownership. No OTP is sent.
                 {reset && ' Other devices on this number are signed out. Your saved practice and results stay.'}
               </p>
+              {signup && <UpdatesConsent value={updates} onChange={setUpdates} />}
             </>
           )}
           <Button
@@ -208,6 +224,7 @@ export default function Auth({ staff = false }) {
               </Link>
               .
             </p>
+            {signup && <p className="phone-consent" data-testid="signup-analytics-notice">{ANALYTICS_NOTE}</p>}
             <Link
               className="staff-login-link"
               data-testid="staff-login-link"

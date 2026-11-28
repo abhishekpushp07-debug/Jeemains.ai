@@ -82,6 +82,13 @@ export default function Info() {
             student mobile numbers in a private directory. We do not collect
             payment details, send OTPs or use advertising trackers.
           </p>
+          <h2>Usage analytics</h2>
+          <p data-testid="privacy-analytics-notice">
+            We use first-party analytics (no ads, no third-party trackers) to understand how JLive is used and to
+            improve it. You can turn this off any time in Profile &gt; Share usage analytics. Analytics never carry
+            your phone number, name or PIN. Updates on WhatsApp, SMS, calls or email are sent only on the channels
+            you ticked, and you can change each one in Profile.
+          </p>
           <h2>Session boundaries</h2>
           <p>
             HttpOnly cookies maintain a session after entry. A session cannot

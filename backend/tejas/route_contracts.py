@@ -283,6 +283,10 @@ SPEC = {
     'choice.owner_save': ('owner_student_choice_settings', 'normal', 'revision_checked_update'),
     'misfire_mock.mocks': ('own_student_misfire_mocks', 'normal', 'read'),
     'misfire_mock.mock_home': ('own_graded_released_attempts_only', 'normal', 'read_lazy_index_own_attempts'),
+    'me_prefs.preferences': ('own_student_profile', 'normal', 'read'),
+    'me_prefs.analytics': ('own_student_profile', 'normal', 'own_profile_field_update'),
+    'me_prefs.marketing_consent': ('own_student_profile', 'normal', 'own_profile_field_update'),
+    'me_prefs.referral': ('own_student_profile', 'normal', 'read_then_cache_own_profile'),
     'dreams.celebration': ('own_released_attempt_scores_only', 'normal', 'read'),
 }
 

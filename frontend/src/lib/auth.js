@@ -9,9 +9,9 @@ export function AuthProvider({children}){
  const [user,commitUser]=useState(null); const [checking,setChecking]=useState(true);
  const [signoutDrafts,setSignoutDrafts]=useState(null); const decision=useRef(null);
  const generation=useRef(0),mounted=useRef(true),bootstrap=useRef(null);
- const setUser=useCallback(next=>{generation.current+=1;bootstrap.current?.abort();resetPrivateResources(next?.id||null);commitUser(next);setChecking(false);},[]);
+ const setUser=useCallback(next=>{generation.current+=1;bootstrap.current?.abort();resetPrivateResources(next?.id||null);const id=next?.id;if (id) { try { window.jl && window.jl.identify(id); } catch (e) {} }commitUser(next);setChecking(false);},[]);
  useEffect(()=>{mounted.current=true;const controller=new AbortController();bootstrap.current=controller;const epoch=generation.current;
-  api('/auth/session',{signal:controller.signal}).then(data=>{if(mounted.current&&epoch===generation.current){resetPrivateResources(data.user?.id||null);commitUser(data.user);setChecking(false);}}).catch(()=>{if(mounted.current&&!controller.signal.aborted&&epoch===generation.current){resetPrivateResources();commitUser(null);setChecking(false);}});
+  api('/auth/session',{signal:controller.signal}).then(data=>{if(mounted.current&&epoch===generation.current){resetPrivateResources(data.user?.id||null);const id=data.user?.id;if (id) { try { window.jl && window.jl.identify(id); } catch (e) {} }commitUser(data.user);setChecking(false);}}).catch(()=>{if(mounted.current&&!controller.signal.aborted&&epoch===generation.current){resetPrivateResources();commitUser(null);setChecking(false);}});
   return()=>{mounted.current=false;controller.abort();};
  },[]);
  const choose=choice=>{const resolve=decision.current;decision.current=null;setSignoutDrafts(null);resolve?.(choice);};
@@ -20,7 +20,7 @@ export function AuthProvider({children}){
   const drafts=profileDrafts(user?.id);let choice='keep';
   if(drafts.length)choice=await new Promise(resolve=>{decision.current=resolve;setSignoutDrafts(drafts);});
   if(choice==='cancel')return false;
-  generation.current+=1;bootstrap.current?.abort();await post('/auth/logout');
+  generation.current+=1;bootstrap.current?.abort();await post('/auth/logout');try { window.jl && window.jl.reset(); } catch (e) {}
   if(choice==='discard')profileDrafts(user?.id).forEach(discardProfileDraft);
   if(mounted.current){resetPrivateResources();commitUser(null);setChecking(false);}return true;
  },[user?.id]);
