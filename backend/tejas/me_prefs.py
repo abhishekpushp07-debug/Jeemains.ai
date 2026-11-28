@@ -2,7 +2,7 @@
 import os, re
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException
-from .auth import current
+from .auth import current, forget_student
 from .db import db
 from .request_contracts import AnalyticsChoicePayload, MarketingConsentPayload
 
@@ -50,6 +50,7 @@ async def preferences(u=Depends(current)):
 async def analytics(data: AnalyticsChoicePayload, u=Depends(current)):
     await own(u, {'id': 1})
     await profiles.update_one({'id': u['id']}, {'$set': {'analytics_opt_out': not data.share, 'analytics_choice_at': iso_now()}})
+    forget_student(user_id=u['id'])  # the next session read carries the new choice
     return {'analytics': data.share}
 
 

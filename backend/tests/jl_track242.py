@@ -155,6 +155,8 @@ async def main():
     r = await riya.post('/api/sets/TEST_GONE/preflight', json={'test_response': 'ok'})
     await settle()
     check('opted out: no server events at all', not events(), events())
+    s = (await riya.get('/api/auth/session')).json()['user']
+    check('session user carries analytics false (applied at sign-in on any device)', s.get('analytics') is False, s)
     await riya.put('/api/me/analytics', json={'share': True})
     await client().post('/api/auth/phone', json={'phone': '9811124201', 'pin': '8261'})
     await settle()

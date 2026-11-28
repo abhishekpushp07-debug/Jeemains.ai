@@ -102,6 +102,12 @@ async def returning(pw):
         ids = await page.evaluate(Q, 'identify')
         me = (await api(page, '/auth/session'))['user']
         say('returning student: session restore calls jl.identify(id)', ids and ids[-1] == [me['id']], ids)
+        say('session user carries his analytics choice', me.get('analytics') is True, me)
+        await api(page, '/me/analytics', 'PUT', {'share': False})
+        await page.reload(); await asyncio.sleep(4)
+        say('turned Off on another device: jl.optOut at restore, no identify', await page.evaluate(Q, 'optOut') and not await page.evaluate(Q, 'identify') and
+            await page.evaluate("localStorage.getItem('jl_optout')") == '1')
+        await api(page, '/me/analytics', 'PUT', {'share': True})
     finally:
         await br.close()
 
@@ -123,12 +129,21 @@ async def mob(pw):
         await br.close()
 
 
+async def staff_walk(pw):
+    br, page, bad, logs, seen = await opened(pw, 'owner', 'desk')
+    try:
+        await page.goto(BASE + '/super-admin'); await asyncio.sleep(5)
+        say('staff session: never identified to JLive Command', not await page.evaluate(Q, 'identify'))
+    finally:
+        await br.close()
+
+
 async def main():
-    want = sys.argv[1:] or ['desk', 'returning', 'mob']
+    want = sys.argv[1:] or ['desk', 'returning', 'staff', 'mob']
     async with async_playwright() as pw:
         for name in want:
             try:
-                await {'desk': desk, 'returning': returning, 'mob': mob}[name](pw)
+                await {'desk': desk, 'returning': returning, 'staff': staff_walk, 'mob': mob}[name](pw)
             except Exception as e:  # noqa: BLE001
                 say(f'{name} walk finished', False, repr(e)[:300])
     f = [r for r in U.RESULT if not r[1]]

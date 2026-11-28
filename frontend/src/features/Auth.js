@@ -21,7 +21,7 @@ import { Checkbox } from "../components/ui/checkbox";
 import "../components/profile/profile-settings.css";
 
 const UPDATES = [['whatsapp', 'WhatsApp'], ['sms', 'SMS'], ['call', 'calls'], ['email', 'email']];
-export const ANALYTICS_NOTE = 'We use first-party analytics (no ads, no third-party trackers) to understand how JLive is used and to improve it. You can turn this off any time in Profile > Share usage analytics.';
+export const ANALYTICS_NOTE = 'We use first-party analytics (no ads, no advertising trackers) to understand how JLive is used and to improve it. You can turn this off any time in Profile > Share usage analytics.';
 
 /** Four optional boxes, never pre-ticked. */
 function UpdatesConsent({ value, onChange }) {
