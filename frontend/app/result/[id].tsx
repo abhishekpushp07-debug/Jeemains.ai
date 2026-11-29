@@ -34,6 +34,8 @@ import { SolutionInsight } from "@/src/analysis/SolutionInsight";
 import { MisfireUnderstood } from "@/src/misfire/web/Understood";
 import { An, index } from "@/src/analysis/format";
 import { MatchedWith } from "@/src/matched/MatchedWith";
+import { TagsContext, usePaperTags } from "@/src/tags/api";
+import { TagChips, TagJee, TagNotes } from "@/src/tags/shapes";
 import { KeptOffer } from "@/src/offline/KeptOffer";
 import { keepAiCopy } from "@/src/offline/papers";
 import { track } from "@/src/jlTracker";
@@ -245,6 +247,8 @@ function Solutions({ r, id, version, an, onAnalysis }: { r: any; id: string; ver
             </View>
           </View>
           {an ? <SolutionInsight q={insight[q.id]} copy={an.copy} /> : null}
+          {/* The website's tags of this question (topic, type, ...), when it has sent any. */}
+          <TagChips qid={q.id} testID="solution-tags" />
           {q.render_mode !== "source" && q.text ? <MathText testID="solution-question-text" text={q.text} /> : null}
           {/* Cut questions (website pieces): the key and the student's pick are marked on the options themselves. */}
           {piecesOf(q) ? <PieceQuestion id={id} q={q} width={reading} version={version} testPrefix={`review-${q.number}`}
@@ -252,6 +256,7 @@ function Solutions({ r, id, version, an, onAnalysis }: { r: any; id: string; ver
             : imagePaths(id, q, "question", version).map((path, i) => <AssetImage key={path} testID={`solution-qimage-${q.number}-${i}`} path={path} label={`Question ${q.number}`} />)}
           {/* A Matched paper: the JEE Main question this one matched, with its own answer and solution. Nothing for any other paper. */}
           <MatchedWith paper={r.set_id} kind={r.test_kind} qid={q.id} width={reading} open />
+          <TagJee qid={q.id} width={reading} />
           <View style={{ flexDirection: "row", gap: space.sm }}>
             <View style={{ flex: 1, padding: space.md, borderRadius: 14, backgroundColor: colors.custom_bar, borderWidth: 1, borderColor: colors.custom_barLine }}><T size={11} color={colors.muted}>Your answer</T><T w="heavy" size={16} testID="solution-your-answer">{q.response ? q.source_option_labels?.[q.response] || q.response : "—"}</T></View>
             <View style={{ flex: 1, padding: space.md, borderRadius: 14, backgroundColor: colors.custom_successSoft }}><T size={11} color={colors.success}>Answer key</T><T w="heavy" size={16} color={colors.success} testID="solution-answer-key">{(q.accepted_answers || [q.answer]).map((v: string) => q.source_option_labels?.[v] || v).join(" / ")}</T></View>
@@ -262,6 +267,7 @@ function Solutions({ r, id, version, an, onAnalysis }: { r: any; id: string; ver
           ) : q.solution ? <MathText size={14} testID="solution-text" text={q.solution} /> : null}
           {q.solution_kind !== "answer_key_only" && !q.solution && !q.solution_asset_count ? <T testID="solution-not-supplied" size={13} color={colors.muted}>A worked solution is not available for this question yet. The supplied answer key is shown above.</T> : null}
           {imagePaths(id, q, "solution", version).map((path, i) => <AssetImage key={path} testID={`solution-simage-${q.number}-${i}`} path={path} label={`Solution ${q.number}`} />)}
+          <TagNotes qid={q.id} />
           {ai.loading && !ai.data ? <Skeleton h={120} /> : ai.error && !ai.data ? (
             <Press testID="ai-solution-error" onPress={ai.reload} style={{ minHeight: 44, justifyContent: "center" }}><T size={12} w="bold" color={colors.brandText}>Couldn’t load AI solutions. Tap to retry</T></Press>
           ) : <AiSolution item={aiBy[q.id]} number={q.number} disclosure={ai.data?.disclosure} />}
@@ -413,6 +419,8 @@ export default function Result() {
   const releasedQuestions = useMemo(() => ready ? r.questions || [] : [], [ready, r]);
   usePaperAssets(id!, releasedQuestions, undefined, true, version, !!ready && tab !== "solutions");
   const analysis = useAnalysis(id!, user?.id, version, !!ready, nav.compare, nav.vs);
+  // What the website says about this paper's questions (src/tags): null unless our server's switch is on and it has sent some.
+  const tags = usePaperTags(ready ? r.set_id : null);
   // A number, a bar or a chip in the analysis opens that question's solution.
   const openQuestion = useCallback((qid: string) => {
     const q = releasedQuestions.find((x: any) => x.id === qid);
@@ -459,6 +467,7 @@ export default function Result() {
   const dream = exam && isFullMock({ exam: r.exam, maximum: s.maximum, questions: r.count ?? r.questions?.length, kind: r.test_kind }) ? exam : null;
   const bar = !!ready && tab === "analysis" && !!analysis.data;
   return (
+    <TagsContext.Provider value={tags}>
     <View testID="result-screen" style={{ flex: 1, backgroundColor: colors.surface, paddingTop: insets.top + space.sm }}>
       <ScreenHeader testID="result-header" backTestID="result-back-button" title={r?.title || "Result"} eyebrow={r?.exam ? `${r.exam} · ${r.test_kind === "misfire" ? "Misfire Mock" : "Result"}` : "Result"} onBack={back} />
       {ready ? (
@@ -535,6 +544,7 @@ export default function Result() {
         <Pill testID="retry-cancel" kind="outline" label="Abhi nahi" disabled={retry === "busy"} onPress={() => setRetry("")} />
       </DSheet>
     </View>
+    </TagsContext.Provider>
   );
 }
 

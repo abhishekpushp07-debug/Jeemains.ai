@@ -1,14 +1,15 @@
 # JEELIVE.AI — Student Choice, Matched, Misfire, Rapid Fire and one account: the website hand-off
 
-For the JE Live website agent and the JE Live super admin. Written by the app side on 29 Nov 2026. Version 6.
+For the JE Live website agent and the JE Live super admin. Written by the app side on 29 Nov 2026. Version 7.
 
-The app side's final hand-off to jeelive.ai. The app's two new features, Student Choice and Matched: what a student sees, what the website has to build, what the super admin does after every JEE Main shift, every field, every limit, every sentence on screen. Then the three things that keep the website and the app one: Misfire (with Offline Misfire and the website's Misfire Mock, new in version 5), Rapid Fire in a browser, and one account. Then how the two sides work together: every door of the website the app uses, and how a change to one is agreed. And what has not been checked yet. New in version 6: JEE Main · 2027 Jan Attempt, every shift as its own mock (Part 8), and two new points for Matched.
+The app side's final hand-off to jeelive.ai. The app's two new features, Student Choice and Matched: what a student sees, what the website has to build, what the super admin does after every JEE Main shift, every field, every limit, every sentence on screen. Then the three things that keep the website and the app one: Misfire (with Offline Misfire and the website's Misfire Mock, new in version 5), Rapid Fire in a browser, and one account. Then how the two sides work together: every door of the website the app uses, and how a change to one is agreed. And what has not been checked yet. Version 6 added JEE Main · 2027 Jan Attempt, every shift as its own mock (Part 8). New in version 7: question tags (Part 9): a question is tagged once and every paper that carries it shows the tags, with no app update for a new tag.
 
 # Part 0 — Read this first
 
 ### Owner ke liye (short)
 
-- Yeh **website ko dene wala hand-off, version 6** hai (29 Nov 2026). Version 5 ki saari baatein isme hain; **naya kya hai**, woh theek neeche ke box mein hai.
+- Yeh **website ko dene wala hand-off, version 7** hai (29 Nov 2026). Version 6 ki saari baatein isme hain; **naya kya hai**, woh theek neeche ke box mein hai.
+- **Naya (29 Nov): sawaalon ke tags** (Part 9). Super admin ka AI ek sawaal ko ek baar tag karega (topic, type, NCERT ki line, JEE Main mein aaya ya nahi…); woh sawaal jis bhi paper mein ho (AITS, chapter-wise, Student Choice, Misfire Mock), uske Analysis aur Solutions mein wahi tags dikhenge. Phone sirf 5 "shapes" jaanta hai; naya tag bina app update ke dikhega. Website ko **ek naya door** banana hai aur chapter-wise papers ke Analysis mein level aur chapter bhejna hai (Part 9.3, 9.4). App mein bana hua hai aur students ke liye **band** hai, jab tak ek TEST paper live par check na ho.
 - **Naya (29 Nov): JEE Main · 2027 Jan Attempt** (Part 8). Home par COMEDK ki jagah "2027 JAN ATTEMPT" tile; har shift (20–24 aur 28 Jan, din mein do) ka paper apna mock: pehle memory based, phir NTA official. Har paper ka apna All India rank aur Rank Card. Website ko **ek list door** aur papers banane hain (Part 8.3–8.6); dates, tile ke words aur expected rank app ke server par hain. Matched ke liye do nayi baatein: `test_kind` "matched", aur wahi shift ids (Part 8.8).
 - **Production:** is book ke bante waqt wahan koi banawati (sample) shift nahi mila.
 - Isme chheh cheezein hain: **Student Choice** (Part 1), **Matched** (Part 2), **Misfire** (Part 4: website ka hi, app sirf dikhata hai), **browser wala Rapid Fire** (Part 5: app ka, website sirf link lagati hai), **ek hi account** (Part 6: website ya app, kahin bhi sign up karo, dono jagah wahi phone + PIN chalta hai; yeh pehle se aisa hi hai), aur **saath kaam karne ke niyam** (Part 7, naya: app website ke kaun-kaun se darwaze use karta hai, aur website koi darwaza badalne se pehle kya kare, taaki students ke phone mein app kabhi na toote).
@@ -25,7 +26,14 @@ The app side's final hand-off to jeelive.ai. The app's two new features, Student
 - **Students tak kab:** 26 Nov ke Publish (14:40 UTC) mein version 3 tak ka saara kaam server par pahunch gaya (pehli shift wala rule, AITS bar, 3 ghante wala sentence, naya rang, 26 Nov wala browser Rapid Fire). Aapka agla Publish 28 Nov ko hua: Offline Misfire ke banne ke baad, website wale Misfire Mock se pehle. Production mein aaj kya hai, woh is book ke bante waqt padha jaata hai (Part 0.2). Screens phone mein tabhi badalti hain jab naya app build install ho. Website wale Misfire Mock ka switch (door A ka `misfire`) agle Publish ke saath jayega.
 - Website agent ko yeh PDF (ya saath ki `BOOK.md`) dena hai. Super admin ke kaam ke hisse: Part 1.11, Part 2.8, Part 2.9 aur Part 6.5.
 
-### New in version 6 (29 Nov 2026): all that a reader of version 5 needs
+### New in version 7 (29 Nov 2026): all that a reader of version 6 needs
+
+1. **Question tags** (Part 9, new). The super admin's AI tags a question once; every paper that carries it shows the tags in its Analysis and Solutions, in five shapes the app already has (chip, table, highlight card, note, the JEE Main question it matched). **The website builds one new door** (Part 9.4, with the JSON) **and sends level and chapter in the analysis of every paper** (Part 9.3). Which tags exist can change later with no app update. Built, and switched off for students until one TEST paper is checked on live.
+2. **Two optional lines on the 2027 Jan Attempt screen** (Parts 8.3 and 9.7): `note` on a paper's row, `notice` at the top level. **Matched:** every item carries `n` (Part 9.7).
+3. **"July 2027" replaces "June 2027":** no app update is sent before July 2027.
+4. Rules 31 and 32 are new in Part 0.4. Part 7.5 names the new door. Everything else says what version 6 said.
+
+### New in version 6 (29 Nov 2026)
 
 1. **JEE Main · 2027 Jan Attempt** (Part 8, new). Every JEE Main shift of 20–24 and 28 Jan 2027 as its own mock: a Home tile in COMEDK's place, a screen of the 12 shifts, each shift's paper (memory based, then NTA official) with its own All India rank and a Rank Card. **The website builds one list door and the papers** (Part 8.3 to 8.6, with the JSON); the dates, the tile's words and the expected JEE Main rank live on the app's server. From 1 March 2027 the same tile carries the April session.
 2. **Matched: two new points** (Part 8.8): `test_kind` exactly `"matched"` on its paper, attempt, result and My Tests rows (a Matched paper never counts in the Dream College meter); and the 2027 Jan Attempt uses the same shift ids. Before the first real shift: one rehearsal shift with the card switched off.
@@ -111,7 +119,7 @@ Two new features, three things the website must know so that the website and the
 
 **Working together (Part 7).** The website agent reads Part 7.4 before changing a door that Part 7.2 lists, and tells the app side first when the change is not a free one. The app side keeps the list true: the build of this book checks it against the app's code.
 
-## 0.4 Thirty things nobody must get wrong
+## 0.4 Thirty-two things nobody must get wrong
 
 1. **Student Choice has no question bank of its own.** Its questions ARE the JEE Main chapter-wise questions. A chapter in Student Choice is a chapter-wise test of the website, under that test's own id. Do not build a second bank.
 2. **A question listed for choosing never carries its options, its answer or its solution** (door B). Options appear only inside the paper.
@@ -143,10 +151,12 @@ Two new features, three things the website must know so that the website and the
 28. **`"misfire": true` in door A only when all of Part 4.8 is ready.** The app opens Misfire's "Mock" tab on every phone within about 2 minutes of reading it.
 29. **A published shift paper's questions never change** (Part 8.5). More questions, or NTA's official paper, is a new paper with a new `set_id`; a key correction re-scores the same paper. Nothing is deleted.
 30. **`test_kind` is exactly `"shift"` on a 2027 Jan Attempt paper and `"matched"` on a Matched paper**, on the paper's page, the attempt, the result and My Tests rows. The Dream College meter and the My Tests label decide by it (Parts 8.4 and 8.8).
+31. **Tags are kept on the question, not on a paper** (Part 9). One question, one set of tags, given by every paper that carries it. Send only what students may read: a paper's tags are open to anyone once listed, so for a paper that still gives a rank they are listed only after its result is released.
+32. **Add, never change.** A door or a field keeps its name and shape; new information is a new field or a new door (Part 9.6). Phones get no app update before July 2027.
 
 ## 0.5 How to read this book
 
-- **Website agent:** Part 1.5 to 1.9 and 1.13 (Student Choice), Part 2.3 to 2.7 and 2.11 (Matched), **all of Parts 4, 5, 6, 7 and 8** (Misfire, Rapid Fire in a browser, one account, working together), then Part 3 as a reference. The JSON in the grey boxes is also in the `examples` folder of the download; every example in it was run through the app server's own code when this book was built.
+- **Website agent:** Part 1.5 to 1.9 and 1.13 (Student Choice), Part 2.3 to 2.7 and 2.11 (Matched), **all of Parts 4, 5, 6, 7, 8 and 9** (Misfire, Rapid Fire in a browser, one account, working together, the 2027 Jan Attempt, question tags), then Part 3 as a reference. The JSON in the grey boxes is also in the `examples` folder of the download; every example in it was run through the app server's own code when this book was built.
 - **Super admin:** Part 0, Part 1.2 (what students see), Part 1.11, Part 2.2, above all **Part 2.8 (what to do after every shift)** and **Part 2.9 (mistakes and what the student would see)**, Part 6.5 (deleting an account), and **Part 8.9 (2027 Jan Attempt: what to do after every shift)**.
 - **Pictures** are from the app's web preview, at a phone's size, taken on 26 Nov 2026. The Matched pictures show three **made-up sample shifts** that exist on the preview only. The pictures of question picking and the random mock (Part 1.7) show **made-up questions marked "(Sample)"**, with the browser answering in place of the website's doors that do not exist yet.
 
@@ -1648,7 +1658,7 @@ A row of the chapter list is best found as `[role=checkbox][data-testid^=choice-
 
 ## 3.7 The state on 29 Nov 2026, and how to check it again
 
-Read by the build of this book, at 02:30 India time on 29 Nov 2026:
+Read by the build of this book, at 06:07 India time on 29 Nov 2026:
 
 | What was asked | The answer | What it means |
 | --- | --- | --- |
@@ -2262,6 +2272,7 @@ The app asks these today and gets 404. **Nothing breaks; a part of the app simpl
 | `GET /api/matched`, `GET /api/matched/<shift id>` | the real shifts of Matched | Part 2.4c |
 | `GET /api/series/all-india-jee/leaderboard` (and `?q=<name or Rank>`) | a "Poori series" tab on the AITS Leaderboard, with its Rank card and share card | below |
 | `GET /api/shift-papers` (signed out, and with the student's session) | the papers of the 2027 Jan Attempt screen, each student's Start / Resume / Result, the first score and its rank | Part 8.3 |
+| `GET /api/question-tags/<set id>` (signed out; 404 = no tags for this paper yet) | the tags of a paper's questions in its Analysis and Solutions: chips, tables, highlight cards, notes, the JEE Main question a question matched. Asked by the app's server only (never by a phone), at most once in 5 minutes for each paper, and only once the app's switch is on | Part 9.4 |
 | `"misfire": true` in `GET /api/choice/bank?exam=jee-main`; then `POST /api/choice/papers` with `mode: "misfire"`, `GET /api/my/misfire/mocks`, and `misfire` in a result | Misfire's "Mock" tab and the Misfire Mock. The last three are asked only once door A says `true`; all agreed with the website on 28 Nov 2026 | Part 4.8 |
 
 **The whole-series leaderboard** (the app side's earlier note, repeated here so that it is in one book). The same envelope and the same row as `GET /api/attempts/<id>/leaderboard`, plus three fields:
@@ -2336,9 +2347,9 @@ The pictures show **made-up sample shifts that exist on the app's preview only**
 
 ## 8.2 What the app's server decides by itself (nothing for the website)
 
-The app's store build is made **before** the website builds its side, and phones get no app update until June 2027. So the app's server is the adapter: whatever the website sends is shaped there into the one form the screens draw.
+The app's store build is made **before** the website builds its side, and phones get no app update until July 2027. So the app's server is the adapter: whatever the website sends is shaped there into the one form the screens draw.
 
-- **Lives on the app's server, changed with a Publish, no app update:** the dates and the shift slots (9 AM – 12 noon, 3 – 6 PM), the tile's name, chip and line, the ribbon, a notice on top of the screen, one short line under a shift, the words of each card state, the switches (the tile, the rank chip on a card, the expected rank on the Rank Card), and any difference in the names or shapes of what the website sends.
+- **Lives on the app's server, changed with a Publish, no app update:** the dates and the shift slots (9 AM – 12 noon, 3 – 6 PM), the tile's name, chip and line, the ribbon, a notice on top of the screen and one short line under a shift (the website may send its own, 8.3; the app's server's wins), the words of each card state, the switches (the tile, the rank chip on a card, the expected rank on the Rank Card), and any difference in the names or shapes of what the website sends.
 - **A slot that turns out to have no B.E./B.Tech paper** is removed on the app's server. **A paper for a shift not in the dates** adds that shift by itself (up to a week around the session's days).
 - **Not needed from the website:** the exam dates, the Home tile's words, the expected JEE Main rank.
 - **Bad or unknown data** is left out and never shown wrongly; it cannot break a screen.
@@ -2355,11 +2366,13 @@ Suggested `GET /api/shift-papers` (another path is fine: tell the app side). It 
 | `count`, `of` | questions in this paper, and in the real paper (62 and 75). `of` may be left out for a whole paper |
 | `minutes`, `maximum` | the paper's time and marks |
 | `title` | optional: the paper's name |
+| `note` | optional (new in version 7): one short line under this shift's card, up to 80 characters |
 | `updated_at` | unix seconds, **changed on every change** |
 | `attempt` (signed in) | the student's newest attempt: `id`, `status` (`active`, `expired`, `completed`, `grading`, `submitted`), `resumable`, `result_available`; or `null`. As in the PYQ list |
 | `latest_result_id`, `attempt_count` (signed in) | as in the PYQ list |
 | `first` (signed in) | the student's **first** finished attempt, the ranked one: `score`, `maximum`, `rank`, `n`. `rank` and `n` are `null` until the leaderboard is ready |
 | `tile` (top level, optional) | `"on"` or `"off"`: the super admin's switch for Home's tile |
+| `notice` (top level, optional) | new in version 7: one notice on top of the screen, up to 300 characters. Leave it out to take it back |
 
 **Signed out** (what the app's server copies every 2 minutes):
 
@@ -2446,9 +2459,133 @@ The message sent to the website for Matched, repeated here so that it is in one 
 
 ## 8.10 What was checked, and what was not
 
-**Checked on 29 Nov 2026**, on the app's preview with made-up sample shifts and real 2026 papers standing in, TEST accounts only (nothing was written to a student's account or the Dream College meter): the tile and its ribbon (on, off, long words, at 390 and 340 px); the screen in every card state, the countdown reaching zero, the January / April pills; the Dream College rule and the My Tests label; the Rank Card (whole paper, part paper, rank not ready, a mistake retry, NTA official, at 390 and 340 px); Matched's JEE question under ours while a paper is being solved and in its solutions, on a phone that never opened Matched, a shift with pictures, sign-up from the sheet to the end, and the Home card turning on with the first shift. The app server's tests of this part (`backend/tests/test_shift_papers.py`): all 14 pass on 29 Nov 2026.
+**Checked on 29 Nov 2026**, on the app's preview with made-up sample shifts and real 2026 papers standing in, TEST accounts only (nothing was written to a student's account or the Dream College meter): the tile and its ribbon (on, off, long words, at 390 and 340 px); the screen in every card state, the countdown reaching zero, the January / April pills; the Dream College rule and the My Tests label; the Rank Card (whole paper, part paper, rank not ready, a mistake retry, NTA official, at 390 and 340 px); Matched's JEE question under ours while a paper is being solved and in its solutions, on a phone that never opened Matched, a shift with pictures, sign-up from the sheet to the end, and the Home card turning on with the first shift. The app server's tests of this part (`backend/tests/test_shift_papers.py`): all 15 pass on 29 Nov 2026.
 
 **Not checked**
 
 - Anything on a real phone. The WhatsApp photo of the Rank Card is made by the phone; in a browser the card is shared as words.
 - The website's door, its papers and its leaderboard for them: they do not exist yet. **The first paper the website lists on a test setup is the first true end-to-end run: tell the app side before students see it** (Part 0.4, rule 20).
+
+# Part 9 — Question tags: tag a question once, every paper shows it (new in version 7)
+
+## 9.1 The idea
+
+- The super admin's AI tags a question **once**. The tags are kept **on the question**. Every paper that carries that question (an All India day, a chapter-wise test, a Student Choice paper, a Misfire Mock, a PYQ paper, a shift paper) then gives the same tags.
+- **All reading, matching and tagging is the website's.** The app and its server read nothing and match nothing: they carry and draw.
+- **Not all tags need to be decided now.** The phone knows **five shapes** (9.2) and nothing else. Which tags exist, their names, words, colours and order live on the website and on the app's server, and can change at any time. A tag the website starts sending in March shows by itself, with no app update (phones get none before July 2027).
+- **Built in the app and on the app's server, and switched off for students** (9.8). Until the website's door answers and the switch is on, every screen looks exactly as it does today.
+
+## 9.2 What a student sees: the five shapes
+
+| Shape | Where it shows | Limit |
+| --- | --- | --- |
+| **Tag chip** | on a question: in Solutions, and in Analysis → Qs by Qs | 6 a question (3 in Qs by Qs) |
+| **Tag table** | Analysis → Performance, after the chapters: one table per tag. Each row: questions, sahi / galat / chhode, accuracy, marks lost; a tap opens those questions | 6 tables, 40 rows each |
+| **Highlight card** | Analysis → Overview, under the Score: a heading, one line, a button that opens its questions | 2 a paper |
+| **Note** | Solutions, under the solution: a short heading and a few lines (maths in `$…$`) | 3 a question |
+| **JEE Main question** | Solutions, under our question: where it was asked, how close, the JEE question with its answer and solution | 2 a question |
+
+- **A tag table is counted on the phone from the student's own right and wrong answers**, so it can never disagree with the result. "Marks lost" is counted as the chapter table counts it: a wrong answer loses its marks and its negative, a left one its marks.
+- A tag that is the same on every question of the paper, that has more than 40 different values, or whose every value sits on one question only, gives **chips only** (no table).
+- With a subject open in Performance, the tables count that subject's questions.
+- Nothing new is shown while a paper is being solved. The test player is not touched.
+
+- Picture `shots/z01_tag_cards.jpg`: Analysis → Overview: two highlight cards under the Score (made-up preview sample)
+- Picture `shots/z02_tag_table.jpg`: Analysis → Performance: the table of one tag, counted from this student's answers
+- Picture `shots/z03_tag_chips.jpg`: Analysis → Qs by Qs: chips on every question
+- Picture `shots/z04_tag_jee.jpg`: Solutions: the JEE Main question our question matched, with its answer and solution
+
+The pictures show **made-up sample tags that exist on the app's preview only**, on a real chapter test ("08 Redox Reactions") finished by a TEST account. They are never shown outside the app's own workspace (Part 2.12 says how).
+
+## 9.3 Level and chapter, for every paper (no new door, no app change)
+
+Today the Analysis of a chapter-wise test says "Not rated" and "Is paper ke sawaalon par chapter ka tag nahi hai": the analysis the website builds for that paper (`GET /attempts/<id>/analysis`) does not carry them. **The app already draws them whenever they are there**, as it does for an All India paper. Please send, for chapter-wise tests, Student Choice papers, Misfire Mocks, PYQ and shift papers exactly as for All India:
+
+| Field of the analysis | What it must carry |
+| --- | --- |
+| `questions[].topic` | the **chapter's** name. Never a sub-topic: sub-topics go in the tags of 9.4 |
+| `questions[].difficulty`, `difficulty_source` | `"easy"`, `"moderate"` or `"tough"`, with `"paper"` as the source; `"unrated"` only when truly unknown |
+| `performance.has_chapters` | `true` |
+| `performance.subjects[].chapters[]` | `name`, `count`, `correct`, `incorrect`, `skipped`, `accuracy`, `lost`, `label` |
+| `performance.weak[]` | `subject`, `name`, `wrong`, `skipped`, `lost`, `questions` |
+| `difficulty` | `all`, `by_subject`, `sources`, `leak`, `tough_solved`: as for an All India paper |
+
+When tags are added after students have finished a paper, their saved analyses are built again.
+
+## 9.4 What the website builds: one new door
+
+Suggested `GET /api/question-tags/<set_id>` (another path is fine: tell the app side). It answers **without sign-in**. **404 = this paper has no tags to show yet**; the app then shows nothing new.
+
+```json
+{
+  "updated_at": 1800950400,
+  "questions": [
+    { "question_id": "q-kin-0007",
+      "tags": { "topic": "Projectile motion", "type": "Formula based", "skill": ["Calculation", "Graph"] },
+      "notes": [ { "title": "Common mistake", "text": "Range ke formula mein $\\sin 2\\theta$ aata hai, $\\sin\\theta$ nahi." } ],
+      "matched": [ { "shift": "2027-01-25-s1", "n": 12, "tag": "Same concept" } ] },
+    { "question_id": "q-kin-0008", "tags": { "topic": "Projectile motion", "type": "Graph based", "ncert_line": "NCERT ki line" } },
+    { "question_id": "q-kin-0009", "tags": { "topic": "Relative velocity", "type": "Formula based", "ncert_line": "NCERT ki line" } },
+    { "question_id": "q-kin-0010", "tags": { "topic": "Relative velocity", "type": "Graph based" } }
+  ],
+  "cards": [ { "title": "NCERT se seedhe", "text": "2 sawaal NCERT ki line se", "question_ids": ["q-kin-0008", "q-kin-0009"] } ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `question_id` | the id the paper's result gives the question (letters, digits, `-`, `_`; 6 to 80 of them) |
+| `tags` | **any names, now or later.** A name is lower-case letters, digits and `_` (up to 30), like `ncert_line`. A value is a short text (up to 40 characters) or a list of up to 4 such texts. Numbers, true / false and nested data are ignored. **Send only what students may read** |
+| `notes` | optional, up to 3. `title` up to 40 characters, `text` up to 600, maths in `$…$` |
+| `matched` | optional, up to 2. The JEE Main question this one matched: the Matched shift's id (`shift`) and the question's number in that shift (`n`). The app's server takes the JEE question from Matched itself. **Or** send the JEE question along as `jee` (the shape of `jee` inside a Matched shift, Part 2.4c); then Matched need not have that shift. `tag` (optional, up to 40) says how close: "Same concept" |
+| `cards` | optional, up to 2. `title` (up to 40), `text` (up to 120), `question_ids` (the questions it is about) |
+| `updated_at` | unix seconds, moved on every edit |
+
+The example was run through the app server's own code when this book was built (`backend/question_tags.py`), with the Matched example of Part 2.4c as the shift it points to. The phone receives: on the first question the chips "Projectile motion", "Formula based", "Calculation", "Graph", the note "Common mistake" and the JEE question under "JEE MAIN 2027 MEIN AAYA · 25 Jan · Shift 1 · Q12 · SAME CONCEPT"; the tables "Topic-wise" (2 rows), "Sawaal ka type" (2 rows) and "Ncert line-wise" (1 row; "skill" gives chips only, each value sits on one question); and the card "NCERT se seedhe" with its 2 questions.
+
+- The names `subject`, `chapter`, `difficulty` and `level` are **not** drawn from this door: the Analysis shows them from 9.3.
+- Up to 300 questions a paper. Plain JSON or the website's envelope `{ "data": …, "error": null, "meta": … }` are both fine.
+- **A paper's tags are readable by anyone once listed**, also by a student who has not taken that paper. For a paper that still gives a rank (an All India day), list them only after its result is released.
+- A paper made of questions that carry tags (a Student Choice paper, a Misfire Mock) answers under its own `set_id`, with its own `question_id`s.
+
+## 9.5 What the app's server decides (nothing for the website)
+
+- **The words and the order.** These names have ready words on the app's server, in this order: `topic` (table "Topic-wise"), `subtopic`, `concept`, `type` ("Sawaal ka type"), `skill`, `source`. **Any other name is shown under its own name** (`ncert_line` → chip and table "Ncert line") after these, until the app side gives it words. The app's server can also hide a name, give it a colour, or give it no table.
+- **The limits** of 9.2, the small heading and line of every table, the words over a JEE question, and **the switch** (9.8).
+- **Adapting.** A difference in the names or shapes of what the website sends is taken up on the app's server. Bad or unknown data is left out; it cannot break a screen, and a fault in the new part hides only the new part.
+- **How often.** The app's server reads the door for a paper when a student opens a result of it, **at most once in 5 minutes for each paper**, and keeps the answer in its memory only. A 404 is kept the same way. While the door is busy or down, students see what the server last had, or nothing; never an error.
+
+## 9.6 Rules that keep every later change easy
+
+1. **Add, never change.** An existing door or field keeps its name and shape. New information is a new field or a new door.
+2. **One question, one set of tags**: kept on the question, given by every paper that carries it.
+3. **Words students read come ready from the website.** The phone invents none.
+4. `updated_at` moves on every edit.
+5. A value that is missing is left out or `null`, never another type. A list stays a list.
+6. Nothing is deleted. Taking back means no longer listing.
+7. A question's id inside a paper never changes after the paper is published.
+8. Read doors never redirect and never answer with a web page (Part 0.4, rule 25).
+9. First on a TEST paper, tell the app side, then students.
+
+## 9.7 Two small things in other doors
+
+- **Matched** (Part 2.4c): its two doors stay as written. New: every matched item carries `n`, the question's number in the JEE paper; 9.4's `matched` points to it.
+- **2027 Jan Attempt** (Part 8.3): two optional lines. `note` on a paper's row is one short line under that shift's card (up to 80 characters); `notice` at the top level is one notice on top of the screen (up to 300; leave it out to take it back). A line written on the app's server wins over the website's.
+
+## 9.8 The switch, the first run, and how fast a change arrives
+
+- **The switch is on the app's server and is off for students.** Off: no phone asks for tags. On the app's preview it is on, with made-up samples that never leave the preview.
+- **First run:** tags on **one TEST paper on live**, checked with TEST accounts; tell the app side when it is listed. Then the switch is turned on: a change on the app's server only, no app update.
+- **A change on the website reaches students within about 6 minutes** (5 on the app's server, 1 on the way).
+- **Without tags nothing is wrong, only missing:** the Analysis says "Not rated" and "chapter ka tag nahi hai" as today. What a tag says (a wrong topic, for example) is the website's content: corrected there, it reaches phones by itself.
+
+## 9.9 What was checked, and what was not
+
+**Checked on 29 Nov 2026**, on the app's preview, TEST account only, nothing written to the website: the server's shaping (`backend/tests/test_question_tags.py`: all 8 pass on 29 Nov 2026), the example of 9.4 through the same code, and the five shapes in a finished chapter test at 390 and 340 px (`tests/tags_check.py`, 28 checks each): cards under the Score and the questions they open; four tables in the server's order with numbers equal to the student's own answers; chips in Qs by Qs and Solutions; a note; the JEE question with its answer and solution. And that **nothing shows and nothing breaks** with the switch off (the door is then never asked), with a paper without tags, when the door fails, answers a web page, or answers with fields of the wrong kind.
+
+**Not checked**
+
+- The website's door: it does not exist yet (today it answers 404 for every paper). The first tagged TEST paper on live is the first true end-to-end run.
+- 9.3 (level and chapter in a chapter-wise test's analysis): the app's Analysis draws them today for papers that carry them; a chapter-wise test that carries them has not been seen yet.
+- That "marks lost" in a tag table equals the website's own `lost` of a chapter row: the rule is the one the app's words already describe (a wrong answer's marks and negative, a left one's marks); no finished paper with chapter rows was at hand to compare the two numbers.
+- A real phone. On a phone the maths in a note and in a JEE question is typeset; the web preview shows it in plain signs.

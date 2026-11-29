@@ -146,14 +146,19 @@ const dark = {
   custom_selectedOption: "#1C0D11",
   // The student's choice during any test (never right/wrong): green circles, light green line, faint green wash.
   custom_pick: "#22C55E", custom_pickLine: "#4ADE80", custom_pickWash: "#0F2A1B", custom_pickInk: "#6EE7A0",
-  // Analysis: the 8 section pills and the report card are glossy light sky blue and light teal that keep changing places
-  // (same in both palettes). Words on them are near-black: 11 : 1 or more on every tone; the card's second line is 5.7 : 1.
+  // Analysis: the 8 section pills are glossy light sky blue and light teal that keep changing places (same in both
+  // palettes). Words on them are near-black: 11 : 1 or more on every tone.
   // Gloss = the soft light on the upper half, glint = the glass band that crosses on the diagonal.
   custom_sectionSky: "#A8DCFF", custom_sectionAqua: "#8CEBD6", custom_sectionPillInk: "#0F0F12",
   custom_sectionGloss: "rgba(255,255,255,0.78)", custom_sectionGlint: "rgba(255,255,255,0.95)",
-  custom_reportGloss: "rgba(255,255,255,0.46)", custom_reportGlint: "rgba(255,255,255,0.92)",
-  custom_reportSky: "#86CFFB", custom_reportAqua: "#66E0CC", custom_reportHalo: "#38BDF8",
-  custom_reportInk: "#0F0F12", custom_reportInkSoft: "#0B4A5C", custom_reportOnInk: "#FFFFFF", custom_reportGlass: "rgba(255,255,255,0.55)", custom_reportLine: "rgba(255,255,255,0.9)", custom_reportGlow: "rgba(255,255,255,0.22)",
+  // The Analysis report card, royal (same in both palettes): a deep ruby folder face (bright corner → deep → night), its
+  // tab and back darker behind it, gold foil (light, main, deep), fine gold rules, a faint gold India Gate behind the
+  // words and a gold button. White title 6.8 : 1 or more, pale gold second line 5.7 : 1 or more, ruby-black on the gold.
+  custom_rubyHi: "#B3132A", custom_rubyMid: "#7E0B1C", custom_rubyDeep: "#45050F", custom_rubyBack: "#6A0918", custom_rubyBackDeep: "#3A040C", custom_rubyHalo: "#7A0F22",
+  custom_rubyGold: "#E9C46A", custom_rubyGoldLight: "#FFE9A8", custom_rubyGoldDeep: "#A8761C",
+  custom_rubyRule: "rgba(255,200,87,0.30)", custom_rubyGate: "rgba(255,206,110,0.20)", custom_rubyGlass: "rgba(255,200,87,0.14)", custom_rubyGlassLine: "rgba(255,200,87,0.55)",
+  custom_rubyInk: "#FFFFFF", custom_rubyInkSoft: "#FFE7B0", custom_rubyOnGold: "#4A0610",
+  custom_rubyGloss: "rgba(255,255,255,0.12)", custom_rubyGlint: "rgba(255,236,180,0.42)",
   // My Tests tabs (glossy, same in both palettes): Completed is baby pink, In progress yellow, Saved sky blue. The open tab
   // wears its full colour; the other two rest in a softer wash of their own colour. Words are 6.5 : 1 or more on every tone.
   custom_tabPink: "#FFAFC9", custom_tabPinkDeep: "#FF82AB", custom_tabPinkSoft: "#FFD3E1", custom_tabPinkSoftDeep: "#FFBDD2", custom_tabPinkGlow: "#FF4D8F",
@@ -401,6 +406,8 @@ export const seriesEdge = ["#FF2D4A", "#FFC857", "#FF7A93", "#FF2D4A"] as const;
 export const fireEdge = ["#FFC233", "#FF5A1F", "#FFF1D6", "#FFC233"] as const;
 // Five colours that run round the blood-red "Analysis" button on the series day cards: ruby, gold, white, rose, flame.
 export const bloodEdge = ["#FF2D4A", "#FFC857", "#FFFFFF", "#FF7A93", "#FF8A3D"] as const;
+// The gold that runs slowly round the Analysis report card's ruby folder: pale gold, gold, antique gold, light gold.
+export const rubyGoldEdge = ["#FFF2B8", "#E9C46A", "#8A5806", "#FFE6A3", "#FFF2B8"] as const;
 // All India Rapid: one fire world (blazing smoke behind a dark ridge, black silhouettes on it) for all five card scenes.
 export const allIndia = {
   hot: "#FFE9C2", flame: "#FF6A1A", ember: "#FFB347", ink: "#080204", dust: "rgba(255,138,61,0.35)", star: "#FFF4E0",

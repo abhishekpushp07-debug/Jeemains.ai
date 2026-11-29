@@ -5,6 +5,7 @@ from fastapi import APIRouter
 
 import class_levels
 import matched
+import question_tags
 from database import db
 
 # How much of the website's new picture way the app uses, in the order of the website's note
@@ -56,5 +57,6 @@ router = APIRouter()
 async def switches():
     # "classes": the number of the Class 11 / Class 12 chapter list (class_levels.py). An app that carries an older list
     # asks for the new one (GET /api/app/classes); an app that carries this one asks for nothing.
+    # "tags": whether a phone asks for a paper's question tags at all (question_tags.TAGS; the preview is always on).
     return {"pictures": PICTURES_STEP, "matched": await matched.card_on(db, MATCHED_CARD), "classes": class_levels.VERSION, "keep": KEEP_RESULTS,
-            "background": KEEP_BACKGROUND, "stores": STORES}
+            "background": KEEP_BACKGROUND, "stores": STORES, "tags": question_tags.on()}

@@ -28,9 +28,9 @@ The pictures show **made-up sample shifts that exist on the app's preview only**
 
 ## 8.2 What the app's server decides by itself (nothing for the website)
 
-The app's store build is made **before** the website builds its side, and phones get no app update until June 2027. So the app's server is the adapter: whatever the website sends is shaped there into the one form the screens draw.
+The app's store build is made **before** the website builds its side, and phones get no app update until July 2027. So the app's server is the adapter: whatever the website sends is shaped there into the one form the screens draw.
 
-- **Lives on the app's server, changed with a Publish, no app update:** the dates and the shift slots (9 AM – 12 noon, 3 – 6 PM), the tile's name, chip and line, the ribbon, a notice on top of the screen, one short line under a shift, the words of each card state, the switches (the tile, the rank chip on a card, the expected rank on the Rank Card), and any difference in the names or shapes of what the website sends.
+- **Lives on the app's server, changed with a Publish, no app update:** the dates and the shift slots (9 AM – 12 noon, 3 – 6 PM), the tile's name, chip and line, the ribbon, a notice on top of the screen and one short line under a shift (the website may send its own, 8.3; the app's server's wins), the words of each card state, the switches (the tile, the rank chip on a card, the expected rank on the Rank Card), and any difference in the names or shapes of what the website sends.
 - **A slot that turns out to have no B.E./B.Tech paper** is removed on the app's server. **A paper for a shift not in the dates** adds that shift by itself (up to a week around the session's days).
 - **Not needed from the website:** the exam dates, the Home tile's words, the expected JEE Main rank.
 - **Bad or unknown data** is left out and never shown wrongly; it cannot break a screen.
@@ -47,11 +47,13 @@ Suggested `GET /api/shift-papers` (another path is fine: tell the app side). It 
 | `count`, `of` | questions in this paper, and in the real paper (62 and 75). `of` may be left out for a whole paper |
 | `minutes`, `maximum` | the paper's time and marks |
 | `title` | optional: the paper's name |
+| `note` | optional (new in version 7): one short line under this shift's card, up to 80 characters |
 | `updated_at` | unix seconds, **changed on every change** |
 | `attempt` (signed in) | the student's newest attempt: `id`, `status` (`active`, `expired`, `completed`, `grading`, `submitted`), `resumable`, `result_available`; or `null`. As in the PYQ list |
 | `latest_result_id`, `attempt_count` (signed in) | as in the PYQ list |
 | `first` (signed in) | the student's **first** finished attempt, the ranked one: `score`, `maximum`, `rank`, `n`. `rank` and `n` are `null` until the leaderboard is ready |
 | `tile` (top level, optional) | `"on"` or `"off"`: the super admin's switch for Home's tile |
+| `notice` (top level, optional) | new in version 7: one notice on top of the screen, up to 300 characters. Leave it out to take it back |
 
 **Signed out** (what the app's server copies every 2 minutes):
 

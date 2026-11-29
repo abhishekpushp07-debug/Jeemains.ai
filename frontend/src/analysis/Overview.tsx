@@ -7,6 +7,7 @@ import { An, Drill, RANK_NOTE, SectionProps, TONE, Tone, mmss, pc, pick, r1, slu
 import { B, Block, EmptyLine, Foot, Key, LinkButton, Locked, Meter, Tile, Tiles } from "./parts";
 import { Histogram, QGrid, ScoreRing, Split } from "./charts";
 import { Learnings } from "./Learnings";
+import { TagCards } from "@/src/tags/shapes";
 
 // The Score card is dark red in both themes, so its two tints stay the same in both.
 const ON_HERO = { good: "#86EFAC", bad: "#FECDD3" };
@@ -129,6 +130,7 @@ function NextThree({ an, onDrill, go }: { an: An; onDrill: Drill; go: (s: string
 export function Overview({ an, id, onDrill, onOpen, go, slot }: SectionProps) {
   return <>
     <Hero an={an} onDrill={onDrill} go={go} />
+    <TagCards an={an} onDrill={onDrill} />
     {slot}
     <Ledger led={an.overview.ledger} />
     <NextThree an={an} onDrill={onDrill} go={go} />

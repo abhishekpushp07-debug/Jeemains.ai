@@ -42,12 +42,13 @@ from dotenv import load_dotenv  # noqa: E402
 load_dotenv(BACKEND / ".env")
 import choice  # noqa: E402
 import matched  # noqa: E402
+import question_tags  # noqa: E402
 import shift_papers  # noqa: E402
 
 NAME = "JEELIVE_Student_Choice_and_Matched_Book"
-VERSION = "6"
+VERSION = "7"
 PARTS = ["00_start", "10_choice_today", "11_choice_doors", "12_choice_rest", "20_matched_student", "21_matched_website", "22_matched_admin", "30_reference",
-         "40_misfire", "41_misfire_offline", "42_misfire_mock", "50_rapid_fire", "60_one_account", "70_together", "80_shift_papers"]
+         "40_misfire", "41_misfire_offline", "42_misfire_mock", "50_rapid_fire", "60_one_account", "70_together", "80_shift_papers", "90_question_tags"]
 PDF, MD, ZIP = HERE / f"{NAME}.pdf", HERE / "BOOK.md", ROOT / "handoff" / f"{NAME}.zip"
 IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(IST)
@@ -194,7 +195,30 @@ def check_examples():
     m = said["result_adds"]
     assert m["test_kind"] == "misfire" and isinstance(m["misfire"]["understood"], int) and 0 <= m["misfire"]["understood"] <= m["misfire"]["total"]
     check_shift_examples(read)
+    check_tag_examples(read, shaped)
     return shaped
+
+
+def check_tag_examples(read, shift):
+    """Part 9.4: the question tags door through backend/question_tags.py, with the Matched example as the shift it points to."""
+    tags = read("question_tags.json")
+    assert question_tags.wanted(tags) == [shift["id"]]
+    shown = question_tags.shape(tags, {shift["id"]: shift})
+    first = shown["questions"]["q-kin-0007"]
+    assert [c["text"] for c in first["chips"]] == ["Projectile motion", "Formula based", "Calculation", "Graph"] and first["notes"][0]["title"] == "Common mistake", first
+    jee = first["jee"][0]
+    assert jee["head"] == "JEE MAIN 2027 MEIN AAYA" and jee["where"] == "25 Jan · Shift 1 · Q12" and jee["tag"] == "Same concept" and jee["jee"]["text"] == shift["items"][0]["jee"]["text"], jee
+    assert [(t["title"], [(r["name"], len(r["ids"])) for r in t["rows"]]) for t in shown["tables"]] == [
+        ("Topic-wise", [("Projectile motion", 2), ("Relative velocity", 2)]), ("Sawaal ka type", [("Formula based", 2), ("Graph based", 2)]), ("Ncert line-wise", [("NCERT ki line", 2)])], shown["tables"]
+    assert shown["cards"] == [{"title": "NCERT se seedhe", "text": "2 sawaal NCERT ki line se", "tone": question_tags.CARD_TONE, "ids": ["q-kin-0008", "q-kin-0009"]}]
+    assert shown["updated_at"] == tags["updated_at"] and len(shown["questions"]) == 4
+
+
+def tags_tests_line():
+    run = subprocess.run([sys.executable, "-m", "pytest", "tests/test_question_tags.py", "-q", "-p", "no:cacheprovider"], cwd=BACKEND, capture_output=True, text=True)
+    passed = re.search(r"(\d+) passed", run.stdout)
+    assert run.returncode == 0 and passed, run.stdout[-800:]
+    return f"all {passed[1]} pass on {TODAY}"
 
 
 def check_shift_examples(read):
@@ -405,7 +429,7 @@ def text(as_html):
     facts_text, facts = ratio_facts(rows)
     state_table, state_facts = state()
     values = {"TODAY": TODAY, "NOW": f"{NOW:%H:%M} India time on {TODAY}", "TIME_TABLE": time_table(), "SPLIT_TABLE": split_table(), "CHAPTER_TABLE": chapter_table(rows),
-              "RATIO_FACTS": facts_text, "SHAPED_SHIFT": shaped_text(check_examples()), "STATE_TABLE": state_table, "TESTS_LINE": tests_line(), "SHIFT_TESTS_LINE": shift_tests_line(), "DOOR_COUNT": check_doors(),
+              "RATIO_FACTS": facts_text, "SHAPED_SHIFT": shaped_text(check_examples()), "STATE_TABLE": state_table, "TESTS_LINE": tests_line(), "SHIFT_TESTS_LINE": shift_tests_line(), "TAGS_TESTS_LINE": tags_tests_line(), "DOOR_COUNT": check_doors(),
               **facts, **state_facts}
     body = "# Part 0 — Read this first\n\n" + "\n\n".join((HERE / "parts" / f"{p}.md").read_text().strip() for p in PARTS) + "\n"
     body = re.sub(r"\{\{file:([^}]+)\}\}", lambda m: "```json\n" + (HERE / m.group(1)).read_text().strip() + "\n```", body)
@@ -434,7 +458,8 @@ LEAD = ("The app side's final hand-off to jeelive.ai. The app's two new features
         "what the website has to build, what the super admin does after every JEE Main shift, every field, every limit, every sentence on screen. "
         "Then the three things that keep the website and the app one: Misfire (with Offline Misfire and the website's Misfire Mock, new in version 5), Rapid Fire in a browser, and one account. "
         "Then how the two sides work together: every door of the website the app uses, and how a change to one is agreed. And what has not been checked yet. "
-        "New in version 6: JEE Main · 2027 Jan Attempt, every shift as its own mock (Part 8), and two new points for Matched.")
+        "Version 6 added JEE Main · 2027 Jan Attempt, every shift as its own mock (Part 8). "
+        "New in version 7: question tags (Part 9): a question is tagged once and every paper that carries it shows the tags, with no app update for a new tag.")
 TITLE = "Student Choice, Matched, Misfire, Rapid Fire and one account"
 
 
@@ -456,7 +481,15 @@ README = f"""# {TITLE}: the website hand-off (v{VERSION}, {TODAY})
 For the JE Live website agent and the JE Live super admin. Written by the app side from the app's code on {TODAY}.
 Give the website agent `BOOK.md` (paste it into its chat) or the PDF. Nothing in it is a password, a key or a private link.
 
-New in version 6 (29 Nov 2026). A reader who has version 5 needs only the box "New in version 6" at the start of Part 0:
+New in version 7 (29 Nov 2026). A reader who has version 6 needs only the box "New in version 7" at the start of Part 0:
+- Part 9, question tags: the super admin's AI tags a question once; every paper that carries it shows the tags in its
+  Analysis and Solutions (chips, tables, highlight cards, notes, the JEE Main question it matched). What the website
+  builds: one new door (examples/question_tags.json) and level and chapter in the analysis of every paper. Built in
+  the app, switched off for students until one TEST paper is checked on live.
+- Two optional lines on the 2027 Jan Attempt screen (`note`, `notice`); `n` on every Matched item (Part 9.7).
+- "July 2027" replaces "June 2027": no app update is sent before July 2027. Rules 31 and 32 in Part 0.4.
+
+New in version 6 (29 Nov 2026):
 - Part 8, JEE Main · 2027 Jan Attempt: a Home tile in COMEDK's place, a screen of the session's 12 shifts, each
   shift's paper (memory based, then NTA official) as its own mock with its own All India rank and Rank Card. What the
   website builds: one list door (examples/shift_papers_*.json), the paper with test_kind "shift", four rules, the rank.

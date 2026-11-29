@@ -27,7 +27,7 @@ def when(text):
 
 def test_a_paper_row_is_shaped_or_left_out():
     sid, paper = sp.shape_paper(row(secret="x"))
-    assert sid == "2027-01-21-s1" and paper == {"set_id": "set-000001", "source": "memory", "count": 62, "of": 75, "minutes": 149, "maximum": 248, "title": "", "updated_at": 1800000000}
+    assert sid == "2027-01-21-s1" and paper == {"set_id": "set-000001", "source": "memory", "count": 62, "of": 75, "minutes": 149, "maximum": 248, "title": "", "note": "", "updated_at": 1800000000}
     assert sp.shape_paper(row(source="OFFICIAL", count=75.0, of=None))[1]["source"] == "official"
     assert sp.shape_paper(row(of=60))[1]["of"] is None  # "of" below the count: not shown
     for bad in (row(shift="2027-02-30-s1"), row(shift="21-01-2027-s1"), row(shift="2027-01-21-s0"), row(set_id="x"), row(source="guess"),
@@ -122,6 +122,18 @@ def test_which_session_shows_and_the_tile_switch():
     assert sp.tile_on("on", "off") and not sp.tile_on("off", "on")
 
 
+class _Cursor:
+    """What find() gives: read with `async for`, with or without .limit()."""
+    def __init__(self, rows):
+        self.rows = rows
+
+    def limit(self, _):
+        return self
+
+    def __aiter__(self):
+        return self.rows.__aiter__()
+
+
 class FakeCollection:
     """Just enough of a Motor collection for sync_site, in memory (no real collection is ever written by these tests)."""
     def __init__(self):
@@ -136,7 +148,7 @@ class FakeCollection:
             for d in list(self.docs.values()):
                 if self._hit(d, query):
                     yield dict(d)
-        return rows()
+        return _Cursor(rows())
 
     async def find_one(self, query, projection=None):
         return next((dict(d) for d in self.docs.values() if self._hit(d, query)), None)
@@ -208,7 +220,8 @@ def test_the_public_list_is_copied_never_deleted(monkeypatch):
     db.shift_papers.docs["2027-01-21-s1"] = {"_id": "2027-01-21-s1", "sample": True, "mine": {"x": 1}, "listed": True}
     answers += [(200, {"tile": "off", "papers": [row(), row(shift="2027-01-21-s2", set_id="set-000002")]}),
                 (200, {"papers": [row()]}), (404, None), (200, {"papers": []})]
-    run = lambda: asyncio.get_event_loop().run_until_complete(sp.sync_site(db, None))  # noqa: E731
+    loop = asyncio.new_event_loop()  # its own loop: another test's asyncio.run() leaves this thread without one
+    run = lambda: loop.run_until_complete(sp.sync_site(db, None))  # noqa: E731
     assert run() is True
     s1, s2 = db.shift_papers.docs["2027-01-21-s1"], db.shift_papers.docs["2027-01-21-s2"]
     assert s1["listed"] and s1["from"] == "website" and s1["set_id"] == "set-000001" and "sample" not in s1 and "mine" not in s1  # the sample became the website's
@@ -219,6 +232,40 @@ def test_the_public_list_is_copied_never_deleted(monkeypatch):
     # Every paper seen is also kept by its own id, for its result's Rank Card.
     assert db.shift_sets.docs["set-000001"]["shift"] == "2027-01-21-s1" and db.shift_sets.docs["set-000002"]["shift"] == "2027-01-21-s2"
     assert db.shift_sets.docs["set-000001"]["from"] == "website" and len(db.shift_sets.docs) == 2
+
+
+def test_the_websites_two_lines_and_the_owners_win(monkeypatch):
+    """A short line under a shift's card (`note` on its row) and a notice on top of the screen (`notice`)."""
+    import asyncio
+    paper = sp.shape_paper(row(note="  Paper raat 9 baje tak  " + "x" * 90))[1]
+    assert paper["note"] == ("Paper raat 9 baje tak  " + "x" * 90)[:80] and sp.shape_paper(row(note=7))[1]["note"] == "" and sp.shape_paper(row(note=None))[1]["note"] == ""
+    card = lambda b: next(s for d in b["days"] for s in d["shifts"] if s["id"] == "2027-01-21-s1")  # noqa: E731
+    b = sp.build(JAN, {"2027-01-21-s1": paper}, None, {}, when("2027-01-22 10:00"), "Result 12 Feb ko")
+    assert card(b)["note"] == paper["note"] and b["notice"] == "Result 12 Feb ko"
+    assert sp.build(JAN, {}, None, {}, when("2027-01-22 10:00"))["notice"] == ""
+    monkeypatch.setattr(sp, "NOTES", {"2027-01-21-s1": "Owner ki line"})
+    monkeypatch.setattr(sp, "NOTICE", "Owner ka notice")
+    b = sp.build(JAN, {"2027-01-21-s1": paper}, None, {}, when("2027-01-22 10:00"), "Result 12 Feb ko")
+    assert card(b)["note"] == "Owner ki line" and b["notice"] == "Owner ka notice"  # a line written on the app's server wins
+    assert sp.notice_word({"notice": "  A   B "}) == "A B" and sp.notice_word({"notice": 5}) == "" and sp.notice_word([]) == "" and sp.notice_word({}) == ""
+    # The copy: the notice is kept as the website's, and taken back when the website no longer sends it.
+    db, answers = FakeDb(), [(200, {"notice": "Result 12 Feb ko", "papers": [row(note="Aaj raat tak")]}), (200, {"papers": [row()]}), (404, None)]
+
+    async def fake_site(client, path, cookie=""):
+        return answers.pop(0)
+    monkeypatch.setattr(sp, "read_site", fake_site)
+    run = asyncio.new_event_loop().run_until_complete
+    assert run(sp.sync_site(db, None)) is True
+    assert db.rf_meta.docs["shift:notice"]["value"] == "Result 12 Feb ko" and db.rf_meta.docs["shift:notice"]["by"] == "website"
+    assert db.shift_papers.docs["2027-01-21-s1"]["note"] == "Aaj raat tak"
+    monkeypatch.setattr(sp.workspace, "own", lambda url=None: False)
+    kept = run(sp.load_store(db))
+    assert kept["notice"] == "Result 12 Feb ko" and kept["papers"]["2027-01-21-s1"]["note"] == "Aaj raat tak"
+    db.rf_meta.docs["shift:notice"]["by"] = "sample"
+    assert run(sp.load_store(db))["notice"] == ""  # outside the workspace only the website's or the owner's word counts
+    db.rf_meta.docs["shift:notice"]["by"] = "website"
+    assert run(sp.sync_site(db, None)) is True and db.rf_meta.docs["shift:notice"]["value"] == ""  # no longer sent: taken back
+    assert run(sp.sync_site(db, None)) is False and db.rf_meta.docs["shift:notice"]["value"] == ""  # no answer: nothing changes
 
 
 def test_home_tile_route_is_public():

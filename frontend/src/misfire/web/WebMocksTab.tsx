@@ -12,6 +12,7 @@ import { unixDate } from "@/src/navigation";
 import { useListFocus } from "@/src/useListFocus";
 import { ChoiceHero, ON_HERO, heroStyles } from "@/src/choice/looks";
 import { usePaged } from "../usePaged";
+import { MakeMockButton } from "../MakeMockButton";
 import { WebMock, loadWebMocks, webMockPath, webMocksKey } from "../web";
 
 function WebMockCard({ m, onPress }: { m: WebMock; onPress: () => void }) {
@@ -56,8 +57,7 @@ export function WebMocksTab({ uid }: { uid: string }) {
         <T w="heavy" size={11} color={ON_HERO.soft} style={heroStyles.kicker}>MISFIRE MOCK</T>
         <T w="heavy" size={21} color={ON_HERO.ink}>Galtiyon se JEE Main mock</T>
         <T size={13} color={ON_HERO.soft}>Paper jeelive.ai par banega: timer, autosave, result aur Analysis har paper ki tarah. App aur website, dono par chalega. Jo sahi karoge, woh “Samajh gaya” ho jayenge.</T>
-        <Pill testID="misfire-web-new" icon="fire" label="Naya mock banao" bg={colors.custom_card} ink={colors.custom_chipBloodDeep}
-          onPress={() => router.push({ pathname: "/misfire/mock/new", params: { web: "1" } } as any)} />
+        <MakeMockButton testID="misfire-web-new" onPress={() => router.push({ pathname: "/misfire/mock/new", params: { web: "1" } } as any)} />
       </ChoiceHero>
       <ErrorBox error={list.error && !list.first ? "Mocks ki list abhi nahi aa paayi. Thodi der mein dobara try karo." : ""} retry={list.reload} testID="misfire-web-error" />
     </View>}

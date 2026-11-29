@@ -2,7 +2,8 @@
 
 ### Owner ke liye (short)
 
-- Yeh **website ko dene wala hand-off, version 6** hai ({{TODAY}}). Version 5 ki saari baatein isme hain; **naya kya hai**, woh theek neeche ke box mein hai.
+- Yeh **website ko dene wala hand-off, version 7** hai ({{TODAY}}). Version 6 ki saari baatein isme hain; **naya kya hai**, woh theek neeche ke box mein hai.
+- **Naya (29 Nov): sawaalon ke tags** (Part 9). Super admin ka AI ek sawaal ko ek baar tag karega (topic, type, NCERT ki line, JEE Main mein aaya ya nahi…); woh sawaal jis bhi paper mein ho (AITS, chapter-wise, Student Choice, Misfire Mock), uske Analysis aur Solutions mein wahi tags dikhenge. Phone sirf 5 "shapes" jaanta hai; naya tag bina app update ke dikhega. Website ko **ek naya door** banana hai aur chapter-wise papers ke Analysis mein level aur chapter bhejna hai (Part 9.3, 9.4). App mein bana hua hai aur students ke liye **band** hai, jab tak ek TEST paper live par check na ho.
 - **Naya (29 Nov): JEE Main · 2027 Jan Attempt** (Part 8). Home par COMEDK ki jagah "2027 JAN ATTEMPT" tile; har shift (20–24 aur 28 Jan, din mein do) ka paper apna mock: pehle memory based, phir NTA official. Har paper ka apna All India rank aur Rank Card. Website ko **ek list door** aur papers banane hain (Part 8.3–8.6); dates, tile ke words aur expected rank app ke server par hain. Matched ke liye do nayi baatein: `test_kind` "matched", aur wahi shift ids (Part 8.8).
 - {{OWNER_PROD_LINE}}
 - Isme chheh cheezein hain: **Student Choice** (Part 1), **Matched** (Part 2), **Misfire** (Part 4: website ka hi, app sirf dikhata hai), **browser wala Rapid Fire** (Part 5: app ka, website sirf link lagati hai), **ek hi account** (Part 6: website ya app, kahin bhi sign up karo, dono jagah wahi phone + PIN chalta hai; yeh pehle se aisa hi hai), aur **saath kaam karne ke niyam** (Part 7, naya: app website ke kaun-kaun se darwaze use karta hai, aur website koi darwaza badalne se pehle kya kare, taaki students ke phone mein app kabhi na toote).
@@ -23,7 +24,18 @@
 
 <div class="box" markdown="1">
 
-### New in version 6 ({{TODAY}}): all that a reader of version 5 needs
+### New in version 7 ({{TODAY}}): all that a reader of version 6 needs
+
+1. **Question tags** (Part 9, new). The super admin's AI tags a question once; every paper that carries it shows the tags in its Analysis and Solutions, in five shapes the app already has (chip, table, highlight card, note, the JEE Main question it matched). **The website builds one new door** (Part 9.4, with the JSON) **and sends level and chapter in the analysis of every paper** (Part 9.3). Which tags exist can change later with no app update. Built, and switched off for students until one TEST paper is checked on live.
+2. **Two optional lines on the 2027 Jan Attempt screen** (Parts 8.3 and 9.7): `note` on a paper's row, `notice` at the top level. **Matched:** every item carries `n` (Part 9.7).
+3. **"July 2027" replaces "June 2027":** no app update is sent before July 2027.
+4. Rules 31 and 32 are new in Part 0.4. Part 7.5 names the new door. Everything else says what version 6 said.
+
+</div>
+
+<div class="box" markdown="1">
+
+### New in version 6 (29 Nov 2026)
 
 1. **JEE Main · 2027 Jan Attempt** (Part 8, new). Every JEE Main shift of 20–24 and 28 Jan 2027 as its own mock: a Home tile in COMEDK's place, a screen of the 12 shifts, each shift's paper (memory based, then NTA official) with its own All India rank and a Rank Card. **The website builds one list door and the papers** (Part 8.3 to 8.6, with the JSON); the dates, the tile's words and the expected JEE Main rank live on the app's server. From 1 March 2027 the same tile carries the April session.
 2. **Matched: two new points** (Part 8.8): `test_kind` exactly `"matched"` on its paper, attempt, result and My Tests rows (a Matched paper never counts in the Dream College meter); and the 2027 Jan Attempt uses the same shift ids. Before the first real shift: one rehearsal shift with the card switched off.
@@ -119,7 +131,7 @@ Two new features, three things the website must know so that the website and the
 
 **Working together (Part 7).** The website agent reads Part 7.4 before changing a door that Part 7.2 lists, and tells the app side first when the change is not a free one. The app side keeps the list true: the build of this book checks it against the app's code.
 
-## 0.4 Thirty things nobody must get wrong
+## 0.4 Thirty-two things nobody must get wrong
 
 1. **Student Choice has no question bank of its own.** Its questions ARE the JEE Main chapter-wise questions. A chapter in Student Choice is a chapter-wise test of the website, under that test's own id. Do not build a second bank.
 2. **A question listed for choosing never carries its options, its answer or its solution** (door B). Options appear only inside the paper.
@@ -151,10 +163,12 @@ Two new features, three things the website must know so that the website and the
 28. **`"misfire": true` in door A only when all of Part 4.8 is ready.** The app opens Misfire's "Mock" tab on every phone within about 2 minutes of reading it.
 29. **A published shift paper's questions never change** (Part 8.5). More questions, or NTA's official paper, is a new paper with a new `set_id`; a key correction re-scores the same paper. Nothing is deleted.
 30. **`test_kind` is exactly `"shift"` on a 2027 Jan Attempt paper and `"matched"` on a Matched paper**, on the paper's page, the attempt, the result and My Tests rows. The Dream College meter and the My Tests label decide by it (Parts 8.4 and 8.8).
+31. **Tags are kept on the question, not on a paper** (Part 9). One question, one set of tags, given by every paper that carries it. Send only what students may read: a paper's tags are open to anyone once listed, so for a paper that still gives a rank they are listed only after its result is released.
+32. **Add, never change.** A door or a field keeps its name and shape; new information is a new field or a new door (Part 9.6). Phones get no app update before July 2027.
 
 ## 0.5 How to read this book
 
-- **Website agent:** Part 1.5 to 1.9 and 1.13 (Student Choice), Part 2.3 to 2.7 and 2.11 (Matched), **all of Parts 4, 5, 6, 7 and 8** (Misfire, Rapid Fire in a browser, one account, working together), then Part 3 as a reference. The JSON in the grey boxes is also in the `examples` folder of the download; every example in it was run through the app server's own code when this book was built.
+- **Website agent:** Part 1.5 to 1.9 and 1.13 (Student Choice), Part 2.3 to 2.7 and 2.11 (Matched), **all of Parts 4, 5, 6, 7, 8 and 9** (Misfire, Rapid Fire in a browser, one account, working together, the 2027 Jan Attempt, question tags), then Part 3 as a reference. The JSON in the grey boxes is also in the `examples` folder of the download; every example in it was run through the app server's own code when this book was built.
 - **Super admin:** Part 0, Part 1.2 (what students see), Part 1.11, Part 2.2, above all **Part 2.8 (what to do after every shift)** and **Part 2.9 (mistakes and what the student would see)**, Part 6.5 (deleting an account), and **Part 8.9 (2027 Jan Attempt: what to do after every shift)**.
 - **Pictures** are from the app's web preview, at a phone's size, taken on 26 Nov 2026. The Matched pictures show three **made-up sample shifts** that exist on the preview only. The pictures of question picking and the random mock (Part 1.7) show **made-up questions marked "(Sample)"**, with the browser answering in place of the website's doors that do not exist yet.
 

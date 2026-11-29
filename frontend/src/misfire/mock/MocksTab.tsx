@@ -5,7 +5,7 @@ import { FlatList, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Empty, Icon, Press, T } from "@/src/components/ui";
-import { DCard, Pill } from "@/src/components/design";
+import { DCard } from "@/src/components/design";
 import { ToneTag } from "@/src/analysis/parts";
 import { colors, space } from "@/src/theme";
 import { unixDate } from "@/src/navigation";
@@ -14,6 +14,7 @@ import { ChoiceHero, ON_HERO, heroStyles } from "@/src/choice/looks";
 import { useSendWaiting } from "./marking";
 import { useMockPaths } from "./offline";
 import { MockRow, mockOver, useMocks } from "./store";
+import { MakeMockButton } from "../MakeMockButton";
 
 function MockItem({ m, onPress }: { m: MockRow; onPress: () => void }) {
   const over = mockOver(m);
@@ -53,7 +54,7 @@ export function MocksTab({ online = true }: { online?: boolean }) {
       <T w="heavy" size={11} color={ON_HERO.soft} style={heroStyles.kicker}>OFFLINE MISFIRE</T>
       <T w="heavy" size={21} color={ON_HERO.ink}>Galtiyon se JEE Main mock</T>
       <T size={13} color={ON_HERO.soft}>Subject, chapter aur ginti chuno. Internet na ho tab bhi chalega: sawaal phone par rakhe papers se. Jo sahi karoge, woh “Samajh gaya” ho jayenge.</T>
-      <Pill testID="misfire-mock-new" icon="fire" label="Naya mock banao" bg={colors.custom_card} ink={colors.custom_chipBloodDeep} onPress={() => router.push(paths.make)} />
+      <MakeMockButton testID="misfire-mock-new" onPress={() => router.push(paths.make)} />
     </ChoiceHero>}
     renderItem={({ item }) => <MockItem m={item} onPress={() => router.push(paths.one(item.id))} />}
     ListEmptyComponent={<DCard testID="misfire-mocks-empty"><Empty icon="fire" title="Abhi koi mock nahi bana." body="Pehla mock banao. Woh yahan aur My Tests, dono mein dikhega." /></DCard>} />;

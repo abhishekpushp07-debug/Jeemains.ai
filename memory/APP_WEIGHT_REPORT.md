@@ -108,3 +108,10 @@ Expo Router, Reanimated, the web preview or the build (`expo-asset`, `expo-linki
    sideways. Tonight: 22 of 22 fine at both widths.
 7. **TypeScript and ESLint clean** before anything is called done; the testing agent for anything larger than a tweak.
 8. **One small pocket at a time**, each one checked before the next begins.
+
+## 29 Nov 2026 — weighed again before the tags pocket (new kept numbers: tests/tools/weight_baseline.json, 28 Nov 23:09 UTC)
+- JS the phone loads: **5,369.7 KB** (own code 2,036.8 KB = 37.9 %, libraries 3,332.9 KB). Files packed: 3,604.0 KB in 139 files (unchanged since 24 Nov).
+- Since 24 Nov the JS grew **+311 KB (+6.15 %)**: screens +93.8, Misfire +71.9, offline keeping +33.7, Matched +32.0, 2027 Jan Attempt +15.9, Student Choice +15.3, Rapid +9.1, Analysis +4.5. That is the work of 25–29 Nov (Misfire Mock, Offline Misfire, Matched, shift papers); it was over the tool's +2 % line, so it is written here, and the numbers of 28 Nov are the ones to compare with from now on.
+- The question tags pocket (src/tags): **+8.3 KB (+0.15 %)**, files +0. No new package, picture, font or sound.
+- Read-only looks (nothing was changed): no file under src is unimported; 11 pictures in assets/arena (th_*.webp) are named by no source file and are NOT packed into the app (91 in the repo, 80 packed); calls while a screen comes up: Home 18, My Tests 10, Rank 10, Misfire 11, PYQ 8, JEE Main hub 11, 2027 Jan Attempt 8, Student Choice 8, Matched 8, Result + Analysis 32 (11 pictures), All India Series 13, Rapid Fire lobby 22. Asked twice while coming up: My Tests' completed list, the All India series, Rapid Fire's cups/night (left as they are: those screens are not to be touched without the owner's word).
+- For July (needs a test build on a real phone): the icon font (about 1.2 MB of the packed files), Android code shrinking.

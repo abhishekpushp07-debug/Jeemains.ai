@@ -4,7 +4,7 @@ GET /api/shift/home     public: Home's tile (on or off, its name, chip, line and
 GET /api/shift/session  signed-in students: the session's days and shifts, each shift's paper (memory based or NTA
                         official) and the student's own state of it (Start / Resume / Result, first score and rank).
 
-The app's store build is made before the website builds its side, and phones get no update until June 2027. So this
+The app's store build is made before the website builds its side, and phones get no update until July 2027. So this
 server is the adapter: the dates, the slots, the tile, the ribbon, the notices, the words of each card's state and every
 switch live HERE (change them below and Publish), and whatever the website sends is shaped into the one form the app
 draws. Bad or unknown data is left out: it never reaches a screen.
@@ -57,6 +57,8 @@ HIDDEN: tuple = ()
 # whatever the website says. Off: Home shows COMEDK's tile exactly as before.
 TILE = "auto"
 # The owner's lines: one notice on top of the screen, and one short line under a shift ({"2027-01-21-s1": "Paper raat 9 baje tak"}).
+# The website's super admin may send the same two (a top-level `notice`, a `note` on a paper's row): a line written
+# here wins over the website's; left empty here, the website's is shown.
 NOTICE = ""
 NOTES: dict = {}
 # The All India rank on a shift card ("#123 / 4,560"), and the expected JEE Main rank on the Rank Card (complete papers only).
@@ -85,6 +87,7 @@ MAX_ROWS, WINDOW_DAYS = 200, 7  # a shift up to a week around the session's date
 SITE_EVERY, MINE_TTL = 120, 20
 TILE_META = "shift:tile"  # rf_meta {"_id": "shift:tile", "value": "on" | "off", "by": "website"}
 TILE_BY = ("website", "owner")
+NOTICE_META = "shift:notice"  # rf_meta {"_id": "shift:notice", "value": the website's notice ("" = none), "by": "website"}
 PUBLIC = {"Cache-Control": "public, max-age=60"}
 PRIVATE = {"Cache-Control": "private, no-store"}
 BUSY = "The website is not answering right now. Please try again in a moment."
@@ -132,7 +135,7 @@ def shape_paper(row):
         return None
     return sid, {"set_id": set_id, "source": source, "count": count, "of": of if of and of >= count else None,
                  "minutes": _whole(row.get("minutes"), 1, 1000), "maximum": _whole(row.get("maximum"), 1, 2000),
-                 "title": _text(row.get("title"), 160), "updated_at": _stamp(row.get("updated_at"))}
+                 "title": _text(row.get("title"), 160), "note": _text(row.get("note"), 80), "updated_at": _stamp(row.get("updated_at"))}
 
 
 def shape_first(value):
@@ -186,6 +189,11 @@ def site_rows(data) -> dict:
     return out
 
 
+def notice_word(data) -> str:
+    """The website's notice for the top of the screen; "" when it sends none (so taking it back is leaving it out)."""
+    return re.sub(r"\s+", " ", _text(data.get("notice"), 300)) if isinstance(data, dict) else ""
+
+
 def tile_word(data):
     """The website's super admin's switch for Home's tile, when it sends one."""
     word = data.get("tile") if isinstance(data, dict) else None
@@ -223,9 +231,9 @@ def label_of(paper, state: str) -> str:
     return WORDS["memory"].format(count=paper["count"])
 
 
-def build(session, papers: dict, mine, counts: dict, now: datetime) -> dict:
+def build(session, papers: dict, mine, counts: dict, now: datetime, notice: str = "") -> dict:
     """The session as the screen draws it. `papers` {shift id: paper}; `mine` {shift id: state} or None (not known);
-    `counts` {shift id: questions Matched has for that shift}."""
+    `counts` {shift id: questions Matched has for that shift}; `notice` = the website's notice (the owner's wins)."""
     today, stamp = now.strftime("%Y-%m-%d"), now.timestamp()
     ids = {f"{d}-s{n}" for d in session["days"] for n in SLOTS} - set(HIDDEN)
     ids |= {sid for sid in papers if belongs(session, sid[:10])}  # a paper for a shift not in the dates adds it
@@ -238,7 +246,7 @@ def build(session, papers: dict, mine, counts: dict, now: datetime) -> dict:
             starts, ends = (at(day, slot[0]), at(day, slot[1])) if slot else (at(day, "00:00"), None)
             state = "paper" if paper else "before" if stamp < (ends or starts) else "waiting"
             shifts.append({"id": sid, "n": n, "time": slot[2] if slot else "", "starts_at": starts, "ends_at": ends, "state": state,
-                           "label": label_of(paper, state), "note": _text(NOTES.get(sid), 80), "paper": paper,
+                           "label": label_of(paper, state), "note": _text(NOTES.get(sid), 80) or (paper or {}).get("note", ""), "paper": paper,
                            "mine": (mine or {}).get(sid) if paper else None, "matched": counts.get(sid, 0)})
         d = datetime.strptime(day, "%Y-%m-%d")
         days.append({"day": day, "label": f"{d.day} {d.strftime('%b')}", "weekday": d.strftime("%a"), "today": day == today, "shifts": shifts})
@@ -246,7 +254,7 @@ def build(session, papers: dict, mine, counts: dict, now: datetime) -> dict:
     first = datetime.strptime(session["days"][0], "%Y-%m-%d")
     line = WORDS["line_before"].format(first=f"{first.day} {first.strftime('%b')}") if not ready else WORDS["line_one"] if ready == 1 else WORDS["line_many"].format(n=ready)
     return {"id": session["id"], "name": session["name"], "chip": session["chip"], "title": session["title"], "line": line,
-            "ribbon": WORDS["ribbon"] if not ready else "", "notice": _text(NOTICE, 300), "starts_at": at(session["days"][0], SLOTS[1][0]),
+            "ribbon": WORDS["ribbon"] if not ready else "", "notice": _text(NOTICE, 300) or _text(notice, 300), "starts_at": at(session["days"][0], SLOTS[1][0]),
             "ready": ready, "days": days}
 
 
@@ -267,7 +275,7 @@ def shown_filter() -> dict:
 
 async def load_store(db) -> dict:
     """The listed papers this server keeps (the website's copy, and on the preview the samples), the sample students'
-    states, and the website's tile word."""
+    states, the website's tile word and its notice."""
     papers, mine = {}, {}
     async for doc in db.shift_papers.find(shown_filter()).limit(MAX_ROWS):
         shaped = shape_paper({**doc, "shift": doc.get("_id")})
@@ -277,7 +285,9 @@ async def load_store(db) -> dict:
                 mine[shaped[0]] = shape_mine(doc["mine"])
     row = await db.rf_meta.find_one({"_id": TILE_META}, {"value": 1, "by": 1})
     word = row.get("value") if row and (workspace.own() or row.get("by") in TILE_BY) else None
-    return {"papers": papers, "mine": mine, "tile": word if word in ("on", "off") else None}
+    said = await db.rf_meta.find_one({"_id": NOTICE_META}, {"value": 1, "by": 1})
+    notice = said.get("value") if said and (workspace.own() or said.get("by") in TILE_BY) else ""
+    return {"papers": papers, "mine": mine, "tile": word if word in ("on", "off") else None, "notice": _text(notice, 300)}
 
 
 async def matched_counts(db) -> dict:
@@ -333,6 +343,9 @@ async def sync_site(db, client) -> bool:
     word = tile_word(data)
     if word:
         await db.rf_meta.update_one({"_id": TILE_META}, {"$set": {"value": word, "ts": now, "by": "website"}}, upsert=True)
+    notice, said = notice_word(data), await db.rf_meta.find_one({"_id": NOTICE_META}, {"value": 1})
+    if ((said or {}).get("value") or "") != notice:  # also taken back: the website no longer sends one
+        await db.rf_meta.update_one({"_id": NOTICE_META}, {"$set": {"value": notice, "ts": now, "by": "website"}}, upsert=True)
     await cache.invalidate_prefix("store")  # the next screen reads the new copy
     return True
 
@@ -403,7 +416,7 @@ def make_router(db, client):
         rows, ok = got
         papers = {**kept["papers"], **{s: p for s, (p, _) in rows.items()}} if ok else kept["papers"]
         mine = {**kept["mine"], **{s: m for s, (_, m) in rows.items() if m}} if ok else (kept["mine"] or None)
-        body = build(session, papers, mine, await matched_counts(db), now)
+        body = build(session, papers, mine, await matched_counts(db), now, kept.get("notice", ""))
         return FastJSONResponse({**body, "pills": pills(session, now.strftime("%Y-%m-%d")), "mine_ok": ok, "rank_chip": RANK_CHIP,
                                  "expected_rank": EXPECTED_RANK, "server_now": int(time.time())}, headers=PRIVATE)
 

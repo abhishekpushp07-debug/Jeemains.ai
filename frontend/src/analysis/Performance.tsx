@@ -5,6 +5,7 @@ import { colors } from "@/src/theme";
 import { An, Drill, SectionProps, TONE, Tone, mmss, pc, pick, slug } from "./format";
 import { Block, EmptyLine, Meter, Pills, StatRow, Tile, Tiles, ToneTag } from "./parts";
 import { chapterName } from "@/src/misfire/parts";
+import { TagTables } from "@/src/tags/shapes";
 
 const HAAL: Record<string, [string, Tone]> = { strong: ["Mazboot", "good"], steady: ["Theek", "info"], weak: ["Kamzor", "bad"] };
 const neg = (v: number) => (v ? "−" + v : "0");
@@ -94,6 +95,7 @@ export function Performance({ an, onDrill }: SectionProps) {
     <Pills id="perf-subject" value={g ? name : "all"} onChange={setName} items={[["all", "Sab subjects"], ...subjects.map(s => [s.name, s.name] as [string, string])]} />
     {g ? <OneSubject an={an} g={g} onDrill={onDrill} /> : <AllSubjects subjects={subjects} setName={setName} />}
     <Weak weak={g ? weak.filter((w: any) => w.subject === g.name) : weak} onDrill={onDrill} />
+    <TagTables an={an} subject={g?.name} onDrill={onDrill} />
     {!g && P.sections ? <Sections s={P.sections} /> : null}
     {!tagged ? <EmptyLine testID="a2-no-chapters">Is paper ke sawaalon par chapter ka tag nahi hai, isliye chapter-wise hisaab nahi bana.</EmptyLine> : null}
   </>;

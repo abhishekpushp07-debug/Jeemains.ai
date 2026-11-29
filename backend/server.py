@@ -8,6 +8,8 @@ Where things live:
            health_stats.py + health_panel.py (App Health page /api/owner/health) · log_redact.py (no PIN in any log)
   matched.py    - Matched: JEE Main questions that matched ours (public read) + when Home shows its card
   choice.py     - Student Choice: the question bank a student builds a paper from (public read, from the website)
+  shift_papers.py  - JEE Main 2027 Jan / Apr Attempt: every shift as its own mock
+  question_tags.py - the website's tags on a paper's questions, shaped for the phone's five shapes (public read)
   everything else (duels, cups, daily, gangs, rank, ...) keeps its own module with a make_router() factory."""
 from database import client, db  # first: loads backend/.env for every module below
 
@@ -37,6 +39,7 @@ import later
 import log_redact
 import matched
 import owner_panel
+import question_tags
 import shift_papers
 import sprints
 from arena_web import router as arena_web_router
@@ -124,6 +127,7 @@ api.include_router(rf_bank.make_router(db, rf_user))
 api.include_router(matched.make_router(db))
 api.include_router(choice.make_router(db, jl_proxy.client))
 api.include_router(shift_papers.make_router(db, jl_proxy.client))
+api.include_router(question_tags.make_router(db, jl_proxy.client))
 app.include_router(api)
 install_access_guard(app, db)
 app.add_middleware(AssetAwareCompression, minimum_size=1024, compresslevel=4)

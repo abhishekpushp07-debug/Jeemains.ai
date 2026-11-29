@@ -194,6 +194,7 @@ The app asks these today and gets 404. **Nothing breaks; a part of the app simpl
 | `GET /api/matched`, `GET /api/matched/<shift id>` | the real shifts of Matched | Part 2.4c |
 | `GET /api/series/all-india-jee/leaderboard` (and `?q=<name or Rank>`) | a "Poori series" tab on the AITS Leaderboard, with its Rank card and share card | below |
 | `GET /api/shift-papers` (signed out, and with the student's session) | the papers of the 2027 Jan Attempt screen, each student's Start / Resume / Result, the first score and its rank | Part 8.3 |
+| `GET /api/question-tags/<set id>` (signed out; 404 = no tags for this paper yet) | the tags of a paper's questions in its Analysis and Solutions: chips, tables, highlight cards, notes, the JEE Main question a question matched. Asked by the app's server only (never by a phone), at most once in 5 minutes for each paper, and only once the app's switch is on | Part 9.4 |
 | `"misfire": true` in `GET /api/choice/bank?exam=jee-main`; then `POST /api/choice/papers` with `mode: "misfire"`, `GET /api/my/misfire/mocks`, and `misfire` in a result | Misfire's "Mock" tab and the Misfire Mock. The last three are asked only once door A says `true`; all agreed with the website on 28 Nov 2026 | Part 4.8 |
 
 **The whole-series leaderboard** (the app side's earlier note, repeated here so that it is in one book). The same envelope and the same row as `GET /api/attempts/<id>/leaderboard`, plus three fields:

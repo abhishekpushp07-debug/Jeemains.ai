@@ -2,8 +2,8 @@ JEELIVE.AI — note for the website project: JEE MAIN · 2027 JAN ATTEMPT (every
 (copy and paste this into the website project's chat; the same text, with pictures, is Part 8 of the hand-off book v6)
 =====================================================================================================
 Written 29 Nov 2026 by the app side.
-STATUS, PLAINLY: the app side and the app's own server are built (on the app's preview). The app's store build is made
-now; phones get no app update until June 2027. So please build EXACTLY this, and report any difference now: the app's
+STATUS, PLAINLY: the app side and the app's own server are built (on the app's preview). The app's store build is not
+made yet (29 Nov); it will be made before the website's side is ready, and phones then get no app update until July 2027. So please build EXACTLY this, and report any difference now: the app's
 server can adapt names and shapes, but no screen can change.
 
 What a student sees (all from the app; nothing of it is the website's to draw)
@@ -23,12 +23,15 @@ A. ONE LIST DOOR. Suggested GET /api/shift-papers (another path is fine: tell us
    count, of        questions in this paper, and in the real paper (62 and 75)
    minutes, maximum the paper's time and marks
    title            optional
+   note             optional (new, 29 Nov): one short line under this shift's card (up to 80 characters)
    updated_at       unix seconds, changed on every change
    attempt          (signed in) the newest attempt: id, status, resumable, result_available; or null. As in the PYQ list
    latest_result_id, attempt_count   (signed in) as in the PYQ list
    first            (signed in) the FIRST finished attempt, the ranked one: score, maximum, rank, n.
                     rank and n are null until the leaderboard is ready
    tile             (top level, optional) "on" or "off": the super admin's switch for Home's tile
+   notice           (top level, optional; new, 29 Nov) one notice on top of the screen (up to 300 characters).
+                    Leave it out to take it back. A line written on the app's server wins over the website's
 
    { "tile": "on",
      "papers": [ { "shift": "2027-01-21-s1", "set_id": "…", "source": "memory", "count": 62, "of": 75,
