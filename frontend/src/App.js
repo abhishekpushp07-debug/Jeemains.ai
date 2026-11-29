@@ -59,6 +59,7 @@ const Compare = lazy(() => import('./features/Compare'));
 const StudioImport = lazy(() => import('./features/StudioImport'));
 const ChapterBookStudio = lazy(() => import('./features/ChapterBookStudio'));
 const Info = lazy(() => import("./features/Info"));
+const DeleteAccount = lazy(() => import("./features/DeleteAccount"));
 const SectionPreview = lazy(() => import('./features/SectionPreview'));
 const SeriesPage = lazy(() => import('./features/SeriesPage'));
 function Protected({ children, staff = false }) {
@@ -229,6 +230,7 @@ function Shell() {
               }
             />
             <Route path="/privacy" element={<Info />} />
+            <Route path="/delete-account" element={<DeleteAccount />} />
             <Route path="/accessibility" element={<Info />} />
             <Route
               path="*"

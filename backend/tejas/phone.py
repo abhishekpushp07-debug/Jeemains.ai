@@ -1,5 +1,7 @@
 import hashlib
+import hmac
 import ipaddress
+import os
 import logging
 import re
 from datetime import datetime, timezone, timedelta
@@ -10,7 +12,7 @@ from starlette.concurrency import run_in_threadpool
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError, PyMongoError
 from .db import audit, db, uid, now
-from .auth import BLOCKED, current, forget_student, hash_pin, new_session, owner, pin_hash_heavy, verify
+from .auth import BLOCKED, GONE, current, forget_student, hash_pin, new_session, owner, pin_hash_heavy, verify
 from .documents import BaseDocument
 from .request_contracts import PhonePayload, PhoneSignupPayload, PinChangePayload, OwnerPinResetPayload
 from .rate_limits import increment, wrong_gate, count_wrong
@@ -86,10 +88,27 @@ def _cloudflare(ip):
     return any(ip in n for n in CLOUDFLARE if n.version == ip.version)
 
 
+APP_KEY_HEADER, APP_STUDENT_IP = 'x-jeelive-app-key', 'x-jeelive-student-ip'
+
+
+def app_server(request):
+    """(True, the student's own address or None) for a request from the app's server that carries its secret (APP_SERVER_KEY, at least
+    24 characters, filled by the owner on both sides). Without the secret, or with a wrong one: (False, None), and nothing differs."""
+    want, got = os.environ.get('APP_SERVER_KEY', ''), request.headers.get(APP_KEY_HEADER, '')
+    if len(want) < 24 or not got or not hmac.compare_digest(got.encode(), want.encode()):
+        return False, None
+    ip = _ip(request.headers.get(APP_STUDENT_IP, ''))
+    return True, ip.compressed if ip and ip.is_global else None
+
+
 def client_ip(request):
     """The student's own address. The edge sends X-Forwarded-For as '<anything the client typed>, student, Cloudflare, load balancer',
     so the student is the hop just left of the last Cloudflare hop. Anything left of that can be typed by the client and is ignored.
-    None when it cannot be told safely: then only the per-number limit applies, never one shared proxy address for everyone."""
+    None when it cannot be told safely: then only the per-number limit applies, never one shared proxy address for everyone.
+    The app's server, told by its secret, is never counted as an address: the student's own address it sends is counted instead."""
+    trusted, own = app_server(request)
+    if trusted:
+        return own
     header = request.headers.get('x-forwarded-for')
     if not header:
         peer = _ip(request.client.host) if request.client else None
@@ -167,7 +186,10 @@ async def access(data: PhonePayload, request: Request, response: Response):
 async def signup(data: PhoneSignupPayload, request: Request, response: Response):
     phone = normalize_phone(data.phone)
     await limit_pin(phone, request, 'signup')
-    if await db.tejas_phone_profiles.find_one({'phone': phone}, {'_id': 1}):
+    old = await db.tejas_phone_profiles.find_one({'phone': phone}, {'_id': 0, 'deleted_at': 1})
+    if old and old.get('deleted_at'):
+        raise HTTPException(409, 'Is number ka purana account delete ho raha hai. 30 din poore hone ke baad isi number se naya account ban sakega.')
+    if old:
         raise HTTPException(409, 'This number already has an account. Sign in, or use Forgot PIN to set a new PIN.')
     stamp = now()
     pid = uid()
@@ -230,11 +252,13 @@ async def reset_pin(data: PinChangePayload, request: Request, response: Response
     """Forgot PIN: number + new PIN, no OTP and no old PIN (owner's choice). Signs the student in like sign-in does."""
     phone = normalize_phone(data.phone)
     await limit_pin(phone, request, 'reset')
-    u = await db.tejas_phone_profiles.find_one({'phone': phone}, {'_id': 0, 'id': 1, 'pin_version': 1, 'blocked_at': 1})
+    u = await db.tejas_phone_profiles.find_one({'phone': phone}, {'_id': 0, 'id': 1, 'pin_version': 1, 'blocked_at': 1, 'deleted_at': 1})
     if not u:
         raise HTTPException(404, 'No account with this number. Create one instead.')
     if u.get('blocked_at'):
         raise HTTPException(403, BLOCKED)
+    if u.get('deleted_at'):
+        raise HTTPException(403, GONE)
     await live_paper_guard(u['id'], 'Forgot PIN')
     return await replace_pin(u, phone, data.new_pin, response, 'student_pin_reset_forgot',
                              {'pin_reset_at': now(), 'pin_reset_via': 'forgot_pin'})

@@ -11,6 +11,7 @@ from .db import db, users, sessions, uid, now
 
 router = APIRouter(prefix="/api/auth", tags=["Staff accounts and sessions"])
 BLOCKED = "Yeh account band kar diya gaya hai. Madad ke liye JEELIVE.AI se sampark kijiye."
+GONE = "Yeh account delete ho chuka hai. 30 din ke andar wapas laane ke liye JEELIVE.AI se sampark kijiye."
 
 
 class Credentials(BaseModel):
@@ -88,6 +89,8 @@ async def new_session(u, response):
     from .staff_credentials import generation, check_session_generation
     if u.get('blocked_at'):
         raise HTTPException(403, BLOCKED)
+    if u.get('deleted_at'):
+        raise HTTPException(403, GONE)
     sid = uid()
     record = {
         'id': sid, 'user_id': u['id'],
@@ -133,7 +136,7 @@ async def identity(p):
         db.tejas_phone_profiles if p.get("access_type") == "unverified_phone" else users
     )
     u = await coll.find_one({"id": p["sub"]}, {"_id": 0, "password_hash": 0, "pin_hash": 0})
-    if not u or (coll is not users and u.get("blocked_at")):
+    if not u or (coll is not users and (u.get("blocked_at") or u.get("deleted_at"))):
         raise ValueError()  # a blocked student is signed out everywhere, even if a session record survived
     if p.get("access_type") == "unverified_phone":
         u["role"] = "student"

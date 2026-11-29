@@ -252,6 +252,9 @@ async def run(trigger, repair=True):
                     except Exception:
                         log.exception('Integrity repair %s deferred', key)
                         fixed[key] = 0
+        if any(fixed.values()):
+            from .series_board import touch
+            await touch()
         if fixed.get('waiting_for_score') or fixed.get('score_failed') or fixed.get('open_after_time'):
             from .jobs import drain_lane
             await drain_lane('grade')

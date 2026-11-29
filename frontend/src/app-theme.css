@@ -323,3 +323,19 @@
  .feature-dark::before,.feature-dark::after,.sf-chip i,.bottom-tab-rapid img,.app-greeting,.series-feature,.practice-card,.rank-tool,.soon-card,.app-page-head,.player-header.feature-dark .player-timer.urgent,.pc-ribbon::after { animation:none!important; }
  .practice-card,.fy-icon,.sf-cta,.chip { transition:none; }
 }
+
+/* Account delete: Profile section, its dialog and the public /delete-account page */
+.account-delete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:40px;padding:16px 18px;border:1px solid hsl(var(--border));border-radius:12px}
+.account-delete>div{display:grid;gap:2px}
+.account-delete small{color:hsl(var(--muted-foreground))}
+.account-delete-open{color:hsl(var(--destructive));border-color:hsl(var(--destructive)/.4)}
+.account-delete-facts{display:grid;gap:10px;margin:8px 0 12px;padding:0;list-style:none}
+.account-delete-facts li{display:grid;gap:2px;font-size:.9rem;line-height:1.45}
+.account-delete-facts b{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.account-delete-pin{font-size:.85rem;font-weight:600}
+.account-delete-error{color:hsl(var(--destructive));font-size:.85rem}
+.delete-account-page{max-width:680px}
+.delete-account-page header{display:grid;gap:10px;margin-bottom:20px}
+.delete-account-page h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1}
+.delete-account-done{display:flex;gap:12px;align-items:flex-start;margin-bottom:20px}
+.delete-account-page .library-footnote{margin:12px 0 20px}

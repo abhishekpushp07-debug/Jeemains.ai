@@ -284,7 +284,7 @@ def potential(rows, table, you, stats, summary, rules=RULES, extra=0):
             'realistic': num(realistic), 'maximum': num(most), 'paper_maximum': top, 'at': at}
 
 
-def next_three(rows, pot, leak, perf, summary, timed):
+def next_three(rows, pot, leak, perf, summary, timed, carded=False):
     """Three things for the next mock, ranked by the marks at stake in this attempt."""
     step = {s['key']: s for s in pot['steps']}
     out = []
@@ -295,7 +295,7 @@ def next_three(rows, pot, leak, perf, summary, timed):
     s = step['careless']
     put('careless', s['marks'], 'Careless galti roko', f"{len(s['questions'])} sawaal jaldbaazi mein galat hue. Inhe aaram se padhte to +{s['marks']} marks milte.", s['questions'], 'quality')
     s = step['guard']
-    put('guard', s['marks'], 'Mushkil sawaal par risk mat lo', f"{len(s['questions'])} Tough sawaal galat hue jo class mein bhi kam logon se bane. Chhod dete to {s['marks']} marks bach jaate.", s['questions'], 'potential')
+    put('guard', s['marks'], 'Mushkil sawaal par risk mat lo', f"{len(s['questions'])} {'Hard aur Extremely hard' if carded else 'Tough'} sawaal galat hue jo class mein bhi kam logon se bane. Chhod dete to {s['marks']} marks bach jaate.", s['questions'], 'potential')
     s = step['reinvest']
     put('reinvest', s['marks'] / 2, 'Atka hua time wapas lao', f"{s['minutes']} min aise sawaalon par gaye jahan marks nahi bane. Yeh time chhode hue sawaalon ko dete to lagbhag +{num(s['marks'] / 2)} marks.", s['questions'], 'time')
     put('leak', leak['marks'], 'Easy sawaal pakke karo', f"{len(leak['wrong'])} Easy galat aur {len(leak['skipped'])} Easy chhoote. Yahan se {leak['marks']} marks bach sakte the.", leak['wrong'] + leak['skipped'], 'difficulty')

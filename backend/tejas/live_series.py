@@ -168,7 +168,9 @@ async def series_rank(id: str, u=Depends(current)):
         return SeriesRank(state='sealed', release_at=a['competition_end'])
     if a.get('grading_status') != 'ready' or not a.get('summary'):
         return SeriesRank(state='preparing')
-    ranked = {'set_id': a['set_id'], 'mode': 'series_live', 'status': 'completed', 'grading_status': 'ready'}
+    from .test_accounts import others
+    hidden = await others(u['id'])   # the owner's test accounts are not counted in anyone else's rank
+    ranked = {'set_id': a['set_id'], 'mode': 'series_live', 'status': 'completed', 'grading_status': 'ready', **({'user_id': {'$nin': hidden}} if hidden else {})}
     score = a['summary']['score']
     total = await attempts.count_documents(ranked)
     rank = 1 + await attempts.count_documents({**ranked, 'summary.score': {'$gt': score}})

@@ -12,7 +12,7 @@ from io import BytesIO
 
 load_dotenv(Path(__file__).parent.parent / 'backend' / '.env')
 
-BASE_URL = "https://jlive-matched--4gppsacg.preview.emergentagent.com"
+BASE_URL = "https://jee-levels-hub--1opjsdeq.preview.emergentagent.com"
 ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD')
 STUDENT_PHONE = "+12025550199"

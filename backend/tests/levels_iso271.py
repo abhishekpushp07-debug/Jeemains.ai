@@ -13,7 +13,7 @@ import os
 import sys
 import time
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -24,7 +24,7 @@ from tejas import matched_ai as A
 from tejas import matched_rubric as R
 from tejas import matched_store as S
 
-API, OUT = '/api/admin/levels/jee-main', '/tmp/levels271'
+API, OUT = '/api/admin/levels/jee-main', '/root/p2/levels271'
 SET, PYQ, MOCK, FIRST = 'TEST_C2', 'TEST_Y1', 3, 26
 SCORES = {1: 20, 2: 37, 3: 38, 4: 50, 5: 51, 6: 59, 7: 60}
 EXP = {1: 'easy', 2: 'easy', 3: 'medium', 4: 'medium', 5: 'hard', 6: 'hard', 7: 'extremely_hard', 8: 'extremely_hard', **dict.fromkeys(range(9, 14), 'medium')}
@@ -32,6 +32,8 @@ JOINED = set(range(1, 9))
 FOLD = {'easy': 'easy', 'medium': 'moderate', 'hard': 'tough', 'extremely_hard': 'tough'}
 ORDER = ['easy', 'medium', 'hard', 'extremely_hard']
 OLD = {'easy', 'moderate', 'tough', 'unrated'}
+APP = {'easy': 'easy', 'medium': 'medium', 'hard': 'hard', 'extremely_hard': 'extreme'}
+APP_FOLD = {'easy': 'easy', 'medium': 'moderate', 'hard': 'tough', 'extreme': 'tough'}
 KEY = {n: 'B' if n <= 10 else '5' for n in range(1, 14)}
 RIYA = {1: 'B', 2: 'A', 3: 'B', 5: 'B', 7: 'B', 8: 'A', 9: 'B'}
 OTHERS = [{**{n: KEY[n] for n in range(1, k + 1)}, k + 1: 'A' if k + 1 <= 10 else '4'} for k in range(1, 10)]
@@ -49,11 +51,12 @@ def sha(x):
 
 
 def same(d):
-    """An analysis without the two things that move by themselves: the server's clock and when the class was last counted."""
-    d = json.loads(json.dumps(d))
-    d.pop('server_now', None)
-    (d.get('class') or {}).pop('computed_at', None)
-    return d
+    """An analysis or a result without what moves by itself: the server's clock, when the class (or a result's figures) was last counted, an age in days."""
+    def strip(x):
+        if isinstance(x, dict):
+            return {k: strip(v) for k, v in x.items() if k not in ('server_now', 'computed_at', 'age_days')}
+        return [strip(v) for v in x] if isinstance(x, list) else x
+    return strip(json.loads(json.dumps(d)))
 
 
 def acc(band, scripts):
@@ -139,7 +142,7 @@ async def build():
     await seed_levels()
     own, rev, riya, arjun = await staff('owner'), await staff('reviewer'), await student('9811127101'), await student('9811127102')
     aid, _ = await sit_n(riya, SET, RIYA)
-    await sit_n(arjun, SET, KEY)
+    arjun_aid, _ = await sit_n(arjun, SET, KEY)
     for k, script in enumerate(OTHERS):
         await sit_n(await student(f'98111272{k:02d}'), SET, script)
     pyq, _ = await sit_n(riya, PYQ)
@@ -158,7 +161,7 @@ async def build():
     assert r.status_code == 200, r.text[:300]
     mset = r.json()['set_id']
     maid, _ = await sit_n(riya, mset)
-    return {'own': own, 'rev': rev, 'riya': riya, 'arjun': arjun, 'aid': aid, 'pyq': pyq, 'cset': cset, 'caid': caid, 'mset': mset, 'maid': maid, 'picks': picks}
+    return {'own': own, 'rev': rev, 'riya': riya, 'arjun': arjun, 'arjun_aid': arjun_aid, 'aid': aid, 'pyq': pyq, 'cset': cset, 'caid': caid, 'mset': mset, 'maid': maid, 'picks': picks}
 
 
 def bands_of(an):
@@ -210,6 +213,36 @@ async def owner_page(x):
           and not await T.tejas_level_settings.count_documents({}), (bad, other))
 
 
+async def chhooti(x):
+    """Edges (pocket 1b): a BITSAT test, a 2027 Jan Attempt / PYQ paper and a shift paper follow no switch even with both On; an All India (AITS) paper
+    follows only the AITS switch and takes the card of its paper-side record."""
+    own = x['own']
+    await T.tejas_series.insert_one({'_id': 'TEST-series-271', 'exam_slug': 'jee-main', 'title': 'TEST All India'})
+    pq = QID('TEST_A1-q1')
+    await T.tejas_question_records.insert_one({**rec(70, 'TEST_A1', 1, 'mcq', 'B', 'Chemistry'), '_id': f'TEST-rec-{MOCK}-70', 'has_paper': True, 'has_chapter': False,
+                                               'places': [{'side': 'paper', 'set_id': 'TEST_A1', 'qid': pq, 'number': 1}]})
+    await S.col('cards').insert_one(card(70, 'Chemistry', 'mcq', 'B', 55))
+    await T.tejas_operations.update_one({'_id': 'question-link:jee-main'}, {'$set': {'run': 'TEST-run-4'}}, upsert=True)
+    LV.forget()
+    LV._series.clear()
+    aits = {'id': 'TEST-aits-attempt', 'series_id': 'TEST-series-271', 'exam': 'JEE Main', 'test_kind': 'series'}
+    others = [{'exam': 'BITSAT', 'test_kind': 'chapter', 'set_id': SET}, {'exam': 'BITSAT', 'test_kind': 'choice'}, {'exam': 'JEE Main', 'test_kind': 'pyq', 'set_id': PYQ},
+              {'exam': 'JEE Main', 'test_kind': 'shift'}, {'exam': 'JEE Main', 'test_kind': 'high_chance'}, {'exam': 'JEE Main', 'test_kind': 'matched'}]
+    off = await LV.for_questions(aits, [{'id': pq}])
+    await flip(own, 'aits', True)
+    await flip(own, 'chapters', True)
+    marks = [await LV.mark_for(o) for o in others]
+    homes = [await LV.homes_of(o) for o in others]
+    got = await LV.for_questions(aits, [{'id': pq}, {'id': QID('TEST_A1-q2')}])
+    check('both On: BITSAT, a PYQ / 2027 Jan Attempt paper, a shift, High chance and Matched paper follow no switch (no mark, so their analysis is byte for byte today\'s)',
+          marks == [''] * 6 and homes == [()] * 6, (marks, homes))
+    check('AITS paper: Off gives nothing; On, its question takes its paper-side card (Hard) and a question with no record is Medium',
+          off == {} and got == {pq: ('hard', 'card'), QID('TEST_A1-q2'): ('medium', 'default')} and await LV.homes_of(aits) == ('aits',) and await LV.mark_for(aits), (off, got))
+    await flip(own, 'aits', False)
+    check('AITS Off again, Chapter-wise On: the AITS paper shows nothing new', await LV.for_questions(aits, [{'id': pq}]) == {} and await LV.mark_for(aits) == '')
+    await flip(own, 'chapters', False)
+
+
 def H_client():
     from choice_iso229 import client
     return client()
@@ -237,8 +270,10 @@ async def main():
     check('Off: the chapter test\'s analysis opens with the class of 11', r.status_code == 200 and a0 and a0['class']['state'] == 'ready' and a0['class']['n'] == 11 and a0['overview']['score'] == 18, r.text[:300])
     check('Off: three names from the paper\'s own tag; no four-level field anywhere', 'bands' not in a0['difficulty'] and 'bands' not in a0['copy'] and all('band' not in q for q in a0['questions'])
           and {q['difficulty'] for q in a0['questions']} == {'moderate'} and a0['difficulty']['sources'] == {'paper': 13} and '"band' not in r.text, a0['difficulty']['sources'])
+    check('Off: no app level field (questions[].level) and the old words Easy / Moderate / Tough', all('level' not in q for q in a0['questions'])
+          and a0['copy']['levels'] == {'easy': 'Easy', 'moderate': 'Moderate', 'tough': 'Tough', 'unrated': 'Not rated'}, a0['copy']['levels'])
     _, cmp0 = await analysis(riya, aid, '?mode=comparative&compare=topper')
-    check('Off: Compare has no by_band', cmp0['compare']['available'] and 'by_band' not in cmp0['compare'] and [d['level'] for d in cmp0['compare']['by_difficulty']] == ['moderate'], cmp0['compare'].get('by_difficulty'))
+    check('Off: Compare has no by_band and no by_level', cmp0['compare']['available'] and 'by_band' not in cmp0['compare'] and 'by_level' not in cmp0['compare'] and [d['level'] for d in cmp0['compare']['by_difficulty']] == ['moderate'], cmp0['compare'].get('by_difficulty'))
     _, p0 = await analysis(riya, x['pyq'])
     _, ch0 = await analysis(riya, x['caid'], ready=False)
     _, m0 = await analysis(riya, x['maid'], ready=False)
@@ -248,7 +283,8 @@ async def main():
     Path(OUT + '/off.pdf').write_bytes(pdf.content)
     import fitz
     off_text = ' '.join(p.get_text() for p in fitz.open(stream=pdf.content, filetype='pdf'))
-    check('Off: the report PDF has the three-name table', pdf.status_code == 200 and 'Extremely hard' not in off_text and 'sawaal ke card se' not in off_text and 'Moderate' in off_text, pdf.status_code)
+    check('Off: the report PDF has the three-name table', pdf.status_code == 200 and 'Extremely hard' not in off_text and 'sawaal ke card se' not in off_text and 'Moderate' in off_text
+          and 'Difficulty: Easy, Moderate, Tough aur Easy ka leak' in off_text, pdf.status_code)
 
     await owner_page(x)
 
@@ -273,7 +309,9 @@ async def main():
     old = on['difficulty']['all']
     check('On: the old three names are still there for old phones: Easy 2, Moderate 7, Tough 4 (Hard + Extremely hard), Not rated 0',
           {k: old[k]['count'] for k in old} == {'easy': 2, 'moderate': 7, 'tough': 4, 'unrated': 0} and (old['tough']['correct'], old['tough']['incorrect'], old['tough']['skipped']) == (2, 1, 1)
-          and {num[q['id']]: q['difficulty'] for q in on['questions']} == {n: FOLD[l] for n, l in EXP.items()} and on['copy']['levels'] == a0['copy']['levels'], {k: old[k]['count'] for k in old})
+          and {num[q['id']]: q['difficulty'] for q in on['questions']} == {n: FOLD[l] for n, l in EXP.items()}, {k: old[k]['count'] for k in old})
+    check('On (owner, 29 Nov): on a card-level paper the old keys are named Easy / Medium / Hard (no Moderate, no Tough); the keys themselves are the same four',
+          on['copy']['levels'] == {'easy': 'Easy', 'moderate': 'Medium', 'tough': 'Hard', 'unrated': 'Not rated'} and set(on['copy']['levels']) == OLD, on['copy']['levels'])
     check('On: "N sawaal: sawaal ke card se" counts only the 8 joined questions; nothing says which questions are Medium for want of a card; nothing waits for students',
           on['difficulty']['sources'] == {'card': 8} and {q['difficulty_source'] for q in on['questions']} == {'card'} and on['difficulty']['unlock'] is None
           and on['copy']['level_sources']['card'] == 'card se' and on['copy']['bands'] == {'easy': 'Easy', 'medium': 'Medium', 'hard': 'Hard', 'extremely_hard': 'Extremely hard'}, on['difficulty']['sources'])
@@ -285,9 +323,24 @@ async def main():
                        an['analysis_version'], an['rules_version'])
     check('On: the score, rank, percentile and every right / wrong / marks / tag are what they were; the versions did not move', keep(on) == keep(a0), (on['overview']['score'], on['overview'].get('rank')))
     r = await riya.get(f'/api/attempts/{aid}/analysis/questions', params={'filter': 'wrong'})
-    check('On: the filtered question list carries the level too', r.status_code == 200 and sorted((num[q['id']], q['band']) for q in r.json()['items']) == [(2, 'easy'), (8, 'extremely_hard')], r.text[:200])
+    check('On: the filtered question list carries the level too', r.status_code == 200 and sorted((num[q['id']], q['band']) for q in r.json()['items']) == [(2, 'easy'), (8, 'extremely_hard')]
+          and sorted((num[q['id']], q.get('level')) for q in r.json()['items']) == [(2, 'easy'), (8, 'extreme')], r.text[:200])
+    got = {num[q['id']]: q.get('level', 'ABSENT') for q in on['questions']}
+    check('On, app field: every question carries questions[].level (easy / medium / hard / extreme), and each one folds to its old key',
+          got == {n: APP[l] for n, l in EXP.items()} and all(APP_FOLD[q['level']] == q['difficulty'] for q in on['questions']), got)
+    from tejas.analysis import next_three
+    pot = {'steps': [{'key': 'careless', 'marks': 0, 'questions': []}, {'key': 'guard', 'marks': 5, 'questions': ['x1']}, {'key': 'reinvest', 'marks': 0, 'minutes': 0, 'questions': []}]}
+    lk, sm = {'marks': 0, 'wrong': [], 'skipped': []}, {'penalties': 0, 'incorrect': 0}
+    n3 = lambda carded: next_three([], pot, lk, [], sm, True, carded)[0]['detail']   # noqa: E731
+    check('"Agle 3 kaam": the risk line says "Hard aur Extremely hard" on a card-level paper and "Tough" on any other', n3(True).startswith('1 Hard aur Extremely hard sawaal galat hue')
+          and n3(False).startswith('1 Tough sawaal galat hue') and next_three([], pot, lk, [], sm, True)[0]['detail'] == n3(False), (n3(True), n3(False)))
+    await T.tejas_attempts.update_one({'id': x['arjun_aid']}, {'$unset': {'test_kind': ''}})   # TEST: an attempt from before attempts carried their kind (arjun's, not riya's)
+    _, ar = await analysis(x['arjun'], x['arjun_aid'])
+    check('an old attempt with no test_kind: its test says it is chapter-wise, so it shows the card levels too', {num[q['id']]: q.get('level') for q in ar['questions']} == {n: APP[l] for n, l in EXP.items()}
+          and ar['difficulty']['sources'] == {'card': 8}, ar['difficulty'].get('sources'))
     doc = await T.tejas_analysis.find_one({'_id': aid + ':original'})
-    days = (doc['expires_at'] - datetime.utcnow()).total_seconds() / 86400
+    exp = doc['expires_at'] if doc['expires_at'].tzinfo else doc['expires_at'].replace(tzinfo=timezone.utc)
+    days = (exp - datetime.now(timezone.utc)).total_seconds() / 86400
     check('On: the saved analysis is kept under the switch\'s mark, for 14 days', any(str(m).startswith('lvl:') for m in doc['mark']) and 13.98 < days <= 14.0, (doc['mark'], days))
     for target, scripts in (('topper', [KEY]), ('average', CLASS)):
         r, c = await analysis(riya, aid, '?mode=comparative&compare=' + target)
@@ -301,15 +354,18 @@ async def main():
         check(f'On, Compare with {target}: "Difficulty par Accuracy" by the four levels, counted again on the card\'s levels; the old three-name list beside it',
               c['available'] and c.get('by_band') == want and set(legacy) == set(fold) and legacy['easy'] == acc('easy', scripts) and legacy['moderate'] == acc('medium', scripts)
               and legacy['tough'] == round(100 * tc / (tc + tw), 1) and set(c['profile']['difficulty']) == OLD and '"entry"' not in r.text, (c.get('by_band'), want, legacy))
+        check(f'On, Compare with {target}: the app\'s compare.by_level is by_band under the app\'s four names', c.get('by_level') == [{'level': APP[w['band']], 'you': w['you'], 'them': w['them']} for w in want], c.get('by_level'))
     pdf = await riya.get(f'/api/attempts/{aid}/analysis/report.pdf')
     Path(OUT + '/on.pdf').write_bytes(pdf.content)
     text = ' '.join(p.get_text() for p in fitz.open(stream=pdf.content, filetype='pdf'))
     check('On: the report PDF has the four-level table, "8 sawaal: sawaal ke card se" and "Hard aur Extremely hard sawaal jo aapne nikale"', pdf.status_code == 200 and 'Extremely hard' in text
-          and '8 sawaal: sawaal ke card se' in text and 'Hard aur Extremely hard sawaal jo aapne nikale' in text and 'Not rated' not in text.split('6. Difficulty')[1].split('7. Question Journey')[0], pdf.status_code)
+          and '8 sawaal: sawaal ke card se' in text and 'Hard aur Extremely hard sawaal jo aapne nikale' in text and 'Difficulty: Easy, Medium, Hard, Extremely hard aur Easy ka leak' in text
+          and 'Difficulty: Easy, Moderate, Tough' not in text and 'Not rated' not in text.split('6. Difficulty')[1].split('7. Question Journey')[0], pdf.status_code)
     res1 = (await riya.get(f'/api/attempts/{aid}/results')).json()
+    parts = (same(res1) == same(res0), await frozen(SET, aid) == f0,
+             sha([d async for d in T.tejas_question_records.find({}).sort('_id', 1)] + [d async for d in S.col('cards').find({}).sort('_id', 1)]) == site0)
     check('On: the result page is the same; nothing is written into the test, the frozen paper, the answers or the marks; the Jod and the cards are only read',
-          same(res1) == same(res0) and await frozen(SET, aid) == f0
-          and sha([d async for d in T.tejas_question_records.find({}).sort('_id', 1)] + [d async for d in S.col('cards').find({}).sort('_id', 1)]) == site0, '')
+          all(parts), (parts, [k for k in same(res0) if same(res1).get(k) != same(res0).get(k)]))
 
     # ---------------- Student Choice and Misfire Mock: the question's home decides
     _, ch1 = await analysis(riya, x['caid'], ready=False)
@@ -329,6 +385,9 @@ async def main():
           len(src) == 8 and sum(s == PYQ for s, _ in src.values()) == 3 and got == want and m1['difficulty']['bands']['order'] == [*ORDER, 'unrated'] and m1['copy']['bands']['unrated'] == 'Not rated'
           and m1['difficulty']['sources'] == {**({'card': joined} if joined else {}), 'paper': 2, 'none': 1} and m1['difficulty']['bands']['all']['unrated']['count'] == 1
           and sum(g['count'] for g in m1['difficulty']['bands']['all'].values()) == 8, (got, want, m1['difficulty']['sources']))
+    lv = {q['id']: q.get('level', 'ABSENT') for q in m1['questions']}
+    check('Misfire Mock, app field: a level on every rated question (a PYQ Tough is hard, Moderate is medium); the one not rated has none; Medium / Hard words',
+          lv == {i: APP[b] if b else 'ABSENT' for i, (b, _) in want.items()} and m1['copy']['levels']['tough'] == 'Hard', lv)
     _, p1 = await analysis(riya, x['pyq'])
     check('PYQ paper: nothing changed (students\' results, three names)', same(p1) == same(p0) and 'bands' not in p1['difficulty'], p1['difficulty'].get('sources'))
 
@@ -383,6 +442,7 @@ async def main():
     check('both Off at the end: all as before; 6 presses, each on the record with who and when, newest first', same(an) == same(a0) and v['revision'] == 6 and n == 6
           and [(p['home'], p['on']) for p in v['log']] == [('chapters', False), ('aits', False), ('chapters', True), ('aits', True), ('chapters', False), ('chapters', True)]
           and all(p['by_name'] and p['at'] for p in v['log']), (v['revision'], n, v['log']))
+    await chhooti(x)
     check('nothing was written into the test, the frozen paper, the answers or the marks by any of this', await frozen(SET, aid) == f0)
     check('no real DB handle touched', not H.leftover_real_handles())
 

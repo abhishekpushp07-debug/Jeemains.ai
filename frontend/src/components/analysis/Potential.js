@@ -16,7 +16,8 @@ function Steps({ an, p, onDrill, onOpen, X }) {
     <Block id="potential-steps" kicker="HAR STEP KE PEECHE KE SAWAAL" title="Kahan se kitne marks">
       <div className="a2-steps">
         {p.steps.map(s => {
-          const [name, Icon, about] = STEP[s.key];
+          const [name, Icon, plain] = STEP[s.key];
+          const about = s.key === 'guard' && an.difficulty?.bands ? plain.replace('Tough', 'Hard aur Extremely hard') : plain;
           return (
             <article key={s.key} className="a2-step-card" data-testid={'a2-potential-step-' + s.key}>
               <header><Icon size={18} aria-hidden="true" /><h4>{name}</h4><strong>+{s.marks}</strong>{X[s.key] && <Info id={'step-' + s.key} title={name} text={X[s.key]} />}</header>

@@ -298,7 +298,8 @@ def render(an, notes=None):
     s.para(f"Negative mein kate: {led['negative']} marks. Net Score: {led['net']} / {led['maximum']}. Bina kisi galat jawab ke Score {led['no_negative']} hota.", 9.5)
     s.h2('Is report mein')
     for i, line in enumerate(('Overview: Score, Rank, subject-wise aur agle mock ke 3 kaam', 'Performance: subject aur chapter ka hisaab', 'Score Potential: yahan se marks bach sakte the',
-                              'Attempt Quality: har sawaal ka tag aur Speed-Accuracy map', 'Time kahan gaya: subject, blocks aur pace', 'Difficulty: Easy, Moderate, Tough aur Easy ka leak',
+                              'Attempt Quality: har sawaal ka tag aur Speed-Accuracy map', 'Time kahan gaya: subject, blocks aur pace',
+                              'Difficulty: Easy, Medium, Hard, Extremely hard aur Easy ka leak' if an['difficulty'].get('bands') else 'Difficulty: Easy, Moderate, Tough aur Easy ka leak',
                               'Question Journey: raasta, jawab badalna aur streaks', 'Qs by Qs: har sawaal ka poora hisaab'), 1):
         s.para(f'{i}. {line}', 9.5, MUTE)
     s.para('Yeh report sirf aapke jawab aur time se bani hai. Isme koi andaaza ya AI nahi hai.', 8.5, MUTE)

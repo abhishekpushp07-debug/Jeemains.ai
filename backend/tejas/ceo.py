@@ -79,10 +79,10 @@ def _phone(p):
 
 
 async def left_out():
-    """Ids never counted: staff accounts, students named TEST_..., and the numbers in CEO_EXCLUDE_PHONES."""
+    """Ids never counted: staff accounts, students named TEST_..., the owner's test accounts, and the numbers in CEO_EXCLUDE_PHONES."""
     async def build():
         phones = [_phone(p.strip()) for p in os.environ.get('CEO_EXCLUDE_PHONES', '').split(',') if p.strip()]
-        rules = [{'name': {'$regex': '^TEST_'}}, {'display_name': {'$regex': '^TEST_'}}] + ([{'phone': {'$in': phones}}] if phones else [])
+        rules = [{'name': {'$regex': '^TEST_'}}, {'display_name': {'$regex': '^TEST_'}}, {'test_account': True}] + ([{'phone': {'$in': phones}}] if phones else [])
         students = await profiles.distinct('id', {'$or': rules})
         return {'students': students, 'all': students + await db.tejas_users.distinct('id')}
     return await cached('left_out', build)

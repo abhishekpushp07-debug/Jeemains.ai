@@ -326,6 +326,13 @@ def install_contracts(app):
     from .matched_api import CONTRACTS as MATCHED, MODELS as MATCHED_MODELS, LIMITS as MATCHED_LIMITS
     from .attempt_papers import CONTRACTS as ATTEMPT, MODELS as ATTEMPT_MODELS
     from .levels import CONTRACTS as LEVELS, MODELS as LEVEL_MODELS
+    from .test_accounts import CONTRACTS as TESTS
+    from .series_board import CONTRACTS as BOARD
+    from .account_delete import CONTRACTS as GONE, MODELS as GONE_MODELS
+    SPEC.update(GONE)
+    MODELS.update(GONE_MODELS)
+    SPEC.update(TESTS)
+    SPEC.update(BOARD)
     MODELS.update(rank_models())
     SPEC.update(MATCHED)
     MODELS.update(MATCHED_MODELS)

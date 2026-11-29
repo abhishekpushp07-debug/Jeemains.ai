@@ -14,7 +14,7 @@ Comprehensive end-to-end testing of JEE/BITSAT practice platform focusing on:
 - Score accuracy
 
 ## Test Environment
-- **URL**: https://jlive-matched--4gppsacg.preview.emergentagent.com
+- **URL**: https://jee-levels-hub--1opjsdeq.preview.emergentagent.com
 - **Phone**: +12025550184
 - **Fixture**: qa75-ed384de5-896c-4d2a-abd6-ffb9cbde94d0
 - **Expected**: 75 questions, 300 maximum score

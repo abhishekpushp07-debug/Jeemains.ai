@@ -4,7 +4,7 @@ import math
 from collections import Counter
 from .analysis import (ANALYSIS_VERSION, PACE_POINTS, Group, clock, stretches, visits, entry_of, frame_for, rows_of, rank_at,
                        performance, potential, next_three, journey, class_view, num, pct)
-from .analysis_rules import RULES, VERSION, TAGS, LEVELS, COPY, BANDS, BAND_NAMES, FOLD, UNFOLD
+from .analysis_rules import RULES, VERSION, TAGS, LEVELS, COPY, BANDS, BAND_NAMES, FOLD, UNFOLD, APP_LEVEL, CARD_WORDS
 from .scoring import canonical
 
 
@@ -223,7 +223,7 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
                       'at': r['at'] if r['at'] >= 0 else None, 'look': look[r['id']],
                       'changed': f'{label(was)}→{label(final)}' if was and final and was != final else None,
                       'visits': len(vq.get(r['id'], ())) if timed else None, 'class': class_view(qstats.get(r['id']), q, label),
-                      **({'band': r['band']} if carded else {})})
+                      **({'band': r['band'], **({'level': APP_LEVEL[r['band']]} if r['band'] else {})} if carded else {})})
     you = Group(frame, duration, rules).add(entry).profile(summary['maximum'])
     ranked = bool(stats) and bool(klass.get('ranked'))
     place = rank_at(stats, summary['score'], extra) if ranked else {}
@@ -275,7 +275,7 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
     more = time_more(rows, look, entry, you) if timed else {}
     unrated = sum(1 for r in rows if r['level'] == 'unrated')
     bands = band_tables(rows) if carded else None
-    copy = {**COPY, 'bands': {b: BAND_NAMES.get(b, COPY['levels']['unrated']) for b in bands['order']},
+    copy = {**COPY, 'levels': {**COPY['levels'], **CARD_WORDS}, 'bands': {b: BAND_NAMES.get(b, COPY['levels']['unrated']) for b in bands['order']},
             'level_sources': {**COPY['level_sources'], 'card': 'card se'}} if bands else COPY
     sections = {'sections': summary['sections'], 'main': summary.get('main_block'), 'bonus': summary.get('bonus_block')} if summary.get('sections') else None
     return {
@@ -291,7 +291,7 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
                      'accuracy': you['accuracy'], 'time_used': you['time'], 'time_on_screen': you['on_screen'], 'subjects': you['subjects'],
                      'ledger': led, 'verdict': verdict(you, led, pot, timed),
                      'distribution': distribution(stats, summary['score'], extra) if ranked else None,
-                     'next3': next_three(rows, pot, leak, perf, summary, timed)},
+                     'next3': next_three(rows, pot, leak, perf, summary, timed, carded)},
         'performance': {'subjects': perf, 'weak': weak[:8], 'sections': sections, 'has_chapters': any(t['topic'] for t in table)},
         'potential': pot,
         'quality': {'available': quality_on, 'counts': tags if quality_on else None,

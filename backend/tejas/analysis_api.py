@@ -12,11 +12,12 @@ from .db import db, attempts, now
 from .live_window import answers_sealed
 from .analysis import Group, rank_at, num, pct, FILTERS, ANALYSIS_VERSION
 from .analysis_build import build_analysis
-from .analysis_rules import RULES, VERSION, LEVELS
+from .analysis_rules import RULES, VERSION, LEVELS, APP_LEVEL
 from .names import names_for
 from .request_contracts import LearningsPayload
 from . import class_stats, question_records
 from . import levels as card_levels
+from . import test_accounts
 from tejas_core import score_attempt
 
 router = APIRouter(prefix='/api', tags=['Analysis'])
@@ -170,6 +171,7 @@ async def on_card_levels(analysis, cid, stats, target, entry, out):
     lv, bd, mine, d = table('difficulty'), table('band'), analysis['difficulty'], max(n, 1)
     out['by_difficulty'] = [{'level': l, 'you': mine['all'][l]['accuracy'], 'them': acc(lv.get(l))} for l in LEVELS if mine['all'][l]['count']]
     out['by_band'] = [{'band': b, 'you': bands['all'][b]['accuracy'], 'them': acc(bd.get(b))} for b in bands['order'] if bands['all'][b]['count']]
+    out['by_level'] = [{'level': APP_LEVEL[d['band']], 'you': d['you'], 'them': d['them']} for d in out['by_band'] if d['band'] in APP_LEVEL]
     out['profile'] = {**out['profile'], 'difficulty': {l: {'count': t[0], 'correct': num(t[1] / d), 'incorrect': num(t[2] / d), 'skipped': num(t[3] / d),
                                                           'attempted': num((t[1] + t[2]) / d), 'accuracy': acc(t)} for l in LEVELS for t in [lv.get(l) or [0, 0, 0, 0]]}}
     return out
@@ -246,11 +248,11 @@ async def save_learnings(id: str, data: LearningsPayload, u=Depends(current)):
     return {'items': items}
 
 
-def board_row(e, names, stats, me):
+def board_row(e, names, stats, me, hidden=()):
     o = e['entry']['o']
     right, wrong = o.count('c'), o.count('w')
     name = names.get(e['user_id'])
-    return {'rank': rank_at(stats, e['score']).get('rank'), 'name': name or class_stats.learner(e['handle']), 'named': bool(name), 'handle': e['handle'],
+    return {'rank': rank_at(stats, e['score']).get('rank') - sum(1 for s in hidden if s > e['score']), 'name': name or class_stats.learner(e['handle']), 'named': bool(name), 'handle': e['handle'],
             'score': e['score'], 'attempted': right + wrong, 'accuracy': pct(right, right + wrong), 'time': e['entry'].get('secs'), 'is_you': e['user_id'] == me}
 
 
@@ -263,28 +265,32 @@ async def leaderboard(id: str, bg: BackgroundTasks, q: str = Query('', max_lengt
         return {'state': klass['state'], 'n': 0, 'rows': [], 'around': [], 'found': [], 'release_at': klass.get('release_at')}
     E = class_stats.entries
     stats = await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'scores': 1, 'n': 1})
-    top = await E.find({'cohort_id': cid}, ROW).sort(ORDER).limit(50).to_list(50)
+    # The owner's test accounts are left out of every other student's board (and out of the ranks shown on it); each one still sees itself.
+    others = await test_accounts.others(u['id'])
+    hide = {'user_id': {'$nin': others}} if others else {}
+    hidden = [e['score'] for e in await E.find({'cohort_id': cid, 'user_id': {'$in': others}}, {'_id': 0, 'score': 1}).to_list(len(others))] if others else []
+    top = await E.find({'cohort_id': cid, **hide}, ROW).sort(ORDER).limit(50).to_list(50)
     mine = await E.find_one({'cohort_id': cid, 'user_id': u['id']}, ROW)
     around = []
     if mine:
         s, t = mine['score'], mine['submitted_at']
-        above = await E.find({'cohort_id': cid, '$or': [{'score': {'$gt': s}}, {'score': s, 'submitted_at': {'$lt': t}}]}, ROW).sort([('score', 1), ('submitted_at', -1)]).limit(5).to_list(5)
-        below = await E.find({'cohort_id': cid, '$or': [{'score': {'$lt': s}}, {'score': s, 'submitted_at': {'$gt': t}}]}, ROW).sort(ORDER).limit(5).to_list(5)
+        above = await E.find({'cohort_id': cid, **hide, '$or': [{'score': {'$gt': s}}, {'score': s, 'submitted_at': {'$lt': t}}]}, ROW).sort([('score', 1), ('submitted_at', -1)]).limit(5).to_list(5)
+        below = await E.find({'cohort_id': cid, **hide, '$or': [{'score': {'$lt': s}}, {'score': s, 'submitted_at': {'$gt': t}}]}, ROW).sort(ORDER).limit(5).to_list(5)
         around = above[::-1] + [mine] + below
     found, term = [], ' '.join(q.split()).lower()
     if term.isdigit() and len(term) <= 6 and int(term) >= 1:
-        found = await E.find({'cohort_id': cid}, ROW).sort(ORDER).skip(int(term) - 1).limit(1).to_list(1)
+        found = await E.find({'cohort_id': cid, **hide}, ROW).sort(ORDER).skip(int(term) - 1).limit(1).to_list(1)
     elif term:
         code = re.fullmatch(r'(?:learner\s*)?([0-9a-f]{2,16})', term)
         if code:
-            found = await E.find({'cohort_id': cid, 'handle': {'$regex': '^' + code.group(1)}}, ROW).limit(20).to_list(20)
-        named = await db.tejas_phone_profiles.distinct('id', {'display_key': {'$regex': '^' + re.escape(term)}})
+            found = await E.find({'cohort_id': cid, **hide, 'handle': {'$regex': '^' + code.group(1)}}, ROW).limit(20).to_list(20)
+        named = [i for i in await db.tejas_phone_profiles.distinct('id', {'display_key': {'$regex': '^' + re.escape(term)}}) if i not in others]
         if named:
             found += await E.find({'cohort_id': cid, 'user_id': {'$in': named[:500]}}, ROW).sort(ORDER).limit(20).to_list(20)
     names = await names_for([e['user_id'] for e in top + around + found])
-    view = lambda items: [board_row(e, names, stats, u['id']) for e in items]
-    return {'state': 'ready', 'n': stats['n'], 'title': analysis['title'], 'rows': view(top), 'around': view(around), 'found': view(found), 'query': term,
-            'you': board_row(mine, names, stats, u['id']) if mine else None, 'min_finishers': klass['min_finishers']}
+    view = lambda items: [board_row(e, names, stats, u['id'], hidden) for e in items]
+    return {'state': 'ready', 'n': stats['n'] - len(hidden), 'title': analysis['title'], 'rows': view(top), 'around': view(around), 'found': view(found), 'query': term,
+            'you': board_row(mine, names, stats, u['id'], hidden) if mine else None, 'min_finishers': klass['min_finishers']}
 
 
 async def stored(key, field, make):

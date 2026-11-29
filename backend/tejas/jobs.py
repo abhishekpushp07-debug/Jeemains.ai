@@ -404,6 +404,8 @@ async def maintenance():
     stop = time.monotonic() + 780
     try:
         await maintain(stop, finalize, ensure_grade, archive_publication)
+        from .account_delete import purge_due
+        await purge_due()   # accounts whose 30 days after a delete request are over
     finally:
         await db.tejas_operations.update_one({'_id': 'maintenance-lock'}, {'$set': {'until': 0}})
 

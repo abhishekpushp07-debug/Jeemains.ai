@@ -1,6 +1,6 @@
 # Iteration 153: REAL guest root '/' (no API mocks) lossless pixel contrast for All India banner + JEE/BITSAT/COMEDK cards (static, forced glare, hover).
 import json, base64
-BASE='https://jlive-matched--4gppsacg.preview.emergentagent.com'
+BASE='https://jee-levels-hub--1opjsdeq.preview.emergentagent.com'
 
 CSS = """html{scroll-behavior:auto!important}
 html.qa-m [data-qa-scope], html.qa-m [data-qa-scope] *{transition:none!important}

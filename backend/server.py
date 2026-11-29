@@ -77,6 +77,9 @@ from tejas import (
     matched_api,
     attempt_papers,
     levels,
+    test_accounts,
+    series_board,
+    account_delete,
 )
 from tejas.db import indexes, client
 from tejas.contracts import EnvelopeResponse, error_response, request_id
@@ -341,6 +344,9 @@ for module in [
     matched_api,
     attempt_papers,
     levels,
+    test_accounts,
+    series_board,
+    account_delete,
 ]:
     app.include_router(module.router)
 

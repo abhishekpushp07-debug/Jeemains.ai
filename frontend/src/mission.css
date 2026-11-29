@@ -15,7 +15,7 @@
 .ms-contacts-del:hover { background: rgb(217 15 35 / .1); color: #D90F23; }
 
 /* Mission: the maker's letter card on royal night blue with gold, the impact panel, the big red share button, and the share gate. */
-.ms-page, .ms-gate { --m-blue: #1A36B8; --m-blue-to: #0B1C6B; --m-night: #071241; --m-gold: #F2C14E; --m-gold-l: #FFE6A3; --m-gold-d: #A8761C; --m-ink: #DCE5FF; --m-ink-soft: rgb(220 229 255 / .74);
+.ms-page, .ms-gate, .ms-pop { --m-blue: #1A36B8; --m-blue-to: #0B1C6B; --m-night: #071241; --m-gold: #F2C14E; --m-gold-l: #FFE6A3; --m-gold-d: #A8761C; --m-ink: #DCE5FF; --m-ink-soft: rgb(220 229 255 / .74);
   --m-glass: rgb(255 255 255 / .09); --m-line: rgb(255 255 255 / .18); --m-gold-wash: rgb(242 193 78 / .13); --m-gold-line: rgb(242 193 78 / .45); --m-serif: Georgia, 'Times New Roman', serif; --m-red: #D90F23; }
 .ms-page { max-width: 1100px; margin: 0 auto; padding: 28px 20px 120px; color: var(--text, #0B0B0F); }
 .ms-page-head small { font-size: 11px; font-weight: 800; letter-spacing: .22em; color: var(--brand-text, #8A1538); }
@@ -78,6 +78,13 @@
 .ms-more:hover { text-decoration: underline; }
 .ms-note { margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--m-gold); }
 .ms-note.light { color: var(--text-muted, #5E5E69); }
+/* Mission popup (once per attempt, on opening Analysis) and the Results "Analysis dekho" door before it */
+.ms-pop { max-width: 420px; max-height: 92vh; overflow-y: auto; gap: 14px; }
+.ms-pop .ms-card-wrap.ms-pop-card { width: min(300px, 100%); justify-self: center; }
+.ms-pop-skip { min-height: 44px; font-weight: 700; }
+.result-analysis-door { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; padding: 20px; border: 1px solid hsl(var(--border)); border-radius: 14px; }
+.result-analysis-door > div { display: grid; gap: 4px; }
+.result-analysis-door small { color: hsl(var(--muted-foreground)); }
 
 /* Impact */
 .ms-impact { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 22px; color: #FFF; border: 1px solid var(--m-gold-line);

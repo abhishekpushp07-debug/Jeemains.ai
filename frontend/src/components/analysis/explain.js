@@ -23,7 +23,7 @@ export function explain(an) {
     realistic: 'Abhi ka Score + Careless galti ke poore marks + mushkil par risk ke poore marks + atke time wale step ka aadha.',
     maximum: 'Abhi ka Score + teeno step ke poore marks. Paper ke kul marks se zyada nahi.',
     careless: `Jo sawaal Par ke ${q.wasted_x} guna se kam time mein galat hue. Sahi hote to har ek par +${swing} (${m.correct} milte, ${m.wrong} nahi katte).`,
-    guard: `Tough sawaal jo class mein ${t.guard_solved_below}% se kam students se bane aur aapse galat hue. Chhod dete to negative bachta. Class ka data ${c.min_finishers} students ke baad hi ginta hai.`,
+    guard: `${an.difficulty?.bands ? 'Hard aur Extremely hard' : 'Tough'} sawaal jo class mein ${t.guard_solved_below}% se kam students se bane aur aapse galat hue. Chhod dete to negative bachta. Class ka data ${c.min_finishers} students ke baad hi ginta hai.`,
     reinvest: 'Atka time = Mehnga overtime mein Par se upar ka time + Confused sawaalon ka poora time. Yeh time chhode hue sawaalon ko diya gaya (Easy pehle), aapki apni Accuracy par.',
     guess: `Break-even = penalty ÷ (sahi ke marks + penalty). +${m.correct} / ${m.wrong} par ${m.wrong < 0 ? Math.round((1000 * -m.wrong) / swing) / 10 : 0}%.`,
     par: `Par time = us sawaal ka ideal time. ${p.min_solvers} ya zyada students ne sahi kiya ho to unka beech ka (median) time. Warna paper standard: paper ke ${share(p.share_of_duration)}% time ka hissa, Numerical ko MCQ se zyada.`,

@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import {Search,RefreshCw,UsersRound,Ban,CircleCheck} from 'lucide-react';
+import {Search,RefreshCw,UsersRound,Ban,CircleCheck,FlaskConical} from 'lucide-react';
 import {api,post,del} from '../../lib/api';
 import {toast} from 'sonner';
 import {Button} from '../../components/ui/button';
@@ -24,15 +24,39 @@ function BlockButton({student,onDone}){
  </>;
 }
 
+// The owner's "Test account": left out of other students' leaderboards, the series rank and the CEO's counts. The account still sees itself.
+function TestAccountButton({student,onDone}){
+ const [busy,setBusy]=useState(false),on=student.test_account;
+ async function run(){
+  setBusy(true);
+  try{const r=on?await del('/admin/students/'+student.id+'/test-account'):await post('/admin/students/'+student.id+'/test-account');toast.success(r.message);onDone();}
+  catch(e){toast.error(e.message);}finally{setBusy(false);}
+ }
+ return <Button variant="ghost" size="sm" disabled={busy} onClick={run} data-testid={(on?'student-test-off-':'student-test-on-')+student.id}><FlaskConical size={15}/>{on?'Test account hatao':'Test account lagao'}</Button>;
+}
+
+// A student who asked for his account to be deleted: Wapas lao within the 30 days, or Abhi hatao.
+function DeletedButtons({student,onDone}){
+ const [busy,setBusy]=useState(false);
+ async function run(path){setBusy(true);try{const r=await post('/admin/students/'+student.id+path);toast.success(r.message);onDone();}catch(e){toast.error(e.message);}finally{setBusy(false);}}
+ if(student.purged)return null;
+ return <><Button variant="ghost" size="sm" disabled={busy} onClick={()=>run('/restore')} data-testid={'student-restore-'+student.id}>Wapas lao</Button><Button variant="ghost" size="sm" disabled={busy} onClick={()=>window.confirm('Is account ka number, naam aur PIN abhi hata dein? Yeh wapas nahi hoga.')&&run('/purge')} data-testid={'student-purge-'+student.id}>Abhi hatao</Button></>;
+}
+
+const day=t=>new Date(t*1000).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+
 function StudentRow({student,onChanged}){
  async function removeName(){try{await del('/admin/students/'+student.id+'/display-name');toast.success('Naam hata diya. Leaderboard par ab yeh student "Learner" dikhega.');onChanged();}catch(e){toast.error(e.message);}}
  return <div className={'student-row'+(student.blocked?' is-blocked':'')} data-testid={'student-row-'+student.id}>
   <div className="student-row-main"><strong className="tabular-nums" data-testid={'student-phone-'+student.id}>{student.phone}</strong>
    {student.blocked&&<em className="admin-chip tone-attention" data-testid={'student-blocked-'+student.id}><i aria-hidden="true"/>Band hai</em>}
+   {student.test_account&&<em className="admin-chip" data-testid={'student-test-'+student.id}><i aria-hidden="true"/>Test account</em>}
+   {student.deleted_at&&<em className="admin-chip tone-attention" data-testid={'student-deleted-'+student.id}><i aria-hidden="true"/>{student.purged?'Delete ho gaya · number aur naam hat gaye':'Delete maanga · '+day(student.purge_after)+' tak hatega'}</em>}
    {student.display_name&&<small data-testid={'student-name-'+student.id}>Leaderboard naam: <b>{student.display_name}</b></small>}
   </div>
   <div className="student-row-actions">
    {student.display_name&&<Button variant="ghost" size="sm" data-testid={'student-name-remove-'+student.id} onClick={removeName}>Naam hatao</Button>}
+   {student.deleted_at?<DeletedButtons student={student} onDone={onChanged}/>:<TestAccountButton student={student} onDone={onChanged}/>}
    <OwnerPinReset student={student} onSaved={onChanged}/>
    <BlockButton student={student} onDone={onChanged}/>
   </div>

@@ -34,6 +34,8 @@ COPY = {
 from .matched_rubric import LEVEL_KEYS as BANDS, LEVEL_NAME as BAND_NAMES  # noqa: E402, F401
 FOLD = {'easy': 'easy', 'medium': 'moderate', 'hard': 'tough', 'extremely_hard': 'tough'}
 UNFOLD = {'easy': 'easy', 'moderate': 'medium', 'tough': 'hard'}   # a students'-result level standing beside card levels on one paper
+APP_LEVEL = {'easy': 'easy', 'medium': 'medium', 'hard': 'hard', 'extremely_hard': 'extreme'}   # the app's questions[].level and compare.by_level
+CARD_WORDS = {'moderate': 'Medium', 'tough': 'Hard'}   # the old keys' names on a card-level paper only (owner, 29 Nov); PYQ and BITSAT keep theirs
 _LEVEL = {'easy': 'easy', 'moderate': 'moderate', 'medium': 'moderate', 'hard': 'tough', 'tough': 'tough', 'difficult': 'tough'}
 
 
