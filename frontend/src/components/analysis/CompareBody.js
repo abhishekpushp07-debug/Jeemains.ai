@@ -4,6 +4,7 @@ import { Users, Crown } from 'lucide-react';
 import { Block, Tile, mmss, pc, TIP, LEGEND, AXIS, GRID } from './parts';
 import { useBoard } from './Leaderboard';
 import { explain } from './explain';
+import { LEVEL_TONE } from '../LevelChip';
 
 const TARGETS = [['topper', 'Topper'], ['top10', 'Top 10%'], ['average', 'Class average']];
 
@@ -33,13 +34,13 @@ const round = v => Math.round(v * 10) / 10;
 
 function Gap({ c, an, about }) {
   const top = c.by_subject.find(s => s.gap > 0);
-  const hard = [...c.by_difficulty].filter(d => d.you != null && d.them != null).sort((a, b) => (b.them - b.you) - (a.them - a.you))[0];
+  const hard = [...(c.by_band || c.by_difficulty)].filter(d => d.you != null && d.them != null).sort((a, b) => (b.them - b.you) - (a.them - a.you))[0];
   const t = c.split_total || { volume: 0, quality: 0 };
   return (
     <Block id="compare-gap" kicker="GAP KA HISAAB" title="Gap sabse bada kahan hai" info={about} note="Volume = unhone zyada sawaal attempt kiye. Quality = har attempt par unke marks zyada bane (kam galat jawab).">
       <ul className="a2-gaps" data-testid="a2-compare-biggest">
         {top && <li>Subject: <b>{top.name}</b> mein {top.gap} marks ka gap (aap {top.you}, {c.label} {top.them}).</li>}
-        {hard && hard.them > hard.you && <li>Difficulty: <b>{an.copy.levels[hard.level]}</b> sawaalon par Accuracy aap {pc(hard.you)}, {c.label} {pc(hard.them)}.</li>}
+        {hard && hard.them > hard.you && <li>Difficulty: <b>{hard.band ? an.copy.bands[hard.band] : an.copy.levels[hard.level]}</b> sawaalon par Accuracy aap {pc(hard.you)}, {c.label} {pc(hard.them)}.</li>}
         {c.gap > 0 && <li>Kul gap {c.gap} marks: <b>{round(t.volume)}</b> kam attempt se, <b>{round(t.quality)}</b> galat jawab (kam Accuracy) se.</li>}
         {c.gap <= 0 && <li>Is compare mein aap {c.gap < 0 ? `${-c.gap} marks aage ho` : 'barabar ho'}.</li>}
       </ul>
@@ -116,7 +117,8 @@ export function CompareBody({ an, part }) {
     {show('difficulty') && <Block id="compare-difficulty" kicker="DIFFICULTY" title="Difficulty par Accuracy: aap vs woh">
       <div className="a2-scroll"><table className="a2-table" data-testid="a2-compare-difficulty-table">
         <thead><tr><th>Level</th><th>Aap</th><th>{c.label}</th></tr></thead>
-        <tbody>{c.by_difficulty.map(d => <tr key={d.level}><td><b>{an.copy.levels[d.level]}</b></td><td>{pc(d.you)}</td><td>{pc(d.them)}</td></tr>)}</tbody>
+        <tbody>{c.by_band ? c.by_band.map(d => <tr key={d.band} data-testid={'a2-compare-band-' + d.band}><td><span className={'a2-dot tone-' + LEVEL_TONE[d.band]} /><b>{an.copy.bands[d.band]}</b></td><td>{pc(d.you)}</td><td>{pc(d.them)}</td></tr>)
+          : c.by_difficulty.map(d => <tr key={d.level}><td><b>{an.copy.levels[d.level]}</b></td><td>{pc(d.you)}</td><td>{pc(d.them)}</td></tr>)}</tbody>
       </table></div>
     </Block>}
   </div>;

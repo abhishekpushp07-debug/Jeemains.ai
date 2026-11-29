@@ -4,6 +4,7 @@ import {Loader2,Pencil,RotateCcw,X} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,put,del,post} from '../../../lib/api';
 import {Sheet,SheetContent,SheetHeader,SheetTitle} from '../../../components/ui/sheet';
+import {LevelChip} from '../../../components/LevelChip';
 
 const SHOW=['subject','format','printed_answer','path1_chapter','path1_topic','path1_subtopic','path2_chapter','path2_topic','path2_subtopic','path3_chapter','path3_topic','path3_subtopic',
  'concept_depth','reasoning_load','execution_load','recall_demand','interpretation','trap_risk','expected_seconds','asked_target','givens','decisive_concept','solution_route','decisive_step','shortcut','traps'];
@@ -27,11 +28,14 @@ function Side({d}){
  const fp=d.read?.fingerprint;
  return <>
   <h3>A aur B saath</h3><table className="mt-table"><tbody>{['subject','format','printed_answer','path1_chapter','path1_topic'].map(k=><tr key={k}><td>{k}</td><td>{show(d.a?.[k])}</td><td>{show(d.b?.[k])}</td></tr>)}
-   <tr><td>Level</td><td>{d.difficulty.imported_a??'—'}</td><td>{d.b?.b_level??'—'} {d.b?.b_band||''}</td></tr></tbody></table>
+   <tr data-testid="matched-card-ab-level"><td>Level</td>
+    <td>{d.difficulty.imported_a??'—'} {d.difficulty.level_a&&<LevelChip level={d.difficulty.level_a} testId="matched-card-level-a"/>}<br/><small className="mt-excel" data-testid="matched-card-excel-a">Excel mein likha: {d.difficulty.band_a||'—'}</small></td>
+    <td>{d.b?.b_level??'—'} {d.difficulty.level_b&&<LevelChip level={d.difficulty.level_b} testId="matched-card-level-b"/>}<br/><small className="mt-excel" data-testid="matched-card-excel-b">Excel mein likha: {d.b?.b_band||'—'}</small></td></tr></tbody></table>
+  {d.difficulty.gap>=2&&<p className="mt-say" data-testid="matched-card-gap">A aur B ke level mein {d.difficulty.gap} level ka farq hai. Yeh card Issues › Level A vs B mein hai.</p>}
   <h3>AI ne padha</h3>{fp?<ul className="mt-fp" data-testid="matched-fingerprint">{Object.entries(fp).map(([k,v])=><li key={k}><b>{k}</b> {v}</li>)}</ul>:<p className="ch-muted">{d.link?.state==='attached'?'Line mein hai.':'Mock website par aane ke baad AI padhega.'}{d.read?.state==='failed'?' AI nahi padh saka.':''}</p>}
   <h3>Real sawaalon se jodi</h3>{d.pairs.length?<ul className="mt-list">{d.pairs.map(p=><li key={p.id}>{p.owner_grade||p.machine_grade} · {p.model1?.score} · {p.status} · {p.why}</li>)}</ul>:<p className="ch-muted">Abhi koi nahi.</p>}
   <h3>Issues</h3>{d.issues.length?<ul className="mt-list">{d.issues.map(i=><li key={i.id}>{i.kind}: {i.say} ({i.state})</li>)}</ul>:<p className="ch-muted">Koi nahi.</p>}
-  <h3>History</h3><ul className="mt-list">{d.history.map((h,i)=><li key={i}>{new Date(h.at*1000).toLocaleString('en-IN')} · {h.kind} {h.detail?.field||h.detail?.role||''} {h.detail?.change||h.detail?.state||''}</li>)}</ul>
+  <h3>History</h3><ul className="mt-list">{d.history.map((h,i)=><li key={i}>{new Date(h.at*1000).toLocaleString('en-IN')} · {h.kind} {h.detail?.field||h.detail?.role||''} {h.detail?.change||h.detail?.state||''}{h.detail?.note?' · '+h.detail.note:''}</li>)}</ul>
  </>;
 }
 
@@ -46,7 +50,7 @@ export default function CardPanel({id,onClose}){
   <SheetHeader><SheetTitle>{d?.aits_id||id}</SheetTitle></SheetHeader>
   <button type="button" className="mt-icon mt-close" onClick={onClose} aria-label="Band" data-testid="matched-card-close"><X size={16}/></button>
   {!d?<p className="ch-muted"><Loader2 size={15} className="spin"/>…</p>:<div className="mt-panel-body">
-   <p className="ch-muted" data-testid="matched-card-summary">{d.family?.family||'—'} · Difficulty <b>{d.difficulty.value??'baaki'}</b> {d.difficulty.band||''} · website: {d.link?.state||'waiting'}{d.flags.length?' · '+d.flags.join(', '):''}</p>
+   <p className="ch-muted" data-testid="matched-card-summary">{d.family?.family||'—'} · Difficulty <b>{d.difficulty.value??'baaki'}</b> {d.difficulty.level&&<LevelChip level={d.difficulty.level} name={d.difficulty.band} testId="matched-card-level"/>}{d.difficulty.level_from==='B'?' (B ke score se)':''} · website: {d.link?.state||'waiting'}{d.flags.length?' · '+d.flags.join(', '):''}</p>
    {d.link?.problems?.map(p=><p key={p.code} className="mt-say">{p.say}</p>)}
    <button type="button" className="ch-btn ghost" onClick={reread} disabled={d.link?.state!=='attached'} data-testid="matched-card-reread"><RotateCcw size={15}/>AI dobara padhe</button>
    <table className="mt-table"><thead><tr><th>Field</th><th>Value</th><th>Kahan se</th><th/></tr></thead><tbody>{SHOW.map(k=><Field key={k} k={k} d={d} save={save} drop={drop}/>)}</tbody></table>

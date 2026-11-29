@@ -62,17 +62,19 @@ def resolve(a, b, over):
         else:
             fields[f], where[f] = None, None
     level, top, missing = R.difficulty(fields)
-    diff = {'value': level, 'band': R.band(level), 'numerator': top, 'pending': missing, 'rubric': R.RUBRIC,
-            'imported_a': a.get('a_level'), 'imported_b': b.get('b_level'), 'band_b': b.get('b_band')}
+    # The level is always worked out from a score: the owner's and Source A's six inputs first; only where they give none, Source B's own score.
+    # band_a / band_b: the band each workbook wrote ("Excel mein likha"), kept as written and never read for the level.
+    score = level if level is not None else R.score(b.get('b_level'))
+    diff = {'value': level, 'band': R.band(score), 'level': R.level(score), 'level_from': None if score is None else 'B' if level is None else 'A',
+            'numerator': top, 'pending': missing, 'rubric': R.RUBRIC, 'levels': R.LEVELS_RULE,
+            'imported_a': a.get('a_level'), 'imported_b': b.get('b_level'), 'band_a': a.get('a_band'), 'band_b': b.get('b_band'),
+            'level_a': R.level(a.get('a_level')), 'level_b': R.level(b.get('b_level')), 'gap': R.level_gap(level, b.get('b_level'))}
     flags = []
     if a and b:
         for f in ('subject', 'format', 'printed_answer'):
             if a.get(f) is not None and b.get(f) is not None and a[f] != b[f]:
                 flags.append('ab_' + f)
-        ia, ib = R.band_index(diff['band']), R.band_index(b.get('b_band'))
-        if ia is not None and ib is not None and abs(ia - ib) >= 2:
-            flags.append('ab_band_gap')
-        if level is not None and isinstance(b.get('b_level'), int) and abs(level - b['b_level']) > 20:
+        if diff['gap'] is not None and diff['gap'] >= 2:   # A's score and B's score, both read by the same four levels
             flags.append('ab_level_gap')
         if (a.get('path1_chapter') or '').casefold() != (b.get('path1_chapter') or '').casefold():
             flags.append('ab_chapter_label')
@@ -84,4 +86,4 @@ def resolve(a, b, over):
 def brief(fields, diff):
     """The small part of a card the lists and the grid read."""
     return {**{f: fields.get(f) for f in ('subject', 'format', 'printed_answer', 'path1_chapter', 'path1_topic', 'path1_subtopic')},
-            'difficulty': diff['value'], 'band': diff['band']}
+            'difficulty': diff['value'], 'band': diff['band'], 'level': diff['level']}

@@ -31,13 +31,15 @@ def rubric():
     check('all six 100 -> 100 Extremely hard', R.difficulty({k: 100 for k in R.INPUTS})[0] == 100 and R.band(100) == 'Extremely hard')
     check('C=2, others 0 -> exact half rounds up to 1', R.difficulty({**z, 'concept_depth': 2}) == (1, 50, []))
     m01 = dict(zip(R.INPUTS, (42, 40, 58, 26, 20, 38)))
-    check('M01 Q01 (42,40,58,26,20,38) -> 41 Easy to medium', R.difficulty(m01)[0] == 41 and R.band(41) == 'Easy to medium', R.difficulty(m01))
-    pairs = [(40, 41), (55, 56), (65, 66), (75, 76), (80, 81), (85, 86)]
-    check('band edges 40/41 55/56 65/66 75/76 80/81 85/86 split', all(R.band_index(R.band(b)) == R.band_index(R.band(a)) + 1 for a, b in pairs),
+    check('M01 Q01 (42,40,58,26,20,38) -> 41 Medium (four levels; the score is what it was)', R.difficulty(m01)[0] == 41 and R.band(41) == 'Medium' and R.level(41) == 'medium', R.difficulty(m01))
+    pairs = [(37, 38), (50, 51), (59, 60)]
+    check('level edges 37/38 50/51 59/60 split; 60 is Extremely hard; 0 and 100 are inside', all(R.LEVEL_KEYS.index(R.level(b)) == R.LEVEL_KEYS.index(R.level(a)) + 1 for a, b in pairs)
+          and [R.level(v) for v in (0, 37, 38, 50, 51, 59, 60, 100)] == ['easy', 'easy', 'medium', 'medium', 'hard', 'hard', 'extremely_hard', 'extremely_hard'],
           [(R.band(a), R.band(b)) for a, b in pairs])
     check('missing input -> pending with its name', R.difficulty({**m01, 'trap_risk': None}) == (None, None, ['trap_risk']))
     check('invalid inputs (101, 4.5, "x", True, -1) are not scores', all(R.score(v) is None for v in (101, 4.5, 'x', True, -1)) and R.score('42') == 42 and R.score(42.0) == 42)
-    check('band names in any case', R.band_index('Easy to Medium') == R.band_index('easy to medium') == 1)
+    check('a level only from a whole score 0..100; A and B are compared by their scores (37 vs 60 = 3 levels, 50 vs 51 = 1, one missing = unknown)',
+          [R.level(v) for v in (None, -1, 101, 41.0, '41', True)] == [None] * 6 and (R.level_gap(37, 60), R.level_gap(50, 51), R.level_gap(41, None)) == (3, 1, None))
     check('answers: a->A, E refused; numbers -1 (any minus), 2.50->2.5, 1E2->100, 007->7, abc refused',
           (R.answer('mcq', 'a'), R.answer('mcq', 'E'), R.answer('numerical', '\u22121'), R.answer('numerical', '2.50'), R.answer('numerical', '1E2'),
            R.answer('numerical', '007'), R.answer('numerical', 'abc')) == ('A', None, '-1', '2.5', '100', '7', None))

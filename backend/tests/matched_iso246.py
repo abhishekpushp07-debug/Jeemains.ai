@@ -208,7 +208,8 @@ async def main():
     check('3,750 cards, each with A, B and its resolved family', n == 3750, n)
     print('  upload+apply seconds', round(time.time() - t0, 1))
     c1 = await S.col('cards').find_one({'_id': 'M01-Q01'})
-    check('M01 Q01: Difficulty 41 (Easy to medium) from A\'s six inputs, Source A provenance', c1['difficulty']['value'] == 41 and c1['difficulty']['band'] == 'Easy to medium'
+    check('M01 Q01: Difficulty 41 = Medium (four levels) from A\'s six inputs, Source A provenance; the band the Excel wrote is kept beside it',
+          c1['difficulty']['value'] == 41 and c1['difficulty']['band'] == 'Medium' and c1['difficulty']['level'] == 'medium' and c1['difficulty']['band_a'] == 'Easy to medium'
           and c1['where']['concept_depth'] == 'A', c1['difficulty'])
     check('every card waiting for its paper', await S.col('cards').count_documents({'link.state': 'waiting'}) == 3750)
 

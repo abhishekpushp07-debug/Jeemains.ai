@@ -212,6 +212,8 @@ async def rebuild(slug, actor=''):
         await ops().update_one({'_id': OP + slug, 'lease': token}, {'$set': {'summary': summary, 'signature': mark, 'names_mark': names, 'ran_at': t, 'run': run,
                                                                              'took': round(now() - t, 2)}})
         _shown.clear()
+        from . import levels
+        levels.forget()   # the card's level in the analysis follows the join
         if actor:
             await audit(actor, 'Question records rebuilt', OP + slug, f"{summary['records']} records; {summary['linked']} joined; {summary['review']} for the owner to look at. No AI; no paper or test was changed.")
         return summary

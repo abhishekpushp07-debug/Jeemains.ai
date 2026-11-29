@@ -94,7 +94,8 @@ export function AnalysisWorkspace({ id, state, onOpen, onSolutions, onRetry, ext
   };
   if (!an) return <div className="a2" data-testid="analysis2"><ErrorBox error={error} retry={reload} />{!error && <Loading text="Analysis khul raha hai…" />}</div>;
   const at = SECTIONS.findIndex(s => s[0] === key);
-  const [, label, Section, about] = SECTIONS[at];
+  const [, label, Section, text] = SECTIONS[at];
+  const about = key === 'difficulty' && an.difficulty?.bands ? 'Easy, Medium, Hard aur Extremely hard sawaalon par aapka haal, aur Easy marks ka leak.' : text;
   const pick = v => { set({ mode: 'compare', vs: v }); top.current?.scrollIntoView({ block: 'start' }); };
   const board = key === 'overview' && an.class.state === 'ready' ? <Leaderboard id={id} value={compare ? vs : ''} onPick={pick} /> : null;
   const toBoard = () => document.querySelector('[data-testid="a2-block-leaderboard"]')?.scrollIntoView({ block: 'start' });

@@ -30,6 +30,10 @@ COPY = {
     'time_label': 'Time = sawaal screen par kitni der khula raha (time on screen).',
     'level_sources': {'students': 'students ke result se', 'early': 'shuruaati result se', 'paper': 'paper ke tag se', 'none': 'abhi Not rated'},
 }
+# A card's level (Difficulty 0-37, 38-50, 51-59, 60-100). Shown only where the owner's level switch is On; an older phone is sent FOLD.
+from .matched_rubric import LEVEL_KEYS as BANDS, LEVEL_NAME as BAND_NAMES  # noqa: E402, F401
+FOLD = {'easy': 'easy', 'medium': 'moderate', 'hard': 'tough', 'extremely_hard': 'tough'}
+UNFOLD = {'easy': 'easy', 'moderate': 'medium', 'tough': 'hard'}   # a students'-result level standing beside card levels on one paper
 _LEVEL = {'easy': 'easy', 'moderate': 'moderate', 'medium': 'moderate', 'hard': 'tough', 'tough': 'tough', 'difficult': 'tough'}
 
 

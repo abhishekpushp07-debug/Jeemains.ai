@@ -40,6 +40,8 @@ DEFECTS = [*[(m, 45, 'print', 'Printed book mein do options aadhe kate hain. Day
            (49, 65, 'syllabus', '2027 syllabus se hata topic (quality note). Sawaal badalna hai.')]
 CONFLICT = {'ab_subject': 'A aur B ka subject alag hai.', 'ab_format': 'A aur B mein MCQ/numerical alag hai.',
             'ab_printed_answer': 'A aur B ki printed key alag hai.'}
+LEVEL_NOTE = '4 level ke baad lagu nahi'
+LEVEL_CLOSE = 'A aur B ke level mein ab 2 se kam ka farq hai.'
 _tasks = set()
 
 
@@ -370,17 +372,20 @@ async def _apply_rows(imp, actor, token):
         rows = {r['_id']: r async for r in col('rows').find({'_id': {'$in': [x['r'] for x in chunk]}}, {'values': 1, 'digest': 1, 'mock': 1, 'q': 1})}
         cards = {c['_id']: c async for c in col('cards').find({'_id': {'$in': [x['k'] for x in chunk]}}, {'sources': 1, 'overrides': 1, 'family': 1})}
         others = await _values([_src(c, other) for c in cards.values()])
-        ops = []
+        ops, made = [], []
         for x in chunk:
             row, card = rows[x['r']], cards.get(x['k']) or {}
             mine, theirs = row['values'], others.get(_src(card, other))
             a, b = (mine, theirs) if role == 'A' else (theirs, mine)
+            f = card_fields(a, b, card.get('overrides'), card.get('family'), alias)
+            made.append((x['k'], f['difficulty'], f['flags']))
             ops.append(UpdateOne({'_id': x['k']}, {
                 '$set': {f'sources.{role}': {'row': x['r'], 'digest': row['digest'], 'import': imp['_id'], 'at': t},
-                         **card_fields(a, b, card.get('overrides'), card.get('family'), alias), 'updated_at': t},
+                         **f, 'updated_at': t},
                 '$inc': {'revision': 1},
                 '$setOnInsert': {'mock': row['mock'], 'q': row['q'], 'aits_id': R.aits_id(row['mock'], row['q']), 'created_at': t}}, upsert=True))
         await col('cards').bulk_write(ops, ordered=False)
+        await level_issues(made)
         await col('history').insert_many([{'_id': uid(), 'card': x['k'], 'kind': 'import', 'detail': {'role': role, 'change': x['c'], 'import': imp['_id']},
                                            'by': actor, 'at': t} for x in chunk])
         for x in chunk:
@@ -392,6 +397,7 @@ async def _apply_rows(imp, actor, token):
                 if fl in CONFLICT:
                     await _issue(c['_id'], 'conflict', fl, CONFLICT[fl])
         await renew('apply', token)
+    await bump()
     return len(todo)
 
 
@@ -462,6 +468,89 @@ async def join(actor=''):
     return {**counts, 'records': len(recs), 'changed': len(ops)}
 
 
+# ---------- four levels ----------
+
+async def bump():
+    """Every change of a card's level moves this number on: a saved analysis that shows card levels is then made again on its next read."""
+    await col('settings').update_one({'_id': 'cards'}, {'$inc': {'gen': 1}, '$set': {'at': now()}}, upsert=True)
+    from . import levels
+    levels.forget()
+
+
+async def level_issues(cards):
+    """cards: [(key, difficulty, flags)]. A and B two or more levels apart: on the owner's list. No longer apart: its open note is closed
+    with the reason. A note is never deleted, and one the owner closed himself is never opened again."""
+    t = now()
+    apart = [(k, d) for k, d, flags in cards if 'ab_level_gap' in flags]
+    rest = [k for k, _, flags in cards if 'ab_level_gap' not in flags]
+    if apart:
+        await col('issues').bulk_write([UpdateOne({'_id': identity('matched-issue', k, 'level', 'ab_level')}, {
+            '$set': {'say': f"Level mein farq: A {d['band']} ({d['value']}), B {R.LEVEL_NAME[d['level_b']]} ({d['imported_b']}). {d['gap']} level ka farq.", 'updated_at': t},
+            '$setOnInsert': {'card': k, 'kind': 'level', 'code': 'ab_level', 'state': 'needs_review', 'note': '', 'created_at': t, 'revision': 0}}, upsert=True) for k, d in apart], ordered=False)
+        await col('issues').update_many({'card': {'$in': [k for k, _ in apart]}, 'kind': 'level', 'state': 'resolved', 'by': 'system'},
+                                        {'$set': {'state': 'needs_review', 'note': '', 'updated_at': t}, '$unset': {'by': ''}, '$inc': {'revision': 1}})
+    if rest:
+        await col('issues').update_many({'card': {'$in': rest}, 'kind': 'level', 'state': {'$in': ['needs_review', 'disputed']}},
+                                        {'$set': {'state': 'resolved', 'note': LEVEL_CLOSE, 'by': 'system', 'updated_at': t}, '$inc': {'revision': 1}})
+
+
+async def relevel():
+    """Once for a level rule: every card's level, its A–B flag and its A–B note are made again from the scores the card already has.
+    A note made under the seven bands that no longer holds is closed with its reason; nothing is deleted and no score is changed."""
+    if (await col('settings').find_one({'_id': 'levels'}) or {}).get('rule') == R.LEVELS_RULE:
+        return 0
+    token = await take('relevel')
+    if not token:
+        return 0
+    try:
+        alias, t, n = await aliases(), now(), 0
+        keys = [c['_id'] async for c in col('cards').find({'sources': {'$exists': True}}, {'_id': 1})]
+        for i in range(0, len(keys), 300):
+            cards = [c async for c in col('cards').find({'_id': {'$in': keys[i:i + 300]}}, {'sources': 1, 'overrides': 1, 'family': 1, 'flags': 1})]
+            vals = await _values([_src(c, role) for c in cards for role in 'AB'])
+            ops, made, notes = [], [], []
+            for c in cards:
+                f = card_fields(vals.get(_src(c, 'A')), vals.get(_src(c, 'B')), c.get('overrides'), c.get('family'), alias)
+                ops.append(UpdateOne({'_id': c['_id']}, {'$set': f}))
+                made.append((c['_id'], f['difficulty'], f['flags']))
+                if {'ab_band_gap', 'ab_level_gap'} & set(c.get('flags') or []) and 'ab_level_gap' not in f['flags']:   # flags as the seven bands made them
+                    notes.append({'_id': uid(), 'card': c['_id'], 'kind': 'level', 'detail': {'was': 'A-B level ka farq (7 band ke niyam se)', 'state': 'closed', 'note': LEVEL_NOTE},
+                                  'by': 'system', 'at': t})
+            if ops:
+                await col('cards').bulk_write(ops, ordered=False)
+                await level_issues(made)
+            if notes:
+                await col('history').insert_many(notes)
+            n += len(ops)
+            await renew('relevel', token)
+        await col('settings').update_one({'_id': 'levels'}, {'$set': {'rule': R.LEVELS_RULE, 'at': now(), 'cards': n}}, upsert=True)
+        if n:
+            await bump()
+            await audit('system', 'matched.relevel', 'cards', f'{n} cards read again by the four levels ({R.LEVELS_RULE}). No score was changed.')
+        return n
+    finally:
+        await release('relevel', token)
+
+
+async def level_counts():
+    """How many cards stand at each level (the card's own level: the owner's edits, then Source A, then Source B), by subject; and Source B's
+    own scores read by the same four levels."""
+    blank = lambda: {**dict.fromkeys(R.LEVEL_KEYS, 0), 'pending': 0}   # noqa: E731
+    a, by, b = blank(), {s: blank() for s in R.SUBJECTS}, blank()
+    async for g in col('cards').aggregate([{'$group': {'_id': {'s': '$brief.subject', 'l': '$brief.level'}, 'n': {'$sum': 1}}}]):
+        k = g['_id'].get('l') if g['_id'].get('l') in R.LEVEL_KEYS else 'pending'
+        a[k] += g['n']
+        if g['_id'].get('s') in by:
+            by[g['_id']['s']][k] += g['n']
+    async for g in col('cards').aggregate([{'$match': {'sources.B': {'$exists': True}}}, {'$group': {'_id': '$difficulty.imported_b', 'n': {'$sum': 1}}}]):
+        b[R.level(g['_id']) or 'pending'] += g['n']
+    low, ranges = 0, {}
+    for top, key, _ in R.LEVELS:
+        ranges[key], low = [low, top], top + 1
+    return {'order': list(R.LEVEL_KEYS), 'names': R.LEVEL_NAME, 'ranges': ranges, 'all': a, 'by_subject': [{'name': s, 'levels': by[s]} for s in R.SUBJECTS], 'b': b,
+            'gap': await col('cards').count_documents({'flags': 'ab_level_gap'}), 'rule': R.LEVELS_RULE}
+
+
 # ---------- one card ----------
 
 async def card_detail(key):
@@ -492,6 +581,8 @@ async def _rewrite(key, expected, change, actor, detail):
         raise StateError('Card abhi kisi aur ne badla. Dobara kholiye.')
     await history(key, 'edit', detail, actor)
     await audit(actor, 'matched.edit', key, str(detail)[:500])
+    await level_issues([(key, fields['difficulty'], fields['flags'])])
+    await bump()
     return await card_detail(key)
 
 
@@ -530,6 +621,7 @@ async def set_issue(iid, state, note, expected, actor):
 
 async def summary():
     await seed_defects()
+    await relevel()
     files = {}
     async for f in col('files').find({}).sort('created_at', -1).limit(60):
         files.setdefault(f['role'], file_view(f))
@@ -545,4 +637,4 @@ async def summary():
     joined = await col('settings').find_one({'_id': 'join'}, {'_id': 0}) or {}
     ref = await col('reference').find_one({'_id': 'current'}, {'counts': 1, 'at': 1, 'import': 1}) or {}
     return {'files': files, 'roles': {k: {'ext': v[0], 'max_mb': v[1] // 2**20, 'label': v[2]} for k, v in ROLES.items()}, 'imports': imports,
-            'cards': cards, 'issues': issues, 'join': joined, 'reference': {k: ref.get(k) for k in ('counts', 'at', 'import')}, 'settings': await settings()}
+            'cards': cards, 'issues': issues, 'join': joined, 'reference': {k: ref.get(k) for k in ('counts', 'at', 'import')}, 'settings': await settings(), 'levels': await level_counts()}

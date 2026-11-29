@@ -1,168 +1,250 @@
-# 2027 JEE Main · Jan Attempt + Matched: paper ka ghar, upload se mock, phir % wali ginti
+# AITS ka level, tags aur app ki supply: 4 level, card wala level, ek control page, guide, badle hue 150 sawaal, aur 2027 ke asli paper ka level
 
-Asli JEE Main 2027 (January) ke paper, memory-based aur NTA, ko apna alag ghar milta hai: Super Admin mein upload hote hi mock banta hai, aur Home par COMEDK ki jagah apne card se students ko dikhta hai.
-Wahi paper Matched mein apne aap pahunchta hai, AI har sawaal ek hi baar padhta hai, aur aage har AITS mock ke liye naam wali jodiyan aur unka match % banta hai.
+AITS aur chapter-wise sawaalon ka level unke card (Excel ke score) se aata hai aur 4 naamon mein dikhta hai: Easy, Medium, Hard, Extremely hard. Score aur Excel jaise hain waise rehte hain.
+Super Admin mein ek hi page se level aur tags ke saare switch sambhalte hain. Saath mein website aur app ki guide banti hai, aur do raaste tay hote hain: AITS ke badle hue 150 Chemistry sawaal, aur 2027 ke asli paper (memory-based / NTA) ka level.
 
 ## Kiske liye
-- **Owner (Super Admin):** paper upload, Fix, Live; Matched mein padhai aur ginti dekhna.
-- **Students (website):** Home ke naye card se asli paper dena. App aur Matched ka showcase baad ke phase mein.
+- **Owner (Super Admin):** level, tags, switch, Jod, upload aur final check.
+- **Students:** result ke Analysis mein har sawaal ka level. Website par 4 level; app par naye build ke baad 4 level, purane phone par 3 naam.
+- **App team:** guide, jisme likha hai website kya deti hai aur app ko kya karna hai.
 
 ## Core features aur experience
 
-### 1. Do sawaalon ke jawab (yaad ke liye)
-**"Mock website se judna" ka matlab:** AITS mock ka PDF upload ho, uske sawaal padh liye jayein (Draft), aur "Jod banao" chale. Tab Matched ka card us sawaal se jud jata hai. Live hona zaroori nahi.
-- 3 taale khulne chahiye: subject, MCQ / numerical, printed key. Taala band rahe to card "Lock par ruka" list mein jata hai, wajah ke saath.
-- Figure wale sawaal ki picture AI ko tab milti hai jab mock test ban chuka ho (Live, Scheduled ya Off). Sirf Draft ho to AI shabdon se padhta hai.
+### 1. Chaar level (score wahi, Excel wahi)
 
-**Kya kahan upload hota hai:**
-
-| Cheez | Jagah |
+| Level | Score (0–100) |
 | --- | --- |
-| AITS ke 50 mock (PDF) | Master › JEE Main › All India Test Series, jaise aaj. Matched mein dobara nahi. |
-| Asli JEE Main 2027 paper (memory-based / NTA) | Master › JEE Main › **2027 Jan Attempt** (naya). "PYQ Papers" mein nahi, Matched ke andar nahi. |
-| Tag files (Excel, Engine Pack, Atlas / Tag Cards PDF) | Matched › Upload, jaise aaj. |
+| Easy | 0–37 |
+| Medium | 38–50 |
+| Hard | 51–59 |
+| Extremely hard | 60–100 |
 
-### 2. Home ka card: "2027 JEE MAIN · jan attempt"
-- Website ke Home aur pehle page (bina login wala) par COMEDK ka card hat-ta hai. Usi jagah naya card: **2027 JEE MAIN**, neeche "jan attempt".
-- Card par tirchha (diagonal) laal chamakdar ribbon: **COMING SOON**.
-- Ribbon apne aap hat-ta hai jis pal is section ka pehla paper students ke liye Live hota hai. Saare paper Off ho jayein to ribbon wapas aata hai.
-- Ribbon ke dauran card dabane par section ka page khulta hai, ek line ke saath: "Paper exam ke baad yahan aayenge."
-- COMEDK: sirf card aur uske link website se hat-te hain. COMEDK ke test, purane attempt aur result jaise hain waise rehte hain; kuch delete nahi hota.
+- Score ka formula aur kisi sawaal ka score nahi badalta. Excel ka format nahi badalta; Excel dobara nahi banani.
+- Excel mein likha purana band (7 naam) waise hi rakha jata hai, "Excel mein likha" ke naam se. Website ka level hamesha score se nikalta hai.
+- Aaj ki Excel (Source A, 3,750 sawaal) mein 60 ya usse upar ke sawaal 55 se 198 ke beech hain (lagbhag 1.5% se 5%). Har level ki exact ginti Matched ke pehle page par dikhti hai.
+- Super Admin › Matched mein card, grid, filter aur export 4 level mein.
+- Source B (Claude) ka apna score aur apna likha band waise hi dikhta hai. "A aur B ke level mein farq" dono score ko isi 4-level niyam se dekh kar banta hai: 2 ya zyada level ka farq jaanch ki list mein jata hai.
+- 7 band ke hisaab se bane purane farq-note jo ab lagu nahi, "4 level ke baad lagu nahi" likh kar band hote hain. Kuch delete nahi hota.
 
-### 3. Paper ka ghar (Super Admin)
-- Jagah: Master › JEE Main › **2027 Jan Attempt**.
-- "Upload PDF" ya "Write", jaise baaki mock types mein. Ek PDF = ek shift ka paper. Answer key aur solutions usi PDF mein ya alag PDF mein, jaise aaj.
-- Har paper ki pehchaan upload ke waqt: tareekh, Shift 1 / Shift 2, Memory-based / NTA. Naam apne aap banta hai, jaise "22 Jan 2027 · Shift 1 · Memory-based". Pehchaan baad mein paper ki row se badli ja sakti hai.
-- Raasta wahi: Draft → Fix → Live (ya Scheduled / Off). Answer key zaroori, pictures ka saboot zaroori, jaise aaj.
-- Memory-based paper mein jitne sawaal chhape hain utne ka hi test banta hai (75 se kam ho sakte hain).
-- Ek tareekh + shift + kism ka ek hi paper Live rehta hai.
-- NTA paper Live hote hi usi shift ka memory-based paper students se chhup jata hai. Row par likha rehta hai "NTA aa gaya · students se chhupa". NTA Off karne par memory-based wapas dikhta hai. Attempt aur result kabhi nahi mit-te.
+### 2. Card wala level, Analysis mein
+- **Kin sawaalon par:** AITS (All India) ke paper ke sawaal aur JEE Main chapter-wise ke sawaal. Student Choice ke paper aur Misfire Mock inhi sawaalon se bante hain, isliye wahan bhi.
+- **Kab se:** pehle student se. Doosre students ke attempt ka intezaar nahi.
+- **Card kaise judta hai:** sawaal par chhapa pata ("AITS Mock NN / Qxx") wahi ho aur us copy par 3 taale khulein: subject, MCQ / numerical, printed key. Chapter-wise sawaal ko level AITS paper upload hone se pehle bhi mil jata hai.
+- **Card na jude (card nahi, ya taala band):** level **"Medium"**. Super Admin ki list mein woh sawaal wajah ke saath dikhta hai. AITS aur chapter-wise ke sawaal ka level students ke result se kabhi nahi banta.
+- **PYQ, BITSAT:** aaj jaisa (students ke result se; Easy / Moderate / Tough). Kuch nahi badalta.
+- **2027 Jan Attempt ke paper:** jab tak Owner ki level sheet nahi lagti, aaj jaisa. Sheet lagne ke baad card se (hissa 6).
+- **Website par kahan:** Difficulty tab (4 row), Qs by Qs, Solutions ke upar ki line, Compare ki "Difficulty par Accuracy", report PDF.
+- **"Level kahan se aaya" ki line:** sirf card wale sawaal gine jaate hain ("N sawaal: sawaal ke card se"). "Medium" maane gaye sawaal par students ko koi alag line ya nishaan nahi dikhta; unki ginti sirf Super Admin mein hai. "Students ke result se pakka hoga" wali line in sawaalon par nahi aati.
+- **Leak:** Easy sawaal jo galat hue ya chhoote (aaj jaisa). **"Hard aur Extremely hard sawaal jo aapne nikale":** ek list.
 
-### 4. Students ki paper list (website)
-- Home card → "2027 JEE Main · Jan Attempt" page. Paper tareekh ke hisaab se, naya upar; har shift ka ek card.
-- Card par badge **Memory-based** ya **NTA**; sawaal, 180 min, +4 / −1; Start / Resume / Result.
-- Memory-based par ek line: "Students ki yaad se bana paper. NTA ka paper aate hi badal jayega."
-- Test, result aur analysis waise hi jaise aaj PYQ paper par. Koi naya rank nahi banta.
-- Yeh paper JEE Main ke "PYQ Papers" mein nahi dikhte.
+### 3. "Level aur Tags": ek control page (Super Admin)
+Super Admin ke menu mein apna naam: **Level aur Tags**. JEE Main ke har "ghar" ki ek row; sab yahin se sambhalta hai.
 
-### 5. Matched se apne aap judna, AI ek baar
-- Is section ka paper test bante hi (Live ya Off) Matched › Real papers mein apne aap aa jata hai, apni kism ke saath. Alag se "Memory / NTA jodo" nahi dabana.
-- AI har sawaal ek hi baar padhta hai: padhna, shortlist, gehri jaanch. Ek sawaal par zyada se zyada 3 call; 75 sawaal ka paper ≈ 225 call. Matched ki apni roz ki seema aur "AI apne aap padhe" switch pehle jaise.
-- Har paper ki haalat ki line: "Padhe 40 / 75 · shortlist 31 · jaanch 22 · ruke 1", ruke hue ki wajah aur "Dobara".
-- Kism badle, paper Off ho ya NTA aaye: Matched khud usi ke hisaab se chalta hai. "Count se hatao" switch rehta hai.
-- Matched ke pehle page par AITS ki ek line: kitne mock website par hain, kitne card jude, Jod taaza hai ya purana, "Dobara jodo" button ke saath.
-- Purane PYQ paper (jaise 21 Jan 2026 Shift 1) pehle ki tarah haath se jode ja sakte hain, rehearsal ke liye.
+| Sawaal ka ghar | Level kahan se | Switch | Row par kya dikhta hai |
+| --- | --- | --- | --- |
+| AITS (All India) | Card se (Excel) | On / Off | Kitne sawaal ka level card se, kitne "Medium" maane gaye, kitne mock abhi website par nahi |
+| Chapter-wise | AITS ke card se, Jod ke raaste | On / Off | Wahi ginti; "dekhne wali list" ka link |
+| Student Choice, Misfire Mock | Apne sawaal ke ghar se | Level ka alag switch nahi | Ek line: "Level Chapter-wise ke switch ke saath chalta hai". Student Choice ke apne maujooda switch aur page jaise hain waise. |
+| 2027 Jan Attempt | Owner ki level sheet se; tab tak students ke result se | On / Off (Phase 2) | Har paper: sheet lagi / nahi lagi, kitne sawaal mile |
+| PYQ Papers, BITSAT | Students ke result se | Switch nahi | Sirf jaankari |
 
-### 6. Ginti: naam wali jodi aur match % (Phase 2)
-- Har match ek naam wali jodi hai: "Mock 12 · Q34 ↔ 24 Jan 2027 · Shift 2 · Q51 · 82%".
-- Ek AITS sawaal ki ek hi jodi gini jaati hai: uski sabse zyada % wali. Ek real sawaal ek mock mein ek hi baar gina jata hai.
-- "Pakke" / "Milte-julte" jaise naam nahi; sirf %.
-- % server nikalta hai, AI kabhi nahi. AI sirf 7 khaano ka faisla deta hai:
+- Har switch shuru mein **Off**. On hone par us ghar ke purane result bhi naya level dikhate hain; score, rank, attempt aur paper nahi badalte. Off karne par sab pehle jaisa.
+- Har press ka record rehta hai: kisne, kab.
+- Page ke upar ek patti: Excel kab lagi, Jod kab bana aur taaza hai ya purana, aur seedhe link: Matched › Upload, Jod, "dekhne wali list".
+- Jod ki screen ka purana switch ("AITS ke analysis mein chapter ke naam") apni jagah rehta hai. Is page par uski haalat aur link dikhta hai.
+- Phase 2 mein isi page par "Tags students ko" ka switch aur "Badle hue sawaal" ki ginti judti hai.
 
-| Khaana | Ank |
+### 4. App mein 4 level
+
+| Phone | Kya dikhta hai | Kisko kaam karna hai |
+| --- | --- | --- |
+| Purana app (aaj wale phone) | Wahi 3 row: Easy = Easy, Moderate = Medium, Tough = Hard + Extremely hard | Kisi ko nahi. Website purane naam waise hi bhejti rehti hai. |
+| Naya build | 4 row: Easy, Medium, Hard, Extremely hard | App team: Difficulty screen, Qs by Qs, Solutions aur Compare naye fields padhein. |
+
+- Naye fields purane fields ke saath aate hain; purane kabhi nahi badalte: `questions[].band`, `difficulty.bands` (order, all, by_subject), `copy.bands`, `compare.by_band`. Band ke 4 key: `easy`, `medium`, `hard`, `extremely_hard`.
+- Jis paper mein `difficulty.bands` nahi aata (PYQ, BITSAT), app purani 3 row hi banata hai.
+- Score ka number students ko nahi bheja jata.
+- 7 band wala purana prastav wapas liya gaya hai; guide yeh saaf likhti hai.
+
+### 5. Guide (website + app)
+Ek file, app ke chat mein copy-paste ke layak. Har hisse mein: website kya deti hai (darwaza, field, misaal), app ko kya karna hai, aaj kya bana hai aur kya nahi, aur pehli jaanch kaise hogi.
+
+| Hissa | Guide mein kya likha hoga | Website ka kaam kis phase mein |
+| --- | --- | --- |
+| Matched ki supply | Shift ki list aur ek shift ka data, Matched paper (`test_kind` "matched"), sawaal par "JEE Main mein aaya" ka pointer, pictures ke khule link, rehearsal shift | Phase 3 |
+| Student Choice | Door A, B, C; Random sawaal (`shuffle`) aur "zyada" (`more`); app ke saath pehla saajha run | Bana hua (preview, switch Off); run Phase 2 |
+| Analysis: level aur tags | Purane 3 key jaise hain; naye 4-level fields; tags ka darwaza (topic, subtopic, concept, sawaal ka type, level, notes); website ki screens | Level Phase 1; tags Phase 2 |
+| 2027 Jan Attempt | Paper ki list app ke shape mein, shift id (`2027-01-21-s1`), `test_kind` "shift", adhoore paper ka samay, pehle attempt ka rank, Home tile ka switch, paper ka level aur tags | Level sheet Phase 2; baaki Phase 3 |
+| Super Admin final check | Kram se checklist: Excel import ki ginti, 4 level ki ginti, Jod taaza, "Level aur Tags" ke switch, 150 ki list, ek TEST paper, har JEE shift ke baad ke kadam, "deploy" | Checklist Phase 1; apni screen Phase 3 |
+| Chapter-wise | Chapter ka naam (ek hi spelling), level, topic / subtopic ke tags | Level Phase 1; naam aur tags Phase 2 |
+
+### 6. 2027 ke asli paper (memory-based / NTA) ka level aur tags
+
+**Owner ke kadam:**
+
+| Kadam | Kahan | Kya hota hai |
+| --- | --- | --- |
+| 1. Paper upload | Master › JEE Main › 2027 Jan Attempt, jaise aaj | Draft → Fix → Live. Paper Matched mein apne aap pahunchta hai. |
+| 2. Level sheet | Usi paper ki row par "Level sheet" | Wahi Excel format. Row ki pehchaan sawaal ka number. Pehle dry run: kitni rows, kitne sawaal mile, kahan subject / MCQ-numerical / printed key alag hai. |
+| 3. Lagao | Wahi | Har sawaal ka apna card banta hai: score, level, chapter / topic / subtopic. Paper, key, attempt aur score nahi badalte. |
+| 4. Sudhaar | Sawaal ke card par | Ek sawaal ka score ya tag haath se badla ja sakta hai, ya nayi sheet dobara lagai ja sakti hai. Owner ka badlav sheet se upar rehta hai. |
+| 5. Switch | Level aur Tags › 2027 Jan Attempt | On: is section ke jin paper par sheet lagi hai, unka level card se dikhta hai. |
+
+**Phir kahan pahunchta hai:**
+
+| Jagah | Kaise |
 | --- | --- |
-| Idea (concept) | 20 |
-| Di hui situation | 20 |
-| Kya maanga hai | 15 |
-| Hal ka tareeka | 20 |
-| Nirnayak kadam | 15 |
-| Formula / niyam | 5 |
-| Sawaal ki banavat | 5 |
+| Website ka Analysis | Wahi 4 level ki screens (hissa 2). |
+| App | Wahi analysis ka jawab jo aaj jata hai: purane 3 naam ke saath naye 4-level fields. Koi naya darwaza nahi. |
+| Tags (topic, subtopic, concept) | Tags ke darwaze se, paper ki apni id par (Phase 2 ka tags wala hissa). |
+| Matched (Super Admin) | Jodi ki screen par asli sawaal ka level bhi dikhta hai. |
 
-- Wahi = poore ank, kareeb = aadhe, "diya aur maanga ulta" = do-tihai, alag = 0. Jod = match %.
-- Jis jodi ko AI ne gehrai se nahi jaancha (sirf tags se mili), uska % chapter, topic, subtopic aur idea ke shabdon se banta hai: sirf chapter ek = 20–29, topic bhi ek = 30–39, subtopic bhi ek = 40–50. 50 se upar kabhi nahi.
-- AI ne jis jodi ka idea "alag" kaha, woh tags ke bharose upar nahi gini jaati.
-- Har mock ka number: "47 / 75 (63%)", saath mein un jodiyon ka ausat %. Har shift ka number: "75 mein se 52 sawaal AITS mein mile".
-- **Bar** (kam se kam %): Owner tay karta hai, shuru mein 60. Aim 45, kam se kam 40, Settings mein.
-- **Bar apne aap neeche:** jis mock mein bar par aim se kam jodiyan hon, sirf us mock ka bar 10-10 karke neeche aata hai (50, 40, 30, 20) jab tak aim poora na ho. 20 (sirf chapter ek) se neeche kabhi nahi. Kisi jodi ka % nahi badalta; mock par likha rehta hai "bar 40% tak aaya".
-- Kam wale mock ke liye AI agle sabse kareebi ummeedvaron ko bhi gehrai se jaanchta hai (roz ki seema ke andar), taaki zyada jodiyon ka % AI ka jaancha ho.
-- Milaan AITS mock ke website par aane ka intezaar nahi karta: Excel ke tags aur solution se chalta hai. Mock aane par AI ek baar padh kar use behtar karta hai.
-- NTA aate hi us shift ki ginti NTA paper se. AITS ka din exam ke baad ka ho, tab bhi gina jata hai.
+**Niyam:**
+- Sheet nahi lagi: us paper ka level students ke result se, aaj jaisa (3 naam).
+- Sheet lagi, par kisi sawaal ki row nahi ya taala band: woh sawaal "Medium".
+- Sheet paper ke Live hone se pehle ya baad, kabhi bhi lag sakti hai. Baad mein lage to purane result bhi naya level dikhate hain.
+- NTA paper naya paper hai: uski apni sheet lagti hai. Memory-based ki sheet NTA par apne aap nahi chadhti.
+- Sheet ke ID wale column mein shift aur sawaal likha ho (jaise `2027-01-22-s1-Q07`) to website jaanchti hai ki sheet isi shift ki hai.
+- Students ko dikhne wale tag sirf sheet se (ya Owner ke badlav se) aate hain. AI ka padha hua Matched ke andar jodi banane ke liye rehta hai.
 
-### 7. Jaanch ki mez aur report (Phase 2)
-- Jodi ki screen: real sawaal aur AITS sawaal saath-saath (picture ke saath), 7 khaano ka faisla wajah ke saath, farq ki list.
-- Pass / Hatao / "Khud jodo" (Owner AITS ID chun kar jodi banata hai) / "X% se upar sab pass".
-- Filter: mock, shift, subject, % ki seema, bina jodi wale sawaal.
-- NTA aane par memory-based wali pass ki hui jodiyan "pehle se manzoor" nishaan ke saath aati hain.
-- Rehearsal: 21 Jan 2026 Shift 1 par engine ka nateeja pack ke 75 haath wale grade se milaya jata hai.
-- Excel report: har mock ki jodiyan aur %, har shift ka coverage.
-- Doosra AI checker (doosri company ka model): 60% ya zyada wali jodiyon ko dobara jaanchta hai. Dono sehmat = Confirmed; alag = Owner ke paas.
+### 7. Badle hue 150 Chemistry sawaal (50 mock × 3)
 
-### 8. Showcase: students aur app (Phase 3)
-- Har shift par Publish / Wapas lo. Publish ke bina students ko Matched ka kuch nahi dikhta.
-- Website ka Matched page: shift → mock → jodiyan aur %, real aur AITS saath-saath. Wahi % jo Super Admin mein hai.
-- App: Home card ka badlaav aur Matched ke raaste, app team ke note ke saath.
-- Marketing ke liye PDF.
-- April attempt: apna card aur section, wahi machine.
+**Aaj website kaise kaam karti hai (padh kar dekha):**
+- Har sawaal ka ek pata hai: "AITS Mock NN / Qxx". AITS paper ka sawaal aur chapter-wise ka sawaal ek record par tabhi judte hain jab kism, jawab aur subject wahi hon aur shabd 80% milein.
+- Chapter-wise purane sawaalon se bana hai. Naye AITS PDF upload hote hi in 150 pate par paper ka sawaal (naya) aur chapter-wise ka sawaal (purana) alag niklenge. Website inhe jodti nahi; yeh Owner ki "dekhne wali list" mein jaate hain. Koi test, attempt ya result nahi badalta.
+- Do cheezein adhoori rehti hain. (a) AITS ke un 3 sawaalon par chapter ka naam nahi aata. (b) Excel ke purane tag us pate ke naye sawaal par galti se chadh sakte hain, agar printed key ka akshar sanyog se wahi ho (lagbhag 4 mein 1). Isliye ek suraksha niyam Phase 1 mein hi lagta hai.
+
+**Seedhe jawab:**
+
+| Sawaal | Jawab |
+| --- | --- |
+| AITS ke naye PDF | Seedhe upload hote hain (AITS abhi upload nahi hue). Supabase mein kuch badalna nahi. |
+| Purane 150, chapter-wise mein | Jaise hain waise rehte hain. Koi nahi chhoota. |
+| Naye 150: naya chapter ya apne chapter mein? | Usi chapter ke naam se **naya chhota test** banta hai, jaise "Aldehydes, Ketones and Carboxylic Acids · Diagram Set". Purane test ke andar nahi jaate, kyunki Live test ke sawaal kabhi nahi badalte (us par purane attempt aur result hain). |
+| Student Choice aur analysis mein | Student Choice ki chapter list mein chhota test apni alag line mein dikhta hai. Analysis mein purane aur naye dono ek hi chapter ki row mein gine jaate hain (Phase 2). |
+| PDF kahan dena hai | Super Admin › Master › JEE Main › Chapter-wise › Upload PDF, wahi jagah. "Replace" nahi chun-na. Agent ko dene ki zaroorat nahi. |
+| 150 rows ki sheet kahan | Super Admin › Matched › Upload mein naya khaana "Badle hue sawaal ki sheet" (Phase 2). |
+| Purane 150 ke tag | Excel ki purani rows purane sawaal ki hain. Woh purane chapter-wise sawaal ke saath "purana version" card ban kar rehti hain. Excel nahi badalti. |
+| Naye 150 ke tag | Nayi sheet se. AITS ka sawaal aur naye chhote chapter test ka sawaal ek hi card se level aur tag lete hain. |
+| Matched ki ginti | AITS mock ke 75 mein naye sawaal gine jaate hain. Purane 150 Matched ki ginti mein nahi aate. |
+
+**Chhota chapter PDF kaisa ho:**
+- Wahi format jo baaki chapter-wise books ka hai; answer key (aur solution) usi PDF mein.
+- Har sawaal par "Source: AITS Mock NN / Qxx" (naye mock mein us sawaal ka number), aur uske neeche "CH NN / chapter ka naam", akshar-ba-akshar wahi jo maujooda chapter-wise mein hai.
+- Chapter ki heading mein naam ke baad "· Diagram Set", taaki students dono test alag pehchaan sakein.
+
+**Sheet kaisi ho:** wahi Excel format, sirf 150 rows, AITS ID wahi (AITS-MNN-QXX).
+
+**Suraksha niyam (Phase 1):** jis pate par paper ka sawaal aur chapter-wise ka sawaal alag niklein, wahan card kisi par nahi chadhta. Dono "Medium" dikhte hain (card na judne ka wahi aam niyam). Purane tag naye sawaal par kabhi nahi jaate. Agar Phase 2 kabhi na bane, yahi haalat hamesha rah sakti hai aur kuch nahi toot-ta.
+
+**Poora raasta (Phase 2):**
+1. Jod ki screen par naya hissa "Badle hue sawaal": har mock ke pate aur ginti. Ummeed: 150, sab Chemistry, har mock mein 3. Ginti alag ho to saaf dikhta hai ki kuch aur bhi badla hai.
+2. Owner "Inhe purana version maano" dabata hai (ek saath ya mock-wise; "Wapas lo" bhi). Purana chapter-wise sawaal apne alag record par chala jata hai ("AITS Mock NN / Qxx · purana"). Naya AITS sawaal aur naya chapter-wise sawaal ek record par jud jaate hain.
+3. Sheet pehle dry run mein padhi jaati hai: 150 rows, har mock mein 3, sab Chemistry, pate "Badle hue sawaal" ki list se milte hon. Lagne par purani row "purana version" card par jaati hai aur nayi row chalu card par.
+4. Naye sawaal ka level nayi sheet se; purane sawaal ka level uske apne purane score se.
+
+**Kitna kaam, kitna jokhim:** Phase 2 mein 3 chhote pocket. Students ke test, attempt, result, AITS paper aur purane chapter test nahi chhue jaate. Badlav sirf Jod ke record aur Matched ke card mein hota hai, dono Super Admin ke andar. Asli jaanch tab poori hoti hai jab preview mein ek naya AITS mock, chhota chapter PDF aur sheet upload ho.
 
 ## User flow
-**Owner, abhi:**
-1. Home par naya card "COMING SOON" ribbon ke saath dikhta hai; COMEDK ka card nahi.
-2. Master › JEE Main › 2027 Jan Attempt khulta hai, khaali.
-3. Preview mein ek AITS mock PDF aur ek real paper PDF upload hota hai: asli AI ke saath pehla trial.
+**Owner, Phase 1 ke baad:**
+1. Guide ki file milti hai; app ke chat mein paste hoti hai.
+2. Super Admin › Matched: har card par 4 mein se ek level; pehle page par har level ki ginti.
+3. Preview mein asli data par dekhne ke liye Excel ko preview ke Matched › Upload mein lagana aur "Jod banao" dabana hota hai.
+4. Super Admin › Level aur Tags: "Chapter-wise" ka switch On; ek chapter test ka result khol kar Difficulty tab dekhna. Phir "AITS" ka switch.
 
-**Owner, exam ke din:**
-1. 2027 Jan Attempt → Upload PDF → tareekh, shift, "Memory-based".
-2. Draft → Fix → Live (ya Off, agar students ko abhi nahi dikhana).
-3. Ribbon hat-ta hai; paper students ki list mein aata hai.
-4. Matched › Real papers mein paper apne aap; haalat ki line chalti hai.
+**Owner, AITS upload ke waqt:**
+1. Naye 50 mock PDF: Master › JEE Main › All India Test Series, jaise aaj.
+2. "Jod banao". 150 pate "dekhne wali list" mein aate hain; yeh sahi hai.
+3. In 150 par AITS ka sawaal aur purana chapter-wise sawaal "Medium" dikhte hain.
 
-**Owner, NTA aane par:** wahi shift, "NTA" → Live. Memory-based students se chhup jata hai; Matched NTA se ginta hai.
+**Owner, Phase 2 mein (150):**
+1. Chhota chapter PDF upload; chhote test Draft → Live.
+2. "Jod banao" → "Badle hue sawaal" → "Inhe purana version maano".
+3. 150 rows ki sheet upload → dry run → lagao.
 
-**Student:** Home → "2027 JEE MAIN" card → tareekh aur shift → Start → result aur analysis.
+**Owner, JEE Main shift ke din (Phase 2 ke baad):**
+1. 2027 Jan Attempt mein paper upload → Fix → Live.
+2. Usi row par "Level sheet" → dry run → lagao.
+3. Level aur Tags › 2027 Jan Attempt ka switch On (ek hi baar).
+4. NTA aane par: naya paper, uski apni sheet.
+
+**Student:** Result → Analysis → Difficulty: 4 level ki row, har level par sahi / galat / chhode. Qs by Qs mein har sawaal par level ka chip.
 
 ## UI/UX feel
-- Home card baaki practice cards jaisa hi; upar se tirchha laal chamakdar ribbon. Ribbon ke bina card saaf.
-- Students ki list PYQ Papers wale page jaisi; Memory-based aur NTA ke alag rang ke badge.
-- Super Admin mein Master jaisa hi look; Hinglish shabd; har row par seedhi haalat ki line.
+- Level ke rang har jagah wahi: Easy hara, Medium amber, Hard naarangi, Extremely hard gehra laal.
+- Difficulty tab ka dhancha aaj jaisa; row 3 se 4 hoti hain.
+- "Level aur Tags" page: ek ghar ki ek row, daayein switch, neeche chhoti ginti ki line. Ek nazar mein dikhe kya On hai aur kya Off.
+- Super Admin mein Master / Matched jaisa hi look; Hinglish shabd; har row par seedhi haalat ki line.
 - Desktop aur 390 px phone dono par bina side-scroll.
 
 ## Implementation phases
 Har phase chhote, alag pockets mein banta hai. Ek pocket doosre ko nahi chhoota. Deploy sirf Owner ke "deploy" likhne par.
 
-**Phase 1 — Upload aur mock banana (abhi banega).**
-- Pocket 1: Home aur pehle page par COMEDK ka card hata, "2027 JEE MAIN · jan attempt" card, COMING SOON ribbon.
-- Pocket 2: Super Admin mein paper ka ghar (tareekh, shift, kism; Draft → Fix → Live).
-- Pocket 3: students ki paper list; NTA aate hi memory-based chhupna; ribbon ka apne aap hatna.
-- Pocket 4: paper ka Matched mein apne aap aana, AI ek baar, haalat ki line, AITS ki Jod wali line.
-- Pocket 5: asli trial (ek AITS mock + ek real paper, asli AI) aur purani sab cheezon ki dobara jaanch.
+**Phase 1: Guide, 4 level, control page, card wala level (abhi banega).**
+- Pocket 1: guide (sirf document).
+- Pocket 2: chaar level Matched ke card, grid, filter, export, ginti aur A–B farq mein.
+- Pocket 3: "Level aur Tags" page (AITS aur Chapter-wise ke switch, Off se shuru) aur card wala level Analysis ke jawab mein: "Medium" ka niyam, purane phone ke 3 naam, naye 4-level fields, 150 ka suraksha niyam.
+- Pocket 4: website ki screens: Difficulty, Qs by Qs, Solutions, Compare, report PDF.
+- Pocket 5: purani sab cheezon ki dobara jaanch (PYQ, BITSAT, AITS, Student Choice, Misfire, Matched, 2027 Jan Attempt).
 
-**Phase 2 — Matched ko gehra karna.**
-- Naam wali jodi, match %, "ek real sawaal ek mock mein ek baar", bar aur uska apne aap neeche aana.
-- Mock ke bina bhi milaan; kam wale mock ke liye AI ki extra jaanch.
-- Jaanch ki mez, "Khud jodo", ek saath pass, NTA par "pehle se manzoor".
-- Rehearsal, Excel report, doosra AI checker.
+**Phase 2: 2027 paper ki level sheet, badle hue 150, chapter-wise aur tags.**
+- 2027 Jan Attempt ke paper ki level sheet aur uska switch.
+- "Badle hue sawaal" Jod mein; 150 rows ki sheet; purane 150 ka asli level.
+- Chapter test ke Analysis aur result mein chapter ka naam; har jagah ek hi spelling.
+- Tags ka darwaza app ke liye aur website par tags (chip, Topic-wise table); pehle ek TEST paper; switch Off se shuru.
+- Student Choice ke Random sawaal ka app ke saath saajha run (preview).
 
-**Phase 3 — Showcase.**
-- Publish / Wapas lo, website ka Matched page, app ke raaste aur card.
-- Marketing PDF, April attempt.
+**Phase 3: Matched, 2027 Jan Attempt ki app supply aur final check.**
+- Matched ki ginti (naam wali jodi, match %, bar, jaanch ki mez), pehle manzoor plan jaisi: plan/plan_2027_jan_matched.md. Isme woh 242 pate bhi jahan Source A aur Source B chapter alag bolte hain.
+- Matched ki supply app ko; Matched paper; rehearsal shift.
+- 2027 Jan Attempt ki supply app ko.
+- Super Admin ki "Final check" screen.
 
 ## Assumptions
-**Jagah aur paper:**
-- Upload ki jagah Master › JEE Main ke andar ek naya mock type hai, alag exam nahi. Paper andar se JEE Main ka paper hi rehta hai, isliye marks, time, result aur analysis JEE Main jaise.
-- Students in papers ko test ki tarah de sakte hain (login ke saath), jaise PYQ paper. Rank ke niyam PYQ paper wale.
-- 2027 ke yeh paper "PYQ Papers" mein nahi dikhte, sirf apne card se.
-- Ek PDF = ek shift ka paper. Tareekh Owner bharta hai; koi tay calendar nahi.
-- Memory-based paper ko bhi answer key chahiye (PDF mein ya Fix mein). Bina key ka paper Draft rehta hai aur Matched use nahi padhta.
-- Matched paper ko test banne ke baad padhta hai (Live ya Off), Draft se nahi, kyunki Draft ke sawaal abhi galat ho sakte hain.
+**Level:**
+- 60 Extremely hard mein hai; Hard 51 se 59 tak (Owner: "60 extremely hard ke liye").
+- Seema badalna ek number ka badlav hai; score nahi badalta.
+- Card na jude to students ko sirf "Medium" dikhta hai, koi alag line nahi (Owner ka faisla). Ginti sirf Super Admin mein.
+- Purane phone par: Easy = Easy, Moderate = Medium, Tough = Hard + Extremely hard.
+- Analysis ki salah (Score Potential, "agle 3 kaam", Leak) inhi 3 naamon par chalti hai, taaki website aur purane phone ek hi baat kahein.
+- Level sawaal ke ghar se tay hota hai, paper se nahi.
+- Misfire Mock mein agar PYQ ka sawaal ho, to uska level students ke result se aata hai (aaj jaisa) aur 4 level ki table mein is naam se dikhta hai: Moderate = Medium, Tough = Hard.
 
-**Card aur COMEDK:**
-- Card ka naam "2027 JEE MAIN", neeche "jan attempt"; COMEDK wali jagah par.
-- Ribbon pehle **Live** paper par hat-ta hai, Draft upload par nahi; warna card khaali page kholta.
-- COMEDK ka sirf card aur link website se hat-te hain. COMEDK ke page seedhe link se pehle jaise khulte hain. Alag switch nahi ban raha; wapas lana ek chhota badlaav hai.
-- App is phase mein nahi chhua jata: app mein COMEDK Phase 3 tak dikhta rahega.
-- Pehle page ke sawaal-jawab mein jahan COMEDK ka naam hai, wahan se hat-ta hai.
+**Control page aur switch:**
+- Page ka naam "Level aur Tags", Super Admin ke menu mein alag. Sirf JEE Main ke liye.
+- Level ke switch ghar ke hisaab se: AITS aur Chapter-wise (Phase 1), 2027 Jan Attempt (Phase 2). Student Choice aur Misfire ke paper chapter-wise ke sawaalon se bante hain, isliye unka level Chapter-wise ke switch ke saath dikhta hai; level ka teesra switch nahi banta. PYQ aur BITSAT ka koi switch nahi.
+- Student Choice aur Misfire mein kuch nahi badalta: unke apne maujooda switch (Sawaal khud chunna, Random mock, Random sawaal, Chapter weightage, Misfire), paper banana, samay aur result jaise hain waise.
+- Naya level tabhi students ko dikhta hai jab us ghar ka switch On ho.
+- Jod ki screen ka purana switch apni jagah se nahi hilta.
 
-**Matched:**
-- Naye section ka paper Matched mein bina button ke judta hai. Roz ki AI seema (1,500) aur switch nahi badalte.
-- AI ka kharcha Universal Key se: ek shift ≈ 225 call. Trial ≈ 300 call.
-- Trial ke liye Owner preview mein ek AITS mock PDF aur ek real paper PDF upload karta hai. Uske bina "asli AI ke saath chalta hai" nahi kaha jayega.
-- Ginti v2 (naam wali jodi, %) Phase 2 mein hai, abhi nahi. Tab tak Matched ki ginti aaj jaisi rehti hai aur students ko nahi dikhti.
-- Phase 2 ke number: bar 60 se shuru, 10-10 neeche, 20 par rukta hai; tags wali jodi 50 se upar nahi; aim 45 aur kam se kam 40 pehle jaise.
-- Jodi ke detail mein ek chhota nishaan batata hai ki % AI ki jaanch se aaya ya tags se. Yeh sirf Super Admin mein.
-- Doosra AI checker Phase 2 ke aakhir mein, Claude (Anthropic) se.
-- April attempt ka apna card aur section Phase 3 mein.
+**2027 ke asli paper ka level:**
+- Level Owner ki sheet se aata hai, usi Excel format mein; AI level nahi banata.
+- Level 6 score se nikalta hai, AITS jaisa. 6 score na hon par sheet mein "Difficulty /100" ho, to wahi number liya jata hai.
+- Sheet paper ki apni row par upload hoti hai (Matched › Upload mein nahi), taaki paper aur uski sheet ek hi jagah rahein.
+- Yeh hissa Phase 2 mein sabse pehle banta hai, kyunki pehla JEE Main shift 20 Jan 2027 ko hai (app ke note ke hisaab se).
+
+**App ke note ke faisle:**
+- Phone ki Difficulty screen 4 level dikhayegi (Owner: "App bi 4 level dikhayega"); yeh badlav app team apne store build se pehle karti hai.
+- Chapter ka naam (Phase 2): Analysis aur result mein ek chapter ka ek hi naam, bina number ke: "Redox Reactions". Aaj Student Choice ke paper mein "Redox Reactions" aur Misfire Mock mein "08 Redox Reactions" aata hai, jisse ek chapter ki do row ban jaati hain. Chapter test ka apna title list mein jaisa hai waisa rehta hai.
+- Students ko dikhne wale tag: level, topic, subtopic, concept, sawaal ka type; notes mein trap, shortcut, nirnayak kadam. Score ke number aur card ki andar ki jaanch wale score nahi.
+- AITS ke jis din ka paper abhi hua nahi, uska sawaal students ko Matched mein ya kisi chip mein nahi dikhta; us din ka result aane ke baad hi. Super Admin ki ginti mein woh gina jata hai.
+- PYQ aur BITSAT: students wala logic (Owner ka faisla). Tag ki list Excel jaisi hi final.
+- App jo naam maangta hai, website apne darwaze par wahi naam deti hai; website ke andar ke naam nahi badalte.
+
+**2027 Jan Attempt ki app supply (Phase 3):**
+- Adhoore (memory-based) paper ka samay: Maths 3.2, Physics 2.4, Chemistry 1.6 minute prati sawaal, upar round; poora paper 180 minute.
+- Rank maujooda rank wale darwaze se, sirf pehle attempt ka. Agar aaj PYQ paper par rank nahi banta, to shift paper ke liye yeh Phase 3 mein joda jata hai (app ki screen isi par bani hai). Yeh pehle plan ki line "koi naya rank nahi banta" se alag hai.
+- Zyada sawaal ya NTA paper = naya paper; purana chhupta hai, kuch delete nahi hota.
+
+**Badle hue 150:**
+- Naye mock mein 3 badle hue sawaal usi number par hain jahan purane the; baaki 72 sawaal akshar-ba-akshar wahi.
+- Chhote test ka naam "· Diagram Set" ke saath; samay maujooda niyam se (Chemistry 1.6 minute prati sawaal).
+- Naye 150 ke liye Source B (Claude) ki row nahi hogi; card nayi sheet se chalta hai. AI in 150 ke tag nahi banata.
+- Purane 150 ke purane attempt aur result jaise hain waise rehte hain.
+- 150 ka poora raasta Phase 2 mein hai. Phase 2 AITS Day 1 (9 Dec) ke baad bane to bhi kuch nahi toot-ta: har mock ke 3 sawaal "Medium" dikhte hain aur un par chapter ka naam nahi aata.
 
 **Jo nahi badalta:**
-- Login / PIN, AITS series, PYQ Papers, BITSAT, Student Choice, Misfire, tracking aur CEO dashboard.
-- Production ka data. Jaanch alag, mitne wale database par hoti hai.
+- PYQ, BITSAT, Student Choice ke teeno raaste, Misfire, login / PIN, tracking, CEO dashboard. 2027 Jan Attempt ke paper Phase 1 mein nahi chhue jaate.
+- Kisi sawaal ka score, kisi student ka score ya rank, koi attempt, koi paper.
+- Production ka data. Jaanch alag, mitne wale test database par hoti hai. Phase 1 mein paid AI nahi chalta.
+- Preview mein bina deploy ke pade hain: 2027 Jan Attempt ka Phase 1, aur Student Choice ka Random sawaal + "zyada" (switch Off). Matched ki naam wali jodi ka draft juda nahi hai aur uski ek jaanch fail hai; woh Phase 3 mein dobara uthta hai.

@@ -1,11 +1,12 @@
 // Matched › Issues: the book's defects, import problems, A-vs-B conflicts, locks that stayed shut, AI key doubts. The owner closes each with a note.
 import React,{useEffect,useState} from 'react';
+import {useSearchParams} from 'react-router-dom';
 import {Loader2} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,put} from '../../../lib/api';
 import {ErrorBox} from '../../../components/Shared';
 
-const KINDS=[['','Sab'],['book','Book'],['import','Import'],['conflict','A vs B'],['lock','Lock'],['family','Chapter check'],['ai','AI']];
+const KINDS=[['','Sab'],['book','Book'],['import','Import'],['conflict','A vs B'],['level','Level A vs B'],['lock','Lock'],['family','Chapter check'],['ai','AI']];
 const STATES=[['','Khule'],['confirmed','Confirmed'],['resolved','Resolved'],['disputed','Disputed']];
 const ACTIONS=[['confirmed','Sahi hai'],['disputed','Vivaad'],['resolved','Theek ho gaya']];
 
@@ -18,7 +19,8 @@ function Issue({i,done}){
 }
 
 export default function MatchedIssues(){
- const [kind,setKind]=useState(''),[state,setState]=useState(''),[page,setPage]=useState(1),[d,setD]=useState(null),[error,setError]=useState(''),[tick,setTick]=useState(0);
+ const [params]=useSearchParams();
+ const [kind,setKind]=useState(params.get('kind')||''),[state,setState]=useState(''),[page,setPage]=useState(1),[d,setD]=useState(null),[error,setError]=useState(''),[tick,setTick]=useState(0);
  useEffect(()=>{api(`/admin/matched/issues?kind=${kind}&state=${state}&page=${page}`).then(setD).catch(e=>setError(e.message));},[kind,state,page,tick]);
  return <div data-testid="matched-issues"><div className="mt-filters">
   <select value={kind} onChange={e=>{setKind(e.target.value);setPage(1);}} data-testid="matched-issue-kind">{KINDS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>

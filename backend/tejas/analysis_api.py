@@ -1,6 +1,6 @@
 """Analysis 2.0 API: one request opens the whole analysis. The website and the app use the same calls.
 Only the attempt's owner, only after release; other students appear as a name, a score, totals and times, never as answers."""
-import json, re, zlib
+import json, math, re, zlib
 from datetime import datetime, timezone, timedelta
 from bson import Binary
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Response
@@ -16,6 +16,7 @@ from .analysis_rules import RULES, VERSION, LEVELS
 from .names import names_for
 from .request_contracts import LearningsPayload
 from . import class_stats, question_records
+from . import levels as card_levels
 from tejas_core import score_attempt
 
 router = APIRouter(prefix='/api', tags=['Analysis'])
@@ -87,7 +88,9 @@ async def load(a, u, bg, version='original'):
     key = a['id'] + ':' + version
     # Chapter names from the join (All India papers, the owner's switch): '' while it is Off, and then nothing here differs from before.
     jod = await question_records.names_mark(a['series_id']) if a.get('series_id') else ''
-    mark = [ANALYSIS_VERSION, VERSION, klass['state'], klass.get('computed_at', 0), tl.get('count', 0), name, klass.get('included', True)] + (['jod:' + jod] if jod else [])
+    # The card's level (the owner's switches in Level aur Tags): '' while this paper's home is Off, and then nothing here differs from before.
+    lvl = await card_levels.mark_for(a)
+    mark = [ANALYSIS_VERSION, VERSION, klass['state'], klass.get('computed_at', 0), tl.get('count', 0), name, klass.get('included', True)] + (['jod:' + jod] if jod else []) + (['lvl:' + lvl] if lvl else [])
     hit = await cache.find_one({'_id': key, 'user_id': u['id'], 'mark': mark}, {'_id': 0, 'z': 1})
     if hit:
         return json.loads(zlib.decompress(hit['z'])), cid, key
@@ -107,7 +110,8 @@ async def load(a, u, bg, version='original'):
             klass['above'] = {'handle': above['handle'], 'score': above['score'], 'name': above_name or class_stats.learner(above['handle'])}
     events = (await timelines.find_one({'_id': a['id']}, {'_id': 0, 'events': 1}) or {}).get('events')
     hints = await class_stats.hints_for(a['set_id'])
-    analysis = await run_in_threadpool(build_analysis, graded, result, stats, RULES, events, hints, klass, {'name': name})
+    cards = await card_levels.for_questions(a, result['questions']) if lvl else None   # a label for this analysis only: nothing is written into the paper or the attempt
+    analysis = await run_in_threadpool(build_analysis, graded, result, stats, RULES, events, hints, klass, {'name': name}, cards)
     if stats and klass.get('ranked'):
         groups = (await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'groups.average.subjects': 1, 'groups.top10.subjects': 1, 'groups.topper.subjects': 1}) or {}).get('groups') or {}
         analysis['overview']['class_subjects'] = class_subjects(groups, stats['n'], RULES['compare']['min_finishers'])
@@ -138,6 +142,39 @@ def versus(you, them, kind, label, extra=None):
             'split_total': {k: num(sum(s[k] for s in split)) for k in ('volume', 'quality')}, **(extra or {})}
 
 
+async def on_card_levels(analysis, cid, stats, target, entry, out):
+    """A paper that shows card levels: the other side's right and wrong are counted again on those levels (the class's saved totals are by
+    students' levels). Totals only, as everywhere in Compare."""
+    bands = analysis['difficulty'].get('bands')
+    if not bands:
+        return out
+    frame, qs = stats['frame'], {q['id']: q for q in analysis['questions']}
+    if target == 'average':
+        q = (await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'q': 1}) or {}).get('q') or {}
+        tally, n = [[(q.get(f['id']) or {}).get(k, 0) for k in ('correct', 'incorrect', 'skipped')] for f in frame], stats['n']
+    else:
+        top = 1 if target == 'topper' else max(1, math.ceil(stats['n'] / 10))
+        codes = [entry['o']] if entry else [e['entry']['o'] async for e in class_stats.entries.find({'cohort_id': cid}, {'_id': 0, 'entry.o': 1}).sort(ORDER).limit(top)]
+        codes = [o for o in codes if len(o) == len(frame)]
+        tally, n = [[sum(o[i] == c for o in codes) for c in 'cws'] for i in range(len(frame))], len(codes)
+
+    def table(key):
+        g = {}
+        for f, (c, w, s) in zip(frame, tally):
+            x = qs.get(f['id'])
+            if x:
+                t = g.setdefault(x['difficulty'] if key == 'difficulty' else x['band'] or 'unrated', [0, 0, 0, 0])
+                t[0], t[1], t[2], t[3] = t[0] + 1, t[1] + c, t[2] + w, t[3] + s
+        return g
+    acc = lambda t: pct(t[1], t[1] + t[2]) if t else None   # noqa: E731
+    lv, bd, mine, d = table('difficulty'), table('band'), analysis['difficulty'], max(n, 1)
+    out['by_difficulty'] = [{'level': l, 'you': mine['all'][l]['accuracy'], 'them': acc(lv.get(l))} for l in LEVELS if mine['all'][l]['count']]
+    out['by_band'] = [{'band': b, 'you': bands['all'][b]['accuracy'], 'them': acc(bd.get(b))} for b in bands['order'] if bands['all'][b]['count']]
+    out['profile'] = {**out['profile'], 'difficulty': {l: {'count': t[0], 'correct': num(t[1] / d), 'incorrect': num(t[2] / d), 'skipped': num(t[3] / d),
+                                                          'attempted': num((t[1] + t[2]) / d), 'accuracy': acc(t)} for l in LEVELS for t in [lv.get(l) or [0, 0, 0, 0]]}}
+    return out
+
+
 def times_of(frame, qt):
     return {f['id']: t for f, t in zip(frame, qt)} if qt else None
 
@@ -159,14 +196,15 @@ async def compare_with(analysis, cid, target):
         if target != 'topper' and stats['n'] < least:
             return off(f"Class aur Top 10% ka average kam se kam {least} students ke baad dikhta hai. Abhi {stats['n']} students ne diya hai.")
         group = dict(stats['groups'][target])
-        return versus(you, group, target, LABELS[target], {'score': group['score'], 'times': times_of(stats['frame'], group.pop('qt', None)), 'n': group['n']})
+        return await on_card_levels(analysis, cid, stats, target, None,
+                                    versus(you, group, target, LABELS[target], {'score': group['score'], 'times': times_of(stats['frame'], group.pop('qt', None)), 'n': group['n']}))
     e = await class_stats.entries.find_one({'cohort_id': cid, 'handle': target[5:]}, {'entry': 1, 'score': 1, 'handle': 1, 'user_id': 1})
     if not e or len(e['entry']['o']) != len(stats['frame']):
         return off('Is student ka data abhi jud raha hai. Thodi der mein dobara dekho.' if stats.get('pending') else 'Yeh student is paper ke leaderboard mein nahi mila.')
     group = Group(stats['frame'], stats.get('duration') or 0).add(e['entry'])
     name = (await names_for([e['user_id']])).get(e['user_id']) or class_stats.learner(e['handle'])
-    return versus(you, group.profile(you['maximum']), 'user', name,
-                  {'score': e['score'], 'handle': e['handle'], 'times': times_of(stats['frame'], group.times()), **rank_at(stats, e['score'])})
+    return await on_card_levels(analysis, cid, stats, 'user', e['entry'], versus(you, group.profile(you['maximum']), 'user', name, {
+        'score': e['score'], 'handle': e['handle'], 'times': times_of(stats['frame'], group.times()), **rank_at(stats, e['score'])}))
 
 
 async def notes_for(a, u):

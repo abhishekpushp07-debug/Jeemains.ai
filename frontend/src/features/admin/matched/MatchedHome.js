@@ -12,6 +12,7 @@ import MatchedPapers from './MatchedPapers';
 import MatchedIssues from './MatchedIssues';
 import MatchedSettings from './MatchedSettings';
 import MatchedAits from './MatchedAits';
+import MatchedLevels from './MatchedLevels';
 import '../../../choice.css';
 import '../../../matched.css';
 
@@ -37,6 +38,7 @@ export default function MatchedHome(){
   <header className="mt-head"><span className="ch-kicker dark">JEE MAIN · AITS × JEE MAIN 2027</span><h1>Matched</h1>
    <p className="ch-muted">Aapki files yahan aati hain, pehle dry run, phir aapke "Lagao" par lagti hain. Website par mock aate hi AI har sawaal ek baar padhta hai. Students ko abhi kuch nahi dikhta.</p></header>
   <Stats s={s}/>
+  {s.levels&&s.cards.total>0&&<MatchedLevels lv={s.levels} onGap={()=>setParams({tab:'issues',kind:'level'})}/>}
   {s.aits&&<MatchedAits a={s.aits} cards={s.cards} refresh={refresh}/>}
   {s.ai.note&&<p className="mt-note" data-testid="matched-ai-note">{s.ai.note}</p>}
   <nav className="mt-tabs" aria-label="Matched">{TABS.map(([k,l])=><button key={k} type="button" className={tab===k?'is-on':''} onClick={()=>setParams({tab:k})} data-testid={'matched-tab-'+k}>{l}</button>)}</nav>
@@ -45,7 +47,7 @@ export default function MatchedHome(){
   {tab==='mocks'&&<MatchedMocks/>}
   {tab==='cards'&&<MatchedCards/>}
   {tab==='papers'&&<MatchedPapers refresh={refresh}/>}
-  {tab==='issues'&&<MatchedIssues/>}
+  {tab==='issues'&&<MatchedIssues key={params.get('kind')||''}/>}
   {tab==='settings'&&<MatchedSettings s={s} refresh={refresh}/>}
  </div>;
 }

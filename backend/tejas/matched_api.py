@@ -1,9 +1,11 @@
 """Matched (AITS JEE Main), Super Admin routes. Owner only. Reads and writes only tejas_matched_* (and reads the website's papers and
 question records). Students see nothing of it yet."""
+import csv
+import io
 import re
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import Field
 
 from . import matched_ai as A
@@ -68,7 +70,7 @@ _OWN = 'owner_only_matched_admin_own_collections'
 CONTRACTS = {f'matched_api.{name}': (_OWN, tier, mode) for name, tier, mode in (
     ('summary_view', 'normal', 'read'), ('new_file', 'control', 'owner_file_hash_identity'), ('part', 'control', 'immutable_part_hash'),
     ('complete_file', 'control', 'leased_completion'), ('import_view', 'normal', 'read'), ('apply_import', 'control', 'leased_apply_single_flight'),
-    ('join_now', 'control', 'idempotent_recompute'), ('card_list', 'normal', 'read'), ('card_view', 'normal', 'read'),
+    ('join_now', 'control', 'idempotent_recompute'), ('card_list', 'normal', 'read'), ('card_export', 'normal', 'read'), ('card_view', 'normal', 'read'),
     ('edit_field', 'control', 'revision_checked_update'), ('unedit_field', 'control', 'revision_checked_update'), ('reread_card', 'control', 'idempotent_flag'),
     ('issue_list', 'normal', 'read'), ('issue_change', 'control', 'revision_checked_update'), ('ladder_view', 'normal', 'read'),
     ('paper_list', 'normal', 'read'), ('paper_new', 'control', 'upsert_by_paper'), ('paper_change', 'control', 'replace_fields_audited'),
@@ -147,10 +149,16 @@ async def join_now(u=Depends(owner)):
     return await S.join(u['id'])
 
 
-@router.get('/cards')
-async def card_list(mock: int | None = Query(None, ge=1, le=50), subject: str = Query('', max_length=20), state: str = Query('', max_length=20),
-                    flag: str = Query('', max_length=40), q: str = Query('', max_length=80), page: int = Query(1, ge=1, le=200), u=Depends(owner)):
+EXPORT = ('AITS ID', 'Mock', 'Q', 'Subject', 'Chapter', 'Topic', 'Subtopic', 'Difficulty /100', 'Level', 'Excel mein likha (A)', 'B Level /100', 'B ka level',
+          'Excel mein likha (B)', 'A-B level ka farq', 'Website')
+
+
+def _cards_filter(mock, subject, state, flag, q, level):
     f = {}
+    if level in R.LEVEL_KEYS:
+        f['brief.level'] = level
+    elif level == 'pending':
+        f['brief.level'] = None
     if mock:
         f['mock'] = mock
     if subject in R.SUBJECTS:
@@ -166,6 +174,37 @@ async def card_list(mock: int | None = Query(None, ge=1, le=50), subject: str = 
     if q.strip():
         rx = {'$regex': re.escape(q.strip()), '$options': 'i'}
         f['$or'] = [{'aits_id': rx}, {'brief.path1_chapter': rx}, {'brief.path1_topic': rx}, {'family.family': rx}]
+    return f
+
+
+def _cell(v):
+    """A sheet never runs a card's words as a formula."""
+    s = '' if v is None else str(v)
+    return "'" + s if s[:1] in ('=', '+', '-', '@', '\t', '\r') else s
+
+
+@router.get('/cards.csv')
+async def card_export(mock: int | None = Query(None, ge=1, le=50), subject: str = Query('', max_length=20), state: str = Query('', max_length=20),
+                      flag: str = Query('', max_length=40), q: str = Query('', max_length=80), level: str = Query('', max_length=20), u=Depends(owner)):
+    """The cards of the list's filter as one sheet: the score, its level, and beside it the band each workbook wrote."""
+    out = io.StringIO()
+    w = csv.writer(out)
+    w.writerow(EXPORT)
+    rows = S.col('cards').find(_cards_filter(mock, subject, state, flag, q, level), {'mock': 1, 'q': 1, 'aits_id': 1, 'brief': 1, 'difficulty': 1, 'link.state': 1, 'family.family': 1})
+    async for c in rows.sort([('mock', 1), ('q', 1)]).limit(5000):
+        b, d = c.get('brief') or {}, c.get('difficulty') or {}
+        w.writerow([_cell(x) for x in (c.get('aits_id'), c.get('mock'), c.get('q'), b.get('subject'), (c.get('family') or {}).get('family') or b.get('path1_chapter'), b.get('path1_topic'),
+                                       b.get('path1_subtopic'), b.get('difficulty'), b.get('band'), d.get('band_a'), d.get('imported_b'), R.band(d.get('imported_b')),
+                                       d.get('band_b'), R.level_gap(b.get('difficulty'), d.get('imported_b')), (c.get('link') or {}).get('state') or 'waiting')])
+    return Response('\ufeff' + out.getvalue(), media_type='text/csv; charset=utf-8',
+                    headers={'Content-Disposition': 'attachment; filename="Matched_cards_4_level.csv"', 'Cache-Control': 'private, no-store'})
+
+
+@router.get('/cards')
+async def card_list(mock: int | None = Query(None, ge=1, le=50), subject: str = Query('', max_length=20), state: str = Query('', max_length=20),
+                    flag: str = Query('', max_length=40), q: str = Query('', max_length=80), level: str = Query('', max_length=20),
+                    page: int = Query(1, ge=1, le=200), u=Depends(owner)):
+    f = _cards_filter(mock, subject, state, flag, q, level)
     total = await S.col('cards').count_documents(f)
     rows = await S.col('cards').find(f, {'mock': 1, 'q': 1, 'aits_id': 1, 'brief': 1, 'flags': 1, 'link.state': 1, 'read.state': 1, 'family.family': 1,
                                           'revision': 1, 'sources.A.at': 1, 'sources.B.at': 1}).sort([('mock', 1), ('q', 1)]).skip((page - 1) * PAGE).limit(PAGE).to_list(PAGE)

@@ -2,6 +2,7 @@ import React from 'react';
 import { TagChip, Meter, Info, mmss, pc } from './parts';
 import { Split } from './charts';
 import { explain } from './explain';
+import { LEVEL_CLASS } from '../LevelChip';
 
 const baar = n => (n === 1 ? 'Pehli baar khola' : n === 2 ? 'Doosri baar khola' : n === 3 ? 'Teesri baar khola' : `${n}vi baar khola`);
 const did = v => (!v.set ? 'jawab nahi diya, aage badhe' : v.set === 'Clear' ? 'jawab hata diya' : v.set.includes('→') ? `jawab badla ${v.set}` : `jawab diya ${v.set}`);
@@ -32,7 +33,7 @@ export function SolutionInsight({ q, an }) {
   return (
     <div className="a2-sol" data-testid="solution-insight">
       <div className="a2-solution-line" data-testid="solution-insight-line">
-        <b>Q{q.number}</b><span>{q.subject}</span>{q.topic && <span>{q.topic}</span>}<span>{copy.levels[q.difficulty]}</span>
+        <b>Q{q.number}</b><span>{q.subject}</span>{q.topic && <span>{q.topic}</span>}{copy.bands ? <span className={'lvl-word ' + (LEVEL_CLASS[q.band] || '')} data-testid="solution-insight-level">{copy.bands[q.band || 'unrated']}</span> : <span data-testid="solution-insight-level">{copy.levels[q.difficulty]}</span>}
         {q.visits > 1 && <span>{q.visits} baar dekha</span>}
         {q.changed && <span>Jawab badla {q.changed}</span>}
         {q.tag && <TagChip tag={q.tag} copy={copy} />}

@@ -439,14 +439,24 @@ def render(an, notes=None):
     # 6 Difficulty + Journey
     s.start(330)
     diff = an['difficulty']
-    s.h1('6. Difficulty', 'Easy sawaal chhootna sabse mehnga padta hai. Jahan students ka data kam hai wahan "Not rated" likha hai, andaaza nahi lagaya.')
-    s.table(['Level', 'Sawaal', 'Sahi', 'Galat', 'Chhode', 'Accuracy'],
-            [[L[l], x['count'], x['correct'], x['incorrect'], x['skipped'], pc(x['accuracy'])] for l, x in diff['all'].items() if x['count']], [130, 75, 75, 75, 75, 85])
-    s.para('Level kahan se aaya: ' + ', '.join(f'{n} sawaal {SOURCE.get(k, k)}' for k, n in diff['sources'].items()) + '.', 9, MUTE)
+    bands = diff.get('bands')   # this paper's level comes from each question's own card: four levels
+    if bands:
+        s.h1('6. Difficulty', 'Easy sawaal chhootna sabse mehnga padta hai. Level: Easy, Medium, Hard, Extremely hard.')
+        s.table(['Level', 'Sawaal', 'Sahi', 'Galat', 'Chhode', 'Accuracy'],
+                [[copy['bands'][l], x['count'], x['correct'], x['incorrect'], x['skipped'], pc(x['accuracy'])] for l in bands['order'] for x in [bands['all'][l]] if x['count']],
+                [130, 75, 75, 75, 75, 85])
+        said = [f'{n} sawaal: sawaal ke card se' if k == 'card' else f'{n} sawaal {SOURCE.get(k, k)}' for k, n in diff['sources'].items()]
+        if said:
+            s.para('Level kahan se aaya: ' + ', '.join(said) + '.', 9, MUTE)
+    else:
+        s.h1('6. Difficulty', 'Easy sawaal chhootna sabse mehnga padta hai. Jahan students ka data kam hai wahan "Not rated" likha hai, andaaza nahi lagaya.')
+        s.table(['Level', 'Sawaal', 'Sahi', 'Galat', 'Chhode', 'Accuracy'],
+                [[L[l], x['count'], x['correct'], x['incorrect'], x['skipped'], pc(x['accuracy'])] for l, x in diff['all'].items() if x['count']], [130, 75, 75, 75, 75, 85])
+        s.para('Level kahan se aaya: ' + ', '.join(f'{n} sawaal {SOURCE.get(k, k)}' for k, n in diff['sources'].items()) + '.', 9, MUTE)
     leak = diff['leak']
     s.para(f"Leak: {len(leak['wrong'])} Easy galat ({qn(leak['wrong'])}) aur {len(leak['skipped'])} Easy chhoote ({qn(leak['skipped'])}). Yahan se {leak['marks']} marks bach sakte the.")
     if diff['tough_solved']:
-        s.para(f"Tough jo aapne nikale: {qn(diff['tough_solved'])}.")
+        s.para(f"{'Hard aur Extremely hard sawaal' if bands else 'Tough'} jo aapne nikale: {qn(diff['tough_solved'])}.")
     trip, habits = an['journey'], an['habits']
     s.y += 8
     s.h1('7. Question Journey')
@@ -485,10 +495,10 @@ def render(an, notes=None):
     s.new()
     s.h1('8. Qs by Qs', 'Har sawaal ka poora hisaab. Class ke column tab bharte hain jab kaafi students ne paper diya ho.')
     s.table(['Q', 'Subject', 'Level', 'Aapka', 'Sahi', 'Result', 'Marks', 'Time', 'Par', 'Class avg', 'Topper', 'Class %', 'Tag'],
-            [[q['number'], q['subject'][:13], L[q['difficulty']], q['response'] or '-', q['answer'], RESULT.get(q['outcome'], '-'), q['marks'], mmss(q['time']),
+            [[q['number'], q['subject'][:13], copy['bands'][q['band'] or 'unrated'] if bands else L[q['difficulty']], q['response'] or '-', q['answer'], RESULT.get(q['outcome'], '-'), q['marks'], mmss(q['time']),
               mmss(q['par']), mmss((q['class'] or {}).get('avg_time')), mmss((q['class'] or {}).get('topper_time')), pc((q['class'] or {}).get('correct')),
               tags[q['tag']][0] if q['tag'] else '-'] for q in an['questions']],
-            [22, 54, 44, 32, 34, 38, 30, 42, 42, 44, 42, 36, 55], 7)
+            [22, 50, 56, 30, 32, 38, 28, 40, 40, 42, 40, 34, 63] if bands else [22, 54, 44, 32, 34, 38, 30, 42, 42, 44, 42, 36, 55], 7)
     return s.done()
 
 

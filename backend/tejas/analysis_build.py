@@ -4,7 +4,7 @@ import math
 from collections import Counter
 from .analysis import (ANALYSIS_VERSION, PACE_POINTS, Group, clock, stretches, visits, entry_of, frame_for, rows_of, rank_at,
                        performance, potential, next_three, journey, class_view, num, pct)
-from .analysis_rules import RULES, VERSION, TAGS, LEVELS, COPY
+from .analysis_rules import RULES, VERSION, TAGS, LEVELS, COPY, BANDS, BAND_NAMES, FOLD, UNFOLD
 from .scoring import canonical
 
 
@@ -157,7 +157,34 @@ def pace_split(rows, duration):
     return out
 
 
-def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=None, klass=None, student=None):
+def with_bands(frame, levels):
+    """The frame with the card's level on the questions that have one. Any other question keeps its own level and is shown under its band.
+    'default' (no card joined: shown as Medium) stays inside this module: a student's answer never says which questions those are."""
+    out = []
+    for f in frame:
+        hit = levels.get(f['id'])
+        out.append({**f, 'level': FOLD[hit[0]], 'ls': hit[1], 'band': hit[0]} if hit else {**f, 'band': UNFOLD.get(f['level'])})
+    return out
+
+
+def band_tables(rows):
+    """The Difficulty table by the four levels (and 'unrated' only when a question of the paper has no level at all)."""
+    order = list(BANDS) + (['unrated'] if any(r['band'] is None for r in rows) else [])
+    blank = lambda: {b: {'count': 0, 'correct': 0, 'incorrect': 0, 'skipped': 0} for b in order}   # noqa: E731
+    whole, by = blank(), {}
+    for r in rows:
+        for t in (whole, by.setdefault(r['subject'], blank())):
+            g = t[r['band'] or 'unrated']
+            g['count'] += 1
+            if r['outcome'] in g:
+                g[r['outcome']] += 1
+    for g in whole.values():
+        tried = g['correct'] + g['incorrect']
+        g.update(attempted=tried, accuracy=pct(g['correct'], tried))
+    return {'order': order, 'all': whole, 'by_subject': [{'name': name, 'levels': lv} for name, lv in by.items()]}
+
+
+def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=None, klass=None, student=None, levels=None):
     a, summary, questions = attempt, result['summary'], result['questions']
     by = {q['id']: q for q in questions}
     klass = klass or {'state': 'none'}
@@ -171,6 +198,9 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
     frame = (stats or {}).get('frame')
     if not frame or [f['id'] for f in frame] != [q['id'] for q in questions]:
         stats, frame = None, frame_for(questions, None, minutes, a['rules'], hints, rules)
+    if levels:   # {question id: (card level, 'card' | 'default')}: only where the owner's level switch is On. Without it nothing below differs.
+        frame = with_bands(frame, levels)
+    carded = bool(levels)
     least = rules['compare']['min_finishers']
     qstats = stats['q'] if stats and stats['n'] >= least else {}
     rows = [r for r in rows_of(entry, frame, rules) if r['o'] != 'u']
@@ -186,13 +216,14 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
         label = lambda v, q=q: (q.get('source_option_labels') or {}).get(v, v)
         was, final = (first.get(r['id']) or {}).get('normalized_value', ''), q.get('normalized_response') or ''
         table.append({'id': r['id'], 'number': q['number'], 'subject': r['subject'], 'topic': q.get('topic') or '', 'type': q['type'],
-                      'difficulty': r['level'], 'difficulty_source': r['ls'], 'response': label(final),
+                      'difficulty': r['level'], 'difficulty_source': 'card' if r['ls'] == 'default' else r['ls'], 'response': label(final),
                       'answer': ', '.join(str(label(v)) for v in (q.get('accepted_answers') or [q.get('answer')])),
                       'outcome': r['outcome'], 'marks': q['marks'], 'pos': r['pos'], 'neg': r['neg'], 'time': r['time'], 'par': num(r['par']),
                       'par_source': r['ps'], 'par_n': r['pn'], 'tag': r['tag'], 'marked': bool(q.get('marked')), 'seen': r['seen'],
                       'at': r['at'] if r['at'] >= 0 else None, 'look': look[r['id']],
                       'changed': f'{label(was)}→{label(final)}' if was and final and was != final else None,
-                      'visits': len(vq.get(r['id'], ())) if timed else None, 'class': class_view(qstats.get(r['id']), q, label)})
+                      'visits': len(vq.get(r['id'], ())) if timed else None, 'class': class_view(qstats.get(r['id']), q, label),
+                      **({'band': r['band']} if carded else {})})
     you = Group(frame, duration, rules).add(entry).profile(summary['maximum'])
     ranked = bool(stats) and bool(klass.get('ranked'))
     place = rank_at(stats, summary['score'], extra) if ranked else {}
@@ -243,6 +274,9 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
     x = rules['extra']
     more = time_more(rows, look, entry, you) if timed else {}
     unrated = sum(1 for r in rows if r['level'] == 'unrated')
+    bands = band_tables(rows) if carded else None
+    copy = {**COPY, 'bands': {b: BAND_NAMES.get(b, COPY['levels']['unrated']) for b in bands['order']},
+            'level_sources': {**COPY['level_sources'], 'card': 'card se'}} if bands else COPY
     sections = {'sections': summary['sections'], 'main': summary.get('main_block'), 'bonus': summary.get('bonus_block')} if summary.get('sections') else None
     return {
         'analysis_version': ANALYSIS_VERSION, 'rules_version': VERSION, 'attempt_id': a['id'], 'title': a.get('title'), 'exam': a.get('exam'),
@@ -251,7 +285,7 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
         'rules': {k: rules[k] for k in ('par', 'quality', 'difficulty', 'extra', 'potential', 'compare')},
         'paper': {'count': len(rows), 'minutes': minutes, 'duration': duration, 'block': size, 'not_opened_bonus': len(questions) - len(rows),
                   'marks': {'correct': pos, 'wrong': neg}},
-        'time_data': timed, 'copy': COPY, 'class': klass,
+        'time_data': timed, 'copy': copy, 'class': klass,
         'overview': {'score': summary['score'], 'maximum': summary['maximum'], 'percentage': summary.get('percentage'), **place,
                      'attempted': you['attempted'], 'correct': you['correct'], 'incorrect': you['incorrect'], 'skipped': you['skipped'],
                      'accuracy': you['accuracy'], 'time_used': you['time'], 'time_on_screen': you['on_screen'], 'subjects': you['subjects'],
@@ -272,9 +306,10 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
                  'blocks': blocks, 'pace': you['pace'], 'pace_split': pace_split(rows, duration),
                  'slowest': [r['id'] for r in sorted(rows, key=lambda r: -(r['time'] or 0))[:5] if r['time']] if timed else [], **more},
         'difficulty': {'all': you['difficulty'], 'by_subject': [{'name': name, 'levels': lv} for name, lv in levels.items()], 'leak': leak,
-                       'sources': dict(Counter(r['ls'] for r in rows)), 'class_n': (stats or {}).get('n', 0),
+                       'sources': dict(Counter(r['ls'] for r in rows if r['ls'] != 'default')), 'class_n': (stats or {}).get('n', 0),
                        'tough_solved': [r['id'] for r in rows if r['level'] == 'tough' and r['outcome'] == 'correct'],
-                       'unlock': {'have': klass.get('n', 0), 'need': least, 'unrated': unrated} if unrated else None},
+                       'unlock': {'have': klass.get('n', 0), 'need': least, 'unrated': unrated} if unrated else None,
+                       **({'bands': bands} if bands else {})},
         'journey': trip,
         'habits': {'changes': answer_changes(rows, by, first), 'streaks': streaks(rows), 'last': last_stretch(rows, entry, rules)},
         'questions': table,

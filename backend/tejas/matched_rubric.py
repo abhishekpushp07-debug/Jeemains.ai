@@ -15,7 +15,10 @@ RATINGS = ('difficulty',) + INPUTS + (
     'numerical_emphasis', 'graph_presence', 'visual_presence', 'graph_reasoning', 'directness', 'time_demand', 'shortcut_value',
     'chapter_integration', 'historical_chapter_significance', 'internal_repeat_strength', 'precision_and_constraints', 'numerical_entry',
     'taxonomy_evidence', 'printed_key_alignment', 'search_evidence_completeness')
-BANDS = ((40, 'Easy'), (55, 'Easy to medium'), (65, 'Medium'), (75, 'Medium to hard'), (80, 'Hard'), (85, 'Hard to extremely hard'), (100, 'Extremely hard'))
+LEVELS_RULE = 'levels-4-v1'
+LEVELS = ((37, 'easy', 'Easy'), (50, 'medium', 'Medium'), (59, 'hard', 'Hard'), (100, 'extremely_hard', 'Extremely hard'))   # 60 is Extremely hard
+LEVEL_KEYS = tuple(k for _, k, _ in LEVELS)
+LEVEL_NAME = {k: n for _, k, n in LEVELS}
 _ID = re.compile(r'AITS-M(\d{2})-Q(\d{2})')
 _DASH = re.compile('[\u2212\u2013\u2014\u2010\u2011]')
 
@@ -46,16 +49,22 @@ def difficulty(values):
     return (top + 50) // 100, top, []
 
 
-def band(value):
-    if value is None:
+def level(value):
+    """'easy' | 'medium' | 'hard' | 'extremely_hard' for a Difficulty 0..100, else None. The band a workbook wrote is never read for this."""
+    if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 100:
         return None
-    return next(name for top, name in BANDS if value <= top)
+    return next(key for top, key, _ in LEVELS if value <= top)
 
 
-def band_index(label):
-    """0..6 for a band name written in any case ('Easy to Medium' = 'Easy to medium'), else None."""
-    key = ' '.join(str(label or '').split()).casefold()
-    return next((i for i, (_, name) in enumerate(BANDS) if name.casefold() == key), None)
+def band(value):
+    """The level's name as the owner reads it ('Medium'), or None."""
+    return LEVEL_NAME.get(level(value))
+
+
+def level_gap(a, b):
+    """How many levels apart two Difficulty scores are, or None when one of them is missing."""
+    x, y = level(a), level(b)
+    return abs(LEVEL_KEYS.index(x) - LEVEL_KEYS.index(y)) if x and y else None
 
 
 def aits_id(mock, q):
