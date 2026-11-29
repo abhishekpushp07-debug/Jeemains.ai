@@ -29,6 +29,9 @@ TOPIC = ["Redox titration", "Redox titration", "Oxidation number", "Oxidation nu
 TYPE = ["Numerical", "Numerical", "Conceptual", "Conceptual", "Formula based", "Formula based", "Numerical", "Conceptual",
         "Conceptual", "Statement based", "Formula based", "Numerical", "Conceptual", "Statement based", "Numerical", "Formula based"]
 NCERT = {2: "NCERT ki line", 3: "NCERT ki line", 7: "NCERT ki line", 8: "NCERT example", 9: "NCERT ki line", 13: "NCERT example"}  # by place from 0
+# MADE UP as well: one of the four levels for each question (5 Easy, 5 Medium, 4 Hard, 2 Extremely hard), to show the
+# four levels in Analysis and Solutions. A real paper's levels come in the website's own analysis.
+LEVEL = ["easy", "medium", "easy", "hard", "medium", "extreme", "easy", "medium", "hard", "easy", "medium", "hard", "extreme", "easy", "medium", "hard"]
 JEE = {"text": "SAMPLE (made up): The oxidation number of chromium in $K_2Cr_2O_7$ is", "options": ["+3", "+6", "+7", "+12"], "correct": "B",
        "solution": "SAMPLE (made up): $2(+1) + 2x + 7(-2) = 0$, so $x = +6$."}
 
@@ -41,7 +44,7 @@ def body():
             tags["skill"] = ["Calculation", "Mole concept"]
         if i in NCERT:
             tags["ncert_line"] = NCERT[i]  # a name the app was never told about: shown under its own name
-        row = {"question_id": qid, "tags": tags}
+        row = {"question_id": qid, "tags": tags, "level": LEVEL[i]}
         if i == 1:
             row["notes"] = [{"title": "Common mistake", "text": "SAMPLE (made up): the n-factor of $K_2Cr_2O_7$ in acid is 6, not 3. Each Cr goes from +6 to +3 and there are two of them."}]
         if i == 2:

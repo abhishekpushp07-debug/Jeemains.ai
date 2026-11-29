@@ -84,10 +84,10 @@ export function Pills({ id, value, onChange, items }: { id: string; value: strin
   </ScrollView>;
 }
 
-export function Meter({ value, max = 100, tone = "brand", label, testID, height = 8 }: { value?: number | null; max?: number; tone?: Tone; label?: string; testID?: string; height?: number }) {
+export function Meter({ value, max = 100, tone = "brand", fill, label, testID, height = 8 }: { value?: number | null; max?: number; tone?: Tone; fill?: string; label?: string; testID?: string; height?: number }) {
   const share = Math.max(0, Math.min(100, (100 * (value || 0)) / (max || 1)));
   return <View testID={testID} accessibilityRole="progressbar" accessibilityLabel={label || `${value ?? 0} / ${max}`} style={[styles.meter, { height, borderRadius: height / 2 }]}>
-    <View style={{ width: `${share}%`, height: "100%", borderRadius: height / 2, backgroundColor: TONE[tone].fill }} />
+    <View style={{ width: `${share}%`, height: "100%", borderRadius: height / 2, backgroundColor: fill || TONE[tone].fill }} />
   </View>;
 }
 

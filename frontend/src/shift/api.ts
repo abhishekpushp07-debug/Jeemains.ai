@@ -3,15 +3,18 @@
 // chip, line and ribbon, the dates, the words of every state, the switches. The phone only draws what it is told.
 import { ApiError, BACKEND, api, clearRapidAccess, rapidAccess } from "@/src/api/client";
 import { useCached } from "@/src/useCached";
+import { Level, readLevel } from "@/src/analysis/levels";
 
 // ---- The session screen (GET /api/shift/session, signed-in students) ------------------------------------------------
 export type ShiftPaper = { set_id: string; source: "memory" | "official"; count: number; of: number | null; minutes: number | null; maximum: number | null };
 /** The student's first finished attempt: the ranked one. `rank`/`n` null until the leaderboard is ready. */
 export type ShiftFirst = { score: number; maximum: number | null; rank: number | null; n: number | null };
 export type ShiftMine = { action: "start" | "resume" | "result"; attempt_id: string; result_id: string; attempts: number; first: ShiftFirst | null };
+/** One level of the card's strip: how many of the paper's questions the website counted as that level. */
+export type ShiftLevel = { key: Level; name: string; n: number };
 export type Shift = {
   id: string; n: number; time: string; starts_at: number; state: "before" | "waiting" | "paper"; label: string; note: string;
-  paper: ShiftPaper | null; mine: ShiftMine | null; matched: number;
+  paper: ShiftPaper | null; mine: ShiftMine | null; matched: number; levels: ShiftLevel[];
 };
 export type ShiftDay = { day: string; label: string; weekday: string; today: boolean; shifts: Shift[] };
 export type ShiftSession = {
@@ -39,6 +42,16 @@ function cleanMine(m: any): ShiftMine | null {
   return { action: m.action, attempt_id, result_id, attempts: whole(m.attempts) || 0, first };
 }
 
+/** The strip of a paper's levels: each level once, with its word and a whole number; nothing unless one is above 0. */
+function cleanLevels(v: unknown): ShiftLevel[] {
+  const out: ShiftLevel[] = [];
+  for (const l of Array.isArray(v) ? v.slice(0, 8) : []) {
+    const key = readLevel(l?.key), name = str(l?.name, 16);
+    if (key && name && Number.isInteger(l.n) && l.n >= 0 && l.n <= 300 && !out.some(x => x.key === key)) out.push({ key, name, n: l.n });
+  }
+  return out.some(l => l.n > 0) ? out : [];
+}
+
 /** Whatever cannot be drawn rightly is left out: a shift without its id or words, a paper without its id. */
 function cleanShift(s: any): Shift | null {
   const id = str(s?.id, 20), label = str(s?.label, 80);
@@ -46,7 +59,7 @@ function cleanShift(s: any): Shift | null {
   const paper = s.state === "paper" ? cleanPaper(s.paper) : null;
   if (s.state === "paper" && !paper) return null;
   return { id, n: whole(s.n) || Number(id.slice(-1)), time: str(s.time, 30), starts_at: num(s.starts_at) || 0, state: s.state, label,
-    note: str(s.note, 80), paper, mine: paper ? cleanMine(s.mine) : null, matched: whole(s.matched) || 0 };
+    note: str(s.note, 80), paper, mine: paper ? cleanMine(s.mine) : null, matched: whole(s.matched) || 0, levels: paper ? cleanLevels(s.levels) : [] };
 }
 
 function clean(d: any): ShiftSession {

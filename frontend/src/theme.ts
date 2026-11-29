@@ -214,6 +214,10 @@ const dark = {
   // Home's Misfire card is that blood red with white words: a deeper rim carries its row of lights, and its name is in
   // glossy yellow (deep yellow letters, their upper half paler, a dark shade under them).
   custom_misfireRim: "#5C060D", custom_glossYellow: "#FFC61A", custom_glossYellowHi: "#FFF3A6", custom_glossYellowShade: "rgba(45,3,7,0.6)",
+  // Misfire's "Naya mock banao": baby sky blue into teal, glossy. Its words are a deep navy (8.4 : 1 on the teal, 11.7 : 1
+  // on the sky blue) and its small line a deep teal (5.4 : 1 or more); the round badge is white glass with a white line.
+  custom_mockSky: "#BDE8FF", custom_mockTeal: "#3DD6C6", custom_mockDeep: "#0E8F86", custom_mockInk: "#06283D", custom_mockSoft: "#0E4A57",
+  custom_mockGlass: "rgba(255,255,255,0.5)", custom_mockLine: "rgba(255,255,255,0.9)",
   // "Matched" (the JEE Main questions that matched ours): sun yellow into amber into bright orange. Its words, numbers
   // and button are a deep brown (5.4 : 1 on the orange, 11 : 1 on the yellow); its name is that brown, glossy (a lighter
   // upper half, a pale shade under it). Chips and the facts row are white glass; fireworks are rose, violet, teal, red
@@ -406,6 +410,8 @@ export const seriesEdge = ["#FF2D4A", "#FFC857", "#FF7A93", "#FF2D4A"] as const;
 export const fireEdge = ["#FFC233", "#FF5A1F", "#FFF1D6", "#FFC233"] as const;
 // Five colours that run round the blood-red "Analysis" button on the series day cards: ruby, gold, white, rose, flame.
 export const bloodEdge = ["#FF2D4A", "#FFC857", "#FFFFFF", "#FF7A93", "#FF8A3D"] as const;
+// Five colours that run round Misfire's sky-blue "Naya mock banao": aqua, teal, white, light peach, gold.
+export const mockEdge = ["#5CE1E6", "#0FA3A3", "#FFFFFF", "#FFD3B6", "#FFC857"] as const;
 // The gold that runs slowly round the Analysis report card's ruby folder: pale gold, gold, antique gold, light gold.
 export const rubyGoldEdge = ["#FFF2B8", "#E9C46A", "#8A5806", "#FFE6A3", "#FFF2B8"] as const;
 // All India Rapid: one fire world (blazing smoke behind a dark ridge, black silhouettes on it) for all five card scenes.

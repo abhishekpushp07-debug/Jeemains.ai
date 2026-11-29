@@ -21,27 +21,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import workspace
 
 
-def paper(set_id, source, count, of=75, minutes=180, maximum=300, mine=None):
+def paper(set_id, source, count, levels, of=75, minutes=180, maximum=300, mine=None):
+    """`levels`: how many of its questions are Easy, Medium, Hard, Extremely hard (MADE UP, for the card's strip)."""
     return {"set_id": set_id, "source": source, "count": count, "of": of, "minutes": minutes, "maximum": maximum,
-            "title": "Sample · " + set_id, "mine": mine or {}}
+            "title": "Sample · " + set_id, "levels": dict(zip(("easy", "medium", "hard", "extreme"), levels)), "mine": mine or {}}
 
 
 SAMPLES = {
     # A part of the paper, not yet taken: "MEMORY BASED · 62 / 75 sawaal", Start.
-    "2027-01-20-s1": paper("jee-main-pyq-2026-04-08-s2", "memory", 62, minutes=149, maximum=248),
+    "2027-01-20-s1": paper("jee-main-pyq-2026-04-08-s2", "memory", 62, (18, 24, 13, 7), minutes=149, maximum=248),
     # The whole paper, taken twice: the first attempt's score and its All India rank, Result + Re-attempt.
-    "2027-01-20-s2": paper("jee-main-pyq-2026-04-06-s1", "memory", 75, mine={
+    "2027-01-20-s2": paper("jee-main-pyq-2026-04-06-s1", "memory", 75, (22, 28, 16, 9), mine={
         "attempt": {"id": "sample-attempt-0002", "status": "completed", "resumable": False}, "latest_result_id": "sample-attempt-0002",
         "attempt_count": 2, "first": {"score": 172, "maximum": 300, "rank": 123, "n": 4560}}),
     # NTA's paper, the first attempt marked but its rank not ready yet.
-    "2027-01-21-s1": paper("jee-main-pyq-2026-04-06-s2", "official", 75, mine={
+    "2027-01-21-s1": paper("jee-main-pyq-2026-04-06-s2", "official", 75, (20, 30, 15, 10), mine={
         "attempt": {"id": "sample-attempt-0003", "status": "completed", "resumable": False}, "latest_result_id": "sample-attempt-0003",
         "attempt_count": 1, "first": {"score": 201.5, "maximum": 300, "rank": None, "n": None}}),
     # 70 of 75 recalled, an attempt running: Resume.
-    "2027-01-21-s2": paper("jee-main-pyq-2026-04-05-s1", "memory", 70, minutes=169, maximum=280, mine={
+    "2027-01-21-s2": paper("jee-main-pyq-2026-04-05-s1", "memory", 70, (21, 26, 15, 8), minutes=169, maximum=280, mine={
         "attempt": {"id": "sample-attempt-0004", "status": "active", "resumable": True}, "latest_result_id": None, "attempt_count": 1, "first": None}),
     # NTA's paper, not yet taken.
-    "2027-01-22-s1": paper("jee-main-pyq-2026-04-05-s2", "official", 75),
+    "2027-01-22-s1": paper("jee-main-pyq-2026-04-05-s2", "official", 75, (24, 27, 14, 10)),
 }
 
 

@@ -27,7 +27,7 @@ def when(text):
 
 def test_a_paper_row_is_shaped_or_left_out():
     sid, paper = sp.shape_paper(row(secret="x"))
-    assert sid == "2027-01-21-s1" and paper == {"set_id": "set-000001", "source": "memory", "count": 62, "of": 75, "minutes": 149, "maximum": 248, "title": "", "note": "", "updated_at": 1800000000}
+    assert sid == "2027-01-21-s1" and paper == {"set_id": "set-000001", "source": "memory", "count": 62, "of": 75, "minutes": 149, "maximum": 248, "title": "", "note": "", "levels": None, "updated_at": 1800000000}
     assert sp.shape_paper(row(source="OFFICIAL", count=75.0, of=None))[1]["source"] == "official"
     assert sp.shape_paper(row(of=60))[1]["of"] is None  # "of" below the count: not shown
     for bad in (row(shift="2027-02-30-s1"), row(shift="21-01-2027-s1"), row(shift="2027-01-21-s0"), row(set_id="x"), row(source="guess"),
@@ -40,6 +40,30 @@ def test_a_paper_row_is_shaped_or_left_out():
         assert sp.shape_first({"score": bad}) is None and sp.shape_first({"score": 4, "rank": bad, "n": 9})["rank"] is None
         assert sp.shape_mine(row(attempt_count=bad))["attempts"] == 0
     assert sp.site_list({"renamed": []}) is None and sp.site_list({"papers": []}) == []  # no list at all = no answer
+
+
+def test_the_level_strip_of_a_card():
+    """How many questions of each of the four levels a paper has: the website counts, this server only carries."""
+    paper = sp.shape_paper(row(levels={"easy": 18, "Medium": 24.0, "hard": 13, "extreme": 7, "unrated": 4, "total": "x"}))[1]
+    assert paper["levels"] == {"easy": 18, "medium": 24, "hard": 13, "extreme": 7}
+    assert sp.shape_paper(row(levels={"Extremely hard": 2, "easy": 0}))[1]["levels"] == {"easy": 0, "medium": 0, "hard": 0, "extreme": 2}  # the long name too
+    assert sp.shape_paper(row(levels={"easy": 60, "hard": 2}))[1]["levels"] == {"easy": 60, "medium": 0, "hard": 2, "extreme": 0}  # fewer than the paper: some have no level
+    for bad in (None, [], "20", 7, {}, {"easy": 0, "medium": 0}, {"easy": 60, "hard": 3}, {"easy": -1, "hard": 5}, {"easy": 1.5}, {"easy": "20"}, {"easy": True},
+                {"easy": float("nan")}, {"unknown": 9}, {7: 3}):
+        assert sp.shape_paper(row(levels=bad))[1]["levels"] is None, bad  # the paper stays, without a strip
+    again = sp.shape_paper({**paper, "shift": "2027-01-21-s1"})[1]
+    assert again["levels"] == paper["levels"]  # what this server keeps reads back the same
+    b = sp.build(JAN, {"2027-01-21-s1": paper, "2027-01-21-s2": sp.shape_paper(row(shift="2027-01-21-s2"))[1]}, None, {}, when("2027-01-23 10:00"))
+    with_strip, without, no_paper = [s for d in b["days"] for s in d["shifts"] if s["id"] in ("2027-01-21-s1", "2027-01-21-s2", "2027-01-22-s1")]
+    assert with_strip["levels"] == [{"key": "easy", "name": "Easy", "n": 18}, {"key": "medium", "name": "Medium", "n": 24}, {"key": "hard", "name": "Hard", "n": 13},
+                                    {"key": "extreme", "name": "Ext. hard", "n": 7}]
+    assert without["levels"] == [] and no_paper["levels"] == [] and no_paper["paper"] is None
+    old = sp.LEVEL_STRIP
+    try:
+        sp.LEVEL_STRIP = False  # the owner's switch
+        assert sp.build(JAN, {"2027-01-21-s1": paper}, None, {}, when("2027-01-23 10:00"))["days"][1]["shifts"][0]["levels"] == []
+    finally:
+        sp.LEVEL_STRIP = old
 
 
 def test_the_students_own_state():

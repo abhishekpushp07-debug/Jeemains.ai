@@ -8,6 +8,7 @@ import { An, TONE, mmss, pc, r1 } from "./format";
 import { B, Block, ChipButton, EmptyLine, Grid, Locked, Pills, StatRow, Tile, Tiles } from "./parts";
 import { Bars, Lines } from "./charts";
 import { useBoard } from "./Leaderboard";
+import { CompareRow, compareRows, useLevels } from "./levels";
 
 const TARGETS: [string, string][] = [["topper", "Topper"], ["top10", "Top 10%"], ["average", "Class average"]];
 
@@ -60,13 +61,13 @@ const Key = ({ label }: { label: string }) => (
   </View>
 );
 
-function Gap({ c, an }: { c: any; an: An }) {
+function Gap({ c, an, levels }: { c: any; an: An; levels: CompareRow[] }) {
   const top = c.by_subject.find((s: any) => s.gap > 0);
-  const hard = [...c.by_difficulty].filter((d: any) => d.you != null && d.them != null).sort((a: any, b: any) => (b.them - b.you) - (a.them - a.you))[0];
+  const hard = levels.filter((d): d is CompareRow & { you: number; them: number } => d.you != null && d.them != null).sort((a, b) => (b.them - b.you) - (a.them - a.you))[0];
   const t = c.split_total || { volume: 0, quality: 0 };
   const lines = [
     top ? <T key="s" size={13} color={colors.custom_softText}>Subject: <B>{top.name}</B> mein {top.gap} marks ka gap (aap {top.you}, {c.label} {top.them}).</T> : null,
-    hard && hard.them > hard.you ? <T key="d" size={13} color={colors.custom_softText}>Difficulty: <B>{an.copy.levels[hard.level]}</B> sawaalon par Accuracy aap {pc(hard.you)}, {c.label} {pc(hard.them)}.</T> : null,
+    hard && hard.them > hard.you ? <T key="d" size={13} color={colors.custom_softText}>Difficulty: <B>{hard.name}</B> sawaalon par Accuracy aap {pc(hard.you)}, {c.label} {pc(hard.them)}.</T> : null,
     c.gap > 0 ? <T key="g" size={13} color={colors.custom_softText}>Kul gap {c.gap} marks: <B>{r1(t.volume)}</B> zyada attempts se, <B>{r1(t.quality)}</B> behtar accuracy se.</T> : null,
   ].filter(Boolean);
   return <Block id="compare-gap" kicker="GAP KA POST-MORTEM" title="Gap sabse bada kahan hai" note="Volume = unhone zyada sawaal attempt kiye. Quality = har attempt par unke marks zyada bane.">
@@ -86,9 +87,10 @@ function Gap({ c, an }: { c: any; an: An }) {
 
 /** You against a student or a group. Totals and averages only: the other student's answers never reach the phone. */
 export function CompareBody({ an, part }: { an: An; part: string }) {
-  const c = an.compare;
+  const c = an.compare, lv = useLevels(an);
   if (!c) return null;
   if (!c.available) return <Locked id="compare" testID="a2-compare-off" icon="account-group-outline" title="Compare abhi nahi khula" text={c.reason} />;
+  const levels = compareRows(an, lv);
   const you = an.you, them = c.profile, mine = an.overview || {}, show = (k: string) => HAS[k].includes(part);
   const theirs: Record<string, any> = Object.fromEntries(them.subjects.map((s: any) => [s.name, s]));
   const duo = [{ name: "Aap", tone: "brand" as const }, { name: c.label as string, tone: "warn" as const }];
@@ -102,7 +104,7 @@ export function CompareBody({ an, part }: { an: An; part: string }) {
         <Tile id="compare-time" label="Time" value={mmss(you.time)} sub={`${c.label}: ${mmss(them.time)}`} />
       </Tiles>
     </Block> : null}
-    {show("gap") ? <Gap c={c} an={an} /> : null}
+    {show("gap") ? <Gap c={c} an={an} levels={levels} /> : null}
     {show("subjects") ? <Block id="compare-subjects" kicker="SUBJECT-WISE" title="Subject-wise: aap vs woh" action={<Key label={c.label} />}>
       <Bars testID="a2-compare-subject-chart" height={210} data={c.by_subject.map((s: any) => ({ label: shortSubject(s.name), values: [s.you, s.them] }))} series={duo} />
       <View testID="a2-compare-subject-table" style={{ gap: 8 }}>
@@ -128,7 +130,8 @@ export function CompareBody({ an, part }: { an: An; part: string }) {
         : <EmptyLine>Is paper par Pace curve uplabdh nahi hai.</EmptyLine>}
     </Block> : null}
     {show("difficulty") ? <Block id="compare-difficulty" kicker="DIFFICULTY" title="Difficulty par Accuracy: aap vs woh">
-      <Grid testID="a2-compare-difficulty-table" first={1.4} head={["Level", "Aap", c.label]} rows={c.by_difficulty.map((d: any) => ({ key: d.level, cells: [an.copy.levels[d.level], pc(d.you), pc(d.them)] }))} />
+      {/* A long name ("Extremely hard") gets a wider first column, so it is never cut on a small phone. */}
+      <Grid testID="a2-compare-difficulty-table" first={levels.some(d => (d.name || "").length > 10) ? 2 : 1.4} head={["Level", "Aap", c.label]} rows={levels.map(d => ({ key: d.key, cells: [d.name, pc(d.you), pc(d.them)] }))} />
     </Block> : null}
   </View>;
 }

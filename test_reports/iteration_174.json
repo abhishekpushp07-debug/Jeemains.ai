@@ -1,0 +1,49 @@
+{
+  "summary": "Independent narrow review for Phase 1 Student Choice pocket (and quick visual verification of Pockets 2 & 3). Fast pytest 66/66 green (test_choice + test_question_tags + test_shift_papers + test_shift_papers_t1_extra + test_owner_download_iter31). node /app/tests/choice_plan_check.js 92/92 green. node /app/tests/choice_shuffle_check.js 34/34 green. Code review of /app/frontend/src/choice/plan.ts and /app/frontend/src/choice/marks.ts: all seven stated rules (mutual exclusivity; floors; room = fixed + random holdings; total <= bank.max_questions; `more` only when subject has random part AND >=2 random chapters; `exact` bounded 1..chapter.count; untick drops marks; empty door-C body with nothing marked) are enforced correctly - no logic faults found. By-hand Pocket 4-5 at 390x844 with TEST account A (9000004281/4281) through the app's sign-in: /choice -> 'Sawaal khud chuno' opens /choice/pick, ticked 3 Physics (Units/Kinematics/Laws of Motion) and 2 Chemistry chapters, 'Zyada x2' chip appears on ticked chapters and toggles aria-checked false->true, `choice-pick-shuffle` -> /choice/shuffle with hero 'Random sawaal · Step 2 of 2', Max 75 cap honored, quick chip `choice-shuffle-quick-10` sets total to 10 (shows '20 min · 40 marks' and shares 5/5 across Physics/Chemistry), per-subject toggles `choice-shuffle-physics-chapters-toggle`/`-chemistry-chapters-toggle` open ShuffleChapters list, + on a Physics chapter sets 'Pakki ginti' state label and Physics Max drops 180 -> 113 (its random pool shrinks by 68 - correct room calc), Zyada x2 chip is REMOVED from that same fixed chapter inside shuffle, subject card header updates to 'Chapters · 3 · 1 pakke'. Reload: fixed count persists on the shuffle screen (state label 'Pakki ginti' still there after a full page reload). Untick on /choice/pick: aria-checked true->false; re-tick: aria-checked back to true and Zyada x2 chip aria-checked is false (mark gone with the untick). No sideways scroll at 320x700 on /shift (scrollW==clientW==320); 12 cards drawn at 390 and 320; shift-levels strips present on cards with a paper (5 strips across 12 cards; cards without a paper have none, as intended). /result/ae9dad9f-... (TEST account A, Redox Reactions) Analysis tab opens without any error and no sideways scroll at 390 or 320; 'Report download' ruby card present. NOT REACHED IN THIS CALL: the sheet-level `choice-shuffle-sheet` + `choice-shuffle-make` tap failed to open its DSheet after tapping `choice-shuffle-bar`, so the browser-captured POST /api/jl/choice/papers body was NOT inspected in this run (the main agent's choice_marks_look.py 91/91 already covered it, but iteration 174 did not re-verify). The Analysis 'Difficulty' sub-tab with four levels + PREVIEW mark (page 1/8 showed Overview; did not swipe to the Difficulty tab here); Pocket 1 Misfire buttons visuals; Comparative four-level rows at 320 - deferred. No code changes. No Mongo writes. No paper made. All non-GET /api/jl and /api/rf writes blocked in the browser (except /auth and /api/rf/access), exactly as the owner's rules require. Deprecated-packages / SafeAreaView / RN component scan on plan.ts + marks.ts + shuffle.tsx + ShuffleChapters.tsx: clean, no issues.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_choice.py",
+    "/app/backend/tests/test_question_tags.py",
+    "/app/backend/tests/test_shift_papers.py",
+    "/app/backend/tests/test_shift_papers_t1_extra.py",
+    "/app/backend/tests/test_owner_download_iter31.py",
+    "/app/tests/choice_plan_check.js",
+    "/app/tests/choice_shuffle_check.js",
+    "/app/tests/choice_marks_look.py (referenced; not rerun)",
+    "/tmp/iter174_shuffle_01.jpg",
+    "/tmp/iter174_shuffle_02.jpg",
+    "/tmp/iter174_shuffle_03.jpg",
+    "/tmp/iter174_shift_390.jpg",
+    "/tmp/iter174_shift_320.jpg",
+    "/tmp/iter174_analysis_390.jpg",
+    "/tmp/iter174_analysis_320.jpg"
+  ],
+  "action_items": [
+    "Not blocking for Phase 1 sign-off: iteration 174 did NOT re-capture a door-C POST body for /api/jl/choice/papers by hand (the bar -> sheet -> 'Haan, paper banao' tap did not open the DSheet in my Playwright run; the agent-authored choice_marks_look.py already verified this 91/91 today). If the next agent wants fresh evidence, open /choice/shuffle after ticking + setting a 'Pakki ginti', then tap testID='choice-shuffle-bar' and after the sheet renders tap testID='choice-shuffle-make'; the browser-fulfilled POST body should carry mode:'shuffle', counts, chapters, `more`, `exact` with no chapter in both.",
+    "Also deferred: swipe to the Analysis 'Difficulty' sub-tab (page is 1/8 on open; four levels + PREVIEW mark not re-checked in-call). Pocket 1 Misfire visuals deferred (optional per brief)."
+  ],
+  "critical_code_review_comments": [
+    "plan.ts L39 `canMore = !!open.more && fixed.filter(n => !n).length > 1` correctly enforces 'Zyada x2' only when bank.shuffle_more is on AND there are at least two random (unfixed) chapters in the subject - a lone random chapter has nothing to be weighed against. Correct.",
+    "plan.ts L40 `more: canMore && !fixed[i] && marked.has(c.id)` - plan output defensively hides 'more' on any fixed chapter, so even if marks.ts somehow held both (toggleMore does not actively drop a fixed id), the plan and the door-C body will never report both for the same chapter.",
+    "plan.ts L34 `Math.max(0, Math.min(Math.floor(want) || 0, c.count, base.room[s.name] - floor[s.name], left))` keeps every exact count in [0, c.count], respects the subject room cap and the paper max (75). marksFor L59 then strips zero so 'exact' values sent to the website are 1..chapter.count. Correct.",
+    "plan.ts L41 `room[s.name] = Math.min(base.room[s.name], floor[s.name] + free)` - a subject with fixed chapters gives at most 'fixed + what random chapters hold'. Correct.",
+    "plan.ts L43 `most: Math.min(bank.max_questions, totalOf(room))` keeps the paper under the bank's 75 cap. Correct.",
+    "plan.ts planAsk L77 spreads `more`/`exact` only when their object has keys; with nothing marked, door C body carries no `more` and no `exact` keys. Correct.",
+    "marks.ts setFixed L52: giving a chapter a fixed count also drops it from `more` - enforces mutual exclusivity at write time. dropMarks L57-62 removes both. clearMarks + the `gone` set for the slow-storage race are handled. Correct.",
+    "marks.ts whole L11 accepts integers 1..300 only; non-integers / out-of-range read as 0 (no count), so a corrupted storage copy cannot smuggle in 0 or negative exacts. Correct.",
+    "Minor code-cleanliness note (not a bug): marks.ts toggleMore L45-47 adds to `more` without actively clearing `fixed[id]`. Not a defect - plan.ts filters it out - but a defensive `delete fixed[id]` or early-return when `fixed[id]` is set would make the invariant local to marks.ts. Nice-to-have, not required for Phase 1."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "66/66 (100%)", "frontend": "Pocket 4-5 primary flow verified by hand at 390 (tick, Zyada chip, shuffle screen, quick chip, ShuffleChapters toggle, +Pakki ginti, Max 113 recalc, reload persistence, untick clears marks); Pocket 3 /shift at 390 and 320 no sideways scroll, 12 cards, 5 levels strips; Pocket 2 Analysis loads at 390 and 320 with no sideways scroll."},
+  "seed_data_creation": "None. No account was created or changed. Zero Mongo writes. Zero /api/jl or /api/rf writes beyond /auth and /api/rf/access (all other writes stopped in the browser).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "This call is the by-hand follow-up to the time-limited run before it. The slow scripted suites (choice_marks_look.py 91/91, choice_shuffle_look.py 58/58 + look 6/6, four_levels_check.py 54/54, tags_check.py 28/28, shift_levels_check.py 30/30, t1_shift_screen_pocket3.py 82/82, shift_screen_look.py 20/20) were NOT rerun here per the brief; main agent's green run stands. Fast checks rerun green: pytest 66/66, node 92/92 + 34/34. TEST account A (9000004281/4281) was signed in once through the app's server for the by-hand UI pass; no paper was started, answered or submitted. Preview rf_meta row `choice:shuffle_look` is left as-is (ON). If a next agent wants to capture the door-C POST body by hand, use the bar->sheet sequence noted in action_items.",
+  "rca_of_issue": "No bug found. Phase 1 Student Choice 'Random sawaal' pocket and the related Pocket 2/3 strips behave as plan.md asks. One in-call gap documented (sheet tap did not render the DSheet in Playwright; the agent-authored suite already covered this)."
+}

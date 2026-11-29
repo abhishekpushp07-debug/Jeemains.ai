@@ -4,9 +4,11 @@ import { T } from "@/src/components/ui";
 import { colors, space } from "@/src/theme";
 import { An, Q, mmss, pc } from "./format";
 import { TagChip } from "./parts";
+import { useLevels } from "./levels";
 
 /** Above a solution: the student's time on this question against Par and against the class. */
-export function SolutionInsight({ q, copy }: { q?: Q; copy: An["copy"] }) {
+export function SolutionInsight({ q, an }: { q?: Q; an: An }) {
+  const lv = useLevels(an), copy = an.copy;
   if (!q) return null;
   const c = q.class;
   const facts: [string, string][] = [];
@@ -19,7 +21,7 @@ export function SolutionInsight({ q, copy }: { q?: Q; copy: An["copy"] }) {
   if (q.changed) facts.push(["changed", `Jawab badla ${q.changed}`]);
   return <View testID="solution-insight-line" style={styles.line}>
     <View style={styles.head}>
-      <T size={11.5} w="bold" color={colors.custom_softText} numberOfLines={1} style={{ flexShrink: 1 }}>{q.subject} · {copy.levels[q.difficulty] || "—"}</T>
+      <T size={11.5} w="bold" color={colors.custom_softText} numberOfLines={1} style={{ flexShrink: 1 }}>{q.subject} · {lv.name(q)}</T>
       {q.tag ? <TagChip tag={q.tag} copy={copy} /> : null}
     </View>
     {facts.length ? <View style={styles.facts}>

@@ -64,6 +64,11 @@ NOTES: dict = {}
 # The All India rank on a shift card ("#123 / 4,560"), and the expected JEE Main rank on the Rank Card (complete papers only).
 RANK_CHIP = True
 EXPECTED_RANK = True
+# The thin strip on a shift card: how many of the paper's questions are Easy, Medium, Hard and Extremely hard. The
+# website counts them (a paper's row carries `levels`); a paper it sends none for has no strip. False = never shown.
+# The words are short so the four stay on one line of a phone.
+LEVEL_STRIP = True
+LEVEL_WORDS = {"easy": "Easy", "medium": "Medium", "hard": "Hard", "extreme": "Ext. hard"}
 # Every word the screens show for a state, so it can be changed without a new build.
 WORDS = {
     "before": "Paper shift ke baad aayega",
@@ -82,6 +87,8 @@ SITE_PATH = "shift-papers"
 
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SOURCES = ("memory", "official")
+LEVELS = ("easy", "medium", "hard", "extreme")  # the four levels, as the phone reads them (frontend/src/analysis/levels.ts)
+LEVEL_KEYS = {"easy": "easy", "medium": "medium", "moderate": "medium", "hard": "hard", "tough": "hard", "extreme": "extreme", "extremelyhard": "extreme"}
 STATUSES = ("active", "expired", "completed", "grading", "submitted")
 MAX_ROWS, WINDOW_DAYS = 200, 7  # a shift up to a week around the session's dates belongs to it
 SITE_EVERY, MINE_TTL = 120, 20
@@ -124,6 +131,30 @@ def shift_id(value) -> str:
     return value
 
 
+def shape_levels(value, count: int):
+    """How many of a paper's questions are of each level, as the website counted them: {"easy": 20, "medium": 30,
+    "hard": 15, "extreme": 10}. None (no strip on the card) unless every number is a whole one from 0, at least one is
+    above 0 and together they are no more than the paper's questions. A name that is not a level is left out."""
+    if not isinstance(value, dict):
+        return None
+    out = dict.fromkeys(LEVELS, 0)
+    for raw, n in value.items():
+        key = LEVEL_KEYS.get(re.sub(r"[^a-z]", "", raw.lower())) if isinstance(raw, str) else None
+        if not key:
+            continue
+        n = _whole(n, 0, 300)
+        if n is None:
+            return None
+        out[key] += n
+    return out if 0 < sum(out.values()) <= count else None
+
+
+def level_strip(paper) -> list:
+    """The strip as the card draws it: the four levels in order, each with its word and its number."""
+    counts = paper.get("levels") if paper and LEVEL_STRIP else None
+    return [{"key": k, "name": _text(LEVEL_WORDS.get(k), 16) or k.capitalize(), "n": counts[k]} for k in LEVELS] if counts else []
+
+
 def shape_paper(row):
     """The paper a shift has now: (shift id, paper), or None when the row is not a usable paper."""
     if not isinstance(row, dict):
@@ -135,7 +166,8 @@ def shape_paper(row):
         return None
     return sid, {"set_id": set_id, "source": source, "count": count, "of": of if of and of >= count else None,
                  "minutes": _whole(row.get("minutes"), 1, 1000), "maximum": _whole(row.get("maximum"), 1, 2000),
-                 "title": _text(row.get("title"), 160), "note": _text(row.get("note"), 80), "updated_at": _stamp(row.get("updated_at"))}
+                 "title": _text(row.get("title"), 160), "note": _text(row.get("note"), 80), "levels": shape_levels(row.get("levels"), count),
+                 "updated_at": _stamp(row.get("updated_at"))}
 
 
 def shape_first(value):
@@ -247,6 +279,7 @@ def build(session, papers: dict, mine, counts: dict, now: datetime, notice: str 
             state = "paper" if paper else "before" if stamp < (ends or starts) else "waiting"
             shifts.append({"id": sid, "n": n, "time": slot[2] if slot else "", "starts_at": starts, "ends_at": ends, "state": state,
                            "label": label_of(paper, state), "note": _text(NOTES.get(sid), 80) or (paper or {}).get("note", ""), "paper": paper,
+                           "levels": level_strip(paper),
                            "mine": (mine or {}).get(sid) if paper else None, "matched": counts.get(sid, 0)})
         d = datetime.strptime(day, "%Y-%m-%d")
         days.append({"day": day, "label": f"{d.day} {d.strftime('%b')}", "weekday": d.strftime("%a"), "today": day == today, "shifts": shifts})
@@ -325,10 +358,10 @@ async def sync_site(db, client) -> bool:
     if status != 200 or site_list(data) is None:
         return False
     rows, now = site_rows(data), time.time()
-    ours = {d["_id"]: d async for d in db.shift_papers.find({"from": "website"}, {"set_id": 1, "updated_at": 1, "listed": 1})}
+    ours = {d["_id"]: d async for d in db.shift_papers.find({"from": "website"}, {"set_id": 1, "updated_at": 1, "listed": 1, "levels": 1})}
     for sid, (paper, _) in rows.items():
         have = ours.get(sid)
-        if have and have.get("listed") and have.get("set_id") == paper["set_id"] and have.get("updated_at") == paper["updated_at"]:
+        if have and have.get("listed") and have.get("set_id") == paper["set_id"] and have.get("updated_at") == paper["updated_at"] and have.get("levels") == paper["levels"]:
             continue
         # A preview sample with the same id becomes the website's own paper.
         await db.shift_papers.update_one({"_id": sid}, {"$set": {**paper, "listed": True, "from": "website", "synced_at": now},

@@ -1,11 +1,14 @@
 // One shift of the 2027 Jan Attempt: where its paper is (before the shift, coming, memory based, NTA official), the
 // student's own state of it (Start / Resume / Result + Re-attempt, the first score and its All India rank) and the way
 // to its Matched questions. The words of the state come from our server (backend/shift_papers.py WORDS).
+// Under the paper's facts, a thin strip: how many of its questions are Easy, Medium, Hard and Extremely hard, each in
+// its own colour. The website counts them and our server names them; a paper without them has no strip.
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import { Icon, Press, T } from "@/src/components/ui";
 import { DCard, Pill } from "@/src/components/design";
 import { colors, space } from "@/src/theme";
+import { LEVEL_FILL } from "@/src/analysis/levels";
 import { Shift, count, marks } from "./api";
 
 type Props = {
@@ -43,6 +46,13 @@ export function ShiftCard({ s, rankChip, onOpen, onResume, onResult, onMatched }
     {p ? <T testID={`shift-meta-${s.id}`} size={12.5} color={colors.muted}>
       {[`${p.count} questions`, p.minutes ? `${p.minutes} min` : "", p.maximum ? `${p.maximum} marks` : ""].filter(Boolean).join("  ·  ")}
     </T> : null}
+    {s.levels.length ? <View testID={`shift-levels-${s.id}`} accessible accessibilityLabel={`Level: ${s.levels.map(l => `${l.n} ${l.name}`).join(", ")}`} style={styles.levels}>
+      {s.levels.map(l => <View key={l.key} testID={`shift-level-${s.id}-${l.key}`} style={styles.level}>
+        <View style={[styles.levelDot, { backgroundColor: LEVEL_FILL[l.key] }]} />
+        <T w="heavy" size={12.5}>{l.n}</T>
+        <T size={11.5} color={colors.muted}>{l.name}</T>
+      </View>)}
+    </View> : null}
     {s.note ? <T testID={`shift-note-${s.id}`} size={12} w="semibold" color={colors.custom_timerAmber}>{s.note}</T> : null}
     {first ? <View testID={`shift-score-${s.id}`} style={styles.score}>
       <T size={13} w="bold">Score {marks(first.score)}{max ? <T size={13} color={colors.muted}> / {max}</T> : null}</T>
@@ -67,6 +77,10 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: space.sm, marginBottom: 2 },
   shift: { flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: colors.brandTertiary, paddingHorizontal: 10, height: 24, borderRadius: 12 },
   caps: { letterSpacing: 1.2 },
+  // One line on most phones; on the narrowest the last level drops to a second line, never cut.
+  levels: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 2, marginTop: 1 },
+  level: { flexDirection: "row", alignItems: "center", gap: 4, minHeight: 20 },
+  levelDot: { width: 7, height: 7, borderRadius: 4 },
   score: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: space.sm, marginTop: 2 },
   rank: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 10, height: 26, borderRadius: 13, backgroundColor: colors.custom_goldSoft, borderWidth: 1, borderColor: colors.custom_cardLine },
   matched: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4, paddingHorizontal: 12, minHeight: 40, borderRadius: 12, backgroundColor: colors.custom_matchedGlass, borderWidth: 1, borderColor: colors.custom_matchedLine },

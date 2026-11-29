@@ -7,6 +7,7 @@ import { An, Open, OUT_ICON, OUT_TONE, Q, RESULT, SectionProps, TONE, mmss, pc }
 import { B, Block, ChipButton, EmptyLine, Pills, TagChip, ToneTag } from "./parts";
 import { chapterName } from "@/src/misfire/parts";
 import { TagChips } from "@/src/tags/shapes";
+import { useLevels } from "./levels";
 
 const FILTERS: [string, string][] = [["all", "Sab"], ["wrong", "Galat"], ["skipped", "Chhode"], ["careless", "Careless"], ["overtime", "Overtime"], ["confused", "Confused"], ["marked", "Marked"], ["changed", "Jawab badla"]];
 const TEST: Record<string, (q: Q) => boolean> = {
@@ -19,13 +20,13 @@ const SORT: Record<string, [string, (a: Q, b: Q) => number]> = {
 };
 const PAGE = 25;
 
-function Card({ q, an, them, label, onOpen }: { q: Q; an: An; them: Record<string, number> | null; label: string; onOpen: Open }) {
-  const c = q.class, L = an.copy.levels, tone = OUT_TONE[q.outcome] || "mute";
+function Card({ q, an, level, them, label, onOpen }: { q: Q; an: An; level: string; them: Record<string, number> | null; label: string; onOpen: Open }) {
+  const c = q.class, tone = OUT_TONE[q.outcome] || "mute";
   return <Press testID={"a2-qs-card-" + q.number} onPress={() => onOpen(q.id)} scaleTo={0.99} accessibilityLabel={`Q${q.number}, ${q.subject}, ${RESULT[q.outcome]}. Solution kholo`}
     style={[styles.card, { borderLeftColor: TONE[tone].fill }]}>
     <View style={styles.top}>
       <T w="heavy" size={15}>Q{q.number}</T>
-      <T size={12} color={colors.muted} numberOfLines={2} style={{ flex: 1 }}>{q.subject} · {L[q.difficulty] || "—"}</T>
+      <T size={12} color={colors.muted} numberOfLines={2} style={{ flex: 1 }}>{q.subject} · {level}</T>
       <ToneTag label={`${RESULT[q.outcome]} ${q.marks > 0 ? "+" : ""}${q.marks}`} tone={tone} icon={OUT_ICON[q.outcome]} />
     </View>
     {an.performance.has_chapters && chapterName(q.topic) ? <T size={11.5} color={colors.muted} numberOfLines={1}>{q.topic}</T> : null}
@@ -43,6 +44,7 @@ export function QsByQs({ an, onOpen }: SectionProps) {
   const [sort, setSort] = useState("number");
   const [sorting, setSorting] = useState(false);
   const [shown, setShown] = useState(PAGE);
+  const lv = useLevels(an);
   const subjects: string[] = [...new Set<string>(an.questions.map((q: Q) => q.subject))];
   const base: Q[] = an.questions.filter((q: Q) => subject === "all" || q.subject === subject);
   const rows = base.filter(TEST[f]).sort(SORT[sort][1]);
@@ -55,7 +57,7 @@ export function QsByQs({ an, onOpen }: SectionProps) {
       <Icon name="sort" size={15} color={colors.custom_softText} /><T size={12.5} w="bold">Sort: {SORT[sort][0]}</T><Icon name="chevron-down" size={15} color={colors.custom_softText} />
     </ChipButton>
     {!rows.length ? <EmptyLine testID="a2-qs-empty">Is filter mein koi sawaal nahi.</EmptyLine> : null}
-    <View testID="a2-qs-cards" style={{ gap: 8 }}>{rows.slice(0, shown).map(q => <Card key={q.id} q={q} an={an} them={them} label={an.compare?.label || ""} onOpen={onOpen} />)}</View>
+    <View testID="a2-qs-cards" style={{ gap: 8 }}>{rows.slice(0, shown).map(q => <Card key={q.id} q={q} an={an} level={lv.name(q)} them={them} label={an.compare?.label || ""} onOpen={onOpen} />)}</View>
     {rows.length > shown ? <Pill testID="a2-qs-more" kind="outline" size="sm" label={`Aur ${Math.min(PAGE, rows.length - shown)} sawaal dikhao (${rows.length - shown} baaki)`} onPress={() => setShown(shown + PAGE)} /> : null}
     <DSheet visible={sorting} onClose={() => setSorting(false)} testID="a2-qs-sort-sheet" title="Sawaal kis order mein">
       {Object.entries(SORT).map(([k, [label]]) => <Press key={k} testID={"a2-qs-sort-" + k} onPress={() => { setSort(k); setShown(PAGE); setSorting(false); }} accessibilityState={{ selected: sort === k }} style={styles.option}>

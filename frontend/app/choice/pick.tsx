@@ -11,14 +11,18 @@ import { Empty, ErrorBox, Icon, Press, Skeleton, T } from "@/src/components/ui";
 import { Pill, ScreenHeader } from "@/src/components/design";
 import { ScreenMotion } from "@/src/motion";
 import { colors, fonts, noOutline, radius, space, subjectColor } from "@/src/theme";
-import { Chapter, SHORT, Subject } from "@/src/choice/api";
+import { Chapter, SHORT, SUBJECTS, Subject } from "@/src/choice/api";
 import { SubjectTabs, subjectWash } from "@/src/choice/looks";
 import { StepBar, Tick, useBank } from "@/src/choice/parts";
+import { MoreChip } from "@/src/choice/ShuffleChapters";
+import { marks, toggleMore, useMarks } from "@/src/choice/marks";
+import { Row, planOf } from "@/src/choice/plan";
 import { Found, findChapters, searchIndex } from "@/src/choice/search";
 import { chosenChapters, hasChapter, pickedCount, pickedIn, toggleChapter, useChoice } from "@/src/choice/store";
 
-/** `subject` = said on the row (a search result can be of any subject); `tone` = the row's own subject, whose colour a chosen row wears. */
-function ChapterRow({ c, on, picked, subject, tone }: { c: Chapter; on: boolean; picked: number; subject?: Subject; tone: Subject }) {
+/** `subject` = said on the row (a search result can be of any subject); `tone` = the row's own subject, whose colour a chosen row wears;
+ *  `mark` = what "Random sawaal" holds for this ticked chapter (src/choice/plan.ts): the "Zyada ×2" chip, or its own count. */
+function ChapterRow({ c, on, picked, subject, tone, mark }: { c: Chapter; on: boolean; picked: number; subject?: Subject; tone: Subject; mark?: Row }) {
   return <Press testID={`choice-chapter-${c.id}`} onPress={() => toggleChapter(c.id)} scaleTo={0.99} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
     accessibilityLabel={`${c.title}${subject ? `, ${SHORT[subject]}` : ""}, ${c.count} sawaal${on ? ", chuna hua" : ""}`} style={[styles.row, on && { borderColor: subjectColor(tone), backgroundColor: subjectWash(tone) }]}>
     <Tick on={on} color={subjectColor(tone)} />
@@ -26,6 +30,8 @@ function ChapterRow({ c, on, picked, subject, tone }: { c: Chapter; on: boolean;
       <T testID={`choice-chapter-${c.id}-title`} w="heavy" size={15} numberOfLines={2}>{c.n ? `${c.n}. ` : ""}{c.title}</T>
       <T size={12} color={colors.muted} numberOfLines={1}>{subject ? <T testID={`choice-chapter-${c.id}-subject`} w="heavy" size={12} color={subjectColor(subject)}>{SHORT[subject]} · </T> : null}
         {c.count} sawaal{c.mcq || c.integer ? ` · ${c.mcq} MCQ · ${c.integer} numerical` : ""}</T>
+      {mark?.fixed ? <View style={styles.marks}><View testID={`choice-chapter-${c.id}-fixed`} style={styles.fixed}><T w="heavy" size={11.5} color={colors.custom_softText}>Pakki ginti · {mark.fixed}</T></View></View>
+        : mark?.canMore ? <View style={styles.marks}><MoreChip testID={`choice-chapter-${c.id}-more`} on={mark.more} onPress={() => toggleMore(c.id)} /></View> : null}
     </View>
     {picked ? <View testID={`choice-chapter-${c.id}-picked`} style={styles.picked}><T w="heavy" size={11.5} color={colors.onSurfaceInverse}>{picked} chune</T></View> : null}
   </Press>;
@@ -48,6 +54,13 @@ export default function ChooseChapters() {
   const rows = useMemo(() => found?.items || (current ? current.chapters.map(c => ({ c, subject: current.name })) : []), [found, current]);
   useEffect(() => { list.current?.scrollToOffset({ offset: 0, animated: false }); }, [q]); // a new list starts at its top
   const chosen = chosenChapters(), questions = pickedCount();
+  // "Random sawaal"'s marks (only while the website takes them): what stands on each ticked chapter.
+  const marked = useMarks();
+  const chips = useMemo(() => {
+    const out = new Map<string, Row>();
+    if (bank?.shuffle_more || bank?.shuffle_exact) { const rows = planOf(bank, chosen, marks(), { more: !!bank.shuffle_more, exact: !!bank.shuffle_exact }).rows; for (const s of SUBJECTS) for (const r of rows[s]) out.set(r.id, r); }
+    return out;
+  }, [bank, chosen, marked]); // eslint-disable-line react-hooks/exhaustive-deps
   // Only chapters the bank still has count (one may have gone since it was ticked).
   const live = useMemo(() => new Set(bank?.subjects.flatMap(s => s.chapters.map(c => c.id))), [bank]);
   const ticked = chosen.filter(id => live.has(id)).length;
@@ -66,7 +79,7 @@ export default function ChooseChapters() {
       </View> : null}
       {/* A tap on a chapter ticks it with the keyboard still open; dragging the list puts the keyboard away. */}
       <FlatList ref={list} testID="choice-chapter-list" data={rows} keyExtractor={r => r.c.id} extraData={[chosen, questions]}
-        renderItem={({ item }) => <ChapterRow c={item.c} on={hasChapter(item.c.id)} picked={pickedIn(item.c.id)} subject={found ? item.subject : undefined} tone={item.subject} />}
+        renderItem={({ item }) => <ChapterRow c={item.c} on={hasChapter(item.c.id)} picked={pickedIn(item.c.id)} subject={found ? item.subject : undefined} tone={item.subject} mark={chips.get(item.c.id)} />}
         keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xl, gap: space.sm }}
         ListHeaderComponent={<View style={{ gap: space.md, paddingBottom: space.xs }}>
@@ -80,6 +93,7 @@ export default function ChooseChapters() {
               <SubjectTabs prefix="choice-subject" value={current.name} onChange={setSubject}
                 items={bank.subjects.map(s => ({ subject: s.name, count: s.chapters.filter(c => hasChapter(c.id)).length }))} />
               <T testID="choice-pick-hint" size={12.5} color={colors.muted}>Jitne chahiye utne chapter tick karo, kisi bhi subject se. {bank.pick ? "Sawaal agle step mein chunoge." : "Agle step mein har chune chapter ka poora test milega."}{bank.shuffle ? " Ya bas ginti batao: inhi chapters se random sawaal aa jayenge." : ""}</T>
+              {bank.shuffle_more ? <T testID="choice-pick-more-hint" size={12.5} color={colors.muted}>Ek subject ke do ya zyada chapter tick karoge to har ek par “Zyada ×2” aayega: Random sawaal mein us chapter ke sawaalon ka chance dugna. Iska asar sirf Random sawaal par hai, khud chune sawaalon par nahi.</T> : null}
             </> : null}
           {res.data && !bank ? <Empty testID="choice-pick-not-ready" icon="database-search-outline" title="Chapters abhi nahi mile" body="Thodi der mein dobara dekho." /> : null}
         </View>} />
@@ -101,6 +115,8 @@ const styles = StyleSheet.create({
   clear: { width: 44, height: 44, alignItems: "center", justifyContent: "center", marginRight: -space.md },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 64, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, borderWidth: 1, borderColor: colors.custom_cardLineStrong, backgroundColor: colors.custom_card },
   picked: { height: 24, paddingHorizontal: 9, borderRadius: 12, justifyContent: "center", backgroundColor: colors.onSurface },
+  marks: { flexDirection: "row", paddingTop: 6 },
+  fixed: { height: 28, paddingHorizontal: 10, borderRadius: 14, justifyContent: "center", borderWidth: 1, borderColor: colors.custom_cardLine, backgroundColor: colors.custom_card },
   // Sits on the bottom bar's own colour, right above it: the two ways on stand together.
   shuffle: { paddingHorizontal: space.lg, paddingTop: 10, paddingBottom: 10, borderTopWidth: 1, borderTopColor: colors.custom_barLine, backgroundColor: colors.custom_bar },
 });

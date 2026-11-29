@@ -22,6 +22,11 @@ A. ONE LIST DOOR. Suggested GET /api/shift-papers (another path is fine: tell us
    source           "memory" or "official"
    count, of        questions in this paper, and in the real paper (62 and 75)
    minutes, maximum the paper's time and marks
+   levels           optional (new, 29 Nov, the owner's four levels): how many of this paper's questions are of each
+                    level, counted by the WEBSITE: { "easy": 18, "medium": 24, "hard": 13, "extreme": 7 }. Whole
+                    numbers from 0, at least one above 0, together no more than `count`. Left out or not fitting: no
+                    strip on that card (nothing breaks). The card shows it also before the student starts, for memory
+                    based and NTA official papers alike. The app never counts it from the questions or the tags.
    title            optional
    note             optional (new, 29 Nov): one short line under this shift's card (up to 80 characters)
    updated_at       unix seconds, changed on every change
@@ -65,6 +70,12 @@ E. NOT NEEDED FROM THE WEBSITE: the exam dates, the Home tile's words, the expec
 UNTIL THE DOOR EXISTS: the screen shows the dates with "Paper shift ke baad aayega". Nothing breaks. The day the door
 answers in this shape, the papers appear by themselves, with no app update. A change on the website reaches students
 within about 5 minutes.
+
+F. INSIDE THE RESULT (new, 29 Nov): a shift paper's result is an ordinary result. Each question's level comes in the
+   analysis (questions[].level = easy | medium | hard | extreme, with the three old keys beside it for the phones
+   students hold today) and its tags through the tags door, exactly as for every other paper
+   (handoff/website_work/JEELIVE_Tags_Pipeline_Handoff.md, Parts 1 and 7). The full copy of this note for the website,
+   with the new field, is handoff/website_work/JEELIVE_2027_Jan_Attempt_Note.md.
 
 FIRST RUN: one test paper for 2027 Jan Attempt on live, checked with TEST accounts, before students see it. Please tell
 the app side when it is listed.

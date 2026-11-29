@@ -2,25 +2,35 @@
 
 (Owner: paste this whole file into the website project's chat, or attach it there.)
 
-Written by the app side on 29 Nov 2026, in answer to the website's plan of the same day (7 bands, the final tag list,
-Phases 1 to 3). It covers the chapter-wise pipeline, Student Choice, the AITS to Matched pipeline, and the Analysis of
-each. It adds to the tags note of 29 Nov (book version 7, Part 9); nothing in that note is taken back.
+Written by the app side on 29 Nov 2026, in answer to the website's plan of the same day (the levels, the final tag
+list, Phases 1 to 3). It covers the chapter-wise pipeline, Student Choice, the AITS to Matched pipeline, and the
+Analysis of each. It adds to the tags note of 29 Nov (book version 7, Part 9); nothing in that note is taken back.
+
+**Revised later on 29 Nov 2026: four levels in place of the seven bands.** The owner decided on four levels (Easy,
+Medium, Hard, Extremely hard), and the website has put its own limits on them. **Part 1 is written anew** and says the
+one thing the app needs: the three old level names stay for the phones students hold today, and the fourth level comes
+in a new field. The other parts changed only where they spoke of bands. Whatever an earlier copy of this file said
+about seven bands (`band`, `difficulty.bands`, `copy.bands`, `compare.by_band`, a `band` tag) is withdrawn: please do
+not build it for the app.
 
 ## Owner ke liye, chhote mein (Hinglish)
 
-- **Website ka sawaal tha: "app 7 level ke naam theek dikhayega?"** Aaj chala kar dekha. **Difficulty wali screen nahi
-  dikhayegi:** 7 naam seedhe aaye to wahan sirf "Easy" bachta hai aur baaki sawaal kisi row mein nahi aate (error bhi
-  nahi aata). Qs by Qs aur Solutions mein saaton naam theek dikhte hain.
-- **Isliye website se maanga hai:** app ko purane 3 level (Easy / Moderate / Tough) milte rahein, aur 7 band **naye
-  field** aur **tag** mein aayein. Tab phone par bina update: Difficulty mein 3 level, har sawaal par 7-band ka chip,
-  aur Performance mein band ki table.
+- **Level ab 4 hain: Easy, Medium, Hard, Extremely hard.** Purane 7 band hat gaye. Level website tay karti hai (seema
+  usne khud laga li hai); app sirf dikhata hai, app ko seema pata hone ki zaroorat nahi.
+- **Purane phone (jo build abhi students ke paas hai) teen hi naam jaante hain.** Isliye website se maanga hai: purane
+  teen level waise hi aate rahein (Extremely hard wale sawaal Hard mein gin kar), aur chautha level **ek naye field**
+  (`level`) mein aaye. Naya phone naya field padhta hai aur chaaron level dikhata hai: Difficulty, Comparative, Qs by Qs
+  aur Solutions mein.
+- **Jis sawaal ka card nahi juda,** use website "Medium" bhejti hai (website ka faisla). "Not rated" tabhi dikhta hai
+  jab website us sawaal ka level bilkul na bheje.
 - **Aaj live par mila (TEST account, sirf padh kar):** chapter test ke Analysis mein na chapter aata hai na level;
   Student Choice paper mein chapter aata hai ("Biomolecules"); Misfire Mock mein number ke saath ("08 Redox Reactions").
   Ek hi naam hona chahiye (Part 4.4).
-- **Aapke faisle Part 11 mein hain,** har ek ke saath default likha hai. Sabse zaroori (A): phone ki Difficulty screen
-  khud 7 band dikhaye ya nahi. "Haan" ho to woh store build se pehle banana padega. Website ke do sawaal (F: PYQ /
-  BITSAT ka level, G: tag list final) ka jawab abhi aapne nahi diya hai; woh aap hi website ko denge.
-- **App mein kuch nahi badla.** Tags students ke liye band hain, jab tak ek TEST paper live par check na ho.
+- **Aapke faisle Part 11 mein hain,** har ek ke saath default likha hai. (A) ab tay hai: phone chaar level dikhata hai.
+  Website ke do sawaal (F: PYQ / BITSAT ka level, G: tag list final) ka jawab abhi aapne nahi diya hai; woh aap hi
+  website ko denge.
+- **App mein:** chaar level wali screens preview mein ban gayi hain aur agle store build mein jayengi; students ko abhi
+  kuch naya nahi dikhta. Tags students ke liye band hain, jab tak ek TEST paper live par check na ho.
 
 ---
 
@@ -29,9 +39,11 @@ each. It adds to the tags note of 29 Nov (book version 7, Part 9); nothing in th
 - **Who owns what.** The website owns the questions, the cards (tags), the matching, the papers, the attempts and the
   analysis. The app and its server read nothing and match nothing: they carry what the website says and draw it.
 - **Phones cannot change.** No app update is sent before **July 2027** (your message says June). By the app side's
-  records the store build that carries the work of 29 Nov (the five tag shapes, the 2027 Jan Attempt) has not been made
-  yet. After it, a screen cannot change; the app's own server can, with the owner's Publish.
-- **Your Phases 1 and 2 touch the app in one place only:** the level keys of the analysis. Part 1 answers your question.
+  records the store build that carries the work of 29 Nov (the five tag shapes, the 2027 Jan Attempt, and now the four
+  levels) has not been made yet. After it, a screen cannot change; the app's own server can, with the owner's Publish.
+  **The build students hold today is older than all of that:** it reads the three old level keys only.
+- **Your Phases 1 and 2 touch the app in one place only:** the level of a question in the analysis. Part 1 says what
+  to send.
   **Parts 3 to 10 are your Phase 3** (the app's pipeline), written now so that nothing in Phases 1 and 2 has to be
   built twice.
 - **"Run today"** = run on 29 Nov 2026 against the live website through the app's preview, TEST accounts only, reads
@@ -49,107 +61,111 @@ each. It adds to the tags note of 29 Nov (book version 7, Part 9); nothing in th
 
 ---
 
-## Part 1. Your question: will the app show seven level names?
+## Part 1. The four levels: what the website sends
 
-**Short answer: the Difficulty screen will not. Qs by Qs, the line over a solution and the Comparative table will.**
+**Short answer: keep the three old level keys exactly as they are, and add one new field, `level`, on every question.**
+The phone knows no limits and decides no level: it writes the level the website sends, gives it a colour, and counts
+the student's own right, wrong and left answers under it.
 
-### 1.1 What was run
+### 1.1 Two kinds of phone
 
-`tests/seven_levels_look.py` in the app project: TEST account A opened its finished chapter test "08 Redox Reactions"
-(16 questions). The website's real analysis answer was changed in the browser on its way to the app, three ways.
-
-| Case | What the app drew |
-| --- | --- |
-| The real answer, as it is today | Difficulty: one row "Not rated (16 sawaal)". Qs by Qs: "Chemistry · Not rated" on every question |
-| **Seven keys sent as they are** (`easy`, `easy_to_medium`, `medium`, `medium_to_hard`, `hard`, `hard_to_extremely_hard`, `extremely_hard` in `questions[].difficulty`, `difficulty.all`, `by_subject[].levels`, with seven names in `copy.levels`) | Difficulty: **only "Easy (3 sawaal)"**. The other 13 questions are in no row and no bar. No error is shown, so nobody would notice. Qs by Qs: all seven names, correctly |
-| The seven bands folded into the three keys the app knows | Difficulty: three rows, 6 + 4 + 6 = 16 questions, the Easy leak, the chart. Everything works |
-
-### 1.2 Place by place
-
-| Place in the app | What it reads | Seven keys as they are |
+| Phone | What it reads | What it draws |
 | --- | --- | --- |
-| Analysis → Difficulty: the table and the bar chart | `difficulty.all` (a subject open: `difficulty.by_subject[].levels`). **Only the keys `easy`, `moderate`, `tough`, `unrated` are drawn.** A row's name is `copy.levels[key]`. A cell's questions are those with `questions[].difficulty` equal to the key | run: only the `easy` row |
-| "Leak: Easy sawaal" | shown when `difficulty.all.easy.count` is above 0; its numbers are `difficulty.leak.wrong`, `.skipped`, `.marks` | run: counts the `easy` key only |
-| "Tough sawaal jo aapne nikale" | `difficulty.tough_solved` (question ids) | the list as sent |
-| "Level kahan se aaya: …" | `difficulty.sources` with the words of `copy.level_sources` | as sent |
-| "N sawaal abhi Not rated hain. Jaise-jaise aur students yeh paper denge, unka level students ke result se pakka hota jaayega." | shown whenever `difficulty.unlock` is there; N is `unlock.unrated` | as sent |
-| Qs by Qs: the level beside the subject | `copy.levels[questions[].difficulty]`; "—" when that key has no name | run: all seven names |
-| Solutions: the line over a solution | the same | read from the code: the same |
-| Comparative → "Difficulty par Accuracy" and the gap line | one row for every entry of `compare.by_difficulty[]` (`level`, `you`, `them`); the name is `copy.levels[level]` | read from the code: seven rows; a key without a name has an empty first cell |
+| **The build students hold today.** It cannot change | only the old keys `easy`, `moderate`, `tough`, `unrated` | three levels. A question that is Extremely hard is counted inside the third |
+| **The next store build** (built, on the app's preview only; not published) | `questions[].level` first. A paper in which no question carries `level` is drawn from the old keys, exactly as today | four levels: Easy, Medium, Hard, Extremely hard |
 
-**Words fixed in the phone** (they cannot change before July 2027): the section's heading "EASY · MODERATE · TOUGH"
-and "Easy, Moderate aur Tough sawaalon par aapka haal, aur Easy marks ka leak."; "Leak: Easy sawaal"; "Tough sawaal jo
-aapne nikale. Yeh woh sawaal hain jo zyadatar students se nahi bane."; in Score Potential "Jo Tough sawaal class mein
-bhi 25% se kam bane aur aapse galat hue" and "…chhode hue Easy sawaalon ko dete".
+### 1.2 What to send
 
-### 1.3 What the website must keep, whatever its 7-band switch says
+| The website's level | Old key, as today | New field `questions[].level` |
+| --- | --- | --- |
+| Easy | `easy` | `"easy"` |
+| Medium | `moderate` | `"medium"` |
+| Hard | `tough` | `"hard"` |
+| Extremely hard | `tough` | `"extreme"` |
+| a question without a card | `moderate` (your decision of 29 Nov: it is Medium) | `"medium"` |
+| no level at all | `unrated` | left out, or null |
 
-1. **The old keys stay.** In every answer of `GET /api/attempts/<id>/analysis` (personal and comparative):
+1. **The old keys stay, in every answer of `GET /api/attempts/<id>/analysis`** (personal and comparative):
    - `questions[].difficulty` is `easy`, `moderate`, `tough` or `unrated`;
    - `difficulty.all` and every `difficulty.by_subject[].levels` carry those four keys, each with `count`, `correct`,
      `incorrect`, `skipped` (`all` also `attempted` and `accuracy`);
    - `compare.by_difficulty[].level` is one of them;
    - `copy.levels` has a name for each of the four.
-   **Your switch must not change these.** With seven keys there, app students lose most of their Difficulty section
-   in silence.
-2. **The fold** (the app side's default; it is the same split as your own default for the advice):
-
-   | Your band | Difficulty /100 | Key for the app |
-   | --- | --- | --- |
-   | Easy, Easy to medium | up to 55 | `easy` |
-   | Medium, Medium to hard | 56 to 75 | `moderate` |
-   | Hard, Hard to extremely hard, Extremely hard | 76 and above | `tough` |
-   | no card | | `unrated` |
-
-3. **The three names stay "Easy", "Moderate", "Tough"** in `copy.levels`. Other words would be drawn (run today), but
-   then they stand under the fixed heading "EASY · MODERATE · TOUGH".
-4. **Where the level came from.** For a question rated from its card: `questions[].difficulty_source` = `"paper"`, and
-   `difficulty.sources` counts it under `paper` (the phone prints "N sawaal paper ke tag se"). A new source needs its
+   **Nothing may be sent under a fourth key there.** A key the old phone does not know is in no row and no bar, and no
+   error is shown (run on 29 Nov with other keys: only the `easy` row was left).
+2. **The names of the old keys become "Easy", "Medium", "Hard"** (`copy.levels.easy`, `.moderate`, `.tough`), and
+   "Not rated" for `unrated`. The words Moderate and Tough go (the owner's decision). An old phone then shows three
+   rows, Easy, Medium and Hard, and its Hard row holds the Hard and the Extremely hard questions together. Nothing
+   wrong is shown; the fourth level is only not shown apart.
+3. **The new field: `questions[].level`**, on every question of the same answers: `"easy"`, `"medium"`, `"hard"` or
+   `"extreme"`, in small letters. (The phone also reads `"moderate"` as medium, `"tough"` as hard and
+   `"extremely hard"` / `"extremely_hard"` as extreme; anything else is no level. Please send the four.)
+   - **One question with a `level` makes the whole paper a four-level paper.** The new phone then makes the
+     Difficulty rows itself: for each level, the questions that carry it and the student's own `outcome` (`correct`,
+     `incorrect`, `skipped`), for the whole paper and for each subject. `difficulty.all` and
+     `difficulty.by_subject[].levels` are not used for those rows (they stay for the old phones).
+   - A question without `level` in such a paper takes the level of its old key (`easy` Easy, `moderate` Medium,
+     `tough` Hard); with `unrated`, or with nothing, it is written "Not rated".
+   - **So: `level` on every question of a paper, or on none.**
+4. **Words** (optional): `copy.levels.medium`, `.hard`, `.extreme` (and `.easy`, `.unrated`, which both phones share),
+   up to 24 characters each. Without them the new phone writes "Easy", "Medium", "Hard", "Extremely hard",
+   "Not rated". Under a chart's bar a word for `extreme` longer than 9 characters is drawn "Ext. hard".
+5. **Comparative: `compare.by_level`**, four rows in the shape of the old ones:
+   `[ { "level": "easy" | "medium" | "hard" | "extreme", "you": <accuracy or null>, "them": <accuracy or null> } ]`.
+   `compare.by_difficulty` stays, with the three old keys. Without `by_level` the new phone draws the three old rows
+   in "Difficulty par Accuracy".
+6. **Where the level came from.** For a question rated from its card: `questions[].difficulty_source` = `"paper"`, and
+   `difficulty.sources` counts it under `paper` (both phones print "N sawaal paper ke tag se"). A new source needs its
    words in `copy.level_sources`; without them the phone prints the key itself.
-5. **`difficulty.unlock` = `null` for a paper whose level comes from the card only** (your point 4). Otherwise the
-   phone promises that students' results will rate the question later, and under your new rule that never happens.
-   For PYQ and BITSAT under your choice (a), leave it as today. Run today: live sends `unlock` =
-   `{ "have": …, "need": 10, "unrated": … }` on every chapter test, Student Choice paper and Misfire Mock that was
-   opened, so the phone prints that sentence on all of them, also on a made paper, which belongs to one student. The
-   phone reads only `unlock.unrated`.
-6. **`difficulty.leak` and `difficulty.tough_solved` follow the folded keys:** the leak is about the questions sent as
-   `easy`, `tough_solved` lists questions sent as `tough` that the student got right. (The phone's sentence under
-   "Tough sawaal jo aapne nikale" speaks of students' results; with a level from the card it is slightly off. Owner:
-   Part 11, C.)
-7. **The seven bands come beside the old fields, as new fields.** The app reads fields by name and ignores the rest.
-   Proposed names, mirroring the old shapes (the app reads **none** of them today; they are named now only so that both
-   sides build to the same names if the owner chooses Part 11, A). Say now if you want other names.
+7. **`difficulty.unlock` = `null` for a paper whose level comes from the card only.** Otherwise the old phone promises
+   that students' results will rate the question later. (The new phone never prints that sentence on a four-level
+   paper.) Run on 29 Nov: live sends `unlock` = `{ "have": …, "need": 10, "unrated": … }` on every chapter test,
+   Student Choice paper and Misfire Mock that was opened.
+8. **`difficulty.leak` and `difficulty.tough_solved` follow the old keys, for both phones:** the leak is about the
+   questions sent as `easy` (it is shown when `difficulty.all.easy.count` is above 0); `tough_solved` lists the
+   questions sent as `tough` that the student got right, which are the Hard and the Extremely hard ones. The new
+   phone's heading over that list is "Hard aur Extremely hard sawaal jo aapne nikale".
+9. **Ready-made sentences are yours.** `overview.verdict.text` and `overview.next3[].title` / `.detail` are printed as
+   they come, so they may name any of the four levels. Their `section` must stay one of `overview`, `performance`,
+   `potential`, `quality`, `time`, `difficulty`, `journey`, `qs` (or `questions`); any other word makes the button do
+   nothing.
+10. **The report PDF and the scorecard picture are drawn by the website.** The app only downloads them, so they can
+    show the four levels from the first day, also for a student on an old phone.
+11. `analysis_version` and `rules_version` are not read by the app. A new number alone changes nothing on a phone.
 
-   ```
-   questions[].band              "easy" | "easy_to_medium" | "medium" | "medium_to_hard" | "hard" |
-                                 "hard_to_extremely_hard" | "extremely_hard" | null
-   questions[].difficulty_score  0 to 100 or null      (only if students may see the number)
-   difficulty.bands              { "order": [the seven keys, easiest first],
-                                   "all":        { <band>: { count, correct, incorrect, skipped, attempted, accuracy } },
-                                   "by_subject": [ { "name", "levels": { <band>: { count, correct, incorrect, skipped } } } ] }
-   copy.bands                    { <band>: "Easy to medium", … }
-   compare.by_band               [ { "band", "you", "them" } ]
-   ```
+### 1.3 Place by place
 
-8. **Ready-made sentences are yours.** `overview.verdict.text` and `overview.next3[].title` / `.detail` are printed as
-   they come, so "Easy sawaal pakke karo" may use any band's name. Their `section` must stay one of `overview`,
-   `performance`, `potential`, `quality`, `time`, `difficulty`, `journey`, `qs` (or `questions`); any other word makes
-   the button do nothing.
-9. **The report PDF and the scorecard picture are drawn by the website.** The app only downloads them. A PDF with
-   seven bands beside a phone screen with three levels is possible; the owner should know (Part 11, A).
-10. `analysis_version` and `rules_version` are not read by the app. A new number alone changes nothing on a phone.
+| Place in the app | The phone students hold today | The next store build, on a paper with `level` |
+| --- | --- | --- |
+| Analysis → Difficulty: the table and the bar chart | `difficulty.all` (a subject open: `by_subject[].levels`); only the four old keys are drawn; a row's name is `copy.levels[key]` | one row for each of the four levels the paper has, counted on the phone; Easy green, Medium amber, Hard red, Extremely hard deep maroon |
+| The small heading of that section | "EASY · MODERATE · TOUGH" (fixed in that phone) | the four words in capitals |
+| "Leak: Easy sawaal" | `difficulty.leak`, when `difficulty.all.easy.count` is above 0 | the same |
+| The solved hard questions | `difficulty.tough_solved`, under "Tough sawaal jo aapne nikale" (fixed in that phone) | the same list, under "Hard aur Extremely hard sawaal jo aapne nikale" |
+| "N sawaal abhi Not rated hain. Jaise-jaise…" | whenever `difficulty.unlock` is there | never |
+| Qs by Qs: the level beside the subject; Solutions: the line over a solution | `copy.levels[questions[].difficulty]` | the level's word from `questions[].level` |
+| Comparative → "Difficulty par Accuracy" and the gap line | one row for every entry of `compare.by_difficulty[]` | `compare.by_level[]` (four rows); the three old rows when it is not sent |
 
-### 1.4 How a student on the phone sees the seven bands, with no app update
+**Words fixed in the phone students hold today** (they cannot change): the heading "EASY · MODERATE · TOUGH" and
+"Easy, Moderate aur Tough sawaalon par aapka haal, aur Easy marks ka leak."; "Leak: Easy sawaal"; "Tough sawaal jo
+aapne nikale. Yeh woh sawaal hain jo zyadatar students se nahi bane."; in Score Potential "Jo Tough sawaal class mein
+bhi 25% se kam bane aur aapse galat hue" and "…chhode hue Easy sawaalon ko dete". With point 2 the rows under that
+heading read Easy, Medium, Hard.
 
-Through the tags door (Part 7), as one more tag: `"band": "Medium to hard"`. The phone then shows
+### 1.4 What was run
 
-- a **chip** with the band's name on the question (Solutions, and Qs by Qs);
-- a **table** in Analysis → Performance: one row per band with questions, sahi / galat / chhode, accuracy and marks
-  lost, counted on the phone from the student's own answers; a tap opens those questions.
+`tests/four_levels_check.py` in the app project: TEST account A opened its finished chapter test "08 Redox Reactions"
+(16 questions); the website's real analysis answer was changed in the browser on its way to the app (nothing was
+written anywhere). 54 of 54 checks at 390 wide and 54 of 54 at 320 wide.
 
-The names `difficulty` and `level` are never drawn from that door (the Analysis shows the level itself), so the band
-must come under another name. `band` is the app side's suggestion. Its words ("Level", "Level-wise"), its place among
-the chips and the order of its rows are set on the app's server (Part 9).
+| The answer played | What the next store build drew |
+| --- | --- |
+| The real answer, as it is today | exactly what the phone draws today (compared with a copy kept before the change): one row "Not rated (16 sawaal)" |
+| Three levels in the old keys, no `level` | exactly what the phone draws today: three rows under the website's own words |
+| `level` on the questions (one question without it), the old keys beside it, `compare.by_level` | four rows in order with the four colours; every cell is the student's own count; the chart with "Ext. hard"; Qs by Qs, Solutions and Comparative with the four names; the question without `level` took its old key's level (Medium); the words Moderate and Tough nowhere |
+| The same, with the website's own word for a level in `copy.levels` | that word everywhere |
+
+**Not run:** a real answer of the website with `level` (it does not send one yet). The first TEST paper is the first
+true run (Part 10).
 
 ---
 
@@ -162,10 +178,10 @@ Your pipeline uses the words tag, topic, type and level. In the analysis the app
 | `questions[].tag`, `copy.tags` | the **Attempt Quality** tag of a question (`perfect`, `slow_correct`, `wasted`, `concept_gap`, `costly_overtime`, `confused`, `smart_skip`, `not_seen`, `no_score`) and its words | never used for the AI's tags. A known key missing from `copy.tags` breaks every section that shows it (a short note takes the section's place) |
 | `questions[].topic` | the **chapter's** name. Chapter rows open the questions whose `topic` equals the row's `name`; Misfire reads it as the chapter | never a topic or a sub-topic (Part 4.3) |
 | `questions[].type` | `mcq` or `integer` | never the question's style (that is a tag, Part 3) |
-| `questions[].difficulty` | `easy`, `moderate`, `tough`, `unrated` | Part 1.3 |
+| `questions[].difficulty` | `easy`, `moderate`, `tough`, `unrated` | stays as it is, for the phones students hold today (Part 1.2) |
 
-The AI's topic, sub-topic, style and band are **new** fields of your own choosing for your pages, and tags of the door
-for the app.
+`questions[].level` is the one **new** name the app reads (Part 1.2). The AI's topic, sub-topic and style are new
+fields of your own choosing for your pages, and tags of the door for the app.
 
 ---
 
@@ -190,7 +206,7 @@ number, so a score reaches a student only as a word you make from it.
 | | Secondary and Third (chapter, topic, subtopic) | optional | door: one more name of your choice, a list of up to 4 short texts → chips. Putting them into `topic` as a list counts the question in every one of those rows; do that only if you mean it |
 | Level ke 6 score | Concept depth, Reasoning load, Execution load, Recall demand, Interpretation, Trap risk | not as numbers | optional word, for example `skill` = the heaviest load ("Concept", "Reasoning", "Calculation", "Recall", "Interpretation") → chip, table "Skill-wise" |
 | Level | Difficulty /100 | no | not drawn |
-| | band (7) | yes | analysis: folded into three keys (Part 1.3). Door: `band` (Part 1.4) |
+| | Level (4) | yes | analysis: `questions[].level`, with the old keys beside it (Part 1.2). **Not through the door** |
 | 15 aur score | Numerical emphasis, Graph presence, Visual presence, Graph reasoning, Directness, Time demand, Shortcut value, Chapter integration, Historical chapter significance, Internal repeat strength, Precision and constraints, Numerical entry | optional | each only as a word under a name of your choice ("Graph based", "Lengthy", "Multi-chapter"…). Every new name is a chip, and a table when shared |
 | | Taxonomy evidence, Printed key alignment, Search evidence completeness | no | checks of the card itself; keep them on the website |
 | Sawaal ki jaankari | Question style | yes | door: `type` → chip, table "Sawaal ka type" |
@@ -204,9 +220,8 @@ number, so a score reaches a student only as a word you make from it.
 **The budget on a phone, per question and per paper**
 
 - **6 chips** on a question in Solutions, **3** in Qs by Qs. Order: `topic`, `subtopic`, `concept`, `type`, `skill`,
-  `source`, then any other name in the order it first appears in the paper's answer. Run today (Part 8): a question
-  with those six and `band` lost its `band` chip. The order is a line on the app's server: say which chips matter most
-  (Part 11, D).
+  `source`, then any other name in the order it first appears in the paper's answer. A seventh tag on a question is
+  not drawn. The order is a line on the app's server: say which chips matter most (Part 11, D).
 - **6 tables** a paper, 40 rows each, in the same order. A tag gives a table only when at least two questions share a
   value, not every question has the same value, and there are at most 40 values. Otherwise chips only.
 - **3 notes** and **2 JEE Main questions** a question; **2 highlight cards** a paper.
@@ -242,8 +257,9 @@ the app today.
    - `performance.subjects[].chapters[]`: `name`, `count`, `correct`, `incorrect`, `skipped`, `accuracy`, `lost`,
      `label` (`strong`, `steady`, `weak`, or null under 3 questions). `name` is letter for letter the `topic`;
    - `performance.weak[]`: `subject`, `name`, `wrong`, `skipped`, `lost`, `questions`.
-2. **The level, where the question has a card** (through your link, "Jod"): Part 1.3. A question without a card is
-   `unrated` with source `none`. Half-rated papers are drawn correctly (checked on 28 Nov with built answers).
+2. **The level of every question** (through your link, "Jod"): Part 1.2. A question without a card is Medium (your
+   decision of 29 Nov): `moderate` in the old key, `"medium"` in `level`. `unrated` only for a question you give no
+   level at all.
 3. **Saved analyses are built again** when a chapter or a level is added after students have finished the paper.
    Otherwise they keep reading "Not rated". With a line, the phone asks for the analysis again every time a result is
    opened.
@@ -272,11 +288,12 @@ Redox Reactions" in a Misfire Mock). The app prints what it gets. What must hold
 - Which spelling: Part 11, B. The app side's default is the name **without the number** ("Redox Reactions"), because
   All India, shift and PYQ papers have no chapter-test number.
 
-### 4.5 What the student then sees in a chapter test's result (no app update)
+### 4.5 What the student then sees in a chapter test's result
 
-- Difficulty: Easy / Moderate / Tough rows for the questions with a card, "Not rated" for the rest.
-- Performance: the chapter's row and "Marks kis chapter se gaye"; with the door: "Topic-wise", "Sub-topic-wise",
-  the band table.
+- Difficulty: on the phone students hold today, the rows Easy, Medium and Hard (Part 1.2, point 2); on the next
+  store build, Easy, Medium, Hard and Extremely hard.
+- Performance: the chapter's row and "Marks kis chapter se gaye"; with the door (next store build): "Topic-wise",
+  "Sub-topic-wise".
 - Qs by Qs and Solutions: the level, the chapter, the chips; under a solution the notes; under the question the JEE
   Main question it matched.
 
@@ -300,8 +317,8 @@ Redox Reactions" in a Misfire Mock). The app prints what it gets. What must hold
 
 ### 5.2 What the pipeline adds for a made paper (and for a Misfire Mock: the same)
 
-1. **Analysis: the level** of every question that has a card, folded (Part 1.3), and the chapter in the one spelling
-   (4.4). Same fields as 4.2.
+1. **Analysis: the level** of every question (Part 1.2), and the chapter in the one spelling (4.4). Same fields as
+   4.2.
 2. **The tags door answers under the made paper's own `set_id`,** with the ids its own result gives the questions
    (`questions[].id` of the analysis and of the result; run today: the two lists are the same ids).
 3. **Tags live on the question, not in the paper.** A paper made last week shows the tags its questions have today.
@@ -322,7 +339,7 @@ Redox Reactions" in a Misfire Mock). The app prints what it gets. What must hold
 - **Door C:** the split of a random mock by subject, its time by the ratio, 75 at most, +4 / −1 / 0, and the same
   `request_key` = the same paper (book Part 1.6). The app shows the split and the time to the student before the paper
   exists.
-- **Inside those rules the website is free:** a random mock may be picked with the cards (a mix of bands, fewer
+- **Inside those rules the website is free:** a random mock may be picked with the cards (a mix of levels, fewer
   repeats). The app cannot see how a question was picked. Settle the mix with the owner.
 - **A whole chapter test taken from Student Choice is the same set as in Chapter-wise:** Part 4 covers it.
 
@@ -373,9 +390,9 @@ hand. **The app sees none of that.** It sees four things:
 
 | Paper | Chapter (`topic`) | Level | Tags door |
 | --- | --- | --- | --- |
-| **All India day** (`series`) | from the card, in the one spelling | from the card, folded; source `paper`; `unlock` null. From the first student: nothing waits for other students' attempts | **listed only after the day's result is released** (a paper's tags are open to anyone once listed) |
+| **All India day** (`series`) | from the card, in the one spelling | from the card (Part 1.2); source `paper`; `unlock` null. From the first student: nothing waits for other students' attempts | **listed only after the day's result is released** (a paper's tags are open to anyone once listed) |
 | **Matched paper** | as its questions have it | as its questions have it | any time; no pointers needed |
-| **Shift paper**, the real JEE paper as a mock (`shift`) | the AI's primary chapter, in the one spelling | `unrated` until the 6 scores exist (your suggestion); then folded | optional; its topics and bands as for any paper |
+| **Shift paper**, the real JEE paper as a mock (`shift`) | the AI's primary chapter, in the one spelling | as Part 1.2 once its questions have a level; and the shift's row carries how many questions are of each level (6.6) | optional; its topics as for any paper |
 | **Chapter-wise test, Student Choice paper, Misfire Mock** that carry a matched question | Parts 4 and 5 | Parts 4 and 5 | pointers and the card show here |
 | **PYQ, BITSAT** | as today | your decision 1 (Part 11, F) | none: no cards |
 
@@ -403,6 +420,20 @@ numbers and a Retry button, so the class numbers should be ready inside that tim
 - **The first real shift is not the test.** One rehearsal shift with Home's card switched off comes first (book Part
   8.8).
 
+### 6.6 The 2027 Jan Attempt card: how many questions of each level
+
+The next store build draws a thin strip on a shift's card (memory based and NTA official alike), also before the
+student starts: "20 Easy · 30 Medium · 15 Hard · 10 Ext. hard". **The website counts; the app does not.** A paper's
+row in `GET /api/shift-papers` carries one more optional field:
+
+```json
+"levels": { "easy": 20, "medium": 30, "hard": 15, "extreme": 10 }
+```
+
+Whole numbers from 0, at least one above 0, together no more than the row's `count`. Left out, or anything else: no
+strip on that card. `updated_at` moves when the numbers change. The full note for that door is the separate file
+"JEELIVE_2027_Jan_Attempt_Note.md".
+
 ---
 
 ## Part 7. The tags door, complete (so this file stands alone)
@@ -415,7 +446,7 @@ Never a redirect, never a web page.
 { "updated_at": 1801000000,
   "questions": [
     { "question_id": "<the question's id inside this paper>",
-      "tags":    { "band": "Medium to hard", "topic": "Projectile motion", "subtopic": "Range and time of flight",
+      "tags":    { "topic": "Projectile motion", "subtopic": "Range and time of flight",
                    "concept": "Time of flight symmetry", "type": "Formula based", "skill": "Calculation",
                    "source": "AITS Day 12 · Q 7" },
       "notes":   [ { "title": "Decisive concept", "text": "Time of flight sirf $u\\sin\\theta$ par nirbhar hai." },
@@ -429,7 +460,7 @@ Never a redirect, never a web page.
 | Field | Rule |
 | --- | --- |
 | `question_id` | the id the paper's result and analysis give the question; letters, digits, `-`, `_`; 6 to 80. Up to 300 questions a paper |
-| `tags` | any names, now or later. A name: lower-case letters, digits, `_`, up to 30 ("NCERT line" is read as `ncert_line`). A value: a text of up to 40 characters, or a list of up to 4. Numbers, true / false and nested data are ignored. `subject`, `chapter`, `difficulty`, `level` are never drawn |
+| `tags` | any names, now or later. A name: lower-case letters, digits, `_`, up to 30 ("NCERT line" is read as `ncert_line`). A value: a text of up to 40 characters, or a list of up to 4. Numbers, true / false and nested data are ignored. `subject`, `chapter`, `difficulty`, `level` are never drawn from this door: a question's level reaches the phone through the analysis only (Part 1.2) |
 | `notes` | optional, up to 3. `title` up to 40, `text` up to 600, maths in `$…$` |
 | `matched` | optional, up to 2. `shift`, `n`, optional `tag` (up to 40); or `jee` sent along. At most 60 JEE questions are carried for one paper, from at most 12 shifts |
 | `cards` | optional, up to 2. `title` up to 40, `text` up to 120, `question_ids` |
@@ -455,30 +486,29 @@ Never a redirect, never a web page.
 
 ## Part 8. One example, run through the app server's own code today
 
-A chapter-wise test of five questions. `q-kin-0003` is the question of Part 7's box (seven tags, three notes, one
+A chapter-wise test of five questions. `q-kin-0003` is the question of Part 7's box (six tags, three notes, one
 pointer to the Matched example of the book, shift `2027-01-25-s1`, question 12). The other four:
 
-| `question_id` | `band` | `topic` | `subtopic` | `type` | `skill` |
-| --- | --- | --- | --- | --- | --- |
-| `q-kin-0004` | Easy | Projectile motion | Maximum height | Direct | Recall |
-| `q-kin-0005` | Medium to hard | Relative motion | River and boat | Formula based | Calculation |
-| `q-kin-0006` | Hard | Relative motion | Rain and man | Graph based | Interpretation |
-| `q-kin-0007` | Easy | Motion in a straight line | Graphs | Graph based | Interpretation |
+| `question_id` | `topic` | `subtopic` | `type` | `skill` |
+| --- | --- | --- | --- | --- |
+| `q-kin-0004` | Projectile motion | Maximum height | Direct | Recall |
+| `q-kin-0005` | Relative motion | River and boat | Formula based | Calculation |
+| `q-kin-0006` | Relative motion | Rain and man | Graph based | Interpretation |
+| `q-kin-0007` | Motion in a straight line | Graphs | Graph based | Interpretation |
 
-**What the phone receives** (`backend/question_tags.py`, 29 Nov 2026):
+**What the phone receives** (`backend/question_tags.py`, run again on 29 Nov 2026 without a `band` tag):
 
 - **Tables, in this order:** "Topic-wise" (Projectile motion 2, Relative motion 2, Motion in a straight line 1);
   "Sawaal ka type" (Formula based 2, Graph based 2, Direct 1); "Skill-wise" (Calculation 2, Interpretation 2, Recall
-  1); "Band-wise" (Medium to hard 2, Easy 2, Hard 1). No table for `subtopic`, `concept` or `source`: every value
-  sits on one question.
+  1). No table for `subtopic`, `concept` or `source`: every value sits on one question.
 - **Chips of `q-kin-0003`:** Projectile motion, Range and time of flight, Time of flight symmetry, Formula based,
-  Calculation, AITS Day 12 · Q 7. **Its band is cut:** it was the seventh.
-- **Chips of the others:** topic, sub-topic, type, skill, band (five each).
-- **Notes of `q-kin-0003`:** three. **Its JEE question:** "JEE MAIN 2027 MEIN AAYA · 25 Jan · Shift 1 · Q12 · Same
-  concept", with the question, its answer and its solution from the Matched shift.
+  Calculation, AITS Day 12 · Q 7 (six, the most a question shows).
+- **Chips of the others:** topic, sub-topic, type, skill (four each).
+- **Notes of `q-kin-0003`:** three. **Its JEE question** (when the Matched shift of the pointer is published): "JEE
+  MAIN 2027 MEIN AAYA · 25 Jan · Shift 1 · Q12 · Same concept", with the question, its answer and its solution from
+  the Matched shift.
 - **Card:** "JEE Main 2027 mein aaya", one question.
-- **The band table's rows come by how many questions they have,** not from Easy to Extremely hard, and its heading is
-  "Band-wise". Both are the app's server (Part 9).
+- **The level is not in this answer.** It is in the analysis (Part 1.2).
 
 ---
 
@@ -498,15 +528,14 @@ pointer to the Matched example of the book, shift `2027-01-25-s1`, question 12).
 **What the app side can change on its server, with the owner's Publish and no app update**
 
 - the words, colour, place and table heading of any tag name; hiding a name; a name without a table;
-- for `band`: the words "Level" and "Level-wise", its chip among the first three, its rows from Easy to Extremely
-  hard. **Not done yet:** it will be done when the name is agreed and the first TEST paper is listed;
 - the limits of Part 3, the words over a JEE question, the switch;
 - taking up a difference in the names or shapes of what you send.
 
 **What cannot change before July 2027**
 
 - a sixth shape: a score as a bar or a dial, a chart of the 6 scores, a video;
-- the Difficulty section drawing seven rows (unless the owner chooses Part 11, A before the store build);
+- a fifth level, or a level drawn in another place than those of Part 1.3 (the limits themselves are the website's
+  and can change any day: the phone only writes the level it is sent);
 - the fixed words of Part 1.2; anything in the test player; tags in Student Choice's picking list; tags in a result
   kept on the phone.
 
@@ -516,8 +545,9 @@ pointer to the Matched example of the book, shift `2027-01-25-s1`, question 12).
 
 **Order** (TEST papers and TEST accounts only; tell the app side at each step; students see nothing):
 
-1. **Analysis, one TEST chapter-wise test:** chapter and level as Parts 1.3 and 4.2. The app side opens that result on
-   the app's preview: Difficulty rows, the chapter row, Qs by Qs.
+1. **Analysis, one TEST chapter-wise test:** chapter and level as Parts 1.2 and 4.2. The app side opens that result on
+   the app's preview (four levels) and on the build students hold today (three): Difficulty rows, the chapter row,
+   Qs by Qs.
 2. **The door, for the same paper:** the app side checks the five shapes.
 3. **One Student Choice paper** made by a TEST account from tagged chapters: its analysis and its tags.
 4. **One rehearsal Matched shift** with the card switched off, its paper, and one pointer on a question that is also
@@ -530,9 +560,12 @@ pointer to the Matched example of the book, shift `2027-01-25-s1`, question 12).
   question of that paper; a paper without tags → 404.
 - As a signed-in test student, `GET /api/attempts/<id>/analysis?mode=personal&compare=topper&score_version=original`:
   the keys of `difficulty.all` are exactly `easy`, `moderate`, `tough`, `unrated`, and their counts add up to the
-  number of questions; every `questions[].difficulty` is one of the four; every chapter row's `name` is the `topic` of
-  `count` questions; `unlock` is null for a paper rated from cards. The same with your 7-band switch on.
-- The same call with `mode=comparative`: `compare.by_difficulty[].level` is one of the four.
+  number of questions; every `questions[].difficulty` is one of the four; **every `questions[].level` is `easy`,
+  `medium`, `hard` or `extreme`, and it agrees with the old key beside it** (`easy` with `easy`, `medium` with
+  `moderate`, `hard` and `extreme` with `tough`); `copy.levels` names the old keys "Easy", "Medium", "Hard"; every
+  chapter row's `name` is the `topic` of `count` questions; `unlock` is null for a paper rated from cards.
+- The same call with `mode=comparative`: `compare.by_difficulty[].level` is one of the four old keys, and
+  `compare.by_level[].level` one of the four levels.
 - `GET /api/attempts/<id>/results`: `questions[].topic` is the same chapter name as in the analysis; `test_kind` is
   unchanged.
 - Through the app's preview server, 6 minutes later: `curl -s https://<app preview>/api/tags/paper/<set_id>` →
@@ -543,16 +576,16 @@ pointer to the Matched example of the book, shift `2027-01-25-s1`, question 12).
 
 ## Part 11. For the owner: decisions, each with the default that applies if nothing is said
 
-**None of these has been answered by the owner yet.** The defaults of A to E are the app side's proposals, not the
-owner's word. F and G are the website's own two questions (they hold only its pocket 6): the owner answers them to the
+**A is decided (29 Nov). B to E have not been answered by the owner yet:** their defaults are the app side's
+proposals, not the owner's word. F and G are the website's own two questions (they hold only its pocket 6): the owner answers them to the
 website; the app side has not answered for him.
 
 | | Decision | Default |
 | --- | --- | --- |
-| **A** | Should the phone's own Difficulty screen draw the seven bands? **Yes** = a small change in the phone, made and checked before the store build, to the field names of Part 1.3 point 7; the website then sends those fields before students see it. **No** = three levels on that screen until July 2027, and the seven bands as a chip and a table (Part 1.4) | **No** |
+| **A** | The levels a student reads | **Decided by the owner, 29 Nov:** four levels, Easy, Medium, Hard, Extremely hard; the website sets their limits; a question without a card is Medium. Phones students hold today show three (Part 1.2) |
 | **B** | One spelling for a chapter: "Redox Reactions" or "08 Redox Reactions" | without the number |
-| **C** | The fold of seven bands into three (Part 1.3 point 2), and whether "Tough sawaal jo aapne nikale" is still sent when the level comes from the card (`tough_solved`; an empty list hides the block) | the fold as written; the block stays |
-| **D** | Which tags students may read, and which chips come first (6 on a question, 3 in Qs by Qs) | band, topic, sub-topic, concept, type, then skill or source; notes: trap, shortcut, decisive step |
+| **C** | Whether the solved hard questions are still sent when the level comes from the card (`tough_solved`; an empty list hides the block). On the phone students hold today its sentence speaks of students' results | the block stays |
+| **D** | Which tags students may read, and which chips come first (6 on a question, 3 in Qs by Qs) | topic, sub-topic, concept, type, skill, source; notes: trap, shortcut, decisive step |
 | **E** | May a question of an All India day that is not held yet appear in Matched, in a `source` chip or in a pointer? | **No**: only after that day's result is released |
 | **F** | The website's decision 1, PYQ and BITSAT: (a) as today, or (b) "Not rated" until the AI reads them | **not answered yet.** The website suggests (a). For the app nothing changes either way |
 | **G** | The website's decision 2, the tag list as final | **not answered yet.** Nothing in the app depends on the list; the app shows only what the door sends (Part 3) |
@@ -563,8 +596,9 @@ website; the app side has not answered for him.
 
 **Checked on 29 Nov 2026** (reads only; TEST accounts A and B; nothing written to the website)
 
-- The three cases of Part 1.1 in the app's preview at a phone's width (`tests/seven_levels_look.py`).
-- The live answers of Parts 0, 1.3 (point 5), 4.1 and 5.1: the analysis and the result of four chapter tests, one
+- The four answers of Part 1.4 in the app's preview at 390 and 320 wide (`tests/four_levels_check.py`, 54 of 54 at
+  each), with the website's real analysis answer changed in the browser.
+- The live answers of Parts 0, 1.2 (point 7), 4.1 and 5.1: the analysis and the result of four chapter tests, one
   Student Choice paper and eight Misfire Mocks; door A; the series' dates; the chapter-wise catalogue's minutes; the
   three doors that answer 404.
 - The example of Part 8 through the app server's own code.

@@ -32,7 +32,7 @@ export const SECTIONS: [string, string, React.ComponentType<SectionProps>, strin
   ["potential", "Score Potential", Potential, "Seedha hisaab: kin galtiyon ko theek karke kitne marks aur kaunsi Rank mil sakti thi."],
   ["quality", "Attempt Quality", Quality, "Har sawaal ko ek tag: sahi time mein sahi, jaldbaazi, overtime ya concept gap."],
   ["time", "Time kahan gaya", TimeSection, "Aapka time kis subject, kis sawaal aur paper ke kis hisse mein gaya."],
-  ["difficulty", "Difficulty", Difficulty, "Easy, Moderate aur Tough sawaalon par aapka haal, aur Easy marks ka leak."],
+  ["difficulty", "Difficulty", Difficulty, "Har level ke sawaalon par aapka haal, aur Easy marks ka leak."],
   ["journey", "Question Journey", Journey, "Aap paper mein kis raaste chale: kaun sa sawaal kab khola, kab wapas aaye, kab jawab badla."],
   ["qs", "Qs by Qs", QsByQs, "Har sawaal ki poori report ek jagah: aapka time, Par time aur class ka haal."],
 ];

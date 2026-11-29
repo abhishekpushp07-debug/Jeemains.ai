@@ -246,7 +246,7 @@ function Solutions({ r, id, version, an, onAnalysis }: { r: any; id: string; ver
               <T w="mono" size={12} color={q.marks > 0 ? colors.success : q.marks < 0 ? colors.error : colors.muted}>{q.marks > 0 ? "+" : ""}{q.marks} marks</T>
             </View>
           </View>
-          {an ? <SolutionInsight q={insight[q.id]} copy={an.copy} /> : null}
+          {an ? <SolutionInsight q={insight[q.id]} an={an} /> : null}
           {/* The website's tags of this question (topic, type, ...), when it has sent any. */}
           <TagChips qid={q.id} testID="solution-tags" />
           {q.render_mode !== "source" && q.text ? <MathText testID="solution-question-text" text={q.text} /> : null}

@@ -18,7 +18,9 @@ export type QuestionTags = { chips: Chip[]; notes: Note[]; jee: Jee[] };
 /** A table of one tag: each row is a value and the questions that carry it. The numbers are counted on the phone. */
 export type Table = { key: string; title: string; kicker: string; note: string; rows: { name: string; ids: string[] }[] };
 export type Card = { title: string; text: string; tone: Tone; ids: string[] };
-export type PaperTags = { questions: Record<string, QuestionTags>; tables: Table[]; cards: Card[] };
+/** `levels`: levels our own server lends for a paper on which the website's analysis carries none (src/analysis/levels.ts
+ *  reads them); `levelsLook`: they are a made-up sample for the owner's preview, and the screen says so. */
+export type PaperTags = { questions: Record<string, QuestionTags>; tables: Table[]; cards: Card[]; levels: Record<string, string>; levelsLook: boolean };
 
 const ID = /^[A-Za-z0-9_-]{6,80}$/;
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -48,11 +50,15 @@ function clean(d: any): PaperTags {
     const jee = list(q?.jee).map(j => ({ head: str(j?.head, 40), where: str(j?.where, 40), tag: str(j?.tag, 40), jee: side(j?.jee) })).filter((j): j is Jee => !!j.jee && !!j.head).slice(0, 2);
     if (chips.length || notes.length || jee.length) questions[qid] = { chips, notes, jee };
   }
-  if (d?.on !== true) return { questions, tables: [], cards: [] };
+  if (d?.on !== true) return { questions, tables: [], cards: [], levels: {}, levelsLook: false };
   const tables = list(d.tables).map(t => ({ key: str(t?.key, 30), title: str(t?.title, 40), kicker: str(t?.kicker, 30), note: str(t?.note, 120),
     rows: list(t?.rows).map(r => ({ name: str(r?.name, 40), ids: ids(r?.ids) })).filter(r => r.name && r.ids.length).slice(0, 40) })).filter(t => t.key && t.title && t.rows.length).slice(0, 6);
   const cards = list(d.cards).map(c => ({ title: str(c?.title, 40), text: str(c?.text, 120), tone: tone(c?.tone), ids: ids(c?.ids) })).filter(c => c.title).slice(0, 2);
-  return { questions, tables, cards };
+  const levels: Record<string, string> = {};
+  for (const [qid, v] of d.levels && typeof d.levels === "object" && !Array.isArray(d.levels) ? Object.entries<unknown>(d.levels).slice(0, 300) : []) {
+    if (ID.test(qid) && str(v, 20)) levels[qid] = str(v, 20);
+  }
+  return { questions, tables, cards, levels, levelsLook: d.levels_look === true };
 }
 
 const getTags = (paper: string) => async (signal: AbortSignal) => {
@@ -71,7 +77,7 @@ export function usePaperTags(paper?: string | null): PaperTags | null {
   const on = useSyncExternalStore(subscribe, switched, switched);
   const known = on && typeof paper === "string" && ID.test(paper);
   const d = useCached<PaperTags>(known ? `tags.paper.${paper}` : null, getTags(paper || ""), false).data;
-  return d && (d.tables.length || d.cards.length || Object.keys(d.questions).length) ? d : null;
+  return d && (d.tables.length || d.cards.length || Object.keys(d.questions).length || Object.keys(d.levels).length) ? d : null;
 }
 
 /** The open result's tags, for the parts of its Analysis and Solutions that draw them. */

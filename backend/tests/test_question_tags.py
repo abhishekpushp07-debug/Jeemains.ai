@@ -140,6 +140,22 @@ def test_what_the_website_says_is_kept_and_a_silence_is_not(monkeypatch):
         assert list((await qt.tags_of(db, None, "paper-sample"))["questions"]) == []  # still the kept "no" of a moment ago
         await qt.cache.invalidate_prefix("paper:")
         assert (await qt.tags_of(db, None, "paper-sample"))["questions"][IDS[0]]["chips"][0]["text"] == "Sample"  # the preview's own server
+        assert "levels" not in await qt.tags_of(db, None, "paper-sample")  # a sample without levels lends none
+        await qt.cache.invalidate_prefix("paper:")
+        # A sample may lend the four levels (the owner's look); a level of any other spelling or kind is left out.
+        db.question_tags.doc = {"_id": "paper-levels", "sample": True, "listed": True, "body": {"questions": [
+            q(0, {"topic": "Sample"}, level="hard"), q(1, level="extreme"), q(2, level="Hard"), q(3, level=["easy"]), q(4, level=3), q(5)]}}
+        lent = await qt.tags_of(db, None, "paper-levels")
+        assert lent["levels"] == {IDS[0]: "hard", IDS[1]: "extreme"} and lent["levels_look"] is True and list(lent["questions"]) == [IDS[0]]
+        await qt.cache.invalidate_prefix("paper:")
+        # The website's own answer never lends levels through this door (its `level` stays hidden here).
+        said.update(status=200, data={"questions": [q(0, {"topic": "Optics", "level": "hard"}, level="hard")]})
+        real = await qt.tags_of(db, None, "paper-levels")
+        assert "levels" not in real and "levels_look" not in real and [c["key"] for c in real["questions"][IDS[0]]["chips"]] == ["topic"]
+        said.update(status=404, data=None)
+        monkeypatch.setattr(qt.workspace, "own", lambda url=None: False)
+        await qt.cache.invalidate_prefix("paper:")
+        assert await qt.tags_of(db, None, "paper-levels") == qt.NONE  # and production never reads the sample
         await qt.cache.invalidate_prefix("paper:")
         qt._failed.clear()
         # More papers in a minute than the website may be asked about: the rest wait, the website is not pressed.

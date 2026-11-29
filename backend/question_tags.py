@@ -14,7 +14,9 @@ sign-in; 404 = this paper has no tags to show yet. It is read when a student ope
 in five minutes for each paper, and kept in this server's memory only.
 
 For the owner's eyes on the preview only: documents with `sample: true` in `question_tags` (written by
-tests/tags_sample.py) are read only by the workspace's own server (workspace.py tells why)."""
+tests/tags_sample.py) are read only by the workspace's own server (workspace.py tells why). A sample may also lend each
+question one of the four levels (`levels` in the answer, marked `levels_look`), so the owner can see them before the
+website sends its own."""
 import logging
 import os
 import re
@@ -73,6 +75,7 @@ WORDS = {"jee": "JEE MAIN {year} MEIN AAYA", "where": "{day} · Shift {shift}", 
 # ----------------------------------------------------------------------------------------------------------------------
 
 ALL_TONES = ("info", "teal", "warn", "brand", "good", "bad", "plain", "mute")
+LEVELS = ("easy", "medium", "hard", "extreme")  # the four levels, as the phone reads them (frontend/src/analysis/levels.ts)
 NAME = re.compile(r"^[a-z][a-z0-9_]{0,29}$")
 PUBLIC = {"Cache-Control": "public, max-age=60"}
 RETRY = 30  # seconds before the website is asked again about a paper it did not answer for
@@ -270,6 +273,18 @@ def shape(data, shifts=None, jee: bool = True) -> dict:
             "questions": questions, "tables": tables, "cards": _cards(data.get("cards") if isinstance(data, dict) else None)}
 
 
+def sample_levels(data) -> dict:
+    """{question id: level} of a made-up sample: the owner's preview look of the four levels (Easy, Medium, Hard,
+    Extremely hard). A real paper's levels come in the website's own analysis (`questions[].level`), never from this
+    door: `level` in the website's answer here stays hidden."""
+    out = {}
+    for row in (data.get("questions") if isinstance(data.get("questions"), list) else [])[:MAX_QUESTIONS]:
+        qid = _id(row.get("question_id")) if isinstance(row, dict) else ""
+        if qid and isinstance(row.get("level"), str) and row["level"] in LEVELS:
+            out[qid] = row["level"]
+    return out
+
+
 async def read_site(client, set_id: str):
     """(status, data) of the website's door for one paper; (0, None) when there is no website to ask."""
     base, http = os.environ.get("JEELIVE_API", "").rstrip("/"), client()
@@ -292,9 +307,11 @@ async def load(db, client, set_id: str) -> dict:
     except UpstreamError:
         pass
     body = data if status == 200 and isinstance(data, dict) and isinstance(data.get("questions"), list) else None
+    lent = {}
     if body is None and workspace.own():
         doc = await db.question_tags.find_one({"_id": set_id, "sample": True, "listed": True})
         body = doc.get("body") if doc and isinstance(doc.get("body"), dict) else None
+        lent = sample_levels(body) if body else {}
     if body is None:
         if status == 404:  # the website's plain "no tags for this paper yet": kept, so it is not asked again for a while
             return NONE
@@ -308,7 +325,8 @@ async def load(db, client, set_id: str) -> dict:
     if not own:
         for sid in wanted(body):
             shifts[sid], _ = await matched.cache.get_or_load("shift:" + sid, lambda sid=sid: matched.load_shift(db, sid), ttl=60)
-    return shape(body, shifts, jee=not own)
+    out = shape(body, shifts, jee=not own)
+    return {**out, "levels": lent, "levels_look": True} if lent else out
 
 
 async def tags_of(db, client, set_id: str) -> dict:

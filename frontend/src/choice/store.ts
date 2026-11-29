@@ -4,6 +4,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { storage } from "@/src/utils/storage";
 import { Bank, Counts, NONE, SUBJECTS, Subject } from "./api";
+import { clearMarks, dropMarks, openMarks } from "./marks";
 
 /** Where a chosen question is from: its chapter, its subject, and its number in the chapter. */
 export type From = { chapter: string; subject: Subject; n: number };
@@ -21,6 +22,7 @@ const keep = () => { if (owner && loaded) void storage.setItem(key(owner), JSON.
 function open(uid: string) {
   if (owner === uid) return;
   owner = uid; loaded = false; chapters = []; picked.clear(); changed();
+  openMarks(uid); // what this account marked on its chapters for "Random sawaal" (marks.ts)
   void storage.getItem<string | null>(key(uid), null).then(raw => {
     if (owner !== uid) return;
     let saved: unknown = null;
@@ -50,6 +52,7 @@ export function toggleChapter(id: string) {
   if (chapters.includes(id)) {
     chapters = chapters.filter(c => c !== id);
     for (const [qid, p] of picked) if (p.chapter === id) picked.delete(qid); // its questions go with it
+    dropMarks(id); // and its "Random sawaal" mark
   } else chapters = [...chapters, id];
   keep();
   changed();
@@ -83,6 +86,7 @@ export function orderedIds(bank: Bank): string[] {
 export function clearChoice() {
   chapters = [];
   picked.clear();
+  clearMarks();
   keep();
   changed();
 }

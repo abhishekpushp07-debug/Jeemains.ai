@@ -17,7 +17,10 @@ import { colors, space, subjectColor } from "@/src/theme";
 import { Counts, NONE, SHORT, SUBJECTS, Subject, makePaper, minutesFor, splitMinutes, timeLabel, totalOf } from "@/src/choice/api";
 import { ChoiceHero, ON_HERO, heroStyles } from "@/src/choice/looks";
 import { Makeup, StepBar, useBank } from "@/src/choice/parts";
-import { bump, fit, poolOf, quickTotals, shuffleAsk, spread } from "@/src/choice/shuffle";
+import { ChapterList } from "@/src/choice/ShuffleChapters";
+import { marks, setFixed, toggleMore, useMarks } from "@/src/choice/marks";
+import { fixedTop, marksFor, planAsk, planOf } from "@/src/choice/plan";
+import { bump, fit, quickTotals, spread } from "@/src/choice/shuffle";
 import { choiceLoaded, chosenChapters, useChoice } from "@/src/choice/store";
 
 const TINY: Record<Subject, string> = { Physics: "Phy", Chemistry: "Chem", Mathematics: "Maths" };
@@ -27,10 +30,11 @@ const named = (subjects: Subject[]) => subjects.map(s => SHORT[s]).join(", ").re
 // The website does not make these papers yet (its door does not know the way).
 const CLOSED = "Random sawaal abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapke chapters aur ginti yahin rahenge.";
 
-/** − 5, − 1, the number with a short word under it, + 1, + 5. A button rests when nothing can be taken or added that way. */
-function Stepper({ id, value, most, note, onStep }: { id: string; value: number; most: number; note: string; onStep: (by: number) => void }) {
+/** − 5, − 1, the number with a short word under it, + 1, + 5. A button rests when nothing can be taken or added that way
+ *  (`least` = the count's floor: the questions its chapters were given one by one). */
+function Stepper({ id, value, most, least = 0, note, onStep }: { id: string; value: number; most: number; least?: number; note: string; onStep: (by: number) => void }) {
   const button = (by: number) => {
-    const off = by < 0 ? value <= 0 : value >= most;
+    const off = by < 0 ? value <= least : value >= most;
     return <Press key={by} testID={`${id}-${by < 0 ? "less" : "more"}${Math.abs(by)}`} disabled={off} onPress={() => onStep(by)}
       accessibilityLabel={`${Math.abs(by)} sawaal ${by < 0 ? "kam" : "zyada"}`} style={styles.step}>
       {Math.abs(by) === 1 ? <Icon name={by < 0 ? "minus" : "plus"} size={20} color={colors.onSurface} />
@@ -55,10 +59,14 @@ export default function RandomFromChapters() {
   const version = useChoice(user?.id);
   const bank = res.data?.ready ? res.data : null;
   // What the ticked chapters can give, subject by subject (only chapters the bank still has count).
-  const pool = useMemo(() => poolOf(bank || { subjects: [], max_questions: 0, max_per_subject: null }, chosenChapters()), [bank, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const marked = useMarks();
+  const plan = useMemo(() => planOf(bank || { subjects: [], max_questions: 0, max_per_subject: null }, chosenChapters(), marks(), { more: !!bank?.shuffle_more, exact: !!bank?.shuffle_exact }), [bank, version, marked]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pool = plan.pool, floor = plan.floor; // floor = each subject's chapters' own counts added up
+  const [shown, setShown] = useState<Partial<Record<Subject, boolean>>>({}); // the subjects whose chapter list is open
   const [counts, setCounts] = useState<Counts>({ ...NONE });
-  // A chapter unticked (or a smaller bank) can leave fewer questions than were asked for: the counts follow.
-  useEffect(() => { setCounts(c => { const next = fit(c, pool); return SUBJECTS.every(s => next[s] === c[s]) ? c : next; }); }, [pool]);
+  // A chapter unticked (or a smaller bank) can leave fewer questions than were asked for, and a chapter's own count
+  // can ask for more than its subject had: the counts follow.
+  useEffect(() => { setCounts(c => { const next = fit(c, pool, floor); return SUBJECTS.every(s => next[s] === c[s]) ? c : next; }); }, [pool, floor]);
   const [review, setReview] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -67,10 +75,15 @@ export default function RandomFromChapters() {
   const total = totalOf(counts);
   const mine = SUBJECTS.filter(s => pool.room[s] > 0);
   const chapters = SUBJECTS.reduce((n, s) => n + pool.ids[s].length, 0);
-  const quick = quickTotals(pool);
+  const quick = quickTotals(pool, floor);
+  // The marks that count for this paper, as the sheet names them: the chapters with their own count, the "Zyada ×2" ones.
+  const said = marksFor(counts, plan);
+  const pakke = SUBJECTS.flatMap(s => (said.exact[s] || []).map(r => `${r.title} (${r.fixed})`));
+  const zyada = SUBJECTS.flatMap(s => (said.more[s] || []).map(r => r.title));
+  const lists = !!bank && (!!bank.shuffle_more || !!bank.shuffle_exact);
   async function make() {
     if (!bank || !total || busy) return;
-    const ask = shuffleAsk(counts, pool), sig = JSON.stringify(ask);
+    const ask = planAsk(counts, plan), sig = JSON.stringify(ask);
     if (asked.current.sig !== sig) asked.current = { sig, key: uuid() }; // the same key for every retry of this one paper
     setBusy(true); setError("");
     try {
@@ -115,10 +128,10 @@ export default function RandomFromChapters() {
               <T w="heavy" size={10.5} color={colors.brandText} style={styles.kicker}>POORA PAPER · KITNE SAWAAL</T>
               <T testID="choice-shuffle-most" size={12} color={colors.muted}>Max {pool.most}</T>
             </View>
-            {quick.length ? <RedTabs prefix="choice-shuffle-quick" value={String(total)} onChange={k => setCounts(spread(Number(k), pool))} items={quick.map(n => ({ key: String(n), label: String(n) }))} /> : null}
-            <Stepper id="choice-shuffle-all" value={total} most={pool.most} onStep={by => setCounts(spread(total + by, pool))} note="sawaal" />
+            {quick.length ? <RedTabs prefix="choice-shuffle-quick" value={String(total)} onChange={k => setCounts(spread(Number(k), pool, floor))} items={quick.map(n => ({ key: String(n), label: String(n) }))} /> : null}
+            <Stepper id="choice-shuffle-all" value={total} most={pool.most} least={totalOf(floor)} onStep={by => setCounts(spread(total + by, pool, floor))} note="sawaal" />
             {total ? <T testID="choice-shuffle-time" w="bold" size={13} style={styles.time}>{timeLabel(minutesFor(counts, bank.minutes))} · {total * bank.marks.correct} marks</T> : null}
-            {mine.length > 1 ? <T testID="choice-shuffle-total-hint" size={12} color={colors.muted} style={{ lineHeight: 17 }}>Yeh total {named(mine)} mein barabar bant-ta hai. Neeche har subject ki ginti alag se badal sakte ho.</T> : null}
+            {mine.length > 1 ? <T testID="choice-shuffle-total-hint" size={12} color={colors.muted} style={{ lineHeight: 17 }}>Yeh total {named(mine)} mein barabar bant-ta hai. Neeche har subject ki ginti alag se badal sakte ho.{totalOf(floor) ? " Kisi subject ko uski pakki ginti se kam nahi milta." : ""}</T> : null}
           </DCard>
 
           <DCard testID="choice-shuffle-subjects" style={{ gap: 0, paddingVertical: space.xs }}>
@@ -131,10 +144,14 @@ export default function RandomFromChapters() {
                 </View>
                 <T testID={`choice-shuffle-${s.toLowerCase()}-most`} size={12} color={colors.muted}>Max {pool.room[s]}</T>
               </View>
-              <Stepper id={`choice-shuffle-${s.toLowerCase()}`} value={counts[s]} most={Math.min(pool.room[s], pool.most - (total - counts[s]))} onStep={by => setCounts(c => bump(c, s, by, pool))}
+              <Stepper id={`choice-shuffle-${s.toLowerCase()}`} value={counts[s]} most={Math.min(pool.room[s], pool.most - (total - counts[s]))} least={floor[s]} onStep={by => setCounts(c => bump(c, s, by, pool, floor))}
                 note={counts[s] ? `${share[s]} min` : "sawaal"} />
+              {lists ? <ChapterList subject={s} rows={plan.rows[s]} open={!!shown[s]} onOpen={() => setShown(o => ({ ...o, [s]: !o[s] }))} onMore={toggleMore}
+                exact={!!bank.shuffle_exact} top={r => fixedTop(r, s, counts, plan, bank)} onFixed={setFixed} /> : null}
             </View>)}
           </DCard>
+          {bank.shuffle_exact ? <T testID="choice-shuffle-exact-hint" size={12.5} color={colors.muted} style={{ lineHeight: 18 }}>Pakki ginti: subject ke neeche Chapters kholo aur kisi chapter ko − / + se apni ginti do. Theek utne sawaal usi chapter se aayenge; subject ke baaki sawaal sirf uske random chapters se aate hain.</T> : null}
+          {bank.shuffle_more ? <T testID="choice-shuffle-more-hint" size={12.5} color={colors.muted} style={{ lineHeight: 18 }}>“Zyada ×2”: subject ke neeche Chapters kholo aur kisi random chapter par lagao. Us chapter ke har sawaal ka chance, usi subject ke doosre random chapters se dugna ho jata hai. Ginti pakki nahi hoti.</T> : null}
           {mine.length < SUBJECTS.length ? <T testID="choice-shuffle-missing" size={12.5} color={colors.muted} style={{ lineHeight: 18 }}>{named(SUBJECTS.filter(s => !mine.includes(s)))} ka koi chapter nahi chuna hai, isliye wahan se sawaal nahi aayenge.</T> : null}
           {note ? <T testID="choice-shuffle-note" size={12.5} color={colors.custom_softText} style={{ lineHeight: 18 }}>{note}</T> : null}
           <Pill testID="choice-shuffle-change" kind="outline" icon="format-list-checks" label="Chapters badlo" onPress={() => (router.canGoBack() ? router.back() : router.replace("/choice/pick"))} />
@@ -145,6 +162,8 @@ export default function RandomFromChapters() {
         label="Paper banao" disabled={!total} onPress={() => { setError(""); setReview(true); }} /> : null}
       {bank ? <DSheet testID="choice-shuffle-sheet" visible={review} onClose={() => { if (!busy) setReview(false); }} title="Aapka paper">
         <Makeup testID="choice-shuffle-makeup" counts={counts} bank={bank} />
+        {pakke.length ? <T testID="choice-shuffle-sheet-exact" size={13} color={colors.custom_softText} style={{ lineHeight: 20 }}><T w="heavy" size={13}>Pakki ginti: </T>{pakke.join(", ")}</T> : null}
+        {zyada.length ? <T testID="choice-shuffle-sheet-more" size={13} color={colors.custom_softText} style={{ lineHeight: 20 }}><T w="heavy" size={13}>Zyada ×2 (dugna chance): </T>{zyada.join(", ")}</T> : null}
         <T testID="choice-shuffle-rule" size={13} color={colors.custom_softText} style={{ lineHeight: 20 }}>
           Poore {total * bank.marks.correct} marks. Sahi jawab +{bank.marks.correct}, galat {bank.marks.wrong}, chhoda hua 0. Sawaal aapke chune chapters se random aayenge; paper Physics, Chemistry, Maths ke order mein banega. Result, analysis aur solutions har paper ki tarah milenge.
         </T>

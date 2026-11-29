@@ -26,6 +26,10 @@ export type Bank = {
    *  opens (src/choice/shuffle.ts). `shuffle_note` = our server's line under the counts; `shuffle_look` = opened on the
    *  owner's preview only, before the website has built its part. */
   shuffle?: boolean; shuffle_note?: string; shuffle_look?: boolean;
+  /** The website takes "Zyada ×2" chapters with a random paper (door C, mode "shuffle", field `more`): the chip shows (src/choice/plan.ts). */
+  shuffle_more?: boolean;
+  /** The website takes a count of its own for a chapter (field `exact`): the − / + on a chapter shows (src/choice/plan.ts). */
+  shuffle_exact?: boolean;
 };
 /** A question's picture, sized in print points (the picture file holds more pixels). */
 export type Stem = { url: string; w: number | null; h: number | null };
@@ -104,7 +108,8 @@ export type PaperAsk = { mode: "pick"; question_ids: string[] } | { mode: "rando
   // A Misfire Mock (src/misfire/web.ts): how many of each subject from the student's open Misfire, and the chapters where only some were ticked.
   | { mode: "misfire"; counts: Counts; chapters?: Partial<Record<Subject, string[]>> }
   // "Random sawaal" (src/choice/shuffle.ts): how many of each subject, at random from these ticked chapters (their chapter-wise test ids).
-  | { mode: "shuffle"; counts: Counts; chapters: Partial<Record<Subject, string[]>> };
+  // `more` = the "Zyada ×2" chapters among them, `exact` = the chapters with a count of their own (src/choice/plan.ts); neither is sent when nothing is marked.
+  | { mode: "shuffle"; counts: Counts; chapters: Partial<Record<Subject, string[]>>; more?: Partial<Record<Subject, string[]>>; exact?: Partial<Record<Subject, Record<string, number>>> };
 /** The website's answer to door C: the paper's id and, for a Misfire Mock, its name and number, how many questions
  *  were asked and given, and its minutes (unchecked here: the caller reads what it needs). */
 export type MadePaper = { set_id: string; title?: unknown; number?: unknown; asked?: unknown; given?: unknown; minutes?: unknown };

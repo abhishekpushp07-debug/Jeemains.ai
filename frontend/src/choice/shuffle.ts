@@ -16,44 +16,47 @@ export function poolOf(bank: Pick<Bank, "subjects" | "max_questions" | "max_per_
   return { ids, room, most: Math.min(bank.max_questions, totalOf(room)) };
 }
 
+// `floor` (below) = the questions a subject must give whatever the total: the counts its chapters were given one by one
+// (src/choice/plan.ts). Nothing by default: a subject may then go down to 0, as ever.
+
 /** A total shared out equally over the subjects that have a ticked chapter, like a JEE Main paper: a question or two
  *  left over go to the first subjects (Physics, then Chemistry). A subject that cannot give its share gives what it
- *  has, and the others make up the rest. Never more than the pool's most. */
-export function spread(total: number, pool: Pool): Counts {
-  const out = { ...NONE };
-  let left = Math.max(0, Math.min(Math.floor(total) || 0, pool.most));
-  let open = SUBJECTS.filter(s => pool.room[s] > 0);
-  while (left > 0 && open.length) {
-    // Whoever has the fewest so far comes first (Physics, then Chemistry among equals): the odd question goes there.
-    open.sort((a, b) => out[a] - out[b] || SUBJECTS.indexOf(a) - SUBJECTS.indexOf(b));
-    const share = Math.floor(left / open.length), extra = left % open.length;
-    open.forEach((s, i) => { const take = Math.min(share + (i < extra ? 1 : 0), pool.room[s] - out[s]); out[s] += take; left -= take; });
-    open = open.filter(s => out[s] < pool.room[s]);
+ *  has, and the others make up the rest. No subject gets less than its floor. Never more than the pool's most. */
+export function spread(total: number, pool: Pool, floor: Counts = NONE): Counts {
+  const out = { ...floor };
+  let left = Math.max(0, Math.min(Math.floor(total) || 0, pool.most) - totalOf(floor));
+  for (; left > 0; left -= 1) {
+    // The next question goes to whoever has the fewest so far and can still give one (Physics, then Chemistry among equals).
+    let next: Subject | null = null;
+    for (const s of SUBJECTS) if (out[s] < pool.room[s] && (!next || out[s] < out[next])) next = s;
+    if (!next) break;
+    out[next] += 1;
   }
   return out;
 }
 
-/** One subject's count moved by `by` (±1, ±5): never below 0, never past what its chapters can give, and the paper
- *  never past its most. */
-export function bump(counts: Counts, subject: Subject, by: number, pool: Pool): Counts {
+/** One subject's count moved by `by` (±1, ±5): never below its floor, never past what its chapters can give, and the
+ *  paper never past its most. */
+export function bump(counts: Counts, subject: Subject, by: number, pool: Pool, floor: Counts = NONE): Counts {
   const top = Math.min(pool.room[subject], pool.most - (totalOf(counts) - counts[subject]));
-  return { ...counts, [subject]: Math.max(0, Math.min(top, counts[subject] + by)) };
+  return { ...counts, [subject]: Math.max(floor[subject], Math.min(top, counts[subject] + by)) };
 }
 
-/** The counts that still fit after a chapter was unticked or the bank changed: each subject at most what it can give
- *  now, the paper at most its most (the last subjects give way first). */
-export function fit(counts: Counts, pool: Pool): Counts {
-  const out = { ...NONE };
-  let left = pool.most;
-  for (const s of SUBJECTS) { out[s] = Math.max(0, Math.min(counts[s], pool.room[s], left)); left -= out[s]; }
+/** The counts that still fit after a chapter was unticked, a chapter's own count moved or the bank changed: each
+ *  subject at least its floor and at most what it can give now, the paper at most its most (the last subjects give
+ *  way first). */
+export function fit(counts: Counts, pool: Pool, floor: Counts = NONE): Counts {
+  const out = { ...floor };
+  let left = pool.most - totalOf(floor);
+  for (const s of SUBJECTS) { const take = Math.max(0, Math.min(counts[s] - floor[s], pool.room[s] - floor[s], left)); out[s] += take; left -= take; }
   return out;
 }
 
 /** The quick totals: 5, 10, 15, 20 and 25 questions a subject (JEE Main has 25), for the subjects that have a ticked
- *  chapter; only those this pool can give. */
-export function quickTotals(pool: Pool): number[] {
+ *  chapter; only those this pool can give, and none below the floors' sum. */
+export function quickTotals(pool: Pool, floor: Counts = NONE): number[] {
   const subjects = SUBJECTS.filter(s => pool.room[s] > 0).length;
-  return [5, 10, 15, 20, 25].map(n => n * subjects).filter(n => n > 0 && n <= pool.most);
+  return [5, 10, 15, 20, 25].map(n => n * subjects).filter(n => n > 0 && n <= pool.most && n >= totalOf(floor));
 }
 
 /** What door C is asked: how many of each subject, and the ticked chapters (their chapter-wise test ids, in the

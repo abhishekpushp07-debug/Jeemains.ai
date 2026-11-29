@@ -75,6 +75,8 @@ async def setup(ctx):
             S["bank"] = data
             await route.fulfill(response=r); return
         data.pop("shuffle_look", None)
+        data.pop("shuffle_more", None)  # "Zyada ×2" and a chapter's own count have their own run (choice_marks_look.py)
+        data.pop("shuffle_exact", None)
         data["shuffle"] = S["on"]
         data.pop("shuffle_note", None)
         if S["on"]:
@@ -276,6 +278,9 @@ async def preview_look(browser):
     await tick(page, "Redox Reactions")
     await page.click(tid("choice-pick-shuffle"))
     check("look: the screen opens and is marked PREVIEW", await shown(page, "choice-shuffle-look", 60000) and (await text(page, "choice-shuffle-look")).startswith("PREVIEW:"), await text(page, "choice-shuffle-look"))
+    check("look: 'Zyada ×2' and a chapter's own count are opened with it (the lists and both lines are there)", S["bank"].get("shuffle_more") is True and S["bank"].get("shuffle_exact") is True
+          and await page.locator(tid("choice-shuffle-chemistry-chapters-toggle")).count() == 1 and await page.locator(tid("choice-shuffle-more-hint")).count() == 1 and await page.locator(tid("choice-shuffle-exact-hint")).count() == 1,
+          {k: S["bank"].get(k) for k in ("shuffle_more", "shuffle_exact")})
     check("look: the line under the counts is our server's", await text(page, "choice-shuffle-note") == S["bank"].get("shuffle_note") and len(S["bank"].get("shuffle_note") or "") > 20, await text(page, "choice-shuffle-note"))
     await page.click(tid("choice-shuffle-quick-5"))
     await page.screenshot(path=f"/tmp/shots/shuffle_look_{W}.jpg", type="jpeg", quality=30)

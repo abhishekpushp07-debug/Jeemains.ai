@@ -40,6 +40,28 @@ def test_the_bank_keeps_three_subjects_in_order_and_the_owners_rules():
             assert b["shuffle"] is on and choice.shuffle_on(said) is on and ("shuffle_note" in b) is on and "shuffle_look" not in b
             assert (b["pick"], b["random"], b["misfire"]) == (said.get("pick", own), said.get("random", own), False)
     assert choice.shape_bank({**one, "shuffle": True})["shuffle_note"] == choice.SHUFFLE_NOTE and 20 < len(choice.SHUFFLE_NOTE) <= 240
+    # "Zyada ×2" on a chapter: its own switch, exactly true, and only on an open "Random sawaal". Not said = the key is not sent.
+    for said, on in (({"shuffle": True, "shuffle_more": True}, True), ({"shuffle": True}, False), ({"shuffle": True, "shuffle_more": "true"}, False),
+                     ({"shuffle": True, "shuffle_more": 1}, False), ({"shuffle_more": True}, False), ({"shuffle": False, "shuffle_more": True}, False)):
+        b = choice.shape_bank({**one, **said})
+        assert ("shuffle_more" in b) is on and choice.shuffle_more_on(said) is on and b.get("shuffle_more", True) is True
+        assert b["shuffle"] is (said.get("shuffle") is True) and "shuffle_look" not in b
+    # A chapter's own count: the same rule, a switch of its own (the two do not move each other).
+    for said, on in (({"shuffle": True, "shuffle_exact": True}, True), ({"shuffle": True}, False), ({"shuffle": True, "shuffle_exact": "true"}, False),
+                     ({"shuffle": True, "shuffle_exact": 1}, False), ({"shuffle_exact": True}, False), ({"shuffle": False, "shuffle_exact": True}, False),
+                     ({"shuffle": True, "shuffle_more": True}, False)):
+        b = choice.shape_bank({**one, **said})
+        assert ("shuffle_exact" in b) is on and choice.shuffle_exact_on(said) is on and b.get("shuffle_exact", True) is True
+        assert ("shuffle_more" in b) is (said.get("shuffle_more") is True) and "shuffle_look" not in b
+    # The owner's preview look opens what the website has not, and says so; a bank the website opened fully is not touched.
+    shut, half, most, full = (choice.shape_bank({**one, **said}) for said in ({}, {"shuffle": True}, {"shuffle": True, "shuffle_more": True},
+                                                                               {"shuffle": True, "shuffle_more": True, "shuffle_exact": True}))
+    for b in (shut, half, most):
+        seen = choice.look_bank(b)
+        assert (seen["shuffle"], seen["shuffle_more"], seen["shuffle_exact"], seen["shuffle_look"], seen["shuffle_note"]) == (True, True, True, True, choice.SHUFFLE_NOTE)
+        assert {k: v for k, v in seen.items() if not k.startswith("shuffle")} == {k: v for k, v in b.items() if not k.startswith("shuffle")}
+        assert "shuffle_look" not in b  # the bank it was given is not changed
+    assert choice.look_bank(full) is full and "shuffle_look" not in full
     assert bank["ready"] is True and bank["sample"] is False and bank["exam"] == "JEE Main"
     assert [s["name"] for s in bank["subjects"]] == ["Physics", "Mathematics"]  # no Chemistry chapter: not shown; Biology never
     physics = bank["subjects"][0]["chapters"]

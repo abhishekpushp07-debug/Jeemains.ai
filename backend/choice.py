@@ -165,7 +165,8 @@ def shape_bank(data, sample: bool = False, own: bool = True):
             # The website may lower the top (never raise it past the owner's 75), and may add a top per subject.
             "max_questions": _count(top, MAX_QUESTIONS) or MAX_QUESTIONS, "max_per_subject": _count(each, MAX_QUESTIONS) or None,
             "minutes": minutes, "marks": MARKS, "subjects": subjects, "misfire": misfire_on(data),
-            "shuffle": shuffle_on(data), **({"shuffle_note": SHUFFLE_NOTE} if shuffle_on(data) else {})}
+            "shuffle": shuffle_on(data), **({"shuffle_note": SHUFFLE_NOTE} if shuffle_on(data) else {}),
+            **({"shuffle_more": True} if shuffle_more_on(data) else {}), **({"shuffle_exact": True} if shuffle_exact_on(data) else {})}
 
 
 def misfire_on(data) -> bool:
@@ -177,6 +178,26 @@ def shuffle_on(data) -> bool:
     """The website makes a paper of random questions from the chapters a student ticked (door C, mode "shuffle"): only an
     exact `"shuffle": true` opens "Random sawaal" on the phone."""
     return isinstance(data, dict) and data.get("shuffle") is True
+
+
+def shuffle_more_on(data) -> bool:
+    """ "Zyada ×2" on a ticked chapter (door C, mode "shuffle", field "more": that chapter's questions come with twice
+    the chance): only an exact `"shuffle_more": true`, and only while "Random sawaal" itself is open."""
+    return shuffle_on(data) and data.get("shuffle_more") is True
+
+
+def shuffle_exact_on(data) -> bool:
+    """A count of its own for a ticked chapter (door C, mode "shuffle", field "exact": exactly so many questions from
+    that chapter): only an exact `"shuffle_exact": true`, and only while "Random sawaal" itself is open."""
+    return shuffle_on(data) and data.get("shuffle_exact") is True
+
+
+def look_bank(bank: dict) -> dict:
+    """The owner's preview look (never on the students' server, see look_on): "Random sawaal" and what stands on it are
+    opened on a bank the website has not opened them on, and the bank says so (`shuffle_look`)."""
+    if bank.get("shuffle") is True and bank.get("shuffle_more") is True and bank.get("shuffle_exact") is True:
+        return bank  # the website has opened everything itself: nothing to add, and no PREVIEW mark
+    return {**bank, "shuffle": True, "shuffle_note": SHUFFLE_NOTE, "shuffle_more": True, "shuffle_exact": True, "shuffle_look": True}
 
 
 def shape_question(row):
@@ -307,8 +328,8 @@ def make_router(db, client):
         if not bank:  # the usual way: the chapters are the chapter-wise tests the website already has
             lists = await asyncio.gather(*(chapter_wise(sid, s) for s in SUBJECTS))
             bank = shape_bank({**said, "subjects": [{"name": s, "chapters": chapter_tests(s, pages)} for s, pages in zip(SUBJECTS, lists)]}, own=False)
-        if bank and not bank["shuffle"] and await look_on():  # the owner's preview only: the website has not opened it
-            bank.update(shuffle=True, shuffle_note=SHUFFLE_NOTE, shuffle_look=True)
+        if bank and await look_on():  # the owner's preview only: what the website has not opened yet
+            bank = look_bank(bank)
         return bank or {"ready": False, "misfire": misfire_on(said)}
 
     async def load_chapter(sid: str, chapter_id: str):

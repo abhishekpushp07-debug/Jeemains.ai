@@ -1,166 +1,160 @@
-# Tags and cards that grow without an app update · Ruby-gold Report card · Light-and-fast pass
+# JEELIVE.AI — final plan: 4 level, Misfire ka naya button, Random sawaal (Zyada + chapter-wise ginti), 2027 Jan Attempt ke tags
 
-The super admin's AI tags a question once; every test that carries that question (All India, chapter-wise, Student Choice, Misfire Mock, shift paper) then shows those tags in its Analysis and Solutions, and new kinds of tags appear later with no app update.
-Before the store build the Analysis Report card turns ruby and gold (the Rank Cards stay as they are) and Misfire's "Naya mock banao" grows twice as deep in blood red; the next phase is a no-risk pass that keeps the app light and fast. No app update is sent before July 2027.
+Website sawaalon ke tag aur level banati aur bhejti hai; app unhe sirf dikhata hai, har paper ke result mein aur 2027 Jan Attempt ke shift card par.
+Student Choice ke andar student apne tick kiye chapters se random paper banata hai: ginti total, subject-wise ya chapter-wise, aur har chapter par "Zyada" ka button.
 
-## Who it's for
-- **Students:** see level, chapter, topic and other tags, and the JEE Main question that matched, in the Analysis and Solutions of every test.
-- **Owner:** hands the note in this plan to the website agent; decides the switch, Publish and the store build.
-- **Website agent / super admin:** tags the questions and builds one small door to the note in this plan.
+## Kiske liye
+
+- **JEE Main ke students**: har mock ke result mein level aur tags; apne chapters se apni ginti ka paper.
+- **Owner**: preview mein dekh kar haan ya na kehta hai; Publish aur store build usi ke kehne par hote hain.
+- **Website ki team / Super Admin**: tag, level aur sawaal wahi banati aur bhejti hai; unke liye handoff files badalti hain.
 
 ## Core features and experience
 
-**1. The idea: one question, one set of tags, in every paper**
-- All India papers and chapter-wise tests are made of the same questions. The website keeps the tags on the question itself, so every paper that carries the question gets the same tags.
-- All reading, matching and tagging is done by the website's super admin. The app and its server read nothing and match nothing: they carry and draw.
-- **Not all tags need to be known now.** The phone learns five shapes. Which tags exist, their names, words, colours and order come from the server and can change at any time.
+### 1. App koi calculation nahi karta
+- Tag, level, matching, sawaal uthana aur paper banana: sab website ka kaam hai. App aur uska server sirf laate aur dikhate hain.
+- Do jagah app sirf **ginta** hai, kuch tay nahi karta:
+  - tag ki table mein student ke apne sahi / galat / chhode jawab;
+  - Random sawaal mein total ko subjects mein baantna.
+- Level ki seema website lagati hai. App ko seema pata hone ki zaroorat nahi.
 
-**2. Level and chapter in the Analysis of a chapter-wise test**
-- **Needs no app change and no store build.** The Analysis already draws Easy / Moderate / Tough and the chapter for any paper whose answer carries them. A chapter-wise test says "Not rated" and "chapter ka tag nahi hai" today because the website does not send them for that paper.
-- The website's part is point B of the note below. The day it sends them, they show.
+### 2. Level ab 4 hain
+- **Easy, Medium, Hard, Extremely hard.** Purane 7 band hat jate hain.
+- Seema (owner ka faisla, website ke 100 mein se score par; website ne 29 Nov ko yahi laga di hai): **Easy 0–37, Medium 38–50, Hard 51–59, Extremely hard 60–100.**
+- Kahan dikhte hain: Analysis ka Difficulty hissa, Comparative, Qs by Qs, aur Solutions mein sawaal ke upar. Har tarah ke paper mein: AITS, chapter test, Student Choice, Misfire Mock, PYQ, shift paper, Matched.
+- Jis sawaal ka card website par nahi juda, use website **"Medium"** bhejti hai (website ka faisla, 29 Nov): student ko sirf "Medium" dikhta hai, koi alag line nahi.
+- "Not rated" app tabhi dikhata hai jab website us sawaal ka level bilkul na bheje.
+- **Purane phone (jo build abhi students ke paas hai)** teen hi level dikhate hain: Easy, Medium, Hard. Unme Extremely hard wale sawaal Hard ke andar ginte hain. Galat kuch nahi dikhta, bas chautha level alag nahi dikhta.
 
-**3. The small phone pocket: five shapes for any tag**
+### 3. 2027 Jan Attempt: memory based aur NTA paper ke tags
+- **Result ke andar**, jaise har paper mein:
+  - Analysis mein 4 level, chapter-wise, tag ki tables aur highlight card;
+  - Solutions mein tag ke chip, note, aur mila hua JEE Main sawaal.
+- **Shift card par nayi patti**: us paper mein Easy, Medium, Hard, Extremely hard ke kitne sawaal hain. Ginti website bhejti hai; na bheje to patti nahi dikhti.
+- Card pehle ki tarah batata hai ki paper memory based hai ya NTA official. NTA ka paper aane par card usi ki ginti dikhata hai; memory based paper ka result aur uske tags My Tests mein bane rehte hain.
+- Patti paper shuru karne se pehle bhi dikhti hai.
 
-| Shape | Where it shows | Limit |
-| --- | --- | --- |
-| Tag chip | on a question: Solutions, and Analysis → Qs by Qs | 6 a question (3 in Qs by Qs) |
-| Tag table | Analysis → Performance, after the chapters: each row has questions, sahi / galat / chhode, accuracy, marks lost; a tap opens those questions | 6 tables, 40 rows each |
-| Highlight card | Analysis → Overview, under the Score: a heading, one line, a button that opens its questions | 2 a paper |
-| Note | Solutions, under the solution: a short heading and a few lines (maths allowed) | 3 a question |
-| JEE Main question | Solutions, under our question: where it was asked, how close, the JEE question with its answer and solution | 2 a question |
+### 4. Misfire ka "Naya mock banao" button
+- Blood red hat-ta hai. Naya roop: **baby sky blue aur teal, gloss ke saath.**
+- Kinare par milte-julte rang ghoomte rehte hain: aqua, teal, safed, halka peach aur gold.
+- Ek halki roshni ki kiran ek kone se saamne wale kone tak tirchhi chalti hai.
+- Likhawat gehre teal / navy rang mein, taaki halke button par saaf padhi jaye.
+- Wahi rehta hai: size, shabd, neeche ki line "Subject, chapter aur ginti chuno", aur jo screen khulti hai. Mock aur Offline Misfire dono tab par yahi button. "Sab" tab ka button aur ruby-gold Report card nahi badalte.
 
-- A tag table is counted on the phone from the student's own right and wrong answers.
-- A tag that is the same on every question of the paper, or has more than 40 values, gives chips only.
-- Applies to every paper: All India, chapter-wise, Student Choice, Misfire Mock, PYQ, shift papers.
+### 5. Student Choice: Random sawaal
+Preview mein bana hua: chapters tick → ginti (total ya subject-wise) → paper. Ab do cheezein judti hain.
 
-**4. Example**
-All India Day 12, Q7 (Physics). The AI tags it: chapter Kinematics, level Tough, topic "Projectile motion", type "Formula based", matched "JEE Main 22 Jan 2027 · Shift 1 · Q4 · Same concept". The same question is Q3 of the chapter-wise test "02 Kinematics". A student finishes that chapter test:
-- **Analysis → Difficulty:** Easy / Moderate / Tough (today "Not rated").
-- **Analysis → Performance:** a table "Topic-wise": "Projectile motion · 5 sawaal · 3 sahi · 2 galat · Accuracy 60%". A tap opens those five questions.
-- **Solutions → Q3:** chips "Projectile motion" and "Formula based"; under the question "JEE MAIN 2027 MEIN AAYA · 22 Jan · Shift 1 · Q4 · Same concept" with the JEE question.
-- **In March the AI starts a new tag** `ncert_line`: its chip and its table appear by themselves. The title can be reworded on the server.
+**a. "Zyada ×2" har chapter par**
+- Zyada wale chapter ke har sawaal ka chance, usi subject ke doosre random chapters se dugna. Ginti pakki nahi hoti, aur screen yeh likhti hai.
+- Chip do jagah hai, nishaan ek hi: chapter tick wali screen par aur Random sawaal wali screen par.
+- Asar sirf Random sawaal par. "Sawaal khud chuno" par koi asar nahi; yeh ek line mein likha rehta hai.
 
-**5. The owner's three questions**
-- **Does the store build make the app bigger?** The build itself adds nothing. Weighed after building (29 Nov): the tags pocket is **8.3 KB of code on 5,370 KB (0.15%)**; pictures, fonts and sounds +0. No new package, picture, font or sound.
-- **Does it show in the app?** Only for a paper whose tags the website has sent, and only after the switch is on. Until then every screen looks as it does today.
-- **Can live students see a wrong analysis until then?** No. Without tags the Analysis says "Not rated" and "chapter ka tag nahi hai", as today: missing, not wrong. Tag tables come from the student's own result, so they cannot disagree with it. A badly formed tag is left out. What a tag says (a wrong topic, for example) is the website's content: corrected there, it reaches phones in about 5 minutes.
+**b. Chapter-wise pakki ginti**
+- Random sawaal wali screen par har subject ke neeche uske tick kiye chapters ki list khulti hai. Har chapter ke saath apni ginti (− / +).
+- Har tick kiya chapter teen mein se ek haalat mein hota hai:
 
-**6. Safety**
-- **Switch on the app's server.** Off for students now. On in the preview with made-up samples, which never leave the preview. Turned on for students after one test paper has been checked on live with TEST accounts. That is a server change only.
-- **A fault in the new part hides only the new part.** The Analysis section and the solution around it keep working.
-- **Nothing new while a paper is being solved.** The test player, timing and scoring are not touched.
-
-**7. Two optional lines from the website on the 2027 Jan Attempt screen**
-- The website's super admin may send one short line per shift card and one notice for the top of the screen. They show in the places the screen already has. A line set on the app's server wins over the website's.
-
-**8. After the store build**
-- **Can change on the server, no app update:** which tags show, their names, colours, order and table titles, the limits, the switch, and any difference in the names or shapes of what the website sends.
-- **Cannot change until July:** a sixth shape (a new chart, a video, a new screen), the fixed words of the five shapes, anything inside the test player.
-
-**9. Ruby and gold card (owner, 29 Nov: Report card only)**
-- **Which card:** the Analysis "Report download" card, with a faint India Gate line drawing.
-- **The Rank Cards stay exactly as they are** (JEE Main, BITSAT, COMEDK, the shift mock's Rank Card and their WhatsApp photos). The owner took back that step.
-- **Look:** folder shape, deep ruby, thin gold lines, drawn in code, no picture files.
-- **Unchanged:** every word, number and button on the card, and what it does.
-- **Shown in the preview first.** If the owner does not want the look, that step alone is undone and today's card returns.
-
-**10. Misfire's "Naya mock banao" button (owner, 29 Nov)**
-- On the Misfire "Mock" and "Offline Misfire" tabs: twice as deep (106 points, was 50), blood red, glossy, with ruby, gold, white, rose and flame running round its edge, so it invites a tap. Same words and the same screen it opens; one short line under it: "Subject, chapter aur ginti chuno".
-
-## What the website must do
-This becomes a copy-and-paste note, and a new part of the hand-off book (version 7).
-
-**A. Rules that keep every later change easy**
-1. Add, never change: an existing door or field keeps its name and shape. New information is a new field or a new door.
-2. One question, one set of tags: kept on the question, given by every paper that carries it.
-3. Words students read come ready from the website. The phone invents none.
-4. `updated_at` moves on every edit.
-5. A value that is missing is left out or null, never another type. A list stays a list.
-6. Nothing is deleted. Taking back means no longer listing.
-7. A question's id inside a paper never changes after the paper is published.
-8. Read doors never redirect and never answer with a web page.
-9. First on a TEST paper, tell the app side, then students.
-
-**B. Level and chapter, for every paper (existing Analysis fields; no app change)**
-- For chapter-wise tests, Student Choice papers, Misfire Mocks, PYQ and shift papers as for All India: `question.topic`, `question.difficulty` with `difficulty_source: "paper"`, `performance.has_chapters`, the chapter lists and `weak`.
-- `topic` is always the chapter's name, never a sub-topic. Sub-topics go in the tags of C.
-- When tags are added after students have finished a paper, their saved analyses are built again.
-
-**C. One new door: a paper's question tags.** Suggested `GET /api/question-tags/<set_id>` (another path is fine). It answers without sign-in. 404 means the paper has no tags to show yet.
-
-```
-{ "updated_at": 1800000000,
-  "questions": [
-    { "question_id": "<the question's id inside this paper>",
-      "tags":    { "topic": "Projectile motion", "type": "Formula based", "skill": ["Calculation", "Graph"] },
-      "notes":   [ { "title": "Common mistake", "text": "…" } ],
-      "matched": [ { "shift": "2027-01-22-s1", "n": 4, "tag": "Same concept" } ] } ],
-  "cards": [ { "title": "NCERT se seedhe", "text": "8 sawaal NCERT ki line se", "question_ids": ["…"] } ] }
-```
-
-| Field | Meaning |
+| Haalat | Matlab |
 | --- | --- |
-| `tags` | any names, now or later. A value is a short text (up to 40 characters) or a list of up to 4. Numbers, true / false and nested data are ignored. Send only what students may read |
-| `notes` | optional. `title` up to 40 characters, `text` up to 600, maths in `$…$` |
-| `matched` | optional. The JEE Main question this one matched: the Matched shift's id and the question's number in that shift. The app's server takes the JEE question from Matched itself |
-| `cards` | optional. A heading, one line, and the questions it is about |
+| Random (shuru mein) | subject ki baaki ginti mein barabar chance |
+| Zyada ×2 | subject ki baaki ginti mein dugna chance |
+| Pakki ginti | theek utne sawaal isi chapter se; is par Zyada nahi lagta |
 
-- The names `subject`, `chapter`, `difficulty` and `level` are not drawn from this door: the Analysis shows them from B.
-- A paper's tags are readable by anyone once listed, also by a student who has not taken that paper. For a paper that still gives a rank (an All India day), list them only after its result is released.
-- The app's server reads this door for a paper when a student opens its result, at most once in 5 minutes for each paper.
+- Subject ki ginti = uske chapters ki pakki ginti ka jod + baaki random. Yeh pakki ginti ke jod se neeche nahi jati.
+- Kisi subject ke sab chapters pakki ginti par hon to subject ki ginti wahi jod hoti hai.
+- Total badalne par har subject ko kam se kam uski pakki ginti milti hai; baaki barabar bant-ta hai (bacha hua pehle Physics, phir Chemistry).
+- Kisi chapter ki ginti uske sawaalon se zyada nahi ho sakti.
 
-**D. Matched:** its two doors stay as written. New: every matched item carries `n`, the question's number in the JEE paper (C's `matched` points to it).
+**c. Jo waisa hi rehta hai**
+- 75 sawaal tak; +4 / −1 / 0; time 2.4 (Physics), 1.6 (Chemistry), 3.2 (Maths) min per sawaal, upar round.
+- "Pehle naye sawaal": pakki ginti aur random dono mein.
+- Tick, Zyada aur ginti phone par rehte hain; server par kuch nahi rakha jata. Tick hataya to us chapter ka Zyada aur ginti bhi hat jate hain.
+- "Haan, paper banao" hi website se paper maangta hai; ek hi maang ki dobara koshish par doosra paper nahi banta.
 
-**E. First run:** tags on one TEST paper on live, checked with TEST accounts, before the switch is turned on.
+### 6. Website ko kya bolna hai (handoff files badalti hain)
+- **Random sawaal handoff, naya Part 10**: Zyada (chance dugna), chapter-wise pakki ginti, dono ke switch, "pehle naye" ke saath mel, galat chapter ya ginti par kya ho.
+- **Tags pipeline handoff**: 7 band ki jagah 4 level. Seema website khud laga chuki hai (0–37, 38–50, 51–59, 60–100), isliye handoff mein sirf yeh likha jata hai: purane teen level ke naam purane phone ke liye bane rehte hain, aur chautha level ek naye field mein aata hai.
+- **2027 Jan Attempt ka note**: har paper ki row par 4 level ki ginti.
+- File badalne se purane download link band ho jate hain; naye link diye jate hain.
+- Pehle se bola hua, website par baki: Matched ke do door, shift papers ka door, tags ka door, poori series ka leaderboard (9 Dec tak), Random sawaal ka mode, har paper ki analysis mein level aur chapter.
+
+### 7. Jo bilkul nahi chheda jata
+Player, time aur marks, entry screen, aam attempt, "Sawaal khud chuno", Random mock, Misfire ke baaki hisse, Rapid Fire, wallet, AITS, Dream College, Matched screen, Rank aur Rank Cards, ruby-gold Report card.
 
 ## User flow
-1. The owner gives the note to the website agent.
-2. The super admin uploads an All India paper. The AI tags each question once.
-3. The website sends level and chapter in the Analysis of every paper that carries those questions, and the other tags through the new door.
-4. One TEST paper is checked on live. The switch on the app's server is turned on.
-5. A student finishes a chapter-wise test: the Analysis shows levels, the chapter and tag tables; the Solutions show chips, notes and the JEE Main question.
-6. Later the AI adds a new tag. It appears by itself.
+
+**Random sawaal**
+1. Home → Student Choice → "Sawaal khud chuno" → chapters tick karo; chaho to yahin "Zyada ×2" lagao.
+2. "Random sawaal: bas ginti batao".
+3. Ginti do: total, ya subject-wise.
+4. Chaho to subject ke neeche chapters ki list kholo: kisi chapter ko pakki ginti do, kisi par Zyada lagao.
+5. "Paper banao" → sheet "Aapka paper": subject-wise ginti, time, marks, pakki ginti wale aur Zyada wale chapters.
+6. "Haan, paper banao" → jeelive.ai paper banata hai → paper ka page → aam paper ki tarah.
+
+**2027 Jan Attempt**
+1. Home ka tile → shift cards. Card par: memory based ya NTA official, sawaal, time, marks, aur level ki patti.
+2. Paper do → result → Analysis mein 4 level aur tags, Solutions mein chip, note aur JEE Main sawaal.
+
+**Misfire**
+- Misfire → Mock ya Offline Misfire tab → naya sky blue button → wahi setup screen.
 
 ## UI/UX feel
-- **Tags:** the app's existing chips, rows and cards, in its eight existing colours. A paper without tags looks exactly as today; nothing moves.
-- **JEE Main question:** the flame-coloured block the Matched paper already uses.
-- **Ruby and gold Report card:** a folder with a tab, deep ruby face, hairline gold border and rules. The India Gate drawing is a faint gold outline behind the card's words.
-- **Everything else stays where it is.** The entry screen is not touched.
+
+- **Halka aur chup**: jo student naye button na chhuye, uske liye har screen pehle jaisi hai. Website ne kuch na bheja ho to kuch naya nahi dikhta.
+- **4 level ke rang**: Easy hara, Medium amber, Hard laal, Extremely hard gehra maroon; app ke maujooda rangon se.
+- **Shift card ki patti**: ek patli line, chaar chhoti ginti apne rang ke saath; card ki oonchai thodi hi badhti hai.
+- **Chapters ki list** Random sawaal screen par band rehti hai aur dabane par khulti hai, taaki screen lambi na ho.
+- **"×2" likha hota hai**, taaki matlab ek nazar mein samajh aaye.
+- **Misfire button**: thanda, saaf, chamakdar; kiran dheere chalti hai. Jis phone par motion kam rakha gaya hai, wahan button sthir rehta hai.
+- **320 chaudi screen** par koi naam ya ginti nahi kat-ti; har button ungli ke laayak (44 pt).
+- **Wazan**: koi nayi library, picture, font ya sound nahi; sirf code.
 
 ## Implementation phases
-**Phase 1 (now).** Small pockets, each finished and checked alone before the next. Owner's order (29 Nov): first the Report card (7) and the Misfire button (10), then the tags pipeline (1 to 6). Pocket 8 (Rank Cards) is dropped.
-1. The app is weighed as it is today (the new baseline).
-2. The website note (A to E), also in the hand-off book.
-3. The app's server: the tags door, its switch, preview samples. Students see nothing.
-4. Phone: chips, notes and the JEE Main question in Solutions.
-5. Phone: tag tables and highlight cards in Analysis, chips in Qs by Qs.
-6. The app's server: the website's two optional lines for the 2027 Jan Attempt screen.
-7. Ruby and gold: the Report download card.
-8. ~~Ruby and gold: the Rank Cards~~ (dropped by the owner: the Rank Cards stay as they are).
-9. Misfire's "Naya mock banao" button: twice as deep, blood red.
 
-**Phase 2 (next, before the store build): light and fast, no-risk.**
-- **Rule of the pass:** a step is done only if it cannot change what any screen shows or does, can be fully checked in the preview, and can be undone alone. Anything else goes to the July list.
-- **Steps:** weigh again by feature and by library; count requests and time on every screen; remove code, pictures and sounds no screen uses any more; a request made twice at the same moment on one screen is made once; the new doors answer from the server's memory; a weight report.
-- **Plain expectation:** the large savings (icon font about 1.2 MB, Android code shrinking) need a test build on a real phone, so by the owner's choice they wait for July. This pass is expected to save little size. Its worth is proof that nothing became heavy or slow, and the exact list for July.
-- **Then, before the build:** the Student Choice live test on TEST accounts (**done 29 Nov: random mock 16/16, picked paper 8/8 on live**); the JLive Command check (**the app's own checks pass: tracker 39/39, server 12/12, CEO API 21/21; whether the dashboard itself now accepts the two Mission event names was not checked**); the January and April pills check of the 2027 Jan Attempt screen; health check, Play Store readiness report, Publish, one store build, a short check on a real Android phone.
+**Phase 1 — abhi banta hai, sirf preview mein.** Chhote alag pockets, ek poora hone ke baad agla:
+1. Misfire button ka naya roop.
+2. 4 level: Analysis aur Solutions mein (preview mein namoone ke saath).
+3. 2027 Jan Attempt ke shift card par level ki patti (preview mein namoone ke saath).
+4. Random sawaal: "Zyada ×2", dono screens par.
+5. Random sawaal: chapter-wise pakki ginti.
+6. Teeno handoff files ke badlav aur naye download link.
 
-**Phase 3 (after the store build; no app update until July 2027).**
-- The website builds its sides. One test each on live with TEST accounts: a shift paper, a Matched shift, a tagged paper. Any mismatch is fixed on the app's server. The tags switch is turned on.
-- July update: the large size savings with a test build; new shapes if the tags need them; tags in results kept on the phone.
+Students ko kuch naya nahi dikhta. Publish, deployment ya store build nahi hota.
 
-## Assumptions
-- **The phone pocket goes in before the store build:** the owner left this choice open; it is taken as yes.
-- **The store build has not been made yet.** If one is already with the stores, pockets 4, 5, 7 and 9 reach students only with a new build.
-- **Switch off for students until the first test passes.** The other way (on from day one, filling by itself) was not chosen.
-- **Tags are not secret** once the website lists them.
-- **An unknown tag name is shown** under its own name (underscores become spaces). The server can hide or rename it.
-- **Tags need a line.** A result kept on the phone shows no tags without one.
-- **The report PDF and the scorecard photo** are drawn by the website; tags inside them are its work.
-- **No AI reading, matching or tagging on the app side.**
-- **Size:** Phase 1 adds at most about 1% to the app's code. No new package, picture, sound or font.
-- **Left as they are:** build settings, the second lock file (a warning only), packages, pictures, maths fonts, the icon font.
-- **No new analytics event names.**
-- **Tests:** TEST accounts only. The owner's account stays read-only. Nothing is deleted from any database.
-- **"July 2027"** replaces "June 2027" in the notes to the website.
-- **Untouched:** exam timing and scoring, the test player, normal attempts, Student Choice, Misfire, Rapid Fire, wallet, AITS, the Rank tab's tools, Dream College meter rules, the 2027 Jan Attempt and Matched screens, the entry screen.
+**Phase 2 — website ke baad, aur release (owner ke kehne par).**
+- Website apne hisse banati hai. Phir TEST account se live par ek-ek run:
+
+| Kya | Run mein kya dekha jata hai |
+| --- | --- |
+| Shift paper (memory based, phir NTA) | card, level ki patti, paper, result, Rank Card |
+| Matched shift | mile hue sawaal, paper, result |
+| Tag wala paper | 4 level, tables, chip, note, JEE sawaal; phir tags ka switch on |
+| Random sawaal | total, subject-wise, chapter-wise, Zyada; shuru se result tak |
+| Khud chuna paper | shuru se result tak (abhi sirf paper banne tak dekha gaya hai) |
+| AITS | 9 Dec se asli live din |
+
+- Dugna chance ek-do paper se saabit nahi hota; uski ginti website apni taraf se dikhati hai.
+- Uske baad: health check, Play Store readiness, Publish, ek store build, asli Android phone par jaanch.
+- **Store build ke baad July 2027 tak koi app update nahi.** Phase 1 ke phone wale badlav usi build mein jaane chahiye; jo reh gaya woh July tak rukta hai.
+
+**Phase 3 — July 2027 ka update, owner ke kehne par.**
+- Bade size ke bachat (icon font, Android code shrink), test build ke saath.
+- Tags ke naye roop, agar zaroorat ho.
+- Result par "Wahi ginti, naye sawaal"; pasandeeda chapters aur ginti save karna; feature book mein yeh sab.
+
+## Assumptions (jo bina pooche tay kiya gaya)
+
+- **Chautha level naye field mein**: website purane teen naam (Extremely hard ko Hard mein gin kar) bhejti rehti hai, taaki purane phone sahi dikhayein; naya phone naya field padhta hai.
+- **Level ke naam** Easy, Medium, Hard, Extremely hard hi dikhte hain; "Moderate" aur "Tough" shabd hat jate hain.
+- **Shift card ki ginti website bhejti hai**; app use tags se khud nahi ginta.
+- **Patti paper se pehle bhi dikhti hai**, kyunki woh paper ho chuki pariksha ka hai.
+- **Chapter-wise ginti sirf Random sawaal wali screen par**; chapter tick wali screen par sirf "Zyada" ka chip.
+- **Pakki ginti wale chapter par Zyada nahi lagta**; baaki random sirf un chapters se aata hai jinki pakki ginti nahi hai.
+- **Ek hi random chapter wale subject mein Zyada ka chip nahi dikhta**; sab random chapters Zyada hon to barabar maana jata hai.
+- **Do alag switch**: website Zyada aur chapter-wise ginti ko alag-alag khol sakti hai; Random sawaal band ho to dono nahi dikhte.
+- **Preview look** teeno ko ek saath kholta hai, "PREVIEW" likh kar; students ke server par yeh kabhi nahi padha jata.
+- **Website galat Zyada id ko chhod deti hai**; pakki ginti chapter ke sawaalon se zyada ho to ek saaf vaakya ke saath mana karti hai, jo student ko waisa hi dikhta hai.
+- **Misfire button**: size 106 pt hi rehta hai; kinare ke rang aqua, teal, safed, peach, gold; likhawat gehri.
+- **Random sawaal ke pehle se tay default**: "pehle kiya hua" = jo Student Choice paper student ne shuru kiya; poore chapter test ke sawaal nahi gine jate; purane mein sabse pehle dekhe gaye pehle aate hain.
+- **Store build abhi nahi bana hai.**
+- **Tags ka switch** students ke liye band rehta hai jab tak ek TEST paper live par pass na ho.
+- **Kaam ke niyam**: chhote alag pockets; pehle se bani cheez nahi chhedi jati; website par likhne wala har kaam sirf TEST account se; owner ka account sirf padhne ke liye; database se kuch delete nahi hota; bina kahe koi Publish, build ya deployment nahi.
