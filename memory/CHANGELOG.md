@@ -438,3 +438,36 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Results.js + DayTools Tabs activationMode="manual" (one history entry per tab tap). LiveSeries.js uses user?.id in the history effect.
 - Tests: tests/series_insights_bridge228.py, tests/test_series_insights228.py, tests/ui_series_insights228.py; iteration_222.
 
+
+
+# Moved from PRD.md on 2026-11-29 (PRD.md was at its 700-line top; the words are unchanged)
+
+## 2026-11-28 — Misfire Mock (JEE Main) built, website side (preview only, NOT deployed, switch Off)
+- Owner's words: "Start coding … Work always works in small pockets … Be very, very sensitive to what we have already built … Take all the decisions yourself." Plan: plan/plan.md. Exact app contract: memory/MISFIRE_MOCK_CONTRACT.md.
+- Pocket 1 owner control: `misfire` (default Off) + `misfire_daily_limit` (default 5, separate) in tejas_choice_settings via PUT /api/admin/choice/jee-main (left out = unchanged); door A adds `"misfire": true` only while On (all Off = 404 as before). Super Admin › Student Choice › Misfire Mock section + its own stats.
+- Pocket 2 making: door C mode "misfire" (counts 0–25 each, chapters by name) in tejas/misfire_mock.py; pool = his open P/C/M MCQ + numerical entries (JEE Main + BITSAT), deleted papers out, same question once (Student Choice copies too); copies from the sealed pack he saw; exact 5 sentences; same key = same mock, other body 409; own day count `{user}:{day}:misfire`; "Misfire Mock #n" numbered once by the saver.
+- Pocket 3 running: private paper in tejas_choice_papers (mode/test_kind misfire), +4/−1/0, P→C→M, MCQ first, minutes shared with Student Choice; out of rank, class, compare, Dream, Misfire list and chapter report.
+- Pocket 4 after the result: right answers of a fresh attempt move his original entries to fixed (fixed_by attempt), once per attempt (tejas_misfire_mock_results); wrong/left untouched; retry changes nothing and has no card; results carry `misfire: {understood, total}`; unopened results settle when he opens Misfire.
+- Pocket 5 lists: GET /api/my/misfire/mocks?page= (app + website, newest number first), GET /api/my/misfire/mock-home (website tab).
+- Pocket 6 website: Misfire › Mock tab (only while On; ?tab=mock), setup with counts, chapter chips, live total/minutes, list cards with Start/Resume/Result; paper page "Maange X, mile Y"; result "Samajh gaya n / m" card + no-rank tab; history badge.
+- Pocket 7 checks: misfire_iso240 115/115 (×4), misfire_adv_t1_241 91/91 (×3, testing agent), choice_iso229 91/91, choice_adversarial_t1_232 80/80, db_audit_iso194 71/71, UI walk 30/30 (desk, admin, 390 px, extra). Report: test_reports/iteration_236.json (one minor list-order bug, fixed). Real preview DB untouched (settings/papers/days/results all 0). Old unrelated failure: tests/test_start_window177_isolated.py (score_sealed no longer exists).
+- Next: app team runs its end-to-end test against the preview (Phase 2); deploy only on the owner's word "deploy", then the owner turns the switch On in production.
+
+
+## 2026-11-28 — JLive Command tracking on the website (preview only, NOT deployed)
+- Owner: "Ceo.dashboard ne bheja aur jaldi se mujhse key le lo" + the dashboard's spec (jl.js, identify, forwarded events, server events, privacy + opt-out, referrals, marketing consent, CEO consent field + paging). Secret JLIVE_TRACKING_SECRET_KEY saved by the owner (backend).
+- Frontend: jl.js snippet before </head> in public/index.html (PostHog untouched); lib/auth.js identifies students only (user.id) after applying their analytics choice, jl.reset() on sign-out; lib/track.js forwards rank_tool_open/mission_share/contacts_pick/pdf_download under registry names (POST /api/events unchanged, page_open not forwarded); sign-up: four unticked update boxes + analytics notice; /privacy "Usage analytics"; Profile: Invite friends (link, Copy, WhatsApp → share_sheet_opened {target whatsapp, from profile}) + Privacy card (Share usage analytics, per-channel updates).
+- Backend: tejas/jl_track.py (fire-and-forget, 2 s, one retry with the same event_id, students only, skipped when opted out); account_created {method, exam 'jee', ref}, login_succeeded, attempt_started (Start + Begin now, one uuid5 per attempt), attempt_submitted (one per attempt), preflight_failed {set_id, reason}; tejas/me_prefs.py: GET /api/me/preferences, PUT /api/me/analytics, PUT /api/me/marketing-consent, GET /api/me/referral (validated, cached on the profile); sign-up stores marketing_consent + signup_ref; session user carries `analytics`; CEO /students + /students/{id} gain `consent`, sort tie-break by id.
+- Owner decisions taken: privacy text says "no advertising trackers" (not "no third-party trackers", because PostHog also loads) and "Profile > Share usage analytics" (no Settings page exists). Skipped by design: paid packs (not launched), GA4 (needs the Measurement ID).
+- Tests: jl_track242 48/48, jl_adv_t1_243 52/52 (testing agent), UI ui242 25/25 + ui243_t1 31/31, regressions misfire_iso240 115, choice_iso229 91, db_audit_iso194 71. Report: test_reports/iteration_237.json. Collector mocked/blocked in every test; real preview DB untouched.
+
+
+## 2026-11-28 — JEE Main chapter-wise time by the ratio (app list A4 / B3; preview only, NOT deployed)
+- Owner order (app list, 28 Nov): Student Choice → chapter-wise time (A4) → "Meri details" (A16) + class_level (A6) → series leaderboard (A9). Matched waits for the owner's AITS tags.
+- Rule: Physics 2.4, Chemistry 1.6, Maths 3.2 min a question, sum rounded up, 180 at most (same rates as Student Choice). JEE Main chapter tests only; BITSAT, mocks, PYQ, AITS untouched. Competition chapter tests keep their published window.
+- tejas/chapter_time.py: chapter_minutes, apply_ratio (marks minutes_rule='ratio-v1', keeps minutes_before_rule, revision+1, guarded so parallel servers write once, skips and logs bad sets), apply_ratio_once (server start, once per DB, mark tejas_migrations _id 'chapter-time-ratio-v1' state done; later tests from other paths keep their own time). chapter_books.py: new JEE Main books give each chapter its own ratio time and the mark. ChapterBookStudio: book line + publish dialog show the chapter time range.
+- Preview: 78 JEE Main chapter tests changed (50 q: Physics 90→120, Maths 120→160, Chemistry 70→80); 94 BITSAT at 60. Running attempts keep their clock. Production changes on the next deploy (first start).
+- Tests: chapter_time244 13/13, chapter_time_edge_245 18/18 (testing agent, report iteration_238 — 4 minor items + 1 UI item, all fixed), UI ui_chapter_time244 12/12 (student list + paper page, desk + 390 px), ui_book_time244 8/8 (owner book page), regressions choice_iso229 91, misfire_iso240 115, jl_track242 48, db_audit_iso194 71, choice_adversarial_t1_232 80.
+- Note: the JLive Command collector answers 403 to browser events sent from the preview address (seen in a walk before the collector was blocked in tests); live jeelive.ai still to be checked in the dashboard's Live event debugger.
+
+- Next: deploy only on the owner's word "deploy"; then verify in JLive Command → Connect → Live event debugger.

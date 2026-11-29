@@ -1,0 +1,36 @@
+{
+  "summary": "Student Choice 'Random sawaal' (mode 'shuffle') + Chapter Weightage ('more' / 'zyada') tested end-to-end on a throw-away isolated DB. Full chain from shuffle_chain.sh ran green (choice_shuffle_iso269 90/90, choice_iso229 91/91, choice_adversarial_t1_232 80/80, misfire_iso240 115/115, misfire_adv_t1_241 91/91, db_audit_iso194 71/71, ui269 53/53). Only 1 flake in ui229 (older walk) on desktop - console 503 on /dream (NOT on any /api/choice/* endpoint), consistent with the 'known honest' flake mentioned in the briefing. Wrote new adversarial suite tests/choice_shuffle_adv_t1_270.py (59/59 PASS) covering body>48KB->413, request_key regex boundary (<8, >100, >200, specials, space), mode letter cases, chapter id >200 chars (422), >100 ids in a subject list (422), extra body key / wrong types (422), raw Infinity payload rejected at validated_json (400), unknown exam (422), 12-way race idempotency, property-style checks on SH.share()/SH.draw() over 200 random sizes, weightage >= ceil(n/2) property for n in {2,3,4,7,9,11,16}, shuffle_more Off ignores 'more', door A reflects switches, refused asks never use daily slots.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "older browser walk ui_choice229 on desktop", "issue": "Transient console 503 on /dream during walk (not on /api/choice/*). Same flake was noted in main agent's prior chain run; did not recur on rerun. The newer walk (ui269) blocks tribeapp.pro and was clean.", "affected_selectors": []}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/choice_shuffle_adv_t1_270.py",
+    "/root/p2/sh_chain.log",
+    "/root/p2/sh_choice_shuffle_iso269.log",
+    "/root/p2/ui269.log",
+    "/root/p2/ui229.log"
+  ],
+  "action_items": [
+    "Investigate the sporadic 503 on /dream seen in ui_choice229 (desktop). It is not on any /api/choice/* path and did not reproduce; if it comes back, inspect backend logs for the request id of /dream when supervisor's frontend/backend restarts or when ASGI routes race."
+  ],
+  "critical_code_review_comments": [
+    "tejas/choice_shuffle.py is small, clear and single-purpose (~95 lines). asked() enforces all defensive checks with Hinglish sentences; draw() preserves share() invariant x+y==n in all property-based samples.",
+    "request_contracts.ChoicePaperPayload uses strict=True extra=forbid: good, confirmed by tests (extra_key, counts list, inner type violations all 422).",
+    "route_contracts.py gives choice.make_paper a 48KB body limit, correctly enforced by http_limits.JsonBodyLimits before Pydantic (413 verified).",
+    "choice.make_paper does its own KEY.fullmatch after Pydantic max=200 - this double layer is right (Pydantic limits size, KEY enforces charset/length). Could be tightened to Pydantic pattern=r'[A-Za-z0-9_-]{8,100}' but the current two-stage is intentional.",
+    "shuffle note is appended only when shuffled() returns - no_note branch for pick/random avoids schema pollution. Consistent with the contract."
+  ],
+  "updated_files": ["/app/backend/tests/choice_shuffle_adv_t1_270.py"],
+  "success_rate": {"backend": "100% (choice_shuffle_iso269 90/90 + choice_shuffle_adv_t1_270 59/59 + regressions all green)", "frontend": "97% (ui269 53/53 new walk; ui229 34/35 older walk - 1 transient /dream 503)"},
+  "test_credentials": "NONE - all tests run inside disposable tejas_isolated_* DB via iso_harness_book170.py; no preview-DB touch.",
+  "seed_data_creation": "Reused tests/choice_iso229.py seed (TEST_P1/P2/PO, TEST_C1/C2, TEST_M1/M2 + 4 not-choosable) - inside isolated DB only, dropped on exit.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Full shuffle_chain.sh is green. New adversarial suite choice_shuffle_adv_t1_270.py covers body-size/request_key/mode-case/strict-typing edges that iso269 skipped. Only soft flake is a 503 on /dream in the older ui_choice229 walk - briefing marks it as known/not-blocking. Do NOT delete leftover database tejas_isolated_book170_f0b5013d (not ours). Any further Student Choice feature tests should import seed/helpers from tests/choice_iso229.py and the H.TEST_DB guard pattern.",
+  "rca of the issue": "No new issue to RCA. For the known ui229 /dream 503: likely a race between Dream widget poll and backend cold path (not /api/choice). Not reproduced on rerun; monitor if seen again."
+}

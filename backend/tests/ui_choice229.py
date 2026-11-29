@@ -6,7 +6,7 @@ os.environ.setdefault('BRIDGE_OUT', '/tmp/uibridge229'); os.environ.setdefault('
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.async_api import async_playwright  # noqa: E402
-from ui_cut210 import open_as as _open_as, BASE, say, RESULT, API, OVERFLOW  # noqa: E402
+from ui_cut210 import open_as as _open_as, quiet, BASE, say, RESULT, API, OVERFLOW  # noqa: E402
 import httpx  # noqa: E402
 import json  # noqa: E402
 
@@ -92,6 +92,7 @@ async def desk(pw):
         await page.goto(BASE + '/choice'); await page.get_by_test_id('choice-today').wait_for()
         say('choice: today 2 / 5', '2 / 5' in await text(page, 'choice-today'), await text(page, 'choice-today'))
         say('desk: no page overflow', not await page.evaluate(OVERFLOW), await page.evaluate(OVERFLOW))
+        bad, logs = quiet(bad, logs)  # the Dream meter's relay to the app cannot answer on a test bridge (503), as in the other walks
         say('desk: no console errors', not logs, (logs[:3], bad[:8]))
     finally:
         await br.close()
@@ -142,6 +143,7 @@ async def mob(pw):
         box = await page.get_by_test_id('choice-random-make').bounding_box()
         say('mob: random dialog button reachable', box and box['y'] + box['height'] <= 844, box)
         await shot(page, 'mob_random')
+        bad, logs = quiet(bad, logs)
         say('mob: no console errors', not logs, (logs[:3], bad[:8]))
     finally:
         await br.close()

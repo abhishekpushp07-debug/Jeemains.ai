@@ -6,7 +6,7 @@ cd /app/backend || exit 1
 mkdir -p /root/p2
 OUT=/root/p2/sh_chain.log
 : > "$OUT"
-for t in choice_shuffle_iso269 choice_iso229 choice_adversarial_t1_232 misfire_iso240 misfire_adv_t1_241 db_audit_iso194 "$@"; do
+for t in choice_shuffle_iso269 choice_shuffle_adv_t1_270 choice_iso229 choice_adversarial_t1_232 misfire_iso240 misfire_adv_t1_241 db_audit_iso194 "$@"; do
   echo "=== $t $(date -u +%T)" >> "$OUT"
   timeout 420 python -u "tests/$t.py" > "/root/p2/sh_$t.log" 2>&1
   echo "exit $? :: $(grep -E '^TOTAL [0-9]' "/root/p2/sh_$t.log" | tail -n 1)" >> "$OUT"

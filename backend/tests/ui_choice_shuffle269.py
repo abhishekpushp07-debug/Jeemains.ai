@@ -7,7 +7,7 @@ os.environ.setdefault('BRIDGE_OUT', '/tmp/uibridge269'); os.environ.setdefault('
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.async_api import async_playwright  # noqa: E402
-from ui_cut210 import open_as, BASE, say, RESULT, API, OVERFLOW  # noqa: E402
+from ui_cut210 import open_as, quiet, BASE, say, RESULT, API, OVERFLOW  # noqa: E402
 import httpx  # noqa: E402
 
 SS = '/app/.screenshots/ui269'; os.makedirs(SS, exist_ok=True)
@@ -121,7 +121,7 @@ async def desk(pw):
         say('no chapter "zyada": no "more" is sent', len(posts) == 3 and 'more' not in posts[2] and posts[2]['request_key'] != posts[1]['request_key'], posts[-1:])
         say('desk: no page overflow', not await page.evaluate(OVERFLOW), await page.evaluate(OVERFLOW))
         logs = [x for x in logs if '422' not in x]
-        say('desk: no console errors', not logs, logs[:3])
+        say('desk: no console errors', not quiet([], logs)[1], quiet([], logs)[1][:3])
     finally:
         await br.close()
     br, page, bad, logs = await open_as(pw, 'owner', 'desk')
@@ -137,7 +137,7 @@ async def desk(pw):
         say('owner: Random sawaal Off takes "zyada" with it', await more.get_attribute('aria-checked') == 'false' and await more.is_disabled())
         await page.get_by_test_id('admin-choice-save').click(); await page.wait_for_timeout(1500)
         say('owner: saved (revision 2)', 'Revision 2' in await text(page, 'admin-choice-revision'), await text(page, 'admin-choice-revision'))
-        say('owner: no console errors', not logs, logs[:3])
+        say('owner: no console errors', not quiet([], logs)[1], quiet([], logs)[1][:3])
     finally:
         await br.close()
     br, page, logs, posts = await student_page(pw, 'desk')
@@ -185,7 +185,7 @@ async def mob(pw):
         await page.get_by_test_id('set-duration').wait_for()
         say('mob: paper made: 30 Q, 84 min; "zyada" chapter sent', await text(page, 'set-question-count') == '30' and await text(page, 'set-duration') == '84' and
             len(posts) == 1 and posts[0]['more'] == {'Physics': ['TEST_PO']} and posts[0]['counts'] == {'Physics': 15, 'Chemistry': 0, 'Mathematics': 15}, posts)
-        say('mob: no console errors', not logs, logs[:3])
+        say('mob: no console errors', not quiet([], logs)[1], quiet([], logs)[1][:3])
     finally:
         await br.close()
 
@@ -212,7 +212,7 @@ async def only(pw):
         await page.get_by_test_id('set-duration').wait_for()
         say('only: paper made: 13 Q, 21 min, no "more" sent', await text(page, 'set-question-count') == '13' and await text(page, 'set-duration') == '21' and len(posts) == 1 and
             'more' not in posts[0] and posts[0]['chapters'] == {'Chemistry': ['TEST_C2']} and posts[0]['counts'] == {'Physics': 0, 'Chemistry': 13, 'Mathematics': 0}, posts)
-        say('only: no console errors', not logs, logs[:3])
+        say('only: no console errors', not quiet([], logs)[1], quiet([], logs)[1][:3])
     finally:
         await br.close()
 

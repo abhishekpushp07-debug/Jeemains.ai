@@ -142,4 +142,7 @@ share, its longest-ago questions first. (If the owner wants the other way, it is
   part 3; the daily limit; the switch Off again.
 - The website's own screen (desktop and 390 px): chapters → "Random sawaal: bas ginti batao" → counts → sheet →
   paper → player; the owner's two switches.
+- `tests/choice_shuffle_adv_t1_270.py` (written by a separate tester): body over 48 KB = 413, `request_key` shapes,
+  `mode` in other letter cases, over-long ids and lists, wrong types, 12 racing asks = one paper, the sharing rule
+  over 200 random sizes. No fault found.
 - The older Student Choice and Misfire Mock suites and walks run beside it, unchanged.
