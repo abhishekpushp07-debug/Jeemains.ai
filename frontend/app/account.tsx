@@ -13,6 +13,7 @@ import { useChosenName } from "@/src/profileName";
 import { useBank } from "@/src/offline/bank";
 import { useKeptResults } from "@/src/offline/papers";
 import { AnalyticsSwitch } from "@/src/AnalyticsSwitch";
+import { PushGroup } from "@/src/push/PushGroup";
 
 export default function Account() {
   const insets = useSafeAreaInsets();
@@ -56,6 +57,7 @@ export default function Account() {
           <ListRow testID="account-name-button" icon="account-edit-outline" label={mine ? "Change your name" : "Add your name"}
             sub={mine ? "Shown on leaderboards and in Rapid Fire" : "Leaderboards and Rapid Fire show “Learner” until you add one"} onPress={() => setNaming(true)} />
         </GroupList> : null}
+        <PushGroup />
         <Notice testID="account-pin-notice">Sign in with your mobile number and 4-digit PIN. A PIN does not verify phone ownership; no OTP is sent.</Notice>
         {expired ? <Pill testID="account-reenter-button" size="lg" label="Sign in again" icon="login" onPress={() => finish("keep")} /> : null}
         <GroupList title="Security" testID="account-group-security">

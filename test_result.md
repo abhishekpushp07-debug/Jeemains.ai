@@ -1379,3 +1379,10 @@ iteration167_shift_tile:
 - Pre-existing failures NOT from this work: test_phase2_speed server.py 203 lines (<200), test_iter50 native launch assets 503, test_iter42 brand rapid assets.
 - Weight: JS +106.2 KB (+1.98 %) vs baseline (+0.8 KB from this phase), within 2 %.
 - testing_agent iteration_177: no bugs. Follow-ups: its live suite backend/tests/test_iter177_ceo_numbers_review_live.py made opt-in (RUN_LIVE_REVIEW=1: it uses live Forgot PIN tries); Change PIN refusal now also covers a jar without uid (asks the website's auth/me, still by account id) + unit case; re-checked live (403 review_account, A still signed in).
+
+## 30 Nov 2026 — Phase 2 notifications, app side only (no Firebase / Apple keys yet, preview only)
+- Backend: push_send.py, push_devices.py (/api/rf/push/device, /device/off), push_panel.py (/api/owner/notify + /data /check /test /send). tests/test_push_notifications.py 5/5 (scratch DB, Google/Apple stood in). Live: tests/test_iter178_push_live.py 20/20 (opt-in RUN_LIVE_PUSH=1; TEST account 9000004282 only; every fake token turned off).
+- Frontend: src/push/* (phones only; web shows nothing), Home card `home-push-card` (`home-push-on|later|close|note`), Account `account-group-notifications` / `account-notifications(-sub|-switch|-settings|-note)`. Owner page ids `notify-*`.
+- testing_agent iteration_178: no bugs. Expected today: every test send = failed / firebase_key_missing. Real delivery needs google-services.json + FCM_SERVICE_ACCOUNT_JSON + a native build.
+- Pre-existing failures (not this work): test_iter50 native launch assets (5), test_phase2_speed server.py line count.
+

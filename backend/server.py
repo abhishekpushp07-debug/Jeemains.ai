@@ -41,6 +41,8 @@ import later
 import log_redact
 import matched
 import owner_panel
+import push_devices
+import push_panel
 import question_tags
 import shift_papers
 import sprints
@@ -131,6 +133,8 @@ api.include_router(choice.make_router(db, jl_proxy.client))
 api.include_router(high_chance.make_router(db, jl_proxy.client))
 api.include_router(shift_papers.make_router(db, jl_proxy.client))
 api.include_router(question_tags.make_router(db, jl_proxy.client))
+api.include_router(push_devices.make_router(db))  # notifications: the phones that turned them on (Phase 2)
+api.include_router(push_panel.make_router(db))  # notifications: the owner's page /api/owner/notify
 app.include_router(api)
 install_access_guard(app, db)
 app.add_middleware(AssetAwareCompression, minimum_size=1024, compresslevel=4)

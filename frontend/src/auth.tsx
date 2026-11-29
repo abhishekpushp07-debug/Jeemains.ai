@@ -5,6 +5,7 @@ import { storage } from "@/src/utils/storage";
 import { draftIndex, discardAllDrafts } from "@/src/drafts";
 import { flushDreams, setDreamAccount } from "@/src/dream/store";
 import { identify, reset as resetTracker } from "@/src/jlTracker";
+import { unlinkPush } from "@/src/push/push";
 
 // A busy or unreachable server is not a signed-out student: the session check retries by itself (honouring the
 // server's Retry-After, spread a little so a crowd does not come back at the same second) before showing an error.
@@ -157,6 +158,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [user, acceptUser]);
 
   const signOut = useCallback(async (drafts: "keep" | "discard", serverEnded = false) => {
+    if (user) await unlinkPush(user.id); // this phone stops getting that account's notifications (at most 3 s)
     await flushDreams(); // the last dream changes go up while the session still works
     generation.current++; advanceAuthEpoch();
     if (user && drafts === "discard") await discardAllDrafts(user.id);

@@ -26,6 +26,7 @@ import { useMatchedOn } from "@/src/matched/gate";
 import { HomeMatchedCard } from "@/src/matched/MatchedCard";
 import { useShiftTile } from "@/src/shift/api";
 import { ScreenMotion } from "@/src/motion";
+import { PushCard } from "@/src/push/PushCard";
 
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? "good night" : h < 12 ? "good morning" : h < 17 ? "good afternoon" : "good evening"; };
 // The three exams keep their own tile look; the names come from the website.
@@ -130,6 +131,9 @@ export default function Home() {
         <SectionLabel title="Continue" />
         <ContinueCard attempt={current} onPress={() => router.push(`/attempt/${current.id}`)} />
       </View> : null}
+
+      {/* Phones only, until the student answers it once (src/push/PushCard.tsx). */}
+      <PushCard />
 
       <View style={{ gap: space.md }}>
         <SectionLabel title="Practice" testID="home-exams-label" />

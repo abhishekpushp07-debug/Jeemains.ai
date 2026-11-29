@@ -15,6 +15,7 @@ import { MatchedGate } from "@/src/matched/gate";
 import { OfflineDoor, OfflineKeeper } from "@/src/offline/door";
 import { init, ScreenTracker } from "@/src/jlTracker";
 import { FeatureTracker } from "@/src/featureTrack";
+import { PushKeeper } from "@/src/push/PushKeeper";
 import { colors, space } from "@/src/theme";
 
 // "matched" (JEE Main questions that matched ours) is open to people who have not signed in.
@@ -54,6 +55,7 @@ export default function RootLayout() {
             <OfflineKeeper />
             <ScreenTracker />
             <FeatureTracker />
+            <PushKeeper />
             <SessionBoundary><Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface }, animation: "slide_from_right" }}>
               <Stack.Screen name="offline/index" options={{ animation: "none" }} />
               <Stack.Screen name="offline/rapid" options={{ gestureEnabled: false, animation: "none" }} />

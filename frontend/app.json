@@ -54,6 +54,16 @@
       "expo-background-task",
       "expo-web-browser",
       "expo-status-bar",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/jeelive-notification.png",
+          "color": "#D91222",
+          "defaultChannel": "default",
+          "mode": "production",
+          "enableBackgroundRemoteNotifications": false
+        }
+      ],
       "@react-native-vector-icons/material-design-icons",
       [
         "expo-audio",
