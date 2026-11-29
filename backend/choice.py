@@ -50,8 +50,17 @@ CATALOGUE_PAGES = 12  # of one subject (a page holds 12 chapters today, a subjec
 PRIVATE = {"Cache-Control": "private, max-age=60"}
 BUSY = "The website is not answering right now. Please try again in a moment."
 SAMPLE_META = "choice:sample"
+# "Random sawaal" (29 Nov 2026): the student ticks chapters and only says how many questions; the website picks them at
+# random from those chapters (door C, mode "shuffle"). Open only when the website's door A says exactly "shuffle": true.
+# The line the phone shows under the counts is written here, so it can change without an app update.
+SHUFFLE_NOTE = ("Sawaal aapke chune chapters se random aate hain. Jo sawaal aap pehle kisi Student Choice paper mein kar chuke ho, "
+                "woh tabhi aate hain jab naye kam padein.")
+# For the owner's eyes on the preview only: with the row rf_meta {"_id": "choice:shuffle_look", "value": true} the screen
+# opens before the website has built its part (backend/tests/choice_shuffle_look.py). Production never reads the row.
+LOOK_META = "choice:shuffle_look"
 cache = MetadataCache()
 _sample = {"value": False, "read": float("-inf")}
+_look = {"value": False, "read": float("-inf")}
 
 
 def _count(value, top: int) -> int:
@@ -155,12 +164,19 @@ def shape_bank(data, sample: bool = False, own: bool = True):
             "pick": data["pick"] if isinstance(data.get("pick"), bool) else own, "random": data["random"] if isinstance(data.get("random"), bool) else own,
             # The website may lower the top (never raise it past the owner's 75), and may add a top per subject.
             "max_questions": _count(top, MAX_QUESTIONS) or MAX_QUESTIONS, "max_per_subject": _count(each, MAX_QUESTIONS) or None,
-            "minutes": minutes, "marks": MARKS, "subjects": subjects, "misfire": misfire_on(data)}
+            "minutes": minutes, "marks": MARKS, "subjects": subjects, "misfire": misfire_on(data),
+            "shuffle": shuffle_on(data), **({"shuffle_note": SHUFFLE_NOTE} if shuffle_on(data) else {})}
 
 
 def misfire_on(data) -> bool:
     """The website makes Misfire Mocks (door C, mode "misfire"): only an exact `"misfire": true` opens Misfire's "Mock" tab."""
     return isinstance(data, dict) and data.get("misfire") is True
+
+
+def shuffle_on(data) -> bool:
+    """The website makes a paper of random questions from the chapters a student ticked (door C, mode "shuffle"): only an
+    exact `"shuffle": true` opens "Random sawaal" on the phone."""
+    return isinstance(data, dict) and data.get("shuffle") is True
 
 
 def shape_question(row):
@@ -250,6 +266,14 @@ def make_router(db, client):
             _sample.update(value=bool(workspace.own() and row and row.get("value") is True), read=time.monotonic())
         return _sample["value"]
 
+    async def look_on() -> bool:
+        if not workspace.own():  # students' server: the row is never read, whatever its database holds
+            return False
+        if time.monotonic() - _look["read"] > 60:
+            row = await db.rf_meta.find_one({"_id": LOOK_META}, {"value": 1})
+            _look.update(value=bool(row and row.get("value") is True), read=time.monotonic())
+        return _look["value"]
+
     async def sample_bank():
         docs = await db.choice_sample.find({}, {"questions.text": 0, "questions.stem": 0}).sort("n", 1).to_list(MAX_CHAPTERS)
         rows = [{"name": s, "chapters": [{"id": d["_id"], "number": d.get("n"), "title": d.get("title"), "count": len(d.get("questions") or []),
@@ -283,6 +307,8 @@ def make_router(db, client):
         if not bank:  # the usual way: the chapters are the chapter-wise tests the website already has
             lists = await asyncio.gather(*(chapter_wise(sid, s) for s in SUBJECTS))
             bank = shape_bank({**said, "subjects": [{"name": s, "chapters": chapter_tests(s, pages)} for s, pages in zip(SUBJECTS, lists)]}, own=False)
+        if bank and not bank["shuffle"] and await look_on():  # the owner's preview only: the website has not opened it
+            bank.update(shuffle=True, shuffle_note=SHUFFLE_NOTE, shuffle_look=True)
         return bank or {"ready": False, "misfire": misfire_on(said)}
 
     async def load_chapter(sid: str, chapter_id: str):

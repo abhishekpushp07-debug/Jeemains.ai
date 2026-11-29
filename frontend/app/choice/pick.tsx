@@ -79,10 +79,14 @@ export default function ChooseChapters() {
             : bank && current ? <>
               <SubjectTabs prefix="choice-subject" value={current.name} onChange={setSubject}
                 items={bank.subjects.map(s => ({ subject: s.name, count: s.chapters.filter(c => hasChapter(c.id)).length }))} />
-              <T testID="choice-pick-hint" size={12.5} color={colors.muted}>Jitne chahiye utne chapter tick karo, kisi bhi subject se. {bank.pick ? "Sawaal agle step mein chunoge." : "Agle step mein har chune chapter ka poora test milega."}</T>
+              <T testID="choice-pick-hint" size={12.5} color={colors.muted}>Jitne chahiye utne chapter tick karo, kisi bhi subject se. {bank.pick ? "Sawaal agle step mein chunoge." : "Agle step mein har chune chapter ka poora test milega."}{bank.shuffle ? " Ya bas ginti batao: inhi chapters se random sawaal aa jayenge." : ""}</T>
             </> : null}
           {res.data && !bank ? <Empty testID="choice-pick-not-ready" icon="database-search-outline" title="Chapters abhi nahi mile" body="Thodi der mein dobara dekho." /> : null}
         </View>} />
+      {/* The quick way (src/choice/shuffle.ts): only while the website makes such papers, and a chapter is ticked. */}
+      {bank?.shuffle && ticked ? <View style={styles.shuffle}>
+        <Pill testID="choice-pick-shuffle" kind="outline" size="sm" icon="shuffle-variant" label="Random sawaal: bas ginti batao" onPress={() => router.push("/choice/shuffle")} />
+      </View> : null}
       {bank ? <StepBar testID="choice-pick-bar" big={ticked ? `${ticked} chapter${ticked === 1 ? "" : "s"} chune` : "Chapter chuno"}
         small={!ticked ? "Kam se kam ek chapter tick karo" : bank.pick ? (questions ? `${questions} sawaal chune hue hain` : "Ab inke sawaal chuno") : `${ticked} test${ticked === 1 ? "" : "s"} · ${sum} sawaal`}
         label={bank.pick ? "Sawaal chuno" : "Tests dekho"} disabled={!ticked} onPress={() => router.push(bank.pick ? "/choice/questions" : "/choice/tests")} /> : null}
@@ -97,4 +101,6 @@ const styles = StyleSheet.create({
   clear: { width: 44, height: 44, alignItems: "center", justifyContent: "center", marginRight: -space.md },
   row: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 64, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, borderWidth: 1, borderColor: colors.custom_cardLineStrong, backgroundColor: colors.custom_card },
   picked: { height: 24, paddingHorizontal: 9, borderRadius: 12, justifyContent: "center", backgroundColor: colors.onSurface },
+  // Sits on the bottom bar's own colour, right above it: the two ways on stand together.
+  shuffle: { paddingHorizontal: space.lg, paddingTop: 10, paddingBottom: 10, borderTopWidth: 1, borderTopColor: colors.custom_barLine, backgroundColor: colors.custom_bar },
 });

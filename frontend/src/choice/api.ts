@@ -22,6 +22,10 @@ export type Bank = {
   minutes: Record<Subject, number>; marks: { correct: number; wrong: number }; subjects: { name: Subject; chapters: Chapter[] }[];
   /** The website makes Misfire Mocks (door C, mode "misfire"): Misfire's "Mock" tab opens (src/misfire/web.ts). */
   misfire?: boolean;
+  /** The website makes a paper of random questions from the ticked chapters (door C, mode "shuffle"): "Random sawaal"
+   *  opens (src/choice/shuffle.ts). `shuffle_note` = our server's line under the counts; `shuffle_look` = opened on the
+   *  owner's preview only, before the website has built its part. */
+  shuffle?: boolean; shuffle_note?: string; shuffle_look?: boolean;
 };
 /** A question's picture, sized in print points (the picture file holds more pixels). */
 export type Stem = { url: string; w: number | null; h: number | null };
@@ -98,7 +102,9 @@ export const timeLabel = (minutes: number) => (minutes >= 60 ? `${Math.floor(min
 
 export type PaperAsk = { mode: "pick"; question_ids: string[] } | { mode: "random"; count: number }
   // A Misfire Mock (src/misfire/web.ts): how many of each subject from the student's open Misfire, and the chapters where only some were ticked.
-  | { mode: "misfire"; counts: Counts; chapters?: Partial<Record<Subject, string[]>> };
+  | { mode: "misfire"; counts: Counts; chapters?: Partial<Record<Subject, string[]>> }
+  // "Random sawaal" (src/choice/shuffle.ts): how many of each subject, at random from these ticked chapters (their chapter-wise test ids).
+  | { mode: "shuffle"; counts: Counts; chapters: Partial<Record<Subject, string[]>> };
 /** The website's answer to door C: the paper's id and, for a Misfire Mock, its name and number, how many questions
  *  were asked and given, and its minutes (unchecked here: the caller reads what it needs). */
 export type MadePaper = { set_id: string; title?: unknown; number?: unknown; asked?: unknown; given?: unknown; minutes?: unknown };

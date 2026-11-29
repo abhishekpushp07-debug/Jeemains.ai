@@ -128,7 +128,8 @@ export default function StudentChoice() {
               {open.sample ? <Notice testID="choice-sample" tone="warning">SAMPLE: yeh chapters aur sawaal sirf dikhane ke liye bane hain. Asli chapters ke saath paper jeelive.ai banayega.</Notice> : null}
               <View style={{ gap: space.md }}>
                 {open.pick ? <Way testID="choice-way-pick" icon="format-list-checks" title="Sawaal khud chuno" onPress={() => router.push("/choice/pick")}
-                  body="Subject, phir chapters, phir sawaal. Sirf sawaal dikhte hain, options paper mein milte hain."
+                  body={open.shuffle ? "Subject, phir chapters. Phir sawaal khud chuno, ya bas ginti batao: unhi chapters se random sawaal aa jayenge."
+                    : "Subject, phir chapters, phir sawaal. Sirf sawaal dikhte hain, options paper mein milte hain."}
                   note={chosen ? `${chosen} sawaal chune hue hain · jaari rakho` : undefined} />
                   : <Way testID="choice-way-chapters" icon="format-list-checks" title="Chapters chuno" onPress={() => router.push("/choice/pick")}
                     body="Physics, Chemistry aur Maths ke chapters tick karo. Har chune chapter ka poora test milega: ek-ek karke do."

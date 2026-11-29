@@ -1331,3 +1331,13 @@ iteration167_shift_tile:
 - After the review, one more run of the backend files in ONE process (`-n 0`) failed in an OLDER test, `test_shift_papers.py::test_the_public_list_is_copied_never_deleted` ("There is no current event loop"): it used `asyncio.get_event_loop()`, which has no loop once another test in the same process has used `asyncio.run()` (the new tag tests do). Not an app fault. Fixed in the test only: it now makes its own loop. Re-run: serial 64/64 and 43/43 (both orders), the configured 2 workers 111/111. Note: serial is `-n 0` (pytest.ini forbids `-p no:xdist`).
 - Report card tap re-checked after the ruby look (/tmp/report_tap.py, TEST account A): one GET .../analysis/report.pdf 200 application/pdf, file "JEELIVE_08_Redox_Reactions_2026-11-28.pdf" saved, note "Report download ho gayi.", card half faded with the spinner while busy, no page error.
 - NOT checked: anything on a real phone (the folder drawing, shadows and typeset maths are drawn by the phone); the website's tags door (does not exist: 404); "marks lost" of a tag table against the website's own chapter numbers; whether the JLive dashboard itself accepts the two Mission event names.
+
+
+## Iteration177 — Student Choice "Random sawaal" (door A `shuffle`, door C mode "shuffle"): app part, preview look ON, website part not built
+- backend/choice.py: shuffle_on(), `shuffle` (+ `shuffle_note` when on) in GET /api/choice/bank; look_on() reads rf_meta `choice:shuffle_look` only when workspace.own() (adds `shuffle_look`). backend/tests/choice_shuffle_look.py show|hide (owner's look; restart backend after).
+- frontend: src/choice/shuffle.ts (counting), app/choice/shuffle.tsx (screen), small edits in src/choice/api.ts, app/choice/pick.tsx (`choice-pick-shuffle`), app/choice/index.tsx.
+- ids: `choice-shuffle-screen|hero|look|total|quick-<n>|all-less5|all-less1|all-more1|all-more5|all-value|time|most|<subject>|<subject>-less5…|<subject>-value|<subject>-note|missing|note|change|bar|sheet|makeup|rule|error|make|edit`, `choice-shuffle-room-<subject>`.
+- self-check: node tests/choice_shuffle_check.js 34/34; backend tests/test_choice.py 12/12; python3 tests/choice_shuffle_look.py 390 / 320 = 58/58 each (TEST account A; door C answered in the browser; every other write stopped); `... 390 look` 6/6 (one real door C ask: 409, nothing made; My Tests 11 before and after); smoke_all 22 screens at 390x844 and 320x700: 0 not ok; tsc, eslint clean; weight.py: within the allowed growth.
+- testing_agent iteration_173 (/app/test_reports/iteration_173.json): backend 100 %, frontend 100 %, no issues, no files changed.
+- NOT checked: a real shuffle paper (website's door does not make one), new-first, a real phone.
+
