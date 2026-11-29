@@ -7,8 +7,58 @@ Super Admin mein ek hi page se level aur tags ke saare switch sambhalte hain. Sa
 - **Owner (Super Admin):** level, tags, switch, Jod, upload aur final check.
 - **Students:** result ke Analysis mein har sawaal ka level. Website par 4 level; app par naye build ke baad 4 level, purane phone par 3 naam.
 - **App team:** guide, jisme likha hai website kya deti hai aur app ko kya karna hai.
+- **Agla agent (fork ke baad):** hissa 0 mein likhi haalat se kaam uthata hai. Hissa 1 se 7 pehle se manzoor faisle hain; unme kuch nahi badla.
 
 ## Core features aur experience
+
+### 0. Abhi ki haalat: kya ban gaya, kya baki (fork se pehle)
+
+**Live database (jeelive.ai) par seedha jawab**
+- Is session mein kuch deploy nahi hua. Live jeelive.ai ka database na badla gaya, na chhua gaya.
+- Preview ka database live se alag hai. Jitna record mein hai, agent ne use sirf padha (ginti aur haalat dekhne ke liye); khud kuch likha ya hataya nahi. Pehle ki jaanch alag test database par chali thi.
+- Session ke ant mein ek nayi test file bani. Woh ek baar bhi chali nahi, isliye usse bhi kuch nahi badla.
+- Phase 1 ka poora code sirf preview mein hai. Live par woh tabhi jata hai jab Owner "deploy" likhe.
+
+**Deploy hone par live database mein kya likha jayega (plan ke hisaab se, pehle se tay)**
+
+| Kya | Kab | Kya nahi hota |
+| --- | --- | --- |
+| Level aur Tags ke do switch ki setting aur har press ka record | Sirf Owner ke press par | Switch Off rahe to students ke liye kuch nahi badalta |
+| Matched ke card par level ka naam aur "A–B farq" ka nishaan dobara banta hai, card ke apne score se | Ek baar, jab Level aur Tags ka page pehli baar khulta hai (Matched ke page se bhi chalta hai ya nahi, dekhna baki) | Koi score nahi badalta. Purane farq-note band hote hain, delete nahi |
+| Analysis ki saved copy (14 din ki) dobara banti hai | Jab switch On ho aur student apna Analysis khole | Paper, attempt, score, rank, result nahi badalte |
+
+**Phase 1 ke 5 pocket: haalat**
+
+| Pocket | Kya bana hai (sirf preview) | Kya pakka hua | Kya baki |
+| --- | --- | --- | --- |
+| 1. Guide | Ek paste-ready file (313 lines) | Poori padhi gayi | Hissa 5 ki table se ek-ek row milana; "bana hua" aur "sirf contract" ka farq har hisse mein sahi likha ho |
+| 2. Matched mein 4 level | Card, grid, filter, export, pehle page ki ginti, A–B farq (2 ya zyada level), purane 7-band note band karna | Ek purane log mein 84 mein se 84 jaanch pass. Yeh kis suite ka log hai, pakka nahi | Us suite ko pehchanna aur ek baar dobara chalana; purani ummeed "41 = Easy to medium" ab "41 = Medium" honi chahiye |
+| 3. Level aur Tags + Analysis ka jawab | Page, AITS aur Chapter-wise ke switch (Off se shuru), "Medium" maane gaye sawaalon ki wajah wali list, har press ka record; card ka level Analysis mein; purane 3 naam ke saath naye 4-level fields; Compare; 150 ka suraksha niyam; 14 din ki saved copy | Server chalu hai; bina login ke page 401 deta hai; website compile hoti hai | Vyavahaar ki ek bhi jaanch nahi chali. Uski test file likhi hai par chali nahi |
+| 4. Website ki screens | Difficulty, Qs by Qs, Solutions, Compare, report PDF | Sirf code padha gaya | Screen par dekhna (desktop aur 390 px); PDF ko Off aur On dono mein render karke dekhna |
+| 5. Purani cheezon ki jaanch | Kuch nahi | Kuch nahi | Shuru nahi hui |
+
+Phase 1 abhi **poora nahi** hai aur **pakka nahi** hua. Koi screenshot, koi PDF render, koi testing agent run is session mein nahi hua.
+
+**Jo adhoora ya saaf nahi hai**
+1. Nayi test file ke ant mein test database drop karne wali line hai. Owner ka faisla: woh line hatai jaati hai, file ke **pehli baar chalne se pehle**. Plan mode mein file badalna band tha, isliye line abhi wahin hai.
+2. Nayi test file ki har ummeed (ginti, level, wajah) code padh kar haath se nikali gayi hai; chala kar nahi dekhi. Jo jaanch fail ho, uski wajah pehle nikalti hai: code galat hai ya ummeed. Bina wajah na code badla jata hai, na test.
+3. Nayi test file mein yeh jaanch abhi nahi hain: AITS paper ka attempt (AITS switch On); 150 ka suraksha niyam paper wali taraf se; BITSAT aur 2027 Jan Attempt ka paper dono switch On par bhi waisa hi rahe; Jod "purana" hone par page ki patti; woh purana attempt jisme paper ki kism likhi nahi.
+4. Backend lint: 6 files mein 45 note (analysis_api 12, analysis_build 2, analysis_pdf 1, levels 4, matched_api 25, matched_store 1). Inme se kitne Phase 1 se pehle ke hain, pata nahi. Frontend lint ek baar galat tareeke se chala aur fail hua; uska koi nateeja nahi hai.
+5. Purani "insights" wali line "Tough questions you cracked … 35% or fewer students": dekhna hai ki card wale paper par yeh students ko dikhti hai ya nahi.
+6. Analysis ke do version number (3 aur 2): dekhna hai ki Phase 1 ne inhe live wale se aage badhaya hai ya nahi. Badhaya ho to deploy ke baad har purana Analysis agli baar khulne par dobara banega (sirf saved copy).
+7. Matched ka "card dobara padhna" Level aur Tags ke page se chalta hai, yeh dekha gaya. Matched ke apne page se bhi chalta hai ya nahi, dekhna baki.
+8. PRD aur changelog mein is session ki haalat abhi nahi likhi (plan mode mein likhna band tha).
+9. Preview ka data: Matched ke 0 card, Jod ke 0 record; 78 chapter test archived hain (delete nahi hue). Isliye preview ke Level aur Tags page par Chapter-wise ki ginti 0 dikhti hai. Yeh galti nahi hai.
+10. Pehle ka bacha hua test database `tejas_isolated_book170_f0b5013d` pada hai.
+11. Deploy par server ke start hote hi Phase 1 ka koi apne aap chalne wala kaam (naya index ya ek-baar wala badlav) hai ya nahi, dekhna baki. Upar ki table sirf woh batati hai jo code padh kar dikha.
+
+**Agent ke liye: kaam kahan pada hai**
+- Nayi test (chali nahi): `/app/backend/tests/levels_iso271.py`. Ek samay mein ek hi suite: `/app/backend/tests/runners/solo.sh`.
+- Guide: `/app/memory/WEBSITE_APP_GUIDE_LEVELS_TAGS_SUPPLY_2026-11-29.md`. Phase 3 ka pehle manzoor plan: `/app/plan/plan_2027_jan_matched.md`. Test ke login: `/app/memory/test_credentials.md`.
+- Backend (`/app/backend/tejas/`): `levels.py`, `matched_rubric.py`, `matched_cards.py`, `matched_store.py`, `matched_api.py`, `analysis_api.py`, `analysis_build.py`, `analysis_rules.py`, `analysis_pdf.py`.
+- Frontend (`/app/frontend/src/`): `features/admin/levels/LevelAurTags.js`, `features/admin/levels/LevelRows.js`, `features/admin/matched/MatchedLevels.js`, `components/LevelChip.js`, `levels.css`, `components/analysis/Difficulty.js`, `QsByQs.js`, `CompareBody.js`, `SolutionInsight.js`.
+- Purane log (Phase 1 ka saboot nahi): `/root/p2/at_reg_question_names256.log` (19 / 19), `/root/p2/at_reg_question_records_iso254.log`, dono 28 Nov ke.
+- Phase 3 ka draft, abhi nahi chhuna: `matched_pairs.py`, `MatchedPairs.js`, `matched_pairs_iso268.py`, `ui_matched_pairs268.py`, `pairs_ui.sh`.
 
 ### 1. Chaar level (score wahi, Excel wahi)
 
@@ -146,10 +196,15 @@ Ek file, app ke chat mein copy-paste ke layak. Har hisse mein: website kya deti 
 **Kitna kaam, kitna jokhim:** Phase 2 mein 3 chhote pocket. Students ke test, attempt, result, AITS paper aur purane chapter test nahi chhue jaate. Badlav sirf Jod ke record aur Matched ke card mein hota hai, dono Super Admin ke andar. Asli jaanch tab poori hoti hai jab preview mein ek naya AITS mock, chhota chapter PDF aur sheet upload ho.
 
 ## User flow
+**Agla agent, fork ke baad (Phase 1 ko band karna):**
+1. Hissa 0 padhna. Naya code likhne se pehle nayi test file se drop wali line hatana.
+2. Ek pocket uthana, uski jaanch chalana, har fail ki wajah nikalna, pakka hone par hi agla pocket.
+3. Ant mein Owner ko seedhi report: kya pakka hua, kya nahi, aur "asli Excel par nahi dekha gaya". Deploy nahi.
+
 **Owner, Phase 1 ke baad:**
 1. Guide ki file milti hai; app ke chat mein paste hoti hai.
 2. Super Admin › Matched: har card par 4 mein se ek level; pehle page par har level ki ginti.
-3. Preview mein asli data par dekhne ke liye Excel ko preview ke Matched › Upload mein lagana aur "Jod banao" dabana hota hai.
+3. Asli data par dekhna alag kadam hai, Owner ke kehne par: Excel ko preview ke Matched › Upload mein lagana aur "Jod banao" dabana. Phase 1 iska intezaar nahi karta.
 4. Super Admin › Level aur Tags: "Chapter-wise" ka switch On; ek chapter test ka result khol kar Difficulty tab dekhna. Phir "AITS" ka switch.
 
 **Owner, AITS upload ke waqt:**
@@ -180,12 +235,26 @@ Ek file, app ke chat mein copy-paste ke layak. Har hisse mein: website kya deti 
 ## Implementation phases
 Har phase chhote, alag pockets mein banta hai. Ek pocket doosre ko nahi chhoota. Deploy sirf Owner ke "deploy" likhne par.
 
-**Phase 1: Guide, 4 level, control page, card wala level (abhi banega).**
+**Phase 1: Guide, 4 level, control page, card wala level (code likha ja chuka hai; jaanch baki; abhi yahi band hota hai).**
 - Pocket 1: guide (sirf document).
 - Pocket 2: chaar level Matched ke card, grid, filter, export, ginti aur A–B farq mein.
 - Pocket 3: "Level aur Tags" page (AITS aur Chapter-wise ke switch, Off se shuru) aur card wala level Analysis ke jawab mein: "Medium" ka niyam, purane phone ke 3 naam, naye 4-level fields, 150 ka suraksha niyam.
 - Pocket 4: website ki screens: Difficulty, Qs by Qs, Solutions, Compare, report PDF.
 - Pocket 5: purani sab cheezon ki dobara jaanch (PYQ, BITSAT, AITS, Student Choice, Misfire, Matched, 2027 Jan Attempt).
+
+Phase 1 ka baki kaam, isi kram mein. Ek kadam poora aur pakka, tab agla:
+
+| Kadam | Kya | Band hone ki shart |
+| --- | --- | --- |
+| 0 | Nayi test file: drop wali line aur upar likha "dropped at the end" hatana; PDF ka output `/tmp` ki jagah `/root` ke andar; purana `utcnow` hatana. Is session ki haalat PRD aur changelog mein likhna. | Sirf test aur document badle; app ka koi code nahi |
+| 1 | Pocket 3: nayi test file akeli chalana | Har jaanch pass, ya har fail ki likhi hui wajah aur uska sudhaar |
+| 2 | Pocket 3: hissa 0 ki soochi (3) wali kami ki jaanch jodna | AITS paper, BITSAT, 2027 Jan Attempt, Jod "purana", purana attempt: sab par nateeja likha ho |
+| 3 | Pocket 2: 84 / 84 wala suite pehchan kar dobara chalana; "41 = Medium" | Pass, aur suite ka naam report mein |
+| 4 | Pocket 4: alag test database par chalte app mein Level aur Tags, Difficulty, Qs by Qs, Solutions, Compare dekhna (desktop aur 390 px); report PDF Off aur On dono render karke dekhna | Koi side-scroll nahi; card wale paper par "Students ke result se" wali koi line nahi; PDF ke page aankh se dekhe gaye |
+| 5 | Lint: sirf Phase 1 ki chhui lines | Un lines par koi note nahi; purani lines jaisi thin waisi |
+| 6 | Pocket 5: purane suites ek-ek karke | Naya fail koi nahi. Jo pehle se fail the, woh alag gine jaate hain aur chhue nahi jaate |
+| 7 | Testing agent, poore context ke saath | Uski report ka har note band |
+| 8 | Pocket 1: guide ko hissa 5 ki table se milana; Owner ko report | Report mein saaf: kya pakka, kya nahi, "asli Excel par nahi dekha gaya" |
 
 **Phase 2: 2027 paper ki level sheet, badle hue 150, chapter-wise aur tags.**
 - 2027 Jan Attempt ke paper ki level sheet aur uska switch.
@@ -201,6 +270,22 @@ Har phase chhote, alag pockets mein banta hai. Ek pocket doosre ko nahi chhoota.
 - Super Admin ki "Final check" screen.
 
 ## Assumptions
+**Is session mein Owner ke faisle:**
+- Nayi test file se test database drop karne wali line hatai jaati hai. Us test ka database har run ke baad pada rehta hai; uska naam ek list mein likha jata hai. Safai sirf Owner ke kehne par.
+- Asli Excel wali jaanch (preview mein Excel lagana aur "Jod banao") abhi nahi hoti. Phase 1 alag test database ki jaanch par band hota hai. Asli Excel wali jaanch baad mein, alag se, Owner ke kehne par.
+- Kaam chhote aur poore pockets mein. Ek pocket ka kaam doosre ko nahi chhoota. Jaldi nahi. Jo ban chuka hai use bahut sambhal kar.
+
+**Fork ke liye, bina pooche liye gaye faisle:**
+- Purane test suites badle nahi jaate. Woh ant mein sirf apna banaya hua throw-away test database hatate hain (naam "tejas_isolated_" se shuru, aur asli database se alag hone ki jaanch ke baad), jaise pehle ke har iteration mein. Asli database ko woh nahi chhoote.
+- Naye test ke bache hue database jama hote jaate hain. Zyada hone par preview dheema ho sakta hai; tab Owner se naam ki list ke saath safai ki ijazat maangi jaati hai.
+- Pehle se pada `tejas_isolated_book170_f0b5013d` nahi hataya jata.
+- Preview ke 78 archived chapter test wapas chalu nahi kiye jaate.
+- Screens ki jaanch alag test database par chalte app mein hoti hai, kyunki preview mein card nahi hain.
+- Lint mein sirf Phase 1 ki chhui lines theek hoti hain. Poori file par auto-fix nahi chalta.
+- Jo purani jaanch Phase 1 se pehle bhi fail thi (login / PIN ki 6 purani ummeedein, aur 2–3 aur), woh Phase 1 ka fail nahi maani jaati aur login ka code nahi chhua jata.
+- Switch dabane ke baad har server par asar aane mein 30 second tak lag sakte hain.
+- Phase 1 "poora" tab likha jata hai jab kadam 0 se 8 band hon. Tab bhi report mein rehta hai ki asli Excel par level nahi dekha gaya.
+
 **Level:**
 - 60 Extremely hard mein hai; Hard 51 se 59 tak (Owner: "60 extremely hard ke liye").
 - Seema badalna ek number ka badlav hai; score nahi badalta.
@@ -246,5 +331,5 @@ Har phase chhote, alag pockets mein banta hai. Ek pocket doosre ko nahi chhoota.
 **Jo nahi badalta:**
 - PYQ, BITSAT, Student Choice ke teeno raaste, Misfire, login / PIN, tracking, CEO dashboard. 2027 Jan Attempt ke paper Phase 1 mein nahi chhue jaate.
 - Kisi sawaal ka score, kisi student ka score ya rank, koi attempt, koi paper.
-- Production ka data. Jaanch alag, mitne wale test database par hoti hai. Phase 1 mein paid AI nahi chalta.
-- Preview mein bina deploy ke pade hain: 2027 Jan Attempt ka Phase 1, aur Student Choice ka Random sawaal + "zyada" (switch Off). Matched ki naam wali jodi ka draft juda nahi hai aur uski ek jaanch fail hai; woh Phase 3 mein dobara uthta hai.
+- Production ka data. Jaanch alag test database par hoti hai, kabhi asli database par nahi. Phase 1 mein paid AI nahi chalta.
+- Preview mein bina deploy ke pade hain: is plan ka Phase 1 (4 level, Level aur Tags, card wala level), 2027 Jan Attempt ka Phase 1, aur Student Choice ka Random sawaal + "zyada" (switch Off). Matched ki naam wali jodi ka draft juda nahi hai aur uski ek jaanch fail hai; woh Phase 3 mein dobara uthta hai.
