@@ -101,7 +101,7 @@ class _Find:
 
 class _Db:
     def __init__(self, sample=None):
-        self.question_tags, self.matched_shifts = _Find(sample), _Find()
+        self.question_tags, self.matched_shifts, self.matched_mocks = _Find(sample), _Find(), _Find()
 
 
 def test_what_the_website_says_is_kept_and_a_silence_is_not(monkeypatch):

@@ -1,6 +1,6 @@
 # JEELIVE.AI — Student Choice, Matched, Misfire, Rapid Fire and one account: the website hand-off
 
-For the JE Live website agent and the JE Live super admin. Written by the app side on 29 Nov 2026. Version 7.
+For the JE Live website agent and the JE Live super admin. Written by the app side on 30 Nov 2026. Version 8.
 
 The app side's final hand-off to jeelive.ai. The app's two new features, Student Choice and Matched: what a student sees, what the website has to build, what the super admin does after every JEE Main shift, every field, every limit, every sentence on screen. Then the three things that keep the website and the app one: Misfire (with Offline Misfire and the website's Misfire Mock, new in version 5), Rapid Fire in a browser, and one account. Then how the two sides work together: every door of the website the app uses, and how a change to one is agreed. And what has not been checked yet. Version 6 added JEE Main · 2027 Jan Attempt, every shift as its own mock (Part 8). New in version 7: question tags (Part 9): a question is tagged once and every paper that carries it shows the tags, with no app update for a new tag.
 
@@ -8,7 +8,8 @@ The app side's final hand-off to jeelive.ai. The app's two new features, Student
 
 ### Owner ke liye (short)
 
-- Yeh **website ko dene wala hand-off, version 7** hai (29 Nov 2026). Version 6 ki saari baatein isme hain; **naya kya hai**, woh theek neeche ke box mein hai.
+- Yeh **website ko dene wala hand-off, version 8** hai (30 Nov 2026). Version 7 ki saari baatein isme hain; **naya kya hai**, woh theek neeche ke box mein hai.
+- **Naya (30 Nov), version 8:** chaar naye Part. **High chance** (Part 10: JEE Main page par har subject ke 100 important sawaal aur unke random mock), **Random sawaal, Zyada ×2 aur chapter ki apni ginti** (Part 11), **chaar levels aur tags pipeline** (Part 12), aur **Rank mein JEE Advanced + WBJEE, Matched ke Mocks, My Tests ke sections, Rapid Fire ka "PEN DOWN"** (Part 13). Website ko kya banana hai, har Part ke "Status" table mein likha hai.
 - **Naya (29 Nov): sawaalon ke tags** (Part 9). Super admin ka AI ek sawaal ko ek baar tag karega (topic, type, NCERT ki line, JEE Main mein aaya ya nahi…); woh sawaal jis bhi paper mein ho (AITS, chapter-wise, Student Choice, Misfire Mock), uske Analysis aur Solutions mein wahi tags dikhenge. Phone sirf 5 "shapes" jaanta hai; naya tag bina app update ke dikhega. Website ko **ek naya door** banana hai aur chapter-wise papers ke Analysis mein level aur chapter bhejna hai (Part 9.3, 9.4). App mein bana hua hai aur students ke liye **band** hai, jab tak ek TEST paper live par check na ho.
 - **Naya (29 Nov): JEE Main · 2027 Jan Attempt** (Part 8). Home par COMEDK ki jagah "2027 JAN ATTEMPT" tile; har shift (20–24 aur 28 Jan, din mein do) ka paper apna mock: pehle memory based, phir NTA official. Har paper ka apna All India rank aur Rank Card. Website ko **ek list door** aur papers banane hain (Part 8.3–8.6); dates, tile ke words aur expected rank app ke server par hain. Matched ke liye do nayi baatein: `test_kind` "matched", aur wahi shift ids (Part 8.8).
 - **Production:** is book ke bante waqt wahan koi banawati (sample) shift nahi mila.
@@ -25,6 +26,13 @@ The app side's final hand-off to jeelive.ai. The app's two new features, Student
 - **Rapid Fire browser mein**: app ke server par chalta hai; website ko sirf "Rapid Fire" button / link lagana hai, code nahi lena (Part 5). **27 Nov ko mila:** production mein iske icons khaali dibbe dikh rahe hain (icon ki file Publish ke saath gayi hi nahi thi). Preview par theek kar diya gaya tha; yeh 28 Nov ke Publish ke saath gaya. Production mein aaj kya dikhta hai, woh Part 0.2 mein hai (book bante waqt padha gaya).
 - **Students tak kab:** 26 Nov ke Publish (14:40 UTC) mein version 3 tak ka saara kaam server par pahunch gaya (pehli shift wala rule, AITS bar, 3 ghante wala sentence, naya rang, 26 Nov wala browser Rapid Fire). Aapka agla Publish 28 Nov ko hua: Offline Misfire ke banne ke baad, website wale Misfire Mock se pehle. Production mein aaj kya hai, woh is book ke bante waqt padha jaata hai (Part 0.2). Screens phone mein tabhi badalti hain jab naya app build install ho. Website wale Misfire Mock ka switch (door A ka `misfire`) agle Publish ke saath jayega.
 - Website agent ko yeh PDF (ya saath ki `BOOK.md`) dena hai. Super admin ke kaam ke hisse: Part 1.11, Part 2.8, Part 2.9 aur Part 6.5.
+
+### New in version 8 (30 Nov 2026): all that a reader of version 7 needs
+
+1. **High chance questions** (Part 10): three doors for the JEE Main page's 100 important questions a subject and their random mock (3–75 questions, equal by subject, the owner's time rule, no Dream College). The app shows "Jald aa raha hai" until the website's doors answer.
+2. **Random sawaal, Zyada ×2 and a chapter's own count** (Part 11): one word and one mode more in Student Choice's doors A and C.
+3. **The four levels and the tags pipeline** (Part 12): Easy 0–37, Medium 38–50, Hard 51–59, Extremely hard 60–100, decided by the website; what to send for chapter-wise tests, Student Choice and the AITS → Matched chain.
+4. **Part 13:** Rank's JEE Advanced and WBJEE (nothing to compute; routes to call), Matched's Mocks tab (send `mocks`; 75 at most, 25 a subject), `test_kind` on every My Tests row, Rapid Fire's new start words, and the owner's decision on chapter questions.
 
 ### New in version 7 (29 Nov 2026): all that a reader of version 6 needs
 
@@ -50,7 +58,7 @@ The app side's final hand-off to jeelive.ai. The app's two new features, Student
 
 1. **Where things stand has changed** (Part 0.2). The owner published on 26 Nov 2026 (live at 14:40 UTC): the app's server in production now has everything of version 3. What is still only on the preview is said there, row by row.
 2. **Rapid Fire in a browser** (Part 5.2). In production its icons are empty boxes: the icon font never reached production. Found on 27 Nov 2026 and mended on the preview; students get it with the owner's next Publish. The same new copy rests its decoration and its celebrations on a slow device. **Nothing for the website to do.**
-3. **Part 7 is new: working together.** Every door of the website the app uses (65, checked against the app's code when this book is built), how the app's server reaches the website, **what the website must not change without telling the app side**, how a change is agreed, and the doors the app already asks for (among them the whole-series leaderboard of the All India series).
+3. **Part 7 is new: working together.** Every door of the website the app uses (66, checked against the app's code when this book is built), how the app's server reaches the website, **what the website must not change without telling the app side**, how a change is agreed, and the doors the app already asks for (among them the whole-series leaderboard of the All India series).
 4. **Two more rules in Part 0.4** (25 and 26): never a redirect or an HTML page on an API door; tell the app side before a door changes.
 5. **A made-up sample is never shown outside the app's own workspace** (Part 2.12). Before, this was only a rule for people; since 27 Nov 2026 the app's server keeps it by itself.
 6. Parts 1, 4 and 6 say what they said in version 3. In Part 2 only the lines about production and about the samples changed.
@@ -74,7 +82,7 @@ Two new features, three things the website must know so that the website and the
 
 **Working together** (Part 7). Every door of the website the app uses, how the app's server reaches the website, and how a change to a door is agreed. An app in a student's phone cannot be changed without a new build, so the website must know what the app reads.
 
-## 0.2 Where things stand on 29 Nov 2026
+## 0.2 Where things stand on 30 Nov 2026
 
 | What | State | Waits for |
 | --- | --- | --- |
@@ -99,7 +107,7 @@ Two new features, three things the website must know so that the website and the
 
 
 
-"In production" here means: the app's own server in production answers these addresses (checked on 29 Nov 2026, Part 3.7). The owner published on 26 Nov 2026 (live at 14:40 UTC; the one before at 05:33 UTC the same day), with everything of version 3 of this book, and again on 28 Nov 2026, after Offline Misfire (Part 4.7) was built and before the Misfire Mock (Part 4.8) was. What production answers today is read when this book is built (the rows above and Part 3.7). The Misfire Mock's switch on the app's server reaches production with the next Publish. **Screens reach a student only with a build:** a phone keeps the screens of the build installed on it until a newer build is installed. Whether an app build was made after that Publish was not checked by the app side.
+"In production" here means: the app's own server in production answers these addresses (checked on 30 Nov 2026, Part 3.7). The owner published on 26 Nov 2026 (live at 14:40 UTC; the one before at 05:33 UTC the same day), with everything of version 3 of this book, and again on 28 Nov 2026, after Offline Misfire (Part 4.7) was built and before the Misfire Mock (Part 4.8) was. What production answers today is read when this book is built (the rows above and Part 3.7). The Misfire Mock's switch on the app's server reaches production with the next Publish. **Screens reach a student only with a build:** a phone keeps the screens of the build installed on it until a newer build is installed. Whether an app build was made after that Publish was not checked by the app side.
 
 ## 0.3 Who does what
 
@@ -211,7 +219,7 @@ What Student Choice must never do: make up an attempt, a result or a paper on th
 
 **2. First screen** ("Student Choice", small line "Apne chapters, apni marzi").
 
-- At the top, a **dark-red card** like the result page's score card (a gloss, a glass shine from corner to corner, a coloured edge): the small line "JEE MAIN · CHAPTER-WISE SAWAAL", the title "Apne chapters, apni marzi.", one sentence, and three facts read from the website, in clear glass chips: how many chapters, how many questions, the marking. On 29 Nov 2026: **81 chapters, 3750 sawaal, +4 / −1**.
+- At the top, a **dark-red card** like the result page's score card (a gloss, a glass shine from corner to corner, a coloured edge): the small line "JEE MAIN · CHAPTER-WISE SAWAAL", the title "Apne chapters, apni marzi.", one sentence, and three facts read from the website, in clear glass chips: how many chapters, how many questions, the marking. On 30 Nov 2026: **81 chapters, 3750 sawaal, +4 / −1**.
 - The cards below stay white; their icons are red on soft pink.
 - Card **"Chapters chuno"**: "Physics, Chemistry aur Maths ke chapters tick karo. Har chune chapter ka poora test milega: ek-ek karke do." When chapters are already ticked it adds "3 chapters chune hue hain".
 - Card **"Aapke chapter tests"** (only when at least one chapter is ticked): straight to the ticked chapters' tests.
@@ -271,7 +279,7 @@ The box on step 1 looks in **all three subjects at once**, with every letter typ
 
 Results are ordered best fit first; equal fits stay in the website's order (Physics, Chemistry, Maths). The count line reads "3 chapters mile · teeno subjects mein dhoonda". The search uses only the chapters' **titles** as the website gives them: a new chapter is searchable as soon as it is in the list.
 
-Checked on 29 Nov 2026: 55 searches against the 81 real chapter names all give the expected chapters (`node /app/tests/choice_search_check.js`); 2000 searches take about 33 thousandths of a second on the build machine.
+Checked on 30 Nov 2026: 55 searches against the 81 real chapter names all give the expected chapters (`node /app/tests/choice_search_check.js`); 2000 searches take about 33 thousandths of a second on the build machine.
 
 ## 1.4 The owner's rules for a made paper
 
@@ -583,7 +591,7 @@ The four pictures below were taken with **the browser answering in place of door
 
 ## 1.8 Whole chapter tests by the 80 / 60 / 40 ratio, three hours at most: a change on the website
 
-The owner asked: "Make whole chapter tests follow the 80/60/40 time ratio once the website allows changing their time". Shown what the ratio alone gives (some tests longer than four hours), he added on 26 Nov 2026: **a longest time of three hours.** **The app cannot do it.** An attempt's deadline is the website's, taken from the set's `rules.minutes`. **Not done yet:** on 29 Nov 2026 every JEE Main chapter-wise test has 60 minutes, whatever its length.
+The owner asked: "Make whole chapter tests follow the 80/60/40 time ratio once the website allows changing their time". Shown what the ratio alone gives (some tests longer than four hours), he added on 26 Nov 2026: **a longest time of three hours.** **The app cannot do it.** An attempt's deadline is the website's, taken from the set's `rules.minutes`. **Not done yet:** on 30 Nov 2026 every JEE Main chapter-wise test has 60 minutes, whatever its length.
 
 **What to change on the website**
 
@@ -1185,7 +1193,7 @@ Rules of the two doors:
 - Plain JSON, or the usual envelope **with `meta`**.
 - **Pictures in a shift:** plain https links that open **without sign-in** and **do not expire**. Not the signed links of a paper: the app's server keeps its copy of a shift until the shift changes. A question of ours that exists only as cut pictures: give its question picture or pictures in `images`, its answer in `answer`, and its solution picture or pictures in `solution_images`.
 - Limits read by the app: 200 shifts, 150 matched questions a shift, 4 of ours for one question.
-- Until the doors exist they answer 404 and nothing changes in the app. That is the state on 29 Nov 2026.
+- Until the doors exist they answer 404 and nothing changes in the app. That is the state on 30 Nov 2026.
 
 ## 2.5 How the shifts reach the app
 
@@ -1225,7 +1233,7 @@ One switch decides both: Home's Matched card (in the All India series card's pla
 
 | The switch says | Meaning |
 | --- | --- |
-| `auto` | on **as soon as one shift is published** (the owner, 26 Nov 2026: on the day of JEE Main's first shift itself). "Published" means the shift is in the app server's list (`GET /api/matched` of the app's server), so about 5 minutes after the super admin publishes it. **And in any case from the day after the All India series' last day**, India time, also with no shift: the app's server reads that day from the website's own schedule (`last_date` of `GET /api/series/all-india-jee`) every 15 minutes and remembers it. On 29 Nov 2026 the website says the series runs **9 Dec 2026 to 27 Jan 2027**, so with no shift at all the card comes on at 00:00 on **28 Jan 2027**. If the only published shift is taken back while the series still runs, the All India card comes back |
+| `auto` | on **as soon as one shift is published** (the owner, 26 Nov 2026: on the day of JEE Main's first shift itself). "Published" means the shift is in the app server's list (`GET /api/matched` of the app's server), so about 5 minutes after the super admin publishes it. **And in any case from the day after the All India series' last day**, India time, also with no shift: the app's server reads that day from the website's own schedule (`last_date` of `GET /api/series/all-india-jee`) every 15 minutes and remembers it. On 30 Nov 2026 the website says the series runs **9 Dec 2026 to 27 Jan 2027**, so with no shift at all the card comes on at 00:00 on **28 Jan 2027**. If the only published shift is taken back while the series still runs, the All India card comes back |
 | `on` | on now, whatever is published and whatever the dates are |
 | `off` | never, also when shifts are published |
 
@@ -1398,7 +1406,7 @@ On a test setup. `<website>` is the website's API, `<app server>` the app's serv
 - **The All India bar on a real day of the series:** the series begins on 9 Dec 2026. On the preview the bar was seen before the series ("50 DAYS", "Starts 9 Dec", a tap opens the series hub) and, with the browser answering the schedule as a day of the series, as "DAY 46 / 50", "Live today · Start today's test" (at a phone's usual width and at a narrow one). Its tap into a paper was not pressed.
 - **The card turning on with the first shift, against production:** the rule is covered by automated tests of the app's server; on the preview the card is switched `on` by hand, so `auto` was not watched there.
 
-**The samples on the preview** (29 Nov 2026)
+**The samples on the preview** (30 Nov 2026)
 
 - Three made-up shifts are published on the **preview's** database, for the owner's eyes: `2027-01-22-s1` (6 matched questions), `2027-01-22-s2` (3), `2027-01-24-s1` (2). So that the button and the JEE question under ours can be seen, the first one names a real paper of the website as a stand-in (the chapter test "01 Sets and Relations").
 - Home's card is switched `on` by hand on the preview. (With the samples published it would be on under `auto` too, by the first-shift rule.)
@@ -1621,7 +1629,7 @@ None of these needs an app update, except taking the tile off Home.
 | Dream College meter | `frontend/src/dream/store.ts` (`isFullMock`), `frontend/app/result/[id].tsx`, `backend/dream.py` |
 | Matched, server | `backend/matched.py` (the pages, the copy of the website's shifts, the card's day), `backend/app_switches.py`, started in `backend/server.py` |
 | Matched, app | `frontend/app/matched/index.tsx`, `[id].tsx`; `frontend/src/matched/api.ts`, `gate.tsx`, `MatchedCard.tsx`, `looks.tsx`, `Pair.tsx`, `QuestionBlock.tsx`, `MatchedWith.tsx`, `parts.tsx`, `html.ts`; Home `frontend/app/(tabs)/index.tsx`; the All India bar under the card `frontend/src/components/series/HomeSeriesBar.tsx`; sign-in `frontend/app/entry.tsx`; public routes `frontend/app/_layout.tsx`; player `frontend/app/attempt/[id].tsx`; result `frontend/app/result/[id].tsx`; paper's page `frontend/app/set/[id].tsx` |
-| Tests | `backend/tests/test_choice.py` (12), `test_matched.py` (6), `test_matched_sync.py` (5), `test_samples_stay_home.py` (6): all 29 pass on 29 Nov 2026. Search: `node tests/choice_search_check.js`. Looks on the preview (read only): `python3 tests/home_series_bar_look.py`, `python3 tests/choice_cap_sentence_look.py`, `python3 tests/choice_colour_look.py` (390 and 320 points wide) |
+| Tests | `backend/tests/test_choice.py` (12), `test_matched.py` (8), `test_matched_sync.py` (7), `test_samples_stay_home.py` (6): all 33 pass on 30 Nov 2026. Search: `node tests/choice_search_check.js`. Looks on the preview (read only): `python3 tests/home_series_bar_look.py`, `python3 tests/choice_cap_sentence_look.py`, `python3 tests/choice_colour_look.py` (390 and 320 points wide) |
 | Misfire, app | `frontend/app/misfire/index.tsx`, `[id].tsx`, `solve.tsx`; `frontend/src/misfire/api.ts`, `AllTab.tsx`, `PapersTab.tsx`, `ChapterReport.tsx`, `SolveCard.tsx`, `NumPad.tsx`, `HomeMisfire.tsx`, `store.ts`, `usePaged.ts`, `parts.tsx`. It keeps no Misfire data of its own (Part 4), except Offline Misfire's mocks and its note of the "Samajh gaya" ids (Part 4.7) |
 | Offline Misfire (Part 4.7) | `frontend/app/misfire/mock/new.tsx`, `[id].tsx`; `frontend/app/offline/misfire/index.tsx`, `new.tsx`, `[id].tsx`; `frontend/src/misfire/mock/` (`build.ts`, `store.ts`, `marking.ts`, `pictures.ts`, `offline.ts`, `MocksTab.tsx`, `Ready.tsx`, `Player.tsx`, `Result.tsx`, `Closed.tsx`); `frontend/src/misfire/known.ts`; the offline door `frontend/src/offline/door.tsx`. Checks: `python3 tests/offline_misfire_check.py` (30), `python3 tests/misfire_mock_check.py` |
 | Misfire Mock (Part 4.8) | `frontend/src/misfire/web.ts`, `web/WebMocksTab.tsx`, `web/Understood.tsx`; the setup `frontend/app/misfire/mock/new.tsx` (`?web=1`); the tab `frontend/app/misfire/index.tsx`; the switch on the server `backend/choice.py` (`misfire_on`). Check: `python3 tests/misfire_web_check.py` (30) |
@@ -1631,7 +1639,7 @@ None of these needs an app update, except taking the tile off Home.
 | Working together (Part 7) | the app's calls: `frontend/src/api/client.ts` and the screens; the app's server: `backend/jl_proxy.py`, `jl_transport.py`, `website_shield.py`, `session_coordination.py`, `login_guard.py`, `client_ip.py`. The read-only walk: `python3 tests/website_doors_walk.py`. The list of Part 7.2 is checked against the app's code by `build_book.py` |
 | Samples stay in the workspace | `backend/workspace.py`; used by `backend/matched.py` and `backend/choice.py`; `backend/tests/test_samples_stay_home.py` (6) |
 | Samples (preview only) | `backend/tests/matched_sample.py show` or `hide`; `backend/tests/choice_sample.py show` or `hide` |
-| Earlier notes | `memory/WEBSITE_CHOICE_NOTE.md`, `memory/WEBSITE_MATCHED_NOTE.md`, `memory/MATCHED_CONTRACT.md`, `memory/WEBSITE_MISFIRE_MOCK_NOTE.md`. This book was written from the code on 29 Nov 2026 and takes their place for readers outside the app side |
+| Earlier notes | `memory/WEBSITE_CHOICE_NOTE.md`, `memory/WEBSITE_MATCHED_NOTE.md`, `memory/MATCHED_CONTRACT.md`, `memory/WEBSITE_MISFIRE_MOCK_NOTE.md`. This book was written from the code on 30 Nov 2026 and takes their place for readers outside the app side |
 | This book | `handoff/feature_book/`: `parts/` (the text), `examples/` (the JSON), `shots/` (the pictures), `build_book.py`, `take_shots.py`, `take_shots_more.py`, `take_shots_misfire.py` |
 
 ### Names of the screens' parts, for automated checks
@@ -1656,9 +1664,9 @@ A row of the chapter list is best found as `[role=checkbox][data-testid^=choice-
 
 **A hard rule for anyone testing on the app's preview:** the test learner there is the owner's own account on the real website. Never press Start, Begin, Resume or Submit with it, never open an attempt, never tap a chapter test whose button says Resume. Walks that need a started or finished paper use a test student on the website's test setup, or answers given by the browser in place of the website.
 
-## 3.7 The state on 29 Nov 2026, and how to check it again
+## 3.7 The state on 30 Nov 2026, and how to check it again
 
-Read by the build of this book, at 06:07 India time on 29 Nov 2026:
+Read by the build of this book, at 00:33 India time on 30 Nov 2026:
 
 | What was asked | The answer | What it means |
 | --- | --- | --- |
@@ -1674,7 +1682,7 @@ Read by the build of this book, at 06:07 India time on 29 Nov 2026:
 | The app's server in production: the icon font of Rapid Fire in a browser | 200 | the icons are drawn |
 | The website: `GET /api/auth/session`, signed out | 200, `"user": null` | the website's sign-in doors answer; the app signs up and signs in only through them (Part 6) |
 
-Also true on 29 Nov 2026, seen through the app's preview: the website lists **81 chapter-wise tests** (Physics 30, Chemistry 24, Mathematics 27) with **3750 questions**, and every one of them has **60 minutes**.
+Also true on 30 Nov 2026, seen through the app's preview: the website lists **81 chapter-wise tests** (Physics 30, Chemistry 24, Mathematics 27) with **3750 questions**, and every one of them has **60 minutes**.
 
 To check again, from any machine:
 
@@ -2024,7 +2032,7 @@ Today a student who is signed in on the website types the phone and PIN once mor
 
 The owner (26 Nov 2026): a student who signs up on the website can sign in to the app, and one who signs up in the app can sign in on the website, whenever they like. The two together make **one user list**, and one sign-up gives the student everything on both sides.
 
-**This is already how it works.** It was checked from the app's code and its live answers on 29 Nov 2026:
+**This is already how it works.** It was checked from the app's code and its live answers on 30 Nov 2026:
 
 - **The app has no account system of its own.** Signing up, signing in, the session, renewing it, changing the PIN and signing out are all **the website's own doors**. The app's server passes them on unchanged to `https://jeelive.ai/api/…`.
 - So **an account made in the app is a website account**, and the same phone number and PIN sign in on jeelive.ai. **An account made on the website signs in to the app** at once. Nothing is copied from one side to the other: there is only one account, the website's.
@@ -2070,7 +2078,7 @@ The exam a student chose, papers, attempts, results, Misfire and the All India s
 - **The website has no door to delete an account.** The website account is deleted **by the owner on the website by hand**, within 30 days, from the list in the app's owner panel. While a request waits, the app does not sign that account in again.
 - If the website ever adds a delete door, tell the app side: the request can then be finished in one step.
 
-## 6.6 How it was checked (29 Nov 2026)
+## 6.6 How it was checked (30 Nov 2026)
 
 - The app's code: sign-up, sign-in, session, renewal, PIN and sign-out are only ever sent to the website's doors above (`frontend/src/auth.tsx`, `frontend/src/api/client.ts`, `backend/jl_proxy.py`). Rapid Fire takes its id from the website's `auth/me` (`backend/rf_access.py`).
 - The live answers: the website's `GET /api/auth/session` answers for a signed-out visitor (Part 3.7). The test learner's account is a website account: its papers, results and Misfire are the website's, and it signs in to the app and to the browser Rapid Fire with the same phone and PIN.
@@ -2082,7 +2090,7 @@ The exam a student chose, papers, attempts, results, Misfire and the All India s
 
 The website can be changed any day. **An app in a student's phone cannot:** it changes only when the student installs a new build, and phones keep an old build for months. So every answer of the website that the app reads is, in effect, a promise. This part lists those answers, so that the website's own work never breaks the app unseen:
 
-- **7.2** every door of the website the app uses today (65 of them);
+- **7.2** every door of the website the app uses today (66 of them);
 - **7.3** how the app's server reaches the website, and what it does with what comes back;
 - **7.4** what may change freely, what may not, and how a change is agreed;
 - **7.5** the doors the app already asks for that the website has not built;
@@ -2189,7 +2197,8 @@ The list of 7.2 is not written from memory: when this book is built, every door 
 | `GET /choice/chapters/<id>/questions` | **(server)** Student Choice, door B | `?page=` | Part 1.6 |
 | `POST /choice/papers` | Student Choice, door C; the Misfire Mock (`mode: "misfire"`) | Part 1.6; Part 4.8 | Part 1.6; Part 4.8 |
 | `GET /my/misfire/mocks` | the Misfire Mock's list, asked only while door A says `"misfire": true` | `?page=` | Part 4.8 |
-| `GET /matched` | **(server)** Matched: the list, every 2 minutes | — | Part 2.4c |
+| `POST /high-chance/papers` | High chance: make a mock from the JEE Main page | `exam`, `request_key`, the student's choice | Part 10 |
+| `GET /matched` | **(server)** Matched: the list (and its `mocks`), every 2 minutes | — | Part 2.4c; Part 13.2 |
 | `GET /matched/<id>` | **(server)** Matched: one shift | — | Part 2.4c |
 | `GET /series/all-india-jee/leaderboard` | the whole-series leaderboard | `?q=` | Part 7.5 |
 | `GET /shift-papers` | **(server)** 2027 Jan Attempt: the list, every 2 minutes signed out; with the student's session when the screen is opened | — | Part 8.3 |
@@ -2300,7 +2309,7 @@ The app asks these today and gets 404. **Nothing breaks; a part of the app simpl
 
 ## 7.6 What was checked, and what was not
 
-**Checked on 29 Nov 2026**
+**Checked on 30 Nov 2026**
 
 - **The list against the code:** every door the app's screens name in their code is in 7.2 (the build of this book stops otherwise). The doors of the app's server were read from its code (`backend/jl_proxy.py`, `choice.py`, `matched.py`, `rf_access.py`, `pin_reset.py`, `account_deletion.py`, `owner_panel.py`).
 - **A read-only walk** (`tests/website_doors_walk.py`): 30 screens of the app's preview were opened as the test learner, and every call to the website was written down. Signing in was the one write; nothing was started, answered, saved or submitted. 21 doors were seen: 19 answered 200; `auth/refresh` answered 401 once, before sign-in, as it should; `series/all-india-jee/leaderboard` answered 404 (7.5).
@@ -2459,7 +2468,7 @@ The message sent to the website for Matched, repeated here so that it is in one 
 
 ## 8.10 What was checked, and what was not
 
-**Checked on 29 Nov 2026**, on the app's preview with made-up sample shifts and real 2026 papers standing in, TEST accounts only (nothing was written to a student's account or the Dream College meter): the tile and its ribbon (on, off, long words, at 390 and 340 px); the screen in every card state, the countdown reaching zero, the January / April pills; the Dream College rule and the My Tests label; the Rank Card (whole paper, part paper, rank not ready, a mistake retry, NTA official, at 390 and 340 px); Matched's JEE question under ours while a paper is being solved and in its solutions, on a phone that never opened Matched, a shift with pictures, sign-up from the sheet to the end, and the Home card turning on with the first shift. The app server's tests of this part (`backend/tests/test_shift_papers.py`): all 15 pass on 29 Nov 2026.
+**Checked on 30 Nov 2026**, on the app's preview with made-up sample shifts and real 2026 papers standing in, TEST accounts only (nothing was written to a student's account or the Dream College meter): the tile and its ribbon (on, off, long words, at 390 and 340 px); the screen in every card state, the countdown reaching zero, the January / April pills; the Dream College rule and the My Tests label; the Rank Card (whole paper, part paper, rank not ready, a mistake retry, NTA official, at 390 and 340 px); Matched's JEE question under ours while a paper is being solved and in its solutions, on a phone that never opened Matched, a shift with pictures, sign-up from the sheet to the end, and the Home card turning on with the first shift. The app server's tests of this part (`backend/tests/test_shift_papers.py`): all 16 pass on 30 Nov 2026.
 
 **Not checked**
 
@@ -2581,7 +2590,7 @@ The example was run through the app server's own code when this book was built (
 
 ## 9.9 What was checked, and what was not
 
-**Checked on 29 Nov 2026**, on the app's preview, TEST account only, nothing written to the website: the server's shaping (`backend/tests/test_question_tags.py`: all 8 pass on 29 Nov 2026), the example of 9.4 through the same code, and the five shapes in a finished chapter test at 390 and 340 px (`tests/tags_check.py`, 28 checks each): cards under the Score and the questions they open; four tables in the server's order with numbers equal to the student's own answers; chips in Qs by Qs and Solutions; a note; the JEE question with its answer and solution. And that **nothing shows and nothing breaks** with the switch off (the door is then never asked), with a paper without tags, when the door fails, answers a web page, or answers with fields of the wrong kind.
+**Checked on 30 Nov 2026**, on the app's preview, TEST account only, nothing written to the website: the server's shaping (`backend/tests/test_question_tags.py`: all 8 pass on 30 Nov 2026), the example of 9.4 through the same code, and the five shapes in a finished chapter test at 390 and 340 px (`tests/tags_check.py`, 28 checks each): cards under the Score and the questions they open; four tables in the server's order with numbers equal to the student's own answers; chips in Qs by Qs and Solutions; a note; the JEE question with its answer and solution. And that **nothing shows and nothing breaks** with the switch off (the door is then never asked), with a paper without tags, when the door fails, answers a web page, or answers with fields of the wrong kind.
 
 **Not checked**
 
@@ -2589,3 +2598,1568 @@ The example was run through the app server's own code when this book was built (
 - 9.3 (level and chapter in a chapter-wise test's analysis): the app's Analysis draws them today for papers that carry them; a chapter-wise test that carries them has not been seen yet.
 - That "marks lost" in a tag table equals the website's own `lost` of a chapter row: the rule is the one the app's words already describe (a wrong answer's marks and negative, a left one's marks); no finished paper with chapter rows was at hand to compare the two numbers.
 - A real phone. On a phone the maths in a note and in a JEE question is typeset; the web preview shows it in plain signs.
+
+# Part 10 — High chance questions on the JEE Main page (new in version 8)
+
+*The same text as the website note `JEELIVE_High_Chance_Handoff.md`.* Original title: JEELIVE.AI: "High chance questions" on the JEE Main page — what the website must build (29 Nov 2026)
+
+(Copy and paste this whole file into the website project's chat. It is complete on its own.)
+
+## Owner ke liye, chhote mein (Hinglish)
+
+- App mein JEE Main ka naya page ban gaya hai (sirf preview mein): upar bada button **"High chance questions"**, neeche
+  6 box: PYQ, Chapter wise, **PHY 100, CHEM 100, MATHS 100**, AITS.
+- Website ko **3 cheezein** banani hain: (1) aapke chune hue ~100-100 sawaal har subject mein lagana, (2) do chhote
+  darwaze jo batate hain *kaun sa subject taiyaar hai* aur *us subject ke sawaal kaun se hain*, (3) ek darwaza jo
+  **mock banata hai**.
+- Jab tak website "haan" nahi kehti, app mein button aur teeno box par **"Jald aa raha hai"** likha rehta hai. Jis din
+  website "haan" kehti hai, 2 se 4 minute mein yeh **apne aap khul jate hain**, app update ke bina.
+- **Aaj (29 Nov 2026) live par teeno darwaze nahi hain (404).** Kuch bana nahi, kuch bigda nahi.
+- Aapke 6 faisle neeche Part 11 mein hain; har ek ke saath woh jawab likha hai jo is file ne maan liya hai.
+
+---
+
+## 0. Status, plainly
+
+| | |
+| --- | --- |
+| App's part | **Built, on the web preview only. Not published, not in any store build.** Students cannot see it. |
+| Website's part | **Not built.** Checked on live on 29 Nov 2026, 16:07 UTC (TEST account A, through the app's server): `GET /api/high-chance/bank?exam=jee-main` → **404**, `GET /api/high-chance/subjects/Physics/questions?page=1` → **404**, `POST /api/high-chance/papers` → **404**. The TEST account's paper list was the same before and after. |
+| What opens it for students | (1) the website builds Parts 2 to 6, (2) one live run with a TEST account passes (Part 10), (3) the owner publishes the app version that holds the page, (4) door 1 says `"open": true` for a subject. |
+| What stays exactly as it is | PYQ, chapter-wise tests, Student Choice (doors A, B, C and all their modes), Misfire Mock, All India series, the player, timing, scoring, result, analysis, solutions, My Tests. |
+| Not checked | Anything on a real phone. A real High chance paper (the website cannot make one yet): the app's screens were walked with the browser answering in place of the three doors. |
+
+## 1. The owner's rules (decided by the owner on 29 Nov 2026; do not change them without him)
+
+1. **About 100 questions a subject**, chosen by the owner: JEE Main questions on the most repeated concepts
+   (*"questions based on highly repetitive concepts"*). Physics, Chemistry, Mathematics. Each keeps its chapter's name.
+2. **Three ways to a mock:**
+   - **All three subjects** (the big button): the student says one number, **3 to 75**. It is shared **equally** over
+     Physics, Chemistry and Mathematics; one or two left over go to Physics, then Chemistry (10 = 4 + 3 + 3). The app
+     does the sharing and shows it before the mock is made; **the website only receives the three numbers.**
+   - **One subject, "Random"**: the student says one number, **1 to 75**. The website picks them at random from that
+     subject's high chance questions.
+   - **One subject, "Sawaal khud chuno"**: the student reads the subject's questions **without options** and ticks
+     **1 to 75** of them.
+3. **A mock has 75 questions at most, and 3 hours at most.**
+4. **Time by subject:** Physics 2.4, Chemistry 1.6, Mathematics 3.2 minutes a question, the sum rounded **up** to a
+   whole minute. **When the rule gives more than 180 minutes the mock gets 180. The number of questions is never
+   lowered for it** (75 Maths questions get 3 hours, not 4).
+   **This is different from a Student Choice paper**, which is not cut at 180 today. Only High chance is cut.
+5. **Marks: +4 for a right answer, −1 for a wrong one, 0 for one left.**
+6. **New questions first** (*"pehle naye sawaal"*) in both random ways: a question this student already had in a High
+   chance mock comes only when the new ones are not enough.
+7. **A High chance mock never counts in the Dream College meter** and has no leaderboard. The app decides by the
+   paper's `test_kind` (Part 5), so that word must be exact.
+8. **One ask, one paper:** a retry never makes a second paper (Part 4).
+
+## 2. Door 1 — which subjects are ready
+
+```
+GET /api/high-chance/bank?exam=jee-main
+```
+
+Answer, 200 (plain, or in your usual envelope with `meta`):
+
+```json
+{ "subjects": { "Physics":     { "open": true,  "count": 100 },
+                "Chemistry":   { "open": true,  "count": 98 },
+                "Mathematics": { "open": false, "count": 0 } },
+  "max_questions": 75,
+  "minutes_per_question": { "Physics": 2.4, "Chemistry": 1.6, "Mathematics": 3.2 } }
+```
+
+| Field | Meaning | Missing or anything else |
+| --- | --- | --- |
+| `subjects` | an object with the keys `Physics`, `Chemistry`, `Mathematics`, spelled exactly so | every subject closed |
+| `subjects.<Subject>.open` | this subject's questions are up **and** door 3 makes its mocks | closed. `"true"`, `1`, `"yes"` are **not** true: only the JSON value `true` opens it |
+| `subjects.<Subject>.count` | how many high chance questions this subject has now: a whole number, 1 to 2000 | closed (a subject with `open: true` and no count, or count 0, stays closed) |
+| `max_questions` | optional. A lower top for one mock (a whole number, 1 to 75) | 75. A number above 75 is read as 75: the owner's top cannot be raised from here |
+| `minutes_per_question` | optional. The minutes a question brings (each 0.5 to 10) | 2.4 / 1.6 / 3.2 |
+
+- **404 or 405 = nothing is ready**: the app shows "Jald aa raha hai" on the big button and on the three subject boxes.
+- **One subject can open before the others**: its box opens at once. **The big button opens only when all three
+  subjects are open.**
+- The answer must be **the same for every student** (no "done" marks, nothing about the student who asks): the app's
+  server reads it with one student's session and hands it to all of them.
+- It is read by the app's server only, never by phones: at most once every two minutes for each server process. A
+  change shows on phones within about **2 to 4 minutes, without a new app build, in app versions that hold this page**
+  (the version on the preview; no published version holds it yet).
+- **Please do not say `"open": true` for a subject before door 2 lists its questions and door 3 makes its mocks on
+  that same server.**
+- To take a subject back: `"open": false`. The box says "Jald aa raha hai" again within the same 2 to 4 minutes.
+
+## 3. Door 2 — a subject's questions, without options
+
+```
+GET /api/high-chance/subjects/<Subject>/questions?page=1
+```
+
+`<Subject>` is `Physics`, `Chemistry` or `Mathematics`, spelled exactly so. Answer, 200:
+
+```json
+{ "pages": 2,
+  "items": [ { "id": "hc-phy-0001", "number": 1, "type": "mcq", "chapter": "Kinematics",
+               "text": "A ball is thrown vertically up with speed $u$ ...",
+               "stem": [ { "url": "https://.../q.png", "w": 320, "h": 96 } ] } ] }
+```
+
+| Field | What it is |
+| --- | --- |
+| `pages` | how many pages there are: a whole number, 1 to 8. About 50 questions a page, as door B of Student Choice. The app's server reads all of them and lists **400 questions at most** for a subject |
+| `items[].id` | the question's id: 6 to 80 letters, digits, `-` or `_`. **The same id door 3 is asked with** (mode `pick`) |
+| `items[].number` | its number in the list (1, 2, 3 …): shown as "Q 1" |
+| `items[].type` | `"mcq"` or `"integer"` (shown as MCQ / NUMERICAL) |
+| `items[].chapter` | the chapter's name, 120 letters at most. Shown in capitals over the question, exactly as you send it |
+| `items[].text` | the question's words (LaTeX between `$ … $`, as door B), 3000 letters at most |
+| `items[].stem` | the question's own pictures, when it has any: `{ url, w, h }`, `https` only, open without cookies, valid for **24 hours or more**; `w` and `h` in print points, as door B |
+
+- **Never options, the answer or the solution.** (The app's server drops anything else you send, but please do not send it.)
+- A question needs words or a picture; one with neither is not listed.
+- The same for every student, like door 1. Kept by the app's server for five minutes: a question added or removed
+  shows within about 5 to 10 minutes.
+- The order of the list is yours (the owner's order). The app shows it as it comes.
+- 404 = this subject has no list yet.
+
+## 4. Door 3 — make the mock
+
+```
+POST /api/high-chance/papers
+```
+
+The student's own request, with the student's session, through the same proxy as Student Choice's door C. **Three asks:**
+
+**(a) All three subjects, by count** (the big button):
+
+```json
+{ "exam": "jee-main", "request_key": "7f0c6a52-2f0e-4c57-9a55-1f4f6f1f0a11",
+  "mode": "random", "counts": { "Physics": 10, "Chemistry": 10, "Mathematics": 10 } }
+```
+
+**(b) One subject, by count** ("Random" on a subject's page): the same shape, the other two are 0:
+
+```json
+{ "exam": "jee-main", "request_key": "0d3c1f6e-9a7b-4e0c-8d2a-5b6f7a8c9d10",
+  "mode": "random", "counts": { "Physics": 0, "Chemistry": 20, "Mathematics": 0 } }
+```
+
+**(c) One subject, the questions the student ticked** ("Sawaal khud chuno"):
+
+```json
+{ "exam": "jee-main", "request_key": "3b1d7c9e-5a44-4d0e-9f3a-2c6e8b7a1f55",
+  "mode": "pick", "subject": "Physics", "question_ids": ["hc-phy-0001", "hc-phy-0007", "hc-phy-0031"] }
+```
+
+Answer, 200 or 201 (plain, or in your usual envelope with `meta`):
+
+```json
+{ "set_id": "<the new paper's id>" }
+```
+
+### 4.1 The fields
+
+| Field | What it is |
+| --- | --- |
+| `counts` | mode `random`: **how many questions of each subject.** Always all three keys, each a whole number, 0 or more. The website never shares a total out itself |
+| `subject`, `question_ids` | mode `pick`: one subject, and 1 to 75 ids out of door 2's list of that subject, in the list's order, none twice |
+| `request_key` | a UUID. **The same key = the same paper**: a retry (slow network, double tap) returns the **same** `set_id` and never makes a second paper. A new ask (also the same numbers asked again later) has a new key and gets a **new** paper |
+
+Today the app sends only these shapes: for (a) the equal share of a total from 3 to 75 (so each subject has at least
+one), for (b) one subject from 1 to 75. **Please accept any three whole numbers from 0 whose sum is 1 to 75**: the rule
+is the sum, not the shape.
+
+### 4.2 What the app has already made sure of before it asks
+
+- The sum is from 1 to 75 (or your `max_questions`); no subject is asked for more than door 1's `count` of it, as the
+  app's server read it up to about four minutes earlier; every asked subject was `open`.
+- For (c): only ids the list of door 2 showed, 75 at most, none twice.
+- Every retry of the same ask carries the same `request_key`.
+
+**The website must check all of it again: the app is not to be trusted.**
+
+### 4.3 The checks → 422 with one plain sentence
+
+In `error.message`. The app shows the sentence to the student as it is, and keeps the count (or the ticks) on the screen.
+
+| Check | A sentence that fits |
+| --- | --- |
+| `counts` is not three whole numbers from 0, or their sum is 0 | "Kam se kam ek sawaal maango." |
+| the sum (or the number of ids) is more than 75, or more than your `max_questions` | "Ek mock mein 75 se zyada sawaal nahi ho sakte." |
+| a subject is asked that is not open | "Physics ke high chance sawaal abhi nahi khule hain." |
+| a subject is asked for more questions than it has | "Physics ke high chance sawaal itne nahi hain. Ginti kam karo." |
+| mode `pick`: no id, an id twice, or an id that is not in that subject's list now | "Chune hue sawaalon mein se kuch ab is list mein nahi hain. List dobara kholo." |
+
+A daily limit on made papers, if you have one, counts these like the others: 429 with a plain sentence.
+
+### 4.4 Picking the questions (mode `random`), subject by subject
+
+For a subject with count *n*:
+
+1. **The pool** = that subject's high chance questions (exactly what door 2 lists). No question twice.
+2. **New first.** *New* = a question this student has **not** had in an earlier High chance mock **that the student
+   started** (made by any of the three asks). Take the *n* questions **at random from the new ones**.
+3. **Only if the new ones are fewer than *n*:** all the new ones, and the rest **at random from the old ones** (best:
+   the ones seen longest ago first). **Never refuse a mock because questions repeat.**
+4. Fully random inside the pool: every question has the same chance. No fixed share for a chapter, no fixed share of
+   single-correct and numerical.
+
+Mode `pick` takes exactly the questions asked for; "new first" has nothing to decide there.
+
+### 4.5 What the student sees for each answer
+
+| The website answers | The student sees |
+| --- | --- |
+| 200 or 201 with a good `set_id` (6 to 80 letters, digits, `-` or `_`) | the new paper's page ("JEE Main · High chance mock"), with "Start" |
+| 404 or 405 | "High chance mock abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapki ginti yahin rahegi." |
+| 422, 409, 429 or another 4xx with `error.message` | that sentence, as the website wrote it |
+| 401 | the app renews the session and sends the same request again, with the same key |
+| 5xx, or a technical text | "The website is not answering right now. Your saved work is safe. Please try again in a moment." |
+| 200 without a usable `set_id` | "Mock ban nahi paaya. Dobara try karo." |
+
+## 5. The paper
+
+An ordinary paper of the student, like the one door C of Student Choice makes. Only these are its own:
+
+| Attribute | Value |
+| --- | --- |
+| `test_kind` | **`"high_chance"`**, exactly, on the set (`GET /api/my/sets/<set_id>`), **on its result** (`GET /api/attempts/<id>/results`) and on its row in `GET /api/my/tests` when rows carry `test_kind`. The app decides by it: the paper's page says "High chance mock", My Tests says "High chance", **the Dream College meter never counts it** |
+| `title` | short, with the name on it: "High chance · 30 Q · 29 Nov"; one subject: "High chance · Physics · 20 Q · 29 Nov" |
+| `exam` | "JEE Main" |
+| `rules` | `{ "correct": 4, "wrong": -1, "skipped": 0, "minutes": <Part 6> }` |
+| order | Physics, then Chemistry, then Mathematics; inside a subject single-correct first, then numerical |
+| every question | keeps its own subject, chapter, pieces, answer key and solution (and its AI solution, where you make them) |
+| owner | this student only; in no catalogue; never shown to another student; **no leaderboard** |
+
+**From here it is an ordinary paper:** its page, start, autosave, deadline, result, analysis, solutions, My Tests,
+"Galtiyan dobara", Misfire. The app opens `GET /api/my/sets/<set_id>` and the student starts it with
+`POST /api/sets/<set_id>/start`, as for every paper.
+
+## 6. The minutes
+
+`min(180, ceil(Physics × 2.4 + Chemistry × 1.6 + Mathematics × 3.2))` over the paper's questions (or with the
+`minutes_per_question` door 1 sends). For mode `pick` the count is the number of ids of that subject.
+
+**The app shows this time to the student before the mock exists, so the paper must have exactly it.**
+
+| questions (P / C / M) | the rule gives | minutes on the paper |
+| --- | --- | --- |
+| 1 / 1 / 1 | 7.2 | 8 |
+| 4 / 3 / 3 | 24 | 24 |
+| 10 / 10 / 10 | 72 | 72 |
+| 25 / 25 / 25 | 180 | 180 |
+| 1 / 0 / 0 | 2.4 | 3 |
+| 75 / 0 / 0 | 180 | 180 |
+| 0 / 75 / 0 | 120 | 120 |
+| 0 / 0 / 56 | 179.2 | 180 |
+| 0 / 0 / 57 | 182.4 | **180** (cut) |
+| 0 / 0 / 75 | 240 | **180** (cut) |
+
+## 7. Putting the questions up (the website's own work)
+
+- A place in Super Admin, **for each of the three subjects**: the owner's list of high chance questions (add, remove,
+  put in order), each with its chapter's name, its answer key and its solution; and one **"open" switch for each
+  subject** (what door 1 says).
+- How the owner hands over the ~100 questions of a subject is his to say (Part 11, question A).
+- A question taken off the list stays in the papers already made from it.
+- The box in the app is always named "PHY 100", "CHEM 100", "MATHS 100". The real number is shown inside the page,
+  from door 1's `count`, so 96 or 104 questions are fine.
+
+## 8. What the student sees in the app (already built; nothing to do for the website)
+
+- **JEE Main's page**: the big button "High chance questions" ("questions based on highly repetitive concepts"), then
+  six boxes, two by three: PYQ, CHAPTER WISE, PHY 100, CHEM 100, MATHS 100, AITS ("50 mocks"); a thin line "Results &
+  history" under them.
+- Until door 1 opens a subject, its box (and the big button, until all three are open) carries **"JALD AA RAHA HAI"**;
+  a tap shows a short line and makes nothing.
+- **The big button** opens a sheet: quick numbers 10, 15, 30, 45, 60, 75, and − 5 / − 1 / + 1 / + 5 from 3 to 75; the
+  share of each subject, the time and the marks; **"Mock banao"**.
+- **A subject's box** opens its page with two tabs. "Random": quick numbers and − / +, from 1 to 75 (or the subject's
+  `count` when it is less). "Sawaal khud chuno": door 2's list, each question under its chapter's name, a tap ticks
+  it; the bar says "12 / 75 sawaal". Then a sheet with the count, the time, the marks and **"Haan, mock banao"**.
+- Only these two buttons ask door 3.
+
+## 9. What our side does (for your information)
+
+- App server (`backend/high_chance.py`): reads doors 1 and 2 with the asking student's session and hands phones
+  `GET /api/high-chance/bank` and `GET /api/high-chance/questions/<physics|chemistry|mathematics>` (signed-in students
+  only). Nothing is stored. Door 3 goes to you as the student's own request, through the usual proxy.
+- Phones: the counting (`frontend/src/highchance/api.ts`), the page (`JeeMainPage.tsx`) and one subject screen
+  (`app/high-chance/[subject].tsx`). The ticks live on the phone while the app is open; nothing about a student's
+  choice is stored on our server.
+- For the owner's eyes only, the preview workspace shows the page open with made-up questions and the word "PREVIEW".
+  Students' servers never read that switch, and "Mock banao" there still asks your real door 3.
+
+## 10. Before students: one live run with a TEST account
+
+Please tell us when Parts 2 to 6 answer on live (or on a test setup we can reach). We then run, with a TEST account
+only: door 1 opens one subject, then all three; the big button with 3, 10, 30 and 75; one subject "Random" (Maths 75 =
+180 minutes); one subject "Sawaal khud chuno"; the same `request_key` twice = the same `set_id`; a 422 sentence shown
+as written; the paper's `test_kind`, title, order and minutes; start, one answer, hand in, marks, analysis, solutions,
+My Tests; the Dream College meter unchanged; a second random mock brings new questions first. Only after that run does
+the owner publish the app and you open the subjects for students.
+
+## 11. Questions for the owner (each has the default this file is written with)
+
+| | Question | Default used above |
+| --- | --- | --- |
+| A | How do the ~100 questions of a subject reach the website? | The owner picks them in Super Admin from questions the website already has (PYQ and chapter-wise). New questions, if any, are added there first. |
+| B | Which earlier questions count as "already had"? | Those of a High chance mock the student **started**. A mock made and never started does not count. |
+| C | Should questions done in **other** papers (PYQ, chapter test, Student Choice) also count as "already had"? | **No**: only High chance mocks. Saying yes is only a wider "old" list on your side; the app does not change. |
+| D | When the new ones are not enough, which old ones first? | The ones seen longest ago. |
+| E | A daily limit on High chance mocks? | The same limit as the other made papers, if the website has one. |
+| F | High chance on the website's own pages too (for students who take tests on the website)? | **Not asked here**: doors for the app only, like Student Choice. |
+
+## 12. Checked on our side (29 Nov 2026)
+
+- The app's server: 7 of 7 (`backend/tests/test_high_chance.py`): only an exact `true` with a count opens a subject;
+  the top can be lowered, never raised; the minutes stop at 180; a question's options, answer and solution never leave
+  the server; the made-up sample is read on the preview workspace only.
+- The counting on the phone: 34 of 34 (`tests/high_chance_check.js`), among them every count from 3 to the top on seven
+  different banks (each subject gets at least one and never more than it has), every time in Part 6, and the Dream
+  College meter (a 75-question, 300-mark paper with `test_kind: "high_chance"` is never counted).
+- The screens in the web preview, with the browser answering in place of the three doors (TEST account A; nothing
+  written anywhere): 117 of 117 checks at 390 wide and 117 of 117 at 320 wide (`tests/high_chance_look.py`): nothing
+  ready = "Jald aa raha hai" and no ask; one subject open = only its box; all open = the sheet, the shares, the times
+  of Part 6, one key for every retry, the 422 sentence shown as written, 404, a made paper's page opening; the list
+  without options and its ticks; a subject opened by the website shows without the app being loaded again.
+- **Not checked:** a real High chance mock (door 3 does not exist yet); new-first (it is the website's part); a real phone.
+
+---
+
+## What to send back to the app project
+
+- For Parts 2, 3, 4, 5, 6 and 7: one word each (done / in work / not started), and for every "done": live or preview,
+  and since when (UTC).
+- Any sentence of 4.3 you worded differently (the app shows yours as it is).
+- Part 11: nothing; the owner answers.
+
+# Part 11 — Student Choice: Random sawaal, Zyada ×2 and a chapter's own count (new in version 8)
+
+*The same text as the website note `JEELIVE_Random_Sawaal_Handoff.md`.* Original title: JEELIVE.AI: Student Choice "Random sawaal" — what the website must build (29 Nov 2026)
+
+(Copy and paste this whole file into the website project's chat. It is complete on its own.)
+
+**Added later on 29 Nov 2026: Part 10**, two more things on the same screen: **"Zyada ×2"** on a chapter and **a
+chapter's own count**. Parts 1 to 9 are as they were and can be built first; Part 10 stands on them and has two
+switches of its own.
+
+**In one line:** in Student Choice the student already ticks chapters and then ticks questions one by one. The owner
+wants a second, quicker way after ticking chapters: *"bas ginti batao"* — the student only says **how many questions**
+(a total, or so many of Physics, Chemistry and Maths), and the website picks them **at random from the ticked
+chapters** and makes the paper. The app's part is built and waits behind a switch. The website's part is two small
+things: **one new word on door A, one new mode on door C.** Nothing else changes.
+
+---
+
+## 0. Status, plainly
+
+| | |
+| --- | --- |
+| App's part | **Built, on the web preview only. Not published, not in any store build.** Students cannot see it. |
+| Website's part | **Not built.** Checked on live on 29 Nov 2026 (TEST account A, nothing was made): door A answers `pick: true, random: true, misfire: true` and no `shuffle`; door C with `"mode": "shuffle"` answers **409 "Paper banana abhi band hai."** and the student's paper list is the same before and after. |
+| What opens it for students | (1) the website builds parts 2 and 3 below, (2) one live run with a TEST account passes (part 7), (3) the owner publishes the app version that holds the screen, (4) door A says `"shuffle": true`. |
+| What stays exactly as it is | "Sawaal khud chuno" (mode `pick`), "Random mock" (mode `random`), Misfire Mock (mode `misfire`), doors A and B, the chapter-wise tests, the player, timing, scoring, result, analysis, My Tests. |
+| Part 10 ("Zyada ×2", a chapter's own count) | App's part: **built, on the web preview only.** Website's part: **not built.** Each opens with its own word on door A (10.2), only after Part 3 works. Until then the app asks door C exactly as Part 3 says. |
+| Not checked | Anything on a real phone. A real paper of this kind (the website cannot make one yet): the app's screen was walked with the browser answering in place of door C. |
+
+## 1. The owner's rules (decided by the owner on 29 Nov 2026; do not change them without him)
+
+1. **The student says a number, nothing more.** Either one total, or a number for each subject. Both are on one
+   screen; the student may use either, or start with the total and then change one subject.
+2. **Only a total is given → it is shared out equally** over the subjects in which the student ticked a chapter
+   (*"barabar baanto"*). The app does this sharing and shows it to the student **before** the paper is made (part 4).
+3. **Inside a subject: fully random** over all the chapters the student ticked in that subject (*"poora random"*).
+   No fixed share for each chapter. A chapter with more questions simply has more chances.
+4. **New questions first** (*"pehle naye sawaal"*): a question this student has already had in a Student Choice paper
+   comes only when the new ones are not enough.
+5. The existing rules of a made paper stay: **75 questions at most; +4 / −1 / 0; time by subject**
+   (Physics 2.4, Chemistry 1.6, Mathematics 3.2 minutes a question, the sum rounded **up** to a whole minute).
+
+## 2. Door A — one new word
+
+```
+GET /api/choice/bank?exam=jee-main
+```
+
+Add `"shuffle"` beside what is there today:
+
+```json
+{ "pick": true, "random": true, "misfire": true, "shuffle": true,
+  "max_questions": 75, "max_per_subject": null,
+  "minutes_per_question": { "Physics": 2.4, "Chemistry": 1.6, "Mathematics": 3.2 } }
+```
+
+| Field | Meaning | Missing or anything but `true` |
+| --- | --- | --- |
+| `shuffle` | door C makes a paper for `"mode": "shuffle"` (part 3): the app opens "Random sawaal" | closed. `"true"`, `1`, `"yes"` are **not** true: only the JSON value `true` opens it |
+
+- It does not depend on `pick` or `random`, and they do not depend on it. Send `false` (or leave it out) to close it.
+- `max_questions`, `max_per_subject` and `minutes_per_question` are obeyed by "Random sawaal" exactly as by the other
+  ways (a lower top for a paper, a top for one subject, the minutes a question brings).
+- Nothing else about door A changes: it is read by the app's server only (at most once every two minutes for each
+  server process), never by phones; a change shows on phones within about 2 to 4 minutes, **without a new app build
+  for app versions that hold this screen** (the version on the preview; no published version holds it yet).
+- **Please do not send `"shuffle": true` before part 3 works on that same server.**
+
+## 3. Door C — one new mode
+
+```
+POST /api/choice/papers
+```
+
+The same door, the same session rules, the same `request_key` rule, the same answer as for `pick`, `random` and
+`misfire`. Only the body is new:
+
+```json
+{ "exam": "jee-main",
+  "request_key": "7f0c6a52-2f0e-4c57-9a55-1f4f6f1f0a11",
+  "mode": "shuffle",
+  "counts":   { "Physics": 10, "Chemistry": 10, "Mathematics": 10 },
+  "chapters": { "Physics":     ["4b4ff9a5-85ba-5325-83cd-60f2994acc57", "<chapter test id>"],
+                "Chemistry":   ["<chapter test id>"],
+                "Mathematics": ["<chapter test id>", "<chapter test id>", "<chapter test id>"] } }
+```
+
+Answer, 200 or 201 (plain, or in your usual envelope with `meta`):
+
+```json
+{ "set_id": "<the new paper's id>" }
+```
+
+### 3.1 The fields
+
+| Field | What it is |
+| --- | --- |
+| `counts` | **How many questions of each subject.** Always all three keys; each a whole number, 0 or more. The website **never shares a total out itself**: it is always told the number of each subject. |
+| `chapters` | For **every subject whose count is more than 0**: the chapters the student ticked in that subject, as the **set ids of your JEE Main chapter-wise tests** (the `id` of the catalogue row, the same id door B is asked with). A subject whose count is 0 is not listed. |
+| `request_key` | A UUID. **The same key = the same paper**: a retry (slow network, double tap) returns the **same** `set_id` and never makes a second paper. A new ask (also the same numbers asked again later) has a new key and gets a **new** random paper. |
+
+### 3.2 What the app has already made sure of before it asks
+
+- `counts`: three whole numbers from 0; their sum is from 1 to `max_questions` (75); no subject more than
+  `max_per_subject` when you send one.
+- No subject is asked for more questions than its ticked chapters hold, **by the `count` of your chapter-wise
+  catalogue** as the app's server read it up to about four minutes earlier.
+- `chapters`: only subjects with a count; each list has at least one id, no id twice, in the catalogue's order; at
+  most all chapters of the subject (today Physics 30, Chemistry 24, Mathematics 27).
+- Every retry of the same ask carries the same `request_key`.
+
+**The website must check all of it again: the app is not to be trusted.**
+
+### 3.3 What the website does
+
+**Checks → 422 with one plain sentence** in `error.message` (the app shows it to the student as it is, and keeps the
+ticked chapters and the numbers on the screen):
+
+| Check | A sentence that fits |
+| --- | --- |
+| `counts` is not three whole numbers from 0, or their sum is 0 | "Kam se kam ek sawaal maango." |
+| the sum is more than 75 (or your `max_questions`); a subject is over `max_per_subject` | "Ek paper mein 75 se zyada sawaal nahi ho sakte." |
+| a subject has a count but no usable chapter (no list, an empty list, no id of a **published JEE Main chapter-wise test of that subject**) | "Physics ka koi chapter nahi chuna hai." |
+| a subject is asked for more questions than its listed chapters hold | "Chune hue chapters mein Physics ke itne sawaal nahi hain. Ginti kam karo." |
+
+An id in `chapters` that is not a published chapter-wise test of that subject: leave it out and go on with the rest
+(then the checks above decide). A listed chapter under the wrong subject gives nothing.
+
+**Picking the questions, subject by subject.** For a subject with count *n*:
+
+1. **The pool** = every question of the chapter-wise tests listed for that subject (exactly the questions door B
+   lists for those chapters). No question twice.
+2. **New first.** *New* = a question this student has **not** had in an earlier Student Choice paper
+   (`test_kind: "choice"`, made by any mode) **that the student started**. Take the *n* questions **at random from
+   the new ones**.
+3. **Only if the new ones are fewer than *n*:** take all the new ones, and the rest **at random from the old ones**
+   (best: the ones seen longest ago first). **Never refuse a paper because questions repeat.**
+4. **Fully random inside the pool:** every question of the pool has the same chance. No fixed share for a chapter,
+   no fixed share of single-correct and numerical. (Part 10 adds the two things a student may ask for himself: twice
+   the chance for a chapter, and a count of its own for a chapter. Without them, this rule stands as written.)
+
+**The paper.** Exactly what door C makes today for `pick` (nothing new to invent):
+
+| Attribute | Value |
+| --- | --- |
+| `test_kind` | **`"choice"`**, exactly, on the set **and** on its result (the app decides by it: the page says "Student Choice", the Dream College meter never counts it) |
+| `title` | short, as today, for example "Student Choice · 30 Q · 29 Nov" |
+| `exam` | "JEE Main" |
+| `rules` | `{ "correct": 4, "wrong": -1, "skipped": 0, "minutes": <see below> }` |
+| order | Physics, then Chemistry, then Mathematics; inside a subject single-correct first, then numerical (as for `pick`) |
+| every question | keeps its own subject, pieces, answer key and solution, as in the chapter-wise test it came from |
+| owner | this student only; in no catalogue; never shown to another student |
+
+**The minutes.** `counts.Physics × 2.4 + counts.Chemistry × 1.6 + counts.Mathematics × 3.2` (or the
+`minutes_per_question` door A sends), **rounded up to a whole minute**. No 180-minute cap on a made paper (unchanged
+rule). **The app shows this time to the student before the paper exists, so the paper must have exactly it.**
+
+| counts (P / C / M) | minutes |
+| --- | --- |
+| 10 / 10 / 10 | 72 |
+| 25 / 25 / 25 | 180 |
+| 5 / 10 / 0 | 28 |
+| 6 / 0 / 5 | 31 (30.4 rounded up) |
+| 0 / 0 / 75 | 240 |
+| 1 / 0 / 0 | 3 (2.4 rounded up) |
+
+**From here it is an ordinary paper:** its page, start, autosave, deadline, result, analysis, solutions, AI
+solutions, My Tests, retry. The app opens `GET /api/my/sets/<set_id>` and the student starts it with
+`POST /api/sets/<set_id>/start`, as for every paper.
+
+### 3.4 What the student sees for each answer
+
+| The website answers | The student sees |
+| --- | --- |
+| 200 or 201 with a good `set_id` (6 to 80 letters, digits, `-` or `_`) | the new paper's page. The ticked chapters stay ticked, so the next random paper from them is one tap away |
+| 404 or 405 | "Random sawaal abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapke chapters aur ginti yahin rahenge." |
+| 422, 409, 429 or another 4xx with `error.message` | that sentence, as the website wrote it |
+| 401 | the app renews the session and sends the same request again, with the same key |
+| 5xx, or a technical text | "The website is not answering right now. Your saved work is safe. Please try again in a moment." |
+| 200 without a usable `set_id` | "Paper ban nahi paaya. Dobara try karo." |
+
+A daily limit on made papers, if you have one, counts these papers like the others (429 with a plain sentence).
+
+## 4. How the app shares out a total (for your information: the website only receives `counts`)
+
+The total is shared **equally over the subjects that have a ticked chapter**; one or two left over go to Physics,
+then Chemistry (the same rule as the Random mock). A subject that cannot give its share gives what its ticked
+chapters hold, and the others make up the rest.
+
+| The student ticked chapters in | Total | `counts` sent (P / C / M) |
+| --- | --- | --- |
+| all three subjects | 30 | 10 / 10 / 10 |
+| all three subjects | 10 | 4 / 3 / 3 |
+| all three subjects | 11 | 4 / 4 / 3 |
+| all three subjects | 75 | 25 / 25 / 25 |
+| Physics and Maths only | 11 | 6 / 0 / 5 |
+| Chemistry only | 10 | 0 / 10 / 0 |
+| all three, but the ticked Physics chapter has only 7 questions | 30 | 7 / 12 / 11 |
+
+The student may then change any subject with − 5, − 1, + 1, + 5 (for example 5 / 10 / 0); one subject may take the
+whole paper (0 / 0 / 75). The app never lets a number pass what the ticked chapters hold, the top for a subject, or
+the top for a paper.
+
+## 5. What the student sees in the app (already built; nothing to do for the website)
+
+- First screen of Student Choice: the card "Sawaal khud chuno" says "Subject, phir chapters. Phir sawaal khud chuno,
+  ya bas ginti batao: unhi chapters se random sawaal aa jayenge."
+- Step 1 "Chapters chuno" (unchanged): once a chapter is ticked, a second button appears above the bar:
+  **"Random sawaal: bas ginti batao"**. The bar's own button "Sawaal chuno" (ticking questions one by one) is as before.
+- Step 2 "Random sawaal":
+  - a head: "Bas ginti batao.", how many chapters are ticked, and how many questions each subject's ticked chapters hold;
+  - **"Poora paper · kitne sawaal"**: quick totals (5, 10, 15, 20, 25 a subject) and − 5 / − 1 / + 1 / + 5, with the
+    paper's time and marks;
+  - **one row for each subject that has a ticked chapter**, with its own − 5 / − 1 / + 1 / + 5 and its minutes;
+  - a line for subjects without a ticked chapter ("… ka koi chapter nahi chuna hai, isliye wahan se sawaal nahi aayenge.");
+  - the line: "Sawaal aapke chune chapters se random aate hain. Jo sawaal aap pehle kisi Student Choice paper mein kar
+    chuke ho, woh tabhi aate hain jab naye kam padein." (written on the app's server; it can change without an app update);
+  - the bar: "30 sawaal · 1 hr 12 min", "Phy 10 · Chem 10 · Maths 10", **"Paper banao"**.
+- "Paper banao" opens the sheet "Aapka paper": the make-up subject by subject with its minutes, the marks, and
+  **"Haan, paper banao"**. Only this button asks door C.
+- No question is shown on this way: the paper is made straight away.
+
+## 6. What our side does (for your information)
+
+- App server (`backend/choice.py`): reads `shuffle` from door A and passes it to phones in `GET /api/choice/bank` as
+  `"shuffle": true | false`, with the line of part 5. Nothing is stored. Door C goes to you as the student's own
+  request, exactly like the other modes.
+- Phones: the counting only (`frontend/src/choice/shuffle.ts`) and one screen (`frontend/app/choice/shuffle.tsx`).
+  The ticked chapters are kept on the phone, as before. Nothing about a student's choice is stored on our server.
+- For the owner's eyes only, the preview workspace can open the screen before your part exists; it then says
+  "PREVIEW" on the screen. Students' servers never read that switch.
+
+## 7. Before students: one live run with a TEST account
+
+Please tell us when parts 2 and 3 answer on live (or on a test setup we can reach). We then run, with a TEST account
+only: door A says `shuffle`; a total over three subjects; two subjects only; one subject only; a per-subject ask;
+the same `request_key` twice = the same `set_id`; a 422 sentence shown as written; the paper's `test_kind`, order,
+minutes; start, one answer, hand in, result, analysis, My Tests; a second paper from the same chapters brings new
+questions first. Only after that run does the owner publish the app and you open `shuffle` for students.
+
+## 8. Questions for the owner (each has the default this note is written with)
+
+| | Question | Default used above |
+| --- | --- | --- |
+| A | Which earlier questions count as "already had"? | Those of a Student Choice paper the student **started**. A paper made and never started does not count. |
+| B | Should questions the student did in a **whole chapter-wise test** also count as "already had"? | **No**: only Student Choice papers (the owner's words were about Student Choice). Saying yes is only a wider "old" list on your side; the app does not change. |
+| C | When the new ones are not enough, which old ones first? | The ones seen longest ago. |
+
+## 9. Checked on our side (29 Nov 2026)
+
+- The counting: 34 of 34 checks (`tests/choice_shuffle_check.js`), among them every total from 0 to 80 on 36
+  different sets of ticked chapters: the sum is right, no subject gives more than it has, the shares are as equal as
+  the chapters allow.
+- The app's server: 12 of 12 (`backend/tests/test_choice.py`): only an exact `true` opens it; `pick`, `random` and
+  `misfire` do not move with it.
+- The screen in the web preview, with the browser answering in place of door C (TEST account A; nothing written
+  anywhere): 58 of 58 checks at 390 wide and 58 of 58 at 320 wide (`tests/choice_shuffle_look.py`): switch off =
+  nothing new anywhere; switch on = the button, the screen, the totals, the tops, the sheet, one key for every retry,
+  the 422 sentence shown as written, 404, and a made paper's page opening.
+- The whole app walked once after the change, 22 screens at 390 and at 320 wide: all came up, none threw.
+- The app's weight: + about 11 KB of code (+0.2 %), no new picture, font, sound or library.
+- **Not checked:** a real paper of this kind (door C does not make one yet); new-first (it is the website's part); a real phone.
+
+---
+
+## 10. Two more things on the same screen: "Zyada ×2" and a chapter's own count (added 29 Nov 2026)
+
+**In one line:** on the "Random sawaal" screen every ticked chapter is now in one of three states. The student
+changes the state himself; the website only has to obey two optional fields of the same door C mode. **With neither
+field sent, door C is asked exactly as in Part 3**, word for word.
+
+### 10.1 The owner's rules (decided by the owner on 29 Nov 2026; do not change them without him)
+
+| A ticked chapter is | What it means for the paper |
+| --- | --- |
+| **Random** (every chapter starts so) | its questions come by chance, in the part of the subject's count that is left after the fixed chapters |
+| **"Zyada ×2"** | random, and **every question of this chapter has twice the chance** of a question of the subject's other random chapters. **The count is not promised**, and the app's screen says so |
+| **A count of its own** ("pakki ginti") | **exactly so many questions from this chapter.** It gives none of the random ones, and "Zyada" cannot be put on it |
+
+1. **A subject's count = its fixed chapters' counts + its random questions.** The app never lets a subject's count go
+   below the sum of its fixed chapters. When every ticked chapter of a subject has its own count, the subject's count
+   is exactly their sum.
+2. **The random questions of a subject come only from its chapters that have no count of their own.**
+3. **"Zyada" is weighed inside one subject only**, among its random chapters. When all random chapters of a subject
+   are "Zyada", they are equal again (the same as none).
+4. **"Pehle naye sawaal" (rule 4 of Part 1) holds in both:** in a fixed chapter's questions, and in the random ones.
+5. Everything else is Part 1: 75 at most, +4 / −1 / 0, the time by subject from `counts`, the order of the paper.
+
+### 10.2 Door A — two more words
+
+```json
+{ "pick": true, "random": true, "misfire": true,
+  "shuffle": true, "shuffle_more": true, "shuffle_exact": true,
+  "max_questions": 75, "max_per_subject": null,
+  "minutes_per_question": { "Physics": 2.4, "Chemistry": 1.6, "Mathematics": 3.2 } }
+```
+
+| Field | Meaning | Missing or anything but `true` |
+| --- | --- | --- |
+| `shuffle_more` | door C obeys `more` (10.3): the app shows the "Zyada ×2" chip | no chip anywhere; `more` is never sent |
+| `shuffle_exact` | door C obeys `exact` (10.3): the app shows − / + on every ticked chapter | no − / + on a chapter; `exact` is never sent |
+
+- Both are read **only while `shuffle` is `true`**. Each can be opened without the other. Only the JSON value `true`
+  opens one.
+- **Please do not send either before 10.3 works on that same server.**
+- The same clock as Part 2: a change shows on phones within about 2 to 4 minutes, without a new app build **for app
+  versions that hold these screens** (the version on the preview; no published version holds them yet).
+
+### 10.3 Door C — two optional fields of mode `"shuffle"`
+
+```json
+{ "exam": "jee-main",
+  "request_key": "0d3c1f6e-9a7b-4e0c-8d2a-5b6f7a8c9d10",
+  "mode": "shuffle",
+  "counts":   { "Physics": 12, "Chemistry": 12, "Mathematics": 6 },
+  "chapters": { "Physics":     ["<p1>", "<p2>", "<p3>"],
+                "Chemistry":   ["<c1>", "<c2>", "<c3>"],
+                "Mathematics": ["<m1>", "<m2>"] },
+  "more":     { "Physics": ["<p2>", "<p3>"], "Mathematics": ["<m1>"] },
+  "exact":    { "Physics": { "<p1>": 5 }, "Chemistry": { "<c2>": 2, "<c3>": 10 } } }
+```
+
+Read it so: Physics 12 = **5 from p1** + 7 random from p2 and p3 (both "Zyada", so equal). Chemistry 12 = **2 from
+c2** + **10 from c3** + 0 random (c1 gives nothing). Mathematics 6 = 6 random from m1 and m2, with every question of
+m1 at twice the chance of a question of m2.
+
+| Field | What it is |
+| --- | --- |
+| `more` | optional. For a subject: the **"Zyada ×2" chapters**, a list of ids out of that subject's `chapters`. Left out when no chapter is marked |
+| `exact` | optional. For a subject: **chapter id → its own count** (a whole number, 1 or more), ids out of that subject's `chapters`. Left out when no chapter has a count |
+| `counts`, `chapters`, `request_key` | exactly as Part 3. `chapters` still lists **every** ticked chapter of a subject that gives a question, the fixed ones too. `counts` is still the whole count of the subject, fixed and random together |
+
+**What the app has already made sure of before it asks** (the website must check it all again):
+
+- every id in `more` and in `exact` is in that subject's `chapters`; **no chapter is in both**;
+- an `exact` count is from 1 to the chapter's `count` in your catalogue (as the app's server read it up to about four
+  minutes earlier);
+- a subject's `exact` counts add up to **no more than its `counts`**; when all its chapters are in `exact`, exactly to it;
+- a subject's random part (`counts` − its `exact` counts) is **no more than its random chapters hold**;
+- `more` is sent for a subject only when it has a random part and at least two random chapters;
+- the same marks and counts give the same body, and every retry carries the same `request_key`.
+
+**Checks → 422 with one plain sentence** in `error.message` (shown to the student as written; the ticks, marks and
+counts stay on the screen):
+
+| Check | A sentence that fits |
+| --- | --- |
+| an `exact` count is not a whole number from 1, or is more than the chapter's questions | "Is chapter mein itne sawaal nahi hain. Ginti kam karo." (best with the chapter's name) |
+| an `exact` chapter is not one of that subject's usable `chapters` | "Jis chapter ki ginti di hai woh chuna hua nahi hai." |
+| a subject's `exact` counts add up to more than its `counts` | "Chapters ki ginti subject ki ginti se zyada hai." |
+| a subject's random part is more than its random chapters hold (or it has a random part and no random chapter) | "Chune hue chapters mein Physics ke itne sawaal nahi hain. Ginti kam karo." |
+
+**Not a refusal:**
+
+- an id in `more` that is not one of the subject's `chapters`, or that also has a count in `exact`: **leave it out**
+  and go on (the student loses nothing that was promised);
+- all random chapters of a subject in `more`: equal chance, as if none were;
+- `more` or `exact` for a subject whose count is 0: nothing to do.
+
+**Picking, for a subject with count *n*:**
+
+1. **Each fixed chapter** (`exact`: chapter → *k*): the pool is that chapter's questions. Take *k*: **at random from
+   the new ones**; only if the new ones are fewer than *k*, all of them and the rest from the old ones (seen longest
+   ago first), exactly as steps 2 and 3 of Part 3.3. Never refuse because questions repeat.
+2. **The random part** *r* = *n* − the sum of the fixed counts: the pool is every question of the subject's listed
+   chapters that have **no** count of their own. Take *r* by the weighted draw of 10.4, **new ones first**; only if
+   the new ones are fewer than *r*, all of them and the rest from the old ones (seen longest ago first).
+3. No question twice in a paper.
+
+The paper itself (kind, title, rules, order, owner, minutes) is Part 3.3, unchanged: `test_kind` `"choice"`, minutes
+from `counts`, Physics then Chemistry then Mathematics, single-correct first.
+
+### 10.4 "Twice the chance", exactly
+
+Give every question of the random pool a weight: **2** if its chapter is in `more`, **1** otherwise. Draw the
+questions **one at a time, without putting one back**; at each draw a question's chance is its weight divided by the
+sum of the weights still in the pool. (Any method with the same result is fine.)
+
+| Physics, random part 10; new questions: chapter A 40, chapter B 60 | Share of A at the first draw | About how many of the 10 come from A |
+| --- | --- | --- |
+| nothing marked | 40 / 100 = 40 % | 4 |
+| **A is "Zyada"** | 80 / 140 = 57 % | 5 to 6 |
+| **B is "Zyada"** | 40 / 160 = 25 % | 2 to 3 |
+| both marked | 40 % (equal again) | 4 |
+
+It is a chance, so one paper can differ from these numbers. That is why the app says "Ginti pakki nahi hoti", and why
+a student who wants a number uses a chapter's own count instead.
+
+**"Zyada" and "new first":** new first wins. The weights choose **among the new questions**; an old question comes
+only when the subject's new random questions are fewer than the random part (owner: 10.8, D).
+
+### 10.5 How the app shares out a total when chapters have their own counts (for your information)
+
+The website still only receives `counts`. The total is shared out equally as in Part 4, but **no subject gets less
+than the sum of its fixed chapters**; a question or two left over go to Physics, then Chemistry, among the subjects
+with the fewest.
+
+| Fixed counts (sum by subject P / C / M) | Total | `counts` sent (P / C / M) |
+| --- | --- | --- |
+| 4 / 0 / 0 | 30 | 10 / 10 / 10 (the 4 are inside Physics' 10) |
+| 20 / 0 / 0 | 30 | 20 / 5 / 5 |
+| 10 / 0 / 0 | 15 | 10 / 3 / 2 |
+| 4 / 2 / 1 | 3 (below the fixed 7) | 4 / 2 / 1 |
+
+The student may then change a subject (never below its fixed sum) and any chapter's count. Fixing a chapter can lower
+what its subject can give: a subject with a fixed chapter gives at most its fixed counts + what its **random**
+chapters hold.
+
+### 10.6 What the student sees in the app (already built; nothing to do for the website)
+
+- Step 1 "Chapters chuno": when a subject has two or more random ticked chapters, each of them carries a chip
+  **"Zyada ×2"** (a tap puts it on or off). A chapter that has its own count shows "Pakki ginti · 4" instead. One
+  line says that "Zyada" works on Random sawaal only, not on questions chosen by hand.
+- Step 2 "Random sawaal": under each subject's count a bar **"Chapters · 3 · 1 pakke · 1 Zyada ×2"**; a tap opens the
+  subject's ticked chapters. Each row: the chapter, its questions, its state ("Random", the chip, or "Pakki ginti"),
+  and − / + for its own count.
+- The sheet "Aapka paper" names the chapters with their own counts ("Pakki ginti: Kinematics (5)") and the "Zyada ×2"
+  chapters, before "Haan, paper banao".
+- Ticks, marks and counts are kept on the phone only. Unticking a chapter takes its mark and its count away.
+- "Sawaal khud chuno" (mode `pick`), "Random mock" and everything else are untouched.
+
+### 10.7 Before students
+
+One more live run with a TEST account, after the run of Part 7: door A says the two words; a paper with one fixed
+chapter (its count is exact in the made paper); every chapter of a subject fixed; one "Zyada" chapter; a fixed and a
+"Zyada" chapter together; a wrong id in `more` is left out; a too large `exact` count is refused with its sentence;
+the same `request_key` twice = the same paper; new questions first in a fixed chapter.
+
+**Twice the chance cannot be shown by one or two papers.** Please send your own count with it: for example 2,000
+papers drawn in a test for one set of chapters, with the share of questions that came from the "Zyada" chapter beside
+the share 10.4 expects.
+
+### 10.8 Questions for the owner (each has the default this part is written with)
+
+| | Question | Default used above |
+| --- | --- | --- |
+| D | "Zyada" against "pehle naye sawaal": which wins? | **New first wins.** "Zyada" chooses among the new questions; a chapter whose questions the student has all had gets no extra pull until the new ones run out. |
+| E | A fixed chapter with fewer **new** questions than its count | The count is still exact: the old ones fill it (seen longest ago first). Never a refusal. |
+| F | A wrong chapter id | In `more`: left out, the paper is made. In `exact`: refused with a sentence, because an exact count was promised. |
+
+### 10.9 Checked on our side (29 Nov 2026)
+
+- The reading of the marks, the limits and the words for door C: 92 of 92 checks (`tests/choice_plan_check.js`), among
+  them 216 plans (tops, ticks, counts) whose floors fit their rooms, 4,320 random taps on 36 pools (every allowed +
+  is kept whole, no other subject moves, the paper never passes its top), every total from 0 to 80 on those 216
+  plans, and the old sharing-out compared with the new one on 14,200 totals without fixed counts: identical.
+- The counting of Part 9 again: 34 of 34 (`tests/choice_shuffle_check.js`), unchanged.
+- The app's server: 12 of 12 (`backend/tests/test_choice.py`): each word opens only with an exact `true` and only on
+  an open `shuffle`; the two do not move each other.
+- The screens in the web preview, with the browser answering in place of door C (TEST account A; nothing written
+  anywhere): 91 of 91 checks at 390 wide and 91 of 91 at 320 wide (`tests/choice_marks_look.py`): both words off =
+  nothing new anywhere and door C asked as before; "Zyada" only; counts only; both together; the sheet; `more` and
+  `exact` as sent; one key for every retry; unticking; the marks kept after the page is opened again.
+- The screens of Part 9 again: 58 of 58 at 390 and at 320 wide; the owner's preview look: 7 of 7.
+- The app's weight, measured on the Android bundle after all of 29 Nov's work (this part, the four levels, the
+  strip on a shift card, the new Misfire button): the code a phone loads is + 34.9 KB (+0.65 %) against the numbers
+  kept on 28 Nov; no new picture, font, sound or library.
+- **Not checked:** a real paper with `more` or `exact` (door C does not know them yet); the double chance itself (it
+  is the website's draw); a real phone.
+
+# Part 12 — The four levels and the tags pipeline (new in version 8)
+
+*The same text as the website note `JEELIVE_Tags_Pipeline_Handoff.md`.* Original title: JEELIVE.AI: the tags pipeline, what the website gives the app (29 Nov 2026)
+
+(Owner: paste this whole file into the website project's chat, or attach it there.)
+
+Written by the app side on 29 Nov 2026, in answer to the website's plan of the same day (the levels, the final tag
+list, Phases 1 to 3). It covers the chapter-wise pipeline, Student Choice, the AITS to Matched pipeline, and the
+Analysis of each. It adds to the tags note of 29 Nov (book version 7, Part 9); nothing in that note is taken back.
+
+**Revised later on 29 Nov 2026: four levels in place of the seven bands.** The owner decided on four levels (Easy,
+Medium, Hard, Extremely hard), and the website has put its own limits on them. **Part 1 is written anew** and says the
+one thing the app needs: the three old level names stay for the phones students hold today, and the fourth level comes
+in a new field. The other parts changed only where they spoke of bands. Whatever an earlier copy of this file said
+about seven bands (`band`, `difficulty.bands`, `copy.bands`, `compare.by_band`, a `band` tag) is withdrawn: please do
+not build it for the app.
+
+## Owner ke liye, chhote mein (Hinglish)
+
+- **Level ab 4 hain: Easy, Medium, Hard, Extremely hard.** Purane 7 band hat gaye. Level website tay karti hai (seema
+  usne khud laga li hai); app sirf dikhata hai, app ko seema pata hone ki zaroorat nahi.
+- **Purane phone (jo build abhi students ke paas hai) teen hi naam jaante hain.** Isliye website se maanga hai: purane
+  teen level waise hi aate rahein (Extremely hard wale sawaal Hard mein gin kar), aur chautha level **ek naye field**
+  (`level`) mein aaye. Naya phone naya field padhta hai aur chaaron level dikhata hai: Difficulty, Comparative, Qs by Qs
+  aur Solutions mein.
+- **Jis sawaal ka card nahi juda,** use website "Medium" bhejti hai (website ka faisla). "Not rated" tabhi dikhta hai
+  jab website us sawaal ka level bilkul na bheje.
+- **Aaj live par mila (TEST account, sirf padh kar):** chapter test ke Analysis mein na chapter aata hai na level;
+  Student Choice paper mein chapter aata hai ("Biomolecules"); Misfire Mock mein number ke saath ("08 Redox Reactions").
+  Ek hi naam hona chahiye (Part 4.4).
+- **Aapke faisle Part 11 mein hain,** har ek ke saath default likha hai. (A) ab tay hai: phone chaar level dikhata hai.
+  Website ke do sawaal (F: PYQ / BITSAT ka level, G: tag list final) ka jawab abhi aapne nahi diya hai; woh aap hi
+  website ko denge.
+- **App mein:** chaar level wali screens preview mein ban gayi hain aur agle store build mein jayengi; students ko abhi
+  kuch naya nahi dikhta. Tags students ke liye band hain, jab tak ek TEST paper live par check na ho.
+
+---
+
+## Part 0. How to read this
+
+- **Who owns what.** The website owns the questions, the cards (tags), the matching, the papers, the attempts and the
+  analysis. The app and its server read nothing and match nothing: they carry what the website says and draw it.
+- **Phones cannot change.** No app update is sent before **July 2027** (your message says June). By the app side's
+  records the store build that carries the work of 29 Nov (the five tag shapes, the 2027 Jan Attempt, and now the four
+  levels) has not been made yet. After it, a screen cannot change; the app's own server can, with the owner's Publish.
+  **The build students hold today is older than all of that:** it reads the three old level keys only.
+- **Your Phases 1 and 2 touch the app in one place only:** the level of a question in the analysis. Part 1 says what
+  to send.
+  **Parts 3 to 10 are your Phase 3** (the app's pipeline), written now so that nothing in Phases 1 and 2 has to be
+  built twice.
+- **"Run today"** = run on 29 Nov 2026 against the live website through the app's preview, TEST accounts only, reads
+  only (a sign-in, then GETs). **"Read from the code"** = not run.
+
+**Live today (29 Nov 2026), read only**
+
+| Door | Answer |
+| --- | --- |
+| `GET /api/question-tags/<set_id>` | 404 (not built) |
+| `GET /api/matched`, `GET /api/shift-papers` | 404 (not built) |
+| `GET /api/choice/bank?exam=jee-main` (signed in) | 200: `pick` true, `random` true, `misfire` true, `max_questions` 75 |
+| `GET /api/series/all-india-jee` | 200: 9 Dec 2026 to 27 Jan 2027, 50 days |
+| chapter-wise catalogue, first page of each subject | every test still has `rules.minutes` 60 |
+
+---
+
+## Part 1. The four levels: what the website sends
+
+**Short answer: keep the three old level keys exactly as they are, and add one new field, `level`, on every question.**
+The phone knows no limits and decides no level: it writes the level the website sends, gives it a colour, and counts
+the student's own right, wrong and left answers under it.
+
+### 1.1 Two kinds of phone
+
+| Phone | What it reads | What it draws |
+| --- | --- | --- |
+| **The build students hold today.** It cannot change | only the old keys `easy`, `moderate`, `tough`, `unrated` | three levels. A question that is Extremely hard is counted inside the third |
+| **The next store build** (built, on the app's preview only; not published) | `questions[].level` first. A paper in which no question carries `level` is drawn from the old keys, exactly as today | four levels: Easy, Medium, Hard, Extremely hard |
+
+### 1.2 What to send
+
+| The website's level | Old key, as today | New field `questions[].level` |
+| --- | --- | --- |
+| Easy | `easy` | `"easy"` |
+| Medium | `moderate` | `"medium"` |
+| Hard | `tough` | `"hard"` |
+| Extremely hard | `tough` | `"extreme"` |
+| a question without a card | `moderate` (your decision of 29 Nov: it is Medium) | `"medium"` |
+| no level at all | `unrated` | left out, or null |
+
+1. **The old keys stay, in every answer of `GET /api/attempts/<id>/analysis`** (personal and comparative):
+   - `questions[].difficulty` is `easy`, `moderate`, `tough` or `unrated`;
+   - `difficulty.all` and every `difficulty.by_subject[].levels` carry those four keys, each with `count`, `correct`,
+     `incorrect`, `skipped` (`all` also `attempted` and `accuracy`);
+   - `compare.by_difficulty[].level` is one of them;
+   - `copy.levels` has a name for each of the four.
+   **Nothing may be sent under a fourth key there.** A key the old phone does not know is in no row and no bar, and no
+   error is shown (run on 29 Nov with other keys: only the `easy` row was left).
+2. **The names of the old keys become "Easy", "Medium", "Hard"** (`copy.levels.easy`, `.moderate`, `.tough`), and
+   "Not rated" for `unrated`. The words Moderate and Tough go (the owner's decision). An old phone then shows three
+   rows, Easy, Medium and Hard, and its Hard row holds the Hard and the Extremely hard questions together. Nothing
+   wrong is shown; the fourth level is only not shown apart.
+3. **The new field: `questions[].level`**, on every question of the same answers: `"easy"`, `"medium"`, `"hard"` or
+   `"extreme"`, in small letters. (The phone also reads `"moderate"` as medium, `"tough"` as hard and
+   `"extremely hard"` / `"extremely_hard"` as extreme; anything else is no level. Please send the four.)
+   - **One question with a `level` makes the whole paper a four-level paper.** The new phone then makes the
+     Difficulty rows itself: for each level, the questions that carry it and the student's own `outcome` (`correct`,
+     `incorrect`, `skipped`), for the whole paper and for each subject. `difficulty.all` and
+     `difficulty.by_subject[].levels` are not used for those rows (they stay for the old phones).
+   - A question without `level` in such a paper takes the level of its old key (`easy` Easy, `moderate` Medium,
+     `tough` Hard); with `unrated`, or with nothing, it is written "Not rated".
+   - **So: `level` on every question of a paper, or on none.**
+4. **Words** (optional): `copy.levels.medium`, `.hard`, `.extreme` (and `.easy`, `.unrated`, which both phones share),
+   up to 24 characters each. Without them the new phone writes "Easy", "Medium", "Hard", "Extremely hard",
+   "Not rated". Under a chart's bar a word for `extreme` longer than 9 characters is drawn "Ext. hard".
+5. **Comparative: `compare.by_level`**, four rows in the shape of the old ones:
+   `[ { "level": "easy" | "medium" | "hard" | "extreme", "you": <accuracy or null>, "them": <accuracy or null> } ]`.
+   `compare.by_difficulty` stays, with the three old keys. Without `by_level` the new phone draws the three old rows
+   in "Difficulty par Accuracy".
+6. **Where the level came from.** For a question rated from its card: `questions[].difficulty_source` = `"paper"`, and
+   `difficulty.sources` counts it under `paper` (both phones print "N sawaal paper ke tag se"). A new source needs its
+   words in `copy.level_sources`; without them the phone prints the key itself.
+7. **`difficulty.unlock` = `null` for a paper whose level comes from the card only.** Otherwise the old phone promises
+   that students' results will rate the question later. (The new phone never prints that sentence on a four-level
+   paper.) Run on 29 Nov: live sends `unlock` = `{ "have": …, "need": 10, "unrated": … }` on every chapter test,
+   Student Choice paper and Misfire Mock that was opened.
+8. **`difficulty.leak` and `difficulty.tough_solved` follow the old keys, for both phones:** the leak is about the
+   questions sent as `easy` (it is shown when `difficulty.all.easy.count` is above 0); `tough_solved` lists the
+   questions sent as `tough` that the student got right, which are the Hard and the Extremely hard ones. The new
+   phone's heading over that list is "Hard aur Extremely hard sawaal jo aapne nikale".
+9. **Ready-made sentences are yours.** `overview.verdict.text` and `overview.next3[].title` / `.detail` are printed as
+   they come, so they may name any of the four levels. Their `section` must stay one of `overview`, `performance`,
+   `potential`, `quality`, `time`, `difficulty`, `journey`, `qs` (or `questions`); any other word makes the button do
+   nothing.
+10. **The report PDF and the scorecard picture are drawn by the website.** The app only downloads them, so they can
+    show the four levels from the first day, also for a student on an old phone.
+11. `analysis_version` and `rules_version` are not read by the app. A new number alone changes nothing on a phone.
+
+### 1.3 Place by place
+
+| Place in the app | The phone students hold today | The next store build, on a paper with `level` |
+| --- | --- | --- |
+| Analysis → Difficulty: the table and the bar chart | `difficulty.all` (a subject open: `by_subject[].levels`); only the four old keys are drawn; a row's name is `copy.levels[key]` | one row for each of the four levels the paper has, counted on the phone; Easy green, Medium amber, Hard red, Extremely hard deep maroon |
+| The small heading of that section | "EASY · MODERATE · TOUGH" (fixed in that phone) | the four words in capitals |
+| "Leak: Easy sawaal" | `difficulty.leak`, when `difficulty.all.easy.count` is above 0 | the same |
+| The solved hard questions | `difficulty.tough_solved`, under "Tough sawaal jo aapne nikale" (fixed in that phone) | the same list, under "Hard aur Extremely hard sawaal jo aapne nikale" |
+| "N sawaal abhi Not rated hain. Jaise-jaise…" | whenever `difficulty.unlock` is there | never |
+| Qs by Qs: the level beside the subject; Solutions: the line over a solution | `copy.levels[questions[].difficulty]` | the level's word from `questions[].level` |
+| Comparative → "Difficulty par Accuracy" and the gap line | one row for every entry of `compare.by_difficulty[]` | `compare.by_level[]` (four rows); the three old rows when it is not sent |
+
+**Words fixed in the phone students hold today** (they cannot change): the heading "EASY · MODERATE · TOUGH" and
+"Easy, Moderate aur Tough sawaalon par aapka haal, aur Easy marks ka leak."; "Leak: Easy sawaal"; "Tough sawaal jo
+aapne nikale. Yeh woh sawaal hain jo zyadatar students se nahi bane."; in Score Potential "Jo Tough sawaal class mein
+bhi 25% se kam bane aur aapse galat hue" and "…chhode hue Easy sawaalon ko dete". With point 2 the rows under that
+heading read Easy, Medium, Hard.
+
+### 1.4 What was run
+
+`tests/four_levels_check.py` in the app project: TEST account A opened its finished chapter test "08 Redox Reactions"
+(16 questions); the website's real analysis answer was changed in the browser on its way to the app (nothing was
+written anywhere). 54 of 54 checks at 390 wide and 54 of 54 at 320 wide.
+
+| The answer played | What the next store build drew |
+| --- | --- |
+| The real answer, as it is today | exactly what the phone draws today (compared with a copy kept before the change): one row "Not rated (16 sawaal)" |
+| Three levels in the old keys, no `level` | exactly what the phone draws today: three rows under the website's own words |
+| `level` on the questions (one question without it), the old keys beside it, `compare.by_level` | four rows in order with the four colours; every cell is the student's own count; the chart with "Ext. hard"; Qs by Qs, Solutions and Comparative with the four names; the question without `level` took its old key's level (Medium); the words Moderate and Tough nowhere |
+| The same, with the website's own word for a level in `copy.levels` | that word everywhere |
+
+**Not run:** a real answer of the website with `level` (it does not send one yet). The first TEST paper is the first
+true run (Part 10).
+
+---
+
+## Part 2. Four names of the analysis that already mean something
+
+Your pipeline uses the words tag, topic, type and level. In the analysis the app reads, they are taken:
+
+| Field | What it is today | Rule |
+| --- | --- | --- |
+| `questions[].tag`, `copy.tags` | the **Attempt Quality** tag of a question (`perfect`, `slow_correct`, `wasted`, `concept_gap`, `costly_overtime`, `confused`, `smart_skip`, `not_seen`, `no_score`) and its words | never used for the AI's tags. A known key missing from `copy.tags` breaks every section that shows it (a short note takes the section's place) |
+| `questions[].topic` | the **chapter's** name. Chapter rows open the questions whose `topic` equals the row's `name`; Misfire reads it as the chapter | never a topic or a sub-topic (Part 4.3) |
+| `questions[].type` | `mcq` or `integer` | never the question's style (that is a tag, Part 3) |
+| `questions[].difficulty` | `easy`, `moderate`, `tough`, `unrated` | stays as it is, for the phones students hold today (Part 1.2) |
+
+`questions[].level` is the one **new** name the app reads (Part 1.2). The AI's topic, sub-topic and style are new
+fields of your own choosing for your pages, and tags of the door for the app.
+
+---
+
+## Part 3. The final tag list, and where each tag can appear in the app
+
+The list is saved as you wrote it (`memory/WEBSITE_REPLY_7BANDS_TAGS_29NOV.md` in the app project). The app never
+reads the Excel or a card: it shows only what the analysis and the tags door send.
+
+**What the phone can show:** a short text (a chip, and a table when questions share it), a note (a heading and a few
+lines), a highlight card, and the JEE Main question a question matched. **Numbers are not drawn:** the door ignores a
+number, so a score reaches a student only as a word you make from it.
+
+| Your group | Tag | For students? | How it reaches the phone |
+| --- | --- | --- | --- |
+| Pehchaan | AITS ID, Mock, Question | as words only | door: `source`, for example "AITS Day 12 · Q 7" (the wording of Matched). A chip. **Never for a paper that is not released yet** (Part 11, E) |
+| | Subject | already there | analysis and result: `subject`, exactly `Physics`, `Chemistry`, `Mathematics` |
+| | MCQ / numerical | already there | `type`: `mcq` / `integer` |
+| | Printed answer | already there | the paper's own key; not through tags |
+| Raaste | Primary chapter | yes | analysis **and result**: `questions[].topic` (Part 4) |
+| | Primary topic | yes | door: `topic` → chip, table "Topic-wise" |
+| | Primary subtopic | yes | door: `subtopic` → chip, table "Sub-topic-wise" |
+| | Secondary and Third (chapter, topic, subtopic) | optional | door: one more name of your choice, a list of up to 4 short texts → chips. Putting them into `topic` as a list counts the question in every one of those rows; do that only if you mean it |
+| Level ke 6 score | Concept depth, Reasoning load, Execution load, Recall demand, Interpretation, Trap risk | not as numbers | optional word, for example `skill` = the heaviest load ("Concept", "Reasoning", "Calculation", "Recall", "Interpretation") → chip, table "Skill-wise" |
+| Level | Difficulty /100 | no | not drawn |
+| | Level (4) | yes | analysis: `questions[].level`, with the old keys beside it (Part 1.2). **Not through the door** |
+| 15 aur score | Numerical emphasis, Graph presence, Visual presence, Graph reasoning, Directness, Time demand, Shortcut value, Chapter integration, Historical chapter significance, Internal repeat strength, Precision and constraints, Numerical entry | optional | each only as a word under a name of your choice ("Graph based", "Lengthy", "Multi-chapter"…). Every new name is a chip, and a table when shared |
+| | Taxonomy evidence, Printed key alignment, Search evidence completeness | no | checks of the card itself; keep them on the website |
+| Sawaal ki jaankari | Question style | yes | door: `type` → chip, table "Sawaal ka type" |
+| | visual type | optional | a second value of `type`, or its own name |
+| | estimated seconds | no | not drawn. If it ever becomes the Par time, read the caution below |
+| | page number | no | |
+| Hal ke saboot | decisive concept | yes | door: `concept` (up to 40 characters) → chip, table "Concept-wise"; or a note |
+| | traps, shortcut, decisive step, solution route, kya maanga, di hui cheezein | optional | door: `notes`, up to 3 a question (heading up to 40 characters, text up to 600, maths in `$…$`), shown under the solution |
+| | stem, options, poora solution | no | they are the question and its solution: the paper's own content, not tags |
+
+**The budget on a phone, per question and per paper**
+
+- **6 chips** on a question in Solutions, **3** in Qs by Qs. Order: `topic`, `subtopic`, `concept`, `type`, `skill`,
+  `source`, then any other name in the order it first appears in the paper's answer. A seventh tag on a question is
+  not drawn. The order is a line on the app's server: say which chips matter most (Part 11, D).
+- **6 tables** a paper, 40 rows each, in the same order. A tag gives a table only when at least two questions share a
+  value, not every question has the same value, and there are at most 40 values. Otherwise chips only.
+- **3 notes** and **2 JEE Main questions** a question; **2 highlight cards** a paper.
+- A tag's value: a text of up to 40 characters, or a list of up to 4 such texts.
+- **Send only what students may read.** The door is public (Part 7).
+
+**Caution, Par time.** The phone knows two sources of a question's Par time: `par_source` `"solvers"`, and everything
+else, which it calls "paper standard" (`quality.par_from.solvers` and `.standard`). If the card's estimated seconds are
+ever used as Par, tell the app side first.
+
+---
+
+## Part 4. The chapter pipeline (chapter-wise tests)
+
+### 4.1 Today, on live (run today, TEST accounts)
+
+| Paper | `questions[].topic` in the analysis | `performance.has_chapters` | Level |
+| --- | --- | --- | --- |
+| chapter-wise test ("12 Parabola", "01 Sets and Relations", "08 Redox Reactions") | `""`; the result's questions have no `topic` at all | false | every question `unrated`, source `none` |
+| Student Choice paper (`test_kind` "choice") | the chapter without its number: "Biomolecules", "Current Electricity" | true | `unrated` |
+| Misfire Mock (`test_kind` "misfire") | the chapter with its number: "10 Surface Tension", "08 Redox Reactions" | true | `unrated` |
+| JEE Main PYQ paper (seen 27 Nov) | "Previous-year paper" | true | `unrated` |
+
+So a student who finishes a chapter test reads "Not rated" and "Is paper ke sawaalon par chapter ka tag nahi hai" in
+the app today.
+
+### 4.2 What to send for a chapter-wise test (no app change, no new door)
+
+1. **The chapter, for every question, from the set itself.** A chapter-wise test knows its chapter without any card:
+   - `questions[].topic` = the chapter's name, in the **analysis and in the result** (`GET /attempts/<id>/results`; the
+     app's Misfire pages and Offline Misfire read the chapter from the result);
+   - `performance.has_chapters` = true;
+   - `performance.subjects[].chapters[]`: `name`, `count`, `correct`, `incorrect`, `skipped`, `accuracy`, `lost`,
+     `label` (`strong`, `steady`, `weak`, or null under 3 questions). `name` is letter for letter the `topic`;
+   - `performance.weak[]`: `subject`, `name`, `wrong`, `skipped`, `lost`, `questions`.
+2. **The level of every question** (through your link, "Jod"): Part 1.2. A question without a card is Medium (your
+   decision of 29 Nov): `moderate` in the old key, `"medium"` in `level`. `unrated` only for a question you give no
+   level at all.
+3. **Saved analyses are built again** when a chapter or a level is added after students have finished the paper.
+   Otherwise they keep reading "Not rated". With a line, the phone asks for the analysis again every time a result is
+   opened.
+4. Speed: the analysis answered in 450 to 950 ms through the app's server when it was measured on 28 Nov (23 to 46 KB
+   for 75 questions; not measured again today). Please keep it under 1 s with the new fields.
+
+### 4.3 Topic and sub-topic: through the tags door only
+
+The analysis has no field for a topic that the phone draws, and `questions[].topic` is the chapter (Part 2). So in a
+chapter-wise test the AI's topic and sub-topic reach the phone as the tags `topic` and `subtopic` of the door (Part 7):
+chips on the question, and the tables "Topic-wise" and "Sub-topic-wise" in Performance. **Your pocket 5 can write them
+into new analysis fields for the website's own pages; the app needs the door.** In a chapter test the chapter is the
+same on every question, so the topic tables are the ones that say something.
+
+### 4.4 One chapter, one name
+
+The table of 4.1 shows two spellings of one chapter today ("Redox Reactions" in a Student Choice paper would be "08
+Redox Reactions" in a Misfire Mock). The app prints what it gets. What must hold:
+
+- Inside one analysis, a chapter row's `name` equals the `topic` of its questions (the row's tap finds them by it).
+- Across papers, one chapter has **one** name: in the analysis, in the result, in Misfire's lists
+  (`GET /my/misfire`, `GET /my/chapters`) and in the `chapters` a Misfire Mock is asked with. Otherwise one chapter
+  becomes two rows.
+- The AI's "Primary chapter" is mapped to that one list. A name outside it shows as a chapter of its own.
+- "Previous-year paper" and "Uncategorised" are never listed as chapters by the app.
+- Which spelling: Part 11, B. The app side's default is the name **without the number** ("Redox Reactions"), because
+  All India, shift and PYQ papers have no chapter-test number.
+
+### 4.5 What the student then sees in a chapter test's result
+
+- Difficulty: on the phone students hold today, the rows Easy, Medium and Hard (Part 1.2, point 2); on the next
+  store build, Easy, Medium, Hard and Extremely hard.
+- Performance: the chapter's row and "Marks kis chapter se gaye"; with the door (next store build): "Topic-wise",
+  "Sub-topic-wise".
+- Qs by Qs and Solutions: the level, the chapter, the chips; under a solution the notes; under the question the JEE
+  Main question it matched.
+
+### 4.6 Still open from the earlier notes (not part of the tags pipeline)
+
+- **Time of a whole chapter test:** Physics 2.4, Chemistry 1.6, Mathematics 3.2 minutes a question, rounded up, 180 at
+  most (book Part 1.8). Today every test seen has 60.
+- `class_level` (11 / 12) on the catalogue's chapter rows (note of 27 Nov): optional; not there today.
+
+---
+
+## Part 5. Student Choice
+
+### 5.1 Today, on live
+
+- Door A: `pick` true, `random` true, `misfire` true, `max_questions` 75 (run today).
+- Checked through the app on 29 Nov with TEST account B: a random mock was made (door C), started, answered and
+  submitted, and its result, Analysis and My Tests row were opened; `test_kind` "choice" on the result and in My Tests;
+  the same `request_key` gave the same paper. A paper of picked questions was made too; its attempt was not started.
+- A made paper's analysis has chapter names already (4.1), and no level.
+
+### 5.2 What the pipeline adds for a made paper (and for a Misfire Mock: the same)
+
+1. **Analysis: the level** of every question (Part 1.2), and the chapter in the one spelling (4.4). Same fields as
+   4.2.
+2. **The tags door answers under the made paper's own `set_id`,** with the ids its own result gives the questions
+   (`questions[].id` of the analysis and of the result; run today: the two lists are the same ids).
+3. **Tags live on the question, not in the paper.** A paper made last week shows the tags its questions have today.
+   Nothing is copied into a paper when it is made.
+4. **A made paper belongs to one student, and the door is public.** Its `set_id` is the only key; that is fine for a
+   long random id. If you want the door closed for such papers, say so: opening it with a key is a change on the
+   app's server only.
+5. **Load.** The app's server asks the door once for a paper when a student opens a result of it, at most once in 5
+   minutes for each paper and at most 240 times a minute for each server process. Thousands of made papers mean
+   thousands of different papers asked once each: please keep the door cheap (it is the same lookup for every paper).
+6. `test_kind` stays `"choice"` (`"misfire"`) on the set, the result and My Tests. The Dream College meter never
+   counts them.
+
+### 5.3 What the pipeline must not change
+
+- **Door B (a chapter's questions for picking) never carries tags, options, answers or solutions.** The picking screen
+  cannot draw a tag before July 2027, and the app's server drops every field it does not know.
+- **Door C:** the split of a random mock by subject, its time by the ratio, 75 at most, +4 / −1 / 0, and the same
+  `request_key` = the same paper (book Part 1.6). The app shows the split and the time to the student before the paper
+  exists.
+- **Inside those rules the website is free:** a random mock may be picked with the cards (a mix of levels, fewer
+  repeats). The app cannot see how a question was picked. Settle the mix with the owner.
+- **A whole chapter test taken from Student Choice is the same set as in Chapter-wise:** Part 4 covers it.
+
+### 5.4 Not possible before July 2027
+
+Filtering or sorting the picking list by topic or level; a level on the paper's page before it starts; tags in the
+test player.
+
+---
+
+## Part 6. The AITS to Matched pipeline, and the analysis of each paper in it
+
+### 6.1 The chain, and what leaves the website for the app
+
+Your side: the real JEE Main paper is read (3 routes, the identity fields; with your suggestion also the 6 scores);
+each question is paired with ours (the named pair, match %, the bar); the review desk passes, removes or joins by
+hand. **The app sees none of that.** It sees four things:
+
+| # | What | Where the phone shows it | Contract |
+| --- | --- | --- | --- |
+| 1 | **The Matched shift**: the JEE questions that matched, each with ours | the public Matched pages; Home's card | `GET /api/matched`, `GET /api/matched/<shift id>` (book Part 2.4c) |
+| 2 | **The Matched paper**: one real paper of all of ours in the shift | "Attempt all matched"; the JEE question under ours in the player and in Solutions | an ordinary paper, `test_kind` `"matched"` (book Parts 2.4b and 8.8) |
+| 3 | **Pointers on the question**: "this question matched JEE Main 22 Jan · Shift 1 · Q4" | the JEE Main question under ours in Solutions of **every other paper that carries it**: the All India day, a chapter-wise test, a Student Choice paper, a Misfire Mock | the tags door: `matched` (Part 7) |
+| 4 | **A highlight card**: "Is paper ke 4 sawaal JEE Main 2027 mein aaye" | Analysis → Overview, under the Score; its button opens those questions | the tags door: `cards` |
+
+### 6.2 Rules that tie the four together
+
+- **One shift id everywhere:** `2027-01-22-s1` (the exam day in India, `-s`, the shift number 1 to 9) in Matched, in
+  the 2027 Jan Attempt list (`GET /api/shift-papers`) and in a pointer's `shift`.
+- **Every matched item carries `n`,** the question's number in the JEE paper. A pointer names `shift` and `n`; the
+  app's server then takes the JEE question from its copy of that Matched shift. No `n`, or a shift that is not
+  published: the pointer is left out, in silence. (Or send the JEE question along in the pointer as `jee`, in the shape
+  of `jee` inside a Matched shift; then Matched need not have that shift.)
+- **`question_id` on each of ours** = that question's id inside the Matched paper. Without it: no button, and no JEE
+  question under ours in that paper.
+- **Wording, the same on every shift.** `source` (where ours was asked, up to 80 characters): "AITS Day 12 · Q 7",
+  "Chapter test · Kinematics · Q 14". `tag` (how close, up to 40 characters): "Same question", "Same concept". The app
+  prints both as written (the tag in capitals). Your match % can be part of the tag's words if students should read
+  it; the app does not use the number.
+- **The Matched paper's own tags carry no pointers:** it shows the JEE questions already, so the app's server leaves
+  them out of that paper's tags (that shaping was run today). Its chips, tables, notes and cards work as for any paper.
+- **A question matched while its mock is not on the website** (your pocket 3) can be listed in a shift as one of ours
+  (question, answer, solution, `source`, `tag`) without a `question_id`. It is then not in the Matched paper. See 6.5.
+- `updated_at` moves on every edit, and the list and the shift carry the same number (book rule 12). Nothing is
+  deleted; a shift is taken back by unpublishing it.
+
+### 6.3 The analysis of each paper in the chain
+
+| Paper | Chapter (`topic`) | Level | Tags door |
+| --- | --- | --- | --- |
+| **All India day** (`series`) | from the card, in the one spelling | from the card (Part 1.2); source `paper`; `unlock` null. From the first student: nothing waits for other students' attempts | **listed only after the day's result is released** (a paper's tags are open to anyone once listed) |
+| **Matched paper** | as its questions have it | as its questions have it | any time; no pointers needed |
+| **Shift paper**, the real JEE paper as a mock (`shift`) | the AI's primary chapter, in the one spelling | as Part 1.2 once its questions have a level; and the shift's row carries how many questions are of each level (6.6) | optional; its topics as for any paper |
+| **Chapter-wise test, Student Choice paper, Misfire Mock** that carry a matched question | Parts 4 and 5 | Parts 4 and 5 | pointers and the card show here |
+| **PYQ, BITSAT** | as today | your decision 1 (Part 11, F) | none: no cards |
+
+For the All India series the earlier asks still stand (note of 28 Nov): the analysis under 1 s at the peak. While
+`class.state` is `preparing` the app asks again for about 12 seconds; after that it shows the analysis without class
+numbers and a Retry button, so the class numbers should be ready inside that time, also at the peak.
+
+### 6.4 After every JEE Main shift: what is added to the super admin's runbook (book Part 2.8)
+
+1. Publish the Matched shift, every item with `n`, every one of ours with `source`, `tag` and, in the paper, its
+   `question_id`.
+2. Make the Matched paper; check it as a test student; publish.
+3. On the cards of the questions of ours that matched: the pointer (`shift`, `n`, `tag`). From then every paper that
+   carries the question answers with it in the tags door.
+4. Optional: the highlight card on the papers that carry those questions.
+5. Look in the app within about 6 minutes: the shift, the paper, and the JEE question under ours in the Solutions of
+   one chapter test that carries a matched question.
+
+### 6.5 Three cautions
+
+- **A question of an All India day that has not been held yet.** JEE Main's January shifts (20 to 24 and 28 Jan 2027)
+  fall inside the series (to 27 Jan). If such a question is published as one of ours in a Matched shift, or named in a
+  `source` chip or a pointer, students read it, with its answer and solution, before the ranked day. Owner: Part 11, E.
+- **Pictures in a Matched shift** are plain https links that open without sign-in and never expire (book rule 13).
+- **The first real shift is not the test.** One rehearsal shift with Home's card switched off comes first (book Part
+  8.8).
+
+### 6.6 The 2027 Jan Attempt card: how many questions of each level
+
+The next store build draws a thin strip on a shift's card (memory based and NTA official alike), also before the
+student starts: "20 Easy · 30 Medium · 15 Hard · 10 Ext. hard". **The website counts; the app does not.** A paper's
+row in `GET /api/shift-papers` carries one more optional field:
+
+```json
+"levels": { "easy": 20, "medium": 30, "hard": 15, "extreme": 10 }
+```
+
+Whole numbers from 0, at least one above 0, together no more than the row's `count`. Left out, or anything else: no
+strip on that card. `updated_at` moves when the numbers change. The full note for that door is the separate file
+"JEELIVE_2027_Jan_Attempt_Note.md".
+
+---
+
+## Part 7. The tags door, complete (so this file stands alone)
+
+`GET /api/question-tags/<set_id>` (another path is fine: say so). **No sign-in:** the app's server sends no cookie.
+**404 = this paper has no tags to show yet.** Plain JSON or your envelope `{ "data": …, "error": null, "meta": … }`.
+Never a redirect, never a web page.
+
+```json
+{ "updated_at": 1801000000,
+  "questions": [
+    { "question_id": "<the question's id inside this paper>",
+      "tags":    { "topic": "Projectile motion", "subtopic": "Range and time of flight",
+                   "concept": "Time of flight symmetry", "type": "Formula based", "skill": "Calculation",
+                   "source": "AITS Day 12 · Q 7" },
+      "notes":   [ { "title": "Decisive concept", "text": "Time of flight sirf $u\\sin\\theta$ par nirbhar hai." },
+                   { "title": "Trap", "text": "Angle vertical se diya hai, horizontal se nahi." },
+                   { "title": "Shortcut", "text": "$R = u^2 \\sin 2\\theta / g$ seedha lagao." } ],
+      "matched": [ { "shift": "2027-01-25-s1", "n": 12, "tag": "Same concept" } ] } ],
+  "cards": [ { "title": "JEE Main 2027 mein aaya", "text": "Is test ka 1 sawaal 25 Jan · Shift 1 mein aaya",
+               "question_ids": ["<question id>"] } ] }
+```
+
+| Field | Rule |
+| --- | --- |
+| `question_id` | the id the paper's result and analysis give the question; letters, digits, `-`, `_`; 6 to 80. Up to 300 questions a paper |
+| `tags` | any names, now or later. A name: lower-case letters, digits, `_`, up to 30 ("NCERT line" is read as `ncert_line`). A value: a text of up to 40 characters, or a list of up to 4. Numbers, true / false and nested data are ignored. `subject`, `chapter`, `difficulty`, `level` are never drawn from this door: a question's level reaches the phone through the analysis only (Part 1.2) |
+| `notes` | optional, up to 3. `title` up to 40, `text` up to 600, maths in `$…$` |
+| `matched` | optional, up to 2. `shift`, `n`, optional `tag` (up to 40); or `jee` sent along. At most 60 JEE questions are carried for one paper, from at most 12 shifts |
+| `cards` | optional, up to 2. `title` up to 40, `text` up to 120, `question_ids` |
+| `updated_at` | unix seconds, moved on every edit of any card in the paper |
+
+**Rules**
+
+1. One question, one set of tags: kept on the question, given by every paper that carries it.
+2. Add, never change: a door or a field keeps its name and shape. New information is a new field, a new tag or a new
+   door.
+3. Words students read come ready from the website. The phone invents none.
+4. A missing value is left out or null, never another type. A list stays a list.
+5. Nothing is deleted. Taking back means no longer listing.
+6. A question's id inside a paper never changes after the paper is published.
+7. Once listed, a paper's tags are open to anyone who knows its `set_id`. For a paper that still gives a rank, list
+   them only after its result is released.
+8. First on a TEST paper, tell the app side, then students (Part 10).
+9. A name the app's server has no words for is shown under its own name (`ncert_line` → "Ncert line", table "Ncert
+   line-wise") until the app side words it.
+10. Anything that does not fit is left out. It cannot break a screen, and nobody is told: check with Part 10.
+
+---
+
+## Part 8. One example, run through the app server's own code today
+
+A chapter-wise test of five questions. `q-kin-0003` is the question of Part 7's box (six tags, three notes, one
+pointer to the Matched example of the book, shift `2027-01-25-s1`, question 12). The other four:
+
+| `question_id` | `topic` | `subtopic` | `type` | `skill` |
+| --- | --- | --- | --- | --- |
+| `q-kin-0004` | Projectile motion | Maximum height | Direct | Recall |
+| `q-kin-0005` | Relative motion | River and boat | Formula based | Calculation |
+| `q-kin-0006` | Relative motion | Rain and man | Graph based | Interpretation |
+| `q-kin-0007` | Motion in a straight line | Graphs | Graph based | Interpretation |
+
+**What the phone receives** (`backend/question_tags.py`, run again on 29 Nov 2026 without a `band` tag):
+
+- **Tables, in this order:** "Topic-wise" (Projectile motion 2, Relative motion 2, Motion in a straight line 1);
+  "Sawaal ka type" (Formula based 2, Graph based 2, Direct 1); "Skill-wise" (Calculation 2, Interpretation 2, Recall
+  1). No table for `subtopic`, `concept` or `source`: every value sits on one question.
+- **Chips of `q-kin-0003`:** Projectile motion, Range and time of flight, Time of flight symmetry, Formula based,
+  Calculation, AITS Day 12 · Q 7 (six, the most a question shows).
+- **Chips of the others:** topic, sub-topic, type, skill (four each).
+- **Notes of `q-kin-0003`:** three. **Its JEE question** (when the Matched shift of the pointer is published): "JEE
+  MAIN 2027 MEIN AAYA · 25 Jan · Shift 1 · Q12 · Same concept", with the question, its answer and its solution from
+  the Matched shift.
+- **Card:** "JEE Main 2027 mein aaya", one question.
+- **The level is not in this answer.** It is in the analysis (Part 1.2).
+
+---
+
+## Part 9. What the app's server does, and what can still change without an app update
+
+**What it does today**
+
+- Reads the door for a paper when a student opens a result of it: at most once in 5 minutes for each paper, at most
+  240 reads a minute for each server process, the answers of up to 400 papers kept in memory only. A 404 is kept the
+  same way. No answer, an error or a web page: the last copy, else nothing, and the door is asked again after 30
+  seconds. A student never sees an error for tags.
+- A change on the website reaches students within about 6 minutes.
+- **The switch is off for students.** Off: no phone asks for tags. On the app's preview it is always on, and it reads
+  your live door: that is how a TEST paper is checked before students.
+- Nothing is shown while a paper is being solved. A result read without a line shows no tags.
+
+**What the app side can change on its server, with the owner's Publish and no app update**
+
+- the words, colour, place and table heading of any tag name; hiding a name; a name without a table;
+- the limits of Part 3, the words over a JEE question, the switch;
+- taking up a difference in the names or shapes of what you send.
+
+**What cannot change before July 2027**
+
+- a sixth shape: a score as a bar or a dial, a chart of the 6 scores, a video;
+- a fifth level, or a level drawn in another place than those of Part 1.3 (the limits themselves are the website's
+  and can change any day: the phone only writes the level it is sent);
+- the fixed words of Part 1.2; anything in the test player; tags in Student Choice's picking list; tags in a result
+  kept on the phone.
+
+---
+
+## Part 10. The first live run, and checks for the website agent
+
+**Order** (TEST papers and TEST accounts only; tell the app side at each step; students see nothing):
+
+1. **Analysis, one TEST chapter-wise test:** chapter and level as Parts 1.2 and 4.2. The app side opens that result on
+   the app's preview (four levels) and on the build students hold today (three): Difficulty rows, the chapter row,
+   Qs by Qs.
+2. **The door, for the same paper:** the app side checks the five shapes.
+3. **One Student Choice paper** made by a TEST account from tagged chapters: its analysis and its tags.
+4. **One rehearsal Matched shift** with the card switched off, its paper, and one pointer on a question that is also
+   in the TEST chapter test.
+5. The owner turns the tags switch on (the app's server, one Publish).
+
+**Checks**
+
+- `curl -s https://<website>/api/question-tags/<set_id>` with no cookies → 200 and JSON; every `question_id` is a
+  question of that paper; a paper without tags → 404.
+- As a signed-in test student, `GET /api/attempts/<id>/analysis?mode=personal&compare=topper&score_version=original`:
+  the keys of `difficulty.all` are exactly `easy`, `moderate`, `tough`, `unrated`, and their counts add up to the
+  number of questions; every `questions[].difficulty` is one of the four; **every `questions[].level` is `easy`,
+  `medium`, `hard` or `extreme`, and it agrees with the old key beside it** (`easy` with `easy`, `medium` with
+  `moderate`, `hard` and `extreme` with `tough`); `copy.levels` names the old keys "Easy", "Medium", "Hard"; every
+  chapter row's `name` is the `topic` of `count` questions; `unlock` is null for a paper rated from cards.
+- The same call with `mode=comparative`: `compare.by_difficulty[].level` is one of the four old keys, and
+  `compare.by_level[].level` one of the four levels.
+- `GET /api/attempts/<id>/results`: `questions[].topic` is the same chapter name as in the analysis; `test_kind` is
+  unchanged.
+- Through the app's preview server, 6 minutes later: `curl -s https://<app preview>/api/tags/paper/<set_id>` →
+  `"on": true`, with `questions`, `tables`, `cards`. Fewer chips or rows than you sent: something did not fit (Part 7,
+  rule 10).
+
+---
+
+## Part 11. For the owner: decisions, each with the default that applies if nothing is said
+
+**A is decided (29 Nov). B to E have not been answered by the owner yet:** their defaults are the app side's
+proposals, not the owner's word. F and G are the website's own two questions (they hold only its pocket 6): the owner answers them to the
+website; the app side has not answered for him.
+
+| | Decision | Default |
+| --- | --- | --- |
+| **A** | The levels a student reads | **Decided by the owner, 29 Nov:** four levels, Easy, Medium, Hard, Extremely hard; the website sets their limits; a question without a card is Medium. Phones students hold today show three (Part 1.2) |
+| **B** | One spelling for a chapter: "Redox Reactions" or "08 Redox Reactions" | without the number |
+| **C** | Whether the solved hard questions are still sent when the level comes from the card (`tough_solved`; an empty list hides the block). On the phone students hold today its sentence speaks of students' results | the block stays |
+| **D** | Which tags students may read, and which chips come first (6 on a question, 3 in Qs by Qs) | topic, sub-topic, concept, type, skill, source; notes: trap, shortcut, decisive step |
+| **E** | May a question of an All India day that is not held yet appear in Matched, in a `source` chip or in a pointer? | **No**: only after that day's result is released |
+| **F** | The website's decision 1, PYQ and BITSAT: (a) as today, or (b) "Not rated" until the AI reads them | **not answered yet.** The website suggests (a). For the app nothing changes either way |
+| **G** | The website's decision 2, the tag list as final | **not answered yet.** Nothing in the app depends on the list; the app shows only what the door sends (Part 3) |
+
+---
+
+## Part 12. What was checked today, and what was not
+
+**Checked on 29 Nov 2026** (reads only; TEST accounts A and B; nothing written to the website)
+
+- The four answers of Part 1.4 in the app's preview at 390 and 320 wide (`tests/four_levels_check.py`, 54 of 54 at
+  each), with the website's real analysis answer changed in the browser.
+- The live answers of Parts 0, 1.2 (point 7), 4.1 and 5.1: the analysis and the result of four chapter tests, one
+  Student Choice paper and eight Misfire Mocks; door A; the series' dates; the chapter-wise catalogue's minutes; the
+  three doors that answer 404.
+- The example of Part 8 through the app server's own code.
+
+**Not checked**
+
+- The website's tags door, the Matched doors and the shift-papers door: they do not exist yet. The first TEST paper is
+  the first true end-to-end run.
+- A chapter-wise test whose analysis carries a chapter and a level: none exists yet. The app draws both today for
+  papers that carry them (checked on 28 Nov with built answers of 75 questions).
+- The Comparative table with new level names: read from the code, not run.
+- An All India day: the series begins on 9 Dec 2026.
+- A real phone.
+- The owner's Excel (Source A), the cards and the super admin page: the app side cannot see them.
+
+# Part 13 — Rank (JEE Advanced + WBJEE), Matched mocks, My Tests sections, Rapid Fire's start (new in version 8)
+
+*The same text as the website note `JEELIVE_Rank_Matched_MyTests_Handoff.md`.* Original title: JEELIVE.AI: Rank (JEE Advanced + WBJEE), Matched mocks, My Tests sections and Rapid Fire's start — what the website gets and what it must build (30 Nov 2026)
+
+## Owner ke liye, chhote mein (Hinglish)
+
+- **Rank mein do naye exam: JEE Advanced aur WBJEE.** Paanchon tools mein (Rank predictor, Cut off, Target marks, College predictor, College compare) ab JEE Main, BITSAT, COMEDK ke saath **JEE Adv** aur **WBJEE** bhi hain. Saara data **2026 ki official counselling** se hai: JoSAA 2026 ke IIT (aur IISc) seats Round 1–5, aur WBJEEB 2026 counselling Round 1–3, **har college aur har branch**, har seat type, quota aur category. Student apni category, PwD, gender (JEE Adv) ya West Bengal domicile + TFW (WBJEE) chunta hai, bilkul JEE Main jaisa.
+- JEE Advanced mein marks se rank **official JEE (Advanced) 2026 report** se aata hai. WBJEE ka marks-rank board publish nahi karta, isliye wahan COMEDK jaisa **3 public analyses** ki range dikhti hai; rank card ka GMR daalo to wahi chalta hai.
+- **Website ko yeh hisaab khud nahi banana.** Saara kaam app ke server par hai; website par dikhana ho to wahi routes call karne hain (13.1). Data files aur unhe dobara banane ke scripts app project mein hain.
+- **Matched page par 2 tab: Shifts | Mocks.** Mock = kai shifts ke matched sawaal ek paper mein, **zyada se zyada 75 sawaal, har subject se 25**. Website ko apni Matched list mein `mocks` bhejna hai aur har mock ka ek asli paper banana hai (13.2). Jab tak website nahi bhejti, Mocks tab mein "jald aayenge" dikhta hai.
+- **My Tests:** har test apne section ke hisaab se alag (Chapter-wise, PYQ, AITS, Student Choice, High chance, Matched, Shift paper, Misfire Mock…) chhaanta ja sakta hai, aur har section ke page par "Mere … papers" ki line hai jo seedha uske results aur analysis kholti hai. Website ko bas har row par sahi `test_kind` bhejna hai (13.3).
+- **Rapid Fire:** match shuru hote hi (entry effects ke baad) ab "FIGHT!" ki jagah **"PEN DOWN · & fight with logic and memory"** aata hai. Website ko kuch nahi karna (13.4).
+- **Chapter ke 150 naye sawaal:** aapka faisla yaad rakha hai (13.5); website kaise bhejegi, uske baad hi app mein kuch banega.
+- Sab kuch **preview** par bana aur check hua hai. Students tak tab jaayega jab aap Publish karoge aur naya build install hoga.
+
+## 0. Status, plainly
+
+| What | App | Website |
+|---|---|---|
+| Rank: JEE Advanced + WBJEE in all five tools | Built, preview, checked | Nothing to compute. To show it on the website: call the routes in 13.1 |
+| Matched: Shifts / Mocks tabs, mock cards, mock paper | Built, preview, checked with sample mocks (hidden) | Send `mocks` in the Matched list and make each mock's paper (13.2) |
+| My Tests: a filter by kind of paper, "Mere papers" lines in the sections, more pages | Built, preview, checked | Send `test_kind` on every row (13.3); optional: honour `kind=` |
+| Rapid Fire: the words at the start of a match | Built, preview | Nothing (13.4) |
+| Chapter questions (150 a chapter) | Decision saved, nothing built | Tell the app which of the two ways (13.5) |
+
+## 13.1 Rank: JEE Advanced and WBJEE
+
+### What the student gets
+
+- **Rank predictor:** marks → every rank list the student is on. JEE Advanced: CRL, the category list (GEN-EWS, OBC-NCL, SC, ST) and CRL-PwD, read off the official report's tables (every 100th rank and its marks). WBJEE: the GMR range of three public analyses, each one shown. "Is score se colleges dekho" carries the marks into the College predictor.
+- **College predictor:** marks or the rank card's rank (+ category / PwD rank for JEE Advanced, + JEE Main CRL for WBJEE's JEE(Main) seats) → the 50 college-branches in reach, Safe / Likely / Borderline, "Bas thoda sa door" ones with the marks still needed, a Govt / Private filter (WBJEE), a branch filter; any card opens that college's every branch round by round.
+- **Cut off:** a college's every branch, or a branch's 100 most wanted college-branches, every round; a score is optional and adds the chance and the rounds the student is inside.
+- **Target marks:** a college's every branch with the marks its 2026 closing rank needed, round by round.
+- **College compare:** a third side "Adv · WBJEE": 2–3 colleges side by side (toughest branch, Computer Science, easiest branch, branches).
+
+### Who may take which seat (decided on the app's server)
+
+- **JEE Advanced (IIT + IISc, JoSAA 2026):** an Open seat is for everyone; a category seat only for that category (closing rank = that category's rank list); PwD seats only for PwD students (GEN-PwD on CRL-PwD; a category-PwD list is not printed in the report, so those seats need the student's category-PwD rank from the rank card); Female-only seats only for girls.
+- **WBJEE (WBJEEB 2026):** Home State seats only for West Bengal domicile; All India seats for everyone; category seats (OBC, SC, ST, EWS) only for that category; TFW seats only for domicile students who say they are TFW-eligible; PwD seats only for PwD students. WBJEE seats close on the **GMR** (category seats too); **JEE(Main) seats close on the JEE Main CRL** and appear only when the student gives that rank. B.Arch is left out.
+
+### The data (all official, in the app project)
+
+| File | Built by | Source |
+|---|---|---|
+| `backend/rank_data/jee_adv_2026.json.gz` (24 institutes, 320 programs, 3,202 seat paths) | `backend/tools/rank_data/build_advanced.py fetch | build` | JoSAA 2026 OR/CR (IITs), Round 1–5; JoSAA 2025 final round (trend); JEE (Advanced) 2026 Joint Implementation Committee Report, sections 6.8–6.13 |
+| `backend/rank_data/wbjee_2026.json.gz` (87 institutes, 535 programs, 1,876 seat paths) | `backend/tools/rank_data/build_wbjee.py fetch | build` | WBJEEB 2026 counselling OR/CR, Round 1–3; WBJEEB 2025 counselling, final round (trend); marks → GMR: CollegeDost 2026, CollegeDost 2025 trend table, CollegeDekho 2026 |
+
+### The routes (open, no sign-in; production after the owner's next Publish: `https://jeelive-mobile.emergent.host/api`)
+
+`{exam}` is `adv` or `wb`. Every POST takes the same body; fields an exam does not use are ignored.
+
+| Route | Body adds | Answer |
+|---|---|---|
+| `GET /rank/x/{exam}/meta` | — | rounds, branch groups, Govt/Private kinds (WBJEE), categories, which fields the form shows, every college with its id, notes, sources |
+| `POST /rank/x/{exam}/estimate` | `marks` | the rank card (`main`, `lines`), the 3 analyses (WBJEE) or each list's qualifying marks (JEE Advanced) |
+| `POST /rank/x/{exam}/predict` | `branches`, `kind`, `page` (1–2) | `result`, 25 `items` a page (50 in all), `near` (5) |
+| `POST /rank/x/{exam}/college` | `id` (score optional) | every branch on the student's best (or own) seat path, `cells` per round with `need` marks, `you` |
+| `POST /rank/x/{exam}/branch` | `group` (score optional) | the 100 most wanted college-branches of that branch |
+| `POST /rank/x/{exam}/compare` | `ids` (1–3) | per college: `toughest`, `cs`, `easiest`, `branches` |
+
+The body: `marks` (JEE Adv −100…360, WBJEE −50…200), `rank` (CRL / GMR from the rank card; wins over marks), `cat_rank`, `pwd_rank` (JEE Advanced), `jee_rank` (WBJEE's JEE(Main) seats), `category` (JEE Adv: GEN, EWS, OBC-NCL, SC, ST; WBJEE: GEN, OBC, SC, ST, EWS), `female`, `pwd`, `home` (WBJEE domicile), `tfw`. A wrong value → 422 with one plain sentence; an unknown college or branch → 404.
+
+Example (`POST /rank/x/adv/predict`, cut to one item):
+
+```json
+{"request": {"marks": 180, "category": "OBC-NCL", "female": true, "pwd": false, "branches": [], "page": 1},
+ "answer": {"result": {"summary": "180 / 360 marks · OBC-NCL · Female", "main": {"label": "OBC-NCL rank", "range": [443, 459]},
+   "lines": [{"label": "OBC-NCL rank", "range": [443, 459]}, {"label": "CRL", "range": [2351, 2451]}], "from_marks": true, "in_reach": 317, "total": 320},
+  "page": 1, "pages": 2, "total": 50,
+  "items": [{"id": 49, "inst": 3, "college": "IIT Delhi", "place": "New Delhi", "kind": "IIT", "branch": "Computer Science and Engineering", "degree": "5-yr dual",
+    "group": "Computer Science", "close": 563, "round": "R5", "path": "OBC-NCL · Female-only", "rank_type": "OBC-NCL rank", "y25": 718, "tag": "safe"}],
+  "near": [], "rounds": ["R1", "R2", "R3", "R4", "R5"], "trend_label": "JoSAA 2025 R6"}}
+```
+
+Example (`POST /rank/x/wb/college`, `{"id": 8, "rank": 900, "home": true}`, cut to one row):
+
+```json
+{"college": {"id": 8, "short": "Jadavpur University", "city": "Kolkata", "state": "West Bengal", "kind": "Govt"}, "rounds": ["R1", "R2", "R3"],
+ "rows": [{"prog": 105, "branch": "Computer Science & Engineering", "group": "Computer Science", "path": "Home State · Open", "rank_type": "GMR",
+   "cells": [{"open": 17, "close": 108, "in": false, "mine": 900, "hi": 950, "need": 175}, {"open": 110, "close": 137, "in": false, "mine": 900, "hi": 950, "need": 172},
+             {"open": 141, "close": 161, "in": false, "mine": 900, "hi": 950, "need": 169}],
+   "final": {"label": "R3", "close": 161}, "y25": 238, "need": 169, "tag": null, "first_in": null}],
+ "total": 14, "trend_label": "WBJEE 2025 R2", "you": {"summary": "GMR 900 · General · WB domicile", "main": {"label": "GMR", "range": [900, 900]}}}
+```
+
+### What the website must build
+
+Nothing to compute. If the website shows these tools, it calls the routes above (as it already does for the app server's Rank, Dream and Mission services) and keeps the same words: "estimate, guarantee nahi", the sources, and that WBJEE's marks → GMR is three public analyses. Dream College stays JEE Main / BITSAT / COMEDK (no change asked).
+
+## 13.2 Matched: the Mocks tab
+
+### What the student gets
+
+The Matched page has two tabs, **Shifts | Mocks**, each with its count. A mock card shows its number, title, the shifts it was made from ("21 Jan S1 · 21 Jan S2 · 22 Jan S1"), each subject's questions, the questions, the minutes and the marks (+4 / −1). "Mock do" opens the website's ordinary paper page (`/set/<paper_id>`); a signed-out student is asked to make a free account first. A mock without a paper yet says "Is mock ka paper jald yahan khulega". Inside the paper and its solutions, every question of ours shows the JEE Main question it matched, with **its own** day and shift.
+
+### The owner's rules
+
+- A mock mixes **several shifts**; at most **75 questions**, at most **25 a subject** (Physics, Chemistry, Mathematics).
+- Time, when the website does not send `minutes`: Physics 2.4, Chemistry 1.6, Mathematics 3.2 minutes a question, rounded up, **at most 180** (25 + 25 + 25 = exactly 180). Marking +4 / −1 / 0.
+- A mock that breaks a rule is never shown. A mock the website stops listing is hidden here (`published: false`), never deleted.
+
+### What the website sends: one more list in its Matched answer
+
+The app's server already reads `GET {website}/api/matched` every two minutes (the `shifts` list). Add `mocks` to the same answer. A website that does not send `mocks` leaves the app's mocks as they are.
+
+```json
+{"shifts": [{"id": "2027-01-22-s1", "updated_at": 1800000000}],
+ "mocks": [{"id": "matched-mock-2027-01", "number": 1, "title": "Matched Mock 1", "paper_id": "<the paper's id on jeelive.ai>",
+            "shifts": ["2027-01-21-s1", "2027-01-21-s2", "2027-01-22-s1"],
+            "counts": {"Physics": 25, "Chemistry": 25, "Mathematics": 25},
+            "question_ids": ["<our question id>", "..."], "minutes": 180, "updated_at": 1800000000}]}
+```
+
+| Field | Rule |
+|---|---|
+| `id` | 6–80 of `A–Z a–z 0–9 _ -`; stays the same for the mock's life |
+| `number`, `title` | optional; the title defaults to "Matched Mock <number>" |
+| `paper_id` | the mock's ordinary paper on the website; `""` until it is made |
+| `shifts` | the shift ids it was made from (`YYYY-MM-DD-sN`), the same ids as the shifts list |
+| `counts` | questions a subject, each 0–25, total 1–75; only Physics, Chemistry, Mathematics |
+| `question_ids` | our questions in the paper (the ones whose matched JEE question is shown under them) |
+| `minutes` | optional; else the time rule above |
+| `updated_at` | changes whenever the mock changes (the app re-reads only then) |
+
+The paper itself: an ordinary paper of the website with `test_kind: "matched"` (so it never counts in the Dream College meter, and My Tests files it under Matched), the usual timer, result, analysis and solutions.
+
+## 13.3 My Tests and each section's results
+
+- My Tests (All exams / JEE Main / BITSAT / COMEDK; Completed / In progress / Saved) now also narrows by **kind of paper**: Sab, Chapter-wise, PYQ, AITS, Student Choice, High chance, Matched, Shift paper, Misfire Mock, Offline Misfire, and any new kind with its own word. "Aur tests dikhao" loads the next pages of the website's list.
+- Student Choice, High chance (JEE Main page) and Matched (Mocks tab) each have a **"Mere … papers"** line that opens My Tests on Completed, narrowed to that kind, so the result and analysis are one tap away.
+- **The website:** send `test_kind` on every row of `GET /my/tests` (and on the paper, attempt and result): `chapter`, `pyq`, `series`, `choice`, `high_chance`, `matched`, `shift`, `misfire`, `full`. A row without it is shown under "Baaki". Optional, later: honour `kind=<test_kind>` on `GET /my/tests` (checked on 29 Nov with a TEST account: `per_page` and `type` are ignored today, so the phone filters the pages it has).
+
+## 13.4 Rapid Fire: the start of a match
+
+After the entry effects, the arena now says **"PEN DOWN"** with **"& fight with logic and memory"** under it, where it said "FIGHT!". Same moment, same timing, nothing else changed. The browser Rapid Fire is the app server's own, so it changes with the next Publish. **Nothing for the website.**
+
+## 13.5 Chapter questions: the owner's decision (saved for later)
+
+For the 150 new questions a chapter: best, every question goes into **its own chapter**. Only if the website cannot do that well: three groups of 50, named like **"Organic mix 1", "Organic mix 2", "Organic mix 3"**. The final shape depends on what the website can send: **tell the app project which way, and the names**. Either way each is an ordinary chapter-wise paper (`test_kind: "chapter"`), so the app shows it with no change.
+
+## 13.6 Checked on our side (30 Nov 2026, preview)
+
+- Rank: 7 server tests (official report values, seat rules for every profile, every route, bad input), a live run in the browser (WBJEE 110 marks → card, list, Jadavpur's every branch). Answers in 1–3 ms.
+- Matched: 15 server tests (the mock rule, its time, a mock's paper showing each question's own shift, hidden-not-deleted).
+- My Tests: TEST account read only (11 completed rows, 1 page; `per_page` and `type` ignored by the website).
+- The app's JS stays inside the 2 % growth budget.
+
+## What to send back to the app project
+
+1. When `mocks` is in the Matched answer (and one TEST mock's paper id), so it can be checked with a TEST account before students see it.
+2. Whether every My Tests row now carries `test_kind`, and if `kind=` is honoured.
+3. Which way the chapter questions will come (13.5).

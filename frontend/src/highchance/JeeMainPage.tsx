@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Empty, ErrorBox, IconName, Notice, Press, Skeleton, T } from "@/src/components/ui";
 import { DSheet, Pill, ScreenHeader } from "@/src/components/design";
 import { Glyph } from "@/src/components/Glyph";
+import { MyPapersLine } from "@/src/components/MyPapersLine";
 import { ExamGrid, GridItem } from "@/src/components/home/HomeParts";
 import { colors, space } from "@/src/theme";
 import { useAuth } from "@/src/auth";
@@ -104,6 +105,7 @@ export function JeeMainPage() {
           <T testID="exam-history-title" w="semibold" size={14} style={{ flex: 1 }}>Results & history</T>
           <Glyph name="chevron-right" size={16} color={colors.custom_dim} />
         </Press>
+        <MyPapersLine kind="high_chance" label="Mere High chance mocks" testID="exam-destination-high-chance-mine" />
       </ScrollView>
       {bank ? <DSheet testID="jee-hc-sheet" visible={sheet && all} onClose={() => { if (!mock.busy) setSheet(false); }} title="High chance mock">
         <T size={13} color={colors.custom_softText} style={{ lineHeight: 19 }}>Kitne sawaal? Physics, Chemistry aur Maths se barabar aayenge.</T>

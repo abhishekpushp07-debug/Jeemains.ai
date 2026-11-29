@@ -56,6 +56,11 @@
 | # | What | Live 29 Nov | When it is live, the app… | Its file |
 |---|------|-------------|---------------------------|----------|
 | 17 | **High chance questions** (JEE Main): the owner's ~100 questions a subject put up; `GET /api/high-chance/bank?exam=jee-main`, `GET /api/high-chance/subjects/<Subject>/questions?page=1`, `POST /api/high-chance/papers` (three asks) | all three 404 (TEST account A, nothing made) | opens the big "High chance questions" button and the PHY 100 / CHEM 100 / MATHS 100 boxes by itself (~2 to 4 min), **in app versions that hold the page (the preview only, today)** | `JEELIVE_High_Chance_Handoff.md` |
+| 18 | **Matched mocks** (added 30 Nov): a `mocks` list in `GET /api/matched`; a mock joins several shifts, **at most 75 questions, at most 25 a subject**; its paper is an ordinary paper with `test_kind: "matched"` | not sent | fills the new "Mocks" tab of the Matched page by itself (~2 min) | `JEELIVE_Rank_Matched_MyTests_Handoff.md` (13.2) |
+| 19 | **My Tests by kind** (added 30 Nov): `test_kind` on every row (line 11); optional: honour `?kind=` on `GET /api/my/tests` | `type` and `per_page` ignored (same 11 rows) | each section's "Mere papers" line opens faster | same file (13.3) |
+| 20 | **Chapter questions** (added 30 Nov): each question in its real chapter; if that cannot be done, three groups of 50 (e.g. Organic mix 1, 2, 3) | not built | shows them by itself | same file (13.5) |
+| 21 | **Rank: JEE Advanced and WBJEE** (added 30 Nov): **nothing to build**; to show them on the website, call the app's `/api/rank/x/adv/…` and `/api/rank/x/wb/…` | — | — | same file (13.1) |
+
 
 Also asked on 29 Nov, each in its own file and not repeated here: **Random sawaal** with "Zyada ×2" and a chapter's own count
 (`JEELIVE_Random_Sawaal_Handoff.md`); **four levels**, the level strip on a shift card and the tags pipeline

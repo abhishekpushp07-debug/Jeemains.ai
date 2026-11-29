@@ -114,7 +114,7 @@ def test_the_first_published_shift_turns_the_card_on_while_the_series_runs(monke
         # Nothing remembered from the call before: neither the owner's word nor the list of shifts.
         monkeypatch.setattr(matched, "_owner", {"value": None, "read": float("-inf")})
         monkeypatch.setattr(matched, "cache", matched.MetadataCache())
-        db = type("Db", (), {"matched_shifts": _Rows(shifts), "rf_meta": _Rows([{"value": owner}] if owner else [])})()
+        db = type("Db", (), {"matched_shifts": _Rows(shifts), "matched_mocks": _Rows([]), "rf_meta": _Rows([{"value": owner}] if owner else [])})()
         return asyncio.run(matched.card_on(db, code))
 
     assert not card([])  # no shift yet: the All India card stays
@@ -130,10 +130,12 @@ def test_public_routes_answer_without_sign_in():
     r = requests.get(f"{BASE}/matched", timeout=30)
     assert r.status_code == 200  # (its Cache-Control is rewritten by the preview's own gateway, so it is not checked here)
     body = r.json()
-    assert set(body) == {"total", "updated_at", "shifts"} and isinstance(body["shifts"], list)
+    assert set(body) == {"total", "updated_at", "shifts", "mocks"} and isinstance(body["shifts"], list) and isinstance(body["mocks"], list)
     assert body["total"] == sum(s["matched"] for s in body["shifts"])
     for s in body["shifts"]:
         assert set(s) == {"id", "day", "shift", "asked", "matched", "paper_id", "paper_questions", "subjects", "updated_at"}
+    for m in body["mocks"]:  # never the question ids: they are for the test player only
+        assert set(m) == {"id", "number", "title", "paper_id", "shifts", "subjects", "questions", "minutes", "marks", "updated_at"}
     assert requests.get(f"{BASE}/matched/1999-01-01-s1", timeout=30).status_code == 404
     assert requests.get(f"{BASE}/matched/today", timeout=30).status_code == 422
     switches = requests.get(f"{BASE}/app/switches", timeout=30).json()
@@ -157,6 +159,49 @@ def test_a_published_shift_is_read_and_a_taken_back_one_is_not():
             await db.matched_shifts.update_one({"_id": FIX}, {"$set": {"published": False}})
         assert FIX not in [s["id"] for s in (await matched.load_index(db))["shifts"]]
         assert await matched.load_shift(db, FIX) is None
+        client.close()
+
+    asyncio.run(run())
+
+
+def test_a_mock_keeps_the_owners_rule_and_its_time():
+    full = matched.shape_mock({"_id": "mock-0001", "number": 3, "paper_id": "paper-0001", "updated_at": 9, "secret": 1,
+                               "shifts": ["2027-01-22-s2", "2027-01-21-s1", "nonsense", "2027-01-21-s1"],
+                               "counts": {"Physics": 25, "Chemistry": 25, "Mathematics": 25}, "question_ids": ["q-000001", "bad id", "q-000001"]})
+    assert full["title"] == "Matched Mock 3" and full["questions"] == 75 and full["marks"] == 300
+    assert full["minutes"] == 180  # 25 x (2.4 + 1.6 + 3.2) = 180, exactly
+    assert full["shifts"] == ["2027-01-21-s1", "2027-01-22-s2"] and full["question_ids"] == ["q-000001"]
+    assert [s["name"] for s in full["subjects"]] == ["Physics", "Chemistry", "Mathematics"] and "secret" not in full
+    small = matched.shape_mock({"_id": "mock-0002", "counts": {"Physics": 3, "Mathematics": 2}})
+    assert small["minutes"] == 14 and small["paper_id"] == "" and small["title"] == "Matched Mock"  # 7.2 + 6.4 = 13.6, rounded up
+    assert matched.shape_mock({"_id": "mock-0003", "counts": {"Physics": 1}, "minutes": 9})["minutes"] == 9  # the paper's own time wins
+    for wrong in ({"Physics": 26}, {"Physics": 0}, {}, {"Biology": 5}, {"Physics": "5"}, {"Physics": 2.5}):
+        assert matched.shape_mock({"_id": "mock-0004", "counts": wrong}) is None
+    assert matched.shape_mock({"_id": "x", "counts": {"Physics": 1}}) is None and matched.shape_mock(None) is None
+
+
+def test_a_mocks_paper_shows_the_jee_question_of_each_of_its_questions_with_its_own_shift():
+    """Fixture shift FIX and one fixture mock of 2001 (always the same ids), published, read and taken back: never deleted."""
+    mid, paper = "mock-fixture-2001", "paper-fixture-2001-mock"
+
+    async def run():
+        client = AsyncIOMotorClient(os.environ["MONGO_URL"])
+        db = client[os.environ["DB_NAME"]]
+        mine = item(4, ours=[{**item()["ours"][0], "question_id": "q-fixture-2001-a"}])
+        other = item(5, "Chemistry", ours=[{**item()["ours"][0], "question_id": "q-fixture-2001-b"}])
+        try:
+            await db.matched_shifts.replace_one({"_id": FIX}, {"_id": FIX, "asked": 75, "published": True, "updated_at": 978307200, "items": [mine, other]}, upsert=True)
+            await db.matched_mocks.replace_one({"_id": mid}, {"_id": mid, "number": 1, "paper_id": paper, "shifts": [FIX], "published": True, "updated_at": 978307200,
+                                                             "counts": {"Physics": 1}, "question_ids": ["q-fixture-2001-a"]}, upsert=True)
+            row = next(m for m in (await matched.load_index(db))["mocks"] if m["id"] == mid)
+            assert (row["questions"], row["minutes"], row["marks"], row["shifts"]) == (1, 3, 4, [FIX]) and "question_ids" not in row
+            got = await matched.load_paper(db, paper)
+            assert (got["id"], got["day"], got["shift"], got["paper_questions"]) == (mid, "2001-01-01", 1, 1)
+            assert [(i["n"], i["day"], i["shift"]) for i in got["items"]] == [(4, "2001-01-01", 1)]  # only the mock's own question
+        finally:
+            await db.matched_mocks.update_one({"_id": mid}, {"$set": {"published": False}})
+            await db.matched_shifts.update_one({"_id": FIX}, {"$set": {"published": False}})
+        assert await matched.load_paper(db, paper) is None and mid not in [m["id"] for m in (await matched.load_index(db))["mocks"]]
         client.close()
 
     asyncio.run(run())

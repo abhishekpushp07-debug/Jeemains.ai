@@ -19,20 +19,23 @@ import { FormButton, useAccent } from "./accent";
 import { useCompareColleges } from "./colleges";
 import { CollegeCompare } from "./CompareColleges";
 import { Dash, TableRow, tableStyles } from "./compareKit";
+import { XCompare } from "./XLists";
 
 const MAX = 3;
-type Mode = "college" | "branch";
+type Mode = "college" | "branch" | "x";
 
 export function Compare({ onGoCollege, profile }: { onGoCollege: () => void; profile: JeeProfileIn }) {
   const saved = useShortlist(), colleges = useCompareColleges();
   const [mode, setMode] = useState<Mode | null>(null);
+  const [xSeen, setXSeen] = useState(false); // JEE Advanced / WBJEE compare mounts the first time it is opened
   // Until the student picks a side, branches open first only when they have branches and no colleges yet.
   const shown: Mode = mode ?? (saved.length && !colleges.length ? "branch" : "college");
   return <>
-    <Switch prefix="cmp-mode" value={shown} onChange={setMode}
-      items={[{ key: "college", label: `Colleges · ${colleges.length}` }, { key: "branch", label: `Branches · ${saved.length}` }]} />
+    <Switch prefix="cmp-mode" value={shown} onChange={m => { setMode(m); if (m === "x") setXSeen(true); }}
+      items={[{ key: "college", label: `Colleges · ${colleges.length}` }, { key: "branch", label: `Branches · ${saved.length}` }, { key: "x", label: "Adv · WBJEE" }]} />
     <View style={[styles.mode, shown !== "college" && styles.hidden]}><CollegeCompare profile={profile} onBranches={() => setMode("branch")} /></View>
     <View style={[styles.mode, shown !== "branch" && styles.hidden]}><BranchCompare onGoCollege={onGoCollege} onColleges={() => setMode("college")} /></View>
+    {xSeen ? <View style={[styles.mode, shown !== "x" && styles.hidden]}><XCompare /></View> : null}
   </>;
 }
 

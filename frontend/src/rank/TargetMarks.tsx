@@ -17,6 +17,8 @@ import { feeLine } from "./ComedkSheet";
 import { PdfButton } from "./PdfButton";
 import { useAccent } from "./accent";
 import { SAVED, useProfileSaves } from "./profile";
+import { isX, X_ITEMS, XExam } from "./xApi";
+import { XTarget } from "./XLists";
 
 const CATS: Category[] = ["GEN", "EWS", "OBC-NCL", "SC", "ST"];
 type Exam = "jee" | "bitsat" | "comedk";
@@ -41,6 +43,7 @@ export function useOnce<T>(load: (() => Promise<T>) | null) {
 
 export function TargetMarks({ states }: { states: string[] }) {
   const [p, setP] = useState<Profile>(DEFAULT);
+  const [x, setX] = useState<XExam | null>(null); // JEE Advanced / WBJEE have their own panel
   // Read when the tool opens and again after "Meri details" is saved (that fills every tool's form).
   const saves = useProfileSaves();
   useEffect(() => {
@@ -52,11 +55,14 @@ export function TargetMarks({ states }: { states: string[] }) {
   const patch = (x: Partial<Profile>) => setP(prev => { const next = { ...prev, ...x }; storage.setItem(SAVED.target, JSON.stringify(next)); return next; });
   const lists = useOnce(p.exam === "bitsat" ? null : getColleges);
   return <>
-    <Switch prefix="tm-exam" value={p.exam} onChange={exam => patch({ exam })} items={[{ key: "jee", label: "JEE Main" }, { key: "bitsat", label: "BITSAT" }, { key: "comedk", label: "COMEDK" }]} />
+    <Switch prefix="tm-exam" value={x ?? p.exam} onChange={e => { if (isX(e)) setX(e); else { setX(null); patch({ exam: e }); } }}
+      items={[{ key: "jee", label: "JEE Main" }, { key: "bitsat", label: "BITSAT" }, { key: "comedk", label: "COMEDK" }, ...X_ITEMS]} />
+    {x ? <XTarget exam={x} /> : <>
     <ErrorBox error={lists.error ?? undefined} retry={lists.retry} testID="tm-colleges-error" />
     {p.exam === "jee" ? <JeePart p={p} patch={patch} states={states} colleges={lists.data?.jee ?? []} />
       : p.exam === "comedk" ? <ComedkPart p={p} patch={patch} colleges={lists.data?.comedk ?? []} />
       : <BitsatPart campus={p.campus} onCampus={campus => patch({ campus })} />}
+    </>}
   </>;
 }
 

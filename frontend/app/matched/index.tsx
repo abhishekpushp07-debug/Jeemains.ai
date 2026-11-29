@@ -1,23 +1,29 @@
-// Matched: the JEE Main questions that matched ours. Month, then day, then shift; a shift opens its questions and the
-// way into its paper.
+// Matched: the JEE Main questions that matched ours. Two tabs: Shifts (month, then day, then shift; a shift opens its
+// questions and the way into its paper) and Mocks (several shifts' matched questions in one paper, src/matched/MockCard.tsx).
 // Open to everyone, signed in or not (it is one of the public routes in app/_layout.tsx).
 import React, { useMemo, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { useAuth } from "@/src/auth";
 import { useCached } from "@/src/useCached";
 import { useListFocus } from "@/src/useListFocus";
 import { Empty, ErrorBox, Press, Skeleton, T } from "@/src/components/ui";
-import { ScreenHeader } from "@/src/components/design";
+import { DSheet, Pill, ScreenHeader } from "@/src/components/design";
 import { Glyph } from "@/src/components/Glyph";
 import { GlossWord } from "@/src/components/GlossWord";
+import { GlossTabs } from "@/src/components/GlossTabs";
 import { ScreenMotion } from "@/src/motion";
 import { PillRow } from "@/src/misfire/parts";
 import { colors, space, subjectColor } from "@/src/theme";
-import { MatchedIndex, SHORT, ShiftSummary, byMonth, countLine, dayLabel, getIndex } from "@/src/matched/api";
+import { MatchedIndex, MockSummary, SHORT, ShiftSummary, byMonth, countLine, dayLabel, getIndex } from "@/src/matched/api";
 import { MatchedHero } from "@/src/matched/MatchedCard";
+import { MocksList } from "@/src/matched/MockCard";
+import { MyPapersLine } from "@/src/components/MyPapersLine";
+import { FLAME, SUN } from "@/src/matched/parts";
+
+type Tab = "shifts" | "mocks";
 
 function ShiftRow({ s, onPress }: { s: ShiftSummary; onPress: () => void }) {
   return <Press testID={`matched-shift-${s.id}`} onPress={onPress} scaleTo={0.985} accessibilityLabel={`Shift ${s.shift}. ${countLine(s)}. Open`} style={styles.rowPress}>
@@ -49,8 +55,14 @@ export default function Matched() {
   useListFocus(res.revalidate);
   const d = res.data;
   const months = useMemo(() => byMonth(d?.shifts || []), [d]);
+  const mocks = d?.mocks || [];
   const [month, setMonth] = useState("");
+  const wanted = useLocalSearchParams<{ tab?: string }>().tab;
+  const [tab, setTab] = useState<Tab>(wanted === "mocks" ? "mocks" : "shifts");
+  const [asking, setAsking] = useState(false);
   const current = months.find(m => m.key === month) || months[0];
+  const startMock = (m: MockSummary) => (user ? router.push(`/set/${m.paper_id}`) : setAsking(true));
+  const toEntry = (mode: "signup" | "login") => { setAsking(false); router.push({ pathname: "/entry", params: { mode, next: "/matched" } }); };
   return <ScreenMotion>
     <View testID="matched-screen" style={{ flex: 1, backgroundColor: colors.surface, paddingTop: insets.top + space.sm }}>
       <ScreenHeader testID="matched-header" title="Matched" eyebrow="JEE Main" backTestID="matched-back"
@@ -59,7 +71,14 @@ export default function Matched() {
         refreshControl={<RefreshControl testID="matched-refresh" refreshing={res.refreshing} onRefresh={res.reload} />}>
         <MatchedHero total={d?.total || 0} shifts={d?.shifts.length || 0} />
         <ErrorBox testID="matched-error" error={res.error} retry={res.reload} />
+        {d ? <GlossTabs prefix="matched-tab" value={tab} onChange={setTab}
+          items={[{ key: "shifts", label: "Shifts", look: FLAME, sub: String(d.shifts.length), subTestID: "matched-tab-shifts-count" },
+                  { key: "mocks", label: "Mocks", look: SUN, sub: String(mocks.length), subTestID: "matched-tab-mocks-count" }]} /> : null}
         {!d ? (res.error ? null : <View testID="matched-loading" style={{ gap: space.md }}><Skeleton h={84} /><Skeleton h={84} /></View>)
+          : tab === "mocks" ? <>
+            <MocksList mocks={mocks} onStart={startMock} />
+            {user && mocks.length ? <MyPapersLine kind="matched" label="Mere Matched papers" testID="matched-mine" /> : null}
+          </>
           : !current ? <Empty testID="matched-empty" icon="calendar-check-outline" title="Pehla shift hote hi yahan aayega"
             body="JEE Main ke har shift ke baad yahan woh questions dikhenge jo hamare questions se match hue: unka question, aur uske saamne hamara." />
             : <>
@@ -72,6 +91,13 @@ export default function Matched() {
               </View>)}
             </>}
       </ScrollView>
+      <DSheet testID="matched-mock-signup-sheet" visible={asking} onClose={() => setAsking(false)} title="Sign up karke mock do" scroll={false}>
+        <T testID="matched-mock-signup-text" size={14} color={colors.custom_softText} style={{ lineHeight: 21 }}>
+          Matched dekhna sabke liye khula hai. Mock dene ke liye (timer, result, analysis aur solutions ke saath) free account banao: sirf mobile number aur PIN.
+        </T>
+        <Pill testID="matched-mock-signup-yes" size="lg" label="Free account banao" iconRight="arrow-right" onPress={() => toEntry("signup")} />
+        <Pill testID="matched-mock-signup-login" kind="outline" label="Mera account hai · Sign in" onPress={() => toEntry("login")} />
+      </DSheet>
     </View>
   </ScreenMotion>;
 }

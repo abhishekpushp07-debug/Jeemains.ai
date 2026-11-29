@@ -602,4 +602,6 @@ def make_router():
     rank_cutoff.register(router)
     import rank_pdf  # white A4 PDFs of the same lists (uses rank_tools, so it loads after it)
     rank_pdf.register(router)
+    import rank_seats  # JEE Advanced (IIT seats) and WBJEE: every Rank tool, /rank/x/{adv|wb}/...
+    rank_seats.register(router)
     return router

@@ -54,8 +54,8 @@ class Coll:
 
 
 class Db:
-    def __init__(self, shifts=()):
-        self.matched_shifts, self.rf_meta = Coll(shifts), Coll()
+    def __init__(self, shifts=(), mocks=()):
+        self.matched_shifts, self.rf_meta, self.matched_mocks = Coll(shifts), Coll(), Coll(mocks)
 
 
 def shift(sid, stamp, **more):
@@ -143,3 +143,34 @@ def test_at_most_twenty_shifts_are_read_in_one_pass(monkeypatch):
     assert one_pass(db) is True
     assert len(asked) == 1 + matched.SITE_BATCH == 21 and len(db.matched_shifts.docs) == 20
     assert one_pass(db) is True and len(db.matched_shifts.docs) == 30
+
+
+# ---- Matched mocks (30 Nov 2026): they come whole in the website's list --------------------------------------------
+def mock(mid, stamp, **more):
+    return {"id": mid, "number": 1, "title": "Matched Mock 1", "paper_id": "paper-mock-1", "shifts": [S1, S2], "updated_at": stamp,
+            "counts": {"Physics": 25, "Chemistry": 25, "Mathematics": 25}, "question_ids": ["q-000001"], "minutes": 180, "secret": "never kept", **more}
+
+
+def test_a_mock_is_copied_changed_and_hidden_never_deleted(monkeypatch):
+    sample = {"_id": "mock-sample-1", "published": True, "sample": True, "counts": {"Physics": 5}}
+    db = Db(mocks=[sample])
+    website(monkeypatch, {"matched": {"shifts": [], "mocks": [mock("mock-0001", 5), {"id": "x"}, "nonsense"]}})
+    assert one_pass(db) is True
+    doc = db.matched_mocks.docs["mock-0001"]
+    assert set(doc) == {"_id", *matched.MOCK_FIELDS, "published", "source", "synced_at"} and doc["published"] is True  # "secret" is not kept
+    assert set(db.matched_mocks.docs) == {"mock-0001", "mock-sample-1"}  # the bad rows are not kept; the sample is left alone
+    website(monkeypatch, {"matched": {"shifts": [], "mocks": [mock("mock-0001", 6, title="Mock A")]}})
+    assert one_pass(db) is True and db.matched_mocks.docs["mock-0001"]["title"] == "Mock A"
+    website(monkeypatch, {"matched": {"shifts": []}})  # no word about mocks: they stay as they are
+    assert one_pass(db) is True and db.matched_mocks.docs["mock-0001"]["published"] is True
+    website(monkeypatch, {"matched": {"shifts": [], "mocks": []}})  # taken back: hidden, never deleted
+    assert one_pass(db) is True and db.matched_mocks.docs["mock-0001"]["published"] is False
+    assert db.matched_mocks.docs["mock-sample-1"] == sample
+
+
+def test_a_mock_that_breaks_the_owners_rule_is_never_kept(monkeypatch):
+    bad = [mock("mock-0002", 1, counts={"Physics": 26}), mock("mock-0003", 1, counts={"Physics": 25, "Chemistry": 25, "Mathematics": 25, "Biology": 1}),
+           mock("mock-0004", 1, counts={}), mock("mock-0005", 1, counts={"Physics": -1}), mock("mock-0006", 1, counts={"Physics": True})]
+    db = Db()
+    website(monkeypatch, {"matched": {"shifts": [], "mocks": bad}})
+    assert one_pass(db) is True and db.matched_mocks.docs == {}

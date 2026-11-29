@@ -8,10 +8,13 @@ export type Picture = { url: string; w: number | null; h: number | null };
  *  right option (from 0), the answer in words, the worked solution and its pictures. On one of ours, `qid` = its id in the
  *  shift's real paper. */
 export type Side = { text: string; options: string[]; images: Picture[]; correct: number | null; answer: string; solution: string; solution_images: Picture[]; source?: string; tag?: string; qid?: string };
-export type MatchedItem = { n: number | null; subject: string; chapter: string; jee: Side; ours: Side[] };
+export type MatchedItem = { n: number | null; subject: string; chapter: string; jee: Side; ours: Side[]; day?: string; shift?: number };
 /** `paper_id` = the shift's real paper on jeelive.ai ("Attempt all matched"), "" until one is attached; `paper_questions` = how many of ours are in it. */
 export type ShiftSummary = { id: string; day: string; shift: number; asked: number | null; matched: number; paper_id?: string; paper_questions?: number; subjects: { name: string; n: number }[]; updated_at?: number };
-export type MatchedIndex = { total: number; updated_at: number; shifts: ShiftSummary[] };
+/** A Matched mock: several shifts' matched questions in one paper of the website (75 at most, 25 a subject). `paper_id` "" = not attached yet. */
+export type MockSummary = { id: string; number: number | null; title: string; paper_id: string; shifts: string[]; subjects: { name: string; n: number }[]; questions: number; minutes: number; marks: number; updated_at: number };
+export type MatchedIndex = { total: number; updated_at: number; shifts: ShiftSummary[]; mocks?: MockSummary[] };
+/** A shift; or a mock's paper in the same shape, where each item carries its own `day` and `shift`. */
 export type MatchedShift = ShiftSummary & { items: MatchedItem[] };
 
 async function get<T>(path: string, signal: AbortSignal): Promise<T> {
@@ -25,7 +28,9 @@ async function get<T>(path: string, signal: AbortSignal): Promise<T> {
   if (!res.ok) throw new ApiError(res.status === 404 ? "Yeh shift ab yahan nahi hai." : "Matched abhi load nahi ho paaya. Dobara try karo.", res.status);
   return res.json();
 }
-export const getIndex = async (signal: AbortSignal) => { const d = await get<MatchedIndex>("", signal); void remember(d.shifts.map(s => s.paper_id)); return d; };
+/** Every paper the list names: the shifts' and the mocks'. */
+const papersOf = (d: MatchedIndex) => [...d.shifts.map(s => s.paper_id), ...(d.mocks || []).map(m => m.paper_id)];
+export const getIndex = async (signal: AbortSignal) => { const d = await get<MatchedIndex>("", signal); void remember(papersOf(d)); return d; };
 export const getShift = (id: string) => async (signal: AbortSignal) => { const d = await get<MatchedShift>("/" + id, signal); void remember([d.paper_id]); return d; };
 /** The shift whose real paper this is: the test player and the solutions show the JEE question under each of ours. */
 export const getPaper = (paper: string) => (signal: AbortSignal) => get<MatchedShift>("/paper/" + paper, signal);
@@ -51,7 +56,7 @@ export const isMatchedPaper = async (paper: string) => (await known()).has(paper
 let listed: Promise<Set<string>> | null = null;
 export async function inMatchedList(paper: string) {
   listed ||= getIndex(new AbortController().signal)
-    .then(d => new Set(d.shifts.map(s => s.paper_id).filter((id): id is string => !!id)))
+    .then(d => new Set(papersOf(d).filter((id): id is string => !!id)))
     .catch(() => { setTimeout(() => { listed = null; }, 60_000); return new Set<string>(); });
   return (await listed).has(paper);
 }

@@ -231,7 +231,10 @@ export function EntryShow({ players, elapsed = 0, solo, onDone, testID = "entry-
           </View>)}
         </View>
         <Animated.View style={vs}><T w="heavy" size={84} color={arena.gold} style={styles.vs}>VS</T></Animated.View>
-        <Animated.View style={[styles.fight, fight]}><T w="heavy" size={50} color={arena.text} style={styles.fightText} testID="entry-fight">FIGHT!</T></Animated.View>
+        <Animated.View style={[styles.fight, fight]}>
+          <T w="heavy" size={44} color={arena.text} style={[styles.center, styles.fightText]} testID="entry-fight" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>PEN DOWN</T>
+          <T w="heavy" size={17} color={arena.gold} style={[styles.center, styles.fightSub]} testID="entry-fight-sub" numberOfLines={2}>& fight with logic and memory</T>
+        </Animated.View>
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: arena.gold }, slam]} />
       </Animated.View> : null}
     </Animated.View>
@@ -246,5 +249,6 @@ const styles = StyleSheet.create({
   plate: { position: "absolute", bottom: "13%", left: 24, right: 24, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 20, borderWidth: 2, backgroundColor: arena.scrim, gap: 4 },
   gem: { position: "absolute" }, seats: { position: "absolute", top: "17%", left: 16, right: 16, flexDirection: "row", justifyContent: "space-around" }, seat: { alignItems: "center", gap: 6 },
   vs: { letterSpacing: 4, textShadowColor: arena.bgDeep, textShadowOffset: { width: 0, height: 5 }, textShadowRadius: 2 },
-  fight: { position: "absolute", bottom: "16%" }, fightText: { letterSpacing: 5, textShadowColor: fx.fire, textShadowRadius: 18 },
+  fight: { position: "absolute", bottom: "16%", left: 16, right: 16, alignItems: "center", gap: 4 }, fightText: { letterSpacing: 5, textShadowColor: fx.fire, textShadowRadius: 18 },
+  fightSub: { letterSpacing: 1, textShadowColor: arena.bgDeep, textShadowRadius: 8 },
 });

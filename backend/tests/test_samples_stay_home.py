@@ -74,7 +74,7 @@ def served(monkeypatch, own, shifts=(SAMPLE, REAL), card=None, code="auto"):
     monkeypatch.setattr(matched, "cache", matched.MetadataCache())
     monkeypatch.setattr(matched, "_series", {"last": "2027-01-27", "loaded": True})
     monkeypatch.setattr(matched, "ist_day", lambda: "2026-11-27")  # before the series: only a shift or a word turns the card on
-    db = type("Db", (), {"matched_shifts": _Shifts(list(shifts)), "rf_meta": _Meta(card)})()
+    db = type("Db", (), {"matched_shifts": _Shifts(list(shifts)), "matched_mocks": _Shifts([]), "rf_meta": _Meta(card)})()
 
     async def run():
         index = await matched.load_index(db)

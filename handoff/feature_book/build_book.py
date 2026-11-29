@@ -46,9 +46,10 @@ import question_tags  # noqa: E402
 import shift_papers  # noqa: E402
 
 NAME = "JEELIVE_Student_Choice_and_Matched_Book"
-VERSION = "7"
+VERSION = "8"
 PARTS = ["00_start", "10_choice_today", "11_choice_doors", "12_choice_rest", "20_matched_student", "21_matched_website", "22_matched_admin", "30_reference",
-         "40_misfire", "41_misfire_offline", "42_misfire_mock", "50_rapid_fire", "60_one_account", "70_together", "80_shift_papers", "90_question_tags"]
+         "40_misfire", "41_misfire_offline", "42_misfire_mock", "50_rapid_fire", "60_one_account", "70_together", "80_shift_papers", "90_question_tags",
+         "A0_high_chance", "A1_random_sawaal", "A2_four_levels", "A3_rank_matched_tests"]
 PDF, MD, ZIP = HERE / f"{NAME}.pdf", HERE / "BOOK.md", ROOT / "handoff" / f"{NAME}.zip"
 IST = timezone(timedelta(hours=5, minutes=30))
 NOW = datetime.now(IST)
@@ -383,7 +384,7 @@ def tests_line():
     run = subprocess.run([sys.executable, "-m", "pytest", "tests/test_choice.py", "tests/test_matched.py", "tests/test_matched_sync.py", "tests/test_samples_stay_home.py", "-q"],
                          cwd=BACKEND, capture_output=True, text=True)
     passed = re.search(r"(\d+) passed", run.stdout)
-    assert run.returncode == 0 and passed and passed[1] == "29", run.stdout[-800:]  # 12 + 6 + 5 + 6, as Part 3.6 says
+    assert run.returncode == 0 and passed and passed[1] == "33", run.stdout[-800:]  # 12 + 8 + 7 + 6, as Part 3.6 says
     return f"all {passed[1]} pass on {TODAY}"
 
 

@@ -17,6 +17,8 @@ import { FormButton, useField } from "./accent";
 import { SAVED, useProfileSaves } from "./profile";
 import { shareCard } from "@/src/shareCard";
 import { useShareLink } from "@/src/mission/stats";
+import { isX, X_ITEMS, XExam } from "./xApi";
+import { XRank } from "./XTools";
 
 const LEVELS: Level[] = ["tough", "normal", "easy"];
 const CATS: Category[] = ["GEN", "EWS", "OBC-NCL", "SC", "ST"];
@@ -38,8 +40,9 @@ const summaryOf = (q: EstimateIn) => q.exam === "jee"
   ? [`${q.marks} / 300 marks`, `${LEVEL[q.level].label} paper`, CATEGORY_LABEL[q.category], q.pwd ? "PwD" : null, "JEE Main 2026"].filter(Boolean).join(" · ")
   : `${q.marks} / 180 marks · COMEDK 2026`;
 
-export function RankPredictor({ onColleges }: { onColleges: (q: EstimateIn) => void }) {
+export function RankPredictor({ onColleges, onX }: { onColleges: (q: EstimateIn) => void; onX: (e: XExam) => void }) {
   const [form, setForm] = useState<Form>(DEFAULT);
+  const [x, setX] = useState<XExam | null>(null); // JEE Advanced / WBJEE: their own panel, the JEE Main / COMEDK form stays as it was
   const [open, setOpen] = useState(true);
   // One question and answer per exam, so switching JEE <-> COMEDK never shows the other exam's card.
   const [queries, setQueries] = useState<Partial<Record<Exam, EstimateIn>>>({});
@@ -84,7 +87,9 @@ export function RankPredictor({ onColleges }: { onColleges: (q: EstimateIn) => v
   const shown = found && query && found.exam === form.exam ? found : null;
 
   return <>
-    <Switch prefix="rp-exam" value={form.exam} onChange={switchExam} items={[{ key: "jee", label: "JEE Main" }, { key: "comedk", label: "COMEDK" }]} />
+    <Switch prefix="rp-exam" value={x ?? form.exam} onChange={k => { if (isX(k)) setX(k); else { setX(null); switchExam(k); } }}
+      items={[{ key: "jee", label: "JEE Main" }, { key: "comedk", label: "COMEDK" }, ...X_ITEMS]} />
+    {x ? <XRank exam={x} onColleges={onX} /> : <>
     {open || !query ? <Strip form title="Your marks" testID="rp-input">
       <View style={{ gap: 4 }}>
         <T w="semibold" size={12} color={colors.muted}>Marks (out of {MAX[form.exam]})</T>
@@ -110,6 +115,7 @@ export function RankPredictor({ onColleges }: { onColleges: (q: EstimateIn) => v
     <ErrorBox error={error ?? undefined} retry={() => setTries(t => t + 1)} testID="rp-error" />
     {shown && query ? (shown.exam === "jee" ? <JeeCard data={shown} level={query.level} onLevel={pickLevel} busy={busy} onColleges={() => onColleges(query)} />
       : <ComedkCard data={shown} onColleges={() => onColleges(query)} />) : null}
+    </>}
   </>;
 }
 

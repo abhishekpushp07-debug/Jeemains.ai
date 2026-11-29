@@ -43,7 +43,7 @@ export type CollegeOut = {
 };
 export type CollegeReq = FormBody & { inst: number; prog?: number; quota?: string; gender?: "N" | "F"; seat?: "open" | "cat"; all?: boolean };
 
-async function call<T>(path: string, body?: unknown): Promise<T> {
+export async function call<T>(path: string, body?: unknown): Promise<T> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 15000);
   try {

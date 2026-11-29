@@ -21,6 +21,7 @@ import { timeLabel } from "@/src/choice/api";
 import { MockRow, mockOver, useMocks } from "@/src/misfire/mock/store";
 import { useSendWaiting } from "@/src/misfire/mock/marking";
 import { useSearchTrack } from "@/src/searchTrack";
+import { PillRow } from "@/src/misfire/parts";
 
 type Tab = "progress" | "saved" | "completed";
 const TABS: Tab[] = ["completed", "progress", "saved"];
@@ -34,9 +35,17 @@ const STATUS_LABEL: Record<string, string> = {
   active: "In progress", expired: "Time expired · finish grading", embargoed: "Result sealed", completed: "Scored", grading: "Preparing result",
 };
 // The kind of paper after the exam's name ("JEE Main · Shift paper"); an ordinary paper shows the exam alone.
-const KIND_WORD: Record<string, string> = { misfire: "Misfire Mock", shift: "Shift paper", matched: "Matched", high_chance: "High chance" };
+const KIND_WORD: Record<string, string> = { misfire: "Misfire Mock", shift: "Shift paper", matched: "Matched", high_chance: "High chance", choice: "Student Choice" };
+// The kinds a student can narrow the list to (the website's test_kind on each row; "mock" = an Offline Misfire made on
+// this phone). A kind the app does not know yet keeps its own word; a row without one is "Baaki".
+const KIND_LABEL: Record<string, string> = {
+  chapter: "Chapter-wise", pyq: "PYQ", series: "AITS", choice: "Student Choice", high_chance: "High chance", matched: "Matched",
+  shift: "Shift paper", misfire: "Misfire Mock", mock: "Offline Misfire", full: "Full mock",
+};
+const kindOf = (it: any) => (it.kind === "mock" ? "mock" : typeof it.test_kind === "string" && it.test_kind ? it.test_kind : "other");
+const kindLabel = (k: string) => KIND_LABEL[k] || (k === "other" ? "Baaki" : k.replace(/_/g, " ").replace(/^./, c => c.toUpperCase()));
 // Kept at module level so returning to this tab restores the same view.
-const memo = { tab: "completed" as Tab, q: "", exam: "" };
+const memo = { tab: "completed" as Tab, q: "", exam: "", kind: "" };
 
 /** The website's list keeps its own order; each Misfire Mock (made on this phone) goes in before the first paper older than it. */
 const mockTime = (m: MockRow) => Math.round((m.submitted_at || m.started_at || m.made_at) / 1000);
@@ -90,18 +99,22 @@ export default function MyTests() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { user } = useAuth();
-  const params = useLocalSearchParams<{ tab?: string; at?: string }>();
+  const params = useLocalSearchParams<{ tab?: string; at?: string; kind?: string }>();
   const [tab, setTab] = useState<Tab>(memo.tab);
   const [q, setQ] = useState(memo.q);
   const [query, setQuery] = useState(memo.q);
   const [exam, setExam] = useState(memo.exam);
+  const [kind, setKind] = useState(memo.kind);
   const [selected, setSelected] = useState<any[]>([]);
   const [cmp, setCmp] = useState<{ open: boolean; data?: any; error?: string; busy?: boolean }>({ open: false });
-  Object.assign(memo, { tab, q: query, exam });
-  // Home stat cards open this screen on a chosen tab.
+  Object.assign(memo, { tab, q: query, exam, kind });
+  // Home stat cards open this screen on a chosen tab; a section's "Mere papers" line on its own kind of paper.
   useEffect(() => {
     if (params.tab && (TABS as string[]).includes(params.tab)) { setTab(params.tab as Tab); setSelected([]); }
-  }, [params.tab, params.at]);
+    // A section's line names its kind; any other way in (Home's cards, Rank's "My results") shows every kind again.
+    if (params.kind !== undefined) { setKind(/^[a-z_]{1,24}$/.test(params.kind) ? params.kind : ""); setSelected([]); }
+    else if (params.at) setKind("");
+  }, [params.tab, params.at, params.kind]);
   useEffect(() => {
     const t = setTimeout(() => setQuery(q.trim()), 300);
     return () => clearTimeout(t);
@@ -126,7 +139,27 @@ export default function MyTests() {
   useSendWaiting(mocks);
   const examName = examTabs.find(t => t.key === exam)?.label || "";
   const mine = tab === "saved" ? [] : mocks.filter(m => (tab === "completed") === mockOver(m) && (!exam || m.exam === examName) && (!query || m.title.toLowerCase().includes(query.toLowerCase())));
-  const items = withMocks(list.data?.items ?? [], mine);
+  // The website's list comes a page at a time: the next pages are added under the first one only when asked for
+  // ("Aur tests dikhao"), and are dropped as soon as the tab, the search or the exam changes.
+  const [more, setMore] = useState<{ key: string; items: any[]; page: number; busy?: boolean; error?: string }>({ key: "", items: [], page: 1 });
+  const extra = more.key === search ? more : { key: search, items: [], page: 1 };
+  const pages = Number(list.data?.pages) || 1;
+  async function loadMore() {
+    const page = extra.page + 1, key = search;
+    setMore({ ...extra, busy: true });
+    try {
+      const d = await api<any>("/my/tests?" + new URLSearchParams({ tab, page: String(page), q: query, status: "all", exam }).toString());
+      setMore(m => (m.key === key ? { key, items: [...m.items, ...(d?.items ?? [])], page } : m));
+    } catch (e: any) {
+      setMore(m => (m.key === key ? { ...m, busy: false, error: e.message } : m));
+    }
+  }
+  const seen = new Set<string>();
+  const rows = [...(list.data?.items ?? []), ...extra.items].filter(it => !seen.has(it.id) && !!seen.add(it.id));
+  const all = withMocks(rows, mine);
+  // The kinds of paper in the list so far, for the row of kind filters (only when there is more than one, or one is chosen).
+  const kinds = all.reduce((m: Map<string, number>, it: any) => m.set(kindOf(it), (m.get(kindOf(it)) || 0) + 1), new Map<string, number>());
+  const items = kind ? all.filter((it: any) => kindOf(it) === kind) : all;
   const local = { completed: mocks.filter(mockOver).length, progress: mocks.filter(m => !mockOver(m)).length, saved: 0 };
 
   const choose = (item: any) => setSelected((o) => (o.some((x) => x.id === item.id) ? o.filter((x) => x.id !== item.id) : o.length < 2 ? [...o, item] : o));
@@ -216,6 +249,10 @@ export default function MyTests() {
       </View>
       <View testID="my-tests-exam-filters" style={styles.filters}>
         <RedTabs prefix="my-tests-exam" value={exam} onChange={(k) => { if (k !== exam) setSelected([]); setExam(k); }} items={examTabs} />
+        {tab !== "saved" && (kinds.size > 1 || kind) ? <View testID="my-tests-kinds" style={{ marginTop: space.sm }}>
+          <PillRow prefix="my-tests-kind" value={kind} onChange={(k) => { if (k !== kind) setSelected([]); setKind(k); }}
+            items={[{ key: "", label: "Sab", count: all.length }, ...(kind ? [kind] : []).concat([...kinds.keys()].filter(k => k !== kind)).map(k => ({ key: k, label: kindLabel(k), count: kinds.get(k) || 0 }))]} />
+        </View> : null}
       </View>
       {selected.length > 0 ? (
         <View style={{ paddingHorizontal: space.lg, paddingBottom: space.sm }}>
@@ -232,8 +269,12 @@ export default function MyTests() {
           <ErrorBox error={list.error} retry={list.reload} testID="my-tests-error" />
           {tab === "completed" ? <T size={11} color={colors.custom_eyebrow} testID="my-tests-comparison-help">Select two attempts of the same paper and version to compare.</T> : null}
         </>}
+        ListFooterComponent={list.data && extra.page < pages ? <View style={{ gap: space.sm }}>
+          <ErrorBox error={extra.error} testID="my-tests-more-error" />
+          <Pill testID="my-tests-more" kind="outline" label="Aur tests dikhao" icon="chevron-down" busy={!!extra.busy} onPress={() => { void loadMore(); }} />
+        </View> : undefined}
         ListEmptyComponent={list.loading ? <View style={{ gap: space.md }}><Skeleton h={130} /><Skeleton h={130} /></View> : list.error ? <T testID="my-tests-unavailable" size={13} color={colors.muted}>Your tests could not be loaded. Your saved attempts have not been changed. Use Retry above.</T> : (
-          <PaperCard testID="my-tests-empty"><Empty icon="bookmark-outline" title={query || exam ? "No tests match these filters." : tab === "saved" ? "Your next tests, kept here." : tab === "progress" ? "Ready for a fresh start?" : "Your journey starts with one attempt."} body={tab === "saved" ? "Tap Save on any paper. It won’t start an attempt." : "Existing attempts appear here automatically."} action={<Pill testID="my-tests-discover" label="Explore exams" iconRight="arrow-right" onPress={() => router.push("/(tabs)")} />} /></PaperCard>
+          <PaperCard testID="my-tests-empty"><Empty icon="bookmark-outline" title={query || exam || kind ? "No tests match these filters." : tab === "saved" ? "Your next tests, kept here." : tab === "progress" ? "Ready for a fresh start?" : "Your journey starts with one attempt."} body={tab === "saved" ? "Tap Save on any paper. It won’t start an attempt." : "Existing attempts appear here automatically."} action={<Pill testID="my-tests-discover" label="Explore exams" iconRight="arrow-right" onPress={() => router.push("/(tabs)")} />} /></PaperCard>
         )}
       />
       <DSheet visible={cmp.open} onClose={() => setCmp({ open: false })} testID="compare-sheet" title="Attempt comparison">

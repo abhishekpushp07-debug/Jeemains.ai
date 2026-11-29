@@ -16,6 +16,7 @@ import { useListFocus } from "@/src/useListFocus";
 import { Empty, ErrorBox, Icon, IconName, Notice, Press, Skeleton, T } from "@/src/components/ui";
 import { DCard, DSheet, IconCircle, Pill, ScreenHeader, SectionLabel, StatusLine } from "@/src/components/design";
 import { Glyph } from "@/src/components/Glyph";
+import { MyPapersLine } from "@/src/components/MyPapersLine";
 import { ScreenMotion } from "@/src/motion";
 import { colors, fonts, noOutline, space, subjectColor } from "@/src/theme";
 import { Bank, SHORT, TEST_MAX_MINUTES, makePaper, minutesFor, splitOf, testMinutes, timeLabel } from "@/src/choice/api";
@@ -138,6 +139,7 @@ export default function StudentChoice() {
                   body={`Chune hue ${ticked} chapter${ticked === 1 ? "" : "s"} ke test: shuru karo, jaari rakho ya result dekho.`} /> : null}
                 {open.random ? <Way testID="choice-way-random" icon="creation" title="Random mock" onPress={() => setRandom(true)}
                   body="Bas sawaalon ki ginti batao. Physics, Chemistry aur Maths mile-jule aayenge, JEE Main ki tarah." /> : null}
+                {making ? <MyPapersLine kind="choice" label="Mere Student Choice papers" testID="choice-mine" /> : null}
               </View>
               {!open.pick || !open.random ? <DCard testID="choice-soon" style={styles.soon}>
                 <StatusLine testID="choice-soon-label" color={colors.custom_timerAmber} label="Jald aa raha hai" />

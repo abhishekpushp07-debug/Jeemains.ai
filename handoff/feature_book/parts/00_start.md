@@ -2,7 +2,8 @@
 
 ### Owner ke liye (short)
 
-- Yeh **website ko dene wala hand-off, version 7** hai ({{TODAY}}). Version 6 ki saari baatein isme hain; **naya kya hai**, woh theek neeche ke box mein hai.
+- Yeh **website ko dene wala hand-off, version 8** hai ({{TODAY}}). Version 7 ki saari baatein isme hain; **naya kya hai**, woh theek neeche ke box mein hai.
+- **Naya (30 Nov), version 8:** chaar naye Part. **High chance** (Part 10: JEE Main page par har subject ke 100 important sawaal aur unke random mock), **Random sawaal, Zyada ×2 aur chapter ki apni ginti** (Part 11), **chaar levels aur tags pipeline** (Part 12), aur **Rank mein JEE Advanced + WBJEE, Matched ke Mocks, My Tests ke sections, Rapid Fire ka "PEN DOWN"** (Part 13). Website ko kya banana hai, har Part ke "Status" table mein likha hai.
 - **Naya (29 Nov): sawaalon ke tags** (Part 9). Super admin ka AI ek sawaal ko ek baar tag karega (topic, type, NCERT ki line, JEE Main mein aaya ya nahi…); woh sawaal jis bhi paper mein ho (AITS, chapter-wise, Student Choice, Misfire Mock), uske Analysis aur Solutions mein wahi tags dikhenge. Phone sirf 5 "shapes" jaanta hai; naya tag bina app update ke dikhega. Website ko **ek naya door** banana hai aur chapter-wise papers ke Analysis mein level aur chapter bhejna hai (Part 9.3, 9.4). App mein bana hua hai aur students ke liye **band** hai, jab tak ek TEST paper live par check na ho.
 - **Naya (29 Nov): JEE Main · 2027 Jan Attempt** (Part 8). Home par COMEDK ki jagah "2027 JAN ATTEMPT" tile; har shift (20–24 aur 28 Jan, din mein do) ka paper apna mock: pehle memory based, phir NTA official. Har paper ka apna All India rank aur Rank Card. Website ko **ek list door** aur papers banane hain (Part 8.3–8.6); dates, tile ke words aur expected rank app ke server par hain. Matched ke liye do nayi baatein: `test_kind` "matched", aur wahi shift ids (Part 8.8).
 - {{OWNER_PROD_LINE}}
@@ -24,7 +25,18 @@
 
 <div class="box" markdown="1">
 
-### New in version 7 ({{TODAY}}): all that a reader of version 6 needs
+### New in version 8 ({{TODAY}}): all that a reader of version 7 needs
+
+1. **High chance questions** (Part 10): three doors for the JEE Main page's 100 important questions a subject and their random mock (3–75 questions, equal by subject, the owner's time rule, no Dream College). The app shows "Jald aa raha hai" until the website's doors answer.
+2. **Random sawaal, Zyada ×2 and a chapter's own count** (Part 11): one word and one mode more in Student Choice's doors A and C.
+3. **The four levels and the tags pipeline** (Part 12): Easy 0–37, Medium 38–50, Hard 51–59, Extremely hard 60–100, decided by the website; what to send for chapter-wise tests, Student Choice and the AITS → Matched chain.
+4. **Part 13:** Rank's JEE Advanced and WBJEE (nothing to compute; routes to call), Matched's Mocks tab (send `mocks`; 75 at most, 25 a subject), `test_kind` on every My Tests row, Rapid Fire's new start words, and the owner's decision on chapter questions.
+
+</div>
+
+<div class="box" markdown="1">
+
+### New in version 7 (29 Nov 2026): all that a reader of version 6 needs
 
 1. **Question tags** (Part 9, new). The super admin's AI tags a question once; every paper that carries it shows the tags in its Analysis and Solutions, in five shapes the app already has (chip, table, highlight card, note, the JEE Main question it matched). **The website builds one new door** (Part 9.4, with the JSON) **and sends level and chapter in the analysis of every paper** (Part 9.3). Which tags exist can change later with no app update. Built, and switched off for students until one TEST paper is checked on live.
 2. **Two optional lines on the 2027 Jan Attempt screen** (Parts 8.3 and 9.7): `note` on a paper's row, `notice` at the top level. **Matched:** every item carries `n` (Part 9.7).

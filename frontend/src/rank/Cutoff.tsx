@@ -15,6 +15,8 @@ import { Chooser, useOnce, useTarget } from "./TargetMarks";
 import { CutoffList } from "./CutoffList";
 import { SAVED, useProfileSaves } from "./profile";
 import { track } from "@/src/jlTracker";
+import { isX, X_ITEMS, XExam } from "./xApi";
+import { XCutoff } from "./XLists";
 
 const CATS: Category[] = ["GEN", "EWS", "OBC-NCL", "SC", "ST"];
 /** One exam's choice. `text` is what is typed in the score box; `score` is the one the list is filtered by (null = show all). */
@@ -42,6 +44,7 @@ const ABOUT: Record<CutoffExam, string> = {
 export function Cutoff({ states }: { states: string[] }) {
   const [st, setSt] = useState<State>(DEFAULT);
   const [picker, setPicker] = useState<"key" | "state" | null>(null);
+  const [x, setX] = useState<XExam | null>(null); // JEE Advanced / WBJEE have their own panel
   const saves = useProfileSaves();
   useEffect(() => {
     storage.getItem<string | null>(SAVED.cutoff, null).then(raw => {
@@ -71,7 +74,9 @@ export function Cutoff({ states }: { states: string[] }) {
   useEffect(() => { if (shown && data) track("cutoff_search_completed", { exam: data.exam, by: data.by, rows: data.rows.length }); }, [shown]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return <>
-    <Switch prefix="cut-exam" value={exam} onChange={e => patch({ exam: e })} items={[{ key: "jee", label: "JEE Main" }, { key: "bitsat", label: "BITSAT" }, { key: "comedk", label: "COMEDK" }]} />
+    <Switch prefix="cut-exam" value={x ?? exam} onChange={e => { if (isX(e)) setX(e); else { setX(null); patch({ exam: e }); } }}
+      items={[{ key: "jee", label: "JEE Main" }, { key: "bitsat", label: "BITSAT" }, { key: "comedk", label: "COMEDK" }, ...X_ITEMS]} />
+    {x ? <XCutoff exam={x} /> : <>
     <ErrorBox error={lists.error ?? undefined} retry={lists.retry} testID="cut-options-error" />
     <Strip form title="Kiska cut off dekhna hai?" testID="cut-form">
       <Switch prefix="cut-by" value={p.by} onChange={by => pick({ by })} items={[{ key: "college", label: w.college.tab }, { key: "branch", label: w.branch.tab }]} />
@@ -100,6 +105,7 @@ export function Cutoff({ states }: { states: string[] }) {
       onChange={v => patch({ state: v[0] ?? null })} onClose={() => setPicker(null)} testID="cut-state-picker" />
     <CollegeSearch key={`${exam}-${p.by}`} visible={picker === "key"} title={w[p.by].pick} options={options} hint={w[p.by].hint} none={w[p.by].none}
       onPick={k => pick(p.by === "college" ? { college: k } : { branch: k })} onClose={() => setPicker(null)} testID="cut-pick-sheet" />
+    </>}
   </>;
 }
 

@@ -37,8 +37,10 @@ import { useShortlist } from "@/src/rank/shortlist";
 import { useCompareColleges } from "@/src/rank/colleges";
 import { ACCENTS, AccentContext } from "@/src/rank/accent";
 import { MotionWhile, ScreenMotion } from "@/src/motion";
+import { X_ITEMS, XExam } from "@/src/rank/xApi";
+import { XColleges } from "@/src/rank/XTools";
 
-type Exam = "jee" | "bitsat" | "comedk";
+type Exam = "jee" | "bitsat" | "comedk" | XExam;
 
 function summaryOf(b: FormBody) {
   const marks = b.rank === undefined && b.percentile === undefined;
@@ -170,22 +172,25 @@ export default function RankTab() {
         <View style={{ gap: 6 }}>
           <RuleTitle>JEELIVE.AI · Rank</RuleTitle>
           <T testID="rank-title" style={styles.title}>Rank & college predictor</T>
-          <T size={12.5} color={colors.muted}>JoSAA · CSAB · JAC Delhi · BITSAT · COMEDK, 2026 cutoffs</T>
+          <T size={12.5} color={colors.muted}>JoSAA · CSAB · JAC Delhi · BITSAT · COMEDK · JEE Advanced · WBJEE, 2026 cutoffs</T>
         </View>
         <ProfileBar states={meta?.states ?? []} />
         <View onLayout={e => { formTop.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height + space.lg; }}>
           <ToolGrid value={tool} onChange={tapTool} saved={saved.length} colleges={colleges.length} dreams={dreams.dreams.length} />
         </View>
 
-        {pane("rank", <RankPredictor onColleges={goColleges} />)}
+        {pane("rank", <RankPredictor onColleges={goColleges}
+          onX={e => { setExam(e); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false }); }} />)}
         {pane("cutoff", <Cutoff states={meta?.states ?? []} />)}
         {pane("target", <TargetMarks states={meta?.states ?? []} />)}
         {pane("compare", <Compare onGoCollege={() => openTool("college")}
           profile={{ category: form.category, female: form.female, pwd: form.pwd, state: form.state }} />)}
         {pane("dream", <DreamPanel onAdd={() => tapTool("college")} />)}
         {pane("college", <>
-        <Switch prefix="rank-exam" value={exam} onChange={setExam} items={[{ key: "jee", label: "JEE Main" }, { key: "bitsat", label: "BITSAT" }, { key: "comedk", label: "COMEDK" }]} />
+        <Switch prefix="rank-exam" value={exam} onChange={setExam} items={[{ key: "jee", label: "JEE Main" }, { key: "bitsat", label: "BITSAT" }, { key: "comedk", label: "COMEDK" }, ...X_ITEMS]} />
 
+        {examPane("adv", <XColleges exam="adv" />)}
+        {examPane("wb", <XColleges exam="wb" />)}
         {examPane("bitsat", <BitsatPanel onShortlist={() => setShortOpen(true)} />)}
         {examPane("comedk", <>
             <ErrorBox error={metaError ?? undefined} retry={loadMeta} testID="comedk-meta-error" />

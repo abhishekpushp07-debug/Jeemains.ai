@@ -4,6 +4,7 @@ import type { CardShare } from "@/src/shareCard";
 import { BitsatOut, ComedkOut, EstimateOut, fmt, fmtPct, fmtRange, RankResult, Seat } from "./api";
 import { LEVEL, TAG } from "./tones";
 import type { Saved } from "./shortlist";
+import type { XResult } from "./xApi";
 
 const ESTIMATE = "2026 ke data par estimate, guarantee nahi.";
 const invite = (link: string) => `Apna rank aur college free mein dekho 👉 ${link}`;
@@ -66,4 +67,10 @@ export function shareShortlist(list: Saved[], link: string): CardShare {
   const rest = [""];
   list.forEach((s, i) => rest.push(`${i + 1}. ${s.title} · ${s.sub}${s.tag ? ` (${TAG[s.tag].label})` : ""}`, `   ${s.line}`));
   return pack("JEELIVE-Shortlist.png", ["⭐ Meri college shortlist (JEELIVE.AI)", `${list.length} colleges, 2026 cutoff ke saath`], rest, link);
+}
+
+/** JEE Advanced / WBJEE: the rank card's lines (every rank list the student is on). */
+export function shareX(name: string, r: XResult, link: string): CardShare {
+  return pack("JEELIVE-Rank-Predictor.png", [`🎯 Mera JEELIVE.AI Rank Predictor · ${name} 2026`, r.summary,
+    ...(r.main ? [`${r.main.label}: ${fmtRange(r.main.range)}`] : [])], [...r.lines.slice(1).map(l => `${l.label}: ${fmtRange(l.range)}`), "", ESTIMATE], link);
 }

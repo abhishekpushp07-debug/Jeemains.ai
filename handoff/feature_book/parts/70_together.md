@@ -111,7 +111,8 @@ The list of 7.2 is not written from memory: when this book is built, every door 
 | `GET /choice/chapters/<id>/questions` | **(server)** Student Choice, door B | `?page=` | Part 1.6 |
 | `POST /choice/papers` | Student Choice, door C; the Misfire Mock (`mode: "misfire"`) | Part 1.6; Part 4.8 | Part 1.6; Part 4.8 |
 | `GET /my/misfire/mocks` | the Misfire Mock's list, asked only while door A says `"misfire": true` | `?page=` | Part 4.8 |
-| `GET /matched` | **(server)** Matched: the list, every 2 minutes | — | Part 2.4c |
+| `POST /high-chance/papers` | High chance: make a mock from the JEE Main page | `exam`, `request_key`, the student's choice | Part 10 |
+| `GET /matched` | **(server)** Matched: the list (and its `mocks`), every 2 minutes | — | Part 2.4c; Part 13.2 |
 | `GET /matched/<id>` | **(server)** Matched: one shift | — | Part 2.4c |
 | `GET /series/all-india-jee/leaderboard` | the whole-series leaderboard | `?q=` | Part 7.5 |
 | `GET /shift-papers` | **(server)** 2027 Jan Attempt: the list, every 2 minutes signed out; with the student's session when the screen is opened | — | Part 8.3 |

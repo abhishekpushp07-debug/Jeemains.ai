@@ -26,8 +26,10 @@ export function MatchedWith({ paper, kind, qid, width, open = false }: { paper?:
   const d = useCached<MatchedShift>(known && paper ? `matched.paper.${paper}` : null, getPaper(paper || ""), false).data;
   const hit = useMemo(() => d?.items.find(it => it.ours.some(o => o.qid === qid)), [d, qid]);
   if (!d || !hit) return null;
+  // A mock mixes shifts: each of its questions says its own day and shift.
+  const day = hit.day || d.day, shift = hit.shift || d.shift;
   return <View testID="matched-with" style={[cardStyles.panel, cardStyles.jee]}>
-    <SideHead label={`JEE MAIN ${yearOf(d.day)} MEIN AAYA`} tint={colors.custom_flame} detail={`${shortDay(d.day)} · Shift ${d.shift}${hit.n ? ` · Q${hit.n}` : ""}`} testID="matched-with-where" />
+    <SideHead label={`JEE MAIN ${yearOf(day)} MEIN AAYA`} tint={colors.custom_flame} detail={`${shortDay(day)} · Shift ${shift}${hit.n ? ` · Q${hit.n}` : ""}`} testID="matched-with-where" />
     <QuestionBlock key={qid} side={hit.jee} width={Math.max(1, width - 2 * BOX)} testID="matched-with-jee" open={open} paper={colors.custom_flameSoft} />
   </View>;
 }

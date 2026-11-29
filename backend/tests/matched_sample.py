@@ -1,7 +1,7 @@
 """Sample Matched shifts for the OWNER to look at on the preview (not part of the app, never run by a test).
 
-    python3 /app/backend/tests/matched_sample.py show    # publishes three sample shifts of 22 and 24 Jan 2027, and switches
-                                                         # Home's Matched card ON on this database (rf_meta matched:card)
+    python3 /app/backend/tests/matched_sample.py show    # publishes three sample shifts of 22 and 24 Jan 2027 and two sample
+                                                         # mocks, and switches Home's Matched card ON on this database (rf_meta matched:card)
     python3 /app/backend/tests/matched_sample.py hide    # takes them back (published: false) and gives the card back to
                                                          # the series' dates ("auto"). Nothing is deleted.
 
@@ -126,6 +126,15 @@ PAPER_QUESTIONS = ["9d8575c5-61fc-57a8-8457-cdddc8b28ebf", "8f97bb76-22ca-5f2b-9
 for _ours, _qid in zip((o for item in SHIFTS[PAPER_SHIFT] for o in item["ours"]), PAPER_QUESTIONS):
     _ours["question_id"] = _qid
 
+# Two sample mocks for the "Mocks" tab: the first names the same stand-in paper (so the whole way can be walked), the
+# second has no paper yet ("jald yahan khulega"). A real mock is made by the super admin from several shifts.
+MOCKS = {
+    "mock-sample-2027-1": {"number": 1, "title": "Matched Mock 1", "paper_id": PAPER, "shifts": list(SHIFTS),
+                           "counts": {"Physics": 25, "Chemistry": 25, "Mathematics": 25}, "question_ids": PAPER_QUESTIONS},
+    "mock-sample-2027-2": {"number": 2, "title": "Matched Mock 2", "paper_id": "", "shifts": ["2027-01-22-s2", "2027-01-24-s1"],
+                           "counts": {"Physics": 12, "Chemistry": 10, "Mathematics": 14}, "question_ids": []},
+}
+
 
 def main(what):
     env = dotenv_values(Path(__file__).resolve().parents[1] / ".env")
@@ -140,8 +149,11 @@ def main(what):
         for sid, items in SHIFTS.items():
             shifts.replace_one({"_id": sid}, {"_id": sid, "published": True, "sample": True, "asked": 75, "updated_at": int(time.time()), "items": items,
                                               **({"paper_id": PAPER} if sid == PAPER_SHIFT else {})}, upsert=True)
+        for mid, mock in MOCKS.items():
+            db.matched_mocks.replace_one({"_id": mid}, {"_id": mid, **mock, "published": True, "sample": True, "updated_at": int(time.time())}, upsert=True)
     elif what == "hide":
         shifts.update_many({"_id": {"$in": list(SHIFTS)}, "sample": True}, {"$set": {"published": False, "updated_at": int(time.time())}})
+        db.matched_mocks.update_many({"_id": {"$in": list(MOCKS)}, "sample": True}, {"$set": {"published": False, "updated_at": int(time.time())}})
     else:
         sys.exit(__doc__)
     print([(d["_id"], d.get("published"), len(d.get("items", []))) for d in shifts.find({"sample": True}, {"published": 1, "items": 1}).sort("_id", 1)],

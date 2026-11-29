@@ -37,6 +37,9 @@ DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SUBJECTS = ("Physics", "Chemistry", "Mathematics")
 LETTERS = "ABCDEF"
 MAX_SHIFTS, MAX_ITEMS, MAX_OURS, MAX_OPTIONS, MAX_IMAGES = 200, 150, 4, 6, 6
+# Matched mocks (the owner, 30 Nov 2026): several shifts' matched questions in one paper, 75 at most, 25 a subject at most.
+MOCK_QUESTIONS, MOCK_PER_SUBJECT, MAX_MOCKS, MAX_MOCK_SHIFTS = 75, 25, 100, 40
+MOCK_TENTHS = {"Physics": 24, "Chemistry": 16, "Mathematics": 32}  # minutes a question, in tenths
 PUBLIC = {"Cache-Control": "public, max-age=60"}
 SERIES_META = "matched:aits_last_day"
 SERIES_PATH = "series/all-india-jee"
@@ -143,12 +146,54 @@ def shown() -> dict:
     return {"published": True} if workspace.own() else {"published": True, "sample": {"$ne": True}}
 
 
+def _minutes(subjects) -> int:
+    """The owner's time rule (Physics 2.4, Chemistry 1.6, Mathematics 3.2 minutes a question), rounded up, 180 at most.
+    Worked in tenths of a minute, so 25 + 25 + 25 is exactly 180."""
+    tenths = sum(MOCK_TENTHS[s["name"]] * s["n"] for s in subjects)
+    return min(180, (tenths + 9) // 10)
+
+
+def shape_mock(doc):
+    """A Matched mock as the app shows it: the matched questions of several shifts in one ordinary paper of the website
+    (the owner, 30 Nov 2026: at most 75 questions, at most 25 a subject). None for a mock that breaks that rule, names a
+    subject that is not one of the three, or is not a mock at all: it is then never shown."""
+    if not isinstance(doc, dict) or not _id(doc.get("_id")):
+        return None
+    counts = doc.get("counts") if isinstance(doc.get("counts"), dict) else {}
+    if any(k not in SUBJECTS for k in counts):
+        return None
+    subjects = []
+    for name in SUBJECTS:
+        n = counts.get(name)
+        if n in (None, 0):
+            continue
+        if not _number(n, MOCK_PER_SUBJECT):
+            return None
+        subjects.append({"name": name, "n": n})
+    total = sum(s["n"] for s in subjects)
+    if not 1 <= total <= MOCK_QUESTIONS:
+        return None
+    raw = doc.get("shifts") if isinstance(doc.get("shifts"), list) else []
+    shifts = sorted({s for s in raw if isinstance(s, str) and re.match(SHIFT_ID, s)})[:MAX_MOCK_SHIFTS]
+    ids = doc.get("question_ids") if isinstance(doc.get("question_ids"), list) else []
+    number, minutes, stamp = _number(doc.get("number"), 999), _number(doc.get("minutes"), 180), doc.get("updated_at")
+    return {"id": doc["_id"], "number": number, "title": _text(doc.get("title"), 60) or (f"Matched Mock {number}" if number else "Matched Mock"),
+            "paper_id": _id(doc.get("paper_id")), "shifts": shifts, "subjects": subjects, "questions": total,
+            "minutes": minutes or _minutes(subjects), "marks": total * 4,
+            "updated_at": int(stamp) if isinstance(stamp, (int, float)) and not isinstance(stamp, bool) and stamp > 0 else 0,
+            "question_ids": list(dict.fromkeys(q for q in ids if _id(q)))[:MOCK_QUESTIONS]}
+
+
 async def load_index(db) -> dict:
-    """Every published shift, newest first, without its questions."""
+    """Every published shift, newest first, without its questions; and every published mock, the newest first, without
+    its question ids."""
     docs = await db.matched_shifts.find(shown()).sort("_id", -1).to_list(MAX_SHIFTS)
     shifts = [s for s in (shape_shift(d) for d in docs) if s]
-    return {"total": sum(s["matched"] for s in shifts), "updated_at": max((s["updated_at"] for s in shifts), default=0),
-            "shifts": [{k: v for k, v in s.items() if k != "items"} for s in shifts]}
+    rows = await db.matched_mocks.find(shown()).to_list(MAX_MOCKS)
+    mocks = sorted((m for m in (shape_mock(d) for d in rows) if m), key=lambda m: (-(m["number"] or 0), m["id"]))
+    return {"total": sum(s["matched"] for s in shifts), "updated_at": max([s["updated_at"] for s in shifts] + [m["updated_at"] for m in mocks], default=0),
+            "shifts": [{k: v for k, v in s.items() if k != "items"} for s in shifts],
+            "mocks": [{k: v for k, v in m.items() if k != "question_ids"} for m in mocks]}
 
 
 async def load_shift(db, shift_id: str):
@@ -157,10 +202,26 @@ async def load_shift(db, shift_id: str):
 
 
 async def load_paper(db, paper_id: str):
-    """The shift whose real paper this is (the newest, should two name the same paper)."""
+    """The shift whose real paper this is (the newest, should two name the same paper), else the mock whose paper it is."""
     doc = await db.matched_shifts.find_one({"paper_id": paper_id, **shown()}, sort=[("_id", -1)])
     shift = shape_shift(doc) if doc else None
-    return shift if shift and shift["paper_id"] == paper_id else None
+    return shift if shift and shift["paper_id"] == paper_id else await load_mock_paper(db, paper_id)
+
+
+async def load_mock_paper(db, paper_id: str):
+    """A mock's paper, in a shift's shape, for the test player and the solutions: the matched questions of its shifts
+    whose question of ours is in the mock, each with its own day and shift (a mock mixes shifts)."""
+    doc = await db.matched_mocks.find_one({"paper_id": paper_id, **shown()}, sort=[("_id", -1)])
+    mock = shape_mock(doc) if doc else None
+    if not mock or mock["paper_id"] != paper_id or not mock["shifts"]:
+        return None
+    want = set(mock["question_ids"])
+    docs = await db.matched_shifts.find({"_id": {"$in": mock["shifts"]}, **shown()}).to_list(MAX_MOCK_SHIFTS)
+    items = [{**it, "day": s["day"], "shift": s["shift"]} for s in sorted((x for x in (shape_shift(d) for d in docs) if x), key=lambda x: x["id"])
+             for it in s["items"] if any(o["qid"] in want for o in it["ours"])]
+    last = mock["shifts"][-1]
+    return {"id": mock["id"], "day": last[:10], "shift": int(last[-1]), "asked": None, "matched": len(items), "paper_id": paper_id,
+            "paper_questions": mock["questions"], "subjects": mock["subjects"], "updated_at": mock["updated_at"], "items": items}
 
 
 def make_router(db):
@@ -362,7 +423,32 @@ async def sync_site(db, client) -> bool:
         await db.matched_shifts.update_many({"_id": {"$in": gone}, "source": "website"}, {"$set": {"published": False, "synced_at": now}})
     if data.get("card") in MODES:  # the super admin's switch for Home's card
         await db.rf_meta.update_one({"_id": CARD_META}, {"$set": {"value": data["card"], "ts": now, "by": "website"}}, upsert=True)
+    if isinstance(data.get("mocks"), list):  # a website that does not send the word yet leaves our mocks as they are
+        await sync_mocks(db, data["mocks"], now)
     return True
+
+
+MOCK_FIELDS = ("number", "title", "paper_id", "shifts", "counts", "question_ids", "minutes", "updated_at")
+
+
+async def sync_mocks(db, rows: list, now: float):
+    """The website's mocks come whole in its list (each one is small) and are written here when new or changed. Never
+    deleted: a mock the website no longer lists is hidden (`published: false`). Only `source: "website"` documents are
+    touched, and a mock that breaks the owner's rule (shape_mock) is not kept at all."""
+    live = {}
+    for row in rows[:MAX_MOCKS]:
+        if isinstance(row, dict) and _id(row.get("id")) and shape_mock({**row, "_id": row["id"]}):
+            live[row["id"]] = row
+    ours = {d["_id"]: d async for d in db.matched_mocks.find({"source": "website"}, {"updated_at": 1, "published": 1})}
+    for mid, row in live.items():
+        have, stamp = ours.get(mid), row.get("updated_at")
+        if have and have.get("published") and stamp is not None and have.get("updated_at") == stamp:
+            continue
+        await db.matched_mocks.update_one({"_id": mid}, {"$set": {**{k: row.get(k) for k in MOCK_FIELDS}, "published": True, "source": "website", "synced_at": now},
+                                                         "$unset": {"sample": ""}}, upsert=True)
+    gone = [mid for mid, d in ours.items() if mid not in live and d.get("published")]
+    if gone:
+        await db.matched_mocks.update_many({"_id": {"$in": gone}, "source": "website"}, {"$set": {"published": False, "synced_at": now}})
 
 
 async def watch_site(db, client):

@@ -56,11 +56,12 @@ export function Switch<K extends string>({ items, value, onChange, prefix }: {
   items: { key: K; label: string }[]; value: K; onChange: (k: K) => void; prefix: string;
 }) {
   const a = useAccent();
-  return <View accessibilityRole="tablist" style={styles.switch}>
+  const wrap = items.length > 3;
+  return <View accessibilityRole="tablist" style={[styles.switch, wrap && styles.switchWrap]}>
     {items.map(it => {
       const on = it.key === value;
       return <Press key={it.key} testID={`${prefix}-${it.key}`} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={it.label}
-        onPress={() => onChange(it.key)} scaleTo={0.98} style={[styles.switchItem, on && styles.switchOn, on && a && { borderColor: a.line, backgroundColor: a.soft }]}>
+        onPress={() => onChange(it.key)} scaleTo={0.98} style={[styles.switchItem, wrap && styles.switchItemWrap, on && styles.switchOn, on && a && { borderColor: a.line, backgroundColor: a.soft }]}>
         <T w={on ? "bold" : "semibold"} size={13.5} color={on ? (a ? a.text : colors.onSurface) : colors.muted} numberOfLines={1}>{it.label}</T>
       </Press>;
     })}
@@ -208,6 +209,9 @@ const styles = StyleSheet.create({
   caps: { letterSpacing: 3 },
   switch: { flexDirection: "row", padding: 4, gap: 4, borderRadius: radius.pill, backgroundColor: colors.custom_card, borderWidth: 1, borderColor: colors.custom_cardLine },
   switchItem: { flex: 1, minWidth: 0, minHeight: 44, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: 6, borderWidth: 1, borderColor: colors.custom_clear },
+  // Five exams: three on the first row, two on the second, so no name is cut on a small phone.
+  switchWrap: { flexWrap: "wrap", borderRadius: 26 },
+  switchItemWrap: { flexBasis: "30%", flexGrow: 1 },
   switchOn: { backgroundColor: colors.custom_cardRaised, borderColor: colors.custom_rankSilverLine },
   tag: { borderRadius: radius.pill, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 2, alignSelf: "flex-start" },
   toggle: { minHeight: 44, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.custom_cardLineStrong, backgroundColor: colors.custom_cardRaised, flexDirection: "row", alignItems: "center", gap: 4 },

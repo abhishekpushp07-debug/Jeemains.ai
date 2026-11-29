@@ -55,7 +55,7 @@ class _Meta:
 
 
 def _fake_db(shifts, card):
-    return type("Db", (), {"matched_shifts": _Shifts(list(shifts)), "rf_meta": _Meta(card)})()
+    return type("Db", (), {"matched_shifts": _Shifts(list(shifts)), "matched_mocks": _Shifts([]), "rf_meta": _Meta(card)})()
 
 
 # ------------------------------- workspace.own() edge cases ------------------------------- #
