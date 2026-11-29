@@ -280,7 +280,7 @@ type MockIn = { id: string; exam?: string | null; score: number; maximum: number
 /** Papers that are never a full mock, however long: a chapter test, a Student Choice paper, a Misfire Mock (made of
  *  the student's own mistakes) (the owner's rule, 26 Nov 2026: the Dream College meter runs on real full mocks only) and
  *  a Matched paper (the owner's rule, 29 Nov 2026). `kind` = the paper's test_kind. */
-const NEVER_FULL = ["chapter", "choice", "misfire", "matched"];
+const NEVER_FULL = ["chapter", "choice", "misfire", "matched", "high_chance"];
 /** As long as a full paper: the full paper's question count (90% or more) and at least half its marks. */
 function fullLength(m: { exam?: string | null; maximum: number; questions?: number | null }) {
   const exam = examOf(m.exam);

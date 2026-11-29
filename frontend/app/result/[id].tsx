@@ -23,7 +23,7 @@ import { usePieceZoom } from "@/src/assets/pieceZoom";
 import { PieceQuestion } from "@/src/components/Pieces";
 import { SubjectTabs, QuestionGrid } from "@/src/components/player/SubjectNavigation";
 import { isResultLocked, unlockResult } from "@/src/mission/gate";
-import { ShareGate } from "@/src/mission/ShareGate";
+import { MarksFirst } from "@/src/mission/MarksFirst";
 import { DreamMeter } from "@/src/dream/DreamMeter";
 import { DreamCheerHost } from "@/src/dream/DreamCheer";
 import { ShiftRankCard } from "@/src/shift/RankCard";
@@ -440,7 +440,9 @@ export default function Result() {
       router.push(`/attempt/${next.id}`);
     } catch (e: any) { setRetryErr(e.message); setRetry("ask"); }
   }
-  // A fresh submission shows the Mission card first ("Share to view results"); the result keeps loading behind it.
+  // A fresh submission shows its marks first, then the Mission card as a pop-up (src/mission/MarksFirst.tsx); whatever
+  // the student does there, the Analysis opens and the lock goes. Until the marks are out (still being made, or released
+  // later) the page shows its own card, as for any result.
   const [gate, setGate] = useState<"checking" | "locked" | "open">("checking");
   useEffect(() => { let live = true; isResultLocked(id!).then(l => { if (live) setGate(l ? "locked" : "open"); }); return () => { live = false; }; }, [id]);
   // Opened straight from an All India day: back goes up to the AITS Analysis list (then that list's back reaches the series page).
@@ -459,8 +461,7 @@ export default function Result() {
     return () => sub.remove();
   }, [fromParam, returning, router]));
   if (gate === "checking") return <View testID="result-screen" style={{ flex: 1, backgroundColor: colors.surface }} />;
-  if (gate === "locked") return <ShareGate title={r?.title} stage={ready || !r ? "ready" : r.status === "embargoed" ? "sealed" : status === 202 ? "grading" : "ready"}
-    onBack={leave} onOpen={() => { void unlockResult(id!); setGate("open"); }} />;
+  if (gate === "locked" && ready) return <MarksFirst r={r} onBack={leave} onOpen={() => { void unlockResult(id!); setGate("open"); }} />;
   const s = ready ? r.summary : null;
   const exam = ready ? examOf(r.exam) : null;
   // Full mocks only (the same rule recordMock uses): the Dream meter says how far each dream college is after this mock.

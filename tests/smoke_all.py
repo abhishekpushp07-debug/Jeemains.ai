@@ -28,7 +28,7 @@ SCREENS = [
     ("Streak share", "/series-share?id=streak", "aits-share-card"),
     ("Misfire", "/misfire", "misfire-screen"),
     ("PYQ papers", "/pyq", "pyq-screen"),
-    ("JEE Main hub", "/exam/jee-main", "exam-hub-title"),
+    ("JEE Main page", "/exam/jee-main", "jee-high-chance"),
     ("Catalogue", "/catalogue", "catalogue-list"),
     ("Result of a finished paper", "/result/" + REAL_ATTEMPT, "result-screen"),
     ("Account", "/account", "account-header"),

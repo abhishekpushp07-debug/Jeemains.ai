@@ -11,7 +11,8 @@ import { ShareOutcome, shareMission, watchReturn } from "./share";
 type CardRef = React.RefObject<React.ComponentRef<typeof View> | null>;
 
 /** Shares the card with `caption`. `onShared` runs once the student is back from WhatsApp (or the other app), at most
- *  3 seconds after the share where the app never leaves; never when the share sheet was closed without sending. */
+ *  3 seconds after the share where the app never leaves; never when the share sheet was closed without sending (the
+ *  result's pop-up then opens the Analysis itself: ShareGate.tsx). */
 export function useMissionShare(card: CardRef, caption: string, onShared?: () => void) {
   const [busy, setBusy] = useState(false), [note, setNote] = useState("");
   const share = async (toWhatsApp: boolean) => {
@@ -22,8 +23,8 @@ export function useMissionShare(card: CardRef, caption: string, onShared?: () =>
       let out: ShareOutcome;
       try { out = await shareMission(card, toWhatsApp, caption); }
       catch { await sendWhatsApp(caption); out = { shared: true, away: true, note: "" }; } // the picture could not go out: the message with the link
-      if (!out.shared) { if (onShared) setNote("Share pura nahi hua. Result dekhne ke liye ek baar share karo."); return; }
-      if (onShared && out.away) { setNote("WhatsApp par bhej kar wapas aao, result yahin khul jaayega."); await trip.back(); }
+      if (!out.shared) return;
+      if (onShared && out.away) { setNote("WhatsApp par bhej kar wapas aao, Analysis yahin khul jaayega."); await trip.back(); }
       setNote(out.note);
       onShared?.();
     } catch { setNote("Share nahi khula. Dobara try karo."); buzz("error"); }

@@ -10,6 +10,7 @@ Where things live:
   choice.py     - Student Choice: the question bank a student builds a paper from (public read, from the website)
   shift_papers.py  - JEE Main 2027 Jan / Apr Attempt: every shift as its own mock
   question_tags.py - the website's tags on a paper's questions, shaped for the phone's five shapes (public read)
+  high_chance.py - High chance questions: the website's bank and a subject's questions for the JEE Main page (signed in)
   everything else (duels, cups, daily, gangs, rank, ...) keeps its own module with a make_router() factory."""
 from database import client, db  # first: loads backend/.env for every module below
 
@@ -30,6 +31,7 @@ import ceo_api
 import choice
 import class_levels
 import db_setup
+import high_chance
 import health_alerts
 import health_panel
 import health_stats
@@ -126,6 +128,7 @@ api.include_router(class_levels.router)
 api.include_router(rf_bank.make_router(db, rf_user))
 api.include_router(matched.make_router(db))
 api.include_router(choice.make_router(db, jl_proxy.client))
+api.include_router(high_chance.make_router(db, jl_proxy.client))
 api.include_router(shift_papers.make_router(db, jl_proxy.client))
 api.include_router(question_tags.make_router(db, jl_proxy.client))
 app.include_router(api)

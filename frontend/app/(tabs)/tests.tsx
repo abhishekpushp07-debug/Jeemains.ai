@@ -34,7 +34,7 @@ const STATUS_LABEL: Record<string, string> = {
   active: "In progress", expired: "Time expired · finish grading", embargoed: "Result sealed", completed: "Scored", grading: "Preparing result",
 };
 // The kind of paper after the exam's name ("JEE Main · Shift paper"); an ordinary paper shows the exam alone.
-const KIND_WORD: Record<string, string> = { misfire: "Misfire Mock", shift: "Shift paper", matched: "Matched" };
+const KIND_WORD: Record<string, string> = { misfire: "Misfire Mock", shift: "Shift paper", matched: "Matched", high_chance: "High chance" };
 // Kept at module level so returning to this tab restores the same view.
 const memo = { tab: "completed" as Tab, q: "", exam: "" };
 
