@@ -1,267 +1,185 @@
-# JEELIVE.AI — plan: result par pehle marks, JEE Main ka naya page, High chance questions, aur baaki kaam
+# JEELIVE.AI: one complete list of the website's remaining work
 
-Test ke baad student ko pehle marks dikhte hain; Mission card ek pop-up ban jata hai, jise share kiye bina bhi Analysis khulta hai.
-JEE Main ke page par "High chance questions" ka bada button aur 6 box aate hain; sawaal aur paper website deti hai, app unhe maangta aur dikhata hai.
+One English document that lists everything the jeelive.ai website still has to build or answer for the app, grouped by feature. Each item shows its latest status and the exact file where its full details are.
+The owner can forward it to the website team unchanged. The team can build from it without missing anything, and the owner can check at a glance what is pending.
 
-Yeh plan pichhle plan ki jagah leta hai. Pichhle plan ka Phase 1 preview mein ban chuka hai; uska bacha hua kaam yahan Phase 2 mein likha hai.
+## Who it's for
 
-## Kiske liye
-
-- **JEE Main ke students**: result turant; sabse zaroori sawaalon ka mock apni ginti se.
-- **Owner**: preview mein dekh kar haan ya na kehta hai; Publish aur store build usi ke kehne par.
-- **Website ki team**: High chance ke sawaal aur paper wahi banati hai; uske liye ek nayi requirement file.
+- **The website team** builds from the list and replies with one word for each line.
+- **The owner** forwards the list and sees what is pending, what is urgent and what is waiting for his own decision. He also learns where to read the details.
 
 ## Core features and experience
 
-### 1. Result: pehle marks, phir Mission card ka pop-up
+### 1. One file, in one place
 
-Aaj submit ke baad poori screen par Mission card aata hai aur share kiye bina result nahi khulta. Naya kram:
+- The list goes into the existing website work list. The file name, the download type and its place on GitHub all stay the same, so the website team keeps one list. Everything from the 28 Nov list is carried in and nothing is dropped.
+- **Where to read the details on GitHub** (after the owner presses "Save to GitHub"):
+  - The list: `handoff/website_work/JEELIVE_Website_Work_List.md`
+  - The detail notes, in the same folder:
+    - High chance
+    - Random sawaal
+    - Tags pipeline (four levels)
+    - 2027 Jan Attempt
+    - Rank / Matched mocks / My Tests
+  - The Feature Book: `handoff/feature_book/` (`BOOK.md` and the PDF)
+- A new download link for the list, valid for 3 days.
+- A short point-wise summary of the same list in the chat, in simple English.
 
-- Submit ke turant baad **marks** dikhte hain: score, sahi / galat / chhode, accuracy, subject-wise marks.
-- Us screen par **"View Analysis"** do jagah likha hota hai: neeche bada button, upar ek chhoti patti jo 5 second mein bharti hai.
-- Button dabane par, ya **lagbhag 5 second baad apne aap**, Mission card ka pop-up khulta hai.
-- Pop-up mein: Mission card, laal button "Share karke Analysis dekho", "Doosre app se share karo", aur **"Abhi nahi, Analysis dikhao"**. "Abhi nahi" pehli baar se hi hota hai.
+### 2. The top of the list
 
-| Student kya karta hai | Kya hota hai |
+- **Read this first** covers four points:
+  - The website owns the questions, papers, attempts and results. The app only asks for them and shows them.
+  - After the store build, phones get no update until July 2027. Every door shape has to be agreed before that build.
+  - Live checks use TEST accounts only.
+  - Nothing is ever deleted.
+- **Deadlines with dates:**
+  - The whole-series AITS leaderboard, before 9 Dec 2026.
+  - Matched and the 2027 Jan Attempt paper list, before the first JEE Main shift on 20 Jan 2027.
+  - Account deletion, before the store submission.
+- **Counts:** how many features there are and how many items are open.
+
+### 3. One block for each feature
+
+Every block uses the same five labels:
+
+| Label | What it says |
 | --- | --- |
-| Share karke wapas aata hai | "Shukriya!" aur Analysis khulta hai |
-| Share shuru karke cancel kar deta hai | Analysis khulta hai |
-| "Abhi nahi" dabata hai | Analysis khulta hai |
-| Phone ka back dabata hai, ya pop-up ke bahar | Analysis khulta hai |
-| Pop-up ka jawab diye bina result se bahar chala jata hai | agli baar wahi result phir marks se shuru hota hai aur pop-up phir aata hai |
+| What to build | each door (method and path), each field, each rule and limit, in short |
+| Status | the last known state, with its date, and whether it is live or only on the website's preview |
+| When it is done, the app… | whether it opens by itself, needs nothing, or needs a small change on the app's server |
+| Deadline | only when there is one |
+| Full detail | the file and section to read |
 
-- Ek result par pop-up ek hi baar aata hai. Jawab ke baad woh result seedha Analysis par khulta hai, jaise aaj.
-- Result abhi ban raha ho, ya baad mein khulna ho (jaise AITS ka live din): page apna aaj wala card dikhata hai. Marks aate hi yahi kram chalta hai.
-- Kahan lagta hai: har paper ka result (mock, PYQ, chapter test, Student Choice, Misfire Mock, shift paper, Matched, AITS, High chance).
-- Rapid Fire ka result aur phone par rakhe (offline) result nahi badalte.
+The features, in this order:
 
-### 2. JEE Main ka page, naya roop
+1. **Account and sign-in:**
+   - `display_name` in the sign-in answers
+   - a way to delete an account
+   - two test students
+   - "Meri details" kept with the account
+   - answers about load testing
+2. **Chapter-wise tests:**
+   - time set by the subject rule, at most 180 minutes
+   - Class 11 / 12 mark on each chapter, following the app's own list
+   - 100 rows a page
+   - chapter questions: in their real chapters, or else three groups of 50 (for example Organic mix 1, 2, 3)
+3. **Student Choice:**
+   - doors A, B and C
+   - Random sawaal
+   - "Zyada ×2"
+   - a chapter's own count
+   - new questions first
+4. **Misfire Mock:** only what is still open, if anything.
+5. **High chance questions (JEE Main):** the three doors and their rules.
+6. **Four levels and question tags:**
+   - each question's level in the Analysis, keeping the three old level names for older phones
+   - one chapter name everywhere
+   - the tags door
+   - the later tags pipeline
+7. **Matched:**
+   - the two public doors
+   - one paper for each shift
+   - the super admin page
+   - the matching machine
+   - the new mocks list: at most 75 questions, at most 25 per subject
+8. **JEE Main 2027 Jan Attempt:** the shift paper list, with the four levels on each row.
+9. **All India Test Series:**
+   - the whole-series leaderboard, in the app and on the website's own series page
+   - optional: a day-by-day view and comparing with a friend
+10. **My Tests:**
+    - the paper's kind on every row
+    - optional: a filter by kind
+    - 100 rows a page
+11. **PYQ pictures:** an empty part comes back as a "try again" answer, never as an empty success, and is never cached.
+12. **Rank:**
+    - the website's own Rank page, moved from its preview to live
+    - JEE Advanced and WBJEE: nothing to build. The website may reuse the app's Rank service.
+13. **The website's own pages:**
+    - the differences in the owner's 10 screenshots
+    - the Rapid Fire button that opens Google Play
+    - chapter-test time and the leaderboard on the website's own pages
 
-Upar se neeche:
+### 4. Waiting for the owner (the website builds nothing until he decides)
 
-1. Page ka naam aur back, jaise aaj.
-2. Bada button **"High chance questions"**; neeche chhoti line "questions based on highly repetitive concepts".
-3. **6 box, 2 × 3**, Home ke box jaise:
+These are kept separate from the website's work. Each one shows the default its note was written with:
 
-| # | Box | Chhoti line | Dabane par |
-| --- | --- | --- | --- |
-| 1 | PYQ | pyq papers | PYQ papers ka aaj wala page |
-| 2 | CHAPTER WISE | chapter-wise practice | chapter-wise tests ka aaj wala page |
-| 3 | PHY 100 | high chance · high repetitive concepts | Physics ke high chance sawaal |
-| 4 | CHEM 100 | high chance · high repetitive concepts | Chemistry ke high chance sawaal |
-| 5 | MATHS 100 | high chance · high repetitive concepts | Maths ke high chance sawaal |
-| 6 | AITS | 50 mocks | All India series ka wahi page jo Home ke bade card se khulta hai |
+- colour
+- Student Choice and Matched on the website itself
+- Class 11 / 12 tabs on the website
+- made papers longer than 3 hours
+- the shortest chapter-test time
+- whether Matched counts in the Dream College meter
+- daily limits for made papers
+- a Class 11 mock
+- the level for PYQ and BITSAT papers
+- the final tag list
 
-4. Sabse neeche ek patli line "Results & history".
+### 5. Already done (nothing to build)
 
-- Hat-ta hai: upar ka bada card ("real papers. better preparation."), "PYQ & practice" ki list, neeche ka chhota note.
-- Website par PYQ ya Chapter wise chhupaya jaye to uska box bhi hat jata hai, jaise aaj.
-- BITSAT aur COMEDK ke page nahi badalte.
+A short list of the website's finished work, so the team can see it is on record. One example is the Misfire Mock, which was checked end to end on live.
 
-### 3. "High chance questions": teeno subject ka mock
+### 6. How to report back
 
-- Button dabane par sheet khulti hai: **kitne sawaal?** Jaldi ke button 10, 15, 30, 45, 60, 75; ya 3 se 75 tak koi bhi ginti.
-- Sawaal Physics, Chemistry aur Maths se **barabar** aate hain (bacha hua pehle Physics, phir Chemistry: 10 = 4 + 3 + 3).
-- Sheet banane se pehle dikhati hai: subject-wise ginti, time, poore marks.
-- "Mock banao" → jeelive.ai paper banata hai → paper ka page → wahi player, wahi result, wahi Analysis aur Solutions.
-
-### 4. PHY 100, CHEM 100, MATHS 100: ek subject, do raaste
-
-Box dabane par us subject ka page khulta hai, do raaston ke saath:
-
-| Raasta | Student kya karta hai |
-| --- | --- |
-| **Random** | sirf ginti batata hai (1 se 75); sawaal usi subject ke high chance sawaalon se aate hain |
-| **Sawaal khud chuno** | us subject ke sawaalon ki list dekhta hai (bina options, chapter ke naam ke saath), 1 se 75 tick karta hai |
-
-Dono mein "Mock banao" ke baad sab kuch wahi hai jo kisi bhi paper mein hota hai.
-
-### 5. Ginti, time aur marks
-
-- **Ek mock mein 75 sawaal tak. Time 3 ghante tak.**
-- Time purane rule se: Physics 2.4, Chemistry 1.6, Maths 3.2 minute per sawaal, upar round. Rule 3 ghante se upar jaye to time 3 ghante par ruk jata hai; ginti nahi ghat-ti.
-
-| Mock | Time |
-| --- | --- |
-| Teeno subject, 30 sawaal (10 + 10 + 10) | 1 ghanta 12 min |
-| Teeno subject, 75 sawaal (25 + 25 + 25) | 3 ghante |
-| Physics, 75 | 3 ghante |
-| Chemistry, 75 | 2 ghante |
-| Maths, 56 | 3 ghante |
-| Maths, 75 | 3 ghante (rule 4 ghante deta; ruk jata hai) |
-
-- Marks: sahi +4, galat −1, chhoda 0.
-- Random mein pehle woh sawaal aate hain jo student ne kisi High chance mock mein abhi tak nahi kiye.
-
-### 6. Jab tak website sawaal nahi bhejti
-
-- Bada button aur teeno subject box **dikhte hain, "Jald aa raha hai" ke nishaan ke saath**. Dabane par ek chhota sandesh aata hai; koi mock nahi banta.
-- Website jis din "haan" bhejti hai, usi din yeh **apne aap khul jate hain, app update ke bina**.
-- Ek subject ke sawaal pehle aa jayein to uska box pehle khulta hai. Bada button teeno subject aane par khulta hai.
-- PYQ, Chapter wise aur AITS ke box hamesha khule rehte hain.
-
-### 7. Showcase (owner ke preview mein)
-
-- Sab kuch khula dikhta hai, namoone ke sawaalon ke saath, **"PREVIEW"** likh kar: bada button, ginti ki sheet, subject ka page, sawaalon ki list.
-- Page par ek chhota "PREVIEW" button dono roop dikhata hai: khula hua, aur "Jald aa raha hai" wala. Yeh button students ke app mein nahi hota.
-- "Mock banao" asli maang website ko bhejta hai. Website abhi mana karegi; app wahi baat dikhata hai aur **koi nakli paper nahi banata**.
-
-### 8. Website se kya maanga jata hai (nayi requirement file)
-
-- Har subject ke high chance sawaal (owner ke diye hue 100-100) website par lagana.
-- Ek chhota jawab jo batata hai ki kis subject ke kitne sawaal taiyaar hain.
-- Ek subject ke sawaalon ki list: bina options, bina answer.
-- Paper banana, teen tarah se: teeno subject ki ginti se; ek subject ki ginti se; ek subject ke chune hue sawaalon se.
-- Niyam: 1 se 75 sawaal; +4 / −1 / 0; time upar wale rule se, 3 ghante tak; pehle naye sawaal; ek maang par ek hi paper; paper par "High chance" ka naam.
-- File ke saath naya download link; website ki kaam-list mein yeh kaam judta hai.
-
-### 9. Jo nahi chheda jata
-
-Player, time aur marks ka hisaab, entry screen, Analysis aur Solutions ke andar ka sab kuch, Student Choice, Random sawaal, Misfire, Rapid Fire, wallet, AITS ka page, Dream College, 2027 Jan Attempt, Matched, Rank aur Rank Cards, Mission tab ka card. Jo hisse yeh dekhte hain ki result khula ya nahi (jaise Offline Misfire), wahi nishaan padhte rehte hain.
+- One word for each line: done, in work, or not started.
+- For each "done": live or preview, and since when (UTC).
+- Any change to a door's path or shape is told in writing before it is made.
 
 ## User flow
 
-**Result**
-1. Paper submit → result page par marks.
-2. "View Analysis" dabao, ya 5 second ruko → Mission card ka pop-up.
-3. Share karo ya "Abhi nahi" → Analysis.
+1. The owner opens the download link (or GitHub) and reads the top and the block headings.
+2. He forwards the file to the website team's chat.
+3. The website team builds and replies with one word for each line.
+4. The app side updates the statuses and runs one live check with a TEST account for each finished feature.
 
-**High chance, teeno subject**
-1. Home → JEE MAIN → "High chance questions".
-2. Ginti chuno → sheet par subject-wise ginti, time, marks.
-3. "Mock banao" → paper ka page → paper do → result.
+## UI/UX feel (of the document)
 
-**High chance, ek subject**
-1. Home → JEE MAIN → PHY 100 (ya CHEM 100, MATHS 100).
-2. "Random": ginti chuno. Ya "Sawaal khud chuno": list se tick karo.
-3. "Mock banao" → paper ka page → paper do → result.
-
-## UI/UX feel
-
-- **Bada button**: baby pink aur blood red, gloss ke saath. Kinare par milte-julte rang ghoomte rehte hain (rose, blood red, safed, halka gold). Ek halki roshni ki kiran ek kone se saamne wale kone tak tirchhi chalti hai. Misfire ke "Naya mock banao" button ki tarah, usi size ka.
-- **Likhawat** blood red / gehre maroon mein, taaki halke gulabi par saaf padhi jaye.
-- **6 box** Home ke box jaise: gol icon, bade akshar ka naam, neeche chhoti line. "Jald aa raha hai" kone ki laal patti par likha hota hai.
-- **Marks ki screen** saaf aur shaant: bada score, teen ginti, subject-wise patti. Koi ghoomta hua loader nahi.
-- **Pop-up** neeche se uthta hai aur lagbhag poori screen leta hai, kyunki card bada hai; peeche marks dhundhle dikhte hain. Royal night blue, jaise aaj ki Mission screen.
-- Jis phone par motion kam rakha gaya hai, wahan button aur kiran sthir rehte hain.
-- 320 chaudi screen par koi naam ya ginti nahi kat-ti; har button ungli ke laayak.
-- **Wazan**: koi nayi library, picture, font ya sound nahi; sirf code.
+- Plain English and short sentences. Hinglish appears only where it is the student's on-screen text, for example "Zyada ×2".
+- Every block has the same five labels. Every door is written in full, as a method and a path.
+- Easy to read on a phone: short tables, no wide tables.
+- Exact numbers and rules, never "about".
+- Nothing invented: every line comes from an existing note. Anything not checked says "not checked".
 
 ## Implementation phases
 
-### Phase 1 — abhi banta hai, sirf preview mein
+### Phase 1: now
 
-Chhote alag pockets; ek poora hone ke baad agla:
+- Collect every pending request from:
+  - all the website notes
+  - the 28 Nov list
+  - the Feature Book's list of doors that were asked for but not built
+- Refresh the statuses with a check on live jeelive.ai using a TEST account. The check only signs in and reads: nothing is written and no paper is started.
+- Write the list, then check it line by line against the notes:
+  - every request appears exactly once
+  - every door that was asked for but not built appears
+- Make the download link, write the chat summary and confirm the GitHub location.
+- No app code changes, no server changes, no Publish, build or deployment.
 
-1. Result: pehle marks, "View Analysis", 5 second baad Mission card ka pop-up.
-2. JEE Main ka page: bada button aur 6 box.
-3. High chance: website ka "haan / na" padhna, "Jald aa raha hai" ka roop, ginti ki sheet, teeno subject ke mock ki maang.
-4. Subject ka page: Random aur "Sawaal khud chuno".
-5. Showcase: namoone, "PREVIEW" button.
-6. Website ke liye requirement file, download link, kaam-list ka badlav.
+### Phase 2: when the website replies
 
-Students ko kuch naya nahi dikhta. Publish, deployment ya store build nahi hota.
+- Update the statuses.
+- Run one live check with a TEST account for each finished feature, then mark it done in the list.
 
-### Phase 2 — baaki kaam (jo bacha hai), owner ke kehne par
+### Phase 3: before the store build
 
-Haalat aakhri jaanch (28–29 Nov 2026) ki hai.
+- A final check of every door shape that the phone build reads, because phones cannot change until July 2027.
+- Any difference is fixed on the app's server or written down.
+- Then the owner decides on Publish and the build.
 
-**A. Website ko banana hai; app taiyaar hai aur intezaar mein hai**
+## Assumptions
 
-| Kaam | Aakhri haalat |
-| --- | --- |
-| High chance: sawaal, list, paper (is plan se) | abhi maanga jayega |
-| Random sawaal: paper banana, "Zyada ×2", chapter ki pakki ginti, pehle naye sawaal | website mana karti hai, kuch nahi banta |
-| 4 level: har sawaal ka level Analysis mein; shift card par level ki ginti | nahi bheja jata |
-| Tags ka darwaza | bana nahi |
-| Matched: do darwaze, Super Admin page, milane wali machine | bana nahi |
-| 2027 Jan Attempt ke shift papers ka darwaza | bana nahi |
-| Poori series ka AITS leaderboard (9 Dec tak chahiye) | bana nahi |
-| Chapter test ka time rule se (3 ghante tak) | sab test 60 min |
-| Account delete karne ka raasta (Play Store aur App Store ke liye zaroori) | nahi hai |
-| PYQ ki pictures ki galti | website ke preview par theek, live par nahi |
-| Chhote: student ka naam, Class 11 / 12 ka nishaan, lambi list ek baar mein, har paper par uski kism, "Meri details" ka sync, load test ke jawab | bane nahi |
-
-**B. Website ke baad, TEST account se live par ek-ek run**
-
-| Kya | Run mein kya dekha jata hai |
-| --- | --- |
-| High chance | teeno subject, ek subject Random, ek subject khud chuna; shuru se result tak |
-| Random sawaal | total, subject-wise, chapter-wise, Zyada; shuru se result tak |
-| Shift paper (memory based, phir NTA) | card, level ki patti, paper, result, Rank Card |
-| Matched shift | mile hue sawaal, paper, result |
-| Tag wala paper | 4 level, tables, chip, note, JEE sawaal; phir tags ka switch on |
-| AITS | 9 Dec se asli live din; poori series ka leaderboard |
-
-Ho chuke: Student Choice ka Random mock aur khud chuna paper, Misfire Mock (live par, shuru se result tak).
-
-**C. App ki adhoori jaanch**
-
-- Pichhle Phase 1 ka alag review teen jagah nahi pahuncha: Random sawaal ki website ko jane wali maang, Difficulty ka page, Misfire ka sky blue button. Teeno sirf apni jaanch se pass hain.
-- Asli Android phone par abhi tak kuch nahi dekha gaya.
-- JLive Command dashboard par app ke events pahunch rahe hain ya nahi, yeh pakka nahi hua.
-- Marketing ke download galti de rahe hain; kaaran nahi dekha gaya.
-
-**D. Owner ke ruke hue faisle**
-
-- Rang: website app jaisi dikhe, ya app website jaisa.
-- Student Choice aur Matched website ke apne pages par bhi, ya sirf app mein.
-- Website ke chapter-wise page par Class 11 / 12 ke tab.
-- Student Choice ka bana paper 3 ghante se upar (75 Maths = 4 ghante): 3 ghante par roka jaye ya nahi.
-- Chapter test ka sabse chhota time.
-- Matched paper Dream College meter mein gina jaye ya nahi.
-- Bane hue papers: roz ki seema, kabhi shuru na hue paper hatana.
-- Class 11 ka mock; sab ke liye ek All India mock.
-- Tags: chapter ki spelling, kaun se tag students ko dikhein aur kis kram mein, PYQ aur BITSAT ka level, tag list final.
-- App ke size ki shikayat: phone ki Storage screen ya Play Console ke size ka screenshot.
-
-**E. Chhote baaki kaam**
-
-- Feature book mein Random sawaal, 4 level aur High chance ke panne.
-- Project folder ki safai (doosri copy wali files, book ke photo halke): owner ka "go" baaki. Phone app ke size par iska asar nahi.
-
-**F. Release**
-
-- Health check, Play Store readiness.
-- Pehle dashboard, phir Publish; ek store build; asli Android phone par jaanch.
-- **Store build ke baad July 2027 tak koi app update nahi.** Phase 1 ke phone wale badlav (yeh plan aur pichhla) usi build mein jaane chahiye; jo reh gaya woh July tak rukta hai.
-
-### Phase 3 — July 2027 ka update, owner ke kehne par
-
-- Bade size ki bachat (icon font, Android code shrink), test build ke saath.
-- Teen screens jo khulte hi ek cheez do baar maangti hain; 11 bina kaam ki pictures.
-- Tags ke naye roop, agar zaroorat ho.
-- Result par "Wahi ginti, naye sawaal"; pasandeeda chapters aur ginti save karna.
-
-## Assumptions (jo bina pooche tay kiya gaya)
-
-**Result**
-- Marks ki screen par wahi cheezein hain jo result pehle se laata hai: score, sahi / galat / chhode, accuracy, subject-wise.
-- Phone ka back ya pop-up ke bahar dabana "Abhi nahi" maana jata hai.
-- Pop-up har naye result par ek baar; pehle share kiya ho ya nahi, pop-up wahi rehta hai.
-- Ban rahe ya band result par pop-up nahi aata; marks aane par aata hai.
-- Shabd: "View Analysis"; "Share karke Analysis dekho"; "Abhi nahi, Analysis dikhao"; "Shukriya! Analysis khul raha hai…".
-- Koi naya tracking event nahi judta.
-- Jo students purana build chala rahe hain, unhe naye build tak "Share to view results" hi dikhta hai.
-
-**JEE Main ka page**
-- Is message ke saath JEE Main page ka screenshot uploads mein nahi mila; page ka aaj ka roop app se padha gaya.
-- "Results & history" box nahi, ek patli line ban kar neeche rehta hai.
-- Website JEE Main ke liye koi naya section bheje to woh 6 box ke baad ek aur box ban kar dikhta hai, taaki app update ke bina khul sake.
-- Box ka naam "PHY 100" hi rehta hai; asli ginti page ke andar website se aati hai.
-- AITS ke box par "50 mocks" likha hai (series 9 Dec se 27 Jan, 50 din).
-
-**High chance**
-- Bada button sirf total ginti leta hai aur barabar baant-ta hai; ek subject ka mock subject ke box se banta hai.
-- "Max 75 sawaal, max 3 ghante" ka matlab: ginti 75 tak, aur time 3 ghante par rukta hai. Ginti time ki wajah se nahi ghat-ti.
-- Marks +4 / −1 / 0, baaki bane hue papers jaise.
-- "Pehle naye sawaal" yahan bhi, Random sawaal ki tarah.
-- High chance mock Dream College meter mein nahi gina jata, Student Choice aur Misfire ke papers ki tarah.
-- List mein sawaal bina options ke dikhte hain; tick phone par rehte hain.
-- Preview ke namoone sirf owner ke preview mein hain; students ke server par kabhi nahi padhe jate.
-- Button ke rang: satah baby pink, likhawat aur gehre hisse blood red; kinare rose, blood red, safed, halka gold.
-
-**Pehle se tay, jo waisa hi rehta hai**
-- Level ki seema website lagati hai; app nahi. Purane phone chautha level Hard mein ginte hain.
-- Tags ka switch students ke liye band rehta hai jab tak ek TEST paper live par pass na ho.
-- Kaam ke niyam: chhote alag pockets; pehle se bani cheez nahi chhedi jati; website par likhne wala har kaam sirf TEST account se; owner ka account sirf padhne ke liye; database se kuch delete nahi hota; bina kahe koi Publish, build ya deployment nahi.
+- **What counts as "all the remaining work":** everything asked of the jeelive.ai website in the app's notes and the Feature Book, including the items for the website's own pages. The JLive Command dashboard and the CEO dashboard hand-off belong to a separate project and are not in this list.
+- **The existing work list file is updated in place,** with the same name and the same download type. All of its earlier content is carried in, and the 28 Nov version stays in the GitHub history.
+- **The detail notes are not rewritten.** The list points to them by file and section. Where a short line in the list and a full note could differ, the note wins, and the list says so.
+- **Statuses** come from the latest record for each item, refreshed by the read-only live check. Doors that could only be checked by writing (for example, making a paper) are not tried; their status comes from the records.
+- **Order:** the features in the order above. Inside each block, the most urgent item comes first.
+- **The download link** lasts 3 days, like the earlier links, and is never written into any file.
+- **GitHub:** the files appear there only after the owner presses "Save to GitHub".
+- **The chat summary** is in simple English, as chosen.
+- **Owner decisions** are listed with their defaults. None of them is decided for the owner.
+- **Working rules stay as they are:**
+  - small, separate pockets
+  - nothing already built is touched
+  - website writes only with TEST accounts
+  - the owner's account is read-only
+  - nothing is deleted from any database
+  - no Publish, build or deployment unless the owner asks
