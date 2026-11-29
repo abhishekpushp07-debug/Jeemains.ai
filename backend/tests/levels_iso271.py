@@ -1,5 +1,5 @@
 """TEST-ONLY iteration 271 (Phase 1, pockets 3 and 4): "Level aur Tags" and the card's level in the analysis.
-The real app in a throw-away isolated DB (dropped at the end); storage in memory; no AI (a model call fails the run).
+The real app in an isolated test DB (kept after the run, its name written to /root/p2/kept_test_dbs.txt; removed only on the owner's word); storage in memory; no AI (a model call fails the run).
 Seeds the Student Choice chapter tests, the website's Jod records of TEST_C2 (chapter-wise only: before any AITS paper) and Matched cards:
   Q1-Q7 scores 20, 37, 38, 50, 51, 59, 60; Q8 only Source B's score (72); Q9 card says another subject; Q10 another printed key;
   Q11 card says MCQ, the question is numerical; Q12 a card with no score; Q13 no printed address; TEST_C1 Q1 no card, Q2 copies differ.
@@ -387,6 +387,13 @@ async def main():
     check('no real DB handle touched', not H.leftover_real_handles())
 
 
+def keep_db():
+    """Owner's rule (29 Nov 2026): this suite does not drop its test DB. Its name is written down; it is removed only on his word."""
+    with open('/root/p2/kept_test_dbs.txt', 'a') as kept:
+        kept.write(f'{H.TEST_DB} levels_iso271 {int(time.time())}\n')
+    print('TEST DB KEPT:', H.TEST_DB)
+
+
 async def run():
     try:
         await main()
@@ -395,8 +402,7 @@ async def run():
         traceback.print_exc()
         check('harness completed without exception', False, repr(e))
     finally:
-        assert H.TEST_DB.startswith('tejas_isolated_') and H.TEST_DB != H.REAL_DB
-        await H.tdbmod.client.drop_database(H.TEST_DB)  # the throw-away test DB only
+        keep_db()
         f = [r for r in RESULTS if not r[1]]
         print(f'TOTAL {len(RESULTS)} PASS {len(RESULTS) - len(f)} FAIL {len(f)}')
 

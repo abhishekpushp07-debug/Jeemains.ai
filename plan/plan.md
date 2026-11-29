@@ -13,6 +13,11 @@ Super Admin mein ek hi page se level aur tags ke saare switch sambhalte hain. Sa
 
 ### 0. Abhi ki haalat: kya ban gaya, kya baki (fork se pehle)
 
+**Update, 29 Nov 2026 17:15 UTC (is hisse ki kuch baatein ab purani hain):** test file se drop wali line hata di gayi (file abhi bhi chali nahi). 84 / 84 wala log `tests/matched_iso246.py` ka hai (29 Nov 15:02 UTC). Analysis ke version Phase 1 ne nahi badhaye. App ki 3 nayi files, 6 farq, baki kaam ke kadam K0 se K8 aur Owner ke faisle: `memory/MASTER_GUIDE_BAKI_KAAM_AUR_APP_SYNC_2026-11-29.md`.
+
+
+**Update, 29 Nov 2026 20:30 UTC:** Owner ke jawab aa gaye. App ke level field Phase 1 mein (jaanch pass hone ke baad). "Medium / Hard" sirf AITS aur chapter-wise par. "Zyada ×2" app ke niyam se aur pakki ginti, dono Phase 2 mein. High chance ke sawaal Owner dega (Super Admin mein subject-wise PDF aur tags ki Excel). Abhi koi kaam shuru nahi hota; Owner pehle guide padhega. Badle hue 150 par Owner ka naya shabd (apne chapter mein, warna "Organic Mix 1 / 2 / 3", 50-50) hissa 7 ke "Diagram Set" se naya hai. Poori baat: `memory/PRD.md` sabse upar, aur master guide ka hissa 00.
+
 **Live database (jeelive.ai) par seedha jawab**
 - Is session mein kuch deploy nahi hua. Live jeelive.ai ka database na badla gaya, na chhua gaya.
 - Preview ka database live se alag hai. Jitna record mein hai, agent ne use sirf padha (ginti aur haalat dekhne ke liye); khud kuch likha ya hataya nahi. Pehle ki jaanch alag test database par chali thi.

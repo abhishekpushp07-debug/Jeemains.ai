@@ -471,3 +471,19 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Note: the JLive Command collector answers 403 to browser events sent from the preview address (seen in a walk before the collector was blocked in tests); live jeelive.ai still to be checked in the dashboard's Live event debugger.
 
 - Next: deploy only on the owner's word "deploy"; then verify in JLive Command → Connect → Live event debugger.
+
+
+## 2026-11-29 (17:15 UTC) — Master guide after the app's three evening files; no application code changed, nothing run, nothing deployed
+- New: memory/MASTER_GUIDE_BAKI_KAAM_AUR_APP_SYNC_2026-11-29.md (status board, six differences app vs website, steps K0-K8 to close Phase 1, Phase 2 / 3 pockets, what a deploy would write on live, owner's decisions, paste-ready reply for the app in part 8).
+- Saved word for word: memory/APP_RANDOM_SAWAAL_HANDOFF_V2_2026-11-29.md, memory/APP_TAGS_PIPELINE_HANDOFF_V2_4LEVELS_2026-11-29.md, memory/APP_2027_JAN_ATTEMPT_NOTE_V2_LEVELS_2026-11-29.md (raw copies in /root/app_notes/2026-11-29b; the download links themselves are saved nowhere).
+- Notes added on top of memory/WEBSITE_APP_GUIDE_LEVELS_TAGS_SUPPLY_2026-11-29.md (parts 2.3 / 2.4 superseded for the app) and in plan/plan.md part 0.
+- tests/levels_iso271.py (never run): the line that dropped its test DB is removed on the owner's word; keep_db() writes the DB's name to /root/p2/kept_test_dbs.txt. Still to fix before its first run: output path under /tmp, datetime.utcnow.
+
+
+## 2026-11-29 (20:30 UTC) — Owner's answers recorded; the app's High chance note found and saved; live read signed out. No application code changed, nothing run, nothing deployed
+- memory/PRD.md: new top block (the owner's five answers, his words on the 150 / Matched mocks / WBJEE + JEE Advanced, what live holds, the open question of live's database). The 14 status blocks of 13-16 Nov moved unchanged to memory/HISTORY.md (PRD 691 -> about 590 lines).
+- Saved word for word from GitHub branch App: memory/APP_HIGH_CHANCE_HANDOFF_2026-11-29.md, memory/APP_WEBSITE_WORK_LIST_V2_2026-11-29.md (raw copies in /root/app_notes/2026-11-29c/).
+- memory/MASTER_GUIDE_BAKI_KAAM_AUR_APP_SYNC_2026-11-29.md: new part "00" on top (owner's answers, corrections, live's status, four tasks that were in no phase); High chance lines and part 8 brought up to date. Copy before the change: /root/app_notes/2026-11-29c/MASTER_GUIDE_v1_backup.md.
+- plan/plan.md part 0: one pointer line.
+- A read-only question on live's database was sent to the deployer; the owner had not asked for it. Its answer: it could not resolve any deployment from this project ("v3 deployment not found"), so nothing was read and nothing is known.
+

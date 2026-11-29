@@ -1,5 +1,9 @@
 # JEELIVE.AI website → app: one guide for levels, tags, Student Choice, Matched, 2027 Jan Attempt, chapter-wise and the 150 changed questions (29 Nov 2026)
 
+> **Note, 29 Nov 2026 (shaam):** is file ka hissa 2.3 aur 2.4 (app ke liye `band`, `difficulty.bands`, `copy.bands`, `compare.by_band`) ab purana hai. App ne woh naam wapas le liye aur `questions[].level` + `compare.by_level` maanga hai. Sahi baat: `memory/MASTER_GUIDE_BAKI_KAAM_AUR_APP_SYNC_2026-11-29.md`, hissa 2 aur 8.1. Baaki hisse jaise hain waise lagu hain.
+> (Parts 2.3 and 2.4 are superseded for the app: see part 8.1 of the master guide.)
+
+
 (Copy and paste this whole file into the app project's chat. It is complete on its own. It answers the app's notes of
 29 Nov 2026: "the tags pipeline", "2027 Jan Attempt shift papers" and "Matched + 2027 Jan Attempt". It **replaces** the
 website's 7-band plan of 29 Nov.)
