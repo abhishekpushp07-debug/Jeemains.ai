@@ -12,7 +12,7 @@ import { GlossTabs, TabLook } from "@/src/components/GlossTabs";
 import { colors, fonts, noOutline, radius, space, tabEdges } from "@/src/theme";
 import { fmtClock, unixDate } from "@/src/navigation";
 import { cachedExamName, catalogueAll, cataloguePath } from "@/src/api/examCatalog";
-import { ClassLevel, classOf, hasClasses, useClassBook } from "@/src/classLevel";
+import { ClassLevel, hasClasses, rowClass, useClassBook } from "@/src/classLevel";
 import { useSearchTrack } from "@/src/searchTrack";
 
 const ORDER = ["Physics", "Chemistry", "Mathematics"];
@@ -110,9 +110,10 @@ function Catalogue() {
   useListFocus(res.revalidate);
   const items: any[] = res.data && res.dataKey === fullKey ? res.data.items : NONE;
   useSearchTrack(kind === "chapters" ? "chapters" : "papers", query, res.data && res.dataKey === fullKey ? items.length : null);
-  // Each chapter's class, and the rows of the tab in view. One chapter is opened at a time, as always: a tap on a row.
+  // Each chapter's class (the website's own class_level first, else the app's list), and the rows of the tab in view.
+  // One chapter is opened at a time, as always: a tap on a row.
   const view = useMemo(() => {
-    const levels = classy ? items.map((s) => classOf(slug, subject, String(s.title || ""))) : [];
+    const levels = classy ? items.map((s) => rowClass(slug, subject, s)) : [];
     if (!levels.some((level) => level !== null)) return { grouped: false, rows: items, n: { all: items.length, "11": 0, "12": 0 } };
     const part = (level: ClassLevel | null) => items.filter((_, i) => levels[i] === level);
     const c11 = part(11), c12 = part(12), rest = part(null);

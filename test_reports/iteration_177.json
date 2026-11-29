@@ -1,0 +1,18 @@
+{
+  "summary": "Independent end check of Phase 1 (preview only). BACKEND: new live suite 8/8 (CEO /signups + /signups/daily auth, no-store, since filters, TEST rows; TEST A sign-in 0.55s + rf/access 0.33s, app_students row encrypted; review logins A/B/C refusals). Unit suites: 62 passed, 6 failed, all of them the known older failures (5x test_iter50 native_launch_known_assets, 1x test_phase2_speed server lines). ceo_api_check 21/21. FRONTEND: class_level_ui_check 18/18 plus my own Playwright run at 390x844 (Physics 30=15+15, Chemistry 24=11+12+1 under Other heading, Mathematics 27=17+10; tab and subject switching work; no website writes tried). Review login A in the UI: Change PIN, Delete account and Forgot PIN (signed out) each show the exact demo sentence; user stays signed in; A still on home after. Privacy page /privacy and /api/legal/privacy both show Updated 2026-11-30 and the encrypted / only-JEELIVE-team text. No React Native or Expo issues found in the touched files. No bugs found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": ["/app/backend/tests/test_iter177_ceo_numbers_review_live.py", "/app/test_reports/pytest/iter177_live.xml", "/app/tests/class_level_ui_check.py", "/app/tests/ceo_api_check.py"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "review_accounts.pin_change_refused relies on jl_jars.uid for the session handle. When a jar has no uid yet (an old session that has not called /api/rf/access since uid tracking began), POST auth/pin goes on to the website, so review login A's PIN could be changed there. In practice every app open calls rf/access, which sets the jar uid, so the risk is low. Optional hardening: when the jar has no uid, check the phone in the body against the review accounts.",
+    "Numbers are kept out of the logs: no review or TEST number appears in backend.out/err logs, and nothing logged 'a student's row could not be noted'. app_students stores phone as an AES-GCM base64 blob with phone_kid and phone_mac, with no plain digits.",
+    "ceo /signups clamps page and limit (max 500); 400 for a bad since also sends no-store headers."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter177_ceo_numbers_review_live.py (new)"],
+  "success_rate": {"backend": "100% of new and changed work (8/8 live, 62/62 unit tests excluding the 6 known older failures, 21/21 ceo_api_check)", "frontend": "100% (18/18 class_level_ui_check + catalogue, refusals and privacy flows)"},
+  "seed_data_creation": "None. Only sign-ins with TEST A (number ending 81) and review A (ending 91), each with its current PIN, which leaves new jl_jars session handles prefixed t1-. Nothing was deleted. B and C got only Forgot PIN calls with their own current PINs; delete-request was never called for B or C. The owner's QA learner was never used. DEVIATION: my -k filter matched the filename, so the live review flow ran twice. That makes 2 Forgot PIN API tries each for A, B and C, plus 1 UI try for A. Every try returned 403 and no 429 appeared. Each run also called delete-request for A twice in total; both were refused 403, and account_deletions for A has 0 docs.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "CEO_API_TOKEN is in the shell environment, not in backend/.env. The signups response key is 'items'; the daily response key is 'rows'. backend/pytest.ini adds -n/xdist, so use -n 0 with -s to see prints. Do not use -k with words found in the filename. Forgot PIN allows 5 tries per number per hour; review A had about 4 in the hour ending 21:35 UTC on 29 Nov."
+}

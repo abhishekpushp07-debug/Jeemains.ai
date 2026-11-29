@@ -128,7 +128,9 @@ def make_access_router(db, client):
             raise HTTPException(403, PENDING_MESSAGE)
         if user is not None:
             from social import remember_identity
+            from student_numbers import note_later
             await remember_identity(db, uid, user)
+            await note_later(db, uid, user)  # every app open: the CEO dashboard's row of this student (student_numbers.py)
             if sid:  # the jar knows whose it is, so deleting the account can sign this device out
                 await db.jl_jars.update_one({'sid': sid, 'uid': {'$ne': uid}}, {'$set': {'uid': uid}})
             now = datetime.now(timezone.utc)

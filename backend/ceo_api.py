@@ -7,9 +7,9 @@ Everything here is read-only and protected by one shared secret in the CEO_API_T
 What this server can and cannot give:
 - CAN: the app's own engagement — how many app profiles exist, who is active, streaks, coins, each app user's
   name + player code + canonical user id (so the dashboard can join on uid).
-- CANNOT: raw signup phone numbers. The app deliberately does not store them (friend-search keeps only an HMAC hash and
-  the last four digits). The authoritative signup list with contact numbers lives on the jeelive.ai website backend.
-  The dashboard reads contacts from the website and joins them to this data on `uid`. See memory/CEO_DASHBOARD.md.
+- CAN (30 Nov 2026): each student's mobile number as the website keeps it (GET /signups, /signups/daily;
+  student_numbers.py), for every student whose session went through this server since then. Kept encrypted; not OTP
+  verified. Students who never opened the app since then are known to the website only.
 """
 import hmac
 import os
@@ -18,6 +18,8 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Header, HTTPException, Query
 from fastapi.responses import JSONResponse
+
+import student_numbers
 
 IST = timezone(timedelta(hours=5, minutes=30))
 MOST_DAYS = 92  # the longest from..to one daily call answers
@@ -28,8 +30,13 @@ WEBSITE_ID = "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"  #
 WEBSITE_ID_RE = re.compile(WEBSITE_ID)
 REAL = {"uid": {"$regex": WEBSITE_ID}, "name": {"$not": {"$regex": "^TEST"}}}
 NO_STORE = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"}
-CONTACTS_NOTE = ("Signup phone numbers are not on this app server. The app stores only an HMAC hash and the last four "
-                 "digits for friend-search. Read full contacts from the jeelive.ai website backend and join on `uid`.")
+CONTACTS_NOTE = ("Mobile numbers: GET /api/ceo/signups (one row per student whose session went through this app server "
+                 "since 30 Nov 2026; not OTP verified). Others are on the jeelive.ai website backend only. Join on `uid`.")
+NUMBERS_NOTE = ("mobile is the number as the website keeps it: students sign up with mobile number + PIN, no OTP, so it is "
+                "not verified. mobile_state: kept | next_open (kept under an older CEO token: kept again at their next app "
+                "open) | none (never given, or wiped by an account deletion: erased_at).")
+FIRST_FRIEND_NOTE = ("first_friend: the student's first Rapid Fire friend within 7 days of first opening the app (Friend Code "
+                     "or match link) who was already using the app. The likely inviter, not a confirmed one.")
 
 
 def _auth(authorization: str) -> None:
@@ -287,5 +294,67 @@ def make_router(db) -> APIRouter:
             {"$group": {"_id": "$_id.college", "count": {"$sum": 1}}}, {"$sort": {"count": -1, "_id": 1}}, {"$limit": limit}])).to_list(limit)
         return JSONResponse({"students_with_dream": await db.rf_dreams.count_documents(query),
                              "top_colleges": [{"college": t["_id"], "count": t["count"]} for t in top if t["_id"]]}, headers=NO_STORE)
+
+    async def real_students(include_test: int) -> dict:
+        """app_students rows of real students only: a website id, and no TEST name here or in Rapid Fire."""
+        uid = await real_uids(include_test)
+        return {"uid": uid, "name": {"$not": {"$regex": "^TEST"}}} if uid else {}
+
+    def _iso_ts(ts):
+        return datetime.fromtimestamp(ts, timezone.utc).isoformat(timespec="seconds") if isinstance(ts, (int, float)) else None
+
+    @router.get("/signups")
+    async def signups(authorization: str = Header(default=""), page: int = 1, limit: int = 100, since: str = "", include_test: int = 0):
+        """One row per student this server has seen (student_numbers.py), newest first (same moment: by uid, so a page
+        never repeats or skips one). since = an IST date (2026-11-30) or an ISO time: only rows new or changed since."""
+        _auth(authorization)
+        page = max(1, page)
+        limit = max(1, min(500, limit))
+        query = await real_students(include_test)
+        if since:
+            try:
+                moment = datetime.strptime(since[:10], "%Y-%m-%d").replace(tzinfo=IST) if len(since) <= 10 else datetime.fromisoformat(since.replace("Z", "+00:00"))
+            except ValueError:
+                raise HTTPException(400, "since is an IST date like 2026-11-30 or an ISO time.", headers=NO_STORE)
+            query["changed_ts"] = {"$gte": (moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)).timestamp()}
+        total = await db.app_students.count_documents(query)
+        docs = await db.app_students.find(query, {"_id": 0}).sort([("first_seen_ts", -1), ("uid", 1)]).skip((page - 1) * limit).limit(limit).to_list(limit)
+        named = set(await db.rf_profiles.distinct("uid", {"uid": {"$in": [d["uid"] for d in docs]}, "name": {"$regex": "^TEST"}})) if include_test else set()
+        friends = await student_numbers.first_friends(db, docs)
+        items = []
+        for d in docs:
+            mobile = student_numbers.number_of(d)
+            items.append({
+                "uid": d["uid"], "is_test": _is_test(d["uid"], d.get("name")) or d["uid"] in named,
+                "mobile": mobile, "mobile_state": "kept" if mobile else "next_open" if d.get("phone") else "none", "number_verified": False,
+                "name": d.get("name"), "exam": d.get("exam"), "first_seen_at": _iso_ts(d.get("first_seen_ts")),
+                "app_created": bool(d.get("app_created")), "app_created_at": _iso_ts(d.get("app_created_ts")),
+                "changed_at": _iso_ts(d.get("changed_ts")), "erased_at": _iso_ts(d.get("erased_ts")), "first_friend": friends.get(d["uid"])})
+        return JSONResponse({"total": total, "page": page, "pages": (total + limit - 1) // limit, "limit": limit, "items": items,
+                             "numbers": NUMBERS_NOTE, "first_friend": FIRST_FRIEND_NOTE}, headers=NO_STORE)
+
+    @router.get("/signups/daily")
+    async def signups_daily(authorization: str = Header(default=""), from_: str = Query("", alias="from"), to: str = "", include_test: int = 0):
+        """Per IST day: students the app saw for the first time (first_seen) and accounts made through the app
+        (app_created), in all and by exam (the exam the student has now)."""
+        _auth(authorization)
+        days = _days(from_, to)
+        start, end = _window(days)
+        base = await real_students(include_test)
+
+        async def per_day(field: str, extra: dict) -> dict:
+            got = {}
+            async for r in await db.app_students.aggregate([
+                    {"$match": {**base, **extra, field: {"$gte": start, "$lt": end}}},
+                    {"$group": {"_id": {"day": _ist_date("$" + field), "exam": "$exam"}, "n": {"$sum": 1}}}], allowDiskUse=True):
+                got.setdefault(r["_id"]["day"], {})[r["_id"].get("exam") or "unknown"] = r["n"]
+            return got
+        seen, made = await per_day("first_seen_ts", {}), await per_day("app_created_ts", {"app_created": True})
+        rows = []
+        for d in days:
+            exams = sorted(set(seen.get(d, {})) | set(made.get(d, {})))
+            rows.append({"date": d, "first_seen": sum(seen.get(d, {}).values()), "app_created": sum(made.get(d, {}).values()),
+                         "by_exam": {e: {"first_seen": seen.get(d, {}).get(e, 0), "app_created": made.get(d, {}).get(e, 0)} for e in exams}})
+        return JSONResponse({"from": days[0], "to": days[-1], "rows": rows}, headers=NO_STORE)
 
     return router

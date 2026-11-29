@@ -1,0 +1,8 @@
+{
+  "note": "Store review logins (review_accounts.py). Keyed by the website account id. blocks: pin_change, forgot_pin, delete. No phone numbers or PINs here.",
+  "accounts": {
+    "b4083660-c430-4dcd-bf99-9a069e2a82c0": {"label": "A: the full review login (App Store + Google Play)", "blocks": ["pin_change", "forgot_pin", "delete"]},
+    "260c5865-7c7f-4499-a54a-956ee6118fca": {"label": "B: App Store account-deletion test", "blocks": ["forgot_pin"]},
+    "0a09f760-271a-45e5-a50a-f9ba4733d3ee": {"label": "C: Google Play account-deletion test", "blocks": ["forgot_pin"]}
+  }
+}

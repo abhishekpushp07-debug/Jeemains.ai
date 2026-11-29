@@ -6,7 +6,8 @@ three parts:
    is never stored or logged. Wrong PINs count against the same limits as the sign-in screen (login_guard).
 2. Everything this server keeps about the player is erased at once (erase_companion): Rapid Fire profile, friends,
    blocks, notices, feed, sprints, learning history, rewards, dreams, All India plays, Cup Night seats, mission links,
-   access grants and this app's signed-in device sessions. Matches played with other people stay for them, but the
+   access grants, the mobile number and name in the CEO dashboard's row (student_numbers.py: wiped, the row stays) and
+   this app's signed-in device sessions. Matches played with other people stay for them, but the
    player's name, picture and look are taken out of them ("Deleted player").
 3. The website account waits in the owner panel (/api/owner/deletions) until the owner deletes it on the website and
    marks it done (target: 30 days). Until then this app does not let that account sign in again.
@@ -30,11 +31,13 @@ from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 import login_guard
+import review_accounts
 from client_ip import client_ip
 from jl_transport import UpstreamError, canonical_request
 from legal_pages import CONTENT
 from rf_access import forget_grants, verified_grant
 from jl_track import track_server
+from student_numbers import erase as erase_number
 
 logger = logging.getLogger("account_deletion")
 API = os.environ['JEELIVE_API'].rstrip('/')
@@ -234,6 +237,7 @@ async def erase_companion(db, uid: str) -> dict:
             ("access", db.rf_access, {"uid": uid}),
             ("trusted_sessions", db.rf_trust, {"uid": uid})):
         done[key] = (await collection.delete_many(query)).deleted_count
+    done["mobile_number"] = await erase_number(db, uid)  # wiped from its row, the row itself stays (student_numbers.py)
     forget_grants(uid)
     return done
 
@@ -278,6 +282,9 @@ def make_router(db, client):
                                      f"(in about {hours} hour{'s' if hours != 1 else ''}). {NOTHING_DELETED}")
         user = await check_pin(db, client(), request, phone_typed, data.pin)
         uid = user["id"]
+        refused = review_accounts.refusal(uid, "delete")  # the store review login that must keep working
+        if refused:
+            raise HTTPException(403, refused)
         # Signed in inside the app: the number must belong to the account signed in there.
         token = request.headers.get("authorization", "").removeprefix("Bearer ")
         if token:

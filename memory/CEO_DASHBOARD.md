@@ -11,6 +11,11 @@ Written by the app-side agent, 23 Nov 2026. The app code lives in this repo unde
 
 ## 0. The one thing to understand first — two servers, one student id
 
+> **Update, 30 Nov 2026:** the app server now keeps the mobile number of every student who signs up, signs in or opens
+> the app (encrypted, not OTP verified) and gives it through `GET /api/ceo/signups` and `/api/ceo/signups/daily`. See
+> `CEO_STUDENT_NUMBERS.md` (in the kit: `STUDENT_NUMBERS.md`); it wins over what this section says about phone numbers.
+> Students who never open the app are still known to the website only.
+
 There are **two** backends, and they own different data:
 
 | Data | Who owns it | How the dashboard reads it |
@@ -92,7 +97,7 @@ day), `q` (search name or player code).
 ```
 
 - Use `uid` as the join key to the website's contact export.
-- `phone_last4` is almost always `null` here — **do not** rely on the app for contact numbers.
+- `phone_last4` is almost always `null` here: for numbers use `GET /api/ceo/signups` (30 Nov 2026, `CEO_STUDENT_NUMBERS.md`).
 
 ### Adding more app metrics later
 `ceo_api.py` is small and read-only. If the CEO wants, say, a Rapid Fire leaderboard or coins-economy totals, add another

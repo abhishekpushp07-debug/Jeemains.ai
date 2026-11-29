@@ -6,6 +6,10 @@
 // A chapter is looked up by its name written plainly (`classKey`), so "01 Units, Dimensions and Errors" (the website's
 // chapter-wise test) and "Units & Measurements" (Rapid Fire) are both found. A chapter the list does not know has no
 // class: screens show it after the others, never hide it.
+// The Chapter-wise list also reads the website's own `class_level` on each row (`rowClass`): when the website says 11
+// or 12 that wins; when it says nothing, this list decides. A subject is split into tabs only when this list names it
+// (`hasClasses`), so another exam (BITSAT, COMEDK) gets tabs by adding it to the server's list (even with no chapter
+// names in it) once the website sends class_level for its rows.
 import { useSyncExternalStore } from "react";
 import { BACKEND, appSwitches, onAppSwitches } from "@/src/api/client";
 import builtIn from "./classLevels.json";
@@ -24,6 +28,13 @@ export const hasClasses = (exam: string, subject: string) => !!book.exams[exam]?
 export function classOf(exam: string, subject: string, title: string): ClassLevel | null {
   const level = book.exams[exam]?.[subject]?.[classKey(title)];
   return level === 11 || level === 12 ? level : null;
+}
+/** A chapter-wise row of the website: its own `class_level` (11 or 12, as a number or as text such as "12" or
+ *  "Class 12") comes first; when it is missing, empty or anything else, the app's list above decides, as before.
+ *  Only the Chapter-wise list (app/catalogue.tsx) asks this; Rapid Fire's and Student Choice's pickers do not. */
+export function rowClass(exam: string, subject: string, row: { title?: unknown; class_level?: unknown }): ClassLevel | null {
+  const given = Number(String(row.class_level ?? "").replace(/^\s*class\s*/i, ""));
+  return given === 11 || given === 12 ? given : classOf(exam, subject, String(row.title || ""));
 }
 
 function newer() {

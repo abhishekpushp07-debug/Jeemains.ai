@@ -16,6 +16,7 @@ import httpx
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
+import review_accounts
 from client_ip import client_ip
 
 logger = logging.getLogger("pin_reset")
@@ -106,6 +107,10 @@ def make_pin_reset(db):
             if not student:
                 await log('not_found')
                 raise HTTPException(404, 'No account uses this number. Create an account instead.')
+            refused = review_accounts.refusal(student.get('id'), 'forgot_pin')  # a store review login (review_accounts.py)
+            if refused:
+                await log('review_account')
+                raise HTTPException(403, refused)
             if not isinstance(student.get('pin_version'), int) or not student.get('phone'):
                 await log('lookup_incomplete')
                 raise HTTPException(503, UNAVAILABLE)

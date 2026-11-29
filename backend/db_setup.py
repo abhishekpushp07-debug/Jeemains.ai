@@ -11,6 +11,7 @@ import account_deletion
 import health_stats
 import login_guard
 import owner_panel
+import student_numbers
 from card_bank import sync_cards
 from daily import ensure_indexes as daily_indexes
 from database import ROOT_DIR, take_turn
@@ -99,6 +100,7 @@ async def setup_database(db, cups):
     await login_guard.setup(db)
     await account_deletion.ensure_indexes(db)
     await owner_panel.ensure_indexes(db)
+    await student_numbers.ensure_indexes(db)
     await db.rf_duels.create_index("id", unique=True)
     await db.rf_duels.create_index("code")
     await db.rf_duels.create_index([("status", 1), ("mode", 1), ("subject", 1), ("created_ts", 1)])

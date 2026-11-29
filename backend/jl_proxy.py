@@ -13,6 +13,8 @@ from fastapi.responses import Response
 
 import account_deletion
 import login_guard
+import review_accounts
+import student_numbers
 from client_ip import client_ip
 from database import db, from_field, now_iso, to_field
 from jl_transport import UpstreamError, WebsiteDown, canonical_request
@@ -116,8 +118,22 @@ def website_trouble(r) -> bool:
     return not isinstance(message, str) or not message.strip() or bool(TECHNICAL_TEXT.search(message))
 
 
+async def whose_session(cookies: dict) -> str:
+    """The account a jar's website session belongs to, asked of the website (auth/me). Only for a Change PIN whose jar
+    does not say whose it is (review_accounts.py)."""
+    if not cookies:
+        return ""
+    r = await canonical_request(http, "GET", f"{JEELIVE_API}/auth/me", path="auth/me", params=None, body=None,
+                                headers={"Accept": "application/json", "Cookie": "; ".join(f"{k}={v}" for k, v in cookies.items())})
+    return account_deletion.signed_in_uid(r) if r.is_success else ""
+
+
 async def forward_jeelive(path: str, request: Request, x_jl_sid: str):
     cookies = dict(await load_jar(x_jl_sid))
+    if path == "auth/pin" and request.method == "POST":  # a store review login whose PIN may not change (review_accounts.py)
+        refused = await review_accounts.pin_change_refused(db, x_jl_sid, lambda: whose_session(cookies))
+        if refused:
+            return refused
     headers = {"Accept": request.headers.get("accept", "application/json")}
     if request.headers.get("content-type"):
         headers["Content-Type"] = request.headers["content-type"]
@@ -149,6 +165,8 @@ async def forward_jeelive(path: str, request: Request, x_jl_sid: str):
     if uid and await account_deletion.pending(db, uid):  # asked to be deleted: this app does not sign that account in again
         await account_deletion.end_session(http, "; ".join(f"{k}={v}" for k, v in sets.items()))
         return account_deletion.pending_response()
+    if uid:  # the website's own answer: the student's number, name and exam for the CEO dashboard (after this answer)
+        await student_numbers.note_later(db, uid, r, created=path == "auth/phone/signup")
     if path == "auth/logout" and 200 <= r.status_code < 300:
         await db.jl_jars.delete_one({"sid": x_jl_sid})  # signed out: this session handle carries nothing any more
         await db.rf_trust.delete_one({"_id": trust_key(x_jl_sid, "")})  # nor can it keep playing while the website is down

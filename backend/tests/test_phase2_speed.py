@@ -138,4 +138,5 @@ def test_server_only_wires_things_together():
     # route by route): GET /api/app/classes (Class 11 / Class 12 list) and GET /api/rf/name (the student's own name).
     # + 3 the same day (none removed): the Rapid Fire cards a phone keeps, GET /api/rf/bank and GET /api/rf/bank/part
     # (rf_bank.py), and a round played from them, POST /api/rf/sessions/offline (sprints.py).
-    assert len(server.app.routes) == 166
+    # + 2 on 30 Nov 2026 (none removed): the CEO dashboard's student numbers, GET /api/ceo/signups and /signups/daily.
+    assert len(server.app.routes) == 168
