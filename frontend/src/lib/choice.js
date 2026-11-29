@@ -27,6 +27,13 @@ export function splitOf(n,subjects=SUBJECTS){
  return out;
 }
 
+/** "Random sawaal": a total shared equally over the subjects that have room, Physics first; a subject that cannot give its share gives what it has. */
+export function shareTotal(total,room){
+ const out={...NONE};let left=Math.max(0,Math.min(total,totalOf(room)));
+ while(left>0)for(const s of SUBJECTS){if(left>0&&out[s]<(room[s]||0)){out[s]+=1;left-=1;}}
+ return out;
+}
+
 export function timeLabel(m){
  if(!m)return '0 min';const h=Math.floor(m/60),r=m%60;
  return h?`${h} ${h===1?'ghanta':'ghante'}${r?` ${r} min`:''}`:`${r} min`;
@@ -52,20 +59,22 @@ export function useChoiceHome(enabled=true){
 }
 
 // ---- what the student has chosen: chapters stay on this browser for the account; questions stay for this tab
-let owner='',chapters=[],picked={},version=0;
+let owner='',chapters=[],picked={},more=[],version=0; // more = the ticked chapters marked "zyada" (Random sawaal)
 const listeners=new Set();
 const changed=()=>{version+=1;listeners.forEach(f=>f());};
 const keep=()=>{
  if(!owner)return;
- try{localStorage.setItem('jl-choice-chapters-'+owner,JSON.stringify(chapters));sessionStorage.setItem('jl-choice-picked-'+owner,JSON.stringify(picked));}catch{/* private mode */}
+ try{localStorage.setItem('jl-choice-chapters-'+owner,JSON.stringify(chapters));localStorage.setItem('jl-choice-more-'+owner,JSON.stringify(more));sessionStorage.setItem('jl-choice-picked-'+owner,JSON.stringify(picked));}catch{/* private mode */}
 };
 function open(uid){
  if(owner===uid)return;
- owner=uid;chapters=[];picked={};
+ owner=uid;chapters=[];picked={};more=[];
  try{
   const c=JSON.parse(localStorage.getItem('jl-choice-chapters-'+uid)||'[]'),p=JSON.parse(sessionStorage.getItem('jl-choice-picked-'+uid)||'{}');
   chapters=Array.isArray(c)?c.filter(x=>typeof x==='string').slice(0,300):[];
   picked=p&&typeof p==='object'&&!Array.isArray(p)?p:{};
+  const m=JSON.parse(localStorage.getItem('jl-choice-more-'+uid)||'[]');
+  more=Array.isArray(m)?m.filter(x=>typeof x==='string'&&chapters.includes(x)):[];
  }catch{/* a broken copy starts empty */}
  changed();
 }
@@ -76,8 +85,13 @@ export function useChoiceStore(uid){
 export const chosenChapters=()=>chapters;
 export const hasChapter=id=>chapters.includes(id);
 export function toggleChapter(id){
- if(chapters.includes(id)){chapters=chapters.filter(c=>c!==id);picked=Object.fromEntries(Object.entries(picked).filter(([,p])=>p.chapter!==id));}
+ if(chapters.includes(id)){chapters=chapters.filter(c=>c!==id);more=more.filter(c=>c!==id);picked=Object.fromEntries(Object.entries(picked).filter(([,p])=>p.chapter!==id));}
  else chapters=[...chapters,id];
+ keep();changed();
+}
+export const hasMore=id=>more.includes(id);
+export function toggleMore(id){
+ more=more.includes(id)?more.filter(c=>c!==id):chapters.includes(id)?[...more,id]:more;
  keep();changed();
 }
 export const hasQuestion=id=>!!picked[id];
@@ -103,4 +117,4 @@ export function orderedIds(bank){
  const place=new Map();bank.subjects.forEach(s=>s.chapters.forEach((c,i)=>place.set(c.id,i)));
  return Object.entries(picked).sort(([,a],[,b])=>SUBJECTS.indexOf(a.subject)-SUBJECTS.indexOf(b.subject)||(place.get(a.chapter)??0)-(place.get(b.chapter)??0)||a.n-b.n).map(([id])=>id);
 }
-export function clearChoice(){chapters=[];picked={};keep();changed();}
+export function clearChoice(){chapters=[];picked={};more=[];keep();changed();}

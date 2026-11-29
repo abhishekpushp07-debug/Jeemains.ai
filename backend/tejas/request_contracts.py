@@ -41,7 +41,7 @@ class MisfireChapters(Payload):
 
 class ChoicePaperPayload(Payload):
     """Door C of Student Choice; the business checks (and their plain sentences) live in choice.make_paper.
-    counts/chapters: mode "misfire" only (misfire_mock.make)."""
+    counts/chapters: modes "misfire" (misfire_mock.make) and "shuffle"; more: "shuffle" only (choice_shuffle)."""
     exam: str = Field(max_length=40)
     request_key: str = Field(min_length=1, max_length=200)
     mode: str = Field(max_length=20)
@@ -49,6 +49,7 @@ class ChoicePaperPayload(Payload):
     count: int | None = Field(default=None, ge=-100000, le=100000)
     counts: MisfireCounts | None = None
     chapters: MisfireChapters | None = None
+    more: MisfireChapters | None = None
 
 
 class ChoiceMinutes(Payload):
@@ -67,6 +68,8 @@ class ChoiceSettingsPayload(Payload):
     daily_limit: int = Field(ge=-1000, le=1000)
     misfire: bool | None = None
     misfire_daily_limit: int | None = Field(default=None, ge=-1000, le=1000)
+    shuffle: bool | None = None
+    shuffle_more: bool | None = None
 
 
 class CompareAttemptsPayload(Payload):

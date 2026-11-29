@@ -6,9 +6,15 @@ os.environ.setdefault('BRIDGE_OUT', '/tmp/uibridge229'); os.environ.setdefault('
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.async_api import async_playwright  # noqa: E402
-from ui_cut210 import open_as, BASE, say, RESULT, API, OVERFLOW  # noqa: E402
+from ui_cut210 import open_as as _open_as, BASE, say, RESULT, API, OVERFLOW  # noqa: E402
 import httpx  # noqa: E402
 import json  # noqa: E402
+
+
+async def open_as(pw, role, size):
+    br, page, bad, logs = await _open_as(pw, role, size)
+    await page.route('https://tribeapp.pro/**', lambda route: route.fulfill(status=204, body=''))  # never send test events to the real collector
+    return br, page, bad, logs
 
 SS = '/app/.screenshots/ui229'; os.makedirs(SS, exist_ok=True)
 B = json.load(open('/tmp/uibridge229/bridge.json'))
@@ -86,7 +92,7 @@ async def desk(pw):
         await page.goto(BASE + '/choice'); await page.get_by_test_id('choice-today').wait_for()
         say('choice: today 2 / 5', '2 / 5' in await text(page, 'choice-today'), await text(page, 'choice-today'))
         say('desk: no page overflow', not await page.evaluate(OVERFLOW), await page.evaluate(OVERFLOW))
-        say('desk: no console errors', not logs, logs[:3])
+        say('desk: no console errors', not logs, (logs[:3], bad[:8]))
     finally:
         await br.close()
     br, page, bad, logs = await open_as(pw, 'owner', 'desk')
@@ -136,7 +142,7 @@ async def mob(pw):
         box = await page.get_by_test_id('choice-random-make').bounding_box()
         say('mob: random dialog button reachable', box and box['y'] + box['height'] <= 844, box)
         await shot(page, 'mob_random')
-        say('mob: no console errors', not logs, logs[:3])
+        say('mob: no console errors', not logs, (logs[:3], bad[:8]))
     finally:
         await br.close()
 

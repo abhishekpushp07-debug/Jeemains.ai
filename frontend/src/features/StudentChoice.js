@@ -10,10 +10,11 @@ import {ChooseChapters} from '../components/choice/ChooseChapters';
 import {ChooseQuestions} from '../components/choice/ChooseQuestions';
 import {ChapterTests} from '../components/choice/ChapterTests';
 import {RandomDialog} from '../components/choice/RandomDialog';
+import {ShuffleCounts} from '../components/choice/ShuffleCounts';
 import {ErrorBox} from '../components/Shared';
 import '../choice.css';
 
-const STEPS=['chapters','questions','tests'];
+const STEPS=['chapters','questions','tests','shuffle'];
 
 export default function StudentChoice(){
  const {user}=useAuth();const nav=useNavigate();const [params,setParams]=useSearchParams();
@@ -25,8 +26,8 @@ export default function StudentChoice(){
  const go=useCallback(s=>setParams(s?{step:s}:{}),[setParams]);
  useEffect(()=>{if(bank)dropGone(bank);},[bank]);
  useEffect(()=>{window.scrollTo({top:0});},[step]);
- const open=bank&&(bank.pick||bank.random);
- const safeStep=!open?'':step==='questions'&&!bank.pick?'tests':step==='tests'&&bank.pick?'questions':step;
+ const open=bank&&(bank.pick||bank.random||bank.shuffle);
+ const safeStep=!open?'':step==='shuffle'&&!bank.shuffle?'chapters':step==='questions'&&!bank.pick?'tests':step==='tests'&&bank.pick?'questions':step;
  const live=new Set((bank?.subjects||[]).flatMap(s=>s.chapters.map(c=>c.id)));
  const ticked=chosenChapters().filter(id=>live.has(id)).length;
  return <div className="container page ch-page" data-testid="choice-page">
@@ -39,6 +40,7 @@ export default function StudentChoice(){
   {open&&safeStep==='chapters'&&<ChooseChapters bank={bank} go={go}/>}
   {open&&safeStep==='questions'&&<ChooseQuestions bank={bank} go={go}/>}
   {open&&safeStep==='tests'&&<ChapterTests bank={bank} go={go}/>}
+  {open&&safeStep==='shuffle'&&<ShuffleCounts bank={bank} go={go} onMade={id=>nav('/sets/'+id,{state:{returnTo:'/choice'}})}/>}
   {open&&bank.random&&random&&<RandomDialog open={random} onOpenChange={setRandom} bank={bank} onMade={id=>{setRandom(false);nav('/sets/'+id,{state:{returnTo:'/choice'}});}}/>}
  </div>;
 }

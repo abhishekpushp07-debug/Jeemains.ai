@@ -1,6 +1,6 @@
 // Student Choice, step 1 of 2: the chapters. A subject at a time, or by name in all three subjects at once.
 import React,{useMemo,useState} from 'react';
-import {Search,X} from 'lucide-react';
+import {Search,Shuffle,X} from 'lucide-react';
 import {SHORT,chosenChapters,hasChapter,pickedCount,pickedIn,toggleChapter} from '../../lib/choice';
 import {findChapters,searchIndex} from '../../lib/choiceSearch';
 import {StepBar,SubjectTabs,Tick,subjectKey} from './ChoiceParts';
@@ -34,6 +34,7 @@ export function ChooseChapters({bank,go}){
    :current&&<><SubjectTabs prefix="choice-subject" value={current.name} onChange={setSubject} items={subjects.map(s=>({subject:s.name,count:s.chapters.filter(c=>hasChapter(c.id)).length}))}/>
     <p className="ch-muted" data-testid="choice-pick-hint">Jitne chahiye utne chapter tick karo, kisi bhi subject se. {bank.pick?'Sawaal agle step mein chunoge.':'Agle step mein har chune chapter ka poora test milega.'}</p></>}
   <div className="ch-list" data-testid="choice-chapter-list">{rows.map(r=><ChapterRow key={r.c.id} c={r.c} subject={r.subject} showSubject={!!found}/>)}</div>
+  {bank.shuffle&&ticked>0&&<button type="button" className="ch-btn ch-shuffle-open" onClick={()=>go('shuffle')} data-testid="choice-shuffle-open"><Shuffle size={16}/>Random sawaal: bas ginti batao</button>}
   <StepBar testId="choice-pick-bar" big={ticked?`${ticked} chapter${ticked===1?'':'s'} chune`:'Chapter chuno'}
    small={!ticked?'Kam se kam ek chapter tick karo':bank.pick?(questions?`${questions} sawaal chune hue hain`:'Ab inke sawaal chuno'):`${ticked} test${ticked===1?'':'s'} · ${sum} sawaal`}
    label={bank.pick?'Sawaal chuno':'Tests dekho'} disabled={!ticked} onGo={()=>go(bank.pick?'questions':'tests')}/>

@@ -2,7 +2,7 @@
 // and how the paper's time is reached. Both switches Off: the page says so and points at the chapter-wise tests.
 import React from 'react';
 import {Link} from 'react-router-dom';
-import {ListChecks,Sparkles,ClipboardList,ChevronRight,Clock3} from 'lucide-react';
+import {ListChecks,Sparkles,ClipboardList,ChevronRight,Clock3,Shuffle} from 'lucide-react';
 import {MARKS,SHORT,SUBJECTS,minutesFor,timeLabel} from '../../lib/choice';
 import {ChoiceHero,subjectKey} from './ChoiceParts';
 
@@ -20,7 +20,7 @@ function TimeCard({bank}){
 }
 
 export function ChoiceStart({bank,ticked,picked,onRandom}){
- const making=bank.pick||bank.random,all=bank.subjects.flatMap(s=>s.chapters);
+ const making=bank.pick||bank.random||bank.shuffle,all=bank.subjects.flatMap(s=>s.chapters);
  const left=Math.max(0,bank.daily_limit-bank.made_today);
  return <>
   <ChoiceHero testId="choice-hero" kicker="JEE MAIN · CHAPTER-WISE SAWAAL">
@@ -35,6 +35,7 @@ export function ChoiceStart({bank,ticked,picked,onRandom}){
     {bank.pick?<Way testId="choice-way-pick" icon={ListChecks} title="Sawaal khud chuno" to="/choice?step=chapters" body="Subject, phir chapters, phir sawaal. Sirf sawaal dikhte hain, options paper mein milte hain." note={picked?`${picked} sawaal chune hue hain · jaari rakho`:undefined}/>
      :<Way testId="choice-way-chapters" icon={ListChecks} title="Chapters chuno" to="/choice?step=chapters" body="Physics, Chemistry aur Maths ke chapters tick karo. Har chune chapter ka poora test milega: ek-ek karke do." note={ticked?`${ticked} chapter${ticked===1?'':'s'} chune hue hain`:undefined}/>}
     {!bank.pick&&ticked>0&&<Way testId="choice-way-tests" icon={ClipboardList} title="Aapke chapter tests" to="/choice?step=tests" body={`Chune hue ${ticked} chapter${ticked===1?'':'s'} ke test: shuru karo, jaari rakho ya result dekho.`}/>}
+    {bank.shuffle&&<Way testId="choice-way-shuffle" icon={Shuffle} title="Random sawaal: bas ginti batao" to={ticked?'/choice?step=shuffle':'/choice?step=chapters'} body="Chapters tick karo, phir sirf ginti batao. Unhi chapters se random sawaal aa jayenge, pehle naye." note={ticked?`${ticked} chapter${ticked===1?'':'s'} chune hue hain · ab ginti batao`:undefined}/>}
     {bank.random&&<Way testId="choice-way-random" icon={Sparkles} title="Random mock" onClick={onRandom} body="Bas sawaalon ki ginti batao. Physics, Chemistry aur Maths mile-jule aayenge, JEE Main ki tarah."/>}
    </div>
    {(!bank.pick||!bank.random)&&<section className="ch-card ch-soon" data-testid="choice-soon"><span className="ch-soon-label">Jald aa raha hai</span>
