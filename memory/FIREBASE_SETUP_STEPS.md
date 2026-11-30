@@ -4,7 +4,13 @@ Notifications seedhe aapke apne Firebase (Android) aur Apple (iPhone) account se
 
 App ka hissa bana hua hai (preview mein). Notifications tab chalte hain jab yeh do cheezein aati hain, aur phir ek nayi build banti hai.
 
-## Android: Firebase (kal)
+## Android: Firebase — HO GAYA (1 Dec 2026)
+
+- `google-services.json` app mein lag gayi (`frontend/google-services.json`, app.json `android.googleServicesFile`).
+- `FCM_SERVICE_ACCOUNT_JSON` surakshit card se aa gayi; Google ne chaabi maan li ("Check keys" → Android: working, Firebase project jeelive).
+- Ab baaki: Publish → nayi Android build → phone par Notifications on → owner page se "Send test".
+
+(Neeche purane steps sirf reference ke liye.)
 
 Package naam, bilkul yahi: `com.emergent.jeelivemobile.kt2g15`
 
