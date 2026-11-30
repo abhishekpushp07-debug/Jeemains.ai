@@ -39,8 +39,8 @@ def test_invalid_explicit_config_fails_closed(fe, extra):
 
 
 def test_legacy_star_does_not_crash_and_is_ignored():
-    env = dict(os.environ, FRONTEND_URL='https://jee-levels-hub--1opjsdeq.preview.emergentagent.com', CORS_ORIGINS='*')
+    env = dict(os.environ, FRONTEND_URL='https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com', CORS_ORIGINS='*')
     p = subprocess.run([sys.executable, '-c', 'import server; print("ORIGINS", server.origins)'], cwd=HERE.parent, env=env,
                        capture_output=True, text=True, timeout=90)
     assert p.returncode == 0, p.stderr[-500:]
-    assert "ORIGINS ['https://jee-levels-hub--1opjsdeq.preview.emergentagent.com']" in p.stdout
+    assert "ORIGINS ['https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com']" in p.stdout

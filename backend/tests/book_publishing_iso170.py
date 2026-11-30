@@ -78,8 +78,8 @@ async def mkstaff(role, tag):
 
 
 def client():
-    return httpx.AsyncClient(transport=httpx.ASGITransport(app=H.app), base_url='https://jee-levels-hub--1opjsdeq.preview.emergentagent.com', timeout=120,
-                             headers={'Origin': 'https://jee-levels-hub--1opjsdeq.preview.emergentagent.com'})
+    return httpx.AsyncClient(transport=httpx.ASGITransport(app=H.app), base_url='https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com', timeout=120,
+                             headers={'Origin': 'https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com'})
 
 
 async def upload(c, raw, title, edition='', parts=None, **extra):

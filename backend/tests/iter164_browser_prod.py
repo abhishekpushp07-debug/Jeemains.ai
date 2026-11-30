@@ -9,7 +9,7 @@ from pathlib import Path
 import httpx
 from playwright.async_api import async_playwright
 
-ORIGIN = 'https://jee-levels-hub--1opjsdeq.preview.emergentagent.com'
+ORIGIN = 'https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com'
 BUILD = Path('/tmp/fe164_build'); BRIDGE = 'http://127.0.0.1:8797'
 CREDS = json.load(open('/tmp/perf163_creds.json'))
 SHOTS = Path('/app/test_reports/iter164_shots'); SHOTS.mkdir(exist_ok=True)

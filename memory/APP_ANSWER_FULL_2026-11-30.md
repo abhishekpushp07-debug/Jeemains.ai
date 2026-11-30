@@ -5,7 +5,7 @@ Aapki Work List (13 features, 42 lines, 1.1 se 13.3) ki har line ka jawab. Yeh w
 ## Part 1: pehle yeh 7 baatein
 
 1. **Naya kaam sirf website PREVIEW par hai.** Live jeelive.ai par 28 Nov tak ka kaam hai. Baaki live tab jayega jab Owner "deploy" kahenge.
-2. **Website preview:** `https://jee-levels-hub--1opjsdeq.preview.emergentagent.com`. Saare doors isi ke aage `/api/...` par hain. Step 3 ke card mein yahi link daalna.
+2. **Website preview:** `https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com`. Saare doors isi ke aage `/api/...` par hain. Step 3 ke card mein yahi link daalna.
 3. **Har jawab `{data, error, meta}` lifafe mein aata hai, errors bhi.** Aapki list ke kisi door ka path nahi badla. Jahan dhaanche mein chhota farak hai, woh Part 3 mein likha hai.
 4. **Naye doors Owner ke switch se khulte hain, aur abhi sab switch Off hain.** Switch Off ho to door khaali ya 404 dega, yeh galti nahi hai. Poori list Part 4 mein hai.
 5. **Preview mein abhi data:** AITS ke 25 mock aaye hain (23 scheduled). Matched mein koi shift published nahi hai (`GET /api/matched` → `shifts: []`, `mocks: []`). 2027 Jan Attempt mein koi paper nahi hai (`papers: []`). High chance mein 0 sawaal hain. Isliye padhne ki jaanch mein abhi khaali jawab aayenge.

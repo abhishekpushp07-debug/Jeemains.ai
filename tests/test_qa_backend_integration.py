@@ -17,7 +17,7 @@ ENV_PATH = Path(__file__).parent.parent / 'backend' / '.env'
 env_values = dotenv_values(ENV_PATH)
 OWNER_EMAIL = env_values.get('ADMIN_EMAIL')
 OWNER_PASSWORD = env_values.get('ADMIN_PASSWORD')
-BASE_URL = 'https://jee-levels-hub--1opjsdeq.preview.emergentagent.com/api'
+BASE_URL = 'https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com/api'
 
 class QABackendTester:
     def __init__(self):

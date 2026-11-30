@@ -9,7 +9,7 @@ import hashlib
 from datetime import datetime
 
 # Use HTTPS preview URL as per requirements
-BASE_URL = "https://jee-levels-hub--1opjsdeq.preview.emergentagent.com"
+BASE_URL = "https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com"
 
 class TejasAPITester:
     def __init__(self):

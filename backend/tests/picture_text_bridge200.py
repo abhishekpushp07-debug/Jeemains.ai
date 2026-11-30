@@ -6,7 +6,7 @@ import json, time, uuid, pytest, requests
 B = 'http://127.0.0.1:8770'
 CFG = json.load(open('/tmp/uibridge/bridge.json'))
 F = CFG['f']
-ORIGIN = 'https://jee-levels-hub--1opjsdeq.preview.emergentagent.com'
+ORIGIN = 'https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com'
 
 
 def data(r):

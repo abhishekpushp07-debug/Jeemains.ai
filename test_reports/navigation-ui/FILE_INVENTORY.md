@@ -245,7 +245,7 @@ Directory structure:
 
 **Screenshot Format:** JPEG (quality=20)  
 **Test Phone:** +12025550341  
-**Base URL:** https://jee-levels-hub--1opjsdeq.preview.emergentagent.com
+**Base URL:** https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com
 
 ---
 

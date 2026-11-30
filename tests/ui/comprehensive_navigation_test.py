@@ -18,7 +18,7 @@ def read_base_url():
         for line in f:
             if line.startswith('REACT_APP_BACKEND_URL='):
                 return line.split('=', 1)[1].strip()
-    return "https://jee-levels-hub--1opjsdeq.preview.emergentagent.com"
+    return "https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com"
 
 BASE_URL = read_base_url()
 QA_PHONE_DEFAULT = "+12025550341"

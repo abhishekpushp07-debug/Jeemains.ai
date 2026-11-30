@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent.parent / 'backend' / '.env')
 
 # Use HTTPS preview URL as per requirements
-BASE_URL = "https://jee-levels-hub--1opjsdeq.preview.emergentagent.com"
+BASE_URL = "https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com"
 
 # Load credentials from environment
 OWNER_EMAIL = os.environ.get('ADMIN_EMAIL', '')
