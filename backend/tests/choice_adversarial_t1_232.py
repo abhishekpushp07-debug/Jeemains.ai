@@ -67,7 +67,7 @@ async def main():
     r = await owner.put('/api/admin/choice/jee-main', json={**BODY, 'expected_revision': REV['n'] + 5})
     check('owner save future revision -> 409', r.status_code == 409, r.status_code)
     for name, extra in (('max_questions 0', {'max_questions': 0}), ('max_questions 76', {'max_questions': 76}),
-                        ('daily_limit 0', {'daily_limit': 0}), ('max_per_subject 0', {'max_per_subject': 0}),
+                        ('max_per_subject 0', {'max_per_subject': 0}),
                         ('pick as string', {'pick': 'true'}), ('extra key', {'evil': 1})):
         r = await owner.put('/api/admin/choice/jee-main', json={**BODY, **extra, 'expected_revision': REV['n']})
         check(f'owner save {name} -> 422', r.status_code == 422, (r.status_code, r.text[:120]))
@@ -153,7 +153,7 @@ async def main():
     r = await paper(s3, mode='pick', question_ids=[x['id'] for x in mx[:75]])
     sid75 = r.json().get('set_id')
     doc = await T.tejas_choice_papers.find_one({'id': sid75})
-    check('minutes: 75 Maths = 240 (no 180 cap)', doc and doc['rules']['minutes'] == 240 and doc['maximum'] == 300, (r.status_code, doc and doc['rules']))
+    check('minutes: 75 Maths = 180 (240 by the subject rule, 180 at most: owner, 30 Nov)', doc and doc['rules']['minutes'] == 180 and doc['maximum'] == 300, (r.status_code, doc and doc['rules']))
     order = [i['type'] for i in doc['items']] if doc else []
     check('75 Maths: MCQ first then numerical', order == sorted(order, key=lambda t: t != 'mcq'), order[:5])
 
@@ -165,7 +165,7 @@ async def main():
     check('preflight other student 404', (await s4.post(f'/api/sets/{sid75}/preflight', json={})).status_code == 404)
     check('start other student 404', (await s4.post(f'/api/sets/{sid75}/start', json={'start_key': 'TEST' + uuid.uuid4().hex})).status_code == 404)
     r = await nori.post(f'/api/sets/{sid75}/start', json={'start_key': 'TEST' + uuid.uuid4().hex})
-    check('start no Origin -> 200, 75 q, 240 min', r.status_code == 200 and r.json()['count'] == 75, r.text[:200])
+    check('start no Origin -> 200, 75 q, 180 min', r.status_code == 200 and r.json()['count'] == 75, r.text[:200])
     aid = r.json().get('id')
     check('attempt of another student: results 404/403', (await s4.get(f'/api/attempts/{aid}/results')).status_code in (403, 404))
     await s3.post(f'/api/attempts/{aid}/submit')
@@ -212,12 +212,12 @@ async def main():
     r = await save(owner, max_questions=75, daily_limit=2)
     s5 = await C.student('9811132905')
     a1, a2, a3 = [await paper(s5, mode='random', count=3) for _ in range(3)]
-    check('daily 2: two papers ok', a1.status_code == 200 and a2.status_code == 200, (a1.status_code, a2.status_code))
-    check("daily 2: third -> 429 'Aaj ke 2 paper ban chuke hain...'", a3.status_code == 429 and err(a3) == 'Aaj ke 2 paper ban chuke hain. Kal naya paper bana sakte ho.', (a3.status_code, err(a3)))
+    check('no daily limit (owner, 30 Nov): an old daily_limit 2 in a save is ignored, three papers ok', r.status_code == 200 and all(a.status_code == 200 for a in (a1, a2, a3)),
+          (a1.status_code, a2.status_code, a3.status_code, err(a3)))
     r = await s5.get('/api/choice/home')
-    check('home: made_today 2 / limit 2', r.json()['made_today'] == 2 and r.json()['daily_limit'] == 2, r.text[:150])
+    check('home: made_today 3, no limit sent', r.json()['made_today'] == 3 and r.json()['daily_limit'] is None, r.text[:150])
     r = await paper(s4, mode='random', count=3)
-    check('daily 2: s4 who already made >2 today -> 429', r.status_code == 429, r.status_code)
+    check('s4 who made many today: still 200', r.status_code == 200, r.status_code)
     # pick Off, random On: door B 404, door A pick false, random works
     r = await save(owner, pick=False, daily_limit=50)
     check('pick Off: B 404', (await s4.get('/api/choice/chapters/TEST_P1/questions')).status_code == 404)

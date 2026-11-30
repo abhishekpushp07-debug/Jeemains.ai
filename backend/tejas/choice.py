@@ -25,16 +25,18 @@ SUBJECTS = ('Physics', 'Chemistry', 'Mathematics')
 SHORT = {'Physics': 'Physics', 'Chemistry': 'Chemistry', 'Mathematics': 'Maths'}
 EXAMS = {'jee-main': 'JEE Main'}
 MINUTES = {'Physics': 2.4, 'Chemistry': 1.6, 'Mathematics': 3.2}
-DEFAULTS = {'pick': False, 'random': False, 'max_questions': 75, 'max_per_subject': None, 'minutes': MINUTES, 'daily_limit': 5,
+DEFAULTS = {'pick': False, 'random': False, 'max_questions': 75, 'max_per_subject': None, 'minutes': MINUTES,
             'misfire': False, 'misfire_daily_limit': 5, 'shuffle': False, 'shuffle_more': False, 'shuffle_exact': False}
 TOP, PAGE, MAX_PAGES, MAX_STEM, TEXT, DAY = 75, 50, 6, 4, 3000, 86400
+# owner, 30 Nov: a made paper is 180 minutes at most; Student Choice and High chance have no daily limit (CEILING only stops a runaway client)
+CAP, CEILING = 180, 100
 ID = re.compile(r'[A-Za-z0-9_-]{6,80}')
 KEY = re.compile(r'[A-Za-z0-9_-]{8,100}')
 
 TOO_MANY = 'Ek paper me zyada se zyada {n} sawaal ho sakte hain.'
 GONE = 'Chune hue sawaalon me se kuch ab available nahi hain. Dobara chuno.'
 RANGE = '3 se {n} ke beech ginti likho.'
-DAILY = 'Aaj ke {n} paper ban chuke hain. Kal naya paper bana sakte ho.'
+DAILY = 'Aaj bahut paper ban gaye ({n}). Kal naya paper bana sakte ho.'
 STALE = 'Is paper ke kuch sawaal ab available nahi hain. Naya paper bana lo.'
 CLOSED = 'Paper banana abhi band hai.'
 LOADING = 'Sawaal abhi load nahi ho paaye. Dobara try karo.'
@@ -63,6 +65,11 @@ def ist_day(t):
 def minutes_for(counts, per):
     """Each question brings its subject's minutes; the sum is rounded up to a whole minute (book Part 1.4)."""
     return int(math.ceil(round(sum(per[s] * n for s, n in counts.items()), 4)))
+
+
+def paper_minutes(counts, per):
+    """A made paper's time: the subjects' minutes as above, 180 at most (owner, 30 Nov)."""
+    return min(CAP, minutes_for(counts, per))
 
 
 def split_of(n, subjects):
@@ -445,11 +452,11 @@ async def make_paper(data: ChoicePaperPayload, u=Depends(current)):
     items = ordered(items)
     counts = {x: sum(i['subject'] == x for i in items) for x in SUBJECTS}
     t = await database_now()
-    if not await reserve(u['id'], ist_day(t), data.request_key, int(s['daily_limit'])):
-        raise HTTPException(429, DAILY.format(n=int(s['daily_limit'])))
+    if not await reserve(u['id'], ist_day(t), data.request_key, CEILING):
+        raise HTTPException(429, DAILY.format(n=CEILING))
     from .content import valid_rules
     count = len(items)
-    rules = valid_rules({'minutes': minutes_for(counts, per), 'correct': 4, 'wrong': -1, 'skipped': 0})
+    rules = valid_rules({'minutes': paper_minutes(counts, per), 'correct': 4, 'wrong': -1, 'skipped': 0})
     d = datetime.fromtimestamp(t, IST)
     doc = {'_id': pid, 'id': pid, 'user_id': u['id'], 'exam': EXAMS[data.exam], 'exam_slug': data.exam, 'mode': data.mode,
            'request_key': data.request_key, 'title': f'Student Choice · {count} Q · {d.day} {d:%b}', 'rules': rules, 'count': count,
@@ -653,7 +660,7 @@ async def home(u=Depends(current)):
                                                       'wrong': rules.get(cid, {}).get('wrong')},
                                              'attempt': latest.get(cid)} for cid in live['by_subject'][name]]} for name in SUBJECTS]
     return {'pick': bool(s['pick']), 'random': bool(s['random']), 'max_questions': int(s['max_questions']), 'max_per_subject': s['max_per_subject'],
-            'minutes_per_question': dict(s['minutes']), 'daily_limit': int(s['daily_limit']), 'made_today': await made_today(u['id'], t),
+            'minutes_per_question': dict(s['minutes']), 'daily_limit': None, 'made_today': await made_today(u['id'], t),
             'shuffle': s['shuffle'] is True, 'shuffle_more': s['shuffle'] is True and s['shuffle_more'] is True,
             'shuffle_exact': s['shuffle'] is True and s['shuffle_exact'] is True,
             'chapters': sum(len(x['chapters']) for x in subjects), 'questions': sum(c['count'] for x in subjects for c in x['chapters']),
@@ -702,12 +709,10 @@ async def owner_save(exam: str, data: ChoiceSettingsPayload, u=Depends(owner)):
         raise HTTPException(422, f'The most questions in one paper must be from 1 to {TOP}.')
     if data.max_per_subject is not None and not 1 <= data.max_per_subject <= TOP:
         raise HTTPException(422, f'The top per subject must be from 1 to {TOP}, or empty.')
-    if not 1 <= data.daily_limit <= 50:
-        raise HTTPException(422, 'Papers a student may make in a day must be from 1 to 50.')
     if data.misfire_daily_limit is not None and not 1 <= data.misfire_daily_limit <= 50:
         raise HTTPException(422, 'Misfire Mocks a student may make in a day must be from 1 to 50.')
     value = {'pick': data.pick, 'random': data.random, 'max_questions': data.max_questions, 'max_per_subject': data.max_per_subject,
-             'minutes': {s: round(float(getattr(data.minutes_per_question, s)), 2) for s in SUBJECTS}, 'daily_limit': data.daily_limit,
+             'minutes': {s: round(float(getattr(data.minutes_per_question, s)), 2) for s in SUBJECTS},
              # Misfire Mock: kept as it is when a save leaves it out
              **({'misfire': data.misfire} if data.misfire is not None else {}),
              **({'misfire_daily_limit': data.misfire_daily_limit} if data.misfire_daily_limit is not None else {}),

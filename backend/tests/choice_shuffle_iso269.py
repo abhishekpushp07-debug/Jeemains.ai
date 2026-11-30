@@ -22,7 +22,7 @@ async def settings(owner, **change):
     cur = (await owner.get('/api/admin/choice/jee-main')).json()['settings']
     return await owner.put('/api/admin/choice/jee-main', json={
         'expected_revision': cur['revision'], 'pick': cur['pick'], 'random': cur['random'], 'max_questions': cur['max_questions'],
-        'max_per_subject': cur['max_per_subject'], 'minutes_per_question': cur['minutes'], 'daily_limit': cur['daily_limit'], **change})
+        'max_per_subject': cur['max_per_subject'], 'minutes_per_question': cur['minutes'], **change})
 
 
 def ask(c, counts, chapters=None, more=None, key=None, **extra):
@@ -273,8 +273,8 @@ async def main():
           stt['pick'] == 1 and stt['random'] == 2, stt)
     await settings(owner, daily_limit=1)
     r = await ask(c, (1, 0, 0), P2)
-    check('G3: the daily limit counts these papers -> 429 sentence', r.status_code == 429 and err(r) == choice.DAILY.format(n=1), (r.status_code, err(r)))
-    await settings(owner, daily_limit=50)
+    check('G3: no daily limit (owner, 30 Nov): an old daily_limit in a save is ignored, the paper is made', r.status_code == 200, (r.status_code, err(r)))
+    await settings(owner)
     r = await settings(owner, shuffle=False)
     a = (await bank_of(riya)).json()
     check('G4: Random sawaal Off: door A is the old answer again ("zyada" goes with it)', r.status_code == 200 and a == OLD, a)

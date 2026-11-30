@@ -7,11 +7,11 @@ import {api,put} from '../../lib/api';
 import {usePageTitle} from '../../lib/pageMeta';
 import {Switch} from '../../components/ui/switch';
 import {ErrorBox} from '../../components/Shared';
-import {SHORT,SUBJECTS,minutesFor} from '../../lib/choice';
+import {CAP,SHORT,SUBJECTS,minutesFor} from '../../lib/choice';
 import '../../choice.css';
 
 const asForm=s=>({pick:s.pick,random:s.random,max_questions:String(s.max_questions),max_per_subject:s.max_per_subject==null?'':String(s.max_per_subject),
- daily_limit:String(s.daily_limit),misfire:s.misfire===true,misfire_daily_limit:String(s.misfire_daily_limit??5),shuffle:s.shuffle===true,shuffle_more:s.shuffle_more===true,shuffle_exact:s.shuffle_exact===true,...Object.fromEntries(SUBJECTS.map(x=>[x,String(s.minutes[x])]))});
+ misfire:s.misfire===true,misfire_daily_limit:String(s.misfire_daily_limit??5),shuffle:s.shuffle===true,shuffle_more:s.shuffle_more===true,shuffle_exact:s.shuffle_exact===true,...Object.fromEntries(SUBJECTS.map(x=>[x,String(s.minutes[x])]))});
 
 function Num({label,value,onChange,testId,hint}){
  return <label className="ch-admin-field"><span>{label}</span><input inputMode="decimal" value={value} onChange={e=>onChange(e.target.value.replace(/[^0-9.]/g,'').slice(0,6))} data-testid={testId}/>{hint&&<small>{hint}</small>}</label>;
@@ -27,7 +27,7 @@ function MisfireMock({f,set,s}){
   <p className="ch-muted">A student makes a timed JEE Main mock from his own open Misfire questions. Every right answer moves that question to "Samajh gaya". Off = website and app work exactly as before; mocks already made can still be finished.</p>
   <div className="ch-admin-switch"><Switch checked={f.misfire} onCheckedChange={v=>set('misfire',v)} id="choice-misfire" data-testid="admin-misfire-switch"/><label htmlFor="choice-misfire"><b>Misfire Mock</b><small>Opens the Mock tab inside Misfire, on the website and in the app.</small></label></div>
   <div className="ch-admin-grid"><Num label="Misfire Mocks a student may make a day" value={f.misfire_daily_limit} onChange={v=>set('misfire_daily_limit',v)} testId="admin-misfire-daily" hint="Separate from Student Choice · per IST day"/></div>
-  <p className="ch-muted">Minutes per question are the Student Choice minutes above. 25 + 25 + 25 questions = 180 min.</p>
+  <p className="ch-muted">Minutes per question are the Student Choice minutes above, {CAP} min at most. 25 + 25 + 25 questions = 180 min.</p>
   <div className="ch-admin-stats" data-testid="admin-misfire-stats">{[['today','Aaj ke mocks'],['total','Sab mocks'],['creators','Sab students'],['finished','Result aaye']].map(([k,l])=>
    <div key={k}><strong data-testid={'admin-misfire-stat-'+k}>{s?.[k]??0}</strong><span>{l}</span></div>)}</div>
  </section>;
@@ -42,7 +42,7 @@ export default function AdminChoice(){
   setBusy(true);setError('');
   try{
    const body={expected_revision:d.settings.revision,pick:f.pick,random:f.random,max_questions:parseInt(f.max_questions,10)||0,max_per_subject:f.max_per_subject===''?null:parseInt(f.max_per_subject,10)||0,
-    daily_limit:parseInt(f.daily_limit,10)||0,minutes_per_question:Object.fromEntries(SUBJECTS.map(x=>[x,Number(f[x])||0])),
+    minutes_per_question:Object.fromEntries(SUBJECTS.map(x=>[x,Number(f[x])||0])),
     misfire:f.misfire,misfire_daily_limit:parseInt(f.misfire_daily_limit,10)||0,shuffle:f.shuffle,shuffle_more:f.shuffle&&f.shuffle_more,shuffle_exact:f.shuffle&&f.shuffle_exact};
    const r=await put('/admin/choice/jee-main',body);toast.success(r.message);setTick(v=>v+1);
   }catch(e){setError(e.message);}finally{setBusy(false);}
@@ -61,10 +61,10 @@ export default function AdminChoice(){
    <div className="ch-admin-grid">
     <Num label="Most questions in a paper" value={f.max_questions} onChange={v=>set('max_questions',v)} testId="admin-choice-max" hint="1 to 75"/>
     <Num label="Top per subject" value={f.max_per_subject} onChange={v=>set('max_per_subject',v)} testId="admin-choice-per-subject" hint="Empty = no top"/>
-    <Num label="Papers a student may make a day" value={f.daily_limit} onChange={v=>set('daily_limit',v)} testId="admin-choice-daily" hint="Counted per IST day"/>
+    <label className="ch-admin-field" data-testid="admin-choice-daily"><span>Papers a student may make a day</span><b>No limit</b><small>Owner, 30 Nov · Misfire Mock keeps its own limit below</small></label>
     {SUBJECTS.map(x=><Num key={x} label={`${SHORT[x]}: minutes a question`} value={f[x]} onChange={v=>set(x,v)} testId={'admin-choice-minutes-'+x.toLowerCase()}/>)}
    </div>
-   <p className="ch-muted" data-testid="admin-choice-preview">With these minutes: 25 + 25 + 25 = {minutesFor({Physics:25,Chemistry:25,Mathematics:25},per)} min · 3 + 2 + 2 = {minutesFor({Physics:3,Chemistry:2,Mathematics:2},per)} min · 25 Maths = {minutesFor({Physics:0,Chemistry:0,Mathematics:25},per)} min.</p>
+   <p className="ch-muted" data-testid="admin-choice-preview">With these minutes: 25 + 25 + 25 = {minutesFor({Physics:25,Chemistry:25,Mathematics:25},per)} min · 3 + 2 + 2 = {minutesFor({Physics:3,Chemistry:2,Mathematics:2},per)} min · 25 Maths = {minutesFor({Physics:0,Chemistry:0,Mathematics:25},per)} min · a paper is {CAP} min at most.</p>
    <ErrorBox error={error}/>
    <button type="button" className="ch-btn" disabled={busy} onClick={save} data-testid="admin-choice-save">{busy?<Loader2 size={16} className="spin"/>:<Save size={16}/>}Save</button>
    <small className="ch-muted" data-testid="admin-choice-revision">Revision {d.settings.revision}{d.settings.updated_at?` · saved ${new Date(d.settings.updated_at*1000).toLocaleString('en-IN')}`:''}</small>

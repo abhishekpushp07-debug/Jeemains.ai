@@ -21,7 +21,7 @@ async def settings(owner, **change):
     cur = (await owner.get('/api/admin/choice/jee-main')).json()['settings']
     return await owner.put('/api/admin/choice/jee-main', json={
         'expected_revision': cur['revision'], 'pick': cur['pick'], 'random': cur['random'], 'max_questions': cur['max_questions'],
-        'max_per_subject': cur['max_per_subject'], 'minutes_per_question': cur['minutes'], 'daily_limit': cur['daily_limit'], **change})
+        'max_per_subject': cur['max_per_subject'], 'minutes_per_question': cur['minutes'], **change})
 
 
 def body(counts=(5, 0, 0), chapters=ALL, more=None, key=None, mode='shuffle', **extra):

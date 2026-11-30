@@ -154,6 +154,16 @@
  .player-question-area .question-card { --piece-bleed:12px; }
  .review-question { --piece-bleed:36px; }
 }
+/* JEE Main chapter-wise: Sab · Class 11 · Class 12 */
+.class-tabs { display:flex; flex-wrap:wrap; gap:var(--space-2); margin-block:var(--space-4) 0; }
+.class-tabs button { display:inline-flex; align-items:center; gap:var(--space-2); min-height:var(--touch-target); padding-inline:var(--space-4); border:1px solid var(--line); border-radius:999px; background:var(--surface-card); color:var(--ink); font-size:var(--text-sm); font-weight:500; cursor:pointer; transition:background-color .15s ease, border-color .15s ease, color .15s ease; }
+.class-tabs button small { font-family:var(--font-mono); font-size:var(--text-xs); color:var(--text-muted); }
+.class-tabs button:hover { border-color:var(--brand-line); }
+.class-tabs button.is-on { background:var(--brand-soft); border-color:var(--brand-line); color:var(--brand-text); }
+.class-tabs button.is-on small { color:var(--brand-text); }
+.class-tabs button:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+.class-tabs-empty { padding:var(--space-6); border:1px dashed var(--line); border-radius:var(--radius-card); color:var(--text-muted); font-size:var(--text-sm); }
+
 @media (prefers-reduced-motion:reduce) {
  .piece-wait { animation:none; }
  .piece-options .piece-option, .piece-tick, .piece-zoom button { transition:none; }

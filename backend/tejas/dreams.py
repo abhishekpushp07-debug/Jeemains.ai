@@ -23,8 +23,9 @@ def exam_of(name):
 
 def is_full(exam, a):
     s = a.get('summary') or {}
-    # A chapter test, a Student Choice paper and a Misfire Mock never count as a full mock (owner's rule, app book Part 1.9).
-    return bool(exam) and a.get('test_kind') not in ('chapter', 'choice', 'misfire', 'high_chance', 'matched') and (s.get('maximum') or 0) >= FULL[exam] / 2 and (a.get('count') or 0) >= FULL_QUESTIONS[exam] * 0.9
+    # A chapter test, a Student Choice paper, a Misfire Mock and a High chance mock never count as a full mock (owner's rule, app book Part 1.9).
+    # A Matched paper counts when it is as long as the full paper (owner, 30 Nov); it still never gets a Rank.
+    return bool(exam) and a.get('test_kind') not in ('chapter', 'choice', 'misfire', 'high_chance') and (s.get('maximum') or 0) >= FULL[exam] / 2 and (a.get('count') or 0) >= FULL_QUESTIONS[exam] * 0.9
 
 
 def scaled(exam, raw, top):

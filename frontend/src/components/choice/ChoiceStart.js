@@ -3,7 +3,7 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
 import {ListChecks,Sparkles,ClipboardList,ChevronRight,Clock3,Shuffle} from 'lucide-react';
-import {MARKS,SHORT,SUBJECTS,minutesFor,timeLabel} from '../../lib/choice';
+import {CAP,MARKS,SHORT,SUBJECTS,minutesFor,timeLabel} from '../../lib/choice';
 import {ChoiceHero,subjectKey} from './ChoiceParts';
 
 function Way({icon:Icon,title,body,note,onClick,to,testId}){
@@ -15,19 +15,18 @@ function TimeCard({bank}){
  const per=bank.minutes_per_question;
  return <section className="ch-card" data-testid="choice-time"><h2 className="ch-h2"><Clock3 size={17}/>Time kaise milta hai</h2>
   {SUBJECTS.map(s=><div key={s} className="ch-time-row" data-testid={'choice-time-'+subjectKey(s)}><i className={'ch-dot is-'+subjectKey(s)}/><b>{SHORT[s]}</b><span>25 sawaal =</span><strong>{timeLabel(Math.ceil(25*per[s]))}</strong></div>)}
-  <p className="ch-muted" data-testid="choice-time-note">Har sawaal apne subject ka time laata hai, isliye chhota paper chhota time paata hai. 25 + 25 + 25 sawaal = {timeLabel(minutesFor({Physics:25,Chemistry:25,Mathematics:25},per))}.</p>
+  <p className="ch-muted" data-testid="choice-time-note">Har sawaal apne subject ka time laata hai, isliye chhota paper chhota time paata hai. 25 + 25 + 25 sawaal = {timeLabel(minutesFor({Physics:25,Chemistry:25,Mathematics:25},per))}. Koi bhi paper {timeLabel(CAP)} se lamba nahi hota.</p>
  </section>;
 }
 
 export function ChoiceStart({bank,ticked,picked,onRandom}){
  const making=bank.pick||bank.random||bank.shuffle,all=bank.subjects.flatMap(s=>s.chapters);
- const left=Math.max(0,bank.daily_limit-bank.made_today);
  return <>
   <ChoiceHero testId="choice-hero" kicker="JEE MAIN · CHAPTER-WISE SAWAAL">
    <h1 data-testid="choice-title">{making?'Apna paper, apni marzi.':'Apne chapters, apni marzi.'}</h1>
    <p data-testid="choice-intro">{bank.pick?'JEE Main ke chapter-wise sawaalon mein se chapters aur sawaal khud chuno. Result, analysis aur solutions har paper ki tarah milte hain.':'JEE Main ke chapter-wise sawaal, aapke chune chapters ke hisaab se. Result, analysis aur solutions har paper ki tarah milte hain.'}</p>
    <div className="ch-facts" data-testid="choice-facts">{[`${bank.max_questions} sawaal tak`,`+${MARKS.correct} / −${Math.abs(MARKS.wrong)}`,'time subject ke hisaab se',`${all.length} chapters`].map(f=><span key={f}>{f}</span>)}</div>
-   <p className="ch-today" data-testid="choice-today">Aaj {bank.made_today} / {bank.daily_limit} paper bane · {left?`${left} aur bana sakte ho`:'kal naya paper bana sakte ho'}</p>
+   <p className="ch-today" data-testid="choice-today">{bank.made_today?`Aaj ${bank.made_today} paper bane · `:''}Roz ki koi had nahi: jitne chaho utne paper banao</p>
   </ChoiceHero>
   {!all.length?<section className="ch-card ch-empty" data-testid="choice-not-ready"><h2>Chapters abhi nahi mile</h2><p>Student Choice ke sawaal JEE Main ke chapter-wise sawaal hi hain. Abhi koi chapter khula nahi mila. Thodi der mein dobara dekho, ya chapter-wise tests kholo.</p>
    <Link className="ch-btn" to="/exams/jee-main/chapters" data-testid="choice-open-chapters">Chapter-wise tests</Link></section>:<>

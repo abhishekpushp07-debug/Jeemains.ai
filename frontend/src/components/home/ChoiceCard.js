@@ -13,7 +13,7 @@ export function ChoiceCard(){
   <span className="pc-icon mf-icon"><ListChecks size={26} strokeWidth={1.6}/></span>
   <span className="mf-body"><span className="mf-title">STUDENT CHOICE</span>
    <span className="mf-sub" data-testid="home-choice-sub">{d.pick?'apna paper khud banao: chapters aur sawaal tum chuno':d.shuffle?'chapters chuno, bas ginti batao: random sawaal':'random mock: bas ginti batao'}</span>
-   <span className="mf-chips"><b>{d.chapters} chapters</b><b>{d.questions} sawaal</b>{d.made_today>0&&<b data-testid="home-choice-today">aaj {d.made_today} / {d.daily_limit}</b>}</span>
+   <span className="mf-chips"><b>{d.chapters} chapters</b><b>{d.questions} sawaal</b>{d.made_today>0&&<b data-testid="home-choice-today">aaj {d.made_today} paper</b>}</span>
   </span>
   <ChevronRight size={20} className="mf-go" aria-hidden="true"/>
  </Link>;

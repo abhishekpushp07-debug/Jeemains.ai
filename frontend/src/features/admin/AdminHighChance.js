@@ -1,4 +1,4 @@
-// Super Admin › High chance (JEE Main): each subject's "open" switch (Off as it starts), the daily limit, and each subject's list.
+// Super Admin › High chance (JEE Main): each subject's "open" switch (Off as it starts) and each subject's list. No daily limit (owner, 30 Nov).
 import React,{useCallback,useEffect,useState} from 'react';
 import {Loader2,Save} from 'lucide-react';
 import {toast} from 'sonner';
@@ -13,15 +13,14 @@ import '../../choice.css';
 import '../../highchance.css';
 
 function Settings({d,onPage}){
- const [open,setOpen]=useState(()=>Object.fromEntries(d.subjects.map(s=>[s.name,s.open]))),[limit,setLimit]=useState(d.daily_limit==null?'':String(d.daily_limit)),[busy,setBusy]=useState(false);
+ const [open,setOpen]=useState(()=>Object.fromEntries(d.subjects.map(s=>[s.name,s.open]))),[busy,setBusy]=useState(false);
  async function save(){setBusy(true);
-  try{const r=await put('/admin/high-chance/jee-main/settings',{open,daily_limit:limit===''?null:parseInt(limit,10)||0,expected_revision:d.revision});toast.success(r.message);onPage(r);}
+  try{const r=await put('/admin/high-chance/jee-main/settings',{open,expected_revision:d.revision});toast.success(r.message);onPage(r);}
   catch(e){toast.error(e.message,{duration:10000});}finally{setBusy(false);}}
  return <section className="ch-card ch-admin-form" data-testid="hc-admin-settings">
   {d.subjects.map(s=><div className="ch-admin-switch" key={s.name}><Switch checked={open[s.name]} onCheckedChange={v=>setOpen(x=>({...x,[s.name]:v}))} id={'hc-open-'+s.name} data-testid={'hc-admin-open-'+s.name.toLowerCase()}/>
    <label htmlFor={'hc-open-'+s.name}><b>{SHORT[s.name]} khula</b><small>{s.count} sawaal list mein. Khulte hi website aur app (2 se 4 minute mein) par iska box khulta hai; teeno khulne par bada button.</small></label></div>)}
-  <div className="ch-admin-grid"><label className="ch-admin-field"><span>Mock jo ek student ek din mein bana sakta hai</span>
-   <input inputMode="numeric" value={limit} onChange={e=>setLimit(e.target.value.replace(/[^0-9]/g,'').slice(0,2))} data-testid="hc-admin-daily"/><small>Khaali = Student Choice wali ginti ({d.choice_daily_limit})</small></label></div>
+  <p className="ch-muted" data-testid="hc-admin-daily">Roz ki koi had nahi: student jitne chahe utne mock bana sakta hai.</p>
   <button type="button" className="ch-btn" disabled={busy} onClick={save} data-testid="hc-admin-save">{busy?<Loader2 size={16} className="spin"/>:<Save size={16}/>}Save</button>
   <small className="ch-muted" data-testid="hc-admin-revision">Revision {d.revision}{d.updated_at?` · ${d.updated_by||'Owner'} · ${new Date(d.updated_at*1000).toLocaleString('en-IN')}`:''}</small>
  </section>;

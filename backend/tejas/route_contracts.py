@@ -98,6 +98,8 @@ SPEC = {
     'jee_transfer.transfer_step': ('owner_fixed_verified_bundle_only', 'batch', 'insert_only_hash_conflict_stop_durable_lease'),
     'series_streak.progress': ('own_live_series_streak_only', 'normal', 'read'),
     'series_streak.my_days': ('own_released_live_day_ranks_only', 'normal', 'read'),
+    'series_streak.compare': ('signed_in_own_and_one_board_student_day_scores_names_only_no_phone', 'normal', 'read'),
+
     'live_series.catalogue': ('public_schedule_metadata_only', 'normal', 'read'),
     'live_series.history': ('own_series_attempts_only', 'normal', 'read'),
     'series_insights.insights': ('own_series_attempts_plus_closed_day_class_totals', 'normal', 'read'),

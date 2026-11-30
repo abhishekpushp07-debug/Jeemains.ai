@@ -17,8 +17,8 @@ from starlette.concurrency import run_in_threadpool
 from . import matched_rubric as R
 from .auth import current, owner
 from .canonical import database_now
-from .choice import (EXAMS, KEY, MINUTES, SHORT, SUBJECTS, TOP, choosable, ist_day, listed, minutes_for, papers, picture_base, picture_bytes,
-                     reserve, settings_of, typed_words)
+from .choice import (CEILING, EXAMS, KEY, MINUTES, SHORT, SUBJECTS, TOP, choosable, ist_day, listed, minutes_for, papers, picture_base, picture_bytes,
+                     reserve, typed_words)
 from .choice_shuffle import take
 from .db import attempts, audit, db, now
 from .live_series import IST
@@ -38,7 +38,7 @@ TOO_MANY = 'Ek mock mein 75 se zyada sawaal nahi ho sakte.'
 SHUT = '{s} ke high chance sawaal abhi nahi khule hain.'
 FEW = '{s} ke high chance sawaal itne nahi hain. Ginti kam karo.'
 GONE = 'Chune hue sawaalon mein se kuch ab is list mein nahi hain. List dobara kholo.'
-DAILY = 'Aaj ke {n} High chance mock ban chuke hain. Kal naya mock bana sakte ho.'
+DAILY = 'Aaj bahut High chance mock ban gaye ({n}). Kal naya mock bana sakte ho.'
 BAD_KEY = 'Mock ban nahi paaya. Dobara try karo.'
 NO_EXAM = 'Is exam ke liye High chance abhi nahi hai.'
 NO_LIST = 'Is subject ke high chance sawaal abhi nahi hain.'
@@ -71,7 +71,7 @@ class OpenSubjects(Payload):
 
 class SettingsSave(Payload):
     open: OpenSubjects
-    daily_limit: int | None = Field(ge=1, le=50)
+    daily_limit: int | None = Field(default=None, ge=1, le=50)  # no longer used: High chance has no daily limit (owner, 30 Nov)
     expected_revision: int = Field(ge=0, le=10**9)
 
 
@@ -118,7 +118,7 @@ async def state():
     cfg = await settings.find_one({'_id': EXAM}) or {}
     counts = {r['_id']: r['n'] async for r in items.aggregate([{'$match': {'removed': {'$ne': True}}}, {'$group': {'_id': '$subject', 'n': {'$sum': 1}}}])}
     out = {'open': {s: (cfg.get('open') or {}).get(s) is True for s in SUBJECTS}, 'count': {s: min(MAX_LIST, counts.get(s, 0)) for s in SUBJECTS},
-           'daily_limit': cfg.get('daily_limit'), 'revision': cfg.get('revision', 0)}
+           'revision': cfg.get('revision', 0)}
     _cache['state'] = (time.monotonic() + TTL, out)
     return out
 
@@ -310,9 +310,8 @@ async def make_paper(data: PaperAsk, u=Depends(current)):
     rows = sorted(docs.values(), key=lambda d: (SUBJECTS.index(d['subject']), 0 if d['question']['type'] == 'mcq' else 1, d.get('position', 0), d['id']))
     counts = {s: sum(d['subject'] == s for d in rows) for s in SUBJECTS}
     t = await database_now()
-    limit = int(st['daily_limit'] or (await settings_of(EXAM))['daily_limit'])
-    if not await reserve(u['id'], ist_day(t), data.request_key, limit, scope=':hc'):
-        raise HTTPException(429, DAILY.format(n=limit))
+    if not await reserve(u['id'], ist_day(t), data.request_key, CEILING, scope=':hc'):
+        raise HTTPException(429, DAILY.format(n=CEILING))
     from .content import valid_rules
     count, d0, one = len(rows), datetime.fromtimestamp(t, IST), [s for s in SUBJECTS if counts[s]]
     title = f"High chance · {SHORT[one[0]]} · {count} Q · {d0.day} {d0:%b}" if len(one) == 1 else f'High chance · {count} Q · {d0.day} {d0:%b}'
@@ -396,7 +395,7 @@ async def page():
     from .levels import state as level_state
     cfg = await settings.find_one({'_id': EXAM}) or {}
     st, lv = await state(), await level_state()
-    return {'exam': 'JEE Main', 'revision': cfg.get('revision', 0), 'daily_limit': cfg.get('daily_limit'), 'choice_daily_limit': int((await settings_of(EXAM))['daily_limit']),
+    return {'exam': 'JEE Main', 'revision': cfg.get('revision', 0),
             'updated_at': cfg.get('updated_at'), 'updated_by': cfg.get('updated_by_name') or '', 'levels_on': bool(lv.get('high_chance')),
             'max_questions': TOP, 'minutes_per_question': dict(MINUTES), 'stats': await stats(),
             'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'items': await owner_items(s)}
@@ -412,16 +411,16 @@ async def owner_page(exam: str, u=Depends(owner)):
 
 @router.put('/admin/high-chance/{exam}/settings')
 async def owner_settings(exam: str, body: SettingsSave, u=Depends(owner)):
-    """Each subject's "open" switch (Off as it starts) and the daily limit (empty = the Student Choice limit)."""
+    """Each subject's "open" switch (Off as it starts). No daily limit (owner, 30 Nov)."""
     _exam(exam)
     forget()
     st, opened = await state(), body.open.model_dump()
     for s in SUBJECTS:
         if opened[s] and not st['count'][s]:
             raise HTTPException(409, f'{SHORT[s]} ki list khaali hai. Pehle sawaal jodiye, phir kholiye.')
-    await claim(body.expected_revision, u, {'open': opened, 'daily_limit': body.daily_limit})
+    await claim(body.expected_revision, u, {'open': opened})
     await audit(u['id'], 'High chance settings saved', 'high-chance:' + EXAM,
-                ', '.join(f'{s}={"open" if opened[s] else "closed"}' for s in SUBJECTS) + f', daily_limit={body.daily_limit}')
+                ', '.join(f'{s}={"open" if opened[s] else "closed"}' for s in SUBJECTS))
     return {'message': SAVED, **(await page())}
 
 

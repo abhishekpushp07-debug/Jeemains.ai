@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import {Search,RefreshCw,UsersRound,Ban,CircleCheck,FlaskConical} from 'lucide-react';
+import {Search,RefreshCw,UsersRound,Ban,CircleCheck,FlaskConical,ShieldCheck} from 'lucide-react';
 import {api,post,del} from '../../lib/api';
 import {toast} from 'sonner';
 import {Button} from '../../components/ui/button';
@@ -35,6 +35,17 @@ function TestAccountButton({student,onDone}){
  return <Button variant="ghost" size="sm" disabled={busy} onClick={run} data-testid={(on?'student-test-off-':'student-test-on-')+student.id}><FlaskConical size={15}/>{on?'Test account hatao':'Test account lagao'}</Button>;
 }
 
+// Store review account (owner, 30 Nov): the Play Store / App Store reviewer may press "Account delete"; it signs out but is never deleted.
+function ReviewAccountButton({student,onDone}){
+ const [busy,setBusy]=useState(false),on=student.review_account;
+ async function run(){
+  setBusy(true);
+  try{const r=on?await del('/admin/students/'+student.id+'/review-account'):await post('/admin/students/'+student.id+'/review-account');toast.success(r.message);onDone();}
+  catch(e){toast.error(e.message);}finally{setBusy(false);}
+ }
+ return <Button variant="ghost" size="sm" disabled={busy} onClick={run} data-testid={(on?'student-review-off-':'student-review-on-')+student.id}><ShieldCheck size={15}/>{on?'Review account hatao':'Store review account'}</Button>;
+}
+
 // A student who asked for his account to be deleted: Wapas lao within the 30 days, or Abhi hatao.
 function DeletedButtons({student,onDone}){
  const [busy,setBusy]=useState(false);
@@ -51,12 +62,13 @@ function StudentRow({student,onChanged}){
   <div className="student-row-main"><strong className="tabular-nums" data-testid={'student-phone-'+student.id}>{student.phone}</strong>
    {student.blocked&&<em className="admin-chip tone-attention" data-testid={'student-blocked-'+student.id}><i aria-hidden="true"/>Band hai</em>}
    {student.test_account&&<em className="admin-chip" data-testid={'student-test-'+student.id}><i aria-hidden="true"/>Test account</em>}
+   {student.review_account&&<em className="admin-chip" data-testid={'student-review-'+student.id}><i aria-hidden="true"/>Store review · delete se nahi mitega</em>}
    {student.deleted_at&&<em className="admin-chip tone-attention" data-testid={'student-deleted-'+student.id}><i aria-hidden="true"/>{student.purged?'Delete ho gaya · number aur naam hat gaye':'Delete maanga · '+day(student.purge_after)+' tak hatega'}</em>}
    {student.display_name&&<small data-testid={'student-name-'+student.id}>Leaderboard naam: <b>{student.display_name}</b></small>}
   </div>
   <div className="student-row-actions">
    {student.display_name&&<Button variant="ghost" size="sm" data-testid={'student-name-remove-'+student.id} onClick={removeName}>Naam hatao</Button>}
-   {student.deleted_at?<DeletedButtons student={student} onDone={onChanged}/>:<TestAccountButton student={student} onDone={onChanged}/>}
+   {student.deleted_at?<DeletedButtons student={student} onDone={onChanged}/>:<><TestAccountButton student={student} onDone={onChanged}/><ReviewAccountButton student={student} onDone={onChanged}/></>}
    <OwnerPinReset student={student} onSaved={onChanged}/>
    <BlockButton student={student} onDone={onChanged}/>
   </div>

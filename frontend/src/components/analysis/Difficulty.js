@@ -20,7 +20,7 @@ function Table({ an, name, levels, onDrill, bands }) {
   const from = l => {
     const by = {};
     an.questions.forEach(q => { if (of(q) === l && inside(q) && q.difficulty_source !== 'card') by[q.difficulty_source] = (by[q.difficulty_source] || 0) + 1; });
-    return Object.entries(by).map(([k, n]) => (l === 'unrated' ? SOURCE.none : `${n} ${SOURCE[k] || k}`)).join(', ');
+    return Object.entries(by).map(([k, n]) => (l === 'unrated' ? SOURCE.none : k === 'none' ? `${n} Medium maane gaye (abhi data kam)` : `${n} ${SOURCE[k] || k}`)).join(', ');
   };
   const told = !bands || an.questions.some(q => q.difficulty_source !== 'card');   // a card level says where it came from once, under the table
   const data = shown.map(l => ({ name: L[l], Sahi: levels[l].correct, Galat: levels[l].incorrect, Chhode: levels[l].skipped }));
@@ -56,12 +56,14 @@ function Leak({ leak, onDrill }) {
 }
 
 function Unlock({ an }) {
-  const u = an.difficulty.unlock, d = an.rules?.difficulty;
+  const m = an.difficulty.medium, u = an.difficulty.unlock || m, d = an.rules?.difficulty;
   if (!u) return null;
   const have = u.have || 0;
   const next = !d ? '' : have < d.early_attempted ? ` Kisi sawaal ko kam se kam ${d.early_attempted} students attempt karein to shuruaati level khulta hai (${d.early_attempted - have} aur chahiye), aur ${d.min_attempted} par pakka level.`
     : ` Kisi sawaal ko ${d.min_attempted} students attempt karein to uska level pakka hota hai.`;
-  return <p className="a2-foot" data-testid="a2-difficulty-unlock"><b>{u.unrated}</b> sawaal abhi Not rated hain: paper mein unka tag nahi hai aur abhi {have ? `${have} students` : 'kisi aur student'} ne yeh paper {have ? 'diya hai' : 'nahi diya'}.{next} Tab tak andaaza nahi lagaya.</p>;
+  const why = `paper mein unka tag nahi hai aur abhi ${have ? `${have} students` : 'kisi aur student'} ne yeh paper ${have ? 'diya hai' : 'nahi diya'}.`;
+  if (m) return <p className="a2-foot" data-testid="a2-difficulty-medium"><b>{m.count}</b> sawaal ka level abhi Moderate (Medium) maana gaya hai: {why}{next} Tab level students ke jawab se banega.</p>;
+  return <p className="a2-foot" data-testid="a2-difficulty-unlock"><b>{u.unrated}</b> sawaal abhi Not rated hain: {why}{next} Tab tak andaaza nahi lagaya.</p>;
 }
 
 const CARD = 'Is paper mein har sawaal ka level uske apne card se aata hai: Easy, Medium, Hard, Extremely hard. Yeh level pehle student ke liye bhi wahi hai; kisi ke result ka intezaar nahi.';
@@ -71,7 +73,7 @@ export function Difficulty({ an, onDrill, onOpen }) {
   const [name, setName] = useState('all');
   const levels = name === 'all' ? src.all : src.by_subject.find(s => s.name === name)?.levels || src.all;
   const tough = name === 'all' ? d.tough_solved : d.tough_solved.filter(i => an.questions.find(q => q.id === i)?.subject === name);
-  const note = bands ? 'Level: Easy, Medium, Hard, Extremely hard.' : `Har level ke saath likha hai ki woh kahan se aaya.${d.class_n ? ` Class: ${d.class_n} students.` : ''} Jahan data kam hai wahan Not rated likha hai, andaaza nahi lagaya.`;
+  const note = bands ? 'Level: Easy, Medium, Hard, Extremely hard.' : `Har level ke saath likha hai ki woh kahan se aaya.${d.class_n ? ` Class: ${d.class_n} students.` : ''} ${d.medium ? 'Jahan data kam hai wahan level abhi Moderate (Medium) maana gaya hai.' : 'Jahan data kam hai wahan Not rated likha hai, andaaza nahi lagaya.'}`;
   return <>
     <Pills id="difficulty-subject" value={name} onChange={setName} items={[['all', 'Sab subjects'], ...d.by_subject.map(s => [s.name, s.name])]} />
     <Leak leak={d.leak} onDrill={onDrill} />

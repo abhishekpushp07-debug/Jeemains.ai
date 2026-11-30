@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Search, Trophy, CalendarDays } from 'lucide-react';
+import { Search, Trophy, CalendarDays, Users } from 'lucide-react';
 import { api } from '../../lib/api';
 import { mmss, pc } from '../analysis/parts';
+import { FriendCompare } from './FriendCompare';
 
 // The whole All India series: total marks of the days whose result is out, one row a student. Names and totals only.
 function useSeriesBoard(term) {
@@ -15,22 +16,23 @@ function useSeriesBoard(term) {
   return d;
 }
 
-const Row = ({ r, testId }) => (
+const Row = ({ r, testId, onCompare }) => (
   <tr className={r.is_you ? 'you' : ''} data-testid={testId + '-' + r.handle}>
     <td><b>#{r.rank}</b></td><td>{r.is_you ? <b>Aap{r.named ? ' · ' + r.name : ''}</b> : r.name}</td><td><b>{r.score}</b></td><td>{r.days}</td><td>{pc(r.accuracy)}</td><td>{mmss(r.time)}</td>
+    <td>{!r.is_you && <button type="button" className="fc-open" onClick={() => onCompare(r.handle)} data-testid={testId + '-compare-' + r.handle}><Users size={13} aria-hidden="true" />Compare</button>}</td>
   </tr>
 );
 
-const Table = ({ rows, testId }) => (
+const Table = ({ rows, testId, onCompare }) => (
   <div className="a2-scroll"><table className="a2-table" data-testid={testId}>
-    <thead><tr><th>Rank</th><th>Student</th><th>Kul marks</th><th>Din</th><th>Accuracy</th><th>Time</th></tr></thead>
-    <tbody>{rows.map(r => <Row key={r.handle} r={r} testId={testId + '-row'} />)}</tbody>
+    <thead><tr><th>Rank</th><th>Student</th><th>Kul marks</th><th>Din</th><th>Accuracy</th><th>Time</th><th>Dost se</th></tr></thead>
+    <tbody>{rows.map(r => <Row key={r.handle} r={r} testId={testId + '-row'} onCompare={onCompare} />)}</tbody>
   </table></div>
 );
 const Hint = () => <p className="sb-scroll-hint" data-testid="series-board-scroll-hint">Accuracy aur Time ke liye table ko side mein khiskaayein →</p>;
 
 export function SeriesBoard() {
-  const [q, setQ] = useState(''), term = q.trim();
+  const [q, setQ] = useState(''), term = q.trim(), [friend, setFriend] = useState('');
   const d = useSeriesBoard(term);
   if (!d) return <p className="sh-dates" data-testid="series-board-loading">Poori series ka leaderboard khul raha hai…</p>;
   if (d.state === 'error') return <p className="sh-dates" data-testid="series-board-error">{d.message || 'Leaderboard abhi nahi khula. Thodi der baad dobara dekho.'}</p>;
@@ -45,11 +47,12 @@ export function SeriesBoard() {
       </div>
       {d.you && <div className="sh-card sh-board-you" data-testid="series-board-you"><Trophy size={18} aria-hidden="true" /><span>Aapka rank <b data-testid="series-board-you-rank">#{d.you.rank}</b> / {d.n}</span><span><b>{d.you.score}</b> marks · {d.you.days} din</span></div>}
       <div className="sh-board-tools">
-        <p>Sirf live attempt, sirf un dinon ke jinka result khul chuka hai, har din ka pehla attempt. Kisi ka phone number kabhi nahi dikhta.</p>
+        <p>Sirf live attempt, sirf un dinon ke jinka result khul chuka hai, har din ka pehla attempt. Kisi ka phone number kabhi nahi dikhta. Dost ka naam dhoondo aur Compare dabao: din-ba-din dono ke marks.</p>
         <label className="a2-search"><Search size={14} aria-hidden="true" /><input value={q} onChange={e => setQ(e.target.value.slice(0, 20))} placeholder="Naam ya Rank" aria-label="Poori series mein dhoondo" data-testid="series-board-search" /></label>
       </div>
-      {rows.length ? <><Table rows={rows} testId="series-board-top" /><Hint /></> : <p className="a2-empty" data-testid="series-board-not-found">Is naam ya Rank ka koi student nahi mila.</p>}
-      {!term && d.around.length > 0 && !d.rows.some(r => r.is_you) && <><h4 className="a2-subhead">Aapke aas-paas</h4><Table rows={d.around} testId="series-board-around" /></>}
+      {friend && <FriendCompare key={friend} handle={friend} onClose={() => setFriend('')} />}
+      {rows.length ? <><Table rows={rows} testId="series-board-top" onCompare={setFriend} /><Hint /></> : <p className="a2-empty" data-testid="series-board-not-found">Is naam ya Rank ka koi student nahi mila.</p>}
+      {!term && d.around.length > 0 && !d.rows.some(r => r.is_you) && <><h4 className="a2-subhead">Aapke aas-paas</h4><Table rows={d.around} testId="series-board-around" onCompare={setFriend} /></>}
     </section>
   );
 }

@@ -136,8 +136,8 @@ async def main():
     check('owner view: student refused', (await riya.get('/api/admin/choice/jee-main')).status_code == 403)
     r = await owner.get('/api/admin/choice/jee-main')
     v = r.json()
-    check('owner view: defaults Off, 75, 5, minutes', r.status_code == 200 and v['settings']['pick'] is False and v['settings']['random'] is False and
-          v['settings']['max_questions'] == 75 and v['settings']['daily_limit'] == 5 and v['settings']['minutes'] == choice.MINUTES, v.get('settings'))
+    check('owner view: defaults Off, 75, no daily limit (owner, 30 Nov), minutes', r.status_code == 200 and v['settings']['pick'] is False and v['settings']['random'] is False and
+          v['settings']['max_questions'] == 75 and 'daily_limit' not in v['settings'] and v['settings']['minutes'] == choice.MINUTES, v.get('settings'))
     chapters = {c['id']: c for s in v['pool'] for c in s['chapters']}
     check('pool: only live JEE Main chapter tests', set(chapters) == {'TEST_P1', 'TEST_P2', 'TEST_PO', 'TEST_C1', 'TEST_C2', 'TEST_M1', 'TEST_M2'}, sorted(chapters))
     check('pool: dropped and bonus questions left out', chapters['TEST_P1']['count'] == 48, chapters['TEST_P1'])
@@ -234,22 +234,22 @@ async def main():
     p11 = await T.tejas_choice_papers.find_one({'id': r.json()['set_id']})
     check('C: random 11 = 4+4+3', p11['counts'] == {'Physics': 4, 'Chemistry': 4, 'Mathematics': 3}, p11['counts'])
 
-    # ---------------- quota: 5 a day
+    # ---------------- no daily limit (owner, 30 Nov): only the same request_key is one paper
     r = await riya.post('/api/choice/papers', json={'exam': 'jee-main', 'request_key': str(uuid.uuid4()), 'mode': 'random', 'count': 3})
     check('C: 5th paper of the day ok', r.status_code == 200, r.text)
     r = await riya.post('/api/choice/papers', json={'exam': 'jee-main', 'request_key': str(uuid.uuid4()), 'mode': 'random', 'count': 3})
-    check('C: 6th paper -> 429 daily sentence', r.status_code == 429 and err(r) == choice.DAILY.format(n=5), (r.status_code, err(r)))
+    check('C: 6th paper ok too (no daily limit)', r.status_code == 200, (r.status_code, err(r)))
     r = await riya.post('/api/choice/papers', json={'exam': 'jee-main', 'request_key': key, 'mode': 'pick', 'question_ids': pick})
-    check('C: an old key still returns its paper after the limit', r.json().get('set_id') == sid, r.text)
+    check('C: an old key still returns its paper', r.json().get('set_id') == sid, r.text)
     keys = [str(uuid.uuid4()) for _ in range(8)]
     rs = await asyncio.gather(*[arjun.post('/api/choice/papers', json={'exam': 'jee-main', 'request_key': keys[i % 6], 'mode': 'random', 'count': 3}) for i in range(8)])
     made = {x.json().get('set_id') for x in rs if x.status_code == 200}
-    check('C: 8 racing requests (6 keys) -> exactly 5 papers, 1 refused key', len(made) == 5 and sum(x.status_code == 429 for x in rs) >= 1 and
-          (await T.tejas_choice_days.find_one({'user_id': {'$ne': day['user_id']}}))['count'] == 5, [x.status_code for x in rs])
+    check('C: 8 racing requests (6 keys) -> exactly 6 papers, each key counted once', len(made) == 6 and all(x.status_code == 200 for x in rs) and
+          (await T.tejas_choice_days.find_one({'user_id': {'$ne': day['user_id']}}))['count'] == 6, [x.status_code for x in rs])
     r = await (await student('9811122903')).get('/api/choice/home')
     check('website home: own count, chapters', r.status_code == 200 and r.json()['made_today'] == 0 and r.json()['chapters'] == 7, r.text[:200])
     r = await riya.get('/api/choice/home')
-    check('website home: riya made 5', r.json()['made_today'] == 5 and r.json()['daily_limit'] == 5)
+    check('website home: riya made 6, no limit sent', r.json()['made_today'] == 6 and r.json()['daily_limit'] is None)
 
     # ---------------- the made paper: owner only
     r = await riya.get(f'/api/my/sets/{sid}')

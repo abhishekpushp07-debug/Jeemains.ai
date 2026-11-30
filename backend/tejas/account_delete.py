@@ -37,7 +37,7 @@ async def delete_me(data: DeletePayload, request: Request, response: Response, u
         raise HTTPException(403, 'Account delete sirf student account ke liye hai.')
     keys = _wrong_pin_keys(u['phone'], request)
     await wrong_pin_gate(keys)
-    p = await profiles.find_one({'id': u['id']}, {'_id': 0, 'pin_hash': 1, 'display_name': 1, 'deleted_at': 1})
+    p = await profiles.find_one({'id': u['id']}, {'_id': 0, 'pin_hash': 1, 'display_name': 1, 'deleted_at': 1, 'review_account': 1})
     if not p or not p.get('pin_hash') or not await run_in_threadpool(verify, data.pin, p['pin_hash']):
         left = await count_wrong_pin(keys)
         if not left:
@@ -47,11 +47,15 @@ async def delete_me(data: DeletePayload, request: Request, response: Response, u
     if await db.tejas_attempts.find_one({'user_id': u['id'], 'status': 'active', 'deadline': {'$gt': t}}, {'_id': 1}):
         raise HTTPException(409, 'Pehle chalta hua test submit karo. Uske baad account delete ho sakta hai.')
     name = p.get('display_name')
-    done = await profiles.update_one({'id': u['id'], 'deleted_at': None}, {'$set': {'deleted_at': t, 'purge_after': t + KEEP, **({'deleted_name': name} if name else {})},
-                                                                       '$unset': {'display_name': '', 'display_key': ''}})
+    # a store review account (owner's mark in Students): signed out like any delete, but kept, so the next review signs in again
+    kept = p.get('review_account') is True
+    done = None if kept else await profiles.update_one({'id': u['id'], 'deleted_at': None}, {'$set': {'deleted_at': t, 'purge_after': t + KEEP, **({'deleted_name': name} if name else {})},
+                                                                                      '$unset': {'display_name': '', 'display_key': ''}})
     await sessions.update_many({'user_id': u['id'], 'access_type': 'unverified_phone', 'revoked_at': None}, {'$set': {'revoked_at': t}})
     forget_student(user_id=u['id'])
-    if done.modified_count:   # a new request, also after a "Wapas lao": the record starts again
+    if kept:
+        await audit(u['id'], 'review_account_delete_kept', u['id'])
+    elif done.modified_count:   # a new request, also after a "Wapas lao": the record starts again
         await asks.update_one({'_id': u['id']}, {'$set': {'requested_at': t, 'purge_after': t + KEEP, 'state': 'waiting'}, '$unset': {'restored_at': '', 'removed_at': ''}}, upsert=True)
         await audit(u['id'], 'student_account_delete_requested', u['id'])
     for cookie in ('access_token', 'refresh_token'):

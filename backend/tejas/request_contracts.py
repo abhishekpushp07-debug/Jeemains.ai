@@ -75,7 +75,7 @@ class ChoiceSettingsPayload(Payload):
     max_questions: int = Field(ge=-1000, le=1000)
     max_per_subject: int | None = Field(default=None, ge=-1000, le=1000)
     minutes_per_question: ChoiceMinutes
-    daily_limit: int = Field(ge=-1000, le=1000)
+    daily_limit: int | None = Field(default=None, ge=-1000, le=1000)  # no longer used: Student Choice has no daily limit (owner, 30 Nov)
     misfire: bool | None = None
     misfire_daily_limit: int | None = Field(default=None, ge=-1000, le=1000)
     shuffle: bool | None = None

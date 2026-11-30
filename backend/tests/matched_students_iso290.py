@@ -144,7 +144,9 @@ async def main():
     r = await kid.post(f'/api/attempts/{aid}/submit')
     check('C. submit accepted', r.status_code in (200, 202), r.text[:200])
     a = await T.tejas_attempts.find_one({'id': aid}, {'_id': 0, 'test_kind': 1, 'summary': 1, 'count': 1})
-    check('C. the attempt is kind matched; never a full mock for Dream College', a and a['test_kind'] == 'matched' and not dreams.is_full('jee', {**a, 'count': 75, 'summary': {'maximum': 300}}), a)
+    check('C. the attempt is kind matched; Dream College counts it only when full length (owner, 30 Nov)',
+          a and a['test_kind'] == 'matched' and dreams.is_full('jee', {**a, 'count': 75, 'summary': {'maximum': 300}})
+          and not dreams.is_full('jee', {**a, 'count': 2, 'summary': {'maximum': 8}}), a)
     r = await kid.get('/api/my/tests?tab=completed')
     rows = [x for x in r.json().get('items', []) if x.get('set_id') == PAPER or x.get('id') == aid]
     check('C. My Tests files it with test_kind matched', r.status_code == 200 and rows and all(x.get('test_kind') == 'matched' for x in rows), r.text[:300])

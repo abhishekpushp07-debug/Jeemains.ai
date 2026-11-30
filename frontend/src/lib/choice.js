@@ -9,12 +9,15 @@ export const MARKS={correct:4,wrong:-1};
 export const NONE={Physics:0,Chemistry:0,Mathematics:0};
 export const totalOf=c=>SUBJECTS.reduce((n,s)=>n+(c[s]||0),0);
 
-/** Each question brings its subject's minutes; the paper's time is their sum rounded up (no three-hour cap). */
-export const minutesFor=(counts,per)=>Math.ceil(Number(SUBJECTS.reduce((n,s)=>n+(counts[s]||0)*per[s],0).toFixed(4)));
+export const CAP=180;
+const rawMinutes=(counts,per)=>Math.ceil(Number(SUBJECTS.reduce((n,s)=>n+(counts[s]||0)*per[s],0).toFixed(4)));
+/** Each question brings its subject's minutes; the paper's time is their sum rounded up, 180 minutes at most (owner, 30 Nov). */
+export const minutesFor=(counts,per)=>Math.min(CAP,rawMinutes(counts,per));
 
-/** The paper's time shared over its subjects, so the rows add up to exactly the paper's time. */
+/** The paper's time shared over its subjects, so the rows add up to exactly the paper's time (a capped paper shares its 180 the same way). */
 export function splitMinutes(counts,per){
- const total=minutesFor(counts,per),raw=SUBJECTS.map(s=>({s,v:(counts[s]||0)*per[s]}));
+ const total=minutesFor(counts,per),full=rawMinutes(counts,per),scale=full>CAP?CAP/SUBJECTS.reduce((n,s)=>n+(counts[s]||0)*per[s],0):1;
+ const raw=SUBJECTS.map(s=>({s,v:(counts[s]||0)*per[s]*scale}));
  const out={};raw.forEach(x=>{out[x.s]=Math.floor(x.v);});
  let left=total-SUBJECTS.reduce((n,s)=>n+out[s],0);
  [...raw].filter(x=>counts[x.s]).sort((a,b)=>(b.v%1)-(a.v%1)).forEach(x=>{if(left>0){out[x.s]+=1;left-=1;}});

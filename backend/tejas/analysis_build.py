@@ -185,7 +185,7 @@ def band_tables(rows):
     return {'order': order, 'all': whole, 'by_subject': [{'name': name, 'levels': lv} for name, lv in by.items()]}
 
 
-def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=None, klass=None, student=None, levels=None):
+def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=None, klass=None, student=None, levels=None, floor=False):
     a, summary, questions = attempt, result['summary'], result['questions']
     by = {q['id']: q for q in questions}
     klass = klass or {'state': 'none'}
@@ -202,6 +202,10 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
     if levels:   # {question id: (card level, 'card' | 'default')}: only where the owner's level switch is On. Without it nothing below differs.
         frame = with_bands(frame, levels)
     carded = bool(levels)
+    # PYQ and BITSAT (owner, 30 Nov): a question with no level yet counts as Medium until the students' answers give it one
+    floored = floor and not carded and any(f['level'] == 'unrated' for f in frame)
+    if floored:
+        frame = [{**f, 'level': 'moderate'} if f['level'] == 'unrated' else f for f in frame]
     least = rules['compare']['min_finishers']
     qstats = stats['q'] if stats and stats['n'] >= least else {}
     rows = [r for r in rows_of(entry, frame, rules) if r['o'] != 'u']
@@ -224,7 +228,8 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
                       'at': r['at'] if r['at'] >= 0 else None, 'look': look[r['id']],
                       'changed': f'{label(was)}→{label(final)}' if was and final and was != final else None,
                       'visits': len(vq.get(r['id'], ())) if timed else None, 'class': class_view(qstats.get(r['id']), q, label),
-                      **({'band': r['band'], **({'level': APP_LEVEL[r['band']]} if r['band'] else {})} if carded else {})})
+                      **({'band': r['band'], **({'level': APP_LEVEL[r['band']]} if r['band'] else {})} if carded else
+                         {'level': APP_LEVEL[UNFOLD[r['level']]]} if floor and r['level'] in UNFOLD else {})})
     you = Group(frame, duration, rules).add(entry).profile(summary['maximum'])
     ranked = bool(stats) and bool(klass.get('ranked'))
     place = rank_at(stats, summary['score'], extra) if ranked else {}
@@ -275,6 +280,7 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
     x = rules['extra']
     more = time_more(rows, look, entry, you) if timed else {}
     unrated = sum(1 for r in rows if r['level'] == 'unrated')
+    medium = sum(1 for r in rows if r['ls'] == 'none' and r['level'] == 'moderate') if floored else 0
     bands = band_tables(rows) if carded else None
     copy = {**COPY, 'levels': {**COPY['levels'], **CARD_WORDS}, 'bands': {b: BAND_NAMES.get(b, COPY['levels']['unrated']) for b in bands['order']},
             'level_sources': {**COPY['level_sources'], 'card': 'card se'}} if bands else COPY
@@ -310,6 +316,7 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
                        'sources': dict(Counter(r['ls'] for r in rows if r['ls'] != 'default')), 'class_n': (stats or {}).get('n', 0),
                        'tough_solved': [r['id'] for r in rows if r['level'] == 'tough' and r['outcome'] == 'correct'],
                        'unlock': {'have': klass.get('n', 0), 'need': least, 'unrated': unrated} if unrated else None,
+                       **({'medium': {'count': medium, 'have': klass.get('n', 0), 'need': least}} if medium else {}),
                        **({'bands': bands} if bands else {})},
         'journey': trip,
         'habits': {'changes': answer_changes(rows, by, first), 'streaks': streaks(rows), 'last': last_stretch(rows, entry, rules)},

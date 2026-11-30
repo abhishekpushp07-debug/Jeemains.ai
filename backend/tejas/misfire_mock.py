@@ -11,7 +11,7 @@ from pymongo.errors import DuplicateKeyError
 from .auth import current
 from . import chapter_name as CN
 from .canonical import database_now
-from .choice import EXAMS, SUBJECTS, days, ist_day, minutes_for, papers, reserve, settings_of
+from .choice import EXAMS, SUBJECTS, days, ist_day, paper_minutes, papers, reserve, settings_of
 from .db import attempts, db, now
 from .live_series import IST
 from .misfire import misfires, sync
@@ -201,7 +201,7 @@ async def make(data, u):
     count = len(questions)
     doc = {'_id': pid, 'id': pid, 'user_id': u['id'], 'exam': EXAMS[data.exam], 'exam_slug': data.exam, 'mode': 'misfire', 'test_kind': 'misfire',
            'request_key': data.request_key, 'fingerprint': fp, 'title': 'Misfire Mock', 'asked': asked, 'counts': given, 'count': count, 'maximum': count * 4,
-           'rules': valid_rules({'minutes': minutes_for(given, s['minutes']), 'correct': 4, 'wrong': -1, 'skipped': 0}),
+           'rules': valid_rules({'minutes': paper_minutes(given, s['minutes']), 'correct': 4, 'wrong': -1, 'skipped': 0}),
            'types': {k: sum(q['type'] == k for q in questions) for k in TYPES},
            'items': [{'token': q['id'], 'subject': g['subject'], 'type': q['type'], 'chapter': g['chapter'], 'misfire_ids': g['ids'],
                       'attempt_id': g['attempt_id'], 'question_id': g['question_id']} for g, q in zip(chosen_groups, questions)],

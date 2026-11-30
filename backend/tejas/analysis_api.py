@@ -12,7 +12,7 @@ from .db import db, attempts, now
 from .live_window import answers_sealed
 from .analysis import Group, rank_at, num, pct, FILTERS, ANALYSIS_VERSION
 from .analysis_build import build_analysis
-from .analysis_rules import RULES, VERSION, LEVELS, APP_LEVEL
+from .analysis_rules import RULES, VERSION, LEVELS, APP_LEVEL, UNFOLD
 from .names import names_for
 from .request_contracts import LearningsPayload
 from . import class_stats, question_records, chapter_name
@@ -91,7 +91,8 @@ async def load(a, u, bg, version='original'):
     jod = await question_records.names_mark(a['series_id']) if a.get('series_id') else ''
     # The card's level (the owner's switches in Level aur Tags): '' while this paper's home is Off, and then nothing here differs from before.
     lvl = await card_levels.mark_for(a)
-    mark = [ANALYSIS_VERSION, VERSION, klass['state'], klass.get('computed_at', 0), tl.get('count', 0), name, klass.get('included', True)] + (['jod:' + jod] if jod else []) + (['lvl:' + lvl] if lvl else [])
+    floor = a.get('test_kind') == 'pyq' or a.get('exam') == 'BITSAT'   # owner, 30 Nov: no level yet = Medium on PYQ and BITSAT papers
+    mark = [ANALYSIS_VERSION, VERSION, klass['state'], klass.get('computed_at', 0), tl.get('count', 0), name, klass.get('included', True)] + (['jod:' + jod] if jod else []) + (['lvl:' + lvl] if lvl else []) + (['floor:1'] if floor else [])
     hit = await cache.find_one({'_id': key, 'user_id': u['id'], 'mark': mark}, {'_id': 0, 'z': 1})
     if hit:
         return json.loads(zlib.decompress(hit['z'])), cid, key
@@ -113,7 +114,7 @@ async def load(a, u, bg, version='original'):
     events = (await timelines.find_one({'_id': a['id']}, {'_id': 0, 'events': 1}) or {}).get('events')
     hints = await class_stats.hints_for(a['set_id'])
     cards = await card_levels.for_questions(a, result['questions']) if lvl else None   # a label for this analysis only: nothing is written into the paper or the attempt
-    analysis = await run_in_threadpool(build_analysis, graded, result, stats, RULES, events, hints, klass, {'name': name}, cards)
+    analysis = await run_in_threadpool(build_analysis, graded, result, stats, RULES, events, hints, klass, {'name': name}, cards, floor)
     analysis['set_id'] = a['set_id']   # the paper's tags door (/api/question-tags/<set_id>)
     if stats and klass.get('ranked'):
         groups = (await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'groups.average.subjects': 1, 'groups.top10.subjects': 1, 'groups.topper.subjects': 1}) or {}).get('groups') or {}
@@ -146,10 +147,10 @@ def versus(you, them, kind, label, extra=None):
 
 
 async def on_card_levels(analysis, cid, stats, target, entry, out):
-    """A paper that shows card levels: the other side's right and wrong are counted again on those levels (the class's saved totals are by
-    students' levels). Totals only, as everywhere in Compare."""
+    """A paper that shows card levels, or a PYQ/BITSAT paper with questions counted as Medium: the other side's right and wrong are counted
+    again on the levels this analysis shows (the class's saved totals are by students' levels). Totals only, as everywhere in Compare."""
     bands = analysis['difficulty'].get('bands')
-    if not bands:
+    if not bands and not analysis['difficulty'].get('medium'):
         return out
     frame, qs = stats['frame'], {q['id']: q for q in analysis['questions']}
     if target == 'average':
@@ -172,8 +173,11 @@ async def on_card_levels(analysis, cid, stats, target, entry, out):
     acc = lambda t: pct(t[1], t[1] + t[2]) if t else None   # noqa: E731
     lv, bd, mine, d = table('difficulty'), table('band'), analysis['difficulty'], max(n, 1)
     out['by_difficulty'] = [{'level': l, 'you': mine['all'][l]['accuracy'], 'them': acc(lv.get(l))} for l in LEVELS if mine['all'][l]['count']]
-    out['by_band'] = [{'band': b, 'you': bands['all'][b]['accuracy'], 'them': acc(bd.get(b))} for b in bands['order'] if bands['all'][b]['count']]
-    out['by_level'] = [{'level': APP_LEVEL[d['band']], 'you': d['you'], 'them': d['them']} for d in out['by_band'] if d['band'] in APP_LEVEL]
+    if bands:
+        out['by_band'] = [{'band': b, 'you': bands['all'][b]['accuracy'], 'them': acc(bd.get(b))} for b in bands['order'] if bands['all'][b]['count']]
+        out['by_level'] = [{'level': APP_LEVEL[d['band']], 'you': d['you'], 'them': d['them']} for d in out['by_band'] if d['band'] in APP_LEVEL]
+    else:
+        out['by_level'] = [{'level': APP_LEVEL[UNFOLD[d['level']]], 'you': d['you'], 'them': d['them']} for d in out['by_difficulty'] if d['level'] in UNFOLD]
     out['profile'] = {**out['profile'], 'difficulty': {l: {'count': t[0], 'correct': num(t[1] / d), 'incorrect': num(t[2] / d), 'skipped': num(t[3] / d),
                                                           'attempted': num((t[1] + t[2]) / d), 'accuracy': acc(t)} for l in LEVELS for t in [lv.get(l) or [0, 0, 0, 0]]}}
     return out

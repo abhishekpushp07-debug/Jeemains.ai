@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
-from fastapi import APIRouter, Depends
+import re
+from fastapi import APIRouter, Depends, HTTPException, Query
 from .analysis import rank_at
 from .analysis_rules import VERSION
 from .auth import current
@@ -81,8 +82,13 @@ async def my_days(u=Depends(current)):
     t = now()
     if u.get('access_type') != 'unverified_phone':
         return {'series_id': SERIES_ID, 'days': [], 'updated_at': t}
+    return {'series_id': SERIES_ID, 'days': await days_of(u['id'], await test_accounts.others(u['id']), t), 'updated_at': t}
+
+
+async def days_of(uid, others, t):
+    """One student's released live days whose leaderboard is ready, as the viewer sees them (the viewer's hidden test accounts left out)."""
     dates = [(FIRST + timedelta(days=i)).isoformat() for i in range(TOTAL)]
-    rows = await attempts.find({'user_id': u['id'], 'series_id': SERIES_ID, 'mode': 'series_live', 'status': 'completed', 'series_date': {'$in': dates},
+    rows = await attempts.find({'user_id': uid, 'series_id': SERIES_ID, 'mode': 'series_live', 'status': 'completed', 'series_date': {'$in': dates},
                                 'competition_end': {'$lte': t}, 'parent_attempt': None},
                                {'_id': 0, 'id': 1, 'series_date': 1, 'set_id': 1, 'version': 1, 'pack_id': 1, 'rules': 1, 'mode': 1,
                                 'class_indexed': 1, 'summary.maximum': 1}).sort('submitted_at', 1).limit(300).to_list(300)
@@ -91,9 +97,8 @@ async def my_days(u=Depends(current)):
         first.setdefault(a['series_date'], a)
     cids = {d: a.get('class_indexed') or class_stats.class_id(a) for d, a in first.items()}
     heads = {h['_id']: h async for h in class_stats.stats.find({'_id': {'$in': list(cids.values())}}, {'scores': 1, 'n': 1, 'computed_at': 1, 'rules_version': 1, 'left_out': 1})}
-    mine = {e['cohort_id']: e async for e in class_stats.entries.find({'_id': {'$in': [c + ':' + u['id'] for c in cids.values()]}},
+    mine = {e['cohort_id']: e async for e in class_stats.entries.find({'_id': {'$in': [c + ':' + uid for c in cids.values()]}},
                                                                       {'_id': 0, 'cohort_id': 1, 'attempt_id': 1, 'score': 1, 'updated_at': 1})}
-    others = await test_accounts.others(u['id'])
     days = []
     for d in sorted(first):
         head, e = heads.get(cids[d]), mine.get(cids[d])
@@ -105,4 +110,29 @@ async def my_days(u=Depends(current)):
             continue
         days.append({'day': dates.index(d) + 1, 'date': d, 'attempt_id': e['attempt_id'], 'rank': rank - sum(1 for s in hidden if s > e['score']),
                      'n': head['n'] - len(hidden), 'score': e['score'], 'maximum': (first[d].get('summary') or {}).get('maximum')})
-    return {'series_id': SERIES_ID, 'days': days, 'updated_at': t}
+    return days
+
+
+HANDLE = re.compile(r'[0-9a-f]{16}')
+NOT_FOUND = 'Yeh dost poori series ke leaderboard mein nahi mila. Leaderboard mein naam dhoondo, phir Compare dabao.'
+
+
+@router.get('/compare')
+async def compare(friend: str = Query('', alias='with', max_length=40), u=Depends(current)):
+    """You and one student of the whole-series leaderboard (his handle there), day by day: each released live day's score and Rank.
+    Names and numbers only: never a phone number, never his attempt."""
+    from .names import names_for
+    from .series_board import board, meta
+    code, t = friend.strip().lower(), now()
+    others = await test_accounts.others(u['id'])
+    m = await meta.find_one({'_id': SERIES_ID}, {'gen': 1})
+    row = await board.find_one({'gen': m['gen'], 'handle': code}, {'_id': 1, 'handle': 1}) if m and m.get('gen') and HANDLE.fullmatch(code) else None
+    if not row or row['_id'] == u['id'] or row['_id'] in others:
+        raise HTTPException(404, NOT_FOUND)
+    mine = await days_of(u['id'], others, t) if u.get('access_type') == 'unverified_phone' else []
+    theirs = await days_of(row['_id'], others, t)
+    names = await names_for([u['id'], row['_id']])
+    me = await board.find_one({'gen': m['gen'], '_id': u['id']}, {'handle': 1}) or {}
+    side = lambda uid, h, days: {'handle': h, 'name': names.get(uid) or (class_stats.learner(h) if h else 'Aap'),   # noqa: E731
+                                 'days': [{k: d[k] for k in ('day', 'date', 'rank', 'n', 'score', 'maximum')} for d in days]}
+    return {'series_id': SERIES_ID, 'you': side(u['id'], me.get('handle'), mine), 'them': side(row['_id'], row['handle'], theirs), 'updated_at': t}

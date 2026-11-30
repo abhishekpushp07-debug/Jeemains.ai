@@ -193,10 +193,10 @@ async def closed_start(own, riya):
     r = await rnd(riya, 5, 0, 0)
     check('door 3 as it starts: 422 "Physics ke high chance sawaal abhi nahi khule hain."', r.status_code == 422 and err(r) == HC.SHUT.format(s='Physics'), (r.status_code, err(r)))
     v = await page(own)
-    check('owner page as it starts: revision 0, all closed and empty, limit = Student Choice (5), level switch Off, no mock',
-          v['revision'] == 0 and v['daily_limit'] is None and v['choice_daily_limit'] == 5 and v['levels_on'] is False and v['max_questions'] == 75
+    check('owner page as it starts: revision 0, all closed and empty, no daily limit (owner, 30 Nov), level switch Off, no mock',
+          v['revision'] == 0 and 'daily_limit' not in v and 'choice_daily_limit' not in v and v['levels_on'] is False and v['max_questions'] == 75
           and [(s['name'], s['open'], s['count'], s['items'], s['uploads']) for s in v['subjects']] == [(s, False, 0, [], []) for s in S3]
-          and v['stats'] == {'today': 0, 'total': 0, 'makers': 0}, {k: v[k] for k in ('revision', 'daily_limit', 'stats')})
+          and v['stats'] == {'today': 0, 'total': 0, 'makers': 0}, {k: v.get(k) for k in ('revision', 'daily_limit', 'stats')})
     check('owner page: a student 403, no session 401', (await riya.get(ADMIN)).status_code == 403 and (await anon.get(ADMIN)).status_code == 401)
     r = await opened(own, P=True)
     check('open switch: an empty list cannot be opened (409, its sentence)', r.status_code == 409 and 'khaali' in (err(r) or ''), (r.status_code, err(r)))
@@ -406,7 +406,7 @@ async def papers(own, riya, arjun):
           and (await arjun.post(f"/api/sets/{q['id']}/start", json={'start_key': 'TEST' + uuid.uuid4().hex})).status_code == 404)
     check('the catalogue never lists a High chance mock', q['id'] not in json.dumps((await riya.get('/api/my/sets')).json()))
     CTX['riya_pick'] = q['id']
-    # the daily limit: empty = the Student Choice limit (5); its own count
+    # no daily limit (owner, 30 Nov): its own day count still counts each request_key once
     dev = await student('9811127750')
     dev_id, keys = await me(dev), []
     for _ in range(5):
@@ -414,9 +414,9 @@ async def papers(own, riya, arjun):
         r = await rnd(dev, 1, 0, 0, keys[-1])
         assert r.status_code == 200, r.text[:300]
     r = await rnd(dev, 1, 0, 0)
-    check('daily limit empty = Student Choice\'s 5: the 6th is 429 "Aaj ke 5 High chance mock ban chuke hain. ..."', r.status_code == 429 and err(r) == HC.DAILY.format(n=5), (r.status_code, err(r)))
+    check('no daily limit: the 6th High chance mock of the day is made', r.status_code == 200, (r.status_code, err(r)))
     old = await rnd(dev, 1, 0, 0, keys[0])
-    check('after the limit an old key still gives its own mock', old.status_code == 200 and await T.tejas_choice_papers.count_documents({'user_id': dev_id}) == 5, old.text[:200])
+    check('an old key still gives its own mock (no new one)', old.status_code == 200 and await T.tejas_choice_papers.count_documents({'user_id': dev_id}) == 6, old.text[:200])
     days = [d['_id'] async for d in T.tejas_choice_days.find({'user_id': dev_id})]
     check('High chance keeps its own day count (Student Choice\'s untouched)', days == [f'{dev_id}:{day}:hc'], days)
 
@@ -424,7 +424,7 @@ async def papers(own, riya, arjun):
 async def minute_rule(own, riya):
     r = await opened(own, P=True, C=True, M=True, limit=50)
     b = (await riya.get('/api/high-chance/bank', params={'exam': 'jee-main'})).json()
-    check('all three open, limit 50: door 1 says so', r.status_code == 200 and all(b['subjects'][s]['open'] for s in S3) and (await page(own))['daily_limit'] == 50, b)
+    check('all three open: door 1 says so; no daily limit on the owner page', r.status_code == 200 and all(b['subjects'][s]['open'] for s in S3) and 'daily_limit' not in await page(own), b)
     for counts in ((1, 1, 1), (4, 3, 3), (10, 0, 0), (0, 6, 0), (0, 0, 56), (0, 0, 57), (12, 6, 57), (1, 0, 0)):
         p = await paper(await rnd(riya, *counts))
         order = [q['subject'] for q in p['questions']]
