@@ -13,6 +13,7 @@ import {StatusLabel,SOURCE,fixLink,fmtIST,stuckLine,missedLine} from './MasterSh
 import {TryAsStudent} from './TryAsStudent';
 import {DuplicateNote} from './Duplicates';
 import {PaperEdit} from './PaperIdentity';
+import {ShiftSheet,levelLine} from './ShiftSheet';
 import {toast} from 'sonner';
 
 const key=m=>m.kind+':'+m.id;
@@ -76,6 +77,7 @@ function MockRow({m,i,checked,onCheck,busy,onPick,onRename,onRetry,onChanged}){
   <span className="admin-test-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
   <div className="admin-row-main"><strong data-testid={'mock-title-'+m.id}>{m.locked&&<Lock size={13} className="master-lock" aria-label="Locked"/>}{m.title}</strong><small>{facts(m)}</small>
    {m.paper_note&&<small className="admin-reason" data-testid={'mock-paper-note-'+m.id}>{m.paper_note}</small>}
+   {m.level_sheet&&<small className="master-proof" data-testid={'mock-level-line-'+m.id}>Level sheet: {levelLine(m.level_sheet.levels)}</small>}
    {m.pictures&&<small className="master-proof" data-testid={'mock-pictures-'+m.id}>Pictures: {m.pictures.proven} / {m.pictures.total} · Storage: {m.pictures.store==='supabase'?'Supabase':'Emergent'}</small>}
    {m.rereading&&<small className="master-reread" data-testid={'mock-rereading-'+m.id}><Loader2 size={13} className="spin" aria-hidden="true"/>dobara padhi ja rahi hai · {m.rereading.read_pages}/{m.rereading.pages} page</small>}
    {m.stuck&&<small className="admin-reason" data-testid={'mock-stuck-'+m.id}>{stuckLine(m.stuck)}</small>}
@@ -83,7 +85,7 @@ function MockRow({m,i,checked,onCheck,busy,onPick,onRename,onRetry,onChanged}){
    <PicturesWait m={m} busy={busy} onRetry={onRetry}/>
    {m.replace_pending&&<small className="admin-replacing">“{m.replace_pending}” isko replace karega. Woh Live hote hi yeh Library mein chala jayega.</small>}<DuplicateNote m={m}/></div>
   <div className="master-row-status"><LiveSwitch m={m} busy={busy} onPick={onPick}/><StatusMenu m={m} busy={busy} onPick={onPick}/></div>
-  <div className="admin-test-actions">{m.status==='draft'&&m.count>0&&!m.rereading&&<TryAsStudent m={m}/>}<MainAction m={m}/>{m.paper&&<PaperEdit m={m} onDone={onChanged}/>}{m.kind==='set'&&!m.locked&&!m.paper&&<Button size="icon" variant="ghost" aria-label={'Naam badlo: '+m.title} disabled={busy} onClick={()=>onRename(m)} data-testid={'mock-rename-'+m.id}><Pencil size={15}/></Button>}</div>
+  <div className="admin-test-actions">{m.status==='draft'&&m.count>0&&!m.rereading&&<TryAsStudent m={m}/>}<MainAction m={m}/>{m.paper&&<PaperEdit m={m} onDone={onChanged}/>}{m.paper&&m.kind==='set'&&<ShiftSheet m={m} onDone={onChanged}/>}{m.kind==='set'&&!m.locked&&!m.paper&&<Button size="icon" variant="ghost" aria-label={'Naam badlo: '+m.title} disabled={busy} onClick={()=>onRename(m)} data-testid={'mock-rename-'+m.id}><Pencil size={15}/></Button>}</div>
  </li>;
 }
 

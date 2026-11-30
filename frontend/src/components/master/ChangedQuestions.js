@@ -31,8 +31,8 @@ function Done({b,busy,undo}){
 }
 
 // The 150-row sheet: a dry run first (what would change, nothing written), then "Lagao".
-function Sheet({b,slug,onData}){
- const ref=useRef(null),[busy,setBusy]=useState(false),[dry,setDry]=useState(null);
+function Sheet({b,slug,onData,busy,setBusy,dry,setDry}){
+ const ref=useRef(null);
  async function send(f,apply){if(!f)return;setBusy(true);const form=new FormData();form.append('file',f);
   try{const r=await api(`/admin/links/${slug}/new-sheet${apply?'':'?dry=true'}`,{method:'POST',body:form});
    if(apply){toast.success(r.message,{duration:10000});setDry(null);onData(r);}else setDry({file:f,r});}
@@ -48,8 +48,8 @@ function Sheet({b,slug,onData}){
 
 // Charan 8, "Badle hue sawaal": 3 Chemistry questions in each AITS mock changed; old chapter tests keep the old ones, "Organic Mix 1 / 2 / 3" carry the new.
 export function ChangedQuestions({b,slug,onData}){
- const [busy,setBusy]=useState(false);
- async function run(job){setBusy(true);try{const d=await job();onData(d);toast.success(d.message,{duration:10000});}catch(e){toast.error(e.message,{duration:15000});}finally{setBusy(false);}}
+ const [busy,setBusy]=useState(false),[dry,setDry]=useState(null);
+ async function run(job){setBusy(true);setDry(null);try{const d=await job();onData(d);toast.success(d.message,{duration:10000});}catch(e){toast.error(e.message,{duration:15000});}finally{setBusy(false);}}
  const mark=()=>run(()=>post(`/admin/links/${slug}/old-versions`,{items:b.offers.map(r=>({id:r.id,old:r.old}))}));
  const undo=d=>run(()=>post(`/admin/links/${slug}/old-versions/undo`,{id:d.id}));
  const total=b.offers_total+b.done_total;
@@ -59,6 +59,6 @@ export function ChangedQuestions({b,slug,onData}){
   {b.per_mock.length>0&&<ol className="badle-mocks" data-testid="badle-per-mock">{b.per_mock.map(m=><li key={m.mock} className={m.n===3?'':'is-odd'} data-testid={'badle-mock-'+m.mock}>Mock {m.mock}: <b>{m.n}</b></li>)}</ol>}
   <Offers b={b} busy={busy} mark={mark}/>
   <Done b={b} busy={busy} undo={undo}/>
-  {slug==='jee-main'&&<Sheet b={b} slug={slug} onData={onData}/>}
+  {slug==='jee-main'&&<Sheet b={b} slug={slug} onData={onData} busy={busy} setBusy={setBusy} dry={dry} setDry={setDry}/>}
  </section>;
 }

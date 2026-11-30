@@ -28,11 +28,12 @@ function MediumList({home,reasons}){
 }
 
 function Counts({h}){
- if(!h.questions)return <p className="lt-line" data-testid={'level-counts-'+h.key}>{h.key==='aits'?'Abhi koi AITS paper Jod mein nahi hai. Paper upload aur "Jod banao" ke baad yahan ginti aayegi.':h.key==='high_chance'?'High chance ki list abhi khaali hai (Super Admin › High chance).':'Abhi koi Live chapter-wise test nahi hai.'}</p>;
+ if(!h.questions)return <p className="lt-line" data-testid={'level-counts-'+h.key}>{h.key==='aits'?'Abhi koi AITS paper Jod mein nahi hai. Paper upload aur "Jod banao" ke baad yahan ginti aayegi.':h.key==='high_chance'?'High chance ki list abhi khaali hai (Super Admin › High chance).':h.key==='shift'?(h.papers?`${n(h.papers)} Live paper, kisi par level sheet nahi lagi: inka level students ke result se (aaj jaisa). Sheet: Master › JEE Main › 2027 Jan Attempt › paper ki row › Level sheet.`:'Abhi koi 2027 Jan Attempt paper Live nahi hai.'):'Abhi koi Live chapter-wise test nahi hai.'}</p>;
  return <p className="lt-line" data-testid={'level-counts-'+h.key}>
-  <b data-testid={'level-card-'+h.key}>{n(h.card)}</b> sawaal ka level {h.key==='high_chance'?'tags sheet ke score se':'card se'} · <b data-testid={'level-medium-count-'+h.key}>{n(h.medium)}</b> "Medium" maane gaye
+  <b data-testid={'level-card-'+h.key}>{n(h.card)}</b> sawaal ka level {h.key==='high_chance'?'tags sheet ke score se':h.key==='shift'?'paper ki level sheet se':'card se'} · <b data-testid={'level-medium-count-'+h.key}>{n(h.medium)}</b> "Medium" maane gaye
   {h.key==='aits'&&<> · <b data-testid="level-aits-missing">{h.mocks_total-h.mocks_site}</b> mock abhi website par nahi</>}
-  {h.key==='chapters'&&<> · {n(h.tests)} Live chapter test</>}</p>;
+  {h.key==='chapters'&&<> · {n(h.tests)} Live chapter test</>}
+  {h.key==='shift'&&<> · {n(h.papers)} Live paper, <b data-testid="level-shift-no-sheet">{n(h.no_sheet)}</b> bina sheet (students ke result se)</>}</p>;
 }
 
 export function HomeRow({h,saving,flip}){

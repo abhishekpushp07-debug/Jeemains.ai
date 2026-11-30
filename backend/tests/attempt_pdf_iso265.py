@@ -15,6 +15,7 @@ from cut_bridge207 import BM, DB, M, cut_pdf
 from structure_iso173 import start
 
 from tejas import attempt_papers as AP
+from tejas import shift_papers as SP
 from tejas import structure
 
 SID = 'jee-main:jan-2027'
@@ -83,14 +84,15 @@ async def main():
           and s.get('title') == AP.paper_name(second) and s.get('display_title') == AP.paper_name(second),
           {k: s.get(k) for k in ('pyq_date', 'pyq_shift', 'attempt_origin', 'title', 'display_title')})
     rules = s.get('rules') or {}
-    check('Live: a JEE Main paper of this type, 180 min, +4 / -1, as many questions as printed (3)', s.get('exam') == 'JEE Main' and s.get('test_kind') == 'pyq'
-          and s.get('master_pyq') is True and s.get('pyq_year') == 2027 and s.get('catalog_section_id') == SID and rules.get('minutes') == 180
+    want = SP.minutes_of(s.get('questions') or [])   # charan 9: a part paper by the ratio, a whole one 180
+    check('Live: a JEE Main paper of this type, time by the ratio (part paper), +4 / -1, as many questions as printed (3)', s.get('exam') == 'JEE Main' and s.get('test_kind') == 'pyq'
+          and s.get('master_pyq') is True and s.get('pyq_year') == 2027 and s.get('catalog_section_id') == SID and want and want < 180 and rules.get('minutes') == want
           and rules.get('correct') == 4 and rules.get('wrong') == -1 and len(s.get('questions') or []) == 3,
           ({k: s.get(k) for k in ('exam', 'test_kind', 'master_pyq', 'pyq_year', 'catalog_section_id')}, rules, len(s.get('questions') or [])))
     check('Live: the card loses COMING SOON', (await anon.get(STATUS)).json() == {'live': True, 'count': 1})
     items = await listed(riya)
     check('Live: students get the paper with its kind and marks', len(items) == 1 and items[0]['id'] == sid and items[0]['origin'] == 'memory' and items[0]['count'] == 3
-          and items[0]['minutes'] == 180 and items[0]['title'] == AP.paper_name(second), items)
+          and items[0]['minutes'] == want and items[0]['title'] == AP.paper_name(second), items)
     ids = [i['id'] for i in (await riya.get('/api/pyq/jee-main')).json()['items']]
     check('Live: never in PYQ Papers', sid not in ids, ids)
     row = (await rows(own)).get(sid, {})

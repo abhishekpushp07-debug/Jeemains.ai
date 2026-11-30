@@ -34,4 +34,9 @@
 - Tests: `tests/changed150_iso278.py` 51/51; real owner PDF as a two-chapter Organic Mix `tests/organic_pdf_iso278.py` 9/9; UI `tests/runners/changed_ui.sh` (bridge 8798) 14/14 desk+mob; regression c8a: question_records 36, names 19 + 22, levels 63, chapter 41, choice_six 42, misfire 115, high chance 135, choice 91 — all pass.
 - Not yet done with real data: the owner's real Organic Mix PDFs and the real 150-row sheet have not been given yet.
 
-## Next: the Phase 2 testing-agent run (charan 5-8), then Phase 3 (charan 9-12).
+## Phase 2 testing-agent run — test_reports/iteration_243.json (30 Nov 2026 UTC)
+- Chain 9/9 suites (378 checks) + T1 adversarial + 3-chapter real-PDF variation 6/6 + T1 owner walk 15/15.
+- Fixed after it: the 150-row sheet now refuses (422, nothing applied) a score outside 0–100 or left blank, and a row with AITS ID + Mock + Question all blank; "Inhe purana version maano" is all-or-none (one stale item = 409, nothing marked); an address may carry up to 50 old copies; marking again clears the old "taken back" stamp; the public tags door cache is cleared on mark / undo / sheet; the sheet and mark/undo share one busy state and a dry-run box is cleared by a mark/undo; the mobile done list has a bottom edge.
+- T1's blank-cell checks used `ws.cell(value=None)` (openpyxl leaves the cell as it was); fixed in tests/phase2_adv_t1_278.py. Re-run: phase2_adv_t1_278 30/30, changed150 51/51, question_records 36, levels 63, chapter 41, changed_ui 14/14, changed_ui_t1 15/15.
+
+## Next: Phase 3 (charan 9-12).

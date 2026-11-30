@@ -187,6 +187,8 @@ async def admin_rows(sid, items):
     edits = {d['_id']: d for d in await drafts.find({'_id': {'$in': list(books)}}).to_list(len(books))} if books else {}
     ids = [i['id'] for i in items if i['kind'] == 'set']
     found = {s['id']: of_set(s) for s in await sets.find({'id': {'$in': ids}}, STATE).to_list(len(ids))} if ids else {}
+    from .shift_papers import lines
+    sheet = await lines(ids) if ids else {}
     for i in items:
         p = found.get(i['id']) if i['kind'] == 'set' else (edits.get(i.get('book_id')) or dest.get(i.get('book_id'), {}).get('attempt')) if i['kind'] == 'book_mock' else None
         if p:
@@ -194,6 +196,8 @@ async def admin_rows(sid, items):
             i['paper'] = {**p, 'name': paper_name(p)}
             if i['kind'] == 'book_mock':
                 i['title'] = paper_name(p)
+            else:
+                i['level_sheet'] = sheet.get(i['id'])
         if i['id'] in hidden:
             i['paper_note'] = NOTES[hidden[i['id']]]
     return items

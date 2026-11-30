@@ -10,6 +10,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.async_api import async_playwright  # noqa: E402
 from ui_cut210 import open_as, overflow, BASE, say, RESULT  # noqa: E402
 
+
+async def _open_blocked(pw, role, size, _o=open_as):
+    """TEST: every walk blocks the real tracking collector (https://tribeapp.pro, fulfilled 204)."""
+    br, page, bad, logs = await _o(pw, role, size)
+    await page.context.route('https://tribeapp.pro/**', lambda r: r.fulfill(status=204, body=''))
+    return br, page, bad, logs
+open_as = _open_blocked  # noqa: E305
+
 SS = '/app/.screenshots/ui278'; os.makedirs(SS, exist_ok=True)
 PAGE = '/super-admin/exam/jee-main/jee-main:aits'
 SHEET = Path('/root/p2/uibridge278/sheet.xlsx').read_bytes()

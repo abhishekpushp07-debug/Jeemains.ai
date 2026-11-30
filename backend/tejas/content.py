@@ -114,6 +114,7 @@ def permitted(s, u=None, series_schedule=False, *, at):
 
 
 def summary(s):
+    from .attempt_papers import ATTEMPTS
     from .structure import place_line
     qs = s.get("questions", [])
     return {
@@ -133,6 +134,7 @@ def summary(s):
                 "catalog_section_id",
             ]
         },
+        "test_kind": 'shift' if s.get('catalog_section_id') in ATTEMPTS else s.get('test_kind'),
         "title": s.get("display_title") or s.get("title"),
         "source": place_line(s),
         "count": len(qs),
@@ -684,6 +686,15 @@ async def publish_validated(id, data, u):
     for q in s["questions"]:
         await validate_refs(s, q)
     s['version'] = s.get('version', 0) + 1
+    timed = {}
+    from .attempt_papers import ATTEMPTS
+    if s.get('catalog_section_id') in ATTEMPTS:   # 2027 Jan Attempt: a whole paper 180 minutes, a part paper by the ratio
+        from .shift_papers import RULE, minutes_of
+        m = minutes_of(s['questions'])
+        if m:
+            s['rules'] = {**s['rules'], 'minutes': m}
+            s['minutes_rule'] = RULE
+            timed = {'rules': s['rules'], 'minutes_rule': RULE}
     snapshot = {k: copy.deepcopy(v) for k, v in s.items() if k not in ('publication_pending', '_id')}
     snapshot.update(id=uid(), set_id=id, published_at=now(), status='published')
     from bson import BSON
@@ -692,7 +703,7 @@ async def publish_validated(id, data, u):
     res = await sets.update_one(
         {'id': id, 'revision': s['revision']},
         {'$set': {'status': 'published', 'version': s['version'],
-                  'published_at': snapshot['published_at'], 'publication_pending': snapshot},
+                  'published_at': snapshot['published_at'], 'publication_pending': snapshot, **timed},
          '$inc': {'revision': 1}},
     )
     if not res.modified_count:

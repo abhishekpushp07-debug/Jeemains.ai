@@ -15,6 +15,7 @@ from . import matched_cards as C
 from . import matched_sources as MS
 from . import matched_store as S
 from . import question_records as QR
+from . import question_tags as QT
 from .auth import owner
 from .book_store import identity
 from .db import audit, now
@@ -26,12 +27,13 @@ _OWN = 'owner_only_changed_questions_own_collections_only'
 CONTRACTS = {'question_versions.mark': (_OWN, 'control', 'audited_upsert_then_single_flight_rebuild'),
              'question_versions.undo': (_OWN, 'control', 'audited_delete_then_single_flight_rebuild'),
              'question_versions.new_sheet': (_OWN, 'control', 'dry_run_then_all_rows_or_none_audited')}
+STRICT = {'invalid', 'pending'}   # a score outside 0-100 or left blank: the 150-row sheet takes all rows or none
 BUSY = ' Jod abhi kahin aur ban raha hai; thodi der mein "Dobara jodo" dabaiye, tab yeh lagega.'
 
 
 class OldItem(Payload):
     id: str = Field(min_length=8, max_length=120)
-    old: list[str] = Field(min_length=1, max_length=8)
+    old: list[str] = Field(min_length=1, max_length=50)
 
 
 class MarkOld(Payload):
@@ -63,6 +65,7 @@ async def _again(slug, u, message):
         if exc.status_code != 409:
             raise
         message += BUSY
+    QT.forget()
     return {'message': message, **(await QR.view(slug))}
 
 
@@ -73,18 +76,18 @@ async def mark(slug: str, body: MarkOld, u=Depends(owner)):
     want = {i.id: sorted(set(i.old)) for i in body.items}
     found = [r async for r in QR.recs().find({'_id': {'$in': list(want)}, 'exam_slug': slug, 'offer': {'$exists': True}}, {'series': 1, 'mock': 1, 'q': 1, 'address': 1, 'offer.old': 1})]
     ok = [r for r in found if r['offer']['old'] == want[r['_id']]]
-    if not ok:
+    if not ok or len(ok) != len(want):
         raise HTTPException(409, 'Yeh list ab badal gayi hai (naya upload ya Draft). Page dobara kholiye.')
     t, who = now(), _who(u)
     ids = {r['_id']: identity('question-version', slug, r['series'], r['mock'], r['q']) for r in ok}
     kept = {d['_id']: set(d.get('old') or []) async for d in QR.versions().find({'_id': {'$in': list(ids.values())}, 'off': {'$ne': True}}, {'old': 1})}
     await QR.versions().bulk_write([UpdateOne({'_id': ids[r['_id']]},
                                               {'$set': {'exam_slug': slug, 'series': r['series'], 'mock': r['mock'], 'q': r['q'], 'address': r.get('address') or '', 'at': t, 'by': u['id'], 'by_name': who,
-                                                        'old': sorted(kept.get(ids[r['_id']], set()) | set(r['offer']['old'])), 'off': False}, '$setOnInsert': {'created_at': t}}, upsert=True) for r in ok],
+                                                        'old': sorted(kept.get(ids[r['_id']], set()) | set(r['offer']['old'])), 'off': False},
+                                               '$unset': {'off_at': '', 'off_by': ''}, '$setOnInsert': {'created_at': t}}, upsert=True) for r in ok],
                                    ordered=False)
     await audit(u['id'], 'Changed questions: old version', QR.OP + slug, f'{len(ok)} addresses: their old chapter-wise copies get a record of their own. No paper, test, attempt or score is changed.')
-    skipped = len(want) - len(ok)
-    return await _again(slug, u, f'{len(ok)} pate par purana sawaal apne alag record par gaya.' + (f' {skipped} pate ab list mein nahi the, unhe chhoda.' if skipped else ''))
+    return await _again(slug, u, f'{len(ok)} pate par purana sawaal apne alag record par gaya.')
 
 
 @router.post('/{slug}/old-versions/undo')
@@ -121,8 +124,11 @@ def cards_from(rep):
     rows, bad, cards = rep['rows'], [], []
     for r in rows:
         n = next(iter(r['sheet_rows'].values()), None)
-        if r['state'] == 'rejected':
-            bad.append(f"row {n}: " + ' '.join(p['say'] for p in r['problems'] if p['level'] == 'reject'))
+        say = [p['say'] for p in r['problems'] if p['level'] == 'reject' or p['code'] in STRICT]
+        if rep['source'] == 'A' and all(r['raw'].get(f) in (None, '') for f in ('aits_id', 'mock', 'q')):
+            say.append('AITS ID, Mock aur Question teeno khaali.')
+        if r['state'] == 'rejected' or say:
+            bad.append(f"row {n}: " + ' '.join(say))
             continue
         fields, _, diff, _ = C.resolve(r['values'], None, None) if rep['source'] == 'A' else C.resolve(None, r['values'], None)
         cards.append({'_id': r['key'], 'mock': r['mock'], 'q': r['q'], 'brief': C.brief(fields, diff), 'fields': {k: v for k, v in fields.items() if v is not None},
@@ -149,7 +155,7 @@ async def new_sheet(slug: str, dry: bool = Query(False), file: UploadFile = File
         raise HTTPException(422, exc.say) from None
     cards, bad = cards_from(rep)
     if bad:
-        raise HTTPException(422, ('Sheet nahi lagi, kuch nahi badla. ' + '; '.join(bad[:8]) + (f' (aur {len(bad) - 8})' if len(bad) > 8 else '') + '.')[:900])
+        raise HTTPException(422, ('Sheet nahi lagi, kuch nahi badla. ' + '; '.join(b.rstrip('.') for b in bad[:8]) + (f' (aur {len(bad) - 8})' if len(bad) > 8 else '') + '.')[:900])
     new = {(r['mock'], r['q']): r async for r in QR.recs().find({'exam_slug': slug, 'version': 'new'}, LV.REC)}
     joined = sum(1 for c in cards if LV.verdict(new.get((c['mock'], c['q'])), c)[0])
     waiting = sum(1 for c in cards if (c['mock'], c['q']) not in new)
@@ -160,7 +166,7 @@ async def new_sheet(slug: str, dry: bool = Query(False), file: UploadFile = File
     said = {'rows': len(cards), 'changed': changed, 'joined': joined, 'waiting': waiting, 'notes': notes, 'source': rep['source'],
             'levels': {k: levels.get(k, 0) for k in ('easy', 'medium', 'hard', 'extremely_hard', 'none')}}
     tail = (f' {joined} badle hue sawaalon ko inka level milega.' + (f' {waiting} pate abhi "purana version" nahi maane gaye; wahan yeh tab lagega.' if waiting else '')
-            + (f' {notes} rows par dhyaan dijiye (jaise score adhoora).' if notes else ''))
+            + (f' {notes} rows par dhyaan dijiye (unke note dekhiye).' if notes else ''))
     if dry:
         return {'dry_run': True, **said, 'message': f'Dry run theek: {len(cards)} rows sahi hain, {changed} badlengi.{tail} Abhi kuch nahi badla; lagane ke liye "Lagao" dabaiye.'}
     t, name = now(), (file.filename or '')[:120]
@@ -168,5 +174,6 @@ async def new_sheet(slug: str, dry: bool = Query(False), file: UploadFile = File
                                         for c in cards], ordered=False)
     await S.col('settings').update_one({'_id': 'new_cards'}, {'$set': {'filename': name, 'at': t, 'by_name': _who(u), 'rows': len(cards), 'source': rep['source']}}, upsert=True)
     await S.bump()   # a saved analysis that shows card levels is made again on its next read
+    QT.forget()
     await audit(u['id'], 'Changed questions: 150-row sheet', QR.OP + slug, f'{len(cards)} rows ({name}); only levels and tags of the changed questions. No paper, test, attempt or score is changed.'[:300])
     return {**said, 'message': f'{len(cards)} rows lag gayi.{tail}', **(await QR.view(slug))}

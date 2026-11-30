@@ -129,7 +129,7 @@ async def door(x):
     v = r.json()
     check('tags switch: On is written with who and when, one audit row', r.status_code == 200 and v['tags']['on'] is True and v['tags']['by'].startswith('QA229 owner')
           and await T.tejas_audits.count_documents({'action': 'Level switch: Tags students ko ON'}) == 1, r.text[:300])
-    check('tags switch: the levels stay as they were (no home switch moved)', {h['key']: h.get('on') for h in v['homes'] if h.get('switch')} == {'aits': False, 'chapters': False, 'high_chance': False})
+    check('tags switch: the levels stay as they were (no home switch moved)', {h['key']: h.get('on') for h in v['homes'] if h.get('switch')} == {'aits': False, 'chapters': False, 'high_chance': False, 'shift': False})
     _, after = await analysis(riya, x['aid'])
     check('tags switch: the analysis is the same as before', same(after) == same(before))
     r = await anon.get(url)

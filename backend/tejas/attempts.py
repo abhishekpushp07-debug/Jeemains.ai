@@ -271,7 +271,9 @@ async def start(id: str, data: Start, u=Depends(current)):
             return attempt_view(active)
     from .structure import hidden_from
     if not preview and (s["status"] != "published" or not permitted(s, u, at=started_at) or await hidden_from(s, u)):
-        raise HTTPException(404, "This set is not available to start.")
+        from .structure import visibility
+        newer = id in (await visibility())['attempt_hidden_why'] and u['role'] != 'owner'
+        raise HTTPException(404, "Is shift ka naya paper aa gaya hai, list se naya paper kholiye." if newer else "This set is not available to start.")
     entry = chosen or await paper(s)
     if not preview:
         guard_start(s, started_at, early=u['role'] == 'owner')

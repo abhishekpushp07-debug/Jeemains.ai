@@ -82,7 +82,7 @@ from tejas import (
     account_delete,
 )
 from tejas.db import indexes, client
-from tejas import question_tags, class_levels, rank_details, high_chance, question_versions
+from tejas import question_tags, class_levels, rank_details, high_chance, question_versions, shift_papers
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
 
@@ -103,6 +103,12 @@ async def lifespan(app):
     except Exception:  # noqa: BLE001  never stops the server from starting; tried again at the next start
         import logging
         logging.getLogger('tejas').warning('chapter-wise time by ratio not applied this start')
+    try:
+        from tejas.shift_papers import apply_time_once
+        await apply_time_once()
+    except Exception:  # noqa: BLE001  never stops the server from starting; tried again at the next start
+        import logging
+        logging.getLogger('tejas').warning('2027 Jan Attempt time by ratio not applied this start')
     from tejas.mock_solutions import solutions
     from tejas.db import SafeIndexes
     solutions = SafeIndexes(solutions)
@@ -357,6 +363,7 @@ for module in [
     rank_details,
     high_chance,
     question_versions,
+    shift_papers,
 ]:
     app.include_router(module.router)
 

@@ -93,6 +93,10 @@ async def build(s):
     return {'updated_at': stamp, 'questions': items} if items else None
 
 
+def forget():
+    _cache.clear()
+
+
 @router.get('/question-tags/{set_id}')
 async def tags_of(set_id: str = Path(pattern=r'^[A-Za-z0-9_-]{3,80}$')):
     st = await L.state()

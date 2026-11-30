@@ -23,7 +23,7 @@ router = APIRouter(prefix='/api/admin/levels', tags=['Level aur Tags'])
 settings = db.tejas_level_settings
 EXAM, EXAM_KEY = R.EXAM, 'JEE Main'
 HOMES = ('aits', 'chapters')
-NAME = {'aits': 'AITS (All India)', 'chapters': 'Chapter-wise', 'tags': 'Tags students ko', 'high_chance': 'High chance'}
+NAME = {'aits': 'AITS (All India)', 'chapters': 'Chapter-wise', 'tags': 'Tags students ko', 'high_chance': 'High chance', 'shift': '2027 Jan Attempt'}
 TTL, KEEP, PAGE = 30, 20, 50   # seconds a server remembers the switches / the owner's counts; rows of the owner's list
 REC = {'qids': 1, 'seen': 1, 'state': 1, 'series': 1, 'mock': 1, 'q': 1, 'type': 1, 'answer': 1, 'subject': 1, 'address': 1, 'places.side': 1, 'places.qid': 1, 'version': 1}
 NEW = 'new:'   # a changed question's own card, from the 150-row sheet; never the card of the question it replaced
@@ -38,7 +38,7 @@ _cache, _series = {}, {}
 
 
 class SwitchChange(Payload):
-    home: Literal['aits', 'chapters', 'tags', 'high_chance']
+    home: Literal['aits', 'chapters', 'tags', 'high_chance', 'shift']
     on: bool
     expected_revision: int = Field(ge=0, le=10**9)
 
@@ -58,12 +58,13 @@ async def state():
     if hit and hit[0] > time.monotonic():
         return hit[1]
     cfg = await settings.find_one({'_id': EXAM}) or {}
-    out = {**{h: bool(cfg.get(h)) for h in HOMES}, 'tags': bool(cfg.get('tags')), 'high_chance': bool(cfg.get('high_chance')), 'mark': ''}
-    if any(out[h] for h in HOMES) or out['high_chance']:
+    out = {**{h: bool(cfg.get(h)) for h in HOMES}, 'tags': bool(cfg.get('tags')), 'high_chance': bool(cfg.get('high_chance')), 'shift': bool(cfg.get('shift')), 'mark': ''}
+    if any(out[h] for h in HOMES) or out['high_chance'] or out['shift']:
         cards = await S.col('settings').find_one({'_id': 'cards'}, {'gen': 1}) or {}
         op = await db.tejas_operations.find_one({'_id': 'question-link:' + EXAM}, {'run': 1}) or {}
         hc = await db.tejas_hc_settings.find_one({'_id': EXAM}, {'revision': 1}) or {}   # the High chance tags sheet / list
-        out['mark'] = hashlib.sha1(repr((R.LEVELS_RULE, cfg.get('revision', 0), cards.get('gen', 0), op.get('run', ''), hc.get('revision', 0))).encode()).hexdigest()[:16]
+        gen = (cfg['shift_gen'],) if cfg.get('shift_gen') else ()   # a 2027 Jan Attempt level sheet
+        out['mark'] = hashlib.sha1(repr((R.LEVELS_RULE, cfg.get('revision', 0), cards.get('gen', 0), op.get('run', ''), hc.get('revision', 0)) + gen).encode()).hexdigest()[:16]
     _cache['state'] = (time.monotonic() + TTL, out)
     return out
 
@@ -85,7 +86,10 @@ async def homes_of(a):
     kind = a.get('test_kind')
     if kind is None and a.get('set_id'):   # an attempt from before attempts carried their kind: its test says what it is
         kind = 'chapter' if (await set_homes({a['set_id']})).get(a['set_id']) == 'chapters' else ''
-    return {'chapter': ('chapters',), 'choice': ('chapters',), 'misfire': HOMES, 'high_chance': ('high_chance',)}.get(kind, ())
+    if kind == 'pyq' and a.get('set_id'):   # a 2027 Jan Attempt paper started before its kind was 'shift'
+        from .shift_papers import is_shift
+        return ('shift',) if await is_shift(a['set_id']) else ()
+    return {'chapter': ('chapters',), 'choice': ('chapters',), 'misfire': HOMES, 'high_chance': ('high_chance',), 'shift': ('shift',)}.get(kind, ())
 
 
 async def mark_for(a):
@@ -175,6 +179,12 @@ async def for_questions(a, questions):
     homes = await homes_of(a)
     if not any(st[h] for h in homes):
         return {}
+    if 'shift' in homes:   # a 2027 Jan Attempt paper: its own level sheet; without one, the students' results as today
+        from .shift_papers import levels_of
+        found = await levels_of(a.get('set_id'))
+        if found is None:
+            return {}
+        return {q['id']: (found.get(q['id']) or 'medium', 'card' if found.get(q['id']) else 'default') for q in questions}
     if kind == 'high_chance':   # its own tags sheet's score; a question with none shows Medium
         from .high_chance import levels_of
         found = await levels_of([q.get('source_hc_id') for q in questions])
@@ -243,6 +253,7 @@ async def view():
     from . import high_chance as HC
     from . import matched_intake as I
     from . import question_records as QR
+    from . import shift_papers as SP
     await S.relevel()   # once for a level rule: the A-B flags below are then the four-level ones
     cfg = await settings.find_one({'_id': EXAM}) or {}
     ov, jod, aits, lv = await overview(), await QR.view(EXAM), await I.aits_line(), await S.level_counts()
@@ -267,8 +278,7 @@ async def view():
                       await HC.level_row(cfg),
                       {'key': 'choice', 'name': 'Student Choice, Misfire Mock', 'source': 'Apne sawaal ke ghar se', 'switch': False,
                        'line': 'Level Chapter-wise ke switch ke saath chalta hai. Misfire Mock mein AITS ka sawaal AITS ke switch ke saath, aur PYQ ka sawaal students ke result se.'},
-                      {'key': 'jan-2027', 'name': '2027 Jan Attempt', 'source': 'Owner ki level sheet se; tab tak students ke result se', 'switch': False, 'phase': 2,
-                       'line': 'Level sheet aur iska switch Phase 2 mein yahin aayenge. Abhi: students ke result se (Easy / Moderate / Tough), aaj jaisa.'},
+                      await SP.level_row(cfg),
                       {'key': 'pyq', 'name': 'PYQ Papers, BITSAT', 'source': 'Students ke result se', 'switch': False,
                        'line': 'Easy / Moderate / Tough, aaj jaisa. Yahan koi switch nahi.'}]}
 
@@ -285,11 +295,12 @@ async def status(slug: str, u=Depends(owner)):
 
 
 @router.get('/{slug}/medium')
-async def medium(slug: str, home: Literal['aits', 'chapters', 'high_chance'] = Query(...), reason: str = Query('', max_length=20), page: int = Query(1, ge=1, le=2000), u=Depends(owner)):
+async def medium(slug: str, home: Literal['aits', 'chapters', 'high_chance', 'shift'] = Query(...), reason: str = Query('', max_length=20), page: int = Query(1, ge=1, le=2000), u=Depends(owner)):
     """The owner's list: the questions that show "Medium" because no card is joined to them, each with its reason. Students never see this."""
     _exam(slug)
     from . import high_chance as HC
-    rows = await HC.unscored() if home == 'high_chance' else (await overview())['homes'][home]['items']
+    from . import shift_papers as SP
+    rows = await HC.unscored() if home == 'high_chance' else await SP.unrowed() if home == 'shift' else (await overview())['homes'][home]['items']
     items = [x for x in rows if not reason or x['code'] == reason]
     return {'items': items[(page - 1) * PAGE:page * PAGE], 'total': len(items), 'page': page, 'page_size': PAGE}
 
@@ -313,8 +324,12 @@ async def switch(slug: str, body: SwitchChange, u=Depends(owner)):
         if not (done.modified_count or done.upserted_id):
             raise stale
         forget()
+        if body.home == 'shift':
+            from .shift_papers import forget as list_forget
+            list_forget()
         await audit(u['id'], f"Level switch: {NAME[body.home]} {'ON' if body.on else 'OFF'}", 'levels:' + EXAM,
                     'Only whether students see each question\'s card tags changes.' if body.home == 'tags' else
                     'Only the level a High chance question shows in the analysis changes (from its tags sheet).' if body.home == 'high_chance' else
+                    'Only the level a 2027 Jan Attempt question shows in the analysis and on the app list changes (from its paper\'s level sheet).' if body.home == 'shift' else
                     'Only the level a question shows in the analysis changes. No score, rank, paper or attempt is changed.')
     return await view()

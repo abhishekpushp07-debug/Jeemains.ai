@@ -42,7 +42,7 @@ async def walk(pw, size):
         return await O('level-state-chapters').inner_text()
     try:
         await op.goto(BASE + '/super-admin/levels'); await op.wait_for_selector('[data-testid=level-rows]', timeout=30000); await op.wait_for_timeout(800)
-        rows = [await O('level-row-' + k).count() for k in ('aits', 'chapters', 'choice', 'jan-2027', 'pyq')]
+        rows = [await O('level-row-' + k).count() for k in ('aits', 'chapters', 'choice', 'shift', 'pyq')]
         say(f'{size}: owner page "Level aur Tags": five rows, both switches Off', rows == [1] * 5 and await O('level-state-chapters').inner_text() == 'Off'
             and await O('level-state-aits').inner_text() == 'Off', rows)
         await shot(op, 'owner_off')
