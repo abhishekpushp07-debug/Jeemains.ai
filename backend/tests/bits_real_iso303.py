@@ -91,7 +91,7 @@ async def main():
     check('every question has the subject its own solutions print (extras in the printed order)', not bad_subject, (len(bad_subject), bad_subject[:6]))
     check('every answer equals the printed solution', not bad_answer, (len(bad_answer), bad_answer[:6]))
     check('no subject / border / section-type issue left on any mock', not any(k for k in left if 'Subject' in k or 'subject' in k or 'crop boundary' in k or 'section type' in k), left.most_common(5))
-    print('OPTION CUT ISSUES', sum(v for k, v in left.items() if 'options saaf nahi kate' in k))
+    check('no option-cut issue on any mock', not sum(v for k, v in left.items() if 'options saaf nahi kate' in k), sum(v for k, v in left.items() if 'options saaf nahi kate' in k))
     m1 = mocks[0]
     if m1['state'] != 'ready':
         check('Mock 1 is a clean Draft', False, (m1['state'], m1['issues'][:4])); return

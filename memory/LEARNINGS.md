@@ -34,3 +34,9 @@
 - A finished AI step must set `tries` back to 0 in ONE place (`matched_ai._step`), in the record and in the worker's copy. Before, only the read did, so one bad reply at the shortlist plus one at the deep check stopped a question that never had two bad replies at one step. Check Y in tests/matched_intake_iso266.py.
 - Flake, cause NOT proven: upload_delete_edge235 check 4B failed once (23:07 UTC, tries went 1 -> 3) inside the 71-suite run and passed 21/21 three times straight after, and in all 8 earlier logs. Reading only: `book_delete.sweep` puts `lease_until` back to 0 when a clean-up fails, so the second of two parallel `resume()` calls can claim it once the first has already failed. Pocket 4 did not change book_delete.py; no code changed for it. Failing log: /root/p2/in_reg_upload_delete_edge235.log.
 
+
+## 2026-11-30 — BITS reader pocket
+- The preview backend runs `uvicorn --reload` and watches /app/backend (tests too). Saving ANY file there while a long book step runs (the owner's AITS "Live" batch) makes the reload wait for that step: the preview API stopped answering from 13:22 to 13:51 UTC. If `curl localhost:8001` hangs and the log ends in "Waiting for background tasks to complete", run `sudo supervisorctl restart backend` (book steps resume from their saved place: stale lock expires, the 15-minute maintenance re-runs the job).
+- Heavy scratch reads (3,800-page reader_base runs) slow the owner's live preview book steps; their 900 s job lease then lapses ("Worker lease lost") and the next run carries on. Keep such reads to one at a time.
+- Reader changes are checked page by page: /root/p2/reader_base.py <pdf> <out.json> then /root/p2/reader_diff.py <before> <after>. Baselines: base_aits.json (old reader, AITS revised PDF must stay "changed 0"), base_bits.json / new2_bits.json.
+

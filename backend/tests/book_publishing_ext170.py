@@ -233,6 +233,16 @@ async def continuation(own, stu):
     rr = await own.put(f"/api/admin/books/{b['id']}/mocks/{m['id']}/rules", json={'revision': md.get('revision', (md.get('payload') or {}).get('revision')), 'rules': dict(rules, solution_policy='key_only', note='QA170 owner says key only')}); await drain()
     m = next(x for x in (await view(own, b['id']))['mocks'] if x['id'] == m['id'])
     check('owner key_only policy cannot override printed promise (held w/ message)', m['state'] == 'held' and any('promise' in i for i in m['issues']), (rr.status_code, m['state'], m['issues'][:3]))
+    # a prose page with no question anchor between the questions and the key is not joined to anything: Mock 1 holds
+    raw = pdf([['Contents', 'x'], ['Mock Test 1'] + [x.format(n=3) for x in KEYONLY], ['Physics'] + qlines('UC', 3),
+               ['continued: the remaining part of the figure description is printed here.'], ['Answer Key', 'Q1. (B)', 'Q2. (B)', 'Q3. (C)']])
+    T.AUTO['on'] = False
+    try:
+        b = await upload(own, raw, 'TEST_QA170 Unanchored')
+    finally:
+        T.AUTO['on'] = True
+    _, v = await complete(own, b['id']); m = next(x for x in v['mocks'] if x['label'] == 'Mock 1')
+    check('unanchored continuation page (not after a solution) holds Mock 1 until the owner attaches it', m['state'] == 'held' and any('Unmapped pages' in i or 'continuation' in i for i in m['issues']), (m['state'], m['issues'][:3]))
 
 
 # ---------------- F: BITSAT 13+12 bonus canonical; G: COMEDK per-section; H: AI supplement

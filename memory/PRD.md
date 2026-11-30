@@ -13,7 +13,7 @@
 - Owner choice: "Dobara padho" button always on a book (`book-reread`, control action `reread`, `book_worker.reread`): keeps owner repairs, AI-approved pages, Live mocks' pages. The owner must press it on the revised AITS book himself (preview DB not touched by tests).
 - Owner choice: "Picture badlo" on Draft AND Live mocks (`tejas/book_replace.py`, `components/books/ReplacePicture.js`): question / each option piece / each solution picture; image (PNG/JPG/WebP) or PDF up to 20 MB, chunked, crop on the page, preview, Replace; "Machine wala wapas". Draft: used at publish (`swap_in`). Live: saved picture switched in place beside the old one (paper + packs unchanged, picture epoch bumped); a picture byte-identical in another question is refused (409). Records per mock/slot/target.
 - Tests: solution_head300 13/13, solution_reread_iso300 20/20, replace_iso300 49/49, replace_edges_t1_300 10/10, replace_shared_t1_249 9/9 + 24/24, UI walks ui_reread300 19/19, ui_replace300_t1 pass. Reports iteration_247–250.
-- Still open (owner said "live se phle"): Matched old A/B/Engine Pack tags at replaced addresses. Pre-existing: tests/book_publishing_iso170.py + ext170.py fixtures upload without section_id (422).
+- Done 30 Nov (preview): Matched old A/B/Engine Pack cards are held (never deleted) at replaced / differing AITS addresses; tests/book_publishing_iso170.py + ext170.py + rules_iso170.py repaired (section_id); BITS reader fixed (card borders, subjects, extra-question subjects, BITSAT 130+12 rules, option cuts) — owner presses "Dobara padho" on the BITS and AITS books. Details: memory/PHASE3_PROGRESS_2026-11-30.md.
 
 
 ## Status — 2026-11-30: Phase 3 CHARAN 11 built and checked on the PREVIEW (isolated only; NOT deployed). Newest block.

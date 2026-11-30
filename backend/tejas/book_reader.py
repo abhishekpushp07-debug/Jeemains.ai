@@ -280,7 +280,12 @@ def scan_headers(lines, text, context, issues):
         # Numbers hang at or left of the text margin; '5)' inside a formula sits to its right.
         if a and ((line['rect'][0]<.27 and line['rect'][0]<=left+.02) or .46<line['rect'][0]<.68):(qprefixed if a[1] else others).append((line,a))
         if h and ((line['rect'][0]<.27 and line['rect'][0]<=left+.02) or .46<line['rect'][0]<.68):heads.append((line,h))
-    return sorted(headers,key=lambda h:h[0]),qprefixed or others,heads  # explicit "Question N" headings outrank numbered steps
+    headers=sorted(headers,key=lambda h:h[0])
+    # A new mock drops the subject carried from earlier pages, not one printed on this page above its title.
+    i=next((i for i,h in enumerate(headers) if h[1]=='mock' and h[2]!=context.get('mock')),None)
+    above=[h[2] for h in headers[:i] if h[1]=='subject'] if i is not None else []
+    if above:headers.insert(i+1,(headers[i][0],'subject',above[-1]))
+    return headers,qprefixed or others,heads  # explicit "Question N" headings outrank numbered steps
 
 
 def apply(target, kind, value):
@@ -515,14 +520,18 @@ def read_page(lines, previous, geometry=(), images=()):
 
 
 def extra_subjects(text, numbers):
-    """'The 12 extra questions (3 each from Physics, Chemistry, Mathematics and Logical Reasoning)' -> {number: subject} for the
-    paper's last 12 questions in that printed order; {} unless the printed counts add up."""
+    """'130 questions + 12 extra questions' and 'The 12 extra questions (3 each from Physics, Chemistry, Mathematics and Logical
+    Reasoning)' -> {131..142: subject in that printed order}; {} unless the printed counts add up and every extra number was read."""
     m=re.search(r'\b(\d{1,2})\s+(?:extra|bonus)\s+questions?\s*\(\s*(\d{1,2})\s+each\s+from\s+([^)]{3,120})\)',text,re.I)
     if not m:return {}
     names=[subject_of(x.strip()) for x in re.split(r',|\band\b',m[3]) if x.strip()]
     total,each=int(m[1]),int(m[2])
-    if not names or None in names or each*len(names)!=total or len(numbers)<=total:return {}
-    return {n:names[i//each] for i,n in enumerate(sorted(numbers)[-total:])}
+    if not names or None in names or each*len(names)!=total or not numbers:return {}
+    # The extras are numbered after the printed main questions ('130 questions + 12 extra questions'); one missing means no guess.
+    main=re.search(r'\b(\d{1,3})\s+(?:main\s+)?questions?\s*\+\s*'+str(total)+r'\s+(?:extra|bonus)\s+questions?',text,re.I)
+    tail=list(range(int(main[1])+1,int(main[1])+total+1)) if main else []
+    if not tail or not set(tail)<=set(numbers):return {}
+    return {n:names[i//each] for i,n in enumerate(tail)}
 
 
 def infer_rules(text):

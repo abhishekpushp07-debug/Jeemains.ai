@@ -59,3 +59,18 @@
 - Tests: `tests/final_check_iso293.py` 15/15; walk `tests/ui_c11_291.py` (now with the Final check page) 56/57 desk + 390 px; the 1 fail is the known `rk-profile-glint` checker false positive (scrollWidth = clientWidth, QA confirmed in iteration_246).
 - Still open in charan 12 (needs the owner): real Excel + real AITS PDF on preview, one real paper with real (paid) AI after his "haan", the shared run with the app (live, TEST account → needs "deploy"), the full old-suite regression and the final report.
 
+
+## Pockets after "Go" (30 Nov 2026 UTC) — preview only, not deployed
+### Pocket 1: Matched old cards held at replaced AITS questions
+- `tejas/matched_store.py`: `join()` holds a card (link.state `held`, code `changed` / `differs`) when the website's question record at its address is a new version (`version == 'new'`), in review (`state == 'review'`, copies differ) or when two paper records share one address (`_many`). Old cards are never deleted. `not_held(card)` refuses (422) owner decide / pair change / Khud jodo on a held card; a held lock issue closes by itself when the address is one question again. `_hold_of(rec)` is the record helper (the older `_held(fid)` stays for upload parts).
+- UI: Matched AITS line shows "N par sawaal badla (card ruke)"; card panel "Sawaal badla, card ruka".
+- Tests: `matched_held_iso301.py` 24/24, T1 `matched_held_adv_t1_302.py` 27/27, walk `matched_held_ui302.py` 21/21; old Matched suites green (iso246 84/84, intake, students, changed150, final_check, phase2). Reports iteration_251 (3 findings fixed), iteration_252.
+### Pocket 2: old book test scripts repaired (tests only)
+- `book_publishing_iso170.py` / `ext170.py` / `rules_iso170.py`: seed built-in sections, pass `section_id`; isolated DB only: `T.AUTO['on']` sets `payload.auto_publish` (older books' automatic Live), `T.AUTO['legacy']` removes `payload.destination` (older upload with no exam section) for the rules group. Continuation group edits a Draft then presses Live; competitive AI solutions wait for the live window end. Now 105/105, 63/63, 41/41.
+### Pocket 3: BITS reader (real file `1 to 20 bits mocks.pdf`, 3,626 pages)
+- `book_reader.py`: question inside its own drawn card starts above the card border (all 2,840 border warnings gone, every option cut now "boxes", 0 held); a new mock drops the subject carried from earlier pages (keeps one printed on the same page above the mock title); "Extra questions" heading ends the subject above it; "Mock 01 – Solutions" no longer asks to confirm section type; `extra_subjects()` reads "(3 each from Physics, Chemistry, Mathematics and Logical Reasoning)" with "130 questions + 12 extra questions"; `infer_rules` reads BITSAT "12 extra questions" + "unattempted: 0" → bitsat_bonus 142/12/180/+3/−1.
+- `book_publish.py`: `name_subjects()` gives a question with no subject the subject its own mock's solution/key headings print (extras by printed order); mock-type defaults no longer replace printed "bonus/extra questions" rules that could not be read (non-chapter books → held).
+- READER_VERSION NOT bumped: nothing re-reads by itself. The owner presses "Dobara padho" on the BITS book (and the AITS book) in preview.
+- Proof: `tests/bits_real_iso303.py` (real PDF, isolated) 13/13: 20 mocks ready, 0 issues, subjects + answers = printed solutions, Mock 1 Live with 131–142 as bonus. AITS revised PDF read again: 3,803 pages, 0 changed. T1 probes `tests/bits_reader_adv_t1_303.py` 38/38.
+- Live BITS not looked at: the deployer could not find the live deployment ("v3 deployment not found").
+
