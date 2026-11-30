@@ -1,7 +1,8 @@
-// A question's tags from its card (topic, sub-topic, concept, type, skill, source), its notes, and the "Topic-wise" table.
+// A question's tags from its card (topic, sub-topic, concept, type, skill, source), its notes, the "Topic-wise" table, and the paper's highlight cards.
 import React from 'react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { Block, pc } from './parts';
-import { chipsOf } from '../../lib/questionTags';
+import { chipsOf, usePaperCards } from '../../lib/questionTags';
 import { MathText } from '../QuestionContent';
 import './questionTags.css';
 
@@ -12,10 +13,24 @@ export const QuestionChips = ({ t, max, testId }) => {
 };
 
 export const QuestionNotes = ({ t }) => (t?.notes?.length
-  ? <div className="qt-notes" data-testid="question-tag-notes">{t.notes.map((n, i) => <p key={i}><b>{n.title}</b><MathText text={n.text} /></p>)}</div>
+  ? <div className="qt-notes" data-testid="question-tag-notes">{t.notes.map((n, i) => <div key={i} className="qt-note"><b>{n.title}</b><MathText text={n.text} /></div>)}</div>
   : null);
 
 const OUT = { correct: 'correct', incorrect: 'incorrect' };
+
+// Under the Score: "JEE Main 2027 mein aaya" (the website's words, from the published Matched shifts); its button opens those questions.
+export function PaperCards({ an, onDrill }) {
+  const ids = new Set(an.questions.map(q => q.id));
+  const cards = usePaperCards(an.set_id).map(c => ({ ...c, ids: (c.question_ids || []).filter(i => ids.has(i)) })).filter(c => c.ids.length);
+  if (!cards.length) return null;
+  return <div className="qt-cards" data-testid="a2-paper-cards">
+    {cards.map((c, i) => <div key={i} className="qt-card" data-testid={'a2-paper-card-' + i}>
+      <Sparkles size={18} aria-hidden="true" />
+      <div><b data-testid={'a2-paper-card-title-' + i}>{c.title}</b><p data-testid={'a2-paper-card-text-' + i}>{c.text}</p></div>
+      <button type="button" className="a2-link" data-testid={'a2-paper-card-open-' + i} onClick={() => onDrill(c.title, c.ids)}>Sawaal dekho <ArrowRight size={14} /></button>
+    </div>)}
+  </div>;
+}
 
 export function TopicTable({ an, tags, onDrill }) {
   if (!tags) return null;

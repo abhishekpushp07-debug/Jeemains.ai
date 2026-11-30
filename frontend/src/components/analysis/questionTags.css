@@ -4,5 +4,14 @@
 .qt-chip.qt-topic { background: hsl(var(--primary) / .08); border-color: hsl(var(--primary) / .25); }
 .qt-chip.qt-source { font-variant-numeric: tabular-nums; }
 .qt-notes { display: grid; gap: 8px; margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px dashed hsl(var(--border)); }
-.qt-notes p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.qt-notes .qt-note { margin: 0; font-size: 13.5px; line-height: 1.5; }
 .qt-notes b { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+
+.qt-cards { display: grid; gap: 10px; }
+.qt-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px;
+  border: 1px solid #2f8f6f; background: rgb(47 143 111 / .08); color: var(--ink, hsl(var(--foreground))); animation: qt-rise .35s ease both; }
+.qt-card svg:first-child { color: #2f8f6f; }
+.qt-card b { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #2f8f6f; }
+.qt-card p { margin: 2px 0 0; font-size: 14px; line-height: 1.45; font-weight: 600; }
+@keyframes qt-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) { .qt-card { grid-template-columns: auto 1fr; } .qt-card .a2-link { grid-column: 2; justify-self: start; } }

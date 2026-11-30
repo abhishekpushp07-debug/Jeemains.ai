@@ -158,8 +158,8 @@ async def door(x):
           and not any(w in r.text for w in ('"level"', '"difficulty"', '"score"', 'concept_depth')), keys_of(d) - DOOR_KEYS)
     newest = max([int(c.get('updated_at') or 0) async for c in S.col('cards').find({'_id': {'$in': [R.card_key(MOCK, FIRST + n - 1) for n in range(1, 9)]}}, {'updated_at': 1})] or [0])
     check('tags door: updated_at is the newest card shown', d.get('updated_at') == newest and newest >= STAMP, (d.get('updated_at'), newest))
-    codes = {k: (await anon.get(f'/api/question-tags/{k}')).status_code for k in (PYQ, 'TEST_A8', 'TEST_A9', 'TEST_B1', 'TEST_none', x['cset'])}
-    check('tags door: 404 for a PYQ paper, an All India day not out, a day with no card, BITSAT, an unknown paper and a Student Choice paper', set(codes.values()) == {404}, codes)
+    codes = {k: (await anon.get(f'/api/question-tags/{k}')).status_code for k in (PYQ, 'TEST_A8', 'TEST_A9', 'TEST_B1', 'TEST_none')}
+    check('tags door: 404 for a PYQ paper, an All India day not out, a day with no card, BITSAT and an unknown paper (student-made papers: tags_made_iso304)', set(codes.values()) == {404}, codes)
     check('tags door: a bad id is refused', (await anon.get('/api/question-tags/..%2Fx')).status_code in (404, 422))
     r = await flip(own, 'tags', False)
     check('tags switch: Off again, the door is 404 at once', r.status_code == 200 and (await anon.get(url)).status_code == 404 and r.json()['tags']['on'] is False)

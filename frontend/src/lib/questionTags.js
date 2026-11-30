@@ -1,20 +1,30 @@
 import {useEffect,useState} from 'react';
 import {api} from './api';
 
-const memo=new Map();
-// The tags door (public): {question id: {tags, notes}} for one paper, or null while it has none to show (404).
-export function useQuestionTags(setId){
+const memo=new Map(),asked=new Map();
+// The tags door (public), one read a paper: {map: {question id: {tags, notes, matched}}, cards: [...]}, or null while it has none to show (404).
+function load(setId){
+ if(!asked.has(setId))asked.set(setId,api('/question-tags/'+encodeURIComponent(setId))
+  .then(x=>({map:Object.fromEntries((x?.questions||[]).map(q=>[q.question_id,q])),cards:Array.isArray(x?.cards)?x.cards.slice(0,2):[]}))
+  .catch(()=>null).then(v=>{memo.set(setId,v);return v;}));
+ return asked.get(setId);
+}
+
+function useDoor(setId){
  const [d,setD]=useState(()=>memo.get(setId)||null);
  useEffect(()=>{
   if(!setId)return undefined;
   if(memo.has(setId)){setD(memo.get(setId));return undefined;}
   let live=true;
-  api('/question-tags/'+encodeURIComponent(setId)).then(x=>{const m=Object.fromEntries((x?.questions||[]).map(q=>[q.question_id,q]));memo.set(setId,m);if(live)setD(m);})
-   .catch(()=>{memo.set(setId,null);if(live)setD(null);});
+  load(setId).then(v=>{if(live)setD(v);});
   return()=>{live=false;};
  },[setId]);
  return d;
 }
+
+export const useQuestionTags=setId=>useDoor(setId)?.map||null;
+// Up to 2 highlight cards: "Is test ke 3 sawaal JEE Main 2027 mein aaye", each with the questions it names.
+export const usePaperCards=setId=>useDoor(setId)?.cards||[];
 
 export const CHIP_ORDER=['topic','subtopic','concept','type','skill','source'];
 export const chipsOf=(t,max)=>CHIP_ORDER.flatMap(k=>{const v=t?.tags?.[k];return v?[].concat(v).map(x=>[k,x]):[];}).slice(0,max);

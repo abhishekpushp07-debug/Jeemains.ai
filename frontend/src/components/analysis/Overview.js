@@ -4,6 +4,7 @@ import { Block, Tile, Meter, Locked, Key, mmss, pc, pick, slug, r1, signed } fro
 import { ScoreRing, Histogram, QGrid, Split, SubjectVs } from './charts';
 import { Learnings } from './Learnings';
 import { explain } from './explain';
+import { PaperCards } from './QuestionTags';
 
 export const RANK_NOTE = {
   sealed: 'Rank sabka time khatam hone par aayega', preparing: 'Class ka data ban raha hai…', staff: 'Staff attempt par Rank nahi banta',
@@ -141,6 +142,7 @@ export function Overview({ an, id, onDrill, onOpen, go, board, toBoard }) {
   const X = explain(an);
   return <>
     <Hero an={an} onDrill={onDrill} go={go} toBoard={toBoard} X={X} />
+    <PaperCards an={an} onDrill={onDrill} />
     <Ledger led={an.overview.ledger} X={X} />
     <NextThree an={an} onDrill={onDrill} go={go} X={X} />
     <Standing an={an} X={X} />
