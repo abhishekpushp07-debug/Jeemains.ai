@@ -5,6 +5,7 @@ import {post,fetchWithSession} from '../../lib/api';
 import {useAuth} from '../../lib/auth';
 import {PieceScaleProvider,PieceStem,PieceOptions} from '../QuestionPieces';
 import {BookError} from './BookShared';
+import {ReplacedPiece} from './ReplacePicture';
 import {toast} from 'sonner';
 
 // PDF Engine 2.0 fix tool: the whole page; draw a rectangle (or tap a printed box), say whose it is (Sawaal, A, B, C, D), and see beside it exactly what the student gets.
@@ -64,7 +65,7 @@ export function PiecesPreview({bookId,mockId,parts,q,empty}){
  const pieces=useMemo(()=>parts.map(p=>({...p,w:(p.rect[2]-p.rect[0])*p.size[0],h:(p.rect[3]-p.rect[1])*p.size[1]})),[parts]);
  if(!parts.length)return <p className="cut-empty">{empty}</p>;
  if(error)return <p className="cut-reason" role="alert">{error}</p>;
- const draw=(i,p,width)=><CanvasPiece key={i} image={images[p.page]} part={p} width={width}/>;
+ const draw=(i,p,width)=>(q.replaced||[]).includes('piece:'+p.part)?<ReplacedPiece key={i} bookId={bookId} mockId={mockId} q={q} part={p} width={width}/>:<CanvasPiece key={i} image={images[p.page]} part={p} width={width}/>;
  return <PieceScaleProvider pieces={pieces} max={1.25}>
   <PieceStem pieces={pieces} draw={draw} zoom={false} testId={'cut-preview-stem-'+q.number}/>
   {q.type==='mcq'&&<PieceOptions mode="review" pieces={pieces} options={q.options} typed={q.typed_options||{}} draw={draw} correct={q.answer?[q.answer]:[]} words={{right:'Answer key'}} testPrefix={'cut-preview-'+q.number}/>}

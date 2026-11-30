@@ -6,6 +6,7 @@ import {api,post} from '../../lib/api';
 import {useAuth} from '../../lib/auth';
 import {BookError,PrivateBookImage} from './BookShared';
 import {CutTool} from './CutTool';
+import {ReplaceParts} from './ReplacePicture';
 import {plain} from '../master/MasterShared';
 import {toast} from 'sonner';
 
@@ -42,6 +43,7 @@ export function QuestionCard({q,bookId,mockId,revision,frozen,onSaved,onOpenPage
   {q.cut?<details className="held-solutions" onToggle={e=>setShowWhole(e.currentTarget.open)} data-testid={tag+'-whole-picture'}><summary>Kitaab me poora sawaal (ek picture) ({q.question_images})</summary><div className="held-crops">{showWhole&&Array.from({length:q.question_images},(_,i)=><PrivateBookImage key={i} path={`/admin/books/${bookId}/mocks/${mockId}/questions/${q.id}/asset/question/${i}`} alt={`${q.subject} sawaal ${q.number}, hissa ${i+1}`} testId={`${tag}-img-${i}`}/>)}</div></details>
    :<div className="held-crops">{Array.from({length:q.question_images},(_,i)=><PrivateBookImage key={i} path={`/admin/books/${bookId}/mocks/${mockId}/questions/${q.id}/asset/question/${i}`} alt={`${q.subject} sawaal ${q.number}, hissa ${i+1}`} testId={`${tag}-img-${i}`}/>)}</div>}
   {q.solution_images>0&&<details className="held-solutions" onToggle={e=>setShowSol(e.currentTarget.open)} data-testid={tag+'-solutions'}><summary>Solution ki picture jo student dekhega ({q.solution_images})</summary><div className="held-crops">{showSol&&Array.from({length:q.solution_images},(_,i)=><PrivateBookImage key={i} path={`/admin/books/${bookId}/mocks/${mockId}/questions/${q.id}/asset/solution/${i}`} alt={`${q.subject} solution ${q.number}, hissa ${i+1}`} testId={`${tag}-sol-img-${i}`}/>)}</div></details>}
+  <ReplaceParts q={q} bookId={bookId} mockId={mockId} revision={revision} frozen={frozen} onSaved={onSaved}/>
   {onOpenPage&&<div className="book-actions">{q.pages.map(n=><Button key={n} variant="outline" size="sm" onClick={()=>onOpenPage(n)} data-testid={`${tag}-page-${n}`}>Poora page {n}</Button>)}{q.next_page&&<Button variant="outline" size="sm" onClick={()=>onOpenPage(q.next_page)} data-testid={`${tag}-next-page`}>Agla page {q.next_page}</Button>}{solPages.slice(0,3).map(n=><Button key={'s'+n} variant="outline" size="sm" onClick={()=>onOpenPage(n)} data-testid={`${tag}-sol-page-${n}`}>Solution page {n}</Button>)}</div>}
   <div className="held-form">
    <fieldset><legend>1. Jawab kis tarah ka hai</legend><Choice value={type} onChange={v=>{setType(v);setAnswer('');}} options={[['mcq','Options (MCQ)'],['integer','Numerical jawab']]} testId={tag+'-type'}/></fieldset>

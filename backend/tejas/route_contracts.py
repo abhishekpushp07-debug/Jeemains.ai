@@ -339,6 +339,9 @@ def install_contracts(app):
     from .matched_publish import CONTRACTS as PUBLISH, MODELS as PUBLISH_MODELS
     from .ceo_signups import CONTRACTS as SIGNUPS
     from .final_check import CONTRACTS as FINAL
+    from .book_replace import CONTRACTS as REPLACE, MODELS as REPLACE_MODELS
+    SPEC.update(REPLACE)
+    MODELS.update(REPLACE_MODELS)
     SPEC.update(SIGNUPS)
     SPEC.update(FINAL)
     SPEC.update(PUBLISH)
@@ -375,7 +378,7 @@ def install_contracts(app):
             raise RuntimeError('API route lacks an explicit local contract: ' + key)
         owner, tier, idem = SPEC[key]
         writes = bool(route.methods & {'POST', 'PUT', 'PATCH', 'DELETE'})
-        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'written.upload_image', 'written.excel', 'matched_api.part', 'high_chance.tags_sheet', 'question_versions.new_sheet', 'shift_papers.level_sheet')
+        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'book_replace.source_part', 'written.upload_image', 'written.excel', 'matched_api.part', 'high_chance.tags_sheet', 'question_versions.new_sheet', 'shift_papers.level_sheet')
         model = (MODELS.get(key, EmptyPayload) if writes and not upload else None)
         if writes and not upload and route.body_field and key not in MODELS:
             raise RuntimeError('Body-bearing route lacks an explicit input model: ' + key)

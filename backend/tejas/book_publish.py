@@ -7,7 +7,8 @@ from .book_models import BookMock, MockRules
 from .book_store import identity, normalized, save_mock, pages_for, mocks_for, fence, renew, digest, principal
 from .book_reader import infer_rules
 from .book_pdf import inspect_many
-from .book_cuts import cut_mock, cut_summary, SECONDS, SHOWN
+from .book_cuts import cut_mock, cut_summary, SECONDS, SHOWN, slot
+from .book_replace import swap_in
 from .png_small import shrink_many
 from .step_guard import beat
 from .content import valid_rules, question_issues, publish_validated
@@ -375,6 +376,7 @@ async def source_questions(book, mock, raw, guard=None, strict=True, again=None)
             if q['id'] in pieces:
                 refs=[ref((q['id'],'piece',n)) for n in range(len(pieces[q['id']]))]
                 q['c_refs']=[{**r,'part':part['part'],'w':round(crop['width']/2,1),'h':round(crop['height']/2,1)} for r,(part,crop) in zip(refs,pieces[q['id']])]
+            swap_in(q,(mock.replaced or {}).get(slot(original_q['coverage_key'])) or {})  # pictures the owner replaced in Fix
             errors=question_issues(q,rules['exam'])
         except ValueError as exc:
             if strict:raise

@@ -9,6 +9,7 @@ from .book_models import UploadInput, PageRepair, RuleRepair, Control, Allowance
 from .book_store import CHUNK, normalized, identity, digest, load_book, book_view, lock_book, save_book, unlock, fence, original, enqueue_book, mocks_for, save_mock
 from .book_pdf import inspect, inspect_many
 from .book_cuts import slot
+from .book_replace import replaced_bytes
 
 router=APIRouter(prefix='/api',tags=['Source-first book publishing'])
 
@@ -227,6 +228,8 @@ async def preview_crop(id:str,mid:str,qid:str,kind:str,index:int,u=Depends(staff
     refs=(q or {}).get('source_regions',{}).get(kind,[]) if kind in ('question','solution') else []
     if not 0<=index<len(refs):raise HTTPException(404,'Source region not found.')
     ref=refs[index]
+    mine=await replaced_bytes(mock,q,f'{kind}:{index}')
+    if mine is not None:return Response(mine,media_type='image/png',headers={'Cache-Control':'private, no-store'})  # the owner's own picture
     data=await run_in_threadpool(inspect,await original(book),'crop',ref['page'],ref['rect'])
     return Response(data['image_bytes'],media_type='image/png',headers={'Cache-Control':'private, no-store'})
 
@@ -356,7 +359,7 @@ def question_problems(mock, everything=False):
             out.append({'id':q['id'],'subject':q['subject'],'section':q['section'],'number':n,'type':q['type'],'options':list(q.get('options',{})),'typed_options':q.get('typed_options',{}),
                 'answer':q.get('answer',''),'issues':mine,'pages':pages,'solution_pages':spages,'next_page':pages[-1]+1 if pages else None,
                 'question_images':len(q['source_regions']['question']),'solution_images':len(q['source_regions']['solution']),
-                'cut':cut_view(q,mock),'has_key':bool(q['source_regions']['solution']),'confirmed':q.get('coverage_key') in mock.confirmed,'key_only_allowed':f"{q['subject']}|{q['section']}|{n}" not in mock.original_solution_identities})
+                'cut':cut_view(q,mock),'replaced':sorted(((mock.replaced or {}).get(slot(q.get('coverage_key',''))) or {}).keys()),'has_key':bool(q['source_regions']['solution']),'confirmed':q.get('coverage_key') in mock.confirmed,'key_only_allowed':f"{q['subject']}|{q['section']}|{n}" not in mock.original_solution_identities})
     return out,[x for i,x in enumerate(mock.issues) if i not in used]
 
 

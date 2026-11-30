@@ -226,6 +226,8 @@ class BookMock(BaseDocument):
     # Owner's own cut per question (boxes drawn by hand, or the whole-picture look), and the counts shown on the mock's row.
     cuts: dict = Field(default_factory=dict)
     cut_summary: dict = Field(default_factory=dict)
+    # Pictures the owner replaced per question ('solution:0', 'piece:A', ...): see tejas/book_replace.py.
+    replaced: dict = Field(default_factory=dict)
 
 
 class UploadPart(BaseDocument):

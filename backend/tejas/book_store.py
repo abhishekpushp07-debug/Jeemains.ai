@@ -140,7 +140,7 @@ async def mock_rows(book, kinds=False):
     lite={'q_lite':{'$map':{'input':{'$ifNull':['$questions',[]]},'in':{'subject':'$$this.subject','type':'$$this.type'}}}} if kinds else {}
     rows=db.tejas_book_mocks.aggregate([{'$match':{'book_id':book.id}},{'$sort':{'order':1}},
         {'$addFields':{'n_all':{'$size':{'$ifNull':['$questions',[]]}},'n_original':kind('supplied_worked'),'n_key':kind('answer_key_only'),**lite}},
-        {'$project':{'questions':0,'cuts':0,'original_solution_identities':0}}])
+        {'$project':{'questions':0,'cuts':0,'replaced':0,'original_solution_identities':0}}])
     out=[]
     async for r in rows:
         n=(r.pop('n_all'),r.pop('n_original'),r.pop('n_key'))
@@ -171,7 +171,7 @@ async def book_view(book, detail=True):
         'release_at':p.get('release_at'),'competitive':p.get('competitive',False),'closes_at':p.get('closes_at'),
         'counts':{'detected':len(items),**counts,'complete':counts['ready']+counts['published']+counts['scheduled'],
                   'awaiting_budget':sum(a['state']=='budget_required' for a in allowances)},
-        'mocks':[m.model_dump(exclude={'book_id','questions','cuts','original_solution_identities'}) | {'count':n[0],
+        'mocks':[m.model_dump(exclude={'book_id','questions','cuts','replaced','original_solution_identities'}) | {'count':n[0],
             'original_solutions':n[1],
             'key_only':n[2],
             'archived':bool(linked.get(m.set_id,{}).get('archived')),
