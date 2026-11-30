@@ -171,6 +171,25 @@ async def owner(page, size):
     await step(f'{size} Owner Students tak: the live shift with Wapas lo', lambda: tid(page, 'matched-students-takeback-TEST_N1'))
     await step(f'{size} Owner Students tak: the mock row', lambda: tid(page, 'matched-students-mock-matched-mock-01'))
     await wide(page, 'Owner Students tak', size)
+    await page.goto(BASE + '/super-admin/final-check')
+
+    async def final():
+        await tid(page, 'final-check-step-deploy')
+        n = await page.locator('[data-testid^=final-check-step-]').count()
+        m = await (await tid(page, 'final-check-line-matched')).inner_text()
+        s = await (await tid(page, 'final-check-state-deploy')).inner_text()
+        return (n == 13 and '1 shift' in m and 'Aapka faisla' in s) or (n, m, s)
+    await step(f'{size} Final check: 13 steps, Matched line from the server, deploy is the owner\'s', final)
+    await step(f'{size} Final check: nav link and a step link open their page', lambda: tid(page, 'admin-nav-final-check'))
+
+    async def go():
+        await (await tid(page, 'final-check-go-matched')).click()
+        await tid(page, 'matched-students')
+        return True
+    await step(f'{size} Final check: "Kholo" goes to Matched › Students tak', go)
+    await page.goto(BASE + '/super-admin/final-check')
+    await tid(page, 'final-check-list')
+    await wide(page, 'Final check', size)
 
 
 async def main():

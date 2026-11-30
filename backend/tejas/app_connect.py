@@ -108,6 +108,8 @@ async def rank_get(path: str):
 async def rank_post(path: str, request: Request):
     if path not in RANK_POST and path not in RANK_PDF:
         raise HTTPException(404, "Not found")
+    if int(request.headers.get("content-length") or 0) > MAX_BODY:
+        raise HTTPException(413, "Request too large")
     body = await request.body()
     if len(body) > MAX_BODY:
         raise HTTPException(413, "Request too large")

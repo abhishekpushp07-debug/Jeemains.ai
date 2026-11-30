@@ -15,7 +15,7 @@ function XRank({ m, onColleges }) {
   const [q, setQ] = useState(null), [problem, setProblem] = useState('');
   const t = useXCall(q, b => xApi.estimate(m.exam, b));
   const run = () => { const b = toXBody(m, { ...noScore(p), marks: p.marks }, true); if (typeof b === 'string' || b.marks === undefined) { setProblem(typeof b === 'string' ? b : 'Marks daalo.'); return; } setProblem(''); setQ(b); };
-  const d = t.data;
+  const d = q && String(q.marks) === String(p.marks).trim() ? t.data : null;
   return <>
     <Panel form title="Your marks" testId="xr-input"><ScoreFields m={m} p={p} set={set} prefix="xr" marksOnly /><ProfileFields m={m} p={p} set={set} prefix="xr" />
       <Problem text={problem} testId="xr-input-error" /><Go label="Predict rank" busy={t.busy} onClick={run} testId="xr-show" /></Panel>

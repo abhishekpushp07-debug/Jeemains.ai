@@ -136,13 +136,13 @@ async def listing(status: str = Query('open', pattern='^(open|fixed)$'), subject
              **({'kind': kind} if kind else {})}
     total = await misfires.count_documents(where)
     rows = await misfires.find(where).sort([('at', -1), ('number', 1)]).skip((page - 1) * PAGE).limit(PAGE).to_list(PAGE)
-    chapters = await misfires.aggregate([{'$match': {'user_id': u['id'], 'status': status, **({'subject': subject} if subject else {})}},
+    chapters = await misfires.aggregate([{'$match': {k: v for k, v in where.items() if k != 'chapter'}},
                                          {'$group': {'_id': '$chapter', 'n': {'$sum': 1}}}, {'$sort': {'n': -1}}, {'$limit': 200}]).to_list(200)
     one = Counter()
     for c in chapters:
         if CN.plain(c['_id']):
             one[CN.plain(c['_id'])] += c['n']
-    kinds = await misfires.aggregate([{'$match': {'user_id': u['id'], 'status': status}}, {'$group': {'_id': '$kind', 'n': {'$sum': 1}}}, {'$sort': {'n': -1}}]).to_list(20)
+    kinds = await misfires.aggregate([{'$match': {k: v for k, v in where.items() if k != 'kind'}}, {'$group': {'_id': '$kind', 'n': {'$sum': 1}}}, {'$sort': {'n': -1}}]).to_list(20)
     return {'items': [view(m) for m in rows], 'total': total, 'page': page, 'pages': max(1, -(-total // PAGE)), 'waiting': waiting,
             'kinds': [{'kind': k['_id'], 'count': k['n']} for k in kinds if k['_id']],
             'chapters': [{'name': n, 'count': c} for n, c in sorted(one.items(), key=lambda x: (-x[1], x[0]))[:60]]}

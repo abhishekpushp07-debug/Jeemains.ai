@@ -338,7 +338,9 @@ def install_contracts(app):
     from .shift_papers import CONTRACTS as SHIFT
     from .matched_publish import CONTRACTS as PUBLISH, MODELS as PUBLISH_MODELS
     from .ceo_signups import CONTRACTS as SIGNUPS
+    from .final_check import CONTRACTS as FINAL
     SPEC.update(SIGNUPS)
+    SPEC.update(FINAL)
     SPEC.update(PUBLISH)
     MODELS.update(PUBLISH_MODELS)
     SPEC.update(SHIFT)

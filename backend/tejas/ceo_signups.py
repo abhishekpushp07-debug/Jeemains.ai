@@ -26,6 +26,8 @@ async def token(request: Request):
     if not head.lower().startswith('bearer ') or not hmac.compare_digest(head[7:].strip().encode(), want.encode()):
         if ip:
             _wrong[ip] = (slot, (tries[1] if tries and tries[0] == slot else 0) + 1)
+        if len(_wrong) > 10000:
+            _wrong.clear()
         raise HTTPException(401, 'Token galat hai.')
 
 
