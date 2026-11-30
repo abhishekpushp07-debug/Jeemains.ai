@@ -305,13 +305,14 @@ async def main():
     again = await hydrate(await T.tejas_attempts.find_one({'id': r.json()['id']}, {'_id': 0}))
     check('second start reuses the frozen copy', r.status_code == 200 and again['id'] != st['id'] and
           [q['text'] for q in again['questions']] == [q['text'] for q in qs], r.text[:200])
-    await T.tejas_sets.update_one({'id': 'TEST_C1'}, {'$set': {'live_enabled': False}})
+    gone = next(i['set_id'] for i in p10['items'] if i['set_id'].startswith('TEST_C'))   # a chapter this random paper really drew from
+    await T.tejas_sets.update_one({'id': gone}, {'$set': {'live_enabled': False}})
     r = await riya.post(f"/api/sets/{p10['id']}/start", json={'start_key': 'TEST' + uuid.uuid4().hex})
     check('un-started paper with a gone chapter -> 409 sentence (fresh read, no cache reset)', r.status_code == 409 and err(r) == choice.STALE, (r.status_code, err(r)))
     choice.reset()
     r = await riya.post(f"/api/sets/{p10['id']}/preflight", json={})
     check('preflight says the same', r.status_code == 409 and err(r) == choice.STALE, (r.status_code, err(r)))
-    await T.tejas_sets.update_one({'id': 'TEST_C1'}, {'$set': {'live_enabled': True}})
+    await T.tejas_sets.update_one({'id': gone}, {'$set': {'live_enabled': True}})
     choice.reset()
 
     # ---------------- switches: pick Off / random Off / both Off

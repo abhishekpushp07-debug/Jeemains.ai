@@ -201,12 +201,12 @@ async def closed_start(own, riya):
     r = await opened(own, P=True)
     check('open switch: an empty list cannot be opened (409, its sentence)', r.status_code == 409 and 'khaali' in (err(r) or ''), (r.status_code, err(r)))
     bad = [(await own.put(ADMIN + '/settings', json=b)).status_code for b in (
-        {'open': {'Physics': False, 'Chemistry': False, 'Mathematics': False}, 'daily_limit': 0, 'expected_revision': 0},
-        {'open': {'Physics': False, 'Chemistry': False, 'Mathematics': False}, 'daily_limit': 51, 'expected_revision': 0},
+        {'open': {'Physics': False, 'Chemistry': False, 'Mathematics': False}, 'daily_limit': -1001, 'expected_revision': 0},
+        {'open': {'Physics': False, 'Chemistry': False, 'Mathematics': False}, 'daily_limit': 1001, 'expected_revision': 0},
         {'open': {'Physics': 'true', 'Chemistry': False, 'Mathematics': False}, 'daily_limit': None, 'expected_revision': 0},
         {'open': {'Physics': 1, 'Chemistry': False, 'Mathematics': False}, 'daily_limit': None, 'expected_revision': 0},
         {'open': {'Physics': False, 'Chemistry': False}, 'daily_limit': None, 'expected_revision': 0})]
-    check('settings: limit 0 or 51, "true" or 1 for open, a subject missing: all 422', bad == [422] * 5, bad)
+    check('settings: an unused limit far outside any number (an old client\'s 0..50 is accepted and ignored), "true" or 1 for open, a subject missing: all 422', bad == [422] * 5, bad)
     check('settings: a student 403', (await riya.put(ADMIN + '/settings', json={'open': {s: False for s in S3}, 'daily_limit': None, 'expected_revision': 0})).status_code == 403)
     lv = (await own.get(LEVELS)).json()
     row = next((h for h in lv['homes'] if h['key'] == 'high_chance'), None)

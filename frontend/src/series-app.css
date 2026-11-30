@@ -273,7 +273,7 @@
 .fc-head h3 { display:flex; align-items:center; gap:8px; margin:0; font-size:17px; font-weight:800; }
 .fc-head h3 svg { color:#B4152B; }
 .fc-close { display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--line,#E4E4E7); border-radius:999px; background:transparent; cursor:pointer; }
-.fc-tally { grid-template-columns:repeat(4,minmax(0,1fr)); padding:14px 0 0; border:0; box-shadow:none; }
+.fc-tally { grid-template-columns:repeat(4,minmax(0,1fr)); padding:0; border:0; box-shadow:none; }
 .fc-tally strong { font-size:19px; }
 .fc td.fc-win b { color:#0E7A3E; }
 @keyframes fc-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }

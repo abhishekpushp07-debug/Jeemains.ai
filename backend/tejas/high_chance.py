@@ -71,7 +71,7 @@ class OpenSubjects(Payload):
 
 class SettingsSave(Payload):
     open: OpenSubjects
-    daily_limit: int | None = Field(default=None, ge=1, le=50)  # no longer used: High chance has no daily limit (owner, 30 Nov)
+    daily_limit: int | None = Field(default=None, ge=-1000, le=1000)  # no longer used: High chance has no daily limit (owner, 30 Nov); an old client's value is ignored
     expected_revision: int = Field(ge=0, le=10**9)
 
 

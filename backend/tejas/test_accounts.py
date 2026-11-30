@@ -67,9 +67,13 @@ async def unmark(id: str, response: Response, u=Depends(owner)):
 async def _review(id, on, u):
     change = {'$set': {'review_account': True, 'review_account_at': now(), 'review_account_by': u['id']}} if on else \
         {'$unset': {'review_account': '', 'review_account_at': '', 'review_account_by': ''}}
-    done = await profiles.update_one({'id': id, 'review_account': {'$ne': True} if on else True}, change)
-    if not done.matched_count and not await profiles.find_one({'id': id}, {'_id': 1}):
-        raise HTTPException(404, 'Yeh student nahi mila. List refresh karke dobara dekhiye.')
+    done = await profiles.update_one({'id': id, **({'review_account': {'$ne': True}, 'deleted_at': None} if on else {'review_account': True})}, change)
+    if not done.matched_count:
+        p = await profiles.find_one({'id': id}, {'_id': 0, 'id': 1, 'deleted_at': 1})
+        if not p:
+            raise HTTPException(404, 'Yeh student nahi mila. List refresh karke dobara dekhiye.')
+        if on and p.get('deleted_at'):
+            raise HTTPException(409, 'Is student ne account delete maanga hai. Pehle "Wapas lao" dabaiye, phir Store review account lagaiye.')
     if done.modified_count:
         await audit(u['id'], 'owner_review_account_' + ('on' if on else 'off'), id)
 

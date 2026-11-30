@@ -392,7 +392,10 @@ async def reserve(user_id, day, key, limit, scope=''):
         done = await days.update_one({'_id': _id, 'keys': {'$ne': key}, 'count': {'$lt': limit}},
                                      {'$inc': {'count': 1}, '$push': {'keys': key}, '$setOnInsert': {'user_id': user_id, 'day': day}}, upsert=True)
         return bool(done.matched_count or done.upserted_id)
-    except DuplicateKeyError:
+    except DuplicateKeyError:   # another request made today's record first, or this key is already in it, or the day is full
+        done = await days.update_one({'_id': _id, 'keys': {'$ne': key}, 'count': {'$lt': limit}}, {'$inc': {'count': 1}, '$push': {'keys': key}})
+        if done.matched_count:
+            return True
         doc = await days.find_one({'_id': _id}, {'keys': 1})
         return bool(doc and key in doc.get('keys', []))
 

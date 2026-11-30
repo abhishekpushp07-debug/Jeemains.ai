@@ -614,3 +614,13 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 - Tests: tests/choice_iso229.py 91/91, tests/choice_adversarial_t1_232.py 80/80, UI walks ui229 35/35 + ui232 24/24, regression suites green (get_ready_iso188 1 inherited fail). Report: test_reports/iteration_235.json.
 - App-team note: memory/APP_NOTE_STUDENT_CHOICE_WEBSITE.md (two new sentences not in the book; Misfire Mock not built, not in the book).
 - Next: owner turns a switch on in Super Admin when ready; the app team runs its real phone flow with a test student first. Deploy only on the owner's word "deploy".
+
+
+## 2026-11-30 — Owner's rules now in force on the preview (supersede the lines above where they differ)
+- Student Choice and Misfire Mock: time by subject (Physics 2.4, Chemistry 1.6, Maths 3.2 min a question, rounded up), **180 minutes at most**.
+- Student Choice and High chance: **no daily limit**. Misfire Mock: its own limit (5 a day, owner can change).
+- PYQ / BITSAT question with no level: the website gives **Medium**; the app shows what it gets.
+- A full-length Matched paper counts in the Dream College meter; no rank.
+- JEE Main chapter-wise: Class 11 / Class 12 tabs. AITS: compare with a friend from the whole-series leaderboard.
+- Store review accounts: owner marks them; their delete signs out but never removes the account.
+- App sync pack: /app/handoff/website_to_app/. Nothing deployed (owner's word "deploy" only).

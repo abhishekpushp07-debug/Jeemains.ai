@@ -1,4 +1,10 @@
-## 2026-11-30, 17:30 UTC: the owner's 3 pockets are DONE on the PREVIEW (not deployed). Read this block first.
+## 2026-11-30, 19:05 UTC: the owner's 30 Nov pockets + app sync pack are DONE on the PREVIEW (not deployed). Read this block first.
+- Done: 180-min cap (Student Choice, Misfire Mock), no daily limit on Student Choice / High chance (Misfire 5/day kept), PYQ/BITSAT Medium from the website, Matched in the website Dream meter (no rank), Class 11/12 tabs, AITS friend compare, store review account mark. Pack for the app: /app/handoff/website_to_app/. Details: memory/CHANGELOG.md (30 Nov, 19:05).
+- Still open, owner's word needed: deploy; mark the store review accounts B and C (Super Admin › Students); turn the tags switches On together with the app; connect the two previews; Matched paid AI run; High chance and Organic Mix real questions; the app's answer on 12.2 (is jeelive-mobile.emergent.host the published app?).
+- Not done yet from the review plan (plan/plan.md §7): blocking PIN change / Forgot PIN on review accounts ("baad me dekhte").
+- Known: the Dream meter counts a Matched paper at the same full-mock threshold as other mocks (about 90% of 75 questions and half the marks), not exactly 75.
+
+## 2026-11-30, 17:30 UTC: the owner's 3 pockets are DONE on the PREVIEW (not deployed).
 - Done: tags door for papers students make (Student Choice, Misfire Mock, High chance), highlight `cards` (0-2 a paper, from published Matched shifts, also shown on the website under the Score), APP_SERVER_KEY saved by the owner (preview + live slots; checked in process: right key trusted, wrong or none ignored). Older Misfire Mock crash with High chance misfires fixed. Details: memory/CHANGELOG.md (30 Nov), app note memory/APP_ANSWER_UPDATE_2026-11-30_pockets.md.
 - Still open, owner's word needed: deploy; plan/plan.md Phase 1 pack and Phase 2 pockets a-g (not started); the same APP_SERVER_KEY in the app project; Matched paper in the website's own Dream meter (owner #3); the app's answer on the `concept` name for High chance and on the card words; the full 12-charan Charan 12 (plan/plan_12_charan_approved_2026-11-30.md).
 - Known, not changed: the website keeps the tags door answer in browser memory for a session (a shift taken back shows its card until reload); server side within about 90 s.

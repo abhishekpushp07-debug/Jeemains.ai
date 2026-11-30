@@ -118,7 +118,7 @@ NOT_FOUND = 'Yeh dost poori series ke leaderboard mein nahi mila. Leaderboard me
 
 
 @router.get('/compare')
-async def compare(friend: str = Query('', alias='with', max_length=40), u=Depends(current)):
+async def compare(friend: str = Query('', alias='with'), u=Depends(current)):
     """You and one student of the whole-series leaderboard (his handle there), day by day: each released live day's score and Rank.
     Names and numbers only: never a phone number, never his attempt."""
     from .names import names_for
