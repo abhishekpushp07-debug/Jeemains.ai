@@ -24,7 +24,7 @@ function TypedOptions({tag,options,typed,onChange,cut}){
  </fieldset>;
 }
 
-export function QuestionCard({q,bookId,mockId,revision,frozen,onSaved,onOpenPage}){
+export function QuestionCard({q,bookId,mockId,revision,frozen,onSaved,onReplaced,onOpenPage}){
  const tag='held-q-'+q.number;const {user}=useAuth();const owner=user?.role==='owner';
  const [confirmed,setConfirmed]=useState(false),[showSol,setShowSol]=useState(false),[showWhole,setShowWhole]=useState(!q.cut);
  const solPages=q.solution_pages||[];
@@ -43,7 +43,7 @@ export function QuestionCard({q,bookId,mockId,revision,frozen,onSaved,onOpenPage
   {q.cut?<details className="held-solutions" onToggle={e=>setShowWhole(e.currentTarget.open)} data-testid={tag+'-whole-picture'}><summary>Kitaab me poora sawaal (ek picture) ({q.question_images})</summary><div className="held-crops">{showWhole&&Array.from({length:q.question_images},(_,i)=><PrivateBookImage key={i} path={`/admin/books/${bookId}/mocks/${mockId}/questions/${q.id}/asset/question/${i}`} alt={`${q.subject} sawaal ${q.number}, hissa ${i+1}`} testId={`${tag}-img-${i}`}/>)}</div></details>
    :<div className="held-crops">{Array.from({length:q.question_images},(_,i)=><PrivateBookImage key={i} path={`/admin/books/${bookId}/mocks/${mockId}/questions/${q.id}/asset/question/${i}`} alt={`${q.subject} sawaal ${q.number}, hissa ${i+1}`} testId={`${tag}-img-${i}`}/>)}</div>}
   {q.solution_images>0&&<details className="held-solutions" onToggle={e=>setShowSol(e.currentTarget.open)} data-testid={tag+'-solutions'}><summary>Solution ki picture jo student dekhega ({q.solution_images})</summary><div className="held-crops">{showSol&&Array.from({length:q.solution_images},(_,i)=><PrivateBookImage key={i} path={`/admin/books/${bookId}/mocks/${mockId}/questions/${q.id}/asset/solution/${i}`} alt={`${q.subject} solution ${q.number}, hissa ${i+1}`} testId={`${tag}-sol-img-${i}`}/>)}</div></details>}
-  <ReplaceParts q={q} bookId={bookId} mockId={mockId} revision={revision} frozen={frozen} onSaved={onSaved}/>
+  <ReplaceParts q={q} bookId={bookId} mockId={mockId} revision={revision} frozen={frozen} onSaved={onReplaced||onSaved}/>
   {onOpenPage&&<div className="book-actions">{q.pages.map(n=><Button key={n} variant="outline" size="sm" onClick={()=>onOpenPage(n)} data-testid={`${tag}-page-${n}`}>Poora page {n}</Button>)}{q.next_page&&<Button variant="outline" size="sm" onClick={()=>onOpenPage(q.next_page)} data-testid={`${tag}-next-page`}>Agla page {q.next_page}</Button>}{solPages.slice(0,3).map(n=><Button key={'s'+n} variant="outline" size="sm" onClick={()=>onOpenPage(n)} data-testid={`${tag}-sol-page-${n}`}>Solution page {n}</Button>)}</div>}
   <div className="held-form">
    <fieldset><legend>1. Jawab kis tarah ka hai</legend><Choice value={type} onChange={v=>{setType(v);setAnswer('');}} options={[['mcq','Options (MCQ)'],['integer','Numerical jawab']]} testId={tag+'-type'}/></fieldset>
@@ -88,9 +88,9 @@ export function HeldFixer({bookId,mockId,onClose,onOpenPage,onOpenRules,onSaved}
   {data&&<>
    {data.state!=='held'&&<p className="admin-note" data-testid="held-fixer-clear">Yahan theek karne ko kuch nahi bacha. Wapas list me jao aur ise Live karo.</p>}
    {user?.role==='owner'&&data.state==='held'&&!data.frozen&&data.questions.length>0&&<MockOverride bookId={bookId} mockId={mockId} revision={data.revision} count={data.total||data.questions.length} onDone={saved}/>}
-   {data.frozen&&<p className="admin-note warn">Yeh mock Live ho chuka hai. Badalne se pehle iska naya sudhaara hua version banao.</p>}
+   {data.frozen&&<p className="admin-note warn">Yeh mock Live ho chuka hai. Jawab, options ya cut badalne ke liye iska naya sudhaara hua version banao. Koi picture "Picture badlo" se yahin seedha badal sakte ho.</p>}
    {data.general.length>0&&<div className="held-general" data-testid="held-general"><strong>Aur cheezein jo dekhni hain</strong><ul>{data.general.map((x,i)=><li key={i}><span>{plain(x)}</span>{onOpenPage&&pagesIn(x).map(n=><Button key={n} variant="link" size="sm" onClick={()=>onOpenPage(n)} data-testid={`held-general-page-${i}-${n}`}>Page {n} kholo</Button>)}</li>)}</ul>{onOpenRules&&(data.rules_missing||data.general.some(rulesIssue))&&<Button variant="outline" onClick={onOpenRules} data-testid="held-open-rules">Is mock ke rules kholo</Button>}</div>}
-   {data.questions.map(q=><QuestionCard key={q.id+data.revision} q={q} bookId={bookId} mockId={mockId} revision={data.revision} frozen={data.frozen} onSaved={saved} onOpenPage={onOpenPage}/>)}
+   {data.questions.map(q=><QuestionCard key={q.id+data.revision} q={q} bookId={bookId} mockId={mockId} revision={data.revision} frozen={data.frozen} onSaved={saved} onReplaced={()=>{onSaved?.();setReload(n=>n+1);}} onOpenPage={onOpenPage}/>)}
    {!data.questions.length&&!data.general.length&&data.state==='held'&&<p data-testid="held-fixer-none">Abhi koi dikkat list me nahi hai. Thodi der me Refresh dabao.</p>}
   </>}
  </section>;

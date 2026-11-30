@@ -71,14 +71,15 @@ def swap_in(q, entries):
     """A Draft mock going Live: each picture the owner replaced is used instead of the machine's own (same place, same size)."""
     for target, e in entries.items():
         kind, at = parse(target)
+        # The machine's own picture is remembered with the entry, so "Machine wala wapas" can bring it back on the Live paper.
         if kind == 'piece':
             for r in q.get('c_refs', []):
                 if r.get('part') == at:
-                    r['file_id'] = e['file_id']
+                    e['machine'] = r['file_id']; r['file_id'] = e['file_id']
             continue
         refs = q.get('q_refs' if kind == 'question' else 's_refs', [])
         if at < len(refs):
-            refs[at] = {**refs[at], 'file_id': e['file_id']}
+            e['machine'] = refs[at]['file_id']; refs[at] = {**refs[at], 'file_id': e['file_id']}
 
 
 def live_ref(q, target):
@@ -133,25 +134,32 @@ def fitted(png, size=None, width=None):
     return buf.getvalue(), im.width, im.height
 
 
-def cache_file(sid, rows):
-    """The upload as a PDF on this server's disk (made again from its saved parts after a restart); only the 12 newest stay."""
+def cache_file(sid, load):
+    """The upload as a PDF on this server's disk (fetched again from storage after a restart); only the 12 newest stay."""
     CACHE.mkdir(mode=0o700, exist_ok=True)
     target = CACHE / f'{sid}.pdf'
-    if target.exists():
-        target.touch(); return target
     tmp = CACHE / f'{sid}.{time.time_ns()}.part'
-    tmp.write_bytes(as_pdf(b''.join(r['data'] for r in rows))); tmp.replace(target)
+    tmp.write_bytes(as_pdf(load())); tmp.replace(target)
     for old in sorted(CACHE.glob('*.pdf'), key=lambda p: p.stat().st_mtime)[:-12]:
         old.unlink(missing_ok=True)
     return target
 
 
 async def source_pdf(row):
-    rows = await parts.find({'source_id': row['_id']}).sort('number', 1).to_list(None)
+    target = CACHE / f"{row['_id']}.pdf"
+    if target.exists():
+        target.touch(); return target
+    if row.get('path'):
+        load = lambda: store.get_object(row['path'])
+    else:
+        rows = await parts.find({'source_id': row['_id']}).sort('number', 1).to_list(None)
+        load = lambda: b''.join(r['data'] for r in rows)
     try:
-        return await run_in_threadpool(cache_file, row['_id'], rows)
+        return await run_in_threadpool(cache_file, row['_id'], load)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from None
+    except store.StorageError:
+        raise HTTPException(503, 'Storage abhi aapki file nahi de raha. Thodi der baad dobara dabao.') from None
 
 
 async def mock_question(id, mid, qid=None):
@@ -217,7 +225,11 @@ async def shape(book, mock, q, target):
 async def save_picture(book, mock, png):
     """The new picture as a saved picture of its own (in the upload's folder), so a Live mock made later from this Draft uses it too."""
     fid = identity(book.id, digest(png), 'replace')
-    if not await files.find_one({'id': fid}, {'_id': 1}):
+    row = await files.find_one({'id': fid}, {'_id': 0, 'sha256': 1})
+    if row and row.get('sha256') != digest(png):
+        # That record now shows other bytes (a Live paper got its machine picture back through it): this picture gets a record of its own.
+        fid, row = identity(book.id, digest(png), 'replace', now()), None
+    if not row:
         try:
             path = await run_in_threadpool(store.put_object, f'jeelive/books/{book.id}/crops/{fid}.png', png, 'image/png')
         except store.StorageError:
@@ -247,7 +259,8 @@ async def only_here(fid, q):
         raise HTTPException(409, 'Yeh picture is sawaal me ek se zyada jagah lagi hai, isliye seedha nahi badli. Kuch nahi badla.')
 
 
-async def switch_live(book, mock, q, target, png, u):
+async def switch_live(book, mock, q, target, png, u, machine=None):
+    """machine: the machine's own picture when the Live paper shows a picture the owner chose while it was a Draft."""
     from .source_repaint import keep
     s = await sets.find_one({'id': mock.set_id}, {'_id': 0, 'id': 1, 'questions': {'$elemMatch': {'id': q['id']}}})
     ref = live_ref(next(iter((s or {}).get('questions') or []), {}), target)
@@ -263,14 +276,17 @@ async def switch_live(book, mock, q, target, png, u):
         raise HTTPException(409, str(exc)) from None
     except store.StorageError:
         raise HTTPException(503, 'Storage ne nayi picture abhi nahi li. Thodi der baad dobara dabao. Live paper jaisa tha waisa hai.') from None
-    was = (row.get('replaced') or {}).get('from') or {'path': row['path'], 'sha256': row['sha256'], **({'size': row['size']} if isinstance(row.get('size'), int) else {})}
+    first = row
+    if not row.get('replaced') and machine and machine != row['id']:
+        first = await files.find_one({'id': machine}, {'_id': 0, 'path': 1, 'sha256': 1, 'size': 1}) or row
+    was = (row.get('replaced') or {}).get('from') or {'path': first['path'], 'sha256': first['sha256'], **({'size': first['size']} if isinstance(first.get('size'), int) else {})}
     change = {'path': path, 'sha256': digest(png), 'size': len(png), 'replaced': {'at': now(), 'by': u['id'], 'mock': mock.id, 'target': target, 'from': was}}
     if (row.get('source_mask') or {}).get('state') not in ('painted', 'none', 'cut'):
         change['source_mask'] = {'state': 'none', 'at': now(), 'reason': 'owner replacement'}  # the source-line repaint leaves it alone
     done = await files.update_one({'id': row['id'], 'path': row['path'], 'sha256': row['sha256']}, {'$set': change})
     if not done.modified_count:
         raise HTTPException(409, 'Yeh picture isi beech badal gayi. Refresh karke dobara dabao.')
-    return [{'file_id': row['id'], 'set_id': s['id']}]
+    return [{'file_id': row['id'], 'set_id': s['id']}], {k: row[k] for k in ('path', 'sha256', 'size', 'replaced', 'source_mask') if k in row}
 
 
 async def tell_servers():
@@ -336,7 +352,12 @@ async def source_complete(id: str, mid: str, sid: str, u=Depends(owner)):
             info = await run_in_threadpool(inspect, str(path), 'info')
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
-        await sources.update_one({'_id': sid}, {'$set': {'state': 'ready', 'pages': info['pages'], 'kind': 'pdf' if raw.startswith(b'%PDF-') else 'image'}})
+        try:
+            ref = await run_in_threadpool(store.put_object, f'jeelive/books/{id}/replace-sources/{sid}.pdf', path.read_bytes(), 'application/pdf')
+        except store.StorageError:
+            raise HTTPException(503, 'Storage abhi file nahi le raha. Thodi der baad wahi file dobara chuno; bheje hue hisse rakhe gaye hain.') from None
+        await sources.update_one({'_id': sid}, {'$set': {'state': 'ready', 'pages': info['pages'], 'kind': 'pdf' if raw.startswith(b'%PDF-') else 'image', 'path': ref}})
+        await parts.delete_many({'source_id': sid})  # the upload now lives in storage, like a book's original
         row = await sources.find_one({'_id': sid})
     return {'id': sid, 'state': row['state'], 'pages': row['pages'], 'kind': row.get('kind', 'pdf'), 'filename': row['filename']}
 
@@ -380,11 +401,20 @@ async def replace(id: str, mid: str, body: ReplacePicture, u=Depends(owner)):
         if mock.revision != body.revision or frozen(mock) != live:
             raise HTTPException(409, 'Yeh mock abhi dobara check hua. Refresh karke dobara karo.')
         fid = await save_picture(book, mock, png)
-        entry = {'file_id': fid, 'width': w, 'height': h, 'by': u['id'], 'at': now(), 'source': src['filename'][:120], 'page': body.page}
+        old = (mock.replaced.get(slot(q['coverage_key'])) or {}).get(body.target) or {}
+        entry = {'file_id': fid, 'width': w, 'height': h, 'by': u['id'], 'at': now(), 'source': src['filename'][:120], 'page': body.page,
+                 **({'machine': old['machine']} if old.get('machine') else {})}
+        before = None
         if live:
-            entry['live'] = await switch_live(book, mock, q, body.target, png, u)
+            entry['live'], before = await switch_live(book, mock, q, body.target, png, u, None if old.get('live') else old.get('machine'))
         mock.replaced.setdefault(slot(q['coverage_key']), {})[body.target] = entry
-        mock.revision += 1; await save_mock(mock)
+        mock.revision += 1
+        try:
+            await save_mock(mock)
+        except Exception:
+            if before:  # the Live picture goes back as it was: nothing stays switched without its record
+                await files.update_one({'id': entry['live'][0]['file_id']}, {'$set': before, '$unset': {k: '' for k in ('replaced', 'size') if k not in before}})
+            raise
         await audit(u['id'], 'Book picture replaced', mid, f"{mock.label} {q['subject']} Q{q['original_number']}: {name_of(body.target)}"
                     + (' · Live paper switched in place' if live else ' · used when this mock goes Live'))
     finally:
@@ -407,6 +437,8 @@ async def undo(id: str, mid: str, body: ReplaceUndo, u=Depends(owner)):
         key = slot(q['coverage_key']); entry = (mock.replaced.get(key) or {}).get(body.target)
         if not entry:
             raise HTTPException(404, 'Yeh picture badli hi nahi gayi thi.')
+        if frozen(mock) and not entry.get('live'):
+            told = await machine_back(mock, q, body.target, entry) or told
         for item in entry.get('live', []):
             row = await files.find_one({'id': item['file_id']}, {'_id': 0, 'id': 1, 'path': 1, 'replaced': 1})
             was = (row or {}).get('replaced', {}).get('from')
@@ -425,6 +457,27 @@ async def undo(id: str, mid: str, body: ReplaceUndo, u=Depends(owner)):
     if told:
         await tell_servers()
     return {'ok': True, 'message': f"{name_of(body.target)}: machine wali picture wapas aa gayi."}
+
+
+async def machine_back(mock, q, target, entry):
+    """A picture chosen while the mock was a Draft is on the Live paper as its own record: that record is pointed back at the machine's
+    own saved picture (both stay in storage), so every student gets the machine picture again."""
+    s = await sets.find_one({'id': mock.set_id}, {'_id': 0, 'questions': {'$elemMatch': {'id': q['id']}}})
+    ref = live_ref(next(iter((s or {}).get('questions') or []), {}), target)
+    if not ref or ref['file_id'] != entry['file_id']:
+        return False
+    m = await files.find_one({'id': entry.get('machine') or ''}, {'_id': 0, 'path': 1, 'sha256': 1, 'size': 1})
+    if not m or not m.get('path'):
+        raise HTTPException(409, 'Is picture ki machine wali copy nahi mili, isliye Live paper me wapas nahi aa sakti. Kuch nahi badla.')
+    await only_here(entry['file_id'], q)
+    row = await files.find_one({'id': entry['file_id']}, {'_id': 0, 'path': 1, 'sha256': 1})
+    back = {'$set': {'path': m['path'], 'sha256': m['sha256'], **({'size': m['size']} if isinstance(m.get('size'), int) else {})}, '$unset': {'replaced': ''}}
+    if not isinstance(m.get('size'), int):
+        back['$unset']['size'] = ''
+    done = await files.update_one({'id': entry['file_id'], 'path': row['path'], 'sha256': row['sha256']}, back)
+    if not done.modified_count:
+        raise HTTPException(409, 'Yeh picture isi beech badal gayi. Refresh karke dobara dabao.')
+    return True
 
 
 async def replaced_bytes(mock, q, target):

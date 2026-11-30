@@ -167,6 +167,23 @@ async def main():
     sol_file = await H.TDB.tejas_files.find_one({'id': sol_fid})
     r = await stu.get(f"/api/attempts/{a['id']}/questions/{qid[2]}/asset/solution/0")
     check('student gets the owner solution picture after submit', r.status_code == 200 and sha(r.content) == sol_file['sha256'], (r.status_code, len(r.content)))
+    # ---- undo a Draft-time replacement now that the mock is Live, then replace it again on Live and undo again
+    p = await problems(own, bid, mid); q2 = by_number(p, 2)
+    machine_fid = next(e['solution:0'].get('machine') for e in (await H.TDB.tejas_book_mocks.find_one({'_id': mid}))['replaced'].values() if 'solution:0' in e)
+    machine_file = await H.TDB.tejas_files.find_one({'id': machine_fid or ''})
+    r = await own.post(f'/api/admin/books/{bid}/mocks/{mid}/replace/undo', json={'revision': p['revision'], 'question_id': q2['id'], 'target': 'solution:0'})
+    r2 = await stu.get(f"/api/attempts/{a['id']}/questions/{qid[2]}/asset/solution/0")
+    check('Live undo of a Draft-time replacement: student gets the machine picture again', r.status_code == 200 and machine_file and r2.status_code == 200
+          and sha(r2.content) == machine_file['sha256'], (r.status_code, r.text[:160], bool(machine_file)))
+    p = await problems(own, bid, mid); q2 = by_number(p, 2)
+    r = await replace(own, bid, mid, p['revision'], q2['id'], 'solution:0', s_big['id'], rect=(0.0, 0.0, 1.0, 0.5), save=True)
+    r2 = await stu.get(f"/api/attempts/{a['id']}/questions/{qid[2]}/asset/solution/0")
+    owner_again = await H.TDB.tejas_files.find_one({'id': sol_fid})
+    check('same owner picture chosen again on Live: student gets it again', r.status_code == 200 and sha(r2.content) == owner_again['sha256'] != machine_file['sha256'], (r.status_code, r.text[:160]))
+    p = await problems(own, bid, mid); q2 = by_number(p, 2)
+    r = await own.post(f'/api/admin/books/{bid}/mocks/{mid}/replace/undo', json={'revision': p['revision'], 'question_id': q2['id'], 'target': 'solution:0'})
+    r2 = await stu.get(f"/api/attempts/{a['id']}/questions/{qid[2]}/asset/solution/0")
+    check('and undo brings the machine picture back once more', r.status_code == 200 and sha(r2.content) == machine_file['sha256'], r.status_code)
     # ---- Live: switch Q3 solution in place
     p = await problems(own, bid, mid); q3 = by_number(p, 3)
     live_fid = sq[3]['s_refs'][0]['file_id']; before = await H.TDB.tejas_files.find_one({'id': live_fid})

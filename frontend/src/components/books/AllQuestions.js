@@ -51,12 +51,12 @@ export function AllQuestions({bookId,mockId,onOpenPage}){
  return <section className="held-fixer all-questions" data-testid="all-questions">
   <header className="book-section-heading"><div><span className="eyebrow">SAWAAL DEKHO AUR BADLO</span><h2 data-testid="all-questions-title">{data?.label||(error?'Mock nahi mila':'Khul raha hai…')}</h2><p className="book-note">Is Draft ka har sawaal. Kisi ko kholo: uska cut dekho ya boxes hilao, option khud type karo, ya jawab badlo. Proof view me poora paper waisa dikhta hai jaisa student ko milega. Mock apne aap dobara check hota hai. Koi AI nahi lagta.</p><CutSummary cut={data?.cut_summary} testId="all-questions-cut-summary"/></div><div className="book-actions"><Button variant="outline" onClick={()=>setReload(n=>n+1)} data-testid="all-questions-refresh">Refresh</Button></div></header>
   <BookError error={error}/>
-  {data?.frozen&&<p className="admin-note warn" data-testid="all-questions-frozen">Yeh mock Live ho chuka hai. Badalne se pehle iska naya sudhaara hua version banao.</p>}
+  {data?.frozen&&<p className="admin-note warn" data-testid="all-questions-frozen">Yeh mock Live ho chuka hai. Jawab, options ya cut badalne ke liye iska naya sudhaara hua version banao. Koi picture "Picture badlo" se yahin seedha badal sakte ho.</p>}
   {data&&<>
    <div className="library-segments" role="tablist" aria-label="Kya dikhana hai" data-testid="all-questions-filters">{FILTERS.map(([id,name])=><button key={id} type="button" role="tab" aria-selected={filter===id} className={filter===id?'is-active':''} onClick={()=>{setFilter(id);setOpen(null);}} data-testid={'all-questions-filter-'+id}>{name}{id!=='proof'&&<span className="library-count">{counts[id]}</span>}</button>)}</div>
    {filter==='proof'?<ol className="proof-list" data-testid="proof-list">{list.map(q=><Proof key={q.id+data.revision} q={q} bookId={bookId} mockId={mockId}/>)}</ol>
    :shown.length?<ul className="all-q-list" data-testid="all-questions-list">{shown.map(q=><Row key={q.id} q={q} open={open===q.id} onToggle={()=>setOpen(o=>o===q.id?null:q.id)}>
-    <QuestionCard key={q.id+data.revision} q={q} bookId={bookId} mockId={mockId} revision={data.revision} frozen={data.frozen} onSaved={saved} onOpenPage={onOpenPage}/>
+    <QuestionCard key={q.id+data.revision} q={q} bookId={bookId} mockId={mockId} revision={data.revision} frozen={data.frozen} onSaved={saved} onReplaced={()=>setReload(n=>n+1)} onOpenPage={onOpenPage}/>
    </Row>)}</ul>:<p className="admin-empty" data-testid="all-questions-empty">{filter==='few'?'Har sawaal me kam se kam 4 option button hain.':filter==='marked'?'Engine ne yahan kuch mark nahi kiya.':filter==='cut'?'Har sawaal saaf kata hai. Kuch dekhna baaki nahi.':'Is mock ka koi sawaal abhi padha nahi gaya.'}</p>}
   </>}
  </section>;

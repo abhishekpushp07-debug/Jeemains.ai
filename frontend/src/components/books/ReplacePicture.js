@@ -77,7 +77,8 @@ function Current({bookId,mockId,q,target,replaced}){
  const [kind,at]=target.split(':');
  if(replaced)return <PrivateBookImage path={replacedPath(bookId,mockId,q,target)} alt="Abhi wali picture" testId="replace-current-img"/>;
  if(kind!=='piece')return <PrivateBookImage path={`/admin/books/${bookId}/mocks/${mockId}/questions/${q.id}/asset/${kind}/${at}`} alt="Abhi wali picture" testId="replace-current-img"/>;
- return <p className="held-hint" data-testid="replace-current-note">Machine ka kata hua hissa. Upar "Student ko kya dikhega" me dekho.</p>;
+ // A piece is cut out of the question's printed region: that whole region is shown, so the owner sees what the machine cut from.
+ return <><small className="held-hint" data-testid="replace-current-note">Machine ne {at==='q'?'sawaal':'option '+at} isi hisse se kaata hai:</small><PrivateBookImage path={`/admin/books/${bookId}/mocks/${mockId}/questions/${q.id}/asset/question/0`} alt="Kitaab ka poora sawaal" testId="replace-current-img"/></>;
 }
 
 function PagePicker({bookId,mockId,src,box,setBox,page,setPage}){
