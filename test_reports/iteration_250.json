@@ -1,0 +1,18 @@
+{
+  "summary": "Backend-only retest of Picture badlo (isolated tejas_isolated_* DBs, in-memory storage, scripted AI; each dropped after its run; no preview/customer DB, no owner account, no paid AI). HIGH from iteration_249 FIXED: save_picture now names records identity(book, mock, slot, target, digest(png), 'replace'), with a content check that gives a new record if the existing one now holds other bytes. tests/replace_shared_t1_249.py ONLY_P1=1 gave 9/9. I extended the full probe (no ONLY_P1) to 24 checks and it gave 24/24. Mock 1 Q2, Mock 1 Q3 and Mock 2 Q2 now get 3 separate record ids. On Live Mock 1, undo Q2 returns 200 and Q2 gets its own machine picture back while Q3 keeps the owner picture. Undo Q3 then returns 200 and Q3 gets its own (different) machine picture back. No badges are left. Mock 2's Draft replacement and Live paper still show the owner picture. New P3 on Live Mock 2: the same new picture switched in place on Q2 (Draft-time record) and Q3 (machine record) both return 200 with separate records. Undoing Q3 alone restores only Q3. Undoing Q2 then restores Q2's machine picture, not the Draft owner picture. Mock 1 stays untouched. MINOR FIXED: PUT parts/0 after the source is ready returns 409 and no part is stored. Regressions: replace_iso300 49/49, replace_edges_t1_300 10/10, solution_reread_iso300 20/20, solution_head300 13/13, book_reader_regressions178 29/29.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/replace_shared_t1_249.py", "/app/backend/tests/replace_iso300.py", "/app/backend/tests/replace_edges_t1_300.py", "/app/backend/tests/solution_reread_iso300.py", "/app/backend/tests/solution_head300.py", "/app/backend/tests/book_reader_regressions178.py"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "save_picture fallback id uses now(), so a record whose bytes were changed (by machine_back or a Live switch) gets a new, non-deterministic id each time the same picture is saved again. Under the book lock this is safe, but it can leave orphan tejas_files/storage records when a save is retried. This is acceptable but worth a cleanup note.",
+    "Records are now per slot, so only_here() can no longer meet the 'another mock shares this Draft record' case for new data. Records created before this change still use the old book-wide id, identity(book, sha, 'replace'), and a Draft mock that holds one can still share it. If any real data has replacements from before the change, consider a one-time check (not run here)."
+  ],
+  "updated_files": ["/app/backend/tests/replace_shared_t1_249.py (non-ONLY_P1 path now expects both undos to succeed with each question's own machine picture back, plus distinct-record checks, the MINOR 409 check and a P3 Live-switch independence block; ONLY_P1 path still 9 checks)"],
+  "success_rate": {"backend": "100%", "frontend": "not tested (backend only requested)"},
+  "test_credentials": "None; isolated suites create TEST users.",
+  "seed_data_creation": "None outside isolated DBs (all dropped).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run suites via tests/runners/solo.sh one at a time (lock). replace_shared_t1_249.py: ONLY_P1=1 gives 9 checks; full gives 24 checks. Records before the fix used the old book-wide ids; that migration case was not tested."
+}

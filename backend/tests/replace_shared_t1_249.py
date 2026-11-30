@@ -69,25 +69,79 @@ async def main():
     print('INFO record ids M1:', [x['file_id'] for x in e(d1)], 'M2:', [x['file_id'] for x in e(d2)])
     q2_2 = by_number(await problems(own, bid, m2), 2)
     owner_sha = sha((await own.get(f"/api/admin/books/{bid}/mocks/{m2}/questions/{q2_2['id']}/replaced/solution:0")).content)
+    if not ONLY_P1:
+        ids = [x['file_id'] for x in e(d1)] + [x['file_id'] for x in e(d2)]
+        check('P2 per-slot records: M1 Q2, M1 Q3, M2 Q2 all have different record ids', len(set(ids)) == 3, ids)
     lm1 = await go_live(own, bid, m1, 'Mock 1'); check('Mock 1 Live', lm1['state'] == 'published', lm1['state'])
-    # P2: undo M1 Q2 (Q3 of the same Live paper shares the record)
+    async def machine_sha(mid, set_id, number):
+        d = await H.TDB.tejas_book_mocks.find_one({'_id': mid})
+        # the entry for this question: the one whose record the Live ref uses
+        s = await H.TDB.tejas_sets.find_one({'id': set_id}); ref = {x['number']: x for x in s['questions']}[number]['s_refs'][0]
+        ent = next((x['solution:0'] for x in d['replaced'].values() if 'solution:0' in x and x['solution:0']['file_id'] == ref['file_id']), None)
+        f = await H.TDB.tejas_files.find_one({'id': (ent or {}).get('machine', '')})
+        return sha(H.STORE.get(f['path'])) if f else None
+    mach2 = await machine_sha(m1, lm1['set_id'], 2)
+    mach3 = await machine_sha(m1, lm1['set_id'], 3) if not ONLY_P1 else None
+    if not ONLY_P1:
+        print('INFO machine sha Q2/Q3:', (mach2 or '')[:12], (mach3 or '')[:12])
+        check('P2 machine pictures remembered for M1 Q2 and Q3 (and differ)', mach2 and mach3 and mach2 != mach3 and owner_sha not in (mach2, mach3), (mach2, mach3))
+    # P2: undo M1 Q2 (Q3 of the same Live paper uses the same picture, own record)
     p1 = await problems(own, bid, m1); q12 = by_number(p1, 2)
     r = await own.post(f'/api/admin/books/{bid}/mocks/{m1}/replace/undo', json={'revision': p1['revision'], 'question_id': q12['id'], 'target': 'solution:0'})
-    print('INFO P2 undo M1 Q2 while Q3 shares the record:', r.status_code, r.text[:250])
+    print('INFO P2 undo M1 Q2 while Q3 has the same picture:', r.status_code, r.text[:250])
     _, s2 = await live_sol_sha(lm1['set_id'], 2); _, s3 = await live_sol_sha(lm1['set_id'], 3)
     if not ONLY_P1:
         check('P2 Q3 (not undone) still shows the owner picture on the Live paper', s3 == owner_sha, (s3, owner_sha))
-    check('P2/P1 undo either works for Q2 (machine back) or is refused 409 with nothing changed', (r.status_code == 200 and s2 != owner_sha) or (r.status_code == 409 and s2 == owner_sha), (r.status_code, s2 == owner_sha))
-    # P1 needs an undo on Mock 1 that goes through machine_back: undo Q3 too if Q2 was refused, else Q3 now
+        check('P2 undo M1 Q2 succeeds (200) and Q2 gets ITS OWN machine picture back', r.status_code == 200 and s2 == mach2, (r.status_code, s2 == mach2))
+    else:
+        check('P2/P1 undo either works for Q2 (machine back) or is refused 409 with nothing changed', (r.status_code == 200 and s2 != owner_sha) or (r.status_code == 409 and s2 == owner_sha), (r.status_code, s2 == owner_sha))
     if not ONLY_P1:
         p1 = await problems(own, bid, m1)
         r = await own.post(f'/api/admin/books/{bid}/mocks/{m1}/replace/undo', json={'revision': p1['revision'], 'question_id': by_number(p1, 3)['id'], 'target': 'solution:0'})
         print('INFO undo M1 Q3:', r.status_code, r.text[:200])
+        _, s2b = await live_sol_sha(lm1['set_id'], 2); _, s3b = await live_sol_sha(lm1['set_id'], 3)
+        check('P2 undo M1 Q3 succeeds (200) and Q3 gets ITS OWN machine picture back', r.status_code == 200 and s3b == mach3, (r.status_code, s3b == mach3))
+        check('P2 Q2 still its machine picture after Q3 undo', s2b == mach2, s2b == mach2)
+        d1b = await H.TDB.tejas_book_mocks.find_one({'_id': m1})
+        check('P2 Mock 1 has no replaced solution:0 entries left (badges gone)', not any('solution:0' in x for x in (d1b.get('replaced') or {}).values()), d1b.get('replaced'))
     after = sha((await own.get(f"/api/admin/books/{bid}/mocks/{m2}/questions/{q2_2['id']}/replaced/solution:0")).content)
     check('P1 Mock 2 Draft replacement still shows the OWNER picture after Mock 1 undo', after == owner_sha, (after, owner_sha))
     lm2 = await go_live(own, bid, m2, 'Mock 2'); check('Mock 2 Live', lm2['state'] == 'published', lm2['state'])
     _, l22 = await live_sol_sha(lm2['set_id'], 2)
     check('P1 Mock 2 Live paper shows the OWNER picture for Q2 solution', l22 == owner_sha, (l22, owner_sha))
+    if ONLY_P1:
+        return
+    # P3: Live Mock 2: the same NEW picture switched in place on Q2 (Draft-time record) and Q3 (machine record) -> undo each independently
+    m2mach2 = await machine_sha(m2, lm2['set_id'], 2); _, m2mach3 = await live_sol_sha(lm2['set_id'], 3)
+    pic2 = png('OWNER LIVE TWO', (700, 400))
+    _, b2 = await send(own, bid, m2, pic2, 'live2.png')
+    # MINOR retest: a part PUT after the source is ready -> 409, nothing stored
+    import hashlib as _h
+    pr = await own.put(f"/api/admin/books/{bid}/mocks/{m2}/replace/sources/{b2['id']}/parts/0", params={'sha256': _h.sha256(pic2).hexdigest()}, content=pic2, headers={'content-type': 'application/octet-stream'})
+    left = await H.TDB.tejas_book_replace_parts.count_documents({'source_id': b2['id']})
+    check('MINOR part PUT after ready -> 409 and no part stored', pr.status_code == 409 and left == 0, (pr.status_code, left))
+    p2 = await problems(own, bid, m2)
+    r = await replace(own, bid, m2, p2['revision'], by_number(p2, 2)['id'], 'solution:0', b2['id'], save=True); check('P3 Live M2 Q2 replace 200', r.status_code == 200, r.text[:200])
+    p2 = await problems(own, bid, m2)
+    r = await replace(own, bid, m2, p2['revision'], by_number(p2, 3)['id'], 'solution:0', b2['id'], save=True); check('P3 Live M2 Q3 replace (same picture) 200', r.status_code == 200, r.text[:200])
+    _, a22 = await live_sol_sha(lm2['set_id'], 2); _, a23 = await live_sol_sha(lm2['set_id'], 3)
+    d2b = await H.TDB.tejas_book_mocks.find_one({'_id': m2})
+    fids = [x['solution:0']['file_id'] for x in d2b['replaced'].values() if 'solution:0' in x]
+    shas = {(await H.TDB.tejas_files.find_one({'id': f}))['sha256'] for f in fids}
+    new_sha = a22
+    check('P3 Live paper: Q2 and Q3 both show the new picture (their own saved records)', {a22, a23} <= shas and a22 not in (owner_sha, m2mach2) and a23 != m2mach3, (a22, a23, shas))
+    check('P3 Q2/Q3 replacement records are separate', len(set(fids)) == 2, fids)
+    p2 = await problems(own, bid, m2)
+    r = await own.post(f'/api/admin/books/{bid}/mocks/{m2}/replace/undo', json={'revision': p2['revision'], 'question_id': by_number(p2, 3)['id'], 'target': 'solution:0'})
+    _, c22 = await live_sol_sha(lm2['set_id'], 2); _, c23 = await live_sol_sha(lm2['set_id'], 3)
+    check('P3 undo Live M2 Q3 -> 200, Q3 back to its machine picture, Q2 keeps the new one', r.status_code == 200 and c23 == m2mach3 and c22 == new_sha, (r.status_code, c23 == m2mach3, c22 == new_sha))
+    p2 = await problems(own, bid, m2)
+    r = await own.post(f'/api/admin/books/{bid}/mocks/{m2}/replace/undo', json={'revision': p2['revision'], 'question_id': by_number(p2, 2)['id'], 'target': 'solution:0'})
+    _, e22 = await live_sol_sha(lm2['set_id'], 2); _, e23 = await live_sol_sha(lm2['set_id'], 3)
+    check('P3 undo Live M2 Q2 -> 200, Q2 back to ITS machine picture (not the Draft owner picture), Q3 unchanged', r.status_code == 200 and e22 == m2mach2 and e23 == m2mach3, (r.status_code, e22 == m2mach2, e22 == owner_sha, e23 == m2mach3))
+    # Mock 1 untouched by all of this
+    _, z2 = await live_sol_sha(lm1['set_id'], 2); _, z3 = await live_sol_sha(lm1['set_id'], 3)
+    check('P3 Mock 1 Live paper unchanged by Mock 2 work', z2 == mach2 and z3 == mach3, (z2 == mach2, z3 == mach3))
 
 
 async def run():

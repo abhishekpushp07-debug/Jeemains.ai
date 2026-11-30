@@ -6,6 +6,16 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
+## Status — 2026-11-30 (later): revised AITS "Solution N" bug FIXED + "Dobara padho" + "Picture badlo" BUILT on the PREVIEW (isolated tests only; NOT deployed). Newest block.
+- Owner's report: revised AITS book (Mock 1–25, 3,803 pages); Mock 1 Q55 solution on page 135 not read; 3 replaced Chemistry questions per mock → 75 blocking issues.
+- Root cause: replaced solution pages are headed "Solution N"; reader only knew "Question N", so page went under Q(N-1). Fix `tejas/book_reader.py` (`SOLUTION_HEAD`, `solution_head()`, used only on solution pages). READER_VERSION NOT bumped (no automatic re-read of any book).
+- Real-book check (read-only, `/root/p2/aits_real.py`, PDF copy `/root/p2/revised.pdf`): 3,803 pages, exactly 75 change (all solution N-1 → N), 0 non-solution changes; Mock 1: 75/75 solutions, Q55 → p135.
+- Owner choice: "Dobara padho" button always on a book (`book-reread`, control action `reread`, `book_worker.reread`): keeps owner repairs, AI-approved pages, Live mocks' pages. The owner must press it on the revised AITS book himself (preview DB not touched by tests).
+- Owner choice: "Picture badlo" on Draft AND Live mocks (`tejas/book_replace.py`, `components/books/ReplacePicture.js`): question / each option piece / each solution picture; image (PNG/JPG/WebP) or PDF up to 20 MB, chunked, crop on the page, preview, Replace; "Machine wala wapas". Draft: used at publish (`swap_in`). Live: saved picture switched in place beside the old one (paper + packs unchanged, picture epoch bumped); a picture byte-identical in another question is refused (409). Records per mock/slot/target.
+- Tests: solution_head300 13/13, solution_reread_iso300 20/20, replace_iso300 49/49, replace_edges_t1_300 10/10, replace_shared_t1_249 9/9 + 24/24, UI walks ui_reread300 19/19, ui_replace300_t1 pass. Reports iteration_247–250.
+- Still open (owner said "live se phle"): Matched old A/B/Engine Pack tags at replaced addresses. Pre-existing: tests/book_publishing_iso170.py + ext170.py fixtures upload without section_id (422).
+
+
 ## Status — 2026-11-30: Phase 3 CHARAN 11 built and checked on the PREVIEW (isolated only; NOT deployed). Newest block.
 - Built: Matched to students (Publish / Wapas lo per shift, `/matched` page, shift paper, mocks of several shifts, Home card switch); Rank page JEE Advanced + WBJEE tools from the app server (tile hidden while the app server does not answer — true on 30 Nov); Cut off "PDF WhatsApp" + "taiyaar" line; Misfire kind filter / waiting count; `GET /api/series/all-india-jee/my-days`; CEO `GET /api/ceo/signups` + `/signups/daily` (Bearer WEBSITE_CEO_TOKEN, not set yet → 503). "Sync now" not built (no written shape).
 - Checks: see memory/PHASE3_PROGRESS_2026-11-30.md (charan 11) and test_reports/iteration_246.json. All green after fixes.
