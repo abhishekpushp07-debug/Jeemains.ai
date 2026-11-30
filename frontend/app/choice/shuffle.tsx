@@ -14,7 +14,7 @@ import { DCard, DSheet, Pill, ScreenHeader } from "@/src/components/design";
 import { RedTabs } from "@/src/components/RedTabs";
 import { ScreenMotion } from "@/src/motion";
 import { colors, space, subjectColor } from "@/src/theme";
-import { Counts, NONE, SHORT, SUBJECTS, Subject, makePaper, minutesFor, splitMinutes, timeLabel, totalOf } from "@/src/choice/api";
+import { Counts, NONE, SHORT, SUBJECTS, Subject, makePaper, paperMinutes, splitMinutes, timeLabel, totalOf } from "@/src/choice/api";
 import { ChoiceHero, ON_HERO, heroStyles } from "@/src/choice/looks";
 import { Makeup, StepBar, useBank } from "@/src/choice/parts";
 import { ChapterList } from "@/src/choice/ShuffleChapters";
@@ -130,7 +130,7 @@ export default function RandomFromChapters() {
             </View>
             {quick.length ? <RedTabs prefix="choice-shuffle-quick" value={String(total)} onChange={k => setCounts(spread(Number(k), pool, floor))} items={quick.map(n => ({ key: String(n), label: String(n) }))} /> : null}
             <Stepper id="choice-shuffle-all" value={total} most={pool.most} least={totalOf(floor)} onStep={by => setCounts(spread(total + by, pool, floor))} note="sawaal" />
-            {total ? <T testID="choice-shuffle-time" w="bold" size={13} style={styles.time}>{timeLabel(minutesFor(counts, bank.minutes))} · {total * bank.marks.correct} marks</T> : null}
+            {total ? <T testID="choice-shuffle-time" w="bold" size={13} style={styles.time}>{timeLabel(paperMinutes(counts, bank.minutes))} · {total * bank.marks.correct} marks</T> : null}
             {mine.length > 1 ? <T testID="choice-shuffle-total-hint" size={12} color={colors.muted} style={{ lineHeight: 17 }}>Yeh total {named(mine)} mein barabar bant-ta hai. Neeche har subject ki ginti alag se badal sakte ho.{totalOf(floor) ? " Kisi subject ko uski pakki ginti se kam nahi milta." : ""}</T> : null}
           </DCard>
 
@@ -145,7 +145,7 @@ export default function RandomFromChapters() {
                 <T testID={`choice-shuffle-${s.toLowerCase()}-most`} size={12} color={colors.muted}>Max {pool.room[s]}</T>
               </View>
               <Stepper id={`choice-shuffle-${s.toLowerCase()}`} value={counts[s]} most={Math.min(pool.room[s], pool.most - (total - counts[s]))} least={floor[s]} onStep={by => setCounts(c => bump(c, s, by, pool, floor))}
-                note={counts[s] ? `${share[s]} min` : "sawaal"} />
+                note={counts[s] ? timeLabel(share[s]) : "sawaal"} />
               {lists ? <ChapterList subject={s} rows={plan.rows[s]} open={!!shown[s]} onOpen={() => setShown(o => ({ ...o, [s]: !o[s] }))} onMore={toggleMore}
                 exact={!!bank.shuffle_exact} top={r => fixedTop(r, s, counts, plan, bank)} onFixed={setFixed} /> : null}
             </View>)}
@@ -157,7 +157,7 @@ export default function RandomFromChapters() {
           <Pill testID="choice-shuffle-change" kind="outline" icon="format-list-checks" label="Chapters badlo" onPress={() => (router.canGoBack() ? router.back() : router.replace("/choice/pick"))} />
         </>}
       </ScrollView>
-      {bank && pool.most ? <StepBar testID="choice-shuffle-bar" big={total ? `${total} sawaal · ${timeLabel(minutesFor(counts, bank.minutes))}` : "Ginti chuno"}
+      {bank && pool.most ? <StepBar testID="choice-shuffle-bar" big={total ? `${total} sawaal · ${timeLabel(paperMinutes(counts, bank.minutes))}` : "Ginti chuno"}
         small={total ? SUBJECTS.filter(s => counts[s]).map(s => `${TINY[s]} ${counts[s]}`).join(" · ") : "Upar ginti chuno"}
         label="Paper banao" disabled={!total} onPress={() => { setError(""); setReview(true); }} /> : null}
       {bank ? <DSheet testID="choice-shuffle-sheet" visible={review} onClose={() => { if (!busy) setReview(false); }} title="Aapka paper">

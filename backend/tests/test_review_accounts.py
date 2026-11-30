@@ -153,12 +153,16 @@ def test_delete_account(monkeypatch):
     monkeypatch.setattr(ra, "ACCOUNTS", {a: LIST[A], b: LIST[B]})
     users = {"9000000011": {"id": a, "name": "TEST Review", "phone": "+919000000011"}, "9000000012": {"id": b, "name": "TEST Delete", "phone": "+919000000012"}}
 
-    async def check_pin(db, client, request, phone, pin):
-        return users[phone]
+    async def sign_in(db, client, request, phone, pin):
+        return users[phone], ""
+
+    async def website_delete(client, request, cookie, pin):
+        raise AssertionError("a review login's website account is never deleted")
 
     async def end_session(client, cookie):
         return None
-    monkeypatch.setattr(account_deletion, "check_pin", check_pin)
+    monkeypatch.setattr(account_deletion, "sign_in", sign_in)
+    monkeypatch.setattr(account_deletion, "website_delete", website_delete)
     monkeypatch.setattr(account_deletion, "end_session", end_session)
 
     async def go():

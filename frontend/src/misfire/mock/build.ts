@@ -6,7 +6,7 @@
 import { apiRaw, uuid } from "@/src/api/client";
 import { resultIsReleased } from "@/src/assets/paperAssets";
 import { originalLook } from "@/src/assets/pieces";
-import { Counts, NONE, SUBJECTS, Subject, minutesFor, totalOf } from "@/src/choice/api";
+import { Counts, NONE, SUBJECTS, Subject, paperMinutes, totalOf } from "@/src/choice/api";
 import { keptResult } from "@/src/offline/papers";
 import { MisfireItem, getPage } from "../api";
 import { applied } from "../store";
@@ -143,7 +143,7 @@ export async function buildMock(uid: string, ask: Ask, onStep: (s: Step) => void
   const exams = [...new Set(questions.map((q) => q.exam))];
   const mock: Mock = {
     v: 1, id: uuid(), uid, n, title: `Offline Misfire #${n}`, made_at: Date.now(), exam: exams.length === 1 ? exams[0] : "Mixed", source: phone ? "phone" : "website",
-    counts: counted, asked: { ...ask.counts }, minutes: minutesFor(counted, PER_QUESTION), questions, status: "ready", answers: {}, visited: [],
+    counts: counted, asked: { ...ask.counts }, minutes: paperMinutes(counted, PER_QUESTION), questions, status: "ready", answers: {}, visited: [],
   };
   if (!totalOf(counted)) return { mock, short: wanted };
   await addMock(mock);

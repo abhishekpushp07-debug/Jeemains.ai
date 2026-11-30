@@ -30,6 +30,21 @@ def test_a_questions_tags_are_words_or_left_out():
     assert qt.title_of("ncert_line") == "Ncert line" and qt.table_title("ncert_line") == "Ncert line-wise" and qt.table_title("topic") == "Topic-wise"
 
 
+def test_the_websites_named_fields_on_the_row_itself():
+    """The website's door (30 Nov 2026): topic, subtopic, concept, type, skill, source; read under `tags` or on the row."""
+    row = {"question_id": IDS[0], "topic": "Projectile motion", "subtopic": "Range", "concept": "Max height", "type": "Numerical",
+           "skill": "Calculation", "source": "NCERT", "chapter": "Kinematics", "level": "hard", "notes": [{"title": "Trap", "text": "Units."}],
+           "matched": [{"shift": "2027-01-21-s1", "n": 4, "tag": "Same idea"}]}
+    assert dict(qt.tag_rows(row)) == {"topic": ["Projectile motion"], "subtopic": ["Range"], "concept": ["Max height"], "type": ["Numerical"],
+                                      "skill": ["Calculation"], "source": ["NCERT"]}, "the six fields, nothing else of the row"
+    both = dict(qt.tag_rows({**row, "tags": {"topic": "Optics"}}))
+    assert both["topic"] == ["Optics"] and both["skill"] == ["Calculation"], "`tags` wins for its own names, the row's other fields stay"
+    assert dict(qt.tag_rows({**row, "tags": {}})) == dict(qt.tag_rows(row)), "an empty `tags` hides nothing"
+    s = qt.shape({"questions": [row]})
+    assert [c["key"] for c in s["questions"][IDS[0]]["chips"]] == ["topic", "subtopic", "concept", "type", "skill", "source"]
+    assert s["questions"][IDS[0]]["notes"] == [{"title": "Trap", "text": "Units."}]
+
+
 def test_chips_come_in_the_owners_order_then_the_new_names():
     data = {"updated_at": 1800000000, "questions": [q(0, {"zeta": "Z", "type": "Numerical", "topic": "Optics", "alpha": "A"}), q(1, {"topic": "Optics"})]}
     s = qt.shape(data)

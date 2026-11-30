@@ -83,7 +83,22 @@ const dream = load("/app/frontend/src/dream/store.ts", { react, "@/src/utils/sto
 const paper = kind => ({ exam: "JEE Main", maximum: 300, questions: 75, kind });
 ok("dream: a full mock of 75 questions and 300 marks counts", dream.isFullMock(paper("mock")) === true && dream.isFullMock(paper(undefined)) === true);
 ok("dream: the same paper as a High chance mock never counts", dream.isFullMock(paper("high_chance")) === false);
-ok("dream: the papers that never counted still do not (chapter, choice, misfire, matched)", ["chapter", "choice", "misfire", "matched"].every(k => dream.isFullMock(paper(k)) === false));
+ok("dream: the papers that never count still do not (chapter, choice, misfire)", ["chapter", "choice", "misfire"].every(k => dream.isFullMock(paper(k)) === false));
+// The owner's rule of 30 Nov 2026: a Matched paper as long as a full paper counts, like any full mock; a short one does not.
+ok("dream: a full-length Matched paper (75 questions, 300 marks; or 68+ questions) counts", dream.isFullMock(paper("matched")) === true && dream.isFullMock({ ...paper("matched"), questions: 68 }) === true);
+ok("dream: a short Matched paper (60 of 75, or under half the marks) never counts", dream.isFullMock({ ...paper("matched"), questions: 60 }) === false && dream.isFullMock({ ...paper("matched"), maximum: 140 }) === false);
+
+// --- Student Choice and Misfire Mock time (frontend/src/choice/api.ts paperMinutes): three hours at most
+const per = { Physics: 2.4, Chemistry: 1.6, Mathematics: 3.2 };
+const sum = c => c.Physics + c.Chemistry + c.Mathematics;
+ok("paper time: 75 Maths questions get 180 minutes, not 240", choice.paperMinutes(C(0, 0, 75), per) === 180 && choice.minutesFor(C(0, 0, 75), per) === 240);
+ok("paper time: 25 + 25 + 25 = 180, 10 Physics = 24, one Maths = 4", choice.paperMinutes(C(25, 25, 25), per) === 180 && choice.paperMinutes(C(10, 0, 0), per) === 24 && choice.paperMinutes(C(0, 0, 1), per) === 4);
+ok("paper time: the subject shares add up to the paper's time (under 3 hr unchanged)", same(choice.splitMinutes(C(25, 25, 25), per), C(60, 40, 80)) && sum(choice.splitMinutes(C(7, 3, 11), per)) === choice.paperMinutes(C(7, 3, 11), per));
+const capped = choice.splitMinutes(C(30, 0, 45), per);
+ok("paper time: over 3 hr every share shrinks alike and they add up to 180", sum(capped) === 180 && capped.Physics === 60 && capped.Mathematics === 120 && sum(choice.splitMinutes(C(0, 0, 75), per)) === 180);
+let under = true;
+for (let p = 0; p <= 75; p += 5) for (let c = 0; c <= 75; c += 5) for (let m = 0; m <= 75; m += 5) { const s = choice.splitMinutes(C(p, c, m), per); if (sum(s) !== choice.paperMinutes(C(p, c, m), per) || choice.paperMinutes(C(p, c, m), per) > 180) under = false; }
+ok("paper time: no paper of any mix gets more than 3 hr, and its shares always add up", under);
 
 console.log(`\n${done - bad} / ${done} passed`);
 process.exit(bad ? 1 : 0);

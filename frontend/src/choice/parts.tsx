@@ -10,7 +10,7 @@ import { Pill } from "@/src/components/design";
 import { Press, T } from "@/src/components/ui";
 import { colors, space, subjectColor } from "@/src/theme";
 import { useCached } from "@/src/useCached";
-import { Bank, Counts, Question, SHORT, SUBJECTS, Stem, getBank, minutesFor, splitMinutes, timeLabel, totalOf } from "./api";
+import { Bank, Counts, Question, SHORT, SUBJECTS, Stem, getBank, paperMinutes, splitMinutes, timeLabel, totalOf } from "./api";
 
 /** The bank, kept on the phone for a few minutes (it is the same for every student). */
 export const useBank = (uid?: string) => useCached<Bank>(uid ? "choice.bank" : null, getBank(uid || ""));
@@ -68,7 +68,7 @@ export function Makeup({ counts, bank, testID }: { counts: Counts; bank: Bank; t
     <View style={[styles.row, styles.total]}>
       <T w="heavy" size={14} style={{ flex: 1 }}>Poora paper</T>
       <T testID={`${testID}-total`} w="heavy" size={14}>{totalOf(counts)} <T size={12} color={colors.muted}>sawaal</T></T>
-      <T testID={`${testID}-time`} w="heavy" size={12.5} style={styles.minutes}>{timeLabel(minutesFor(counts, bank.minutes))}</T>
+      <T testID={`${testID}-time`} w="heavy" size={12.5} style={styles.minutes}>{timeLabel(paperMinutes(counts, bank.minutes))}</T>
     </View>
   </View>;
 }

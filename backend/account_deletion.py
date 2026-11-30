@@ -1,16 +1,20 @@
 """Delete my account: asked for in the app or on the public web page, with the mobile number + PIN.
 
-The website (jeelive.ai) has no account-deletion operation (checked against its live API list), so a request runs in
-three parts:
-1. The PIN is checked by the website itself: a sign-in in a separate, throwaway session that is ended at once. The PIN
-   is never stored or logged. Wrong PINs count against the same limits as the sign-in screen (login_guard).
+A request runs in three parts:
+1. The PIN is checked by the website itself: a sign-in in a separate, throwaway session that is ended at the end of the
+   request. The PIN is never stored or logged. Wrong PINs count against the same limits as the sign-in screen (login_guard).
+   In that session the website is then asked to delete its own account (POST /api/me/account/delete with the PIN, its
+   answer to Work List 1.1, 30 Nov 2026). If it refuses (a timed test still running, too many tries) nothing is
+   deleted anywhere. The store review logins B and C keep their website account (review_accounts.py).
 2. Everything this server keeps about the player is erased at once (erase_companion): Rapid Fire profile, friends,
    blocks, notices, feed, sprints, learning history, rewards, dreams, All India plays, Cup Night seats, mission links,
    access grants, the mobile number and name in the CEO dashboard's row (student_numbers.py: wiped, the row stays) and
    this app's signed-in device sessions. Matches played with other people stay for them, but the
    player's name, picture and look are taken out of them ("Deleted player").
-3. The website account waits in the owner panel (/api/owner/deletions) until the owner deletes it on the website and
-   marks it done (target: 30 days). Until then this app does not let that account sign in again.
+3. When the website said it deleted its account, the request is closed at once ("Website account deleted", the website
+   itself removes it for good after its 30 days). Otherwise (its door not there yet: live before its deploy, or no clear
+   answer) the website account waits in the owner panel (/api/owner/deletions) until the owner deletes it on the
+   website and marks it done (target: 30 days). Until then this app does not let that account sign in again.
 A repeated request (double tap, a retry after a timeout) returns the same request and erases again; erasing twice is safe.
 Nothing erases in the background: a match still running at that moment may pay out a little later and bring a bare
 profile row back, so the owner's "Website account deleted" press (owner_panel.py) erases once more before closing it.
@@ -51,6 +55,7 @@ SIGN_INS = ("auth/phone", "auth/phone/signup")
 PENDING_MESSAGE = ("This account is being deleted, so it cannot sign in here any more. If this is a mistake, write to "
                    f"{CONTENT['supportEmail']} (never send your PIN).")
 NOTHING_DELETED = "Nothing was deleted."
+WEBSITE_DOOR = "me/account/delete"
 
 
 class DeleteRequest(BaseModel):
@@ -136,8 +141,9 @@ async def end_session(client, cookie: str):
         logger.warning("website sign-out did not answer")
 
 
-async def check_pin(db, client, request: Request, phone: str, pin: str) -> dict:
-    """The website's own sign-in decides whether the PIN is right. Its session is ended straight away."""
+async def sign_in(db, client, request: Request, phone: str, pin: str) -> tuple:
+    """The website's own sign-in decides whether the PIN is right. Returns (user, cookie); the caller ends that session.
+    When the PIN is not accepted the session (if any) is ended here."""
     body = json.dumps({"phone": phone, "pin": pin}).encode()
     guard, paused = await login_guard.check(db, request, login_guard.SIGN_IN, body)
     if paused:
@@ -151,7 +157,16 @@ async def check_pin(db, client, request: Request, phone: str, pin: str) -> dict:
     except UpstreamError:
         raise HTTPException(503, f"Connection interrupted. {NOTHING_DELETED} Please try again.")
     await login_guard.record(db, guard, r.status_code)
-    await end_session(client, new_cookies(r.headers))
+    cookie = new_cookies(r.headers)
+    user = None
+    if r.is_success:
+        try:
+            user = _unwrap(r.json())
+        except ValueError:
+            user = None
+    if isinstance(user, dict) and isinstance(user.get("id"), str) and user["id"]:
+        return user, cookie
+    await end_session(client, cookie)
     if r.status_code in login_guard.WRONG:
         raise HTTPException(401, f"{_website_message(r) or 'Wrong mobile number or PIN.'} {NOTHING_DELETED}".strip())
     if r.status_code == 429:
@@ -160,13 +175,42 @@ async def check_pin(db, client, request: Request, phone: str, pin: str) -> dict:
         raise HTTPException(422, f"This mobile number or PIN was not accepted. Check the number you signed up with. {NOTHING_DELETED}")
     if not r.is_success:
         raise HTTPException(503, f"The account service is busy. {NOTHING_DELETED} Please try again in a minute.")
+    raise HTTPException(503, f"The account could not be confirmed. {NOTHING_DELETED} Please try again.")
+
+
+async def website_delete(client, request: Request, cookie: str, pin: str) -> tuple:
+    """Asks the website to delete its own account, in the session the PIN check just opened.
+    Returns ("deleted", purge_after), ("not_open", "") when the website has no such door yet (live before its deploy),
+    or ("unclear", "") when it gave no clear answer: in both the owner panel finishes it, as before.
+    A refusal (a timed test still running, a wrong PIN, too many tries) raises, before anything is erased here."""
+    headers = {"Content-Type": "application/json", "Accept": "application/json", "Cookie": cookie}
+    ip = client_ip(request)
+    if ip:
+        headers["X-Forwarded-For"] = ip
     try:
-        user = _unwrap(r.json())
-    except ValueError:
-        user = None
-    if not isinstance(user, dict) or not isinstance(user.get("id"), str) or not user["id"]:
-        raise HTTPException(503, f"The account could not be confirmed. {NOTHING_DELETED} Please try again.")
-    return user
+        r = await canonical_request(client, "POST", f"{API}/{WEBSITE_DOOR}", path=WEBSITE_DOOR, params=None,
+                                    body=json.dumps({"pin": pin}).encode(), headers=headers)
+    except UpstreamError:
+        return "unclear", ""
+    if r.status_code in (404, 405):
+        return "not_open", ""
+    if r.status_code == 409:
+        raise HTTPException(409, f"{_website_message(r) or 'A timed test is still running on this account. Submit it first.'} {NOTHING_DELETED}")
+    if r.status_code == 403:
+        raise HTTPException(401, f"{_website_message(r) or 'Wrong mobile number or PIN.'} {NOTHING_DELETED}")
+    if r.status_code == 429:
+        raise HTTPException(429, f"{_website_message(r) or 'Too many tries. Please wait a few minutes.'} {NOTHING_DELETED}",
+                            headers={"Retry-After": r.headers.get("retry-after", "900")})
+    data = None
+    if r.is_success:
+        try:
+            data = _unwrap(r.json())
+        except ValueError:
+            data = None
+    if isinstance(data, dict) and data.get("deleted") is True:
+        return "deleted", str(data.get("purge_after") or "")[:40]
+    logger.warning("website account deletion gave no clear answer status=%s", r.status_code)
+    return "unclear", ""
 
 
 async def end_devices(db, client, uid: str) -> int:
@@ -282,41 +326,56 @@ def make_router(db, client):
             hours = max(1, -(-int((opens - _now()).total_seconds()) // 3600))
             raise HTTPException(423, f"This number's PIN was reset recently. To keep accounts safe, deletion opens 3 days after a PIN reset "
                                      f"(in about {hours} hour{'s' if hours != 1 else ''}). {NOTHING_DELETED}")
-        user = await check_pin(db, client(), request, phone_typed, data.pin)
-        uid = user["id"]
-        refused = review_accounts.refusal(uid, "delete")  # the store review login that must keep working
-        if refused:
-            raise HTTPException(403, refused)
-        # Signed in inside the app: the number must belong to the account signed in there.
-        token = request.headers.get("authorization", "").removeprefix("Bearer ")
-        if token:
-            try:
-                grant = await verified_grant(db, token)
-            except HTTPException:
-                grant = None
-            if grant and grant["uid"] != uid:
-                raise HTTPException(403, f"This mobile number belongs to a different account than the one signed in here. {NOTHING_DELETED}")
+        user, session = await sign_in(db, client(), request, phone_typed, data.pin)
+        try:
+            uid = user["id"]
+            refused = review_accounts.refusal(uid, "delete")  # the store review login that must keep working
+            if refused:
+                raise HTTPException(403, refused)
+            # Signed in inside the app: the number must belong to the account signed in there.
+            token = request.headers.get("authorization", "").removeprefix("Bearer ")
+            if token:
+                try:
+                    grant = await verified_grant(db, token)
+                except HTTPException:
+                    grant = None
+                if grant and grant["uid"] != uid:
+                    raise HTTPException(403, f"This mobile number belongs to a different account than the one signed in here. {NOTHING_DELETED}")
+            # The store review logins B and C keep their website account (review_accounts.py): only this app's part goes.
+            website, purge_after = ("kept_for_review", "") if uid in review_accounts.ACCOUNTS else await website_delete(client(), request, session, data.pin)
+        finally:
+            await end_session(client(), session)
         now = _now()
         phone = _digits(user.get("phone")) or _digits(phone_typed)
         doc = {"id": new_id(), "uid": uid, "phone": phone, "phone_last4": phone[-4:], "name": re.sub(r"\s+", " ", str(user.get("name") or "")).strip()[:60],
                "source": "app" if token else "web", "state": "erasing", "active": True, "requested_at": now, "due_at": now + timedelta(days=DUE_DAYS),
                "history": [{"at": now, "event": "requested", "by": "app" if token else "web page"}]}
         try:
-            await db.account_deletions.insert_one(doc)
-        except DuplicateKeyError:  # already asked (double tap / retry): same request, erased again below
-            doc = await db.account_deletions.find_one({"uid": uid, "active": True}, {"_id": 0})
-            if not doc:
-                raise HTTPException(409, "This request just changed. Please try again.")
-        ended = await end_devices(db, client(), uid)
-        erased = await erase_companion(db, uid)
+            try:
+                await db.account_deletions.insert_one(doc)
+            except DuplicateKeyError:  # already asked (double tap / retry): same request, erased again below
+                doc = await db.account_deletions.find_one({"uid": uid, "active": True}, {"_id": 0})
+                if not doc:
+                    raise HTTPException(409, "This request just changed. Please try again.")
+            ended = await end_devices(db, client(), uid)
+            erased = await erase_companion(db, uid)
+        except Exception:
+            if website == "deleted":  # a retry can no longer sign in: the owner needs this line to finish it by hand
+                logger.error("website deleted account uid=%s but this server could not record or erase it", uid)
+            raise
         first = not doc.get("erased_at")
-        update = {"$set": {"state": "owner_pending" if doc["state"] == "erasing" else doc["state"], "erased_at": doc.get("erased_at") or _now()},
-                  "$inc": {"sessions_ended": ended}}
+        state = "owner_pending" if doc["state"] == "erasing" else doc["state"]
+        update = {"$set": {"state": state, "erased_at": doc.get("erased_at") or _now()}, "$inc": {"sessions_ended": ended}, "$push": {"history": {"$each": []}}}
         if first:
             update["$set"]["erased"] = erased
-            update["$push"] = {"history": {"at": _now(), "event": "rapid_fire_erased", "by": "server"}}
+            update["$push"]["history"]["$each"].append({"at": _now(), "event": "rapid_fire_erased", "by": "server"})
+        if website == "deleted" and state == "owner_pending":  # closed as the owner's "Website account deleted" press does
+            update["$set"].update({"state": "owner_completed", "completed_at": _now(), "website_purge_after": purge_after,
+                                   "note": "Deleted by the website itself; it removes the account for good after 30 days."})
+            update["$unset"] = {"active": "", "phone": "", "name": ""}
+            update["$push"]["history"]["$each"].append({"at": _now(), "event": "website_account_deleted", "by": "website"})
         doc = await db.account_deletions.find_one_and_update({"id": doc["id"]}, update, projection={"_id": 0}, return_document=ReturnDocument.AFTER)
-        logger.info("account deletion requested id=%s first=%s", doc["id"], first)
+        logger.info("account deletion requested id=%s first=%s website=%s", doc["id"], first, website)
         track_server("account_delete_requested", uid, {"source": doc.get("source", "")}, key="deletion:" + doc["id"])
         return receipt(doc)
 

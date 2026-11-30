@@ -80,8 +80,9 @@ const b=$("submit");b.disabled=true;b.textContent="Deleting…";
 try{const r=await fetch("/api/account/delete-request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,pin,confirm:"DELETE"})});const d=await r.json().catch(()=>({}));
 if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"Couldn't finish. Nothing was deleted. Please try again.");
 $("pin").value="";$("delete-form").hidden=true;const box=$("done");box.hidden=false;const due=new Date(d.due_at).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+const gone=d.website_account==="deleted";
 box.replaceChildren(Object.assign(document.createElement("p"),{textContent:"Request number"}),Object.assign(document.createElement("b"),{textContent:d.request_id}),
-Object.assign(document.createElement("p"),{textContent:"Your Rapid Fire data is deleted and you are signed out. Your website account will be deleted by "+due+". Keep the request number to ask about it."}))}
+Object.assign(document.createElement("p"),{textContent:"Your Rapid Fire data is deleted and you are signed out. "+(gone?"Your website account is deleted too.":"Your website account will be deleted by "+due+".")+" Keep the request number to ask about it."}))}
 catch(x){err.textContent=x.message||"Connection interrupted. Nothing was deleted.";b.disabled=false;b.textContent="Delete my account"}});"""
 
 

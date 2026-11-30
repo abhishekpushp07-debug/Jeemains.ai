@@ -1386,3 +1386,10 @@ iteration167_shift_tile:
 - testing_agent iteration_178: no bugs. Expected today: every test send = failed / firebase_key_missing. Real delivery needs google-services.json + FCM_SERVICE_ACCOUNT_JSON + a native build.
 - Pre-existing failures (not this work): test_iter50 native launch assets (5), test_phase2_speed server.py line count.
 
+
+
+## 30 Nov 2026 — Website sync five pockets (preview only)
+- P1 backend/question_tags.py tag_rows (named fields), P2 backend/jl_transport.py relay_headers (APP_SERVER_KEY, not set yet), P3 backend/account_deletion.py sign_in + website_delete (one-step website deletion, fallback to owner panel on 404/405/unclear, refusals erase nothing, review B/C keep website account), P4 frontend paperMinutes (180 cap, Student Choice + Misfire Mock) + Dream counts full-length Matched, P5 handoff/website_work/JEELIVE_App_Reply_30Nov.md.
+- self-check: backend 124 passed (tags, relay, deletion, review, numbers, push, choice, high chance, matched, shift papers) + deletion public API 26 passed after restart; node tests/high_chance_check.js 41/41; tsc 0; eslint clean.
+- Pre-existing failures not from this work: test_iter55_transport_media (5, also fail with changes stashed).
+- testing_agent iteration_179: no critical bugs; its suites backend/tests/test_iter179_deletion_door_t1.py 13/13, tests/t1_iter179_time_cap.py 8/8, tests/t1_iter179_smoke.py. Minor follow-ups fixed: public /delete-account page says "website account is deleted too" when website_account = deleted; Misfire Mock new screen per-subject time uses splitMinutes (adds up to the bar); shuffle subject note uses timeLabel; tag_rows merges row named fields with `tags` (tags wins per name; empty tags hides nothing); request_deletion logs an error line if the website deleted but this server could not record/erase; reply doc wording on marks. Re-run: backend 137 passed, node 41/41, tsc 0, eslint clean.

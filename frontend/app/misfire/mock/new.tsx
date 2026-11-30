@@ -15,7 +15,7 @@ import { DCard, DSheet, Pill, ScreenHeader } from "@/src/components/design";
 import { RedTabs } from "@/src/components/RedTabs";
 import { ScreenMotion } from "@/src/motion";
 import { colors, radius, space } from "@/src/theme";
-import { Counts, NONE, SHORT, SUBJECTS, Subject, minutesFor, timeLabel, totalOf } from "@/src/choice/api";
+import { Counts, NONE, SHORT, SUBJECTS, Subject, minutesFor, paperMinutes, splitMinutes, timeLabel, totalOf } from "@/src/choice/api";
 import { ChoiceHero, ON_HERO, SubjectTabs, heroStyles } from "@/src/choice/looks";
 import { StepBar, Tick } from "@/src/choice/parts";
 import { getPage, misfireKey } from "@/src/misfire/api";
@@ -89,7 +89,7 @@ export default function NewMisfireMock() {
   // A chapter unticked can leave fewer questions than were asked for: the count follows.
   useEffect(() => { if (p) setCounts((c) => { const next = { ...c }; for (const s of SUBJECTS) next[s] = Math.min(c[s], most(s)); return next; }); }, [p, picked]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const total = totalOf(counts), minutes = minutesFor(counts, per);
+  const total = totalOf(counts), minutes = paperMinutes(counts, per), share = splitMinutes(counts, per);
   const chapters = p?.[subject].chapters || [];
   const all = picked[subject] === null;
   const isOn = (name: string) => all || picked[subject]!.includes(name);
@@ -201,7 +201,7 @@ export default function NewMisfireMock() {
               </Press>
               <View style={{ flex: 1, alignItems: "center" }}>
                 <T testID="mock-count-value" w="heavy" size={22}>{counts[subject]} <T size={13} color={colors.muted}>sawaal</T></T>
-                <T testID="mock-count-time" size={12} color={colors.muted}>{counts[subject] ? `${timeLabel(minutesFor({ ...NONE, [subject]: counts[subject] }, per))} · ${counts[subject] * MARKS.correct} marks` : "Is subject se nahi"}</T>
+                <T testID="mock-count-time" size={12} color={colors.muted}>{counts[subject] ? `${timeLabel(share[subject])} · ${counts[subject] * MARKS.correct} marks` : "Is subject se nahi"}</T>
               </View>
               <Press testID="mock-count-more" disabled={counts[subject] >= most(subject)} onPress={() => setCount(subject, counts[subject] + 1)} accessibilityLabel="Ek sawaal zyada" style={[styles.step, counts[subject] >= most(subject) && styles.off]}>
                 <Icon name="plus" size={20} color={colors.onSurface} />

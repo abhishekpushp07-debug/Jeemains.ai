@@ -77,13 +77,19 @@ export const totalOf = (c: Counts) => c.Physics + c.Chemistry + c.Mathematics;
 /** The time a paper gets: every question brings its subject's minutes (Maths 3.2, Physics 2.4, Chemistry 1.6, so
  *  25 + 25 + 25 questions get 180 minutes); the sum is rounded up to a whole minute. */
 export const minutesFor = (c: Counts, per: Record<Subject, number>) => Math.ceil(Math.round(SUBJECTS.reduce((sum, s) => sum + c[s] * per[s], 0) * 1e4) / 1e4);
-/** Each subject's share of a paper's time in whole minutes that add up to exactly the paper's time (`minutesFor`):
+/** A paper's time as the student gets it (Student Choice, Misfire Mock): what its questions bring, three hours at most
+ *  (the owner's rule, 30 Nov 2026: 75 Maths questions get 180 minutes, not 240). */
+export const paperMinutes = (c: Counts, per: Record<Subject, number>) => Math.min(TEST_MAX_MINUTES, minutesFor(c, per));
+/** Each subject's share of a paper's time in whole minutes that add up to exactly the paper's time (`paperMinutes`):
  *  every subject first gets its whole minutes, then the minutes left over go to the subjects with the largest remainders
- *  (rounding each subject up on its own could add up to a minute or two more than the paper's time). */
+ *  (rounding each subject up on its own could add up to a minute or two more than the paper's time). Over three
+ *  hours, every subject's share shrinks in the same proportion. */
 export function splitMinutes(c: Counts, per: Record<Subject, number>): Counts {
-  const exact = Object.fromEntries(SUBJECTS.map(s => [s, Math.round(c[s] * per[s] * 1e4) / 1e4])) as Counts;
+  const total = paperMinutes(c, per), raw = SUBJECTS.reduce((sum, s) => sum + c[s] * per[s], 0);
+  const scale = raw > total ? total / raw : 1;
+  const exact = Object.fromEntries(SUBJECTS.map(s => [s, Math.round(c[s] * per[s] * scale * 1e4) / 1e4])) as Counts;
   const out = Object.fromEntries(SUBJECTS.map(s => [s, Math.floor(exact[s])])) as Counts;
-  let left = minutesFor(c, per) - totalOf(out);
+  let left = total - totalOf(out);
   for (const s of [...SUBJECTS].sort((a, b) => (exact[b] - Math.floor(exact[b])) - (exact[a] - Math.floor(exact[a])))) {
     if (left > 0 && exact[s] > Math.floor(exact[s])) { out[s] += 1; left -= 1; }
   }

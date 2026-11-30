@@ -7,6 +7,7 @@ with throwaway TEST-del-* players; the website PIN check is replaced by a stub, 
 """
 import asyncio
 import hashlib
+import json
 import os
 import secrets
 import time
@@ -131,19 +132,31 @@ async def seed(db, uid, rival):
 
 @pytest.fixture
 def stub_website(monkeypatch):
-    """The website PIN check, made local: a 4-digit PIN '2580' is right for any TEST-del number."""
-    users = {}
+    """The website PIN check and its own deletion door, made local: a 4-digit PIN '2580' is right for any TEST-del
+    number. The door answers `users.website` (default: not there yet, as on the live website before its deploy)."""
+    class Users(dict):
+        website = ("not_open", "")
+        asked = 0
+    users = Users()
 
-    async def check_pin(db, client, request, phone, pin):
+    async def sign_in(db, client, request, phone, pin):
         from fastapi import HTTPException
         if pin != "2580" or phone not in users:
             raise HTTPException(401, "Wrong PIN. Nothing was deleted.")
-        return users[phone]
+        return users[phone], "jl_session=stub"
+
+    async def website_delete(client, request, cookie, pin):
+        assert cookie == "jl_session=stub" and pin == "2580"
+        users.asked += 1
+        if isinstance(users.website, Exception):
+            raise users.website
+        return users.website
 
     async def end_session(client, cookie):
         return None
 
-    monkeypatch.setattr(account_deletion, "check_pin", check_pin)
+    monkeypatch.setattr(account_deletion, "sign_in", sign_in)
+    monkeypatch.setattr(account_deletion, "website_delete", website_delete)
     monkeypatch.setattr(account_deletion, "end_session", end_session)
     return users
 
@@ -275,6 +288,92 @@ def test_owner_complete_claims_first(stub_website):
         finally:
             await http.aclose()
             await client.close()
+    run(main())
+
+
+def test_website_deletes_its_own_account(stub_website):
+    """The website's door said deleted: this app's part goes too and the request closes at once (no owner step)."""
+    async def main():
+        client, db, http = await scratch()
+        uid = f"TEST-del-{uuid.uuid4().hex[:10]}"
+        phone = "6" + str(int(time.time() * 1000))[-9:]
+        stub_website[phone] = {"id": uid, "name": "Web Gone", "phone": "+91" + phone}
+        stub_website.website = ("deleted", "2026-12-30T10:00:00+00:00")
+        await db.rf_profiles.insert_one({"uid": uid, "name": "Web Gone", "coins": 3})
+        try:
+            r = await http.post("/api/account/delete-request", json={"phone": phone, "pin": "2580", "confirm": "DELETE"})
+            assert r.status_code == 200, r.text
+            receipt = r.json()
+            assert receipt["state"] == "owner_completed" and receipt["website_account"] == "deleted" and receipt["rapid_fire_erased"]
+            assert receipt["completed_at"] and stub_website.asked == 1
+            assert await db.rf_profiles.count_documents({"uid": uid}) == 0 and not await account_deletion.pending(db, uid)
+            stored = await db.account_deletions.find_one({"id": receipt["request_id"]})
+            assert "phone" not in stored and "name" not in stored and "active" not in stored and stored["phone_last4"] == phone[-4:]
+            assert stored["website_purge_after"] == "2026-12-30T10:00:00+00:00"
+            assert [(h["event"], h["by"]) for h in stored["history"]] == [("requested", "web page"), ("rapid_fire_erased", "server"), ("website_account_deleted", "website")]
+        finally:
+            await http.aclose()
+            await client.close()
+    run(main())
+
+
+def test_website_refusal_deletes_nothing(stub_website):
+    """A timed test still running (the website's 409): nothing erased here, no request made."""
+    from fastapi import HTTPException
+
+    async def main():
+        client, db, http = await scratch()
+        uid = f"TEST-del-{uuid.uuid4().hex[:10]}"
+        phone = "6" + str(int(time.time() * 1000) + 7)[-9:]
+        stub_website[phone] = {"id": uid, "name": "", "phone": phone}
+        stub_website.website = HTTPException(409, "A timed test is still running on this account. Submit it first. Nothing was deleted.")
+        await db.rf_profiles.insert_one({"uid": uid, "name": "Still Testing", "coins": 3})
+        try:
+            r = await http.post("/api/account/delete-request", json={"phone": phone, "pin": "2580", "confirm": "DELETE"})
+            assert r.status_code == 409 and "Nothing was deleted" in r.json()["detail"]
+            assert await db.rf_profiles.count_documents({"uid": uid}) == 1
+            assert await db.account_deletions.count_documents({"uid": uid}) == 0 and not await account_deletion.pending(db, uid)
+        finally:
+            await http.aclose()
+            await client.close()
+    run(main())
+
+
+def test_website_door_answers(monkeypatch):
+    """website_delete reads the website's answers: deleted, door not there, refusals, unclear."""
+    from fastapi import HTTPException
+    from jl_transport import Upstream
+    from multidict import CIMultiDict
+    from starlette.requests import Request
+    sent = []
+
+    def answer(status, body):
+        async def fake(client, method, url, *, path, params, body: bytes, headers):
+            sent.append((method, path, body, headers.get("Cookie")))
+            return Upstream(status, CIMultiDict({"retry-after": "900"}), json.dumps(answer_body).encode())
+        answer_body = body
+        monkeypatch.setattr(account_deletion, "canonical_request", fake)
+
+    request = Request({"type": "http", "method": "POST", "path": "/api/account/delete-request", "query_string": b"", "client": ("127.0.0.1", 1), "headers": []})
+
+    async def main():
+        answer(200, {"data": {"ok": True, "deleted": True, "purge_after": "2026-12-30", "days": 30}, "error": None, "meta": {"api_version": "1"}})
+        assert await account_deletion.website_delete(None, request, "jl=1", "2580") == ("deleted", "2026-12-30")
+        assert sent[-1] == ("POST", "me/account/delete", b'{"pin": "2580"}', "jl=1")
+        answer(404, {"data": None, "error": {"code": "not_found", "message": "Not found"}, "meta": {"api_version": "1"}})
+        assert await account_deletion.website_delete(None, request, "jl=1", "2580") == ("not_open", "")
+        answer(200, {"data": {"ok": True}, "error": None, "meta": {"api_version": "1"}})
+        assert await account_deletion.website_delete(None, request, "jl=1", "2580") == ("unclear", "")
+        answer(502, {"detail": "bad gateway"})
+        assert await account_deletion.website_delete(None, request, "jl=1", "2580") == ("unclear", "")
+        for status, code in ((409, 409), (403, 401), (429, 429)):
+            answer(status, {"data": None, "error": {"code": "x", "message": "Website says no."}, "meta": {"api_version": "1"}})
+            try:
+                await account_deletion.website_delete(None, request, "jl=1", "2580")
+                raise AssertionError("should refuse")
+            except HTTPException as e:
+                assert e.status_code == code and e.detail == "Website says no. Nothing was deleted."
+                assert "2580" not in e.detail
     run(main())
 
 

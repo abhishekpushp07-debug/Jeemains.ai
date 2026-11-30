@@ -13,7 +13,7 @@ import { DSheet, Pill, ScreenHeader } from "@/src/components/design";
 import { ScreenMotion } from "@/src/motion";
 import { PillRow } from "@/src/misfire/parts";
 import { colors, space } from "@/src/theme";
-import { ChapterQuestions, Question, SHORT, Subject, getChapter, makePaper, minutesFor, timeLabel, totalOf } from "@/src/choice/api";
+import { ChapterQuestions, Question, SHORT, Subject, getChapter, makePaper, paperMinutes, timeLabel, totalOf } from "@/src/choice/api";
 import { Makeup, QuestionCard, StepBar, stemWidth, useBank } from "@/src/choice/parts";
 import { SubjectTabs } from "@/src/choice/looks";
 import { choiceLoaded, chosenChapters, clearChoice, counts, hasQuestion, orderedIds, pickedCount, pickedIn, toggleQuestion, useChoice } from "@/src/choice/store";
@@ -111,7 +111,7 @@ export default function ChooseQuestions() {
           onPress={() => { setSubject(next.subject); setChapterId(next.id); }} /> : undefined} />
       {full ? <View style={{ paddingHorizontal: space.lg, paddingBottom: space.sm }}><Notice testID="choice-full" tone="warning">{full}</Notice></View> : null}
       {bank ? <StepBar testID="choice-questions-bar" big={`${n} / ${bank.max_questions} sawaal`}
-        small={n ? `${timeLabel(minutesFor(made, bank.minutes))} · ${n * bank.marks.correct} marks` : "Sawaal par tap karke chuno"} label="Paper banao" disabled={!n} onPress={() => { setError(""); setReview(true); }} /> : null}
+        small={n ? `${timeLabel(paperMinutes(made, bank.minutes))} · ${n * bank.marks.correct} marks` : "Sawaal par tap karke chuno"} label="Paper banao" disabled={!n} onPress={() => { setError(""); setReview(true); }} /> : null}
       {bank ? <DSheet testID="choice-review-sheet" visible={review} onClose={() => { if (!busy) setReview(false); }} title="Aapka paper">
         <Makeup testID="choice-review-makeup" counts={made} bank={bank} />
         <T testID="choice-review-rule" size={13} color={colors.custom_softText} style={{ lineHeight: 20 }}>

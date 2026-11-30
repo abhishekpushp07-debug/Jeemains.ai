@@ -19,7 +19,7 @@ import { Glyph } from "@/src/components/Glyph";
 import { MyPapersLine } from "@/src/components/MyPapersLine";
 import { ScreenMotion } from "@/src/motion";
 import { colors, fonts, noOutline, space, subjectColor } from "@/src/theme";
-import { Bank, SHORT, TEST_MAX_MINUTES, makePaper, minutesFor, splitOf, testMinutes, timeLabel } from "@/src/choice/api";
+import { Bank, SHORT, TEST_MAX_MINUTES, makePaper, minutesFor, paperMinutes, splitOf, testMinutes, timeLabel } from "@/src/choice/api";
 import { Makeup, useBank } from "@/src/choice/parts";
 import { ChoiceHero, ON_HERO, heroStyles } from "@/src/choice/looks";
 import { chosenChapters, pickedCount, useChoice } from "@/src/choice/store";
@@ -75,7 +75,7 @@ function RandomForm({ bank, onMade }: { bank: Bank; onMade: (paper: string) => v
     </View>
     {good ? <Makeup testID="choice-random-makeup" counts={split} bank={bank} />
       : <T testID="choice-random-range" w="semibold" size={13} color={colors.error}>{least} se {most} ke beech ginti likho.</T>}
-    {good ? <T testID="choice-random-rule" size={12.5} color={colors.muted}>Poore {n * bank.marks.correct} marks · sahi +{bank.marks.correct}, galat {bank.marks.wrong}, chhoda 0 · time {timeLabel(minutesFor(split, bank.minutes))}</T> : null}
+    {good ? <T testID="choice-random-rule" size={12.5} color={colors.muted}>Poore {n * bank.marks.correct} marks · sahi +{bank.marks.correct}, galat {bank.marks.wrong}, chhoda 0 · time {timeLabel(paperMinutes(split, bank.minutes))}</T> : null}
     {error ? <Notice testID="choice-random-error" tone="error">{error}</Notice> : null}
     <Pill testID="choice-random-make" size="lg" icon="creation" label="Random mock banao" busy={busy} disabled={!good} onPress={make} style={good ? undefined : styles.off} />
   </>;

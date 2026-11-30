@@ -143,9 +143,12 @@ def _values(value) -> list:
 
 def tag_rows(row) -> list:
     """One question's tags as [(name, [values])], in the order sent. A name is letters, digits and _ ("NCERT line" is
-    read as ncert_line); a hidden name, an odd name or an empty value is left out."""
+    read as ncert_line); a hidden name, an odd name or an empty value is left out. They come under `tags`
+    ({name: value}); the website's door of 30 Nov 2026 gives its six named fields (topic, subtopic, concept, type, skill,
+    source) and may give them on the question's row itself: then those six are read from the row (nothing else of it)."""
     out = []
-    for raw, value in (row.get("tags") if isinstance(row.get("tags"), dict) else {}).items():
+    tags = {**{n: row[n] for n in NAMES if n in row}, **(row["tags"] if isinstance(row.get("tags"), dict) else {})}
+    for raw, value in tags.items():
         name = re.sub(r"[\s-]+", "_", raw.strip().lower()) if isinstance(raw, str) else ""
         if not NAME.match(name) or name in HIDDEN or NAMES.get(name, {}).get("hide") or any(name == n for n, _ in out):
             continue
