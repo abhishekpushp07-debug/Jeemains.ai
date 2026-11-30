@@ -43,7 +43,8 @@ function Tile({ icon, label, sub, badge, onPress, testID, delay, disabled, narro
     <Glitter radius={20} sparkles={2} inner={styles.tileInner}><LinearGradient colors={[arena.panelHi, arena.panel]} style={styles.tileFace}>
       <View pointerEvents="none" style={styles.tileGloss} />
       <Alive kind="hop" delay={delay}><GameIcon name={icon} size={narrow ? 52 : 60} /></Alive>
-      <T w="heavy" size={narrow ? 11.5 : 13} color={arena.text} numberOfLines={narrow ? 2 : 1} style={styles.center}>{label}</T>
+      {/* A long name ("PHY CHEM MATHS") is written a little smaller, and may take two lines on a small phone. */}
+      <T w="heavy" size={label.length > 12 ? (narrow ? 10.5 : 11.5) : narrow ? 11.5 : 13} color={arena.text} numberOfLines={narrow || label.length > 12 ? 2 : 1} style={styles.center}>{label}</T>
       <T testID={`${testID}-sub`} w="bold" size={10.5} color={arena.aqua} numberOfLines={1}>{sub}</T>
     </LinearGradient></Glitter>
     {badge ? <Badge n={badge} testID={`${testID}-badge`} style={styles.tileBadge} /> : null}
@@ -103,7 +104,7 @@ export function LobbyTab() {
             <PhoenixDiamond width={Math.min(width * 0.52, 240, width - 32 - (narrow ? 136 : 152) - 4)} color={topGem(prof.data?.diamonds)} breathe testID="rf-phoenix" />
             <Twinkles spots={[[14, 18, 16], [86, 24, 13], [50, 6, 11], [24, 78, 10], [80, 74, 12]]} />
           </View>
-          <Sticker testID="rf-weak-cards" icon="target" label="Weak cards" badge={weakCards} delay={1900} narrow={narrow} onPress={() => setSheet("weak")} />
+          <Sticker testID="rf-weak-cards" icon="target" label="Revision cards" badge={weakCards} delay={1900} narrow={narrow} onPress={() => setSheet("weak")} />
         </View>
         {/* Quick Play: a teal key like the first PLAY button. Subjects, chapters and the 30/50/100 cards are chosen on the next screen, and PLAY starts there. */}
         <Ribbon testID="rf-chapter-picker" label="Quick Play" tone="teal" onPress={() => setSheet("chapters")} />
@@ -112,7 +113,7 @@ export function LobbyTab() {
 
       <View style={styles.tiles}>
         <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => router.push(go.challenge())} />
-        <Tile testID="rf-duel-ai" icon="rival" label="Practice Rival" sub="No waiting" delay={1300} narrow={narrow} disabled={!can} onPress={() => start("ai")} />
+        <Tile testID="rf-duel-ai" icon="rival" label="PHY CHEM MATHS" sub="Revision" delay={1300} narrow={narrow} disabled={!can} onPress={() => start("ai")} />
         <Tile testID="rf-start-button" icon="bolt" label="Solo Sprint" sub={`${chosen} cards · ${CARD_SECONDS} s`} delay={2300} narrow={narrow} disabled={!can} onPress={() => start("solo")} />
       </View>
 

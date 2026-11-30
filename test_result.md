@@ -1393,3 +1393,8 @@ iteration167_shift_tile:
 - self-check: backend 124 passed (tags, relay, deletion, review, numbers, push, choice, high chance, matched, shift papers) + deletion public API 26 passed after restart; node tests/high_chance_check.js 41/41; tsc 0; eslint clean.
 - Pre-existing failures not from this work: test_iter55_transport_media (5, also fail with changes stashed).
 - testing_agent iteration_179: no critical bugs; its suites backend/tests/test_iter179_deletion_door_t1.py 13/13, tests/t1_iter179_time_cap.py 8/8, tests/t1_iter179_smoke.py. Minor follow-ups fixed: public /delete-account page says "website account is deleted too" when website_account = deleted; Misfire Mock new screen per-subject time uses splitMinutes (adds up to the bar); shuffle subject note uses timeLabel; tag_rows merges row named fields with `tags` (tags wins per name; empty tags hides nothing); request_deletion logs an error line if the website deleted but this server could not record/erase; reply doc wording on marks. Re-run: backend 137 passed, node 41/41, tsc 0, eslint clean.
+
+## 30 Nov 2026 late night — small pockets (preview)
+- plan.md P1–P4 text changes (GetReady %, ENTER, Revision cards, PHY CHEM MATHS / Revision) — screenshot-verified (DOM text + 320/360/390 tile heights equal); eslint clean, tsc 0.
+- backend/tests/test_website_namune.py 3 passed; node tests/website_namune_check.js 7/7.
+- Target mocks (Bloodline/WingFire): NOT started (owner: last).

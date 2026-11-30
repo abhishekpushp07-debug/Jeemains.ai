@@ -1727,3 +1727,15 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - **Pocket A (reply):** `handoff/website_work/JEELIVE_App_Reply_30Nov_Evening.md`. It marks every website line done / owner / website, and asks the website to send `level: "medium"` itself on PYQ/BITSAT questions that have no level. Owner's call: the app invents no level, so the old "Not rated → Medium" pocket was dropped.
 - **Pocket B (freshness):** `backend/question_tags.py` SITE_EVERY 300 → 30, route Cache-Control max-age 60 → 30. A card leaves phones ~90 s after "Wapas lo" (2 min at most). Test: test_the_websites_highlight_cards_as_it_sends_them.
 - Previews NOT joined (owner: "Abhi nahi"). App's own TAGS switch is still "off" for production; tags and cards reach phones only when the owner turns it on (owner decision).
+
+## 30 Nov 2026 (IST, late night) — website's final message saved + priority pockets
+- Website message + sync pack saved: `memory/WEBSITE_UPDATE_2026-11-30_NIGHT.md`; pack copied read-only to `handoff/website_to_app/` (README, 01–04, namuna/ 7 JSON).
+- **Owner: Bloodline / WingFire (Target mocks, plan/plan.md Pockets 5–8) is built at the very END. Nothing built for it.**
+- plan.md Pockets 1–4 done + checked on screen (preview):
+  - GetReady says "Paper taiyaar ho raha hai" + % (no picture count; src/components/player/GetReady.tsx).
+  - The tab bar label is "ENTER" (iOS native tab "Enter", screen reader "Enter Rapid Fire").
+  - The lobby sticker and the sheet title are "Revision cards" (also the DailyMisses note).
+  - The middle tile is "PHY CHEM MATHS / Revision". A long label is written smaller and may take 2 lines; the 3 tiles stay equal height (checked at 320/360/390).
+- Website's 7 real answers read by the app's own code: backend/tests/test_website_namune.py (3 tests: tags on chapter/choice/misfire/high chance + cards, Matched shift) and tests/website_namune_check.js (7 checks: card level, PYQ medium with difficulty_source none, never "Not rated"). All pass, no change needed.
+- 10.3 (result version) concluded: kept copies use score_version=original, which the website never changes (revisions are separate grade_versions chips; the online result also opens on Original). No change needed.
+- Open owner decisions: Matched in Dream at ~68+/75 (same as other mocks) or exactly 75; class_level null → the app uses its own list, the website shows it under "Sab" only.

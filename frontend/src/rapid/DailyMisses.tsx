@@ -79,7 +79,7 @@ export function DailyMisses({ result, uid }: { result: DailyResult; uid: string 
     </View>}
     ListFooterComponent={items ? <View style={styles.foot}>
       {sealed ? <Note testID="rf-daily-misses-sealed">{cards(sealed)} you did not reach {sealed === 1 ? "is" : "are"} not shown. All of India plays the same cards today, so their answers stay sealed.</Note> : null}
-      {wrong + timed ? <Note testID="rf-daily-misses-weak">Wrong and timed-out cards are also kept in Weak cards in the lobby. Get one right there to clear it.</Note> : null}
+      {wrong + timed ? <Note testID="rf-daily-misses-weak">Wrong and timed-out cards are also kept in Revision cards in the lobby. Get one right there to clear it.</Note> : null}
     </View> : undefined} />;
 }
 

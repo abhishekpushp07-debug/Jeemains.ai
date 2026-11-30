@@ -58,12 +58,12 @@ export function WeakSheet({ visible, onClose, chapters, topics }: { visible: boo
 
   return <Modal visible={visible} transparent animationType={reduced ? "none" : "slide"} onRequestClose={onClose} statusBarTranslucent>
     <View style={styles.scrim}>
-      <Pressable testID="rf-weak-sheet-backdrop" onPress={onClose} accessibilityLabel="Close weak cards" style={styles.flex} />
+      <Pressable testID="rf-weak-sheet-backdrop" onPress={onClose} accessibilityLabel="Close revision cards" style={styles.flex} />
       <View testID="rf-weak-sheet" style={[styles.sheet, { paddingBottom: insets.bottom + 12 }]}>
         <View style={styles.handle} />
         <View style={styles.head}>
           <View style={styles.flex}>
-            <GoldTitle size={20} testID="rf-weak-title">Weak cards</GoldTitle>
+            <GoldTitle size={20} testID="rf-weak-title">Revision cards</GoldTitle>
             <T testID="rf-weak-summary" w="bold" size={12} color={arena.aqua} numberOfLines={1}>
               {!rows ? "Finding your missed cards…" : cards ? `${plural(cards, "card")} to recover · ${plural(rows.length, "chapter")}` : "Nothing to recover right now"}
             </T>

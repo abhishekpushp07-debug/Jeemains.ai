@@ -70,7 +70,7 @@ export function GetReady({ attempt, seconds, loaded, onBegin, onLeave }: {
         <View style={styles.loadRow}>
           {ready ? <Icon name="check-circle" size={17} color={colors.success} /> : <ActivityIndicator size="small" color={colors.brandPrimary} />}
           <T testID="get-ready-load-text" w="bold" size={13} color={ready ? colors.success : colors.onSurface} style={styles.grow}>
-            {ready ? "Whole paper loaded" : `Loading your paper · ${loaded.done} / ${loaded.total} pictures`}
+            {ready ? "Whole paper loaded" : "Paper taiyaar ho raha hai"}
           </T>
           <T testID="get-ready-load-percent" w="mono" size={13} color={ready ? colors.success : colors.onSurface}>{percent}%</T>
         </View>
