@@ -27,9 +27,11 @@ SHARE_LINK_BASE = (os.environ.get("JEELIVE_SHARE_LINK_BASE") or f"{APP_API}/j").
 SITE = os.environ["JEELIVE_SITE_URL"]
 SESSION_COOKIE = "access_token"
 
-RANK_GET = {"meta", "colleges", "target/bitsat", "cutoff/options"}
+RANK_X = {"adv", "wb"}   # JEE Advanced and WBJEE (2026 counselling): the app server's /rank/x/{exam}/... tools
+RANK_GET = {"meta", "colleges", "target/bitsat", "cutoff/options", *(f"x/{e}/meta" for e in RANK_X)}
 RANK_POST = {"estimate", "percentile", "predict", "college", "bitsat", "comedk", "comedk/college",
-             "target/jee", "target/comedk", "compare", "compare/colleges", "cutoff"}
+             "target/jee", "target/comedk", "compare", "compare/colleges", "cutoff",
+             *(f"x/{e}/{t}" for e in RANK_X for t in ("estimate", "predict", "college", "branch", "compare"))}
 RANK_PDF = {"pdf/jee", "pdf/comedk", "pdf/bitsat", "pdf/target/jee", "pdf/target/comedk", "pdf/target/bitsat", "pdf/saved", "pdf/cutoff"}
 
 STATIC_TTL = 600

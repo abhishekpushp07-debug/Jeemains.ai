@@ -164,7 +164,8 @@ async def main():
     check('D. a pair the AI checked: passed with its revision; the stale revision again 409', r1.status_code == 200 and r2.status_code == 409, (err(r1), r2.status_code))
     check('D. a student cannot decide', (await decide(kid, 'M01-Q01', q3, 'CONFIRMED')).status_code == 403)
     r = await decide(own, 'M01-Q04', 'TEST-no-such-real', 'CONFIRMED')
-    check('D. an unknown question is 404', r.status_code == 404, r.text[:200])
+    r2 = await decide(own, 'M01-Q04', 'TEST-no-such-real', 'CONFIRMED', 3)
+    check('D. an unknown question is 404, with or without a revision', r.status_code == 404 and r2.status_code == 404, (r.text[:200], r2.status_code))
 
     # E. X% se upar sab pass
     r = await own.post(M + '/review/pass-above', json={'min': 40, 'mock': 1})
@@ -175,6 +176,9 @@ async def main():
     check('E. the table says it: Q1 Q51 Q7 Q26 passed, Q2 still open', [v[k]['status'] for k in ('M01-Q01', 'M01-Q51', 'M01-Q07', 'M01-Q26', 'M01-Q02')]
           == ['CONFIRMED'] * 4 + ['SUGGESTED'], {k: x['status'] for k, x in v.items()})
     check('E. under 20 is refused', (await own.post(M + '/review/pass-above', json={'min': 19})).status_code == 422)
+    r = await own.post(M + '/review/pass-above', json={'min': 20, 'hi': 30})
+    check('E. the filter\'s top is kept: 20% up to 30% passes nothing (Q2 at 35 and mock 2 Q1 at 50 stay open)', r.status_code == 200 and r.json()['passed'] == 0
+          and by_card((await get(own, '/review', mock=1))['items'])['M01-Q02']['status'] == 'SUGGESTED', r.text[:200])
 
     # F. one pair side by side
     p = await get(own, '/pair', card='M01-Q01', real=q3)

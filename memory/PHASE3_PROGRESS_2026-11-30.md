@@ -30,3 +30,9 @@
 - Fixed while testing: Jaanch crashed when switching "Bina jodi wale" (old rows drawn in the new mode); "Khud jodo" pair could lose to a tags pair of the same card; registering a paper did not clear the count cache (rehearsal said "doosra paper" for 10 s).
 - Tests: `tests/matched_machine_iso280.py` 56/56; `tests/matched_pairs_iso268.py` 30/30; UI `tests/runners/machine_ui.sh` (bridge 127.0.0.1:8800) 28/28 desk + 390 px. The old walk `tests/ui_matched_pairs268.py` still looks for the old count's breakdown on the tile (removed by charan 10: the tile now shows the pair count).
 - Not seen on real data: no real 2027 paper; the pack's rehearsal file not uploaded in preview; no paid AI call made (both models scripted).
+
+### Charan 10 testing-agent run — test_reports/iteration_245.json
+- Baselines 56/56, 30/30, walk 28/28; T1 `tests/matched_machine_adv_t1_281.py` 41/43, T1 walk `tests/ui_matched_machine_t1_281.py` 16/16.
+- MEDIUM (fixed): a passed "Khud jodo" pair the AI later scored under 20 vanished from the count and every Jaanch list. Now the owner's own pair stays counted at 20% (by "Owner") and the owner gets an issue "Aapki khud jodi ko AI ne X% diya…".
+- Minor (fixed): decide on an unknown real with a revision now 404 (was 409); bulk "X% se upar sab pass" now keeps the % range top (`hi`) and is hidden on the "Pass" filter; Settings checks bar 20–100 in words; count cache also cleared after card edits, import apply, Jod, and the AI's deep checks; second checker skips pairs the owner graded "Not a match"; report cells guard leading tab/CR; Jaanch ignores late (stale) list answers; Khud jodo input wider on mobile.
+- Re-run after fixes: iso280 57/57, iso268 30/30, adv_t1_281 43/43, machine_ui 28/28, machine_ui_t1 16/16.

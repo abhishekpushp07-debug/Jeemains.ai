@@ -52,7 +52,9 @@ def pct_of(checked, tags, hand=False):
             return max(tags, LOWEST), 'owner'
         return (tags, 'tags') if tags else None
     score = whole(checked[0])
-    return (tags, 'tags') if tags > score and not checked[1] else (score, 'ai')
+    if tags > score and not checked[1]:
+        return tags, 'tags'
+    return (LOWEST, 'owner') if hand and score < LOWEST else (score, 'ai')   # the owner's own pair stays counted (an issue tells them)
 
 
 def choose(cands):
@@ -132,10 +134,11 @@ def cands_of(c, b, d):
             continue
         r, rp, rw = b['reals'][rid]
         t = rung(paths, rp) if r.get('subject') == subject else None
-        got = pct_of(mine.get(rid), tag_pct(t, G.similarity(words, rw)) if t else 0, rid in hands)
+        own = (c['_id'], rid) in d['own']
+        got = pct_of(mine.get(rid), tag_pct(t, G.similarity(words, rw)) if t else 0, own)
         if got:
             p = b['papers'][r['paper']]
-            out.append((*got, c['_id'], rid, (c['q'], p.get('date') or '', p.get('shift') or 0, r.get('number') or 0, rid), (c['_id'], rid) in d['own']))
+            out.append((*got, c['_id'], rid, (c['q'], p.get('date') or '', p.get('shift') or 0, r.get('number') or 0, rid), own))
     return out
 
 

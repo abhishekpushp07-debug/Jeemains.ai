@@ -1,8 +1,11 @@
 from datetime import datetime, timedelta
 from fastapi import APIRouter, Depends
+from .analysis import rank_at
+from .analysis_rules import VERSION
 from .auth import current
 from .db import attempts, now
 from .live_series import SERIES_ID, FIRST, LAST, TOTAL, IST, window
+from . import class_stats, test_accounts
 
 router = APIRouter(prefix='/api/series/all-india-jee', tags=['Personal series streak'])
 CUPS = [(7, 'Bronze', 'First week'), (15, 'Silver', 'Finding rhythm'),
@@ -70,3 +73,36 @@ async def progress(u=Depends(current)):
     active = await attempts.find({**match, 'status': 'active', 'submitted_at': None},
                                  {'_id': 0, 'id': 1, 'series_date': 1, 'deadline': 1}).limit(TOTAL).to_list(TOTAL)
     return {'user_id': u['id'], **streak_progress(rows, active, t)}
+
+
+@router.get('/my-days')
+async def my_days(u=Depends(current)):
+    """Day by day in one answer: your Rank on each released live day whose leaderboard is ready (the day leaderboard's own numbers)."""
+    t = now()
+    if u.get('access_type') != 'unverified_phone':
+        return {'series_id': SERIES_ID, 'days': [], 'updated_at': t}
+    dates = [(FIRST + timedelta(days=i)).isoformat() for i in range(TOTAL)]
+    rows = await attempts.find({'user_id': u['id'], 'series_id': SERIES_ID, 'mode': 'series_live', 'status': 'completed', 'series_date': {'$in': dates},
+                                'competition_end': {'$lte': t}, 'parent_attempt': None},
+                               {'_id': 0, 'id': 1, 'series_date': 1, 'set_id': 1, 'version': 1, 'pack_id': 1, 'rules': 1, 'mode': 1,
+                                'class_indexed': 1, 'summary.maximum': 1}).sort('submitted_at', 1).limit(300).to_list(300)
+    first = {}
+    for a in rows:
+        first.setdefault(a['series_date'], a)
+    cids = {d: a.get('class_indexed') or class_stats.class_id(a) for d, a in first.items()}
+    heads = {h['_id']: h async for h in class_stats.stats.find({'_id': {'$in': list(cids.values())}}, {'scores': 1, 'n': 1, 'computed_at': 1, 'rules_version': 1, 'left_out': 1})}
+    mine = {e['cohort_id']: e async for e in class_stats.entries.find({'_id': {'$in': [c + ':' + u['id'] for c in cids.values()]}},
+                                                                      {'_id': 0, 'cohort_id': 1, 'attempt_id': 1, 'score': 1, 'updated_at': 1})}
+    others = await test_accounts.others(u['id'])
+    days = []
+    for d in sorted(first):
+        head, e = heads.get(cids[d]), mine.get(cids[d])
+        if not head or not head.get('computed_at') or head.get('rules_version') != VERSION or not e or e['updated_at'] > head['computed_at']:
+            continue   # this day's leaderboard is not ready for you yet
+        hidden = await class_stats.still_in(head, cids[d], others) if others else []
+        rank = rank_at(head, e['score']).get('rank')
+        if not rank:
+            continue
+        days.append({'day': dates.index(d) + 1, 'date': d, 'attempt_id': e['attempt_id'], 'rank': rank - sum(1 for s in hidden if s > e['score']),
+                     'n': head['n'] - len(hidden), 'score': e['score'], 'maximum': (first[d].get('summary') or {}).get('maximum')})
+    return {'series_id': SERIES_ID, 'days': days, 'updated_at': t}

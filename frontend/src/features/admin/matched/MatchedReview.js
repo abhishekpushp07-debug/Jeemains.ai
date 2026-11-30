@@ -43,21 +43,22 @@ function Unpaired({r,done}){
 
 function Bulk({f,done}){
  const [x,setX]=useState('60'),[sure,setSure]=useState(false),[busy,setBusy]=useState(false);
- const go=async()=>{setBusy(true);try{const r=await post('/admin/matched/review/pass-above',{min:+x||60,mock:f.mock?+f.mock:null,paper:f.paper,subject:f.subject});toast.success(r.message);done();}catch(e){toast.error(e.message);}finally{setBusy(false);setSure(false);}};
+ const lo=Math.max(+x||60,+f.lo||0),hi=f.hi===''?100:Math.max(20,+f.hi);
+ const go=async()=>{setBusy(true);try{const r=await post('/admin/matched/review/pass-above',{min:lo,hi,mock:f.mock?+f.mock:null,paper:f.paper,subject:f.subject});toast.success(r.message);done();}catch(e){toast.error(e.message);}finally{setBusy(false);setSure(false);}};
  return <div className="mt-row mt-bulk" data-testid="review-bulk"><input inputMode="numeric" value={x} onChange={e=>{setX(num(e.target.value,100));setSure(false);}} aria-label="Pass ka %" data-testid="review-bulk-pct"/>
   {!sure?<button type="button" className="ch-btn ghost" disabled={!x||+x<20} onClick={()=>setSure(true)} data-testid="review-bulk-start">{x||'—'}% se upar sab pass</button>
-   :<><span className="ch-muted">Filter ke andar {x}% ya upar ki saari khuli jodiyan pass hongi.</span><button type="button" className="ch-btn" disabled={busy} onClick={go} data-testid="review-bulk-confirm">Haan, pass karo</button><button type="button" className="ch-btn ghost" onClick={()=>setSure(false)} data-testid="review-bulk-cancel">Chhodo</button></>}</div>;
+   :<><span className="ch-muted" data-testid="review-bulk-say">Filter ke andar {lo}%{hi<100?` se ${hi}%`:' ya upar'} ki saari khuli jodiyan pass hongi.</span><button type="button" className="ch-btn" disabled={busy} onClick={go} data-testid="review-bulk-confirm">Haan, pass karo</button><button type="button" className="ch-btn ghost" onClick={()=>setSure(false)} data-testid="review-bulk-cancel">Chhodo</button></>}</div>;
 }
 
 export default function MatchedReview(){
  const [f,setF]=useState({mock:'',paper:'',subject:'',lo:'',hi:'',status:'',unpaired:false}),[page,setPage]=useState(1),[d,setD]=useState(null),[error,setError]=useState(''),[tick,setTick]=useState(0),[busy,setBusy]=useState(false),[open,setOpen]=useState(null);
  const set=(k,v)=>{setF(x=>({...x,[k]:v}));setPage(1);};
  const reload=useCallback(()=>setTick(t=>t+1),[]);
- useEffect(()=>{const t=setTimeout(()=>{const p=new URLSearchParams({page});Object.entries(f).forEach(([k,v])=>{if(v!==''&&v!==false)p.set(k,v);});
-  api('/admin/matched/review?'+p).then(x=>{setD({...x,unpaired:f.unpaired});setError('');}).catch(e=>setError(e.message));},250);return()=>clearTimeout(t);},[f,page,tick]);
+ useEffect(()=>{let live=true;const t=setTimeout(()=>{const p=new URLSearchParams({page});Object.entries(f).forEach(([k,v])=>{if(v!==''&&v!==false)p.set(k,v);});
+  api('/admin/matched/review?'+p).then(x=>{if(live){setD({...x,unpaired:f.unpaired});setError('');}}).catch(e=>{if(live)setError(e.message);});},250);return()=>{live=false;clearTimeout(t);};},[f,page,tick]);
  const act=async(r,status)=>{setBusy(true);try{await post('/admin/matched/review/decide',{card:r.card,real:r.real,status,expected_revision:r.pair?r.revision:null});toast.success(status==='CONFIRMED'?'Pass':status==='REMOVED'?'Hata di':'Wapas khuli');reload();}catch(e){toast.error(e.message);reload();}finally{setBusy(false);}};
  return <div data-testid="matched-review"><p className="ch-muted">Ginti mein aayi har jodi, sabse zyada % pehle. "Hatao" ki hui jodi kahin nahi gini jaati, tags se bhi nahi. Bina jodi wale real sawaal par AITS ID likh kar "Khud jodo": AI use ek baar jaanchta hai.</p>
-  <Filters f={f} set={set} papers={d?.papers||[]}/>{!f.unpaired&&f.status!=='removed'&&<Bulk f={f} done={reload}/>}<ErrorBox error={error}/>
+  <Filters f={f} set={set} papers={d?.papers||[]}/>{!f.unpaired&&!['removed','passed'].includes(f.status)&&<Bulk f={f} done={reload}/>}<ErrorBox error={error}/>
   {!d||d.unpaired!==f.unpaired?<p className="ch-muted"><Loader2 size={15} className="spin"/>…</p>:<>
    <p className="ch-muted" data-testid="review-total">{d.total} {d.unpaired?'real sawaal bina jodi':'jodiyan'}</p>
    <ul className="mt-list" data-testid="review-list">{d.items.map(r=>d.unpaired?<Unpaired key={r.real} r={r} done={reload}/>:<Row key={r.card+r.real} r={r} act={act} see={setOpen} busy={busy}/>)}</ul>

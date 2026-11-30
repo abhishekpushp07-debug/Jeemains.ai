@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState } from 'react';
 import { ArrowRight, Check, ChevronRight, ChevronUp, Download, Hand, Loader2, Pencil, Plus, Target, CheckCheck, BarChart3 } from 'lucide-react';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '../ui/sheet';
-import { downloadPdf, fmt, TAG, KIND, shareWhatsApp } from './rankApi';
+import { downloadPdf, fmt, TAG, KIND, shareWhatsApp, sharePdf } from './rankApi';
 
 /** The open tool (name, icon): its form panel wears the tool's colour band. */
 export const ToolCtx = createContext(null);
@@ -95,11 +95,14 @@ export function RankCard({ testId, badge, eyebrow, big, caps, gem, rule, smalls 
   </article>;
 }
 
-export function PdfButton({ path, body, filename, label = 'PDF download', testId }) {
+export function PdfButton({ path, body, filename, label = 'PDF download', testId, caption, onDone }) {
   const [busy, setBusy] = useState(false), [err, setErr] = useState('');
-  const go = async () => { setBusy(true); setErr(''); try { await downloadPdf(path, body, filename); } catch (e) { setErr(e.message); } finally { setBusy(false); } };
-  return <span className="rk-pdf-wrap"><button type="button" className="rk-ghost" onClick={go} disabled={busy} data-testid={testId}>
-    {busy ? <Loader2 className="spin" size={16} /> : <Download size={16} />}{label}</button>{err ? <small className="rk-problem">{err}</small> : null}</span>;
+  const go = async () => {
+    setBusy(true); setErr('');
+    try { await (caption ? sharePdf(path, body, filename, caption) : downloadPdf(path, body, filename)); onDone?.(); } catch (e) { setErr(e.message); } finally { setBusy(false); }
+  };
+  return <span className="rk-pdf-wrap"><button type="button" className={caption ? 'rk-wa' : 'rk-ghost'} onClick={go} disabled={busy} data-testid={testId}>
+    {busy ? <Loader2 className="spin" size={16} /> : <Download size={16} />}{label}</button>{err ? <small className="rk-problem" data-testid={testId + '-error'}>{err}</small> : null}</span>;
 }
 
 export const WaButton = ({ text, testId, label = 'WhatsApp par bhejo' }) => <button type="button" className="rk-wa" onClick={() => shareWhatsApp(text)} data-testid={testId}>

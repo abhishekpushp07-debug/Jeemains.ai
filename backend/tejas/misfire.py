@@ -29,7 +29,7 @@ def entry(a, q, subject, chapter, delivered):
             'subject': subject, 'chapter': chapter, 'number': q.get('number'), 'outcome': q['outcome'], 'lost': lost_marks(q, a['rules']),
             'your_answer': str(q.get('response') or ''), 'type': q['type'], 'accepted': [str(x) for x in (q.get('accepted_answers') or [q.get('answer')]) if x is not None],
             'question': shown, 'solution_count': len(q.get('s_refs', [])), 'solution_text': '' if q.get('render_mode') == 'source' else str(q.get('solution') or '')[:4000],
-            'at': a.get('submitted_at') or now(), 'status': 'open', 'tries': 0, 'created_at': now()}
+            'at': a.get('submitted_at') or now(), 'status': 'open', 'tries': 0, 'created_at': now(), 'kind': a.get('test_kind') or ''}
 
 
 async def take(a, delivered):
@@ -60,17 +60,19 @@ async def sync(u):
     from .canonical import database_now
     recent = await attempts.find({'user_id': u['id'], 'status': 'completed', 'mode': {'$nin': ['preview', 'retry']}, 'set_deleted': {'$ne': True},
                                   'test_kind': {'$ne': 'misfire'}},  # a Misfire Mock never adds to the list or the chapter report
-                                 {'_id': 0, 'id': 1, 'series_id': 1, 'competition_end': 1}).sort('submitted_at', -1).limit(300).to_list(300)
+                                 {'_id': 0, 'id': 1, 'series_id': 1, 'competition_end': 1, 'grading_status': 1}).sort('submitted_at', -1).limit(300).to_list(300)
     ids = [r['id'] for r in recent]
     done = {r['_id'] for r in await synced.find({'_id': {'$in': ids}}, {'_id': 1}).to_list(len(ids))}
     t = await database_now()
     # A live paper still inside its window is passed over (cheaply) until its answers are released.
     todo = [r['id'] for r in recent if r['id'] not in done and not answers_sealed(r, t)]
-    # Only graded papers (a ledger here or on the paper): ungraded or failed ones never take a slot or count as waiting.
+    # Only graded papers (a ledger here or on the paper) take a slot; one still being graded counts as waiting, a failed one never does.
     graded = {x['id'] for x in await db.tejas_ledgers.find({'id': {'$in': todo}}, {'_id': 0, 'id': 1}).to_list(len(todo))}
     graded |= {x['id'] for x in await attempts.find({'id': {'$in': todo}, 'ledger': {'$exists': True}}, {'_id': 0, 'id': 1}).to_list(len(todo))}
+    queued = {r['id'] for r in recent if r.get('grading_status') == 'queued'}
+    grading = sum(1 for i in todo if i not in graded and i in queued)
     todo = [i for i in todo if i in graded]
-    took = pending = 0
+    took = 0
     # Papers still being graded return False and are passed over, so they never hold up newer papers.
     for aid in todo[:BATCH * 3]:
         if took >= BATCH:
@@ -84,19 +86,27 @@ async def sync(u):
         if taken:
             took += 1
             await synced.update_one({'_id': aid}, {'$set': {'user_id': u['id'], 'at': now()}}, upsert=True)
-        else:
-            pending += 1
     try:
         from .misfire_mock import settle_waiting
         await settle_waiting(u)
     except Exception:  # noqa: BLE001  the list never fails for it; tried again on the next visit
         pass
-    return max(0, len(todo) - took - pending)
+    return max(0, len(todo) - took) + grading
+
+
+async def kinds_of(u):
+    """Rows kept before the paper's kind was written take it from their attempt, once (a gone attempt gets '')."""
+    ids = (await misfires.distinct('attempt_id', {'user_id': u['id'], 'kind': {'$exists': False}}))[:300]
+    if not ids:
+        return
+    found = {a['id']: a.get('test_kind') or '' async for a in attempts.find({'id': {'$in': ids}, 'user_id': u['id']}, {'_id': 0, 'id': 1, 'test_kind': 1})}
+    for aid in ids:
+        await misfires.update_many({'user_id': u['id'], 'attempt_id': aid, 'kind': {'$exists': False}}, {'$set': {'kind': found.get(aid, '')}})
 
 
 def view(m):
     out = {k: m.get(k) for k in ('attempt_id', 'question_id', 'title', 'exam', 'subject', 'chapter', 'number', 'outcome', 'lost', 'your_answer', 'type',
-                                 'question', 'solution_count', 'status', 'tries', 'last_correct', 'at')}
+                                 'question', 'solution_count', 'status', 'tries', 'last_correct', 'at', 'kind')}
     out['id'], out['chapter'] = m['_id'], CN.plain(out.get('chapter'))
     shown = out.get('question') or {}
     if shown.get('render_mode') == 'source' and shown.get('accessible_text'):  # rows kept before the 'Source' line was hidden
@@ -119,9 +129,11 @@ async def summary(u=Depends(current)):
 
 @router.get('/misfire')
 async def listing(status: str = Query('open', pattern='^(open|fixed)$'), subject: str = Query('', max_length=80), chapter: str = Query('', max_length=200),
-                  page: int = Query(1, ge=1, le=500), u=Depends(current)):
+                  kind: str = Query('', pattern='^[a-z_]{0,20}$'), page: int = Query(1, ge=1, le=500), u=Depends(current)):
     waiting = await sync(u)
-    where = {'user_id': u['id'], 'status': status, **({'subject': subject} if subject else {}), **({'chapter': CN.matching(chapter)} if chapter else {})}
+    await kinds_of(u)
+    where = {'user_id': u['id'], 'status': status, **({'subject': subject} if subject else {}), **({'chapter': CN.matching(chapter)} if chapter else {}),
+             **({'kind': kind} if kind else {})}
     total = await misfires.count_documents(where)
     rows = await misfires.find(where).sort([('at', -1), ('number', 1)]).skip((page - 1) * PAGE).limit(PAGE).to_list(PAGE)
     chapters = await misfires.aggregate([{'$match': {'user_id': u['id'], 'status': status, **({'subject': subject} if subject else {})}},
@@ -130,7 +142,9 @@ async def listing(status: str = Query('open', pattern='^(open|fixed)$'), subject
     for c in chapters:
         if CN.plain(c['_id']):
             one[CN.plain(c['_id'])] += c['n']
+    kinds = await misfires.aggregate([{'$match': {'user_id': u['id'], 'status': status}}, {'$group': {'_id': '$kind', 'n': {'$sum': 1}}}, {'$sort': {'n': -1}}]).to_list(20)
     return {'items': [view(m) for m in rows], 'total': total, 'page': page, 'pages': max(1, -(-total // PAGE)), 'waiting': waiting,
+            'kinds': [{'kind': k['_id'], 'count': k['n']} for k in kinds if k['_id']],
             'chapters': [{'name': n, 'count': c} for n, c in sorted(one.items(), key=lambda x: (-x[1], x[0]))[:60]]}
 
 

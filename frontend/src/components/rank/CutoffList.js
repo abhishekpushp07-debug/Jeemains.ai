@@ -2,7 +2,7 @@
 // cut-off in small boxes (green = the student's rank is inside that round, amber = on the edge), 25 at a time, and the nearest misses.
 import React, { useState } from 'react';
 import { ArrowDown, ArrowUp, Check, Plus } from 'lucide-react';
-import { fmt, fmtRange, KIND, LEVEL, LEVELS, TAG } from './rankApi';
+import { ESTIMATE, fmt, fmtRange, KIND, LEVEL, LEVELS, TAG } from './rankApi';
 import { Chip, Field, Go, Heading, Notes, PdfButton, Problem, Tag } from './RankUi';
 import { shortlist } from './rankStore';
 import { readScore, SCORE, typed } from './profile';
@@ -12,8 +12,9 @@ const KIND_LABEL = { marks: 'Marks', percentile: 'Percentile', rank: 'Rank' };
 const WHAT = { jee: { college: 'branches', branch: 'college-branch' }, comedk: { college: 'courses', branch: 'college-course' }, bitsat: { college: 'programs', branch: 'campus' } };
 
 export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, query }) {
-  const [editing, setEditing] = useState(false), [problem, setProblem] = useState(''), [shown, setShown] = useState(PAGE);
+  const [editing, setEditing] = useState(false), [problem, setProblem] = useState(''), [shown, setShown] = useState(PAGE), [ready, setReady] = useState('');
   const you = data.you, rule = SCORE[data.exam][pick.kind] || SCORE[data.exam].marks, what = WHAT[data.exam][data.by];
+  const drawn = JSON.stringify(query), caption = `JEELIVE.AI · ${data.title} · ${you ? 'Eligible list' : 'Cut off list'}\n${ESTIMATE}`;
   const count = you ? `${data.eligible} / ${data.total} ${what} eligible${data.rows.length < (data.eligible ?? 0) ? ` · top ${data.rows.length} dikh rahe` : ''}`
     : data.limit && data.total > data.limit ? `Top ${data.limit} of ${data.total} ${what} · sabse zyada demand wale pehle`
     : `${data.total} ${what} · ${data.metric === 'score' ? '5 saal ke cutoff score' : 'har round ki closing rank'}`;
@@ -50,7 +51,10 @@ export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, qu
           <Go label="Eligible dikhao" busy={busy && !!pick.score} onClick={apply} testId="cut-apply" />
           {pick.score ? <button type="button" className="rk-link" onClick={showAll} data-testid="cut-clear">Sab cutoffs dikhao</button> : null}
         </div>}
-        {data.rows.length ? <div className="rk-actions"><PdfButton path="/cutoff" body={query} filename={`JEELIVE-cutoff-${data.title}.pdf`} label={you ? 'Eligible list ki PDF' : 'Cut off list ki PDF'} testId="cut-pdf" /></div> : null}
+        {data.rows.length ? <div className="rk-actions" data-testid="cut-pdfs">
+          <PdfButton path="/cutoff" body={query} filename={`JEELIVE-cutoff-${data.title}.pdf`} label="PDF WhatsApp" caption={caption} onDone={() => setReady(drawn)} testId="cut-pdf-wa" />
+          <PdfButton path="/cutoff" body={query} filename={`JEELIVE-cutoff-${data.title}.pdf`} label={you ? 'Eligible list ki PDF' : 'Cut off list ki PDF'} onDone={() => setReady(drawn)} testId="cut-pdf" /></div> : null}
+        {data.rows.length > 0 && ready === drawn ? <small className="rk-dim" data-testid="cut-pdf-ready">PDF taiyaar: isi list ki hai.</small> : null}
       </div>
     </section>
     {data.rows.length === 0 ? <p className="rk-dim" data-testid="cut-empty">{you ? `Is score par yahan 2026 mein koi option eligible nahi tha.${data.near.length ? ' Neeche dekho, kitna door ho.' : ''}` : 'Aapki category, gender aur home state ke liye yahan 2026 ki koi seat nahi thi.'}</p> : null}

@@ -45,7 +45,7 @@ export const rupees = v => (v ? '₹' + fmt(v) : '—');
 
 const PDF_FAIL = 'PDF nahi bani. Network check karke dobara try karo.';
 /** The server draws the PDF (up to 30 s on a slow network) and names the file. */
-export async function downloadPdf(path, body, filename) {
+export async function fetchPdf(path, body, filename) {
   const c = new AbortController();
   const t = setTimeout(() => c.abort(), 30000);
   let res;
@@ -58,10 +58,27 @@ export async function downloadPdf(path, body, filename) {
     throw new Error(typeof msg === 'string' ? msg : PDF_FAIL);
   }
   const named = /filename="?([^";]+)"?/i.exec(res.headers.get('content-disposition') || '');
-  const url = URL.createObjectURL(await res.blob());
+  return { blob: await res.blob(), name: named ? named[1] : filename };
+}
+
+function save({ blob, name }) {
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = named ? named[1] : filename; a.click();
+  a.href = url; a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+export const downloadPdf = async (path, body, filename) => save(await fetchPdf(path, body, filename));
+
+/** "PDF WhatsApp": the phone's share sheet with the file when it can; else the file is saved and WhatsApp opens with the caption. */
+export async function sharePdf(path, body, filename, caption) {
+  const pdf = await fetchPdf(path, body, filename);
+  const file = typeof File === 'function' ? new File([pdf.blob], pdf.name, { type: 'application/pdf' }) : null;
+  if (file && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: caption }); return; } catch (e) { if (e?.name === 'AbortError') return; }
+  }
+  save(pdf);
+  shareWhatsApp(caption);
 }
 
 export const shareWhatsApp = text => window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank', 'noopener');

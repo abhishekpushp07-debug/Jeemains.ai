@@ -39,6 +39,7 @@ import './analysis2.css';
 import './app-theme.css';
 import './series-app.css';
 const Rank = lazy(() => import('./features/Rank'));
+const Matched = lazy(() => import('./features/Matched'));
 const Mission = lazy(() => import('./features/Mission'));
 const Misfire = lazy(() => import('./features/Misfire'));
 const StudentChoice = lazy(() => import('./features/StudentChoice'));
@@ -179,6 +180,8 @@ function Shell() {
             <Route path="/misfire" element={<Protected><Misfire /></Protected>} />
             <Route path="/choice" element={<Protected><StudentChoice /></Protected>} />
             <Route path="/high-chance" element={<Protected><HighChance /></Protected>} />
+            <Route path="/matched" element={<Matched />} />
+            <Route path="/matched/:sid" element={<Matched />} />
             <Route path="/my-tests" element={<Navigate to="/profile" replace />} />
             <Route path="/saved-drafts" element={<Protected><SavedDrafts /></Protected>} />
             <Route path="/login" element={<Auth />} />

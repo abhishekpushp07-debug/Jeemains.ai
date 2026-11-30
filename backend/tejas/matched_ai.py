@@ -368,6 +368,8 @@ async def run_ask(r, paper):
             raise
     await S.col('reals').update_one({'_id': r['_id']}, {'$pull': {'ask': {'$in': cards}}})
     await S.col('reals').update_one({'_id': r['_id']}, {'$addToSet': {'asked': {'$each': cards}}})
+    async for p in S.col('pairs').find({'real': r['_id'], 'card': {'$in': cards}, 'hand': True, 'model1.score': {'$lt': 20}}, {'card': 1, 'model1.score': 1}):
+        await S._issue(p['card'], 'ai', 'hand:' + r['_id'][:40], f"Aapki khud jodi ko AI ne {int(p['model1']['score'] + 0.5)}% diya. Jodi ginti mein rakhi hai (20%); khud dekhiye ya Hatao.")
     from . import matched_pairs
     matched_pairs.forget()
 
@@ -385,7 +387,8 @@ async def queue_low():
 async def _second_next():
     """A pair at 60% or more by the first model that the second checker has not seen; with it, the other such pairs of its real question."""
     papers = {p['_id']: p async for p in S.col('papers').find({'on': True}, {'origin': 1})}
-    q = {'paper': {'$in': list(papers)}, 'model1.score': {'$gte': 60}, 'model2': {'$exists': False}, 'second_tried': {'$ne': True}, 'status': {'$ne': 'REMOVED'}}
+    q = {'paper': {'$in': list(papers)}, 'model1.score': {'$gte': 60}, 'model2': {'$exists': False}, 'second_tried': {'$ne': True}, 'status': {'$ne': 'REMOVED'},
+         'owner_grade': {'$ne': 'E'}}
     first = await S.col('pairs').find_one(q, {'real': 1}, sort=[('updated_at', 1)]) if papers else None
     if not first:
         return None
@@ -420,7 +423,7 @@ async def run_second(r, paper, pairs):
         except ValueError:
             continue
         score, grade = G.grade(verdicts, same_data, transfer, memory_based=(paper or {}).get('origin') == 'memory')
-        final, agree = G.combine(p['model1']['grade'], grade)
+        _, agree = G.combine(p['model1']['grade'], grade)
         upd = {'model2': {**meta, 'verdicts': verdicts, 'reasons': reasons, 'same_data': same_data, 'transfer': transfer, 'visual_checked': visual,
                           'differences': diffs, 'score': score, 'grade': grade}, 'agree': agree, 'second_tried': True, 'updated_at': t}
         if agree == 'CONFIRMED' and p.get('status') == 'SUGGESTED':
@@ -472,6 +475,8 @@ async def run_real(r, paper, alias, pools):
             r['stage'] = 'shortlisted' if r['shortlist'] else 'done'
         if r['stage'] == 'shortlisted':
             await _deep(r, paper)
+            from . import matched_pairs
+            matched_pairs.forget()
     except (ValueError, KeyError, TypeError):
         await _real_failed(r)
     except astra.AstraUnavailable as e:

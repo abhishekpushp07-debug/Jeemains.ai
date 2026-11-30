@@ -68,6 +68,7 @@ from tejas import (
     machine,
     book_delete,
     ceo,
+    ceo_signups,
     activity,
     contacts,
     series_insights,
@@ -82,7 +83,7 @@ from tejas import (
     account_delete,
 )
 from tejas.db import indexes, client
-from tejas import question_tags, class_levels, rank_details, high_chance, question_versions, shift_papers
+from tejas import question_tags, class_levels, rank_details, high_chance, question_versions, shift_papers, matched_publish
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
 
@@ -196,6 +197,8 @@ class Protections:
                                 "Server-Timing": f"app;dur={(time.perf_counter()-started)*1000:.1f}"})
                 if media and "cache-control" not in headers:
                     headers["Cache-Control"] = "private, no-store"
+                if scope["path"].startswith("/api/ceo/"):
+                    headers["Referrer-Policy"] = "no-referrer"
             await send(message)
 
         try:
@@ -352,6 +355,7 @@ for module in [
     machine,
     book_delete,
     ceo,
+    ceo_signups,
     activity,
     contacts,
     series_insights,
@@ -370,6 +374,7 @@ for module in [
     high_chance,
     question_versions,
     shift_papers,
+    matched_publish,
 ]:
     app.include_router(module.router)
 

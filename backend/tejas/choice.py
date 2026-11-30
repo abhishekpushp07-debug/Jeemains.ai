@@ -471,13 +471,19 @@ async def make_paper(data: ChoicePaperPayload, u=Depends(current)):
 
 SOURCES = {'choice': 'Student Choice: your own paper of JEE Main chapter-wise questions.',
            'misfire': 'Misfire Mock: your own open Misfire questions, exactly as you saw them.',
-           'high_chance': 'High chance: JEE Main questions on the most repeated concepts, chosen by jeelive.ai.'}
-LABELS = {'choice': 'JEE Main · Student Choice', 'misfire': 'JEE Main · Misfire Mock', 'high_chance': 'JEE Main · High chance mock'}
+           'high_chance': 'High chance: JEE Main questions on the most repeated concepts, chosen by jeelive.ai.',
+           'matched': 'Matched: our All India questions that came in JEE Main, chosen by jeelive.ai.'}
+LABELS = {'choice': 'JEE Main · Student Choice', 'misfire': 'JEE Main · Misfire Mock', 'high_chance': 'JEE Main · High chance mock',
+          'matched': 'JEE Main · Matched paper'}
+
+def MINE_OR_OPEN(u):  # noqa: N802  a Matched paper opens for every signed-in student
+    return {'$or': [{'user_id': u['id']}, {'open': True}]}
+
 
 async def own_paper(id, u, projection=None):
     if not isinstance(id, str) or not ID.fullmatch(id):
         return None
-    return await papers.find_one({'id': id, 'user_id': u['id']}, projection or {'_id': 0, 'items': 0, 'questions': 0})
+    return await papers.find_one({'id': id, **MINE_OR_OPEN(u)}, projection or {'_id': 0, 'items': 0, 'questions': 0})
 
 
 def header_of(p):
@@ -571,7 +577,7 @@ async def start_parts(id, u):
     """(header with _database_now, Paper) for POST /api/sets/{id}/start, or (None, None) when this student has no such paper."""
     if not isinstance(id, str) or not ID.fullmatch(id):
         return None, None
-    p = await clocked_one(papers, {'id': id, 'user_id': u['id']}, {'_id': 0, 'items': 0, 'questions': 0})
+    p = await clocked_one(papers, {'id': id, **MINE_OR_OPEN(u)}, {'_id': 0, 'items': 0, 'questions': 0})
     if not p:
         return None, None
     t = p.pop('_database_now')

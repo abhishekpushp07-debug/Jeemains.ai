@@ -1,0 +1,45 @@
+{
+  "summary": "Phase 3 Charan 10 (Matched machine) tested: isolated suites only, one at a time through solo.sh, both AI models scripted, no paid calls, nothing deployed, no sign-in on the preview URL. Baselines: matched_machine_iso280 56/56, matched_pairs_iso268 30/30, machine_ui.sh browser walk 28/28 (UIDONE). New adversarial backend suite tests/matched_machine_adv_t1_281.py: 41/43 pass. Its 2 failures: (a) MEDIUM: once the AI scores a passed 'Khud jodo' pair below 20%, the pair disappears from the count AND from every Jaanch list. (b) MINOR: decide on an unknown real with a revision answers a misleading 409 instead of 404. New UI walk tests/ui_matched_machine_t1_281.py (desk 1920 + 390 px) on bridge280: 16/16 pass. Covered: the unpaired toggle pressed 6 times fast with no crash, % up-to and range filters, the open/passed status filters, the subject filter, bulk cancel, bulk under 20 disabled, Dekho on a tags-only pair, bar 15 refused, no overflow on mobile Jaanch/Settings/Mocks, no console errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/matched/review/hand + matched_pairs.choose/pct_of", "issue": "MEDIUM. The owner passes a 'Khud jodo' pair (status CONFIRMED, hand True). The AI then checks it and scores it under 20 (reproduced: every verdict DIFFERENT gives score 0). From then on the pair is in no /mocks/{m}/pairs, in no /review list (all, open, passed or removed), and the real question reappears under 'Bina jodi wale'. The owner's own confirmed pair vanishes with no notice; the DB still has it as CONFIRMED with hand=True. RCA: pct_of() returns the AI score once model1 exists, and choose() drops every candidate with c[0] < LOWEST (20), the owner's own pairs included. table() lists only chosen rows plus removed ones. Fix: either keep hand pairs at max(score, 20) with a flag 'AI ne alag kaha', or list owner pairs that fell out (e.g. with an issue, like the DISPUTED path)."},
+      {"endpoint": "POST /api/admin/matched/review/decide", "issue": "If no pair record exists but expected_revision is sent, the route answers 409 'Jodi abhi kisi aur ne badli' even when the real or card does not exist. It should be 404 (matched_review.decide raises StateError before checking that the card and real exist)."},
+      {"endpoint": "GET /api/admin/matched/* count cache", "issue": "MP.forget() is called after decide/pass-above/hand/settings/papers/pairs (verified: no stale numbers). It is not called after card edits (PUT/DELETE /cards/{key}/fields), apply_import, /join, or the AI worker's normal deep checks (run_real/_deep). So numbers can stay stale for up to 10 s after those."},
+      {"endpoint": "matched_ai._second_next", "issue": "It skips status REMOVED but not owner_grade 'E', even though docs() treats owner_grade 'E' as 'owner said no'. AI can be spent on a pair the owner rejected."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Jaanch bulk 'X% se upar sab pass'", "issue": "The confirm text says 'Filter ke andar X% ya upar ki saari khuli jodiyan pass hongi', but only mock/shift/subject are sent. The %-range (lo/hi) and status filters are ignored. With 'up to 39%' set, bulk 20 also passes the 100% pairs the owner cannot see.", "affected_selectors": ["review-bulk-confirm", "review-filter-hi", "review-filter-lo"]}
+    ],
+    "design_issues": [
+      {"screen": "Matched › Settings", "issues": ["Bar 15 is refused only by the server, with the generic English 'Request fields or values do not match this operation's contract.' There is no client check for 20–100 and no Hinglish message tied to the field."]},
+      {"screen": "Matched › Jaanch (390 px), Bina jodi wale", "issues": ["The Khud jodo input is too narrow: its placeholder 'AITS-M07-Q23' is cut off to 'AITS-M07-Q2'."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/matched_machine_adv_t1_281.py", "/app/backend/tests/ui_matched_machine_t1_281.py", "/app/backend/tests/runners/machine_ui_t1.sh", "/root/p2/t1_281.out", "/root/p2/ui281.log", "/root/p2/t1_280.out", "/root/p2/t1_268.out", "/root/p2/ui280.log"],
+  "action_items": [
+    "Decide and fix what happens when the AI scores a passed Khud jodo pair under 20%: it must not silently leave the count and every Jaanch list (choose() LOWEST cut applies to owner pairs).",
+    "review/decide: check that the card and real exist before the 'expected revision but no record' 409, so an unknown pair gives 404.",
+    "Bulk pass: send lo/hi with pass-above (and honour them in matches), or change the confirm text so it does not say 'Filter ke andar'.",
+    "Settings: validate the bar as 20–100 on the client, with a clear message.",
+    "Optional: call MP.forget() after card edits/import/join and after the AI worker writes model1. _second_next should also skip owner_grade 'E'.",
+    "Optional (mobile): widen the Khud jodo input."
+  ],
+  "critical_code_review_comments": [
+    "matched_pairs.choose: an owner pair goes first but is still cut at 20 once AI-checked (see the issue above).",
+    "MatchedReview.js useEffect: an older response can overwrite a newer one, because there is no ignore flag or AbortController. The mode guard only covers 'unpaired'; for other filters a stale list can show briefly.",
+    "matched_review.hand: a repeat press pulls the card from 'asked', so the AI is asked again (as run_ask's comment intends). Each repeat press spends one more AI call; consider asking the owner first.",
+    "_cell in matched_review.report guards = + - @ but not a leading tab or CR (OWASP list). Low risk: the strings are server-built. Verified: no formula cells even with paper title '=HYPERLINK(...)'.",
+    "Verified OK: every new route gives student 403 and anon 401 with no side effects. Mock 0/51 are refused. A double Hatao gets 409, a stale or future revision 409, bad status or card key 422. A removed pair is never counted by tags, and pass-above leaves it removed. Pass-above filters subject and shift and passes 0 on a repeat. Khud jodo: lower-case id with spaces accepted; subject mismatch 422, Q99 422, unknown card or real 404; the AI is asked once, and the hand pair holds its card against a 100% AI pair. Bar 20 and 100 accepted; 19, 101, text, 55.5 and -1 give 422; stale settings 409; fields left out stay unchanged. Extra check: no AI when Off; when On, only open, unseen tags-only pairs, never twice. Daily allowance: stops both deep and second checks, the ask waits, the note says 'seema'. Second checker: only pairs at 60+ that are not removed, each once; DISPUTED makes an issue and keeps CONFIRMED. Website collections are unchanged. Students' /api/attempt-papers/jan-2027 and /api/shift-papers carry nothing of Matched."
+  ],
+  "updated_files": ["/app/backend/tests/matched_machine_adv_t1_281.py (new)", "/app/backend/tests/ui_matched_machine_t1_281.py (new)", "/app/backend/tests/runners/machine_ui_t1.sh (new)"],
+  "success_rate": {"backend": "95% (41/43 adversarial; baselines 56/56 and 30/30)", "frontend": "100% (28/28 base walk + 16/16 T1 walk)"},
+  "seed_data_creation": "None in the configured DB. Every suite and bridge used a throw-away tejas_isolated_* DB, dropped at the end, with TEST owner/student sign-ups inside it.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run one at a time through solo.sh: matched_machine_iso280 (56), matched_pairs_iso268 (30), matched_machine_adv_t1_281 (43; 2 known failures: section 10 'hand pair scored 0 vanishes' and section 2 'unknown real with revision 409'), machine_ui.sh (28 -> /root/p2/ui280.log), machine_ui_t1.sh (16 -> /root/p2/ui281.log). Fresh pod: mkdir -p /root/p2 && cp /app/backend/tests/runners/*.sh /root/p2/ && chmod +x /root/p2/*.sh.",
+  "rca of the issue": "Vanishing hand pair: matched_pairs.pct_of(checked, tags, hand) returns (score, 'ai') once model1 exists. choose() then drops it at c[0] < LOWEST, without its owner-first rule protecting it. matched_review.table() builds the list only from choose() rows plus REMOVED docs, so a CONFIRMED hand pair below 20 is shown nowhere. Reproduced in matched_machine_adv_t1_281 section 10: hand AITS-M01-Q04 <-> real Q9, scripted verdicts all DIFFERENT, score 0. Afterwards the pair is absent from /mocks/1/pairs and from /review (all and removed)."
+}

@@ -548,3 +548,23 @@
 .rk-cut-trend svg { flex: none; }
 .rk-cut-trend.t-tough { color: #FCA5A5; } .rk-cut-trend.t-easy { color: #6EE7B7; }
 @media (prefers-reduced-motion: reduce) { .rk-tile-edge, .rk-tile-face::after, .rk-profile-rim, .rk-profile-glint { animation: none; } }
+/* JEE Advanced + WBJEE (the app server's /rank/x tools) */
+.rk-x-cells { display: flex; flex-wrap: wrap; gap: 6px; }
+.rk-x-cell { flex: 1 1 54px; min-width: 54px; display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--rk-line); background: var(--rk-card); }
+.rk-x-cell small { font-size: 10.5px; color: var(--rk-muted); }
+.rk-x-cell.is-in { border-color: #34D399; background: rgba(52,211,153,.12); }
+.rk-x-cell.is-edge { border-color: #FBBF24; background: rgba(251,191,36,.12); }
+.rk-x-row { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 16px; border: 1px solid var(--rk-line); border-left: 3px solid var(--acc, #C2102C); background: var(--rk-card); color: var(--rk-text); text-align: left; transition: transform .15s, border-color .2s; }
+button.rk-x-row { cursor: pointer; } button.rk-x-row:hover { transform: translateY(-1px); }
+.rk-x-row.tag-safe { border-left-color: #34D399; } .rk-x-row.tag-likely { border-left-color: #60A5FA; } .rk-x-row.tag-borderline { border-left-color: #FBBF24; }
+.rk-x-row small { font-size: 12.5px; }
+.rk-x-head { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
+.rk-x-head > div { display: flex; flex-direction: column; gap: 3px; }
+.rk-x-need { display: flex; flex-direction: column; align-items: flex-end; min-width: 72px; }
+.rk-x-need b { font-size: 24px; }
+.rk-x-you, .rk-x-card { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; border: 1px solid var(--rk-line); background: var(--rk-card); color: var(--rk-text); }
+.rk-x-big { font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+.rk-x-big.small { font-size: 20px; }
+.rk-x-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.rk-x-list span { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+

@@ -31,8 +31,10 @@ export default function MatchedSettings({s,refresh}){
  const [f,setF]=useState({bar:String(st.bar??60),aim:String(st.aim),floor:String(st.floor),ai_on:st.ai_on,extra_on:!!st.extra_on,second_on:!!st.second_on,ai_daily:String(st.ai_daily)}),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const set=(k,v)=>setF(x=>({...x,[k]:v}));
  async function save(){
+  const bar=parseInt(f.bar,10);
+  if(!(bar>=20&&bar<=100)){setError('Bar 20 se 100 % ke beech rakhiye.');return;}
   setBusy(true);setError('');
-  try{await put('/admin/matched/settings',{bar:parseInt(f.bar,10)||0,aim:parseInt(f.aim,10)||0,floor:parseInt(f.floor,10)||0,gate:st.gate,ai_on:f.ai_on,extra_on:f.extra_on,second_on:f.second_on,ai_daily:parseInt(f.ai_daily,10)||0,expected_revision:st.revision});toast.success('Save');refresh();}
+  try{await put('/admin/matched/settings',{bar,aim:parseInt(f.aim,10)||0,floor:parseInt(f.floor,10)||0,gate:st.gate,ai_on:f.ai_on,extra_on:f.extra_on,second_on:f.second_on,ai_daily:parseInt(f.ai_daily,10)||0,expected_revision:st.revision});toast.success('Save');refresh();}
   catch(e){setError(e.message);}finally{setBusy(false);}
  }
  return <div data-testid="matched-settings">

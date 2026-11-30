@@ -15,10 +15,11 @@ import MatchedAits from './MatchedAits';
 import MatchedLevels from './MatchedLevels';
 import MatchedReview from './MatchedReview';
 import MatchedRehearsal from './MatchedRehearsal';
+import MatchedStudents from './MatchedStudents';
 import '../../../choice.css';
 import '../../../matched.css';
 
-const TABS=[['upload','Upload'],['mocks','50 Mocks'],['review','Jaanch'],['cards','Cards'],['papers','Real papers'],['rehearsal','Rehearsal'],['issues','Issues'],['settings','Settings']];
+const TABS=[['upload','Upload'],['mocks','50 Mocks'],['review','Jaanch'],['cards','Cards'],['papers','Real papers'],['rehearsal','Rehearsal'],['students','Students tak'],['issues','Issues'],['settings','Settings']];
 
 function Stats({s}){
  const c=s.cards,open=Object.values(s.issues||{}).reduce((a,b)=>a+b,0);
@@ -38,7 +39,7 @@ export default function MatchedHome(){
  if(!s)return <div className="mt-page" data-testid="matched-page"><ErrorBox error={error} retry={refresh}/>{!error&&<p className="ch-muted"><Loader2 size={15} className="spin"/>Loading…</p>}</div>;
  return <div className="mt-page" data-testid="matched-page">
   <header className="mt-head"><span className="ch-kicker dark">JEE MAIN · AITS × JEE MAIN 2027</span><h1>Matched</h1>
-   <p className="ch-muted">Aapki files yahan aati hain, pehle dry run, phir aapke "Lagao" par lagti hain. Website par mock aate hi AI har sawaal ek baar padhta hai. Students ko abhi kuch nahi dikhta.</p></header>
+   <p className="ch-muted">Aapki files yahan aati hain, pehle dry run, phir aapke "Lagao" par lagti hain. Website par mock aate hi AI har sawaal ek baar padhta hai. Students ko sirf woh dikhta hai jo aap "Students tak" mein Publish karte hain.</p></header>
   <Stats s={s}/>
   {s.levels&&s.cards.total>0&&<MatchedLevels lv={s.levels} onGap={()=>setParams({tab:'issues',kind:'level'})}/>}
   {s.aits&&<MatchedAits a={s.aits} cards={s.cards} refresh={refresh}/>}
@@ -49,6 +50,7 @@ export default function MatchedHome(){
   {tab==='mocks'&&<MatchedMocks/>}
   {tab==='review'&&<MatchedReview/>}
   {tab==='rehearsal'&&<MatchedRehearsal/>}
+  {tab==='students'&&<MatchedStudents/>}
   {tab==='cards'&&<MatchedCards/>}
   {tab==='papers'&&<MatchedPapers refresh={refresh}/>}
   {tab==='issues'&&<MatchedIssues key={params.get('kind')||''}/>}

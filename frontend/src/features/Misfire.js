@@ -11,12 +11,13 @@ import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from '../comp
 import '../misfire.css';
 
 const TABS=[['open','Galtiyan'],['fixed','Samajh gaya'],['chapters','Chapter report'],['mock','Mock']];
+const KIND={chapter:'Chapter-wise',pyq:'PYQ',series:'AITS',choice:'Student Choice',high_chance:'High chance',matched:'Matched',shift:'Shift paper',mock:'Full mock',full:'Full mock',practice:'Practice'};
 
-function useList(status,subject,chapter){
+function useList(status,subject,chapter,kind){
  const [d,setD]=useState(null),[items,setItems]=useState([]),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const load=useCallback(async page=>{setBusy(true);setError('');
-  try{const x=await api('/my/misfire?'+new URLSearchParams({status,subject,chapter,page:String(page)}));setD(x);setItems(list=>page===1?x.items:[...list,...x.items]);return x;}
-  catch(e){setError(e.message);return null;}finally{setBusy(false);}},[status,subject,chapter]);
+  try{const x=await api('/my/misfire?'+new URLSearchParams({status,subject,chapter,kind,page:String(page)}));setD(x);setItems(list=>page===1?x.items:[...list,...x.items]);return x;}
+  catch(e){setError(e.message);return null;}finally{setBusy(false);}},[status,subject,chapter,kind]);
  useEffect(()=>{if(status==='chapters'||status==='mock')return undefined;let live=true;
   const first=()=>load(1).then(x=>{if(live&&x?.waiting>0)setTimeout(first,2500);});first();return()=>{live=false;};},[load,status]);
  return {d,items,setItems,busy,error,more:()=>load((d?.page||1)+1)};
@@ -32,14 +33,20 @@ function Filters({subjects,subject,setSubject,chapters,chapter,setChapter}){
  </div>;
 }
 
+function Kinds({kinds,kind,setKind}){
+ if(kinds.length<2&&!kind)return null;
+ return <div className="mf-chips" role="group" aria-label="Paper ki kism">{[{kind:'',label:'Har paper'},...kinds.map(k=>({kind:k.kind,label:`${KIND[k.kind]||k.kind} (${k.count})`}))].map(k=>
+  <button type="button" key={k.kind||'all'} className={'mf-chip'+(kind===k.kind?' is-on':'')} onClick={()=>setKind(k.kind)} data-testid={'misfire-kind-'+(k.kind||'all')}>{k.label}</button>)}</div>;
+}
+
 export default function Misfire(){
  const [params,setParams]=useSearchParams(),home=useMockHome(),on=home.d?.on===true;
- const [tab,setTab]=useState(params.get('tab')==='mock'?'mock':'open'),[subject,setSubject]=useState(''),[chapter,setChapter]=useState(''),[sum,setSum]=useState(null);
- const list=useList(tab,subject,chapter);
+ const [tab,setTab]=useState(params.get('tab')==='mock'?'mock':'open'),[subject,setSubject]=useState(''),[chapter,setChapter]=useState(''),[kind,setKind]=useState(''),[sum,setSum]=useState(null);
+ const list=useList(tab,subject,chapter,kind);
  const counts=useCallback(()=>api('/my/misfire/summary').then(setSum).catch(()=>{}),[]);
  useEffect(()=>{counts();},[counts]);
  useEffect(()=>{if(home.d&&!on&&tab==='mock')setTab('open');},[home.d,on,tab]);
- const go=k=>{setTab(k);setChapter('');setParams(k==='mock'?{tab:'mock'}:{},{replace:true});if(k==='mock')home.reload();};
+ const go=k=>{setTab(k);setChapter('');setKind('');setParams(k==='mock'?{tab:'mock'}:{},{replace:true});if(k==='mock')home.reload();};
  const changed=id=>{list.setItems(x=>x.filter(m=>m.id!==id));counts();};
  const n={open:sum?.open,fixed:sum?.fixed};
  return <div className="container page mf-page" data-testid="misfire-page">
@@ -49,7 +56,8 @@ export default function Misfire(){
    onClick={()=>go(k)} data-testid={'misfire-tab-'+k}>{word}{n[k]!=null&&<b data-testid={'misfire-count-'+k}>{n[k]}</b>}</button>)}</nav>
   {tab==='mock'?<MockTab home={home}/>:tab==='chapters'?<ChapterReport/>:<>
    <Filters subjects={(sum?.subjects||[]).filter(s=>s[tab]>0)} subject={subject} setSubject={setSubject} chapters={list.d?.chapters||[]} chapter={chapter} setChapter={setChapter}/>
-   {list.d?.waiting>0&&<p className="mf-muted" data-testid="misfire-waiting"><Loader2 size={14} className="spin"/>Aapke kuch papers abhi jud rahe hain…</p>}
+   <Kinds kinds={list.d?.kinds||[]} kind={kind} setKind={setKind}/>
+   {list.d?.waiting>0&&<p className="mf-muted" data-testid="misfire-waiting"><Loader2 size={14} className="spin"/>Aapke {list.d.waiting} paper abhi jud rahe hain (intezaar mein)…</p>}
    {list.error&&<p className="mf-bad" role="alert" data-testid="misfire-error">{list.error}</p>}
    {!list.d&&!list.error&&<p className="mf-muted" data-testid="misfire-loading"><Loader2 size={15} className="spin"/>Load ho raha hai…</p>}
    {list.d&&!list.items.length&&<p className="mf-empty" data-testid="misfire-empty">{tab==='open'?'Koi galti baaki nahi. Agla mock do; jo galat ya chhoot jaye, yahan aa jayega.':'Abhi tak koi sawaal "Samajh gaya" nahi hua.'}</p>}

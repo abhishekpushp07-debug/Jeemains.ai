@@ -97,6 +97,7 @@ SPEC = {
     'jee_transfer.transfer_status': ('owner_scoped_transfer_counts_only', 'normal', 'read'),
     'jee_transfer.transfer_step': ('owner_fixed_verified_bundle_only', 'batch', 'insert_only_hash_conflict_stop_durable_lease'),
     'series_streak.progress': ('own_live_series_streak_only', 'normal', 'read'),
+    'series_streak.my_days': ('own_released_live_day_ranks_only', 'normal', 'read'),
     'live_series.catalogue': ('public_schedule_metadata_only', 'normal', 'read'),
     'live_series.history': ('own_series_attempts_only', 'normal', 'read'),
     'series_insights.insights': ('own_series_attempts_plus_closed_day_class_totals', 'normal', 'read'),
@@ -335,6 +336,11 @@ def install_contracts(app):
     from .high_chance import CONTRACTS as HIGH, MODELS as HIGH_MODELS
     from .question_versions import CONTRACTS as VERSIONS, MODELS as VERSION_MODELS
     from .shift_papers import CONTRACTS as SHIFT
+    from .matched_publish import CONTRACTS as PUBLISH, MODELS as PUBLISH_MODELS
+    from .ceo_signups import CONTRACTS as SIGNUPS
+    SPEC.update(SIGNUPS)
+    SPEC.update(PUBLISH)
+    MODELS.update(PUBLISH_MODELS)
     SPEC.update(SHIFT)
     SPEC.update(VERSIONS)
     MODELS.update(VERSION_MODELS)

@@ -5,6 +5,7 @@ import { explain } from './explain';
 import { LEVEL_CLASS } from '../LevelChip';
 import { useQuestionTags } from '../../lib/questionTags';
 import { QuestionChips, QuestionNotes } from './QuestionTags';
+import { MatchedUnder } from './MatchedUnder';
 
 const baar = n => (n === 1 ? 'Pehli baar khola' : n === 2 ? 'Doosri baar khola' : n === 3 ? 'Teesri baar khola' : `${n}vi baar khola`);
 const did = v => (!v.set ? 'jawab nahi diya, aage badhe' : v.set === 'Clear' ? 'jawab hata diya' : v.set.includes('→') ? `jawab badla ${v.set}` : `jawab diya ${v.set}`);
@@ -80,6 +81,7 @@ export function SolutionInsight({ q, an }) {
         </div>
       )}
       <QuestionNotes t={tags?.[q.id]} />
+      <MatchedUnder t={tags?.[q.id]} qn={q.number} />
     </div>
   );
 }

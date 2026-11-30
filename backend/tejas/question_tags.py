@@ -64,7 +64,10 @@ async def released_mocks(paper_qids):
     return ok
 
 
-async def build(s):
+async def build(s, with_tags=True):
+    """Tags and notes (while the owner's switch is On), and the JEE Main question each one matched (published Matched shifts)."""
+    from .matched_publish import pointers
+    ptr = await pointers()
     ids = [q['id'] for q in (s.get('questions') or [])[:MAX_QUESTIONS] if q.get('id')]
     recs = {}
     async for r in db.tejas_question_records.find({'exam_slug': L.EXAM, '$or': [{'qids': {'$in': ids}}, {'seen': {'$in': ids}}]}, {**L.REC, 'address': 1}):
@@ -80,17 +83,37 @@ async def build(s):
     for q in ids:
         r = recs.get(q)
         card = cards.get(L.card_key(r))
-        if not card or not L.verdict(r, card)[0]:   # the same three locks as the level
+        matched = ptr.get(L.card_key(r)) if r else None
+        if not with_tags or not card or not L.verdict(r, card)[0]:   # the same three locks as the level
+            if matched:
+                items.append({'question_id': q, 'tags': {}, 'matched': matched})
             continue
         # a changed question's card (the 150-row sheet) carries its own resolved words
         fields = card['fields'] if 'fields' in card else C.resolve(vals.get(S._src(card, 'A')), vals.get(S._src(card, 'B')), card.get('overrides'))[0]
         mine = {p['qid'] for p in r.get('places') or [] if p.get('side') == 'paper' and p.get('qid')}
         source = f"AITS Mock {int(r['mock']):02d} · Q {int(r['q'])}" if mine & shown and r.get('mock') and r.get('q') else ''
         tags, notes = tags_for(fields, source)
-        if tags or notes:
-            items.append({'question_id': q, 'tags': tags, **({'notes': notes} if notes else {})})
+        if tags or notes or matched:
+            items.append({'question_id': q, 'tags': tags, **({'notes': notes} if notes else {}), **({'matched': matched} if matched else {})})
             stamp = max(stamp, int(card.get('updated_at') or 0))
-    return {'updated_at': stamp, 'questions': items} if items else None
+    return {'updated_at': max(stamp, await shifts_stamp()) if any('matched' in i for i in items) else stamp, 'questions': items} if items else None
+
+
+async def shifts_stamp():
+    d = await S.col('shifts').find_one({}, {'updated_at': 1}, sort=[('updated_at', -1)])
+    return int((d or {}).get('updated_at') or 0)
+
+
+async def matched_paper(set_id):
+    """A Matched paper or mock: under each question of ours, the JEE Main question it matched (only shifts still published)."""
+    from .choice import papers
+    p = await papers.find_one({'id': set_id, 'test_kind': 'matched', 'open': True}, {'_id': 0, 'questions.id': 1, 'questions.matched': 1})
+    if not p:
+        return None
+    live = {d['_id'] async for d in S.col('shifts').find({'published': True}, {'_id': 1})}
+    items = [{'question_id': q['id'], 'tags': {}, 'matched': m} for q in p.get('questions') or []
+             if (m := [x for x in q.get('matched') or [] if x.get('shift') in live and x.get('n')][:2])]
+    return {'updated_at': await shifts_stamp(), 'questions': items} if items else None
 
 
 def forget():
@@ -100,15 +123,14 @@ def forget():
 @router.get('/question-tags/{set_id}')
 async def tags_of(set_id: str = Path(pattern=r'^[A-Za-z0-9_-]{3,80}$')):
     st = await L.state()
-    if not st.get('tags'):
-        raise HTTPException(404, 'Is paper ke tags abhi nahi hain.')
-    hit = _cache.get(set_id)
+    key = (set_id, bool(st.get('tags')))   # the switch is part of the answer: a cached "Off" never outlives it
+    hit = _cache.get(key)
     if not hit or hit[0] < time.monotonic():
         s, _ = await paper_of(set_id)
-        hit = (time.monotonic() + TTL, await build(s) if s else None)
+        hit = (time.monotonic() + TTL, await build(s, key[1]) if s else await matched_paper(set_id))
         if len(_cache) > 500:
             _cache.clear()
-        _cache[set_id] = hit
+        _cache[key] = hit
     if not hit[1]:
         raise HTTPException(404, 'Is paper ke tags abhi nahi hain.')
     return hit[1]

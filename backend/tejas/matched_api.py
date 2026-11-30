@@ -84,6 +84,7 @@ class Decide(Payload):
 
 class PassAbove(Payload):
     min: int = Field(ge=20, le=100)
+    hi: int = Field(default=100, ge=20, le=100)
     mock: int | None = Field(default=None, ge=1, le=50)
     paper: str = Field(default='', max_length=100)
     subject: Literal['', 'Physics', 'Chemistry', 'Mathematics'] = ''
@@ -171,12 +172,16 @@ async def import_view(iid: str, s: str = Query('', max_length=20), page: int = Q
 
 @router.post('/imports/{iid}/apply')
 async def apply_import(iid: str, u=Depends(owner)):
-    return {'applied': await guard(S.apply(iid, u['id']))}
+    out = {'applied': await guard(S.apply(iid, u['id']))}
+    MP.forget()
+    return out
 
 
 @router.post('/join')
 async def join_now(u=Depends(owner)):
-    return await S.join(u['id'])
+    out = await S.join(u['id'])
+    MP.forget()
+    return out
 
 
 EXPORT = ('AITS ID', 'Mock', 'Q', 'Subject', 'Chapter', 'Topic', 'Subtopic', 'Difficulty /100', 'Level', 'Excel mein likha (A)', 'B Level /100', 'B ka level',
@@ -255,12 +260,16 @@ async def card_view(key: str, u=Depends(owner)):
 
 @router.put('/cards/{key}/fields/{field}')
 async def edit_field(key: str, field: str, body: FieldEdit, u=Depends(owner)):
-    return await _with_pairs(await guard(S.edit(_key(key), field, body.value, body.clear, body.expected_revision, u['id'])))
+    out = await _with_pairs(await guard(S.edit(_key(key), field, body.value, body.clear, body.expected_revision, u['id'])))
+    MP.forget()
+    return out
 
 
 @router.delete('/cards/{key}/fields/{field}')
 async def unedit_field(key: str, field: str, expected_revision: int = Query(ge=0, le=10**9), u=Depends(owner)):
-    return await _with_pairs(await guard(S.unedit(_key(key), field, expected_revision, u['id'])))
+    out = await _with_pairs(await guard(S.unedit(_key(key), field, expected_revision, u['id'])))
+    MP.forget()
+    return out
 
 
 @router.post('/cards/{key}/reread')
@@ -362,7 +371,7 @@ async def review_decide(body: Decide, u=Depends(owner)):
 
 @router.post('/review/pass-above')
 async def review_pass_above(body: PassAbove, u=Depends(owner)):
-    return await V.pass_above(body.min, {'mock': body.mock, 'paper': body.paper, 'subject': body.subject}, u['id'])
+    return await V.pass_above(body.min, body.hi, {'mock': body.mock, 'paper': body.paper, 'subject': body.subject}, u['id'])
 
 
 @router.post('/review/hand')

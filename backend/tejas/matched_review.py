@@ -63,11 +63,16 @@ def fresh():
     E._cache['at'] = 0
 
 
-async def _new(card, real, status, actor):
+async def _known(card, real):
     c = await S.col('cards').find_one({'_id': card}, {'_id': 1})
     r = await S.col('reals').find_one({'_id': real}, {'paper': 1})
     if not c or not r:
         raise LookupError('Jodi ka sawaal nahi mila. Page dobara kholiye.')
+    return r
+
+
+async def _new(card, real, status, actor):
+    r = await _known(card, real)
     t = now()
     doc = {'_id': identity('matched-pair', real, card), 'real': real, 'paper': r['paper'], 'card': card, 'mock': int(card[1:3]), 'q': int(card[5:7]), 'route': 'TAGS',
            'pool_rank': 0, 'why': '', 'status': status, 'owner_grade': None, 'note': '', 'created_at': t, 'revision': 1, 'passed_by': actor, 'passed_at': t}
@@ -88,6 +93,7 @@ async def decide(card, real, status, expected, actor):
         out = await E.change_pair(pid, status, grade, '', -1 if expected is None else expected, actor)
         out.pop('_id', None)
     elif expected is not None:
+        await _known(card, real)
         raise S.StateError(STALE)
     else:
         out = await _new(card, real, status, actor)
@@ -96,10 +102,10 @@ async def decide(card, real, status, expected, actor):
     return out
 
 
-async def pass_above(lo, f, actor):
-    """"X% se upar sab pass": every open pair of the count at X% or more (inside the filter) is passed. Removed pairs stay removed."""
+async def pass_above(lo, hi, f, actor):
+    """"X% se upar sab pass": every open pair of the count from X% up to the filter's top (inside the filter) is passed. Removed pairs stay removed."""
     _, out = await MP.everything()
-    rows = [r for x in out.values() for r in x['rows'] if r['status'] == 'SUGGESTED' and matches(r, {**f, 'lo': lo, 'hi': 100, 'status': ''})][:5000]
+    rows = [r for x in out.values() for r in x['rows'] if r['status'] == 'SUGGESTED' and matches(r, {**f, 'lo': lo, 'hi': hi, 'status': ''})][:5000]
     t, n = now(), 0
     have = [r['pair'] for r in rows if r['pair']]
     if have:
@@ -233,7 +239,7 @@ async def rehearsal():
 
 def _cell(v):
     s = '' if v is None else v
-    return "'" + s if isinstance(s, str) and s[:1] in ('=', '+', '-', '@') else s
+    return "'" + s if isinstance(s, str) and s[:1] in ('=', '+', '-', '@', '\t', '\r') else s
 
 
 async def report():
