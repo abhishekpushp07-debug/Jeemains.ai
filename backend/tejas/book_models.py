@@ -128,7 +128,7 @@ class RuleRepair(Input):
 
 class Control(Input):
     revision: int = Field(ge=0)
-    action: Literal['pause','resume','retry','remove','publish','publish_ready','new_version','pause_mock','resume_mock','release_now']
+    action: Literal['pause','resume','retry','remove','publish','publish_ready','new_version','pause_mock','resume_mock','release_now','reread']
     mock_id: str = Field(default='', max_length=80)
     reason: str = Field(default='', max_length=1000)
     release_at: float | None = Field(default=None, gt=0)

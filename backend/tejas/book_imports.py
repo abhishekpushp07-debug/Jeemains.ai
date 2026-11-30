@@ -267,6 +267,11 @@ async def control(id:str,body:Control,bg:BackgroundTasks,u=Depends(owner)):
             wait=book.payload.get('storage_wait') or {};book.payload.pop('stuck_round',None);book.payload.pop('hang',None)  # the owner's own try starts a fresh round
             if wait.get('stuck'):book.payload['storage_wait']={'since':wait['since'],'at':now(),'retrying':True,**({'mocks':wait['mocks']} if wait.get('mocks') else {})}  # the row says "trying again" until this try ends
             run=True
+        elif body.action=='reread':
+            if book.state=='uploading' or not book.payload.get('source_path'):raise HTTPException(409,'Pehle PDF poori pahunchne do, phir "Dobara padho".')
+            if book.state in ('received','reading') or book.payload.get('rereading'):raise HTTPException(409,'Yeh PDF abhi padhi ja rahi hai. Khatam hone do, phir "Dobara padho".')
+            from .book_worker import reread
+            await reread(book);book.paused=False;run=True
         elif body.action=='publish_ready':
             if book.state=='uploading':raise HTTPException(409,'Finish transferring the PDF first.')
             if (book.payload.get('destination') or {}).get('series'):raise HTTPException(409,'All India mocks go live on their day. Give each ready mock a day instead.')
@@ -302,7 +307,7 @@ async def control(id:str,body:Control,bg:BackgroundTasks,u=Depends(owner)):
                 if book.payload.get('competitive'):raise HTTPException(409,'Competitive windows cannot launch late. Create a new edition with a future schedule.')
                 mock.release_override=True;mock.missed_release=False;book.state='matching';run=True
             mock.revision+=1;await save_mock(mock)
-        await save_book(book,token);await audit(u['id'],'Book '+body.action,id,body.reason)
+        await save_book(book,token);await audit(u['id'],'Book '+body.action,id,body.reason or ('Owner: read the PDF again with the current reader' if body.action=='reread' else ''))
     finally:await unlock(book,token)
     if run and not book.paused:await dispatch(book,bg)
     return await book_view(book)

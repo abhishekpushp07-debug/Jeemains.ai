@@ -21,6 +21,7 @@ ANSWER_NEAR=re.compile(r'\b(?:[Aa]nswer|ANSWER|Ans\.?|[Cc]orrect[ \t]+(?:option|
 ENTRY=re.compile(r'^(?:numerical|numeric|integer)\s+(?:response|answer|value|entry)\s*[:\-]?[\s_.]*$',re.I)
 # A group label printed between questions, ending with the questions it announces: 'Two chapters (Q31–Q50)'.
 GROUP=re.compile(r'\(\s*Q\.?\s*(\d{1,3})\s*[\u2013\u2014\-]\s*Q?\.?\s*\d{1,3}\s*\)\s*$',re.I)
+SOLUTION_HEAD=re.compile(r'^(?:Solution|SOLUTION)\s+(\d{1,3})\s*[.:]?$')
 TOP,BOTTOM=.06,.94
 # Big bracket pieces (⎛ ⎜ ⎝, private-use TeX extension glyphs, or fonts mapping them to '"' and '#') printed as their own spans.
 DELIMITER=re.compile(r'[\uf8e0-\uf8ff\u239b-\u23ad()\[\]{}|"#]+')
@@ -83,6 +84,12 @@ def anchor_of(line):
     # 'Q10', 'Q2 = 1' or 'q2/q1)' inside working are symbols, not 'Question 10' / 'Q10.' headings.
     if found and found[1] and not re.match(r'^(?:Question|QUESTION)\s*\d{1,3}\b|^Q\.?\s*\d{1,3}\s*[.):\]](?!\d)',value):return None
     return found if found and 1<=found[0]<=600 else None
+
+
+def solution_head(line):
+    """'Solution 55' printed alone heads a worked solution the way 'Question 55' does (newer pages of a book); counted on solution pages only."""
+    m=SOLUTION_HEAD.match(line['text'].strip())
+    return (int(m[1]),True,False) if m and 1<=int(m[1])<=600 else None
 
 
 QCELL=re.compile(r'Q\.?\s*\d{1,3}')
@@ -223,7 +230,7 @@ def read_keys(lines, body, pairs, context):
 
 
 def scan_headers(lines, text, context, issues):
-    headers=[]; qprefixed=[]; others=[]
+    headers=[]; qprefixed=[]; others=[]; heads=[]
     chapters=context.get('chapters')
     starts=[round(x['rect'][0],2) for x in lines if x['rect'][0]<.3 and not band(x)]
     left=max(set(starts),key=starts.count) if starts else .3
@@ -265,10 +272,11 @@ def scan_headers(lines, text, context, issues):
         elif NUMERIC_HEAD.match(value) and not ENTRY.match(value):headers.append((line['rect'][1],'numeric',True))
         passage=PASSAGE.match(value)
         if passage:headers.append((line['rect'][1],'shared',(int(passage[1]),int(passage[2] or passage[1]))))
-        a=anchor_of(line)
+        a=anchor_of(line);h=None if a else solution_head(line)
         # Numbers hang at or left of the text margin; '5)' inside a formula sits to its right.
         if a and ((line['rect'][0]<.27 and line['rect'][0]<=left+.02) or .46<line['rect'][0]<.68):(qprefixed if a[1] else others).append((line,a))
-    return sorted(headers,key=lambda h:h[0]),qprefixed or others  # explicit "Question N" headings outrank numbered steps
+        if h and ((line['rect'][0]<.27 and line['rect'][0]<=left+.02) or .46<line['rect'][0]<.68):heads.append((line,h))
+    return sorted(headers,key=lambda h:h[0]),qprefixed or others,heads  # explicit "Question N" headings outrank numbered steps
 
 
 def apply(target, kind, value):
@@ -297,7 +305,7 @@ def printed_keys(value, role):
 def read_page(lines, previous, geometry=(), images=()):
     context=dict(previous); regions=[]; issues=[]
     # A tall page prints its first 'Question N' heading inside the top margin: that heading, and what is printed beside or under it, is the page's body and not a running header.
-    high=[x['rect'][1] for x in lines if x['rect'][3]<=TOP+.02 and (anchor_of(x) or (0,False))[1]]
+    high=[x['rect'][1] for x in lines if x['rect'][3]<=TOP+.02 and (anchor_of(x) or solution_head(x) or (0,False))[1]]
     for x in lines:
         if high and x['rect'][3]<=TOP+.03 and x['rect'][1]>=min(high)-.004:x['body']=True
     text='\n'.join(x['text'] for x in lines)
@@ -328,9 +336,12 @@ def read_page(lines, previous, geometry=(), images=()):
         # question number; otherwise a table of bare numbers is read as one only when nothing on the page starts a question.
         pairs=key_cells(body,5,ruled='only') or (key_cells(body,1) if not any(anchor_of(x) for x in body) else [])
         if pairs:return read_keys(lines,body,pairs,context)
-    headers,anchors=scan_headers(lines,text,context,issues)
+    headers,anchors,heads=scan_headers(lines,text,context,issues)
     page_role=next((v for y,k,v in headers if k=='role' and y<0),context.get('role'))
     if any(k=='mock' and v!=context.get('mock') for _,k,v in headers):page_role='question'
+    if heads and page_role=='solution':
+        # A 'Solution N' heading starts a solution like 'Question N'; the numbered steps under it are not new solutions.
+        anchors=[a for a in anchors if a[1][1]]+heads
     if page_role=='solution' and context.get('solution_style')=='q':
         # Books that head every solution 'Question N' number their working steps 1., 2., … too.
         anchors=[a for a in anchors if a[1][1]]

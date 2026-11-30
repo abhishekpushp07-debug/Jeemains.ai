@@ -28,6 +28,15 @@ async def extract(source, numbers, alive=None):
         return results
 
 
+async def reread(book):
+    """The owner's "Dobara padho": this PDF's pages are read again with today's reader. Owner repairs, AI-approved pages and the pages
+    of published mocks are kept; only the machine's own page readings are replaced, and they are made again at once."""
+    published=sorted({n for m in await mocks_for(book) if m.published_generation for numbers in m.pages.values() for n in numbers})
+    await db.tejas_book_pages.delete_many({'book_id':book.id,'number':{'$nin':published},'provenance.kind':{'$nin':['owner_repair','ai_proposal']}})
+    book.payload.update(read_pages=0,reader_version=READER_VERSION,rereading=True,message='Dobara padhi ja rahi hai. Aapke haath ke fix aur Live mock ke page rakhe gaye hain.')
+    book.state='reading'
+
+
 async def read_batch(book, token, source):
     id=book.id;p=book.payload;start=p.get('read_pages',0)
     numbers=list(range(start+1,min(p['pages'],start+PAGES_PER_STEP)+1))
