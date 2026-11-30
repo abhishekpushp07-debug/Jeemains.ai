@@ -181,6 +181,7 @@ async def apply_import(iid: str, u=Depends(owner)):
 async def join_now(u=Depends(owner)):
     out = await S.join(u['id'])
     MP.forget()
+    E._cache['at'] = 0
     return out
 
 

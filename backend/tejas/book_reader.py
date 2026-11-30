@@ -10,6 +10,7 @@ BARE=re.compile(r'^(?:(Q)(?:uestion)?\.?\s*)?(\d{1,3})\s*[.):]$',re.I)
 PASSAGE=re.compile(r'^read\s+the\s+(?:following\s+)?(?:passage|paragraph|comprehension|text)\b.*?\bquestions?\s+(\d{1,3})(?:\s*(?:[\u2013\u2014\-]|to|and)\s*(\d{1,3}))?',re.I)
 SECTION=re.compile(r'^section\s*[- ]?([ab])\b',re.I)
 NUMERIC_HEAD=re.compile(r'^(?:numerical|integer)\b[\w\s()/,-]{0,50}$',re.I)
+EXTRA=re.compile(r'(?:extra|bonus)\s+questions?',re.I)
 NUMERIC=re.compile(r'\b(?:numerical|integer[- ]type|integer\s+answers?|numeric(?:al)?\s+value)\b',re.I)
 PRINTED=re.compile(r'^\s*(?i:answer|ans\.?|correct\s+(?:option|answer))\s*[:=]\s*[\[(]?\s*([A-D]|[+\-\u2212]?\d{1,20})\b',re.M)
 INTRO_OK=re.compile(r'\b(?:instructions?|duration|time\s*:|marking|bonus\s+section|answer\s+keys?|questions?\s+only)\b',re.I)
@@ -257,7 +258,8 @@ def scan_headers(lines, text, context, issues):
         if m:
             headers.append((line['rect'][1],'mock','Mock '+str(int(m[1]))))
             starts_questions=bool(re.search(r'\b(?:instructions|duration|total questions|time\s*:)\b',text,re.I) or choose_options(text)[0])
-            if context.get('role') in ('key','solution') and not starts_questions and not margin and context.get('mock')=='Mock '+str(int(m[1])):
+            # 'Mock 01 – Solutions' names its own section type.
+            if context.get('role') in ('key','solution') and not starts_questions and not margin and context.get('mock')=='Mock '+str(int(m[1])) and not role_of(value):
                 issues.append('Mock heading follows keys/solutions without question instructions: confirm the section type.')
         if role and i not in used and len(value)<140 and (not margin or line['rect'][0]<.2 or (not chapters and line['rect'][3]<=TOP and line['rect'][2]>.85)):
             # A running section label at the left margin (or right-aligned at the top) names the whole page; centred navigation links do not.
@@ -266,6 +268,8 @@ def scan_headers(lines, text, context, issues):
         subject=SUBJECT.match(value) if value[:1].isupper() and len(value.split())<=7 and not value.endswith(('.',',',';')) else None
         # In a chapter-wise book a subject heading names the chapter's subject; Exercise / Level / Part headings split its numbering.
         if subject and len(value)<90:headers.append((line['rect'][1],'seen_subject' if chapters else 'subject',subject[1].title().replace('Maths','Mathematics')))
+        # An 'Extra questions' heading ends the subject above it; their subjects are printed elsewhere (see extra_subjects).
+        if not chapters and EXTRA.fullmatch(value):headers.append((line['rect'][1],'subject',''))
         if chapters and exercise(value):headers.append((line['rect'][1],'subject',exercise(value)))
         section=SECTION.match(value)
         if section and len(value)<90:headers.append((line['rect'][1],'numeric',section[1].lower()=='b' or bool(NUMERIC.search(value))))
@@ -282,7 +286,8 @@ def scan_headers(lines, text, context, issues):
 def apply(target, kind, value):
     if kind=='mock':
         if target.get('mock')!=value:
-            target.update(mock=value,role='question',last={})
+            # A new mock starts without the subject the previous mock's last pages were under.
+            target.update(mock=value,role='question',last={},subject='')
             if target.get('chapters'):target.update(subject='Questions',numeric=False)
     elif kind=='subject':target.update(subject=value,numeric=False)
     elif kind in ('role','numeric'):target[kind]=value
@@ -392,6 +397,11 @@ def read_page(lines, previous, geometry=(), images=()):
         x0=item[0]['rect'][0]
         floor=max([ceiling]+[r[3]-.003 for r in header_rects if r[3]<=item[0]['rect'][1]+.002])
         top=row_top(item[0],[b for b in column(col) if b not in header_rects],delimiters)
+        # A question printed inside its own card starts above the card's border, not through it.
+        line=item[0]['rect']
+        card=[g[1] for g in geometry if ceiling<g[3] and g[1]<BOTTOM and g[3]-g[1]<.4 and g[0]<=line[0]+.002 and g[2]>=line[2]-.002 and floor<g[1]-.002 and g[1]<line[1] and g[3]>line[3]
+              and not any(s[0]==col and g[1]-.002<=s[1]<y for s in starts)]
+        if card:top=min(top,min(card)-.001)
         if open_q is None and not any(s[0]==col and s[1]<y for s in starts):
             # Only the page's first question may own an inline table header set just above its first line.
             top=min([top]+[x['rect'][1] for x in body if x['rect'][0]>x0+.3 and top-.006<x['rect'][3]<=top+.001 and x['rect'][3]-x['rect'][1]<.05 and not re.match(r'^\(?[A-D]\)',x['text'].strip())])
@@ -504,16 +514,28 @@ def read_page(lines, previous, geometry=(), images=()):
     return page_map(classification,regions,issues),context
 
 
+def extra_subjects(text, numbers):
+    """'The 12 extra questions (3 each from Physics, Chemistry, Mathematics and Logical Reasoning)' -> {number: subject} for the
+    paper's last 12 questions in that printed order; {} unless the printed counts add up."""
+    m=re.search(r'\b(\d{1,2})\s+(?:extra|bonus)\s+questions?\s*\(\s*(\d{1,2})\s+each\s+from\s+([^)]{3,120})\)',text,re.I)
+    if not m:return {}
+    names=[subject_of(x.strip()) for x in re.split(r',|\band\b',m[3]) if x.strip()]
+    total,each=int(m[1]),int(m[2])
+    if not names or None in names or each*len(names)!=total or len(numbers)<=total:return {}
+    return {n:names[i//each] for i,n in enumerate(sorted(numbers)[-total:])}
+
+
 def infer_rules(text):
     def match(pattern):return re.search(pattern,text,re.I)
     duration=match(r'(?:duration|time(?:\s+allowed)?)\s*[:=]?\s*(\d+)\s*(minutes?|mins?|hours?|hrs?)')
     count=match(r'(?:total\s+(?:number\s+of\s+)?questions|questions)\s*[:=]\s*(\d+)') or match(r'\b(\d{1,3})\s+(?:main\s+)?questions\b')
-    bonus=match(r'\b(\d{1,2})\s+(?:optional\s+)?bonus\s+questions\b')
+    # BITSAT papers call their 12 bonus questions 'extra questions'.
+    bonus=match(r'\b(\d{1,2})\s+(?:optional\s+)?(?:bonus|extra)\s+questions\b')
     correct=match(r'(?:correct(?:\s+answer)?)\s*[:=]?\s*\+?(\d+(?:\.\d+)?)')
     wrong=match(r'(?:wrong|incorrect)(?:\s+answer)?\s*[:=]?\s*[-\u2212\u2013]?\s*(\d+(?:\.\d+)?)')
-    skipped=match(r'(?:unanswered|skipped|not\s+attempted)\s*[:=]?\s*0\b')
     exam=next((x for x in ('JEE Main','BITSAT','COMEDK') if x.lower() in text.lower()),None)
     bitsat=bool(exam=='BITSAT' and bonus and int(bonus[1])==12)
+    skipped=match(r'(?:unanswered|skipped|not\s+attempted)\s*[:=]?\s*0\b') or (bitsat and match(r'unattempted\s*[:=]?\s*0\b'))
     plain=re.sub(r'\boptional\s+bonus\b','bonus',text,flags=re.I) if bitsat else text
     compulsory=bool(match(r'all\s+(?:\d+\s+)?questions\s+(?:are\s+)?compulsory')) or bitsat or bool(skipped and not re.search(r'\b(optional|attempt\s+any)\b',plain,re.I))
     unsupported=bool(re.search(r'\b(optional|attempt\s+any|round(?:ing|ed)|decimal|multiple\s+correct)\b',plain,re.I)) or (bool(re.search(r'\bbonus\b',plain,re.I)) and not bitsat)

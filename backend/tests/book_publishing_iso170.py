@@ -7,12 +7,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import iso_harness_book170 as H  # noqa: E402  (must import first: rebinds DB + mocks storage/AI)
 import fitz, httpx, bcrypt  # noqa: E402
 from tejas import jobs as J  # noqa: E402
+from tejas import structure  # noqa: E402
 from tejas.book_pdf import inspect  # noqa: E402
 
 _oj = httpx.Response.json
 httpx.Response.json = lambda self: (lambda d: d['data'] if isinstance(d, dict) and 'meta' in d and 'data' in d else d)(_oj(self))  # unwrap v1 envelope
 OUT = Path('/tmp/book170'); OUT.mkdir(exist_ok=True)
 RESULTS = []
+SECTION = 'jee-main:mocks'   # every upload names its exam and mock type now; the built-in JEE Main "Mock Tests" unless a test names another
+AUTO = {'on': False}   # True only in this file's and ext170's own runs: their uploads keep the old automatic Live (as books from before Drafts do)
 
 
 def check(name, ok, detail=''):
@@ -82,9 +85,13 @@ def client():
 async def upload(c, raw, title, edition='', parts=None, **extra):
     sha = hashlib.sha256(raw).hexdigest()
     r = await c.post('/api/admin/books', json={'filename': title + '.pdf', 'title': title, 'sha256': sha, 'size': len(raw),
-                                              'edition': edition, 'rights_confirmed': True, **extra})
+                                              'edition': edition, 'rights_confirmed': True, 'section_id': extra.pop('section_id', SECTION), **extra})
     assert r.status_code == 200, r.text
     b = r.json()
+    if AUTO['on']:   # isolated test DB only: this legacy suite reads its books the way books with the old automatic Live are read
+        await H.TDB.tejas_books.update_one({'_id': b['id']}, {'$set': {'payload.auto_publish': True}})
+    if AUTO.get('legacy'):   # isolated test DB only: an older upload that names no exam section (its rules come from its own pages)
+        await H.TDB.tejas_books.update_one({'_id': b['id']}, {'$unset': {'payload.destination': ''}})
     if 'chunk_size' not in b: print('CREATE RESP', r.status_code, r.text[:600])
     ch = b['chunk_size']; total = math.ceil(len(raw) / ch)
     for n in (range(total) if parts is None else parts):
@@ -113,6 +120,8 @@ def leak(text):
 async def main():
     print('DB', H.TEST_DB, 'patched', len(H.PATCHED), 'leftover', H.leftover_real_handles())
     check('no customer DB handles remain', not H.leftover_real_handles(), H.leftover_real_handles())
+    await structure.seed()   # the built-in exams and their mock types (an upload must name one)
+    AUTO['on'] = True
     own, own_id = await mkstaff('owner', 'owner')
     own2, _ = await mkstaff('owner', 'owner2')
     rev, _ = await mkstaff('reviewer', 'rev')
@@ -166,13 +175,13 @@ async def main():
     check('different bytes for stored part 409 (immutable)', r.status_code == 409, r.status_code)
     r = await put_part(own, bid, 0, raw[:b['chunk_size']])
     check('identical part retry idempotent 200', r.status_code == 200, r.status_code)
-    other_edition = await own.post('/api/admin/books', json={'filename': 'a.pdf', 'title': 't', 'sha256': sha, 'size': len(raw), 'edition': 'v2', 'rights_confirmed': True})
+    other_edition = await own.post('/api/admin/books', json={'filename': 'a.pdf', 'title': 't', 'sha256': sha, 'size': len(raw), 'edition': 'v2', 'rights_confirmed': True, 'section_id': SECTION})
     check('different edition => different import id', other_edition.json()['id'] != bid)
-    r = await own.post('/api/admin/books', json={'filename': 'a.pdf', 'title': 't', 'sha256': sha, 'size': 100 * 1024 * 1024 + 1, 'rights_confirmed': True})
+    r = await own.post('/api/admin/books', json={'filename': 'a.pdf', 'title': 't', 'sha256': sha, 'size': 100 * 1024 * 1024 + 1, 'rights_confirmed': True, 'section_id': SECTION})
     check('size > 100MiB rejected 422', r.status_code == 422, r.status_code)
-    r = await own.post('/api/admin/books', json={'filename': 'a.pdf', 'title': 't', 'sha256': sha, 'size': 10, 'rights_confirmed': False})
+    r = await own.post('/api/admin/books', json={'filename': 'a.pdf', 'title': 't', 'sha256': sha, 'size': 10, 'rights_confirmed': False, 'section_id': SECTION})
     check('rights not confirmed rejected 422', r.status_code == 422, r.status_code)
-    r = await own.post('/api/admin/books', json={'filename': 'a.pdf', 'title': 't', 'sha256': sha, 'size': 10, 'rights_confirmed': True, 'release_at': time.time() - 60})
+    r = await own.post('/api/admin/books', json={'filename': 'a.pdf', 'title': 't', 'sha256': sha, 'size': 10, 'rights_confirmed': True, 'release_at': time.time() - 60, 'section_id': SECTION})
     check('past release_at rejected 422', r.status_code == 422, r.status_code)
     # ---- process
     t0 = time.time(); r, view = await complete(own, bid)

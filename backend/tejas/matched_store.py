@@ -243,12 +243,14 @@ async def finish(fid, actor=''):
 # ---------- dry run and apply ----------
 
 async def paper_records():
-    """{card key: the website's question record of that AITS paper question}, only records that carry the paper's copy."""
+    """{card key: the website's question record of that AITS paper question}, only records that carry the paper's copy. An address with more
+    than one such record is marked '_many' (which one is the paper's question now is not known, so its card is held)."""
     out = {}
     async for r in db.tejas_question_records.find({'exam_slug': R.EXAM, 'has_paper': True},
-                                                   {'series': 1, 'mock': 1, 'q': 1, 'subject': 1, 'type': 1, 'answer': 1, 'places': 1, 'words_sha': 1, 'state': 1, 'version': 1}):
+                                                   {'series': 1, 'mock': 1, 'q': 1, 'subject': 1, 'type': 1, 'answer': 1, 'places': 1, 'words_sha': 1, 'state': 1, 'version': 1}).sort('_id', 1):
         if L.letters(r.get('series') or '') == 'aitsmock' and R.in_scope(r.get('mock'), r.get('q')):
-            out[R.card_key(r['mock'], r['q'])] = r
+            k = R.card_key(r['mock'], r['q'])
+            out[k] = {**out[k], '_many': True} if k in out else r
     return out
 
 
@@ -453,7 +455,7 @@ def _locks(brief, rec):
 
 def _hold_of(rec):
     """Why the card at this record's address is held, or None."""
-    code = 'changed' if rec.get('version') == 'new' else 'differs' if rec.get('state') == 'review' else None
+    code = 'changed' if rec.get('version') == 'new' else 'differs' if rec.get('state') == 'review' or rec.get('_many') else None
     return {'code': code, 'say': HOLD[code]} if code else None
 
 
@@ -462,15 +464,24 @@ async def held():
     return set(await col('cards').distinct('_id', {'link.state': HELD}))
 
 
+async def not_held(card):
+    """ValueError with the reason when this card is held: no pair of it is made, passed or changed meanwhile."""
+    c = await col('cards').find_one({'_id': card}, {'link': 1})
+    if c and (c.get('link') or {}).get('state') == HELD:
+        raise ValueError(next((p['say'] for p in c['link'].get('problems') or []), HOLD['changed']))
+
+
 async def join(actor=''):
     """Every card against the website's records now. A card whose paper is not on the website waits; nothing is joined by a guess."""
-    recs, t, ops, counts = await paper_records(), now(), [], {'attached': 0, 'waiting': 0, 'review': 0, HELD: 0}
+    recs, t, ops, counts, holds = await paper_records(), now(), [], {'attached': 0, 'waiting': 0, 'review': 0, HELD: 0}, set()
     async for c in col('cards').find({}, {'brief': 1, 'link': 1, 'family.subject': 1}):
         rec, brief = recs.get(c['_id']), c.get('brief') or {'subject': (c.get('family') or {}).get('subject')}
         if not rec:
             link = {'state': 'waiting'}
         else:
             hold = _hold_of(rec)
+            if hold:
+                holds.add((c['_id'], hold['code']))
             bad = [hold] if hold else _locks(brief, rec)
             place = next((p for p in rec.get('places') or [] if p.get('side') == 'paper'), {})
             link = {'state': HELD if hold else 'review' if bad else 'attached', 'record': rec['_id'], 'set_id': place.get('set_id') or '', 'qid': place.get('qid') or '',
@@ -484,6 +495,10 @@ async def join(actor=''):
             ops.append(UpdateOne({'_id': c['_id']}, {'$set': {'link': {**link, 'at': t}}}))
     for i in range(0, len(ops), 500):
         await col('cards').bulk_write(ops[i:i + 500], ordered=False)
+    async for x in col('issues').find({'kind': 'lock', 'code': {'$in': list(HOLD)}, 'state': 'needs_review'}, {'card': 1, 'code': 1}):
+        if (x['card'], x['code']) not in holds:   # the address is one question again: the card is not held for this reason any more
+            await col('issues').update_one({'_id': x['_id'], 'state': 'needs_review'}, {'$set': {
+                'state': 'resolved', 'note': 'Machine ne band kiya: is pate par ab yeh wajah nahi rahi, card phir se juda ya apne lock par hai.', 'updated_at': t}, '$inc': {'revision': 1}})
     await col('settings').update_one({'_id': 'join'}, {'$set': {'at': t, 'records': len(recs), **counts, 'by': actor}}, upsert=True)
     from . import matched_ai
     matched_ai.kick()

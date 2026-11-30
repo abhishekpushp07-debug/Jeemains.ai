@@ -5,7 +5,7 @@ from .db import db, sets, files, now, audit
 from .canonical import database_now
 from .book_models import BookMock, MockRules
 from .book_store import identity, normalized, save_mock, pages_for, mocks_for, fence, renew, digest, principal
-from .book_reader import infer_rules
+from .book_reader import infer_rules, extra_subjects
 from .book_pdf import inspect_many
 from .book_cuts import cut_mock, cut_summary, SECONDS, SHOWN, slot
 from .book_replace import swap_in
@@ -33,6 +33,27 @@ def overlap(a,b):
 
 
 def question_identity(r):return (normalized(r.subject),normalized(r.section or r.subject),r.number)
+
+
+def name_subjects(relevant):
+    """A paper that prints no subject on its question pages names it where its own solutions or keys are headed, and its extra
+    questions' subjects in its instructions. Those name the question (and passage) regions that have none, in this pass only.
+    Returns the page numbers whose every question region is now named."""
+    named={}
+    for _,r in relevant:
+        if r.role in ('key','solution') and r.number and r.subject:named.setdefault(r.number,set()).add(r.subject)
+    asked={r.number for _,r in relevant if r.role=='question' and r.number}
+    extra=extra_subjects('\n'.join(r.text for _,r in relevant if r.role=='instructions'),asked)
+    pick=lambda n:extra.get(n) or (next(iter(named[n])) if len(named.get(n,()))==1 else '')
+    filled,left=set(),set()
+    for p,r in relevant:
+        if r.role=='question' and not r.subject and r.number:
+            s=pick(r.number)
+            if s:r.subject=r.section=s;filled.add(p.number)
+            else:left.add(p.number)
+        elif r.role=='shared' and not r.subject and r.shared_for and len(found:={pick(n) for n in r.shared_for})==1 and '' not in found:
+            r.subject=r.section=found.pop()
+    return filled-left
 
 
 async def chapter_context(book, pages):
@@ -102,8 +123,9 @@ async def rebuild(book, token, source=None):
         local_unknown=[number for number,affected_labels in affected.items() if label in affected_labels]
         if local_unknown:issues.append('Unmapped pages in or beside this mock’s source ranges need review: '+', '.join(map(str,local_unknown[:30])))
         printed=[]
+        named_pages=name_subjects(relevant)
         for p,r in relevant:
-            if p.issues:issues.extend(f'Page {p.number}: {x}' for x in p.issues)
+            if p.issues:issues.extend(f'Page {p.number}: {x}' for x in p.issues if not (p.number in named_pages and x=='Subject/section identity needs confirmation.'))
             if r.role=='instructions':continue
             if not r.checked:issues.append(f'Page {p.number}, Q{r.number}: source region needs review.')
             if r.role in ('question','key','solution') and (not r.number or (r.role=='question' and not r.subject)):issues.append(f'Page {p.number}: subject and printed question number are required.')
@@ -139,8 +161,9 @@ async def rebuild(book, token, source=None):
                 inferred['source_pages']=sorted({p.number for p,_ in instructions})[:30]
                 if not solution_groups and any(re.search(r'\bquestions\s+only\b',p.text,re.I) for p,_ in relevant):inferred['solution_policy']='key_only'
                 mock.rules=MockRules.model_validate(inferred).model_dump()
-            elif question_groups and defaults:
-                # Nothing printed: the mock type's own time and marks apply, as the owner set them.
+            elif question_groups and defaults and not (not book.payload.get('chapters') and re.search(r'\b(?:bonus|extra)\s+questions?\b','\n'.join(r.text for _,r in instructions),re.I)):
+                # Nothing printed: the mock type's own time and marks apply, as the owner set them. Printed bonus / extra questions
+                # that could not be read are confirmed by the owner instead of being replaced by them.
                 d=defaults;nums=[k[2] for k in question_groups]
                 mock.rules=MockRules.model_validate({'exam':'Custom','minutes':d['minutes'],'expected_questions':len(question_groups),'correct':d['correct'],'wrong':d['wrong'],
                     'mechanic':'all_compulsory','numbering':'per_section' if len(set(nums))<len(nums) else 'continuous','first_number':max(1,min(nums)),

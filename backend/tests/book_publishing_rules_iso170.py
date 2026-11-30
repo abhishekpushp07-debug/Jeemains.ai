@@ -87,7 +87,12 @@ async def rules_and_leaks(own):
              {'n': 2, 'qs': [(1, 'V2: g value is. Answer: B', ['1', '9.8', '20', '0'])] + q3('V2')[1:], 'keys': [(1, 'B'), (2, 'B'), (3, 'C')]},
              {'n': 3, 'qs': q3('W3'), 'keys': [(1, 'B'), (2, 'B'), (3, 'C')], 'instr': ['Instructions for this paper follow the owner schedule.']}]
     raw = build_pdf(mocks, path=OUT / 'book_rules.pdf')
-    b = await upload(own, raw, 'TEST_QA170 Rules'); _, v = await complete(own, b['id'])
+    T.AUTO['legacy'] = True   # these checks are about a book with no exam section, whose rules come only from its pages
+    try:
+        b = await upload(own, raw, 'TEST_QA170 Rules')
+    finally:
+        T.AUTO['legacy'] = False
+    _, v = await complete(own, b['id'])
     st = {m['label']: m for m in v['mocks']}
     print('RULES', json.dumps({k: (m['state'], m['issues'][:4]) for k, m in st.items()})[:1500])
     check('optional "attempt any" instruction held', st['Mock 1']['state'] == 'held' and any('rules' in i.lower() or 'optional' in i.lower() or 'unsupported' in i.lower() for i in st['Mock 1']['issues']), st['Mock 1']['issues'])
@@ -176,6 +181,8 @@ async def schedule(own, stu):
 
 async def run():
     try:
+        await T.structure.seed()   # the built-in exams and their mock types (an upload must name one)
+        T.AUTO['on'] = True   # isolated test DB only: these legacy books keep the old automatic Live
         own, _ = await mkstaff('owner', 'owner')
         stu = client(); phone = '97' + str(uuid.uuid4().int)[:8]
         await stu.post('/api/auth/phone/signup', json={'phone': phone, 'pin': '5937', 'confirm_pin': '5937'})

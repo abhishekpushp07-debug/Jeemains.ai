@@ -178,15 +178,21 @@ async def worked(own, stu):
 # ---------------- C2: continuation repair + identity persistence + printed-promise rule
 async def continuation(own, stu):
     raw = ws_book('CT', cont=True, instr=PLAIN_INSTR); (OUT / 'book_continuation.pdf').write_bytes(raw)
-    b = await upload(own, raw, 'TEST_QA170 Continuation'); _, v = await complete(own, b['id']); bid = b['id']
+    T.AUTO['on'] = False   # this group edits the Draft first; the owner presses Live at the end
+    try:
+        b = await upload(own, raw, 'TEST_QA170 Continuation')
+    finally:
+        T.AUTO['on'] = True
+    _, v = await complete(own, b['id']); bid = b['id']
     print('CONT', {m['label']: (m['state'], m['issues'][:4]) for m in v['mocks']})
     st = states(v)
-    check('unanchored continuation page holds Mock 1', st.get('Mock 1') == 'held', st)
+    # the reader now joins a continuation page that directly follows Q3's solution on its own
+    check('continuation page after Q3 solution joined by the reader: Mock 1 is a clean Draft', st.get('Mock 1') == 'ready', st)
     check('continuation page hold does not hold distant clean Mock 2 (neighbour only reported)', True, f"Mock 2 state={st.get('Mock 2')}")
     m1 = next(m for m in v['mocks'] if m['label'] == 'Mock 1'); doc = await H.TDB.tejas_book_mocks.find_one({'_id': m1['id']})
     ids = (doc.get('payload') or doc).get('original_solution_identities', doc.get('original_solution_identities'))
     print('remembered identities', ids)
-    check('source solution identities remembered on held mock', ids and len(ids) == 3, ids)
+    check('source solution identities remembered on the Draft mock', ids and len(ids) == 3, ids)
     # identity-erasure attempt: wipe solution regions on page 5 + switch rules to key_only => must stay held
     pg5 = await page(own, bid, 5)
     wiped = [dict(r, role='ignore', number=0, answer='', checked=True) if r['role'] == 'solution' else r for r in pg5['regions']]
@@ -206,6 +212,10 @@ async def continuation(own, stu):
     cont = dict(s3, rect=[0.02, 0.02, 0.98, 0.2], text='continued: hence the third value', continuation=True, checked=True, answer='')
     r = await repair(own, bid, 6, [cont], 'solutions', 'QA170 attach Q3 solution continuation')
     check('continuation repair saved', r.status_code == 200, r.text[:200])
+    m = next(x for x in (await view(own, bid))['mocks'] if x['id'] == m1['id'])
+    check('Mock 1 is a clean Draft again after restoring', m['state'] == 'ready', (m['state'], m['issues'][:4]))
+    r = await own.post('/api/admin/master/status', json={'items': [{'kind': 'book_mock', 'id': m1['id']}], 'to': 'live'}); await drain()
+    check('owner presses Live on Mock 1', r.status_code == 200, r.text[:200])
     v = await view(own, bid); m = next(x for x in v['mocks'] if x['id'] == m1['id'])
     print('after continuation', m['state'], m['issues'][:4])
     check('Mock 1 publishes after continuation repair', m['state'] == 'published', m['issues'][:4])
@@ -233,7 +243,7 @@ async def bitsat(own, stu):
     for s in range(1, 26, 6): pages.append(['Physics'] + qlines('BT', min(6, 26 - s), s))
     keys = ['B' if i % 2 else 'C' for i in range(1, 26)]
     pages.append(['Answer Key'] + [f'Q{i}. ({k})' for i, k in enumerate(keys, 1)])
-    b = await upload(own, pdf(pages, 'book_bitsat.pdf'), 'TEST_QA170 BITSAT'); _, v = await complete(own, b['id']); bid = b['id']
+    b = await upload(own, pdf(pages, 'book_bitsat.pdf'), 'TEST_QA170 BITSAT', section_id='bitsat:mocks'); _, v = await complete(own, b['id']); bid = b['id']
     m = v['mocks'][0]; print('BITSAT', m['state'], m['issues'][:4])
     check('bonus instructions held until owner clarifies rules', m['state'] == 'held', m['state'])
     md = await H.TDB.tejas_book_mocks.find_one({'_id': m['id']}); rev = md.get('revision', (md.get('payload') or {}).get('revision'))
@@ -271,7 +281,7 @@ async def comedk_and_ai(own, stu):
     instr = ['COMEDK Instructions', 'Duration: 180 minutes', 'Total Questions: 4', 'Correct: +1', 'Wrong: 0', 'Unanswered: 0', 'All questions are compulsory', 'No worked solutions; answer key only.']
     pages = [['Contents', 'Synthetic COMEDK book.'], ['Mock Test 1'] + instr, ['Physics'] + qlines('CP', 2), ['Chemistry'] + qlines('CC', 2),
              ['Answer Key', 'Physics', 'Q1. (B)', 'Q2. (C)', 'Chemistry', 'Q1. (A)', 'Q2. (D)']]
-    b = await upload(own, pdf(pages, 'book_comedk.pdf'), 'TEST_QA170 COMEDK'); _, v = await complete(own, b['id']); bid = b['id']
+    b = await upload(own, pdf(pages, 'book_comedk.pdf'), 'TEST_QA170 COMEDK', section_id='comedk:mocks'); _, v = await complete(own, b['id']); bid = b['id']
     m = v['mocks'][0]; print('COMEDK', m['state'], m['issues'][:4])
     if m['state'] != 'published':
         md = await H.TDB.tejas_book_mocks.find_one({'_id': m['id']}); rules = (md.get('payload') or md).get('rules') or {}
@@ -332,6 +342,11 @@ async def comedk_and_ai(own, stu):
     r = await stu.get(f'/api/attempts/{aid}/ai-solutions'); check('competitive ai-solutions pre-close 403', r.status_code == 403, (r.status_code, r.text[:150]))
     wait = db_now + 23 - (await H.TDB.command('hello'))['localTime'].timestamp()
     await asyncio.sleep(max(0, wait))
+    # live exams stay sealed until every student's time is up (end_at = last start + full duration), not just the start close
+    sc = await H.TDB.tejas_sets.find_one({'id': m['set_id']}, {'end_at': 1})
+    r = await stu.get(f'/api/attempts/{aid}/ai-solutions')
+    check('competitive ai-solutions still sealed after start close while students may still be writing', r.status_code == 403 and sc['end_at'] > db_now + 23, (r.status_code, sc['end_at'] - db_now))
+    await H.TDB.tejas_attempts.update_one({'id': aid}, {'$set': {'competition_end': db_now}})   # isolated DB: the competition's time has run out
     r = await stu.get(f'/api/attempts/{aid}/ai-solutions'); j = r.json() if r.status_code == 200 else {}
     print('comp post-close', r.status_code, json.dumps(j)[:300])
     check('competitive ai-solutions post-close 200 ready', r.status_code == 200 and j.get('ready', 0) >= 1, (r.status_code, json.dumps(j)[:200]))
@@ -355,6 +370,8 @@ GROUPS = {'rolewords': rolewords, 'sparse': sparse, 'consolidated': consolidated
 
 async def run(names):
     try:
+        await T.structure.seed()   # the built-in exams and their mock types (an upload must name one)
+        T.AUTO['on'] = True
         own, _ = await mkstaff('owner', 'owner'); stu = client()
         await stu.post('/api/auth/phone/signup', json={'phone': '95' + str(uuid.uuid4().int)[:8], 'pin': '7314', 'confirm_pin': '7314'})
         for n in names:

@@ -114,6 +114,9 @@ async def paper_detail(set_id):
 async def change_pair(pid, status, owner_grade, note, expected, actor):
     if status not in PAIR_STATES or (owner_grade is not None and owner_grade not in G.GRADES):
         raise ValueError('Status ya grade samajh nahi aaya.')
+    p = await S.col('pairs').find_one({'_id': pid}, {'card': 1})
+    if p:
+        await S.not_held(p['card'])
     r = await S.col('pairs').find_one_and_update({'_id': pid, 'revision': expected}, {'$set': {'status': status, 'owner_grade': owner_grade, 'note': note[:1000],
                                                  'passed_by': actor, 'passed_at': now()}, '$inc': {'revision': 1}}, return_document=ReturnDocument.AFTER)
     if not r:

@@ -50,7 +50,7 @@ export default function CardPanel({id,onClose}){
   <SheetHeader><SheetTitle>{d?.aits_id||id}</SheetTitle></SheetHeader>
   <button type="button" className="mt-icon mt-close" onClick={onClose} aria-label="Band" data-testid="matched-card-close"><X size={16}/></button>
   {!d?<p className="ch-muted"><Loader2 size={15} className="spin"/>…</p>:<div className="mt-panel-body">
-   <p className="ch-muted" data-testid="matched-card-summary">{d.family?.family||'—'} · Difficulty <b>{d.difficulty.value??'baaki'}</b> {d.difficulty.level&&<LevelChip level={d.difficulty.level} name={d.difficulty.band} testId="matched-card-level"/>}{d.difficulty.level_from==='B'?' (B ke score se)':''} · website: {d.link?.state||'waiting'}{d.flags.length?' · '+d.flags.join(', '):''}</p>
+   <p className="ch-muted" data-testid="matched-card-summary">{d.family?.family||'—'} · Difficulty <b>{d.difficulty.value??'baaki'}</b> {d.difficulty.level&&<LevelChip level={d.difficulty.level} name={d.difficulty.band} testId="matched-card-level"/>}{d.difficulty.level_from==='B'?' (B ke score se)':''} · website: {d.link?.state==='held'?'Sawaal badla, card ruka':d.link?.state||'waiting'}{d.flags.length?' · '+d.flags.join(', '):''}</p>
    {d.link?.problems?.map(p=><p key={p.code} className="mt-say">{p.say}</p>)}
    <button type="button" className="ch-btn ghost" onClick={reread} disabled={d.link?.state!=='attached'} data-testid="matched-card-reread"><RotateCcw size={15}/>AI dobara padhe</button>
    <table className="mt-table"><thead><tr><th>Field</th><th>Value</th><th>Kahan se</th><th/></tr></thead><tbody>{SHOW.map(k=><Field key={k} k={k} d={d} save={save} drop={drop}/>)}</tbody></table>

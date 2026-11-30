@@ -100,7 +100,7 @@ def tall_glyph_belongs_to_next_question():
                      {'mock': 'Mock 40', 'role': 'question', 'subject': 'Mathematics', 'last': {'question': 118}})
     q120 = next(r for r in m.regions if r.number == 120)
     check('stacked 2x2 matrix on the first line stays inside its own question crop', q120.rect[1] <= .6454 and '4\n1' in q120.text and not m.issues, (q120.rect, m.issues))
-    lines = HEAD + [L('97.', .086, .1, .113, .113), L('(A) 1', .086, .12, .129, .133), L('(B) 17', .514, .12, .566, .133), L('(C) 16', .086, .141, .138, .154), L('(D) 65', .514, .141, .567, .154),
+    lines = head('Mock 1') + [L('97.', .086, .1, .113, .113), L('(A) 1', .086, .12, .129, .133), L('(B) 17', .514, .12, .566, .133), L('(C) 16', .086, .141, .138, .154), L('(D) 65', .514, .141, .567, .154),
                     L('98.', .086, .176, .113, .189), L('Let P(x) = (1 +', .128, .176, .259, .189), L('√', .263, .165, .278, .178), L('2 x)8. Find the sum of coefficients.', .278, .174, .835, .189),
                     L('(A) 1154', .086, .197, .156, .21), L('(B) 1150', .514, .197, .584, .21), L('(C) 577', .086, .218, .147, .23), L('(D) 1152', .514, .218, .585, .23)]
     m, _ = read_page(lines, {'mock': 'Mock 1', 'role': 'question', 'subject': 'Mathematics', 'last': {'question': 96}})
