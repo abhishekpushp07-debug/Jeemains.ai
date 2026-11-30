@@ -85,7 +85,7 @@ async def drag_crop(page, mob, rect=(0.1, 0.1, 0.7, 0.6)):
     await page.wait_for_timeout(300)
 
 
-async def flow(page, tag, n, target, file, mob=False, live=False, pdf=False):
+async def flow(page, tag, n, target, file, mob=False, live=False, pdf=False, linger=True):
     """Open the dialog for one target, upload, crop, preview, save; return True when saved."""
     btn = page.get_by_test_id(f'held-q-{n}-replace-{target}')
     await btn.scroll_into_view_if_needed(); await btn.click()
@@ -115,6 +115,14 @@ async def flow(page, tag, n, target, file, mob=False, live=False, pdf=False):
     await page.get_by_test_id('replace-compare').wait_for(timeout=30000)
     ok = await page.wait_for_function("() => { const i = document.querySelector('[data-testid=replace-preview-img]'); return i && i.complete && i.naturalWidth > 0; }", timeout=10000)
     say(f'{tag}: compare shows preview image', bool(ok))
+    if target.startswith('piece'):
+        note = await page.get_by_test_id('replace-current-note').count()
+        try:
+            await page.wait_for_function("() => { const i = document.querySelector('[data-testid=replace-current-img]'); return i && i.complete && i.naturalWidth > 0; }", timeout=10000)
+        except Exception:
+            pass
+        cur = await page.evaluate("() => { const i = document.querySelector('[data-testid=replace-current-img]'); return i ? [i.complete, i.naturalWidth] : null; }")
+        say(f'{tag}: Abhi shows whole printed picture + note for a not-replaced piece', note == 1 and cur and cur[1] > 0, (note, cur))
     await page.wait_for_timeout(800)
     ov = await page.evaluate("() => { const d = document.querySelector('[data-testid=replace-dialog]').getBoundingClientRect(); return [d.left, d.right, innerWidth, document.documentElement.scrollWidth]; }")
     say(f'{tag}: dialog fits the screen', ov[0] >= -1 and ov[1] <= ov[2] + 1, ov)
@@ -127,18 +135,16 @@ async def flow(page, tag, n, target, file, mob=False, live=False, pdf=False):
         say(f'{tag}: saved and dialog closed', False, err); return False
     toasts = await page.locator('[data-sonner-toast]').all_inner_texts()
     say(f'{tag}: success toast', any('badal gayi' in t for t in toasts), toasts)
-    await page.wait_for_timeout(2500)
-    say(f'{tag}: badge appears in the open card right after save (no reopen)', await page.get_by_test_id(f'held-q-{n}-replace-badge-{target}').count() == 1)
-    await reopen(page)
     try:
-        await page.get_by_test_id(f'held-q-{n}-replace-badge-{target}').wait_for(timeout=5000)
-        say(f'{tag}: Badli hui badge shown', True)
+        await page.get_by_test_id(f'held-q-{n}-replace-badge-{target}').wait_for(timeout=4000)
+        say(f'{tag}: badge appears in the open card right after save (no reopen)', True)
     except Exception:
-        await page.screenshot(path=f'{SS}/{tag.replace(" ", "_")}_nobadge.jpg', quality=40)
-        say(f'{tag}: Badli hui badge shown', False, (await testids(page, f'held-q-{n}-replace'), await testids(page, 'all-q-toggle')[:3] if False else None))
-        rows = await page.evaluate("() => [...document.querySelectorAll('.all-q-row')].map(r => r.dataset.testid + (r.classList.contains('is-open') ? '*' : ''))")
-        print('   rows after save:', rows[:6])
-        return False
+        say(f'{tag}: badge appears in the open card right after save (no reopen)', False)
+        await reopen(page)
+    say(f'{tag}: undo button shown in place', await page.get_by_test_id(f'held-q-{n}-replace-undo-{target}').count() == 1)
+    if linger:
+        await page.wait_for_timeout(12500)
+        say(f'{tag}: row stays open after 12.5 s (badge still visible, no reopen)', await page.get_by_test_id(f'held-q-{n}-replace-badge-{target}').is_visible())
     return True
 
 
@@ -147,6 +153,7 @@ async def undo(page, tag, n, target):
     await page.get_by_test_id(f'held-q-{n}-replace-undo-yes-{target}').click()
     await page.wait_for_timeout(1200)
     toasts = await page.locator('[data-sonner-toast]').all_inner_texts()
+    say(f'{tag}: badge gone in place after undo (no reopen)', await page.get_by_test_id(f'held-q-{n}-replace-badge-{target}').count() == 0, toasts)
     await reopen(page)
     gone = await page.get_by_test_id(f'held-q-{n}-replace-badge-{target}').count() == 0
     say(f'{tag}: undo -> toast + badge gone', gone and any('wapas' in t for t in toasts), (gone, toasts))
@@ -204,8 +211,8 @@ async def draft(pw, size='desk'):
             say(f'draft {size}: has a piece target', False, rep[:10])
         n2, t2 = first_num(rep, 'solution')
         if n2 and not mob:
-            await flow(page, f'draft {size} solution', n2, t2, PNG)
-            await undo(page, f'draft {size} solution', n2, t2)
+            if await flow(page, f'draft {size} solution (quick undo)', n2, t2, PNG, linger=False):
+                await undo(page, f'draft {size} solution quick second action', n2, t2)
         await page.screenshot(path=f'{SS}/draft_{size}_end.jpg', quality=40)
         b, l = U.quiet(bad, logs); b = [x for x in b if 'collect/v1' not in x[1]]; l = [x for x in l if '403' not in x]
         say(f'draft {size}: no failed API calls', not b, b); say(f'draft {size}: no console errors', not l, l)
@@ -227,6 +234,9 @@ async def live(pw):
         if n:
             hint = await page.get_by_test_id(f'held-q-{n}-replace').inner_text()
             say('live: panel says Live', 'Live hai' in hint, hint)
+            fz = page.get_by_test_id('all-questions-frozen')
+            ft = (await fz.inner_text()) if await fz.count() else ''
+            say('live: frozen note mentions Picture badlo', 'Picture badlo' in ft, ft[:300])
             before, _, _ = await student_sol(pw)
             print('   student solution assets before:', before)
             saved = await flow(page, 'live desk', n, t, PNG, live=True)
@@ -309,4 +319,5 @@ async def main():
     f = [r for r in R if not r[1]]
     print(f'UITOTAL {len(R)} PASS {len(R) - len(f)} FAIL {len(f)}')
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

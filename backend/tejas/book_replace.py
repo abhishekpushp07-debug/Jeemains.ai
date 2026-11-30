@@ -222,13 +222,14 @@ async def shape(book, mock, q, target):
     return {'width': crop['width']}
 
 
-async def save_picture(book, mock, png):
-    """The new picture as a saved picture of its own (in the upload's folder), so a Live mock made later from this Draft uses it too."""
-    fid = identity(book.id, digest(png), 'replace')
+async def save_picture(book, mock, png, key, target):
+    """The new picture as a saved picture of its own (in the upload's folder), so a Live mock made later from this Draft uses it too.
+    Its record belongs to this mock's one slot: the same picture used in another slot or mock gets a record of its own."""
+    fid = identity(book.id, mock.id, key, target, digest(png), 'replace')
     row = await files.find_one({'id': fid}, {'_id': 0, 'sha256': 1})
     if row and row.get('sha256') != digest(png):
         # That record now shows other bytes (a Live paper got its machine picture back through it): this picture gets a record of its own.
-        fid, row = identity(book.id, digest(png), 'replace', now()), None
+        fid, row = identity(book.id, mock.id, key, target, digest(png), 'replace', now()), None
     if not row:
         try:
             path = await run_in_threadpool(store.put_object, f'jeelive/books/{book.id}/crops/{fid}.png', png, 'image/png')
@@ -313,6 +314,8 @@ async def new_source(id: str, mid: str, body: ReplaceSource, u=Depends(owner)):
 @router.put('/admin/books/{id}/mocks/{mid}/replace/sources/{sid}/parts/{number}')
 async def source_part(id: str, mid: str, sid: str, number: int, request: Request, sha256: str = Query(..., pattern=r'^[a-f0-9]{64}$'), u=Depends(owner)):
     row = await own_source(id, mid, sid, u)
+    if row['state'] == 'ready':
+        raise HTTPException(409, 'Yeh file pehle hi poori pahunch chuki hai.')
     total = math.ceil(row['size'] / CHUNK)
     if not 0 <= number < total:
         raise HTTPException(422, 'Part number is outside this file.')
@@ -400,7 +403,7 @@ async def replace(id: str, mid: str, body: ReplacePicture, u=Depends(owner)):
         mock, q = await mock_question(id, mid, body.question_id)
         if mock.revision != body.revision or frozen(mock) != live:
             raise HTTPException(409, 'Yeh mock abhi dobara check hua. Refresh karke dobara karo.')
-        fid = await save_picture(book, mock, png)
+        fid = await save_picture(book, mock, png, slot(q['coverage_key']), body.target)
         old = (mock.replaced.get(slot(q['coverage_key'])) or {}).get(body.target) or {}
         entry = {'file_id': fid, 'width': w, 'height': h, 'by': u['id'], 'at': now(), 'source': src['filename'][:120], 'page': body.page,
                  **({'machine': old['machine']} if old.get('machine') else {})}
