@@ -589,8 +589,8 @@ async def race(own):
     made = {x.json().get('set_id') for x in rs if x.status_code == 200}
     sid = await me(s)
     doc = await T.tejas_choice_days.find_one({'_id': f"{sid}:{datetime.now(IST).date().isoformat()}:hc"})
-    check('limit 3, 6 racing asks with 4 keys: exactly 3 mocks, the 4th key refused (429)', len(made) == 3 and sum(x.status_code == 429 for x in rs) >= 1
-          and doc['count'] == 3 and await T.tejas_choice_papers.count_documents({'user_id': sid}) == 3, [x.status_code for x in rs])
+    check('no daily limit: 6 racing asks with 4 keys: exactly 4 mocks, one per key, counted 4', len(made) == 4 and all(x.status_code == 200 for x in rs)
+          and doc['count'] == 4 and await T.tejas_choice_papers.count_documents({'user_id': sid}) == 4, [x.status_code for x in rs])
 
 
 async def closing(own, riya):

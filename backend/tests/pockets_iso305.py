@@ -14,14 +14,27 @@ from datetime import timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from levels_iso271 import QID, RESULTS, H, T, analysis, build, check, mk, settings, sit_n, student
+from levels_iso271 import (
+    QID,
+    RESULTS,
+    H,
+    T,
+    analysis,
+    build,
+    check,
+    mk,
+    settings,
+    sit_n,
+    student,
+)
 from tags_made_iso304 import seed_hc
 
 from tejas import choice, dreams, misfire_mock
 from tejas import series_board as SB
 from tejas.analysis_rules import VERSION
 from tejas.class_stats import handle as handle_of
-from tejas.live_series import FIRST as DAY1, SERIES_ID
+from tejas.live_series import FIRST as DAY1
+from tejas.live_series import SERIES_ID
 
 OUT = '/root/p2/pockets305'
 MIN = {'Physics': 2.4, 'Chemistry': 1.6, 'Mathematics': 3.2}
@@ -79,8 +92,8 @@ async def no_limit(x):
     check('B. its page says there is no daily limit (daily_limit null) and counts today\'s papers', home['daily_limit'] is None and home['made_today'] >= 9, home)
     v = (await own.get('/api/admin/choice/jee-main')).json()['settings']
     r = await settings(own, pick=True, misfire=True, daily_limit=2)
-    r2 = await own.put('/api/admin/choice/jee-main', json={k: val for k, val in {**{'pick': True, 'random': False, 'max_questions': 75, 'max_per_subject': None,
-                                                                                 'minutes_per_question': MIN}, 'expected_revision': r.json()['settings']['revision']}.items()})
+    r2 = await own.put('/api/admin/choice/jee-main', json={'pick': True, 'random': False, 'max_questions': 75, 'max_per_subject': None,
+                                                           'minutes_per_question': MIN, 'expected_revision': r.json()['settings']['revision']})
     again = await pick(riya, 3)
     check('B. the owner\'s screen no longer has the limit: an old body with daily_limit is accepted and ignored, a body without it saves',
           'daily_limit' not in v and r.status_code == 200 and r2.status_code == 200 and 'daily_limit' not in r2.json()['settings'] and again.status_code == 200, (v, r.text[:200], r2.text[:200]))

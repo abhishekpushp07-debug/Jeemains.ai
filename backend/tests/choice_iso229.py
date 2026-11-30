@@ -326,7 +326,7 @@ async def main():
     check('both Off: an already made paper still opens', r.status_code == 200, r.text[:200])
     r = await owner.get('/api/admin/choice/jee-main')
     stt = r.json()['stats']
-    check('owner stats: 10 papers, 2 creators', stt['total'] == 10 and stt['creators'] == 2 and stt['today'] == 10 and stt['pick'] == 1, stt)
+    check('owner stats: 12 papers (no daily limit), 2 creators', stt['total'] == 12 and stt['creators'] == 2 and stt['today'] == 12 and stt['pick'] == 1, stt)
     check('catalogue never lists a made paper', sid not in json.dumps((await riya.get('/api/my/sets')).json()))
     await owner.put('/api/admin/choice/jee-main', json={**body, 'expected_revision': 3, 'max_per_subject': 5})
     neha = await student('9811122904')
