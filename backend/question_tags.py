@@ -39,9 +39,11 @@ logger = logging.getLogger("jeelive")
 # The switch for students. "off": no phone asks for tags and this server gives none (every screen as before).
 # "on": tags show wherever the website has sent them. The workspace's own server (the preview) is always on.
 TAGS = "off"
-# The website's door (on JEELIVE_API, which ends in /api), and how long one answer is kept for a paper.
+# The website's door (on JEELIVE_API, which ends in /api), and how long one answer is kept for a paper: 30 seconds, so
+# a highlight card leaves the phones about 90 seconds after the owner takes its Matched shift back ("Wapas lo"; the
+# website keeps its own answer 60 seconds, its note of 30 Nov 2026).
 SITE_PATH = "question-tags"
-SITE_EVERY = 300
+SITE_EVERY = 30
 # The most reads of that door one server process makes in a minute, whatever is asked of it (a paper beyond that simply
 # shows its tags a little later): nobody can make this server press on the website.
 SITE_PER_MINUTE = 240
@@ -77,7 +79,7 @@ WORDS = {"jee": "JEE MAIN {year} MEIN AAYA", "where": "{day} · Shift {shift}", 
 ALL_TONES = ("info", "teal", "warn", "brand", "good", "bad", "plain", "mute")
 LEVELS = ("easy", "medium", "hard", "extreme")  # the four levels, as the phone reads them (frontend/src/analysis/levels.ts)
 NAME = re.compile(r"^[a-z][a-z0-9_]{0,29}$")
-PUBLIC = {"Cache-Control": "public, max-age=60"}
+PUBLIC = {"Cache-Control": "public, max-age=30"}
 RETRY = 30  # seconds before the website is asked again about a paper it did not answer for
 MAX_PAPERS, MAX_BYTES, MAX_ENTRY = 400, 16 * 1024 * 1024, 2 * 1024 * 1024
 NONE = {"updated_at": 0, "questions": {}, "tables": [], "cards": []}

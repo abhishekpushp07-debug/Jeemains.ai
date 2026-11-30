@@ -98,6 +98,26 @@ def test_notes_cards_and_the_jee_question():
     assert sum(len(x["jee"]) for x in crowd["questions"].values()) == qt.MAX_JEE_PAPER
 
 
+def test_the_websites_highlight_cards_as_it_sends_them():
+    """The website's own answer (its note of 30 Nov 2026, tejas/question_tags.py highlight): with its tags switch Off a
+    paper still brings its Matched pointers and up to 2 cards, under `tags: {}`. Both cards reach the phone whole."""
+    one = "Is test ka 1 sawaal 25 Jan · Shift 1 mein aaya"
+    rest = "Is test ke 3 aur sawaal 2 aur shift mein aaye"
+    data = {"updated_at": 7, "questions": [q(0, {}, matched=[{"shift": "2027-01-25-s1", "n": 3, "tag": "Same concept"}]), q(1, {})],
+            "cards": [{"title": "JEE Main 2027 mein aaya", "text": one, "question_ids": [IDS[0]]},
+                      {"title": "JEE Main mein aaye", "text": rest, "question_ids": [IDS[1], IDS[0], IDS[1]]}]}
+    s = qt.shape(data, {"2027-01-25-s1": {"items": [{"n": 3, "jee": JEE}]}})
+    assert s["cards"] == [{"title": "JEE Main 2027 mein aaya", "text": one, "tone": qt.CARD_TONE, "ids": [IDS[0]]},
+                          {"title": "JEE Main mein aaye", "text": rest, "tone": qt.CARD_TONE, "ids": [IDS[1], IDS[0]]}]
+    assert s["questions"][IDS[0]]["chips"] == [] and s["questions"][IDS[0]]["jee"][0]["where"] == "25 Jan · Shift 1 · Q3"
+    assert IDS[1] not in s["questions"] and s["updated_at"] == 7
+    long = qt.shape({"questions": [q(0, {})], "cards": [{"title": "x" * 60, "text": "y" * 200, "question_ids": [IDS[0]]}]})["cards"][0]
+    assert len(long["title"]) == 40 and len(long["text"]) == 120  # the website's own limits, also the phone's
+    # A card leaves the phones about 90 seconds after "Wapas lo": the website keeps its answer 60 s, this server 30 s.
+    assert qt.SITE_EVERY <= 30 and qt.PUBLIC["Cache-Control"] == "public, max-age=30"
+
+
+
 def test_bad_answers_never_break_anything():
     for bad in (None, [], "x", 7, {}, {"questions": "x"}, {"questions": [None, "x", 7, [], {"question_id": "x"}, {"question_id": IDS[0], "tags": "x", "notes": "x", "matched": 9}]},
                 {"questions": [q(0, {"topic": {"a": 1}})], "cards": "x", "updated_at": "soon"}, {"questions": [q(0), q(0, {"topic": "second copy"})]}):
