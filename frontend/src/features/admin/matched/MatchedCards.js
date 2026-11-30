@@ -18,11 +18,12 @@ function Filters({f,set}){
   <select value={f.level} onChange={e=>set('level',e.target.value)} data-testid="matched-filter-level">{LEVELS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
   <select value={f.state} onChange={e=>set('state',e.target.value)} data-testid="matched-filter-state">{STATES.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
   <label className="mt-search"><Search size={15}/><input value={f.q} onChange={e=>set('q',e.target.value)} placeholder="AITS ID, chapter, topic" data-testid="matched-filter-search"/></label>
+  <label className="mt-check"><input type="checkbox" checked={f.flag==='two_chapters'} onChange={e=>set('flag',e.target.checked?'two_chapters':'')} data-testid="matched-filter-two-chapters"/>Do Excel, alag chapter</label>
  </div>;
 }
 
 export default function MatchedCards(){
- const [f,setF]=useState({mock:'',subject:'',level:'',state:'',q:''}),[page,setPage]=useState(1),[d,setD]=useState(null),[error,setError]=useState(''),[open,setOpen]=useState(null);
+ const [f,setF]=useState({mock:'',subject:'',level:'',state:'',q:'',flag:''}),[page,setPage]=useState(1),[d,setD]=useState(null),[error,setError]=useState(''),[open,setOpen]=useState(null);
  const set=(k,v)=>{setF(x=>({...x,[k]:v}));setPage(1);};
  const query=()=>new URLSearchParams(Object.fromEntries(Object.entries(f).filter(([,v])=>v)));
  const sheet=()=>downloadFile('/admin/matched/cards.csv?'+query(),'Matched_cards_4_level.csv').catch(()=>toast.error('Sheet nahi bani. Dobara dabaiye.'));

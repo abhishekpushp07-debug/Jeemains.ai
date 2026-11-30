@@ -11,6 +11,8 @@ from pydantic import Field
 from . import matched_ai as A
 from . import matched_engine as E
 from . import matched_intake as I
+from . import matched_pairs as MP
+from . import matched_review as V
 from . import matched_rubric as R
 from . import matched_store as S
 from .auth import owner
@@ -46,6 +48,9 @@ class SettingsChange(Payload):
     gate: Literal['A', 'B', 'C1', 'C2', 'D', 'S', 'T', 'F']
     ai_on: bool
     ai_daily: int = Field(ge=0, le=20000)
+    bar: int | None = Field(default=None, ge=20, le=100)
+    extra_on: bool | None = None
+    second_on: bool | None = None
     expected_revision: Revision
 
 
@@ -66,6 +71,29 @@ class PairChange(Payload):
     expected_revision: Revision
 
 
+CardKey = Annotated[str, Field(pattern=r'^M\d{2}-Q\d{2}$')]
+RealId = Annotated[str, Field(min_length=8, max_length=120)]
+
+
+class Decide(Payload):
+    card: CardKey
+    real: RealId
+    status: Literal['SUGGESTED', 'CONFIRMED', 'REMOVED']
+    expected_revision: Revision | None = None
+
+
+class PassAbove(Payload):
+    min: int = Field(ge=20, le=100)
+    mock: int | None = Field(default=None, ge=1, le=50)
+    paper: str = Field(default='', max_length=100)
+    subject: Literal['', 'Physics', 'Chemistry', 'Mathematics'] = ''
+
+
+class Hand(Payload):
+    real: RealId
+    aits_id: str = Field(min_length=5, max_length=20)
+
+
 _OWN = 'owner_only_matched_admin_own_collections'
 CONTRACTS = {f'matched_api.{name}': (_OWN, tier, mode) for name, tier, mode in (
     ('summary_view', 'normal', 'read'), ('new_file', 'control', 'owner_file_hash_identity'), ('part', 'control', 'immutable_part_hash'),
@@ -76,10 +104,12 @@ CONTRACTS = {f'matched_api.{name}': (_OWN, tier, mode) for name, tier, mode in (
     ('paper_list', 'normal', 'read'), ('paper_new', 'control', 'upsert_by_paper'), ('paper_change', 'control', 'replace_fields_audited'),
     ('paper_view', 'normal', 'read'), ('reread_real', 'control', 'idempotent_flag'), ('pair_change', 'control', 'revision_checked_update'),
     ('settings_change', 'control', 'revision_checked_update'), ('ai_run', 'control', 'single_flight_lease'),
-    ('paper_retry', 'control', 'idempotent_flag'))}
+    ('paper_retry', 'control', 'idempotent_flag'), ('mock_pairs', 'normal', 'read'), ('count_view', 'normal', 'read'), ('review_list', 'normal', 'read'),
+    ('pair_detail', 'normal', 'read'), ('review_decide', 'control', 'revision_checked_upsert_audited'), ('review_pass_above', 'control', 'bulk_open_to_passed_audited'),
+    ('review_hand', 'control', 'upsert_by_pair_audited'), ('rehearsal_view', 'normal', 'read'), ('report_export', 'normal', 'read'))}
 MODELS = {'matched_api.new_file': NewFile, 'matched_api.edit_field': FieldEdit, 'matched_api.issue_change': IssueChange,
           'matched_api.settings_change': SettingsChange, 'matched_api.paper_new': PaperNew, 'matched_api.paper_change': PaperChange,
-          'matched_api.pair_change': PairChange}
+          'matched_api.pair_change': PairChange, 'matched_api.review_decide': Decide, 'matched_api.review_pass_above': PassAbove, 'matched_api.review_hand': Hand}
 LIMITS = {'matched_api.edit_field': 48 * 1024, 'matched_api.issue_change': 8 * 1024, 'matched_api.pair_change': 8 * 1024}
 
 
@@ -169,7 +199,9 @@ def _cards_filter(mock, subject, state, flag, q, level):
         f['link.state'] = {'$nin': ['attached', 'review']}
     elif state in ('done', 'failed'):
         f['read.state'] = state
-    if flag:
+    if flag == 'two_chapters':
+        f['family.rule'] = MP.TWO
+    elif flag:
         f['flags'] = flag
     if q.strip():
         rx = {'$regex': re.escape(q.strip()), '$options': 'i'}
@@ -268,13 +300,16 @@ async def paper_retry(set_id: str, u=Depends(owner)):
 
 @router.post('/papers')
 async def paper_new(body: PaperNew, u=Depends(owner)):
-    return await guard(E.register(body.set_id, body.origin, u['id']))
+    out = await guard(E.register(body.set_id, body.origin, u['id']))
+    MP.forget()
+    return out
 
 
 @router.put('/papers/{set_id}')
 async def paper_change(set_id: str, body: PaperChange, u=Depends(owner)):
     out = await guard(E.change_paper(set_id, body.on, body.origin, u['id']))
     await I.safe_sync()   # the paper that stands for the shift may be another one now
+    MP.forget()
     return out
 
 
@@ -291,13 +326,67 @@ async def reread_real(rid: str, u=Depends(owner)):
 
 @router.put('/pairs/{pid}')
 async def pair_change(pid: str, body: PairChange, u=Depends(owner)):
-    return await guard(E.change_pair(pid, body.status, body.owner_grade, body.note, body.expected_revision, u['id']))
+    out = await guard(E.change_pair(pid, body.status, body.owner_grade, body.note, body.expected_revision, u['id']))
+    MP.forget()
+    return out
+
+
+@router.get('/mocks/{mock}/pairs')
+async def mock_pairs(mock: int, u=Depends(owner)):
+    if not 1 <= mock <= R.MOCKS:
+        raise HTTPException(404, 'Mock 1 se 50 tak hota hai.')
+    return await MP.of_mock(mock)
+
+
+@router.get('/count')
+async def count_view(u=Depends(owner)):
+    return await MP.count()
+
+
+@router.get('/review')
+async def review_list(mock: int | None = Query(None, ge=1, le=50), paper: str = Query('', max_length=100), subject: str = Query('', max_length=20),
+                      lo: int = Query(0, ge=0, le=100), hi: int = Query(100, ge=0, le=100), status: Literal['', 'open', 'passed', 'removed'] = '',
+                      unpaired: bool = False, page: int = Query(1, ge=1, le=400), u=Depends(owner)):
+    return await V.table({'mock': mock, 'paper': paper, 'subject': subject if subject in R.SUBJECTS else '', 'lo': lo, 'hi': hi, 'status': status, 'unpaired': unpaired}, page)
+
+
+@router.get('/pair')
+async def pair_detail(card: str = Query(pattern=r'^M\d{2}-Q\d{2}$'), real: str = Query(min_length=8, max_length=120), u=Depends(owner)):
+    return await guard(V.pair_detail(card, real))
+
+
+@router.post('/review/decide')
+async def review_decide(body: Decide, u=Depends(owner)):
+    return await guard(V.decide(body.card, body.real, body.status, body.expected_revision, u['id']))
+
+
+@router.post('/review/pass-above')
+async def review_pass_above(body: PassAbove, u=Depends(owner)):
+    return await V.pass_above(body.min, {'mock': body.mock, 'paper': body.paper, 'subject': body.subject}, u['id'])
+
+
+@router.post('/review/hand')
+async def review_hand(body: Hand, u=Depends(owner)):
+    return await guard(V.hand(body.real, body.aits_id, u['id']))
+
+
+@router.get('/rehearsal')
+async def rehearsal_view(u=Depends(owner)):
+    return await V.rehearsal()
+
+
+@router.get('/report.xlsx')
+async def report_export(u=Depends(owner)):
+    return Response(await V.report(), media_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    headers={'Content-Disposition': 'attachment; filename="Matched_report.xlsx"', 'Cache-Control': 'private, no-store'})
 
 
 @router.put('/settings')
 async def settings_change(body: SettingsChange, u=Depends(owner)):
-    out = await guard(S.save_settings({k: getattr(body, k) for k in ('aim', 'floor', 'gate', 'ai_on', 'ai_daily')}, body.expected_revision, u['id']))
+    out = await guard(S.save_settings({k: getattr(body, k) for k in ('aim', 'floor', 'gate', 'ai_on', 'ai_daily', 'bar', 'extra_on', 'second_on')
+                                       if getattr(body, k) is not None}, body.expected_revision, u['id']))
     E._cache['at'] = 0
+    MP.forget()
     if out['ai_on']:
         A.kick()
     return out

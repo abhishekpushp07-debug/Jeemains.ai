@@ -176,7 +176,8 @@ async def main():
     r = await own.post(PAPERS, json={'set_id': 'TEST_OLD', 'origin': 'memory'})
     await settle()
     rows = {p['card']: p for p in (await pairs(own))['pairs']}
-    check('F. an old PYQ paper added by hand: its pair is named by its date and shift', r.status_code == 200 and rows.get('M01-Q05', {}).get('name') == 'Mock 01 · Q5 ↔ 21 Jan 2026 · Shift 1 · Q3 · 50%'
+    check('F. an old PYQ paper added by hand: its pair is named by its date and shift (49%: its stem adds the word "old" to the idea words)',
+          r.status_code == 200 and rows.get('M01-Q05', {}).get('name') == 'Mock 01 · Q5 ↔ 21 Jan 2026 · Shift 1 · Q3 · 49%'
           and rows['M01-Q05']['by'] == 'tags' and rows['M01-Q05']['origin'] == 'memory', (err(r), rows.get('M01-Q05')))
 
     # Z. students see nothing; the real database was never touched

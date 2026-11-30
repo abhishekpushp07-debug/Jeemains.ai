@@ -17,6 +17,7 @@ FILES = {
     'anchor_cards.csv': ('aits_id', 'subject'),
     'owner_check_list.csv': ('aits_id',),
     'test_twin_pairs.csv': ('aits_id_1', 'aits_id_2', 'strength'),
+    'rehearsal_21jan2026_shift1_reference.csv': ('real_q', 'subject', 'hand_grade', 'matched_aits_id'),
 }
 REQUIRED = ('chapter_families.csv', 'topic_lists_source_A.csv', 'aits_identity_resolved.csv')
 
@@ -91,7 +92,7 @@ def read(raw):
             problems.append({'file': 'aits_identity_resolved.csv', 'say': f"{r['aits_id']}: family '{r['resolved_family'][:60]}' list mein nahi."})
         identity[R.card_key(*at)] = {'subject': r['subject'], 'family': r['resolved_family'], 'rule': r['rule'],
                                      'others': _split(r['other_families_for_search']), 'structure': r['structure'], 'ask_type': r['ask_type_by_rule'],
-                                     'topic_a': r.get('topic_A', ''), 'subtopic_a': r.get('subtopic_family_A', '')}
+                                     'topic_a': r.get('topic_A', ''), 'subtopic_a': r.get('subtopic_family_A', ''), 'family_a': r.get('family_source_A', '')}
     def keys(rows, col):
         return [R.card_key(*p) for p in (R.parse_id(r[col]) for r in rows) if p and R.in_scope(*p)]
     anchors = keys(t.get('anchor_cards.csv', []), 'aits_id')
@@ -101,7 +102,13 @@ def read(raw):
         a, b = R.parse_id(r['aits_id_1']), R.parse_id(r['aits_id_2'])
         if a and b and R.in_scope(*a) and R.in_scope(*b):
             twins.append((R.card_key(*a), R.card_key(*b), r['strength']))
+    rehearsal = []
+    for r in t.get('rehearsal_21jan2026_shift1_reference.csv', []):
+        at = R.parse_id(r['matched_aits_id'])
+        if r['real_q'].isdigit():
+            rehearsal.append({'n': int(r['real_q']), 'subject': r['subject'], 'family': r.get('chapter_family_by_claude', ''), 'summary': r.get('one_line_summary', '')[:300],
+                              'grade': (r['hand_grade'].split() or [''])[0].upper()[:2], 'card': R.card_key(*at) if at and R.in_scope(*at) else ''})
     counts = {'families': len(families), 'topics': len(topics), 'identity': len(identity), 'anchors': len(anchors),
-              'owner_check': len(owner_check), 'twins': len(twins), 'problems': len(problems), 'files': sorted(t)}
+              'owner_check': len(owner_check), 'twins': len(twins), 'rehearsal': len(rehearsal), 'problems': len(problems), 'files': sorted(t)}
     return {'families': families, 'aliases': aliases, 'topics': topics, 'identity': identity, 'anchors': anchors,
-            'owner_check': owner_check, 'twins': twins, 'counts': counts, 'problems': problems[:200]}
+            'owner_check': owner_check, 'twins': twins, 'rehearsal': rehearsal, 'counts': counts, 'problems': problems[:200]}

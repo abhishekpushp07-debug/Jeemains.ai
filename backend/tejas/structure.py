@@ -517,6 +517,10 @@ async def update_section(sid: str, body: SectionPatch, u=Depends(owner)):
         raise HTTPException(422, 'Nothing to change.')
     await sections.update_one({'_id': sid}, {'$set': change})
     await audit(u['id'], 'Section updated', sid, ', '.join(f'{k}={v}' for k, v in change.items())[:900])
+    if 'hidden' in change:
+        from .shift_papers import forget
+        await visibility(force=True)
+        forget()
     return section_view(await section_doc(sid))
 
 

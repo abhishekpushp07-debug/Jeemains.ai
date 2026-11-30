@@ -65,6 +65,28 @@
 .mt-stops { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px; margin-top:8px; font-size:13px; }
 .mt-stops ul { display:grid; gap:2px; list-style:none; padding:0; margin:0; min-width:0; }
 .mt-list .mt-say { margin-top:8px; }
+.mt-bars { display:flex; flex-wrap:wrap; gap:12px; font-size:13px; margin:8px 0; }
+.mt-pairs { display:grid; gap:6px; padding-left:22px; font-size:13.5px; }
+.mt-pairs li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; opacity:.62; }
+.mt-pairs li.is-in { opacity:1; font-weight:600; }
+.mt-badge.by-ai { background:#dff0ff; color:#0b4a7a; } .mt-badge.by-tags { background:hsl(var(--muted)); } .mt-badge.by-owner { background:#e8e0ff; color:#3b1f8a; }
+.mt-badge.s-confirmed { background:#dcf5e6; color:#0d5a2e; } .mt-badge.s-removed { background:#fde2e4; color:#8a1626; } .mt-badge.s-suggested { background:#fff3cd; color:#6b4e00; }
+.mt-review { display:grid; gap:8px; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--surface-card); }
+.mt-review-name { font-weight:700; font-size:14px; word-break:break-word; }
+.mt-review-tags { display:flex; flex-wrap:wrap; gap:4px; }
+.mt-review .ch-btn { min-height:40px; }
+.mt-range,.mt-check { display:inline-flex; align-items:center; gap:6px; font-size:13px; }
+.mt-range input { width:56px; padding:6px 8px; border-radius:10px; border:1px solid var(--line); }
+.mt-check input { width:18px; height:18px; }
+.mt-bulk input,.mt-hand { width:120px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); }
+.mt-bulk input { width:64px; }
+.mt-sides { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.mt-side { min-width:0; padding:12px; border-radius:14px; border:1px solid var(--line); overflow-x:auto; }
+.mt-side img { max-width:100%; height:auto; }
+.mt-opts { display:grid; gap:4px; list-style:none; padding:0; margin-top:8px; font-size:13.5px; }
+@media (max-width:640px) {
+ .mt-sides { grid-template-columns:1fr; }
+}
 @media (max-width:640px) {
  .mt-table { font-size:12.5px; }
  .mt-table th,.mt-table td { padding:6px; }

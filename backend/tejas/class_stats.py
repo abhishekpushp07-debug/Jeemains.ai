@@ -78,6 +78,22 @@ async def recount(user_id):
         await stats.update_many({'_id': {'$in': cids}}, {'$set': {'dirty': True, 'generation': str(uuid.uuid4())}})
 
 
+async def still_in(head, cid, others):
+    """Scores of test accounts this class still counts (marked after it was built): taken out when read. A class built since leaves them out itself."""
+    out = set(head.get('left_out') or ())
+    ids = [i for i in others if i not in out]
+    return [e['score'] async for e in entries.find({'cohort_id': cid, 'user_id': {'$in': ids}}, {'_id': 0, 'score': 1})] if ids else []
+
+
+async def left_out_once():
+    """Server start, the first time only: classes built before 'left_out' was written are counted again on their next read."""
+    if await db.tejas_migrations.find_one({'_id': 'class-left-out-v1', 'state': 'done'}, {'_id': 1}):
+        return
+    for i in await test_accounts.ids():
+        await recount(i)
+    await db.tejas_migrations.update_one({'_id': 'class-left-out-v1'}, {'$set': {'state': 'done', 'finished_at': time.time()}}, upsert=True)
+
+
 async def forget(attempt_id):
     """A late time record arrived: the saved analysis and this student's class entry are rebuilt on the next read."""
     await cache.delete_many({'attempt_id': attempt_id})
@@ -187,6 +203,6 @@ async def refresh(job):
     await stats.update_one({'_id': cid}, {'$set': {
         'n': len(board), 'scores': sorted([s, c] for s, c in scores.items()), 'q': q, 'frame': frame, 'duration': duration, 'maximum': maximum,
         'groups': {k: {**g.profile(maximum), 'qt': g.times()} for k, g in groups.items()}, 'leaders': leaders, 'pending': pending,
-        'computed_at': now(), 'rules_version': VERSION}})
+        'computed_at': now(), 'rules_version': VERSION, 'left_out': sorted(hidden)}})
     await stats.update_one({'_id': cid, 'generation': head.get('generation')}, {'$set': {'dirty': False}})
     return f'Class statistics built from {len(board)} students. Still to count: {pending}.'

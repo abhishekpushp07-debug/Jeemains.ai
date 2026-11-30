@@ -109,6 +109,12 @@ async def lifespan(app):
     except Exception:  # noqa: BLE001  never stops the server from starting; tried again at the next start
         import logging
         logging.getLogger('tejas').warning('2027 Jan Attempt time by ratio not applied this start')
+    try:
+        from tejas.class_stats import left_out_once
+        await left_out_once()
+    except Exception:  # noqa: BLE001  never stops the server from starting; tried again at the next start
+        import logging
+        logging.getLogger('tejas').warning('class recount for test accounts not done this start')
     from tejas.mock_solutions import solutions
     from tejas.db import SafeIndexes
     solutions = SafeIndexes(solutions)

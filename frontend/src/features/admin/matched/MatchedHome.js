@@ -13,10 +13,12 @@ import MatchedIssues from './MatchedIssues';
 import MatchedSettings from './MatchedSettings';
 import MatchedAits from './MatchedAits';
 import MatchedLevels from './MatchedLevels';
+import MatchedReview from './MatchedReview';
+import MatchedRehearsal from './MatchedRehearsal';
 import '../../../choice.css';
 import '../../../matched.css';
 
-const TABS=[['upload','Upload'],['mocks','50 Mocks'],['cards','Cards'],['papers','Real papers'],['issues','Issues'],['settings','Settings']];
+const TABS=[['upload','Upload'],['mocks','50 Mocks'],['review','Jaanch'],['cards','Cards'],['papers','Real papers'],['rehearsal','Rehearsal'],['issues','Issues'],['settings','Settings']];
 
 function Stats({s}){
  const c=s.cards,open=Object.values(s.issues||{}).reduce((a,b)=>a+b,0);
@@ -45,6 +47,8 @@ export default function MatchedHome(){
   <ErrorBox error={error}/>
   {tab==='upload'&&<MatchedUpload s={s} refresh={refresh}/>}
   {tab==='mocks'&&<MatchedMocks/>}
+  {tab==='review'&&<MatchedReview/>}
+  {tab==='rehearsal'&&<MatchedRehearsal/>}
   {tab==='cards'&&<MatchedCards/>}
   {tab==='papers'&&<MatchedPapers refresh={refresh}/>}
   {tab==='issues'&&<MatchedIssues key={params.get('kind')||''}/>}

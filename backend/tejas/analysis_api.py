@@ -266,11 +266,11 @@ async def leaderboard(id: str, bg: BackgroundTasks, q: str = Query('', max_lengt
     if klass['state'] != 'ready' or not cid:
         return {'state': klass['state'], 'n': 0, 'rows': [], 'around': [], 'found': [], 'release_at': klass.get('release_at')}
     E = class_stats.entries
-    stats = await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'scores': 1, 'n': 1})
+    stats = await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'scores': 1, 'n': 1, 'left_out': 1})
     # The owner's test accounts are left out of every other student's board (and out of the ranks shown on it); each one still sees itself.
     others = await test_accounts.others(u['id'])
     hide = {'user_id': {'$nin': others}} if others else {}
-    hidden = [e['score'] for e in await E.find({'cohort_id': cid, 'user_id': {'$in': others}}, {'_id': 0, 'score': 1}).to_list(len(others))] if others else []
+    hidden = await class_stats.still_in(stats, cid, others)
     top = await E.find({'cohort_id': cid, **hide}, ROW).sort(ORDER).limit(50).to_list(50)
     mine = await E.find_one({'cohort_id': cid, 'user_id': u['id']}, ROW)
     around = []

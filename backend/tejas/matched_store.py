@@ -31,7 +31,8 @@ ROLES = {'A': ('.xlsx', 40 * 2**20, 'Source A workbook (ChatGPT tags)'), 'B': ('
 TYPES = {'.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.zip': 'application/zip', '.pdf': 'application/pdf'}
 MAGIC = {'.xlsx': b'PK\x03\x04', '.zip': b'PK\x03\x04', '.pdf': b'%PDF-'}
 PROFILE = {**S.PROFILES, 'pack': 'pack-v1'}
-SETTINGS = {'aim': G.DEFAULTS['aim'], 'floor': G.DEFAULTS['floor'], 'gate': G.DEFAULTS['gate'], 'ai_on': True, 'ai_daily': 1500, 'revision': 0}
+SETTINGS = {'aim': G.DEFAULTS['aim'], 'floor': G.DEFAULTS['floor'], 'gate': G.DEFAULTS['gate'], 'ai_on': True, 'ai_daily': 1500, 'bar': 60, 'extra_on': False,
+            'second_on': False, 'revision': 0}
 ISSUE_STATES = ('needs_review', 'confirmed', 'disputed', 'resolved')
 DEFECTS = [*[(m, 45, 'print', 'Printed book mein do options aadhe kate hain. Day 1 (9 Dec) se pehle theek karein.') for m in (1, 3, 5, 6, 7, 12)],
            (30, 57, 'key', 'Key par sawaal uth sakta hai (quality note). Key dobara jaanchiye.'),
@@ -94,6 +95,8 @@ async def save_settings(change, expected, actor):
         raise ValueError('Kam se kam ≤ aim ≤ 75 hona chahiye.')
     if new['gate'] not in G.LADDER:
         raise ValueError('Gate samajh nahi aaya.')
+    if not 20 <= new['bar'] <= 100:
+        raise ValueError('Bar 20 se 100 % ke beech hona chahiye.')
     try:
         r = await col('settings').update_one({'_id': 'settings', 'revision': expected}, {'$set': new}, upsert=True)
     except DuplicateKeyError:
@@ -404,7 +407,7 @@ async def _apply_rows(imp, actor, token):
 async def _apply_pack(imp, actor, token):
     ref = (await col('reference').find_one({'_id': 'pack:' + imp['_id']}))['data']
     t = now()
-    await col('reference').update_one({'_id': 'current'}, {'$set': {k: ref[k] for k in ('families', 'aliases', 'topics', 'anchors', 'counts')}
+    await col('reference').update_one({'_id': 'current'}, {'$set': {k: ref.get(k) or [] for k in ('families', 'aliases', 'topics', 'anchors', 'counts', 'rehearsal')}
                                                                    | {'import': imp['_id'], 'at': t}}, upsert=True)
     twins = {}
     for a, b, strength in ref['twins']:

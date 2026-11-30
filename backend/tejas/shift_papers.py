@@ -103,6 +103,10 @@ def read(raw):
     try:
         names = {MS.label(n): n for n in wb.sheetnames}
         name = next((names[s] for s in PREFER if s in names), wb.sheetnames[0])
+        head = next(wb[name].iter_rows(max_row=1, values_only=True), None) or ()
+        nums = [str(h) for h in head if MS.label(h) in {MS.label(x) for x in NUMBER}]
+        if len(nums) > 1:
+            raise MS.SourceError('sheet', f'"{name}" mein sawaal ke number ke {len(nums)} column hain ({", ".join(nums[:4])}). Ek hi rakhiye.')
         rows, rep = MS.read_sheet(wb[name], MANIFEST, ())
     finally:
         wb.close()
@@ -292,11 +296,11 @@ async def firsts(u, ids):
             {'$group': {'_id': '$set_id', 'a': {'$first': {'summary': '$summary', 'cid': '$class_indexed'}}}}]):
         a, rank, n = r['a'], None, None
         cid = a.get('cid')
-        head = await CS.stats.find_one({'_id': cid}, {'n': 1, 'scores': 1, 'computed_at': 1, 'rules_version': 1}) if cid else None
+        head = await CS.stats.find_one({'_id': cid}, {'n': 1, 'scores': 1, 'computed_at': 1, 'rules_version': 1, 'left_out': 1}) if cid else None
         mine = await CS.entries.find_one({'_id': cid + ':' + u['id']}, {'score': 1, 'updated_at': 1}) if head else None
         if head and mine and head.get('computed_at') and head.get('rules_version') == VERSION and head.get('scores') and mine['updated_at'] <= head['computed_at']:
             others = await test_accounts.others(u['id']) if others is None else others
-            hidden = [e['score'] async for e in CS.entries.find({'cohort_id': cid, 'user_id': {'$in': others}}, {'score': 1})] if others else []
+            hidden = await CS.still_in(head, cid, others)
             rank = rank_at(head, mine['score']).get('rank', 1) - sum(1 for x in hidden if x > mine['score'])
             n = head['n'] - len(hidden)
         summary = a.get('summary') or {}

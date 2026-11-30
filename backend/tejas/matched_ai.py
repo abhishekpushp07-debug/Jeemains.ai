@@ -4,8 +4,11 @@ that matched_intake took in, or an old PYQ paper the owner added by hand) gets o
 most 5; the server grades (rule v1). A read is kept by its content key and never repeated unless the question changes or the owner asks.
 Own daily allowance (owner setting) and own two workers: the students' AI budget and workers are never used."""
 import asyncio
+import hashlib
 import json
 import logging
+import os
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from functools import partial
@@ -103,6 +106,24 @@ def call_model(system, text, images):
     return astra._call(system, text, list(images), None, 6000, 120)
 
 
+SECOND = ('anthropic', 'claude-sonnet-5-5')
+
+
+def call_second(system, text):
+    """The second checker (another company's model), blocking: the same deep-check question; tests put a script in its place."""
+    from emergentintegrations.llm.chat import LlmChat, UserMessage
+    key = os.environ.get('EMERGENT_LLM_KEY', '')
+    if not key:
+        raise astra.AstraUnavailable('AI access is not configured. Contact the owner.')
+    chat = LlmChat(api_key=key, session_id=str(uuid.uuid4()), system_message=system).with_model(*SECOND).with_params(max_tokens=6000, timeout=120, num_retries=0)
+    try:
+        raw = asyncio.run(chat.send_message(UserMessage(text=text)))
+    except Exception as exc:
+        raise astra.provider_failure(exc) from None
+    raw = str(raw or '')
+    return json.loads(raw[raw.find('{'):raw.rfind('}') + 1]), {'model': SECOND[1], 'prompt_hash': hashlib.sha256(system.encode()).hexdigest()}
+
+
 async def _reserve():
     st = await S.settings()
     day = datetime.now(UTC).date().isoformat()
@@ -111,9 +132,10 @@ async def _reserve():
         raise Paused(f"Aaj ki Matched AI seema ({st['ai_daily']} calls) poori. Kal (UTC) apne aap aage chalega, ya Settings mein seema badhaiye.")
 
 
-async def ask(system, text, images=()):
+async def ask(system, text, images=(), second=False):
     await _reserve()
-    value, meta = await asyncio.get_running_loop().run_in_executor(_POOL, partial(call_model, system, text, images))
+    call = partial(call_second, system, text) if second else partial(call_model, system, text, images)
+    value, meta = await asyncio.get_running_loop().run_in_executor(_POOL, call)
     if not isinstance(value, dict):
         raise TypeError('reply')
     return value, {k: meta.get(k) for k in ('model', 'prompt_hash')}
@@ -289,12 +311,20 @@ async def _aits_full(key):
             'solution': _text(a.get('solution_text'), 3000), 'fingerprint': (c.get('read') or {}).get('fingerprint')}
 
 
+async def _deep_text(read, cards):
+    return json.dumps({'REAL': {k: read.get(k) for k in ('stem', 'options', 'visual', 'solution', 'fingerprint')},
+                       'AITS': [await _aits_full(k) for k in cards]}, ensure_ascii=False)
+
+
 async def _deep(r, paper):
     picks = r.get('shortlist') or []
-    read = r['read']
-    text = json.dumps({'REAL': {k: read.get(k) for k in ('stem', 'options', 'visual', 'solution', 'fingerprint')},
-                       'AITS': [await _aits_full(p['card']) for p in picks]}, ensure_ascii=False)
-    value, meta = await ask(DEEP, text)
+    n = await _deep_pairs(r, paper, picks)
+    await _step(r, 'done', {'checked': n})
+
+
+async def _deep_pairs(r, paper, picks):
+    """One deep check of a real question against up to 5 AITS cards; each pair's verdicts and the server's grade are written."""
+    value, meta = await ask(DEEP, await _deep_text(r['read'], [p['card'] for p in picks]))
     by, t, ops = {R.aits_id(int(p['card'][1:3]), int(p['card'][5:7])): p for p in picks}, now(), []
     for item in value.get('pairs') or []:
         p = by.get(_text((item or {}).get('aits_id'), 20)) if isinstance(item, dict) else None
@@ -313,7 +343,111 @@ async def _deep(r, paper):
                              'why': p['why'], 'status': 'SUGGESTED', 'owner_grade': None, 'note': '', 'created_at': t, 'revision': 0}}, upsert=True))
     if ops:
         await S.col('pairs').bulk_write(ops, ordered=False)
-    await _step(r, 'done', {'checked': len(ops)})
+    return len(ops)
+
+
+# ---------- after the reads: the owner's own pairs, the low mocks, the second checker ----------
+
+async def _ask_next():
+    """A read real question with AITS cards waiting for one deep check ("Khud jodo", or a mock under the aim)."""
+    papers = {p['_id']: p async for p in S.col('papers').find({'on': True}, {'origin': 1})}
+    r = await S.col('reals').find_one({'paper': {'$in': list(papers)}, 'stage': 'done', 'ask.0': {'$exists': True}, 'read.paths': {'$exists': True}},
+                                      sort=[('updated_at', 1)]) if papers else None
+    return r, papers.get((r or {}).get('paper'))
+
+
+async def run_ask(r, paper):
+    cards = list(dict.fromkeys(r['ask']))[:5]
+    picks = [{'card': k, 'pool_rank': 0, 'route': 'ASKED', 'why': ''} for k in cards]
+    try:
+        await _deep_pairs(r, paper, picks)
+    except (ValueError, KeyError, TypeError):
+        pass   # a bad reply: these pairs are not asked again by themselves (the owner can press "Khud jodo" again)
+    except astra.AstraUnavailable as e:
+        if BAD_REPLY not in str(e):
+            raise
+    await S.col('reals').update_one({'_id': r['_id']}, {'$pull': {'ask': {'$in': cards}}})
+    await S.col('reals').update_one({'_id': r['_id']}, {'$addToSet': {'asked': {'$each': cards}}})
+    from . import matched_pairs
+    matched_pairs.forget()
+
+
+async def queue_low():
+    """Mocks under the aim at the owner's bar: their closest pairs found by tags only get one deep check each (within the day's allowance)."""
+    from . import matched_pairs
+    matched_pairs.forget()
+    todo = await matched_pairs.wanted()
+    for rid, cards in todo:
+        await S.col('reals').update_one({'_id': rid}, {'$addToSet': {'ask': {'$each': cards}}})
+    return len(todo)
+
+
+async def _second_next():
+    """A pair at 60% or more by the first model that the second checker has not seen; with it, the other such pairs of its real question."""
+    papers = {p['_id']: p async for p in S.col('papers').find({'on': True}, {'origin': 1})}
+    q = {'paper': {'$in': list(papers)}, 'model1.score': {'$gte': 60}, 'model2': {'$exists': False}, 'second_tried': {'$ne': True}, 'status': {'$ne': 'REMOVED'}}
+    first = await S.col('pairs').find_one(q, {'real': 1}, sort=[('updated_at', 1)]) if papers else None
+    if not first:
+        return None
+    pairs = await S.col('pairs').find({**q, 'real': first['real']}, {'card': 1, 'model1.grade': 1, 'status': 1}).limit(5).to_list(5)
+    r = await S.col('reals').find_one({'_id': first['real']}, {'read': 1, 'paper': 1})
+    return r, papers.get(first.get('paper') or (r or {}).get('paper')), pairs
+
+
+async def run_second(r, paper, pairs):
+    """Both models give the same grade: Confirmed (an open pair is passed). Different: the owner decides (an issue on the card)."""
+    ids = [p['_id'] for p in pairs]
+    if not r or not (r.get('read') or {}).get('stem') and not (r.get('read') or {}).get('fingerprint'):
+        await S.col('pairs').update_many({'_id': {'$in': ids}}, {'$set': {'second_tried': True}})
+        return
+    by = {R.aits_id(int(p['card'][1:3]), int(p['card'][5:7])): p for p in pairs}
+    try:
+        value, meta = await ask(DEEP, await _deep_text(r['read'], [p['card'] for p in pairs]), second=True)
+        items = value.get('pairs') or []
+    except (ValueError, KeyError, TypeError, AttributeError):
+        items, meta = [], {}
+    except astra.AstraUnavailable as e:
+        if BAD_REPLY not in str(e):
+            raise
+        items, meta = [], {}
+    t, done = now(), set()
+    for item in items:
+        p = by.get(_text((item or {}).get('aits_id'), 20)) if isinstance(item, dict) else None
+        if not p or p['_id'] in done:
+            continue
+        try:
+            verdicts, reasons, same_data, transfer, visual, diffs = G.check_pair(item)
+        except ValueError:
+            continue
+        score, grade = G.grade(verdicts, same_data, transfer, memory_based=(paper or {}).get('origin') == 'memory')
+        final, agree = G.combine(p['model1']['grade'], grade)
+        upd = {'model2': {**meta, 'verdicts': verdicts, 'reasons': reasons, 'same_data': same_data, 'transfer': transfer, 'visual_checked': visual,
+                          'differences': diffs, 'score': score, 'grade': grade}, 'agree': agree, 'second_tried': True, 'updated_at': t}
+        if agree == 'CONFIRMED' and p.get('status') == 'SUGGESTED':
+            upd['status'] = 'CONFIRMED'
+        await S.col('pairs').update_one({'_id': p['_id']}, {'$set': upd, **({'$inc': {'revision': 1}} if 'status' in upd else {})})
+        if agree == 'DISPUTED':
+            await S._issue(p['card'], 'ai', 'second:' + r['_id'][:40], f"Do AI alag: pehla {G.NAMES[p['model1']['grade']]}, doosra {G.NAMES[grade]}. Jodi khud dekhiye.")
+        done.add(p['_id'])
+    left = [i for i in ids if i not in done]
+    if left:
+        await S.col('pairs').update_many({'_id': {'$in': left}}, {'$set': {'second_tried': True}})
+    from . import matched_pairs
+    matched_pairs.forget()
+
+
+async def _extra():
+    """One piece of the work after the reads: an asked deep check, then (switch On) the second checker. True when one ran."""
+    r, paper = await _ask_next()
+    if r:
+        await run_ask(r, paper)
+        return True
+    if (await S.settings()).get('second_on'):
+        x = await _second_next()
+        if x:
+            await run_second(*x)
+            return True
+    return False
 
 
 async def _real_next():
@@ -368,18 +502,22 @@ async def drain():
         token = await S.take('ai', 180)
         if not token:
             return
-        alias, pools, done = await S.aliases(), {}, 0
+        alias, pools, done, queued = await S.aliases(), {}, 0, False
         await note('')
         while (await S.settings())['ai_on']:
             r, paper = await _real_next()
+            card = None if r else await _aits_next()
             if r:
                 await run_real(r, paper, alias, pools)
-            else:
-                card = await _aits_next()
-                if not card:
-                    break
+            elif card:
                 await read_aits(card)
                 pools.clear()
+            elif await _extra():
+                pass
+            elif not queued and (await S.settings()).get('extra_on') and await queue_low():
+                queued = True
+            else:
+                break
             done += 1
             await S.renew('ai', token, 180)
         await S.col('settings').update_one({'_id': 'ai'}, {'$set': {'last_run': now(), 'last_count': done}}, upsert=True)

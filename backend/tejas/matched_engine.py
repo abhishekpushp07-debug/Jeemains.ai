@@ -136,6 +136,10 @@ def card_paths(c, subject, alias):
         out.append((G.norm(fam), G.norm(top), G.norm(sub)))
     if not out and fam1:
         out.append((G.norm(fam1), G.norm(c['family'].get('topic_a')), G.norm(c['family'].get('subtopic_a'))))
+    f = c.get('family') or {}
+    fam_a = f.get('family_a') or next(iter(f.get('others') or []), '') if f.get('rule') == 'BOOK_LABEL_B' and f.get('topic_a') else ''
+    if fam_a:   # Source A and B name different chapters: A's chapter with A's own topic is a path too
+        out.append((G.norm(S.family_of(alias, subject, fam_a)), G.norm(f['topic_a']), G.norm(f.get('subtopic_a'))))
     return out
 
 

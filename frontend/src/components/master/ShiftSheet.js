@@ -18,7 +18,7 @@ function Dry({dry,busy,send,cancel}){
 export function ShiftSheet({m,onDone}){
  const ref=useRef(null),[open,setOpen]=useState(false),[busy,setBusy]=useState(false),[dry,setDry]=useState(null);
  const s=m.level_sheet;
- async function send(f,apply){if(!f)return;setBusy(true);const form=new FormData();form.append('file',f);
+ async function send(f,apply){if(!f)return;toast.dismiss();setBusy(true);const form=new FormData();form.append('file',f);
   try{const r=await api(`/admin/shift-papers/${m.id}/level-sheet${apply?'':'?dry=true'}`,{method:'POST',body:form});
    if(apply){toast.success(r.message,{duration:10000});setDry(null);setOpen(false);onDone();}else setDry({file:f,r});}
   catch(e){toast.error(e.message,{duration:15000});setDry(null);}finally{setBusy(false);if(ref.current)ref.current.value='';}}

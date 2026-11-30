@@ -1,0 +1,41 @@
+{
+  "summary": "Independent T1 test of CHARAN 9 (2027 Jan Attempt). All runs used isolated DBs only (tejas_isolated_book170_*), one at a time through tests/runners/solo.sh. Baselines: shift_iso279 39/39 and shift_ui.sh 17/17 (desk + mob). New T1 backend adversarial suite tests/shift_adv_t1_279.py: 34 of 38 pass. New T1 browser walk ui_shift_adv_t1_279.py: 14 of 14 pass. ONE HIGH BUG: test accounts are taken out of the rank twice. class_stats already leaves them out of n and scores at compute time (and test_accounts.mark/unmark re-runs recount). Then shift_papers.firsts() and the leaderboard (board_row, and n = stats.n - len(hidden)) subtract them again. A student below a test account gets rank 0 and the wrong n. One minor: a sheet with two question-number columns is accepted without a warning. Everything else in the brief passed: list contract, NTA over memory, level sheet edge cases, switch, cache refresh on sheet and switch, the hidden-paper attempt finishes, and the 404 sentence.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/shift-papers (first.rank / first.n) and GET /api/attempts/{id}/leaderboard (n, you.rank, rows[].rank)", "issue": "Test accounts are taken out twice. Repro (isolated): X scores 12, Y scores 4, Z scores 24 on a shift paper. Owner POST /api/admin/students/{Z}/test-account (this re-runs recount). class_stats now holds n=2 and scores [[4,1],[12,1]], so Z is already out. firsts() and the leaderboard still subtract Z's 24 again. Result: X first={score:12, rank:0, n:1}, Y rank 1 of n 1, leaderboard n:1 and you.rank 0. The analysis page says n 2 (correct). Fix: class_stats already leaves test accounts out, so 'hidden' should only count test-account entries that are still inside head.scores. Simplest: drop the extra subtraction in firsts() and in analysis_api.board_row/leaderboard n, or do it only when the head was computed before the mark. Check other callers of rank_at with 'hidden' too.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/admin/shift-papers/{id}/level-sheet", "issue": "A sheet with two question-number columns (e.g. 'Question' and 'Q', both in NUMBER) is accepted. The later column wins and there is no warning: a row with Question=101, Q=102 was read as Q102. Collision is only checked on the same header text. It should refuse with 422 'two number columns'."},
+      {"endpoint": "GET /api/shift-papers cache", "issue": "SP.forget runs on sheet apply and on the switch, and both refresh at once (verified). It does not run when the owner hides or unhides the 2027 Jan Attempt section, or when an NTA paper becomes Live by its start time. The list stays stale for up to 15 s plus the 5 s visibility cache: we saw tile 'on' with 3 papers right after the hide. During that window a student can tap the memory paper and get the 404 sentence. Could call SP.forget on the section hide PATCH."},
+      {"endpoint": "GET /api/shift-papers signed in", "issue": "Product gap: once NTA hides a memory paper, a student's still-running attempt on it is no longer in the list. The attempt itself resumes and submits fine (verified). The NTA row shows attempt null, so the app has no list entry to resume from (only My Tests). Decide whether to show it."},
+      {"endpoint": "GET /api/shift-papers updated_at", "issue": "Info only: while the switch is Off, applying a sheet does not move updated_at, because the sheet is not loaded when Off. It moves on switch flip and on a sheet change while On. Fine if intended, since the app sees no change while Off."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Level sheet dialog (desk + mob)", "issues": ["After a refused file, the error toast ('5 MB tak ki .xlsx sheet chuniye.', 15 s) stays on top of the next successful dry run. Cosmetic: dismiss the toast when a new file is chosen.", "Native <input type=file> 'Choose File' looks plain next to the shadcn buttons. Cosmetic."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/shift_adv_t1_279.py", "/app/backend/tests/ui_shift_adv_t1_279.py", "/app/backend/tests/runners/shift_ui_t1.sh", "/root/p2/ui279t1.log", "/root/p2/ui279.log"],
+  "action_items": [
+    "HIGH: fix test accounts being taken out twice in shift_papers.firsts() and in analysis_api leaderboard (board_row rank + n). class_stats already leaves them out after recount. Add a regression with a test account marked before the class count, and one marked after.",
+    "Minor: refuse a level sheet that has more than one question-number column (Question / Q / Q no ...).",
+    "Minor: call shift_papers.forget() when the 2027 Jan Attempt section is hidden or unhidden. Optionally make the listing TTL take account of the next start_at of an NTA paper.",
+    "Product decision: should a running attempt on a memory paper that NTA has hidden show up in GET /api/shift-papers?"
+  ],
+  "critical_code_review_comments": [
+    "shift_papers.firsts and analysis_api.board_row both use 'rank_at(head) - count(hidden scores above)', but head never holds test accounts after recount. Only the analysis page path (entries query with $nin) is correct.",
+    "rows_of: MANIFEST maps 9 header names to field 'q'. read_sheet only spots collisions of the same label, so different number headers overwrite each other without a warning.",
+    "start(): the 'naya paper' sentence is shown for any attempt_hidden_why reason, including 'same' (two memory papers on one shift, no NTA). The wording may mislead in that case.",
+    "content.publish re-applies minutes_of on every republish of an attempt paper, so a custom time set by the owner is always replaced. This matches the rule; just confirm the owner knows."
+  ],
+  "updated_files": ["/app/backend/tests/shift_adv_t1_279.py (new)", "/app/backend/tests/ui_shift_adv_t1_279.py (new)", "/app/backend/tests/runners/shift_ui_t1.sh (new)"],
+  "success_rate": {"backend": "34/38 T1 adversarial (3 fails = the same double-exclusion bug, 1 = ambiguous header) + 39/39 baseline", "frontend": "100% (14/14 T1 + 17/17 baseline)"},
+  "seed_data_creation": "Only in isolated DBs (kept and written to /root/p2/kept_test_dbs.txt): tejas_isolated_book170_83da8441, _c9c3a08c, _b4bf55ca plus bridge DBs. The real DB was not touched.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with: cd /app/backend && bash tests/runners/solo.sh python -u tests/shift_adv_t1_279.py (R2/R3/R4 should pass once the double exclusion is fixed; H4 once two number columns are refused). UI: bash tests/runners/solo.sh bash tests/runners/shift_ui_t1.sh, results in /root/p2/ui279t1.log. Level bands: <=37 easy, <=50 medium, <=59 hard, >=60 extreme. Decimal scores are refused. The 'Q. No.' header is not recognised (422, needs a 'Question' column).",
+  "rca of the issue": "Double exclusion: test_accounts.mark/unmark calls class_stats.recount, and class_stats computes n and scores with user_id $nin test_accounts.ids(), so stats are already clean. analysis_api.leaderboard (hidden = test-account entry scores, n = stats.n - len(hidden), board_row rank - hidden above) and shift_papers.firsts (same formula) assume the stats still hold test accounts and subtract them again. Repro steps are in tests/shift_adv_t1_279.py section R. Mitigation: remove the extra subtraction, or subtract only the test accounts actually counted in head (e.g. store the excluded ids or a test_accounts generation on the stats document)."
+}
