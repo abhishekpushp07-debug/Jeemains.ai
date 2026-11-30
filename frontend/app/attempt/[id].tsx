@@ -26,7 +26,8 @@ import { MatchedWith } from "@/src/matched/MatchedWith";
 
 const CONF = [[0.25, "Guess"], [0.5, "Unsure"], [1, "Sure"]] as const;
 const ZOOM = [1, 1.2, 1.4];
-const has = (v: any) => !!String(v?.value || "").trim();
+// A saved numerical 0 is an answer (Score 200's keys include 0): only an empty value is "not answered".
+const has = (v: any) => String(v?.value ?? "").trim() !== "";
 // Tablets: a centred reading column; wide screens (landscape tablets) add an always-open palette panel.
 const TABLET = 600, WIDE = 900, COLUMN = 760, SIDE = 360;
 

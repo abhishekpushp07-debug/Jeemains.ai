@@ -32,6 +32,7 @@ import choice
 import class_levels
 import db_setup
 import high_chance
+import score200
 import health_alerts
 import health_panel
 import health_stats
@@ -131,6 +132,7 @@ api.include_router(rf_bank.make_router(db, rf_user))
 api.include_router(matched.make_router(db))
 api.include_router(choice.make_router(db, jl_proxy.client))
 api.include_router(high_chance.make_router(db, jl_proxy.client))
+api.include_router(score200.make_router(db, jl_proxy.client))  # Score 200: Bloodline / Wing Fire mocks + /api/owner/score200
 api.include_router(shift_papers.make_router(db, jl_proxy.client))
 api.include_router(question_tags.make_router(db, jl_proxy.client))
 api.include_router(push_devices.make_router(db))  # notifications: the phones that turned them on (Phase 2)

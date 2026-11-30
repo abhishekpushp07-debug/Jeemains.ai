@@ -279,8 +279,9 @@ export function examOf(name?: string | null): DreamExam | null {
 type MockIn = { id: string; exam?: string | null; score: number; maximum: number; questions?: number | null; title?: string; at?: number; kind?: string | null };
 /** Papers that are never a full mock, however long: a chapter test, a Student Choice paper, a Misfire Mock (made of
  *  the student's own mistakes) and a High chance paper (the owner's rule, 26 Nov 2026: the Dream College meter runs
- *  on real full mocks only). `kind` = the paper's test_kind. */
-const NEVER_FULL = ["chapter", "choice", "misfire", "high_chance"];
+ *  on real full mocks only). `kind` = the paper's test_kind. Score 200's Bloodline / Wing Fire papers (test_kind
+ *  "score200") stay out of the meter until its Phase 3 (the owner's plan, 1 Dec 2026). */
+const NEVER_FULL = ["chapter", "choice", "misfire", "high_chance", "score200"];
 /** As long as a full paper: the full paper's question count (90% or more) and at least half its marks. */
 function fullLength(m: { exam?: string | null; maximum: number; questions?: number | null }) {
   const exam = examOf(m.exam);

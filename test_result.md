@@ -1398,3 +1398,13 @@ iteration167_shift_tile:
 - plan.md P1–P4 text changes (GetReady %, ENTER, Revision cards, PHY CHEM MATHS / Revision) — screenshot-verified (DOM text + 320/360/390 tile heights equal); eslint clean, tsc 0.
 - backend/tests/test_website_namune.py 3 passed; node tests/website_namune_check.js 7/7.
 - Target mocks (Bloodline/WingFire): NOT started (owner: last).
+
+## 1 Dec 2026 — Score 200 (Bloodline + WingFire) app side, preview only
+- Home: BITSAT tile → `home-tile-score200` ("SCORE 200", "wingfire · bloodline", NEW) → /score200. BITSAT stays inside it (`s200-bitsat`, rows `s200-bitsat-<section>`, `s200-bitsat-history`, "All" → /exam/bitsat) and under Explore (`home-explore-bitsat`).
+- /score200: `s200-card-wingfire|bloodline` (folder cards, `-tag`, `-title`, `-done`). /score200/[track]: `s200-track-<id>`, `s200-hero`, `s200-note-<id>`, `s200-stat-done|best|target`, `s200-track-soon`, `s200-mocks`, rows `s200-mock-1..24` (`-start|-resume|-done|-soon|-next`), `s200-fresh-<id>` (+`-make`, `-error`). `?look=sample` (dev only) shows sample states.
+- Backend: backend/score200.py — GET /api/score200/{track} (rapid bearer; reads website GET score200/{track} as the student; 404/405 → all 24 "soon"); owner page /api/owner/score200 (+/data, POST /check). DNA: backend/score200_dna/*.json from tools/score200_dna.py (no stems/keys/solutions). tests/test_score200.py 8/8.
+- Website contract: memory/WEBSITE_SCORE200_NOTE.md. Website has no score200 door yet → every mock shows "Coming soon".
+- testing_agent iteration_180: no bugs (16/16 backend). Follow-ups done: s2Faint 0.52, stat label "TARGET", unknown track reads nothing, owner /check asks sign-in before reading the body, sample note is a bottom toast.
+- v2 (owner forwarded the website plan + both PDFs): mocks grouped in six phases (`s200-phase-1..6`), "Create <track> mock" card (`s200-fresh-<id>`, `-title`, `-ref-1..24`, `-make`, `-error`) sends `{request_key, reference_mock}` to POST /api/jl/score200/{track}/papers and shows the website's reason word for word; Dream meter skips test_kind "score200" (website: no rank / Dream until Phase 3); player `has()` counts a saved numerical 0 as answered. PDFs: same layout both banks; 10 answer keys per bank match workbook/text.
+- testing_agent iteration_181: no bugs (backend 23/23, UI 79/79). Follow-ups done: picked chip scrolled into view, recipe follows next-up until the student picks, W-badge counts like its label, mock number as digit string accepted.
+

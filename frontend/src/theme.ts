@@ -304,6 +304,15 @@ const dark = {
   custom_medalSilverLight: "#FFFFFF", custom_medalSilver: "#CDD5E2", custom_medalSilverDeep: "#7C879B", custom_medalSilverInk: "#18202E",
   custom_medalBronzeLight: "#F8D3AE", custom_medalBronze: "#D08D55", custom_medalBronzeDeep: "#7E4A22", custom_medalBronzeInk: "#2A1508",
   custom_washGold: "rgba(231,194,107,0.14)", custom_washSilver: "rgba(205,213,226,0.10)", custom_washBronze: "rgba(208,141,85,0.12)",
+  // Score 200's two target mocks, same in both palettes. WingFire is a phoenix in flight (char → flame red → ember → molten
+  // gold); Bloodline is a battle (black steel → war crimson → blood red). Light = the silk's gloss, Glow = the card's outer light.
+  custom_wfNight: "#170702", custom_wfDeep: "#4A1203", custom_wfMid: "#C2340A", custom_wfBright: "#FF7A1A", custom_wfGold: "#FFC94A", custom_wfLight: "#FFF1CF",
+  custom_wfGlow: "#FF6A13", custom_wfLine: "rgba(255,201,74,0.42)", custom_wfInk: "#2A0E00",
+  custom_blNight: "#0C0204", custom_blSteel: "#2A2D35", custom_blDeep: "#4A0610", custom_blMid: "#9E0B20", custom_blBright: "#E3132F", custom_blLight: "#FFD0D6",
+  custom_blGlow: "#E3132F", custom_blLine: "rgba(255,92,112,0.42)",
+  // Glass on the two tracks' dark pages.
+  custom_s2Glass: "rgba(255,255,255,0.06)", custom_s2GlassLine: "rgba(255,255,255,0.11)", custom_s2Ink: "#FFFFFF", custom_s2Muted: "rgba(255,255,255,0.68)",
+  custom_s2Faint: "rgba(255,255,255,0.52)", custom_s2Shine: "#FFFFFF",
 };
 
 export type ThemeColors = typeof dark;

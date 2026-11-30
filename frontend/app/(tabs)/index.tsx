@@ -37,6 +37,9 @@ const TILE: Record<string, Omit<GridItem, "id" | "label" | "to">> = {
 };
 // Shown while the website's list is on its way, so the grid never jumps.
 const BUILT_IN_TILES = EXAMS.map(e => ({ slug: e.slug, name: e.name }));
+// Score 200 (WingFire and Bloodline, JEE Main target mocks) in BITSAT's place; BITSAT itself is inside it, and under
+// Explore ("bitsat mocks"). It stays when the owner hides BITSAT on the website.
+const SCORE200: GridItem = { id: "score200", icon: "bullseye-arrow", label: "SCORE 200", value: "wingfire · bloodline", badge: "NEW", to: "/score200" };
 
 export default function Home() {
   const insets = useSafeAreaInsets();
@@ -75,11 +78,14 @@ export default function Home() {
 
   const shiftItem: GridItem | null = shiftTile ? { id: "shift", icon: "calendar-clock", label: shiftTile.name, value: shiftTile.line, chip: shiftTile.chip, ribbon: shiftTile.ribbon, to: "/shift" } : null;
   const examTiles: GridItem[] = (catalog.exams ?? BUILT_IN_TILES).map((e, i) => e.slug === "comedk" && shiftItem ? shiftItem
+    : e.slug === "bitsat" ? SCORE200
     : TILE[e.slug] ? { ...TILE[e.slug], id: e.slug, label: e.name.toUpperCase(), to: `/exam/${e.slug}` }
       : { id: e.slug, icon: examIcon(e.slug, i), label: e.name.toUpperCase(), value: "practice tests", to: `/exam/${e.slug}` });
   const exams: GridItem[] = [
     // The website's own exam list, in its order: a new exam gets its own tile, a hidden one disappears.
     ...examTiles,
+    // Score 200 still shows when the owner has hidden BITSAT on the website.
+    ...(!examTiles.includes(SCORE200) ? [SCORE200] : []),
     // The session's tile still shows when the owner has hidden COMEDK on the website.
     ...(shiftItem && !examTiles.includes(shiftItem) ? [shiftItem] : []),
     // Student Choice: the JEE Main chapter-wise questions by the chapters the student ticks (their tests today; a paper

@@ -1,0 +1,138 @@
+{
+  "app_name": "JEELIVE.AI",
+  "personality": "1 iOS-Native Clean (Existing App Base) with 6 Glass / Luxe DARK (Exclusive to the new Score 200 Cards)",
+  "personality_one_liner": "A seamlessly integrated, cinematic 'battle and glory' pocket within a clean, light exam-prep world.",
+  "color": {
+    "surface": "#FAFAFA",
+    "onSurface": "#111111",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#222222",
+    "surfaceTertiary": "#F2F2F2",
+    "onSurfaceTertiary": "#444444",
+    "surfaceInverse": "#1C1C1E",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#D91222",
+    "brandPrimary": "#D91222",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#FCE7E9",
+    "onBrandSecondary": "#D91222",
+    "brandTertiary": "#F2F2F2",
+    "onBrandTertiary": "#111111",
+    "success": "#34C759",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FF9500",
+    "onWarning": "#FFFFFF",
+    "error": "#FF3B30",
+    "onError": "#FFFFFF",
+    "info": "#007AFF",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E5E5",
+    "borderStrong": "#CCCCCC",
+    "divider": "#E5E5E5",
+    "muted": "#8E8E93",
+    "onBrand": "#FFFFFF",
+    "custom_fBlood": "#D10F2A",
+    "custom_tileBlood": "#D10F2A",
+    "custom_tileBloodDeep": "#B00C22",
+    "custom_bloodSteel": "#1C1C1E",
+    "custom_wingEmber": "#FF3B30",
+    "custom_wingGold": "#FFCC00",
+    "custom_wingMolten": "#FF9500"
+  },
+  "typography": {
+    "displayFontFamily": "Figtree",
+    "textFontFamily": "Figtree",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Maintain existing app rhythms for the base shell, use expansive internal padding for the cinematic cards.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "stack_only",
+  "icon_set": "custom",
+  "glassmorphism": {
+    "enabled": "true",
+    "do's": [
+      "Use only for the glossy inner elements of the WingFire and Bloodline cards.",
+      "Overlay translucent SVG bezier strokes to fake a 3D glass/silk ribbon effect."
+    ],
+    "dont's": [
+      "Do not apply blur to existing app components.",
+      "Do not use heavy shadows, rely on colored glows for the new cards."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "react-native-svg (No bitmaps permitted)",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Home Tile Update",
+      "purpose": "Update the existing 2x2 BITSAT practice tile to become the entry point for Score 200.",
+      "states": {
+        "loading": "Existing tile skeleton.",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Do NOT restyle the grid. Change title to 'SCORE 200'. Add value line underneath: 'WingFire & Bloodline'. Keep the existing tile background, padding, and layout intact."
+    },
+    {
+      "name": "Score 200 (Index)",
+      "purpose": "Showcase the two new premium mock tracks above the existing BITSAT content.",
+      "states": {
+        "loading": "Stack screen header + Skeleton versions of the 2 folder-tab cards.",
+        "empty": "N/A - Data is hardcoded structure.",
+        "error": "Standard retry state."
+      },
+      "layout": "Stack Screen with Back Button. \n\n1. HEADER: Native back arrow, 'Score 200' title.\n2. WINGFIRE CARD: Full width (minus md padding). Folder-tab shape. Title: 'WingFire.' Tab Label: '— Fly to 200'. Chips: '24 mocks', '75 Qs · 3 hrs'. Progress: '3/24 done' (optional).\n3. BLOODLINE CARD: Stacked below WingFire (md gap). Same folder-tab shape. Title: 'Bloodline.' Tab Label: '— Push to 160'.\n4. BITSAT SECTION: Below the cards, a divider, then title 'BITSAT Mocks'. List of BITSAT practice rows exactly matching the app's existing simple row style."
+    },
+    {
+      "name": "Track Screen (WingFire / Bloodline)",
+      "purpose": "Detailed list of the 24 mocks for a specific track with an immersive thematic header.",
+      "states": {
+        "loading": "Standard spinner or skeleton rows for the mock list.",
+        "empty": "When 0 mocks are supplied: Display the 24 rows as locked 'Coming soon'. Add a calm text line at the top of the list: 'The forge is hot. Mocks are being crafted.'",
+        "error": "Standard retry button."
+      },
+      "layout": "1. THEMED HERO: Top 30% of screen. Dark/jewel-tone background matching the track. WingFire uses custom_wingEmber to custom_wingGold gradients. Bloodline uses custom_tileBlood to custom_bloodSteel. Large Name and Tagline.\n2. NOTE TAB (Folder-Tab shape): Nested below the hero. \n   - WingFire Copy: 'Only the questions that matter—high-frequency, precision-picked. Master these highly repetitive concepts designed to secure 50+ correct answers and fly past the 200 mark.'\n   - Bloodline Copy: 'For students who want to lock in the scoring questions. Focus on easier-to-crack types and high-yield concepts designed to secure 40+ correct answers and push you across the 160 threshold.'\n3. MOCK LIST (24 rows): \n   - Left: Number Badge (e.g., '01') in track color.\n   - Middle: Title ('Mock 1'), Meta ('75 Qs · 3 hrs').\n   - Right State (Start): Solid pill button 'Start' in track color.\n   - Right State (Resume): Outlined pill button 'Resume (2h 15m)'.\n   - Right State (Score): Text '152 / 300' in bold Figtree, colored success or track color.\n   - Right State (Locked): Muted lock icon and 'Coming soon' text.\n4. PRE-MOCK: Reuses existing paper start screen."
+    }
+  ],
+  "images": {},
+  "instructions_to_main_agent": [
+    "NO BITMAP IMAGES OR NEW FONTS. Use only react-native-svg, expo-linear-gradient, and react-native-reanimated. Stick to Figtree font.",
+    "CARD SHAPE (FOLDER-TAB): Create a custom SVG path that draws a rectangle but raises the top-right corner to form a tab, and cuts a 45-degree notch on the bottom-left. Wrap this SVG in a View with standard React Native shadows configured to cast a colored outer glow (e.g., shadowColor: custom_wingEmber).",
+    "SILK/RIBBON WAVE ART: Inside the card, use an absolutely positioned react-native-svg canvas. Draw 2-3 overlapping `<Path>` elements using cubic beziers (C or Q commands). Fill them with `<LinearGradient>` or `<RadialGradient>` defs that go from transparent to solid track colors, simulating the glossy 3D folds of silk or a ribbon.",
+    "WINGFIRE THEME: Use Ember Orange (custom_wingEmber #FF3B30), Molten Gold (#FFCC00). The SVG waves should mimic rising flames or a phoenix wing. Add a subtle upward translate/opacity Reanimated loop on the waves (respecting Reduce Motion).",
+    "BLOODLINE THEME: Use Blood Crimson (custom_tileBlood #D10F2A) and Black Steel (custom_bloodSteel #1C1C1E). The SVG waves should feel sharper, mimicking crossed blades or a heartbeat line. The gradient should be deep and moody.",
+    "CARD TYPOGRAPHY: Big light-weight title text with a trailing full stop ('WingFire.', 'Bloodline.'). Use Figtree weight 300 or 400 at text size 32+. Small tab label '— Fly to 200' placed physically inside the raised top-right tab area.",
+    "ANIMATION RULE: Any shine or motion (like a slow horizontal gradient translation using reanimated) MUST stop when Reduce Motion is on. Do not make it infinite by default if accessibility settings forbid it.",
+    "Do NOT redesign the existing Home grid, BITSAT list rows, or the paper start screen. Integrate perfectly into the existing light/clean app shell."
+  ]
+}

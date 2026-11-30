@@ -1,0 +1,42 @@
+{
+  "summary": "Score 200 (WingFire / Bloodline) pocket tested end to end on the preview at 390x844 with the QA learner, read-only. I blocked every non-GET under /api/jl outside /auth in the browser and listed it: there were none. Backend: 8/8 unit tests in tests/test_score200.py and 8/8 new public API tests passed. The student door returns 401 with no bearer or a bad one, and 422 for a bad track. Signed in, it returns ready:false, 24 x {n,state:'soon'}, fresh_open:false, fresh:[], with no-store. The owner page renders HTML with a nonce CSP and DENY framing. Owner data and check return 401 without an owner session. Frontend: the Home tile reads NEW / SCORE 200 / wingfire · bloodline, opens /score200 and replaces the BITSAT tile. Both folder cards show the right tags and titles. The BITSAT block shows the website's section rows (only 'chapters' today) plus history; the rows open the catalogue and 'All' opens /exam/bitsat. On both track pages I checked the hero, note tab, stats (0/24, —, 200+/160+), the soon banner and 24 disabled 'Coming soon' rows. The Fresh card is not shown, tapping a soon row does nothing, and Back works, including on a direct load with no history. On ?look=sample for both tracks: mocks 1-2 done (168/300, 212/300), mock 3 resume with NEXT UP and 1:12:05 LEFT, mocks 4-8 Start, 9-24 soon; stats 2/24 and 212/300; Fresh 'Make my paper' shows the preview note; a row tap shows s200-track-note without navigating; sample makes no /api/score200 calls. /score200/xyz shows s200-track-missing. Regression passed: the JEE Main, Shift, Student Choice and Explore 'bitsat mocks' entries all route correctly, and a signed-out deep link goes to /entry. No page errors. No deprecated Expo packages (expo-av, expo-barcode-scanner, expo-background-fetch) were found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/owner/score200/check", "issue": "Body validation runs before the owner-session check: an invalid body (e.g. {track:'x'}) gets a 422 with the schema details instead of a 401. A valid body without a session correctly gets 401."},
+      {"endpoint": "GET /api/owner/score200/data", "issue": "'seen' (_seen) is held in memory per process, so it is lost on restart and can differ between workers. Acceptable for an owner diagnostic."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/score200/[track]", "issues": [
+        "colors.custom_s2Faint (rgba(255,255,255,0.42)) on the track's night background is about 4.3:1. It is used for small text: the mock meta '75 Qs · 3 hrs' (12.5px), 'THE 24 MOCKS · IN ORDER' (11px), the stat labels (9.5px) and the rules text (12px). That is just under 4.5:1; raise it to about 0.55 alpha.",
+        "The stat label '50+ CORRECT' / '40+ CORRECT' wraps onto 2 lines at 390 width, so the three stat boxes have uneven content; the 9.5px label is also very small.",
+        "Sample only: s200-track-note renders above the Fresh card, so tapping a lower row (e.g. Mock 4) shows the note off-screen."
+      ]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_score200.py", "/app/backend/tests/test_iter180_score200_api.py", "/app/test_reports/pytest/iter180_score200.xml"],
+  "action_items": [
+    "(minor) Lift custom_s2Faint contrast for small text on the dark track pages (about 0.55 alpha).",
+    "(minor) Keep the stat label on one line (shorter 'CORRECT' wording, or numberOfLines={1} with adjustsFontSizeToFit).",
+    "(minor) [track].tsx: on an unknown track, useTrackMocks still runs with the 'wingfire' fallback and fetches /api/score200/wingfire. Pass a null key, or skip the fetch when !isTrack(raw).",
+    "(optional) Run owner_session before body validation on POST /owner/score200/check, e.g. by reading the body manually."
+  ],
+  "critical_code_review_comments": [
+    "score200.py is a clean, isolated pocket: no DB writes, the website is read as the student, a 404/405 from the website maps to all 'soon', a 5xx maps to 503, and 401/403 maps to 401 code 'website_session', which the frontend renews and retries once.",
+    "shape_track defends well: n is bounded to 1..24, set ids are checked against a regex, duplicates are dropped, fresh is capped at 20, and the order is always 1..24.",
+    "data.ts falls back to SOON if the response does not have exactly 24 mocks. isSample is gated by __DEV__, so ?look=sample is off in store builds.",
+    "Home: SCORE200 replaces the website's bitsat tile and is appended if BITSAT is hidden. BitsatBlock returns null when BITSAT is hidden, while the exam page stays at /exam/bitsat."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter180_score200_api.py (new)"],
+  "success_rate": {"backend": "100% (16/16: 8 unit + 8 API)", "frontend": "100% of requested flows (minor design nits only)"},
+  "seed_data_creation": "None. The QA learner was used read-only: sign-in, rapid access exchange and GETs only. No paper was started or answered.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run python3 -m pytest -q tests/test_score200.py tests/test_iter180_score200_api.py from /app/backend. The API test signs the QA learner in via /api/jl/auth/phone with X-JL-Sid, then POSTs /api/rf/access for the bearer. The website has no score200 door yet, so the real state is all 'soon'. In the browser, guard /api/jl/** non-GETs outside /auth. On Home the COMEDK slot shows home-tile-shift once the shift tile loads (home-tile-comedk before that).",
+  "rca_of_issue": ""
+}
