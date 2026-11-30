@@ -6,6 +6,14 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
+## Status — 2026-11-30 (17:30 UTC): the owner's 3 pockets BUILT on the PREVIEW (isolated tests only; NOT deployed). Newest block.
+- Tags door (`GET /api/question-tags/<set_id>`) now also answers for papers students make (Student Choice, Misfire Mock, High chance), tags read live from what each question was copied from; High chance tag as `concept`.
+- Highlight `cards` (0-2 a paper) made by the website from published Matched shifts; shown under the Score on the website's Analysis → Overview ("Sawaal dekho").
+- `APP_SERVER_KEY` saved by the owner (preview now, live on the next deploy); the same key must be in the app project.
+- Fixed on the way: Misfire Mock / Mock tab crash for students with High chance misfires (older bug).
+- Tests: new 29/29 + 21/21 + UI 15/15; 10 regression suites all pass. Details in memory/CHANGELOG.md; app note memory/APP_ANSWER_UPDATE_2026-11-30_pockets.md; next steps in memory/ROADMAP.md (top block).
+
+
 ## Status — 2026-11-30 (later): revised AITS "Solution N" bug FIXED + "Dobara padho" + "Picture badlo" BUILT on the PREVIEW (isolated tests only; NOT deployed). Newest block.
 - Owner's report: revised AITS book (Mock 1–25, 3,803 pages); Mock 1 Q55 solution on page 135 not read; 3 replaced Chemistry questions per mock → 75 blocking issues.
 - Root cause: replaced solution pages are headed "Solution N"; reader only knew "Question N", so page went under Q(N-1). Fix `tejas/book_reader.py` (`SOLUTION_HEAD`, `solution_head()`, used only on solution pages). READER_VERSION NOT bumped (no automatic re-read of any book).

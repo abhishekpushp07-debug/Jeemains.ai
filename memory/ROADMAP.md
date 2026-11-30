@@ -1,3 +1,9 @@
+## 2026-11-30, 17:30 UTC: the owner's 3 pockets are DONE on the PREVIEW (not deployed). Read this block first.
+- Done: tags door for papers students make (Student Choice, Misfire Mock, High chance), highlight `cards` (0-2 a paper, from published Matched shifts, also shown on the website under the Score), APP_SERVER_KEY saved by the owner (preview + live slots; checked in process: right key trusted, wrong or none ignored). Older Misfire Mock crash with High chance misfires fixed. Details: memory/CHANGELOG.md (30 Nov), app note memory/APP_ANSWER_UPDATE_2026-11-30_pockets.md.
+- Still open, owner's word needed: deploy; plan/plan.md Phase 1 pack and Phase 2 pockets a-g (not started); the same APP_SERVER_KEY in the app project; Matched paper in the website's own Dream meter (owner #3); the app's answer on the `concept` name for High chance and on the card words; the full 12-charan Charan 12 (plan/plan_12_charan_approved_2026-11-30.md).
+- Known, not changed: the website keeps the tags door answer in browser memory for a session (a shift taken back shows its card until reload); server side within about 90 s.
+
+
 ## 2026-11-27, 22:32 IST (owner, talk only, screenshot of the app chat): the app will answer the 7 questions in a file (live read only) and push it. Owner told the app: "pictures busy" must not happen; no name → show "Learner"; "Meri details" the same on phone and website, saved by the WEBSITE (not the app's server). Builder proposed (not built): a signed-in website door for Meri details in the rank.profile.v1 shape (app via its /api/jl proxy; signed-out stays in the browser), the same "Learner" rule on both sides, pre-cutting every PYQ picture once after the deploy; order: Student Choice → this sync packet → N3 look → N7 Home → N5/N6.
 
 

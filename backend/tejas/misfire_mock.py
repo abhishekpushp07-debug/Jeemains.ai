@@ -55,7 +55,8 @@ async def pool_of(uid):
     source = {}
     async for p in papers.find({'id': {'$in': list({r['set_id'] for r in rows})}, 'user_id': uid, 'mode': {'$ne': 'misfire'}},
                                {'_id': 0, 'items.token': 1, 'items.set_id': 1, 'items.question_id': 1}):
-        source.update({i['token']: (i['set_id'], i['question_id']) for i in p.get('items', [])})
+        # a Student Choice copy points back to its chapter question; a High chance mock's items name no test (its copies carry source_hc_id)
+        source.update({i['token']: (i['set_id'], i['question_id']) for i in p.get('items', []) if i.get('set_id') and i.get('question_id')})
     groups = {}
     for r in rows:
         h = heads.get(r['attempt_id'])

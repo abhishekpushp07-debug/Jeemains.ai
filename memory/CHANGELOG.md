@@ -487,3 +487,13 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - plan/plan.md part 0: one pointer line.
 - A read-only question on live's database was sent to the deployer; the owner had not asked for it. Its answer: it could not resolve any deployment from this project ("v3 deployment not found"), so nothing was read and nothing is known.
 
+
+
+## 2026-11-30 (17:10 UTC) — Owner's 3 pockets: made-paper tags, highlight cards, app server key (preview only, NOT deployed)
+- Pocket 1 (tejas/question_tags.py): the tags door answers for papers students make (tejas_choice_papers: choice, misfire, high_chance, and old ones without test_kind) under their own id and question ids, joined at read time to what each question was copied from (source_question_id; items before Start; a High chance copy by source_hc_id → its tags-sheet tag as `concept`). Same switch and 404 rules. build() split into card_items()/hc_items()/made_paper()/answer(); sets and Matched papers answer as before.
+- Pocket 2: `cards` (0-2 a paper) made from published Matched pointers: cards_for()/highlight()/shift_words(). Website UI: PaperCards under the Score (components/analysis/QuestionTags.js, Overview.js, questionTags.css); lib/questionTags.js reads the door once a paper (useQuestionTags unchanged, new usePaperCards). QuestionNotes: <p> → <div class=qt-note> (fixes a div-inside-p warning).
+- Fixed on the way (testing agent iteration_303, older bug): misfire_mock.pool_of KeyError('set_id') when a student had Misfire entries from a High chance mock (Misfire Mock 503, Mock tab 500). Items without set_id/question_id are skipped.
+- Tests (isolated DBs only): tags_made_iso304 29/29, tags_made_adv_t1_304 21/21 (testing agent's), ui_tags304 15/15 (desk + 390 px), regressions chapter_iso275 41/41 (its Student Choice 404 line moved to the new suite), matched_students_iso290 42/42, changed150_iso278 51/51, phase2_adv_t1_278 30/30, levels_iso271 63/63, high_chance_iso277 135/135, misfire_iso240 115/115, misfire_adv_t1_241 91/91, ui_chapter275 24/24.
+- App note: memory/APP_ANSWER_UPDATE_2026-11-30_pockets.md (new answers + 4 corrections to APP_ANSWER_FULL: 6.3, 6.4, 9.3, 7.2 Dream meter).
+- Pocket 3: APP_SERVER_KEY saved by the owner through the secure card (test + live slots). Checked without printing it: the running backend has it (24+ characters); phone.app_server() trusts the right key with the student's address and ignores a wrong or missing one. The same key must be in the app project.
+
