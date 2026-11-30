@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 from .auth import current
+from . import chapter_name as CN
 from .canonical import database_now
 from .choice import EXAMS, SUBJECTS, days, ist_day, minutes_for, papers, reserve, settings_of
 from .db import attempts, db, now
@@ -63,11 +64,11 @@ async def pool_of(uid):
         key = source.get(r['question_id']) or (r['set_id'], r['question_id'])
         g = groups.get(key)
         if g is None:
-            g = groups[key] = {'key': key, 'subject': r['subject'], 'type': r['type'], 'chapter': r.get('chapter') or '', 'chapters': set(),
+            g = groups[key] = {'key': key, 'subject': r['subject'], 'type': r['type'], 'chapter': CN.plain(r.get('chapter')), 'chapters': set(),
                                'at': r.get('at') or 0, 'number': r.get('number') or 0, 'ids': [], 'pack_id': h['pack_id'], 'question_id': r['question_id'],
                                'attempt_id': r['attempt_id'], 'version': h.get('version') or 1, 'rights': bool(h.get('report_allowed'))}
         g['ids'].append(r['_id'])
-        g['chapters'].add(r.get('chapter') or '')
+        g['chapters'].add(CN.plain(r.get('chapter')))
     return list(groups.values())
 
 
@@ -80,7 +81,7 @@ def chosen_of(data, asked):
     for s in SUBJECTS:
         names = getattr(data.chapters, s, None) if data.chapters else None
         if asked[s] and names:
-            out[s] = sorted(set(names))
+            out[s] = sorted({CN.plain(n) for n in names} - {''})
     return out
 
 
@@ -102,7 +103,7 @@ def copy_of(q, g):
     c = copy.deepcopy(q)
     for k in ('ai_solution', 'scoring', 'bonus'):
         c.pop(k, None)
-    c.update(id=token_of(g['key']), subject=g['subject'], section=g['subject'], topic=q.get('topic') or g['chapter'], disposition='standard',
+    c.update(id=token_of(g['key']), subject=g['subject'], section=g['subject'], topic=CN.plain(q.get('topic')) or g['chapter'], disposition='standard',
              source_set_id=g['key'][0], source_question_id=g['key'][1], source_number=q.get('source_number') or q.get('number'),
              source_version=q.get('source_version') or g['version'], source_section=q.get('source_section') or q.get('section'))
     return c

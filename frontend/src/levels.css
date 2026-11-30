@@ -71,6 +71,12 @@
 .lt-log { display:grid; gap:4px; list-style:none; padding:0; margin:0; font-size:13px; color:var(--text-muted); }
 .lt-panel { display:grid; gap:8px; padding:16px 18px; border-radius:18px; border:1px solid var(--line); background:var(--surface-card); }
 .lt-panel h2 { margin:0; font-size:15px; font-weight:800; }
+.lt-tags { margin-top:12px; }
+.lt-classes { display:grid; gap:6px; list-style:none; padding:0; margin:4px 0 0; max-height:420px; overflow:auto; }
+.lt-classes li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 10px; border-radius:12px; border:1px solid var(--line); min-width:0; }
+.lt-classes li span { display:grid; gap:2px; min-width:0; overflow-wrap:anywhere; }
+.lt-classes li small { font-size:12px; color:var(--text-muted); }
+.lt-classes select { flex:none; min-height:40px; padding:6px 10px; border-radius:10px; border:1px solid var(--line); background:var(--surface-card); color:inherit; font:inherit; }
 @media (max-width:520px) {
   .lt-row,.lt-strip,.lt-panel,.mt-levels { padding:14px; }
   .lt-row-name strong { font-size:16px; }

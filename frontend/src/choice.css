@@ -180,4 +180,13 @@
 .ch-more-chip:hover { border-color:var(--brand-line); color:var(--ink); }
 .ch-more-chip.is-on { border-style:solid; border-color:var(--brand-text); background:var(--brand-soft); color:var(--brand-text); }
 .ch-more-chip b { flex:none; padding:1px 7px; border-radius:999px; background:var(--brand-text); color:#fff; font-size:10.5px; letter-spacing:.04em; }
+/* "Pakki ginti": a ticked chapter can give exactly so many questions */
+.ch-fixed { display:flex; flex-direction:column; gap:8px; }
+.ch-fixed-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:10px 12px; border:1px dashed var(--line); border-radius:14px; transition:background-color .15s,border-color .15s; }
+.ch-fixed-row.is-fixed { border-style:solid; border-color:var(--brand-text); background:var(--brand-soft); }
+.ch-fixed-name { display:flex; flex-direction:column; gap:2px; min-width:0; flex:1 1 180px; }
+.ch-fixed-name span { font-weight:700; font-size:14px; color:var(--ink); overflow-wrap:anywhere; }
+.ch-fixed-name small { font-size:12px; color:var(--text-muted); }
+.ch-fixed-row .ch-stepper button { min-width:34px; min-height:34px; border-radius:10px; }
+.ch-fixed-row .ch-stepper output { min-width:32px; font-size:17px; }
 

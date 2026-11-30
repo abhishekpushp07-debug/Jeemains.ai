@@ -3,8 +3,9 @@ No database, no clock and no AI in here: the same inputs always give the same nu
 import math
 from collections import Counter
 from .analysis_rules import RULES, VERSION, TAGS, LEVELS, COPY, standard_par, par_for, tag_for, difficulty_for
+from .chapter_name import is_chapter
 
-ANALYSIS_VERSION = 3
+ANALYSIS_VERSION = 4
 PACE_POINTS = 20
 CODE = {'correct': 'c', 'incorrect': 'w', 'skipped': 's', 'dropped': 'd', 'bonus': 'b'}
 OUT = {v: k for k, v in CODE.items()}
@@ -232,7 +233,7 @@ def performance(rows, table):
         g = by.setdefault(r['subject'], {**_blank(r['subject']), 'types': {}, 'chapters': {}})
         _add(g, r)
         _add(g['types'].setdefault(r['type'], _blank()), r)
-        if t['topic']:
+        if is_chapter(t['topic']):
             _add(g['chapters'].setdefault(t['topic'], _blank(t['topic'])), r)
     out = []
     for g in by.values():

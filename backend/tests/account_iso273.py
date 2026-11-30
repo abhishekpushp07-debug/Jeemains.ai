@@ -55,6 +55,8 @@ def pipeline():
         right = P.app_server(req(app)) == (True, '49.36.99.7') and P.client_ip(req({**cf, **app})) == '49.36.99.7'
         wrong = P.app_server(req({**app, P.APP_KEY_HEADER: KEY[:-1] + 'X'})) == (False, None) and P.client_ip(req({**cf, P.APP_KEY_HEADER: 'nope', P.APP_STUDENT_IP: '8.8.8.8'})) == before
         private = P.app_server(req({**app, P.APP_STUDENT_IP: '10.1.2.3'})) == (True, None) and P.app_server(req({P.APP_KEY_HEADER: KEY})) == (True, None)
+        relay = P.app_server(req({P.APP_RELAY_HEADER: KEY, 'x-forwarded-for': '49.36.99.8, 10.0.0.5, 172.70.1.1'})) == (True, '49.36.99.8') \
+            and P.app_server(req({P.APP_RELAY_HEADER: 'wrong-' + KEY, 'x-forwarded-for': '49.36.99.8'})) == (False, None)
     finally:
         os.environ.pop('APP_SERVER_KEY', None)
         if old is not None:
@@ -62,6 +64,8 @@ def pipeline():
     check('app server: with its secret (24+ characters) the student address it sends is counted, never its own', right, before)
     check('app server: no secret set, a short secret, or a wrong / missing secret: the address is read exactly as today', no_secret and short and wrong)
     check('app server: a private or missing student address with the right secret counts no address (only the per-number limit)', private)
+    check('app server: the app side\'s own header X-JL-Relay works too; then the first X-Forwarded-For entry it wrote is the student', relay)
+
 
 
 async def main():

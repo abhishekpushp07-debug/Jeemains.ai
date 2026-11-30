@@ -15,7 +15,7 @@ from .analysis_build import build_analysis
 from .analysis_rules import RULES, VERSION, LEVELS, APP_LEVEL
 from .names import names_for
 from .request_contracts import LearningsPayload
-from . import class_stats, question_records
+from . import class_stats, question_records, chapter_name
 from . import levels as card_levels
 from . import test_accounts
 from tejas_core import score_attempt
@@ -103,8 +103,9 @@ async def load(a, u, bg, version='original'):
         for q in result['questions']:
             if not q.get('topic') and names.get(q['id']):
                 q['topic'] = names[q['id']]  # a label for this analysis only: the paper, the answers and the score are not written
+    await chapter_name.label(a, result['questions'])   # one chapter, one name, without its number (a label only)
     if stats:
-        above = await class_stats.entries.find_one({'cohort_id': cid, 'score': {'$gt': result['summary']['score']}},
+        above = await class_stats.entries.find_one({'cohort_id': cid, 'score': {'$gt': result['summary']['score']}, 'user_id': {'$nin': await test_accounts.others(u['id'])}},
                                                    {'_id': 0, 'handle': 1, 'score': 1, 'user_id': 1}, sort=[('score', 1), ('submitted_at', 1)])
         if above:
             above_name = (await names_for([above['user_id']])).get(above['user_id'])
@@ -113,6 +114,7 @@ async def load(a, u, bg, version='original'):
     hints = await class_stats.hints_for(a['set_id'])
     cards = await card_levels.for_questions(a, result['questions']) if lvl else None   # a label for this analysis only: nothing is written into the paper or the attempt
     analysis = await run_in_threadpool(build_analysis, graded, result, stats, RULES, events, hints, klass, {'name': name}, cards)
+    analysis['set_id'] = a['set_id']   # the paper's tags door (/api/question-tags/<set_id>)
     if stats and klass.get('ranked'):
         groups = (await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'groups.average.subjects': 1, 'groups.top10.subjects': 1, 'groups.topper.subjects': 1}) or {}).get('groups') or {}
         analysis['overview']['class_subjects'] = class_subjects(groups, stats['n'], RULES['compare']['min_finishers'])

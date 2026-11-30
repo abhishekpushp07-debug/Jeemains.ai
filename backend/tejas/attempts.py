@@ -24,6 +24,7 @@ import asyncio
 from fastapi import Query
 from pydantic import ConfigDict
 from .timeline_models import Batch
+from .chapter_name import label as chapter_label
 
 READY_SECONDS = 60
 
@@ -624,6 +625,7 @@ async def results(id: str, bg: BackgroundTasks, score_version: str = "original",
     if a["status"] != "completed":
         raise HTTPException(403, "Solutions are released only after submission.")
     result = score_attempt(a)
+    await chapter_label(a, result["questions"])   # one chapter, one name, without its number (a label only)
     for q in result["questions"]:
         q["asset_count"] = len(q.get("q_refs", []))
         q["solution_asset_count"] = len(q.get("s_refs", []))

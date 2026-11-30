@@ -112,6 +112,9 @@ async def indexes():
     await db.tejas_choice_papers.create_index('id', unique=True)
     await db.tejas_choice_papers.create_index([('user_id', 1), ('created_at', -1)])
     await db.tejas_choice_papers.create_index([('exam_slug', 1), ('day', 1)])
+    await db.tejas_hc_items.create_index([('subject', 1), ('removed', 1), ('position', 1)])
+    await db.tejas_hc_items.create_index('import_id')
+    await db.tejas_hc_items.create_index('id', unique=True)
 
     await db.tejas_books.create_index('deleting.at', sparse=True)
     await db.tejas_book_parts.create_index([('book_id', 1), ('number', 1)], unique=True)

@@ -1,11 +1,13 @@
 """Misfire: every question a student got wrong or left, from all their papers, in one revision list, and the chapter report
 across papers. Built from graded attempts a few at a time (newest first) when the student opens it, so grading is untouched."""
 from fractions import Fraction
+from collections import Counter
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pymongo import UpdateOne
 from tejas_core import score_attempt, without_source
 from .auth import current
-from .db import db, attempts, sets, now
+from . import chapter_name as CN
+from .db import db, attempts, now
 from .live_window import answers_sealed
 from .scoring import canonical
 
@@ -34,13 +36,12 @@ async def take(a, delivered):
     """One graded paper into the notebook and the chapter rows. A live paper still in its window waits for its release."""
     if not a.get('ledger') or answers_sealed(a, a.get('_database_now', now())):
         return False
-    head = await sets.find_one({'id': a['set_id']}, {'_id': 0, 'test_kind': 1, 'chapter_title': 1}) or {}
-    default = head.get('chapter_title') or '' if head.get('test_kind') == 'chapter' else ''
+    default = await CN.of_set(a['set_id'])   # a chapter-wise test's own chapter, without its number
     groups, ops = {}, []
     for q in score_attempt(a)['questions']:
         if q.get('disposition') == 'dropped' or q.get('outcome') not in OUTCOME:
             continue
-        subject, chapter = q.get('subject') or 'General', q.get('topic') or default
+        subject, chapter = q.get('subject') or 'General', CN.plain(q.get('topic') or default)
         g = groups.setdefault((subject, chapter), {'subject': subject, 'chapter': chapter, 'total': 0, 'correct': 0, 'wrong': 0, 'skipped': 0, 'lost': 0.0})
         g['total'] += 1
         g[OUTCOME[q['outcome']]] += 1
@@ -96,7 +97,7 @@ async def sync(u):
 def view(m):
     out = {k: m.get(k) for k in ('attempt_id', 'question_id', 'title', 'exam', 'subject', 'chapter', 'number', 'outcome', 'lost', 'your_answer', 'type',
                                  'question', 'solution_count', 'status', 'tries', 'last_correct', 'at')}
-    out['id'] = m['_id']
+    out['id'], out['chapter'] = m['_id'], CN.plain(out.get('chapter'))
     shown = out.get('question') or {}
     if shown.get('render_mode') == 'source' and shown.get('accessible_text'):  # rows kept before the 'Source' line was hidden
         out['question'] = {**shown, 'accessible_text': without_source(shown['accessible_text'])}
@@ -120,13 +121,17 @@ async def summary(u=Depends(current)):
 async def listing(status: str = Query('open', pattern='^(open|fixed)$'), subject: str = Query('', max_length=80), chapter: str = Query('', max_length=200),
                   page: int = Query(1, ge=1, le=500), u=Depends(current)):
     waiting = await sync(u)
-    where = {'user_id': u['id'], 'status': status, **({'subject': subject} if subject else {}), **({'chapter': chapter} if chapter else {})}
+    where = {'user_id': u['id'], 'status': status, **({'subject': subject} if subject else {}), **({'chapter': CN.matching(chapter)} if chapter else {})}
     total = await misfires.count_documents(where)
     rows = await misfires.find(where).sort([('at', -1), ('number', 1)]).skip((page - 1) * PAGE).limit(PAGE).to_list(PAGE)
     chapters = await misfires.aggregate([{'$match': {'user_id': u['id'], 'status': status, **({'subject': subject} if subject else {})}},
-                                         {'$group': {'_id': '$chapter', 'n': {'$sum': 1}}}, {'$sort': {'n': -1}}, {'$limit': 60}]).to_list(60)
+                                         {'$group': {'_id': '$chapter', 'n': {'$sum': 1}}}, {'$sort': {'n': -1}}, {'$limit': 200}]).to_list(200)
+    one = Counter()
+    for c in chapters:
+        if CN.plain(c['_id']):
+            one[CN.plain(c['_id'])] += c['n']
     return {'items': [view(m) for m in rows], 'total': total, 'page': page, 'pages': max(1, -(-total // PAGE)), 'waiting': waiting,
-            'chapters': [{'name': c['_id'], 'count': c['n']} for c in chapters if c['_id']]}
+            'chapters': [{'name': n, 'count': c} for n, c in sorted(one.items(), key=lambda x: (-x[1], x[0]))[:60]]}
 
 
 async def mine(mid, u):
@@ -204,6 +209,7 @@ async def chapters(u=Depends(current)):
     for p in papers:
         per_subject = {}
         for r in p['rows']:
+            r = {**r, 'chapter': CN.plain(r.get('chapter'))}
             fold(by, (r['subject'], r['chapter']), r)
             s = per_subject.setdefault(r['subject'], {'subject': r['subject'], 'chapter': '', **{f: 0 for f in FIELDS}})
             for f in FIELDS:

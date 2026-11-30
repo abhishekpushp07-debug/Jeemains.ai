@@ -7,12 +7,13 @@ import { compareColleges, shortlist, useDreams } from '../components/rank/rankSt
 import { RankPredictor } from '../components/rank/RankPredictor';
 import { Cutoff } from '../components/rank/Cutoff';
 import { ProfileBar } from '../components/rank/ProfileBar';
-import { useProfileSaves } from '../components/rank/profile';
+import { useProfileSaves, syncProfile } from '../components/rank/profile';
 import { TargetMarks } from '../components/rank/TargetMarks';
 import { CollegePredictor } from '../components/rank/CollegePredictor';
 import { Compare } from '../components/rank/Compare';
 import { DreamPanel } from '../components/rank/DreamPanel';
 import { track } from '../lib/track';
+import { useAuth } from '../lib/auth';
 import '../rank.css';
 
 // Order, colours and words as the app's Rank tab: each tile in its tool's own colour, the form below in that tool's accent.
@@ -45,6 +46,8 @@ export default function Rank() {
   const asked = params.get('tool') === 'pct' ? 'cutoff' : params.get('tool');  // the old Percentile tool's links open Cut off
   const tool = TOOLS.some(t => t.key === asked) ? asked : 'rank';
   const saves = useProfileSaves();
+  const { user } = useAuth();
+  useEffect(() => { syncProfile(user?.id); }, [user?.id]);
   const [seen, setSeen] = useState(() => new Set([tool]));
   const [handover, setHandover] = useState(null);
   const stage = useRef(null);

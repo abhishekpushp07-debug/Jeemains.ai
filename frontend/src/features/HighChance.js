@@ -1,0 +1,52 @@
+// High chance questions (JEE Main): the big button (all three subjects) and one page per subject (?subject=physics) with
+// "Random" and "Sawaal khud chuno". A box opens when the owner opens its subject; until then "Jald aa raha hai".
+import React,{useState} from 'react';
+import {Link,useNavigate,useSearchParams} from 'react-router-dom';
+import {ArrowLeft,Flame,Loader2} from 'lucide-react';
+import {usePageTitle} from '../lib/pageMeta';
+import {SHORT,SUBJECTS} from '../lib/choice';
+import {BOX,SLUG,isOpen,useHcBank} from '../lib/highChance';
+import {CountCard} from '../components/highchance/HcParts';
+import {PickList} from '../components/highchance/PickList';
+import {ErrorBox} from '../components/Shared';
+import '../choice.css';
+import '../highchance.css';
+
+function Boxes({bank}){
+ return <div className="hc-boxes" data-testid="hc-boxes">{SUBJECTS.map(s=>{const open=isOpen(bank,s);
+  return open?<Link key={s} to={'/high-chance?subject='+s.toLowerCase()} className={'hc-box is-'+s.toLowerCase()} data-testid={'hc-box-'+s.toLowerCase()}><b>{BOX[s]}</b><small>{bank.subjects[s].count} sawaal</small></Link>
+   :<span key={s} className="hc-box is-soon" data-testid={'hc-box-'+s.toLowerCase()}><b>{BOX[s]}</b><small>Jald aa raha hai</small></span>;})}</div>;
+}
+
+function Subject({bank,subject,onMade}){
+ const [tab,setTab]=useState('random'),count=bank.subjects[subject].count;
+ return <>
+  <div className="ch-subjects" role="tablist" aria-label="Tareeka">{[['random','Random'],['pick','Sawaal khud chuno']].map(([k,l])=>
+   <button type="button" role="tab" key={k} aria-selected={tab===k} className={'ch-subject is-'+subject.toLowerCase()+(tab===k?' is-on':'')} onClick={()=>setTab(k)} data-testid={'hc-tab-'+k}>{l}</button>)}</div>
+  {tab==='random'?<CountCard key={subject} bank={bank} subject={subject} least={1} most={Math.min(75,bank.max_questions||75,count)} onMade={onMade} testId="hc-random"/>
+   :<PickList bank={bank} subject={subject} onMade={onMade}/>}
+ </>;
+}
+
+export default function HighChance(){
+ usePageTitle('High chance questions');
+ const nav=useNavigate();const [params]=useSearchParams();const {data:bank,error,reload}=useHcBank();
+ const subject=SLUG[params.get('subject')]||null;
+ const onMade=id=>nav('/sets/'+id,{state:{returnTo:'/high-chance'+(subject?'?subject='+subject.toLowerCase():'')}});
+ const all=bank&&SUBJECTS.every(s=>isOpen(bank,s));
+ const most=bank&&Math.min(75,bank.max_questions||75,SUBJECTS.reduce((n,s)=>n+(bank.subjects?.[s]?.count||0),0));
+ return <div className="container page ch-page hc-page" data-testid="hc-page">
+  <Link className="breadcrumb" to={subject?'/high-chance':'/exams/jee-main'} data-testid="hc-back"><ArrowLeft size={15}/>{subject?'High chance':'JEE Main'}</Link>
+  <header className="ch-hero hc-hero" data-testid="hc-hero"><span className="ch-kicker">JEE MAIN · HIGH CHANCE</span>
+   <h1>{subject?`${BOX[subject]} · ${SHORT[subject]}`:'High chance questions'}</h1><p>Questions based on highly repetitive concepts. Mock 75 sawaal aur 3 ghante tak; naye sawaal pehle. Is mock par Rank nahi banta.</p></header>
+  <ErrorBox error={error} retry={reload}/>
+  {!bank&&!error&&<p className="ch-muted" data-testid="hc-loading"><Loader2 size={15} className="spin"/>Load ho raha hai…</p>}
+  {bank&&subject&&(isOpen(bank,subject)?<Subject bank={bank} subject={subject} onMade={onMade}/>
+   :<section className="ch-card" data-testid="hc-subject-closed"><h2 className="ch-h2"><Flame size={16}/>Jald aa raha hai</h2><p className="ch-muted">{SHORT[subject]} ke high chance sawaal abhi nahi khule hain.</p></section>)}
+  {bank&&!subject&&<>
+   {all?<CountCard bank={bank} least={3} most={Math.max(3,most)} onMade={onMade} testId="hc-all"/>
+    :<section className="ch-card hc-soon" data-testid="hc-all-closed"><h2 className="ch-h2"><Flame size={16}/>Teeno subject ka mock: jald aa raha hai</h2><p className="ch-muted">Jab teeno subject khul jayenge, yahan ek ginti se poora mock banega. Tab tak jo subject khula hai, uske box se mock banao.</p></section>}
+   <Boxes bank={bank}/>
+  </>}
+ </div>;
+}

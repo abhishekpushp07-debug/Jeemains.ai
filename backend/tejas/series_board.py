@@ -137,6 +137,7 @@ async def leaderboard(bg: BackgroundTasks, q: str = Query('', max_length=20), u=
         named = await db.tejas_phone_profiles.distinct('id', {'display_key': {'$regex': '^' + re.escape(term)}})
         if named:
             found += await board.find({**base, '_id': {'$in': named[:500], **({'$nin': hidden} if hidden else {})}}, ROW).sort(ORDER).limit(20).to_list(20)
+        found = list({r['_id']: r for r in found}.values())   # a Learner code and a name can both match one student
     names = await names_for([r['_id'] for r in top + around + found])
     out = lambda items: [view(r, names, ranks[r['total']], u['id']) for r in items]   # noqa: E731
     for r in top + around + found:

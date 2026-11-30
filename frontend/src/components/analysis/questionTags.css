@@ -1,0 +1,8 @@
+.qt-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.qt-chip { display: inline-flex; align-items: center; max-width: 100%; min-height: 24px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.3;
+  border: 1px solid hsl(var(--border)); background: hsl(var(--muted)); color: hsl(var(--foreground)); overflow-wrap: anywhere; }
+.qt-chip.qt-topic { background: hsl(var(--primary) / .08); border-color: hsl(var(--primary) / .25); }
+.qt-chip.qt-source { font-variant-numeric: tabular-nums; }
+.qt-notes { display: grid; gap: 8px; margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px dashed hsl(var(--border)); }
+.qt-notes p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.qt-notes b { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }

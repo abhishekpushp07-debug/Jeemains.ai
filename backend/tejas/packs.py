@@ -176,6 +176,7 @@ async def seal(questions):
                 "accepted_answers",
                 "source_option_labels", "source_warning", "source_evidence", "pairing_evidence", "typed_options", "c_refs",
                 "source_set_id", "source_question_id", "source_number", "source_version", "source_section",  # Student Choice copies only
+                "source_hc_id", "hc_tag",  # High chance copies only
             }
         }
         for q in questions

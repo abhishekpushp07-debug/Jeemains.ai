@@ -2,7 +2,7 @@
 on a throw-away isolated DB (dropped at the end). Storage and AI mocked. Seeds and helpers of tests/choice_iso229.py.
 Run: cd /app/backend && bash tests/runners/solo.sh python -u tests/choice_shuffle_iso269.py
 """
-import asyncio, sys, uuid
+import asyncio, random, sys, uuid
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -68,11 +68,12 @@ async def main():
     sets_before = await T.tejas_sets.count_documents({})
     owner, riya, b = await staff('owner'), await student('9811126901'), await student('9811126902')
 
-    # ---------------- the rule of sharing (no database)
-    check('rule: the asked part first, the rest from the others', SH.share(16, 48, 5, 10) == (5, 5), SH.share(16, 48, 5, 10))
-    check('rule: "zyada" chapters short -> the others give the rest', SH.share(10, 32, 15, 30) == (10, 20), SH.share(10, 32, 15, 30))
-    check('rule: the others short -> "zyada" chapters give the rest', SH.share(48, 16, 51, 60) == (48, 12), SH.share(48, 16, 51, 60))
-    check('rule: nothing marked -> all from the one pool', SH.share(0, 48, 0, 10) == (0, 10) and SH.share(48, 0, 0, 10) == (10, 0))
+    # ---------------- the rule of drawing (no database): the app's Part 10 (owner, 29 Nov 2026)
+    rng = random.Random(269)
+    check('rule: new ones first; too few, then the old ones had longest ago', set(SH.take(list('abcde'), 4, {'d': 5, 'e': 1}, rng)) == {'a', 'b', 'c', 'e'})
+    check('rule: enough new ones: only new ones', set(SH.take(list('abcd'), 2, {'d': 1}, rng)) <= {'a', 'b', 'c'} and len(SH.take(list('abcd'), 2, {'d': 1}, rng)) == 2)
+    check('rule: the weighted draw never takes one twice and takes all when asked all', sorted(SH.weighted(list('abcdef'), lambda t: 2 if t in 'ab' else 1, 6, rng)) == list('abcdef'))
+    check('rule: nothing asked, nothing taken', SH.take(list('abc'), 0, {}, rng) == [])
 
     # ---------------- A. Off by default: nothing new anywhere
     r = await settings(owner, pick=True, random=True, daily_limit=50)
@@ -236,27 +237,28 @@ async def main():
     h = (await riya.get('/api/choice/home')).json()
     check('F2: the website page says both true', h.get('shuffle') is True and h.get('shuffle_more') is True)
     q = await paper(await ask(c, (10, 0, 0), P12, more=P2))
-    check('F3: one small "zyada" chapter of two: half of the subject (5 of 10)', by_chapter(q) == {'TEST_P2': 5, 'TEST_P1': 5} and q['shuffle']['more'] == P2, by_chapter(q))
+    check('F3: one "zyada" chapter of two: 10 from the two, the count not promised (Zyada ×2)', sum(by_chapter(q).values()) == 10 and set(by_chapter(q)) <= {'TEST_P1', 'TEST_P2'}
+          and q['shuffle']['more'] == P2, by_chapter(q))
     q = await paper(await ask(c, (10, 0, 0), P12, more={'Physics': ['TEST_P1']}))
-    check('F4: one big "zyada" chapter of two: double chance (9 of 10)', by_chapter(q) == {'TEST_P1': 9, 'TEST_P2': 1}, by_chapter(q))
+    check('F4: the other one "zyada": still 10 from the two', sum(by_chapter(q).values()) == 10 and q['shuffle']['more'] == {'Physics': ['TEST_P1']}, by_chapter(q))
     q = await paper(await ask(c, (10, 0, 0), {'Physics': ['TEST_P1', 'TEST_P2', 'TEST_PO']}, more={'Physics': ['TEST_P2', 'TEST_PO']}))
     got = by_chapter(q)
-    check('F5: two "zyada" chapters of three: they give half together (5 of 10)', got['TEST_P2'] + got['TEST_PO'] == 5 and got['TEST_P1'] == 5, got)
+    check('F5: two "zyada" chapters of three: 10 from the three', sum(got.values()) == 10 and set(got) <= {'TEST_P1', 'TEST_P2', 'TEST_PO'}, got)
     q = await paper(await ask(c, (0, 0, 30), {'Mathematics': ['TEST_M1', 'TEST_M2']}, more={'Mathematics': ['TEST_M2']}))
-    check('F6: "zyada" chapter short: all it has, the others give the rest', by_chapter(q) == {'TEST_M2': 10, 'TEST_M1': 20}, by_chapter(q))
+    check('F6: a "zyada" chapter short: 30 from the two, never more than it has', sum(by_chapter(q).values()) == 30 and by_chapter(q)['TEST_M2'] <= 10, by_chapter(q))
     q = await paper(await ask(c, (60, 0, 0), P12, more={'Physics': ['TEST_P1']}))
-    check('F7: the other chapters short: the "zyada" chapter gives the rest', by_chapter(q) == {'TEST_P1': 48, 'TEST_P2': 12}, by_chapter(q))
+    check('F7: nearly all asked: 60 of 64, each chapter gives at most what it has', sum(by_chapter(q).values()) == 60 and by_chapter(q)['TEST_P1'] >= 44
+          and by_chapter(q)['TEST_P2'] >= 12, by_chapter(q))
     q = await paper(await ask(c, (10, 0, 0), {'Physics': ['TEST_P1']}, more=P2))
     check('F8: a "zyada" id that is not ticked is left out', by_chapter(q) == {'TEST_P1': 10} and q['shuffle']['more'] == {}, (by_chapter(q), q['shuffle']))
     q = await paper(await ask(c, (10, 5, 0), {'Physics': ['TEST_P1', 'TEST_P2'], 'Chemistry': ['TEST_C1', 'TEST_C2']}, more={'Physics': ['TEST_P1', 'TEST_P2'], 'Mathematics': ['TEST_M1']}))
     check('F9: every ticked chapter "zyada" = plain random; a subject with no count is not read', q['count'] == 15 and q['counts'] == {'Physics': 10, 'Chemistry': 5, 'Mathematics': 0} and
           set(by_chapter(q)) <= {'TEST_P1', 'TEST_P2', 'TEST_C1', 'TEST_C2'} and 'Mathematics' not in q['shuffle']['more'], (q['counts'], q['shuffle']))
     q = await paper(await ask(c, (1, 0, 0), P12, more=P2))
-    check('F10: one question asked: it comes from the "zyada" chapter', by_chapter(q) == {'TEST_P2': 1}, by_chapter(q))
+    check('F10: one question asked: it comes from one of the two', sum(by_chapter(q).values()) == 1 and set(by_chapter(q)) <= {'TEST_P1', 'TEST_P2'}, by_chapter(q))
     q = await paper(await ask(d, (10, 0, 0), P12, more=P2))
-    old = [i['token'] for i in q['items'] if i['set_id'] == 'TEST_P2']
-    check('F11: "zyada" chapter all had: it still gives its half, the ones had longest ago; the rest are new', by_chapter(q) == {'TEST_P2': 5, 'TEST_P1': 5} and
-          set(old) <= tokens(q1) and q['shuffle']['fresh'] == 5, (by_chapter(q), q['shuffle']['fresh']))
+    check('F11: "zyada" chapter all had: new first wins, all 10 are new ones of the other chapter', by_chapter(q) == {'TEST_P1': 10} and q['shuffle']['fresh'] == 10,
+          (by_chapter(q), q['shuffle']['fresh']))
     check('F12: "pick" and "random" with a stray "more" still make their paper', (await c.post('/api/choice/papers', json={
         'exam': 'jee-main', 'request_key': str(uuid.uuid4()), 'mode': 'random', 'count': 3, 'more': P2})).status_code == 200)
 

@@ -9,6 +9,7 @@ from .cohorts import identity
 from .analysis import Group, entry_of, frame_for, stretches, clock
 from .analysis_rules import VERSION
 from tejas_core import score_attempt
+from . import test_accounts
 
 entries = db.tejas_class_entries
 stats = db.tejas_class_stats
@@ -40,7 +41,7 @@ async def hints_for(set_id):
 
 async def record(a, t=None, touch=True):
     """Keep this student's first released attempt on the paper as short codes. Safe to call again. Returns the class id."""
-    if a.get('mode') not in MODES or a.get('status') != 'completed' or not a.get('ledger') or a.get('test_kind') in ('choice', 'misfire'):
+    if a.get('mode') not in MODES or a.get('status') != 'completed' or not a.get('ledger') or a.get('test_kind') in ('choice', 'misfire', 'high_chance'):
         return None
     if a.get('competition_end', 0) > (now() if t is None else t):
         return None
@@ -68,6 +69,13 @@ async def record(a, t=None, touch=True):
     await stats.update_one({'_id': cid}, {'$set': change, '$setOnInsert': {'created_at': now(), 'computed_at': 0}}, upsert=True)
     await attempts.update_one({'id': a['id']}, {'$set': {'class_indexed': cid}})
     return cid
+
+
+async def recount(user_id):
+    """A student became (or stopped being) a test account: each class he is in is counted again on its next read."""
+    cids = await entries.distinct('cohort_id', {'user_id': user_id})
+    if cids:
+        await stats.update_many({'_id': {'$in': cids}}, {'$set': {'dirty': True, 'generation': str(uuid.uuid4())}})
 
 
 async def forget(attempt_id):
@@ -124,8 +132,9 @@ async def refresh(job):
     solved = [array('I') for _ in range(n)]
     spent = [[0, 0] for _ in range(n)]
     board, scores = [], Counter()
-    # Pass 1: what the class did on each question.
-    async for e in entries.find({'cohort_id': cid}, {'entry': 1, 'score': 1, 'handle': 1, 'submitted_at': 1}).batch_size(200):
+    # Pass 1: what the class did on each question. A test account (Super Admin › Students) is kept as an entry but never counted.
+    hidden = await test_accounts.ids()
+    async for e in entries.find({'cohort_id': cid, 'user_id': {'$nin': list(hidden)}}, {'entry': 1, 'score': 1, 'handle': 1, 'submitted_at': 1}).batch_size(200):
         x = e['entry']
         if len(x['o']) != n:
             continue
@@ -158,7 +167,7 @@ async def refresh(job):
     groups = {k: Group(frame, duration) for k in ('topper', 'top10', 'average')}
     await require_lease(job)
     # Pass 2: totals of the topper, the top 10% and everyone.
-    async for e in entries.find({'cohort_id': cid}, {'entry': 1}).batch_size(200):
+    async for e in entries.find({'cohort_id': cid, 'user_id': {'$nin': list(hidden)}}, {'entry': 1}).batch_size(200):
         x = e['entry']
         if len(x['o']) != n:
             continue

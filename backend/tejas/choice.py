@@ -26,7 +26,7 @@ SHORT = {'Physics': 'Physics', 'Chemistry': 'Chemistry', 'Mathematics': 'Maths'}
 EXAMS = {'jee-main': 'JEE Main'}
 MINUTES = {'Physics': 2.4, 'Chemistry': 1.6, 'Mathematics': 3.2}
 DEFAULTS = {'pick': False, 'random': False, 'max_questions': 75, 'max_per_subject': None, 'minutes': MINUTES, 'daily_limit': 5,
-            'misfire': False, 'misfire_daily_limit': 5, 'shuffle': False, 'shuffle_more': False}
+            'misfire': False, 'misfire_daily_limit': 5, 'shuffle': False, 'shuffle_more': False, 'shuffle_exact': False}
 TOP, PAGE, MAX_PAGES, MAX_STEM, TEXT, DAY = 75, 50, 6, 4, 3000, 86400
 ID = re.compile(r'[A-Za-z0-9_-]{6,80}')
 KEY = re.compile(r'[A-Za-z0-9_-]{8,100}')
@@ -268,7 +268,8 @@ async def bank(exam: str = Query('', max_length=40), u=Depends(current)):
                     'max_per_subject': s['max_per_subject'], 'minutes_per_question': dict(s['minutes']),
                     **({'misfire': True} if s['misfire'] is True else {}),
                     **({'shuffle': True} if s['shuffle'] is True else {}),
-                    **({'shuffle_more': True} if s['shuffle'] is True and s['shuffle_more'] is True else {})}
+                    **({'shuffle_more': True} if s['shuffle'] is True and s['shuffle_more'] is True else {}),
+                    **({'shuffle_exact': True} if s['shuffle'] is True and s['shuffle_exact'] is True else {})}
     except Exception:  # noqa: BLE001
         pass
     raise HTTPException(404, 'Student Choice abhi band hai.')
@@ -428,7 +429,7 @@ async def make_paper(data: ChoicePaperPayload, u=Depends(current)):
                     raise HTTPException(422, PER_SUBJECT.format(s=SHORT[subject], n=cap))
     elif data.mode == 'shuffle':
         from .choice_shuffle import shuffled
-        items, note = await shuffled(data, live, u['id'], top, cap, s['shuffle_more'] is True)
+        items, note = await shuffled(data, live, u['id'], top, cap, s['shuffle_more'] is True, s['shuffle_exact'] is True)
     else:
         n = data.count
         if not isinstance(n, int) or isinstance(n, bool) or not 3 <= n <= top:
@@ -469,8 +470,9 @@ async def make_paper(data: ChoicePaperPayload, u=Depends(current)):
 # ------------------------------------------------------------------ the made paper, as attempts.py reads it
 
 SOURCES = {'choice': 'Student Choice: your own paper of JEE Main chapter-wise questions.',
-           'misfire': 'Misfire Mock: your own open Misfire questions, exactly as you saw them.'}
-LABELS = {'choice': 'JEE Main · Student Choice', 'misfire': 'JEE Main · Misfire Mock'}
+           'misfire': 'Misfire Mock: your own open Misfire questions, exactly as you saw them.',
+           'high_chance': 'High chance: JEE Main questions on the most repeated concepts, chosen by jeelive.ai.'}
+LABELS = {'choice': 'JEE Main · Student Choice', 'misfire': 'JEE Main · Misfire Mock', 'high_chance': 'JEE Main · High chance mock'}
 
 async def own_paper(id, u, projection=None):
     if not isinstance(id, str) or not ID.fullmatch(id):
@@ -583,7 +585,8 @@ async def preflight_paper(id, u, data):
     if not p:
         raise HTTPException(404, 'This set is not available.')
     t = await database_now()
-    if not (await papers.find_one({'id': id}, {'_id': 0, 'frozen_at': 1}) or {}).get('frozen_at'):
+    # a High chance mock holds its questions from the start: nothing to check against the chapter tests
+    if p.get('test_kind', 'choice') == 'choice' and not (await papers.find_one({'id': id}, {'_id': 0, 'frozen_at': 1}) or {}).get('frozen_at'):
         live = await pool()
         items = (await papers.find_one({'id': id}, {'_id': 0, 'items': 1}))['items']
         if any(i['token'] not in live['questions'] for i in items):
@@ -646,6 +649,7 @@ async def home(u=Depends(current)):
     return {'pick': bool(s['pick']), 'random': bool(s['random']), 'max_questions': int(s['max_questions']), 'max_per_subject': s['max_per_subject'],
             'minutes_per_question': dict(s['minutes']), 'daily_limit': int(s['daily_limit']), 'made_today': await made_today(u['id'], t),
             'shuffle': s['shuffle'] is True, 'shuffle_more': s['shuffle'] is True and s['shuffle_more'] is True,
+            'shuffle_exact': s['shuffle'] is True and s['shuffle_exact'] is True,
             'chapters': sum(len(x['chapters']) for x in subjects), 'questions': sum(c['count'] for x in subjects for c in x['chapters']),
             'subjects': subjects, 'server_now': t}
 
@@ -655,7 +659,7 @@ async def home(u=Depends(current)):
 async def stats(exam):
     t = await database_now()
     today = ist_day(t)
-    base = {'exam_slug': exam, 'mode': {'$in': ['pick', 'random', 'shuffle']}}
+    base = {'exam_slug': exam, 'mode': {'$in': ['pick', 'random', 'shuffle']}, 'test_kind': {'$ne': 'high_chance'}}
     mocks = {'exam_slug': exam, 'mode': 'misfire'}
     mock_makers = await papers.aggregate([{'$match': mocks}, {'$group': {'_id': '$user_id'}}, {'$count': 'n'}]).to_list(1)
     by_mode = {r['_id']: r['n'] async for r in papers.aggregate([{'$match': base}, {'$group': {'_id': '$mode', 'n': {'$sum': 1}}}])}
@@ -703,7 +707,8 @@ async def owner_save(exam: str, data: ChoiceSettingsPayload, u=Depends(owner)):
              **({'misfire_daily_limit': data.misfire_daily_limit} if data.misfire_daily_limit is not None else {}),
              # Random sawaal and its "zyada" chapters: kept as they are when a save leaves them out
              **({'shuffle': data.shuffle} if data.shuffle is not None else {}),
-             **({'shuffle_more': data.shuffle_more} if data.shuffle_more is not None else {})}
+             **({'shuffle_more': data.shuffle_more} if data.shuffle_more is not None else {}),
+             **({'shuffle_exact': data.shuffle_exact} if data.shuffle_exact is not None else {})}
     t = now()
     try:
         done = await settings_coll.update_one({'_id': exam, 'revision': data.expected_revision} if data.expected_revision else

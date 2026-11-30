@@ -27,6 +27,7 @@ const Table = ({ rows, testId }) => (
     <tbody>{rows.map(r => <Row key={r.handle} r={r} testId={testId + '-row'} />)}</tbody>
   </table></div>
 );
+const Hint = () => <p className="sb-scroll-hint" data-testid="series-board-scroll-hint">Accuracy aur Time ke liye table ko side mein khiskaayein →</p>;
 
 export function SeriesBoard() {
   const [q, setQ] = useState(''), term = q.trim();
@@ -47,7 +48,7 @@ export function SeriesBoard() {
         <p>Sirf live attempt, sirf un dinon ke jinka result khul chuka hai, har din ka pehla attempt. Kisi ka phone number kabhi nahi dikhta.</p>
         <label className="a2-search"><Search size={14} aria-hidden="true" /><input value={q} onChange={e => setQ(e.target.value.slice(0, 20))} placeholder="Naam ya Rank" aria-label="Poori series mein dhoondo" data-testid="series-board-search" /></label>
       </div>
-      {rows.length ? <Table rows={rows} testId="series-board-top" /> : <p className="a2-empty" data-testid="series-board-not-found">Is naam ya Rank ka koi student nahi mila.</p>}
+      {rows.length ? <><Table rows={rows} testId="series-board-top" /><Hint /></> : <p className="a2-empty" data-testid="series-board-not-found">Is naam ya Rank ka koi student nahi mila.</p>}
       {!term && d.around.length > 0 && !d.rows.some(r => r.is_you) && <><h4 className="a2-subhead">Aapke aas-paas</h4><Table rows={d.around} testId="series-board-around" /></>}
     </section>
   );

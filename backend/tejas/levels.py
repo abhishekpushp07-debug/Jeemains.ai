@@ -23,20 +23,22 @@ router = APIRouter(prefix='/api/admin/levels', tags=['Level aur Tags'])
 settings = db.tejas_level_settings
 EXAM, EXAM_KEY = R.EXAM, 'JEE Main'
 HOMES = ('aits', 'chapters')
-NAME = {'aits': 'AITS (All India)', 'chapters': 'Chapter-wise'}
+NAME = {'aits': 'AITS (All India)', 'chapters': 'Chapter-wise', 'tags': 'Tags students ko', 'high_chance': 'High chance'}
 TTL, KEEP, PAGE = 30, 20, 50   # seconds a server remembers the switches / the owner's counts; rows of the owner's list
-REC = {'qids': 1, 'seen': 1, 'state': 1, 'series': 1, 'mock': 1, 'q': 1, 'type': 1, 'answer': 1, 'subject': 1, 'address': 1, 'places.side': 1, 'places.qid': 1}
+REC = {'qids': 1, 'seen': 1, 'state': 1, 'series': 1, 'mock': 1, 'q': 1, 'type': 1, 'answer': 1, 'subject': 1, 'address': 1, 'places.side': 1, 'places.qid': 1, 'version': 1}
+NEW = 'new:'   # a changed question's own card, from the 150-row sheet; never the card of the question it replaced
 CARD = {'brief.subject': 1, 'brief.format': 1, 'brief.printed_answer': 1, 'brief.difficulty': 1, 'brief.level': 1, 'difficulty.imported_b': 1}
 SAY = {'no_address': 'Is sawaal par "Source: AITS Mock NN / Qxx" wala pata nahi mila: PDF par chhapa nahi, ya yeh upload Jod mein nahi.',
        'differs': 'Is pate par chhapi copies aapas mein nahi miltin (AITS paper aur chapter-wise ka sawaal alag). Card kisi par nahi chadhta. Jod ki "Aap dekhiye" list dekhiye.',
-       'no_card': 'Is pate ka card Excel mein nahi hai.', 'pending': 'Card par koi score nahi: 6 score mein se koi khaali hai aur Source B ka score bhi nahi.'}
-SHORT = {'no_address': 'Pata nahi mila', 'differs': 'Paper aur chapter-wise ka sawaal alag', 'no_card': 'Card nahi', 'pending': 'Score adhoora',
+       'no_card': 'Is pate ka card Excel mein nahi hai.', 'pending': 'Card par koi score nahi: 6 score mein se koi khaali hai aur Source B ka score bhi nahi.',
+       'no_new_card': 'Yeh badla hua (naya) sawaal hai. Iska level aur tag 150 wali nayi sheet se aata hai, aur us sheet mein is pate ki row abhi nahi lagi.'}
+SHORT = {'no_address': 'Pata nahi mila', 'differs': 'Paper aur chapter-wise ka sawaal alag', 'no_card': 'Card nahi', 'pending': 'Score adhoora', 'no_new_card': 'Nayi sheet mein row nahi',
          'subject': 'Subject alag', 'format': 'MCQ / numerical alag', 'answer': 'Printed key alag'}
 _cache, _series = {}, {}
 
 
 class SwitchChange(Payload):
-    home: Literal['aits', 'chapters']
+    home: Literal['aits', 'chapters', 'tags', 'high_chance']
     on: bool
     expected_revision: int = Field(ge=0, le=10**9)
 
@@ -56,11 +58,12 @@ async def state():
     if hit and hit[0] > time.monotonic():
         return hit[1]
     cfg = await settings.find_one({'_id': EXAM}) or {}
-    out = {**{h: bool(cfg.get(h)) for h in HOMES}, 'mark': ''}
-    if any(out[h] for h in HOMES):
+    out = {**{h: bool(cfg.get(h)) for h in HOMES}, 'tags': bool(cfg.get('tags')), 'high_chance': bool(cfg.get('high_chance')), 'mark': ''}
+    if any(out[h] for h in HOMES) or out['high_chance']:
         cards = await S.col('settings').find_one({'_id': 'cards'}, {'gen': 1}) or {}
         op = await db.tejas_operations.find_one({'_id': 'question-link:' + EXAM}, {'run': 1}) or {}
-        out['mark'] = hashlib.sha1(repr((R.LEVELS_RULE, cfg.get('revision', 0), cards.get('gen', 0), op.get('run', ''))).encode()).hexdigest()[:16]
+        hc = await db.tejas_hc_settings.find_one({'_id': EXAM}, {'revision': 1}) or {}   # the High chance tags sheet / list
+        out['mark'] = hashlib.sha1(repr((R.LEVELS_RULE, cfg.get('revision', 0), cards.get('gen', 0), op.get('run', ''), hc.get('revision', 0))).encode()).hexdigest()[:16]
     _cache['state'] = (time.monotonic() + TTL, out)
     return out
 
@@ -82,7 +85,7 @@ async def homes_of(a):
     kind = a.get('test_kind')
     if kind is None and a.get('set_id'):   # an attempt from before attempts carried their kind: its test says what it is
         kind = 'chapter' if (await set_homes({a['set_id']})).get(a['set_id']) == 'chapters' else ''
-    return {'chapter': ('chapters',), 'choice': ('chapters',), 'misfire': HOMES}.get(kind, ())
+    return {'chapter': ('chapters',), 'choice': ('chapters',), 'misfire': HOMES, 'high_chance': ('high_chance',)}.get(kind, ())
 
 
 async def mark_for(a):
@@ -95,8 +98,18 @@ async def mark_for(a):
 
 def card_key(rec):
     if rec and L.letters(rec.get('series') or '') == 'aitsmock' and R.in_scope(rec.get('mock'), rec.get('q')):
-        return R.card_key(rec['mock'], rec['q'])
+        return (NEW if rec.get('version') == 'new' else '') + R.card_key(rec['mock'], rec['q'])
     return None
+
+
+async def cards_of(keys, fields=CARD, words=False):
+    """{card key: card}: Matched's cards, and a changed question's card from the 150-row sheet (with its tag words when asked)."""
+    keys = [k for k in set(keys) if k]
+    old, new = [k for k in keys if not k.startswith(NEW)], [k[len(NEW):] for k in keys if k.startswith(NEW)]
+    out = {c['_id']: c async for c in S.col('cards').find({'_id': {'$in': old}}, fields)} if old else {}
+    if new:
+        out.update({NEW + c['_id']: c async for c in S.col('new_cards').find({'_id': {'$in': new}}, {**fields, **({'fields': 1} if words else {})})})
+    return out
 
 
 def verdict(rec, card):
@@ -108,7 +121,8 @@ def verdict(rec, card):
         return None, 'differs', SAY['differs']
     b = (card or {}).get('brief') or {}
     if not b:
-        return None, 'no_card', SAY['no_card']
+        code = 'no_new_card' if rec.get('version') == 'new' else 'no_card'
+        return None, code, SAY[code]
     level = b.get('level') or R.level(b.get('difficulty')) or R.level((card.get('difficulty') or {}).get('imported_b'))   # a card from before the four levels has no 'level' yet
     if not level:
         return None, 'pending', SAY['pending']
@@ -135,8 +149,7 @@ async def lookup(ids):
         for q in r.get('seen') or []:
             old.setdefault(q, r)
     recs = {q: live.get(q) or old.get(q) for q in ids}   # a record it sat on before is asked only when it sits on none now
-    keys = {card_key(r) for r in recs.values()} - {None}
-    cards = {c['_id']: c async for c in S.col('cards').find({'_id': {'$in': list(keys)}}, CARD)} if keys else {}
+    cards = await cards_of(card_key(r) for r in recs.values())
     out = {}
     for q, r in recs.items():
         level, code, _ = verdict(r, cards.get(card_key(r)))
@@ -162,6 +175,10 @@ async def for_questions(a, questions):
     homes = await homes_of(a)
     if not any(st[h] for h in homes):
         return {}
+    if kind == 'high_chance':   # its own tags sheet's score; a question with none shows Medium
+        from .high_chance import levels_of
+        found = await levels_of([q.get('source_hc_id') for q in questions])
+        return {q['id']: (found.get(q.get('source_hc_id')) or 'medium', 'card' if found.get(q.get('source_hc_id')) else 'default') for q in questions}
     if kind in ('choice', 'misfire') and not a.get('series_id'):   # a made paper: every question is a copy; its level is the level of what it was copied from
         src = {q['id']: (q['source_question_id'], q.get('source_set_id'), homes[0] if kind == 'choice' else None) for q in questions if q.get('source_question_id')}
     else:
@@ -193,6 +210,7 @@ async def overview():
         for q in r.get('qids') or []:
             by_q[q] = r
     cards = {c['_id']: c async for c in S.col('cards').find({}, CARD)}
+    cards.update({NEW + c['_id']: c async for c in S.col('new_cards').find({}, CARD)})
     judge = lambda r: verdict(r, cards.get(card_key(r)))   # noqa: E731
     homes = {h: {'questions': 0, 'card': 0, 'medium': 0, 'reasons': Counter(), 'items': []} for h in HOMES}
 
@@ -222,6 +240,7 @@ async def overview():
 
 
 async def view():
+    from . import high_chance as HC
     from . import matched_intake as I
     from . import question_records as QR
     await S.relevel()   # once for a level rule: the A-B flags below are then the four-level ones
@@ -242,8 +261,10 @@ async def view():
                               'section': series.get('section_id') or ''},
                       'names': {'on': jod['show_chapters'], 'named': jod['named']}},
             'levels': {k: lv[k] for k in ('order', 'names', 'ranges', 'all', 'gap')},
+            'tags': {'on': bool(cfg.get('tags')), 'at': cfg.get('tags_at'), 'by': cfg.get('tags_by_name') or ''},
             'homes': [{**home('aits', 'Card se (Excel)'), 'mocks_site': aits['mocks_site'], 'mocks_total': aits['mocks_total']},
                       {**home('chapters', 'AITS ke card se, Jod ke raaste'), 'tests': ov['tests'], 'jod': ov['jod']},
+                      await HC.level_row(cfg),
                       {'key': 'choice', 'name': 'Student Choice, Misfire Mock', 'source': 'Apne sawaal ke ghar se', 'switch': False,
                        'line': 'Level Chapter-wise ke switch ke saath chalta hai. Misfire Mock mein AITS ka sawaal AITS ke switch ke saath, aur PYQ ka sawaal students ke result se.'},
                       {'key': 'jan-2027', 'name': '2027 Jan Attempt', 'source': 'Owner ki level sheet se; tab tak students ke result se', 'switch': False, 'phase': 2,
@@ -264,10 +285,12 @@ async def status(slug: str, u=Depends(owner)):
 
 
 @router.get('/{slug}/medium')
-async def medium(slug: str, home: Literal['aits', 'chapters'] = Query(...), reason: str = Query('', max_length=20), page: int = Query(1, ge=1, le=2000), u=Depends(owner)):
+async def medium(slug: str, home: Literal['aits', 'chapters', 'high_chance'] = Query(...), reason: str = Query('', max_length=20), page: int = Query(1, ge=1, le=2000), u=Depends(owner)):
     """The owner's list: the questions that show "Medium" because no card is joined to them, each with its reason. Students never see this."""
     _exam(slug)
-    items = [x for x in (await overview())['homes'][home]['items'] if not reason or x['code'] == reason]
+    from . import high_chance as HC
+    rows = await HC.unscored() if home == 'high_chance' else (await overview())['homes'][home]['items']
+    items = [x for x in rows if not reason or x['code'] == reason]
     return {'items': items[(page - 1) * PAGE:page * PAGE], 'total': len(items), 'page': page, 'page_size': PAGE}
 
 
@@ -291,5 +314,7 @@ async def switch(slug: str, body: SwitchChange, u=Depends(owner)):
             raise stale
         forget()
         await audit(u['id'], f"Level switch: {NAME[body.home]} {'ON' if body.on else 'OFF'}", 'levels:' + EXAM,
+                    'Only whether students see each question\'s card tags changes.' if body.home == 'tags' else
+                    'Only the level a High chance question shows in the analysis changes (from its tags sheet).' if body.home == 'high_chance' else
                     'Only the level a question shows in the analysis changes. No score, rank, paper or attempt is changed.')
     return await view()

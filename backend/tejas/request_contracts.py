@@ -39,6 +39,15 @@ class MisfireChapters(Payload):
     Mathematics: ChapterNames = Field(default=None, max_length=100)
 
 
+ExactCounts = dict[Annotated[str, Field(max_length=120)], int] | None
+
+
+class ChoiceExact(Payload):
+    Physics: ExactCounts = Field(default=None, max_length=100)
+    Chemistry: ExactCounts = Field(default=None, max_length=100)
+    Mathematics: ExactCounts = Field(default=None, max_length=100)
+
+
 class ChoicePaperPayload(Payload):
     """Door C of Student Choice; the business checks (and their plain sentences) live in choice.make_paper.
     counts/chapters: modes "misfire" (misfire_mock.make) and "shuffle"; more: "shuffle" only (choice_shuffle)."""
@@ -50,6 +59,7 @@ class ChoicePaperPayload(Payload):
     counts: MisfireCounts | None = None
     chapters: MisfireChapters | None = None
     more: MisfireChapters | None = None
+    exact: ChoiceExact | None = None
 
 
 class ChoiceMinutes(Payload):
@@ -70,6 +80,7 @@ class ChoiceSettingsPayload(Payload):
     misfire_daily_limit: int | None = Field(default=None, ge=-1000, le=1000)
     shuffle: bool | None = None
     shuffle_more: bool | None = None
+    shuffle_exact: bool | None = None
 
 
 class CompareAttemptsPayload(Payload):

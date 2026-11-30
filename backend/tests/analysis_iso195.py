@@ -23,7 +23,7 @@ async def main():
     check('analysis opens', r.status_code == 200 and an, r.text[:300])
     qs = {q['number']: q for q in an['questions']}
     o = an['overview']
-    check('version 3 with time data and rules', an['analysis_version'] == 3 and an['time_data'] is True and an['rules']['quality']['perfect_x'] == 1.25 and an['rules']['compare']['min_finishers'] == 10, an.get('rules'))
+    check('version 4 (one chapter name, charan 5) with time data and rules', an['analysis_version'] == 4 and an['time_data'] is True and an['rules']['quality']['perfect_x'] == 1.25 and an['rules']['compare']['min_finishers'] == 10, an.get('rules'))
     wrong_tags = {n: (qs[n]['tag'], t) for n, t in F.HERO_TAGS.items() if qs[n]['tag'] != t}
     check('every scripted tag is right', not wrong_tags, wrong_tags)
     check('every question has exactly one tag', sum(an['quality']['counts'].values()) == 30 and all(q['tag'] for q in an['questions']), an['quality']['counts'])

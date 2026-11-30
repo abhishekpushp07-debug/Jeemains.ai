@@ -3,6 +3,8 @@ import { TagChip, Meter, Info, mmss, pc } from './parts';
 import { Split } from './charts';
 import { explain } from './explain';
 import { LEVEL_CLASS } from '../LevelChip';
+import { useQuestionTags } from '../../lib/questionTags';
+import { QuestionChips, QuestionNotes } from './QuestionTags';
 
 const baar = n => (n === 1 ? 'Pehli baar khola' : n === 2 ? 'Doosri baar khola' : n === 3 ? 'Teesri baar khola' : `${n}vi baar khola`);
 const did = v => (!v.set ? 'jawab nahi diya, aage badhe' : v.set === 'Clear' ? 'jawab hata diya' : v.set.includes('→') ? `jawab badla ${v.set}` : `jawab diya ${v.set}`);
@@ -24,6 +26,7 @@ function TimeCard({ q, about }) {
 
 // Above every solution: the student's time against par, the class on this question, and the student's own path through it.
 export function SolutionInsight({ q, an }) {
+  const tags = useQuestionTags(an?.set_id);
   if (!q) return null;
   const c = q.class, copy = an.copy, X = explain(an);
   const visits = (an.journey?.visits || []).filter(v => v.q === q.id);
@@ -38,6 +41,7 @@ export function SolutionInsight({ q, an }) {
         {q.changed && <span>Jawab badla {q.changed}</span>}
         {q.tag && <TagChip tag={q.tag} copy={copy} />}
       </div>
+      <QuestionChips t={tags?.[q.id]} max={6} testId={'solution-tag-chips-' + q.number} />
       <div className="a2-sol-cards">
         <TimeCard q={q} about={X.par} />
         <article className="a2-sol-card" data-testid="solution-card-class-time">
@@ -75,6 +79,7 @@ export function SolutionInsight({ q, an }) {
           ))}</ol>
         </div>
       )}
+      <QuestionNotes t={tags?.[q.id]} />
     </div>
   );
 }

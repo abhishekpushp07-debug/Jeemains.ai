@@ -20,6 +20,7 @@ from .live_window import answers_sealed
 router = APIRouter(prefix='/api/my/tests', tags=['My Tests'])
 saved = db.tejas_saved_tests
 SIZE = 12
+KINDS = ('chapter', 'pyq', 'series', 'choice', 'high_chance', 'matched', 'shift', 'misfire', 'full')
 EXAMS = {'JEE Main', 'BITSAT', 'COMEDK'}
 
 
@@ -114,7 +115,7 @@ async def remove_saved(id: str, u=Depends(current)):
     return {'set_id': id, 'saved': False}
 
 
-async def saved_page(u, exam, q, start, end, status, page):
+async def saved_page(u, exam, q, start, end, status, page, size=SIZE):
     from .structure import visibility
     await visibility()
     match = filters({'user_id': u['id']}, exam, q, start, end, 'saved_at')
@@ -123,7 +124,7 @@ async def saved_page(u, exam, q, start, end, status, page):
     if status in ('available', 'unavailable'):
         pipeline.append({'$match': {'live.0': {'$exists': status == 'available'}}})
     pipeline += [{'$sort': {'saved_at': -1, '_id': 1}}, {'$facet': {'count': [{'$count': 'n'}],
-                 'items': [{'$skip': (page-1)*SIZE}, {'$limit': SIZE}]}}]
+                 'items': [{'$skip': (page-1)*size}, {'$limit': size}]}}]
     result = (await saved.aggregate(pipeline).to_list(1))[0]
     items = []
     for row in result['items']:
@@ -149,13 +150,16 @@ def history_item(a, t):
         last_saved_at=max(acknowledgements) if acknowledgements else None, count=a.get('count', len(a.get('questions', []))),
         summary=summary_value, version=a.get('version'), report_allowed=bool(a.get('report_allowed')) and bool(summary_value) and not answers_sealed(a, t),
         resumable=active, result_available=not active, deleted=bool(a.get('set_deleted')), test_kind=a.get('test_kind'),
-        compare_eligible=bool(summary_value) and a.get('mode') == 'practice' and not a.get('parent_attempt') and not a.get('competition_end') and not a.get('set_deleted') and a.get('test_kind') not in ('choice', 'misfire'))
+        compare_eligible=bool(summary_value) and a.get('mode') == 'practice' and not a.get('parent_attempt') and not a.get('competition_end') and not a.get('set_deleted') and a.get('test_kind') not in ('choice', 'misfire', 'high_chance'))
 
 
 @router.get('')
 async def my_tests(tab: Literal['progress', 'saved', 'completed'] = 'progress', exam: str = Query('', max_length=30),
                    q: str = Query('', max_length=100), status: str = Query('all', max_length=30),
-                   start: date | None = None, end: date | None = None, page: int = Query(1, ge=1, le=10000), u=Depends(current)):
+                   start: date | None = None, end: date | None = None, page: int = Query(1, ge=1, le=10000),
+                   kind: str = Query('', max_length=20), per_page: int = Query(SIZE, ge=1, le=100), u=Depends(current)):
+    if kind and kind not in KINDS:
+        raise HTTPException(422, 'Yeh kism My Tests mein nahi hai.')
     if status not in ({'all', 'active'} if tab == 'progress' else {'all', 'available', 'unavailable'} if tab == 'saved' else {'all', 'completed', 'expired', 'grading'}):
         raise HTTPException(422, 'This status does not apply to the selected My Tests tab.')
     t = await database_now()
@@ -166,7 +170,7 @@ async def my_tests(tab: Literal['progress', 'saved', 'completed'] = 'progress', 
               'completed': await attempts.count_documents({'$and': [base, {'$or': [{'status': 'completed'}, expired]}]}),
               'saved': await saved.count_documents({'user_id': u['id']})}
     if tab == 'saved':
-        items, total = await saved_page(u, exam, q, start, end, status, page)
+        items, total = await saved_page(u, exam, q, start, end, status, page, per_page)
     else:
         match = filters(dict(base), exam, q, start, end, 'started_at')
         match['$and'] = [active if tab == 'progress' else {'$or': [{'status': 'completed'}, expired]}]
@@ -174,11 +178,13 @@ async def my_tests(tab: Literal['progress', 'saved', 'completed'] = 'progress', 
         elif status == 'completed': match['$and'].append({'status': 'completed', 'summary': {'$ne': None}})
         elif status == 'grading': match['$and'].append({'status': 'completed', 'summary': None})
         elif status == 'active': match['$and'].append(active)
+        if kind:
+            match['test_kind'] = kind   # the kind every row already carries (app: a section's "Mere papers")
         total = await attempts.count_documents(match)
         projection = {k: 1 for k in ('id', 'set_id', 'title', 'exam', 'status', 'mode', 'started_at', 'submitted_at', 'deadline', 'count', 'summary', 'version', 'report_allowed', 'answers', 'competition_end', 'parent_attempt', 'series_id', 'set_deleted', 'test_kind')}
-        rows = await attempts.find(match, {'_id': 0, **projection}).sort([('started_at', -1), ('id', -1)]).skip((page-1)*SIZE).limit(SIZE).to_list(SIZE)
+        rows = await attempts.find(match, {'_id': 0, **projection}).sort([('started_at', -1), ('id', -1)]).skip((page-1)*per_page).limit(per_page).to_list(per_page)
         items = [history_item(a, t).model_dump() for a in rows]
-    return {'items': items, 'total': total, 'page': page, 'pages': max(1, math.ceil(total/SIZE)), 'counts': counts, 'server_now': t}
+    return {'items': items, 'total': total, 'page': page, 'pages': max(1, math.ceil(total/per_page)), 'counts': counts, 'server_now': t}
 
 
 @router.post('/compare')
@@ -186,7 +192,7 @@ async def compare(data: CompareAttemptsPayload, u=Depends(current)):
     if data.left == data.right:
         raise HTTPException(409, 'Choose two different completed attempts.')
     left, right = await released(data.left, u), await released(data.right, u)
-    if any(a.get('mode') != 'practice' or a.get('parent_attempt') or a.get('competition_end') or a.get('test_kind') in ('choice', 'misfire') for a in (left, right)) or paper_basis(left) != paper_basis(right):
+    if any(a.get('mode') != 'practice' or a.get('parent_attempt') or a.get('competition_end') or a.get('test_kind') in ('choice', 'misfire', 'high_chance') for a in (left, right)) or paper_basis(left) != paper_basis(right):
         raise HTTPException(409, 'Compare only the same paper, frozen version and marking basis. Chapter/full-paper mixes, revision retries and different versions are not equivalent.')
     left, right = sorted((left, right), key=lambda a: (a['submitted_at'], a['id']))
     l, r = point(left), point(right)

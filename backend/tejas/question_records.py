@@ -24,6 +24,8 @@ MOCK = {'book_id': 1, 'label': 1, 'order': 1, 'chapter': 1, 'archived': 1, 'set_
 BUSY = 'Jod abhi ban raha hai. Thodi der mein dobara dekhiye.'
 NAME_FIELDS = {'qids': 1, 'seen': 1, 'state': 1, 'chapter_ok': 1, 'chapter.name': 1}
 SHOW_TTL = 30   # seconds a server remembers the owner's switch before it asks the database again
+OLD_LOCKS = ('type', 'answer', 'words')   # what a changed question shuts; another subject or another number is a wrong address, not a new version
+SHOWN_MAX = 300
 _shown = {}
 
 
@@ -52,12 +54,35 @@ class ShowChapters(BaseModel):
 
 
 def _forget(doc):
-    """What a run takes off a record: last run's 'changed' mark; and a chapter learned from words that are no longer its words."""
+    """What a run takes off a record: last run's 'changed' mark, offer and version; and a chapter learned from words that are no longer its words."""
+    off = {k: '' for k in ('offer', 'version') if k not in doc}
     if 'changed' not in doc:
-        return {'$unset': {'changed': ''}}
-    if not doc['changed']['words'] or 'chapter' in doc:
-        return {}
-    return {'$unset': {k: '' for k in ('chapter', 'chapter_ok') if k not in doc}}   # never a field this same run also sets
+        off['changed'] = ''
+    elif doc['changed']['words'] and 'chapter' not in doc:
+        off.update({k: '' for k in ('chapter', 'chapter_ok') if k not in doc})   # never a field this same run also sets
+    return {'$unset': off} if off else {}
+
+
+def words_sha(c):
+    return hashlib.sha1(c['read']['letters'].encode()).hexdigest()
+
+
+def offer(claims):
+    """Charan 8, "Badle hue sawaal": one address holds the question as it is now (the paper's copy, else the newest upload's) and, beside it,
+    chapter-wise copies of what it was. {'old': [words sha], ...} of those copies, or None when the address is wrong in some other way."""
+    ref = next((c for c in claims if c['side'] == 'paper'), claims[-1])
+    old, new, say = [], [], ''
+    for c in claims:
+        if c.get('own'):
+            return None
+        shut = None if c is ref else L.locks(ref['read'], c['read'])
+        if shut and (c['side'] != 'chapter' or shut['code'] not in OLD_LOCKS or (ref['subject'] and c['subject'] and L.letters(ref['subject']) != L.letters(c['subject']))):
+            return None
+        (old if shut else new).append(c)
+        say = say or (shut or {}).get('say', '')
+    if not old:
+        return None
+    return {'old': sorted({words_sha(c) for c in old}), 'say': say, 'old_at': [_where(c) for c in old][:6], 'new_at': [_where(c) for c in new][:6]}
 
 
 def recs():
@@ -66,6 +91,11 @@ def recs():
 
 def ops():
     return db.tejas_operations
+
+
+def versions():
+    """The owner's "Inhe purana version maano": per address, the words of the copies that are the question's old version."""
+    return db.tejas_question_versions
 
 
 async def sources(slug):
@@ -131,8 +161,9 @@ def record(slug, key, claims):
     return doc
 
 
-def build(slug, books, mocks, prior, t):
-    """({record id: fields}, what the screen shows) from the Drafts of one exam. Plain reading; the same Drafts always give the same records."""
+def build(slug, books, mocks, prior, t, marks=None):
+    """({record id: fields}, what the screen shows) from the Drafts of one exam. Plain reading; the same Drafts always give the same records.
+    marks: {address: words sha} the owner called "purana version": those copies sit on a record of their own ('old'), the rest on the address's record ('new')."""
     groups, bare, per = {}, 0, {b: {'mocks': 0, 'questions': 0, 'addressed': 0} for b in books}
     for m in sorted(mocks, key=lambda m: (books[m['book_id']]['rank'], m.get('order') or 0, m['_id'])):
         book, tally = books[m['book_id']], per[m['book_id']]
@@ -159,27 +190,45 @@ def build(slug, books, mocks, prior, t):
             elif own and n and (own, n) != found[1:3]:
                 c['own'] = f"{m.get('label')} / Q{n}"
             groups.setdefault(found[:3], []).append(c)
-    docs, counts, rows = {}, collections.Counter(), {}
+    docs, counts, rows, marks = {}, collections.Counter(), {}, marks or {}
     for key, claims in groups.items():
         claims.sort(key=lambda c: c['side'] != 'paper')   # stable: the paper's copy first, then in the order the uploads came
-        doc = record(slug, key, claims)
-        rid = identity('question-record', slug, *key)
-        was = prior.get(rid)
-        # Held against what the same side printed last time: a paper arriving beside a chapter copy is not a change.
-        if was and was.get('first') == doc['first'] and (was.get('words_sha'), was.get('type'), was.get('answer')) != (doc['words_sha'], doc['type'], doc['answer']):
-            doc['changed'] = {'at': t, 'words': was.get('words_sha') != doc['words_sha'], 'type': was.get('type') or '', 'answer': was.get('answer') or ''}
-            counts['changed'] += 1
-        docs[rid] = doc
-        counts[doc['state']] += 1
-        if doc['has_paper']:
-            row = rows.setdefault(key[:2], {'mock': key[1], 'label': doc['paper_label'] if L.mock_number(doc['paper_label']) == key[1] else '', 'questions': 0, 'linked': 0, 'review': 0})
-            row['questions'] += 1
-            row['linked'] += doc['state'] == 'linked'
-            row['review'] += doc['state'] == 'review'
-    summary = {'records': len(docs), 'bare': bare, **{k: counts[k] for k in ('linked', 'paper', 'chapter', 'review', 'changed')},
+        parts = [(claims, None)]
+        if key in marks:
+            old = [c for c in claims if words_sha(c) in marks[key]]
+            parts = ([([c for c in claims if c not in old], 'new')] if len(old) < len(claims) else []) + ([(old, 'old')] if old else [])
+        for part, version in parts:
+            doc = record(slug, key, part)
+            rid = identity('question-record', slug, *key, *(('purana',) if version == 'old' else ()))
+            if version:
+                doc['version'] = version
+                counts[version] += 1
+            if doc['state'] == 'review' and version != 'old':
+                found = offer(part)
+                if found:
+                    doc['offer'] = found
+                    counts['offer'] += 1
+            was = prior.get(rid)
+            # Held against what the same side printed last time: a paper arriving beside a chapter copy is not a change; nor is the owner's split.
+            if was and was.get('first') == doc['first'] and was.get('version') == doc.get('version') and (was.get('words_sha'), was.get('type'), was.get('answer')) != (doc['words_sha'], doc['type'], doc['answer']):
+                doc['changed'] = {'at': t, 'words': was.get('words_sha') != doc['words_sha'], 'type': was.get('type') or '', 'answer': was.get('answer') or ''}
+                counts['changed'] += 1
+            docs[rid] = doc
+            counts[doc['state']] += 1
+            _tally(rows, key, doc)
+    summary = {'records': len(docs), 'bare': bare, **{k: counts[k] for k in ('linked', 'paper', 'chapter', 'review', 'changed', 'offer', 'new', 'old')},
                'mocks': [rows[k] for k in sorted(rows)],
                'books': [{'title': b['title'], 'side': b['side'], 'archived': b['archived'], **per[i]} for i, b in books.items()]}
     return docs, summary
+
+
+def _tally(rows, key, doc):
+    """A paper's row on the screen: its questions, how many are joined, how many to look at. A question's old version is not one more question."""
+    if doc['has_paper'] and doc.get('version') != 'old':
+        row = rows.setdefault(key[:2], {'mock': key[1], 'label': doc['paper_label'] if L.mock_number(doc['paper_label']) == key[1] else '', 'questions': 0, 'linked': 0, 'review': 0})
+        row['questions'] += 1
+        row['linked'] += doc['state'] == 'linked'
+        row['review'] += doc['state'] == 'review'
 
 
 async def rebuild(slug, actor=''):
@@ -194,8 +243,9 @@ async def rebuild(slug, actor=''):
         books = await sources(slug)
         mark = await signature(books)
         mocks = [m async for m in db.tejas_book_mocks.find({'book_id': {'$in': list(books)}, 'deleted': {'$ne': True}}, MOCK)]
-        prior = {r['_id']: r async for r in recs().find({'exam_slug': slug}, {'words_sha': 1, 'type': 1, 'answer': 1, 'first': 1})}
-        docs, summary = await run_in_threadpool(build, slug, books, mocks, prior, t)
+        prior = {r['_id']: r async for r in recs().find({'exam_slug': slug}, {'words_sha': 1, 'type': 1, 'answer': 1, 'first': 1, 'version': 1})}
+        marks = {(d['series'], d['mock'], d['q']): set(d.get('old') or []) async for d in versions().find({'exam_slug': slug, 'off': {'$ne': True}}, {'series': 1, 'mock': 1, 'q': 1, 'old': 1})}
+        docs, summary = await run_in_threadpool(build, slug, books, mocks, prior, t, marks)
         # 'changed' says what the last run found different; a run that finds nothing different takes the mark away.
         # 'seen': every question id a record ever had, so an attempt on a paper from before its corrected version still finds its record.
         writes = [UpdateOne({'_id': rid}, {'$set': {**doc, 'run': run, 'updated_at': t}, '$setOnInsert': {'created_at': t}, '$addToSet': {'seen': {'$each': doc['qids']}}, **_forget(doc)}, upsert=True)
@@ -204,7 +254,7 @@ async def rebuild(slug, actor=''):
             await recs().bulk_write(writes[i:i + 500], ordered=False)
         # A record whose every printed copy went away (upload removed) stays, with its words, answer and chapter; only its places are emptied.
         await recs().update_many({'exam_slug': slug, 'run': {'$ne': run}, 'state': {'$ne': 'gone'}},
-                                 {'$set': {'state': 'gone', 'places': [], 'qids': [], 'problems': [], 'has_paper': False, 'has_chapter': False, 'updated_at': t}, '$unset': {'changed': ''}})
+                                 {'$set': {'state': 'gone', 'places': [], 'qids': [], 'problems': [], 'has_paper': False, 'has_chapter': False, 'updated_at': t}, '$unset': {'changed': '', 'offer': ''}})
         summary['gone'] = await recs().count_documents({'exam_slug': slug, 'state': 'gone'})
         rows = [r async for r in recs().find({'exam_slug': slug}, NAME_FIELDS).sort('_id', 1)]
         summary['named'] = sum(1 for r in rows if _name(r))
@@ -238,7 +288,35 @@ async def view(slug):
             'sources': len(books), 'counts': {k: s.get(k, 0) for k in COUNTS}, 'mocks': s.get('mocks') or [],
             'books': s.get('books') or [{'title': b['title'], 'side': b['side'], 'archived': b['archived']} for b in books.values()],
             'review': review, 'review_more': max(0, s.get('review', 0) - len(review)),
-            'named': s.get('named', 0), 'show_chapters': bool(op.get('show_chapters'))}
+            'named': s.get('named', 0), 'show_chapters': bool(op.get('show_chapters')), 'badle': await changed_view(slug)}
+
+
+def _at(p):
+    return f"{SIDE.get(p.get('side'), '')} · {(p.get('book') or '')[:50]} · {(p.get('chapter') or p.get('label') or '')[:50]} · Q{p.get('number')}"
+
+
+async def changed_view(slug):
+    """"Badle hue sawaal": the addresses that hold a question's new version beside its old chapter-wise copies, and those the owner already split."""
+    from . import levels as LV
+    from . import matched_store as S
+    offers = await recs().find({'exam_slug': slug, 'offer': {'$exists': True}}, {'address': 1, 'mock': 1, 'q': 1, 'subject': 1, 'offer': 1}).sort([('mock', 1), ('q', 1)]).limit(SHOWN_MAX).to_list(SHOWN_MAX)
+    marked = await versions().find({'exam_slug': slug, 'off': {'$ne': True}}).sort([('mock', 1), ('q', 1)]).limit(SHOWN_MAX).to_list(SHOWN_MAX)
+    ids = [identity('question-record', slug, d['series'], d['mock'], d['q'], *x) for d in marked for x in ((), ('purana',))]
+    split = {r['_id']: r async for r in recs().find({'_id': {'$in': ids}}, {**LV.REC, 'places.book': 1, 'places.label': 1, 'places.chapter': 1, 'places.number': 1, 'version': 1})}
+    cards = await LV.cards_of([LV.card_key(r) for r in split.values() if r.get('version') == 'new'])
+    done = []
+    for d in marked:
+        new, old = (split.get(identity('question-record', slug, d['series'], d['mock'], d['q'], *x)) or {} for x in ((), ('purana',)))
+        level = LV.verdict(new, cards.get(LV.card_key(new))) if new.get('version') == 'new' else (None, 'no_address', '')
+        done.append({'id': d['_id'], 'address': d.get('address') or '', 'mock': d['mock'], 'q': d['q'], 'subject': new.get('subject') or old.get('subject') or '',
+                     'new_at': [_at(p) for p in new.get('places') or []][:6], 'old_at': [_at(p) for p in old.get('places') or []][:6],
+                     'level': level[0], 'reason': '' if level[0] else LV.SHORT.get(level[1], level[1])})
+    per = collections.Counter(r['mock'] for r in offers) + collections.Counter(d['mock'] for d in marked)
+    sheet = await S.col('settings').find_one({'_id': 'new_cards'}, {'_id': 0}) or None
+    return {'expected': 150, 'offers': [{'id': r['_id'], 'address': r.get('address') or '', 'mock': r.get('mock'), 'q': r.get('q'), 'subject': r.get('subject') or '',
+                                         'old': r['offer']['old'], 'say': r['offer'].get('say') or '', 'old_at': r['offer'].get('old_at') or [], 'new_at': r['offer'].get('new_at') or []} for r in offers],
+            'offers_total': await recs().count_documents({'exam_slug': slug, 'offer': {'$exists': True}}), 'done': done, 'done_total': await versions().count_documents({'exam_slug': slug, 'off': {'$ne': True}}),
+            'per_mock': [{'mock': m, 'n': per[m]} for m in sorted(per)], 'sheet': sheet, 'cards': await S.col('new_cards').count_documents({})}
 
 
 @router.get('/{slug}')

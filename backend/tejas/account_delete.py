@@ -51,8 +51,8 @@ async def delete_me(data: DeletePayload, request: Request, response: Response, u
                                                                        '$unset': {'display_name': '', 'display_key': ''}})
     await sessions.update_many({'user_id': u['id'], 'access_type': 'unverified_phone', 'revoked_at': None}, {'$set': {'revoked_at': t}})
     forget_student(user_id=u['id'])
-    if done.modified_count:
-        await asks.update_one({'_id': u['id']}, {'$setOnInsert': {'requested_at': t, 'purge_after': t + KEEP, 'state': 'waiting'}}, upsert=True)
+    if done.modified_count:   # a new request, also after a "Wapas lao": the record starts again
+        await asks.update_one({'_id': u['id']}, {'$set': {'requested_at': t, 'purge_after': t + KEEP, 'state': 'waiting'}, '$unset': {'restored_at': '', 'removed_at': ''}}, upsert=True)
         await audit(u['id'], 'student_account_delete_requested', u['id'])
     for cookie in ('access_token', 'refresh_token'):
         response.delete_cookie(cookie, path='/', secure=True, httponly=True, samesite='lax')
@@ -96,8 +96,10 @@ async def restore(id: str, response: Response, u=Depends(owner)):
         raise HTTPException(409, 'Is account ka number aur naam hat chuke hain. Ab yeh wapas nahi aa sakta.')
     if p.get('deleted_at'):
         name = p.get('deleted_name')
-        await profiles.update_one({'id': id, 'purged_at': None}, {'$unset': {'deleted_at': '', 'purge_after': '', 'deleted_name': ''},
-                                                                   '$set': {'restored_at': now(), **({'display_name': name, 'display_key': name.lower()} if name else {})}})
+        back = await profiles.update_one({'id': id, 'deleted_at': {'$ne': None}, 'purged_at': None}, {'$unset': {'deleted_at': '', 'purge_after': '', 'deleted_name': ''},
+                                         '$set': {'restored_at': now(), **({'display_name': name, 'display_key': name.lower()} if name else {})}})
+        if not back.modified_count:   # removed in between
+            raise HTTPException(409, 'Is account ka number aur naam hat chuke hain. Ab yeh wapas nahi aa sakta.')
         await asks.update_one({'_id': id}, {'$set': {'state': 'restored', 'restored_at': now()}})
         await audit(u['id'], 'owner_account_restored', id)
     return {'ok': True, 'message': 'Account wapas aa gaya. Student apne number aur PIN se dobara sign in kar sakta hai.'}

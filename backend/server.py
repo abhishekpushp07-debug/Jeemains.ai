@@ -82,6 +82,7 @@ from tejas import (
     account_delete,
 )
 from tejas.db import indexes, client
+from tejas import question_tags, class_levels, rank_details, high_chance, question_versions
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
 
@@ -138,7 +139,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Content-Type", "If-None-Match", "If-Range", "Range"],
-    expose_headers=["ETag", "Content-Range", "Accept-Ranges"],
+    expose_headers=["ETag", "Content-Range", "Accept-Ranges", "Retry-After"],
 )
 
 
@@ -234,6 +235,10 @@ async def storage_waiting(request, exc):
 async def storage_error(request, exc):
     response = error_response("Private content is temporarily unavailable. Please retry shortly.", 503, "vault_unavailable")
     response.headers["Retry-After"] = "3"
+    if request.url.path.startswith("/api/media/"):
+        # A picture part that cannot be filled: never cached at the edge, and its Retry-After readable from any page (the CDN part links).
+        response.headers.update({"Cache-Control": "no-store", "Access-Control-Allow-Origin": "*", "Access-Control-Expose-Headers": "Retry-After",
+                                 "Cross-Origin-Resource-Policy": "cross-origin"})
     return response
 
 
@@ -347,6 +352,11 @@ for module in [
     test_accounts,
     series_board,
     account_delete,
+    question_tags,
+    class_levels,
+    rank_details,
+    high_chance,
+    question_versions,
 ]:
     app.include_router(module.router)
 

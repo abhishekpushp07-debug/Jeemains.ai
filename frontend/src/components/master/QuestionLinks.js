@@ -5,6 +5,7 @@ import {api,post,put} from '../../lib/api';
 import {Button} from '../ui/button';
 import {Switch} from '../ui/switch';
 import {fmtIST} from './MasterShared';
+import {ChangedQuestions} from './ChangedQuestions';
 
 const SIDE={paper:'AITS paper',chapter:'Chapter-wise'};
 const TILES=[['records','Kul record','Har sawaal ka ek'],['linked','Dono jagah jude','AITS paper + chapter test'],['paper','Sirf AITS paper','Chapter-wise mein abhi nahi'],
@@ -71,6 +72,7 @@ export function QuestionLinks({exam,reloadKey}){
      <small data-testid="links-named">{data.named} AITS sawaalon ko chapter-wise book se chapter ka naam mila hai. On karne par students ke AITS analysis mein (chapter-wise hisaab, kamzor chapter, Qs by Qs) yeh naam dikhte hain. Score aur rank nahi badalte; Off karte hi analysis pehle jaisa ho jata hai.</small></span></label>
    <Mocks rows={data.mocks}/>
    <Review items={data.review} more={data.review_more}/>
+   {data.badle&&(data.badle.offers_total>0||data.badle.done_total>0||exam.slug==='jee-main')&&<ChangedQuestions b={data.badle} slug={exam.slug} onData={setData}/>}
   </>}
   <Books items={data.books}/>
  </section>;

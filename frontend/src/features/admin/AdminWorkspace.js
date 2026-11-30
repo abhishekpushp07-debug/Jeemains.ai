@@ -1,6 +1,6 @@
 import React from 'react';
 import {NavLink,Navigate,Route,Routes,useLocation,useSearchParams} from 'react-router-dom';
-import {LayoutGrid,Archive,UsersRound,ShieldCheck,ListChecks,Target,SlidersHorizontal} from 'lucide-react';
+import {LayoutGrid,Archive,UsersRound,ShieldCheck,ListChecks,Target,SlidersHorizontal,Flame} from 'lucide-react';
 import {useAuth} from '../../lib/auth';
 import MasterHome from './master/MasterHome';
 import MasterExam from './master/MasterExam';
@@ -14,6 +14,7 @@ import AdminStudents from './AdminStudents';
 import AdminTeam from './AdminTeam';
 import AdminLibrary from './AdminLibrary';
 import AdminChoice from './AdminChoice';
+import AdminHighChance from './AdminHighChance';
 import MatchedHome from './matched/MatchedHome';
 import LevelAurTags from './levels/LevelAurTags';
 import BookPublishing from '../BookPublishing';
@@ -21,7 +22,7 @@ import {StorageBadge} from '../../components/master/StorageBadge';
 import {useNoIndex,usePageTitle} from '../../lib/pageMeta';
 import '../../book-publishing.css';
 
-const LINKS=[['library','Library',Archive],['students','Students',UsersRound],['team','Team',ShieldCheck],['choice','Student Choice',ListChecks],['matched','Matched',Target],['levels','Level aur Tags',SlidersHorizontal]];
+const LINKS=[['library','Library',Archive],['students','Students',UsersRound],['team','Team',ShieldCheck],['choice','Student Choice',ListChecks],['high-chance','High chance',Flame],['matched','Matched',Target],['levels','Level aur Tags',SlidersHorizontal]];
 
 function BookRepair(){
  const [params]=useSearchParams();
@@ -58,6 +59,7 @@ export default function AdminWorkspace(){
     <Route path="students" element={gate(<AdminStudents/>)}/>
     <Route path="team" element={gate(<AdminTeam/>)}/>
     <Route path="choice" element={gate(<AdminChoice/>)}/>
+    <Route path="high-chance" element={gate(<AdminHighChance/>)}/>
     <Route path="matched" element={gate(<MatchedHome/>)}/>
     <Route path="levels" element={gate(<LevelAurTags/>)}/>
     <Route path="*" element={<Navigate to="/super-admin" replace/>}/>

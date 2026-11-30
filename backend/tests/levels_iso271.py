@@ -173,8 +173,10 @@ async def owner_page(x):
     r = await own.get(API)
     v = r.json()
     homes = {h['key']: h for h in v['homes']}
-    check('page: one row for each home, in order; only AITS and Chapter-wise carry a switch', r.status_code == 200 and [h['key'] for h in v['homes']] == ['aits', 'chapters', 'choice', 'jan-2027', 'pyq']
-          and [h['switch'] for h in v['homes']] == [True, True, False, False, False] and v['exam'] == {'slug': 'jee-main', 'name': 'JEE Main'}, r.text[:300])
+    check('page: one row for each home, in order; AITS, Chapter-wise and High chance (charan 7) carry a switch', r.status_code == 200
+          and [h['key'] for h in v['homes']] == ['aits', 'chapters', 'high_chance', 'choice', 'jan-2027', 'pyq']
+          and [h['switch'] for h in v['homes']] == [True, True, True, False, False, False] and homes['high_chance']['on'] is False
+          and v['exam'] == {'slug': 'jee-main', 'name': 'JEE Main'}, r.text[:300])
     check('page: both switches start Off, nobody has pressed them, revision 0, no log', homes['aits']['on'] is False and homes['chapters']['on'] is False and not homes['aits']['at']
           and not homes['chapters']['at'] and v['revision'] == 0 and v['log'] == [] and not await T.tejas_level_settings.count_documents({}), (v['revision'], v['log']))
     check('page: Student Choice / Misfire follow Chapter-wise; PYQ and BITSAT have no switch; 2027 Jan Attempt waits for Phase 2',
@@ -234,8 +236,8 @@ async def chhooti(x):
     marks = [await LV.mark_for(o) for o in others]
     homes = [await LV.homes_of(o) for o in others]
     got = await LV.for_questions(aits, [{'id': pq}, {'id': QID('TEST_A1-q2')}])
-    check('both On: BITSAT, a PYQ / 2027 Jan Attempt paper, a shift, High chance and Matched paper follow no switch (no mark, so their analysis is byte for byte today\'s)',
-          marks == [''] * 6 and homes == [()] * 6, (marks, homes))
+    check('both On: BITSAT, a PYQ / 2027 Jan Attempt paper, a shift and Matched paper follow no switch; High chance only its own (Off): no mark, analysis as today',
+          marks == [''] * 6 and homes == [(), (), (), (), ('high_chance',), ()], (marks, homes))
     check('AITS paper: Off gives nothing; On, its question takes its paper-side card (Hard) and a question with no record is Medium',
           off == {} and got == {pq: ('hard', 'card'), QID('TEST_A1-q2'): ('medium', 'default')} and await LV.homes_of(aits) == ('aits',) and await LV.mark_for(aits), (off, got))
     await flip(own, 'aits', False)

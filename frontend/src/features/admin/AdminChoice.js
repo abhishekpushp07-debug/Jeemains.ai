@@ -11,7 +11,7 @@ import {SHORT,SUBJECTS,minutesFor} from '../../lib/choice';
 import '../../choice.css';
 
 const asForm=s=>({pick:s.pick,random:s.random,max_questions:String(s.max_questions),max_per_subject:s.max_per_subject==null?'':String(s.max_per_subject),
- daily_limit:String(s.daily_limit),misfire:s.misfire===true,misfire_daily_limit:String(s.misfire_daily_limit??5),shuffle:s.shuffle===true,shuffle_more:s.shuffle_more===true,...Object.fromEntries(SUBJECTS.map(x=>[x,String(s.minutes[x])]))});
+ daily_limit:String(s.daily_limit),misfire:s.misfire===true,misfire_daily_limit:String(s.misfire_daily_limit??5),shuffle:s.shuffle===true,shuffle_more:s.shuffle_more===true,shuffle_exact:s.shuffle_exact===true,...Object.fromEntries(SUBJECTS.map(x=>[x,String(s.minutes[x])]))});
 
 function Num({label,value,onChange,testId,hint}){
  return <label className="ch-admin-field"><span>{label}</span><input inputMode="decimal" value={value} onChange={e=>onChange(e.target.value.replace(/[^0-9.]/g,'').slice(0,6))} data-testid={testId}/>{hint&&<small>{hint}</small>}</label>;
@@ -43,7 +43,7 @@ export default function AdminChoice(){
   try{
    const body={expected_revision:d.settings.revision,pick:f.pick,random:f.random,max_questions:parseInt(f.max_questions,10)||0,max_per_subject:f.max_per_subject===''?null:parseInt(f.max_per_subject,10)||0,
     daily_limit:parseInt(f.daily_limit,10)||0,minutes_per_question:Object.fromEntries(SUBJECTS.map(x=>[x,Number(f[x])||0])),
-    misfire:f.misfire,misfire_daily_limit:parseInt(f.misfire_daily_limit,10)||0,shuffle:f.shuffle,shuffle_more:f.shuffle&&f.shuffle_more};
+    misfire:f.misfire,misfire_daily_limit:parseInt(f.misfire_daily_limit,10)||0,shuffle:f.shuffle,shuffle_more:f.shuffle&&f.shuffle_more,shuffle_exact:f.shuffle&&f.shuffle_exact};
    const r=await put('/admin/choice/jee-main',body);toast.success(r.message);setTick(v=>v+1);
   }catch(e){setError(e.message);}finally{setBusy(false);}
  }
@@ -56,7 +56,8 @@ export default function AdminChoice(){
    <div className="ch-admin-switch"><Switch checked={f.pick} onCheckedChange={v=>set('pick',v)} id="choice-pick" data-testid="admin-choice-pick-switch"/><label htmlFor="choice-pick"><b>Sawaal khud chunna</b><small>Chapters, then questions (shown without options), one paper of them.</small></label></div>
    <div className="ch-admin-switch"><Switch checked={f.random} onCheckedChange={v=>set('random',v)} id="choice-random" data-testid="admin-choice-random-switch"/><label htmlFor="choice-random"><b>Random mock</b><small>The student gives only a count; questions are drawn equally over the subjects.</small></label></div>
    <div className="ch-admin-switch"><Switch checked={f.shuffle} onCheckedChange={v=>set('shuffle',v)} id="choice-shuffle" data-testid="admin-choice-shuffle-switch"/><label htmlFor="choice-shuffle"><b>Random sawaal (chune chapters se)</b><small>The student ticks chapters and gives only a count for each subject; questions are drawn at random from those chapters, new ones first.</small></label></div>
-   <div className="ch-admin-switch"><Switch checked={f.shuffle&&f.shuffle_more} disabled={!f.shuffle} onCheckedChange={v=>set('shuffle_more',v)} id="choice-shuffle-more" data-testid="admin-choice-shuffle-more-switch"/><label htmlFor="choice-shuffle-more"><b>Chapter weightage ("zyada")</b><small>Only with Random sawaal. The chapters a student marks "zyada" give at least half of that subject's questions.</small></label></div>
+   <div className="ch-admin-switch"><Switch checked={f.shuffle&&f.shuffle_more} disabled={!f.shuffle} onCheckedChange={v=>set('shuffle_more',v)} id="choice-shuffle-more" data-testid="admin-choice-shuffle-more-switch"/><label htmlFor="choice-shuffle-more"><b>Chapter weightage ("Zyada ×2")</b><small>Only with Random sawaal. Every question of a chapter the student marks "Zyada ×2" has twice the chance; the count is not promised. New questions first still wins.</small></label></div>
+   <div className="ch-admin-switch"><Switch checked={f.shuffle&&f.shuffle_exact} disabled={!f.shuffle} onCheckedChange={v=>set('shuffle_exact',v)} id="choice-shuffle-exact" data-testid="admin-choice-shuffle-exact-switch"/><label htmlFor="choice-shuffle-exact"><b>Chapter ki pakki ginti</b><small>Only with Random sawaal. A student may ask exactly so many questions from a chapter; the subject's count can never be less than these together, 75 at most.</small></label></div>
    <div className="ch-admin-grid">
     <Num label="Most questions in a paper" value={f.max_questions} onChange={v=>set('max_questions',v)} testId="admin-choice-max" hint="1 to 75"/>
     <Num label="Top per subject" value={f.max_per_subject} onChange={v=>set('max_per_subject',v)} testId="admin-choice-per-subject" hint="Empty = no top"/>

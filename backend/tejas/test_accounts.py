@@ -42,6 +42,8 @@ async def _set(id, on, u):
         raise HTTPException(404, 'Yeh student nahi mila. List refresh karke dobara dekhiye.')
     if done.modified_count:
         forget()
+        from .class_stats import recount
+        await recount(id)   # his classes are counted again without him (or with him again)
         await audit(u['id'], 'owner_test_account_' + ('on' if on else 'off'), id)
 
 

@@ -28,9 +28,9 @@ function MediumList({home,reasons}){
 }
 
 function Counts({h}){
- if(!h.questions)return <p className="lt-line" data-testid={'level-counts-'+h.key}>{h.key==='aits'?'Abhi koi AITS paper Jod mein nahi hai. Paper upload aur "Jod banao" ke baad yahan ginti aayegi.':'Abhi koi Live chapter-wise test nahi hai.'}</p>;
+ if(!h.questions)return <p className="lt-line" data-testid={'level-counts-'+h.key}>{h.key==='aits'?'Abhi koi AITS paper Jod mein nahi hai. Paper upload aur "Jod banao" ke baad yahan ginti aayegi.':h.key==='high_chance'?'High chance ki list abhi khaali hai (Super Admin › High chance).':'Abhi koi Live chapter-wise test nahi hai.'}</p>;
  return <p className="lt-line" data-testid={'level-counts-'+h.key}>
-  <b data-testid={'level-card-'+h.key}>{n(h.card)}</b> sawaal ka level card se · <b data-testid={'level-medium-count-'+h.key}>{n(h.medium)}</b> "Medium" maane gaye
+  <b data-testid={'level-card-'+h.key}>{n(h.card)}</b> sawaal ka level {h.key==='high_chance'?'tags sheet ke score se':'card se'} · <b data-testid={'level-medium-count-'+h.key}>{n(h.medium)}</b> "Medium" maane gaye
   {h.key==='aits'&&<> · <b data-testid="level-aits-missing">{h.mocks_total-h.mocks_site}</b> mock abhi website par nahi</>}
   {h.key==='chapters'&&<> · {n(h.tests)} Live chapter test</>}</p>;
 }
@@ -51,4 +51,15 @@ export function HomeRow({h,saving,flip}){
   {h.medium>0&&<button type="button" className="lt-more" aria-expanded={open} onClick={()=>setOpen(v=>!v)} data-testid={'level-medium-toggle-'+h.key}><ChevronDown size={15} aria-hidden="true"/>{n(h.medium)} "Medium" maane gaye sawaal aur wajah</button>}
   {open&&<MediumList home={h.key} reasons={h.reasons}/>}
  </li>;
+}
+
+// "Tags students ko": the tags door (topic, sub-topic, concept, type, skill, source, 3 notes) for students and the app. Off as it starts.
+export function TagsRow({t,saving,flip}){
+ return <div className={'lt-row lt-tags'+(t.on?' is-on':'')} data-testid="level-row-tags">
+  <div className="lt-row-head"><div className="lt-row-name"><strong>Tags students ko</strong><span className="lt-source">Card se (Excel): topic, sub-topic, concept, type, skill, source aur 3 note</span></div>
+   <label className="lt-switch"><span data-testid="level-state-tags">{t.on?'On':'Off'}</span>
+    <Switch checked={t.on} disabled={!!saving} onCheckedChange={v=>flip('tags',v)} aria-label="Tags students ko ka switch" data-testid="level-switch-tags"/></label></div>
+  <p className="lt-line" data-testid="level-line-tags">AITS aur chapter-wise ke sawaalon par, wahi card jisse level aata hai. AITS ke din ke tag us din ka result khulne ke baad hi; score ka number kabhi nahi jata. Pehle ek TEST paper par dekhiye.</p>
+  <p className="lt-sub" data-testid="level-last-tags">{t.at?`Aakhri badlaav: ${t.on?'On':'Off'} · ${t.by||'Owner'} · ${fmtIST(t.at)}`:'Abhi tak kisi ne nahi badla (Off).'}</p>
+ </div>;
 }

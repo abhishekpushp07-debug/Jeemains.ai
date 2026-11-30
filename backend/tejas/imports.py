@@ -27,6 +27,7 @@ router = APIRouter(prefix='/api/studio/imports', tags=['Unified test importer'])
 imports = db.tejas_imports
 SLOTS = asyncio.Semaphore(2)
 XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+HIGH_CHANCE = 'Yeh High chance ki upload hai: iske sawaal Super Admin › High chance mein list mein jodiye. Iska alag test nahi banta.'
 
 
 def view(record, s=None, detail=True):
@@ -80,7 +81,7 @@ async def template(variant: str = 'combined', u=Depends(owner)):
 
 @router.get('', response_model=ImportList)
 async def list_imports(u=Depends(owner)):
-    records=await imports.find({'qa_only': {'$ne': True}, 'archived': {'$ne': True}}, {'_id':0}).sort('created_at',-1).limit(50).to_list(50)
+    records=await imports.find({'qa_only': {'$ne': True}, 'archived': {'$ne': True}, 'high_chance': {'$exists': False}}, {'_id':0}).sort('created_at',-1).limit(50).to_list(50)
     linked=await sets.find({'id':{'$in':[r['id'] for r in records]}}, {'_id':0,'id':1,'start_at':1,'end_at':1,'revision':1,'live_enabled':1,'series_date':1,'series_import':1}).to_list(50)
     by_id={s['id']:s for s in linked}
     return ImportList(items=[view(r,by_id.get(r['id']),False) for r in records])
@@ -90,8 +91,12 @@ async def list_imports(u=Depends(owner)):
 async def create_import(request: Request, bg: BackgroundTasks, u=Depends(owner)):
     # Middleware authenticates and bounds multipart bytes before FastAPI can spool.
     async with request.form(max_files=2,max_fields=4) as form:
-        if set(form.keys()) - {'questions','solutions','request_id','format','section_id','replace'} or len(form.multi_items()) != len(form.keys()):
+        if set(form.keys()) - {'questions','solutions','request_id','format','section_id','replace','high_chance'} or len(form.multi_items()) != len(form.keys()):
             raise HTTPException(422,'Use one questions file and, optionally, one solutions file.')
+        # Super Admin › High chance: the same importer; the questions then join that subject's list, never a test of their own.
+        high_chance=str(form.get('high_chance','')) or None
+        if high_chance and (high_chance not in ('Physics','Chemistry','Mathematics') or form.get('section_id')):
+            raise HTTPException(422,'High chance upload: subject Physics, Chemistry ya Mathematics chuniye.')
         format=str(form.get('format',''))
         if format not in ('pdf','xlsx'): raise HTTPException(422,'Choose PDF or Excel (.xlsx).')
         try: request_id=str(uuid.UUID(str(form.get('request_id',''))))
@@ -128,7 +133,7 @@ async def create_import(request: Request, bg: BackgroundTasks, u=Depends(owner))
         title=Path(sources[0]['name']).stem.replace('_',' ').strip()[:150] or 'Imported practice test'
         record={'id':id,'title':title,'format':format,'fingerprint':fingerprint,'sources':sources,'status':'queued',
                 'created_at':now(),'created_by':u['id'],'questions':[],'issues':[],
-                'rights_attested_at':now(),'rights_attested_by':u['id'],**({'destination':dest} if dest else {})}
+                'rights_attested_at':now(),'rights_attested_by':u['id'],**({'destination':dest} if dest else {}),**({'high_chance':high_chance} if high_chance else {})}
         # Atomic identity claim; duplicate POST cannot create another import/test.
         await imports.update_one({'id':id},{'$setOnInsert':record},upsert=True)
         from .structure import mark_replacing
@@ -241,6 +246,7 @@ async def import_asset(id:str,qid:str,kind:str,index:int,u=Depends(owner)):
 @router.post('/{id}/schedule',response_model=ImportView)
 async def schedule_import(id:str,data:ScheduleInput,u=Depends(owner)):
     r=await read_record(id)
+    if r.get('high_chance'): raise HTTPException(409,HIGH_CHANCE)
     if r['status']!='ready' or r.get('issues') or not r.get('questions'): raise HTTPException(409,'Resolve all source issues before scheduling.')
     try:
         date=datetime.fromisoformat(data.start_at.replace('Z','+00:00'))
@@ -314,6 +320,7 @@ async def schedule_import(id:str,data:ScheduleInput,u=Depends(owner)):
 @router.post('/{id}/live',response_model=ImportView)
 async def toggle_live(id:str,data:LiveInput,u=Depends(owner)):
     r=await read_record(id)
+    if r.get('high_chance'): raise HTTPException(409,HIGH_CHANCE)
     if r['status']!='ready': raise HTTPException(409,'Only a ready test can be enabled.')
     s=await sets.find_one({'id':id},{'_id':0})
     if not s: raise HTTPException(409,'Choose the attempt start date/time first.')

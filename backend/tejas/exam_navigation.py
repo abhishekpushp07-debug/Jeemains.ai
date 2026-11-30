@@ -7,6 +7,7 @@ from .catalog import PROJECT
 from .content import summary
 from .db import attempts, sets, now, db
 from .canonical import EPOCH_NOW
+from . import class_levels
 from .structure import CHAPTER_FILTER, MOCK_FILTER, ORDER, exam_doc, section_by_slug, section_view, live_query, visibility
 
 router = APIRouter(prefix='/api/exam-navigation', tags=['Exam navigation'])
@@ -14,7 +15,7 @@ PAGE_SIZE = 12
 
 
 def classify_set(s):
-    if s.get('test_kind') in ('choice', 'misfire'):
+    if s.get('test_kind') in ('choice', 'misfire', 'high_chance'):
         return s['test_kind']
     if s.get('test_kind') == 'pyq':
         return 'pyq'
@@ -56,7 +57,7 @@ async def catalogue(slug: str, kind: Literal['mocks', 'chapters'] = 'chapters', 
     if subject:
         query['$and'].append({'$or': [{'chapter_subject': subject}, {'questions.subject': subject}]})
     total = await sets.count_documents(query)
-    rows = await sets.find(query, {**PROJECT, 'test_kind': 1, 'full_length': 1}).sort(([('pyq_year', -1)] if found['kind'] == 'pyq' else []) + ORDER).skip((page - 1) * per_page).limit(per_page).to_list(per_page)
+    rows = await sets.find(query, {**PROJECT, 'test_kind': 1, 'full_length': 1, 'chapter_number': 1, 'chapter_subject': 1, 'chapter_mix': 1}).sort(([('pyq_year', -1)] if found['kind'] == 'pyq' else []) + ORDER).skip((page - 1) * per_page).limit(per_page).to_list(per_page)
     subjects = []
     if kind == 'chapters':
         subjects = await sets.aggregate([
@@ -85,10 +86,12 @@ async def catalogue(slug: str, kind: Literal['mocks', 'chapters'] = 'chapters', 
                 value['status'] = 'completed'
             latest[a['_id']] = value
     saved_ids = {d['set_id'] async for d in db.tejas_saved_tests.find({'user_id': user['id'], 'set_id': {'$in': [s['id'] for s in rows]}}, {'_id': 0, 'set_id': 1})} if rows else set()
+    classes = await class_levels.for_sets(rows) if kind == 'chapters' and exam.get('key') == 'JEE Main' and rows else {}
     return NavigationCatalogue(exam=exam['name'], kind=kind, section=section_view(found), total=total, page=page,
         pages=max(1, (total + per_page - 1) // per_page),
         subject_counts={s['_id']: s['count'] for s in subjects if s['_id']},
-        items=[{**summary(s), 'test_kind': classify_set(s), 'attempt': latest.get(s['id']), 'saved': s['id'] in saved_ids} for s in rows])
+        items=[{**summary(s), 'test_kind': classify_set(s), 'attempt': latest.get(s['id']), 'saved': s['id'] in saved_ids,
+                **({'class_level': classes.get(s['id'])} if kind == 'chapters' else {})} for s in rows])
 
 
 @router.get('/{slug}/history', response_model=NavigationHistory)

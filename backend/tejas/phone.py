@@ -88,16 +88,19 @@ def _cloudflare(ip):
     return any(ip in n for n in CLOUDFLARE if n.version == ip.version)
 
 
-APP_KEY_HEADER, APP_STUDENT_IP = 'x-jeelive-app-key', 'x-jeelive-student-ip'
+APP_KEY_HEADER, APP_RELAY_HEADER, APP_STUDENT_IP = 'x-jeelive-app-key', 'x-jl-relay', 'x-jeelive-student-ip'
 
 
 def app_server(request):
     """(True, the student's own address or None) for a request from the app's server that carries its secret (APP_SERVER_KEY, at least
-    24 characters, filled by the owner on both sides). Without the secret, or with a wrong one: (False, None), and nothing differs."""
-    want, got = os.environ.get('APP_SERVER_KEY', ''), request.headers.get(APP_KEY_HEADER, '')
+    24 characters, filled by the owner on both sides) in X-JL-Relay (the app side's name) or X-JeeLive-App-Key. The student's address:
+    X-JeeLive-Student-IP, else the first X-Forwarded-For entry the app's server wrote. Without the secret, or with a wrong one: (False,
+    None), and nothing differs."""
+    want = os.environ.get('APP_SERVER_KEY', '')
+    got = request.headers.get(APP_RELAY_HEADER) or request.headers.get(APP_KEY_HEADER, '')
     if len(want) < 24 or not got or not hmac.compare_digest(got.encode(), want.encode()):
         return False, None
-    ip = _ip(request.headers.get(APP_STUDENT_IP, ''))
+    ip = _ip(request.headers.get(APP_STUDENT_IP) or (request.headers.get('x-forwarded-for') or '').split(',')[0])
     return True, ip.compressed if ip and ip.is_global else None
 
 

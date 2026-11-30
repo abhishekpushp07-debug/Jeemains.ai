@@ -15,6 +15,7 @@ from .chapter_reader import book_subjects, match_subject, syllabus_subject, reso
 from .picture_proof import checked, unproven, remember
 from tejas_storage import put_object, configured
 from tejas_core import without_source, printed_address
+from .chapter_name import own_chapters
 
 
 HARD=('missing or conflicting supplied key','incomplete options or key','unsupported exact-integer key','response type is unresolved','original key region required')
@@ -346,6 +347,8 @@ async def source_questions(book, mock, raw, guard=None, strict=True, again=None)
         if isinstance(r,Exception):raise r
         return r
     questions,left=[],[]
+    # A test of several chapters ('Organic Mix 1'): each question keeps the chapter printed under its address, for the analysis, Misfire and tags.
+    mixed=own_chapters(mock.questions) if chapter else {}
     for original_q in mock.questions:
         q=copy.deepcopy(original_q);source=q.pop('source_regions');q.pop('coverage_key',None);q.pop('cut',None)
         # Where the question was printed from stays with the paper for the Super Admin (never in a student's pack); its words go on without that line.
@@ -365,6 +368,7 @@ async def source_questions(book, mock, raw, guard=None, strict=True, again=None)
             subject=chapter.get('subject') or 'General'
             q['section']=subject if normalized(q['section']) in ('questions',normalized(q['subject'])) else q['section']
             q['subject']=subject
+            if q['id'] in mixed:q['topic']=mixed[q['id']]
         try:
             for role,key in (('question','q_refs'),('solution','s_refs')):
                 q[key]+=[ref((q['id'],role,n)) for n in range(len(list(zip(source[role],crops.get((q['id'],role),[])))))]
@@ -395,6 +399,7 @@ def base_set(book, mock, questions, dest, suffix=''):
     if chapter:
         kinds={q['solution_kind'] for q in questions}
         data.update(test_kind='chapter',full_length=False,chapter_subject=chapter.get('subject') or 'General',chapter_number=chapter.get('number') or mock.order,chapter_title=chapter.get('title') or mock.label)
+        if len({q.get('topic') for q in questions if q.get('topic')})>1:data['chapter_mix']=True
         if len(kinds)==1:data['solution_kind']=kinds.pop()
     if rules['mechanic']=='bitsat_bonus':data['rules']['bonus_rule']='answer_all_main_then_lock'
     return data

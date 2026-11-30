@@ -44,24 +44,21 @@ async def main():
     s2 = await student('9811127002')
     anon = client()
 
-    # ---------- share() / draw() property-style over many random sizes
+    # ---------- take() / weighted() property-style over many random sizes (the app's Part 10: Zyada ×2, new first)
     rng = random.Random(1270)
-    ok_share = True
+    ok_take = True
     for _ in range(200):
-        a, b_ = rng.randint(0, 50), rng.randint(0, 50)
-        n = rng.randint(0, min(75, a + b_) if a + b_ else 0)
-        want = rng.randint(0, n)
-        x, y = SH.share(a, b_, want, n)
-        if not (0 <= x <= a and 0 <= y <= b_ and x + y == n):
-            ok_share = False
+        pool = [f't{i}' for i in range(rng.randint(0, 60))]
+        seen = {t: rng.random() for t in pool if rng.random() < 0.4}
+        n = rng.randint(0, len(pool))
+        got = SH.take(pool, n, seen, rng, (lambda t: 2 if t < 't3' else 1) if rng.random() < 0.5 else None)
+        fresh = [t for t in pool if t not in seen]
+        if len(got) != n or len(set(got)) != n or not set(got) <= set(pool) or (len(fresh) >= n and not set(got) <= set(fresh)) or (len(fresh) < n and not set(fresh) <= set(got)):
+            ok_take = False
             break
-    check('share(): x+y == n, bounded by stocks (200 random sizes)', ok_share)
-
-    # share() must prefer honoring want_a when supply suffices
-    check('share(): with supply, exactly want_a from side a (10/10)',
-          SH.share(100, 100, 10, 10) == (10, 0),
-          SH.share(100, 100, 10, 10))
-    check('share(): zero-ask on both sides -> (0, 0)', SH.share(10, 10, 0, 0) == (0, 0))
+    check('take(): n unique from the pool, new ones first (200 random sizes)', ok_take)
+    check('weighted(): all asked = all, none twice', sorted(SH.weighted(list('abcd'), lambda t: 2, 4, rng)) == list('abcd'))
+    check('take(): zero asked -> nothing', SH.take(list('ab'), 0, {}, rng) == [])
 
     # ---------- door closed by default: 401 / 409 / 404 behaviour
     r = await anon.post('/api/choice/papers', json=body())
@@ -189,11 +186,11 @@ async def main():
     check('draw(): more id not in ticked chapters -> plain random on ticked',
           all(i['set_id'] == 'TEST_P1' for i in items2) and len(items2) == 10)
 
-    # ---------- weightage quantitative: >= ceil(n/2) from "zyada" chapter P2 of ticked P1+P2
+    # ---------- weightage: n unique from P1+P2 for every n (the count of the "zyada" chapter is not promised)
     for n in (2, 3, 4, 7, 9, 11, 16):
         q_items = SH.draw(live, {'Physics': n, 'Chemistry': 0, 'Mathematics': 0}, P12, P2, {})
         got = Counter(i['set_id'] for i in q_items)
-        check(f'weightage: n={n} -> P2 >= ceil(n/2)', got.get('TEST_P2', 0) >= -(-n // 2) and sum(got.values()) == n, got)
+        check(f'weightage: n={n} -> n unique questions from P1 and P2', sum(got.values()) == n and len({i['token'] for i in q_items}) == n and set(got) <= {'TEST_P1', 'TEST_P2'}, got)
 
     # ---------- misfire interplay: with pick/random/shuffle on, modes stay isolated
     r = await s2.post('/api/choice/papers', json={'exam': 'jee-main', 'request_key': 'pk' + uuid.uuid4().hex,

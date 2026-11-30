@@ -329,6 +329,20 @@ def install_contracts(app):
     from .test_accounts import CONTRACTS as TESTS
     from .series_board import CONTRACTS as BOARD
     from .account_delete import CONTRACTS as GONE, MODELS as GONE_MODELS
+    from .question_tags import CONTRACTS as TAGS
+    from .class_levels import CONTRACTS as CLASSES, MODELS as CLASS_MODELS
+    from .rank_details import CONTRACTS as DETAILS, MODELS as DETAIL_MODELS
+    from .high_chance import CONTRACTS as HIGH, MODELS as HIGH_MODELS
+    from .question_versions import CONTRACTS as VERSIONS, MODELS as VERSION_MODELS
+    SPEC.update(VERSIONS)
+    MODELS.update(VERSION_MODELS)
+    SPEC.update(HIGH)
+    MODELS.update(HIGH_MODELS)
+    SPEC.update(DETAILS)
+    MODELS.update(DETAIL_MODELS)
+    SPEC.update(TAGS)
+    SPEC.update(CLASSES)
+    MODELS.update(CLASS_MODELS)
     SPEC.update(GONE)
     MODELS.update(GONE_MODELS)
     SPEC.update(TESTS)
@@ -351,7 +365,7 @@ def install_contracts(app):
             raise RuntimeError('API route lacks an explicit local contract: ' + key)
         owner, tier, idem = SPEC[key]
         writes = bool(route.methods & {'POST', 'PUT', 'PATCH', 'DELETE'})
-        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'written.upload_image', 'written.excel', 'matched_api.part')
+        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'written.upload_image', 'written.excel', 'matched_api.part', 'high_chance.tags_sheet', 'question_versions.new_sheet')
         model = (MODELS.get(key, EmptyPayload) if writes and not upload else None)
         if writes and not upload and route.body_field and key not in MODELS:
             raise RuntimeError('Body-bearing route lacks an explicit input model: ' + key)
@@ -360,8 +374,10 @@ def install_contracts(app):
             limit = 16 * 1024
         elif key in ('app_connect.dream_save', 'app_connect.dream_mocks', 'app_connect.dream_cheered'):
             limit = 64 * 1024
-        elif key in ('contacts.save_contacts', 'choice.make_paper'):
-            limit = 48 * 1024
+        elif key in ('contacts.save_contacts', 'choice.make_paper', 'high_chance.make_paper', 'high_chance.order'):
+            limit = 48 * 1024 if key != 'high_chance.order' else 128 * 1024
+        elif key == 'question_versions.mark':
+            limit = 96 * 1024   # up to 300 addresses, each with the copies the owner saw
         if key == 'book_imports.repair_page':
             limit = 512 * 1024
         elif key in ('book_imports.rules', 'book_imports.allowance'):

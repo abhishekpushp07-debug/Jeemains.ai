@@ -6,6 +6,7 @@ from .analysis import (ANALYSIS_VERSION, PACE_POINTS, Group, clock, stretches, v
                        performance, potential, next_three, journey, class_view, num, pct)
 from .analysis_rules import RULES, VERSION, TAGS, LEVELS, COPY, BANDS, BAND_NAMES, FOLD, UNFOLD, APP_LEVEL, CARD_WORDS
 from .scoring import canonical
+from .chapter_name import is_chapter
 
 
 def look_of(r, seen):
@@ -73,7 +74,7 @@ def weak_chapters(rows, table):
     """Chapters by the marks that went in wrong and unanswered questions."""
     by = {}
     for r, t in zip(rows, table):
-        if not t['topic'] or r['outcome'] not in ('incorrect', 'skipped'):
+        if not is_chapter(t['topic']) or r['outcome'] not in ('incorrect', 'skipped'):
             continue
         g = by.setdefault((r['subject'], t['topic']), {'subject': r['subject'], 'name': t['topic'], 'wrong': 0, 'skipped': 0, 'lost': 0, 'questions': []})
         wrong = r['outcome'] == 'incorrect'
@@ -292,7 +293,7 @@ def build_analysis(attempt, result, stats=None, rules=RULES, events=None, hints=
                      'ledger': led, 'verdict': verdict(you, led, pot, timed),
                      'distribution': distribution(stats, summary['score'], extra) if ranked else None,
                      'next3': next_three(rows, pot, leak, perf, summary, timed, carded)},
-        'performance': {'subjects': perf, 'weak': weak[:8], 'sections': sections, 'has_chapters': any(t['topic'] for t in table)},
+        'performance': {'subjects': perf, 'weak': weak[:8], 'sections': sections, 'has_chapters': any(is_chapter(t['topic']) for t in table)},
         'potential': pot,
         'quality': {'available': quality_on, 'counts': tags if quality_on else None,
                     'headline': {'perfect': tags['perfect'], 'wasted': tags['wasted'], 'overtime': tags['slow_correct'] + tags['costly_overtime'],

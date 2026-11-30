@@ -8,11 +8,12 @@ import {usePageTitle} from '../../../lib/pageMeta';
 import {ErrorBox} from '../../../components/Shared';
 import {LevelChip} from '../../../components/LevelChip';
 import {fmtIST} from '../../../components/master/MasterShared';
-import {HomeRow} from './LevelRows';
+import {HomeRow,TagsRow} from './LevelRows';
+import {ClassLevels} from './ClassLevels';
 import '../../../choice.css';
 
 const n=v=>(v||0).toLocaleString('en-IN');
-const NAME={aits:'AITS (All India)',chapters:'Chapter-wise'};
+const NAME={aits:'AITS (All India)',chapters:'Chapter-wise',tags:'Tags students ko',high_chance:'High chance'};
 
 function Legend({lv}){
  return <ul className="lt-legend" data-testid="level-legend">{lv.order.map(k=><li key={k} data-testid={'level-legend-'+k}>
@@ -51,7 +52,7 @@ export default function LevelAurTags(){
  const load=useCallback(()=>api('/admin/levels/jee-main').then(x=>{setD(x);setError('');}).catch(e=>setError(e.message)),[]);
  useEffect(()=>{load();},[load]);
  const flip=(home,on)=>{setSaving(home);
-  put('/admin/levels/jee-main/switch',{home,on,expected_revision:d.revision}).then(x=>{setD(x);toast.success(on?`${NAME[home]}: On. Analysis mein level ab card se dikhega.`:`${NAME[home]}: Off. Analysis pehle jaisa.`);})
+  put('/admin/levels/jee-main/switch',{home,on,expected_revision:d.revision}).then(x=>{setD(x);toast.success(home==='tags'?(on?'Tags students ko: On. AITS (result ke baad) aur chapter-wise ke tag ab dikhenge.':'Tags students ko: Off. Ab koi tag nahi jata.'):home==='high_chance'?(on?'High chance: On. Analysis mein level ab tags sheet ke score se dikhega.':'High chance: Off. Analysis pehle jaisa.'):on?`${NAME[home]}: On. Analysis mein level ab card se dikhega.`:`${NAME[home]}: Off. Analysis pehle jaisa.`);})
    .catch(e=>{toast.error(e.message,{duration:10000});load();}).finally(()=>setSaving(''));};
  if(!d)return <div className="lt-page" data-testid="level-page"><ErrorBox error={error} retry={load}/>{!error&&<p className="ch-muted"><Loader2 size={15} className="spin"/>Loading…</p>}</div>;
  return <div className="lt-page" data-testid="level-page">
@@ -61,7 +62,8 @@ export default function LevelAurTags(){
   <Strip s={d.strip}/>
   <ErrorBox error={error}/>
   <ul className="lt-rows" data-testid="level-rows">{d.homes.map(h=><HomeRow key={h.key} h={h} saving={saving} flip={flip}/>)}</ul>
-  <p className="lt-sub" data-testid="level-tags-note">Tags (topic, subtopic) students ko dikhane ka switch Phase 2 mein isi page par aayega. Abhi students ko koi tag nahi jata.</p>
+  {d.tags&&<TagsRow t={d.tags} saving={saving} flip={flip}/>}
+  <ClassLevels/>
   <Log rows={d.log}/>
  </div>;
 }

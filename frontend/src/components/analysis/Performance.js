@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Block, Tile, Pills, Meter, pc, pick, mmss } from './parts';
 import { explain } from './explain';
+import { useQuestionTags } from '../../lib/questionTags';
+import { TopicTable } from './QuestionTags';
 
 const HAAL = { strong: ['Mazboot', 'good'], steady: ['Theek', 'info'], weak: ['Kamzor', 'bad'] };
 
@@ -92,12 +94,14 @@ export function Performance({ an, onDrill }) {
   const P = an.performance, subjects = P.subjects;
   const [name, setName] = useState('all');
   const g = subjects.find(s => s.name === name), X = explain(an);
+  const tags = useQuestionTags(an.set_id);
   if (!subjects.length) return null;
   return <>
     <Pills id="perf-subject" value={g ? name : 'all'} onChange={setName} items={[['all', 'Sab subjects'], ...subjects.map(s => [s.name, s.name])]} />
     {g ? <OneSubject an={an} g={g} onDrill={onDrill} X={X} /> : <AllSubjects subjects={subjects} setName={setName} X={X} />}
     <Weak weak={g ? P.weak.filter(w => w.subject === g.name) : P.weak} onDrill={onDrill} />
     {!g && P.sections && <Sections s={P.sections} />}
+    <TopicTable an={g ? { ...an, questions: an.questions.filter(q => q.subject === g.name) } : an} tags={tags} onDrill={onDrill} />
     {!P.has_chapters && <p className="a2-empty" data-testid="a2-no-chapters">Is paper ke sawaalon par chapter ka tag nahi hai, isliye chapter-wise hisaab nahi bana.</p>}
   </>;
 }
