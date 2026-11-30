@@ -9,7 +9,7 @@ import CardPanel from './CardPanel';
 
 const SUBJECTS=['','Physics','Chemistry','Mathematics'];
 const LEVELS=[['','Sab level'],['easy','Easy'],['medium','Medium'],['hard','Hard'],['extremely_hard','Extremely hard'],['pending','Score baaki']];
-const STATES=[['','Sab'],['attached','Website se jude'],['waiting','Paper ka intezaar'],['review','Lock par ruke'],['done','AI ne padhe'],['failed','AI nahi padh saka']];
+const STATES=[['','Sab'],['attached','Website se jude'],['waiting','Paper ka intezaar'],['review','Lock par ruke'],['held','Sawaal badla, card ruka'],['done','AI ne padhe'],['failed','AI nahi padh saka']];
 
 function Filters({f,set}){
  return <div className="mt-filters" data-testid="matched-card-filters">

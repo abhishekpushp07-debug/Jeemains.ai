@@ -23,7 +23,7 @@ const TABS=[['upload','Upload'],['mocks','50 Mocks'],['review','Jaanch'],['cards
 
 function Stats({s}){
  const c=s.cards,open=Object.values(s.issues||{}).reduce((a,b)=>a+b,0);
- const rows=[['total','Cards',c.total],['attached','Website se jude',c.attached||0],['waiting','Paper ka intezaar',c.waiting||0],['review','Lock par ruke',c.review||0],
+ const rows=[['total','Cards',c.total],['attached','Website se jude',c.attached||0],['waiting','Paper ka intezaar',c.waiting||0],['review','Lock par ruke',c.review||0],['held','Sawaal badla, card ruka',c.held||0],
   ['read','AI ne padhe',c.read||0],['issues','Khule issues',open],['ai','AI calls aaj',`${s.ai.used_today}/${s.settings.ai_daily}`]];
  return <div className="ch-admin-stats mt-stats" data-testid="matched-stats">{rows.map(([k,l,v])=><div key={k}><strong data-testid={'matched-stat-'+k}>{v}</strong><span>{l}</span></div>)}</div>;
 }

@@ -270,7 +270,7 @@ async def _read_real(r, alias):
 
 async def cards_of(subject):
     out = []
-    async for c in S.col('cards').find({'brief.subject': subject}, {'words': 1, 'read.words': 1, 'family': 1, 'paths': 1, 'brief': 1, 'read.fingerprint': 1}):
+    async for c in S.col('cards').find({'brief.subject': subject, 'link.state': {'$ne': S.HELD}}, {'words': 1, 'read.words': 1, 'family': 1, 'paths': 1, 'brief': 1, 'read.fingerprint': 1}):
         fams = {(c.get('family') or {}).get('family'), *((c.get('family') or {}).get('others') or [])} - {None, ''}
         out.append((c['_id'], set(c.get('words') or []) | set((c.get('read') or {}).get('words') or []), fams, c))
     return out
@@ -357,17 +357,18 @@ async def _ask_next():
 
 
 async def run_ask(r, paper):
-    cards = list(dict.fromkeys(r['ask']))[:5]
-    picks = [{'card': k, 'pool_rank': 0, 'route': 'ASKED', 'why': ''} for k in cards]
+    cards, held = list(dict.fromkeys(r['ask']))[:5], await S.held()
+    picks = [{'card': k, 'pool_rank': 0, 'route': 'ASKED', 'why': ''} for k in cards if k not in held]
     try:
-        await _deep_pairs(r, paper, picks)
+        if picks:
+            await _deep_pairs(r, paper, picks)
     except (ValueError, KeyError, TypeError):
         pass   # a bad reply: these pairs are not asked again by themselves (the owner can press "Khud jodo" again)
     except astra.AstraUnavailable as e:
         if BAD_REPLY not in str(e):
             raise
     await S.col('reals').update_one({'_id': r['_id']}, {'$pull': {'ask': {'$in': cards}}})
-    await S.col('reals').update_one({'_id': r['_id']}, {'$addToSet': {'asked': {'$each': cards}}})
+    await S.col('reals').update_one({'_id': r['_id']}, {'$addToSet': {'asked': {'$each': [p['card'] for p in picks]}}})
     async for p in S.col('pairs').find({'real': r['_id'], 'card': {'$in': cards}, 'hand': True, 'model1.score': {'$lt': 20}}, {'card': 1, 'model1.score': 1}):
         await S._issue(p['card'], 'ai', 'hand:' + r['_id'][:40], f"Aapki khud jodi ko AI ne {int(p['model1']['score'] + 0.5)}% diya. Jodi ginti mein rakhi hai (20%); khud dekhiye ya Hatao.")
     from . import matched_pairs
@@ -388,7 +389,7 @@ async def _second_next():
     """A pair at 60% or more by the first model that the second checker has not seen; with it, the other such pairs of its real question."""
     papers = {p['_id']: p async for p in S.col('papers').find({'on': True}, {'origin': 1})}
     q = {'paper': {'$in': list(papers)}, 'model1.score': {'$gte': 60}, 'model2': {'$exists': False}, 'second_tried': {'$ne': True}, 'status': {'$ne': 'REMOVED'},
-         'owner_grade': {'$ne': 'E'}}
+         'owner_grade': {'$ne': 'E'}, 'card': {'$nin': list(await S.held())}}
     first = await S.col('pairs').find_one(q, {'real': 1}, sort=[('updated_at', 1)]) if papers else None
     if not first:
         return None

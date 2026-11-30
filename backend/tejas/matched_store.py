@@ -41,6 +41,13 @@ DEFECTS = [*[(m, 45, 'print', 'Printed book mein do options aadhe kate hain. Day
            (49, 65, 'syllabus', '2027 syllabus se hata topic (quality note). Sawaal badalna hai.')]
 CONFLICT = {'ab_subject': 'A aur B ka subject alag hai.', 'ab_format': 'A aur B mein MCQ/numerical alag hai.',
             'ab_printed_answer': 'A aur B ki printed key alag hai.'}
+# A card is of the question first printed at its address (Level aur Tags' own rule). Where the website's copies there differ, or the owner
+# called the paper's question a new version ("Inhe purana version maano"), the card is held: joined to nothing, paired with nothing.
+HELD = 'held'
+HOLD = {'changed': 'Is pate par AITS ka sawaal badal gaya hai (aapne "Inhe purana version maano" kaha). Yeh card purane sawaal ka hai: '
+                   'naye sawaal par nahi lagta, kisi real sawaal se nahi judta. Naye sawaal ka level aur tags 150 wali nayi sheet se aate hain.',
+        'differs': 'Is pate par chhapi copies aapas mein nahi miltin (AITS paper aur chapter-wise ka sawaal alag). Jod ki "Aap dekhiye" '
+                   'list mein faisla hone tak yeh card na kisi sawaal par lagta hai, na kisi real sawaal se judta hai.'}
 LEVEL_NOTE = '4 level ke baad lagu nahi'
 LEVEL_CLOSE = 'A aur B ke level mein ab 2 se kam ka farq hai.'
 _tasks = set()
@@ -239,7 +246,7 @@ async def paper_records():
     """{card key: the website's question record of that AITS paper question}, only records that carry the paper's copy."""
     out = {}
     async for r in db.tejas_question_records.find({'exam_slug': R.EXAM, 'has_paper': True},
-                                                   {'series': 1, 'mock': 1, 'q': 1, 'subject': 1, 'type': 1, 'answer': 1, 'places': 1, 'words_sha': 1}):
+                                                   {'series': 1, 'mock': 1, 'q': 1, 'subject': 1, 'type': 1, 'answer': 1, 'places': 1, 'words_sha': 1, 'state': 1, 'version': 1}):
         if L.letters(r.get('series') or '') == 'aitsmock' and R.in_scope(r.get('mock'), r.get('q')):
             out[R.card_key(r['mock'], r['q'])] = r
     return out
@@ -444,17 +451,29 @@ def _locks(brief, rec):
     return bad
 
 
+def _hold_of(rec):
+    """Why the card at this record's address is held, or None."""
+    code = 'changed' if rec.get('version') == 'new' else 'differs' if rec.get('state') == 'review' else None
+    return {'code': code, 'say': HOLD[code]} if code else None
+
+
+async def held():
+    """The held cards' keys."""
+    return set(await col('cards').distinct('_id', {'link.state': HELD}))
+
+
 async def join(actor=''):
     """Every card against the website's records now. A card whose paper is not on the website waits; nothing is joined by a guess."""
-    recs, t, ops, counts = await paper_records(), now(), [], {'attached': 0, 'waiting': 0, 'review': 0}
+    recs, t, ops, counts = await paper_records(), now(), [], {'attached': 0, 'waiting': 0, 'review': 0, HELD: 0}
     async for c in col('cards').find({}, {'brief': 1, 'link': 1, 'family.subject': 1}):
         rec, brief = recs.get(c['_id']), c.get('brief') or {'subject': (c.get('family') or {}).get('subject')}
         if not rec:
             link = {'state': 'waiting'}
         else:
-            bad = _locks(brief, rec)
+            hold = _hold_of(rec)
+            bad = [hold] if hold else _locks(brief, rec)
             place = next((p for p in rec.get('places') or [] if p.get('side') == 'paper'), {})
-            link = {'state': 'review' if bad else 'attached', 'record': rec['_id'], 'set_id': place.get('set_id') or '', 'qid': place.get('qid') or '',
+            link = {'state': HELD if hold else 'review' if bad else 'attached', 'record': rec['_id'], 'set_id': place.get('set_id') or '', 'qid': place.get('qid') or '',
                     'words_sha': rec.get('words_sha') or '', 'problems': bad,
                     'read_key': identity('matched-read', 'aits-v1', rec.get('words_sha') or '', place.get('set_id') or '', place.get('qid') or '')}
             for p in bad:
@@ -633,9 +652,10 @@ async def summary():
         'a': {'$sum': {'$cond': [{'$ifNull': ['$sources.A', False]}, 1, 0]}}, 'b': {'$sum': {'$cond': [{'$ifNull': ['$sources.B', False]}, 1, 0]}},
         'family': {'$sum': {'$cond': [{'$ifNull': ['$family', False]}, 1, 0]}},
         'attached': {'$sum': {'$cond': [{'$eq': ['$link.state', 'attached']}, 1, 0]}}, 'review': {'$sum': {'$cond': [{'$eq': ['$link.state', 'review']}, 1, 0]}},
+        HELD: {'$sum': {'$cond': [{'$eq': ['$link.state', HELD]}, 1, 0]}},
         'read': {'$sum': {'$cond': [{'$eq': ['$read.state', 'done']}, 1, 0]}}}}]).to_list(1)
     cards = {k: v for k, v in (agg[0] if agg else {}).items() if k != '_id'} or {'total': 0}
-    cards['waiting'] = cards.get('total', 0) - cards.get('attached', 0) - cards.get('review', 0)
+    cards['waiting'] = cards.get('total', 0) - cards.get('attached', 0) - cards.get('review', 0) - cards.get(HELD, 0)
     issues = {r['_id']: r['n'] async for r in col('issues').aggregate([{'$match': {'state': {'$in': ['needs_review', 'disputed']}}}, {'$group': {'_id': '$kind', 'n': {'$sum': 1}}}])}
     joined = await col('settings').find_one({'_id': 'join'}, {'_id': 0}) or {}
     ref = await col('reference').find_one({'_id': 'current'}, {'counts': 1, 'at': 1, 'import': 1}) or {}

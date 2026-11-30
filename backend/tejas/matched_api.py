@@ -198,10 +198,10 @@ def _cards_filter(mock, subject, state, flag, q, level):
         f['mock'] = mock
     if subject in R.SUBJECTS:
         f['brief.subject'] = subject
-    if state in ('attached', 'review'):
+    if state in ('attached', 'review', S.HELD):
         f['link.state'] = state
     elif state == 'waiting':
-        f['link.state'] = {'$nin': ['attached', 'review']}
+        f['link.state'] = {'$nin': ['attached', 'review', S.HELD]}
     elif state in ('done', 'failed'):
         f['read.state'] = state
     if flag == 'two_chapters':

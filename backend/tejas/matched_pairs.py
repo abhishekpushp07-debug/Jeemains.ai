@@ -15,7 +15,7 @@ from .db import now
 RANGE = {'F': (20, 9), 'T': (30, 9), 'S': (40, 10)}
 BARS, LOWEST, TTL = (60, 50, 40, 30, 20), 20, 10
 TWO = 'BOOK_LABEL_B'   # the 242 AITS questions where Source A and Source B name different chapters
-CARD = {'q': 1, 'mock': 1, 'brief.subject': 1, 'family': 1, 'paths': 1, 'words': 1, 'read.words': 1}
+CARD = {'q': 1, 'mock': 1, 'brief.subject': 1, 'family': 1, 'paths': 1, 'words': 1, 'read.words': 1, 'link.state': 1}
 DOC = {'card': 1, 'real': 1, 'mock': 1, 'status': 1, 'owner_grade': 1, 'model1.score': 1, 'model1.verdicts.concept': 1, 'hand': 1, 'revision': 1, 'agree': 1,
        'model2.score': 1}
 _cache = {}
@@ -160,6 +160,8 @@ async def compute(mocks=None):
     found, n = {}, {}
     async for c in S.col('cards').find({'mock': {'$in': mocks}} if mocks else {'mock': {'$gte': 1, '$lte': R.MOCKS}}, CARD):
         n[c['mock']] = n.get(c['mock'], 0) + 1
+        if (c.get('link') or {}).get('state') == S.HELD:   # its address holds another question now: its old tags pair nothing
+            continue
         found.setdefault(c['mock'], []).extend(cands_of(c, b, ds.get(c['mock'], empty)))
     out = {}
     for m in mocks or range(1, R.MOCKS + 1):

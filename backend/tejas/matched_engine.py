@@ -202,8 +202,9 @@ async def ladder(fresh=False):
         if c.get('mock') not in tiers:
             continue
         subject = (c.get('brief') or {}).get('subject') or (c.get('family') or {}).get('subject')
-        tier = best.get(c['_id'])
-        if subject in keys:
+        held = (c.get('link') or {}).get('state') == S.HELD   # its address holds another question now
+        tier = None if held else best.get(c['_id'])
+        if subject in keys and not held:
             tier = G.better(tier, G.tag_tier(card_paths(c, subject, alias), keys[subject]))
         tiers[c['mock']][c['q']] = tier
         m = meta[c['mock']]

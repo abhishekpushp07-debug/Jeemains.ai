@@ -130,12 +130,14 @@ async def hand(real, aits_id, actor):
     if not at or not R.in_scope(*at):
         raise ValueError('AITS ID aise likhiye: AITS-M07-Q23.')
     card = R.card_key(*at)
-    c = await S.col('cards').find_one({'_id': card}, {'brief.subject': 1, 'family.subject': 1})
+    c = await S.col('cards').find_one({'_id': card}, {'brief.subject': 1, 'family.subject': 1, 'link': 1})
     r = await S.col('reals').find_one({'_id': real}, {'paper': 1, 'subject': 1, 'number': 1})
     if not c:
         raise LookupError('Yeh AITS sawaal Matched mein nahi mila.')
     if not r:
         raise LookupError('Real sawaal nahi mila. Page dobara kholiye.')
+    if (c.get('link') or {}).get('state') == S.HELD:
+        raise ValueError(next((p['say'] for p in c['link'].get('problems') or []), S.HOLD['changed']))
     subject = (c.get('brief') or {}).get('subject') or (c.get('family') or {}).get('subject')
     if subject != r.get('subject'):
         raise ValueError(f'Subject alag hai: AITS {subject or "?"}, real {r.get("subject") or "?"}. Isi subject ka AITS sawaal chuniye.')
