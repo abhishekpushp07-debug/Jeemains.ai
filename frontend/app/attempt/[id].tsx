@@ -23,6 +23,7 @@ import { colors, fonts, radius, space } from "@/src/theme";
 import { fmtClock } from "@/src/navigation";
 import { lockResult } from "@/src/mission/gate";
 import { MatchedWith } from "@/src/matched/MatchedWith";
+import { isTestCopy } from "@/src/testpass/data";
 
 const CONF = [[0.25, "Guess"], [0.5, "Unsure"], [1, "Sure"]] as const;
 const ZOOM = [1, 1.2, 1.4];
@@ -30,6 +31,16 @@ const ZOOM = [1, 1.2, 1.4];
 const has = (v: any) => String(v?.value ?? "").trim() !== "";
 // Tablets: a centred reading column; wide screens (landscape tablets) add an always-open palette panel.
 const TABLET = 600, WIDE = 900, COLUMN = 760, SIDE = 360;
+
+/** Where Leave / Back go when the paper was opened straight (a link, a web reload, a notification) and there is no
+ *  screen behind it: a Score 200 paper to its track (the website names them s200-bl-…, s200w-wf-…), an "Aage ke AITS"
+ *  TEST copy to its page, every other paper to My Tests. The attempt stays as it is. */
+function leaveTo(setId?: string) {
+  const s200 = /^s200w?-(bl|wf)-/.exec(setId || "");
+  if (s200) return s200[1] === "bl" ? "/score200/bloodline" : "/score200/wingfire";
+  if (isTestCopy(setId)) return "/test-pass";
+  return "/(tabs)/tests";
+}
 
 export default function Player() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -50,6 +61,7 @@ export default function Player() {
   };
   const A = useAttempt(id!, user?.id || "anon", toResult);
   const a = A.attempt;
+  const leave = () => (router.canGoBack() ? router.back() : router.replace(leaveTo(a?.set_id) as any));
   useEffect(() => { if (a?.status === "active") wasActive.current = true; }, [a?.status]);
   const [sheet, setSheet] = useState<null | "palette" | "submit" | "exit" | "bonus">(null);
   const [busy, setBusy] = useState(false);
@@ -81,7 +93,7 @@ export default function Player() {
     <View style={{ flex: 1, backgroundColor: colors.surface, paddingTop: insets.top + space.lg, padding: space.lg, gap: space.md }}>
       <T w="heavy" size={18}>Opening your attempt…</T>
       <ErrorBox error={A.error || (a ? "No available questions were returned for this attempt." : "")} retry={A.load} testID="player-load-error" />
-      {!A.error ? <><Skeleton h={60} /><Skeleton h={260} /></> : <Pill testID="player-back-button" kind="outline" label="Back" onPress={() => router.back()} />}
+      {!A.error ? <><Skeleton h={60} /><Skeleton h={260} /></> : <Pill testID="player-back-button" kind="outline" label="Back" onPress={leave} />}
     </View>
   );
 
@@ -159,7 +171,7 @@ export default function Player() {
     <DSheet visible={sheet === "exit"} onClose={() => setSheet(null)} testID="player-exit-sheet" title="Leave this attempt?">
       <T size={13} color={colors.muted}>Nothing is submitted. {a.deadline ? "The timer keeps running while you’re away. " : ""}Resume this exact attempt anytime from My Tests.{counts.pending ? " Pending drafts stay on this phone." : ""}</T>
       <Pill testID="player-exit-stay" label="Stay" onPress={() => setSheet(null)} />
-      <Pill testID="player-exit-confirm" kind="outline" label="Leave (keep attempt)" onPress={() => router.back()} />
+      <Pill testID="player-exit-confirm" kind="outline" label="Leave (keep attempt)" onPress={leave} />
     </DSheet>
   );
   if (getReady) return (
