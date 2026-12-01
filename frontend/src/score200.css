@@ -109,6 +109,14 @@
 .s2a-chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eee;color:#333}
 .s2a-chip.ok{background:#e3f6e8;color:#17663a}.s2a-chip.bad{background:#fde7e7;color:#a32020}.s2a-chip.wait{background:#fff4d6;color:#7a5600}
 .s2a-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.s2a-card.is-picked{border-color:#141414;box-shadow:0 0 0 1px #141414}
+.s2a-pick{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.s2a-pick input{width:17px;height:17px;accent-color:#141414;cursor:pointer}
+.s2a-pick input:disabled{cursor:not-allowed;opacity:.45}
+.s2a-all{margin-bottom:12px}
+@media (min-width:900px){.s2a-all{position:sticky;top:72px;z-index:2}}
+.s2a-all p{margin:8px 0 0}
+
 .s2a-checks li{list-style:none;margin:4px 0;font-size:14px}
 .s2a-checks{padding:0;margin:8px 0}
 .s2a-table{width:100%;border-collapse:collapse;font-size:13px}

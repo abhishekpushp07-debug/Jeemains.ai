@@ -1,6 +1,6 @@
 """Score 200 (Bloodline, Wing Fire) Super Admin routes. Owner only; reads and writes only tejas_t200_*, its own picture records
 and its own score200 papers."""
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, Response
 from pydantic import Field
@@ -49,6 +49,14 @@ class Switches(Payload):
     weightage_on: bool | None = None
 
 
+class AllNote(Payload):
+    note: str = Field(default='', max_length=500)
+
+
+class Chosen(Payload):
+    mocks: list[Annotated[int, Field(ge=1, le=24)]] = Field(min_length=1, max_length=24)
+
+
 _OWN = 'owner_only_score200_admin_own_collections'
 CONTRACTS = {f't200_admin.{name}': (_OWN, tier, mode) for name, tier, mode in (
     ('overview', 'normal', 'read'), ('new_file', 'control', 'owner_file_hash_identity'), ('part', 'control', 'immutable_part_hash'),
@@ -58,9 +66,11 @@ CONTRACTS = {f't200_admin.{name}': (_OWN, tier, mode) for name, tier, mode in (
     ('make_samples', 'batch', 'replace_by_mock'), ('samples_view', 'normal', 'read'), ('recipe_view', 'normal', 'read'),
     ('switches', 'control', 'replace_fields_audited'), ('hold_change', 'control', 'idempotent_flag_audited'),
     ('release_change', 'control', 'idempotent_flag_audited'), ('item_list', 'normal', 'read'), ('item_view', 'normal', 'read'),
-    ('picture', 'batch', 'read'), ('crop_run', 'control', 'single_flight_lease'), ('issued_list', 'normal', 'read'))}
+    ('picture', 'batch', 'read'), ('crop_run', 'control', 'single_flight_lease'), ('issued_list', 'normal', 'read'),
+    ('crop_pass_all', 'control', 'fingerprint_bound_audited'), ('samples_all', 'batch', 'replace_by_mock'), ('live_chosen', 'control', 'idempotent_flag_audited'))}
 MODELS = {'t200_admin.new_file': NewFile, 't200_admin.new_import': NewImport, 't200_admin.crop_decide': CropDecide,
-          't200_admin.live_change': Flag, 't200_admin.switches': Switches, 't200_admin.hold_change': Flag, 't200_admin.release_change': Flag}
+          't200_admin.live_change': Flag, 't200_admin.switches': Switches, 't200_admin.hold_change': Flag, 't200_admin.release_change': Flag,
+          't200_admin.crop_pass_all': AllNote, 't200_admin.live_chosen': Chosen}
 
 
 async def guard(coro):
@@ -208,6 +218,51 @@ async def make_samples(series: str = SER, mock: int = MOCK, u=Depends(owner)):
     doc = await guard(P.samples(series, mock, u['id']))
     await audit(u['id'], 'Score 200 samples', f'{series}:{mock}', f"{sum(1 for p in doc['papers'] if p.get('ok'))} bane")
     return doc
+
+
+async def _has_mocks(series):
+    if not await S.col('mocks').count_documents({'series': series}, limit=1):
+        raise HTTPException(409, 'Pehle is series ka PDF lagaiye.')
+
+
+def _why(rows):
+    return ' '.join(f"Mock {r['mock']:02d}: {r['why']}" for r in rows[:3]) + (f' (+{len(rows) - 3} aur)' if len(rows) > 3 else '')
+
+
+@router.post('/{series}/all/crop-pass')
+async def crop_pass_all(body: AllNote, series: str = SER, u=Depends(owner)):
+    await _has_mocks(series)
+    got = await P.crop_pass_all(series, body.note, u['id'])
+    for n in got['passed']:
+        await audit(u['id'], 'Score 200 crop check', f'{series}:{n}', 'pass (sab ek saath)')
+    msg = f"{len(got['passed'])} mock ka crop check Pass." + (f" {len(got['already'])} pehle se Pass." if got['already'] else '') + \
+        (f" {len(got['skipped'])} ruke: " + _why(got['skipped']) if got['skipped'] else '')
+    return {**got, 'message': msg}
+
+
+@router.post('/{series}/all/samples')
+async def samples_all(series: str = SER, u=Depends(owner)):
+    await _has_mocks(series)
+    if not await S.col('mocks').count_documents({'series': series, 'crop_passed': True}, limit=1):
+        raise HTTPException(422, 'Pehle kisi mock ka crop check Pass kijiye.')
+    got = await P.samples_all(series, u['id'])
+    for x in got['made']:
+        await audit(u['id'], 'Score 200 samples', f"{series}:{x['mock']}", f"{x['ok']} bane (sab ek saath)")
+    short = [x for x in got['made'] if x['ok'] < 5]
+    msg = f"{len(got['made'])} mock ke samples bane, {len(got['made']) - len(short)} ke 5/5 theek." + \
+        (f" {len(short)} mein kami: " + _why([{'mock': x['mock'], 'why': ' · '.join(x['shortage']) or f"{x['ok']}/5 theek"} for x in short]) if short else '')
+    return {**got, 'message': msg}
+
+
+@router.post('/{series}/all/live')
+async def live_chosen(body: Chosen, series: str = SER, u=Depends(owner)):
+    await _has_mocks(series)
+    got = await P.live_many(series, body.mocks, u['id'])
+    for x in got['live']:
+        await audit(u['id'], 'Score 200 mock live', f"{series}:{x['mock']}", x['paper_id'])
+    msg = f"{len(got['live'])} mock Live ho gaye." + (f" {len(got['already'])} pehle se Live." if got['already'] else '') + \
+        (f" {len(got['skipped'])} Live nahi hue: " + _why(got['skipped']) if got['skipped'] else '')
+    return {**got, 'message': msg}
 
 
 @router.get('/{series}/mocks/{mock}/samples')

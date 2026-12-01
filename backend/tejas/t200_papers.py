@@ -77,6 +77,9 @@ async def items_of(series, ids):
 
 # ------------------------------------------------------------------ original mocks
 
+CROP_WAIT = 'Crop check baaki hai (gallery dekh kar Pass kijiye).'
+
+
 async def refresh_mocks(series):
     """Each mock's readiness from its items. A Live mock whose content changed goes back to draft (its started attempts stay)."""
     bank = await bank_of(series)
@@ -95,7 +98,7 @@ async def refresh_mocks(series):
             blocked.append(f"{count['crop']} sawaalon ki tasveer abhi nahi bani.")
         passed = (m.get('crop_pass') or {}).get('fp') == fp
         if not blocked and not passed:
-            blocked.append('Crop check baaki hai (gallery dekh kar Pass kijiye).')
+            blocked.append(CROP_WAIT)
         upd = {'fp': fp, 'count': count, 'blocked': blocked, 'ready': not blocked, 'crop_passed': passed}
         if m.get('status') == 'live' and (blocked or m.get('paper_fp') != fp):
             upd.update(status='draft', note='Sawaal ya tasveer badli: crop check karke dobara Live kijiye. Purane attempts waise hi rahenge.')
@@ -118,7 +121,29 @@ async def crop_check(series, mock, ok, note, actor):
     return await col('mocks').find_one({'_id': m['_id']}, {'_id': 0, 'ids': 0, 'recipe': 0, 'crop_log': 0})
 
 
-async def go_live(series, mock, on, actor):
+async def crop_pass_all(series, note, actor):
+    """One tap: crop check Pass on every mock whose only wait is the crop check (bound to its pictures, like one Pass); any other wait is told, never passed over."""
+    await refresh_mocks(series)
+    passed, skipped, already = [], [], []
+    async for m in col('mocks').find({'series': series}, {'mock': 1, 'fp': 1, 'blocked': 1, 'crop_passed': 1}).sort('mock', 1):
+        if m.get('crop_passed'):
+            already.append(m['mock'])
+            continue
+        other = [b for b in m.get('blocked') or [] if b != CROP_WAIT]
+        if other:
+            skipped.append({'mock': m['mock'], 'why': ' '.join(other)})
+            continue
+        entry = {'fp': m['fp'], 'by': actor, 'at': now(), 'note': note[:500], 'ok': True, 'all': True}
+        got = await col('mocks').update_one({'_id': m['_id'], 'fp': m['fp']}, {'$set': {'crop_pass': entry}, '$push': {'crop_log': entry}})
+        if got.modified_count:
+            passed.append(m['mock'])
+        else:
+            skipped.append({'mock': m['mock'], 'why': 'Abhi badla, dobara dabaiye.'})
+    await refresh_mocks(series)
+    return {'passed': passed, 'skipped': skipped, 'already': already}
+
+
+async def go_live(series, mock, on, actor, fresh=True):
     m = await col('mocks').find_one({'_id': f'{series}:{mock}'})
     if not m:
         raise LookupError('Mock nahi mila.')
@@ -127,7 +152,8 @@ async def go_live(series, mock, on, actor):
             await papers.update_one({'id': m['paper_id']}, {'$set': {'open': False}})
         await col('mocks').update_one({'_id': m['_id']}, {'$set': {'status': 'draft', 'note': '', 'changed_at': now(), 'changed_by': actor}})
         return {'message': 'Wapas le liya. Students ko ab yeh mock nahi dikhega; purane attempts waise hi rahenge.'}
-    await refresh_mocks(series)
+    if fresh:
+        await refresh_mocks(series)
     m = await col('mocks').find_one({'_id': m['_id']})
     if not m.get('ready'):
         raise ValueError('Live nahi ho sakta: ' + ' '.join(m.get('blocked') or []))
@@ -150,6 +176,24 @@ async def go_live(series, mock, on, actor):
         await papers.update_one({'id': pid}, {'$set': {'open': True}})
     await col('mocks').update_one({'_id': m['_id']}, {'$set': {'status': 'live', 'note': '', 'changed_at': now(), 'changed_by': actor, 'live_at': now()}})
     return {'message': f'Mock {mock:02d} Live ho gaya.', 'paper_id': pid}
+
+
+async def live_many(series, mocks, actor):
+    """The chosen mocks Live in one tap, each through the same gate as one Live; one that cannot go Live says why, the others still go."""
+    await refresh_mocks(series)
+    live, skipped, already = [], [], []
+    for n in sorted(set(mocks)):
+        m = await col('mocks').find_one({'_id': f'{series}:{n}'}, {'status': 1})
+        if not m:
+            skipped.append({'mock': n, 'why': 'Mock nahi mila.'})
+        elif m.get('status') == 'live':
+            already.append(n)
+        else:
+            try:
+                live.append({'mock': n, 'paper_id': (await go_live(series, n, True, actor, fresh=False))['paper_id']})
+            except ValueError as e:
+                skipped.append({'mock': n, 'why': str(e)})
+    return {'live': live, 'skipped': skipped, 'already': already}
 
 
 # ------------------------------------------------------------------ weightage papers
@@ -276,12 +320,12 @@ def student_account(acc):
             'subjects': {s: {k: v[k] for k in ('count', 'mcq', 'num', 'fig', 'families')} for s, v in acc['subjects'].items()}}
 
 
-async def samples(series, mock, actor):
+async def samples(series, mock, actor, rows_pool=None):
     """Five inspection papers on one recipe, never issued; the owner sees each one's full accounting and its independent re-check."""
     m = await col('mocks').find_one({'_id': f'{series}:{mock}'})
     if not m:
         raise LookupError('Mock nahi mila.')
-    rows_pool = await pool(series)
+    rows_pool = await pool(series) if rows_pool is None else rows_pool
     short = supply(m['recipe'], rows_pool)
     out, avoid = [], set()
     if not short:
@@ -298,6 +342,18 @@ async def samples(series, mock, actor):
     doc = {'series': series, 'mock': mock, 'at': now(), 'by': actor, 'pool': len(rows_pool), 'shortage': short, 'papers': out}
     await col('samples').update_one({'_id': f'{series}:{mock}'}, {'$set': doc}, upsert=True)
     return doc
+
+
+async def samples_all(series, actor):
+    """Five inspection papers for every crop-passed mock in one tap, on one pool read once."""
+    rows_pool = await pool(series)
+    made = []
+    async for m in col('mocks').find({'series': series, 'crop_passed': True}, {'mock': 1}).sort('mock', 1):
+        doc = await samples(series, m['mock'], actor, rows_pool)
+        made.append({'mock': m['mock'], 'ok': sum(1 for p in doc['papers'] if p.get('ok') and not p.get('check')),
+                     'shortage': [z['text'] for z in doc['shortage']][:3]})
+        await asyncio.sleep(0)
+    return {'made': made, 'pool': len(rows_pool)}
 
 
 async def recipes(series):

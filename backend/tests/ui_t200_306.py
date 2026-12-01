@@ -81,6 +81,35 @@ async def student(pw, size):
         await br.close()
 
 
+async def all_bar(page, tag, pair):
+    """The "sab ek saath" bar: Crop Pass for all, samples for all passed, tick two mocks and Live them in one tap, Sab chuno / Chunav hatao."""
+    T = page.get_by_test_id
+    say(f'{tag}: bar with three buttons and counts', await has(page, 's2a-all') and await T('s2a-all-crop-pass').count() == 1 and await T('s2a-all-samples').count() == 1
+        and '24/24 Crop Pass' in await T('s2a-all-counts').inner_text(), await T('s2a-all-counts').inner_text())
+    await T('s2a-all-crop-pass').click()
+    await page.wait_for_selector('[data-testid="s2a-all-result"]', timeout=20000)
+    say(f'{tag}: Sab ka Crop check Pass -> told 24 already Pass', '24 pehle se Pass' in await T('s2a-all-result').inner_text(), await T('s2a-all-result').inner_text())
+    say(f'{tag}: a Live mock cannot be ticked', await T('s2a-mock-pick-1').is_disabled())
+    for n in pair:
+        await T(f's2a-mock-pick-{n}').check()
+    say(f'{tag}: two ticked -> "Chune hue Live karo (2)"', (await T('s2a-all-live').inner_text()).strip().endswith('(2)'), await T('s2a-all-live').inner_text())
+    await T('s2a-all-live').click()
+    await page.wait_for_function(f"() => document.querySelector('[data-testid=\"s2a-mock-status-{pair[1]}\"]')?.innerText.trim() === 'Live'", timeout=20000)
+    say(f'{tag}: both went Live at once, ticks cleared', all([(await T(f's2a-mock-status-{n}').inner_text()).strip() == 'Live' for n in pair])
+        and '2 mock Live ho gaye' in await T('s2a-all-result').inner_text() and (await T('s2a-all-live').inner_text()).strip().endswith('(0)'), await T('s2a-all-result').inner_text())
+    await T('s2a-all-pick').click()
+    n = 24 - len([1 for i in range(1, 25) if (await T(f's2a-mock-status-{i}').inner_text()).strip() == 'Live'])
+    say(f'{tag}: Sab chuno ticks every not-Live mock', (await T('s2a-all-live').inner_text()).strip().endswith(f'({n})') and (await T('s2a-all-pick').inner_text()).strip() == 'Chunav hatao',
+        await T('s2a-all-live').inner_text())
+    await page.screenshot(path=f'{SS}/{page.viewport_size["width"]}_admin_all_bar.png')
+    await T('s2a-all-pick').click()
+    say(f'{tag}: Chunav hatao clears', (await T('s2a-all-live').inner_text()).strip().endswith('(0)'))
+    await T('s2a-all-samples').click()
+    await page.wait_for_function("() => (document.querySelector('[data-testid=\"s2a-all-result\"]')?.innerText || '').includes('samples bane')", timeout=60000)
+    say(f'{tag}: Pass walon ke Samples banao -> 24 mock', '24 mock ke samples bane' in await T('s2a-all-result').inner_text(), await T('s2a-all-result').inner_text())
+    await overflow(page, tag + ' mocks bar')
+
+
 async def owner(pw, size):
     tag = 'owner ' + size
     br, page, bad, logs = await open_as(pw, 'owner', size)
@@ -93,6 +122,7 @@ async def owner(pw, size):
         await page.get_by_test_id('s2a-pane-mocks').click()
         say(f'{tag}: 24 mocks, 1-3 Live', await has(page, 's2a-mock-24') and (await page.get_by_test_id('s2a-mock-status-1').inner_text()).strip() == 'Live')
         await page.screenshot(path=f'{SS}/{size}_admin_mocks.png')
+        await all_bar(page, tag, (9, 10) if size == 'desk' else (11, 12))
         await page.get_by_test_id('s2a-mock-gallery-1').click()
         ok = await has(page, 's2a-gallery', 30)
         await page.wait_for_function("() => [...document.querySelectorAll('.s2a-pic img')].filter(i => i.complete && i.naturalWidth > 0).length >= 5", timeout=30000)
@@ -104,6 +134,8 @@ async def owner(pw, size):
         say(f'{tag}: recipes listed', await has(page, 's2a-recipe-1', 30))
         await page.screenshot(path=f'{SS}/{size}_admin_recipes.png')
         b, l = quiet(bad, logs)
+        if b and all('/collect/v1/batch' in x[1] for x in b):  # the first-party collector refusing the bridge (iteration 243): not the app's API
+            b, l = [], [y for y in l if '403' not in y]
         say(f'{tag}: no failed calls or page errors', not b and not l, (b, l))
     finally:
         await br.close()
