@@ -6,6 +6,13 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
+## Status — 2026-12-01 (08:30 UTC): "Aage ke AITS" (owner's Route 2, AITS only, NOT Score 200) BUILT on the PREVIEW (isolated tests only; NOT deployed). Newest block.
+- Owner's ask: his test phone account 7004186276 (on live) should give UPCOMING All India days early, as a private "TEST · ..." copy; real paper, day, window, schedule, other students, ranks unchanged. App: needs its own small screen (contract: handoff/website_to_app/06_TEST_PASS_AITS.md).
+- Built: backend/tejas/test_pass.py (GET /api/test-pass/aits, POST /api/test-pass/aits/{date}, owner POST/DELETE /api/admin/students/{id}/test-pass); page /test-pass (features/TestPass.js, testpass.css); Admin → Students "Aage ke AITS" / "Aage ke AITS hatao" (only on a Test account). Copy gate in structure.hidden_from() (only the maker's account, only while both marks stay); copies hidden from catalogue lists (catalog.available); "Test account hatao" also clears the pass.
+- Tests (isolated DBs): test_pass309 27/27, test_pass_t1_309 19/19, browser tp_ui.sh 20/20 (desktop + 390 px); regression account 21/21, series_board 22/22, catalogue 12/12, structure 133/133, db_audit 71/71, pockets 30/30. Testing agent iteration_310: 100%, no open issue.
+- On live after the owner writes `deploy`: owner opens Admin → Students, finds 7004186276, presses "Test account lagao" then "Aage ke AITS"; the account opens jeelive.ai/test-pass. Nothing done on live by the agent.
+
+
 ## Status — 2026-11-30 (17:30 UTC): the owner's 3 pockets BUILT on the PREVIEW (isolated tests only; NOT deployed). Newest block.
 - Tags door (`GET /api/question-tags/<set_id>`) now also answers for papers students make (Student Choice, Misfire Mock, High chance), tags read live from what each question was copied from; High chance tag as `concept`.
 - Highlight `cards` (0-2 a paper) made by the website from published Matched shifts; shown under the Score on the website's Analysis → Overview ("Sawaal dekho").

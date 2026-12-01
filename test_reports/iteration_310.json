@@ -1,0 +1,22 @@
+{
+  "summary": "Retest of the iteration_309 Test Pass (Route 2) findings, all in isolated tejas_isolated_* harness DBs, one run at a time via solo.sh. test_pass309.py 27/27 PASS. test_pass_t1_309.py, extended with 8 new checks, 19/19 PASS. Browser walk tp_ui.sh (desktop and mobile, tester and owner) 20/20 PASS. Both iteration_309 failures are fixed: (1) after 'Aage ke AITS hatao', opening the already-made copy (GET /api/my/sets/{testpass-id}) returns 404 and starting it is refused. (2) 'Test account hatao' now also clears test_pass. Re-adding only 'Test account' leaves /api/test-pass/aits at 404 and the old copy still does not open. When the owner presses 'Aage ke AITS' again, the door and the same copy open again. The copy stays tied to test_pass.user_id: another account carrying both marks cannot open or start it, and still_holds() returns False for the same phone with a different id and for anonymous. A blocked holder gets 404 on the copy. The holder's /api/my/sets (with or without q) does not list the copy.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_pass309.py", "/app/backend/tests/test_pass_t1_309.py", "/app/backend/tests/runners/tp_ui.sh", "/root/p2/ui309.log"],
+  "action_items": [
+    "Optional housekeeping: 189 tejas_isolated_book170_* databases from earlier harness runs remain in the preview mongod. These runs' own DBs were dropped: test_pass309 and test_pass_t1_309 printed 'dropped'. The UI walk log has no 'dropped' line, so whether its DB was dropped is unconfirmed. Not deleted by T1."
+  ],
+  "critical_code_review_comments": [
+    "structure.hidden_from(): the test_pass branch comes before the visibility checks and is owner-bypassed, which is correct. still_holds() reads profiles fresh, so the session cache in auth.current does not delay closing the copy.",
+    "test_accounts._set(): unsetting test_pass/test_pass_at/test_pass_by when the test account is removed is correct. Re-granting requires the owner to press the button again, which matches the requirement.",
+    "catalog.available(): test_pass $exists False filter is fine. Previously accepted and unchanged: an in-progress attempt still shows in the holder's attempt history, and the copy page back link reads 'Back to JEE Main tests'."
+  ],
+  "updated_files": ["/app/backend/tests/test_pass_t1_309.py (added checks I/J/K: re-grant re-opens, catalogue without q, another marked account and same phone with a different id cannot open, blocked holder 404)"],
+  "success_rate": {"backend": "100% (46/46)", "frontend": "100% (20/20)"},
+  "test_credentials": "None used; harness creates its own owner/student sessions in isolated DB. No real/preview accounts signed in.",
+  "seed_data_creation": "None outside the isolated harness DBs. The two pytest-style suites dropped their DBs.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run suites serially with bash tests/runners/solo.sh. In test_pass_t1_309.py, extra() covers re-grant, cross-account and blocked cases. The UI walk writes /root/p2/ui309.log and ends with UIDONE.",
+  "rca of the issue": "iteration_309 HIGH: hidden_from() had no rule for test_pass copies, so a copy kept opening after the mark was removed. Fixed by still_holds(). Minor: test_pass survived Test account removal. Fixed by the unset in _set(). Both verified."
+}

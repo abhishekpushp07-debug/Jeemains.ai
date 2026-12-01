@@ -1,3 +1,10 @@
+## 2026-12-01 (08:30 UTC): "Aage ke AITS" DONE on the PREVIEW (not deployed). Next for it:
+- P0: owner writes `deploy` → owner marks 7004186276 "Test account lagao" + "Aage ke AITS" on live → account opens jeelive.ai/test-pass.
+- P1: app side: small "Aage ke AITS" screen per handoff/website_to_app/06_TEST_PASS_AITS.md (show only when GET /api/test-pass/aits is 200).
+- Known, accepted: copy page back link says "Back to JEE Main tests"; an attempt already finished stays in the account's history after the pass is removed.
+- Still open from before: Wing Fire WF-06-23 figure (597 vs 598) owner gallery review; Score 200 live upload by owner.
+
+
 ## 2026-12-01, 06:40 UTC: Score 200 v2 + High chance via the main upload machine, DONE on the PREVIEW (not deployed). Read this block first.
 - Done: app look (Target tile, "Weightage Precised Mocks" box with recipe chips, phase 2-6 headings, BITSAT below Score 200 on the hub, Home BITSAT tile -> SCORE 200), request_key = same paper, route-aware engine (24 x 20 seeds both series), DNA workbooks applied (isolated), main machine's second cut for Score 200 (t200_machine.py, 1,800/1,800 both series), High chance takes its questions from tests the main upload machine built ("Upload machine ke tests" -> "List mein jodo"; old upload form removed, old uploads still listed). Details: CHANGELOG 2026-12-01 06:40.
 - Open, owner's word needed: deploy; WF-06-23 (real figure in PDF p.599, text says no visual: 598 vs 597, credited 576 unchanged) -> owner looks in the Mock 06 gallery; upload the real banks + DNA files in preview Super Admin, gallery review, switches; save the website project to GitHub so the app can read handoff/website_to_app/05_SCORE200_CONNECTION.md (pod has no git remote).

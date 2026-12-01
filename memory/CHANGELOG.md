@@ -1,3 +1,10 @@
+## 2026-12-01 (08:30 UTC) — "Aage ke AITS": owner's test account gives upcoming AITS days as private copies (preview only, NOT deployed)
+- New: tejas/test_pass.py, features/TestPass.js + testpass.css, route /test-pass, Admin Students pass button/chip, students.py test_pass field, route contract.
+- Shared edits (small): structure.hidden_from() test-pass branch; catalog.available() hides test_pass copies; test_accounts unmark also clears test_pass.
+- Tests: tests/test_pass309.py, tests/test_pass_t1_309.py, tests/tp_bridge309.py + ui_tp309.py + runners/tp_ui.sh. Reports iteration_309 (2 found, fixed), iteration_310 (100%).
+- App contract: handoff/website_to_app/06_TEST_PASS_AITS.md (+ README row).
+
+
 ## 2026-11-27 (evening) — B1 PYQ pictures + N2 Rank page like the app (preview only, NOT deployed)
 - B1: backend/tejas/derivatives.py renders PYQ originals through `source_bytes` (storage first, kept audited copy second, hash-checked); backend/tejas/media.py never answers or caches a part with unreadable expected pictures as 200 (503 no-store + Retry-After); tests/pyq_pictures263.py 19/19, tests/pyq_pictures_real263.py 3/3, 54 older suites unchanged (20 old failing lines).
 - N2: frontend/src/features/Rank.js (Cut off tile, ProfileBar, black wrapper), new components/rank/Cutoff.js, CutoffList.js, ProfileBar.js, profile.js; rankApi.js (cutoff, getCutoffOptions); CollegePredictor.js "Rank se"; rank.css (glossy tiles, night palette, profile bar, Cut off); components/rank/PercentileRank.js removed. Testing agent iteration_234 + fixes re-checked.
