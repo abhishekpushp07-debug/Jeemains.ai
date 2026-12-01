@@ -97,13 +97,13 @@ export default function ChooseChapters() {
             </> : null}
           {res.data && !bank ? <Empty testID="choice-pick-not-ready" icon="database-search-outline" title="Chapters abhi nahi mile" body="Thodi der mein dobara dekho." /> : null}
         </View>} />
-      {/* The quick way (src/choice/shuffle.ts): only while the website makes such papers, and a chapter is ticked. */}
-      {bank?.shuffle && ticked ? <View style={styles.shuffle}>
-        <Pill testID="choice-pick-shuffle" kind="outline" size="sm" icon="shuffle-variant" label="Random sawaal: bas ginti batao" onPress={() => router.push("/choice/shuffle")} />
-      </View> : null}
+      {/* The quick way (src/choice/shuffle.ts), only while the website makes such papers: "Random sawaal" stands in the
+          bar beside "Sawaal chuno", the two choices together, both on once a chapter is ticked. */}
       {bank ? <StepBar testID="choice-pick-bar" big={ticked ? `${ticked} chapter${ticked === 1 ? "" : "s"} chune` : "Chapter chuno"}
         small={!ticked ? "Kam se kam ek chapter tick karo" : bank.pick ? (questions ? `${questions} sawaal chune hue hain` : "Ab inke sawaal chuno") : `${ticked} test${ticked === 1 ? "" : "s"} · ${sum} sawaal`}
-        label={bank.pick ? "Sawaal chuno" : "Tests dekho"} disabled={!ticked} onPress={() => router.push(bank.pick ? "/choice/questions" : "/choice/tests")} /> : null}
+        label={bank.pick ? "Sawaal chuno" : "Tests dekho"} disabled={!ticked} onPress={() => router.push(bank.pick ? "/choice/questions" : "/choice/tests")}
+        alt={bank.shuffle ? { testID: "choice-pick-shuffle", icon: "shuffle-variant", label: "Random sawaal", accessibilityLabel: "Random sawaal: bas ginti batao",
+          onPress: () => router.push("/choice/shuffle") } : undefined} /> : null}
     </View>
   </ScreenMotion>;
 }
@@ -117,6 +117,4 @@ const styles = StyleSheet.create({
   picked: { height: 24, paddingHorizontal: 9, borderRadius: 12, justifyContent: "center", backgroundColor: colors.onSurface },
   marks: { flexDirection: "row", paddingTop: 6 },
   fixed: { height: 28, paddingHorizontal: 10, borderRadius: 14, justifyContent: "center", borderWidth: 1, borderColor: colors.custom_cardLine, backgroundColor: colors.custom_card },
-  // Sits on the bottom bar's own colour, right above it: the two ways on stand together.
-  shuffle: { paddingHorizontal: space.lg, paddingTop: 10, paddingBottom: 10, borderTopWidth: 1, borderTopColor: colors.custom_barLine, backgroundColor: colors.custom_bar },
 });

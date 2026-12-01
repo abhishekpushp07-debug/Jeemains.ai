@@ -9,6 +9,9 @@
 6. Take care of everything; do not rush; make it perfect.
 7. (2 Dec 2026, "sabse important golden rule") Answers to the owner: short and to the point, no wasted words.
 
+## Student Choice step 1 bar (2 Dec 2026)
+- Owner: "Random" must stand at the bottom beside "Sawaal chuno", both as choices (it sat in a strip above the bar and vanished until a chapter was ticked). `StepBar` (src/choice/parts.tsx) got an optional `alt` (second way on): count on top, then two equal buttons; without `alt` every other bar (step 2, Random screen, High Chance, Misfire mock) is exactly as before. /choice/pick passes `alt` = "Random sawaal" (testID `choice-pick-shuffle`, screen-reader "Random sawaal: bas ginti batao") only while the website's `bank.shuffle` is on; both buttons off until a chapter is ticked. Check: `python3 /app/tests/choice_pick_bar_check.py` (TEST 9000004282, read-only) — 22/22 at 390 and 340.
+
 ## Android R8 (2 Dec 2026) — Google Play "DEX code optimization: Obfuscation 1%", fix by Feb 2027
 - Owner gave full authority. `frontend/app.config.js`: `enableMinifyInReleaseBuilds: true` (was forced false since the 18 Nov failed build), `enableShrinkResourcesInReleaseBuilds: false` kept (not part of Google's code check; riskier), `extraProguardRules` = two narrow keeps (RoomDatabase / InputMerger no-arg constructors, expo/expo#52173, AGP 9 strict R8), and a tiny `withGradleProperties` plugin setting `org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m` (R8 heap).
 - Deployer agent (read-only): Emergent's pipeline does not touch gradle.properties / ProGuard; the R8 compile runs on EAS; the 18 Nov failure log is only on the Expo build page (not reachable from here).

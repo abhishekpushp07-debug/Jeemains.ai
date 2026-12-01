@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MathText } from "@/src/components/MathText";
 import { Glyph } from "@/src/components/Glyph";
 import { Pill } from "@/src/components/design";
-import { Press, T } from "@/src/components/ui";
+import { Press, T, type IconName } from "@/src/components/ui";
 import { colors, space, subjectColor } from "@/src/theme";
 import { useCached } from "@/src/useCached";
 import { Bank, Counts, Question, SHORT, SUBJECTS, Stem, getBank, paperMinutes, splitMinutes, timeLabel, totalOf } from "./api";
@@ -74,14 +74,29 @@ export function Makeup({ counts, bank, testID }: { counts: Counts; bank: Bank; t
 }
 
 /** The bar at the bottom of a step: what is chosen so far on the left, the way on at the right. */
-export function StepBar({ big, small, label, onPress, disabled, testID }: { big: string; small: string; label: string; onPress: () => void; disabled?: boolean; testID: string }) {
+/** `alt` = a second way on, standing beside the main one, both as wide, under the count (Student Choice's "Random sawaal"
+ *  next to "Sawaal chuno", the owner, 2 Dec 2026); both are off together while `disabled`. Without it the bar is as it was. */
+export function StepBar({ big, small, label, onPress, disabled, testID, alt }: {
+  big: string; small: string; label: string; onPress: () => void; disabled?: boolean; testID: string;
+  alt?: { label: string; icon: IconName; onPress: () => void; testID: string; accessibilityLabel?: string };
+}) {
   const insets = useSafeAreaInsets();
-  return <View testID={testID} style={[styles.bar, { paddingBottom: insets.bottom + 10 }]}>
-    <View style={{ flex: 1, minWidth: 0 }}>
-      <T testID={`${testID}-count`} w="heavy" size={16} numberOfLines={2}>{big}</T>
-      <T testID={`${testID}-note`} size={12} color={colors.muted} numberOfLines={1}>{small}</T>
+  const note = <View style={alt ? null : { flex: 1, minWidth: 0 }}>
+    <T testID={`${testID}-count`} w="heavy" size={16} numberOfLines={2}>{big}</T>
+    <T testID={`${testID}-note`} size={12} color={colors.muted} numberOfLines={1}>{small}</T>
+  </View>;
+  const go = <Pill testID={`${testID}-go`} kind="brand" label={label} iconRight="arrow-right" disabled={disabled} onPress={onPress} style={[alt && styles.half, disabled && styles.off]} />;
+  if (alt) return <View testID={testID} style={[styles.bar, styles.stack, { paddingBottom: insets.bottom + 10 }]}>
+    {note}
+    <View style={styles.ways}>
+      <Pill testID={alt.testID} kind="outline" icon={alt.icon} label={alt.label} accessibilityLabel={alt.accessibilityLabel} disabled={disabled}
+        onPress={alt.onPress} style={[styles.half, disabled && styles.off]} />
+      {go}
     </View>
-    <Pill testID={`${testID}-go`} kind="brand" label={label} iconRight="arrow-right" disabled={disabled} onPress={onPress} style={disabled ? styles.off : undefined} />
+  </View>;
+  return <View testID={testID} style={[styles.bar, { paddingBottom: insets.bottom + 10 }]}>
+    {note}
+    {go}
   </View>;
 }
 
@@ -102,4 +117,8 @@ const styles = StyleSheet.create({
   minutes: { width: 86, textAlign: "right" },
   bar: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.custom_barLine, backgroundColor: colors.custom_bar },
   off: { opacity: 0.4 },
+  stack: { flexDirection: "column", alignItems: "stretch", gap: 10 },
+  ways: { flexDirection: "row", gap: space.sm },
+  // Both as wide: the same 1 px border on both (the brand one's is its own colour), and room for "Random sawaal" on a 340 phone.
+  half: { flex: 1, minWidth: 0, borderWidth: 1, paddingHorizontal: 8, gap: 4 },
 });
