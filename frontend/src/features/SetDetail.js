@@ -62,7 +62,7 @@ export default function SetDetail() {
   const key = useRef(null);
   const autoStarted = useRef(false);
   const choice = s?.test_kind === 'choice', misfire = s?.test_kind === 'misfire', high = s?.test_kind === 'high_chance', matched = s?.test_kind === 'matched', own = choice || misfire || high || matched, tp = !!s?.test_pass;
-  const returnTo = safeExamReturn(location.state?.returnTo, s ? tp ? '/test-pass' : choice ? '/choice' : matched ? '/matched' : misfire ? '/misfire?tab=mock' : high ? '/high-chance' : s.series_id ? seriesPath(s.series_id) : s.catalog_path ? s.catalog_path+((s.chapter_book_id||s.test_kind==='chapter')&&s.chapter_subject?'?subject='+encodeURIComponent(s.chapter_subject):'') : examPath(s.exam)+(s.chapter_book_id||s.test_kind==='chapter'?'/chapters'+(s.chapter_subject?'?subject='+encodeURIComponent(s.chapter_subject):''):s.test_kind==='pyq'?'/pyq':'/mocks') : '/home');
+  const returnTo = tp ? '/test-pass' : safeExamReturn(location.state?.returnTo, s ? choice ? '/choice' : matched ? '/matched' : misfire ? '/misfire?tab=mock' : high ? '/high-chance' : s.series_id ? seriesPath(s.series_id) : s.catalog_path ? s.catalog_path+((s.chapter_book_id||s.test_kind==='chapter')&&s.chapter_subject?'?subject='+encodeURIComponent(s.chapter_subject):'') : examPath(s.exam)+(s.chapter_book_id||s.test_kind==='chapter'?'/chapters'+(s.chapter_subject?'?subject='+encodeURIComponent(s.chapter_subject):''):s.test_kind==='pyq'?'/pyq':'/mocks') : '/home');
   useEffect(() => {
     const controller = new AbortController();
     setS(null); setError('');

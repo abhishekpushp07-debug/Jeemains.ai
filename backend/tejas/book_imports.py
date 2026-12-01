@@ -91,7 +91,7 @@ async def create(body:UploadInput,bg:BackgroundTasks,u=Depends(owner)):
     try:await db.tejas_books.insert_one(book.to_mongo())
     except DuplicateKeyError:return await book_view(await load_book(id,u))
     await mark_replacing(dest,body.title)
-    await audit(u['id'],'Book upload initiated',id,f"Rights confirmed; destination {dest['exam_name']} › {dest['section_name']}; publication only on owner request")
+    await audit(u['id'],'Book upload initiated',id,f"Rights confirmed; destination {dest['exam_name']} › {dest['section_name']}; "+('High Chance: private tests made by themselves, joined on the owner\'s tap' if hc else 'publication only on owner request'))
     return await book_view(book)
 
 

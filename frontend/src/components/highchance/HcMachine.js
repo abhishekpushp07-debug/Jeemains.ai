@@ -57,7 +57,7 @@ export function MachineTests({d,subject,short,tests,onPage}){
  const [busy,setBusy]=useState('');
  async function add(id){setBusy(id);try{const r=await post(`/admin/high-chance/jee-main/${subject}/add-test`,{set_id:id,expected_revision:d.revision});toast.success(r.message);onPage(r);}catch(e){toast.error(e.message,{duration:10000});}finally{setBusy('');}}
  return tests.length?<ul className="hc-admin-uploads" data-testid="hc-admin-tests">{tests.map(x=><li key={x.id} data-testid={'hc-admin-test-'+x.id}>
-   <span><b>{x.title}</b> · {SET[x.status]||x.status} · {x.count} sawaal{x.added?` · ${x.added} list mein`:''}</span>
+   <span><b>{x.title}</b>{x.book_series_title?` · ${x.book_series_title}`:''} · {SET[x.status]||x.status} · {x.count} sawaal{x.added?` · ${x.added} list mein`:''}</span>
    <span className="hc-admin-actions">{x.added<x.count&&<button type="button" disabled={!!busy} onClick={()=>add(x.id)} data-testid={'hc-admin-test-add-'+x.id}>{busy===x.id?<Loader2 size={14} className="spin"/>:<Plus size={14}/>}List mein jodo</button>}</span></li>)}</ul>
   :<p className="ch-muted" data-testid="hc-admin-tests-none">{short} ki PDF ka koi test abhi nahi bana. Upar PDF upload kijiye.</p>;
 }

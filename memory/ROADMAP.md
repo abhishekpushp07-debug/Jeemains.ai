@@ -1,3 +1,10 @@
+## 2026-12-01 (15:30 UTC): six pockets DONE on the PREVIEW (not deployed): TEST copy marks + exclusions + back link, Score 200 tags, app reply 07, High Chance's own PDF upload. Next:
+- P0: owner writes `deploy`; then on live: Admin → Students → 7004186276 "Test account lagao" + "Aage ke AITS"; High Chance → subject → "PDF upload karo" with the real PDFs → "List mein jodo".
+- P0: owner presses Save to GitHub so the app reads handoff/website_to_app/06_TEST_PASS_AITS.md and 07_JAWAB_1DEC.md.
+- P1 (app): read `test_pass` instead of the `testpass-` id; nothing to do for High Chance.
+- Open: Wing Fire WF-06-23 (597 vs 598) gallery review; Score 200 real banks + DNA files upload by owner; get_ready_iso188 "book-mock set built" (pre-existing). Old uploads already joined to High Chance from other machine tests (if any on live) stay in the list until the owner removes them.
+
+
 ## 2026-12-01 (08:30 UTC): "Aage ke AITS" DONE on the PREVIEW (not deployed). Next for it:
 - P0: owner writes `deploy` → owner marks 7004186276 "Test account lagao" + "Aage ke AITS" on live → account opens jeelive.ai/test-pass.
 - P1: app side: small "Aage ke AITS" screen per handoff/website_to_app/06_TEST_PASS_AITS.md (show only when GET /api/test-pass/aits is 200).

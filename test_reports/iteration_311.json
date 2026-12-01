@@ -1,0 +1,27 @@
+{
+  "iteration": 311,
+  "date": "2026-12-01",
+  "written_by": "main agent (the testing agent hit its time limit before writing this file; its forced summary is recorded below)",
+  "scope": "Pockets 1-6 of 1 Dec: TEST copy marks + exclusions + Back to Aage ke AITS; Score 200 tags; app reply docs; High Chance's own PDF upload through the main upload machine (private tests, only own uploads listed).",
+  "safety": "Isolated tejas_isolated_* DBs only, one suite at a time through tests/runners/solo.sh, storage and AI mocked, no preview DB or real account touched.",
+  "testing_agent_results": {
+    "rerun": {"hc_upload311": "32/32", "test_pass_marks310": "33/33", "t200_tags310": "bloodline 10/10, wingfire 10/10", "high_chance_iso277": "135/135", "book_publishing_iso170": "105/105", "test_pass309": "27/27", "test_pass_t1_309": "19/19", "t200_iso306": "55/55"},
+    "new": {"hc_upload_t1_311.py": "28/28", "ui_hc_t1_311.py": "15/15 (real browser upload of a synthetic PDF -> private test -> List mein jodo)", "ui_tp_t1_311.py": "8/8 (player exit and result page go to /test-pass)"},
+    "docs": "07_JAWAB_1DEC.md and 06_TEST_PASS_AITS.md match the code",
+    "critical_bugs": [],
+    "low_priority_findings": [
+      "SetDetail: a returnTo state could win over /test-pass on a TEST copy -> FIXED (tp always /test-pass)",
+      "Audit text 'publication only on owner request' on High Chance books -> FIXED",
+      "High Chance test titles like 'Mock 1' look like AITS -> FIXED (PDF name shown next to the title)",
+      "'List mein jodo' stays when skipped questions have no words/picture (old behaviour, unchanged)",
+      "hc-admin-refresh repeats per subject panel (only one panel renders at a time, unchanged)",
+      "High Chance books also appear in /api/admin/books (intended)",
+      "GET /api/question-tags/{id} has no login (existing design, unchanged)"
+    ]
+  },
+  "main_agent_results": {
+    "regressions": {"tags_made_iso304": "29/29", "misfire_iso240": "115/115", "choice_iso229": "91/91", "chapter_iso275": "41/41", "structure_iso173": "133/133", "pockets_iso305": "30/30", "get_ready_iso188": "35/36 (book-mock set built :: held, pre-existing since 2026-11-25)", "hc_machine308": "superseded by the owner's choice (4 old-contract checks fail on purpose)"},
+    "ui": {"ui_hc277": "48/48 desk + 390 px", "ui_tp309": "22/22 desk + 390 px"}
+  },
+  "retest_needed": false
+}

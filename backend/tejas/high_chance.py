@@ -383,9 +383,10 @@ OWN = {'exam': 'JEE Main', 'is_deleted': {'$ne': True}, 'status': {'$nin': ['wit
 async def machine_tests_of(subject):
     """Private tests the main upload machine made from this subject's own High Chance PDFs. No other test (AITS, mocks) is offered here."""
     rows = db.tejas_sets.aggregate([{'$match': {**OWN, 'high_chance_upload': subject}}, {'$sort': {'created_at': -1}}, {'$limit': 60},
-                              {'$project': {'_id': 0, 'id': 1, 'title': 1, 'status': 1, 'created_at': 1, 'count': {'$size': {'$filter': {
+                              {'$project': {'_id': 0, 'id': 1, 'title': 1, 'book_series_title': 1, 'status': 1, 'created_at': 1, 'count': {'$size': {'$filter': {
                                   'input': '$questions', 'cond': {'$eq': ['$$this.subject', subject]}}}}}}])
-    return [{**r, 'title': (r.get('title') or '')[:120], 'added': await items.count_documents({'import_id': r['id'], 'subject': subject})} async for r in rows]
+    return [{**r, 'title': (r.get('title') or '')[:120], 'book_series_title': (r.get('book_series_title') or '')[:120],
+             'added': await items.count_documents({'import_id': r['id'], 'subject': subject})} async for r in rows]
 
 
 async def machine_books_of(subject):

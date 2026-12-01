@@ -6,6 +6,12 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
+## Status — 2026-12-01 (15:30 UTC): six pockets BUILT on the PREVIEW (isolated tests only; NOT deployed). Newest block.
+- TEST copy: `test_pass: true` + `result_release: 'immediate'` on paper/attempt/result; out of every ordinary list and count; "Back to Aage ke AITS" -> /test-pass.
+- Score 200 tags via /api/question-tags (skill = largest F01–F05, owner's choice).
+- High Chance: its own "PDF upload karo" per subject (Chapter-wise or Mock-wise) through the main upload machine; tests private to High Chance; only its own uploads are offered ("List mein jodo", one tap). Details: CHANGELOG 2026-12-01 15:30.
+
+
 ## Status — 2026-12-01 (08:30 UTC): "Aage ke AITS" (owner's Route 2, AITS only, NOT Score 200) BUILT on the PREVIEW (isolated tests only; NOT deployed). Newest block.
 - Owner's ask: his test phone account 7004186276 (on live) should give UPCOMING All India days early, as a private "TEST · ..." copy; real paper, day, window, schedule, other students, ranks unchanged. App: needs its own small screen (contract: handoff/website_to_app/06_TEST_PASS_AITS.md).
 - Built: backend/tejas/test_pass.py (GET /api/test-pass/aits, POST /api/test-pass/aits/{date}, owner POST/DELETE /api/admin/students/{id}/test-pass); page /test-pass (features/TestPass.js, testpass.css); Admin → Students "Aage ke AITS" / "Aage ke AITS hatao" (only on a Test account). Copy gate in structure.hidden_from() (only the maker's account, only while both marks stay); copies hidden from catalogue lists (catalog.available); "Test account hatao" also clears the pass.
