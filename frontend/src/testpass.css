@@ -1,0 +1,23 @@
+/* /test-pass: the owner's test account takes upcoming All India days as private copies. */
+.tp-page{max-width:760px;margin:0 auto;padding:28px 18px 120px;color:#141414}
+.tp-back{display:flex;width:max-content;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#555;transition:color .2s}
+.tp-back:hover{color:#141414}
+.tp-kick{display:flex;align-items:center;gap:6px;margin:26px 0 6px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#b4231b}
+.tp-page h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.tp-lead{margin:10px 0 22px;max-width:560px;font-size:14px;line-height:1.55;color:#555}
+.tp-err{margin:12px 0;padding:10px 14px;border-radius:12px;background:#fdeceb;color:#9b1c14;font-size:14px}
+.tp-note{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#777}
+.tp-days{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tp-day{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #ececec;border-radius:16px;background:#fff;transition:transform .2s,box-shadow .2s}
+.tp-day:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.05)}
+.tp-day.is-archive,.tp-day.is-ended{opacity:.7}
+.tp-num{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#141414;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.tp-main{flex:1;min-width:0}
+.tp-main b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-main small{display:block;margin-top:2px;font-size:12.5px;color:#777}
+.tp-btn{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;border:0;background:#141414;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;transition:background-color .2s,transform .15s}
+.tp-btn:hover{background:#b4231b;transform:translateY(-1px)}
+.tp-btn:disabled{opacity:.6;cursor:wait}
+.tp-btn.ghost{background:transparent;color:#141414;border:1.5px solid #141414}
+.tp-btn.ghost:hover{background:#141414;color:#fff}
+@media (max-width:480px){.tp-day{flex-wrap:wrap}.tp-main{flex-basis:calc(100% - 58px)}.tp-day>.tp-btn,.tp-day>.tp-note{margin-left:58px}}

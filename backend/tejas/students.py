@@ -18,6 +18,7 @@ class StudentRecord(BaseDocument):
     blocked_at: float | None = None
     test_account: bool = False
     review_account: bool = False
+    test_pass: bool = False
     deleted_at: float | None = None
     purge_after: float | None = None
     purged_at: float | None = None
@@ -32,6 +33,7 @@ class StudentView(BaseModel):
     blocked_at: float | None = None
     test_account: bool = False
     review_account: bool = False
+    test_pass: bool = False
     deleted_at: float | None = None
     purge_after: float | None = None
     purged: bool = False
@@ -51,12 +53,12 @@ async def list_students(response: Response, page: int = Query(1, ge=1, le=10000)
     digits = re.sub(r'[^+0-9]', '', q)
     query = {'phone': {'$regex': re.escape(digits)}} if digits else {}
     total = await db.tejas_phone_profiles.count_documents(query)
-    records = await db.tejas_phone_profiles.find(query, {'id': 1, 'phone': 1, 'pin_version': 1, 'display_name': 1, 'blocked_at': 1, 'test_account': 1, 'review_account': 1, 'deleted_at': 1, 'purge_after': 1, 'purged_at': 1}).sort([('phone', 1), ('id', 1)]).skip((page - 1) * 50).limit(50).to_list(50)
+    records = await db.tejas_phone_profiles.find(query, {'id': 1, 'phone': 1, 'pin_version': 1, 'display_name': 1, 'blocked_at': 1, 'test_account': 1, 'review_account': 1, 'test_pass': 1, 'deleted_at': 1, 'purge_after': 1, 'purged_at': 1}).sort([('phone', 1), ('id', 1)]).skip((page - 1) * 50).limit(50).to_list(50)
     items = []
     for raw in records:
         record = StudentRecord.from_mongo(raw)
         items.append(StudentView(id=record.profile_id, phone=record.phone, pin_version=record.pin_version, display_name=record.display_name,
-                                 blocked=bool(record.blocked_at), blocked_at=record.blocked_at, test_account=record.test_account, review_account=record.review_account,
+                                 blocked=bool(record.blocked_at), blocked_at=record.blocked_at, test_account=record.test_account, review_account=record.review_account, test_pass=record.test_pass,
                                  deleted_at=record.deleted_at, purge_after=record.purge_after, purged=bool(record.purged_at)))
     await audit(u['id'], 'student_directory_read', 'student_directory')
     return StudentList(items=items, total=total, page=page, pages=max(1, math.ceil(total / 50)))

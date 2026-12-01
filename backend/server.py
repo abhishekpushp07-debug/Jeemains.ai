@@ -87,6 +87,7 @@ from tejas import (
 from tejas.db import indexes, client
 from tejas import question_tags, class_levels, rank_details, high_chance, question_versions, shift_papers, matched_publish
 from tejas import t200_admin, t200_student
+from tejas import test_pass
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
 
@@ -382,6 +383,7 @@ for module in [
     matched_publish,
     t200_admin,
     t200_student,
+    test_pass,
 ]:
     app.include_router(module.router)
 

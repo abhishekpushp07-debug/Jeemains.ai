@@ -344,6 +344,8 @@ def install_contracts(app):
     from .book_replace import CONTRACTS as REPLACE, MODELS as REPLACE_MODELS
     from .t200_admin import CONTRACTS as T200A, MODELS as T200A_MODELS
     from .t200_student import CONTRACTS as T200S, MODELS as T200S_MODELS
+    from .test_pass import CONTRACTS as PASS
+    SPEC.update(PASS)
     SPEC.update(T200A)
     MODELS.update(T200A_MODELS)
     SPEC.update(T200S)

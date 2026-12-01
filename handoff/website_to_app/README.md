@@ -10,6 +10,8 @@ Website ki taraf se app ke liye ek jagah poori jaankari. Sab kuch website **PREV
 | `02_TAGS_LEVEL_FORMAT.md` | Tags, level, highlight cards aur Matched ke dhaanche; har field kahan se aata hai. |
 | `03_OWNER_FAISLE_30NOV.md` | 30 Nov ke Owner ke faisle, aur app ke 30 Nov shaam ke jawab ke baad kya tay hua. |
 | `04_FEATURE_SYNC_CHECKLIST.md` | Har feature: website par kya hai, app ko kya dekhna hai. |
+| `05_SCORE200_CONNECTION.md` | Score 200 (Bloodline, Wing Fire): website aur app ke field. |
+| `06_TEST_PASS_AITS.md` | "Aage ke AITS": Owner ke test account ka private AITS test, uske door aur app ka chhota screen. |
 | `excel_namune/` | 5 khaali Excel namune (Source A, Source B, badle 150, High chance tags, Jan Attempt / NTA level) aur `COLUMNS.md` (har column). |
 | `namuna/` | Website ke apne code ke asli jawab (JSON), alag test database mein bane. |
 

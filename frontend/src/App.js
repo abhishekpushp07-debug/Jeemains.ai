@@ -46,6 +46,7 @@ const StudentChoice = lazy(() => import('./features/StudentChoice'));
 const HighChance = lazy(() => import('./features/HighChance'));
 const Score200Hub = lazy(() => import('./features/score200/Score200Hub'));
 const Score200Series = lazy(() => import('./features/score200/Score200Series'));
+const TestPass = lazy(() => import('./features/TestPass'));
 const PyqCatalogue = lazy(() => import('./features/PyqCatalogue'));
 const AttemptPapers = lazy(() => import('./features/AttemptPapers'));
 const LiveSeries = lazy(() => import('./features/LiveSeries'));
@@ -184,6 +185,7 @@ function Shell() {
             <Route path="/high-chance" element={<Protected><HighChance /></Protected>} />
             <Route path="/score-200" element={<Protected><Score200Hub /></Protected>} />
             <Route path="/score-200/:series" element={<Protected><Score200Series /></Protected>} />
+            <Route path="/test-pass" element={<Protected><TestPass /></Protected>} />
             <Route path="/matched" element={<Matched />} />
             <Route path="/matched/:sid" element={<Matched />} />
             <Route path="/my-tests" element={<Navigate to="/profile" replace />} />
