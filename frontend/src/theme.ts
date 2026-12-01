@@ -316,10 +316,11 @@ const dark = {
   // Score 200 page's "Raktbhoomi" (battlefield) background: blood red at the top to near black, faint steel blades, embers.
   custom_warTop: "#3E040B", custom_warMid: "#1C0206", custom_warBottom: "#080103", custom_warGlow: "rgba(227,19,47,0.38)",
   custom_warBlade: "rgba(255,208,214,0.075)", custom_warEmber: "#FF5A3C", custom_warEmberHot: "#FFC08A",
-  // BITSAT's card on that page, "Shaahi Baingani" (a target and a rocket arrow): plum-black top-left → royal purple →
-  // violet, with royal gold; Light = the arrow's shaft, Ink = the dark ink on gold.
-  custom_btNight: "#13051F", custom_btDeep: "#3B0E66", custom_btMid: "#6A27C9", custom_btBright: "#A35BFF", custom_btGold: "#FFCF5C",
-  custom_btLight: "#EBDDFF", custom_btFlame: "#FF9A3C", custom_btInk: "#1F0838", custom_btLine: "rgba(196,150,255,0.45)",
+  // BITSAT's card on that page, "Neeli Bijli" (a target and a rocket arrow): navy-black top-left → deep navy → ocean
+  // blue, with electric cyan; Accent = its bright ice-cyan (tab, line, target, button), Light = the arrow's shaft,
+  // Ink = the dark ink on the ice-cyan button.
+  custom_btNight: "#020C1A", custom_btDeep: "#06305A", custom_btMid: "#0A6EA8", custom_btBright: "#22D3EE", custom_btAccent: "#7DF3FF",
+  custom_btLight: "#DDFBFF", custom_btFlame: "#FF9A3C", custom_btInk: "#021826", custom_btLine: "rgba(34,211,238,0.45)",
 };
 
 export type ThemeColors = typeof dark;
