@@ -15,11 +15,12 @@ SER = Path(pattern=r'^(bloodline|wingfire)$')
 
 class MakePaper(Payload):
     mock: int | None = Field(default=None, ge=1, le=24)
+    request_key: str | None = Field(default=None, min_length=8, max_length=80, pattern=r'^[A-Za-z0-9_-]+$')
 
 
 CONTRACTS = {'t200_student.home': ('any_session_open_series_metadata_only', 'normal', 'read'),
              't200_student.series_page': ('own_student_score200_attempts_and_papers', 'normal', 'read'),
-             't200_student.make_weightage': ('own_student_weightage_paper_rate_limited', 'normal', 'not_idempotent_new_paper')}
+             't200_student.make_weightage': ('own_student_weightage_paper_rate_limited', 'normal', 'request_key_same_paper')}
 MODELS = {'t200_student.make_weightage': MakePaper}
 
 
@@ -71,7 +72,7 @@ async def series_page(series: str = SER, u=Depends(current)):
 @router.post('/{series}/weightage')
 async def make_weightage(body: MakePaper, series: str = SER, u=Depends(current)):
     try:
-        return await P.make_for(u, series, body.mock)
+        return await P.make_for(u, series, body.mock, body.request_key)
     except LookupError as e:
         raise HTTPException(404, str(e)) from None
     except PermissionError as e:

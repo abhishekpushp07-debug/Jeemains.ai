@@ -42,6 +42,10 @@ async def owner_walk(op, size, open_now):
     rows = op.locator('[data-testid^="hc-admin-item-text-"]')
     say(f'{size}: owner: the Physics list shows 12 questions with chapter, key and level', await rows.count() == 12 and 'TEST Kinematics' in await txt(op, 'hc-admin-list')
         and 'key A' in await txt(op, 'hc-admin-list') and 'score 20' in await txt(op, 'hc-admin-list'), (await rows.count()))
+    say(f'{size}: owner: "Upload machine ke tests" panel with the link to the main upload machine, old upload form gone',
+        await O('hc-admin-machine').count() >= 1 and await O('hc-admin-machine-open').count() >= 1 and await O('hc-admin-upload-send').count() == 0
+        and await O('hc-admin-machine-open').first.get_attribute('href') == '/super-admin/exam/jee-main', await O('hc-admin-machine').count())
+
     await op.screenshot(path=f'{SS}/{size}_owner.jpg', quality=40, type='jpeg')
     if size == 'mob':
         await overflow(op, size + ' owner High chance')

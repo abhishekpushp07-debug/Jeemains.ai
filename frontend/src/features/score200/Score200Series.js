@@ -1,5 +1,5 @@
-// Score 200 series page (Bloodline / WingFire): the 24 original mocks in order and the student's own "fresh paper" (weightage) papers.
-import React,{useCallback,useEffect,useState} from 'react';
+// Score 200 series page (Bloodline / WingFire): the 24 original mocks in order and the student's own Weightage Precised Mocks.
+import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {Navigate,useNavigate,useParams} from 'react-router-dom';
 import {ChevronLeft,Loader2} from 'lucide-react';
 import {api,post} from '../../lib/api';
@@ -9,6 +9,8 @@ import {Art,LOOK,MockRow,Stats,WhyBox,rowState} from './parts';
 import '../../score200.css';
 
 const SERIES=['bloodline','wingfire'];
+const pad=n=>String(n).padStart(2,'0');
+const phaseParts=label=>{const [range,name]=label.split(' · ');return {range,name:name||''};};
 
 function Hero({s,look,onBack}){
  return <section className="s2-hero" data-testid="s2-hero"><Art series={s}/><div className="s2-hero-in">
@@ -20,51 +22,56 @@ function Hero({s,look,onBack}){
  </div></section>;
 }
 
-function Fresh({s,d,onMade}){
- const [mock,setMock]=useState(''),[busy,setBusy]=useState(false),[msg,setMsg]=useState('');
+// Weightage Precised Mocks: the student picks whose recipe (any Live mock); the server builds a new 75-question paper on it.
+function Weightage({s,d,look,next,onMade}){
+ const first=d.live_mocks.includes(next)?next:d.live_mocks[0];
+ const [mock,setMock]=useState(first),[busy,setBusy]=useState(false),[msg,setMsg]=useState('');const row=useRef(null),key=useRef(null);
+ const sel=d.live_mocks.includes(mock)?mock:first;
+ useEffect(()=>{const box=row.current,on=box?.querySelector('.on');if(on)box.scrollLeft=on.offsetLeft-box.clientWidth/2+on.offsetWidth/2;},[]);
  async function make(){
-  setBusy(true);setMsg('');
-  try{const r=await post(`/score200/${s}/weightage`,mock?{mock:Number(mock)}:{});onMade(r.paper_id);}
+  setBusy(true);setMsg('');key.current ||= crypto.randomUUID();
+  try{const r=await post(`/score200/${s}/weightage`,{mock:sel,request_key:key.current});key.current=null;onMade(r.paper_id);}
   catch(e){setMsg(e.message);}finally{setBusy(false);}
  }
  return <section className="s2-box" data-testid="s2-fresh">
-  <p className="s2-kick">Fresh paper</p><h2>New questions, same recipe.</h2>
-  <p>A new 75-question paper made on one of the 24 mocks' recipes: the same chapters and score mix, other questions.</p>
-  {d.live_mocks.length>1&&<select className="s2-pick" value={mock} onChange={e=>setMock(e.target.value)} aria-label="Recipe" data-testid="s2-fresh-recipe">
-   <option value="">Any open mock's recipe</option>{d.live_mocks.map(n=><option key={n} value={n}>Like Mock {n}</option>)}</select>}
-  <button type="button" className="s2-cta" disabled={busy} onClick={make} data-testid="s2-fresh-make">{busy&&<Loader2 size={18} className="spin"/>}Make my paper</button>
+  <p className="s2-kick">Weightage Precised Mocks</p><h2>Create {look.name} mock</h2>
+  <p>A new 75-question paper on the recipe of the mock you pick: the same chapters, difficulty mix and figures, with the questions you have not seen first.</p>
+  <p className="s2-mini">Recipe of</p>
+  <div className="s2-recipes" ref={row} role="radiogroup" aria-label="Recipe of" data-testid="s2-fresh-recipes">{d.live_mocks.map(n=>
+   <button key={n} type="button" role="radio" aria-checked={n===sel} className={'s2-rchip'+(n===sel?' on':'')} onClick={()=>setMock(n)} data-testid={'s2-fresh-recipe-'+n}>{pad(n)}</button>)}</div>
+  <button type="button" className="s2-cta" disabled={busy} onClick={make} data-testid="s2-fresh-make">{busy&&<Loader2 size={18} className="spin"/>}Create my mock · Mock {pad(sel)} recipe</button>
   {msg&&<p className="s2-err" role="alert" data-testid="s2-fresh-error">{msg}</p>}
  </section>;
 }
 
 const Forge=()=><section className="s2-box s2-note" data-testid="s2-forge"><i/><p>The forge is hot. The mocks are being made on jeelive.ai; each one opens here by itself the day it is published.</p></section>;
 
-function MockList({d,back,now}){
- const rows=d.phases.flatMap(p=>p.mocks);
- const next=(rows.find(m=>m.open&&rowState(m,now)==='resume')||rows.find(m=>m.open&&rowState(m,now)==='start'))?.mock;
+function MockList({d,back,now,next}){
  return <section data-testid="s2-mocks"><p className="s2-label">The 24 mocks · in order</p>
-  {d.phases.map(p=><div key={p.label}><p className="s2-phase" data-testid={'s2-phase-'+p.label.slice(0,2)}>{p.label}</p>
-   {p.mocks.map(m=><MockRow key={m.mock} m={m} label={'Mock '+m.mock} sub="75 Qs · 3 hrs" tile={String(m.mock).padStart(2,'0')} next={m.mock===next}
-    offset={d.offset} now={now} back={back} testId={'s2-mock-'+m.mock}/>)}</div>)}
+  {d.phases.map((p,i)=>{const {range,name}=phaseParts(p.label);return <div key={p.label}>
+   {i>0&&<p className="s2-phase-head" data-testid={'s2-phase-'+(i+1)}>Phase {i+1} · {name}<span>{range}</span></p>}
+   {p.mocks.map(m=><MockRow key={m.mock} m={m} label={'Mock '+m.mock} sub={'75 Qs · 3 hrs · '+name} tile={pad(m.mock)} next={m.mock===next}
+    offset={d.offset} now={now} back={back} testId={'s2-mock-'+m.mock}/>)}</div>;})}
  </section>;
 }
 
-const Papers=({d,back,now})=>d.weightage.length>0&&<section data-testid="s2-papers"><p className="s2-label">Your fresh papers</p>
- {d.weightage.map(p=><MockRow key={p.paper_id} m={{...p,open:true}} label={'Paper #'+p.number} sub={`Like Mock ${p.mock} · 75 Qs · 3 hrs`} tile={'P'+p.number}
+const Papers=({d,back,now})=>d.weightage.length>0&&<section data-testid="s2-papers"><p className="s2-label">Your Weightage Precised Mocks</p>
+ {d.weightage.map(p=><MockRow key={p.paper_id} m={{...p,open:true}} label={'Weightage Precised Mock #'+p.number} sub={`Mock ${pad(p.mock)} recipe · 75 Qs · 3 hrs`} tile={'W'+p.number}
   offset={d.offset} now={now} back={back} testId={'s2-paper-'+p.number}/>)}</section>;
 
 function Body({s,d,nav}){
  const look=LOOK[s],back='/score-200/'+s,now=Date.now()/1000+d.offset;
- const rows=d.phases.flatMap(p=>p.mocks).filter(m=>m.mine);
+ const all=d.phases.flatMap(p=>p.mocks),rows=all.filter(m=>m.mine);
+ const next=(all.find(m=>m.open&&rowState(m,now)==='resume')||all.find(m=>m.open&&rowState(m,now)==='start'))?.mock;
  const done=rows.filter(m=>rowState(m,now)==='result').length;
  const bests=rows.map(m=>m.mine.best).filter(x=>x!=null);
  return <div className="s2-wrap">
   <WhyBox look={look} testId="s2-why"/>
   <Stats done={done} best={bests.length?Math.max(...bests):null} look={look}/>
-  {d.weightage_on&&<Fresh s={s} d={d} onMade={id=>nav('/sets/'+id,{state:{returnTo:back}})}/>}
+  {d.weightage_on&&d.live_mocks.length>0&&<Weightage s={s} d={d} look={look} next={next} onMade={id=>nav('/sets/'+id,{state:{returnTo:back}})}/>}
   {!d.live_mocks.length&&<Forge/>}
   <Papers d={d} back={back} now={now}/>
-  <MockList d={d} back={back} now={now}/>
+  <MockList d={d} back={back} now={now} next={next}/>
  </div>;
 }
 

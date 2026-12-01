@@ -66,7 +66,7 @@ def _num(v):
         return None
 
 
-def item_record(series, qid, p, rec, problems):
+def item_record(series, qid, p, rec, problems, machine=''):
     """One normalized item from its PDF reading p and its DNA record rec (None while the Bloodline workbook has not come)."""
     _, mock, pos = qid_parts(qid)
     reasons, notes = [], []
@@ -83,6 +83,8 @@ def item_record(series, qid, p, rec, problems):
         hold('missing', 'Text file mein yeh ID nahi mili.')
     for x in problems:
         hold('crop', x)
+    if machine and p:
+        hold('machine', f'Original upload machine ka cut alag: {machine}.')
     subject = p.get('subject') or subject_of(pos)
     if subject != subject_of(pos):
         hold('stem', f'Subject {subject} ID ki jagah ({subject_of(pos)}) se nahi milta.')
@@ -219,8 +221,8 @@ def map_check(series, recipe, printed):
     return out
 
 
-def reconcile(series, pdf, meta):
-    """Every item accounted for, plus the release-level report."""
+def reconcile(series, pdf, meta, machine=None):
+    """Every item accounted for, plus the release-level report. machine: {qid: '' or why} from the main machine's own cut (None: it did not run)."""
     items_pdf, rec = pdf['items'], (meta or {}).get('items') or {}
     ids = sorted(set(items_pdf) | set(rec) | {q for rows in pdf['locator'].values() for _, q, _ in rows})
     probs = defaultdict(list)
@@ -229,7 +231,8 @@ def reconcile(series, pdf, meta):
         if m:
             probs[m.group(1)].append(x)
     prefix = 'BL' if series == 'bloodline' else 'WF'
-    items = [item_record(series, q, items_pdf.get(q), rec.get(q) if meta else None, probs.get(q, [])) for q in ids if q.startswith(prefix + '-')]
+    items = [item_record(series, q, items_pdf.get(q), rec.get(q) if meta else None, probs.get(q, []), (machine or {}).get(q, ''))
+             for q in ids if q.startswith(prefix + '-')]
     stray = [q for q in ids if not q.startswith(prefix + '-')]
     by_mock = defaultdict(list)
     for it in items:
@@ -261,7 +264,9 @@ def reconcile(series, pdf, meta):
                'expected': exp, 'bands': dict(Counter(x['band'] for x in items)), 'bins': dict(Counter(x['bin'] for x in items)),
                'formats': dict(Counter(x['format'] for x in items)), 'notes': dict(Counter(n['kind'] for x in items for n in x['notes'])),
                'reasons': dict(Counter(r['kind'] for x in items for r in x['reasons'])), 'stray': stray[:20], 'pages': pdf['pages'],
-               'dna': (meta or {}).get('kind'), 'mock_issues': sum(len(m['issues']) for m in mocks.values())}
+               'dna': (meta or {}).get('kind'), 'mock_issues': sum(len(m['issues']) for m in mocks.values()),
+               'machine': None if machine is None else {'cut': len(machine), 'agree': sum(not v for v in machine.values()), 'differ': sum(bool(v) for v in machine.values())}}
+    mc = summary['machine']
     checks = [('1,800 alag Question ID', summary['distinct'] == 1800, summary['distinct']),
               ('24 published mock, har ek 75', summary['mocks'] == 24, summary['mocks']),
               ('Har subject 600', all(summary['by_subject'].get(s) == 600 for s in SUBJECTS), summary['by_subject']),
@@ -271,6 +276,8 @@ def reconcile(series, pdf, meta):
               (f"Figure credited {exp['credited']}", summary['credited'] == exp['credited'], summary['credited']),
               ('Band split ' + ' / '.join(map(str, exp['bands'])), [summary['bands'].get(b[0], 0) for b in BANDS[series]] == exp['bands'],
                [summary['bands'].get(b[0], 0) for b in BANDS[series]]),
-              ('Mock map = sawaal (har mock)', summary['mock_issues'] == 0, summary['mock_issues'])]
+              ('Mock map = sawaal (har mock)', summary['mock_issues'] == 0, summary['mock_issues']),
+              ('Original machine ka cut = Score 200 cut (har sawaal)', bool(mc) and mc['differ'] == 0 and mc['cut'] == len(items_pdf),
+               'machine nahi chali' if not mc else f"{mc['agree']} mile, {mc['differ']} alag" + (': ' + ', '.join(sorted(q for q, v in machine.items() if v))[:300] if mc['differ'] else ''))]
     summary['checks'] = [{'name': n, 'ok': bool(ok), 'value': v} for n, ok, v in checks]
     return items, mocks, {'summary': summary, 'mocks': report_mocks}

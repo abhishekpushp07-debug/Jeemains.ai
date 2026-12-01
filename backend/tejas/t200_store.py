@@ -15,6 +15,7 @@ from starlette.concurrency import run_in_threadpool
 
 from .db import db, files, now
 from .t200_check import reconcile
+from .t200_machine import machine_cuts
 from .t200_meta import MetaError, read_meta
 from .t200_read import NAME, read_pdf
 
@@ -66,7 +67,7 @@ async def open_file(series, role, filename, size, sha, actor):
 async def file_view(f):
     got = sorted(await col('parts').distinct('n', {'file_id': f['_id'], 'data': {'$exists': True}})) if f['state'] == 'uploading' else []
     return {'id': f['_id'], 'series': f['series'], 'role': f['role'], 'filename': f['filename'], 'size': f['size'], 'sha256': f['sha256'], 'parts': f['parts'],
-            'chunk_size': CHUNK, 'state': f['state'], 'received_parts': got, 'say': f.get('say', ''), 'pages': f.get('pages')}
+            'chunk_size': CHUNK, 'state': f['state'], 'received_parts': got, 'say': f.get('say', ''), 'pages': f.get('pages'), 'items': f.get('items')}
 
 
 async def put_part(fid, n, data, sha):
@@ -167,7 +168,11 @@ async def run_import(iid):
         pdf = await run_in_threadpool(read_pdf, raw, step)
         if pdf['series'] != imp['series']:
             raise ValueError('PDF doosri series ka hai.')
-        items, mocks, report = await run_in_threadpool(reconcile, imp['series'], pdf, meta)
+        try:
+            machine = await run_in_threadpool(machine_cuts, raw, pdf['items'], step)
+        except Exception:  # noqa: BLE001  the release check then says the machine did not run; nothing is passed on its word
+            machine = None
+        items, mocks, report = await run_in_threadpool(reconcile, imp['series'], pdf, meta, machine)
         for k in range(0, len(items), 300):
             await col('import_items').bulk_write([UpdateOne({'_id': f"{iid}:{x['qid']}"}, {'$set': {**x, '_id': f"{iid}:{x['qid']}", 'import_id': iid}}, upsert=True)
                                                   for x in items[k:k + 300]], ordered=False)

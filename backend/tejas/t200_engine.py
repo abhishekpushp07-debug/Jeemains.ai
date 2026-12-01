@@ -44,6 +44,21 @@ def _splits(n, avail):
                     yield (a, b, c, d)
 
 
+def _route_ok(split, by_type):
+    """True when the split's questions can all sit on different routes (a slot of type t needs a route holding a type-t question)."""
+    slots, owner = [t for t, k in enumerate(split) for _ in range(k)], {}
+
+    def place(i, tried):
+        for r in by_type[slots[i]]:
+            if r not in tried:
+                tried.add(r)
+                if r not in owner or place(owner[r], tried):
+                    owner[r] = i
+                    return True
+        return False
+    return all(place(i, set()) for i in range(len(slots)))
+
+
 def _dp(cells, rng=None, want=(NUM, FIG)):
     """Per-cell type counts reaching exactly `want` (numerical, credited figures) at the least distance from the recipe's own
     placement; rng adds small noise so different feasible placements come up. None when no placement exists."""
@@ -52,7 +67,7 @@ def _dp(cells, rng=None, want=(NUM, FIG)):
     for cell in cells:
         nxt = {}
         for (num, fig), (cost, _) in states.items():
-            for split in _splits(cell['n'], cell['avail']):
+            for split in cell['splits']:
                 nn, ff = num + split[2] + split[3], fig + split[1] + split[3]
                 if nn > want[0] or ff > want[1]:
                     continue
@@ -98,10 +113,12 @@ def _cells(subject, recipe, pool):
     cells = []
     for a, b, n in r['cells']:
         cands = by.get((a, b), [])
-        avail = [0, 0, 0, 0]
+        avail, by_type = [0, 0, 0, 0], [set(), set(), set(), set()]
         for x in cands:
             avail[_type(x)] += 1
-        cells.append({'alloc': a, 'bin': b, 'n': n, 'cands': cands, 'avail': avail, 'ref_num': ref_num.get((a, b), 0), 'ref_fig': ref_fig.get((a, b), 0)})
+            by_type[_type(x)].add(x['route'] or x['qid'])
+        cells.append({'alloc': a, 'bin': b, 'n': n, 'cands': cands, 'avail': avail, 'ref_num': ref_num.get((a, b), 0), 'ref_fig': ref_fig.get((a, b), 0),
+                      'splits': [s for s in _splits(n, avail) if _route_ok(s, by_type)]})
     return cells
 
 
@@ -127,20 +144,34 @@ def shortage(subject, cells):
     return out
 
 
+def _route_room(c):
+    """How many questions a cell could still give under one-question-per-route (a question without a route counts alone)."""
+    return len({x['route'] for x in c['cands'] if x['route']}) + sum(1 for x in c['cands'] if not x['route'])
+
+
 def _pick_subject(subject, cells, rng, seen, reference, used_routes, chosen_shingles, sh):
     plan = _dp(cells, rng)
     if plan is None:
         return None, 'plan'
     picked = []
-    order = sorted(range(len(cells)), key=lambda i: sum(cells[i]['avail']) - cells[i]['n'] + rng.random())
+    # scarcest first: spare routes, then spare questions (a cell of 21 questions on 1 route must not lose that route to a roomier cell)
+    order = sorted(range(len(cells)), key=lambda i: (_route_room(cells[i]) - cells[i]['n'], sum(cells[i]['avail']) - cells[i]['n'] + rng.random()))
+    # how many cells still to be filled could use each route: take the least wanted route, keep the contested one for the cell that needs it
+    demand = Counter(r for c in cells for r in {x['route'] for x in c['cands'] if x['route']})
     for i in order:
         c, split = cells[i], plan[i]
-        for t, k in enumerate(split):
-            if not k:
-                continue
+        for r in {x['route'] for x in c['cands'] if x['route']}:
+            demand[r] -= 1
+        types = [t for t in range(4) if split[t]]
+        types.sort(key=lambda t: len({x['route'] or x['qid'] for x in c['cands'] if _type(x) == t} - used_routes))
+        for j, t in enumerate(types):
+            k = split[t]
+            # routes the cell's later types could still use: leave them for those types when another route will do
+            inner = Counter(r for u in types[j + 1:] for r in {x['route'] for x in c['cands'] if _type(x) == u and x['route']})
             cands = [x for x in c['cands'] if _type(x) == t]
             rng.shuffle(cands)
-            cands.sort(key=lambda x: (x['qid'] in seen, seen.get(x['qid'], 0), x['qid'] in reference))
+            cands.sort(key=lambda x: (x['qid'] in seen, inner[x['route']] if x['route'] else 0, demand[x['route']] if x['route'] else 0,
+                                      seen.get(x['qid'], 0), x['qid'] in reference))
             got = 0
             for x in cands:
                 if got == k:

@@ -31,10 +31,16 @@
 .s2-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;height:50px;border-radius:999px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:16px;cursor:pointer;transition:transform .15s,filter .2s}
 .s2-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .s2-cta:disabled{opacity:.6;cursor:wait}
-.s2-pick{width:100%;margin-top:14px;height:42px;border-radius:12px;background:var(--card2);color:#fff;border:1px solid var(--line);padding:0 12px;font:inherit;font-size:14px}
+.s2-mini{margin:16px 0 8px;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.s2-recipes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;scroll-snap-type:x proximity}
+.s2-recipes::-webkit-scrollbar{display:none}
+.s2-rchip{flex:none;width:50px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font:inherit;font-weight:700;font-size:15px;cursor:pointer;scroll-snap-align:center;transition:background-color .2s,color .2s,transform .15s}
+.s2-rchip:hover{color:#fff;transform:translateY(-1px)}
+.s2-rchip.on{background:var(--acc);color:var(--acc-ink);border-color:transparent}
 .s2-err{margin:10px 0 0;font-size:13px;color:#ffb4b4}
 .s2-label{margin:30px 0 12px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
-.s2-phase{margin:18px 0 8px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--soft);opacity:.85}
+.s2-phase-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:24px 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--soft);text-transform:uppercase}
+.s2-phase-head span{color:var(--faint);letter-spacing:.06em}
 .s2-row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;transition:border-color .2s,transform .2s;animation:s2-in .4s ease both}
 .s2-row:hover{border-color:rgba(255,255,255,.2)}
 .s2-row.is-next{background:linear-gradient(90deg,rgba(255,255,255,.05),var(--card));border-color:rgba(255,255,255,.22)}
@@ -44,7 +50,7 @@
 .s2-row-main{flex:1;min-width:0}
 .s2-row-main small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--soft)}
 .s2-row-main b{display:block;font-size:16px;font-weight:700}
-.s2-row-main span{display:block;font-size:13px;color:var(--faint);margin-top:2px}
+.s2-row-main span{display:block;font-size:13px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s2-act{flex:none;text-align:right}
 .s2-btn{display:inline-flex;align-items:center;justify-content:center;min-width:84px;height:40px;padding:0 18px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:15px;border:0;transition:filter .2s,transform .15s}
 .s2-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
@@ -77,8 +83,19 @@
 .s2-card.wf{background:linear-gradient(160deg,#2a0c03 0%,#6b2508 50%,#c85a12 100%)}
 .s2-card.bl .s2-arrow{background:rgba(255,190,200,.55);color:#fff}
 .s2-card.wf .s2-arrow{background:#f6c23a;color:#3a1804}
+.s2-bits{margin-top:28px;animation:s2-in .5s .2s ease both}
+.s2-bits-head{display:flex;justify-content:space-between;align-items:center}
+.s2-bits-head .s2-hub-label{margin:0}
+.s2-bits-head a{display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:600;color:#141414}
+.s2-bits-row{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #ececec;border-radius:18px;padding:16px;margin-top:12px;color:#141414;transition:transform .2s,box-shadow .2s}
+.s2-bits-row:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.s2-bits-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#141414;color:#fff}
+.s2-bits-txt{flex:1;min-width:0}
+.s2-bits-txt b{display:block;font-size:16px;font-weight:700}
+.s2-bits-txt small{display:block;font-size:13px;line-height:1.45;color:#666;margin-top:3px}
+.s2-bits-go{flex:none;color:#aaa}
 @keyframes s2-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.s2-hero,.s2-shape,.s2-stats,.s2-box,.s2-row,.s2-card{animation:none}}
+@media (prefers-reduced-motion:reduce){.s2-hero,.s2-shape,.s2-stats,.s2-box,.s2-row,.s2-card,.s2-bits{animation:none}}
 @media (max-width:380px){.s2-title{font-size:46px}.s2-card h2{font-size:34px}}
 /* Super Admin */
 .s2a{display:grid;gap:16px}

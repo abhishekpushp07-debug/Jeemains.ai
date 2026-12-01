@@ -1,5 +1,5 @@
-// Super Admin › High chance, one subject: upload its PDFs (the unified importer), add a ready upload to the list, the tags sheet,
-// and the list itself (order, take off, put back). A question taken off stays in every mock already made.
+// Super Admin › High chance, one subject: the main upload machine reads and cuts the PDF, its finished test joins the list here;
+// the tags sheet and the list itself (order, take off, put back). A question taken off stays in every mock already made.
 import React,{useRef,useState} from 'react';
 import {ArrowDown,ArrowUp,FileSpreadsheet,Loader2,Plus,RefreshCw,Upload} from 'lucide-react';
 import {Link} from 'react-router-dom';
@@ -9,34 +9,30 @@ import {LevelChip} from '../LevelChip';
 
 const STATUS={queued:'Line mein',organising:'Padh rahe hain',interrupted:'Ruk gaya: Retry',ready:'Taiyaar',blocked:'Galtiyan hain',failed:'Nahi bana'};
 
-function UploadForm({subject,onDone}){
- const [format,setFormat]=useState('pdf'),[busy,setBusy]=useState(false);const q=useRef(null),s=useRef(null),key=useRef(null);
- async function send(){
-  const qf=q.current?.files?.[0],sf=s.current?.files?.[0];
-  if(!qf||(format==='pdf'&&!sf)){toast.error(format==='pdf'?'Questions aur Solutions (answer key ke saath) dono PDF chuniye.':'Excel workbook chuniye.');return;}
-  setBusy(true);key.current ||= crypto.randomUUID();
-  const form=new FormData();form.append('questions',qf);if(format==='pdf')form.append('solutions',sf);form.append('format',format);form.append('request_id',key.current);form.append('high_chance',subject);
-  try{await api('/studio/imports',{method:'POST',body:form});toast.success('Upload mil gaya. Taiyaar hote hi "List mein jodo" dabaiye.');key.current=null;if(q.current)q.current.value='';if(s.current)s.current.value='';onDone();}
-  catch(e){toast.error(e.message,{duration:10000});}finally{setBusy(false);}
- }
- return <div data-testid="hc-admin-upload">
-  <div className="ch-subjects" role="tablist" aria-label="Format">{[['pdf','PDF'],['xlsx','Excel']].map(([k,l])=><button key={k} type="button" role="tab" aria-selected={format===k} className={'ch-subject'+(format===k?' is-on is-physics':'')} onClick={()=>setFormat(k)} data-testid={'hc-admin-format-'+k}>{l}</button>)}</div>
-  <div className="hc-admin-files">
-   <label>{format==='pdf'?'Questions PDF':'Excel workbook (.xlsx)'}<input ref={q} type="file" accept={format==='pdf'?'.pdf':'.xlsx'} data-testid="hc-admin-file-questions"/></label>
-   {format==='pdf'&&<label>Solutions PDF (answer key ke saath)<input ref={s} type="file" accept=".pdf" data-testid="hc-admin-file-solutions"/></label>}
-   <button type="button" className="ch-btn" disabled={busy} onClick={send} data-testid="hc-admin-upload-send">{busy?<Loader2 size={16} className="spin"/>:<Upload size={16}/>}Upload</button>
-  </div>
+const SET={draft:'Draft',live:'Live',scheduled:'Scheduled',closed:'Band'};
+
+// The main upload machine (Super Admin › JEE Main › Upload PDF) reads and cuts every question; its finished test joins the list here.
+function MachineTests({d,subject,tests,onPage}){
+ const [busy,setBusy]=useState('');
+ async function add(id){setBusy(id);try{const r=await post(`/admin/high-chance/jee-main/${subject}/add-test`,{set_id:id,expected_revision:d.revision});toast.success(r.message);onPage(r);}catch(e){toast.error(e.message,{duration:10000});}finally{setBusy('');}}
+ return <div className="hc-machine" data-testid="hc-admin-machine">
+  <p className="ch-muted">PDF original upload machine mein daaliye. Woh padhegi aur har sawaal kaategi. Test ban jaane par yahan "List mein jodo" dabaiye. Test Draft hi rakhiye, toh students ko alag se nahi dikhega.</p>
+  <Link className="ch-btn" to="/super-admin/exam/jee-main" data-testid="hc-admin-machine-open"><Upload size={16}/>Upload machine kholo</Link>
+  {tests.length?<ul className="hc-admin-uploads" data-testid="hc-admin-tests">{tests.map(x=><li key={x.id} data-testid={'hc-admin-test-'+x.id}>
+   <span><b>{x.title}</b> · {SET[x.status]||x.status} · {x.count} sawaal{x.added?` · ${x.added} list mein`:''}</span>
+   <span className="hc-admin-actions">{x.added<x.count&&<button type="button" disabled={!!busy} onClick={()=>add(x.id)} data-testid={'hc-admin-test-add-'+x.id}>{busy===x.id?<Loader2 size={14} className="spin"/>:<Plus size={14}/>}List mein jodo</button>}</span></li>)}</ul>
+   :<p className="ch-muted" data-testid="hc-admin-tests-none">Upload machine ka is subject wala koi JEE Main test abhi nahi mila.</p>}
  </div>;
 }
 
 function Uploads({d,subject,uploads,onPage}){
  const [busy,setBusy]=useState('');
  async function add(id){setBusy(id);try{const r=await post(`/admin/high-chance/jee-main/${subject}/add`,{import_id:id,expected_revision:d.revision});toast.success(r.message);onPage(r);}catch(e){toast.error(e.message,{duration:10000});}finally{setBusy('');}}
- if(!uploads.length)return <p className="ch-muted" data-testid="hc-admin-uploads-none">Abhi koi upload nahi.</p>;
- return <ul className="hc-admin-uploads" data-testid="hc-admin-uploads">{uploads.map(x=><li key={x.id} data-testid={'hc-admin-upload-'+x.id}>
+ if(!uploads.length)return null;
+ return <><h3 className="ch-h2">Purane uploads</h3><ul className="hc-admin-uploads" data-testid="hc-admin-uploads">{uploads.map(x=><li key={x.id} data-testid={'hc-admin-upload-'+x.id}>
   <span><b>{x.title}</b> · <span data-testid={'hc-admin-upload-status-'+x.id}>{STATUS[x.status]||x.status}</span> · {x.count} sawaal{x.issues?` · ${x.issues} galti`:''}{x.added?` · ${x.added} list mein`:''}</span>
   <span className="hc-admin-actions"><Link to={'/studio/imports/'+x.id} data-testid={'hc-admin-upload-open-'+x.id}>Dekho</Link>
-   {x.status==='ready'&&!x.issues&&x.added<x.count&&<button type="button" disabled={!!busy} onClick={()=>add(x.id)} data-testid={'hc-admin-upload-add-'+x.id}>{busy===x.id?<Loader2 size={14} className="spin"/>:<Plus size={14}/>}List mein jodo</button>}</span></li>)}</ul>;
+   {x.status==='ready'&&!x.issues&&x.added<x.count&&<button type="button" disabled={!!busy} onClick={()=>add(x.id)} data-testid={'hc-admin-upload-add-'+x.id}>{busy===x.id?<Loader2 size={14} className="spin"/>:<Plus size={14}/>}List mein jodo</button>}</span></li>)}</ul></>;
 }
 
 const LV={easy:'Easy',medium:'Medium',hard:'Hard',extremely_hard:'Extremely hard',none:'Score nahi (Medium)'};
@@ -76,11 +72,11 @@ export function SubjectPanel({d,s,onPage,reload}){
  const flip=it=>run(()=>post(`/admin/high-chance/jee-main/items/${it.id}/remove`,{removed:!it.removed,expected_revision:d.revision}));
  return <section className="ch-card" data-testid={'hc-admin-subject-'+s.name.toLowerCase()}>
   <h2 className="ch-h2">{s.short} · {active.length} sawaal list mein</h2>
-  <UploadForm subject={s.name} onDone={reload}/>
-  <div className="ch-sh-head"><h3 className="ch-h2">Uploads</h3><button type="button" className="ch-btn ghost" onClick={reload} data-testid="hc-admin-refresh"><RefreshCw size={15}/>Refresh</button></div>
+  <div className="ch-sh-head"><h3 className="ch-h2">Upload machine ke tests</h3><button type="button" className="ch-btn ghost" onClick={reload} data-testid="hc-admin-refresh"><RefreshCw size={15}/>Refresh</button></div>
+  <MachineTests d={d} subject={s.name} tests={s.tests||[]} onPage={onPage}/>
   <Uploads d={d} subject={s.name} uploads={s.uploads} onPage={onPage}/>
   <TagsSheet d={d} subject={s.name} onPage={onPage}/>
   {s.items.length?<ul className="hc-admin-list" data-testid="hc-admin-list">{s.items.map(it=><Row key={it.id} it={it} busy={busy} first={it.number===1} last={it.number===active.length} move={move} flip={flip}/>)}</ul>
-   :<p className="ch-muted" data-testid="hc-admin-list-empty">List khaali hai. Upload taiyaar hone par "List mein jodo" dabaiye.</p>}
+   :<p className="ch-muted" data-testid="hc-admin-list-empty">List khaali hai. Upload machine ka test ban jaane par "List mein jodo" dabaiye.</p>}
  </section>;
 }

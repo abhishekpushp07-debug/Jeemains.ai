@@ -1,8 +1,11 @@
 """Score 200 papers: the 24 original mocks (supplied order, opened to every signed-in student only after Live) and the student's own
 weightage papers. Both go into the Student Choice papers collection as test_kind 'score200', so the usual start, timer, grading,
 results and solutions run unchanged; an attempt keeps its own sealed copy, so a later correction never changes it."""
+import asyncio
 import hashlib
 import uuid
+
+from pymongo.errors import DuplicateKeyError
 
 from .choice import papers
 from .db import attempts, now
@@ -190,12 +193,48 @@ async def live_refs(series):
     return sorted([m['mock'] async for m in col('mocks').find({'series': series, 'status': 'live'}, {'mock': 1})])
 
 
-async def make_for(u, series, mock=None):
+async def _claim(uid, key):
+    """The paper an earlier request with this key made; None when this request is the one to make it."""
+    k = {'_id': f'{uid}:{key}'}
+    try:
+        await col('keys').insert_one({**k, 'at': now(), 'paper': None, 'free': False})
+        return None
+    except DuplicateKeyError:
+        pass
+    for _ in range(60):
+        d = await col('keys').find_one(k)
+        if d.get('paper'):
+            return d['paper']
+        # a refused or stopped earlier try leaves the key free: this request makes the paper
+        if (d.get('free') or now() - d['at'] > 90) and (await col('keys').update_one({**k, 'paper': None, 'at': d['at']},
+                                                                                    {'$set': {'at': now(), 'free': False}})).modified_count:
+            return None
+        await asyncio.sleep(0.25)
+    raise PermissionError('Yeh paper abhi ban raha hai. Thodi der mein dobara kholiye.')
+
+
+async def make_for(u, series, mock=None, key=None):
+    """A weightage paper. The same request_key (a retry, a double tap) gives back the same paper, never a second one."""
+    if not key:
+        return await _make(u, series, mock)
+    got = await _claim(u['id'], key)
+    if got:
+        return got
+    try:
+        out = await _make(u, series, mock)
+    except Exception:
+        await col('keys').update_one({'_id': f"{u['id']}:{key}", 'paper': None}, {'$set': {'free': True}})
+        raise
+    await col('keys').update_one({'_id': f"{u['id']}:{key}"}, {'$set': {'paper': out, 'done_at': now()}})
+    return out
+
+
+async def _make(u, series, mock=None):
     bank = await bank_of(series)
     if not bank.get('live'):
         raise LookupError('Yeh series abhi khuli nahi hai.')
     if not bank.get('weightage_on'):
-        raise PermissionError('Weightage paper abhi band hai. Original mocks de sakte hain.')
+        raise PermissionError('Weightage Precised Mocks abhi band hain. Original mocks de sakte hain.')
     last = await col('issued').find_one({'user_id': u['id']}, sort=[('at', -1)])
     if last and now() - last['at'] < 5:
         raise PermissionError('Ek paper abhi bana hai. Thodi der mein dobara try kijiye.')
@@ -223,7 +262,7 @@ async def make_for(u, series, mock=None):
     n = 1 + await col('issued').count_documents({'user_id': u['id'], 'series': series})
     pid = f"s200w-{SHORT[series]}-{uuid.uuid4().hex[:16]}"
     acc = got['account']
-    doc = paper_doc(pid, f'{NAME[series]} · Weightage paper #{n} (Mock {mock:02d} jaisa)', questions,
+    doc = paper_doc(pid, f'{NAME[series]} · Weightage Precised Mock #{n} · Mock {mock:02d} recipe', questions,
                     {'series': series, 'kind': 'weightage', 'mock': mock, 'number': n, 'phase': phase_label(mock), 'combo': acc['combo'],
                      'bank_version': bank.get('version')}, user_id=u['id'])
     await papers.insert_one(doc)

@@ -1,5 +1,10 @@
-## 2026-12-01: Score 200 (Bloodline + Wing Fire) is DONE on the PREVIEW (not deployed). Read this block first.
-- Open, owner's word needed: deploy; Bloodline_Final_DNA.xlsx (never received); WF-06-23 figure decision; upload the real banks + gallery review + switches on live Super Admin; the app builds its Score 200 screens from /app/handoff/website_to_app/05_SCORE200_CONNECTION.md.
+## 2026-12-01, 06:40 UTC: Score 200 v2 + High chance via the main upload machine, DONE on the PREVIEW (not deployed). Read this block first.
+- Done: app look (Target tile, "Weightage Precised Mocks" box with recipe chips, phase 2-6 headings, BITSAT below Score 200 on the hub, Home BITSAT tile -> SCORE 200), request_key = same paper, route-aware engine (24 x 20 seeds both series), DNA workbooks applied (isolated), main machine's second cut for Score 200 (t200_machine.py, 1,800/1,800 both series), High chance takes its questions from tests the main upload machine built ("Upload machine ke tests" -> "List mein jodo"; old upload form removed, old uploads still listed). Details: CHANGELOG 2026-12-01 06:40.
+- Open, owner's word needed: deploy; WF-06-23 (real figure in PDF p.599, text says no visual: 598 vs 597, credited 576 unchanged) -> owner looks in the Mock 06 gallery; upload the real banks + DNA files in preview Super Admin, gallery review, switches; save the website project to GitHub so the app can read handoff/website_to_app/05_SCORE200_CONNECTION.md (pod has no git remote).
+- Not yet shown: the app client against these doors, a real negative/zero numerical item answered end to end, concurrent device edits for Score 200. The main machine's READER does not read Score 200 PDFs (measured: 4 of 1,800 questions), so Score 200 keeps its own reader; only the machine's cutting engine is used (as the second cut).
+
+## 2026-12-01: Score 200 (Bloodline + Wing Fire) is DONE on the PREVIEW (not deployed).
+- Open, owner's word needed: deploy; WF-06-23 figure decision; upload the real banks + gallery review + switches on live Super Admin; the app builds its Score 200 screens from /app/handoff/website_to_app/05_SCORE200_CONNECTION.md.
 - Not yet shown: cross-client (app) parity, a real negative/zero numerical key item, concurrent device edits for Score 200.
 
 

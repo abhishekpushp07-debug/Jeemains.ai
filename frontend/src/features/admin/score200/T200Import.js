@@ -5,7 +5,7 @@ import {toast} from 'sonner';
 import {api,post} from '../../../lib/api';
 import {sendFile} from './upload';
 
-const ROLES={bloodline:[['pdf','Bloodline Question Bank PDF','.pdf'],['xlsx','Bloodline DNA Excel (jab aaye)','.xlsx']],
+const ROLES={bloodline:[['pdf','Bloodline Question Bank PDF','.pdf'],['xlsx','Bloodline DNA Excel','.xlsx']],
  wingfire:[['pdf','Wing Fire Question Bank PDF','.pdf'],['text','Wing Fire Source Text','.txt']]};
 
 function FileBox({s,role,label,accept,onDone}){
@@ -19,6 +19,10 @@ function FileBox({s,role,label,accept,onDone}){
 }
 
 const Checks=({sm})=><ul className="s2a-checks" data-testid="s2a-checks">{(sm.checks||[]).map(c=><li key={c.name}>{c.ok?'✓':'✗'} <b>{c.name}</b> — <small>{typeof c.value==='object'?JSON.stringify(c.value):String(c.value)}</small></li>)}</ul>;
+
+// The main upload machine's own cutting engine cut every question again; where the two cuts differ the question is Held.
+const Machine=({m})=>m===undefined?null:<p data-testid="s2a-report-machine"><small>{m===null?'Original upload machine ka cut is baar nahi chala, isliye yeh check fail hai.'
+ :`Original upload machine ne ${m.cut} sawaal alag se dobara kaate: ${m.agree} dono cut mile, ${m.differ} alag${m.differ?' (woh Held hain, gallery mein dekh kar release kijiye)':''}.`}</small></p>;
 
 function Items({iid}){
  const [f,setF]=useState(''),[page,setPage]=useState(1),[d,setD]=useState(null);
@@ -44,6 +48,7 @@ function Report({imp,onApplied}){
  return <><div className="s2a-card" data-testid="s2a-report">
   <h3>Dry run report <span className={'s2a-chip '+(imp.state==='applied'?'ok':'wait')}>{imp.state==='applied'?'Lag chuka (v'+imp.version+')':'Taiyaar'}</span></h3>
   <p><b data-testid="s2a-report-matched">{sm.matched}</b> matched · <b data-testid="s2a-report-held">{sm.held}</b> held · <b data-testid="s2a-report-unresolved">{sm.unresolved}</b> unresolved · {sm.pages} pages · figure {sm.supplied} diye / {sm.credited} credited</p>
+  <Machine m={sm.machine}/>
   <Checks sm={sm}/>
   {Object.keys(sm.notes||{}).length>0&&<p><small>Notes: {Object.entries(sm.notes).map(([k,v])=>`${k} ${v}`).join(' · ')}</small></p>}
   {(imp.report?.mocks||[]).some(m=>m.issues.length)&&<ul>{imp.report.mocks.filter(m=>m.issues.length).map(m=><li key={m.mock}>Mock {m.mock}: {m.issues.join('; ')}</li>)}</ul>}

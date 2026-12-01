@@ -172,7 +172,7 @@ async def main():
     m = await T.tejas_t200_mocks.find_one({'_id': f"bloodline:{w['mock']}"})
     rows = [await T.tejas_t200_items.find_one({'_id': f"bloodline:{P.qid_of(q)}"}) for q in wp['questions']]
     check('weightage paper obeys the recipe (independent re-check)', check_paper(m['recipe'], rows) == [], check_paper(m['recipe'], rows))
-    check('weightage paper is the student\'s own', wp['user_id'] and not wp['open'] and wp['title'].startswith('Bloodline · Weightage paper #1'), wp['title'])
+    check('weightage paper is the student\'s own', wp['user_id'] and not wp['open'] and wp['title'].startswith('Bloodline · Weightage Precised Mock #1'), wp['title'])
     check('second paper within seconds refused', (await riya.post('/api/score200/bloodline/weightage', json={})).status_code == 409)
     other = await student('9' + str(uuid.uuid4().int)[:9])
     check('another student cannot open this paper', (await other.post(f"/api/sets/{w['paper_id']}/start", json={'start_key': 'TEST' + uuid.uuid4().hex})).status_code == 404)
@@ -180,6 +180,15 @@ async def main():
     check('student starts own weightage paper', r.status_code == 200 and r.json()['count'] == 75, r.text[:200])
     iss = (await own.get(f'{A}/bloodline/issued')).json()
     check('audit: issued paper with full accounting', iss['total'] == 1 and iss['items'][0]['account']['ids'] and iss['items'][0]['check'] == [], iss['total'])
+    kav, key = await student('9' + str(uuid.uuid4().int)[:9]), 'TEST' + uuid.uuid4().hex
+    rs = await asyncio.gather(*[kav.post('/api/score200/bloodline/weightage', json={'mock': 2, 'request_key': key}) for _ in range(3)])
+    ids = {x.json().get('paper_id') for x in rs if x.status_code == 200}
+    again = await kav.post('/api/score200/bloodline/weightage', json={'mock': 2, 'request_key': key})
+    kid = (await kav.get('/api/auth/me')).json()
+    kid = (kid.get('user') or kid)['id']
+    check('same request_key: 3 racing taps and a retry give ONE paper', all(x.status_code == 200 for x in rs) and len(ids) == 1 and again.status_code == 200
+          and again.json()['paper_id'] in ids and await T.tejas_t200_issued.count_documents({'user_id': kid}) == 1, [x.status_code for x in rs])
+
 
     q1 = g['items'][3]['qid']
     r = await own.post(f'{A}/bloodline/items/{q1}/hold', json={'on': True, 'why': 'TEST crop off'})

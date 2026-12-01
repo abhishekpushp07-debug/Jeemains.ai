@@ -34,7 +34,7 @@ export const WhyBox=({look,testId})=><div className="s2-shape" data-testid={test
 export const Stats=({done,best,look})=><div className="s2-stats" data-testid="s2-stats">
  <div><strong data-testid="s2-stat-done">{done}/24</strong><span>Done</span></div>
  <div><strong data-testid="s2-stat-best">{best==null?'—':`${best}/300`}</strong><span>Best</span></div>
- <div><strong>{look.target}</strong><span>{look.correct} correct</span></div>
+ <div><strong>{look.target}</strong><span>Target</span></div>
 </div>;
 
 function useLeft(deadline,offset){

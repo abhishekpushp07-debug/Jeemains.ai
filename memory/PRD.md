@@ -629,3 +629,10 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 - Owner's ask: two JEE Main target series, each 1,800 released questions, 24 original mocks, 600 per subject; original mocks (75 Q, 180 min, +4/−1/0, printed order) AND generated weightage papers in BOTH series; 3-inch question block, 1.2-inch option blocks; Super Admin upload → dry run → Lagao → crop gallery → Live; 5 samples before the fresh-paper switch; no rank / Dream Meter; look = the five app screenshots; deploy only on "deploy".
 - Source briefs: /root/p2/t200src/Prompt_App.pdf, Prompt_Website.pdf, Prompt_Connection.pdf. App pack: /app/handoff/website_to_app/05_SCORE200_CONNECTION.md.
 
+
+## 2026-12-01 v2 — owner's decisions on Score 200 and the upload machine
+- Student name of the create-your-own-mock feature: "Weightage Precised Mocks" (one paper: "Weightage Precised Mock #n · Mock 07 recipe").
+- Website Score 200 looks exactly like the app screenshots; BITSAT sits below Score 200 on the Score 200 page; Home's BITSAT tile is the SCORE 200 tile.
+- The owner uploads the real Score 200 PDFs and DNA files himself in preview Super Admin.
+- The main upload machine processes and cuts questions everywhere; each feature then uses its own tools. High chance: the main machine reads and cuts, High chance adds a built test. Score 200: the main machine's cutting engine cuts every question a second time and must agree with the Score 200 reader (the machine's page reader cannot read the Score 200 layout).
+

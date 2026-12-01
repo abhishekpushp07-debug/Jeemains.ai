@@ -1,8 +1,9 @@
-// Score 200 hub: pick a target, WingFire (Fly to 200) or Bloodline (Push to 160).
+// Score 200 hub: pick a target, WingFire (Fly to 200) or Bloodline (Push to 160); BITSAT's own sections sit below (as in the app).
 import React,{useEffect,useState} from 'react';
 import {Link,useNavigate} from 'react-router-dom';
-import {ArrowRight,ChevronLeft} from 'lucide-react';
+import {ArrowRight,BarChart3,BookOpen,ChevronLeft,ChevronRight,ClipboardList} from 'lucide-react';
 import {api} from '../../lib/api';
+import {useExamStructure} from '../../lib/catalog';
 import {usePageTitle} from '../../lib/pageMeta';
 import {Art,LOOK} from './parts';
 import '../../score200.css';
@@ -25,6 +26,22 @@ function TrackCard({s,row,i}){
  </Link>;
 }
 
+const ICONS={chapters:BookOpen,results:BarChart3};
+
+// BITSAT keeps every section it has on its own page; hidden on the website = this part is gone too (the Score 200 tile stays).
+function BitsatPart(){
+ const {data,error}=useExamStructure('bitsat');
+ if(error||!data||data.shown===false)return null;
+ const rows=[...(data.sections||[]).map(s=>({id:s.slug,kind:s.kind,to:s.series_path||`/exams/bitsat/${s.slug}`,title:s.name,
+  text:s.description||(s.kind==='chapters'?'Choose a subject, pick a chapter and build understanding.':`${s.live_count} live test${s.live_count===1?'':'s'}`)})),
+  {id:'results',kind:'results',to:'/exams/bitsat/results',title:'Results & history',text:'Every attempt, saved answers and available solutions.'}];
+ return <section className="s2-bits" data-testid="s2-hub-bitsat">
+  <div className="s2-bits-head"><p className="s2-hub-label">BITSAT</p><Link to="/exams/bitsat" data-testid="s2-hub-bitsat-all">All<ChevronRight size={16}/></Link></div>
+  {rows.map(r=>{const Icon=ICONS[r.kind]||ClipboardList;return <Link key={r.id} to={r.to} className="s2-bits-row" data-testid={'s2-hub-bitsat-'+r.id}>
+   <span className="s2-bits-ic"><Icon size={19}/></span><span className="s2-bits-txt"><b>{r.title}</b><small>{r.text}</small></span><ChevronRight size={18} className="s2-bits-go"/></Link>;})}
+ </section>;
+}
+
 export default function Score200Hub(){
  usePageTitle('Score 200');
  const nav=useNavigate();
@@ -39,5 +56,6 @@ export default function Score200Hub(){
   <p className="s2-hub-label">PICK YOUR TARGET</p>
   <p className="s2-hub-text">Two tracks. 24 fixed mocks each, taken in order. Every mock is a full JEE Main paper: 75 questions, 3 hours.</p>
   {ORDER.map((s,i)=><TrackCard key={s} s={s} row={by[s]} i={i}/>)}
+  <BitsatPart/>
  </div></div>;
 }

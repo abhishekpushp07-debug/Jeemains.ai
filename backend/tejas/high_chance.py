@@ -51,6 +51,7 @@ CONTRACTS = {'high_chance.bank': (_APP, 'normal', 'read'), 'high_chance.subject_
              'high_chance.make_paper': ('own_paper_only', 'control', 'request_key_same_paper'),
              'high_chance.owner_page': (_OWN, 'normal', 'read'), 'high_chance.owner_settings': (_OWN, 'control', 'revision_checked_update_audited'),
              'high_chance.add_upload': (_OWN, 'control', 'revision_checked_update_audited'), 'high_chance.order': (_OWN, 'control', 'revision_checked_update_audited'),
+             'high_chance.add_test': (_OWN, 'control', 'revision_checked_update_audited'),
              'high_chance.remove': (_OWN, 'control', 'revision_checked_update_audited'), 'high_chance.tags_sheet': (_OWN, 'control', 'revision_checked_all_or_nothing')}
 
 
@@ -80,6 +81,11 @@ class AddUpload(Payload):
     expected_revision: int = Field(ge=0, le=10**9)
 
 
+class AddTest(Payload):
+    set_id: str = Field(min_length=3, max_length=120, pattern=r'^[A-Za-z0-9_:.-]+$')
+    expected_revision: int = Field(ge=0, le=10**9)
+
+
 class ListOrder(Payload):
     ids: list[Annotated[str, Field(max_length=40)]] = Field(max_length=MAX_LIST)
     expected_revision: int = Field(ge=0, le=10**9)
@@ -90,7 +96,7 @@ class ItemRemove(Payload):
     expected_revision: int = Field(ge=0, le=10**9)
 
 
-MODELS = {'high_chance.make_paper': PaperAsk, 'high_chance.owner_settings': SettingsSave, 'high_chance.add_upload': AddUpload,
+MODELS = {'high_chance.make_paper': PaperAsk, 'high_chance.owner_settings': SettingsSave, 'high_chance.add_upload': AddUpload, 'high_chance.add_test': AddTest,
           'high_chance.order': ListOrder, 'high_chance.remove': ItemRemove}
 
 _cache, _views = {}, {}
@@ -371,6 +377,17 @@ async def uploads_of(subject):
     return out
 
 
+MACHINE = {'book_import_id': {'$exists': True}, 'exam': 'JEE Main', 'is_deleted': {'$ne': True}, 'status': {'$nin': ['withdrawn', 'deleted']}}
+
+
+async def machine_tests_of(subject):
+    """JEE Main tests the main upload machine (Library) read and cut, holding this subject's questions."""
+    rows = db.tejas_sets.aggregate([{'$match': {**MACHINE, 'questions.subject': subject}}, {'$sort': {'created_at': -1}}, {'$limit': 30},
+                              {'$project': {'_id': 0, 'id': 1, 'title': 1, 'status': 1, 'created_at': 1, 'count': {'$size': {'$filter': {
+                                  'input': '$questions', 'cond': {'$eq': ['$$this.subject', subject]}}}}}}])
+    return [{**r, 'title': (r.get('title') or '')[:120], 'added': await items.count_documents({'import_id': r['id'], 'subject': subject})} async for r in rows]
+
+
 async def owner_items(subject):
     rows, n = [], 0
     async for it in items.find({'subject': subject}, {'_id': 0, 'question.ai_solution': 0}).sort([('removed', 1), ('position', 1), ('id', 1)]).limit(MAX_LIST + 500):
@@ -398,7 +415,7 @@ async def page():
     return {'exam': 'JEE Main', 'revision': cfg.get('revision', 0),
             'updated_at': cfg.get('updated_at'), 'updated_by': cfg.get('updated_by_name') or '', 'levels_on': bool(lv.get('high_chance')),
             'max_questions': TOP, 'minutes_per_question': dict(MINUTES), 'stats': await stats(),
-            'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'items': await owner_items(s)}
+            'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'tests': await machine_tests_of(s), 'items': await owner_items(s)}
                          for s in SUBJECTS]}
 
 
@@ -433,30 +450,47 @@ async def add_upload(exam: str, subject: str, body: AddUpload, u=Depends(owner))
         raise HTTPException(404, 'Yeh upload is subject ki nahi hai.')
     if r['status'] != 'ready' or r.get('issues'):
         raise HTTPException(409, 'Yeh upload abhi taiyaar nahi hai. Galtiyan theek karke PDF dobara upload kijiye.')
+    return await _join(subject, r['id'], r.get('title'), r.get('questions') or [], body.expected_revision, u, 'upload')
+
+
+@router.post('/admin/high-chance/{exam}/{subject}/add-test')
+async def add_test(exam: str, subject: str, body: AddTest, u=Depends(owner)):
+    """A test the main upload machine built: its questions of this subject join the list, once each."""
+    _exam(exam); _subject(subject)
+    t = await db.tejas_sets.find_one({**MACHINE, 'id': body.set_id}, {'_id': 0, 'id': 1, 'title': 1, 'questions': 1})
+    if not t:
+        raise HTTPException(404, 'Yeh test upload machine ka JEE Main test nahi hai.')
+    mine = [q for q in t.get('questions') or [] if q.get('subject') == subject]
+    if not mine:
+        raise HTTPException(409, f'Is test mein {SHORT[subject]} ke sawaal nahi hain.')
+    return await _join(subject, t['id'], t.get('title'), mine, body.expected_revision, u, 'machine test')
+
+
+async def _join(subject, src, title, questions, expected, u, what):
     have = await items.count_documents({'subject': subject, 'removed': {'$ne': True}})
     last = await items.find_one({'subject': subject}, {'_id': 0, 'position': 1}, sort=[('position', -1)])
     pos, new, skipped, t = (last or {}).get('position', 0), [], 0, now()
-    known = {d['_id'] async for d in items.find({'import_id': r['id']}, {'_id': 1})}
-    for q in r.get('questions') or []:
-        iid = item_id(subject, r['id'], q['id'])
+    known = {d['_id'] async for d in items.find({'import_id': src}, {'_id': 1})}
+    for q in questions:
+        iid = item_id(subject, src, q['id'])
         if iid in known:
             continue
         if not shown_of(q):
             skipped += 1
             continue
         pos += 1
-        new.append({'_id': iid, 'id': iid, 'subject': subject, 'import_id': r['id'], 'import_title': (r.get('title') or '')[:120], 'source_number': q.get('number'),
+        new.append({'_id': iid, 'id': iid, 'subject': subject, 'import_id': src, 'import_title': (title or '')[:120], 'source_number': q.get('number'),
                     'position': pos, 'removed': False, 'chapter': str(q.get('topic') or '')[:120], 'tag': '', 'score': None, 'level': None,
                     'question': {**q, 'subject': subject, 'section': subject}, 'added_at': t, 'added_by': u['id']})
     if have + len(new) > MAX_LIST:
         raise HTTPException(422, f'Ek subject ki list mein {MAX_LIST} se zyada sawaal nahi ho sakte.')
-    await claim(body.expected_revision, u)
+    await claim(expected, u)
     if new:
         try:
             await items.insert_many(new, ordered=False)
         except BulkWriteError:
             pass  # a second press at the same moment: each question is still there once
-    await audit(u['id'], 'High chance list: upload added', f'high-chance:{subject}', f'{r["id"]}: {len(new)} added, {skipped} without words or picture')
+    await audit(u['id'], f'High chance list: {what} added', f'high-chance:{subject}', f'{src}: {len(new)} added, {skipped} without words or picture')
     note = f' {skipped} sawaal nahi jude: unke shabd ya picture nahi mili.' if skipped else ''
     return {'message': f'{len(new)} sawaal {SHORT[subject]} ki list mein jude.{note}', **(await page())}
 
