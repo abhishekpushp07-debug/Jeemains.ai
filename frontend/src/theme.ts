@@ -313,6 +313,13 @@ const dark = {
   // Glass on the two tracks' dark pages.
   custom_s2Glass: "rgba(255,255,255,0.06)", custom_s2GlassLine: "rgba(255,255,255,0.11)", custom_s2Ink: "#FFFFFF", custom_s2Muted: "rgba(255,255,255,0.68)",
   custom_s2Faint: "rgba(255,255,255,0.52)", custom_s2Shine: "#FFFFFF",
+  // Score 200 page's "Raktbhoomi" (battlefield) background: blood red at the top to near black, faint steel blades, embers.
+  custom_warTop: "#3E040B", custom_warMid: "#1C0206", custom_warBottom: "#080103", custom_warGlow: "rgba(227,19,47,0.38)",
+  custom_warBlade: "rgba(255,208,214,0.075)", custom_warEmber: "#FF5A3C", custom_warEmberHot: "#FFC08A",
+  // BITSAT's baby-pink card on that page (a target and a rocket arrow): pale pink top-left to hot pink, deep pink-black ink.
+  custom_btNight: "#FFE8F0", custom_btDeep: "#FFC9DB", custom_btMid: "#FF97BA", custom_btBright: "#FF4D86", custom_btFlame: "#FF9A3C",
+  custom_btInk: "#45102B", custom_btInkSoft: "rgba(69,16,43,0.62)", custom_btAccent: "#C21E5A", custom_btLine: "rgba(255,77,134,0.5)",
+  custom_btGlass: "rgba(255,255,255,0.55)", custom_btGlassLine: "rgba(69,16,43,0.12)",
 };
 
 export type ThemeColors = typeof dark;
