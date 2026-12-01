@@ -3,6 +3,7 @@ import React,{useCallback,useEffect,useState} from 'react';
 import {Link,useNavigate,useSearchParams} from 'react-router-dom';
 import {ArrowLeft,Loader2} from 'lucide-react';
 import {useAuth} from '../lib/auth';
+import {isGlimpse} from '../lib/api';
 import {usePageTitle} from '../lib/pageMeta';
 import {chosenChapters,dropGone,pickedCount,useChoiceHome,useChoiceStore} from '../lib/choice';
 import {ChoiceStart} from '../components/choice/ChoiceStart';
@@ -20,7 +21,7 @@ export default function StudentChoice(){
  const {user}=useAuth();const nav=useNavigate();const [params,setParams]=useSearchParams();
  usePageTitle('Student Choice');
  useChoiceStore(user?.id);
- const home=useChoiceHome(!!user);const bank=home.data;
+ const home=useChoiceHome(!!user||isGlimpse());const bank=home.data;
  const [random,setRandom]=useState(false);
  const step=STEPS.includes(params.get('step'))?params.get('step'):'';
  const go=useCallback(s=>setParams(s?{step:s}:{}),[setParams]);

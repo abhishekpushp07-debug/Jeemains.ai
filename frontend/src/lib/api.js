@@ -28,7 +28,13 @@ export async function fetchWithSession(path, options = {}, retry = true) {
   if (response.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('tejas-session-lost'));
   return response;
 }
+// App-first glimpse (signed-out Android, owner's switch On): these page reads go to their public names-and-counts copy.
+let glimpse = false;
+export const setGlimpse = on => { glimpse = !!on; };
+export const isGlimpse = () => glimpse;
+const GLIMPSE_READS = /^\/(pyq\/jee-main|score200\/home|attempt-papers\/[a-z0-9-]+|choice\/home|catalog\/exams(\/[a-z0-9-]+)?)$/;
 export async function api(path, options = {}, retry = true) {
+  if (glimpse && (!options.method || options.method === 'GET') && GLIMPSE_READS.test(path)) path = '/glimpse' + path;
   const headers =
     options.body instanceof FormData
       ? {}

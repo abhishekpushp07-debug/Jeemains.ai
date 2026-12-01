@@ -12,7 +12,7 @@ const dayPart=h=>h<5?'good night':h<12?'good morning':h<17?'good afternoon':h<21
 
 export const Greeting=()=>{
  const {user}=useAuth();const name=((user?.display_name||'').trim().split(' ')[0]||'learner').toLowerCase();
- return <header className="app-greeting"><h1 data-testid="home-greeting">{dayPart(new Date().getHours())}, {name}.</h1><p data-testid="home-greeting-sub">one focused step today.</p></header>;
+ return <header className="app-greeting"><h1 data-testid="home-greeting">{dayPart(new Date().getHours())}{user?`, ${name}`:''}.</h1><p data-testid="home-greeting-sub">one focused step today.</p></header>;
 };
 
 export const SectionLabel=({title,to,testId})=><div className="section-label"><h2>{title}</h2>{to&&<Link to={to} data-testid={testId}>view all<ChevronRight size={17}/></Link>}</div>;

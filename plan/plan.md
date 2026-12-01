@@ -1,77 +1,110 @@
-# Teen bachi baatein: Wing Fire WF-06-23, "List mein jodo" button, Get-ready check
+# JEELIVE.AI: Android phone aur tablet par "App-first" website
 
-Teen chhote, alag pocket. Inse pehle se bane kaam ka koi hissa nahi badalta.
-Sab kaam sirf preview par hoga. Live par kuch nahi, aur deploy tabhi jab owner "deploy" likhe.
+Laptop, iPhone aur iPad par website bilkul aaj jaisi rahegi. Android phone aur tablet par jo sign in nahi hai, use website ki jhalak dikhegi: Home aur kuch pehle pages khulenge, aur unke andar ka har tab ya card seedha Google Play par JEELIVE app tak le jaayega.
+Sign in / sign up chhupa rahega, upar right corner ke profile nishaan ke peeche. Jo wahan se sign in kar le, uske liye us browser par poori website chalegi.
 
 ## Kiske liye
-- **Owner (Super Admin):** Score 200 aur High Chance ke Owner page chalane wala.
-- **Students par asar:** koi nahi. Unka koi page, paper ya result nahi badlega.
 
-## Mukhya kaam
+- **Android phone / tablet par naye ya bina sign in wale log:** jhalak dekhein, phir app install karein.
+- **Android par jo sign in kar le (ya pehle se signed in hai):** poori website, aaj jaisi.
+- **Laptop wale:** koi badlaav nahi.
+- **iPhone / iPad wale:** poori website, aaj jaisi. Sirf Rapid Fire par ek chhota card: "Rapid Fire abhi sirf Android par hai."
+- **Owner aur staff:** sign in karke phone par bhi poori website aur Super Admin, jaisa aaj hai.
 
-### 1. Wing Fire WF-06-23: "Dekh liya, picture sahi hai"
-- **Abhi kya hota hai:** Score 200 › Wing Fire ki release jaanch mein ek line laal hai: "Figure diye 597", jabki PDF mein 598 figure hain. Farq ek hi sawaal ka hai: WF-06-23 (Mock 06, Physics, Q23).
-- **Kyon:** PDF mein us sawaal ke saath picture hai, par source text mein nahi likha.
-- **Students ko:** woh sawaal abhi bhi PDF wali picture ke saath dikhta hai, aur aage bhi aise hi dikhega.
-- **Laal line ke paas do cheezein aayengi:**
-  - "Sawaal dekho": gallery mein yahi sawaal khulega.
-  - "Dekh liya, picture sahi hai": owner ka faisla.
-- **Button dabane ke baad:**
-  - Line hari ho jaati hai, saath mein likha aata hai: "WF-06-23: owner ne dekha, picture PDF jaisi rakhi (tareekh)".
-  - Sawaal, picture, mock aur Live, kuch nahi badalta. Sirf jaanch ki report saaf ho jaati hai.
-  - "Wapas lo" se faisla hata sakte hain, aur line phir laal ho jaati hai.
-- **Faisla kab tak chalega:** sirf isi farq (WF-06-23) ke liye. Agar Wing Fire ki nayi PDF ya text file aaye aur farq badle (doosra sawaal ya alag ginti), purana faisla nahi lagega aur line phir laal dikhegi.
-- Bloodline, aur Wing Fire ki baaki saat jaanch, waisi hi rahengi.
+## Core features and experience
 
-### 2. High Chance: "List mein jodo" sahi waqt par chhupe
-- **Abhi kya hota hai:** kisi test ke kuch sawaal jud nahi sakte (shabd ya picture nahi mile). Phir bhi baaki sab jud jaane ke baad button dikhta rehta hai, aur dabane par "0 sawaal jude" aata hai.
-- **Ab kya hoga:**
-  - Jab har judne layak sawaal list mein aa jaye, button chhup jaata hai.
-  - Ginti "N sawaal · M list mein" pehle jaisi dikhti rahegi.
-  - Na jud sakne wale sawaalon ki alag suchi nahi banegi (owner ka faisla).
-- **Kahan lagega:** High Chance mein jahan bhi "List mein jodo" hai. Jodne ka tareeka, list, tags aur students ke High Chance mock nahi badlenge.
+### 1. Android, bina sign in: jhalak (kaun-sa click kahan)
 
-### 3. Get-ready ka fail check: sirf jaanch aur baat, koi badlav nahi
-- **Kya hai:** yeh ek purane test ka ek check hai ("book-mock set built"). Yeh 25 Nov se pehle se fail tha. Isi jaisa ek aur purana check ("pskip set built") bhi fail hai.
-- **Kitna zaroori:**
-  - Yeh live students ki koi galti nahi hai.
-  - Wahi upload machine ka publish raasta apne bade test mein 105 mein se 105 checks paas karta hai.
-  - Isliye ise theek karna zaroori nahi hai, aur jaldi bhi nahi hai.
-- **Is baar kya hoga:**
-  - Woh purana check uske apne alag test database mein chalakar pakki wajah dhoondhi jayegi.
-  - Wajah aasaan shabdon mein batayi jayegi.
-  - Koi file nahi badlegi: na app, na test.
-- **Aage kya, owner ka faisla:**
-  - Agar sirf purana test aaj ke raaste se mel nahi khaata, to test badalna hai ya aise hi chhodna hai.
-  - Agar machine ki asli galti nikle, to pehle poori baat, phir owner ke "haan" ke baad hi koi badlav.
+jeelive.ai kholte hi pehla page **Home ki jhalak** hota hai, sign up / sign in page nahi. Neeche ki patti (Home, Rank, QUIZ, My Tests, Mission) bhi dikhti hai.
 
-## Owner ka raasta
-1. **Score 200 › Wing Fire:** "Sawaal dekho" se WF-06-23 dekho. Picture theek lage to "Dekh liya, picture sahi hai" dabao. Line hari ho jaati hai.
-2. **High Chance › subject › Bane hue tests:** "List mein jodo" dabao. Sab judne layak sawaal aa gaye to button khud chhup jaata hai.
-3. **Get-ready:** jaanch ki report padho, phir chuno: kuch nahi, test theek karo, ya machine ki galti par baat.
+| Jagah | Kya hoga |
+|---|---|
+| Home | khulta hai (bina kisi ka naam, score ya ginti ke) |
+| Home ka AITS (All India Series) card | Series page khulta hai. Uske andar ka har card, tab ya button → Play Store |
+| Home ke 2×2 dabbe (JEE MAIN PYQ, SCORE 200, 2027 JEE MAIN, STUDENT CHOICE, aur owner ke banaye naye exam card) | apna page khulta hai. Uske andar ka har card ya tab → Play Store |
+| Home ke baaki tab aur card (in progress, saved papers, my results, rapid fire, Matched, High Chance, banner waghaira) | seedha Play Store |
+| Neeche ki patti: Home | Home |
+| Neeche ki patti: Rank | Rank page khulta hai. Uske andar ke tab aur card → Play Store |
+| Neeche ki patti: QUIZ (Rapid Fire) | Play Store (aaj jaisa) |
+| Neeche ki patti: My Tests, Mission | koi page nahi, seedha Play Store |
+| Paper, result, ya koi andar ka page jo seedhe link se khula (jaise WhatsApp se aaya link) | ek saaf card: "Yeh JEELIVE app mein khulta hai" + "Play Store par kholo" button |
 
-## Dikhne mein kaisa
-- Owner ke maujooda page jaise hi: wahi rang, wahi chhote buttons.
-- Hari line ke saath chhota note: kisne aur kab dekha.
-- Koi naya page nahi, koi popup nahi.
-- Mobile par bhi ek hi line mein saaf.
+- **Hamesha chalenge:** peeche jaana (back), logo se Home, aur footer ke kanooni pages (Privacy, Delete account, Accessibility).
+- **Play Store link:** wahi jo aaj Rapid Fire ka hai. Naye tab mein khulta hai, aur Android par seedha Play Store app khulta hai.
 
-## Kaam ke charan
-- **Charan 1 (abhi):**
-  - WF-06-23 ka "Dekh liya, picture sahi hai" aur "Wapas lo".
-  - "List mein jodo" sahi waqt par chhupe.
-  - Get-ready check ki sirf jaanch aur report, bina kuch badle.
-- **Charan 2 (owner ke "deploy" ke baad, live par):**
-  - Owner live Wing Fire par WF-06-23 dekh kar button dabaye.
-  - High Chance mein asli PDF daal kar sawaal jode.
-- **Charan 3 (owner ke faisle par):**
-  - Get-ready report ke hisaab se: purana test aaj ke raaste par laana, ya machine ki galti ho to uska alag pocket.
-  - Chaho to na jud sakne wale sawaalon ki suchi baad mein.
+### 2. Chhupa darwaza: upar right ka profile nishaan
 
-## Maan kar chali gayi baatein
-- **Button kaun dekhe:** Wing Fire ka button sirf Owner (Super Admin) ko dikhega. Doosre staff ko woh hari line note ke saath dikhegi, button nahi.
-- **Kya likha jaayega:** faisla sirf WF-06-23 aur aaj ke farq (598 PDF, 597 text) ke liye likha jaayega. Ginti ya sawaal badle to faisla apne aap lagna band.
-- **Sawaal nahi badlega:** button sawaal ki picture, cutting, mock ya Weightage mock nahi badlega. "Figure credited 576" wali jaanch jaisi hai waisi rahegi.
-- **Judne layak sawaal:** wahi maana jaayega jise High Chance aaj bhi jodta hai (shabd ya picture ho). Yeh niyam nahi badlega.
-- **Get-ready ki jaanch:** sirf alag test database par chalegi, asli data nahi chhuega, aur koi database nahi hataya jaayega.
-- **Bahar ka koi integration nahi:** na koi naya integration, na koi nayi key.
+- **Kya dikhta hai:** bina sign in wale ko upar right corner mein sirf ek profile nishaan dikhta hai. "Sign in" ya "Sign up" likha hua koi button nahi, taaki log jaldi se sign in na karein.
+- **Dabane par:** sign in page khulta hai, aur wahin se sign up bhi. Dono aaj jaise chalte hain.
+- **Sign in ke baad:** us browser par poori website chalti hai, bilkul aaj jaisi. Koi Play Store niyam nahi lagta.
+- **Sign out ke baad:** phir se jhalak.
+- **Seedha link:** `/login` aur `/signup` ka seedha link bhi aaj jaisa chalta hai.
+
+### 3. Pehle se signed-in Android students
+
+- Unke liye kuch nahi badalta. Poori website, aaj jaisi.
+
+### 4. iPhone / iPad
+
+- Poori website, aaj jaisi.
+- Rapid Fire ke teeno nishaan (neeche ki QUIZ, Home ka "rapid fire", header ka nishaan) Play Store nahi le jaate. Unhe dabane par ek chhota card khulta hai: "Rapid Fire abhi sirf Android par hai." Card band karne ka button bhi hota hai.
+
+### 5. Aapka sawaal: website par signed in hai to kya app mein sign in kar sakta hai?
+
+- **Account wahi:** haan. App aur website ek hi JEELIVE account istemaal karte hain. Wahi mobile number aur wahi PIN app mein chalega. Tests, results, streak aur Rank sab wahi rahenge.
+- **Ek baar login:** browser ka login app mein apne aap nahi jaata, kyunki phone browser aur app ko alag rakhta hai. Student app mein ek baar wahi number aur PIN daalega.
+
+## User flow
+
+1. Android phone par koi naya aadmi jeelive.ai kholta hai. Home ki jhalak dikhti hai.
+2. AITS card, 2×2 dabba, ya Rank kholta hai: ek page dikhta hai. Uske andar kuch bhi dabaye to Play Store. My Tests, Mission ya QUIZ dabaye to seedha Play Store.
+3. Play Store se JEELIVE app install karta hai, aur app mein sign up / sign in karta hai.
+4. Jo website hi chahta hai: upar right ka profile nishaan dabata hai, sign in ya sign up karta hai, aur us browser par poori website chalne lagti hai.
+5. Laptop, iPhone, iPad, owner aur staff: kuch nahi badalta (iPhone / iPad par sirf Rapid Fire wala card).
+
+## UI/UX feel
+
+- Pages wahi dikhte hain jo aaj hain. Naya design nahi, sirf click ka raasta badalta hai, taaki website halki aur jaani-pehchaani rahe.
+- Jhalak wala Home asli Home jaisa dikhta hai, bas kisi ka naam, score ya ginti nahi. Greeting sirf "good evening." jaisi.
+- Play Store wala click turant hota hai, beech mein koi "pakka?" sawaal nahi.
+- Seedhe link wala card aur iPhone ka Rapid Fire card: chhote, saaf, ek line ka sandesh, ek button. JEELIVE ke rang mein.
+
+## Implementation phases
+
+### Phase 1: abhi (MVP). Sirf yahi banta hai.
+
+- **Jhalak:** Android phone + tablet par bina sign in wale ke liye Home ki jhalak, neeche ki patti ke saath, aur upar ki table ke saare click niyam.
+- **Darwaza:** upar right ka profile nishaan sign in / sign up kholta hai, aur sign in ke baad poori website.
+- **Seedha link:** bina sign in khule andar ke page par "App mein kholiye" card.
+- **iPhone / iPad:** Rapid Fire ka "sirf Android par" card.
+- **Baaki sab waisa:** laptop, signed-in students, owner aur staff ke liye koi badlaav nahi.
+- **Sirf preview:** owner ke "deploy" ke bina live par kuch nahi jaata.
+
+### Phase 2: baad mein
+
+- Super Admin mein ek switch: "Android par App-first" On / Off, taaki owner ek tap mein ise rok ya chala sake.
+- Ek chhoti ginti: roz kitne log Play Store par bheje gaye.
+
+### Phase 3: aage
+
+- iPhone app aane par wahi jhalak iPhone / iPad par bhi.
+- App support kare to Play Store ki jagah seedha app ka wahi page khule (agar app pehle se phone mein hai).
+
+## Assumptions
+
+- **"Mobile" ka matlab:** sirf Android phone aur Android tablet (owner: "basically only Android"). Laptop, Chromebook, iPhone aur iPad par website aaj jaisi.
+- **Jhalak kisko:** sirf bina sign in wale Android visitors ko. Sign in hote hi poori website. Sign out karte hi phir jhalak.
+- **Darwaza:** sirf upar right ka profile nishaan. Bina sign in wale ko kahin "Sign in" ya "Sign up" likha button nahi dikhta. `/login` aur `/signup` ke seedhe link phir bhi chalte hain.
+- **Jhalak mein kya dikhta hai:**
+  - Home, Series page, Rank aur 2×2 ke pages par sirf naam, din, papers ki list aur gintiyaan.
+  - Koi sawaal, answer, kisi student ka naam, score ya personal data nahi.
+  - Jis page ki list aaj sign in ke bina nahi milti, uske liye sirf naam aur ginti dene wala chhota padhne ka raasta banega. Isse kuch likha ya badla nahi jaata.
+- **Rank page:** aaj bhi bina sign in khulta hai. Jhalak mein wahi dikhta hai jo aaj bina sign in wale ko dikhta hai, aur andar ke tab Play Store le jaate hain.
+- **AITS card:** jhalak mein hamesha Series page kholta hai.
+- **Owner ke naye exam card:** 2×2 jaise hi chalte hain. Apna page khulta hai, andar ka sab Play Store.
+- **Hamesha chalne wale:** back, logo se Home, footer ke Privacy / Delete account / Accessibility pages.
+- **Owner, staff, Test account (7004186276):** sign in karke poori website, jaise aaj.
+- **iPhone / iPad Rapid Fire:** Play Store ki jagah card "Rapid Fire abhi sirf Android par hai."
+- **Laptop par Rapid Fire:** aaj jaisa Play Store link.
+- **Sign in / sign up pages:** design aur kaam aaj jaise.
+- **Kuch nahi badlega:** data, tests ke niyam, Super Admin, app. Koi database delete nahi. Sab chhote, alag pockets mein, aur owner ke "deploy" ke bina live nahi.

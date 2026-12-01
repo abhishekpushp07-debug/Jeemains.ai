@@ -13,6 +13,8 @@ import { AuthProvider, useAuth } from "./lib/auth";
 import { captureSource, trackPage } from "./lib/track";
 import "./lib/theme";
 import { BottomTabs } from './components/BottomTabs';
+import { AppFirstGate, AppleRapidCard } from './components/AppFirst';
+import { useGlimpse } from './lib/appFirst';
 import { Header, Footer, Loading, Empty } from "./components/Shared";
 import Landing from "./features/Landing";
 import "./App.css";
@@ -70,7 +72,9 @@ const SeriesPage = lazy(() => import('./features/SeriesPage'));
 function Protected({ children, staff = false }) {
   const { user, checking } = useAuth();
   const loc = useLocation();
+  const glimpse = useGlimpse();
   if (checking) return <Loading />;
+  if (!user && glimpse && !staff) return children;
   if (!user)
     return (
       <Navigate
@@ -141,7 +145,8 @@ function Shell() {
   const loc = useLocation();
   const { user } = useAuth();
   const player = loc.pathname.startsWith("/attempts/");
-  const tabs = !!user && !player;
+  const glimpse = useGlimpse();
+  const tabs = (!!user || glimpse) && !player;
   useEffect(() => {
     document.body.classList.toggle('has-tabs', tabs);
   }, [tabs]);
@@ -158,6 +163,7 @@ function Shell() {
       {!player && <Header />}
       <main id="main" style={!player?{minHeight:'calc(100svh - 72px)'}:undefined}>
         <Suspense fallback={<Loading />}>
+          <AppFirstGate>
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/series/all-india-jee" element={<LiveSeries />} />
@@ -252,10 +258,12 @@ function Shell() {
               }
             />
           </Routes>
+          </AppFirstGate>
         </Suspense>
       </main>
       {!player && <Footer />}
-      {tabs && <BottomTabs />}
+      {tabs && <BottomTabs glimpse={glimpse} />}
+      <AppleRapidCard />
       <Toaster position="top-center" visibleToasts={3} closeButton offset={{ top: 'var(--space-24)' }} mobileOffset={{ top: 'calc(var(--space-16) + var(--space-4))', left: 'var(--space-4)', right: 'var(--space-4)' }} />
     </>
   );

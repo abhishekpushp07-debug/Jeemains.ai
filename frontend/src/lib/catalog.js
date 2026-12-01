@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {api} from './api';
+import {api,isGlimpse} from './api';
 import {useAuth} from './auth';
 import {registerExams} from './exams';
 
@@ -15,7 +15,7 @@ export const invalidateCatalog=()=>cache.clear();
 
 export function useExamList(){
  const {user}=useAuth();const [items,setItems]=useState(null);const who=user?.id||'guest';
- useEffect(()=>{let live=true;if(who==='guest'){setItems([]);return;}cached(who+':exams',()=>api('/catalog/exams')).then(d=>{registerExams(d.items);if(live)setItems(d.items);}).catch(()=>{if(live)setItems([]);});return()=>{live=false;};},[who]);
+ useEffect(()=>{let live=true;if(who==='guest'&&!isGlimpse()){setItems([]);return;}cached(who+':exams',()=>api('/catalog/exams')).then(d=>{registerExams(d.items);if(live)setItems(d.items);}).catch(()=>{if(live)setItems([]);});return()=>{live=false;};},[who]);
  return items;
 }
 
