@@ -1,5 +1,5 @@
 // Score 200 (Home's old BITSAT tile): the two target mock tracks for JEE Main as folder cards, WingFire (Fly to 200)
-// and Bloodline (Push to 160), then BITSAT's own practice, exactly as its tile opened it before.
+// and Bloodline (Push to 160), then a small baby-pink BITSAT tab that opens BITSAT's own page, as its tile did before.
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -13,7 +13,7 @@ import { colors, space } from "@/src/theme";
 import { TRACKS, TRACK_ORDER, TrackId } from "@/src/score200/tracks";
 import { doneCount, isSample, useTrackMocks } from "@/src/score200/data";
 import { TrackCard } from "@/src/score200/TrackCard";
-import { BitsatBlock } from "@/src/score200/BitsatBlock";
+import { BitsatTab } from "@/src/score200/BitsatTab";
 
 function Card({ id, uid, sample }: { id: TrackId; uid: string; sample: boolean }) {
   const router = useRouter();
@@ -38,8 +38,8 @@ export default function Score200Screen() {
           <SectionLabel title="Pick your target" testID="s200-tracks-label" />
           <T testID="s200-intro" size={13.5} color={colors.muted}>Two tracks. 24 fixed mocks each, taken in order. Every mock is a full JEE Main paper: 75 questions, 3 hours.</T>
           {TRACK_ORDER.map(id => <Card key={id} id={id} uid={user?.id || ""} sample={sample} />)}
+          <BitsatTab />
         </View>
-        <BitsatBlock />
       </ScrollView>
     </View>
   </ScreenMotion>;
