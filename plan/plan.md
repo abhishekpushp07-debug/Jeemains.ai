@@ -1,151 +1,142 @@
-# JEELIVE.AI: Student Choice ke do Target mock (Bloodline, WingFire) aur 4 chhote badlaav
+# JEELIVE.AI: live par test ki taiyaari (Score 200 + "Aage ke AITS", number 7004186276)
 
-Student Choice mein ek naya hissa aata hai, "Target mocks". Isme do sundar dabbe hain: **Bloodline (push to 160)** aur **WingFire (fly to 200+)**. Dono ek tap mein poora JEE Main jaisa random mock banate hain, apne-apne niyam se, aur High chance ke sawaal bhi lete hain.
-Saath mein 4 chhote badlaav: test shuru hote waqt sirf % dikhe, neeche bar ka naam "ENTER", aur Rapid Fire home par do naam badlein.
+Website live par deploy ho chuki hai. Owner live par apne number 7004186276 se Score 200 aur aane wale AITS din ke paper test karna chahte hain. Baaki sab ke liye AITS 9 Dec se hi khulega.
+Website ne "Aage ke AITS" bana diya hai (abhi preview par). App mein iske liye Home par ek chhoti patti aur ek chhota screen banega, aur website ko ek saaf jawab jayega.
 
-(Pichhla plan, jo ban chuka hai, `plan/plan_archive_store_pockets_phase1_2.md` mein jaisa tha waisa rakha hai.)
+## Kiske liye
 
-## Kiske liye (Who it's for)
-
-- **JEE Main ke students jinka target 160+ ya 200+ hai:** ek tap mein apne target ke layak poora mock. Chapter ya ginti chunne ki zaroorat nahi.
-- **Har student jo test kholta hai:** download hote waqt pictures ki ginti nahi dikhti, to storage ka darr nahi lagta.
-- **Rapid Fire khelne wale students:** naam aasaan aur saaf ho jaate hain.
-- **Owner:** naye mock ke niyam aur nakshe (sawaal kahan se aate hain) ek hi jagah tay hain. Website sirf sawaal deti hai.
+- **Owner:** live par asli phone se, ek TEST number par, AITS ke aane wale paper aur Score 200 ka poora test.
+- **Asli students:** 9 Dec se pehle unhe kuch naya nahi dikhta. Unka schedule, leaderboard aur rank waise hi rehte hain.
+- **Website team:** app ka saaf jawab: kya ho chuka hai, aur "Aage ke AITS" ke liye app ko kya chahiye.
 
 ## Core features and experience
 
-### 1. Test shuru hote waqt sirf % (chhota badlaav)
+### 1. "Aage ke AITS" (website ka design, app ki taraf)
 
-- Test kholte waqt jo download hota hai, wahan ab sirf % aur ek bar dikhta hai. Jaise: "Paper taiyaar ho raha hai · 45%".
-- Pictures ki ginti ab kahin nahi dikhti.
-- Download ka kaam waisa hi rehta hai. Sirf dikhne wali line badalti hai.
+**Website par kya bana hai (unka bayaan):**
+- Super Admin › Students mein, TEST account par "Aage ke AITS" button.
+- Jis account par dono nishaan lage hon (TEST + Aage ke AITS), woh aane wale AITS din ka paper ek private "TEST · …" copy mein de sakta hai.
+- Asli paper, din, schedule, baaki students aur rank nahi badalte. Copy normal test list mein nahi dikhti.
+- Nishaan hatate hi page aur copy dono agle hi call se band ho jaate hain.
 
-### 2. Neeche bar ka naam "ENTER" (chhota badlaav)
+**Kisko dikhega:**
+- Sirf us account ko jis par owner ne dono nishaan lagaye hon.
+- Kisi aur student ko, na app mein na website par, 9 Dec se pehle kuch nahi dikhta.
 
-- Neeche bar mein diamond ke neeche likha "RAPID FIRE" ab "ENTER" ho jaata hai.
-- Jin phones par iPhone wala bar dikhta hai, wahan bhi "Rapid" ki jagah "Enter".
-- Ye nahi badalte: Home ka "rapid fire" dabba aur Rapid Fire ke andar ka bada "RAPID FIRE" naam.
+**App mein kya banega:**
+- **Home par patti:** All India card (ya uski patti) ke theek neeche, "Aage ke AITS · TEST".
+  - Website jab tak "is account ke paas pass hai" na kahe, patti bani hi nahi hoti.
+  - Pass hat jaaye to agli baar Home khulte hi patti chali jaati hai.
+- **Chhota screen:**
+  - Aane wale AITS din, har din ke saath "TEST copy banao / kholo".
+  - Copy waise hi khulti hai jaise har paper: paper page → get-ready → timer → result → analysis.
+  - Har jagah "TEST ·" naam saaf dikhta hai.
+- **Copy kahin aur nahi ginti:** Dream meter mein nahi, Home ke All India card ke din / streak mein nahi, My Tests mein nahi.
+- **Pass band ho jaye to:** screen ya paper khulne par "Yeh TEST pass ab band hai" dikhta hai, koi error ya khaali screen nahi.
 
-### 3. Rapid Fire home: "Weak cards" ab "Revision cards" (chhota badlaav)
+**Kya is copy se nahi jaancha ja sakta:**
+- AITS leaderboard aur din ka streak (copy private hai). Yeh 9 Dec ko asli din par jaanchenge.
+- Home ka All India card us number par bhi "Starts 9 Dec" hi kahega. Yeh sahi hai.
 
-- Upar wing wale diamond ke bagal mein jo "Weak cards" hai, uska naam "Revision cards" ho jaata hai.
-- Dabane par wahi khulta hai jo aaj khulta hai. Wahan upar bhi naya naam dikhta hai.
+### 2. Website ki "C" list: app ki taraf ka haal
 
-### 4. Rapid Fire home: beech wale dabbe ka naya naam (chhota badlaav)
-
-- Diamond ke neeche teen dabbe hain: Play Friends, Practice Rival, Solo Sprint.
-- Sirf beech wala dabba (Practice Rival) badalta hai. Upar "PHY CHEM MATHS" aur neeche "Revision" likha aata hai.
-- Dabane par khel wahi rehta hai jo aaj hai. Baaki do dabbe waise hi rehte hain.
-
-### 5. Student Choice: "Target mocks" hissa (bada kaam)
-
-**Kahan:** Student Choice ke upar wale bade card ke theek neeche, ek naya hissa "Target mocks". Isme do bade dabbe hain. Aaj ke raaste ("Sawaal khud chuno", "Random mock", "Mere papers") waise hi neeche rehte hain.
-
-**Dono mock mein ek jaisa:**
-
-| | Bloodline (push to 160) | WingFire (fly to 200+) |
+| # | Website ne kaha | App mein haal |
 | --- | --- | --- |
-| Sawaal | 75: har subject 25 | 75: har subject 25 |
-| Numerical | har subject mein 5 (baaki 20 MCQ) | har subject mein 5 (baaki 20 MCQ) |
-| High chance se | har subject 3 (kul 9) | har subject 6 (kul 18) |
-| Chapter-wise se | har subject 22 | har subject 19 |
-| Kaun se chapter | sirf jin chapters mein 30 se zyada sawaal hain | saare chapters |
-| Easy sawaal | aa sakte hain | ek bhi nahi (High chance mein bhi nahi) |
-| Chapter ka hissa | chapter ke sawaalon ki ginti ke anupaat mein | Easy hatane ke baad bache sawaalon ke anupaat mein |
+| C-1 | Website ke naam apnao | **Ho chuka** (1 Dec) |
+| C-2 | Weightage door, retry par wahi key, mana ka message jaisa ka taisa | **Ho chuka.** Ek baar aur jaanch (pocket 4) |
+| C-3 | "Weightage Precised Mock #n · Mock 07 recipe" | **Ho chuka** |
+| C-4 | Bank ID | `source_evidence.score200.qid` kaafi hai. **B-2 ki zaroorat nahi** |
+| C-5 | Phone par asli test | Live par banks aane ke baad (Phase 2) |
+| C-6 | Dream meter aur rank se bahar | **Ho chuka** |
+| C-7 | Server ya naya build? | Score 200 aur "Aage ke AITS" naye screens hain: **app deploy + nayi Android build.** Aage sirf naam ya shape badle to sirf deploy |
+| C-8 | Wing Fire 598 bana 597 figure | Owner page par ek line ka note (pocket 2) |
 
-- **Time:** 3 ghante (Physics 60, Chemistry 40, Maths 80 minute), har sawaal ke subject ke hisaab se.
-- **Marks:** sahi +4, galat −1, chhoda 0.
-- **Din ki seema nahi:** jitne chahe utne mock (Student Choice ka niyam).
-- **Rank nahi.** Result, analysis aur solutions har paper ki tarah milte hain.
-- **Dream College meter mein ginte hain,** poore mock ki tarah (owner ka faisla).
-- **High chance ke sawaal kam pade** (aaj 0 hain), to bacha hissa chapters se bharta hai, usi mock ke niyam se. Mock hamesha 75 ka banta hai.
-- **Naye sawaal pehle:** naya mock un sawaalon ko pehle leta hai jo student ke pichhle Bloodline / WingFire mock mein nahi aaye. Sab dekh liye hon, to sabse pehle dekhe gaye sawaal wapas aate hain.
-- **"Easy" ka matlab:** website jis sawaal ko `easy` level deti hai. Jis sawaal par level nahi hai, use Medium maana jaata hai (owner ka #8), isliye wo WingFire mein aa sakta hai.
+### 3. Website se app ko kya chahiye (jawab mein jayega)
 
-**Pipeline (kaun kya karta hai):**
-- **Website sawaal deti hai.** Har JEE Main chapter-wise sawaal aur har High chance sawaal ki list: subject, chapter, prakaar (MCQ ya numerical) aur level. Options, answer ya solution nahi.
-- **App ka server mock banata hai.** Wo niyam lagata hai aur 75 sawaal chunta hai.
-- **Website paper banati hai.** Wahi 75 sawaal, mock ke naam ke saath (Bloodline ya WingFire), 3 ghante, +4 / −1 / 0. Uske baad ye aam paper hai: shuru karo, do, result.
-- **Naam ka nishaan:** paper par Bloodline ya WingFire ka nishaan rehta hai. Isse Dream meter in mocks ko ginta hai, aur baaki Student Choice papers pehle ki tarah nahi ginte.
-- **Level chhupa rehta hai:** test se pehle student ko kisi sawaal ka level nahi dikhta. Level sirf app ke server ke kaam aata hai.
-- **Jab tak website ye sawaal aur paper ka darwaza nahi deti,** dono dabbe "Jald aa raha hai" dikhate hain. Website taiyaar hote hi dabbe khud khul jaate hain. Phone update nahi chahiye.
-- **Website ke liye ek likhit maang** banti hai: kaun si list, kaun se fields, kaun sa paper door, aur mock ka nishaan. Website apna Dream meter bhi ise gine.
+1. **`06_TEST_PASS_AITS.md` GitHub par.** Abhi `main` par nahi hai. Website project mein "Save to GitHub" dabana hoga.
+2. **Pass ka door:**
+   - Pass na ho to ek saaf "nahi" (jaise 403/404), taaki app patti hi na banaye.
+   - Pass ho to aane wale din, har din ki copy ka `paper_id`, aur copy ki attempt ka haal.
+3. **Copy par ek saaf nishaan** (jaise `test_kind` ya `test_pass: true`), taaki app use Dream meter aur baaki ginti se bahar rakhe.
+4. **Copy ki attempt kahin aur na aaye:** `series/all-india-jee/history`, `streak` aur `my/tests` mein nahi. Warna 9 Dec ko Home us number par Day 1 ko "Completed" dikha sakta hai.
+5. **Copy ka result:** turant khule, ya asli din jaisa 11:59 PM tak band rahe? Website jo tay kare, app wahi dikhayega. Bas door mein likha ho.
+6. **Website ki apni kami:** copy page par peeche ka link "Back to JEE Main tests" ki jagah /test-pass par le jaaye.
 
 ## User flow
 
-**Target mock (Bloodline ya WingFire)**
-1. Student Home → Student Choice kholta hai.
-2. "Target mocks" mein Bloodline ya WingFire ka dabba dabata hai.
-3. Neeche se ek chhoti sheet khulti hai. Usme mock ka banawat dikhta hai: har subject 25 sawaal, 5 numerical, High chance se 3 ya 6, aur 3 ghante. Neeche "Mock banao" button.
-4. "Mock banao" dabate hi paper ka shuru wala page khulta hai, kisi bhi paper ki tarah. Download sirf % mein dikhta hai.
-5. Test dene ke baad result, analysis aur solutions milte hain. Mock Dream College meter mein ginta hai.
-6. Wapas aakar wahi dabba dabane par naya mock banta hai, naye sawaalon ke saath.
+**Aage ke AITS (owner, 7004186276):**
+1. Owner live Super Admin mein 7004186276 par "Test account lagao", phir "Aage ke AITS" dabate hain.
+2. Phone par Home → All India card ke neeche "Aage ke AITS · TEST" patti dikhti hai.
+3. Patti → aane wala din → "TEST copy banao" → paper page → Start.
+4. Test dete hain, beech mein chhod kar Resume, phir Submit.
+5. Result, solution aur analysis dekhte hain.
+6. "Aage ke AITS hatao" dabane par patti aur copy dono band.
 
-**Website taiyaar na ho to**
-1. Dono dabbe "Jald aa raha hai" dikhate hain. Dabane par ek line batati hai ki mock jald khulega.
-2. Website ke sawaal aate hi agli baar dabbe khule milte hain.
-
-**Rapid Fire**
-1. Neeche bar mein diamond ke neeche "ENTER". Dabane par Rapid Fire khulta hai, aaj jaisa.
-2. Rapid Fire home par "Revision cards" aur "PHY CHEM MATHS / Revision". Dabane par wahi khulta hai jo aaj khulta hai.
+**Score 200 (owner):**
+1. Live Super Admin: upload → dry run → "Lagao" → gallery pass → Live.
+2. Home → SCORE 200 → Bloodline → Mock 1 → Start. Ismein jaanchna hai:
+   - picture aur zoom
+   - negative aur 0 wala numerical
+   - Resume aur Submit
+   - result, nau hisson wala solution, chapter analysis
+3. Ek Weightage Precised Mock banana.
+4. Website par wahi attempt khol kar dono jagah ek hi score dekhna.
 
 ## UI/UX feel
 
-- **Do dabbe, upar-neeche, poori chaudai mein.** Dono Student Choice ke halke screen par gehre, chamakdar card hain:
-  - **Bloodline:** gehra khooni laal, ek dhadkan ki line ke saath. Bada naam "BLOODLINE", neeche "push to 160".
-  - **WingFire:** aag jaisa narangi-sunehra, pankh aur lau ke saath. Bada naam "WINGFIRE", neeche "fly to 200+".
-- Har dabbe mein 3 chhote chip: "75 sawaal", "3 ghante", aur "High chance 9" (Bloodline) ya "No Easy · High chance 18" (WingFire). Ek saaf "Mock banao" button.
-- Halki, ek hi baar chalne wali chamak. Phone ki "kam animation" setting par chamak ruk jaati hai.
-- App ke maujooda rang aur buttons. Bade touch target, ek haath se chalne layak.
-- Har likhai Hinglish mein, aaj jaisi.
-- **Purana kuch nahi hilta:** baaki Student Choice screen aur Rapid Fire home waise hi rehte hain. Sirf bataye gaye naam aur ek naya hissa.
+- **Patti:** All India card jaisi hi, par chhoti aur shant. Ek "TEST" chip ke saath, taaki galti se asli din na lage.
+- **Screen:** app ki maujooda list jaisa: din, tareekh, aur ek button. Koi naya rang ya bhaari animation nahi.
+- **Har likhai Hinglish mein, seedhi:** "Aane wale AITS din ka TEST copy. Asli din, rank aur leaderboard par koi asar nahi."
 
 ## Implementation phases
 
-### Phase 1: abhi (sirf preview, store build se pehle zaroori)
+### Phase 1: abhi (preview). Sirf yahi abhi banta hai.
+Har pocket alag hai. Ek pocket doosre ko nahi chhoota.
+- **Pocket 1: website ko jawab** (ek file). Ismein:
+  - C list ka haal
+  - B-2 ki zaroorat nahi
+  - B-1 (DNA se tags) ke liye haan
+  - "Aage ke AITS" ke liye upar ki 6 baatein
+  - Score 200 upload ke waqt logs dekhna
+- **Pocket 2: Wing Fire figure note**, owner page par (C-8).
+- **Pocket 3: "Aage ke AITS" patti + screen.** Yeh `06_TEST_PASS_AITS.md` GitHub par aane ke baad, website ke asli door padh kar hi banega. Ek bhi door andaze se nahi.
+- **Pocket 4: C-2 ki jaanch.** Mana ka message shabd-ba-shabd dikhta hai, retry par wahi key.
+- **Is phase mein nahi:** deploy, build, live par likhna.
 
-Har pocket alag banta hai. Agla pocket tab shuru hota hai jab pichhla jaancha ja chuka ho.
-- **Pocket 1:** test download par sirf %.
-- **Pocket 2:** neeche bar "ENTER".
-- **Pocket 3:** "Revision cards".
-- **Pocket 4:** beech wala dabba "PHY CHEM MATHS / Revision".
-- **Pocket 5:** "Target mocks" hissa aur do dabbe, sheet aur "Jald aa raha hai" ke saath.
-- **Pocket 6:** app ke server ki pipeline (niyam, chunna, paper banwana).
-- **Pocket 7:** Dream meter mein ye mock ginna.
-- **Pocket 8:** website ke liye likhit maang.
-- End mein ek alag (independent) jaanch.
-- Phone ka wazan naap kar bataya jaata hai.
-- **Is phase mein nahi:** Publish, build, deployment, aur previews jodna.
+### Phase 2: owner ke "deploy" ke baad (live)
+- **Deploy:** website (Aage ke AITS ke saath) aur app, phir nayi Android build.
+- **Owner:**
+  - 7004186276 par dono nishaan
+  - Score 200 banks upload, gallery pass, Live
+- **Owner aur main:** test karenge. Main kya jaanchunga:
+  - 7004186276 par patti, screen, aur ek TEST copy (owner ko batakar)
+  - Score 200 apne TEST accounts (…4281, …4282) se
+- **Mil kar:** website par shuru karo, phone par Resume karo, dono jagah ek hi score.
+- **Nishaan hatane ki jaanch:** patti aur copy band ho jaate hain.
+- Koi kami mile to chhota alag pocket, phir dobara deploy.
 
-### Phase 2: website ke sawaal aane par
-
-- Website list aur paper door banaye.
-- Owner ki haan par previews jode jaayein. Asli sawaalon se har mock ki jaanch ho: har subject mein 25, 5 numerical, High chance ki ginti, WingFire mein Easy na ho, aur Bloodline mein sirf 30+ wale chapter.
-- Website deploy, owner ka Publish, phir store build.
-
-### Phase 3: baad mein (owner ki haan par)
-
-- Har dabbe par apni pragati: pichhle mock ke score, target (160 ya 200) ki line ke saath, aur sabse achha score.
-- Target paar karne par share karne wala card.
-- Aur target (jaise 250+) sirf owner ke kehne par.
-- Ye phone ka kaam hai. Store build mein na jaaye to July 2027 ke update mein jayega.
+### Phase 3: baad mein
+- iPhone (Apple keys, iOS build)
+- Score 200 ki rank aur Dream ginti
+- "Dost ko bulao"
+- Class 11 mock
+- Score 200 ka upload bhi asli machine se: sirf owner ke kehne par. Website ki salah abhi jaisa hai waisa rakhne ki hai.
 
 ## Assumptions
 
-- **"ENTER"** sirf neeche bar ke label mein. Bolne wala label (screen reader) "Enter Rapid Fire" kehta hai.
-- **"Revision cards"** sticker par, aur jo sheet wo kholta hai uske upar bhi. Rapid Fire ki baaki "Weak" wali patti waisi hi.
-- **Beech wala dabba:** naam "PHY CHEM MATHS", neeche "Revision" (aaj ka "No waiting" hat-ta hai). Khel Practice Rival hi rehta hai.
-- **Numerical ginti** poore subject ki hai: High chance ke numerical bhi 5 mein gine jaate hain. Numerical kam pade to MCQ se 25 poore hote hain.
-- **Bloodline ke 30+ chapter** kisi subject mein kam pad jaayein, to usi subject ke sabse bade baaki chapters se bharta hai.
-- **"Kam pade to chapters se bharo"** dono mock par lagta hai, sirf Bloodline par nahi.
-- **Chapter ka hissa** poore ank mein nikalta hai. Bachi kami un chapters ko milti hai jinka hissa sabse bada tha.
-- **Naye sawaal pehle** sirf Bloodline / WingFire ke apne mocks se gine jaate hain. Doosre papers ke dekhe sawaal ise nahi rokte.
-- **Mock naye niyam se banta hai** sirf naye "Mock banao" par. Pehle bane papers aur chalte test nahi badalte.
-- **App ke preview par** owner dono dabbe "SAMPLE" sawaalon se chala kar dekh sakta hai, jaisa Student Choice mein aaj hota hai. Live par sample kabhi nahi dikhta.
-- **Previews abhi nahi jode jaate** (owner: "abhi nahi").
+- **9 Dec se pehle kisi aur ko kuch nahi dikhta.** Sirf us account ko jis par owner dono nishaan lagaye. Asli AITS schedule sabke liye 9 Dec se.
+- **Patti** Home par All India card (ya uski patti) ke theek neeche, sirf pass wale account par.
+- **Pehle ka idea chhod diya:** "series ka schedule us number ke liye pehle se shuru dikhana" ab nahi chahiye. Website ne alag copy ka saaf tareeka chuna hai. Isliye "schedule har account ka apna" wala pocket bhi hata diya.
+- **TEST copy** Dream meter, streak, My Tests aur leaderboard mein nahi ginti.
+- **Is number se kaun test karega:** owner aur main dono.
+  - Copy ka asli test owner khud denge.
+  - Main pehle sirf dekhunga, aur copy banana ya Start karna owner ko batakar hi.
+- **Score 200 ke banks** owner live par dobara daalenge. Tab tak har mock "Coming soon".
+- **BITSAT** app mein owner ka chhota baby-pink tab hi rehta hai.
 - **Kaam ke niyam wahi:**
   - chhote, alag pockets
   - purana kuch nahi tootta
   - database se kuch delete nahi
   - website ka code, switch ya data nahi chhua jaata
-  - owner ke kahe bina Publish, build ya deployment nahi
+  - asli students ke account se kuch nahi likha jaata
+  - owner ke "deploy" ke bina koi deploy ya build nahi
