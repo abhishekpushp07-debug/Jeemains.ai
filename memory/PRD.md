@@ -6,6 +6,9 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
+## Status — 2026-12-01 (23:05 UTC): Android "App-first" (plan/plan.md Phase 1) + owner's one-tap switch BUILT on the PREVIEW; switch OFF there; NOT deployed. Signed-out Android phone/tablet: Home glimpse (no name), profile icon only, Home grid + AITS card open their pages, every other tap -> Play Store with no message (owner: "Rapid Fire jaisa"), direct links -> Play Store; signed-in, laptop, switch Off: website as before; iPhone/iPad Rapid Fire -> "Rapid Fire abhi sirf Android par hai.". Details: CHANGELOG 2026-12-01 23:05.
+
+
 ## Status — 2026-12-01 (18:20 UTC): phone bottom bar's Rapid Fire button now looks like the app (royal-blue circle, diamond turning 8 s clockwise, "QUIZ"); desktop header unchanged; Play Store link unchanged. Preview only, NOT deployed. Arena PCM look is app-only, noted in memory/APP_RAPID_FIRE_LOOK_2026-12-01.md.
 
 

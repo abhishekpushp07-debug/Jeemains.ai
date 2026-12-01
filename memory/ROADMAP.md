@@ -1,3 +1,6 @@
+## 2026-12-01 (23:05 UTC): Android "App-first" Phase 1 + owner switch DONE on the PREVIEW (not deployed). The switch is OFF on the preview. After `deploy`: owner turns it On in Super Admin home ("Android par App-first"), checks on a real Android phone signed out, and turns it Off with one tap if anything is wrong. Open: Phase 2 of plan/plan.md only when the owner asks; a real-phone check (Android Chrome opening the Play Store app from a direct link) is not done yet.
+
+
 ## 2026-12-01 (18:20 UTC): QUIZ orb in the phone bottom bar DONE on the PREVIEW (not deployed). When the app's guide + pictures reach GitHub, compare exact colours/sizes with BottomTabs.js / app-theme.css .quiz-orb and adjust only if they differ.
 
 

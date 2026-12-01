@@ -201,6 +201,11 @@ async def android(pw):
         await page.screenshot(path=f'{SS}/android_rank.png')
         await to_play(ctx, page, page.locator('main a, main button').first, 'A: a Rank tool -> Play Store')
         # direct links: straight to Google Play, no message in between
+        await page.goto(BASE + '/home/'); await T('exam-home-exam-card-grid').wait_for(timeout=15000); await page.wait_for_timeout(600)
+        await T('exam-home-exam-card-score-200').click(); await page.wait_for_url('**/score-200', timeout=10000)
+        say('A: /home/ (trailing slash) acts as /home: a grid card opens its page', page.url.endswith('/score-200'), page.url)
+        await page.goto(BASE + '/rank?tool=dream'); await page.wait_for_timeout(2500)
+        say('A: no "Sign in" button inside a glimpse page (Rank dream tool)', await T('dream-signin-link').count() == 0 or not await T('dream-signin-link').is_visible())
         for p in ('/sets/abc', '/results/abc', '/profile', '/mission', '/attempts/abc', '/exams'):
             await page.goto(BASE + p)
             try:

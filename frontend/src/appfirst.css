@@ -5,3 +5,5 @@
 .app-first-switch-control { display:inline-flex; align-items:center; gap:10px; font-weight:800; }
 .apple-rapid-card.apple-rapid-card { width:calc(100vw - 32px); max-width:420px; border-radius:20px; }
 .apple-rapid-card h2 { letter-spacing:-.005em; word-spacing:normal; line-height:1.3; }
+/* signed-out glimpse: no "Sign in" button inside a page (sign-in is the profile icon up top) */
+body.glimpse [data-testid="dream-signin-link"], body.glimpse [data-testid="series-signin"] { display:none; }

@@ -69,7 +69,8 @@ function ToPlay(){
 let entry=null;  // the first page of this visit, and whether it opened signed out
 
 export function AppFirstGate({children}){
- const {user,checking}=useAuth();const on=useAppFirstOn();const {pathname}=useLocation();
+ const {user,checking}=useAuth();const on=useAppFirstOn();const {pathname:raw}=useLocation();
+ const pathname=raw.replace(/\/+$/,'')||'/';  // '/home/' acts as '/home'
  const ready=!checking&&on!==null;
  if(ready&&!entry)entry={path:pathname,out:!user};
  const glimpse=ANDROID&&!user&&ready&&on===true;
