@@ -37,7 +37,8 @@ def forget():
 
 async def _set(id, on, u):
     change = {'$set': {'test_account': True, 'test_account_at': now(), 'test_account_by': u['id']}} if on else \
-        {'$unset': {'test_account': '', 'test_account_at': '', 'test_account_by': ''}, '$set': {'test_account_off_at': now()}}
+        {'$unset': {'test_account': '', 'test_account_at': '', 'test_account_by': '', 'test_pass': '', 'test_pass_at': '', 'test_pass_by': ''},
+         '$set': {'test_account_off_at': now()}}
     done = await profiles.update_one({'id': id, 'test_account': {'$ne': True} if on else True}, change)
     if not done.matched_count and not await profiles.find_one({'id': id}, {'_id': 1}):
         raise HTTPException(404, 'Yeh student nahi mila. List refresh karke dobara dekhiye.')

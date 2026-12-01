@@ -212,6 +212,9 @@ def hidden_clause(user):
 async def hidden_from(s, user):
     if (user or {}).get('role') == 'owner':
         return False
+    if s.get('test_pass'):
+        from .test_pass import still_holds
+        return not await still_holds(s, user)
     seen = await visibility()
     return s.get('exam') in seen['keys'] or s.get('catalog_section_id') in seen['sections'] or s.get('id') in seen['attempt_hidden']
 

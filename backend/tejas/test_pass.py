@@ -38,6 +38,12 @@ async def holder(u):
     return p
 
 
+async def still_holds(s, u):
+    """A copy opens only for the account it was made for, and only while the owner keeps both marks on it."""
+    return bool(u and u.get('id') == s['test_pass']['user_id'] and await profiles.find_one(
+        {'id': u['id'], 'test_account': True, 'test_pass': True, 'deleted_at': None, 'blocked_at': None}, {'_id': 1}))
+
+
 def copy_id(user_id, s):
     return 'testpass-' + hashlib.sha256(f"{user_id}:{s['id']}:{s.get('revision', 0)}".encode()).hexdigest()[:24]
 
@@ -141,4 +147,4 @@ async def mark(id: str, response: Response, u=Depends(owner)):
 async def unmark(id: str, response: Response, u=Depends(owner)):
     response.headers['Cache-Control'] = 'private, no-store'
     await _mark(id, False, u)
-    return {'ok': True, 'test_pass': False, 'message': 'Aage ke AITS hataya. Bani hui copies aur unke attempt waise hi rahenge, nayi copy nahi banegi.'}
+    return {'ok': True, 'test_pass': False, 'message': 'Aage ke AITS hataya. Yeh account ab aage ke AITS ki copy na bana sakega, na khol sakega. Pehle diye attempt record mein rahenge.'}

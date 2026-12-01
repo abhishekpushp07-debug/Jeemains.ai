@@ -1,0 +1,41 @@
+{
+  "summary": "Test pass (Route 2, private AITS copies for owner-marked test account). Ran ONLY isolated harness runners, serially via solo.sh (no preview login, no customer DB writes; each run dropped its own tejas_isolated_* DB). (1) tests/test_pass309.py: 27/27 PASS. (2) tests/runners/tp_ui.sh browser walk (desk + 390px): 20/20 PASS; screenshots reviewed: list shows 'Wed, 9 Dec' IST, single 'Test copy kholo' on the ready day, no literal \\u00b7, mobile header clean, copy page 'TEST · Mock 6' practice. (3) New T1 suite tests/test_pass_t1_309.py: 9/11 PASS - reviewer refused (403), unknown id 404, anonymous 401, mark/unmark idempotent with one audit each, copy absent from owner's /api/admin/sets, other student still cannot start real paper. 2 FAILS: after removing the mark the already-made copy of an UPCOMING paper is still openable and startable by the holder; and the test_pass flag survives 'Test account hatao', so re-adding 'Test account' silently re-opens the door.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/my/sets/{testpass-id}, POST /api/sets/{testpass-id}/start (after DELETE /api/admin/students/{id}/test-pass or test-account)", "issue": "Removing either mark closes only /api/test-pass/* (list + make copy). The private copy is a normal restricted set with allowed_phones=[phone], so content.permitted() still lets the holder open it (200) and start a fresh attempt (200) of a paper whose real day has not opened yet. The owner asked that 'removing either mark closes access at once'. The unmark message even says copies stay. Suggested fix: in permitted() (or the set/start/attempt paths) treat sets with test_pass.user_id as allowed only while holder() still passes for that user AND u.id == test_pass.user_id (not just matching phone), at least until the source day's opens_at; or on unmark/test-account-off set owner_unlive/archived on that user's copies whose source day is still upcoming.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "DELETE /api/admin/students/{id}/test-account", "issue": "test_pass flag is not cleared when Test account is removed (directory row still test_pass=true, chip hidden because UI requires test_account). Re-adding only 'Test account' silently re-opens /test-pass without the owner pressing 'Aage ke AITS'. Either unset test_pass in test_accounts.py unmark, or document it."},
+      {"endpoint": "GET /api/my/sets (holder)", "issue": "The holder's own catalogue lists 'TEST · Mock 6' (search q=Mock returned it). Only visible to the holder, but it mixes the private copy into normal browse lists; consider excluding sets with test_pass from /api/my/sets lists (still openable by id)."},
+      {"endpoint": "content.permitted() restricted audience", "issue": "Copy access is keyed by phone only, not user id. Any other account carrying the same phone (e.g. a deleted+purged profile re-registered with the same number, or an email user with a phone field) would be able to open the copy. Tie copy access to test_pass.user_id."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Copy set page (/sets/testpass-...)", "issues": ["Back link reads 'Back to JEE Main tests' instead of returning to /test-pass although returnTo state is passed (minor, cosmetic)"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_pass309.py", "/app/backend/tests/test_pass_t1_309.py", "/app/backend/tests/ui_tp309.py", "/app/backend/tests/runners/tp_ui.sh", "/root/p2/ui309.log"],
+  "action_items": [
+    "HIGH: make removing 'Aage ke AITS' or 'Test account' actually close access to already-made private copies of still-upcoming days (open + start return 404), and bind copy access to test_pass.user_id rather than phone only",
+    "Clear test_pass when 'Test account hatao' is pressed (or require re-granting) so re-adding Test account does not silently re-open the pass",
+    "Optional: hide testpass-* copies from the holder's /api/my/sets catalogue lists",
+    "Optional: copy page back link should honour returnTo '/test-pass'"
+  ],
+  "critical_code_review_comments": [
+    "test_pass.py make_copy: copy inherits everything not in DROP (exam, test_kind, full_length, rules, questions with answers); lists filtered by qa_only are fine, but any list not filtering qa_only would show it - verified admin /api/admin/sets and other student's catalogue exclude it.",
+    "unmark message 'Bani hui copies aur unke attempt waise hi rahenge' contradicts the owner requirement that removing a mark closes access at once - decide and align.",
+    "days(): fine; older-revision attempt fallback OK. holder() reads profile fresh each call - good.",
+    "Real paper never written: fingerprint checks before/after copy + attempt pass."
+  ],
+  "updated_files": ["/app/backend/tests/test_pass_t1_309.py"],
+  "success_rate": {"backend": "36/38 (27/27 main suite, 9/11 T1 extra)", "frontend": "100% (20/20)"},
+  "test_credentials": "None used; all accounts created inside disposable tejas_isolated_* DBs (student PIN 8261).",
+  "seed_data_creation": "None in the customer DB. Harness DBs dropped after each run.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run serially only: `cd /app/backend && bash tests/runners/solo.sh python -u tests/test_pass309.py`, then `... python -u tests/test_pass_t1_309.py` (the 2 G checks are expected to pass once fixed), then UI `setsid nohup bash tests/runners/solo.sh bash tests/runners/tp_ui.sh &` and poll /root/p2/ui309.log for UIDONE. Staff roles in harness: owner, reviewer only.",
+  "rca of the issue": "Copy is created as a plain published restricted set (allowed_phones=[holder phone]); access to sets goes through content.permitted(), which knows nothing of test_pass marks. holder() gating exists only in test_pass.py routes, so unmarking stops new copies/listing but not opening/starting the existing copy. Repro: mark -> POST /api/test-pass/aits/{day} -> DELETE /api/admin/students/{id}/test-pass -> GET /api/my/sets/{cid} = 200, start = 200."
+}
