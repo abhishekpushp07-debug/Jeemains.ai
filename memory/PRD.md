@@ -9,6 +9,12 @@
 6. Take care of everything; do not rush; make it perfect.
 7. (2 Dec 2026, "sabse important golden rule") Answers to the owner: short and to the point, no wasted words.
 
+## Android R8 (2 Dec 2026) — Google Play "DEX code optimization: Obfuscation 1%", fix by Feb 2027
+- Owner gave full authority. `frontend/app.config.js`: `enableMinifyInReleaseBuilds: true` (was forced false since the 18 Nov failed build), `enableShrinkResourcesInReleaseBuilds: false` kept (not part of Google's code check; riskier), `extraProguardRules` = two narrow keeps (RoomDatabase / InputMerger no-arg constructors, expo/expo#52173, AGP 9 strict R8), and a tiny `withGradleProperties` plugin setting `org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m` (R8 heap).
+- Deployer agent (read-only): Emergent's pipeline does not touch gradle.properties / ProGuard; the R8 compile runs on EAS; the 18 Nov failure log is only on the Expo build page (not reachable from here).
+- Verified here: `expo config --type introspect` (default + ARM64 profile) and a full `expo prebuild` in /tmp/r8check (gradle.properties: minify true, jvmargs 4 GB, shrink false; proguard-rules.pro has the two keeps). No Android SDK/Java in the pod, so the real proof is the next store build + a release install on a real phone (Play internal testing first).
+- Undo = set `enableMinifyInReleaseBuilds` back to false in app.config.js (one line). A failed build never touches the live app.
+
 ## Website note after v5 (28 Nov 2026, late) — name rule exact
 - Website: keep the 503 + Retry-After retry, nothing more ("koi aur jugaad mat banao"); show display_name or "Learner", never read `name`; Meri details door will be built by the website (address + example to come); Save to GitHub for APP_REPLY_V5.
 - Built: `nameOf(user)` in `src/auth.tsx` (display_name trimmed, else "Learner"); used in Home greeting, Account, Dream share card, Dream cheer, Rapid Fire duel + top strip, Mission share name, offline door / background stamp. Leaderboard rows unchanged (shown as the website sends them). tsc 0, eslint clean, `tests/iter154_followup.py` 8/8.
