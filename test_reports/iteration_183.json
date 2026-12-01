@@ -1,0 +1,40 @@
+{
+  "summary": "Supply chain check (plan.md) on LIVE jeelive.ai through the preview at 390x844 with TEST account 9000004281 only. A: /score200 has the BITSAT tab. Wing Fire shows 6 phases x 4 mocks in order (Mock 1..24). Mock 1 = Resume, Mocks 2-5 = Start, 6-24 = Coming soon. Bloodline shows all 24 as Coming soon plus the 'forge is hot' notice. The Wing Fire 'Weightage Precised Mocks / Create WingFire mock' box IS shown. That is correct for the phone: the live website door GET /score200/wingfire answers weightage_on: true right now (bloodline false), so the website switch is ON, not OFF as the brief says. B: Resume opened the SAME attempt 647bc043-56ad-448f-9b2d-cc4295ae2467. 75 questions, Physics 1-25, Chemistry 26-50, Maths 51-75. Every checked question (Q1, Q2, Q21, Q22, Q23, Q26, Q46, Q51, Q71) loaded its question picture, and MCQs loaded 4 option picture cards; nothing was broken or blank. The text-size zoom (player-zoom-button) worked: 100% to 135%, the picture went from 328 to 443 px wide. Timer 2:55:56 = deadline minus now (175.9 min). Q1=A selected, Q2=B selected with 'Unmark review' (marked), Q21='-3', Q22='0', Q23='−2' (Unicode minus kept). C: Q26=C, Q46=-15 and Q71=0 were entered and each showed 'Saved' (PUT answers). Mock 1 still said Resume. Coming back gave the same attempt with all 8 answers. supply_chain_attempt.py back printed SAME attempt / SAME answers. The website answers matched exactly: {1:'A',2:'B',21:'-3',22:'0',23:'−2',26:'C',46:'-15',71:'0'}. D: the submit sheet showed 8 done, 1 marked, 67 left. Submitting opened /result/<same id>; a share-gate sheet comes first and can be dismissed. The phone shows -8 / 300 (-2.67%), 8 attempted, 0 Sahi, 8 Galat, 67 Chhode. The website summary is score -8, max 300, correct 0, incorrect 8, skipped 67, so the phone equals the website. All 8 answers were wrong against the website key: Q1 key B, Q2 C, Q21 1050, Q22 2, Q23 5, Q26 A, Q46 4, Q71 8. Solutions tab: question and option picture pieces and the solution picture loaded; 'your answer A / key B' was shown. Analysis step 2 (Performance) shows subjects Physics -5, Chemistry -2, Maths -1 and the 'Sabse mehnge chapters' list. Wing Fire Mock 1 now shows Result -8/300 and opens /result/<id>. Stats show DONE 1/24 and BEST -8/300. E: the Home Dream meter shows 0/5 with 'Pehla full JEE Main mock do'. The phone store dream.v2.<uid> has mocks: []. No rf_dreams record exists for this uid on the server, either before (checked before submit) or after. No /api/rf/dream write was sent, so the Score 200 paper was NOT counted. The supply_chain_attempt.py 'result' recompute had a test-script bug (it printed 2 / DIFFERENT); I fixed it and it now prints -8 / SAME.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/score200/{track} (app adapter)", "issue": "Called with only the X-JL-Sid header from the shell it returns 401. The website proxy /api/jl/score200/{series} with the same sid returns 200. The phone itself gets its data (the UI rendered correctly), so this is only an auth difference for shell use, not a phone bug."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Player exit sheet 'Leave (keep attempt)'", "issue": "onPress={() => router.back()} (frontend/app/attempt/[id].tsx:162; same at :84 for player-back-button). If the attempt was opened directly (deep link, web reload, notification) there is no history: tapping Leave does nothing and the student stays on /attempt/<id>. Reproduced by opening /attempt/647bc043... directly, then Leave: the URL did not change. Opened from /score200/wingfire, Leave returns correctly. Fix: router.canGoBack() ? router.back() : router.replace(<track or My Tests>).", "testID": "player-exit-confirm", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/attempt (source-picture MCQ option cards)", "issues": ["Option picture pieces are drawn at about half their natural size (for example 67x49 drawn as 33x24 on Q1, 82x49 as 41x24 on Q51). They are readable for short answers like '2/3', but small for longer option expressions. Consider a minimum option-picture height."]},
+      {"screen": "/score200/wingfire stats", "issues": ["BEST shows '-8/300' after a negative-score attempt. Showing a negative 'best' is debatable; the owner may prefer '—' or the score in context."]}
+    ],
+    "react_native_issues": []
+  },
+  "website_side_findings": [
+    "Live jeelive.ai GET /score200/wingfire returns weightage_on: true (bloodline: false) and weightage: [] rows. The brief said the Wing Fire weightage switch is OFF; on the live website it is ON, so the phone correctly shows the 'Weightage Precised Mocks' box. Not a phone bug. The owner should confirm the switch state.",
+    "Website result summary has no 'wrong' key (it uses 'incorrect'), so supply_chain_attempt.py prints wrong: None. Cosmetic, in the script only."
+  ],
+  "test_report_links": ["/app/tests/iter183_s200_weightage_peek.py", "/app/tests/iter183_partb.py", "/app/tests/iter183_q71_peek.py", "/app/tests/iter183_result_peek.py", "/app/tests/iter183_dream_peek.py", "/app/tests/supply_chain_attempt.py"],
+  "action_items": [
+    "Confirm with the owner whether the Wing Fire weightage switch should be ON. The live website currently sends weightage_on: true, so the phone shows the Create box. This is website state, not a phone bug.",
+    "Player Leave / Back (attempt/[id].tsx:162 and :84): fall back to router.replace(...) when !router.canGoBack(), so a directly opened attempt can be left.",
+    "Optional: give source-picture option pieces a larger minimum size (they are drawn at about 50% of natural size at 390 px width)."
+  ],
+  "critical_code_review_comments": [
+    "supply_chain_attempt.py result(): the key lookup used q['correct'|'correct_answer'|'key'], but the website sends 'answer' and 'accepted_answers'. So key=None and norm(None) == '0', and every '0' integer answer counted as correct: it printed 2 vs -8, DIFFERENT, a false alarm. Fixed to use accepted_answers/answer; it now prints -8 SAME."
+  ],
+  "updated_files": ["/app/tests/supply_chain_attempt.py (result() key lookup fix only)"],
+  "success_rate": {"backend": "n/a (only the given shell checks ran: back = SAME, answers match, result = SAME after the script fix)", "frontend": "~95% (all supply-chain checks pass; 1 minor Leave-without-history bug)"},
+  "seed_data_creation": "None created. Writes on TEST account 9000004281 only: 3 answers (Q26, Q46, Q71) on attempt 647bc043 and its submit, as the brief asked. No other paper was started, no weightage mock was requested, nothing was deleted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Attempt 647bc043-56ad-448f-9b2d-cc4295ae2467 (Wing Fire Mock 1, 4281) is now SUBMITTED with score -8/300, so it cannot be re-answered. Wing Fire Mock 2 now shows 'NEXT UP'. The result screen opens with a share-gate sheet: dismiss it with share-gate-later. The Dream meter is on Home (testID home-dream); dream-panel exists only inside the Rank tab's dream pane. The palette ids are palette-subject-<physics|chemistry|mathematics> and palette-q-<n>. Source pieces use the ids player-piece-<i> and player-option-<K>; on the result page they are review-<n>-piece-<i>.",
+  "rca_of_issue": "False DIFFERENT in supply_chain_attempt.py result: wrong field names for the key, plus norm(None) returning '0', made the Q22 and Q71 '0' answers look correct (2x4 - 6 = 2). The website's own grading (-8) and the phone (-8) agree."
+}

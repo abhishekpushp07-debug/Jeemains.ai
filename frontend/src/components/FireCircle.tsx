@@ -1,13 +1,15 @@
 // The Formula Quiz key on the main tab bar (it opens Rapid Fire): a round ember with a fire that really burns inside it,
-// rising out of the dock (the owner, 1 Dec 2026; it took the blue diamond's place). Three flames sway and flicker each at
-// its own pace, sparks rise, the halo breathes. CSS animation (UI thread on phones, plain CSS on the web); with reduced
-// motion, or while another screen covers the tabs, it rests in its best pose.
+// and the arena's own logo (the Phoenix Diamond, small) standing in that fire, rising out of the dock (the owner,
+// 1 Dec 2026; it took the blue diamond's place). Three flames sway and flicker each at its own pace, sparks rise, the
+// halo breathes. CSS animation (UI thread on phones, plain CSS on the web); with reduced motion, or while another screen
+// covers the tabs, it rests in its best pose.
 import React from "react";
 import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import Animated, { css } from "react-native-reanimated";
 import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, RadialGradient, Stop } from "react-native-svg";
 import { useStill } from "@/src/motion";
 import { allIndia, arena, fx } from "@/src/theme";
+import { PhoenixDiamond } from "@/src/rapid/Art";
 
 type Ease = "linear" | "ease-in-out" | "ease-out";
 const loop = (still: boolean, name: any, ms: number, o: { delay?: number; ease?: Ease; alt?: boolean } = {}) => (still ? null : {
@@ -70,6 +72,10 @@ export function FireCircle({ size, style, testID = "tab-rapid-fire" }: { size: n
       <Animated.View style={[styles.flame, loop(still, SWAY, 1150)]}><Flame d={OUTER} id="fqOuter" stops={[fx.crimson, allIndia.flame, fx.fire]} /></Animated.View>
       <Animated.View style={[styles.flame, loop(still, LICK, 820, { delay: 180 })]}><Flame d={MIDDLE} id="fqMiddle" stops={[allIndia.flame, allIndia.ember, arena.gold]} /></Animated.View>
       <Animated.View style={[styles.flame, loop(still, CORE, 480, { alt: true })]}><Flame d={INNER} id="fqInner" stops={[arena.gold, allIndia.hot, fx.white]} /></Animated.View>
+      {/* The arena's logo, the same Phoenix Diamond as its bar, small, a little below the middle so the flames rise over it. */}
+      <View testID={`${testID}-logo`} pointerEvents="none" style={[styles.logo, { paddingTop: Math.round(size * 0.14) }]}>
+        <PhoenixDiamond width={Math.round(size * 0.84)} breathe />
+      </View>
       {still ? null : SPARKS.map((s, i) => <Animated.View key={i} pointerEvents="none"
         style={[styles.spark, { left: s.left, width: s.size, height: s.size, borderRadius: s.size, backgroundColor: s.color }, loop(false, RISE, s.ms, { delay: s.delay, ease: "ease-out" })]} />)}
       {/* The glassy top of the circle. */}
@@ -86,4 +92,5 @@ const styles = StyleSheet.create({
   // Every flame grows from its base, near the bottom of the circle.
   flame: { position: "absolute", left: "8%", top: "10%", width: "84%", height: "84%", transformOrigin: "50% 90%" },
   spark: { position: "absolute", bottom: "30%" },
+  logo: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, alignItems: "center", justifyContent: "center" },
 });

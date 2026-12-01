@@ -26,9 +26,21 @@ import { AllIndiaCard } from "./AllIndiaCard";
 import { dailyStyleName, useDaily, useDailyLook } from "./daily";
 import { WeakSprintStrip, useWeakTopics } from "./WeakSprint";
 import { WeakChapters, WeakSheet } from "./WeakSheet";
-import { useArenaFrameWatch } from "@/src/motion";
+import { useArenaFrameWatch, useStill } from "@/src/motion";
+import Animated, { css } from "react-native-reanimated";
 
 const NONE: Pick[] = [];
+
+// A soft light slides across the PCM QUIZ band, then rests a moment, again and again (the owner, 1 Dec 2026). The band
+// clips it; with reduced motion, or while another screen is in front, there is no light.
+const SHINE = css.keyframes({ "0%": { transform: [{ translateX: -40 }, { rotate: "18deg" }] }, "55%": { transform: [{ translateX: 160 }, { rotate: "18deg" }] }, "100%": { transform: [{ translateX: 160 }, { rotate: "18deg" }] } });
+
+function BandShine() {
+  if (useStill()) return null;
+  return <Animated.View testID="rf-duel-ai-shine" pointerEvents="none" style={[styles.pinkShine, { animationName: SHINE, animationDuration: 3600, animationIterationCount: "infinite", animationTimingFunction: "ease-in-out" }]}>
+    <LinearGradient colors={[arena.clear, arena.sheen, arena.clear]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={styles.fill} />
+  </Animated.View>;
+}
 
 function Sticker({ icon, label, badge, onPress, testID, delay, narrow }: { icon: GameIconName; label: string; badge: number; onPress: () => void; testID: string; delay: number; narrow?: boolean }) {
   return <Jelly testID={testID} onPress={onPress} accessibilityLabel={badge ? `${label}, ${badge}` : label} style={[styles.sticker, narrow && styles.stickerNarrow]}>
@@ -39,9 +51,11 @@ function Sticker({ icon, label, badge, onPress, testID, delay, narrow }: { icon:
 }
 
 function Tile({ icon, label, sub, badge, onPress, testID, delay, disabled, narrow, pink }: { icon: GameIconName; label: string; sub?: string; badge?: number; onPress: () => void; testID: string; delay: number; disabled?: boolean; narrow?: boolean; pink?: boolean }) {
-  // A long name is written a little smaller, and may take two lines on a small phone.
-  const name = <T testID={`${testID}-label`} w="heavy" size={label.length > 12 ? (narrow ? 10.5 : 11.5) : narrow ? 11.5 : 13} color={pink ? arena.badgeInk : arena.text}
-    numberOfLines={narrow || label.length > 12 ? 2 : 1} style={styles.center}>{label}</T>;
+  // A long name is written a little smaller, and may take two lines on a small phone. On the pink band it is smaller
+  // still, with tight lines, so two lines fit in the room the other tiles give their name and sub line.
+  const size = pink ? (narrow ? 9.5 : 10) : label.length > 12 ? (narrow ? 10.5 : 11.5) : narrow ? 11.5 : 13;
+  const name = <T testID={`${testID}-label`} w="heavy" size={size} color={pink ? arena.badgeInk : arena.text}
+    numberOfLines={pink || narrow || label.length > 12 ? 2 : 1} style={[styles.center, pink && { lineHeight: narrow ? 11 : 12 }]}>{label}</T>;
   return <Jelly testID={testID} onPress={onPress} disabled={disabled} accessibilityLabel={sub ? `${label}. ${sub}` : label} style={styles.tile}>
     <Glitter radius={20} sparkles={2} inner={styles.tileInner}><LinearGradient colors={[arena.panelHi, arena.panel]} style={styles.tileFace}>
       <View pointerEvents="none" style={styles.tileGloss} />
@@ -49,6 +63,7 @@ function Tile({ icon, label, sub, badge, onPress, testID, delay, disabled, narro
       {/* The middle tile's name sits on a glossy baby-pink band, so the eye goes to it (the owner, 1 Dec 2026). */}
       {pink ? <LinearGradient testID={`${testID}-pink`} colors={[colors.custom_tabPinkSoft, colors.custom_tabPink]} style={styles.pinkBand}>
         <View pointerEvents="none" style={styles.pinkGloss} />
+        <BandShine />
         {name}
       </LinearGradient> : name}
       {sub ? <T testID={`${testID}-sub`} w="bold" size={10.5} color={arena.aqua} numberOfLines={1}>{sub}</T> : null}
@@ -119,8 +134,8 @@ export function LobbyTab() {
 
       <View style={styles.tiles}>
         <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => router.push(go.challenge())} />
-        {/* PCM QUIZ on its baby-pink band, one line and no second word, so its box stays the size of the other two. */}
-        <Tile testID="rf-duel-ai" icon="rival" label="PCM QUIZ" delay={1300} narrow={narrow} pink disabled={!can} onPress={() => start("ai")} />
+        {/* Its name on a glossy baby-pink band; at most two short lines, so its box stays the size of the other two. */}
+        <Tile testID="rf-duel-ai" icon="rival" label="PHY CHEM MATHS" delay={1300} narrow={narrow} pink disabled={!can} onPress={() => start("ai")} />
         <Tile testID="rf-start-button" icon="bolt" label="Solo Sprint" sub={`${chosen} cards · ${CARD_SECONDS} s`} delay={2300} narrow={narrow} disabled={!can} onPress={() => start("solo")} />
       </View>
 
@@ -222,9 +237,11 @@ const styles = StyleSheet.create({
   tileFace: { flexGrow: 1, alignItems: "center", paddingTop: 10, paddingBottom: 10, paddingHorizontal: 4, gap: 1, overflow: "hidden" },
   tileGloss: { position: "absolute", top: 2, left: 3, right: 3, height: "38%", borderRadius: 18, backgroundColor: arena.goldSoft },
   tileBadge: { position: "absolute", top: -6, right: -4 },
-  pinkBand: { alignSelf: "stretch", marginHorizontal: 2, marginVertical: 2, paddingHorizontal: 4, paddingVertical: 3, borderRadius: 10, overflow: "hidden",
+  pinkBand: { alignSelf: "stretch", marginHorizontal: 2, marginVertical: 1, paddingHorizontal: 4, paddingVertical: 2, borderRadius: 10, overflow: "hidden",
     borderWidth: 1, borderColor: colors.custom_tabPinkDeep },
   pinkGloss: { position: "absolute", top: 0, left: 0, right: 0, height: "50%", backgroundColor: arena.gloss },
+  pinkShine: { position: "absolute", top: -8, bottom: -8, left: 0, width: 22 },
+  fill: { flex: 1 },
   people: { gap: 6, paddingRight: 8, alignItems: "flex-start" }, person: { width: 76, alignItems: "center", gap: 2, minHeight: 84 }, peopleEmpty: { alignSelf: "center", maxWidth: 220, marginLeft: 6 },
   add: { width: 52, height: 52, borderRadius: 26, alignItems: "center", justifyContent: "center", backgroundColor: arena.teal, borderWidth: 2, borderColor: arena.tealOutline, borderBottomWidth: 5, borderBottomColor: arena.tealDeep },
   vault: { padding: 12, gap: 8 }, vaultTitle: { letterSpacing: 2, textAlign: "center" },

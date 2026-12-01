@@ -6,7 +6,7 @@ import { NativeTabs } from "expo-router/native-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { IconName, Press, T } from "@/src/components/ui";
 import { Glyph } from "@/src/components/Glyph";
-import { colors, space } from "@/src/theme";
+import { colors, fx, space } from "@/src/theme";
 import { usesNativeTabs } from "@/src/navigation";
 import { ChallengeBanner } from "@/src/rapid/ChallengeBanner";
 import { useInbox } from "@/src/rapid/social";
@@ -42,12 +42,12 @@ function JeeTabBar({ state, emitter, navigateToTab }: any) {
         if (route.name === "rapid") {
           return (
             <View key={route.key} style={styles.rapidCol}>
-              <Press testID="tab-rapid" onPress={onPress} accessibilityLabel="Formula Quiz, Rapid Fire" accessibilityState={{ selected: focused }} style={styles.rapidPress} scaleTo={0.92}>
+              <Press testID="tab-rapid" onPress={onPress} accessibilityLabel="Quiz, Rapid Fire" accessibilityState={{ selected: focused }} style={styles.rapidPress} scaleTo={0.92}>
                 {/* A round ember with a fire burning inside it, rising out of the dock (src/components/FireCircle). */}
                 <FireCircle size={narrow ? 46 : 54} style={focused && styles.fireOn} />
                 {challenged ? <View testID="tab-rapid-dot" accessibilityLabel="A challenge is waiting" style={styles.dot} /> : null}
-                {/* Longer than the other four names: tighter letters, and on a phone it shrinks a little rather than cut. */}
-                <T testID="tab-rapid-label" w="bold" size={narrow ? 9.5 : labelSize} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} color={focused ? ON : colors.custom_gemBlue} style={styles.rapidLabel}>FORMULA QUIZ</T>
+                {/* Orange-gold with a soft fire glow, like the circle above it. */}
+                <T testID="tab-rapid-label" w="bold" size={labelSize} numberOfLines={1} color={fx.ember} style={[styles.label, styles.rapidGlow]}>QUIZ</T>
               </Press>
             </View>
           );
@@ -76,7 +76,7 @@ function TabsBody() {
       <NativeTabs tintColor={colors.brandPrimary}>
         <NativeTabs.Trigger name="index"><NativeTabs.Trigger.Icon sf="house.fill" /><NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label></NativeTabs.Trigger>
         <NativeTabs.Trigger name="rank"><NativeTabs.Trigger.Icon sf="trophy.fill" /><NativeTabs.Trigger.Label>Rank</NativeTabs.Trigger.Label></NativeTabs.Trigger>
-        <NativeTabs.Trigger name="rapid"><NativeTabs.Trigger.Icon sf="bolt.fill" /><NativeTabs.Trigger.Label>Formula Quiz</NativeTabs.Trigger.Label></NativeTabs.Trigger>
+        <NativeTabs.Trigger name="rapid"><NativeTabs.Trigger.Icon sf="bolt.fill" /><NativeTabs.Trigger.Label>Quiz</NativeTabs.Trigger.Label></NativeTabs.Trigger>
         <NativeTabs.Trigger name="tests"><NativeTabs.Trigger.Icon sf="list.clipboard.fill" /><NativeTabs.Trigger.Label>Tests</NativeTabs.Trigger.Label></NativeTabs.Trigger>
         <NativeTabs.Trigger name="mission"><NativeTabs.Trigger.Icon sf="safari" /><NativeTabs.Trigger.Label>Mission</NativeTabs.Trigger.Label></NativeTabs.Trigger>
       </NativeTabs>
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   bar: { flexDirection: "row", overflow: "visible", backgroundColor: BAR, borderTopLeftRadius: 0, paddingTop: 2 },
   item: { flex: 1, minWidth: 0, alignItems: "center", justifyContent: "center", gap: 6, paddingTop: space.xs },
   label: { letterSpacing: 0.9 },
-  rapidLabel: { letterSpacing: 0.3, maxWidth: "100%" },
+  rapidGlow: { textShadowColor: fx.fire, textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 6 },
   rapidCol: { flex: 1.3, alignItems: "center" },
   rapidPress: { alignItems: "center", marginTop: -22, gap: 4 },
   fireOn: { transform: [{ scale: 1.08 }] },
