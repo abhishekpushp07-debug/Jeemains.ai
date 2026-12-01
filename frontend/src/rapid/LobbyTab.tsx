@@ -57,15 +57,16 @@ function Tile({ icon, label, sub, badge, onPress, testID, delay, disabled, narro
   const name = <T testID={`${testID}-label`} w="heavy" size={size} color={pink ? arena.badgeInk : arena.text}
     numberOfLines={pink || narrow || label.length > 12 ? 2 : 1} style={[styles.center, pink && { lineHeight: narrow ? 11 : 12 }]}>{label}</T>;
   return <Jelly testID={testID} onPress={onPress} disabled={disabled} accessibilityLabel={sub ? `${label}. ${sub}` : label} style={styles.tile}>
-    <Glitter radius={20} sparkles={2} inner={styles.tileInner}><LinearGradient colors={[arena.panelHi, arena.panel]} style={styles.tileFace}>
+    <Glitter radius={20} sparkles={2} style={styles.tileFill} inner={styles.tileInner}><LinearGradient colors={[arena.panelHi, arena.panel]} style={styles.tileFace}>
       <View pointerEvents="none" style={styles.tileGloss} />
       <Alive kind="hop" delay={delay}><GameIcon name={icon} size={narrow ? 52 : 60} /></Alive>
-      {/* The middle tile's name sits on a glossy baby-pink band, so the eye goes to it (the owner, 1 Dec 2026). */}
-      {pink ? <LinearGradient testID={`${testID}-pink`} colors={[colors.custom_tabPinkSoft, colors.custom_tabPink]} style={styles.pinkBand}>
+      {/* The middle tile's name sits on a glossy baby-pink band, so the eye goes to it (the owner, 1 Dec 2026). The band
+          stands in the middle of the room the other tiles give their name and sub line, on any phone width. */}
+      {pink ? <View style={styles.pinkSlot}><LinearGradient testID={`${testID}-pink`} colors={[colors.custom_tabPinkSoft, colors.custom_tabPink]} style={styles.pinkBand}>
         <View pointerEvents="none" style={styles.pinkGloss} />
         <BandShine />
         {name}
-      </LinearGradient> : name}
+      </LinearGradient></View> : name}
       {sub ? <T testID={`${testID}-sub`} w="bold" size={10.5} color={arena.aqua} numberOfLines={1}>{sub}</T> : null}
     </LinearGradient></Glitter>
     {badge ? <Badge n={badge} testID={`${testID}-badge`} style={styles.tileBadge} /> : null}
@@ -234,6 +235,9 @@ const styles = StyleSheet.create({
   sticker: { width: 76, minHeight: 84, alignItems: "center", justifyContent: "center", gap: 2 }, stickerBadge: { position: "absolute", top: 2, right: 6 },
   tiles: { flexDirection: "row", gap: 10 },
   tile: { flex: 1 }, tileInner: { borderBottomWidth: 5, borderBottomColor: arena.panelEdge },
+  // The three tiles always stand equally tall: each card fills its tile, the tile as tall as the tallest of the row.
+  tileFill: { flexGrow: 1 },
+  pinkSlot: { flexGrow: 1, alignSelf: "stretch", justifyContent: "center" },
   tileFace: { flexGrow: 1, alignItems: "center", paddingTop: 10, paddingBottom: 10, paddingHorizontal: 4, gap: 1, overflow: "hidden" },
   tileGloss: { position: "absolute", top: 2, left: 3, right: 3, height: "38%", borderRadius: 18, backgroundColor: arena.goldSoft },
   tileBadge: { position: "absolute", top: -6, right: -4 },

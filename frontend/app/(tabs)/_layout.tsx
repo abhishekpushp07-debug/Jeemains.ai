@@ -10,7 +10,7 @@ import { colors, fx, space } from "@/src/theme";
 import { usesNativeTabs } from "@/src/navigation";
 import { ChallengeBanner } from "@/src/rapid/ChallengeBanner";
 import { useInbox } from "@/src/rapid/social";
-import { FireCircle } from "@/src/components/FireCircle";
+import { QuizBadge } from "@/src/components/QuizBadge";
 
 const ITEMS: Record<string, { label: string; icon: IconName }> = {
   index: { label: "Home", icon: "home-variant-outline" },
@@ -43,10 +43,10 @@ function JeeTabBar({ state, emitter, navigateToTab }: any) {
           return (
             <View key={route.key} style={styles.rapidCol}>
               <Press testID="tab-rapid" onPress={onPress} accessibilityLabel="Quiz, Rapid Fire" accessibilityState={{ selected: focused }} style={styles.rapidPress} scaleTo={0.92}>
-                {/* A round ember with a fire burning inside it, rising out of the dock (src/components/FireCircle). */}
-                <FireCircle size={narrow ? 46 : 54} style={focused && styles.fireOn} />
+                {/* The owner's PCM badge with a breathing gold light, rising out of the dock (src/components/QuizBadge). */}
+                <QuizBadge size={narrow ? 52 : 60} style={focused && styles.fireOn} />
                 {challenged ? <View testID="tab-rapid-dot" accessibilityLabel="A challenge is waiting" style={styles.dot} /> : null}
-                {/* Orange-gold with a soft fire glow, like the circle above it. */}
+                {/* Orange-gold with a soft glow, like the badge's gold above it. */}
                 <T testID="tab-rapid-label" w="bold" size={labelSize} numberOfLines={1} color={fx.ember} style={[styles.label, styles.rapidGlow]}>QUIZ</T>
               </Press>
             </View>
