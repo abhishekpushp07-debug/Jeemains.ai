@@ -1,119 +1,77 @@
-# Website ka jawab: app ke 1 Dec wale message mein jo bacha hai
+# Teen bachi baatein: Wing Fire WF-06-23, "List mein jodo" button, Get-ready check
 
-App ne 1 Dec ko website se kuch cheezein maangi thi. Unme se jo abhi bhi baaki hain, woh website par chhote aur alag pockets mein banengi.
-Kaam ke do hisse hain: "Aage ke AITS" ki TEST copy kahin galti se na gine, aur Score 200 ke har sawaal ke saath uske tags jayein.
+Teen chhote, alag pocket. Inse pehle se bane kaam ka koi hissa nahi badalta.
+Sab kaam sirf preview par hoga. Live par kuch nahi, aur deploy tabhi jab owner "deploy" likhe.
 
 ## Kiske liye
-- **Owner (7004186276):** live par aane wale AITS din ki TEST copy aur Score 200 ka test dena.
-- **App team:** saaf likha jawab, ki website kya bhejti hai, taaki app ka screen andaze se na bane.
-- **Asli students:** inke liye kuch nahi badalta. Schedule, rank, leaderboard aur papers waise hi rehte hain.
+- **Owner (Super Admin):** Score 200 aur High Chance ke Owner page chalane wala.
+- **Students par asar:** koi nahi. Unka koi page, paper ya result nahi badlega.
 
-## App ki maang aur uska haal
+## Mukhya kaam
 
-| # | App ne kya maanga | Haal | Is plan mein |
-|---|---|---|---|
-| 1 | `06_TEST_PASS_AITS.md` GitHub par ho | File website mein ban chuki hai, par GitHub par nahi gayi | Owner "Save to GitHub" dabayenge |
-| 2 | Pass na ho to saaf "nahi" | Ho chuka: pass na ho to 404, login na ho to 401 | Sirf jawab file mein likhna |
-| 3 | Copy par ek saaf nishaan | Abhi copy ka naam "TEST · …" hai, par paper, attempt aur result ke door mein alag nishaan nahi aata | **Banega** (Pocket 1) |
-| 4 | Copy ka attempt My Tests, series history aur streak mein na aaye | Pakka nahi; My Tests aur Dream meter mein aa sakta hai | **Banega** (Pocket 2) |
-| 5 | Copy ka result kab khulega, yeh door mein likha ho | Copy practice paper hai, result turant khulta hai | Door aur jawab file mein likha jayega (Pocket 1) |
-| 6 | Copy page ka peeche wala link "Aage ke AITS" par le jaaye | Abhi "Back to JEE Main tests" par jata hai | **Banega** (Pocket 3) |
-| B-1 | Score 200 ke har sawaal ke tags DNA se (app ne "haan" kaha) | Abhi poore nahi jaate | **Banega** (Pocket 4) |
-| B-2 | Alag `bank_id` | App ne kaha zaroorat nahi; `source_evidence.score200.qid` kaafi hai | Nahi banega |
-| C-1 | Door ke naam | App website ke naam padhegi (owner ka faisla) | Website ke naam nahi badlenge |
-| C-8 | Wing Fire figure 598 / 597 | WF-06-23 ko owner gallery mein dekhenge | Phase 2 |
+### 1. Wing Fire WF-06-23: "Dekh liya, picture sahi hai"
+- **Abhi kya hota hai:** Score 200 › Wing Fire ki release jaanch mein ek line laal hai: "Figure diye 597", jabki PDF mein 598 figure hain. Farq ek hi sawaal ka hai: WF-06-23 (Mock 06, Physics, Q23).
+- **Kyon:** PDF mein us sawaal ke saath picture hai, par source text mein nahi likha.
+- **Students ko:** woh sawaal abhi bhi PDF wali picture ke saath dikhta hai, aur aage bhi aise hi dikhega.
+- **Laal line ke paas do cheezein aayengi:**
+  - "Sawaal dekho": gallery mein yahi sawaal khulega.
+  - "Dekh liya, picture sahi hai": owner ka faisla.
+- **Button dabane ke baad:**
+  - Line hari ho jaati hai, saath mein likha aata hai: "WF-06-23: owner ne dekha, picture PDF jaisi rakhi (tareekh)".
+  - Sawaal, picture, mock aur Live, kuch nahi badalta. Sirf jaanch ki report saaf ho jaati hai.
+  - "Wapas lo" se faisla hata sakte hain, aur line phir laal ho jaati hai.
+- **Faisla kab tak chalega:** sirf isi farq (WF-06-23) ke liye. Agar Wing Fire ki nayi PDF ya text file aaye aur farq badle (doosra sawaal ya alag ginti), purana faisla nahi lagega aur line phir laal dikhegi.
+- Bloodline, aur Wing Fire ki baaki saat jaanch, waisi hi rahengi.
 
-## Core features aur experience
+### 2. High Chance: "List mein jodo" sahi waqt par chhupe
+- **Abhi kya hota hai:** kisi test ke kuch sawaal jud nahi sakte (shabd ya picture nahi mile). Phir bhi baaki sab jud jaane ke baad button dikhta rehta hai, aur dabane par "0 sawaal jude" aata hai.
+- **Ab kya hoga:**
+  - Jab har judne layak sawaal list mein aa jaye, button chhup jaata hai.
+  - Ginti "N sawaal · M list mein" pehle jaisi dikhti rahegi.
+  - Na jud sakne wale sawaalon ki alag suchi nahi banegi (owner ka faisla).
+- **Kahan lagega:** High Chance mein jahan bhi "List mein jodo" hai. Jodne ka tareeka, list, tags aur students ke High Chance mock nahi badlenge.
 
-**1. TEST copy ka saaf nishaan (Pocket 1)**
-- Copy ke paper, attempt aur result ke door mein ek saaf `test_pass: true` aayega.
-- Saath mein likha hoga ki result turant khulta hai.
-- Copy ki pehchaan pehle jaisi rahegi: naam "TEST · …" aur id `testpass-` se shuru.
+### 3. Get-ready ka fail check: sirf jaanch aur baat, koi badlav nahi
+- **Kya hai:** yeh ek purane test ka ek check hai ("book-mock set built"). Yeh 25 Nov se pehle se fail tha. Isi jaisa ek aur purana check ("pskip set built") bhi fail hai.
+- **Kitna zaroori:**
+  - Yeh live students ki koi galti nahi hai.
+  - Wahi upload machine ka publish raasta apne bade test mein 105 mein se 105 checks paas karta hai.
+  - Isliye ise theek karna zaroori nahi hai, aur jaldi bhi nahi hai.
+- **Is baar kya hoga:**
+  - Woh purana check uske apne alag test database mein chalakar pakki wajah dhoondhi jayegi.
+  - Wajah aasaan shabdon mein batayi jayegi.
+  - Koi file nahi badlegi: na app, na test.
+- **Aage kya, owner ka faisla:**
+  - Agar sirf purana test aaj ke raaste se mel nahi khaata, to test badalna hai ya aise hi chhodna hai.
+  - Agar machine ki asli galti nikle, to pehle poori baat, phir owner ke "haan" ke baad hi koi badlav.
 
-**2. Copy kahin nahi ginegi (Pocket 2)**
-- Copy ke attempt in jagah nahi aayenge:
-  - My Tests
-  - Dream College meter
-  - Misfire Mock ke sawaal
-  - All India series history
-  - Streak
-  - Class ke aankde
-- Yeh niyam website aur app dono par ek saath lagega, kyunki dono ko yahi door jawab dete hain.
-- Copy ka result sirf "Aage ke AITS" page se khulega.
+## Owner ka raasta
+1. **Score 200 › Wing Fire:** "Sawaal dekho" se WF-06-23 dekho. Picture theek lage to "Dekh liya, picture sahi hai" dabao. Line hari ho jaati hai.
+2. **High Chance › subject › Bane hue tests:** "List mein jodo" dabao. Sab judne layak sawaal aa gaye to button khud chhup jaata hai.
+3. **Get-ready:** jaanch ki report padho, phir chuno: kuch nahi, test theek karo, ya machine ki galti par baat.
 
-**3. Peeche ka link (Pocket 3)**
-- Copy ke paper page par "Back to Aage ke AITS" dikhega, jo seedha `/test-pass` par le jayega.
-- Baaki papers ka link waisa hi rahega.
+## Dikhne mein kaisa
+- Owner ke maujooda page jaise hi: wahi rang, wahi chhote buttons.
+- Hari line ke saath chhota note: kisne aur kab dekha.
+- Koi naya page nahi, koi popup nahi.
+- Mobile par bhi ek hi line mein saaf.
 
-**4. Score 200 ke tags (Pocket 4)**
-Score 200 ke har sawaal ke saath ye jayenge, har ek 40 akshar tak:
+## Kaam ke charan
+- **Charan 1 (abhi):**
+  - WF-06-23 ka "Dekh liya, picture sahi hai" aur "Wapas lo".
+  - "List mein jodo" sahi waqt par chhupe.
+  - Get-ready check ki sirf jaanch aur report, bina kuch badle.
+- **Charan 2 (owner ke "deploy" ke baad, live par):**
+  - Owner live Wing Fire par WF-06-23 dekh kar button dabaye.
+  - High Chance mein asli PDF daal kar sawaal jode.
+- **Charan 3 (owner ke faisle par):**
+  - Get-ready report ke hisaab se: purana test aaj ke raaste par laana, ya machine ki galti ho to uska alag pocket.
+  - Chaho to na jud sakne wale sawaalon ki suchi baad mein.
 
-| Field | Kahan se aata hai |
-|---|---|
-| `topic` | Primary chapter |
-| `subtopic` | Primary topic |
-| `concept` | Primary subtopic |
-| `type` | Sawaal ka type |
-| `skill` | Cognitive skill |
-| `source` | "Bloodline" ya "Wing Fire" |
-
-- Bloodline ke tags DNA Excel se aayenge, Wing Fire ke source text file se.
-- Tags "Lagao" ke waqt lagte hain. Isliye jo bank is badlav ke baad upload hoga, uske har paper mein tags honge.
-
-**5. Jawab file (Pocket 5)**
-App ke liye website ki taraf se ek file banegi. Usme yeh hoga:
-- C list ka haal.
-- B-1 haan, B-2 nahi.
-- "Aage ke AITS" ki chhe baaton ka jawab.
-- Copy ka nishaan, aur pass band hone ki pehchaan: id `testpass-` aur jawab 404. Isse app khud "Yeh TEST pass ab band hai" dikha sakti hai.
-- Score 200 ke tags ke field.
-- Live upload ke waqt logs kaise dekhe jayenge.
-
-Phir owner "Save to GitHub" dabayenge, taaki app team ko `06` aur yeh nayi file mil sake.
-
-## User flow
-1. Owner 7004186276 par "Test account lagao" dabate hain, phir "Aage ke AITS".
-2. Owner `/test-pass` kholte hain (app mein patti, app ke apne kaam ke baad).
-3. Aane wale din par "TEST copy kholo" dabate hain, phir paper → Start → Resume → Submit.
-4. Result turant khulta hai.
-5. "Back to Aage ke AITS" dabane par wapas list par aate hain.
-6. Copy My Tests, Dream meter aur streak mein kahin nahi dikhti.
-7. "Aage ke AITS hatao" dabane par list aur copy dono band ho jaate hain.
-
-Score 200 mein owner upload → dry run → "Lagao" karte hain. Uske baad har sawaal ke saath tags app aur website dono ko jaate hain.
-
-## UI/UX feel
-- Nayi screen nahi banegi. Sirf copy page ka peeche wala link badlega, aur My Tests mein TEST copy nahi dikhegi.
-- Har likhai Hinglish mein, seedhi. Rang ya design mein koi badlav nahi.
-
-## Implementation phases
-
-**Phase 1 (abhi, sirf preview):** Pocket 1 se 5 tak, har pocket alag:
-1. Copy ka nishaan aur "result turant".
-2. Copy ki ginti har jagah se bahar.
-3. Peeche ka link.
-4. Score 200 ke tags.
-5. Jawab file.
-
-Har pocket alag test database par jaancha jayega, aur uske saath purane features ki jaanch bhi chalegi. Isme deploy nahi hoga aur live par kuch nahi likha jayega.
-
-**Phase 2 (owner ke "deploy" likhne ke baad, live):**
-- Owner "Save to GitHub" dabate hain aur 7004186276 par dono nishaan lagate hain.
-- Owner Score 200 ke banks upload karte hain. Upload ke waqt live ke logs dekhe jayenge.
-- Owner WF-06-23 ko Mock 06 gallery mein dekh kar pass karte hain, phir mocks Live karte hain.
-- App ke saath milkar test: website par shuru, phone par Resume, dono jagah ek hi score.
-
-**Phase 3 (baad mein, sirf owner ke kehne par):**
-- Score 200 ka upload bhi asli machine se karna.
-- Score 200 ki rank aur Dream meter ginti.
-
-## Assumptions
-- Jo message aapne bheja, woh app ka 1 Dec ka message hai. Yeh plan sirf usme se bachi website ki cheezon ke liye hai.
-- App website ke door ke naam hi padhegi (aapka faisla). Website par naye ya badle naam nahi aayenge.
-- TEST copy practice paper hai, isliye uska result turant khulta hai. Asli din jaisa 11:59 PM tak band nahi rehta.
-- TEST copy ke attempt sirf "Aage ke AITS" page par dikhenge. Website aur app ki baaki har ginti se bahar rahenge.
-- Alag `bank_id` nahi banega. Printed id `source_evidence.score200.qid` mein hi rahegi.
-- Score 200 ke tags naye upload ke "Lagao" par lagte hain. Live par banks abhi nahi daale gaye, isliye live ke saare papers mein tags honge. Preview ka purana bank dobara "Lagao" karne par tags paayega.
-- Score 200 ka upload raasta waisa hi rahega jaisa abhi hai.
-- GitHub par bhejna owner ka "Save to GitHub" se hoga.
-- Owner ke "deploy" likhne tak deploy nahi hoga, live par kuch nahi likha jayega, aur database se kuch delete nahi hoga.
+## Maan kar chali gayi baatein
+- **Button kaun dekhe:** Wing Fire ka button sirf Owner (Super Admin) ko dikhega. Doosre staff ko woh hari line note ke saath dikhegi, button nahi.
+- **Kya likha jaayega:** faisla sirf WF-06-23 aur aaj ke farq (598 PDF, 597 text) ke liye likha jaayega. Ginti ya sawaal badle to faisla apne aap lagna band.
+- **Sawaal nahi badlega:** button sawaal ki picture, cutting, mock ya Weightage mock nahi badlega. "Figure credited 576" wali jaanch jaisi hai waisi rahegi.
+- **Judne layak sawaal:** wahi maana jaayega jise High Chance aaj bhi jodta hai (shabd ya picture ho). Yeh niyam nahi badlega.
+- **Get-ready ki jaanch:** sirf alag test database par chalegi, asli data nahi chhuega, aur koi database nahi hataya jaayega.
+- **Bahar ka koi integration nahi:** na koi naya integration, na koi nayi key.
