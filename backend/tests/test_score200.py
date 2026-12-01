@@ -102,3 +102,11 @@ def test_shape_track():
     assert s.shape_track({**w, "live": False}) == soon
     assert s.shape_track({**w, "weightage_on": False})["fresh_open"] is False
     assert s.shape_track({**w, "rules": {"questions": 75, "correct": 4}, "server_now": None})["mocks"][3]["state"] == "start"
+
+
+def test_owner_notes_name_the_wing_fire_figure():
+    # The website's pack §6.2: WF-06-23 has a figure in the PDF the text does not list (598 vs 597); the owner page says so.
+    wf, bl = s.inventory("wingfire"), s.inventory("bloodline")
+    assert wf["figures"] == 597 and wf["credited"] == 576
+    assert len(wf["notes"]) == 1 and "WF-06-23" in wf["notes"][0] and "598" in wf["notes"][0] and "597" in wf["notes"][0]
+    assert bl["notes"] == []

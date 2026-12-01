@@ -70,7 +70,9 @@ export async function makeFresh(track: TrackId, key: string, reference: number):
   try {
     made = await post<{ paper_id?: unknown }>(`/score200/${track}/weightage`, { request_key: key, mock: reference });
   } catch (e: any) {
-    if (e instanceof ApiError && (e.status === 404 || e.status === 405)) throw new ApiError(FRESH_CLOSED, e.status);
+    // Only the website's bare "no such door" (before it has one) becomes our line; its own reasons ("Yeh series abhi
+    // khuli nahi hai.", "Mock nahi mila.") are shown word for word, like every other refusal.
+    if (e instanceof ApiError && (e.status === 404 || e.status === 405) && /^(not found|method not allowed|this request could not finish\. please try again\.)?$/i.test(e.message.trim())) throw new ApiError(FRESH_CLOSED, e.status);
     throw e;
   }
   if (typeof made?.paper_id !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(made.paper_id)) throw new ApiError("Paper ban nahi paaya. Dobara try karo.", 502);

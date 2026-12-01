@@ -6,6 +6,11 @@
 import { useSyncExternalStore } from "react";
 import { storage } from "@/src/utils/storage";
 import { api, ApiError, rf } from "@/src/api/client";
+import { isTestCopy } from "@/src/testpass/data";
+
+const TEST_COPY = "test_pass";
+/** The paper's kind for the meter: the website's test_kind, except the owner's TEST copies (they say "mock"). */
+export const kindOf = (setId: unknown, kind?: string | null) => (isTestCopy(setId) ? TEST_COPY : kind);
 
 export type DreamExam = "jee" | "bitsat" | "comedk";
 export const EXAMS: DreamExam[] = ["jee", "bitsat", "comedk"];
@@ -169,7 +174,7 @@ async function send(uid: string) {
 async function backfill(uid: string): Promise<Mock[]> {
   try {
     const d = await api<{ items: any[] }>("/my/tests?" + new URLSearchParams({ tab: "completed", page: "1", q: "", status: "all", exam: "" }).toString());
-    const rows = (d?.items || []).filter(t => t.result_available && t.summary && isFullMock({ exam: t.exam, maximum: t.summary.maximum, questions: t.count, kind: t.test_kind }));
+    const rows = (d?.items || []).filter(t => t.result_available && t.summary && isFullMock({ exam: t.exam, maximum: t.summary.maximum, questions: t.count, kind: kindOf(t.set_id, t.test_kind) }));
     const kinds = new Map<string, string>();
     await Promise.all([...new Set(rows.filter(t => !t.test_kind && typeof t.set_id === "string").map(t => t.set_id as string))].map(async id => {
       try { kinds.set(id, (await api<{ test_kind?: string }>(`/my/sets/${encodeURIComponent(id)}`))?.test_kind || "mock"); } catch { /* not known: left out */ }
@@ -280,8 +285,9 @@ type MockIn = { id: string; exam?: string | null; score: number; maximum: number
 /** Papers that are never a full mock, however long: a chapter test, a Student Choice paper, a Misfire Mock (made of
  *  the student's own mistakes) and a High chance paper (the owner's rule, 26 Nov 2026: the Dream College meter runs
  *  on real full mocks only). `kind` = the paper's test_kind. Score 200's Bloodline / Wing Fire papers (test_kind
- *  "score200") stay out of the meter until its Phase 3 (the owner's plan, 1 Dec 2026). */
-const NEVER_FULL = ["chapter", "choice", "misfire", "high_chance", "score200"];
+ *  "score200") stay out of the meter until its Phase 3 (the owner's plan, 1 Dec 2026). The owner's private "TEST · …"
+ *  copy of an upcoming All India day (src/testpass) never counts: kindOf() names it TEST_COPY. */
+const NEVER_FULL = ["chapter", "choice", "misfire", "high_chance", "score200", TEST_COPY];
 /** As long as a full paper: the full paper's question count (90% or more) and at least half its marks. */
 function fullLength(m: { exam?: string | null; maximum: number; questions?: number | null }) {
   const exam = examOf(m.exam);

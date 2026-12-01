@@ -1410,3 +1410,12 @@ iteration167_shift_tile:
 - 1 Dec (website pack 05_SCORE200_CONNECTION.md from GitHub): backend/score200.py `shape_track` now reads the website's real series page (live, weightage_on, server_now, rules, phases[].mocks[] mock/open/paper_id/mine{attempt_id,status,deadline,best}, weightage[] paper_id/mock/number/mine); frontend makeFresh → POST /api/jl/score200/{track}/weightage {request_key, mock} → paper_id; card caps "WEIGHTAGE PRECISED MOCKS", rows "Weightage Precised Mock #n". tests/test_score200.py + test_iter181 updated (23/23).
 - testing_agent iteration_181: no bugs (backend 23/23, UI 79/79). Follow-ups done: picked chip scrolled into view, recipe follows next-up until the student picks, W-badge counts like its label, mock number as digit string accepted.
 
+
+## 1 Dec 2026 night — "Aage ke AITS" (owner's test account) + Score 200 small pockets (preview only)
+- Website pack read from GitHub main d2411a0: handoff/website_to_app/06_TEST_PASS_AITS.md (copied to /app/handoff/website_to_app/) + backend/tejas/test_pass.py.
+- Frontend: src/testpass/data.ts (GET /api/jl/test-pass/aits; 404 → {open:false}; POST /api/jl/test-pass/aits/{YYYY-MM-DD} → set_id; actionOf = website TestPass.js order; `?look=sample` dev only), src/testpass/HomeStrip.tsx (`home-testpass-strip`, `home-testpass-line`, under the All India card or Matched's series bar; nothing when no pass), app/test-pass.tsx (`tp-screen`, `tp-header`, `tp-back`, `tp-lead`, `tp-days`, rows `tp-day-<n>`, actions `tp-make-<n>|tp-start-<n>|tp-resume-<n>|tp-result-<n>|tp-opened-<n>|tp-not_ready-<n>`, `tp-closed` "Yeh TEST pass ab band hai.", `tp-inline-error`, `tp-error`).
+- Dream meter: a set id starting "testpass-" never counts (src/dream/store.ts kindOf; result screen + backfill). Set page: a testpass copy answering 404 says "Yeh TEST pass ab band hai.".
+- Score 200 C-2: makeFresh shows the website's own 404 words ("Yeh series abhi khuli nahi hai.", "Mock nahi mila."); only a bare "Not Found" becomes FRESH_CLOSED.
+- Owner page /api/owner/score200: Wing Fire card note `s200-note-wingfire-0` (WF-06-23, 598 vs 597). tests/test_score200.py +1 (16 passed with iter181).
+- Reply to website: handoff/website_work/JEELIVE_App_Reply_1Dec_TestPass.md.
+- Live jeelive.ai has no test-pass door yet (website not deployed) → every account gets 404 → no strip; /test-pass shows tp-closed.

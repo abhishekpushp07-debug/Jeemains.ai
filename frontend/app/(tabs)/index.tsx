@@ -27,6 +27,8 @@ import { HomeMatchedCard } from "@/src/matched/MatchedCard";
 import { useShiftTile } from "@/src/shift/api";
 import { ScreenMotion } from "@/src/motion";
 import { PushCard } from "@/src/push/PushCard";
+import { useTestPass } from "@/src/testpass/data";
+import { TestPassStrip } from "@/src/testpass/HomeStrip";
 
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? "good night" : h < 12 ? "good morning" : h < 17 ? "good afternoon" : "good evening"; };
 // The three exams keep their own tile look; the names come from the website.
@@ -50,6 +52,8 @@ export default function Home() {
   const { series, streak, days, reload } = useSeriesData(uid, false);
   useSeriesWatch(series.revalidate, days);
   const progress = useCached<any>(user ? `u.${user.id}.progress` : null, (signal) => api("/my/tests?tab=progress&page=1", { signal }));
+  // "Aage ke AITS · TEST": only the owner's test account has it (src/testpass); every other account draws nothing.
+  const testPass = useTestPass(uid);
   const catalog = useExams();
   const matched = useMatchedOn();
   // JEE Main · 2027 Jan Attempt in COMEDK's place, while our server says so (src/shift/api.ts); COMEDK stays under Explore.
@@ -99,7 +103,7 @@ export default function Home() {
       testID="home-screen"
       style={{ flex: 1, backgroundColor: colors.surface }}
       contentContainerStyle={{ paddingTop: insets.top + space.sm, paddingBottom: bottom + space.xxl, paddingHorizontal: space.lg, gap: space.xxl }}
-      refreshControl={<RefreshControl refreshing={false} onRefresh={() => { reload(); progress.reload(); catalog.reload(); }} />}
+      refreshControl={<RefreshControl refreshing={false} onRefresh={() => { reload(); progress.reload(); catalog.reload(); testPass.reload(); }} />}
     >
       <View style={{ gap: space.lg }}>
         <View testID="home-header" style={styles.header}>
@@ -127,10 +131,12 @@ export default function Home() {
         <SectionLabel title="Matched with JEE Main" onAction={() => router.push("/matched" as any)} actionTestID="home-matched-view-all" />
         <ScreenMotion><HomeMatchedCard /></ScreenMotion>
         {s && s.today <= s.last_date ? <HomeSeriesBar series={s} days={days} /> : null}
+        <TestPassStrip pass={testPass.data} />
       </View> : <View style={{ gap: space.md }}>
         <SectionLabel title="All India series" onAction={() => router.push("/live")} actionTestID="home-series-view-all" />
         {/* The card's shine rests while another tab or screen is in front. */}
         <ScreenMotion><HomeSeriesCard series={s} streak={streak.data} days={days} error={series.error} /></ScreenMotion>
+        <TestPassStrip pass={testPass.data} />
       </View>}
 
       {current ? <View style={{ gap: space.md }}>

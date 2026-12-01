@@ -172,6 +172,13 @@ def check(track: str, ids: list, reference: int | None = None) -> dict:
                        "families": {SUBJECT_NAMES[s]: v for s, v in p["families"].items()}, "minutes": p["minutes"]}}
 
 
+# What the owner should know about a bank before Live (the website's pack 05_SCORE200_CONNECTION.md §6.2, 1 Dec 2026).
+OWNER_NOTES = {"wingfire": [
+    "WF-06-23 (Mock 06, Physics Q23, PDF page 599) prints a figure (solid sphere on a plank) that the source text does not list: "
+    "the PDF has 598 figures, the text 597 (this page counts the text). Credited stays 576, so no recipe changes and the question "
+    "shows its figure. Not a Live blocker: look at it in the website's Mock 06 gallery and pass the mock."]}
+
+
 def inventory(track: str) -> dict:
     """The bank, reconciled: every count the brief names, and each of the 24 reference recipes judged by check()."""
     d = dna(track)
@@ -187,7 +194,7 @@ def inventory(track: str) -> dict:
         mocks.append({"n": m, "phase": d["phases"][d["mocks"][str(m)]["phase"] - 1], "estimate_min": d["mocks"][str(m)]["estimate_min"],
                       "valid": c["valid"], "problems": c["problems"], "bands": c["counts"]["bands"],
                       "credited": list(c["counts"]["credited"].values()), "families": list(c["counts"]["families"].values())})
-    return {"track": track, "name": d["name"], "tag": d["tag"], "source": d["source"],
+    return {"track": track, "name": d["name"], "tag": d["tag"], "source": d["source"], "notes": OWNER_NOTES.get(track, []),
             "items": len(items), "distinct": len(d["by_id"]), "released": sum(i["ok"] for i in items),
             "subjects": {SUBJECT_NAMES[s]: sum(1 for i in items if i["s"] == s) for s in SUBJECTS},
             "mcq": sum(1 for i in items if i["f"] == "m"), "numerical": sum(1 for i in items if i["f"] == "n"),
@@ -385,6 +392,7 @@ function seenLine(s){if(!s)return"No student has opened this series since the se
 function render(b){last=b;$("who").textContent="Signed in as "+b.who;$("tracks").replaceChildren(...b.tracks.map(t=>{const ok=t.mocks.every(m=>m.valid);return el("div",{class:"card "+(t.track==="bloodline"?"bl":"wf"),"data-testid":"s200-track-"+t.track},
 el("h2",{text:t.name+" · "+t.tag}),el("p",{class:"muted",text:"Source: "+t.source.workbook+" · sha256 "+t.source.sha256.slice(0,16)+"…"}),
 el("p",{class:"muted","data-testid":"s200-seen-"+t.track,text:seenLine(b.seen[t.track])}),
+...(t.notes||[]).map((x,i)=>el("p",{class:"a","data-testid":"s200-note-"+t.track+"-"+i,text:"Note: "+x})),
 el("div",{class:"tiles"},tile("Questions",t.items,t.items===1800?"g":"r"),tile("Distinct IDs",t.distinct,t.distinct===1800?"g":"r"),tile("Released",t.released,t.released===t.items?"g":"a"),
 tile("Physics · Chem · Maths",Object.values(t.subjects).join(" · ")),tile("MCQ · Numerical",t.mcq+" · "+t.numerical),tile("Figures · credited",t.figures+" · "+t.credited),
 tile("Allocation chapters",t.chapters),tile("Routes",t.routes),tile("Reference mocks valid",t.mocks.filter(m=>m.valid).length+" / 24",ok?"g":"r")),

@@ -12,6 +12,7 @@ import { colors, radius, space, subjectColor } from "@/src/theme";
 import { checkReadiness } from "@/src/api/readiness";
 import { warmAttempt } from "@/src/api/paperOpening";
 import { track } from "@/src/jlTracker";
+import { isTestCopy, PASS_CLOSED } from "@/src/testpass/data";
 
 export default function SetDetail() {
   const { id, start: auto } = useLocalSearchParams<{ id: string; start?: string }>();
@@ -30,7 +31,8 @@ export default function SetDetail() {
 
   useEffect(() => {
     let alive = true;
-    api(`${user ? "/my/sets/" : "/sets/"}${id}`).then((d) => { if (alive) { setError(""); setS(d); setSaved(!!d.saved); track("test_card_viewed", { set_id: String(id) }); } }).catch((e) => alive && setError(e.message));
+    // A TEST copy whose pass the owner took off (src/testpass): one plain line instead of "not found".
+    api(`${user ? "/my/sets/" : "/sets/"}${id}`).then((d) => { if (alive) { setError(""); setS(d); setSaved(!!d.saved); track("test_card_viewed", { set_id: String(id) }); } }).catch((e) => alive && setError(isTestCopy(id) && e?.status === 404 ? PASS_CLOSED : e.message));
     storage.getItem<string | null>(startKeyName, null).then(async (k) => {
       key.current = k || uuid();
       if (!k) await storage.setItem(startKeyName, key.current);
