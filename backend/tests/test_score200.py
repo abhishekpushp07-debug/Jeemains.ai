@@ -71,21 +71,34 @@ def test_generated_paper_on_a_recipe_passes():
 
 
 def test_shape_track():
-    assert s.shape_track(None) == {"ready": False, "mocks": [{"n": n, "state": "soon"} for n in range(1, 25)], "fresh_open": False, "fresh": []}
-    w = {"open": True, "generated": {"open": True}, "fresh": [{"set_id": "f1", "reference_mock": 7, "attempt": None}], "mocks": [
-        {"n": 1, "set_id": "p1", "attempt": {"id": "a1", "status": "submitted", "score": 168, "maximum": 300, "result_available": True}},
-        {"n": 2, "set_id": "p2", "attempt": {"id": "a2", "status": "in_progress", "remaining_seconds": 4000}},
-        {"n": 3, "set_id": "p3", "attempt": {"id": "a3", "status": "submitted", "score": 99, "maximum": 300, "result_available": False}},
-        {"n": 4, "set_id": "p4"}, {"n": 4, "set_id": "dup"}, {"n": 30, "set_id": "x"}, {"n": 5, "set_id": "bad id!"}]}
+    """The website's own series page (05_SCORE200_CONNECTION.md, section 2), as the phone draws it."""
+    soon = {"ready": False, "mocks": [{"n": n, "state": "soon"} for n in range(1, 25)], "fresh_open": False, "fresh": []}
+    assert s.shape_track(None) == soon
+    now = 1_800_000_000.0
+
+    def row(n, open_=True, pid=None, mine=None):
+        return {"mock": n, "title": f"Mock {n}", "open": open_, "paper_id": pid, "mine": mine}
+
+    w = {"series": "bloodline", "live": True, "weightage_on": True, "server_now": now,
+         "rules": {"questions": 75, "minutes": 180, "correct": 4, "wrong": -1, "skipped": 0},
+         "phases": [{"label": "01-04 · Accuracy baseline", "mocks": [
+             row(1, pid="s200-bl-01-r1", mine={"attempt_id": "a1", "status": "completed", "summary": {"score": 150}, "best": 168, "deadline": now - 99}),
+             row(2, pid="s200-bl-02-r1", mine={"attempt_id": "a2", "status": "active", "deadline": now + 4000, "best": None}),
+             row(3, pid="s200-bl-03-r1", mine={"attempt_id": "a3", "status": "active", "deadline": now - 1, "best": None}),
+             row(4, pid="s200-bl-04-r1")]},
+             {"label": "05-08 · Fluency", "mocks": [row(5, open_=False), row(6, pid="bad id!"), row(7, open_=False, pid="s200-bl-07-r1")]}],
+         "live_mocks": [1, 2, 3, 4],
+         "weightage": [{"paper_id": "s200w-bl-abc", "title": "Bloodline · Weightage Precised Mock #2 · Mock 07 recipe", "mock": 7, "number": 2, "mine": None},
+                       {"paper_id": "s200w-bl-def", "mock": 3, "number": 1, "mine": {"attempt_id": "a9", "status": "completed", "best": 212.5}}]}
     o = s.shape_track(w)
-    assert o["ready"] and o["fresh_open"] and o["fresh"] == [{"paper": "f1", "reference": 7, "state": "start"}]
-    assert o["mocks"][0] == {"n": 1, "paper": "p1", "state": "done", "attempt": "a1", "score": 168, "max": 300}
-    assert o["mocks"][1] == {"n": 2, "paper": "p2", "state": "resume", "attempt": "a2", "left": 4000}
-    assert o["mocks"][2] == {"n": 3, "paper": "p3", "state": "done", "attempt": "a3"}  # no score before the result is out
-    assert o["mocks"][3] == {"n": 4, "paper": "p4", "state": "start"}
-    assert o["mocks"][4] == {"n": 5, "state": "soon"} and len(o["mocks"]) == 24
-    assert not s.shape_track({**w, "open": False})["ready"]
-    # the website's other likely names for the same fields
-    o = s.shape_track({"open": True, "mocks": [{"mock_no": 2, "paper_id": "pp2", "attempt": {"id": "x2", "state": "in_progress"}}]})
-    assert o["mocks"][1] == {"n": 2, "paper": "pp2", "state": "resume", "attempt": "x2"}
-    assert s.shape_track({"open": True, "mocks": [{"n": "3", "set_id": "p3"}]})["mocks"][2] == {"n": 3, "paper": "p3", "state": "start"}
+    assert o["ready"] and o["fresh_open"] and len(o["mocks"]) == 24
+    assert o["mocks"][0] == {"n": 1, "paper": "s200-bl-01-r1", "state": "done", "attempt": "a1", "score": 168, "max": 300}  # the best, not the last
+    assert o["mocks"][1] == {"n": 2, "paper": "s200-bl-02-r1", "state": "resume", "attempt": "a2", "left": 4000}
+    assert o["mocks"][2] == {"n": 3, "paper": "s200-bl-03-r1", "state": "done", "attempt": "a3"}  # its clock ran out: Result, no score yet
+    assert o["mocks"][3] == {"n": 4, "paper": "s200-bl-04-r1", "state": "start"}
+    assert [m["state"] for m in o["mocks"][4:8]] == ["soon"] * 4  # not open, a bad id, open:false with a paper id, absent
+    assert o["fresh"] == [{"paper": "s200w-bl-abc", "reference": 7, "number": 2, "state": "start"},
+                          {"paper": "s200w-bl-def", "reference": 3, "number": 1, "state": "done", "attempt": "a9", "score": 212.5, "max": 300}]
+    assert s.shape_track({**w, "live": False}) == soon
+    assert s.shape_track({**w, "weightage_on": False})["fresh_open"] is False
+    assert s.shape_track({**w, "rules": {"questions": 75, "correct": 4}, "server_now": None})["mocks"][3]["state"] == "start"

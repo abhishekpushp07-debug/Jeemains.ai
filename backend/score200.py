@@ -4,15 +4,18 @@ Who owns what. jeelive.ai owns the two released banks (1,800 questions each, the
 issues every paper (the 24 published forms, and generated forms made against a reference recipe), runs the attempt
 and grades it. This server owns three small things:
   1. The student's door  GET /api/score200/{track}: the track's 24 published mocks with this student's own state on
-     each (start / resume / done), read from the website as the student (website: GET /score200/{track}) and handed to
-     the phone in the shape it draws. Until the website has the door (404 / 405), every mock is "soon". A paper is
-     started, and a generated one asked for, through the website proxy (/api/jl/...), never here. Nothing is written.
+     each (start / resume / done), read from the website as the student (website: GET /score200/{series}, its names in
+     handoff/website_to_app/05_SCORE200_CONNECTION.md: live, weightage_on, server_now, rules, phases[].mocks[] with
+     mock / open / paper_id / mine, weightage[]) and handed to the phone in the shape it draws. Until the website has the
+     door (404 / 405), every mock is "soon". A paper is started, and a Weightage Precised Mock asked for (website: POST
+     /score200/{series}/weightage), through the website proxy (/api/jl/...), never here. Nothing is written.
   2. The bank's DNA (score200_dna/*.json, made by tools/score200_dna.py from the owner's workbooks): IDs, subject,
      format, mock and position, /85 score, figure credit, allocation chapter, route and phase. No stem, option, key or
      solution. It checks that an issued paper keeps the brief's paper rules.
   3. The owner's page  /api/owner/score200: both banks reconciled, the 24 reference recipes, what the website's door
      last answered, and "Check a paper" (paste its 75 question IDs in order)."""
 import json
+import math
 import os
 import re
 import time
@@ -202,49 +205,58 @@ def _whole(v, top: int):
     return v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= top else None
 
 
+def _num(v):
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else None
+
+
 def _set(v):
     return v if isinstance(v, str) and SET_RE.match(v) else None
 
 
-def shape_attempt(a) -> dict:
-    """One mock's state for this student, from the website's attempt summary: resume, done (with its score once the
-    result is out) or start."""
-    if not isinstance(a, dict) or not _set(a.get("id")):
+def shape_mine(a, now: float, top: int) -> dict:
+    """One paper's state for this student, by the website's own rule (its rowState): Resume while the latest attempt is
+    active and its clock has time left, Result once it is completed (or its clock ran out), else Start. The score shown
+    is the student's best on that paper, out of the paper's maximum."""
+    if not isinstance(a, dict) or not _set(a.get("attempt_id")):
         return {"state": "start"}
-    status = str(a.get("status") or a.get("state") or "").lower()
-    if status in ("in_progress", "active", "started", "running"):
-        left = _whole(a.get("remaining_seconds"), 4 * 3600)
-        return {"state": "resume", "attempt": a["id"], **({"left": left} if left is not None else {})}
-    if status in ("submitted", "completed", "finished", "expired", "graded"):
-        out = {"state": "done", "attempt": a["id"]}
-        score, top = a.get("score"), _whole(a.get("maximum"), 1000)
-        if a.get("result_available") is True and isinstance(score, (int, float)) and not isinstance(score, bool) and top:
-            score = round(float(score), 2)
-            out.update(score=int(score) if score.is_integer() else score, max=top)
+    status, deadline = a.get("status"), _num(a.get("deadline"))
+    if status == "active" and deadline is not None and deadline > now:
+        return {"state": "resume", "attempt": a["attempt_id"], "left": min(int(deadline - now), 4 * 3600)}
+    if status in ("completed", "active"):
+        out, best = {"state": "done", "attempt": a["attempt_id"]}, _num(a.get("best"))
+        if best is not None:
+            best = round(best, 2)
+            out.update(score=int(best) if best.is_integer() else best, max=top)
         return out
     return {"state": "start"}
 
 
 def shape_track(data) -> dict:
-    """The website's answer as the phone draws it: always Mock 1 … Mock 24 in order. A mock without a paper (or the
-    whole track, when the website says it is not open) is "soon"; a generated paper is offered only on its word."""
-    open_ = isinstance(data, dict) and data.get("open") is True
+    """The website's series page (GET /api/score200/{series}) as the phone draws it: always Mock 1 … Mock 24 in order.
+    A mock the website has not opened (or the whole series while it is not Live) is "soon"; the Weightage Precised Mocks
+    card shows only while the website says `weightage_on`, with the student's own weightage papers, newest first."""
+    live = isinstance(data, dict) and data.get("live") is True
+    if not live:
+        return {"ready": False, "mocks": [{"n": n, "state": "soon"} for n in range(1, MOCKS + 1)], "fresh_open": False, "fresh": []}
+    now = _num(data.get("server_now")) or time.time()
+    rules = data.get("rules") if isinstance(data.get("rules"), dict) else {}
+    q, c = _whole(rules.get("questions"), 1000), _whole(rules.get("correct"), 100)
+    top = q * c if q and c else 300
     given = {}
-    for row in (data.get("mocks") if open_ and isinstance(data.get("mocks"), list) else []):
-        if not isinstance(row, dict):
-            continue
-        n = _whole(next((row[k] for k in ("n", "mock", "mock_no", "number") if row.get(k) is not None), None), MOCKS)
-        paper = _set(row.get("set_id")) or _set(row.get("paper_id"))
-        if n and paper and n not in given:
-            given[n] = {"n": n, "paper": paper, **shape_attempt(row.get("attempt"))}
-    mocks = [given.get(n) or {"n": n, "state": "soon"} for n in range(1, MOCKS + 1)]
-    gen = data.get("generated") if open_ else None
+    for phase in data.get("phases") if isinstance(data.get("phases"), list) else []:
+        for row in (phase.get("mocks") if isinstance(phase, dict) and isinstance(phase.get("mocks"), list) else []):
+            n = _whole(row.get("mock"), MOCKS) if isinstance(row, dict) else None
+            paper = _set(row.get("paper_id")) if n else None
+            if paper and row.get("open") is True and n not in given:
+                given[n] = {"n": n, "paper": paper, **shape_mine(row.get("mine"), now, top)}
     fresh = []
-    for row in (data.get("fresh") if open_ and isinstance(data.get("fresh"), list) else [])[:20]:
-        paper = (_set(row.get("set_id")) or _set(row.get("paper_id"))) if isinstance(row, dict) else None
+    for row in (data.get("weightage") if isinstance(data.get("weightage"), list) else [])[:20]:
+        paper = _set(row.get("paper_id")) if isinstance(row, dict) else None
         if paper:
-            fresh.append({"paper": paper, "reference": _whole(row.get("reference_mock"), MOCKS), **shape_attempt(row.get("attempt"))})
-    return {"ready": bool(given), "mocks": mocks, "fresh_open": isinstance(gen, dict) and gen.get("open") is True, "fresh": fresh}
+            fresh.append({"paper": paper, "reference": _whole(row.get("mock"), MOCKS), "number": _whole(row.get("number"), 100000),
+                          **shape_mine(row.get("mine"), now, top)})
+    return {"ready": bool(given), "mocks": [given.get(n) or {"n": n, "state": "soon"} for n in range(1, MOCKS + 1)],
+            "fresh_open": data.get("weightage_on") is True, "fresh": fresh}
 
 
 class Check(BaseModel):

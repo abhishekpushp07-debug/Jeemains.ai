@@ -1,5 +1,16 @@
 # Score 200 · Bloodline and Wing Fire — what the app needs from jeelive.ai (1 Dec 2026, v2)
 
+> **v3 (1 Dec 2026, after the website's pack `handoff/website_to_app/05_SCORE200_CONNECTION.md`, GitHub
+> abhishekpushp07-debug/Jeemains.ai main fe3b43f):** the app now reads the website's own names, not the ones below.
+> List: `GET /score200/{series}` → `live`, `weightage_on`, `server_now`, `rules`, `phases[].mocks[]` (`mock`, `open`,
+> `paper_id`, `mine` = `attempt_id` / `status` / `deadline` / `best`), `weightage[]` (`paper_id`, `mock`, `number`,
+> `mine`). Row rule = the website's rowState: Resume while `active` and `deadline > server_now` (time left =
+> `deadline − server_now`), Result when `completed` (or `active` past its deadline, score = `best`/300), else Start;
+> `open:false` = Coming soon. Create: `POST /score200/{series}/weightage {request_key, mock}` → `paper_id`; 409 / 422
+> messages shown word for word. Papers: `test_kind "score200"` (kept out of the Dream meter), `render_mode "source"`
+> with `pieces` from `c_refs` (question + A–D), solution pictures from `s_refs` — the existing player and result
+> screens. Sections 1–3 below are the earlier proposal, kept for history.
+
 The app is ready. Home's old BITSAT tile is SCORE 200 → WingFire (Fly to 200) and Bloodline (Push to 160) → Mock 1 …
 Mock 24 in six phases, plus "Create … mock" (weightage paper). Every mock shows "Coming soon" until the website
 answers the door below; the day it does, the mocks open by themselves on every phone (no app update).

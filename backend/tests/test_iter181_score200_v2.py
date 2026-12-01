@@ -1,4 +1,4 @@
-# Iteration 181: Score 200 v2 — shape_track reads mock_no / paper_id / attempt.state, generated.open gate, owner check auth-first.
+# Iteration 181 (updated 1 Dec for the website pack): shape_track reads the website's names, weightage_on gate, owner check auth-first.
 import os
 import sys
 
@@ -13,35 +13,36 @@ A1 = "11111111-1111-4111-8111-111111111111"
 A2 = "22222222-2222-4222-8222-222222222222"
 
 
-# shape_track: alternative keys from the website plan
-def test_mock_no_and_paper_id_and_attempt_state():
-    out = shape_track({"open": True, "mocks": [
-        {"mock_no": 2, "paper_id": "paper-two"},
-        {"mock_no": 5, "paper_id": "paper-five", "attempt": {"id": A1, "state": "in_progress", "remaining_seconds": 100}},
-        {"mock_no": 7, "set_id": "paper-seven", "attempt": {"id": A2, "state": "graded", "result_available": True, "score": 180.0, "maximum": 300}},
-    ], "generated": {"open": True}})
+# shape_track: the website's real names (05_SCORE200_CONNECTION.md, section 2a)
+def test_website_series_page():
+    now = 1_800_000_000.0
+    out = shape_track({"live": True, "weightage_on": True, "server_now": now, "rules": {"questions": 75, "correct": 4}, "phases": [
+        {"label": "01-04 · Accuracy baseline", "mocks": [
+            {"mock": 2, "open": True, "paper_id": "paper-two", "mine": None},
+            {"mock": 3, "open": True, "paper_id": "paper-three", "mine": {"attempt_id": A1, "status": "active", "deadline": now + 100}}]},
+        {"label": "05-08 · Fluency", "mocks": [{"mock": 7, "open": True, "paper_id": "paper-seven", "mine": {"attempt_id": A2, "status": "completed", "best": 180.0}}]}]})
     m = {x["n"]: x for x in out["mocks"]}
     assert len(out["mocks"]) == 24 and [x["n"] for x in out["mocks"]] == list(range(1, 25))
     assert m[2] == {"n": 2, "paper": "paper-two", "state": "start"}
-    assert m[5]["state"] == "resume" and m[5]["attempt"] == A1 and m[5]["left"] == 100
+    assert m[3]["state"] == "resume" and m[3]["attempt"] == A1 and m[3]["left"] == 100
     assert m[7]["state"] == "done" and m[7]["score"] == 180 and m[7]["max"] == 300
     assert m[1]["state"] == "soon" and out["ready"] is True and out["fresh_open"] is True
 
 
-# generated.open only on the website's word; closed track => all soon, no fresh card
-def test_closed_track_and_no_generated():
-    out = shape_track({"open": False, "mocks": [{"mock_no": 1, "paper_id": "p1"}], "generated": {"open": True}})
+# weightage_on only on the website's word; a series that is not Live => all soon, no card
+def test_closed_series_and_weightage_off():
+    row = {"mock": 1, "open": True, "paper_id": "p1"}
+    out = shape_track({"live": False, "weightage_on": True, "phases": [{"mocks": [row]}]})
     assert out["ready"] is False and out["fresh_open"] is False and all(x["state"] == "soon" for x in out["mocks"])
-    out2 = shape_track({"open": True, "mocks": [{"mock_no": 1, "paper_id": "p1"}]})
-    assert out2["fresh_open"] is False
+    assert shape_track({"live": True, "phases": [{"mocks": [row]}]})["fresh_open"] is False
     assert shape_track(None)["fresh_open"] is False
 
 
-# fresh rows read reference_mock and paper_id
-def test_fresh_rows():
-    out = shape_track({"open": True, "mocks": [], "generated": {"open": True},
-                       "fresh": [{"paper_id": "fr-1", "reference_mock": 7}, {"paper_id": "bad id!"}, "x"]})
-    assert out["fresh"] == [{"paper": "fr-1", "reference": 7, "state": "start"}]
+# weightage rows read paper_id, mock and number
+def test_weightage_rows():
+    out = shape_track({"live": True, "weightage_on": True, "phases": [],
+                       "weightage": [{"paper_id": "fr-1", "mock": 7, "number": 3}, {"paper_id": "bad id!"}, "x"]})
+    assert out["fresh"] == [{"paper": "fr-1", "reference": 7, "number": 3, "state": "start"}]
 
 
 # owner check: auth before body validation

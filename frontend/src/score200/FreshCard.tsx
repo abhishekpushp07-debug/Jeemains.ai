@@ -1,4 +1,4 @@
-// Create a mock: the student asks jeelive.ai for a new weightage paper of this track on the recipe of the published mock
+// Weightage Precised Mocks (the website's name): the student asks jeelive.ai for a new weightage paper of this track on the recipe of the published mock
 // they pick (the same chapters, five-point difficulty mix, figures and routes; questions they have not seen first). The
 // website makes and checks it; the app only asks and opens it. Shown only while the website says it can make one; the
 // papers asked for before are listed under it and open like every mock.
@@ -46,7 +46,7 @@ export function FreshCard({ track, fresh, start, sample, onMade, onOpen }: {
     }
   };
   return <View testID={`s200-fresh-${track.id}`} style={styles.card}>
-    <T w="heavy" size={10} color={L.gold} style={styles.caps}>WEIGHTAGE MOCK</T>
+    <T w="heavy" size={10} color={L.gold} style={styles.caps}>WEIGHTAGE PRECISED MOCKS</T>
     <T testID={`s200-fresh-${track.id}-title`} w="heavy" size={18} color={colors.custom_s2Ink}>{`Create ${track.name} mock`}</T>
     <T size={13.5} color={colors.custom_s2Muted} style={{ lineHeight: 20 }}>A new 75-question paper on the recipe of the mock you pick: the same chapters, difficulty mix and figures, with the questions you have not seen first.</T>
     <T w="bold" size={10.5} color={colors.custom_s2Faint} style={styles.caps}>RECIPE OF</T>
@@ -63,7 +63,8 @@ export function FreshCard({ track, fresh, start, sample, onMade, onOpen }: {
       {busy ? <ActivityIndicator color={L.onAction} /> : <T w="bold" size={15} color={L.onAction}>{`Create my mock · Mock ${pad(ref)} recipe`}</T>}
     </Press>
     {error ? <T testID={`s200-fresh-${track.id}-error`} w="semibold" size={13} color={L.light} style={{ lineHeight: 19 }}>{error}</T> : null}
-    {fresh.map((f, i) => <MockRow key={f.paper} testID={`s200-fresh-${track.id}-${i}`} m={f} track={track} badge={`W${fresh.length - i}`} label={`Weightage mock ${fresh.length - i}`}
+    {fresh.map((f, i) => <MockRow key={f.paper} testID={`s200-fresh-${track.id}-${i}`} m={f} track={track} badge={`W${f.number ?? fresh.length - i}`}
+      label={`Weightage Precised Mock #${f.number ?? fresh.length - i}`}
       meta={f.reference ? `Mock ${pad(f.reference)} recipe · 75 Qs` : MOCK_META} onPress={() => onOpen(f)} />)}
   </View>;
 }
