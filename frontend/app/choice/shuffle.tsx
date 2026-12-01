@@ -2,7 +2,8 @@
 // says how many questions: a total (shared out equally over the subjects that have a ticked chapter), or so many of
 // each subject. jeelive.ai picks them at random from those chapters and makes the paper (door C, mode "shuffle"); its
 // page opens, and from there it is an ordinary paper. Open only while the bank says `shuffle` (src/choice/shuffle.ts).
-// The ticked chapters stay ticked, so the next random paper from them is one tap away.
+// The ticked chapters stay ticked, so the next random paper from them is one tap away. A subject can be added, and any
+// subject's chapters added or taken away, right here in a sheet (src/choice/ChapterSheet.tsx), with no going back.
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Redirect, useRouter } from "expo-router";
@@ -18,6 +19,8 @@ import { Counts, NONE, SHORT, SUBJECTS, Subject, makePaper, paperMinutes, splitM
 import { ChoiceHero, ON_HERO, heroStyles } from "@/src/choice/looks";
 import { Makeup, StepBar, useBank } from "@/src/choice/parts";
 import { ChapterList } from "@/src/choice/ShuffleChapters";
+import { ChapterSheet } from "@/src/choice/ChapterSheet";
+import { Glyph } from "@/src/components/Glyph";
 import { marks, setFixed, toggleMore, useMarks } from "@/src/choice/marks";
 import { fixedTop, marksFor, planAsk, planOf } from "@/src/choice/plan";
 import { bump, fit, quickTotals, spread } from "@/src/choice/shuffle";
@@ -70,6 +73,11 @@ export default function RandomFromChapters() {
   const [review, setReview] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // The subject whose chapters are open in the sheet; `edited` = chapters were changed here, so even with none left
+  // the screen stays (to add some back) instead of sending the student to step 1.
+  const [sheet, setSheet] = useState<Subject | null>(null);
+  const [edited, setEdited] = useState(false);
+  const openSheet = (s: Subject) => { setEdited(true); setSheet(s); };
   const asked = useRef({ sig: "", key: "" });
 
   const total = totalOf(counts);
@@ -100,16 +108,28 @@ export default function RandomFromChapters() {
   }
 
   // Opened without a ticked chapter (a refreshed page), or while the website does not make these papers: back to step 1.
-  if (res.data && choiceLoaded() && (!bank || !bank.shuffle || !pool.most) && !busy) return <Redirect href={bank ? "/choice/pick" : "/choice"} />;
+  if (res.data && choiceLoaded() && (!bank || !bank.shuffle || (!pool.most && !edited)) && !busy) return <Redirect href={bank ? "/choice/pick" : "/choice"} />;
   const share = bank ? splitMinutes(counts, bank.minutes) : NONE;
   const note = typeof bank?.shuffle_note === "string" ? bank.shuffle_note.trim().slice(0, 240) : "";
+  const others = SUBJECTS.filter(s => !mine.includes(s)); // subjects that can be added
+  const adder = bank ? <DCard testID="choice-shuffle-add" style={{ gap: space.md }}>
+    <T w="heavy" size={10.5} color={colors.brandText} style={styles.kicker}>{mine.length ? "AUR SUBJECT JODO" : "SUBJECT CHUNO"}</T>
+    <T testID="choice-shuffle-missing" size={12.5} color={colors.muted} style={{ lineHeight: 18 }}>{named(others)} ka koi chapter nahi chuna hai{mine.length ? ", isliye wahan se sawaal nahi aayenge" : ""}. Chahein to yahin jod lo:</T>
+    <View style={others.length > 2 ? styles.addsCol : styles.adds}>
+      {others.map(s => <Pill key={s} testID={`choice-shuffle-add-${s.toLowerCase()}`} kind="outline" icon="plus" label={SHORT[s]} ink={subjectColor(s)}
+        accessibilityLabel={`${SHORT[s]} jodo: uske chapters chuno`} onPress={() => openSheet(s)} style={others.length > 2 ? null : styles.add} />)}
+    </View>
+  </DCard> : null;
   return <ScreenMotion>
     <View testID="choice-shuffle-screen" style={{ flex: 1, backgroundColor: colors.surface, paddingTop: insets.top + space.sm }}>
       <ScreenHeader testID="choice-shuffle-header" title="Random sawaal" eyebrow="Student Choice · Step 2 of 2" backTestID="choice-shuffle-back"
         onBack={() => (router.canGoBack() ? router.back() : router.replace("/choice/pick"))} />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xl, gap: space.md }}>
         <ErrorBox testID="choice-shuffle-bank-error" error={res.error} retry={res.reload} />
-        {!bank || !pool.most ? (res.error ? null : <View testID="choice-shuffle-loading" style={{ gap: space.sm }}><Skeleton h={150} /><Skeleton h={170} /><Skeleton h={120} /></View>) : <>
+        {!bank || (!pool.most && !edited) ? (res.error ? null : <View testID="choice-shuffle-loading" style={{ gap: space.sm }}><Skeleton h={150} /><Skeleton h={170} /><Skeleton h={120} /></View>) : !pool.most ? <>
+          <Notice testID="choice-shuffle-none" tone="info">Abhi koi chapter nahi chuna. Neeche subject chuno aur uske chapters tick karo: sawaal unhi se random aayenge.</Notice>
+          {adder}
+        </> : <>
           <ChoiceHero testID="choice-shuffle-hero">
             <T w="heavy" size={11} color={ON_HERO.soft} style={heroStyles.kicker}>CHUNE HUE CHAPTERS SE</T>
             <T w="heavy" size={22} color={ON_HERO.ink}>Bas ginti batao.</T>
@@ -146,15 +166,20 @@ export default function RandomFromChapters() {
               </View>
               <Stepper id={`choice-shuffle-${s.toLowerCase()}`} value={counts[s]} most={Math.min(pool.room[s], pool.most - (total - counts[s]))} least={floor[s]} onStep={by => setCounts(c => bump(c, s, by, pool, floor))}
                 note={counts[s] ? timeLabel(share[s]) : "sawaal"} />
+              <Press testID={`choice-shuffle-${s.toLowerCase()}-edit`} onPress={() => openSheet(s)} scaleTo={0.98} haptic={false}
+                accessibilityLabel={`${SHORT[s]} ke chapters jodo ya hatao`} style={styles.edit}>
+                <Glyph name="pencil-outline" size={17} color={colors.brandText} stroke={1.9} />
+                <T w="bold" size={13} color={colors.brandText} style={{ flex: 1 }}>Chapters jodo ya hatao</T>
+                <Glyph name="chevron-right" size={18} color={colors.brandText} stroke={1.9} />
+              </Press>
               {lists ? <ChapterList subject={s} rows={plan.rows[s]} open={!!shown[s]} onOpen={() => setShown(o => ({ ...o, [s]: !o[s] }))} onMore={toggleMore}
                 exact={!!bank.shuffle_exact} top={r => fixedTop(r, s, counts, plan, bank)} onFixed={setFixed} /> : null}
             </View>)}
           </DCard>
           {bank.shuffle_exact ? <T testID="choice-shuffle-exact-hint" size={12.5} color={colors.muted} style={{ lineHeight: 18 }}>Pakki ginti: subject ke neeche Chapters kholo aur kisi chapter ko − / + se apni ginti do. Theek utne sawaal usi chapter se aayenge; subject ke baaki sawaal sirf uske random chapters se aate hain.</T> : null}
           {bank.shuffle_more ? <T testID="choice-shuffle-more-hint" size={12.5} color={colors.muted} style={{ lineHeight: 18 }}>“Zyada ×2”: subject ke neeche Chapters kholo aur kisi random chapter par lagao. Us chapter ke har sawaal ka chance, usi subject ke doosre random chapters se dugna ho jata hai. Ginti pakki nahi hoti.</T> : null}
-          {mine.length < SUBJECTS.length ? <T testID="choice-shuffle-missing" size={12.5} color={colors.muted} style={{ lineHeight: 18 }}>{named(SUBJECTS.filter(s => !mine.includes(s)))} ka koi chapter nahi chuna hai, isliye wahan se sawaal nahi aayenge.</T> : null}
+          {others.length ? adder : null}
           {note ? <T testID="choice-shuffle-note" size={12.5} color={colors.custom_softText} style={{ lineHeight: 18 }}>{note}</T> : null}
-          <Pill testID="choice-shuffle-change" kind="outline" icon="format-list-checks" label="Chapters badlo" onPress={() => (router.canGoBack() ? router.back() : router.replace("/choice/pick"))} />
         </>}
       </ScrollView>
       {bank && pool.most ? <StepBar testID="choice-shuffle-bar" big={total ? `${total} sawaal · ${timeLabel(paperMinutes(counts, bank.minutes))}` : "Ginti chuno"}
@@ -171,6 +196,7 @@ export default function RandomFromChapters() {
         <Pill testID="choice-shuffle-make" size="lg" icon="shuffle-variant" label="Haan, paper banao" busy={busy} onPress={make} />
         <Pill testID="choice-shuffle-edit" kind="outline" label="Ginti badlo" disabled={busy} onPress={() => setReview(false)} />
       </DSheet> : null}
+      {bank ? <ChapterSheet bank={bank} subject={sheet} onClose={() => setSheet(null)} /> : null}
     </View>
   </ScreenMotion>;
 }
@@ -186,4 +212,8 @@ const styles = StyleSheet.create({
   step: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: colors.custom_cardLineStrong, backgroundColor: colors.custom_card, alignItems: "center", justifyContent: "center" },
   value: { flex: 1, minWidth: 0, alignItems: "center" },
   time: { textAlign: "center" },
+  edit: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 },
+  adds: { flexDirection: "row", gap: space.sm },
+  addsCol: { gap: space.sm }, // all three to add (nothing chosen): one under the other, so "Chemistry" is never cut
+  add: { flex: 1, minWidth: 0, paddingHorizontal: 10 },
 });

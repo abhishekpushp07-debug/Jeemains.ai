@@ -154,7 +154,7 @@ async def switch_on(browser):
     await page.click(tid("choice-way-pick"))
     await shown(page, "choice-pick-hint", 60000)
     check("on: step 1's hint names it", (await text(page, "choice-pick-hint")).endswith("Ya bas ginti batao: inhi chapters se random sawaal aa jayenge."), await text(page, "choice-pick-hint"))
-    check("on: no button before a chapter is ticked", await page.locator(tid("choice-pick-shuffle")).count() == 0)
+    check("on: the button stands beside 'Sawaal chuno', off before a chapter is ticked (2 Dec)", await page.locator(tid("choice-pick-shuffle")).count() == 1 and await off(page, "choice-pick-shuffle"))
     p = await tick(page, "Units, Dimensions and Errors")
     c = await tick(page, "Redox Reactions")
     check("on: the chapters are as the test expects (68 and 16 questions)", (p["count"], c["count"]) == (68, 16), (p["count"], c["count"]))
@@ -207,7 +207,7 @@ async def switch_on(browser):
     check("the paper to make: 5 Physics + 2 Chemistry, 16 min", await counts() == (7, 5, 2) and await text(page, "choice-shuffle-bar-count") == "7 sawaal · 16 min", await text(page, "choice-shuffle-bar-count"))
     await fits(page, "the counts")
     await page.screenshot(path=f"/tmp/shots/shuffle_counts_{W}.jpg", type="jpeg", quality=30)
-    await page.locator(tid("choice-shuffle-change")).scroll_into_view_if_needed()
+    await page.locator(tid("choice-shuffle-add")).scroll_into_view_if_needed()  # the end of the screen (2 Dec: "Chapters badlo" gave way to adding here)
     await page.screenshot(path=f"/tmp/shots/shuffle_counts_end_{W}.jpg", type="jpeg", quality=30)
 
     # --- "Paper banao": the sheet, then door C answered by the browser
@@ -263,8 +263,8 @@ async def top_per_subject(browser):
           and await page.locator(tid("choice-shuffle-total-hint")).count() == 0)
     await page.click(tid("choice-shuffle-quick-25"))
     check("25 Physics: 1 hr", await text(page, "choice-shuffle-bar-count") == "25 sawaal · 1 hr" and await off(page, "choice-shuffle-physics-more1"), await text(page, "choice-shuffle-bar-count"))
-    await page.click(tid("choice-shuffle-change"))
-    check("'Chapters badlo' goes back to step 1", await shown(page, "choice-pick-screen", 30000))
+    await page.click(tid("choice-shuffle-back"))
+    check("back goes to step 1", await shown(page, "choice-pick-screen", 30000))
     await ctx.unroute_all(behavior="ignoreErrors")
     await ctx.close()
 
