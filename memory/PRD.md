@@ -7,6 +7,7 @@
 4. Smaller / slower Android phones must run smoothly: an automatic check that drops the gloss, then animation, then the cheer effects when a phone cannot keep up. (Today: `src/analysis/smooth.ts` Smooth Mode calms every Shine and the Matched fireworks; Reduce Motion / covered screens rest everything through `useStill`. NOT yet under Smooth Mode: Rapid Fire's Cheer Squad (`src/rapid/CheerSquad.tsx` follows Reduce Motion only). The owner said on 27 Nov "Rapid Fire mein kuch nahi badalna": ask before touching it.)
 5. Never crash; always ultra-fast.
 6. Take care of everything; do not rush; make it perfect.
+7. (2 Dec 2026, "sabse important golden rule") Answers to the owner: short and to the point, no wasted words.
 
 ## Website note after v5 (28 Nov 2026, late) — name rule exact
 - Website: keep the 503 + Retry-After retry, nothing more ("koi aur jugaad mat banao"); show display_name or "Learner", never read `name`; Meri details door will be built by the website (address + example to come); Save to GitHub for APP_REPLY_V5.
