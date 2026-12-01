@@ -9,10 +9,11 @@ import { Glyph } from "@/src/components/Glyph";
 import { colors, space } from "@/src/theme";
 import { useAuth } from "@/src/auth";
 import { warmExamCatalogue } from "@/src/api/catalogueWarm";
-import { cachedExamName, catalogueKind, examIcon, ExamSection, sectionParam, useExam } from "@/src/api/examCatalog";
+import { CatalogExam, cachedExamName, catalogueKind, examIcon, ExamSection, sectionParam, useExam } from "@/src/api/examCatalog";
 import { useListFocus } from "@/src/useListFocus";
 
-type Item = { id: string; title: string; body: string; icon: IconName; to: string };
+/** `count` = the tests the website has live in that section (BITSAT's own page shows it). */
+export type HubItem = { id: string; title: string; body: string; icon: IconName; to: string; count?: number };
 
 const LOOK: Record<string, { tint: string; wash: string }> = {
   "jee-main": { tint: colors.custom_examJee, wash: colors.custom_examJeeDeep },
@@ -21,6 +22,30 @@ const LOOK: Record<string, { tint: string; wash: string }> = {
 };
 const sectionIcon = (s: ExamSection): IconName => (s.layout === "chapters" ? "book-open-page-variant-outline" : "file-document-multiple-outline");
 const sectionBody = (s: ExamSection) => s.description?.trim() || (s.layout === "chapters" ? "Choose a subject, pick a chapter and build understanding." : "Papers published in this section on the website.");
+
+/** An exam's boxes, the same on every hub (this one, and BITSAT's own page): its practice, in the website's order,
+ *  and "Results & history". */
+export function hubItems(slug: string, exam: CatalogExam | null, sections: ExamSection[]) {
+  const jee = slug === "jee-main";
+  // JEE Main keeps its PYQ papers first; every other section is the website's own list, in its order.
+  const fromSite: HubItem[] = sections.filter(s => !(jee && s.kind === "pyq")).map(s => {
+    const section = sectionParam(s);
+    return { id: s.slug, title: s.name, body: sectionBody(s), icon: sectionIcon(s), count: s.live_count || 0,
+      to: `/catalogue?slug=${slug}&kind=${catalogueKind(s)}${section ? `&section=${encodeURIComponent(section)}` : ""}` };
+  });
+  // A website that sends no sections for this exam: the two boxes the app has always had.
+  const defaults: HubItem[] = [
+    { id: "mocks", title: "Mock tests", body: "Full-length exam practice with each paper’s own rules.", icon: "file-document-multiple-outline", to: `/catalogue?slug=${slug}&kind=mocks` },
+    { id: "chapters", title: "Chapter-wise practice", body: "One subject. One chapter. A stronger foundation.", icon: "book-open-page-variant-outline", to: `/catalogue?slug=${slug}&kind=chapters` },
+  ];
+  const pyq: HubItem = { id: "pyq", title: "PYQ papers", body: "Original papers by year & shift. Start, continue or see your result.", icon: "file-document-check-outline", to: "/pyq" };
+  // PYQ leaves with its section when the owner hides it on the website; with no section list at all it stays.
+  const sent = !!exam?.sections?.length; // the website sent a section list for this exam (COMEDK sends none today)
+  const pyqShown = jee && (!sent || sections.some(s => s.kind === "pyq"));
+  const practice: HubItem[] = [...(pyqShown ? [pyq] : []), ...(sent ? fromSite : jee ? defaults.slice(1) : defaults)];
+  const progress: HubItem = { id: "history", title: "Results & history", body: "Every attempt, saved answers and released solutions.", icon: "chart-box-outline", to: `/catalogue?slug=${slug}&kind=history` };
+  return { practice, progress };
+}
 
 export function ExamHub({ slug, inTab = false }: { slug: string; inTab?: boolean }) {
   const insets = useSafeAreaInsets();
@@ -31,23 +56,8 @@ export function ExamHub({ slug, inTab = false }: { slug: string; inTab?: boolean
   useEffect(() => { if (user?.id) warmExamCatalogue(user.id, slug); }, [user?.id, slug]);
   const jee = slug === "jee-main";
   const look = LOOK[slug] ?? LOOK.comedk;
-  // JEE Main keeps its PYQ papers first; every other section is the website's own list, in its order.
-  const fromSite: Item[] = sections.filter(s => !(jee && s.kind === "pyq")).map(s => {
-    const section = sectionParam(s);
-    return { id: s.slug, title: s.name, body: sectionBody(s), icon: sectionIcon(s), to: `/catalogue?slug=${slug}&kind=${catalogueKind(s)}${section ? `&section=${encodeURIComponent(section)}` : ""}` };
-  });
-  // A website that sends no sections for this exam: the two boxes the app has always had.
-  const defaults: Item[] = [
-    { id: "mocks", title: "Mock tests", body: "Full-length exam practice with each paper’s own rules.", icon: "file-document-multiple-outline", to: `/catalogue?slug=${slug}&kind=mocks` },
-    { id: "chapters", title: "Chapter-wise practice", body: "One subject. One chapter. A stronger foundation.", icon: "book-open-page-variant-outline", to: `/catalogue?slug=${slug}&kind=chapters` },
-  ];
-  const pyq: Item = { id: "pyq", title: "PYQ papers", body: "Original papers by year & shift. Start, continue or see your result.", icon: "file-document-check-outline", to: "/pyq" };
-  // PYQ leaves with its section when the owner hides it on the website; with no section list at all it stays.
-  const sent = !!exam?.sections?.length; // the website sent a section list for this exam (COMEDK sends none today)
-  const pyqShown = jee && (!sent || sections.some(s => s.kind === "pyq"));
-  const practice: Item[] = [...(pyqShown ? [pyq] : []), ...(sent ? fromSite : jee ? defaults.slice(1) : defaults)];
-  const progress: Item = { id: "history", title: "Results & history", body: "Every attempt, saved answers and released solutions.", icon: "chart-box-outline", to: `/catalogue?slug=${slug}&kind=history` };
-  const row = (item: Item, primary = false) => <Press key={item.id} testID={`exam-destination-${item.id}`} onPress={() => router.push(item.to as any)} accessibilityLabel={item.title} scaleTo={0.99} style={styles.row}>
+  const { practice, progress } = hubItems(slug, exam, sections);
+  const row = (item: HubItem, primary = false) => <Press key={item.id} testID={`exam-destination-${item.id}`} onPress={() => router.push(item.to as any)} accessibilityLabel={item.title} scaleTo={0.99} style={styles.row}>
     <IconCircle icon={item.icon} color={primary ? colors.onSurfaceInverse : colors.onSurface} bg={primary ? colors.onSurface : undefined} line={primary ? colors.onSurface : undefined} size={48} />
     <View style={styles.copy}>
       <T testID={`exam-${item.id}-title`} size={16} w="bold">{item.title}</T>

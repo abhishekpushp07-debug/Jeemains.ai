@@ -99,7 +99,6 @@ function Core() {
 }
 
 function Strike({ w }: { w: number }) {
-  const still = useStill();
   const cx = Math.round(w * TX), cy = 70;
   return <View pointerEvents="none" style={styles.art}>
     {/* A blue-to-cyan silk fold across the lower right, like the silk on the other two cards. */}
@@ -111,19 +110,28 @@ function Strike({ w }: { w: number }) {
       <Path d={`M ${w * 0.3} ${H - TAB} C ${w * 0.52} ${(H - TAB) * 0.55} ${w * 0.72} ${(H - TAB) * 1.05} ${w} ${(H - TAB) * 0.4} L ${w} ${H - TAB} Z`} fill="url(#btFold)" opacity={0.5} />
       <Path d={`M ${w * 0.55} ${H - TAB} C ${w * 0.7} ${(H - TAB) * 0.78} ${w * 0.84} ${(H - TAB) * 0.92} ${w} ${(H - TAB) * 0.7} L ${w} ${H - TAB} Z`} fill={colors.custom_btDeep} opacity={0.55} />
     </Svg>
+    <StrikeMark cx={cx} cy={cy} id="s200-bitsat" />
+  </View>;
+}
+
+/** The living mark alone, its core's heart on (cx, cy) of the parent: ripples, the core's glow, the core, the arrow
+ *  (the card, and BITSAT's own page, src/score200/BitsatHub.tsx). `id` names the core and the arrow for tests. */
+export function StrikeMark({ cx, cy, id }: { cx: number; cy: number; id: string }) {
+  const still = useStill();
+  return <>
     {still ? null : [0, 260].map(d => <Animated.View key={d} style={[styles.ripple, { left: cx - R, top: cy - R }, loop(RIPPLE, d)]} />)}
     <Animated.View style={[styles.target, { left: cx - R, top: cy - R }, still ? null : loop(FLARE)]}><CoreGlow /></Animated.View>
-    <Animated.View testID="s200-bitsat-target" style={[styles.target, { left: cx - R, top: cy - R }, still ? null : loop(JOLT)]}>
+    <Animated.View testID={`${id}-target`} style={[styles.target, { left: cx - R, top: cy - R }, still ? null : loop(JOLT)]}>
       <Core />
     </Animated.View>
     {/* The arrow's box puts its tip on the core's heart; it turns about that tip. */}
-    <Animated.View testID="s200-bitsat-arrow" style={[styles.arrow, { left: cx - ARROW_W, top: cy - ARROW_H / 2 }, still ? styles.aimed : loop(FLY)]}>
+    <Animated.View testID={`${id}-arrow`} style={[styles.arrow, { left: cx - ARROW_W, top: cy - ARROW_H / 2 }, still ? styles.aimed : loop(FLY)]}>
       <Animated.View style={[styles.tipTurn, still ? null : loop(WOBBLE)]}>
         {still ? null : <Animated.View style={[StyleSheet.absoluteFill, loop(TRAIL)]}><Trail /></Animated.View>}
         <Arrow />
       </Animated.View>
     </Animated.View>
-  </View>;
+  </>;
 }
 
 function Chip({ label, testID }: { label: string; testID?: string }) {
