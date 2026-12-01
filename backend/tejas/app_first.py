@@ -11,7 +11,7 @@ from .request_contracts import Payload
 
 router = APIRouter(prefix='/api', tags=['App first'])
 flags = db.tejas_site_flags
-GUEST = {'id': '', 'role': 'student', 'email': '', 'phone': ''}  # a signed-out visitor: catalog.available() adds no restricted audience
+GUEST = {'id': '\x00glimpse', 'role': 'student', 'email': '', 'phone': ''}  # signed out: no restricted audience; an id no attempt can carry
 SLUG = Path(pattern=r'^[a-z0-9-]{1,60}$')
 _READ = ('public_switch_and_signed_out_glimpse_names_counts_only', 'normal', 'read')
 CONTRACTS = {'app_first.state': _READ, 'app_first.set_switch': ('owner_only_app_first_switch', 'control', 'idempotent_set_audited'),

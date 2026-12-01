@@ -1,0 +1,42 @@
+{
+  "summary": "App-first on Android (owner switch + signed-out glimpse), tested on isolated harnesses only. The real preview DB was not touched: the switch is still Off there (the tejas_site_flags app_first doc is absent) and real glimpse reads return 404. Backend app_first314.py: 45/45. E1's browser walk ui_af314.py: 61/61. QUIZ regression ui_quiz313: 17/17. My extra guard probe ui_af314_t1.py (from both runs): 41 PASS, 4 FAIL. One real gap: on /series/all-india-jee?tab=..., a click, tap or arrow key on a Radix tab opens Play Store AND switches the tab underneath. The other 3 failures are 1 setup miss and 2 harmless.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "glimpse reads (_cache)", "issue": "Each process keeps its own 60s cache. If the owner hides an exam or paper, the glimpse can show it for up to 60s. If there are several workers, _cache.clear() on the switch only clears one of them. Switch Off still works at once, because is_on() is read from the DB on every call."},
+      {"endpoint": "GET /api/high-chance/bank?exam=jee-main (called by glimpse Home)", "issue": "Returns 401 for the glimpse visitor on every Home load. That triggers POST /auth/refresh and the tejas-session-lost event. Nothing breaks, but it is a wasted call. Skip this read when isGlimpse()."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AppFirst.js useGuard + LiveSeries Radix Tabs", "issue": "Reproduced on /series/all-india-jee?tab=archive. A click on the 'My results' tab opened Play Store and ALSO switched to ?tab=results (aria-selected=true). A touch tap on 'My analytics' did the same (?tab=analytics). Keyboard focus plus ArrowRight switched tabs with no Play Store. RCA: hold() only calls stopPropagation on pointerdown/mousedown/touchstart, so the browser still focuses the button. Radix TabsTrigger switches tab on focus (activationMode automatic). No keydown/focusin guard either. Fix: in hold(), when the verdict is not 'free' and the event is mousedown/pointerdown, also call e.preventDefault() (this stops the focus). Add a capture keydown guard in main for non-free elements (Enter/Space -> Play Store; arrow keys -> preventDefault + stopPropagation). Or handle the glimpse in LiveSeries: ignore ?tab= or render the Tabs read-only.", "selector": "[role=tab] in .series-tabs", "priority": "MEDIUM"},
+      {"component": "ExamHub unknown/hidden exam in glimpse", "issue": "PAGES allows /exams/<any-slug>, so /exams/abc shows ExamHub's 'Choose an available exam' instead of the app card. Its 'Back to Home' link (data-testid unknown-exam-home) has no 'back' token in its testid, so in the glimpse it opens Play Store instead of going Home. Fix: rename the testid (e.g. unknown-exam-back-home) or mark it data-glimpse-free.", "selector": "[data-testid=unknown-exam-home]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "iPhone/iPad apple-rapid-card", "issues": ["On a 390px phone the AlertDialog runs edge-to-edge with square corners and no side margin.", "The title's letter-spacing is so tight that the words almost run together ('RapidFireabhisirfAndroidparhai.')."]},
+      {"screen": "Android signed-out with switch Off", "issues": ["Before the old landing shows there is a short 'Khul raha hai…' loader while /api/app-first is read. Not 'exactly as before', but minor."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/app_first314.py", "/app/backend/tests/ui_af314.py", "/app/backend/tests/ui_af314_t1.py", "/app/backend/tests/runners/af_ui_t1.sh", "/root/p2/ui314.log", "/root/p2/ui314_t1.log", "/root/p2/ui313.log"],
+  "action_items": [
+    "Fix the glimpse guard so Radix tabs cannot switch on the series page: preventDefault on mousedown/pointerdown for non-free verdicts, plus a keydown guard (or have LiveSeries ignore ?tab= in the glimpse).",
+    "Make ExamHub's 'Back to Home' (unknown-exam-home) work in the glimpse. Optionally show the app card for unknown/hidden /exams/<slug>.",
+    "Optional: skip /high-chance/bank on Home in the glimpse (avoids a 401 plus refresh on every Home load).",
+    "Optional: give the apple-rapid-card mobile side margins and rounded corners, and fix the title letter-spacing."
+  ],
+  "critical_code_review_comments": [
+    "verdict(): a cursor:pointer scan of /home, /rank, /series, /pyq, /score-200, /choice, /exams/jee-main/jan-2027 and /exams/jee-main found no clickable outside ACT. Enter on PYQ Start and touch tap are both guarded (Play Store, page stays). The gap is the browser's default focus plus Radix focus activation (see ui_bugs). Ctrl-click, middle-click and long-press 'open in new tab' are not guarded, but those land on the app card, so no harm.",
+    "Signed-in, desktop and switch-Off paths look untouched. Desktop never calls /app-first (on=false constant). Signed-in Android: glimpse is false and api.js does not rewrite reads (confirmed by the harness).",
+    "GUEST id '' is used in the attempts queries. The real DB has 0 attempts with an empty or null user_id (read-only count), so nothing leaks now. A sentinel id that can never match would be safer.",
+    "AppFirstGate calls setGlimpse() during render, a side effect in render. It works today because the children render after it, but it is fragile under concurrent rendering.",
+    "POST /api/events (the existing anonymous usage log) is still sent from glimpse pages. This predates the feature and is not glimpse data; I note it only because 'no writes' was asked."
+  ],
+  "updated_files": ["/app/backend/tests/ui_af314_t1.py (new T1 probe)", "/app/backend/tests/runners/af_ui_t1.sh (new runner, a copy of af_ui.sh)"],
+  "success_rate": {"backend": "100% (45/45)", "frontend": "E1 walk 61/61, QUIZ 17/17; T1 probe 41/45 (1 real bug, Radix tabs; 1 setup miss; 2 harmless)"},
+  "seed_data_creation": "None in the real DB. The harness bridges created their own tejas_isolated_* DBs, which are left in place by design.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run serially: `cd /app/backend && bash tests/runners/solo.sh bash tests/runners/af_ui_t1.sh` -> /root/p2/ui314_t1.log. The probe's first loop is currently set to /series/all-india-jee?tab=solutions and ?tab=results; the full page list (/home /rank /series /pyq /score-200 /choice /jan-2027 /exams/jee-main) passed in the first run. After the fix, the 3 'series tab ...' checks should pass. 'glimpse made no write calls' fails only because of the existing /events telemetry; filter it out. Read-only checks on the real preview: /api/app-first {on:false}, all /api/glimpse/* 404, real reads 401, signed-out PUT 401.",
+  "rca of the issue": "Repro: Android UA, signed out, switch On (isolated bridge). Open /series/all-india-jee?tab=archive and click the 'My results' tab: a Play Store tab opens and the URL becomes ?tab=results. Cause: the capture-phase pointerdown/mousedown handler stops React from seeing the event but does not preventDefault, so the button still gets focus. Radix TabsTrigger's onFocus then calls onValueChange. Fix: e.preventDefault() on mousedown/pointerdown for non-free targets, plus a keydown capture guard."
+}

@@ -109,6 +109,16 @@ async def android(pw):
         await to_play(ctx, page, T('home-for-you-' + 'tests').first if await T('home-for-you-tests').count() else T('home-for-you').locator('a,button').first,
                       'A: a Home card outside the grid -> Play Store')
         await to_play(ctx, page, T('bottom-tab-my-tests'), 'A: My Tests -> Play Store')
+        if await T('series-feature-title').count():
+            await T('series-feature-title').click(); await page.wait_for_url('**/series/all-india-jee', timeout=10000)
+            say('A: the AITS card (anywhere on it) opens the series page', True)
+            await page.go_back(); await T('exam-home-exam-card-grid').wait_for(timeout=10000)
+        n0 = len(ctx.pages)
+        await T('home-greeting').click(); await page.wait_for_timeout(700)
+        say('A: the greeting is not a card: a tap there does nothing', len(ctx.pages) == n0 and page.url.endswith('/home'))
+        mf = page.locator('.misfire-card').first
+        if await mf.count():
+            await to_play(ctx, page, mf.locator('.mf-title, .mf-sub').first, 'A: Misfire card body -> Play Store')
         # PYQ
         await T('exam-home-exam-card-jee-main').click()
         await page.wait_for_url('**/exams/jee-main/pyq', timeout=10000)
@@ -117,6 +127,8 @@ async def android(pw):
         say('A: PYQ page opens with the public paper only (restricted one hidden)', not re.search(r'29 Jan(uary)? 2024', main), main[:300])
         await page.screenshot(path=f'{SS}/android_pyq.png')
         await to_play(ctx, page, T('pyq-start-g1'), 'A: PYQ paper Start -> Play Store, page stays')
+        await to_play(ctx, page, T('pyq-paper-title-g1'), 'A: PYQ paper card body (not a button) -> Play Store')
+        await to_play(ctx, page, T('pyq-title'), 'A: anywhere on the PYQ page -> Play Store')
         yb = T('pyq-year-tabs').locator('button').first
         pressed = await yb.get_attribute('aria-pressed')
         await to_play(ctx, page, yb, 'A: PYQ year button -> Play Store')
@@ -161,27 +173,54 @@ async def android(pw):
         await to_play(ctx, page, page.locator('main button[aria-label]:not([data-testid="series-back-home"])').first, 'A: the series info button -> Play Store')
         await T('series-back-home').click(); await page.wait_for_url('**/home', timeout=10000)
         say('A: series back returns Home', page.url.endswith('/home'))
+        await page.goto(BASE + '/series/all-india-jee?tab=archive'); await page.wait_for_timeout(2500)
+        tabs = page.locator('[role="tab"]')
+        if await tabs.count() >= 3:
+            sel = [await tabs.nth(i).get_attribute('aria-selected') for i in range(await tabs.count())]
+            await to_play(ctx, page, tabs.nth(2), 'A: a series tab (click) -> Play Store')
+            await page.wait_for_timeout(400)
+            say('A: the tab did not switch underneath (click)', [await tabs.nth(i).get_attribute('aria-selected') for i in range(await tabs.count())] == sel and 'tab=archive' in page.url, page.url)
+            n0 = len(ctx.pages)
+            await tabs.nth(3).tap(); await page.wait_for_timeout(1200)
+            for p in ctx.pages[n0:]:
+                await p.close()
+            say('A: a series tab (touch tap) -> Play Store, tab unchanged', len(ctx.pages) == 1 and 'tab=archive' in page.url
+                and [await tabs.nth(i).get_attribute('aria-selected') for i in range(await tabs.count())] == sel, page.url)
+            await tabs.nth(sel.index('true')).focus(); await page.keyboard.press('ArrowRight'); await page.wait_for_timeout(500)
+            say('A: arrow keys do not switch the series tab', [await tabs.nth(i).get_attribute('aria-selected') for i in range(await tabs.count())] == sel and 'tab=archive' in page.url, page.url)
+            n0 = len(ctx.pages)
+            await page.keyboard.press('Enter'); await page.wait_for_timeout(1200)
+            opened = [p.url for p in ctx.pages[n0:]]
+            for p in ctx.pages[n0:]:
+                await p.close()
+            say('A: Enter on a series tab -> Play Store', any(PLAY in u for u in opened), opened)
+        else:
+            say('A: series tabs present on ?tab=archive', False, await tabs.count())
         # Rank
         await T('bottom-tab-rank').click(); await page.wait_for_url('**/rank', timeout=10000); await page.wait_for_timeout(1500)
         await page.screenshot(path=f'{SS}/android_rank.png')
         await to_play(ctx, page, page.locator('main a, main button').first, 'A: a Rank tool -> Play Store')
-        # direct links
+        # direct links: straight to Google Play, no message in between
         for p in ('/sets/abc', '/results/abc', '/profile', '/mission', '/attempts/abc', '/exams'):
             await page.goto(BASE + p)
-            await T('glimpse-open-in-app').wait_for(timeout=15000)
-            ok = (await T('glimpse-open-title').inner_text()).strip() == 'Yeh JEELIVE app mein khulta hai' and PLAY in (await T('glimpse-open-play').get_attribute('href') or '')
-            say(f'A: direct {p} -> "Yeh JEELIVE app mein khulta hai" + Play Store', ok)
-        await page.screenshot(path=f'{SS}/android_open_in_app.png')
+            try:
+                await page.wait_for_url(re.compile(r'play\.google\.com'), timeout=15000); ok = True
+            except Exception:  # noqa: BLE001
+                ok = False
+            say(f'A: direct {p} -> straight to Play Store (no card, no message)', ok and PLAY in page.url, page.url)
+        await page.goto(BASE + '/exams/abc'); await T('unknown-exam-home').wait_for(timeout=15000)
+        await T('unknown-exam-home').click(); await page.wait_for_url('**/home', timeout=10000)
+        say('A: an unknown exam page: its Back to Home goes Home', page.url.endswith('/home'))
         for p, tid in (('/privacy', None), ('/delete-account', None), ('/login', None), ('/signup', None)):
             await page.goto(BASE + p); await page.wait_for_timeout(1500)
-            say(f'A: {p} still opens (no app card)', await T('glimpse-open-in-app').count() == 0 and p in page.url and len((await page.locator('main').inner_text()).strip()) > 20)
+            say(f'A: {p} still opens (no Play Store, no card)', 'play.google' not in page.url and p in page.url and len((await page.locator('main').inner_text()).strip()) > 20)
         await page.goto(BASE + '/super-admin'); await page.wait_for_url('**/owner-login**', timeout=15000)
-        say('A: /super-admin signed out still leads to the owner sign-in (no app card)', await T('glimpse-open-in-app').count() == 0, page.url)
+        say('A: /super-admin signed out still leads to the owner sign-in', 'owner-login' in page.url, page.url)
         await page.goto(BASE + '/login'); await page.wait_for_timeout(800)
         await page.locator('main input').first.click()
         say('A: the login form is usable (no Play Store on its fields)', len(ctx.pages) == 1)
         say('A: no glimpse page used a signed-in read', not [c for c in calls if re.match(r'^/(pyq|choice/home|attempt-papers/jan-2027$|catalog/exams)', c)], [c for c in calls if 'glimpse' not in c][:12])
-        b = real(bad)
+        b = [x for x in real(bad) if x != (404, '/glimpse/catalog/exams/abc')]  # the unknown exam opened on purpose above
         say('A: no failed calls other than the refused-by-design ones, no page errors', not [x for x in b if x[0] != 401] and not logs, (b[:6], logs[:3]))
     finally:
         await br.close()
@@ -219,10 +258,11 @@ async def signed_android(pw):
         await page.get_by_text(re.compile(r'27 Jan(uary)? 2024')).first.wait_for(timeout=15000)
         say('S: signed-in PYQ uses the real read, not the glimpse', any(c.startswith('/pyq/jee-main') for c in calls) and not any('glimpse' in c for c in calls))
         await page.goto(BASE + '/profile'); await page.wait_for_timeout(2000)
-        say('S: /profile opens as today (no app card)', await T('glimpse-open-in-app').count() == 0 and page.url.endswith('/profile'))
-        await page.goto(BASE + '/home'); await T('app-header-profile-menu').click(); await T('logout').click()
+        say('S: /profile opens as today', 'play.google' not in page.url and page.url.endswith('/profile'))
+        await T('app-header-profile-menu').click(); await T('logout').click()
         await T('glimpse-header-profile').wait_for(timeout=15000)
-        say('S: sign out -> glimpse again (Home, profile icon)', page.url.endswith('/home') and await T('glimpse-header-profile').is_visible(), page.url)
+        say('S: sign out on /profile -> the glimpse Home (not Play Store)', page.url.endswith('/home') and await T('glimpse-header-profile').is_visible(), page.url)
+        await page.wait_for_timeout(1500)
         await page.screenshot(path=f'{SS}/android_after_signout.png')
     finally:
         await br.close()
@@ -280,7 +320,7 @@ async def desk(pw):
         say('D: laptop signed out: the landing page as today', not page.url.endswith('/home') and await T('public-header-login-link').count() == 1
             and await T('glimpse-header-profile').count() == 0 and not [c for c in calls if c.startswith('/app-first')], (page.url, calls[:5]))
         await page.goto(BASE + '/sets/abc'); await page.wait_for_timeout(2000)
-        say('D: laptop direct paper link: no app card', await T('glimpse-open-in-app').count() == 0)
+        say('D: laptop direct paper link: stays on the website', 'play.google' not in page.url and '/sets/abc' in page.url, page.url)
     finally:
         await br.close()
     br, ctx, page, bad, logs, calls = await open_dev(pw, 'desk', 'owner')
@@ -303,7 +343,7 @@ async def off_android(pw):
         say('O: switch Off: Android signed out sees the landing as before', not page.url.endswith('/home') and await T('public-header-login-link').count() == 1
             and await T('glimpse-header-profile').count() == 0, page.url)
         await page.goto(BASE + '/sets/abc'); await page.wait_for_timeout(2000)
-        say('O: switch Off: no app card on a direct link', await T('glimpse-open-in-app').count() == 0)
+        say('O: switch Off: a direct link stays on the website', 'play.google' not in page.url and '/sets/abc' in page.url, page.url)
     finally:
         await br.close()
 

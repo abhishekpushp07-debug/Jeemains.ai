@@ -5,10 +5,11 @@ import {Link} from 'react-router-dom';
 import {Flame} from 'lucide-react';
 import {SUBJECTS} from '../../lib/choice';
 import {BOX,isOpen,useHcBank} from '../../lib/highChance';
+import {isGlimpse} from '../../lib/api';
 import '../../highchance.css';
 
 export function HighChanceStrip(){
- const {data:bank}=useHcBank();
+ const {data:bank}=useHcBank(!isGlimpse());  // the bank needs sign-in; the signed-out glimpse shows the boxes without asking
  const all=bank&&SUBJECTS.every(s=>isOpen(bank,s));
  const big=<><Flame size={26} aria-hidden="true"/><div><strong>High chance questions</strong><small>Questions based on highly repetitive concepts</small></div><em data-testid="hc-strip-state">{all?'MOCK BANAO':'JALD AA RAHA HAI'}</em></>;
  return <section className="hc-strip" data-testid="hc-strip">

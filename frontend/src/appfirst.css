@@ -1,11 +1,7 @@
-/* App-first glimpse: the "open in the app" card */
-.glimpse-open { display:flex; flex-direction:column; align-items:flex-start; gap:14px; max-width:520px; padding-top:48px; padding-bottom:48px; }
-.glimpse-open-icon { display:grid; place-items:center; width:56px; height:56px; border-radius:16px; background:var(--brand-soft); color:var(--brand-text); }
-.glimpse-open h1 { margin:0; font-size:clamp(26px,6vw,34px); line-height:1.15; letter-spacing:-.02em; }
-.glimpse-open p { margin:0; color:var(--text-muted); }
-.glimpse-open-play { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:999px; text-decoration:none; }
-.glimpse-open-home { color:var(--text-muted); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+/* App-first: the owner's switch, and the iPhone / iPad Rapid Fire card */
 .app-first-switch { flex-direction:row!important; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
 .app-first-switch h2 { margin:0 0 4px; font-size:17px; }
 .app-first-switch p { margin:0; max-width:640px; }
 .app-first-switch-control { display:inline-flex; align-items:center; gap:10px; font-weight:800; }
+.apple-rapid-card.apple-rapid-card { width:calc(100vw - 32px); max-width:420px; border-radius:20px; }
+.apple-rapid-card h2 { letter-spacing:-.005em; word-spacing:normal; line-height:1.3; }
