@@ -25,6 +25,7 @@ PIPELINE_TYPE = "tags-pipeline-handoff-md"
 SHUFFLE_TYPE = "random-sawaal-handoff-md"
 SHIFT_NOTE_TYPE = "jan-attempt-note-md"
 HIGH_CHANCE_TYPE = "high-chance-handoff-md"
+RAPID_LOOK_TYPE = "rapid-fire-look-zip"
 BOOK = "JEELIVE_Student_Choice_and_Matched_Book"
 # .md goes out as plain bytes so a browser saves the file instead of opening it as a page.
 MEDIA_TYPES = {".pdf": "application/pdf", ".zip": "application/zip", ".md": "application/octet-stream"}
@@ -43,6 +44,8 @@ ARTIFACTS = {
     SHUFFLE_TYPE: (ROOT / "handoff" / "website_work" / "JEELIVE_Random_Sawaal_Handoff.md", "JEELIVE_Random_Sawaal_Handoff.md", 168),
     SHIFT_NOTE_TYPE: (ROOT / "handoff" / "website_work" / "JEELIVE_2027_Jan_Attempt_Note.md", "JEELIVE_2027_Jan_Attempt_Note.md", 168),
     HIGH_CHANCE_TYPE: (ROOT / "handoff" / "website_work" / "JEELIVE_High_Chance_Handoff.md", "JEELIVE_High_Chance_Handoff.md", 168),
+    # Rapid Fire's look for the website (guide + screenshots + the app's own pictures), from handoff/website_work/rapid_fire_look/.
+    RAPID_LOOK_TYPE: (ROOT / "handoff" / "website_work" / "JEELIVE_RapidFire_Look.zip", "JEELIVE_RapidFire_Look.zip", 168),
 }
 DOWNLOAD_HEADERS = {"Cache-Control": "private, no-store", "Pragma": "no-cache",
                     "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff"}

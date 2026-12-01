@@ -26,11 +26,18 @@ import { AllIndiaCard } from "./AllIndiaCard";
 import { dailyStyleName, useDaily, useDailyLook } from "./daily";
 import { WeakSprintStrip, useWeakTopics } from "./WeakSprint";
 import { WeakChapters, WeakSheet } from "./WeakSheet";
-import { useArenaFrameWatch } from "@/src/motion";
+import { useArenaFrameWatch, useStill } from "@/src/motion";
+import Animated, { css } from "react-native-reanimated";
 
 const NONE: Pick[] = [];
 // The owner's PCM picture (π, atom, flask and book in a gold frame), 360 × 363 with its corners cut round (1 Dec 2026).
 const PCM_TILE = require("../../assets/images/pcm-tile.webp");
+// Its gold light (the owner, 1 Dec 2026): three soft round layers just outside the frame, one breath every ~2.2 s
+// (1.1 s brighter, 1.1 s dimmer). With reduced motion, or while another screen is in front, it rests half bright.
+const GLOW = css.keyframes({ from: { opacity: 0.35 }, to: { opacity: 1 } });
+const GLOW_MS = 1100;
+const GLOW_RINGS = [[6, 0.1], [4, 0.16], [2, 0.26]] as const; // [px outside the picture, strength]
+const PICTURE_RADIUS = 0.186; // the file's own corner, 205 of 1101 px
 
 function Sticker({ icon, label, badge, onPress, testID, delay, narrow }: { icon: GameIconName; label: string; badge: number; onPress: () => void; testID: string; delay: number; narrow?: boolean }) {
   return <Jelly testID={testID} onPress={onPress} accessibilityLabel={badge ? `${label}, ${badge}` : label} style={[styles.sticker, narrow && styles.stickerNarrow]}>
@@ -58,10 +65,17 @@ function Tile({ icon, label, sub, badge, onPress, testID, delay, disabled, narro
 function PictureTile({ label, sub, onPress, testID, disabled }: { label: string; sub: string; onPress: () => void; testID: string; disabled?: boolean }) {
   // Sized from the tile's own width (a required picture would otherwise take its natural 363 px height on the web).
   const [w, setW] = useState(0);
-  const side = Math.min(w, 132);
+  const still = useStill();
+  const side = Math.min(w, 132), high = Math.round(side * 363 / 360), corner = Math.round(side * PICTURE_RADIUS);
   return <Jelly testID={testID} onPress={onPress} disabled={disabled} accessibilityLabel={`${label}. ${sub}`} style={styles.tile}>
     <View style={styles.pictureSlot} onLayout={(e) => setW(Math.round(e.nativeEvent.layout.width))}>
-      {side ? <Image testID={`${testID}-picture`} source={PCM_TILE} resizeMode="contain" style={{ width: side, height: Math.round(side * 363 / 360) }} /> : null}
+      {side ? <View style={{ width: side, height: high }}>
+        <Animated.View testID={`${testID}-glow`} pointerEvents="none" style={[styles.glow, still ? styles.glowRest
+          : { animationName: GLOW, animationDuration: GLOW_MS, animationIterationCount: "infinite", animationDirection: "alternate", animationTimingFunction: "ease-in-out" }]}>
+          {GLOW_RINGS.map(([out, strength]) => <View key={out} style={[styles.glowRing, { top: -out, left: -out, right: -out, bottom: -out, borderRadius: corner + out, opacity: strength }]} />)}
+        </Animated.View>
+        <Image testID={`${testID}-picture`} source={PCM_TILE} resizeMode="contain" style={{ width: side, height: high }} />
+      </View> : null}
     </View>
   </Jelly>;
 }
@@ -231,6 +245,9 @@ const styles = StyleSheet.create({
   tileFill: { flexGrow: 1 },
   // The picture is square; it fills the tile's width (at most 132 px, so a tablet stays neat), centred in the row.
   pictureSlot: { flexGrow: 1, alignItems: "center", justifyContent: "center" },
+  glow: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
+  glowRest: { opacity: 0.6 },
+  glowRing: { position: "absolute", backgroundColor: arena.gold },
   tileFace: { flexGrow: 1, alignItems: "center", paddingTop: 10, paddingBottom: 10, paddingHorizontal: 4, gap: 1, overflow: "hidden" },
   tileGloss: { position: "absolute", top: 2, left: 3, right: 3, height: "38%", borderRadius: 18, backgroundColor: arena.goldSoft },
   tileBadge: { position: "absolute", top: -6, right: -4 },

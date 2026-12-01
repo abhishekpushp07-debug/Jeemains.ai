@@ -1,133 +1,129 @@
-# JEELIVE.AI: supply chain ki jaanch, website se phone tak (sirf jaanch, koi supply machine nahi)
+# JEELIVE.AI: PCM picture ki sunehri chamak + website ke liye Rapid Fire guide
 
-Sawaal, paper aur result website banati hai. App unhe le kar dikhata hai aur jawab wapas website ko deta hai. Is plan mein sirf yeh jaancha jaayega ki yeh lena-dena paanch hisson mein bina kami ke chalta hai: AITS, Matched, Misfire, Bloodline aur Wing Fire.
-App ki taraf koi nayi supply machine nahi banegi: na sawaal banane wali, na upload wali, na paper jodne wali. High Chance ki jaanch owner se poochh kar, sabse aakhir mein.
+Do chhote, alag pockets hain. Pehla: Rapid Fire ke home par beech wali PCM picture ke peeche halki sunehri roshni, jo dheere-dheere saans leti hai.
+Doosra: Rapid Fire ka naya look (yeh chamak bhi) website tak pahunchana: chhota guide, screenshots, aur wahi pictures jo app istemaal karta hai.
 
 ## Kiske liye
 
-- **Owner:** saboot ke saath saaf ho ki website jo bhejti hai, woh phone tak poora aur sahi pahunchta hai, aur phone ka jawab website tak sahi lautta hai.
-- **Students:** 9 Dec (AITS) aur Score 200 par koi sawaal na chhoote, picture na gaayab ho, score galat na ho.
-- **Website team:** unki supply mein jo kami mile, woh ek saaf jawab file mein.
+- **Students:** Rapid Fire ke home par nazar pehle PCM picture par jaaye, aur use dabayein.
+- **Website team:** ek hi jagah se pata chale ki app mein kya badla, kaisa dikhta hai, aur kaun si picture kahan lagani hai.
+- **Owner:** ek download le kar website project ko de sakein, bina kuch samjhaaye.
 
 ## Core features and experience
 
-### 1. Supply chain ki kadiyan (har hisse mein yahi jaanchi jaayengi)
+### 0. PCM picture ki sunehri chamak (app mein, owner ne "kar do" kaha)
 
-1. **Website bhejti hai:**
-   - din / mock / shift ki list
-   - paper ke sawaal
-   - options, pictures aur numerical ka type
-   - timer ka samay (website ka deadline)
-2. **App ka server aage badhata hai:**
-   - kuch kat-ta, badalta ya rukta to nahi
-   - sahi account ke saath jaata hai
-3. **Phone dikhata hai:**
-   - utne hi sawaal, usi kram mein
-   - har subject sahi
-   - pictures aur zoom
-   - timer website ke samay se
-4. **Jawab wapas jaate hain:**
-   - har jawab website mein save hota hai
-   - minus aur 0 wale numerical bhi
-   - chhod kar lautne par wahi attempt Resume hota hai
-5. **Website jaanch kar lautati hai:**
-   - score (+4 / −1 / 0)
-   - solution aur chapter analysis
-   - phone par wahi jo website par
-   - dono jagah ek hi score
+- **Jagah:** Rapid Fire ke home par teen dabbon mein beech wali PCM picture. Wahi jagah jahan pehle baby-pink dabba tha.
+- **Roshni:** picture ke peeche halki sunehri. Lagbhag do second mein dheere-dheere tez hoti hai, phir madhim.
+  - Picture ke kinaron se thoda bahar tak dikhti hai, par teeno dabbon ki line se bahar nahi jaati.
+- **Kya nahi badlega:**
+  - picture khud
+  - dabba ka size; teeno ab bhi barabar unche, har phone chaudai par
+  - dabane par khulne wala chapter chunne wala hissa
+- **Kab ruki rahegi:** "kam animation" setting par, ya jab doosra screen upar khula ho. Tab bhi halki roshni ek jagah tiki dikhti hai.
+- Dabaya na ja sake (jaise bina internet) to roshni bhi baaki dabbon ki tarah madhim dikhe.
 
-### 2. Har hisse mein kya dekha jaayega
+### 1. Guide (seedhi Hinglish, chhota)
 
-- **AITS:**
-  - 50 din ki list aur "Starts 9 Dec".
-  - Din ka paper website par laga hai ya nahi.
-  - Leaderboard, streak aur 11:59 PM ka result lock: aaj jitna dikh sakta hai.
-  - "Aage ke AITS" ka door: bina pass wale account par kuch na aaye.
-  - TEST copy ki supply: tab, jab owner kisi TEST account par dono nishaan lagaye.
-- **Matched:**
-  - Website ki shifts app tak aati hain ya nahi.
-  - Shift ka paper khulta hai ya nahi.
-  - Result mein "matched-with" dikhta hai ya nahi.
-  - Khaali haalat mein phone par kya dikhta hai.
-- **Misfire:**
-  - Papers ke galat / chhoote sawaal website ki Misfire list mein, aur wahi list phone par.
-  - Misfire mock website banati hai; phone par woh poora khulta hai.
-  - Result ke baad list sahi badalti hai.
-  - Sirf TEST account …4282 par.
-- **Bloodline aur Wing Fire (banks live par hain):**
-  - 24 mocks, 6 phase, Mock 1–24 ka kram.
-  - Har mock mein 75 sawaal: har subject mein 20 MCQ + 5 numerical, 180 minute.
-  - Ek-ek mock TEST account par poori kadiyon se.
-  - WF-06-23 ka figure.
-  - Weightage Precised Mock: phone sirf website se maangta hai; banta website par. Agar switch On hai to ek paper maang kar dekha jaayega.
-- **Saath mein:**
-  - Score 200 aur TEST copy, Dream meter / rank mein na gine.
-  - Khatam papers ki offline copy bhi wahi dikhaye jo website ne bheja.
+**A. Bahar ka button** (app mein neeche ki patti; website par jahan bhi Rapid Fire ka bahar wala button hai)
+- **Naam:** "ENTER" ki jagah **"QUIZ"**, orange-gold rang, halki aag jaisi chamak. Website par bhi "QUIZ" hi likha jaye (owner ka faisla).
+- **Gola:**
+  - sthir, royal-blue roshni wala, patla neela kinara
+  - normal phone par 60, chhote phone par 52
+- **Heera:**
+  - gole ke andar wahi sabse pehla neela heera, andar timtimati aag ke saath
+  - 8 second mein ek chakkar, clockwise, lagatar
+  - gola nahi ghoomta, sirf heera
+  - itna chhota ki ghoomte waqt kone gole se bahar na jaayein
+- **Chuna hua ho to:** button thoda bada dikhe.
+- **"Kam animation" setting par:** heera ruka rahe, aag bhi.
+- Exact rang, size aur speed guide mein number ke saath likhe honge.
 
-### 3. Problem list
+**B. Andar ka Arena home** (website par Rapid Fire ka andar ka hissa abhi khulta nahi; yeh sirf record ke liye hai)
+- Teen dabbon mein beech ka "PHY CHEM MATHS · Revision" dabba hata diya gaya hai.
+- Uski jagah owner ki PCM picture khud hai (π, atom, flask, kitaab, sunehra frame):
+  - kone gol kate hue
+  - na peeche dabba, na upar koi shabd
+- Teeno ek line mein barabar unche hain, har phone chaudai par.
+- Picture ke peeche sunehri roshni dheere-dheere saans leti hai (pocket 0).
+- Dabane par pehle jaisa hi chapter chunne wala hissa khulta hai.
+- Screen reader ke liye naam wahi rehta hai: "PHY CHEM MATHS. Revision".
 
-- **Ek file, hisse-wise:** AITS, Matched, Misfire, Bloodline, Wing Fire. High Chance baad mein.
-- **Har problem ke saath:**
-  - kaun si kadi tooti
-  - student ko kya dikhta hai
-  - galti kiski hai: website / app ka server / phone / owner ka kaam
-  - gambhirta: 🔴 sawaal ya score galat ya rasta band, 🟠 galat ya uljha dikhta hai, 🟢 chhoti baat
-  - saboot
-- **Website ki kami** jawab file mein. Jo website preview par theek ho chuki hai par deploy baaki hai, woh alag likhi jaayegi.
+**C. Website kya na badle**
+- Rapid Fire ka khel, uske niyam aur apni baaki screens waise hi rahein.
+- Sirf bahar ka button app jaisa ho.
 
-### 4. Agar app ki taraf kami mile
+### 2. Screenshots (app preview se, TEST account par, koi naam ya number nahi dikhta)
 
-- **Sirf lene aur dikhane wala hissa** theek hoga: jahan app website ka bheja kuch chhod deta hai, galat dikhata hai, ya jawab galat lautata hai.
-- **Ek hisse ka sudhaar ek alag chhota pocket**, phir usi hisse ki dobara jaanch.
-- **Saanjhe screens ka sudhaar** (paper page, timer, result, analysis) pehle list mein aayega, owner ki haan ke baad hi hoga.
-- **Koi supply machine nahi:** sawaal, paper ya bank app mein kabhi nahi banega.
+- **Home ki neeche ki patti:**
+  - pass se, gola aur "QUIZ"
+  - teen frame, jisse heere ka ghoomna samajh aaye
+- **Poori Home** ka neeche wala hissa, taaki patti mein button ki jagah dikhe.
+- **Arena home ke teen dabbe:**
+  - normal phone aur chhote phone dono par
+  - chamak ke saath, roshni tez aur madhim dono haalat mein
+- Har screenshot ka naam saaf ho, jaise "01_bahar_button_paas_se".
+
+### 3. Pictures (wahi files jo app chalata hai, owner ki badi asli files nahi)
+
+- Neela heera
+- Heera, doosri aag ke saath (dono ko baari-baari halka-gehra karne se aag timtimati hai)
+- PCM picture (gol kone kate hue)
+
+### 4. Website tak pahunchana (owner ne dono chune)
+
+- **App ki handoff file:** guide aur screenshots app ke website-handoff folder mein. App ka "Save to GitHub" dabane par yeh bhi saath jaata hai.
+- **Owner page par ek download (zip):** guide + screenshots + teeno pictures ek file mein. Sirf owner ke login se khulta hai.
 
 ## User flow
 
-1. AITS se Wing Fire tak, har hisse ki kadiyan TEST accounts se jaanchi jaati hain.
-2. Har hisse ke baad uski problem list.
-3. App ki lene / dikhane wali kami usi hisse ke pocket mein theek hoti hai. Website ki kami jawab file mein jaati hai.
-4. Paanchon poore hone par High Chance ke liye owner se sawaal.
-5. Owner ke "deploy" ke baad sudhaar live, nayi Android build, phir asli phone par wahi kadiyan.
+1. Owner app ke owner page par "Rapid Fire look · website guide" download dabate hain.
+2. Zip website project ko dete hain (ya website app ka GitHub padh leti hai).
+3. Website apna bahar wala Rapid Fire button badal kar ek screenshot wapas bhejti hai.
+4. App ki taraf us screenshot ko app ke saath milaya jaata hai. Farak ho to ek chhoti list jaati hai.
 
 ## UI/UX feel
 
-- **Report seedhi Hinglish mein:** har problem ek-do line ki, gambhirta ke rang ke saath.
-- **App ka design jaisa hai waisa:** kuch naya nahi dikhega, sirf toota hissa juda hoga.
+- **Guide:** do minute mein padha jaa sake. Upar ek line mein "kya badla", phir A / B / C, phir ek chhoti "pictures kahan lagengi" table.
+- **Screenshots:** saaf, kata hua hissa. Koi student ka naam, number ya score nahi.
+- **Zip:** do folder, "screenshots" aur "pictures", aur upar ek guide file.
 
 ## Implementation phases
 
-### Phase 1: abhi (preview + live website, TEST accounts). Sirf yahi abhi banta hai.
-- AITS → Matched → Misfire → Bloodline → Wing Fire: supply chain ki jaanch aur hisse-wise problem list.
-- App ki lene / dikhane wali kami ka sudhaar, hisse-wise, alag pocket mein.
-- Website ke liye ek jawab file.
-- **Is phase mein nahi:**
-  - koi supply machine
-  - High Chance
-  - deploy ya build
-  - owner ka number ya asli students
+### Phase 1: abhi (MVP). Sirf yahi banta hai.
+Do alag pockets. Ek doosre ko nahi chhoota.
+- **Pocket 0, chamak:** PCM picture ke peeche sunehri roshni lagana. Phir jaanchna:
+  - teeno dabbe ab bhi barabar unche (bade aur chhote phone par)
+  - dabane par chapter wala hissa khulta hai
+  - "kam animation" par roshni ruki rehti hai
+- **Pocket 1, guide:**
+  - guide likhna (A, B, C; exact rang, size aur speed ke saath)
+  - chamak lagne ke baad app preview se screenshots lena
+  - teeno pictures ke saath sab kuch handoff folder mein rakhna
+  - owner page par zip download jodna
+- Iske alawa app ka koi look, screen ya khel nahi badalta. Website ka code nahi chhua jaata. Koi deploy nahi.
 
-### Phase 2: owner se poochh kar, aur owner ke kaam ke baad
-- **High Chance:** owner se poochh kar usi tareeke se jaanch. Website ka naya upload abhi deploy nahi hua.
-- **"Aage ke AITS":** owner kisi TEST account par dono nishaan lagaye, phir TEST copy ki supply ki jaanch.
-- **Live aur phone:** owner ke "deploy" ke baad sudhaar live, nayi Android build, aur asli phone par pictures, keyboard, notifications.
+### Phase 2: website ke badlaav ke baad
+- Website ka bheja screenshot app ke saath milana.
+- Farak ho to ek chhoti jawab file.
 
-### Phase 3: asli din par
-- **9 Dec, AITS ka Day 1:** leaderboard, streak, 11:59 PM ka result.
-- **JEE Main ki pehli shift:** Matched ka apne aap aana.
-- **iPhone:** Apple keys aur iOS build.
+### Phase 3: baad mein
+- App ka koi aur look badle to isi guide mein naya hissa aur naye screenshots jud jaayein, taaki website hamesha saath rahe.
 
 ## Assumptions
 
-- **"Supply chain perfect hai na" ka matlab:** website → app ka server → phone → wapas website, har kadi bina kami ke. App mein sawaal ya paper banane wala kuch nahi banega.
-- **Live par:** website ka naya hissa (Aage ke AITS, Score 200) deploy ho chuka hai, aur Score 200 ke banks Live hain (owner ka jawab). High Chance ka naya upload aur website ke 1 Dec ke baaki sudhaar abhi sirf website preview par hain.
-- **TEST accounts …4281 / …4282 par** paper start karna, jawab dena, submit karna aur ek Weightage Precised Mock maangna theek hai. Misfire ka "Samajh gaya" bhi sirf inhi par badlega.
-- **7004186276 ko is phase mein nahi chhua jaayega.** Owner bhi isi se preview dekhte hain.
-- **Score 200 ka mock poora 180 minute nahi chalega:** zaroori sawaal jaanch kar jaldi Submit.
-- **Production app ka server andar se nahi dekha ja sakta:** sirf bahar se dikhne wale jawab, ya deploy-side jaanch.
-- **High Chance** ko Phase 1 mein chhua tak nahi jaayega.
+- **Chamak ka rang sunehra hai**, PCM picture ke sunehre frame jaisa. Speed: lagbhag do second mein ek baar tez, ek baar madhim. Picture ke peeche koi naya dabba ya kinara nahi aata.
+- **Guide mein sirf Rapid Fire ka aaj ka look hai:** bahar ka button (gola, ghoomta heera, "QUIZ") aur andar ka PCM picture dabba, chamak ke saath. Baaki aaj ke kaam is guide mein nahi hain:
+  - "Aage ke AITS" pehle ki jawab file mein ja chuka hai.
+  - Leave/Back ka sudhaar aur Score 200 app ke andar ke kaam hain.
+- **Pehle aazmaaye gaye look** (aag wala gola, PCM badge, gulabi patti) guide mein nahi aate. Sirf aaj ka aakhri look jaata hai.
+- **Website par bhi naam "QUIZ" hoga**, app jaisa.
+- **Screenshots** app preview se TEST account par liye jaayenge: normal phone (390) aur chhota phone (340). Naam aur number wala hissa kaat diya jaayega.
+- **Pictures** wahi chhoti files hain jo app mein lagi hain, taaki dono jagah ek jaisa dikhe aur website halki rahe.
+- **Zip download** sirf owner ke login se khulega, owner page ke baaki downloads ki tarah. Kisi student ko nahi dikhega.
 - **Kaam ke niyam wahi:**
   - chhote, alag pockets
-  - purana kuch nahi tootta
+  - chamak ke siwa app ka bana hua kuch nahi badalta
   - database se kuch delete nahi
+  - website ka code nahi chhua jaata
   - owner ke "deploy" ke bina koi deploy ya build nahi
