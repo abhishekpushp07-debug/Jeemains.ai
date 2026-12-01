@@ -482,9 +482,10 @@ async def make_paper(data: ChoicePaperPayload, u=Depends(current)):
 SOURCES = {'choice': 'Student Choice: your own paper of JEE Main chapter-wise questions.',
            'misfire': 'Misfire Mock: your own open Misfire questions, exactly as you saw them.',
            'high_chance': 'High chance: JEE Main questions on the most repeated concepts, chosen by jeelive.ai.',
-           'matched': 'Matched: our All India questions that came in JEE Main, chosen by jeelive.ai.'}
+           'matched': 'Matched: our All India questions that came in JEE Main, chosen by jeelive.ai.',
+           'score200': 'Score 200: jeelive.ai Bloodline / Wing Fire mocks.'}
 LABELS = {'choice': 'JEE Main · Student Choice', 'misfire': 'JEE Main · Misfire Mock', 'high_chance': 'JEE Main · High chance mock',
-          'matched': 'JEE Main · Matched paper'}
+          'matched': 'JEE Main · Matched paper', 'score200': 'JEE Main · Score 200'}
 
 def MINE_OR_OPEN(u):  # noqa: N802  a Matched paper opens for every signed-in student
     return {'$or': [{'user_id': u['id']}, {'open': True}]}

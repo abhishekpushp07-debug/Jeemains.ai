@@ -18,7 +18,7 @@ def classify_set(s):
     from .attempt_papers import ATTEMPTS
     if s.get('catalog_section_id') in ATTEMPTS:   # 2027 Jan Attempt: the real paper of one shift
         return 'shift'
-    if s.get('test_kind') in ('choice', 'misfire', 'high_chance', 'matched'):
+    if s.get('test_kind') in ('choice', 'misfire', 'high_chance', 'matched', 'score200'):
         return s['test_kind']
     if s.get('test_kind') == 'pyq':
         return 'pyq'

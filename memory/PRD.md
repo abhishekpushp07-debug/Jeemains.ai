@@ -624,3 +624,8 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 - JEE Main chapter-wise: Class 11 / Class 12 tabs. AITS: compare with a friend from the whole-series leaderboard.
 - Store review accounts: owner marks them; their delete signs out but never removes the account.
 - App sync pack: /app/handoff/website_to_app/. Nothing deployed (owner's word "deploy" only).
+
+## 2026-12-01 — Score 200 (Tejas 200): Bloodline "Push to 160" + Wing Fire "Fly to 200" (preview only, NOT deployed)
+- Owner's ask: two JEE Main target series, each 1,800 released questions, 24 original mocks, 600 per subject; original mocks (75 Q, 180 min, +4/−1/0, printed order) AND generated weightage papers in BOTH series; 3-inch question block, 1.2-inch option blocks; Super Admin upload → dry run → Lagao → crop gallery → Live; 5 samples before the fresh-paper switch; no rank / Dream Meter; look = the five app screenshots; deploy only on "deploy".
+- Source briefs: /root/p2/t200src/Prompt_App.pdf, Prompt_Website.pdf, Prompt_Connection.pdf. App pack: /app/handoff/website_to_app/05_SCORE200_CONNECTION.md.
+

@@ -150,7 +150,7 @@ def history_item(a, t):
         last_saved_at=max(acknowledgements) if acknowledgements else None, count=a.get('count', len(a.get('questions', []))),
         summary=summary_value, version=a.get('version'), report_allowed=bool(a.get('report_allowed')) and bool(summary_value) and not answers_sealed(a, t),
         resumable=active, result_available=not active, deleted=bool(a.get('set_deleted')), test_kind=a.get('test_kind'),
-        compare_eligible=bool(summary_value) and a.get('mode') == 'practice' and not a.get('parent_attempt') and not a.get('competition_end') and not a.get('set_deleted') and a.get('test_kind') not in ('choice', 'misfire', 'high_chance', 'matched'))
+        compare_eligible=bool(summary_value) and a.get('mode') == 'practice' and not a.get('parent_attempt') and not a.get('competition_end') and not a.get('set_deleted') and a.get('test_kind') not in ('choice', 'misfire', 'high_chance', 'matched', 'score200'))
 
 
 @router.get('')
@@ -192,7 +192,7 @@ async def compare(data: CompareAttemptsPayload, u=Depends(current)):
     if data.left == data.right:
         raise HTTPException(409, 'Choose two different completed attempts.')
     left, right = await released(data.left, u), await released(data.right, u)
-    if any(a.get('mode') != 'practice' or a.get('parent_attempt') or a.get('competition_end') or a.get('test_kind') in ('choice', 'misfire', 'high_chance', 'matched') for a in (left, right)) or paper_basis(left) != paper_basis(right):
+    if any(a.get('mode') != 'practice' or a.get('parent_attempt') or a.get('competition_end') or a.get('test_kind') in ('choice', 'misfire', 'high_chance', 'matched', 'score200') for a in (left, right)) or paper_basis(left) != paper_basis(right):
         raise HTTPException(409, 'Compare only the same paper, frozen version and marking basis. Chapter/full-paper mixes, revision retries and different versions are not equivalent.')
     left, right = sorted((left, right), key=lambda a: (a['submitted_at'], a['id']))
     l, r = point(left), point(right)

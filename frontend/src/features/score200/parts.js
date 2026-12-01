@@ -1,0 +1,72 @@
+// Score 200: the app's look (art, the notched "Why" box, stat tiles and mock rows), shared by the hub and both series pages.
+import React,{useEffect,useState} from 'react';
+import {Link} from 'react-router-dom';
+import {ChevronRight,Lock} from 'lucide-react';
+
+export const LOOK={
+ bloodline:{name:'Bloodline',tag:'Push to 160',target:'160+',correct:'40+',why:'Lock in the scoring questions.',
+  text:'For students who want the questions that score: easier-to-crack question types and the concepts JEE repeats again and again. Every mock is precisely designed to get you at least 40 correct.'},
+ wingfire:{name:'WingFire',tag:'Fly to 200',target:'200+',correct:'50+',why:'Only the questions that matter.',
+  text:'High-frequency questions, picked with precision for a 200+ score. Every mock is precisely designed to get you at least 50 correct.'},
+};
+
+const BloodArt=()=><svg className="s2-art" viewBox="0 0 390 290" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+ <defs><linearGradient id="s2b1" x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#fff" stopOpacity=".45"/></linearGradient></defs>
+ <path d="M228 0 L390 250" stroke="#fff" strokeOpacity=".18" strokeWidth="26"/><path d="M390 10 L250 290" stroke="#fff" strokeOpacity=".12" strokeWidth="18"/>
+ <path d="M40 290 C140 230 250 170 390 120" stroke="url(#s2b1)" strokeWidth="46" fill="none" strokeOpacity=".5"/>
+ <path d="M90 290 C190 245 280 200 390 175" stroke="url(#s2b1)" strokeWidth="22" fill="none" strokeOpacity=".7"/>
+ <polyline points="120,236 232,236 244,204 257,262 270,188 283,236 390,236" fill="none" stroke="#ff2b47" strokeWidth="2.2"/>
+</svg>;
+
+const FireArt=()=><svg className="s2-art" viewBox="0 0 390 290" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+ <defs><linearGradient id="s2f1" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#ffd27a" stopOpacity=".9"/><stop offset="1" stopColor="#ff7a1a" stopOpacity="0"/></linearGradient></defs>
+ {[0,1,2,3,4,5].map(i=><path key={i} d={`M390 ${262-i*6} C${330-i*22} ${230-i*26} ${290-i*30} ${170-i*28} ${250-i*26} ${70-i*12}`} stroke="url(#s2f1)" strokeWidth={18-i*2} fill="none" strokeOpacity={.55-i*.06}/>)}
+ <path d="M150 290 C250 240 320 220 390 215" stroke="#ffe0a8" strokeOpacity=".35" strokeWidth="30" fill="none"/>
+ <path d="M205 48 L352 272" stroke="#fff" strokeOpacity=".55" strokeWidth="1.2"/>
+</svg>;
+
+export const Art=({series})=>series==='wingfire'?<FireArt/>:<BloodArt/>;
+
+export const WhyBox=({look,testId})=><div className="s2-shape" data-testid={testId}><div>
+ <p className="s2-kick">— Why {look.name}</p><h2>{look.why}</h2><p>{look.text}</p>
+</div></div>;
+
+export const Stats=({done,best,look})=><div className="s2-stats" data-testid="s2-stats">
+ <div><strong data-testid="s2-stat-done">{done}/24</strong><span>Done</span></div>
+ <div><strong data-testid="s2-stat-best">{best==null?'—':`${best}/300`}</strong><span>Best</span></div>
+ <div><strong>{look.target}</strong><span>{look.correct} correct</span></div>
+</div>;
+
+function useLeft(deadline,offset){
+ const [now,setNow]=useState(()=>Date.now()/1000+offset);
+ useEffect(()=>{const t=setInterval(()=>setNow(Date.now()/1000+offset),1000);return()=>clearInterval(t);},[offset]);
+ const s=Math.max(0,Math.floor(deadline-now));
+ return `${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+}
+
+const Left=({deadline,offset})=><span className="s2-left">{useLeft(deadline,offset)} LEFT</span>;
+
+// What a row offers: Resume (time still running), Result (done) or Start.
+export function rowState(m,now){
+ const a=m.mine;
+ if(a&&a.status==='active'&&a.deadline>now)return 'resume';
+ if(a&&(a.status==='completed'||a.status==='active'))return 'result';
+ return 'start';
+}
+
+export function MockAction({m,st,offset,back,testId}){
+ const a=m.mine;
+ if(st==='resume')return <><Link className="s2-btn ghost" to={'/attempts/'+a.attempt_id} data-testid={testId+'-resume'}>Resume</Link><Left deadline={a.deadline} offset={offset}/></>;
+ if(st==='result')return <Link to={'/results/'+a.attempt_id} data-testid={testId+'-result'}>
+  {a.best!=null&&<span className="s2-score">{a.best}<em>/300</em></span>}<span className="s2-res">RESULT<ChevronRight size={13}/></span></Link>;
+ return <Link className="s2-btn" to={'/sets/'+m.paper_id} state={{returnTo:back}} data-testid={testId+'-start'}>Start</Link>;
+}
+
+export function MockRow({m,label,sub,next,offset,now,back,testId,tile}){
+ const st=m.open?rowState(m,now):null;
+ return <div className={'s2-row'+(next?' is-next':'')+(m.open?'':' is-locked')} data-testid={testId}>
+  <span className="s2-num">{tile}</span>
+  <div className="s2-row-main">{next&&<small>NEXT UP</small>}<b>{label}</b><span>{sub}</span></div>
+  <div className="s2-act">{m.open?<MockAction m={m} st={st} offset={offset} back={back} testId={testId}/>:<span className="s2-soon"><Lock size={13}/>Coming soon</span>}</div>
+ </div>;
+}

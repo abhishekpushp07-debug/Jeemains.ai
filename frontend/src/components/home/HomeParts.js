@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
-import {Atom,GraduationCap,CalendarClock,ListChecks,BookMarked,ChevronRight,Clock3,Bookmark,BarChart3,Zap,CalendarDays,ArrowRight} from 'lucide-react';
+import {Atom,GraduationCap,CalendarClock,ListChecks,BookMarked,ChevronRight,Clock3,Bookmark,BarChart3,Zap,CalendarDays,ArrowRight,Target} from 'lucide-react';
 import {api} from '../../lib/api';
 import {useAuth} from '../../lib/auth';
 import {useExamList} from '../../lib/catalog';
@@ -49,6 +49,7 @@ export function SeriesFeatureCard({series}){
 
 const BUILT=[
  {slug:'jee-main',title:'JEE MAIN',sub:'pyq papers',to:'/exams/jee-main/pyq',Icon:Atom,chip:'PYQ'},
+ {slug:'score-200',title:'SCORE 200',sub:'wingfire · bloodline',to:'/score-200',Icon:Target,chip:'NEW'},
  {slug:'bitsat',title:'BITSAT',sub:'mock tests',to:'/exams/bitsat/mocks',Icon:GraduationCap},
  {slug:'jee-main-jan-2027',title:'2027 JEE MAIN',sub:'jan attempt',to:'/exams/jee-main/jan-2027',Icon:CalendarClock,attempt:'jan-2027'},
  {slug:'student-choice',title:'STUDENT CHOICE',sub:'apna paper banao',to:'/choice',Icon:ListChecks},

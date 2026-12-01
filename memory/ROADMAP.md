@@ -1,3 +1,8 @@
+## 2026-12-01: Score 200 (Bloodline + Wing Fire) is DONE on the PREVIEW (not deployed). Read this block first.
+- Open, owner's word needed: deploy; Bloodline_Final_DNA.xlsx (never received); WF-06-23 figure decision; upload the real banks + gallery review + switches on live Super Admin; the app builds its Score 200 screens from /app/handoff/website_to_app/05_SCORE200_CONNECTION.md.
+- Not yet shown: cross-client (app) parity, a real negative/zero numerical key item, concurrent device edits for Score 200.
+
+
 ## 2026-11-30, 19:05 UTC: the owner's 30 Nov pockets + app sync pack are DONE on the PREVIEW (not deployed). Read this block first.
 - Done: 180-min cap (Student Choice, Misfire Mock), no daily limit on Student Choice / High chance (Misfire 5/day kept), PYQ/BITSAT Medium from the website, Matched in the website Dream meter (no rank), Class 11/12 tabs, AITS friend compare, store review account mark. Pack for the app: /app/handoff/website_to_app/. Details: memory/CHANGELOG.md (30 Nov, 19:05).
 - Still open, owner's word needed: deploy; mark the store review accounts B and C (Super Admin › Students); turn the tags switches On together with the app; connect the two previews; Matched paid AI run; High chance and Organic Mix real questions; the app's answer on 12.2 (is jeelive-mobile.emergent.host the published app?).

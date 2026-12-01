@@ -342,6 +342,12 @@ def install_contracts(app):
     from .ceo_signups import CONTRACTS as SIGNUPS
     from .final_check import CONTRACTS as FINAL
     from .book_replace import CONTRACTS as REPLACE, MODELS as REPLACE_MODELS
+    from .t200_admin import CONTRACTS as T200A, MODELS as T200A_MODELS
+    from .t200_student import CONTRACTS as T200S, MODELS as T200S_MODELS
+    SPEC.update(T200A)
+    MODELS.update(T200A_MODELS)
+    SPEC.update(T200S)
+    MODELS.update(T200S_MODELS)
     SPEC.update(REPLACE)
     MODELS.update(REPLACE_MODELS)
     SPEC.update(SIGNUPS)
@@ -380,7 +386,7 @@ def install_contracts(app):
             raise RuntimeError('API route lacks an explicit local contract: ' + key)
         owner, tier, idem = SPEC[key]
         writes = bool(route.methods & {'POST', 'PUT', 'PATCH', 'DELETE'})
-        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'book_replace.source_part', 'written.upload_image', 'written.excel', 'matched_api.part', 'high_chance.tags_sheet', 'question_versions.new_sheet', 'shift_papers.level_sheet')
+        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'book_replace.source_part', 'written.upload_image', 'written.excel', 'matched_api.part', 't200_admin.part', 'high_chance.tags_sheet', 'question_versions.new_sheet', 'shift_papers.level_sheet')
         model = (MODELS.get(key, EmptyPayload) if writes and not upload else None)
         if writes and not upload and route.body_field and key not in MODELS:
             raise RuntimeError('Body-bearing route lacks an explicit input model: ' + key)

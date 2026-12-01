@@ -1,204 +1,125 @@
-# Website → App sync pack, aur Owner ke 30 Nov ke faisle website par
+# Tejas 200 · Bloodline aur Wing Fire — Super Admin, website aur app connection
 
-Ek pack jo app team ko batata hai ki website Owner se tags aur level kis roop mein leti hai, andar kya banati hai, aur app ko kya deti hai. Saath mein har feature ki checklist, Owner ke 30 Nov ke faisle, aur GitHub par ek pata jahan naya aur purana har note milta hai.
-Uske baad website par wahi faisle chhote aur alag pockets mein lagte hain, taaki website aur app ek jaisa chalein.
+Do nayi released question bank (Bloodline "Push to 160" aur Wing Fire "Fly to 200", har ek 1,800 sawaal, 24 published mock) website par aati hain. Super Admin me upload, jaanch, crop aur approval hota hai; students 24 asli mock aur weightage se bane naye paper dete hain.
+Website hi paper, attempt aur result ki ek sachchai rakhti hai, aur app ke liye ek pack banta hai taaki app wahi paper, wahi time aur wahi result dikhaye.
 
 ## Kiske liye
-- **Owner:** pack GitHub par save karke app ko bhejte hain. Aage ki tag sheets khaali Excel namune se bharte hain.
-- **App team:** isse analysis, tags, Matched aur time ki screens banati hai, bina andaaze ke.
-- **Agla agent:** ek hi pate (README) se jaanta hai ki kaunsa note latest hai aur kaunsa faisla tay hai.
+- **Owner / staff (Super Admin):** files upload karna, import report dekhna, galat sawaal rokna, crop check karna, mock Live karna, weightage paper ki recipe aur samples dekhna.
+- **Students (website, aur baad me app):** Bloodline ya Wing Fire ka asli mock ya naya weightage paper dena, 180 minute me, phir marks, solution aur chapter analysis.
+- **App team:** ek pack jisse app bina andaaze ke wahi paper, attempt aur result dikhaye.
 
 ## Core features aur experience
 
-### 1. Tags aur level ka poora format (main note)
-Teen hisse, ek hi raaste mein: **Owner se → website ke andar → app tak.**
+### 1. Bank import (Super Admin)
+- Har series ka apna upload slot. Bloodline: PDF + Excel workbook. Wing Fire: PDF + Wing_Fire_Source_Text.txt (text file pehle se mil chuki hai).
+- Pehle dry run, phir "Lagao". Har import ek pehchaan wala version banta hai.
+- **Import report har series ki:** 1,800 alag Question ID, 24 published form, har subject 600. Har sawaal: matched / held / unresolved, wajah ke saath. Kul aur istemaal-layak ginti alag dikhti hai.
+- ID, subject, chapter, score, options, published key aur teen PDF page — teeno source (PDF, Excel/text) me milaye jaate hain. Asli takraar wala sawaal review me jaata hai aur naye paper me nahi aata.
+- Figure ginti: Bloodline 599 diye / 576 credited, Wing Fire 597 / 576. Bloodline ki 23 IDs ki list (BL-02-20 … BL-23-36) quota se bahar wale figure ke liye.
+- Question ID hamesha text, leading zero ke saath.
 
-**a. Owner se kya liya jaata hai (input).** Har file ke liye: kahan upload hoti hai, kaunsi sheet, kaunse column zaroori aur kaunse optional, sawaal se pehchaan kaise judti hai, pehle dry run phir "Lagao".
-- **Source A workbook:** "Question Tags" aur "Search Evidence".
-- **Source B workbook:** "Cards".
-- **Engine Pack:** 3 CSV.
-- **150 wali sheet:** naye Chemistry sawaal.
-- **High chance ki tags Excel.**
-- **2027 Jan Attempt aur NTA paper ki level sheet.**
-- **Asli JEE paper (Matched):** PDF, Excel nahi.
-- **Kiski baat chalti hai:** Owner ka badlav → Source A → Source B.
+### 2. Crop aur sawaal ki jaanch
+- Har sawaal ka 3-inch question block (stem + uska figure), har option ka alag 1.2-inch block (A, B, C, D usi order me), numerical ke liye ek 1.2-inch signed-integer jagah.
+- Crop me sirf wahi sawaal / wahi option; key, solution, review notes kabhi candidate picture me nahi.
+- Solution ka picture PDF se (Concept, Given/required, steps, Check, Answer, Insight, Shortcut, Common mistakes, Exam route — poore 9 hisse).
+- Review screen: Question ID → Excel/text record → PDF ka exact page. Staff "rok do / chhodo" kar sakte hain, wajah likh kar (galat key, figure missing, typography, chapter disagreement, score estimate).
+- **Crop acceptance gallery** har series se: lamba stem, chaar options, option me picture, numerical sawaal, ghana figure. Real crop check pass hue bina series Live nahi hoti.
 
-**b. Website andar kya banati hai.**
-- Score /100 se 4 level: Easy 0–37, Medium 38–50, Hard 51–59, Extremely hard 60–100.
-- Card tabhi judta hai jab 3 taale khulein: subject, MCQ/numerical, printed key. Card na jude to "Medium".
-- Badle hue sawaal par purana card nahi lagta.
-- Jo student tak kabhi nahi jaata: score ka number, andar ki ratings, Search Evidence.
+### 3. 24 published mock
+- Har series ke 24 asli mock, wahi 75 ID, wahi printed order. 6 hisson me dikhte hain: 01–04 Accuracy baseline, 05–08 Fluency, 09–12 Route recognition, 13–16 Timed selection, 17–20 Mixed transfer, 21–24 Readiness check.
+- Har subject 25: pehle 20 single-correct MCQ, phir 5 numerical. 75 sawaal, 300 marks, +4 / −1 / 0, 180 minute.
+- Numerical: signed integer, zero bhi jawab, published numerical key se marks.
+- Draft → Live baaki series jaisa, owner ke haath me. Live hote hi sab students.
 
-**c. App ko kya milta hai (output).** Har field ka naam, kis door mein, kis switch se khulta hai, aur kab nahi aata:
-- **Analysis aur result:** `questions[].level`, `topic`, purani 4 keys, `compare.by_level`, `copy.levels`, `difficulty_source`, `has_chapters`, chapters aur weak rows.
-- **Tags door:** 6 tag, 3 note, 2 `matched`.
-- **Matched:** shift ke items.
-- **2027 Jan Attempt:** `levels`.
-- **Level ka asar:** High chance, Student Choice aur Misfire par.
-- **AITS:** din ka niyam (tags result khulne ke baad).
-- **Chapter row par `class_level`:** app ab website ka label maanta hai. Preview par yeh label aata hai, live par website ke deploy ke baad aayega.
+### 4. Weightage paper (naya paper, random nahi)
+- Student kisi bhi reference mock (01–24) ke saamne "Naya weightage paper" dabata hai. Machine usi mock ki recipe se naya 75 ka paper banati hai:
+  - har subject ki ginti, chapter × 5-point level ki ginti (joint), broad band (Bloodline 53/22 ya 52/23; Wing Fire 23/37/15 ya 22/38/15, har subject ke 5 sawaal 80–85 par),
+  - 20 MCQ + 5 numerical har subject, har subject me kam se kam 8 credited figure (target 8),
+  - Physics me kam se kam 14, Chemistry 16, Maths 16 chapter family; ek route se ek hi sawaal.
+- Usi series ke released sawaal hi; pehle wo jo student ne abhi tak nahi dekhe; ek jaisa stem ya ek jaisa raasta ek paper me nahi; poora combination bhi dohraya nahi jaata.
+- Paper attempt se pehle ban kar fix ho jaata hai. Same request dobara = wahi paper. Asli mock ko "naya" bata kar kabhi nahi diya jaata.
+- Agar sahi paper ban hi nahi sakta: student ko saaf wajah ("Physics, Rotation, 75–80 level me 1 figure wala sawaal kam"); niyam kabhi dheele nahi kiye jaate.
+- Har bane paper ka hisaab staff dekh sakte hain: reference mock, version, 75 ID, chapter × level ginti, subject/format ginti, figure credit, naye vs dekhe hue, dusre hisse (phase) se liye gaye sawaal, author ka anumaanit time.
 
-**d. Jahan website apna dhaancha rakhti hai (Owner ka faisla).** Har ek ka sahi roop likha hota hai:
-- Tags naam wale fields hain, list nahi.
-- `difficulty_source` card wale paper par `"card"` aata hai.
-- High chance door 1 par 404 ki jagah `open: false`.
-- Shift list ki key `papers` hai.
-- Tags ki list website ki hai, app usi se milata hai (Owner ka jawab #9).
+### 5. Staff ki recipe screen
+- Series + reference mock chuno → target vs bana hua: subject, chapter × level, band, format, figure, route, workload.
+- Feasibility: kaunsa khana (cell) kam pad raha hai aur kitna — jaise "Physics, ek high-band figure sawaal, X chapter".
+- "5 sample banao": alag-alag sahi combination dikhte hain, har ek ka hisaab.
+- 2025/2026 ki historic frequency vs bank ki allocated ginti ki tulna (frequency ko ek sawaal ki probability nahi maana jaata).
+- Workload (author estimate, 190 internal target) sirf jaankari ke liye dikhta hai. Test hamesha 180 minute ka.
+- Ek switch har series: "Weightage paper On/Off".
 
-**e. Jo abhi nahi bana (sirf likha jaata hai):** banaye paper ke tags, har paper ke 2 "cards", dost se compare.
+### 6. Student website
+- Naya "Tejas 200" hissa: do card — Bloodline · Push to 160, Wing Fire · Fly to 200.
+- Series page: 24 mock, 6 hisson me, har mock par "Shuru karo" (asli) aur "Naya weightage paper".
+- Test: wahi purana test player — subject blocks, picture wale sawaal aur options, zoom, numerical box (minus, zero, clear), review flag, ek 180-minute timer, time khatam par apne aap submit.
+- Exam ke dauraan level, tags, source page, ID kuch nahi dikhta.
+- Result: /300, subject-wise, training goal line (Bloodline 160, Wing Fire 200), har sawaal ka printed answer aur 9-hisse wala solution picture, chapter analysis primary chapter se (secondary/third concept alag dimension).
+- My Tests me in attempts ki apni pehchaan: "Bloodline · Mock 07" ya "Bloodline · Weightage paper (Mock 07 recipe)".
 
-### 2. Har level aur tag ka matlab
-- **Website ke apne:** 4 level, 6 tag (topic, subtopic, concept, type, skill, source) aur 3 note (Trap, Shortcut, Nirnayak kadam).
-- **Owner ki Excel se:** dono Excel ka har rating aur tag column. Source A ki /100 ratings aur Source B ke tag column.
-- Har ek ka ek line mein matlab: student ko dikhta hai, ya sirf Super Admin aur machine ke kaam aata hai.
-- Column files se padh kar likhe jaate hain. Koi column chhoda nahi jaata.
+### 7. Version safety
+- Naya import ya kisi sawaal ka sudhaar purane result ya chal rahe attempt ko nahi badalta — wo apna saved version dekhte hain.
+- Kisi sawaal ko rokne par: kaunse asli mock aur recipe par asar hai, wo dikhta hai; wo mock naye attempts ke liye ruk jaata hai jab tak sudhaar na ho.
+- Ek sawaal ya ek crop ka sudhaar sirf usi tak; baaki series chalti rahti hai.
 
-### 3. Ek asli namuna
-- Banta kaise hai: preview ke ek asli AITS card aur uske asli paper ki **copy** se, alag test database mein, website ke apne code se.
-- Namune mein teen jawab:
-  - tags door ka poora jawab
-  - analysis ka level aur topic wala hissa
-  - ek Matched shift item ka dhaancha
-- Har field ke saath ek line ki wo kahan se aaya. Preview ka data aur switch nahi chhue jaate.
-
-### 4. Khaali Excel namune (Owner ke liye)
-- Paanch namune: Source A, Source B, 150 wali sheet, High chance tags, aur 2027 Jan Attempt / NTA ki level sheet.
-- Har namune mein sahi column naam, ek bhari hui misaal row, aur zaroori/optional ka nishaan.
-- Har namuna website ke apne dry run se jaancha jaata hai, aur "ready" dikhna chahiye.
-
-### 5. Owner ke 30 Nov ke faisle (ek jagah, "tay" ke nishaan ke saath)
-| # | Faisla | Tay | Kahan lagta hai |
-| --- | --- | --- | --- |
-| 1 | Student Choice ka time | 180 tak. Har sawaal subject ke hisaab se: Physics 2.4, Chemistry 1.6, Maths 3.2 minute | Website aur app dono |
-| 2 | Chapter test ka sabse kam time | Alag se koi nahi: sawaal × subject ka time, 180 tak | Pehle se aisa hai |
-| 3 | Matched paper aur Dream meter | Ginta hai, agar poore paper jitna lamba ho. Rank ab bhi nahi | App ka server ginta hai |
-| 4 | Roz ki had | Student Choice aur High chance par koi had nahi. **Misfire Mock par roz 5 rehti hai** | Website |
-| 5 | Class 11 mock | Abhi nahi. Sabse aakhir mein, yaad ki list mein | — |
-| 6 | Website par sab features | Rapid Fire ko chhod kar sab. Jo kahin bhi bane, dono jagah dikhe | Checklist (hissa 6) |
-| 7 | Website par Class 11/12 tabs | Haan | Website |
-| 8 | PYQ aur BITSAT ka level | Jahan level nahi, wahan Medium, jab tak students ke jawab level tay na karein | Website aur app dono |
-| 9 | Tags ki list | Website ki list hi dono taraf | Pack (hissa 1d) |
-| 10 | Website se Rapid Fire bina PIN | Abhi nahi. Button Google Play kholta rahega | — |
-| — | Store review ke 3 login | Website par bhi taala lagta hai (hissa 7) | Website |
-| — | Account delete par row | Abhi tak koi jawab nahi, isliye jaisa hai waisa: number aur naam mitte hain, row rehti hai. Website ka apna delete bhi isi tarah chalta hai | Website aur app dono |
-
-- **Abhi Owner ke paas baaki:** #1 rang, #11 (paper shuru hone se pehle phone mein rakhna), #13 (previews jodna). Yeh app ke store build se pehle chahiye. Pack mein inhe "baaki" likha jaata hai.
-- App ka mehmaan "Quick Play" wala idea app ka apna sawaal hai. Pack mein likha jaata hai ki Rapid Fire ka data app ke server par hai, aur uske liye website ka koi door nahi badalta.
-
-### 6. Feature sync checklist ("kuch chhoota to nahi")
-Har feature ki ek row: website par naam, app par naam, door, haal (live / preview / nahi bana), switch, aur kis note mein detail.
-
-**Features:**
-- **Account:** delete, TEST, review login, Meri details, `display_name`, app server ki pehchaan
-- **Chapter-wise:** samay, Class 11/12 aur uske tabs, Organic Mix, 100 row
-- **Student Choice:** Sawaal khud chuno, Random mock, Random sawaal, Zyada ×2, Pakki ginti, naye pehle, time
-- **Misfire Mock** aur uski had
-- **High chance** (100 Physics, 100 Chemistry, 100 Maths)
-- **Level aur Tags**, PYQ/BITSAT ka Medium
-- **Matched:** shift, paper, mocks, machine, Dream meter
-- **2027 Jan Attempt**
-- **AITS:** poori series ka leaderboard, analysis, mere din
-- **My Tests**, PYQ pictures
-- **Pictures:** `asset_revision`, Picture badlo
-- **BITSAT 142** ka bonus
-- **Rank:** Advanced aur WBJEE app se, website unhe padhti hai
-- **Rapid Fire button**, Cut off PDF
-- **CEO dashboard:** app ki student rows aur website ka signups door. Ek student dono taraf se do baar na gina jaye.
-
-**Saath mein:**
-- Upar ek table: kaunsa data website ka hai aur kaunsa app ka.
-- Har feature ke liye "website par bana → app mein dikhe" aur "app mein bana → website par dikhe" ka haal, Rapid Fire chhod kar.
-- Checklist ko app ki 42 line, app ke 30 Nov ke message aur website ke har purane note se milaya jaata hai.
-- Jo kami mile, woh alag gini jaati hai aur Owner ki haan ke liye likhi jaati hai. Chupke se nahi banti.
-
-### 7. Store review ke 3 login: website par taala (Phase 2)
-- Super Admin › Students mein naya nishaan **"Review login"**, do roop mein:
-  - **Poora taala (login A):** PIN badalna, Forgot PIN aur account delete, teeno band.
-  - **Delete chalu (login B, C):** PIN badalna aur Forgot PIN band, account delete chalu.
-- Pehchaan account ki id se. Number aur PIN kisi file, code ya GitHub mein nahi likhe jaate.
-- Teeno par "Test account" bhi lagta hai, taaki leaderboard aur ginti se bahar rahein.
-- Live par yeh nishaan deploy ke baad Owner khud lagate hain.
-
-### 8. GitHub par ek pata
-Website ke project mein naya folder `handoff/website_to_app/`:
-- `README.md`: har file ka naam, kis cheez ke liye, tareekh, aur nishaan "LATEST" ya "PURANA (iski jagah …)".
-- `01_JAWAB_42_LINE.md`: aaj ka poora jawab, naya roop.
-- `02_TAGS_LEVEL_FORMAT.md`: hissa 1 aur 2.
-- `03_OWNER_FAISLE_30NOV.md`: hissa 5. Isme app ka note `handoff/website_work/JEELIVE_Owner_Decisions_30Nov.md` (app ke GitHub par) naam se joda jaata hai.
-- `04_FEATURE_SYNC_CHECKLIST.md`: hissa 6.
-- `namuna/` aur `excel_namune/` folder.
-
-Purane note `memory/` mein jaise hain waise rehte hain. README unka pata aur haal batata hai, kuch hataya ya badla nahi jaata.
-
-"Save to GitHub" ke baad pata: `<aapka website repo>/handoff/website_to_app/README.md`, usi branch par jo aap chunte ho.
+### 8. App connection pack
+- GitHub par ek pack (website ke `handoff/` me): series list, mock list, paper lena (asli / weightage), attempt shuru / jawab save / resume / submit, result aur solution — real namune (JSON) ke saath.
+- Kya dono taraf ek jaisa rehna chahiye: bank version, paper (75 ID ka order, options, recipe), attempt (start, deadline, jawab, submit), result.
+- Niyam: purana device naye jawab ko nahi mitata; retry se doosra attempt nahi banta; do baar submit = ek hi result; reload/background par time nahi badhta; doosra user attempt nahi khol sakta.
+- Responsibility map (kaun kya rakhta hai), 5 sign-off case ki checklist, aur owner ke khule faisle.
 
 ## User flow
-**Owner**
-1. Plan manzoor karte hain.
-2. Pack banta hai; chat mein chhota saar aur GitHub ka pata milta hai.
-3. "Save to GitHub" karke app ki chat mein README ka link bhejte hain.
-4. App ka jawab website ki chat mein bhejte hain.
-5. "Phase 2 chalu" kehte hain; website par faisle ek-ek pocket mein lagte hain.
-6. Deploy ke baad Super Admin › Students mein teen review login par "Review login" aur "Test account" lagate hain.
-
-**App team**
-1. README → `02_TAGS_LEVEL_FORMAT.md` → namuna → `03_OWNER_FAISLE_30NOV.md` padhti hai.
-2. Apni screens aur time ka niyam website se milati hai.
-3. Jahan farak ho, line number ke saath likh kar batati hai.
-
-**Student (Phase 2 ke baad)**
-1. Student Choice mein 75 Maths sawaal → paper 180 minute ka, app aur website dono par.
-2. Chapter-wise page par Class 11 aur Class 12 ke tabs.
-3. PYQ ke jis sawaal ka level nahi, us par "Medium".
+1. **Owner (subah):** Super Admin › Tejas 200 › Bloodline me PDF + Excel, Wing Fire me PDF + text upload → dry run → import report → "Lagao".
+2. Crop gallery aur held list dekhte hain, zaroorat ho to sawaal rokte/chhodte hain.
+3. Recipe screen par 2–3 mock ke samples dekhte hain, "Weightage paper" On karte hain.
+4. 24 mock Live karte hain → sab students ko dikhne lagte hain.
+5. **Student:** Home › Tejas 200 › Wing Fire › Mock 07 › "Shuru karo" ya "Naya weightage paper" → 180 min test → submit → result, solution, chapter analysis.
+6. **App:** pack padh kar wahi doors use karti hai; website par shuru kiya attempt app me wahi paper, jawab aur deadline ke saath khulta hai (aur ulta).
 
 ## UI/UX feel
-- Pack Hinglish mein, chhote waakya. Door aur field ke naam bilkul code jaise, English mein. Har hissa numbered, tables ke saath, phone par bhi padhne layak.
-- Class 11/12 ke tabs website ke maujooda chapter-wise page ke andar, usi look mein. Page dobara design nahi hota.
-- Review login ka nishaan Students page par "Test account" ke paas, usi tarah ka.
-- Baaki koi nayi screen nahi.
+- Website ka abhi ka look hi; koi naya theme nahi. Bloodline ka gehra laal accent, Wing Fire ka naarangi-sunehra accent, sirf cards aur headings me.
+- Test player bilkul wahi jo students jaante hain; sawaal aur option poori chaudaai me, saaf aur padhne layak, 390 px phone par bhi.
+- Super Admin screens Roman Hinglish me, baaki Super Admin jaisi: report tables, chips (matched / held / unresolved), ek click me sawaal → page.
 
 ## Implementation phases
-**Phase 1 (abhi): pack**
-- Hisse 1 se 6 aur 8.
-- Website ka code, switch, data, deploy aur paid AI: kuch nahi badalta.
-- Jaanch:
-  - namuna website ke apne code se banta hai
-  - Excel namune dry run mein "ready"
-  - checklist app ki 42 line, app ke 30 Nov ke message aur har purane note se milayi jaati hai
 
-**Phase 2 (Owner ke "Phase 2 chalu" par): faisle website par, ek-ek alag pocket**
+### Phase 1 — abhi banega (raat me, chhote alag pockets, har pocket apni nayi files me)
+Har pocket alag check hota hai aur pehle bane kisi hisse ko nahi chhoota. Order:
+1. Tejas 200 ka ghar: Super Admin section + student page (Live hone tak students ko kuch nahi dikhta).
+2. Upload + dry run + import report + "Lagao" + version.
+3. Crop reader (3-inch / 1.2-inch blocks, solution picture) + review screen + rok/chhod.
+4. Crop acceptance gallery + Live se pehle crop gate.
+5. 24 published mock, Draft → Live.
+6. Weightage paper engine (saare joint niyam, naye pehle, combination yaad, kami ki saaf wajah, har paper ka hisaab).
+7. Staff recipe screen: target vs bana, feasibility, 5 samples, frequency tulna, workload jaankari, On/Off switch.
+8. Student pages: series, mock list, weightage paper, test, result, solution, chapter analysis, My Tests naam.
+9. Version safety: rokna / sudhaar / purane attempts surakshit.
+10. App connection pack.
+11. Poora regression (saare purane suites, ek-ek karke) + testing agent; jo toote wahi theek, phir dobara.
 
-| Pocket | Kya | Jo nahi badalta |
-| --- | --- | --- |
-| a | Student Choice aur Misfire Mock ka time: 180 tak, subject ke hisaab se | Pehle bane paper aur chalte attempt ka time |
-| b | Student Choice aur High chance par roz ki had nahi | Misfire Mock ki 5 |
-| c | Chapter-wise page par Class 11/12 tabs | Chapter list aur uska kram |
-| d | PYQ aur BITSAT par bina level wale sawaal "Medium" | Purani 4 keys; jahan students se level bana hai |
-| e | Matched paper par website ka koi "Dream mein nahi" nishaan ho to app ke niyam se milana | Matched ka rank nahi |
-| f | Store review login ka taala (hissa 7) | Baaki students ka sign-in, Forgot PIN, delete |
-| g | Checklist mein mili kamiyan | Sirf woh jin par Owner ne haan kaha |
+Wing Fire ki asli recipe aur weightage (text file se) par engine raat me hi check hoga. PDF crop aur Bloodline Excel ki asli jaanch owner ke upload ke baad hoti hai; tab tak usi layout ke test PDF par check.
 
-- Har pocket ki apni jaanch hoti hai, aur pass hone par hi agla pocket chalta hai.
-- Pack mein har pocket ka haal "preview par bana" likha jaata hai.
+### Phase 2 — owner ke upload ke baad
+- Asli files ka import report (dono series), har subject se item-to-page namune, asli crop gallery.
+- Asli mock Live, weightage paper On.
+- App ke saath ek TEST account par shared run: 5 sign-off case (web par asli Bloodline paper → app me resume; app me Wing Fire weightage paper → web par; reconnect/retry par wahi paper; double submit / expiry / held figure; ek crop ka sudhaar purane attempt ko na chhue).
 
-**Phase 3 (Owner ki haan aur "deploy" ke baad)**
-- 3 bachi cheezein: banaye paper ke tags, har paper ke 2 cards, dost se compare.
-- Live par app ke saath TEST account se har door ki jaanch.
-- Purane plan ka bacha Charan 12.
-- Class 11 mock, sabse aakhir mein (#5).
+### Phase 3 — baad me, owner ke kehne par
+- Rank / leaderboard ya Dream meter me ginti in series ke liye.
+- Print export usi 3-inch / 1.2-inch block naap me.
+- Timed pilot se score / workload calibration.
+- Owner ka recipe badlav, pehle-baad ki tulna aur audit ke saath.
 
 ## Assumptions
-- Purana manzoor 12-charan plan akshar-ba-akshar `plan/plan_12_charan_approved_2026-11-30.md` mein rakha hai. Charan 12 usi se chalta hai.
-- Pehle tay hua tha ki Student Choice ka paper 180 par nahi katega. Owner ke jawab #1 ne woh default badal diya.
-- Misfire Mock ko bhi wahi time niyam milta hai, kyunki app ne apne Misfire Mock (bina internet wale) mein yahi lagaya hai aur Misfire Mock unhi sawaalon se banta hai. Owner chahein to Misfire Mock ka time aaj jaisa reh sakta hai.
-- "Koi had nahi" ko Student Choice aur High chance ki roz ki had maana gaya hai. Misfire Mock ki 5 Owner ke jawab se rehti hai.
-- #8: app ko naye field `level` mein `medium` jaata hai. Purani 4 keys aaj jaisi rehti hain, taaki purane phone na tootein.
-- #3: Dream meter app ka server ginta hai. Website ki taraf sirf koi ulta nishaan ho to wahi badalta hai.
-- Teen review login par "Test account" bhi lagta hai, taaki unke 3 test leaderboard aur ginti mein na aayein.
-- Review login ka nishaan sirf Owner laga ya hata sakte hain. App ka apna taala waisa hi rehta hai.
-- Owner ke jawab ke mutabiq farak hone par website apna dhaancha rakhti hai. 3 bachi cheezein abhi sirf note mein hain.
-- "20 level aur 10 tag" ka matlab liya gaya: Owner ki dono Excel ke saare rating aur tag column.
-- Asli namuna alag test database mein banta hai, kyunki preview mein Jod abhi nahi bana.
-- Kisi file mein koi number, PIN ya secret nahi hota. Review login ke number aur PIN sirf Owner aur stores ke paas rehte hain. Website preview ka link likha jaata hai.
-- `memory/APP_ANSWER_FULL_2026-11-30.md` waise hi rehta hai. Naya roop `01_JAWAB_42_LINE.md` mein jaata hai.
-- GitHub repo aur branch ka naam website ko pata nahi, isliye pata repo ke andar ke path se diya jaata hai.
+- Files owner subah Super Admin me khud upload karenge; agent Drive links se nahi uthata. Upload abhi ke upload raaste se (100 MB tak); koi file badi nikli to sirf isi slot ki limit badhegi.
+- Live par upload safe hai: Live dabane tak students ko kuch nahi dikhta. Chahein to pehle preview par ek baar dry run dekh sakte hain.
+- "Random" ka matlab plain random nahi: weightage paper hamesha chune hue reference mock ki recipe (chapter × level ginti) se banta hai.
+- Phase (01–04 … 21–24) students ko sirf mock ke group naam ki tarah dikhta hai; koi phase assign karne wali cheez nahi banti. Weightage paper poori series ke bank se leta hai, dusre hisse se liya sawaal hisaab me likha jaata hai.
+- 190 minute sirf andar ka workload anumaan hai; har test 180 minute ka; workload kisi paper ko nahi rokta.
+- Weightage paper ki koi daily limit nahi; same request = same paper. Switch "Weightage paper" shuru me Off, owner samples dekh kar On karte hain.
+- Rank nahi, Dream meter me ginti nahi (Phase 3 me owner ke kehne par).
+- Solution aur printed answer submit ke turant baad, website ke abhi ke niyam jaisa.
+- Sawaal, option aur solution PDF ke picture se dikhte hain; Excel/text sirf milane, chapter, level aur analysis ke liye.
+- Result ki level analysis bank ke apne level/score se, sirf submit ke baad.
+- Kuch bhi purana nahi badalta: LiveSeries.js, Rapid Fire, AITS, Matched, Student Choice, Misfire, High chance waise hi rehte hain. Koi test owner ke asli account ya live database par nahi chalta.
+- Deploy sirf jab owner "deploy" likhein.
