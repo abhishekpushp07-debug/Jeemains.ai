@@ -38,11 +38,11 @@ function Sticker({ icon, label, badge, onPress, testID, delay, narrow }: { icon:
   </Jelly>;
 }
 
-function Tile({ icon, label, sub, badge, onPress, testID, delay, disabled, narrow, pink }: { icon: GameIconName; label: string; sub: string; badge?: number; onPress: () => void; testID: string; delay: number; disabled?: boolean; narrow?: boolean; pink?: boolean }) {
-  // A long name ("PHY CHEM MATHS") is written a little smaller, and may take two lines on a small phone.
+function Tile({ icon, label, sub, badge, onPress, testID, delay, disabled, narrow, pink }: { icon: GameIconName; label: string; sub?: string; badge?: number; onPress: () => void; testID: string; delay: number; disabled?: boolean; narrow?: boolean; pink?: boolean }) {
+  // A long name is written a little smaller, and may take two lines on a small phone.
   const name = <T testID={`${testID}-label`} w="heavy" size={label.length > 12 ? (narrow ? 10.5 : 11.5) : narrow ? 11.5 : 13} color={pink ? arena.badgeInk : arena.text}
     numberOfLines={narrow || label.length > 12 ? 2 : 1} style={styles.center}>{label}</T>;
-  return <Jelly testID={testID} onPress={onPress} disabled={disabled} accessibilityLabel={`${label}. ${sub}`} style={styles.tile}>
+  return <Jelly testID={testID} onPress={onPress} disabled={disabled} accessibilityLabel={sub ? `${label}. ${sub}` : label} style={styles.tile}>
     <Glitter radius={20} sparkles={2} inner={styles.tileInner}><LinearGradient colors={[arena.panelHi, arena.panel]} style={styles.tileFace}>
       <View pointerEvents="none" style={styles.tileGloss} />
       <Alive kind="hop" delay={delay}><GameIcon name={icon} size={narrow ? 52 : 60} /></Alive>
@@ -51,7 +51,7 @@ function Tile({ icon, label, sub, badge, onPress, testID, delay, disabled, narro
         <View pointerEvents="none" style={styles.pinkGloss} />
         {name}
       </LinearGradient> : name}
-      <T testID={`${testID}-sub`} w="bold" size={10.5} color={arena.aqua} numberOfLines={1}>{sub}</T>
+      {sub ? <T testID={`${testID}-sub`} w="bold" size={10.5} color={arena.aqua} numberOfLines={1}>{sub}</T> : null}
     </LinearGradient></Glitter>
     {badge ? <Badge n={badge} testID={`${testID}-badge`} style={styles.tileBadge} /> : null}
   </Jelly>;
@@ -119,7 +119,8 @@ export function LobbyTab() {
 
       <View style={styles.tiles}>
         <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => router.push(go.challenge())} />
-        <Tile testID="rf-duel-ai" icon="rival" label="PHY CHEM MATHS" sub="Revision" delay={1300} narrow={narrow} pink disabled={!can} onPress={() => start("ai")} />
+        {/* PCM QUIZ on its baby-pink band, one line and no second word, so its box stays the size of the other two. */}
+        <Tile testID="rf-duel-ai" icon="rival" label="PCM QUIZ" delay={1300} narrow={narrow} pink disabled={!can} onPress={() => start("ai")} />
         <Tile testID="rf-start-button" icon="bolt" label="Solo Sprint" sub={`${chosen} cards · ${CARD_SECONDS} s`} delay={2300} narrow={narrow} disabled={!can} onPress={() => start("solo")} />
       </View>
 
