@@ -25,21 +25,30 @@ const GEM = require("../../assets/images/rapid-gem.webp");
 // Same diamond with a differently shaped flame; cross-fading the two makes the fire flicker.
 const GEM_FLICKER = require("../../assets/images/rapid-gem-flicker.webp");
 
+// One slow clockwise turn of the diamond, again and again, so the eye finds Formula Quiz (the owner, 1 Dec 2026).
+const TURN_MS = 8000;
+
 function RapidGem({ style }: { style: StyleProp<ViewStyle> }) {
   const reduced = useStill();
   const flame = useSharedValue(0);
+  const turn = useSharedValue(0);
   useEffect(() => {
     if (reduced) return;
     const step = (to: number, ms: number) => withTiming(to, { duration: ms, easing: Easing.inOut(Easing.quad) });
     flame.value = 0;
     flame.value = withRepeat(withSequence(step(0.9, 420), step(0.3, 300), step(0.75, 380), step(0, 520)), -1, false);
-    return () => cancelAnimation(flame);
-  }, [reduced, flame]);
+    turn.value = 0;
+    turn.value = withRepeat(withTiming(1, { duration: TURN_MS, easing: Easing.linear }), -1, false);
+    return () => { cancelAnimation(flame); cancelAnimation(turn); };
+  }, [reduced, flame, turn]);
   const flicker = useAnimatedStyle(() => ({ opacity: flame.value }));
+  const spin = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value * 360}deg` }] }));
   return (
     <View testID="tab-rapid-gem" style={style} accessible={false}>
-      <Image source={GEM} resizeMode="contain" style={styles.gemLayer} />
-      <Animated.Image source={GEM_FLICKER} resizeMode="contain" style={[styles.gemLayer, flicker]} />
+      <Animated.View testID="tab-rapid-gem-spin" style={[styles.gemLayer, spin]}>
+        <Image source={GEM} resizeMode="contain" style={styles.gemLayer} />
+        <Animated.Image source={GEM_FLICKER} resizeMode="contain" style={[styles.gemLayer, flicker]} />
+      </Animated.View>
     </View>
   );
 }
@@ -64,11 +73,12 @@ function JeeTabBar({ state, emitter, navigateToTab }: any) {
         if (route.name === "rapid") {
           return (
             <View key={route.key} style={styles.rapidCol}>
-              <Press testID="tab-rapid" onPress={onPress} accessibilityLabel="Enter Rapid Fire" accessibilityState={{ selected: focused }} style={styles.rapidPress} scaleTo={0.92}>
+              <Press testID="tab-rapid" onPress={onPress} accessibilityLabel="Formula Quiz, Rapid Fire" accessibilityState={{ selected: focused }} style={styles.rapidPress} scaleTo={0.92}>
                 {/* Sparkly blue diamond with a soft fire inside (transparent artwork) rising out of the dock. */}
                 <RapidGem style={[styles.gem, narrow && styles.gemNarrow, focused && styles.gemOn]} />
                 {challenged ? <View testID="tab-rapid-dot" accessibilityLabel="A challenge is waiting" style={styles.dot} /> : null}
-                <T w="bold" size={labelSize} numberOfLines={1} color={focused ? ON : colors.custom_gemBlue} style={styles.label}>ENTER</T>
+                {/* Longer than the other four names: tighter letters, and on a phone it shrinks a little rather than cut. */}
+                <T testID="tab-rapid-label" w="bold" size={narrow ? 9.5 : labelSize} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} color={focused ? ON : colors.custom_gemBlue} style={styles.rapidLabel}>FORMULA QUIZ</T>
               </Press>
             </View>
           );
@@ -97,7 +107,7 @@ function TabsBody() {
       <NativeTabs tintColor={colors.brandPrimary}>
         <NativeTabs.Trigger name="index"><NativeTabs.Trigger.Icon sf="house.fill" /><NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label></NativeTabs.Trigger>
         <NativeTabs.Trigger name="rank"><NativeTabs.Trigger.Icon sf="trophy.fill" /><NativeTabs.Trigger.Label>Rank</NativeTabs.Trigger.Label></NativeTabs.Trigger>
-        <NativeTabs.Trigger name="rapid"><NativeTabs.Trigger.Icon sf="bolt.fill" /><NativeTabs.Trigger.Label>Enter</NativeTabs.Trigger.Label></NativeTabs.Trigger>
+        <NativeTabs.Trigger name="rapid"><NativeTabs.Trigger.Icon sf="bolt.fill" /><NativeTabs.Trigger.Label>Formula Quiz</NativeTabs.Trigger.Label></NativeTabs.Trigger>
         <NativeTabs.Trigger name="tests"><NativeTabs.Trigger.Icon sf="list.clipboard.fill" /><NativeTabs.Trigger.Label>Tests</NativeTabs.Trigger.Label></NativeTabs.Trigger>
         <NativeTabs.Trigger name="mission"><NativeTabs.Trigger.Icon sf="safari" /><NativeTabs.Trigger.Label>Mission</NativeTabs.Trigger.Label></NativeTabs.Trigger>
       </NativeTabs>
@@ -123,6 +133,7 @@ const styles = StyleSheet.create({
   bar: { flexDirection: "row", overflow: "visible", backgroundColor: BAR, borderTopLeftRadius: 0, paddingTop: 2 },
   item: { flex: 1, minWidth: 0, alignItems: "center", justifyContent: "center", gap: 6, paddingTop: space.xs },
   label: { letterSpacing: 0.9 },
+  rapidLabel: { letterSpacing: 0.3, maxWidth: "100%" },
   rapidCol: { flex: 1.3, alignItems: "center" },
   rapidPress: { alignItems: "center", marginTop: -22, gap: 4 },
   // Artwork is 190×224 (royal-blue rhombus, 20% wider and 20% shorter than the first cut); keep that ratio.

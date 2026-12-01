@@ -1419,3 +1419,7 @@ iteration167_shift_tile:
 - Owner page /api/owner/score200: Wing Fire card note `s200-note-wingfire-0` (WF-06-23, 598 vs 597). tests/test_score200.py +1 (16 passed with iter181).
 - Reply to website: handoff/website_work/JEELIVE_App_Reply_1Dec_TestPass.md.
 - Live jeelive.ai has no test-pass door yet (website not deployed) → every account gets 404 → no strip; /test-pass shows tp-closed.
+
+## 1 Dec 2026 (evening) — three small looks (owner's ask), preview only
+- Main tab bar: the Rapid Fire tab's word ENTER → "FORMULA QUIZ" (`tab-rapid-label`; 9.5 px under 360 px wide; native tabs "Formula Quiz"; accessibilityLabel "Formula Quiz, Rapid Fire"). Its diamond turns clockwise, one slow turn every 8 s, forever (`tab-rapid-gem-spin`), resting with reduced motion / covered screens like the flame.
+- Rapid Fire arena home: the middle mode tile's name "PHY CHEM MATHS" sits on a glossy baby-pink band (`rf-duel-ai-pink`, `rf-duel-ai-label`); the tile, its icon, "Revision" and the other two tiles unchanged.

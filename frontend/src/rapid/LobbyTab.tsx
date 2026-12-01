@@ -7,7 +7,7 @@ import { useAuth } from "@/src/auth";
 import { useCached } from "@/src/useCached";
 import { Icon, T } from "@/src/components/ui";
 import { rewardsReady, useGameProfile } from "@/src/components/game";
-import { arena } from "@/src/theme";
+import { arena, colors } from "@/src/theme";
 import { Alive, Emblem, GameIcon, GameIconName, PhoenixDiamond, topGem } from "./Art";
 import { Badge, GoldTitle, Panel, RaisedButton, Ribbon, SectionTitle } from "./arena";
 import { Jelly, Twinkles } from "./juice";
@@ -38,13 +38,19 @@ function Sticker({ icon, label, badge, onPress, testID, delay, narrow }: { icon:
   </Jelly>;
 }
 
-function Tile({ icon, label, sub, badge, onPress, testID, delay, disabled, narrow }: { icon: GameIconName; label: string; sub: string; badge?: number; onPress: () => void; testID: string; delay: number; disabled?: boolean; narrow?: boolean }) {
+function Tile({ icon, label, sub, badge, onPress, testID, delay, disabled, narrow, pink }: { icon: GameIconName; label: string; sub: string; badge?: number; onPress: () => void; testID: string; delay: number; disabled?: boolean; narrow?: boolean; pink?: boolean }) {
+  // A long name ("PHY CHEM MATHS") is written a little smaller, and may take two lines on a small phone.
+  const name = <T testID={`${testID}-label`} w="heavy" size={label.length > 12 ? (narrow ? 10.5 : 11.5) : narrow ? 11.5 : 13} color={pink ? arena.badgeInk : arena.text}
+    numberOfLines={narrow || label.length > 12 ? 2 : 1} style={styles.center}>{label}</T>;
   return <Jelly testID={testID} onPress={onPress} disabled={disabled} accessibilityLabel={`${label}. ${sub}`} style={styles.tile}>
     <Glitter radius={20} sparkles={2} inner={styles.tileInner}><LinearGradient colors={[arena.panelHi, arena.panel]} style={styles.tileFace}>
       <View pointerEvents="none" style={styles.tileGloss} />
       <Alive kind="hop" delay={delay}><GameIcon name={icon} size={narrow ? 52 : 60} /></Alive>
-      {/* A long name ("PHY CHEM MATHS") is written a little smaller, and may take two lines on a small phone. */}
-      <T w="heavy" size={label.length > 12 ? (narrow ? 10.5 : 11.5) : narrow ? 11.5 : 13} color={arena.text} numberOfLines={narrow || label.length > 12 ? 2 : 1} style={styles.center}>{label}</T>
+      {/* The middle tile's name sits on a glossy baby-pink band, so the eye goes to it (the owner, 1 Dec 2026). */}
+      {pink ? <LinearGradient testID={`${testID}-pink`} colors={[colors.custom_tabPinkSoft, colors.custom_tabPink]} style={styles.pinkBand}>
+        <View pointerEvents="none" style={styles.pinkGloss} />
+        {name}
+      </LinearGradient> : name}
       <T testID={`${testID}-sub`} w="bold" size={10.5} color={arena.aqua} numberOfLines={1}>{sub}</T>
     </LinearGradient></Glitter>
     {badge ? <Badge n={badge} testID={`${testID}-badge`} style={styles.tileBadge} /> : null}
@@ -113,7 +119,7 @@ export function LobbyTab() {
 
       <View style={styles.tiles}>
         <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => router.push(go.challenge())} />
-        <Tile testID="rf-duel-ai" icon="rival" label="PHY CHEM MATHS" sub="Revision" delay={1300} narrow={narrow} disabled={!can} onPress={() => start("ai")} />
+        <Tile testID="rf-duel-ai" icon="rival" label="PHY CHEM MATHS" sub="Revision" delay={1300} narrow={narrow} pink disabled={!can} onPress={() => start("ai")} />
         <Tile testID="rf-start-button" icon="bolt" label="Solo Sprint" sub={`${chosen} cards · ${CARD_SECONDS} s`} delay={2300} narrow={narrow} disabled={!can} onPress={() => start("solo")} />
       </View>
 
@@ -215,6 +221,9 @@ const styles = StyleSheet.create({
   tileFace: { flexGrow: 1, alignItems: "center", paddingTop: 10, paddingBottom: 10, paddingHorizontal: 4, gap: 1, overflow: "hidden" },
   tileGloss: { position: "absolute", top: 2, left: 3, right: 3, height: "38%", borderRadius: 18, backgroundColor: arena.goldSoft },
   tileBadge: { position: "absolute", top: -6, right: -4 },
+  pinkBand: { alignSelf: "stretch", marginHorizontal: 2, marginVertical: 2, paddingHorizontal: 4, paddingVertical: 3, borderRadius: 10, overflow: "hidden",
+    borderWidth: 1, borderColor: colors.custom_tabPinkDeep },
+  pinkGloss: { position: "absolute", top: 0, left: 0, right: 0, height: "50%", backgroundColor: arena.gloss },
   people: { gap: 6, paddingRight: 8, alignItems: "flex-start" }, person: { width: 76, alignItems: "center", gap: 2, minHeight: 84 }, peopleEmpty: { alignSelf: "center", maxWidth: 220, marginLeft: 6 },
   add: { width: 52, height: 52, borderRadius: 26, alignItems: "center", justifyContent: "center", backgroundColor: arena.teal, borderWidth: 2, borderColor: arena.tealOutline, borderBottomWidth: 5, borderBottomColor: arena.tealDeep },
   vault: { padding: 12, gap: 8 }, vaultTitle: { letterSpacing: 2, textAlign: "center" },

@@ -1,142 +1,133 @@
-# JEELIVE.AI: live par test ki taiyaari (Score 200 + "Aage ke AITS", number 7004186276)
+# JEELIVE.AI: supply chain ki jaanch, website se phone tak (sirf jaanch, koi supply machine nahi)
 
-Website live par deploy ho chuki hai. Owner live par apne number 7004186276 se Score 200 aur aane wale AITS din ke paper test karna chahte hain. Baaki sab ke liye AITS 9 Dec se hi khulega.
-Website ne "Aage ke AITS" bana diya hai (abhi preview par). App mein iske liye Home par ek chhoti patti aur ek chhota screen banega, aur website ko ek saaf jawab jayega.
+Sawaal, paper aur result website banati hai. App unhe le kar dikhata hai aur jawab wapas website ko deta hai. Is plan mein sirf yeh jaancha jaayega ki yeh lena-dena paanch hisson mein bina kami ke chalta hai: AITS, Matched, Misfire, Bloodline aur Wing Fire.
+App ki taraf koi nayi supply machine nahi banegi: na sawaal banane wali, na upload wali, na paper jodne wali. High Chance ki jaanch owner se poochh kar, sabse aakhir mein.
 
 ## Kiske liye
 
-- **Owner:** live par asli phone se, ek TEST number par, AITS ke aane wale paper aur Score 200 ka poora test.
-- **Asli students:** 9 Dec se pehle unhe kuch naya nahi dikhta. Unka schedule, leaderboard aur rank waise hi rehte hain.
-- **Website team:** app ka saaf jawab: kya ho chuka hai, aur "Aage ke AITS" ke liye app ko kya chahiye.
+- **Owner:** saboot ke saath saaf ho ki website jo bhejti hai, woh phone tak poora aur sahi pahunchta hai, aur phone ka jawab website tak sahi lautta hai.
+- **Students:** 9 Dec (AITS) aur Score 200 par koi sawaal na chhoote, picture na gaayab ho, score galat na ho.
+- **Website team:** unki supply mein jo kami mile, woh ek saaf jawab file mein.
 
 ## Core features and experience
 
-### 1. "Aage ke AITS" (website ka design, app ki taraf)
+### 1. Supply chain ki kadiyan (har hisse mein yahi jaanchi jaayengi)
 
-**Website par kya bana hai (unka bayaan):**
-- Super Admin › Students mein, TEST account par "Aage ke AITS" button.
-- Jis account par dono nishaan lage hon (TEST + Aage ke AITS), woh aane wale AITS din ka paper ek private "TEST · …" copy mein de sakta hai.
-- Asli paper, din, schedule, baaki students aur rank nahi badalte. Copy normal test list mein nahi dikhti.
-- Nishaan hatate hi page aur copy dono agle hi call se band ho jaate hain.
+1. **Website bhejti hai:**
+   - din / mock / shift ki list
+   - paper ke sawaal
+   - options, pictures aur numerical ka type
+   - timer ka samay (website ka deadline)
+2. **App ka server aage badhata hai:**
+   - kuch kat-ta, badalta ya rukta to nahi
+   - sahi account ke saath jaata hai
+3. **Phone dikhata hai:**
+   - utne hi sawaal, usi kram mein
+   - har subject sahi
+   - pictures aur zoom
+   - timer website ke samay se
+4. **Jawab wapas jaate hain:**
+   - har jawab website mein save hota hai
+   - minus aur 0 wale numerical bhi
+   - chhod kar lautne par wahi attempt Resume hota hai
+5. **Website jaanch kar lautati hai:**
+   - score (+4 / −1 / 0)
+   - solution aur chapter analysis
+   - phone par wahi jo website par
+   - dono jagah ek hi score
 
-**Kisko dikhega:**
-- Sirf us account ko jis par owner ne dono nishaan lagaye hon.
-- Kisi aur student ko, na app mein na website par, 9 Dec se pehle kuch nahi dikhta.
+### 2. Har hisse mein kya dekha jaayega
 
-**App mein kya banega:**
-- **Home par patti:** All India card (ya uski patti) ke theek neeche, "Aage ke AITS · TEST".
-  - Website jab tak "is account ke paas pass hai" na kahe, patti bani hi nahi hoti.
-  - Pass hat jaaye to agli baar Home khulte hi patti chali jaati hai.
-- **Chhota screen:**
-  - Aane wale AITS din, har din ke saath "TEST copy banao / kholo".
-  - Copy waise hi khulti hai jaise har paper: paper page → get-ready → timer → result → analysis.
-  - Har jagah "TEST ·" naam saaf dikhta hai.
-- **Copy kahin aur nahi ginti:** Dream meter mein nahi, Home ke All India card ke din / streak mein nahi, My Tests mein nahi.
-- **Pass band ho jaye to:** screen ya paper khulne par "Yeh TEST pass ab band hai" dikhta hai, koi error ya khaali screen nahi.
+- **AITS:**
+  - 50 din ki list aur "Starts 9 Dec".
+  - Din ka paper website par laga hai ya nahi.
+  - Leaderboard, streak aur 11:59 PM ka result lock: aaj jitna dikh sakta hai.
+  - "Aage ke AITS" ka door: bina pass wale account par kuch na aaye.
+  - TEST copy ki supply: tab, jab owner kisi TEST account par dono nishaan lagaye.
+- **Matched:**
+  - Website ki shifts app tak aati hain ya nahi.
+  - Shift ka paper khulta hai ya nahi.
+  - Result mein "matched-with" dikhta hai ya nahi.
+  - Khaali haalat mein phone par kya dikhta hai.
+- **Misfire:**
+  - Papers ke galat / chhoote sawaal website ki Misfire list mein, aur wahi list phone par.
+  - Misfire mock website banati hai; phone par woh poora khulta hai.
+  - Result ke baad list sahi badalti hai.
+  - Sirf TEST account …4282 par.
+- **Bloodline aur Wing Fire (banks live par hain):**
+  - 24 mocks, 6 phase, Mock 1–24 ka kram.
+  - Har mock mein 75 sawaal: har subject mein 20 MCQ + 5 numerical, 180 minute.
+  - Ek-ek mock TEST account par poori kadiyon se.
+  - WF-06-23 ka figure.
+  - Weightage Precised Mock: phone sirf website se maangta hai; banta website par. Agar switch On hai to ek paper maang kar dekha jaayega.
+- **Saath mein:**
+  - Score 200 aur TEST copy, Dream meter / rank mein na gine.
+  - Khatam papers ki offline copy bhi wahi dikhaye jo website ne bheja.
 
-**Kya is copy se nahi jaancha ja sakta:**
-- AITS leaderboard aur din ka streak (copy private hai). Yeh 9 Dec ko asli din par jaanchenge.
-- Home ka All India card us number par bhi "Starts 9 Dec" hi kahega. Yeh sahi hai.
+### 3. Problem list
 
-### 2. Website ki "C" list: app ki taraf ka haal
+- **Ek file, hisse-wise:** AITS, Matched, Misfire, Bloodline, Wing Fire. High Chance baad mein.
+- **Har problem ke saath:**
+  - kaun si kadi tooti
+  - student ko kya dikhta hai
+  - galti kiski hai: website / app ka server / phone / owner ka kaam
+  - gambhirta: 🔴 sawaal ya score galat ya rasta band, 🟠 galat ya uljha dikhta hai, 🟢 chhoti baat
+  - saboot
+- **Website ki kami** jawab file mein. Jo website preview par theek ho chuki hai par deploy baaki hai, woh alag likhi jaayegi.
 
-| # | Website ne kaha | App mein haal |
-| --- | --- | --- |
-| C-1 | Website ke naam apnao | **Ho chuka** (1 Dec) |
-| C-2 | Weightage door, retry par wahi key, mana ka message jaisa ka taisa | **Ho chuka.** Ek baar aur jaanch (pocket 4) |
-| C-3 | "Weightage Precised Mock #n · Mock 07 recipe" | **Ho chuka** |
-| C-4 | Bank ID | `source_evidence.score200.qid` kaafi hai. **B-2 ki zaroorat nahi** |
-| C-5 | Phone par asli test | Live par banks aane ke baad (Phase 2) |
-| C-6 | Dream meter aur rank se bahar | **Ho chuka** |
-| C-7 | Server ya naya build? | Score 200 aur "Aage ke AITS" naye screens hain: **app deploy + nayi Android build.** Aage sirf naam ya shape badle to sirf deploy |
-| C-8 | Wing Fire 598 bana 597 figure | Owner page par ek line ka note (pocket 2) |
+### 4. Agar app ki taraf kami mile
 
-### 3. Website se app ko kya chahiye (jawab mein jayega)
-
-1. **`06_TEST_PASS_AITS.md` GitHub par.** Abhi `main` par nahi hai. Website project mein "Save to GitHub" dabana hoga.
-2. **Pass ka door:**
-   - Pass na ho to ek saaf "nahi" (jaise 403/404), taaki app patti hi na banaye.
-   - Pass ho to aane wale din, har din ki copy ka `paper_id`, aur copy ki attempt ka haal.
-3. **Copy par ek saaf nishaan** (jaise `test_kind` ya `test_pass: true`), taaki app use Dream meter aur baaki ginti se bahar rakhe.
-4. **Copy ki attempt kahin aur na aaye:** `series/all-india-jee/history`, `streak` aur `my/tests` mein nahi. Warna 9 Dec ko Home us number par Day 1 ko "Completed" dikha sakta hai.
-5. **Copy ka result:** turant khule, ya asli din jaisa 11:59 PM tak band rahe? Website jo tay kare, app wahi dikhayega. Bas door mein likha ho.
-6. **Website ki apni kami:** copy page par peeche ka link "Back to JEE Main tests" ki jagah /test-pass par le jaaye.
+- **Sirf lene aur dikhane wala hissa** theek hoga: jahan app website ka bheja kuch chhod deta hai, galat dikhata hai, ya jawab galat lautata hai.
+- **Ek hisse ka sudhaar ek alag chhota pocket**, phir usi hisse ki dobara jaanch.
+- **Saanjhe screens ka sudhaar** (paper page, timer, result, analysis) pehle list mein aayega, owner ki haan ke baad hi hoga.
+- **Koi supply machine nahi:** sawaal, paper ya bank app mein kabhi nahi banega.
 
 ## User flow
 
-**Aage ke AITS (owner, 7004186276):**
-1. Owner live Super Admin mein 7004186276 par "Test account lagao", phir "Aage ke AITS" dabate hain.
-2. Phone par Home → All India card ke neeche "Aage ke AITS · TEST" patti dikhti hai.
-3. Patti → aane wala din → "TEST copy banao" → paper page → Start.
-4. Test dete hain, beech mein chhod kar Resume, phir Submit.
-5. Result, solution aur analysis dekhte hain.
-6. "Aage ke AITS hatao" dabane par patti aur copy dono band.
-
-**Score 200 (owner):**
-1. Live Super Admin: upload → dry run → "Lagao" → gallery pass → Live.
-2. Home → SCORE 200 → Bloodline → Mock 1 → Start. Ismein jaanchna hai:
-   - picture aur zoom
-   - negative aur 0 wala numerical
-   - Resume aur Submit
-   - result, nau hisson wala solution, chapter analysis
-3. Ek Weightage Precised Mock banana.
-4. Website par wahi attempt khol kar dono jagah ek hi score dekhna.
+1. AITS se Wing Fire tak, har hisse ki kadiyan TEST accounts se jaanchi jaati hain.
+2. Har hisse ke baad uski problem list.
+3. App ki lene / dikhane wali kami usi hisse ke pocket mein theek hoti hai. Website ki kami jawab file mein jaati hai.
+4. Paanchon poore hone par High Chance ke liye owner se sawaal.
+5. Owner ke "deploy" ke baad sudhaar live, nayi Android build, phir asli phone par wahi kadiyan.
 
 ## UI/UX feel
 
-- **Patti:** All India card jaisi hi, par chhoti aur shant. Ek "TEST" chip ke saath, taaki galti se asli din na lage.
-- **Screen:** app ki maujooda list jaisa: din, tareekh, aur ek button. Koi naya rang ya bhaari animation nahi.
-- **Har likhai Hinglish mein, seedhi:** "Aane wale AITS din ka TEST copy. Asli din, rank aur leaderboard par koi asar nahi."
+- **Report seedhi Hinglish mein:** har problem ek-do line ki, gambhirta ke rang ke saath.
+- **App ka design jaisa hai waisa:** kuch naya nahi dikhega, sirf toota hissa juda hoga.
 
 ## Implementation phases
 
-### Phase 1: abhi (preview). Sirf yahi abhi banta hai.
-Har pocket alag hai. Ek pocket doosre ko nahi chhoota.
-- **Pocket 1: website ko jawab** (ek file). Ismein:
-  - C list ka haal
-  - B-2 ki zaroorat nahi
-  - B-1 (DNA se tags) ke liye haan
-  - "Aage ke AITS" ke liye upar ki 6 baatein
-  - Score 200 upload ke waqt logs dekhna
-- **Pocket 2: Wing Fire figure note**, owner page par (C-8).
-- **Pocket 3: "Aage ke AITS" patti + screen.** Yeh `06_TEST_PASS_AITS.md` GitHub par aane ke baad, website ke asli door padh kar hi banega. Ek bhi door andaze se nahi.
-- **Pocket 4: C-2 ki jaanch.** Mana ka message shabd-ba-shabd dikhta hai, retry par wahi key.
-- **Is phase mein nahi:** deploy, build, live par likhna.
+### Phase 1: abhi (preview + live website, TEST accounts). Sirf yahi abhi banta hai.
+- AITS → Matched → Misfire → Bloodline → Wing Fire: supply chain ki jaanch aur hisse-wise problem list.
+- App ki lene / dikhane wali kami ka sudhaar, hisse-wise, alag pocket mein.
+- Website ke liye ek jawab file.
+- **Is phase mein nahi:**
+  - koi supply machine
+  - High Chance
+  - deploy ya build
+  - owner ka number ya asli students
 
-### Phase 2: owner ke "deploy" ke baad (live)
-- **Deploy:** website (Aage ke AITS ke saath) aur app, phir nayi Android build.
-- **Owner:**
-  - 7004186276 par dono nishaan
-  - Score 200 banks upload, gallery pass, Live
-- **Owner aur main:** test karenge. Main kya jaanchunga:
-  - 7004186276 par patti, screen, aur ek TEST copy (owner ko batakar)
-  - Score 200 apne TEST accounts (…4281, …4282) se
-- **Mil kar:** website par shuru karo, phone par Resume karo, dono jagah ek hi score.
-- **Nishaan hatane ki jaanch:** patti aur copy band ho jaate hain.
-- Koi kami mile to chhota alag pocket, phir dobara deploy.
+### Phase 2: owner se poochh kar, aur owner ke kaam ke baad
+- **High Chance:** owner se poochh kar usi tareeke se jaanch. Website ka naya upload abhi deploy nahi hua.
+- **"Aage ke AITS":** owner kisi TEST account par dono nishaan lagaye, phir TEST copy ki supply ki jaanch.
+- **Live aur phone:** owner ke "deploy" ke baad sudhaar live, nayi Android build, aur asli phone par pictures, keyboard, notifications.
 
-### Phase 3: baad mein
-- iPhone (Apple keys, iOS build)
-- Score 200 ki rank aur Dream ginti
-- "Dost ko bulao"
-- Class 11 mock
-- Score 200 ka upload bhi asli machine se: sirf owner ke kehne par. Website ki salah abhi jaisa hai waisa rakhne ki hai.
+### Phase 3: asli din par
+- **9 Dec, AITS ka Day 1:** leaderboard, streak, 11:59 PM ka result.
+- **JEE Main ki pehli shift:** Matched ka apne aap aana.
+- **iPhone:** Apple keys aur iOS build.
 
 ## Assumptions
 
-- **9 Dec se pehle kisi aur ko kuch nahi dikhta.** Sirf us account ko jis par owner dono nishaan lagaye. Asli AITS schedule sabke liye 9 Dec se.
-- **Patti** Home par All India card (ya uski patti) ke theek neeche, sirf pass wale account par.
-- **Pehle ka idea chhod diya:** "series ka schedule us number ke liye pehle se shuru dikhana" ab nahi chahiye. Website ne alag copy ka saaf tareeka chuna hai. Isliye "schedule har account ka apna" wala pocket bhi hata diya.
-- **TEST copy** Dream meter, streak, My Tests aur leaderboard mein nahi ginti.
-- **Is number se kaun test karega:** owner aur main dono.
-  - Copy ka asli test owner khud denge.
-  - Main pehle sirf dekhunga, aur copy banana ya Start karna owner ko batakar hi.
-- **Score 200 ke banks** owner live par dobara daalenge. Tab tak har mock "Coming soon".
-- **BITSAT** app mein owner ka chhota baby-pink tab hi rehta hai.
+- **"Supply chain perfect hai na" ka matlab:** website → app ka server → phone → wapas website, har kadi bina kami ke. App mein sawaal ya paper banane wala kuch nahi banega.
+- **Live par:** website ka naya hissa (Aage ke AITS, Score 200) deploy ho chuka hai, aur Score 200 ke banks Live hain (owner ka jawab). High Chance ka naya upload aur website ke 1 Dec ke baaki sudhaar abhi sirf website preview par hain.
+- **TEST accounts …4281 / …4282 par** paper start karna, jawab dena, submit karna aur ek Weightage Precised Mock maangna theek hai. Misfire ka "Samajh gaya" bhi sirf inhi par badlega.
+- **7004186276 ko is phase mein nahi chhua jaayega.** Owner bhi isi se preview dekhte hain.
+- **Score 200 ka mock poora 180 minute nahi chalega:** zaroori sawaal jaanch kar jaldi Submit.
+- **Production app ka server andar se nahi dekha ja sakta:** sirf bahar se dikhne wale jawab, ya deploy-side jaanch.
+- **High Chance** ko Phase 1 mein chhua tak nahi jaayega.
 - **Kaam ke niyam wahi:**
   - chhote, alag pockets
   - purana kuch nahi tootta
   - database se kuch delete nahi
-  - website ka code, switch ya data nahi chhua jaata
-  - asli students ke account se kuch nahi likha jaata
   - owner ke "deploy" ke bina koi deploy ya build nahi
