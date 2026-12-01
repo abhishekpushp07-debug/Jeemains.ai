@@ -40,6 +40,7 @@
 @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
 @keyframes pulse-dot { 0% { box-shadow:0 0 0 0 rgb(255 45 63 / .6); } 70% { box-shadow:0 0 0 9px rgb(255 45 63 / 0); } 100% { box-shadow:0 0 0 0 rgb(255 45 63 / 0); } }
 @keyframes gem-float { 0%,100% { transform:translate(-50%,0); } 50% { transform:translate(-50%,-4px); } }
+@keyframes quiz-spin { to { transform:rotate(360deg); } }
 .feature-dark a:focus-visible,.feature-dark button:focus-visible { outline-color:#FFF; }
 :is(.a2-block,.score-card,.get-ready-card,.player-header).feature-dark,.results-page .score-card.feature-dark { background:var(--feature-bg); border-color:rgb(255 255 255 / .07); color:#FFF; }
 
@@ -79,8 +80,17 @@
  .bottom-tab:active svg { transform:scale(.88); }
  .bottom-tab.is-active { color:#FFF; }
  .bottom-tab span { white-space:nowrap; }
- .bottom-tab-rapid { position:relative; justify-content:flex-end; padding-bottom:12px; color:#7E9BFF; }
- .bottom-tab-rapid img { position:absolute; top:-30px; left:50%; width:44px; height:auto; transform:translateX(-50%); filter:drop-shadow(0 8px 14px rgb(37 99 235 / .5)); animation:gem-float 3.4s ease-in-out infinite; }
+ .bottom-tab-rapid { position:relative; justify-content:flex-end; padding-bottom:12px; color:#F5A524; }
+ .bottom-tab-rapid span { color:#F7A928; text-shadow:0 0 2px rgb(255 196 92 / .9),0 0 9px rgb(255 122 0 / .6); }
+ .bottom-tab-rapid .quiz-orb { position:absolute; top:-30px; left:50%; width:60px; height:60px; margin-left:-30px; display:grid; place-items:center; box-sizing:border-box; border-radius:50%; overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#173A9E 0%,#0C1E5E 58%,#06102F 100%); border:2px solid #4F74FF;
+  box-shadow:0 0 0 3px rgb(46 91 255 / .22),0 0 16px rgb(46 91 255 / .7),0 8px 20px rgb(0 0 0 / .35),inset 0 0 12px rgb(79 116 255 / .55); transition:transform .18s; }
+ .bottom-tab-rapid .quiz-orb img { width:29px; height:50px; filter:drop-shadow(0 0 4px rgb(150 185 255 / .85)); animation:quiz-spin 8s linear infinite; }
+ .bottom-tab-rapid:active .quiz-orb { transform:scale(.94); }
+}
+@media (max-width:340px) {
+ .bottom-tab-rapid .quiz-orb { top:-24px; width:52px; height:52px; margin-left:-26px; }
+ .bottom-tab-rapid .quiz-orb img { width:25px; height:43px; }
 }
 @media (max-width:640px) {
  .simple-header-actions .public-login-link { display:inline-flex!important; padding-inline:10px; font-weight:700; }
