@@ -1,8 +1,8 @@
-// BITSAT on the Score 200 page (the owner, 2 Dec 2026): a big folder card like WingFire's and Bloodline's, in baby
-// pink, with its own living mark: a rocket arrow streaks in on a flame trail, strikes the target's heart, the target
-// jolts and rings ripple out. "— Beyond JEE" on its tab. It opens BITSAT's own page (/exam/bitsat), as the tab did,
-// and is gone with BITSAT when the owner hides it on the website. With reduced motion (or a covered screen) the arrow
-// simply stands in the target.
+// BITSAT on the Score 200 page (the owner, 2 Dec 2026): a big folder card like WingFire's and Bloodline's, in royal
+// purple and gold ("Shaahi Baingani"), with its own living mark: a rocket arrow streaks in on a flame trail, strikes
+// the target's heart, the target jolts and gold rings ripple out. "— Beyond JEE" on its tab. It opens BITSAT's own page
+// (/exam/bitsat), as the tab did, and is gone with BITSAT when the owner hides it on the website. With reduced motion
+// (or a covered screen) the arrow simply stands in the target.
 import React, { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -18,9 +18,9 @@ import { Look } from "./tracks";
 
 const SLUG = "bitsat";
 const H = 216, TAB = 32;
-const PINK: Look = {
-  night: colors.custom_btNight, deep: colors.custom_btDeep, mid: colors.custom_btMid, bright: colors.custom_btBright, gold: colors.custom_s2Shine,
-  light: colors.custom_s2Shine, glow: colors.custom_btBright, line: colors.custom_btLine, action: colors.custom_btBright, onAction: colors.custom_s2Ink,
+const ROYAL: Look = {
+  night: colors.custom_btNight, deep: colors.custom_btDeep, mid: colors.custom_btMid, bright: colors.custom_btBright, gold: colors.custom_btGold,
+  light: colors.custom_btLight, glow: colors.custom_btBright, line: colors.custom_btLine, action: colors.custom_btGold, onAction: colors.custom_btInk,
 };
 
 // One strike every 3.2 s: flight (0–40 %), hit, the arrow stands, then fades and comes again.
@@ -53,8 +53,8 @@ function Arrow({ still }: { still: boolean }) {
     </SvgGradient></Defs>
     {still ? null : <Path d="M0 12 Q40 6 74 9 L74 15 Q40 18 0 12 Z" fill="url(#btTrail)" />}
     <Path d="M72 12 L84 4 L90 4 L82 12 L90 20 L84 20 Z" fill={colors.custom_btBright} />
-    <Path d="M80 10.6 L146 10.6 L146 13.4 L80 13.4 Z" fill={colors.custom_btInk} />
-    <Path d="M144 5 L160 12 L144 19 Z" fill={colors.custom_btInk} />
+    <Path d="M80 10.6 L146 10.6 L146 13.4 L80 13.4 Z" fill={colors.custom_btLight} />
+    <Path d="M144 5 L160 12 L144 19 Z" fill={colors.custom_btGold} />
   </Svg>;
 }
 
@@ -62,21 +62,22 @@ function Strike({ w }: { w: number }) {
   const still = useStill();
   const cx = Math.round(w * 0.78), cy = 70;
   return <View pointerEvents="none" style={styles.art}>
-    {/* A soft pink fold across the lower right, like the silk on the other two cards. */}
+    {/* A violet-to-gold silk fold across the lower right, like the silk on the other two cards. */}
     <Svg width={w} height={H - TAB} style={StyleSheet.absoluteFill}>
       <Defs><SvgGradient id="btFold" x1="0" y1="1" x2="1" y2="0">
-        <Stop offset="0" stopColor={colors.custom_s2Shine} stopOpacity={0} /><Stop offset="0.6" stopColor={colors.custom_s2Shine} stopOpacity={0.5} />
-        <Stop offset="1" stopColor={colors.custom_s2Shine} stopOpacity={0.15} />
+        <Stop offset="0" stopColor={colors.custom_btMid} stopOpacity={0} /><Stop offset="0.55" stopColor={colors.custom_btBright} stopOpacity={0.7} />
+        <Stop offset="1" stopColor={colors.custom_btGold} stopOpacity={0.85} />
       </SvgGradient></Defs>
-      <Path d={`M ${w * 0.3} ${H - TAB} C ${w * 0.52} ${(H - TAB) * 0.55} ${w * 0.72} ${(H - TAB) * 1.05} ${w} ${(H - TAB) * 0.4} L ${w} ${H - TAB} Z`} fill="url(#btFold)" />
+      <Path d={`M ${w * 0.3} ${H - TAB} C ${w * 0.52} ${(H - TAB) * 0.55} ${w * 0.72} ${(H - TAB) * 1.05} ${w} ${(H - TAB) * 0.4} L ${w} ${H - TAB} Z`} fill="url(#btFold)" opacity={0.5} />
+      <Path d={`M ${w * 0.55} ${H - TAB} C ${w * 0.7} ${(H - TAB) * 0.78} ${w * 0.84} ${(H - TAB) * 0.92} ${w} ${(H - TAB) * 0.7} L ${w} ${H - TAB} Z`} fill={colors.custom_btDeep} opacity={0.55} />
     </Svg>
     {still ? null : [0, 260].map(d => <Animated.View key={d} style={[styles.ripple, { left: cx - R, top: cy - R }, loop(RIPPLE, d)]} />)}
     <Animated.View testID="s200-bitsat-target" style={[styles.target, { left: cx - R, top: cy - R }, still ? null : loop(JOLT)]}>
       <Svg width={R * 2} height={R * 2}>
-        <Circle cx={R} cy={R} r={R - 1} fill={colors.custom_s2Shine} stroke={colors.custom_btBright} strokeWidth={2} />
-        <Circle cx={R} cy={R} r={R * 0.74} fill={colors.custom_btBright} />
-        <Circle cx={R} cy={R} r={R * 0.5} fill={colors.custom_s2Shine} />
-        <Circle cx={R} cy={R} r={R * 0.26} fill={colors.custom_btAccent} />
+        <Circle cx={R} cy={R} r={R - 1} fill={colors.custom_btGold} stroke={colors.custom_btLight} strokeWidth={1.5} />
+        <Circle cx={R} cy={R} r={R * 0.74} fill={colors.custom_btDeep} />
+        <Circle cx={R} cy={R} r={R * 0.5} fill={colors.custom_btGold} />
+        <Circle cx={R} cy={R} r={R * 0.26} fill={colors.custom_btBright} />
         <Circle cx={R} cy={R} r={R * 0.08} fill={colors.custom_s2Shine} />
       </Svg>
     </Animated.View>
@@ -90,7 +91,7 @@ function Strike({ w }: { w: number }) {
 }
 
 function Chip({ label, testID }: { label: string; testID?: string }) {
-  return <View style={styles.chip}><T testID={testID} w="bold" size={11.5} color={colors.custom_btInk} numberOfLines={1}>{label}</T></View>;
+  return <View style={styles.chip}><T testID={testID} w="bold" size={11.5} color={colors.custom_s2Ink} numberOfLines={1}>{label}</T></View>;
 }
 
 export function BitsatCard() {
@@ -105,21 +106,21 @@ export function BitsatCard() {
   return <Press testID="s200-bitsat" onPress={() => router.push(`/exam/${SLUG}` as any)} scaleTo={0.985}
     accessibilityLabel={`${name}. Beyond JEE. Chapter-wise mocks${tests ? `, ${tests} tests` : ""}.`}>
     <View style={styles.card} onLayout={e => setW(Math.round(e.nativeEvent.layout.width))}>
-      {w ? <><Folder w={w} h={H} look={PINK} tab={TAB} tabW={tabW} id="card-bitsat" /><Strike w={w} /></> : null}
+      {w ? <><Folder w={w} h={H} look={ROYAL} tab={TAB} tabW={tabW} id="card-bitsat" /><Strike w={w} /></> : null}
       <View pointerEvents="none" style={[styles.tab, { width: tabW || 150 }]}>
-        <T testID="s200-bitsat-tag" w="bold" size={12.5} color={colors.custom_btAccent} style={styles.tabWord} numberOfLines={1}>— Beyond JEE</T>
+        <T testID="s200-bitsat-tag" w="bold" size={12.5} color={colors.custom_btGold} style={styles.tabWord} numberOfLines={1}>— Beyond JEE</T>
       </View>
       <View pointerEvents="none" style={styles.body}>
-        <T w="bold" size={10} color={colors.custom_btInkSoft} style={styles.caps}>{name.toUpperCase()} · CHAPTER-WISE</T>
-        <T testID="s200-bitsat-title" w="regular" size={40} color={colors.custom_btInk} style={styles.title} numberOfLines={1} adjustsFontSizeToFit>{name}.</T>
-        <T w="semibold" size={13} color={colors.custom_btAccent} numberOfLines={1}>Chapter-wise mocks</T>
+        <T w="bold" size={10} color={colors.custom_s2Muted} style={styles.caps}>{name.toUpperCase()} · CHAPTER-WISE</T>
+        <T testID="s200-bitsat-title" w="regular" size={40} color={colors.custom_s2Ink} style={styles.title} numberOfLines={1} adjustsFontSizeToFit>{name}.</T>
+        <T w="semibold" size={13} color={colors.custom_btGold} numberOfLines={1}>Chapter-wise mocks</T>
       </View>
       <View pointerEvents="none" style={styles.foot}>
         <View style={styles.chips}>
           {tests ? <Chip testID="s200-bitsat-tests" label={`${tests} tests`} /> : null}
           {subjects ? <Chip label={`${subjects} subjects`} /> : null}
         </View>
-        <View style={styles.go}><Glyph name="arrow-right" size={20} color={colors.custom_s2Ink} stroke={2} /></View>
+        <View style={styles.go}><Glyph name="arrow-right" size={20} color={colors.custom_btInk} stroke={2} /></View>
       </View>
     </View>
   </Press>;
@@ -129,7 +130,7 @@ const styles = StyleSheet.create({
   card: { height: H },
   art: { position: "absolute", top: TAB, left: 0, right: 0, bottom: 0, overflow: "hidden", borderBottomRightRadius: 22 },
   target: { position: "absolute", width: R * 2, height: R * 2 },
-  ripple: { position: "absolute", width: R * 2, height: R * 2, borderRadius: R, borderWidth: 2, borderColor: colors.custom_btBright, opacity: 0 },
+  ripple: { position: "absolute", width: R * 2, height: R * 2, borderRadius: R, borderWidth: 2, borderColor: colors.custom_btGold, opacity: 0 },
   arrow: { position: "absolute", width: ARROW_W, height: ARROW_H, transformOrigin: "100% 50%" },
   aimed: { transform: [{ rotate: AIM }] },
   tipTurn: { width: ARROW_W, height: ARROW_H, transformOrigin: "100% 50%" },
@@ -140,6 +141,6 @@ const styles = StyleSheet.create({
   title: { letterSpacing: -1.2, lineHeight: 48 },
   foot: { position: "absolute", left: 22, right: 16, bottom: 16, flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: 10 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 6, flex: 1, paddingLeft: 10 },
-  chip: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: colors.custom_btGlass, borderWidth: 1, borderColor: colors.custom_btGlassLine },
-  go: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: colors.custom_btBright },
+  chip: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: colors.custom_s2Glass, borderWidth: 1, borderColor: colors.custom_s2GlassLine },
+  go: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: colors.custom_btGold },
 });
