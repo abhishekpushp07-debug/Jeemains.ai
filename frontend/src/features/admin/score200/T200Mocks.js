@@ -25,7 +25,7 @@ function MockCard({s,m,picked,toggle,onOpen,reload}){
 function AllBar({s,mocks,picked,setPicked,reload}){
  const [busy,setBusy]=useState(''),[res,setRes]=useState(null);
  const open=mocks.filter(m=>m.status!=='live').map(m=>m.mock),all=open.length>0&&open.every(n=>picked.includes(n));
- async function run(kind,path,body){setBusy(kind);try{const r=await post(`/admin/score200/${s}/all/${path}`,body);setRes(r);toast.success(r.message,{duration:8000});
+ async function run(kind,path,body){setBusy(kind);try{const r=await post(`/admin/score200/${s}/all/${path}`,body);setRes(r);toast.success(r.message);
    if(kind==='live')setPicked([]);reload();}catch(e){toast.error(e.message,{duration:10000});}finally{setBusy('');}}
  const spin=k=>busy===k&&<Loader2 size={14} className="spin"/>;
  return <div className="s2a-card s2a-all" data-testid="s2a-all">
@@ -46,6 +46,7 @@ export default function T200Mocks({s,refresh}){
  const load=useCallback(()=>api(`/admin/score200/${s}/mocks`).then(setD).catch(e=>toast.error(e.message)),[s]);
  useEffect(()=>{if(!open)load();},[load,open]);
  useEffect(()=>{setPicked([]);},[s]);
+ useEffect(()=>{if(d)setPicked(p=>p.filter(n=>d.mocks.some(m=>m.mock===n&&m.status!=='live')));},[d]);
  if(open)return <T200Gallery s={s} mock={open} onBack={()=>{setOpen(null);refresh();}}/>;
  if(!d)return <p><Loader2 size={15} className="spin"/> Mock aa rahe hain…</p>;
  if(!d.mocks.length)return <p className="ch-muted" data-testid="s2a-mocks-empty">Pehle "PDF aur Dry run" mein PDF lagaiye.</p>;

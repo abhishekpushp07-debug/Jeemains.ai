@@ -6,6 +6,9 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
+## Status — 2026-12-01 (17:30 UTC): Score 200 › Mocks aur Crop has the "sab ek saath" bar (Crop Pass for all eligible mocks, samples for all passed, Live for ticked / all), same gates as the single buttons. Preview only, NOT deployed. Details: CHANGELOG 2026-12-01 17:30.
+
+
 ## Status — 2026-12-01 (15:30 UTC): six pockets BUILT on the PREVIEW (isolated tests only; NOT deployed). Newest block.
 - TEST copy: `test_pass: true` + `result_release: 'immediate'` on paper/attempt/result; out of every ordinary list and count; "Back to Aage ke AITS" -> /test-pass.
 - Score 200 tags via /api/question-tags (skill = largest F01–F05, owner's choice).

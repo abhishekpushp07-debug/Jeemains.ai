@@ -102,6 +102,21 @@ async def all_bar(page, tag, pair):
     say(f'{tag}: Sab chuno ticks every not-Live mock', (await T('s2a-all-live').inner_text()).strip().endswith(f'({n})') and (await T('s2a-all-pick').inner_text()).strip() == 'Chunav hatao',
         await T('s2a-all-live').inner_text())
     await page.screenshot(path=f'{SS}/{page.viewport_size["width"]}_admin_all_bar.png')
+    # QA312: sticky only >=900 px, under the site header (not behind it); static on 390 px
+    await page.mouse.wheel(0, 1800)
+    await page.wait_for_timeout(600)
+    geo = await page.evaluate("""() => { const b = document.querySelector('[data-testid="s2a-all"]'); const r = b.getBoundingClientRect();
+      let hb = 0; for (const el of document.querySelectorAll('header, nav, [class*="header"], [class*="topbar"]')) { const cs = getComputedStyle(el);
+        if ((cs.position === 'fixed' || cs.position === 'sticky') && !b.contains(el) && !el.contains(b)) { const q = el.getBoundingClientRect(); if (q.top <= 1 && q.height > 0 && q.height < 200) hb = Math.max(hb, q.bottom); } }
+      return {pos: getComputedStyle(b).position, top: Math.round(r.top), bottom: Math.round(r.bottom), header: Math.round(hb), y: Math.round(scrollY)}; }""")
+    print(f'QA312 {tag} bar geometry after scroll', geo)
+    if page.viewport_size['width'] >= 900:
+        say(f'{tag}: bar sticky under the header, not behind it', geo['pos'] == 'sticky' and geo['header'] - 1 <= geo['top'] <= geo['header'] + 30, geo)
+    else:
+        say(f'{tag}: bar not sticky on phone (scrolled away)', geo['pos'] != 'sticky' and geo['bottom'] < geo['header'] + 5, geo)
+    await page.screenshot(path=f'{SS}/{page.viewport_size["width"]}_admin_all_bar_scrolled.png')
+    await page.mouse.wheel(0, -4000)
+    await page.wait_for_timeout(400)
     await T('s2a-all-pick').click()
     say(f'{tag}: Chunav hatao clears', (await T('s2a-all-live').inner_text()).strip().endswith('(0)'))
     await T('s2a-all-samples').click()

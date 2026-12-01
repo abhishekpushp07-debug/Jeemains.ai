@@ -1,3 +1,6 @@
+## 2026-12-01 (17:30 UTC): Score 200 "sab ek saath" bar DONE on the PREVIEW (not deployed). After `deploy`: on live, Score 200 › Mocks aur Crop → "Sab ka Crop check Pass" → "Pass walon ke Samples banao" → tick / "Sab chuno" → "Chune hue Live karo"; then the series switch Live as before.
+
+
 ## 2026-12-01 (15:30 UTC): six pockets DONE on the PREVIEW (not deployed): TEST copy marks + exclusions + back link, Score 200 tags, app reply 07, High Chance's own PDF upload. Next:
 - P0: owner writes `deploy`; then on live: Admin → Students → 7004186276 "Test account lagao" + "Aage ke AITS"; High Chance → subject → "PDF upload karo" with the real PDFs → "List mein jodo".
 - P0: owner presses Save to GitHub so the app reads handoff/website_to_app/06_TEST_PASS_AITS.md and 07_JAWAB_1DEC.md.

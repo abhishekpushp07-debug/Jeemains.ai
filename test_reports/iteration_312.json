@@ -1,0 +1,37 @@
+{
+  "summary": "Iteration 312 QA of the Score 200 'sab ek saath' bar (crop-pass-all, samples-all, live-chosen). I ran one suite at a time through tests/runners/solo.sh, using isolated tejas_isolated_* DBs only. I never touched the preview DB or real accounts and did not deploy. Results: t200_all312.py 36/36 on the real Bloodline PDF. Regression t200_iso306.py 55/55. My new add-on t200_all312_qa.py 13/15: reviewer staff gets 403 on all 3 routes; a Live mock is listed as already passed; Wapas lo keeps crop_passed and ready; Live again through all/live reuses paper r1. The 2 failures come from racing double taps (see minor issues). Browser walk t200_ui.sh 62/63 after the final CSS change, on desk and 390 px. I added a sticky-geometry check to the walk and it found that on desktop the bar sticks at top 72px while the site header ends at 77px, so about 5px of the bar's top (border and rounded corners) sits behind the header. The text and buttons stay visible. On 390 px the bar is static and scrolls away (it does not cover the header), and there is no horizontal overflow at either size.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/score200/{series}/all/crop-pass", "issue": "Two taps fired at the same moment (e.g. two tabs) both pass all 24 mocks. Result: 48 audit rows 'pass (sab ek saath)' instead of 24, and a doubled crop_log. The guard update_one({_id, fp}) does not stop this because fp is unchanged; adding 'crop_passed': {'$ne': True} or 'crop_pass.fp': {'$ne': fp} to the filter would fix it. The data stays correct (same fp)."},
+      {"endpoint": "POST /api/admin/score200/{series}/all/live", "issue": "Two taps at the same moment on [1,2,3] both answer '3 mock Live ho gaye' and write 6 'Score 200 mock live' audit rows instead of 3. Papers are NOT duplicated (deterministic id s200-bl-0N-r1 plus upsert), so there is no data damage; only the audit and the message are doubled. A conditional status flip (update_one({_id, status: {$ne:'live'}})) would fix it. The single Live route likely has the same race (older code)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AllBar sticky (score200.css line 117)", "issue": "At >=900 px the bar sticks at top:72px but the site header bottom measures 77px (1920 wide). About 5px of the bar's top border and rounded corners hide behind the header. Use top:~80px or the header-height variable.", "selector": "[data-testid=s2a-all]", "priority": "LOW"},
+      {"component": "T200Mocks picked state", "issue": "If a ticked mock is made Live with its single 'Live karo' button, it stays in picked: its checkbox is disabled but still checked, and 'Chune hue Live karo (n)' still counts it. The server then reports it as 'pehle se Live'. Removing Live mocks from picked after reload would fix this.", "selector": "[data-testid^=s2a-mock-pick-]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mocks aur Crop bar (desk + 390)", "issues": ["The sonner success toast (8 s) shows at top-center and covers the 'Sab chuno' and 'Chune hue Live karo' buttons of the sticky bar while it is shown. The result line s2a-all-result already says the same thing. Cosmetic only."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/t200_all312.py", "/app/backend/tests/t200_all312_qa.py", "/app/backend/tests/t200_iso306.py", "/app/backend/tests/ui_t200_306.py", "/root/p2/qa312_all.log", "/root/p2/qa312_iso.log", "/root/p2/qa312_qa.log", "/root/p2/ui306.log"],
+  "action_items": [
+    "Change .s2a-all sticky top so it clears the 77px site header at >=900 px (e.g. top:80px), then re-run t200_ui.sh. The new geometry check 'bar sticky under the header' must pass.",
+    "Optional: make crop_pass_all's update filter exclude already-passed mocks and make live_many/go_live flip status conditionally, so racing taps do not double the audit rows or the messages. Then re-run t200_all312_qa.py (should be 15/15).",
+    "Optional: drop Live mocks from picked after reload in T200Mocks."
+  ],
+  "critical_code_review_comments": [
+    "crop_pass_all, samples_all and live_many correctly reuse refresh_mocks, the CROP_WAIT-only rule and the go_live gate. Mocks with held items or missing pictures are told why and never passed over. Nothing goes Live from a Pass.",
+    "samples_all runs synchronously (~8 s for 23 mocks) inside the request. That is fine at the current size, but there is no single-flight lease, so two taps run it twice (replace_by_mock, so no harm beyond CPU).",
+    "The Chosen model correctly rejects [], 0, 25, extra keys and a missing body (422). Duplicates collapse through sorted(set())."
+  ],
+  "updated_files": ["/app/backend/tests/t200_all312_qa.py (new)", "/app/backend/tests/ui_t200_306.py (added sticky/not-sticky geometry check plus a scrolled screenshot inside all_bar)"],
+  "success_rate": {"backend": "104/106 (98%): 36/36 + 55/55 + 13/15 (the 2 failures are racing-tap audit doubling)", "frontend": "62/63 (98%)"},
+  "seed_data_creation": "None in the preview DB. Isolated DBs only: the t200_all312 and t200_all312_qa DBs are kept and listed in /root/p2/kept_test_dbs.txt; the UI bridge dropped its own DB.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run one suite at a time: cd /app/backend && setsid nohup bash tests/runners/solo.sh python -u tests/<suite>.py > log & , then poll. t200_all312_qa.py takes ~4 min and needs the real PDF in /root/p2/t200src. The UI walk now prints a 'QA312 ... bar geometry after scroll' line. Desk expects pos sticky and header-1 <= top <= header+30. Mob expects static and scrolled away. Screenshots are in /app/.screenshots/ui306/*_admin_all_bar(_scrolled).png."
+}

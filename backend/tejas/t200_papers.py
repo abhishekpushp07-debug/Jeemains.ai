@@ -134,9 +134,12 @@ async def crop_pass_all(series, note, actor):
             skipped.append({'mock': m['mock'], 'why': ' '.join(other)})
             continue
         entry = {'fp': m['fp'], 'by': actor, 'at': now(), 'note': note[:500], 'ok': True, 'all': True}
-        got = await col('mocks').update_one({'_id': m['_id'], 'fp': m['fp']}, {'$set': {'crop_pass': entry}, '$push': {'crop_log': entry}})
+        got = await col('mocks').update_one({'_id': m['_id'], 'fp': m['fp'], 'crop_pass.fp': {'$ne': m['fp']}},
+                                            {'$set': {'crop_pass': entry}, '$push': {'crop_log': entry}})
         if got.modified_count:
             passed.append(m['mock'])
+        elif await col('mocks').count_documents({'_id': m['_id'], 'crop_pass.fp': m['fp']}):
+            already.append(m['mock'])  # a second tap at the same moment passed it first
         else:
             skipped.append({'mock': m['mock'], 'why': 'Abhi badla, dobara dabaiye.'})
     await refresh_mocks(series)
@@ -174,8 +177,9 @@ async def go_live(series, mock, on, actor, fresh=True):
         await col('mocks').update_one({'_id': m['_id']}, {'$set': {'paper_id': pid, 'paper_rev': rev, 'paper_fp': m['fp']}})
     else:
         await papers.update_one({'id': pid}, {'$set': {'open': True}})
-    await col('mocks').update_one({'_id': m['_id']}, {'$set': {'status': 'live', 'note': '', 'changed_at': now(), 'changed_by': actor, 'live_at': now()}})
-    return {'message': f'Mock {mock:02d} Live ho gaya.', 'paper_id': pid}
+    flip = await col('mocks').update_one({'_id': m['_id'], 'status': {'$ne': 'live'}},
+                                         {'$set': {'status': 'live', 'note': '', 'changed_at': now(), 'changed_by': actor, 'live_at': now()}})
+    return {'message': f'Mock {mock:02d} Live ho gaya.', 'paper_id': pid, 'flipped': bool(flip.modified_count)}
 
 
 async def live_many(series, mocks, actor):
@@ -190,9 +194,14 @@ async def live_many(series, mocks, actor):
             already.append(n)
         else:
             try:
-                live.append({'mock': n, 'paper_id': (await go_live(series, n, True, actor, fresh=False))['paper_id']})
+                got = await go_live(series, n, True, actor, fresh=False)
             except ValueError as e:
                 skipped.append({'mock': n, 'why': str(e)})
+                continue
+            if got['flipped']:
+                live.append({'mock': n, 'paper_id': got['paper_id']})
+            else:
+                already.append(n)  # a second tap at the same moment made it Live first
     return {'live': live, 'skipped': skipped, 'already': already}
 
 

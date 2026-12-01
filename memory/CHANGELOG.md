@@ -1,3 +1,11 @@
+## 2026-12-01 (17:30 UTC) — Score 200 "sab ek saath" bar (preview only, NOT deployed)
+- Owner's ask: one button to Pass every crop check, one to make samples for every passed mock, one to Live one or many at once (tick + "Sab chuno"), no confirm.
+- Super Admin › Score 200 › Mocks aur Crop: bar s2a-all (counts; "Sab ka Crop check Pass"; "Pass walon ke Samples banao"; "Sab chuno"/"Chunav hatao"; "Chune hue Live karo (n)"; result line) + a tick box on every mock card (disabled when Live). Sticky under the header only >= 900 px (top 84px).
+- Server (owner only, 409 without a PDF): POST /api/admin/score200/{series}/all/crop-pass {note} — passes only mocks whose ONLY wait is the crop check (held/unresolved/pictures pending are told, never passed over), bound to each mock's fingerprint, race-safe; POST /all/samples — 5 samples for every crop-passed mock on one pool read (422 if none passed); POST /all/live {mocks:[1..24]} — each through the same go_live gate (one refresh), not-ready told why, already-Live listed, race-safe conditional flip (go_live now returns `flipped`). One audit row per mock.
+- Files: t200_papers.py (CROP_WAIT, crop_pass_all, go_live fresh/flipped, live_many, samples rows_pool, samples_all), t200_admin.py (AllNote, Chosen, 3 routes + contracts), T200Mocks.js, score200.css.
+- Tests (isolated, one at a time): t200_all312 36/36 on the real Bloodline PDF (crop-pass-all 0.4 s, samples-all 8.2 s for 23 mocks, all 5/5), testing agent t200_all312_qa 13/15 -> race fixes -> 15/15, t200_all312 36/36 again, t200_iso306 55/55, browser t200_ui.sh 62/63 -> sticky offset fixed -> 63/63 (desk + 390 px). Report /app/test_reports/iteration_312.json.
+
+
 ## 2026-12-01 (15:30 UTC) — Six pockets: TEST copy marks, Score 200 tags, app reply, High Chance's own PDF upload (preview only, NOT deployed)
 - Pocket 1: a TEST copy's paper (GET /api/my/sets/{id}), attempt (start, GET /api/attempts/{id}) and result carry `test_pass: true` + `result_release: 'immediate'`; no other paper has the key.
 - Pocket 2: TEST copy attempts (and their Mistake retry) stay out of /api/attempts, My Tests, exam history, Misfire, Dream meter, class stats, series history and streak; the result opens from /test-pass.
