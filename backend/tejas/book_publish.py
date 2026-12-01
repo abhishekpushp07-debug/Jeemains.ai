@@ -480,6 +480,11 @@ async def publish_ready(book,token,raw,only_mid=None):
             w=day_window(mock.series_date,cfg);start=w['opens_at']
             data.update(series_id=cfg['id'],series_date=mock.series_date,series_window=w,series_import=True,start_at=start,end_at=w['closes_at'],competition=False)
             if cfg.get('pattern'):data['series_pattern']={**cfg['pattern'],'count':len(questions)}
+        elif dest and dest.get('high_chance'):
+            # High Chance's own PDF: a private test only the owner can open, in no section and no list; its questions join High Chance on the owner's tap.
+            actor=await principal(book)
+            data.update(high_chance_upload=dest['high_chance'],qa_only=True,audience='restricted',competition=False,
+                        allowed_phones=[actor['phone']] if actor.get('phone') else [],allowed_emails=[actor['email']] if actor.get('email') else [])
         elif dest:
             from .structure import next_order
             if 'catalog_base' not in book.payload:book.payload['catalog_base']=(dest.get('replace_order') or await next_order(dest['section_id']))-1

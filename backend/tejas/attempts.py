@@ -130,6 +130,9 @@ async def expire(a):
     return await hydrate(a)
 
 
+TEST_COPY = {'test_pass': True, 'result_release': 'immediate'}  # an "Aage ke AITS" TEST copy: a practice paper, its result opens at once
+
+
 def attempt_view(a, public=None):
     fields = [
         "id",
@@ -161,6 +164,7 @@ def attempt_view(a, public=None):
         "questions": public if public is not None else [delivered(q) for q in a["questions"]],
         "server_now": a.get('_database_now', now()),
         "count": len(a["questions"]),
+        **(TEST_COPY if a.get('test_pass') else {}),
     }
 
 
@@ -184,7 +188,7 @@ async def my_set(id: str, u=Depends(current)):
     s = await get(sets, id)
     if s["status"] != "published" or not permitted(s, u, at=await database_now()) or await hidden_from(s, u):
         raise HTTPException(404, "This set is not available to your account.")
-    return {**summary(s), 'catalog_path': await path_for(s)}
+    return {**summary(s), 'catalog_path': await path_for(s), **(TEST_COPY if s.get('test_pass') else {})}
 
 
 PREFLIGHT_FAILED = {400: 'no_questions', 403: 'not_allowed', 404: 'not_available', 409: 'not_open_now', 422: 'invalid', 429: 'too_many'}
@@ -325,6 +329,8 @@ async def start(id: str, data: Start, u=Depends(current)):
             from .live_series import set_window
             a['competition_end'] = set_window(s)['closes_at']
             a['competition_ranked'] = False
+    if s.get('test_pass'):
+        a['test_pass'] = True  # counted nowhere: its result opens only from the "Aage ke AITS" page
     if s.get('competition') and not preview:
         a['competition_end'] = s['end_at']
         a['competition_ranked'] = u.get('role') == 'student' and u.get('access_type') == 'unverified_phone'
@@ -366,7 +372,7 @@ async def start(id: str, data: Start, u=Depends(current)):
 @router.get("/attempts")
 async def history(page: int = 1, u=Depends(current)):
     fields = {k: 1 for k in ("id", "set_id", "title", "exam", "mode", "version", "rules", "started_at", "deadline", "status", "submitted_at", "receipt", "reason", "summary", "profile", "count", "grading_status", "competition_end", "series_id")}
-    data = await attempts.find({"user_id": u["id"]}, {"_id": 0, **fields, '_database_now': EPOCH_NOW}).sort("started_at", -1).skip((max(1, min(page, 10000)) - 1) * 20).limit(20).to_list(20)
+    data = await attempts.find({"user_id": u["id"], 'test_pass': {'$ne': True}}, {"_id": 0, **fields, '_database_now': EPOCH_NOW}).sort("started_at", -1).skip((max(1, min(page, 10000)) - 1) * 20).limit(20).to_list(20)
     for a in data:
         t = a.pop('_database_now')
         if a["status"] == "active" and a["deadline"] and t >= a["deadline"]:

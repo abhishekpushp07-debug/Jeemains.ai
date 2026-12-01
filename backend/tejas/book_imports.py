@@ -12,6 +12,7 @@ from .book_cuts import slot
 from .book_replace import replaced_bytes
 
 router=APIRouter(prefix='/api',tags=['Source-first book publishing'])
+HC_LAYOUTS=('jee-main:chapters','jee-main:mocks')  # a High Chance PDF is read like a JEE Main chapter-wise or mock-wise PDF
 
 
 async def dispatch(book,bg):
@@ -32,10 +33,20 @@ async def listing(u=Depends(owner)):
 async def create(body:UploadInput,bg:BackgroundTasks,u=Depends(owner)):
     if not body.filename.lower().endswith('.pdf'):raise HTTPException(422,'Choose a PDF book.')
     if body.release_at and body.release_at<=await database_now():raise HTTPException(422,'Choose a future schedule or immediate publication.')
+    hc,subject=body.high_chance,body.subject
+    if hc:
+        # High Chance's own PDF: the same machine reads and cuts it; its tests stay private to High Chance (never in any student list).
+        from .high_chance import SUBJECTS as HC_SUBJECTS
+        if hc not in HC_SUBJECTS:raise HTTPException(422,'High Chance ka subject chuniye.')
+        if body.section_id not in HC_LAYOUTS:raise HTTPException(422,'High Chance mein Chapter-wise ya Mock-wise PDF chuniye.')
+        if body.replace_ids or body.replace_all or body.year or body.paper or body.release_at or body.competitive or body.closes_at:
+            raise HTTPException(422,'High Chance ki PDF sirf padhi aur kaati jaati hai. Time, badalna ya paper yahan nahi chunte.')
+        subject=hc if body.section_id=='jee-main:chapters' else ''
+    place=f"high-chance:{hc.lower()}:{body.section_id.split(':')[1]}" if hc else body.section_id
     id=identity('book',u['id'],body.sha256,body.edition.strip());again=False
     # A copy sent while an earlier one was being deleted for good has its own identity: the same PDF in the same type is still that one upload.
     twin=await db.tejas_books.find_one({'owner_id':u['id'],'payload.again':True,'removed':False,'archived':{'$ne':True},'payload.sha256':body.sha256,
-        'payload.edition':{'$in':[body.edition,body.edition.strip()]},'payload.destination.section_id':body.section_id},{'_id':1})
+        'payload.edition':{'$in':[body.edition,body.edition.strip()]},'payload.destination.section_id':place},{'_id':1})
     if twin:id=twin['_id']
     # The same PDF may go to another section, or come back after its first copy moved to the Library.
     while (existing:=await db.tejas_books.find_one({'_id':id})):
@@ -44,7 +55,7 @@ async def create(body:UploadInput,bg:BackgroundTasks,u=Depends(owner)):
             id=identity(id,'again',existing['deleting']['at']);again=True;continue
         book=Book.from_mongo(existing)
         if book.removed:raise HTTPException(409,'This PDF was uploaded before and its access was removed, so it cannot be imported again.')
-        same=(book.payload.get('destination') or {}).get('section_id')==body.section_id
+        same=(book.payload.get('destination') or {}).get('section_id')==place
         if not existing.get('archived') and same:
             if book.state=='failed':
                 # The same PDF chosen again after a failure carries on from its saved pages instead of doing nothing.
@@ -61,19 +72,22 @@ async def create(body:UploadInput,bg:BackgroundTasks,u=Depends(owner)):
             await db.tejas_books.update_one({'_id':id,'archived':True},[{'$set':{'paused':{'$ifNull':['$paused_before_archive',False]}}},{'$unset':['archived','archived_at','paused_before_archive']}])
             await audit(u['id'],'Book upload resumed',id,'Half-sent copy taken back from the Library')
             return await book_view(await load_book(id,u))
-        id=identity(id,'next',body.section_id)
+        id=identity(id,'next',place)
     from .structure import destination, mark_replacing
     replace=['all'] if body.replace_all else body.replace_ids
     dest=await destination(body.section_id,('list','chapters'),replace,body.year,body.paper.model_dump() if body.paper else None)
+    if hc:
+        from .high_chance import SHORT as HC_SHORT
+        dest.update(section_id=place,section_name='High Chance · '+HC_SHORT[hc],section_slug='high-chance',high_chance=hc)
     extra={}
     if dest['layout']=='chapters':
         # Chapter-wise PDF: every chapter becomes its own test; subject read from the PDF unless chosen here.
         from .chapter_reader import match_subject
         allowed=(await db.tejas_catalog_exams.find_one({'_id':dest['exam_slug']},{'subjects':1}) or {}).get('subjects') or []
-        extra={'chapters':True,'subject':match_subject(body.subject,allowed)}
-        if body.subject and not extra['subject']:raise HTTPException(422,'Choose one of this exam’s subjects, or Read from the PDF.')
-    elif body.subject:raise HTTPException(422,'A subject is chosen only for chapter-wise PDFs.')
-    book=Book(id=id,owner_id=u['id'],created_at=now(),updated_at=now(),payload=body.model_dump(exclude={'replace_ids','replace_all','year','subject','paper'})|{'auto_publish':False,'destination':dest,'rights_attested_at':now(),'rights_attested_by':u['id'],'cut_engine':True}|extra|({'again':True} if again else {}))
+        extra={'chapters':True,'subject':match_subject(subject,allowed)}
+        if subject and not extra['subject']:raise HTTPException(422,'Choose one of this exam’s subjects, or Read from the PDF.')
+    elif subject:raise HTTPException(422,'A subject is chosen only for chapter-wise PDFs.')
+    book=Book(id=id,owner_id=u['id'],created_at=now(),updated_at=now(),payload=body.model_dump(exclude={'replace_ids','replace_all','year','subject','paper','high_chance'})|{'auto_publish':bool(hc),'destination':dest,'rights_attested_at':now(),'rights_attested_by':u['id'],'cut_engine':True}|extra|({'again':True} if again else {}))
     try:await db.tejas_books.insert_one(book.to_mongo())
     except DuplicateKeyError:return await book_view(await load_book(id,u))
     await mark_replacing(dest,body.title)

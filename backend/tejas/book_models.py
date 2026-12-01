@@ -30,6 +30,7 @@ class UploadInput(Input):
     year: int | None = Field(default=None, ge=1990, le=2100)
     subject: str = Field(default='', max_length=40)
     paper: AttemptPaper | None = None
+    high_chance: str = Field(default='', max_length=40)
 
     @model_validator(mode='after')
     def schedule(self):

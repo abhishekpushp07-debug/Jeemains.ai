@@ -41,7 +41,7 @@ async def hints_for(set_id):
 
 async def record(a, t=None, touch=True):
     """Keep this student's first released attempt on the paper as short codes. Safe to call again. Returns the class id."""
-    if a.get('mode') not in MODES or a.get('status') != 'completed' or not a.get('ledger') or a.get('test_kind') in ('choice', 'misfire', 'high_chance', 'matched', 'score200'):
+    if a.get('mode') not in MODES or a.get('status') != 'completed' or not a.get('ledger') or a.get('test_pass') or a.get('test_kind') in ('choice', 'misfire', 'high_chance', 'matched', 'score200'):
         return None
     if a.get('competition_end', 0) > (now() if t is None else t):
         return None

@@ -1,4 +1,6 @@
 """TEST-ONLY iteration 308: High chance takes its questions from tests the main upload machine (Library) built.
+SUPERSEDED (1 Dec, Pocket 6, owner's choice): High Chance now lists and joins only tests made from its own PDFs (tests/hc_upload311.py);
+the "any machine-built JEE Main test" checks below describe the old behaviour on purpose and are expected to fail now.
 A machine-built JEE Main test (book_import_id) lists per subject, "List mein jodo" adds its questions once each, stale revision,
 other exams and hand-made tests refused; the old upload door still adds (shared code path). Isolated test DB, storage in memory.
 Run: cd /app/backend && bash tests/runners/solo.sh python -u tests/hc_machine308.py

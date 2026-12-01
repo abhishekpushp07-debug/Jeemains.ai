@@ -34,7 +34,7 @@ def scaled(exam, raw, top):
 
 async def released_attempts(uid, extra=None, limit=200):
     t = await database_now()
-    query = {'user_id': uid, 'status': 'completed', 'summary': {'$ne': None}, 'mode': {'$ne': 'preview'}, **(extra or {})}
+    query = {'user_id': uid, 'status': 'completed', 'summary': {'$ne': None}, 'mode': {'$ne': 'preview'}, 'test_pass': {'$ne': True}, **(extra or {})}
     rows = await attempts.find(query, FIELDS).sort([('submitted_at', -1)]).limit(limit).to_list(limit)
     return [a for a in rows if not answers_sealed(a, t) and (a.get('summary') or {}).get('maximum')]
 

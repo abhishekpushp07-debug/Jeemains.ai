@@ -3,7 +3,8 @@ by the address printed on it and the same three locks as its level (subject, MCQ
 (a level reaches students through the analysis only). 404 = nothing to show: the owner's switch "Tags students ko" is Off (as it starts),
 the paper is not a JEE Main All India, chapter-wise or student-made paper, its All India day's result is not out yet, or no question has a card.
 A paper a student made (Student Choice, Misfire Mock, High chance) answers under its own id with the tags its questions have today, joined
-by what each was copied from; a High chance question's own tag comes from its tags sheet. Up to 2 highlight cards a paper, from the published
+by what each was copied from; a High chance question's own tag comes from its tags sheet. A Score 200 paper (original or weightage) answers
+with its bank's tags (Bloodline DNA Excel, Wing Fire source text, as applied at "Lagao"). Up to 2 highlight cards a paper, from the published
 Matched shifts its questions matched. A source ("AITS Mock 04 · Q 68") is shown only for a mock whose All India day's result is out.
 Reads only; writes nothing."""
 import re
@@ -201,6 +202,32 @@ async def matched_paper(set_id):
     return await answer(items, 0)
 
 
+async def score200_paper(set_id, with_tags=True):
+    """([items], when the bank was last applied) for a Score 200 paper; None for any other id. topic / subtopic / concept = the item's
+    primary chapter / topic / subtopic, type = its question style, skill = the largest of F01-F05, source = the bank's name."""
+    from .choice import papers
+    p = await papers.find_one({'id': set_id, 'test_kind': 'score200'}, {'_id': 0, 'items.token': 1, 'items.qid': 1, 'score200.series': 1})
+    if not p:
+        return None
+    series = (p.get('score200') or {}).get('series') or ''
+    rows = [i for i in (p.get('items') or [])[:MAX_QUESTIONS] if i.get('token') and i.get('qid')]
+    if not with_tags or not rows:
+        return [], 0
+    from .t200_read import NAME
+    got = {d['qid']: d async for d in db.tejas_t200_items.find({'_id': {'$in': [f"{series}:{i['qid']}" for i in rows]}},
+                                                                {'_id': 0, 'qid': 1, 'primary': 1, 'style': 1, 'skill': 1})}
+    items = []
+    for i in rows:
+        d = got.get(i['qid']) or {}
+        pr = d.get('primary') or {}
+        t = {'topic': short(pr.get('chapter')), 'subtopic': short(pr.get('topic')), 'concept': short(pr.get('subtopic')),
+             'type': short(d.get('style')), 'skill': short(d.get('skill')), 'source': NAME.get(series, '') if d else ''}
+        if any(t.values()):
+            items.append({'question_id': i['token'], 'tags': {k: v for k, v in t.items() if v}})
+    bank = await db.tejas_t200_banks.find_one({'_id': series}, {'_id': 0, 'applied_at': 1}) or {}
+    return items, int(bank.get('applied_at') or 0)
+
+
 def forget():
     _cache.clear()
 
@@ -216,7 +243,8 @@ async def tags_of(set_id: str = Path(pattern=r'^[A-Za-z0-9_-]{3,80}$')):
         if s:
             found = await answer(*await card_items([(q['id'], q['id']) for q in (s.get('questions') or [])[:MAX_QUESTIONS] if q.get('id')], key[1]))
         else:
-            found = await answer(*made) if made is not None else await matched_paper(set_id)
+            s2 = None if made is not None else await score200_paper(set_id, key[1])
+            found = await answer(*made) if made is not None else await answer(*s2) if s2 is not None else await matched_paper(set_id)
         hit = (time.monotonic() + TTL, found)
         if len(_cache) > 500:
             _cache.clear()

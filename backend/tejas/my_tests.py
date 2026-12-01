@@ -165,7 +165,7 @@ async def my_tests(tab: Literal['progress', 'saved', 'completed'] = 'progress', 
     t = await database_now()
     active = {'status': 'active', '$or': [{'deadline': 0}, {'deadline': {'$gt': t}}]}
     expired = {'status': 'active', 'deadline': {'$gt': 0, '$lte': t}}
-    base = {'user_id': u['id'], 'mode': {'$ne': 'preview'}}
+    base = {'user_id': u['id'], 'mode': {'$ne': 'preview'}, 'test_pass': {'$ne': True}}
     counts = {'progress': await attempts.count_documents({'$and': [base, active]}),
               'completed': await attempts.count_documents({'$and': [base, {'$or': [{'status': 'completed'}, expired]}]}),
               'saved': await saved.count_documents({'user_id': u['id']})}

@@ -52,6 +52,7 @@ def available(user=None, exam="", search=""):
         "series_import": {"$ne": True},
         "archived": {"$ne": True},
         "test_pass": {"$exists": False},
+        "high_chance_upload": {"$exists": False},
         "$and": [
             {'$or': [{'start_at': {'$exists': False}}, {'$expr': {'$lte': ['$start_at', EPOCH_NOW]}}]},
             {'$or': [{'end_at': {'$exists': False}}, {'$expr': {'$gt': ['$end_at', EPOCH_NOW]}}]},

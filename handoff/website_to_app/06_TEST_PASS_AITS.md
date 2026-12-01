@@ -19,10 +19,11 @@ Sab ke liye phone login wala `Authorization` chahiye, jaise baaki student calls 
 | `POST /api/admin/students/{id}/test-pass` | Sirf Owner | Pass lagao (pehle test account hona zaroori, warna 409) |
 | `DELETE /api/admin/students/{id}/test-pass` | Sirf Owner | Pass hatao |
 
-- `state`: `upcoming` (aane wala), `live`, `closed` (website ke `phase()` jaisa). Copy sirf `upcoming` + `ready: true` din ki banti hai.
+- `state`: website ke `phase()` ki 5 halatein: `upcoming` (aane wala din), `live` (aaj live), `start_closed` (start band), `ended` (khatam), `archive` (practice). Copy sirf `upcoming` + `ready: true` din ki banti hai.
 - `ready: false` → "Paper abhi nahi laga" dikhao, button nahi.
 - `copy_id` hai → seedha `/sets/{copy_id}` kholo. Nahi hai → `POST` karo, mila `set_id` kholo. Dobara `POST` karne par wahi copy milti hai (paper badla ho to nayi).
-- `attempt`: `{id, status, deadline, score, maximum}` ya `null`. `in_progress` → "Resume", `completed` → "Result".
+- `attempt`: `{id, status, deadline, score, maximum}` ya `null`. `active` → "Resume", `completed` → "Result".
+- Copy ke paper, attempt aur result mein `"test_pass": true` aur `"result_release": "immediate"` aata hai. Copy ka attempt kahin nahi ginta (My Tests, Dream meter, Misfire, series history, streak, class). Poora jawab `07_JAWAB_1DEC.md` mein.
 - Paper shuru karna, jawab, submit, result, solution: **wahi purane door** (`/api/sets/{id}`, `/api/attempts/...`), koi naya kaam nahi.
 - Jo account pass wala nahi hai, uske liye `GET`/`POST` ka jawab **404** "Yeh page sirf owner ke test account ke liye hai." App ko tab yeh screen ya button dikhana hi nahi chahiye.
 

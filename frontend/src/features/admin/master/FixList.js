@@ -22,7 +22,7 @@ export function FixItems({tab}){
  if(!items.length)return <><Rereading items={data.rereading}/><p className="admin-empty" data-testid={'fix-empty-'+tab}>{tab==='ready'?'Abhi kuch intezaar mein nahi hai. Naye mock poore hote hi yahan aayenge.':'Kuch fix nahi karna. Har upload ya likha hua mock poora hai.'}</p></>;
  return <><Rereading items={data.rereading}/><ul className="admin-list" data-testid={'fix-list-'+tab}>{items.map(m=><li key={m.kind+m.id} className="admin-row" data-testid={'fix-item-'+m.id}>
   <div className="admin-row-main"><strong>{m.title}</strong><small>{[m.place,m.source==='Written'?'Likha hua':m.source,tab==='ready'?`${m.count} sawaal`:`${m.count}${m.more?'+':''} check karne hain`].filter(Boolean).join(' · ')}</small>{m.reason&&<p className="admin-reason">{plain(m.reason)}</p>}</div>
-  {tab==='ready'?(m.section_id&&<Button asChild variant="outline"><Link to={`/super-admin/exam/${m.exam_slug}/${m.section_id}`} data-testid={'fix-open-'+m.id}>Uski list kholo<ArrowUpRight size={15}/></Link></Button>)
+  {tab==='ready'?(m.section_id&&<Button asChild variant="outline"><Link to={m.section_id.startsWith('high-chance:')?'/super-admin/high-chance':`/super-admin/exam/${m.exam_slug}/${m.section_id}`} data-testid={'fix-open-'+m.id}>Uski list kholo<ArrowUpRight size={15}/></Link></Button>)
    :<Button asChild><Link to={fixLink(m)} data-testid={'fix-open-'+m.id}><Wrench size={15}/>Fix</Link></Button>}
  </li>)}</ul></>;
 }

@@ -52,6 +52,9 @@ async def tester(pw, size):
         body = await page.inner_text('body')
         say(f'{tag}: the private TEST copy opens on its set page', '/sets/testpass-' in page.url and 'TEST' in body, page.url)
         await page.screenshot(path=f'{SS}/{size}_copy.png'); await overflow(page, tag + ' copy')
+        back = page.get_by_test_id('set-back')
+        say(f'{tag}: the copy page says "Back to Aage ke AITS" and it leads to /test-pass',
+            'Back to Aage ke AITS' in await back.inner_text() and await back.get_attribute('href') == '/test-pass')
         await page.goto(BASE + '/test-pass')
         say(f'{tag}: back on the list the day now says Start', await has(page, 'tp-start-' + str(n), 20))
         b, lg = quiet(bad, logs)

@@ -12,6 +12,7 @@ Website ki taraf se app ke liye ek jagah poori jaankari. Sab kuch website **PREV
 | `04_FEATURE_SYNC_CHECKLIST.md` | Har feature: website par kya hai, app ko kya dekhna hai. |
 | `05_SCORE200_CONNECTION.md` | Score 200 (Bloodline, Wing Fire): website aur app ke field. |
 | `06_TEST_PASS_AITS.md` | "Aage ke AITS": Owner ke test account ka private AITS test, uske door aur app ka chhota screen. |
+| `07_JAWAB_1DEC.md` | App ke 1 Dec wale message ka jawab: TEST copy ka nishaan, ginti se bahar, peeche ka link, Score 200 ke tags. |
 | `excel_namune/` | 5 khaali Excel namune (Source A, Source B, badle 150, High chance tags, Jan Attempt / NTA level) aur `COLUMNS.md` (har column). |
 | `namuna/` | Website ke apne code ke asli jawab (JSON), alag test database mein bane. |
 

@@ -66,6 +66,16 @@ def _num(v):
         return None
 
 
+# The AITS card's rule for `skill`: the largest of the five thinking scores (a tie keeps the first).
+SKILLS = (('F01 /85', 'Concept'), ('F02 /85', 'Reasoning'), ('F03 /85', 'Calculation'), ('F04 /85', 'Recall'), ('F05 /85', 'Interpretation'))
+
+
+def skill_of(rec):
+    f = (rec or {}).get('factors') or {}
+    got = [(v, name) for k, name in SKILLS if (v := _num(f.get(k))) is not None]
+    return max(got, key=lambda x: x[0])[1] if got else ''
+
+
 def item_record(series, qid, p, rec, problems, machine=''):
     """One normalized item from its PDF reading p and its DNA record rec (None while the Bloodline workbook has not come)."""
     _, mock, pos = qid_parts(qid)
@@ -110,6 +120,7 @@ def item_record(series, qid, p, rec, problems, machine=''):
         hold('stem', f"Printed bracket {p.get('bracket')} score {score} se nahi milta.")
     alloc, primary = p.get('alloc', ''), p.get('primary') or {}
     route, seconds, credited, supplied = None, None, None, bool(p.get('figure') or any(p.get('option_figures') or []))
+    style, skill = '', ''
     hist = {}
     if rec is not None:
         t = rec
@@ -163,6 +174,7 @@ def item_record(series, qid, p, rec, problems, machine=''):
         if credited and not supplied:
             hold('figure', 'Credited figure DNA mein hai par PDF mein figure nahi mila.')
         route = tag(t, 'Route ID')
+        style, skill = str(tag(t, 'Question style') or ''), skill_of(rec)
         seconds = _num(tag(t, 'Estimated seconds'))
         hist = {'y2025': [_num(tag(t, '2025 indexed items')), _num(tag(t, '2025 indexed sample'))],
                 'y2026': [_num(tag(t, '2026 indexed items')), _num(tag(t, '2026 indexed sample'))],
@@ -183,6 +195,7 @@ def item_record(series, qid, p, rec, problems, machine=''):
     return {'_id': f'{series}:{qid}', 'series': series, 'qid': qid, 'mock': mock, 'pos': pos, 'phase': phase_of(mock or 0), 'subject': subject,
             'format': fmt, 'key': key, 'alloc': alloc, 'primary': primary, 'secondary': secondary, 'third': third, 'score': score, 'bin': computed,
             'band': band_of(series, score) if score is not None else None, 'level': p.get('level', ''), 'route': route, 'seconds': seconds,
+            'style': style, 'skill': skill,
             'supplied': supplied, 'credited': bool(credited), 'pw': p.get('pw'), 'hist': hist,
             'pages': {'q': p.get('page'), 'key': None, 'sol': sol.get('page')}, 'blocks': p.get('blocks'), 'crops': p.get('crops'),
             'solution': {'page': sol.get('page'), 'rect': sol.get('rect'), 'parts': sol.get('parts') or [], 'printed': sol.get('printed', '')},

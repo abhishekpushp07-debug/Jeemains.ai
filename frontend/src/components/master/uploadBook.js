@@ -28,11 +28,11 @@ export async function mergePdfs(files,name){
  return merged;
 }
 
-export async function sendBook({file,title,sectionId,replace,year,paper,subject,onProgress,stopped}){
+export async function sendBook({file,title,sectionId,replace,year,paper,subject,highChance,onProgress,stopped}){
  if(file.size>LIMIT)throw new Error('PDF 100 MB tak ki chuniye. Isse badi file server nahi lega.');
  onProgress('File check ho rahi hai…',0);
  const book=await post('/admin/books',{filename:file.name,title,sha256:await sha(await file.arrayBuffer()),size:file.size,rights_confirmed:true,section_id:sectionId,
-  ...(year?{year}:{}),...(paper?{paper}:{}),...(subject?{subject}:{}),...(replace==='all'?{replace_all:true}:replace?{replace_ids:replace.split(',')}:{})});
+  ...(year?{year}:{}),...(paper?{paper}:{}),...(subject?{subject}:{}),...(highChance?{high_chance:highChance}:{}),...(replace==='all'?{replace_all:true}:replace?{replace_ids:replace.split(',')}:{})});
  if(book.state!=='uploading'){onProgress((book.message||'').startsWith('Same PDF chosen again')?'Wahi PDF dobara: save hue pages se aage chal rahe hain.':'Yeh PDF pehle se yahan hai. Uski progress khul rahi hai.',1);return book.id;}
  const total=Math.ceil(file.size/book.chunk_size),have=new Set(book.received_parts),size=i=>Math.min(book.chunk_size,file.size-i*book.chunk_size);
  const todo=[];let sent=0,done=have.size,failure=null;

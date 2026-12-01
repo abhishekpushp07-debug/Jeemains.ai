@@ -377,15 +377,34 @@ async def uploads_of(subject):
     return out
 
 
-MACHINE = {'book_import_id': {'$exists': True}, 'exam': 'JEE Main', 'is_deleted': {'$ne': True}, 'status': {'$nin': ['withdrawn', 'deleted']}}
+OWN = {'exam': 'JEE Main', 'is_deleted': {'$ne': True}, 'status': {'$nin': ['withdrawn', 'deleted']}, 'archived': {'$ne': True}}
 
 
 async def machine_tests_of(subject):
-    """JEE Main tests the main upload machine (Library) read and cut, holding this subject's questions."""
-    rows = db.tejas_sets.aggregate([{'$match': {**MACHINE, 'questions.subject': subject}}, {'$sort': {'created_at': -1}}, {'$limit': 30},
+    """Private tests the main upload machine made from this subject's own High Chance PDFs. No other test (AITS, mocks) is offered here."""
+    rows = db.tejas_sets.aggregate([{'$match': {**OWN, 'high_chance_upload': subject}}, {'$sort': {'created_at': -1}}, {'$limit': 60},
                               {'$project': {'_id': 0, 'id': 1, 'title': 1, 'status': 1, 'created_at': 1, 'count': {'$size': {'$filter': {
                                   'input': '$questions', 'cond': {'$eq': ['$$this.subject', subject]}}}}}}])
     return [{**r, 'title': (r.get('title') or '')[:120], 'added': await items.count_documents({'import_id': r['id'], 'subject': subject})} async for r in rows]
+
+
+async def machine_books_of(subject):
+    """This subject's own PDFs in the main upload machine: how far each has got, and which of its tests wait for a fix."""
+    out = []
+    async for b in db.tejas_books.find({'payload.destination.high_chance': subject, 'removed': False, 'archived': {'$ne': True}},
+                                       {'state': 1, 'revision': 1, 'created_at': 1, 'payload.title': 1, 'payload.message': 1, 'payload.read_pages': 1,
+                                        'payload.pages': 1, 'payload.chapters': 1}).sort('created_at', -1).limit(20):
+        ms = await db.tejas_book_mocks.find({'book_id': b['_id'], 'archived': {'$ne': True}},
+                                            {'label': 1, 'chapter.title': 1, 'state': 1, 'issues': 1, 'generation': 1, 'published_generation': 1}).sort('order', 1).to_list(1000)
+        p = b.get('payload') or {}
+        held = [{'id': m['_id'], 'name': ((m.get('chapter') or {}).get('title') or m.get('label') or '')[:120], 'issues': len(m.get('issues') or [])}
+                for m in ms if m.get('state') == 'held']
+        out.append({'id': b['_id'], 'title': (p.get('title') or '')[:120], 'state': b.get('state'), 'revision': b.get('revision', 0),
+                    'message': (p.get('message') or '')[:300], 'read_pages': p.get('read_pages') or 0, 'pages': p.get('pages') or 0,
+                    'chapters': bool(p.get('chapters')), 'tests': len(ms), 'made': sum(m.get('state') in ('published', 'scheduled') for m in ms),
+                    'ready': sum(m.get('state') == 'ready' and not m.get('issues') and m.get('published_generation') != m.get('generation') for m in ms),
+                    'held': len(held), 'fix': held[:20]})
+    return out
 
 
 async def owner_items(subject):
@@ -415,7 +434,7 @@ async def page():
     return {'exam': 'JEE Main', 'revision': cfg.get('revision', 0),
             'updated_at': cfg.get('updated_at'), 'updated_by': cfg.get('updated_by_name') or '', 'levels_on': bool(lv.get('high_chance')),
             'max_questions': TOP, 'minutes_per_question': dict(MINUTES), 'stats': await stats(),
-            'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'tests': await machine_tests_of(s), 'items': await owner_items(s)}
+            'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'books': await machine_books_of(s), 'tests': await machine_tests_of(s), 'items': await owner_items(s)}
                          for s in SUBJECTS]}
 
 
@@ -455,11 +474,11 @@ async def add_upload(exam: str, subject: str, body: AddUpload, u=Depends(owner))
 
 @router.post('/admin/high-chance/{exam}/{subject}/add-test')
 async def add_test(exam: str, subject: str, body: AddTest, u=Depends(owner)):
-    """A test the main upload machine built: its questions of this subject join the list, once each."""
+    """A private test made from this subject's own High Chance PDF: its questions of this subject join the list, once each."""
     _exam(exam); _subject(subject)
-    t = await db.tejas_sets.find_one({**MACHINE, 'id': body.set_id}, {'_id': 0, 'id': 1, 'title': 1, 'questions': 1})
+    t = await db.tejas_sets.find_one({**OWN, 'high_chance_upload': subject, 'id': body.set_id}, {'_id': 0, 'id': 1, 'title': 1, 'questions': 1})
     if not t:
-        raise HTTPException(404, 'Yeh test upload machine ka JEE Main test nahi hai.')
+        raise HTTPException(404, f'Yeh test {SHORT[subject]} ke High Chance upload ka nahi hai.')
     mine = [q for q in t.get('questions') or [] if q.get('subject') == subject]
     if not mine:
         raise HTTPException(409, f'Is test mein {SHORT[subject]} ke sawaal nahi hain.')

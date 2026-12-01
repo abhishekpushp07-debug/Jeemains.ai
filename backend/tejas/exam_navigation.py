@@ -104,7 +104,7 @@ async def history(slug: str, kind: Literal['all', 'mock', 'pyq', 'chapter', 'pra
     from .attempts import finalize
     await visibility()
     exam = (await exam_doc(slug, user))['key']
-    match = {'user_id': user['id'], 'exam': exam, 'mode': {'$ne': 'preview'}}
+    match = {'user_id': user['id'], 'exam': exam, 'mode': {'$ne': 'preview'}, 'test_pass': {'$ne': True}}
     if days != 'all':
         match['started_at'] = {'$gte': now() - int(days) * 86400}
     fields = {k: 1 for k in ('id', 'set_id', 'title', 'exam', 'mode', 'version', 'started_at',

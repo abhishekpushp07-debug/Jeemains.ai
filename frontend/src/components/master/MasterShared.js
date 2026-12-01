@@ -25,7 +25,7 @@ export const StatusLabel=({m})=>{
  return STATUS[m.status]||['Off','paused'];
 };
 
-export const MasterCrumbs=({exam,type,last})=><AdminCrumbs items={[{label:'Master',to:'/super-admin'},...(exam?[{label:exam.name,to:'/super-admin/exam/'+exam.slug}]:[]),...(type?[{label:type.name,to:`/super-admin/exam/${exam.slug}/${type.id}`}]:[]),...(last?[{label:last}]:[])]}/>;
+export const MasterCrumbs=({exam,type,last})=><AdminCrumbs items={[{label:'Master',to:'/super-admin'},...(exam?[{label:exam.name,to:'/super-admin/exam/'+exam.slug}]:[]),...(type?[{label:type.name,to:String(type.id).startsWith('high-chance:')?'/super-admin/high-chance':`/super-admin/exam/${exam.slug}/${type.id}`}]:[]),...(last?[{label:last}]:[])]}/>;
 
 const PLAIN=[[/response type is unresolved|confirm response type/i,'Pata nahi chala ki is sawaal mein options hain ya numerical answer.'],
  [/missing or conflicting supplied key/i,'Iska answer, answer key mein nahi mila, ya do alag answer mile.'],
