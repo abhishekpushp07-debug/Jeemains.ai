@@ -14,5 +14,6 @@
 - App ne beech wali PCM picture ke peeche halki sunehri roshni (dheere tez-madhim) ka idea rakha hai. Owner ki "haan" baaki thi.
 
 ## Website ka aaj ka haal (1 Dec)
-- `frontend/src/components/BottomTabs.js` → `RapidFireMark`: `/brand/rapid-fire.png` (neela heera + aag), label "Rapid Fire", Play Store link. CSS `app-theme.css` `.bottom-tab-rapid img` (gem-float animation). Desktop header (`Shared.js`) mein bhi yahi `RapidFireMark` hai.
+- BANA DIYA (1 Dec, owner: "Abhi bana do, phone ki neeche wali patti mein"): `BottomTabs.js` ab `RapidFireMark` ko `label="Quiz" orb` deta hai → `<i class="quiz-orb">` (60px, 340px tak ke phone par 52px; andar gehra navy, kinare par royal-blue #4F74FF roshni) ke andar wahi `/brand/rapid-fire.png` heera (50px, chhote phone par 43px) `quiz-spin 8s linear infinite` clockwise; gola sthir; label "QUIZ" #F7A928 aag jaisi chamak; reduce-motion par ruka. Play Store link waisa hi. Desktop header ka "Rapid Fire" nahi badla. Test: tests/ui_quiz313.py via tests/runners/quiz_ui.sh (17/17).
+- Pehle: `frontend/src/components/BottomTabs.js` → `RapidFireMark`: `/brand/rapid-fire.png` (neela heera + aag), label "Rapid Fire", Play Store link. CSS `app-theme.css` `.bottom-tab-rapid img` (gem-float animation). Desktop header (`Shared.js`) mein bhi yahi `RapidFireMark` hai.
 - App ek guide + screenshots + chhoti pictures (heera, heera + doosri aag, PCM) app ke GitHub handoff folder aur owner zip se bhejegi, exact rang, size aur speed ke saath.

@@ -1,3 +1,9 @@
+## 2026-12-01 (18:05 UTC) — Phone bottom bar: Rapid Fire button like the app (preview only, NOT deployed)
+- Owner's screenshot + app guide: still royal-blue circle, the blue diamond with its flame turning clockwise once per 8 s, "QUIZ" orange-gold. Inside Arena (PCM picture) is app-only: noted in memory/APP_RAPID_FIRE_LOOK_2026-12-01.md.
+- BottomTabs.js (RapidFireMark gets `label`/`orb`; header use unchanged), app-theme.css (.quiz-orb 60px / 52px at <=340px, dark navy inside + royal-blue ring so the diamond shows, diamond 50px / 43px, quiz-spin 8s linear, reduce-motion stops it). Play Store link unchanged. Desktop header "Rapid Fire" unchanged.
+- Test: tests/ui_quiz313.py (runner tests/runners/quiz_ui.sh, isolated bridge) 17/17 at 390 + 340 + desk.
+
+
 ## 2026-12-01 (17:30 UTC) — Score 200 "sab ek saath" bar (preview only, NOT deployed)
 - Owner's ask: one button to Pass every crop check, one to make samples for every passed mock, one to Live one or many at once (tick + "Sab chuno"), no confirm.
 - Super Admin › Score 200 › Mocks aur Crop: bar s2a-all (counts; "Sab ka Crop check Pass"; "Pass walon ke Samples banao"; "Sab chuno"/"Chunav hatao"; "Chune hue Live karo (n)"; result line) + a tick box on every mock card (disabled when Live). Sticky under the header only >= 900 px (top 84px).

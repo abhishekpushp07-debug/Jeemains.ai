@@ -1,3 +1,6 @@
+## 2026-12-01 (18:20 UTC): QUIZ orb in the phone bottom bar DONE on the PREVIEW (not deployed). When the app's guide + pictures reach GitHub, compare exact colours/sizes with BottomTabs.js / app-theme.css .quiz-orb and adjust only if they differ.
+
+
 ## 2026-12-01 (17:30 UTC): Score 200 "sab ek saath" bar DONE on the PREVIEW (not deployed). After `deploy`: on live, Score 200 › Mocks aur Crop → "Sab ka Crop check Pass" → "Pass walon ke Samples banao" → tick / "Sab chuno" → "Chune hue Live karo"; then the series switch Live as before.
 
 

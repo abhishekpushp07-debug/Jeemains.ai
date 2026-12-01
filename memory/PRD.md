@@ -6,6 +6,9 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
+## Status — 2026-12-01 (18:20 UTC): phone bottom bar's Rapid Fire button now looks like the app (royal-blue circle, diamond turning 8 s clockwise, "QUIZ"); desktop header unchanged; Play Store link unchanged. Preview only, NOT deployed. Arena PCM look is app-only, noted in memory/APP_RAPID_FIRE_LOOK_2026-12-01.md.
+
+
 ## Status — 2026-12-01 (17:30 UTC): Score 200 › Mocks aur Crop has the "sab ek saath" bar (Crop Pass for all eligible mocks, samples for all passed, Live for ticked / all), same gates as the single buttons. Preview only, NOT deployed. Details: CHANGELOG 2026-12-01 17:30.
 
 

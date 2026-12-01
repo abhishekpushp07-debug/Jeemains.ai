@@ -1,0 +1,25 @@
+{
+  "summary": "Frontend-only QA of the phone bottom-bar QUIZ orb (iteration 313). All runs used the isolated bridge (tp_bridge309 / analysis_bridge196, each drops only its own tejas_isolated_* DB); no real account was used, nothing was written to the preview DB, and Google Play was answered by a local stand-in page. (1) Main agent's walk, re-run via tests/runners/quiz_ui.sh: 17/17 PASS. (2) My own walk, tests/ui_quiz_t1_313.py via tests/runners/quiz_ui_t1.sh: 48/48 PASS at 390, 340 and 320 px, with reduce-motion turned on from page load, plus desktop 1920. Checked: circle is 60px at 390 and 52px at <=340, dark navy fill with a blue ring, half above the bar. The diamond is centred, sampled 8 times over 4s: it turns clockwise about 22.5 degrees every 0.5s (8s per turn), and the circle never moves or rotates. Diamond tips stay inside the circle: from the PNG alpha, the furthest visible pixel is 24.9px from the centre against 28px inside the ring at 60px, and 21.4px against 24px at 52px. The orb and the QUIZ label (rgb(247,169,40)) do not overlap Rank or My Tests, and there is no horizontal overflow. Tapping the circle, the QUIZ word, or the top of the circle above the bar opens Google Play in a new tab and the site stays on /home; href, target=_blank and rel=noopener are correct. Rank, My Tests, Mission and Home still navigate and light up. With reduce motion, the diamond has no transform and no animation. Desktop: header still shows the small diamond + 'Rapid Fire' (no orb, no spin) and the bottom bar is hidden. Screenshots: the diamond and flame are clearly visible at every sampled angle and no tips are clipped. (3) Old suite tests/ui_rapid260.py via tests/runners/rapid_ui.sh: 14/16. Both failures come only from the intended new look: (a) its link check expects the bottom-bar text to end with 'rapid fire', but it is now 'QUIZ'; href, target, rel, aria-label and tab order are all correct. (b) Its locator('span').click() hits a strict-mode error because the label is now one of several spans (the preview's x-excluded wrapper span among them). The QUIZ-word tap itself passes in my walk.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Phone bottom bar orb", "issues": ["Very minor: the img's 4px blue drop-shadow can be cut slightly at the diamond tips by overflow:hidden (tip at 24.9px + 4px glow against 28px inner radius). This was not visible in the screenshots, so no action is needed."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/ui_quiz313.py", "/app/backend/tests/ui_quiz_t1_313.py", "/app/backend/tests/runners/quiz_ui_t1.sh", "/app/backend/tests/ui_rapid260.py", "/root/p2/ui313.log", "/root/p2/ui313_t1.log", "/root/p2/ui260.log"],
+  "action_items": [
+    "Optional: update tests/ui_rapid260.py to the new look. In link(), accept text 'QUIZ' for bottom-tab-rapid-fire, keeping 'rapid fire' for the header and Home item. Replace T('bottom-tab-rapid-fire').locator('span').click() with get_by_text('Quiz', exact=True).last.click()."
+  ],
+  "critical_code_review_comments": [
+    "BottomTabs.js RapidFireMark: the orb branch puts data-testid='bottom-tab-quiz-orb' inside a shared component. This is fine today because only the bottom bar passes orb. If orb is ever reused, take the testid as a prop.",
+    "CSS looks right: the animation is only on the img, the circle has animation none and transform none except the :active scale(.94); the reduced-motion list includes .bottom-tab-rapid img; the <=340px override shrinks both circle and diamond."
+  ],
+  "updated_files": ["/app/backend/tests/ui_quiz_t1_313.py (new, test only)", "/app/backend/tests/runners/quiz_ui_t1.sh (new, test only)"],
+  "success_rate": {"backend": "N/A (skipped as requested)", "frontend": "100% for the feature (17/17 + 48/48); old ui_rapid260 14/16, both failures from the intended look change"},
+  "seed_data_creation": "None in the preview DB. The bridges made TEST students in disposable isolated DBs and dropped them.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run browser suites one at a time: cd /app/backend && bash tests/runners/solo.sh bash tests/runners/quiz_ui.sh (-> /root/p2/ui313.log), then quiz_ui_t1.sh (-> /root/p2/ui313_t1.log), then rapid_ui.sh (-> /root/p2/ui260.log). Each takes about 2-4 min; run it in the background with setsid nohup. Known harmless noise: /api/mission/me returns 503 on the bridge (it forwards to the native app server, which is not set up in the isolated bridge); /collect/v1/batch returns 403; 'route err ... Request context disposed' appears when the browser closes. Screenshots are in /app/.screenshots/ui313 and /app/.screenshots/ui313_t1."
+}

@@ -31,7 +31,7 @@ async def walk(pw, size):
     async def link(t):
         d = await T(t).first.evaluate(LINK)
         ok = (d['tag'] == 'A' and d['href'] == PLAY and d['target'] == '_blank' and 'noopener' in d['rel'] and 'Google Play' in d['label'] and d['role'] is None
-              and 'coming soon' not in (d['label'] + d['title']).lower() and d['text'].lower().endswith('rapid fire'))
+              and 'coming soon' not in (d['label'] + d['title']).lower() and d['text'].lower().endswith('quiz' if t == 'bottom-tab-rapid-fire' else 'rapid fire'))
         return ok, d
 
     async def opens(do, what):
@@ -63,7 +63,7 @@ async def walk(pw, size):
             say('phone: the bottom bar is Home, Rank, Rapid Fire, My Tests, Mission; Rapid Fire in the middle is a link to the app\'s Google Play page (new tab, no "coming soon"); the header mark is not shown',
                 ok and await T('bottom-tab-rapid-fire').is_visible() and not await T('header-rapid-fire').is_visible()
                 and order == ['A:bottom-tab-home', 'A:bottom-tab-rank', 'A:bottom-tab-rapid-fire', 'A:bottom-tab-my-tests', 'A:bottom-tab-mission'], (d, order))
-            await opens(lambda: T('bottom-tab-rapid-fire').locator('span').click(), 'the words "Rapid Fire" in the bottom bar are tapped')
+            await opens(lambda: T('bottom-tab-rapid-fire').get_by_text('Quiz', exact=True).last.click(), 'the word QUIZ (1 Dec look) in the bottom bar is tapped')
             box = await T('bottom-tab-rapid-fire').locator('img').bounding_box(); bar = await T('bottom-tabs').bounding_box()
             say('phone: the blue gem stands out above the bottom bar', bool(box and bar) and box['y'] + 14 < bar['y'], (box, bar))
             await opens(lambda: page.mouse.click(box['x'] + box['width'] / 2, box['y'] + 12), 'the top of the gem, above the bar, is tapped')
