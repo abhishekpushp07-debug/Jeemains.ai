@@ -321,6 +321,8 @@ const dark = {
   // Ink = the dark ink on the ice-cyan button.
   custom_btNight: "#020C1A", custom_btDeep: "#06305A", custom_btMid: "#0A6EA8", custom_btBright: "#22D3EE", custom_btAccent: "#7DF3FF",
   custom_btLight: "#DDFBFF", custom_btFlame: "#FF9A3C", custom_btInk: "#021826", custom_btLine: "rgba(34,211,238,0.45)",
+  // BITSAT's lists on that navy: a paper's state in bright tones that read on it (in progress, completed, saved).
+  custom_btAmber: "#FFB547", custom_btMint: "#3DDC97", custom_btSaved: "#9DB8FF",
 };
 
 export type ThemeColors = typeof dark;

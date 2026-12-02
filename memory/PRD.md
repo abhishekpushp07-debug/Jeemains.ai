@@ -9,6 +9,10 @@
 6. Take care of everything; do not rush; make it perfect.
 7. (2 Dec 2026, "sabse important golden rule") Answers to the owner: short and to the point, no wasted words.
 
+## BITSAT's lists in navy (2 Dec 2026)
+- `/catalogue?slug=bitsat&...` (chapter-wise, any BITSAT section, Results & history) now draws in BITSAT's navy + cyan: `navy = slug === "bitsat"` in app/catalogue.tsx — NavyHeader (back `catalogue-back-button`, title `catalogue-title`), glass search, NavyChip subjects (cyan when chosen), dark glass rows (cyan number ring; Start cyan / Resume `custom_btAmber` / Result glass; states `custom_btAmber/btMint/btSaved`, new theme keys), NavyEmpty, glass skeletons and pager, light status bar, white refresh spinner. Every other exam's lists are value-for-value as before (verified white bg for COMEDK and JEE Main). Same ids, data, paths.
+- Checks: `tests/bitsat_list_check.py` 15/15 (TEST 9000004282, read-only); `tests/class_level_ui_check.py` 18/18 still.
+
 ## BITSAT's own page in its card's theme (2 Dec 2026)
 - Owner: BITSAT's next screen in its theme, like Bloodline / WingFire. `/exam/bitsat` now renders `BitsatHub` (src/score200/BitsatHub.tsx): dark navy page (`custom_btNight`), hero gradient btDeep→btNight with faint energy rings + cyan silk fold, the Bijli Core strike (`StrikeMark` exported from BitsatCard.tsx, ids `bitsat-hub-target/-arrow`), "BITSAT · ALL-IN-ONE", "BITSAT.", "Beyond JEE", "Full syllabus test series / PYQs / Chapter-wise"; stats TESTS / SUBJECTS / SECTION(S); the website's sections + "Results & history" as dark glass rows with "N TESTS". Boxes come from `hubItems()` (now exported from src/components/ExamHub.tsx; ExamHub itself unchanged for COMEDK and new exams); all hub test ids kept (exam-hub-bitsat, exam-destination-*, exam-hub-title, ...). Light status bar while focused. Home's BITSAT tile opens the same page.
 - Check: `python3 /app/tests/bitsat_hub_check.py` 21/21 (TEST 9000004282, read-only); card check `tests/bitsat_core_check.py` 19/19 still.
