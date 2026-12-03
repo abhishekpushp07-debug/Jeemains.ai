@@ -22,6 +22,9 @@ const SAFE_BUSY = "The website is not answering right now. Your answer is safe o
 const saveTrouble = (e: any) => (e instanceof ApiError && e.status === 0 ? SAFE_OFFLINE : transient(e) ? SAFE_BUSY : e.message);
 // Submit first sends what is still on the phone, trying a few more times (~10 s) before it asks the student to wait.
 const SUBMIT_WAITS = [1500, 3000, 5000];
+// The paper as the website reads it now: its end time is still ahead on the website's own clock. Anything unclear
+// (no end time, no clock) is not "later", so the phone does what it always did.
+const endsLater = (d: any) => Number.isFinite(d?.deadline) && Number.isFinite(d?.server_now) && d.deadline > d.server_now;
 
 // Native port of the web useAttempt contract: acknowledged autosave, immutable request IDs,
 // revision conflicts surfaced (never auto-bumped), monotonic server-anchored timer.
@@ -150,6 +153,9 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
               done.current();
               return;
             }
+            // The paper read again also brings the website's end time, which may have moved (owner, 2 Dec 2026): the
+            // clock takes it, on the website's clock.
+            if (Number.isFinite(latest.server_now)) syncClock(latest.server_now);
             if (latest.answers?.[qid]?.request_id === draft.request_id) {
               data.current = latest;
               setAttempt(latest);
@@ -157,8 +163,15 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
               else if (drafts.current[qid]) drafts.current[qid].revision = latest.answers[qid].revision + 1;
               persist();
             } else {
-              conflictRef.current = true;
-              setConflict(true);
+              if (Number.isFinite(latest.deadline) && latest.deadline !== data.current?.deadline) {
+                data.current = { ...data.current, deadline: latest.deadline };
+                setAttempt(data.current);
+              }
+              // Already over on the website's clock: no "another device" box; the submit step takes over, as at 00:00.
+              if (endsLater(latest) || !Number.isFinite(latest.deadline)) {
+                conflictRef.current = true;
+                setConflict(true);
+              }
             }
           }
           break;
@@ -245,17 +258,33 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
 
   // Timer: deadline − anchored server time (monotonic), never the device wall clock.
   // At 00:00 the paper is sealed. Each phone waits a random 0-10 s (a crowd must not reach the server in the same
-  // second), sends its pending answers (also again before each retry: answers that failed offline get another go),
-  // then submits. Answers still unsent because of the network hold the submit back for up to 3 retries (~40 s), then
-  // it goes anyway. Busy or offline: retried with growing, spread pauses that honour Retry-After. Never a full paper
-  // re-download every 5 s.
+  // second), then reads the paper once more, and the website's clock decides (owner, 2 Dec 2026: the website may move
+  // the end time). Still time there: no submit, the clock runs to the website's end time and the paper opens again.
+  // Not read (offline, busy): no submit, tried again later, the answers stay on the phone. Over there: it sends its
+  // pending answers (also again before each retry: answers that failed offline get another go), then submits. Answers
+  // still unsent because of the network hold the submit back for up to 3 retries (~40 s), then it goes anyway. Busy or
+  // offline: retried with growing, spread pauses that honour Retry-After. One read per try, never a full paper
+  // re-download every 5 s. A new end time reaching the phone by any road ends a try on its way at once.
   useEffect(() => {
     if (!attempt?.deadline) return;
+    const mine = attempt.deadline;
     let sealing = false, stopped = false, timer: any;
+    const over = () => stopped || data.current?.deadline !== mine;
     const seal = async (round: number) => {
-      if (stopped) return;
+      if (over()) return;
       try {
+        // Refused outright (not offline, not busy): nothing clear to go by, so the phone does what it always did.
+        const latest = await api("/attempts/" + id).catch(e => { if (transient(e)) throw e; return null; });
+        if (over()) return;
+        if (latest?.status === "completed") { await saveDrafts(uid, id, "", {}); if (!stopped) done.current(); return; }
+        if (endsLater(latest)) {
+          syncClock(latest.server_now);
+          if (latest.deadline !== mine) { data.current = { ...data.current, deadline: latest.deadline }; setAttempt(data.current); }
+          else sealing = false;
+          return;
+        }
         await drain();
+        if (over()) return;
         if (round < 3 && saveOffline.current && Object.keys(drafts.current).length)
           throw new ApiError("Kuch answers abhi save nahi hue. Internet check karo, hum dobara bhej rahe hain.", 0);
         await sendSubmit();

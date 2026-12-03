@@ -9,6 +9,11 @@
 6. Take care of everything; do not rush; make it perfect.
 7. (2 Dec 2026, "sabse important golden rule") Answers to the owner: short and to the point, no wasted words.
 
+## Solution plan Phase 1: old app's safety at 00:00 (2 Dec 2026, preview only)
+- Plan /app/plan/plan.md (8 phases; only Phase 1 now). Owner picks: today's "Time's up" stays during the check; 10 min of a solution → next question (Phase 4).
+- useAttempt.ts: before every automatic submit the paper is read once more (`GET /attempts/{id}`); submit only when the website's end time has passed on its own clock; later there → clock runs on, paper opens; offline → no submit, retry; any new end time stops a try on its way; a refused save's re-read takes the end time (over on the website → no "another device" box). Manual Submit unchanged.
+- Docs: plan/phase1_findings.md, plan/app_requirements_for_website.md, plan/website_message.md. Check tests/phase1_time_check.py 29/29 (made-up papers in the browser only); testing_agent iteration_184 85/86 (one pre-existing set-page label). A 00:00 read refused outright → submit as before.
+
 ## BITSAT's lists in navy (2 Dec 2026)
 - `/catalogue?slug=bitsat&...` (chapter-wise, any BITSAT section, Results & history) now draws in BITSAT's navy + cyan: `navy = slug === "bitsat"` in app/catalogue.tsx — NavyHeader (back `catalogue-back-button`, title `catalogue-title`), glass search, NavyChip subjects (cyan when chosen), dark glass rows (cyan number ring; Start cyan / Resume `custom_btAmber` / Result glass; states `custom_btAmber/btMint/btSaved`, new theme keys), NavyEmpty, glass skeletons and pager, light status bar, white refresh spinner. Every other exam's lists are value-for-value as before (verified white bg for COMEDK and JEE Main). Same ids, data, paths.
 - Checks: `tests/bitsat_list_check.py` 15/15 (TEST 9000004282, read-only); `tests/class_level_ui_check.py` 18/18 still.
