@@ -343,6 +343,7 @@ def install_contracts(app):
     from .hc_cw import CONTRACTS as HC_CW, MODELS as HC_CW_MODELS
     from .hc_gaps import CONTRACTS as HC_GAPS, MODELS as HC_GAPS_MODELS
     from .hc_coverage import CONTRACTS as HC_COV, MODELS as HC_COV_MODELS
+    from .hc_mine import CONTRACTS as HC_MINE, MODELS as HC_MINE_MODELS
     from .question_versions import CONTRACTS as VERSIONS, MODELS as VERSION_MODELS
     from .shift_papers import CONTRACTS as SHIFT
     from .matched_publish import CONTRACTS as PUBLISH, MODELS as PUBLISH_MODELS
@@ -373,7 +374,7 @@ def install_contracts(app):
     MODELS.update(HIGH_MODELS)
     SPEC.update(HC_PDF)
     MODELS.update(HC_PDF_MODELS)
-    for c, m in ((HC_CH, HC_CH_MODELS), (HC_SHEET, HC_SHEET_MODELS), (HC_SW, HC_SW_MODELS), (HC_CW, HC_CW_MODELS), (HC_GAPS, HC_GAPS_MODELS), (HC_COV, HC_COV_MODELS)):
+    for c, m in ((HC_CH, HC_CH_MODELS), (HC_SHEET, HC_SHEET_MODELS), (HC_SW, HC_SW_MODELS), (HC_CW, HC_CW_MODELS), (HC_GAPS, HC_GAPS_MODELS), (HC_COV, HC_COV_MODELS), (HC_MINE, HC_MINE_MODELS)):
         SPEC.update(c)
         MODELS.update(m)
     SPEC.update(DETAILS)
