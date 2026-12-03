@@ -8,6 +8,7 @@ import {api,post,put} from '../../lib/api';
 import {LevelChip} from '../LevelChip';
 import {HcBooks,HcUpload,MachineTests} from './HcMachine';
 import {HcRemoveButton,HcRemoved} from './HcRemove';
+import {HcChapters,HcSheetDownload} from './HcChapters';
 
 const STATUS={queued:'Line mein',organising:'Padh rahe hain',interrupted:'Ruk gaya: Retry',ready:'Taiyaar',blocked:'Galtiyan hain',failed:'Nahi bana'};
 
@@ -31,9 +32,11 @@ function TagsSheet({d,subject,onPage}){
   try{const r=await api(`/admin/high-chance/jee-main/${subject}/tags?revision=${d.revision}${apply?'':'&dry=true'}`,{method:'POST',body:form});
    if(apply){toast.success(r.message);setDry(null);onPage(r);}else setDry({file:f,r});}
   catch(e){toast.error(e.message,{duration:15000});setDry(null);}finally{setBusy(false);if(ref.current)ref.current.value='';}}
- return <div data-testid="hc-admin-tags"><div className="hc-admin-files"><label>Tags sheet (.xlsx): number (ya id), chapter, tag, score 0–100<input ref={ref} type="file" accept=".xlsx" disabled={busy} onChange={e=>send(e.target.files?.[0],false)} data-testid="hc-admin-tags-file"/></label>
+ return <div data-testid="hc-admin-tags"><div className="hc-admin-files"><label>Tags sheet (.xlsx): id (ya number), chapter, tag, score 0–100<input ref={ref} type="file" accept=".xlsx" disabled={busy} onChange={e=>send(e.target.files?.[0],false)} data-testid="hc-admin-tags-file"/></label>
+  <HcSheetDownload subject={subject}/>
   {busy?<Loader2 size={16} className="spin"/>:<FileSpreadsheet size={16} aria-hidden="true"/>}<small className="ch-muted">Pehle dry run: kya badlega, dikhta hai. Saari rows sahi hon tabhi lagti hai; jo sawaal sheet mein nahi, uska pehle jaisa rehta hai.</small></div>
   {dry&&<div className="hc-admin-dry" data-testid="hc-admin-tags-dry"><p data-testid="hc-admin-tags-dry-message">{dry.r.message}</p>
+   {dry.r.warning&&<p className="ch-error" role="alert" data-testid="hc-admin-tags-dry-warning">{dry.r.warning}</p>}
    <small data-testid="hc-admin-tags-dry-levels">{Object.entries(dry.r.levels).filter(([,n])=>n).map(([k,n])=>`${LV[k]} ${n}`).join(' · ')}</small>
    <span className="hc-admin-actions"><button type="button" disabled={busy} onClick={()=>send(dry.file,true)} data-testid="hc-admin-tags-apply">Lagao</button><button type="button" disabled={busy} onClick={()=>setDry(null)} data-testid="hc-admin-tags-cancel">Chhodo</button></span></div>}
  </div>;
@@ -67,6 +70,7 @@ export function SubjectPanel({d,s,onPage,reload}){
   <MachineTests d={d} subject={s.name} short={s.short} tests={s.tests||[]} onPage={onPage}/>
   <Uploads d={d} subject={s.name} uploads={s.uploads} onPage={onPage}/>
   <HcRemoved d={d} list={s.removed_pdfs} onPage={onPage}/>
+  <HcChapters subject={s.name} revision={d.revision}/>
   <TagsSheet d={d} subject={s.name} onPage={onPage}/>
   {s.items.length?<ul className="hc-admin-list" data-testid="hc-admin-list">{s.items.map(it=><Row key={it.id} it={it} busy={busy} first={it.number===1} last={it.number===active.length} move={move} flip={flip}/>)}</ul>
    :<p className="ch-muted" data-testid="hc-admin-list-empty">List khaali hai. PDF upload kijiye; test ban jaane par "List mein jodo" dabaiye.</p>}

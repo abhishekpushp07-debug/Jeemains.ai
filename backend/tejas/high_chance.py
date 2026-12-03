@@ -435,10 +435,11 @@ async def stats():
 
 async def page():
     from .hc_pdf import removed_of
+    from .hc_switch import state_of
     from .levels import state as level_state
     cfg = await settings.find_one({'_id': EXAM}) or {}
     st, lv = await state(), await level_state()
-    return {'exam': 'JEE Main', 'revision': cfg.get('revision', 0),
+    return {'exam': 'JEE Main', 'revision': cfg.get('revision', 0), 'chapterwise': state_of(cfg),
             'updated_at': cfg.get('updated_at'), 'updated_by': cfg.get('updated_by_name') or '', 'levels_on': bool(lv.get('high_chance')),
             'max_questions': TOP, 'minutes_per_question': dict(MINUTES), 'stats': await stats(),
             'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'books': await machine_books_of(s), 'tests': await machine_tests_of(s), 'items': await owner_items(s), 'removed_pdfs': await removed_of(s)}
@@ -485,16 +486,16 @@ async def add_upload(exam: str, subject: str, body: AddUpload, u=Depends(owner))
 async def add_test(exam: str, subject: str, body: AddTest, u=Depends(owner)):
     """A private test made from this subject's own High Chance PDF: its questions of this subject join the list, once each."""
     _exam(exam); _subject(subject)
-    t = await db.tejas_sets.find_one({**OWN, 'high_chance_upload': subject, 'id': body.set_id, 'book_import_id': {'$nin': await gone_books(subject)}}, {'_id': 0, 'id': 1, 'title': 1, 'questions': 1})
+    t = await db.tejas_sets.find_one({**OWN, 'high_chance_upload': subject, 'id': body.set_id, 'book_import_id': {'$nin': await gone_books(subject)}}, {'_id': 0, 'id': 1, 'title': 1, 'questions': 1, 'chapter_title': 1})
     if not t:
         raise HTTPException(404, f'Yeh test {SHORT[subject]} ke High Chance upload ka nahi hai.')
     mine = [q for q in t.get('questions') or [] if q.get('subject') == subject]
     if not mine:
         raise HTTPException(409, f'Is test mein {SHORT[subject]} ke sawaal nahi hain.')
-    return await _join(subject, t['id'], t.get('title'), mine, body.expected_revision, u, 'machine test')
+    return await _join(subject, t['id'], t.get('title'), mine, body.expected_revision, u, 'machine test', t.get('chapter_title'))
 
 
-async def _join(subject, src, title, questions, expected, u, what):
+async def _join(subject, src, title, questions, expected, u, what, chapter=''):
     have = await items.count_documents({'subject': subject, 'removed': {'$ne': True}})
     last = await items.find_one({'subject': subject}, {'_id': 0, 'position': 1}, sort=[('position', -1)])
     pos, new, skipped, t = (last or {}).get('position', 0), [], 0, now()
@@ -508,7 +509,7 @@ async def _join(subject, src, title, questions, expected, u, what):
             continue
         pos += 1
         new.append({'_id': iid, 'id': iid, 'subject': subject, 'import_id': src, 'import_title': (title or '')[:120], 'source_number': q.get('number'),
-                    'position': pos, 'removed': False, 'chapter': str(q.get('topic') or '')[:120], 'tag': '', 'score': None, 'level': None,
+                    'position': pos, 'removed': False, 'chapter': str(q.get('topic') or chapter or '')[:120], 'tag': '', 'score': None, 'level': None,
                     'question': {**q, 'subject': subject, 'section': subject}, 'added_at': t, 'added_by': u['id']})
     if have + len(new) > MAX_LIST:
         raise HTTPException(422, f'Ek subject ki list mein {MAX_LIST} se zyada sawaal nahi ho sakte.')
@@ -631,27 +632,34 @@ async def tags_sheet(exam: str, subject: str, revision: int = Query(..., ge=0, l
     """The subject's tags sheet (number or id, chapter, tag, score 0-100 -> its level). All rows or none; a row left out keeps what it had.
     dry=true reads and checks it and says what would change, writing nothing (the owner then presses "Lagao")."""
     _exam(exam); _subject(subject)
+    from .hc_sheet import prepare, remember, said
     raw = await file.read(5 * 1024 * 1024 + 1)
     if len(raw) > 5 * 1024 * 1024 or not (file.filename or '').lower().endswith('.xlsx') or not raw.startswith(b'PK'):
         raise HTTPException(422, '5 MB tak ki .xlsx sheet chuniye.')
     active = [d['id'] async for d in items.find({'subject': subject, 'removed': {'$ne': True}}, {'_id': 0, 'id': 1}).sort([('position', 1), ('id', 1)])]
     try:
-        rows = sheet_rows(await run_in_threadpool(read_sheet, raw), {i: i for i in active}, {n: i for n, i in enumerate(active, 1)})
+        got = await run_in_threadpool(read_sheet, raw)
     except ValueError as exc:
         raise HTTPException(422, str(exc)[:900]) from None
     except Exception:  # noqa: BLE001  a damaged workbook
         raise HTTPException(422, 'Yeh .xlsx sheet khul nahi payi. Excel mein dobara save karke bhejiye.') from None
+    got, notes = await prepare(subject, got, active)   # rows of questions since taken off, and empty rows, left out; moved numbers warned
+    try:
+        rows = sheet_rows(got, {i: i for i in active}, {n: i for n, i in enumerate(active, 1)})
+    except ValueError as exc:
+        raise HTTPException(422, (str(exc) + said(notes))[:900]) from None
     if dry:
         have = {d['id']: d async for d in items.find({'id': {'$in': [r[0] for r in rows]}}, {'_id': 0, 'id': 1, 'chapter': 1, 'tag': 1, 'score': 1})}
         changed = sum((have[hc].get('chapter'), have[hc].get('tag') or '', have[hc].get('score')) != (chapter, tag, score) for hc, chapter, tag, score in rows)
         levels = {k: sum((R.level(r[3]) or 'none') == k for r in rows) for k in ('easy', 'medium', 'hard', 'extremely_hard', 'none')}
-        return {'dry_run': True, 'rows': len(rows), 'changed': changed, 'levels': levels,
-                'message': f'Dry run theek: {len(rows)} rows sahi hain, {changed} sawaal badlenge. Abhi kuch nahi badla; lagane ke liye "Lagao" dabaiye.'}
+        return {'dry_run': True, 'rows': len(rows), 'changed': changed, 'levels': levels, 'warning': notes['warning'], 'left_out': {'gone': notes['gone'], 'empty': notes['empty']},
+                'message': f'Dry run theek: {len(rows)} rows sahi hain, {changed} sawaal badlenge. Abhi kuch nahi badla; lagane ke liye "Lagao" dabaiye.' + said(notes)}
     await claim(revision, u)
     await items.bulk_write([UpdateOne({'_id': hc}, {'$set': {'chapter': chapter, 'tag': tag, 'score': score, 'level': R.level(score)}}) for hc, chapter, tag, score in rows],
                            ordered=False)
+    await remember(subject, active, u)
     await audit(u['id'], 'High chance tags sheet', f'high-chance:{subject}', f'{len(rows)} rows ({file.filename})'[:300])
-    return {'message': f'{len(rows)} sawaal ke chapter, tag aur score lag gaye.', **(await page())}
+    return {'message': f'{len(rows)} sawaal ke chapter, tag aur score lag gaye.' + said(notes), **(await page())}
 
 
 async def level_row(cfg):

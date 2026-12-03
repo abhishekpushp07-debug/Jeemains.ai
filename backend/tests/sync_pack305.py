@@ -65,9 +65,9 @@ def source_b(mock=1, q=1, subject='Mathematics', answer='A'):
 
 
 def hc_tags():
-    heads = ['number', 'chapter', 'tag', 'score']
-    return book([('High chance tags', heads, [{'number': 1, 'chapter': 'NAMUNA Rotational Motion', 'tag': 'NAMUNA torque about a point', 'score': 55},
-                                             {'number': 2, 'chapter': 'NAMUNA Ray Optics', 'tag': '', 'score': None}])])
+    heads = ['id', 'number', 'chapter', 'tag', 'score']   # Phase 2 (3 Dec): the download carries each question's id; the sheet goes by id
+    return book([('High chance tags', heads, [{'id': 'hc-phy-a1b2c3d4e5f6', 'number': 1, 'chapter': 'NAMUNA Rotational Motion', 'tag': 'NAMUNA torque about a point', 'score': 55},
+                                             {'id': 'hc-phy-0f1e2d3c4b5a', 'number': 2, 'chapter': 'NAMUNA Ray Optics', 'tag': '', 'score': None}])])
 
 
 def shift_levels():
@@ -88,8 +88,8 @@ def dry_runs(files):
     cards, bad = QV.cards_from(QV.read(files['Badle_150_namuna.xlsx']))
     out.append(('Badle_150_namuna.xlsx', not bad and len(cards) == 1, (f"{len(cards)} row ready ({cards[0]['_id'] if cards else '-'}, level "
                                                                         f"{cards[0]['difficulty']['level'] if cards else '-'}); problems: {bad or '-'}")))
-    rows = HC.sheet_rows(HC.read_sheet(files['High_chance_tags_namuna.xlsx']), {}, {1: 'hc-1', 2: 'hc-2'})
-    out.append(('High_chance_tags_namuna.xlsx', len(rows) == 2, f'{len(rows)} rows ready: ' + '; '.join(f'#{n} tag "{t}" score {s}' for n, (_, _, t, s) in enumerate(rows, 1))))
+    rows = HC.sheet_rows(HC.read_sheet(files['High_chance_tags_namuna.xlsx']), {'hc-phy-a1b2c3d4e5f6': 'hc-1', 'hc-phy-0f1e2d3c4b5a': 'hc-2'}, {1: 'hc-9', 2: 'hc-8'})
+    out.append(('High_chance_tags_namuna.xlsx', [r[0] for r in rows] == ['hc-1', 'hc-2'], f'{len(rows)} rows ready by id: ' + '; '.join(f'#{n} tag "{t}" score {s}' for n, (_, _, t, s) in enumerate(rows, 1))))
     name, rows = SP.read(files['Shift_level_namuna.xlsx'])
     got = SP.rows_of(rows, [{'id': f'q{n}', 'number': n, 'subject': s} for n, s in ((1, 'Physics'), (2, 'Chemistry'), (3, 'Mathematics'))])
     out.append(('Shift_level_namuna.xlsx', len(got) == 3, f'sheet "{name}"; ' + '; '.join(f"Q{v['n']} score {v['score']} -> {v['level']}" for v in got.values())))
@@ -118,9 +118,11 @@ def columns_md(results):
               f'{QV.MAX_ROWS} tak. Ek bhi galat row ho to koi row nahi lagti (sab ya kuch nahi). Namuna Source B roop mein hai.', '',
               '## 4. High chance tags (`High_chance_tags_namuna.xlsx`) — pehli sheet', '',
               '| Column | Zaroori | Kya |', '| --- | --- | --- |',
-              '| number (ya q, q no, question no, no) — ya id | haan (ek) | list mein sawaal ka number, ya uska id |',
+              '| id | haan (ya number) | sawaal ka pakka id; Super Admin › High chance › "Sheet download (id ke saath)" se aata hai. Sheet id se lagti hai, number se nahi |',
+              '| number (ya q, q no, question no, no) | id na ho to | list mein sawaal ka number; list badalne par khisak sakta hai, isliye sirf number wali sheet par chetavni |',
               '| chapter (ya chapter name) | haan | 120 akshar tak |', '| tag | nahi | 120 akshar tak; app ko `concept` naam se, 40 akshar tak |',
               '| score (ya difficulty) | column haan, cell khaali chal sakta | 0–100 poora number; level isi se (0–37 Easy, 38–50 Medium, 51–59 Hard, 60+ Extremely hard) |',
+              '', 'Chhodi jaane wali rows (ginti dry run mein): jiska chapter, tag aur score teeno khaali hon; jiska sawaal list se hat chuka ho.',
               '', '## 5. 2027 Jan Attempt / NTA level sheet (`Shift_level_namuna.xlsx`)', '',
               'Sheet "Question Tags" ya "Cards" ho to woh, warna pehli sheet. Ek row = paper ka ek sawaal (printed number se).', '',
               '| Column | Zaroori | Kya |', '| --- | --- | --- |',

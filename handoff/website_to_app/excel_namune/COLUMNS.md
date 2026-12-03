@@ -10,7 +10,7 @@ jo Owner ka "dry run" chalata hai. Column ka naam bilkul aisa hi likhiye (bade-c
 | `Source_A_namuna.xlsx` | haan | paused False; rows 1, ok 1, review 0, rejected 0; extra sheets skipped: Padhiye |
 | `Source_B_namuna.xlsx` | haan | paused False; rows 1, ok 1, review 0, rejected 0; extra sheets skipped: Padhiye |
 | `Badle_150_namuna.xlsx` | haan | 1 row ready (M01-Q51, level medium); problems: - |
-| `High_chance_tags_namuna.xlsx` | haan | 2 rows ready: #1 tag "NAMUNA torque about a point" score 55; #2 tag "" score None |
+| `High_chance_tags_namuna.xlsx` | haan | 2 rows ready by id: #1 tag "NAMUNA torque about a point" score 55; #2 tag "" score None |
 | `Shift_level_namuna.xlsx` | haan | sheet "Levels"; Q1 score 45 -> medium; Q2 score 37 -> easy; Q3 score 62 -> extremely_hard |
 
 ## 1. Source A (`Source_A_namuna.xlsx`) — sheet "Question Tags"
@@ -169,10 +169,13 @@ Wahi AITS card workbook: Source A ("Question Tags" + "Search Evidence") ya Sourc
 
 | Column | Zaroori | Kya |
 | --- | --- | --- |
-| number (ya q, q no, question no, no) — ya id | haan (ek) | list mein sawaal ka number, ya uska id |
+| id | haan (ya number) | sawaal ka pakka id; Super Admin › High chance › "Sheet download (id ke saath)" se aata hai. Sheet id se lagti hai, number se nahi |
+| number (ya q, q no, question no, no) | id na ho to | list mein sawaal ka number; list badalne par khisak sakta hai, isliye sirf number wali sheet par chetavni |
 | chapter (ya chapter name) | haan | 120 akshar tak |
 | tag | nahi | 120 akshar tak; app ko `concept` naam se, 40 akshar tak |
 | score (ya difficulty) | column haan, cell khaali chal sakta | 0–100 poora number; level isi se (0–37 Easy, 38–50 Medium, 51–59 Hard, 60+ Extremely hard) |
+
+Chhodi jaane wali rows (ginti dry run mein): jiska chapter, tag aur score teeno khaali hon; jiska sawaal list se hat chuka ho.
 
 ## 5. 2027 Jan Attempt / NTA level sheet (`Shift_level_namuna.xlsx`)
 

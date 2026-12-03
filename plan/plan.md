@@ -320,6 +320,11 @@
 
 **आगे (इन 10 के बाद, अलग से):** High Chance में "Pakki ginti", Easy/Medium/Hard mix, chapter के दो नाम एक करना, दोहराए सवाल की चेतावनी और हमेशा के लिए delete। Analysis PDF report में "Solution देखा"। आपको Live exam और Competitions समझाना। NEET Life में यही ढाँचा।
 
+**आख़िरी phase (owner, 3 Dec, अभी नहीं): Matched में database के सारे सवाल।** Owner के शब्द: "Dumar cross. We'll take it up in the last phase, not now."
+- PYQ, AITS, Student Choice, Bloodline, Wing Fire और High Chance, database का हर सवाल Matched के लिए गिना जाए, सही source (कहाँ से, कौन सा paper, कौन सा सवाल) के साथ।
+- Matched का दावा: "इस सवाल की आत्मा पहले से हमारे app पर थी", कुछ guidelines के videos के साथ। जिन सवालों पर दावा होगा, वे memory-based या NTA JEE Main 2027 के January और April attempt से आएँगे, जब भी हों।
+- आज Matched सिर्फ़ AITS के question records ("Jod") से जुड़ता है। इसलिए chapter-wise High Chance PDFs JEE Main question records में source बनी रहेंगी (owner, 3 Dec)।
+
 ## Assumptions
 - **Phases:** आपने 8-10 phases, हर phase में कम से कम 10 pockets माँगे थे, इसलिए 10 phases हैं। सिर्फ़ Phase 1 अभी बनेगा, हर अगला phase आपकी हाँ के बाद।
 - **"क्रम से mocks"** का मतलब है student के अपने बनाए mocks, #1, #2 … क्रम से। Owner कोई mock नहीं बनाएगा।

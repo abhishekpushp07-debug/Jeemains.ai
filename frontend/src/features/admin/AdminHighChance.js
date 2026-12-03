@@ -8,6 +8,7 @@ import {Switch} from '../../components/ui/switch';
 import {ErrorBox} from '../../components/Shared';
 import {SubjectTabs} from '../../components/choice/ChoiceParts';
 import {SubjectPanel} from '../../components/highchance/HcAdmin';
+import {HcSwitch} from '../../components/highchance/HcSwitch';
 import {SHORT,SUBJECTS} from '../../lib/choice';
 import '../../choice.css';
 import '../../highchance.css';
@@ -37,6 +38,7 @@ export default function AdminHighChance(){
   <header><span className="ch-kicker dark">JEE MAIN</span><h1>High chance</h1><p className="ch-muted">Har subject ke ~300 sawaal: sabse zyada repeat hone wale concepts. Mock 75 sawaal aur 180 minute tak, +4 / −1 / 0; Rank, leaderboard aur Dream College meter nahi. Level "Level aur Tags" mein iske switch se.</p></header>
   <div className="ch-admin-stats" data-testid="hc-admin-stats">{[['today','Aaj ke mock'],['total','Sab mock'],['makers','Banane wale']].map(([k,l])=><div key={k}><strong data-testid={'hc-admin-stat-'+k}>{d.stats[k]}</strong><span>{l}</span></div>)}</div>
   <Settings key={d.revision} d={d} onPage={x=>setD(x)}/>
+  <HcSwitch d={d} onPage={x=>setD(x)}/>
   <SubjectTabs prefix="hc-admin-tab" value={tab} onChange={setTab} items={SUBJECTS.map(n=>({subject:n,count:d.subjects.find(x=>x.name===n).count}))}/>
   <SubjectPanel key={tab} d={d} s={s} onPage={x=>setD(x)} reload={load}/>
  </div>;

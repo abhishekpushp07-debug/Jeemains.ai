@@ -164,7 +164,7 @@ async def add_all(exam: str, body: Ask, id: str = ID, u=Depends(owner)):
     src = await source('book', id)
     subject = src['subject']
     order = {m['set_id']: m.get('order', 0) async for m in db.tejas_book_mocks.find({'book_id': id, 'set_id': {'$ne': None}}, {'_id': 0, 'set_id': 1, 'order': 1})}
-    tests = await db.tejas_sets.find({**HC.OWN, 'high_chance_upload': subject, 'book_import_id': id}, {'_id': 0, 'id': 1, 'title': 1, 'questions': 1}).to_list(1000)
+    tests = await db.tejas_sets.find({**HC.OWN, 'high_chance_upload': subject, 'book_import_id': id}, {'_id': 0, 'id': 1, 'title': 1, 'questions': 1, 'chapter_title': 1}).to_list(1000)
     if not tests:
         raise HTTPException(409, 'Is PDF ka koi test abhi nahi bana.')
     tests.sort(key=lambda s: (order.get(s['id'], 10**6), s.get('title') or ''))
@@ -186,7 +186,7 @@ async def add_all(exam: str, body: Ask, id: str = ID, u=Depends(owner)):
             known.add(iid)
             pos += 1   # the same shape as high_chance._join
             new.append({'_id': iid, 'id': iid, 'subject': subject, 'import_id': s['id'], 'import_title': (s.get('title') or '')[:120], 'source_number': q.get('number'),
-                        'position': pos, 'removed': False, 'chapter': str(q.get('topic') or '')[:120], 'tag': '', 'score': None, 'level': None,
+                        'position': pos, 'removed': False, 'chapter': str(q.get('topic') or s.get('chapter_title') or '')[:120], 'tag': '', 'score': None, 'level': None,
                         'question': {**q, 'subject': subject, 'section': subject}, 'added_at': t, 'added_by': u['id']})
     if have + len(new) > HC.MAX_LIST:
         raise HTTPException(422, f'Ek subject ki list mein {HC.MAX_LIST} se zyada sawaal nahi ho sakte ({have} hain, {len(new)} aur jud rahe the).')

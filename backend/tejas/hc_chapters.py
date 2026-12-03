@@ -1,0 +1,126 @@
+"""High Chance 900, Phase 2: each subject's chapters, clean. One rule matches names (case and extra spaces never make a new chapter); an
+empty or made-up chapter ("Physics", "General") is "Chapter nahi diya"; a chapter-wise PDF's own chapter name counts for its questions that
+have none (read here, never written back); a chapter the owner gave (tags sheet) always wins. Built once per list revision. The near-name
+warning (punctuation, "&" / "and", a letter or two apart in a long name) is for the owner only: it never changes a name."""
+import re
+import time
+import unicodedata
+from collections import Counter
+
+from fastapi import APIRouter, Depends, Query
+
+from . import high_chance as HC
+from .auth import owner
+from .db import db
+
+router = APIRouter(prefix='/api/admin/high-chance', tags=['High chance chapters'])
+NONE = 'Chapter nahi diya'
+FAKE = {'physics', 'chemistry', 'mathematics', 'maths', 'math', 'phy', 'chem', 'general', 'question', 'questions', 'chapter nahi diya',
+        'na', 'n/a', '-', 'none'}
+SMALL = {'and', 'the', 'of', 'a', 'an'}
+CONTRACTS = {'hc_chapters.owner_chapters': ('owner_only_high_chance_list_and_settings', 'normal', 'read')}
+MODELS = {}
+_tables = {}
+
+
+def tidy(name):
+    return ' '.join(str(name or '').split())[:120]
+
+
+def key_of(name):
+    """The one matching rule: case and extra spaces never make a new chapter. None means "Chapter nahi diya"."""
+    k = tidy(name).lower()
+    return None if not k or k in FAKE else k
+
+
+def loose(k):
+    s = unicodedata.normalize('NFKD', k).encode('ascii', 'ignore').decode().replace('&', ' and ')
+    return ''.join(w[:-1] if len(w) > 3 and w.endswith('s') else w for w in re.split(r'[^a-z0-9]+', s) if w and w not in SMALL)
+
+
+def apart(a, b, most):
+    """Letters to change to turn a into b, or most + 1 as soon as it is past most."""
+    if abs(len(a) - len(b)) > most:
+        return most + 1
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        if min(cur) > most:
+            return most + 1
+        prev = cur
+    return prev[-1]
+
+
+def near(a, b):
+    """Two different chapter keys that look like one chapter written two ways."""
+    la, lb = loose(a), loose(b)
+    short = min(len(la), len(lb))
+    if la == lb:
+        return bool(la)
+    most = 2 if short >= 10 else 1 if short >= 8 else 0
+    return bool(most) and apart(la, lb, most) <= most
+
+
+def similar(names):
+    """[[name, name]] pairs to check, from {key: shown name}; at most 50."""
+    keys, out = sorted(names), []
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            if near(a, b):
+                out.append([names[a], names[b]])
+                if len(out) == 50:
+                    return out
+    return out
+
+
+async def titles_of(import_ids):
+    """{machine test id: its chapter-wise PDF's chapter name} for the tests that have one."""
+    return {s['id']: s['chapter_title'] async for s in db.tejas_sets.find({'id': {'$in': list(import_ids)}, 'chapter_title': {'$nin': [None, '']}},
+                                                                         {'_id': 0, 'id': 1, 'chapter_title': 1})}
+
+
+async def table(subject):
+    """The subject's listed questions as (id, chapter key or None, type), each chapter's shown name and MCQ / numerical counts."""
+    rev = (await HC.state())['revision']
+    hit = _tables.get(subject)
+    if hit and hit[0] == rev and hit[1] > time.monotonic():
+        return hit[2]
+    shown = (await HC.subject_view(subject))['by_id']
+    rows = [r async for r in HC.items.find({'subject': subject, 'removed': {'$ne': True}}, {'_id': 0, 'id': 1, 'chapter': 1, 'import_id': 1})
+            .sort([('position', 1), ('id', 1)]).limit(HC.MAX_LIST) if r['id'] in shown]
+    titles = await titles_of({r.get('import_id') for r in rows})
+    out, names, counts, none, from_pdf = [], {}, {}, {'mcq': 0, 'numerical': 0, 'total': 0}, 0
+    for r in rows:
+        k, name = key_of(r.get('chapter')), tidy(r.get('chapter'))
+        if not k and key_of(titles.get(r.get('import_id'))):
+            k, name = key_of(titles[r['import_id']]), tidy(titles[r['import_id']])
+            from_pdf += 1
+        kind = 'numerical' if shown[r['id']]['type'] == 'integer' else 'mcq'
+        out.append((r['id'], k, kind))
+        if not k:
+            none[kind] += 1
+            none['total'] += 1
+            continue
+        c = counts.setdefault(k, {'mcq': 0, 'numerical': 0, 'total': 0, 'spellings': Counter()})
+        c[kind] += 1
+        c['total'] += 1
+        c['spellings'][name] += 1
+    for k, c in counts.items():
+        names[k] = c['spellings'].most_common(1)[0][0]   # the most used spelling; the first seen on a tie
+    view = {'revision': rev, 'items': out, 'none': none, 'from_pdf': from_pdf, 'total': len(out),
+            'chapters': [{'key': k, 'name': names[k], 'mcq': c['mcq'], 'numerical': c['numerical'], 'total': c['total'],
+                          'spellings': [s for s, _ in c['spellings'].most_common()] if len(c['spellings']) > 1 else []} for k, c in counts.items()],
+            'similar': similar(names)}
+    _tables[subject] = (rev, time.monotonic() + 60, view)
+    return view
+
+
+@router.get('/{exam}/chapters')
+async def owner_chapters(exam: str, subject: str = Query(..., max_length=40), u=Depends(owner)):
+    """The owner's chapters card: every chapter with its MCQ and numerical count, "Chapter nahi diya", and names that look alike."""
+    HC._exam(exam)
+    HC._subject(subject)
+    t = await table(subject)
+    return {'subject': subject, 'short': HC.SHORT[subject], 'none_name': NONE, **{k: v for k, v in t.items() if k != 'items'}}
