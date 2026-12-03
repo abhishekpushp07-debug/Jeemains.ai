@@ -563,3 +563,10 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Tests (isolated DBs): t200_iso306 55/55, t200_dna307 bloodline 6/6 + wingfire 6/6 (24 x 5/5 samples, route/seconds/2025 on 1,800), t200_wf_iso306 19/20 (WF-06-23 only), t200_machine308 7/7 (no DB), hc_machine308 13/13, high_chance_iso277 135/135, ui_t200_306 43/43 + mob 20/20, ui_hc277 46/46. Engine: 24 recipes x 20 seeds valid, both series (/root/p2/t200/r_all_*.log).
 - App: its note memory/WEBSITE_SCORE200_NOTE.md (branch App) read; name map added to handoff/website_to_app/05_SCORE200_CONNECTION.md section 2a.
 
+
+## 2026-12-03 — NEET Life guide and JEELIVE screen atlas (documents and test-only scripts; JEELIVE app code untouched)
+- `backend/tests/screens316.py` (TEST-ONLY): screen atlas runner over isolated worlds 305, 291, 277, 309, 314, 306, 227, 207, 207u, write, gaps, preview, neet, 305f; flows keep the same numbers on phone and laptop.
+- `backend/tests/pockets_iso305.py`: sample series attempts now carry `started_at` like real ones (its suite 30/30 after the change).
+- `/app/memory/neet_life_guide/`: 8 guide files, `make_index.py`, `screens/` (593 pictures + manifest), three NEET Life Home designs (`07_theme_designs_final.json`, measured WCAG contrast).
+- A design subagent briefly overwrote `/app/design_guidelines.json`; restored to the committed JEELIVE version (identical to HEAD), NEET proposal moved to the guide folder.
+

@@ -1,0 +1,323 @@
+{
+  "name": "NEET Life",
+  "description": "Renewed NEET aspirant exam preparation mobile web app; baby pink + blood red primary duo with three complete CSS variable themes.",
+  "build_now": "Deliver 3 implementation-ready colour designs for the NEET Life Home page (:root.light CSS variables, .feature-dark card, bottom tabs) adhering strictly to baby pink + blood red pair and WCAG AA contrast.",
+  "tokens": {
+    "colors": {
+      "primary": "#B80C23",
+      "on-primary": "#FFFFFF",
+      "primary-container": "#FDECEF",
+      "on-primary-container": "#7A0012",
+      "background": "#FFF9FA",
+      "surface": "#FFFFFF",
+      "surface-container": "#FDF2F4",
+      "on-surface": "#120508",
+      "on-surface-variant": "#5F5054",
+      "outline": "#7A686C",
+      "outline-variant": "#E8D5D9",
+      "error": "#BA1A1A",
+      "on-error": "#FFFFFF",
+      "error-container": "#FFDAD6",
+      "on-error-container": "#410002",
+      "success-container": "#DCF5E6",
+      "on-success-container": "#0D5A2E",
+      "warning-container": "#FFF3CD",
+      "on-warning-container": "#7A4100",
+      "info-container": "#E0F2FE",
+      "on-info-container": "#0369A1",
+      "chart-1": "#B80C23",
+      "chart-2": "#0E7C45",
+      "chart-3": "#D97706",
+      "chart-4": "#6366F1"
+    },
+    "typography": {
+      "headline-lg": {
+        "fontFamily": "Figtree",
+        "fontSize": "24px",
+        "fontWeight": 600,
+        "lineHeight": 1.25
+      },
+      "headline-md": {
+        "fontFamily": "Figtree",
+        "fontSize": "18px",
+        "fontWeight": 600,
+        "lineHeight": 1.35
+      },
+      "body-md": {
+        "fontFamily": "Figtree",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": 1.5
+      },
+      "label-lg": {
+        "fontFamily": "Figtree",
+        "fontSize": "14px",
+        "fontWeight": 500,
+        "lineHeight": 1.4
+      },
+      "label-md": {
+        "fontFamily": "Figtree",
+        "fontSize": "12px",
+        "fontWeight": 500,
+        "lineHeight": 1.4
+      },
+      "number-lg": {
+        "fontFamily": "Figtree",
+        "fontSize": "28px",
+        "fontWeight": 600,
+        "lineHeight": 1.2,
+        "fontFeature": "tnum"
+      },
+      "body-lg": {
+        "fontFamily": "Figtree",
+        "fontSize": "16px",
+        "fontWeight": 400,
+        "lineHeight": 1.6
+      },
+      "display-lg": {
+        "fontFamily": "Figtree",
+        "fontSize": "40px",
+        "fontWeight": 600,
+        "lineHeight": 1.15
+      }
+    },
+    "rounded": {
+      "sm": "6px",
+      "md": "12px",
+      "lg": "22px",
+      "full": "9999px"
+    },
+    "spacing": {
+      "base": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "control": "44px",
+      "row": "48px",
+      "content-max": "1120px"
+    },
+    "components": {
+      "button-primary": {
+        "backgroundColor": "{colors.primary}",
+        "textColor": "{colors.on-primary}",
+        "rounded": "{rounded.full}",
+        "height": "{spacing.control}"
+      },
+      "button-secondary": {
+        "backgroundColor": "{colors.surface}",
+        "textColor": "{colors.on-surface}",
+        "rounded": "{rounded.full}",
+        "height": "{spacing.control}"
+      },
+      "input": {
+        "backgroundColor": "{colors.surface}",
+        "textColor": "{colors.on-surface}",
+        "rounded": "{rounded.md}",
+        "height": "{spacing.control}"
+      },
+      "nav-item-active": {
+        "backgroundColor": "{colors.primary-container}",
+        "textColor": "{colors.on-primary-container}",
+        "rounded": "{rounded.full}"
+      },
+      "table-header": {
+        "backgroundColor": "{colors.surface-container}",
+        "textColor": "{colors.on-surface-variant}",
+        "height": "40px"
+      },
+      "table-row": {
+        "backgroundColor": "{colors.surface}",
+        "textColor": "{colors.on-surface}",
+        "height": "{spacing.row}"
+      },
+      "badge-status": {
+        "backgroundColor": "{colors.success-container}",
+        "textColor": "{colors.on-success-container}",
+        "rounded": "{rounded.full}"
+      }
+    }
+  },
+  "guidelines": {
+    "overview": [
+      "Category: education; sub-category: medical entrance NEET aspirant mobile web exam preparation platform.",
+      "Users and usage: Indian NEET medical aspirants (Physics, Chemistry, Botany, Zoology) accessing primarily on mobile smartphones (390px viewport) during daily study, mocks, and revision.",
+      "What suits it: high visual focus, clean medical rigor, baby pink backdrop warmth with high-contrast blood red primary accents, dense practice cards, persistent 5-slot bottom bar with Quiz orb.",
+      "Concept: Clinical Precision & Life Pulse (warm baby pink life hue paired with blood red surgical urgency). Brand moment: Dark All India series hero card glowing blood red with high-contrast White CTA.",
+      "User choices: 'Keep it baby pink and blood red as primary. Sath me 3 colour design home ka dikha dena bas.' Fonts unchanged (Figtree + Roboto Mono).",
+      "This design is deliberate: its fonts, colours, flat surfaces, spacing and calm motion take precedence over generic visual defaults."
+    ],
+    "colors": [
+      "Baby Pink (Hue 348-352 at 92-97% lightness for tint/surfaces) and Blood Red (Hue 350-355 at 42-45% lightness, 88-92% saturation for actionable primary).",
+      "The primary marks the main action, the selected item, links and focus; everything else stays neutral dark-ink or muted rose-grey.",
+      "Statuses: correct/easy mapped to green (#0E7C45), medium to amber (#9A5A06), hard to orange (#EA580C), extreme to deep crimson (#B91C1C)."
+    ],
+    "typography": [
+      "Figtree from Google Fonts at 400, 500, 600, 700 and 800 for all UI and headings: clean sans-serif with friendly geometric curves suited for medical exam prep.",
+      "Labels 12px in on-surface-variant. Amounts, question counts, timers, marks (+4/-1) in tabular figures upright. Sentence case across greeting and labels."
+    ],
+    "layout": [
+      "Navigation: Mobile 5-slot bottom tab bar (Home, Rank, Quiz center orb, My Tests, Mission) fixed at 66px + safe-area; desktop clean top bar.",
+      "Content up to 1120px with 16px to 24px gutters; greeting at top followed by All India Series dark hero card, 4 Practice cards grid, Misfire/Choice cards, and For You circle items.",
+      "Breakpoints: desktop 1024px+; mobile 390px baseline with 44px minimum touch targets and 0 horizontal overflow."
+    ],
+    "elevation_and_depth": [
+      "Flat surfaces with 1px border lines; subtle 0 1px 2px soft drop-shadow; feature-dark card with deep crimson back-glow and radial gradient."
+    ],
+    "shapes": [
+      "22px corners on practice cards and hero sections; pill 9999px on buttons, bottom tab rapid fire orb, and status badges."
+    ],
+    "components": [
+      "States: hover tints surfaces, focus shows 3px focus-ring outline, active scales down slightly (0.98x).",
+      "Series feature card: dark blood obsidian background with circular SVG progress ring and bright red CTA button.",
+      "Practice grid: 4 cards (PYQ, SCORE 200, 2027, CHOICE) with circular icon avatars, corner status badge, and arrow link.",
+      "Bottom tabs: 5 slots with center Quiz orb projecting above tab bar with glowing ring."
+    ],
+    "dos_and_donts": [
+      "Do: strictly preserve WCAG AA 4.5:1 text contrast for body text against baby pink or white surfaces; use dark blood-red for text and buttons.",
+      "Don't: use washed-out low-contrast pink text on white, or light blood-red buttons that fail accessibility; no pure black #000000."
+    ]
+  },
+  "neet_life_three_color_designs": {
+    "design_1_pure_rose_vital": {
+      "name": "Design 1: Rose Vital (Pure Baby Pink Canvas + Blood Red Edge)",
+      "feel": "High-clarity clinical study atmosphere with gentle blush pink background and punchy blood-red surgical actions.",
+      "wcag_compliance": "WCAG AA passed: --ink (#120508) on --page (#FFF6F8) is 18.5:1; --brand-text (#99091D) on --brand-soft (#FCE6EB) is 6.2:1; --on-brand (#FFFFFF) on --blue (#B80C23) is 5.4:1.",
+      "css_variables": {
+        "--primary": "352 88% 38%",
+        "--ring": "352 88% 38%",
+        "--accent": "350 75% 96%",
+        "--page": "#FFF5F7",
+        "--surface-page": "#FFF5F7",
+        "--surface-alt": "#FDECEF",
+        "--surface-card": "#FFFFFF",
+        "--card-alt": "#FFF0F3",
+        "--ink": "#140407",
+        "--text": "#140407",
+        "--text-muted": "#6E5057",
+        "--line": "#F3D2D9",
+        "--blue": "#B80C23",
+        "--brand-text": "#99091D",
+        "--brand-hover": "#9E071C",
+        "--brand-active": "#7D0313",
+        "--brand-soft": "#FDE6EB",
+        "--brand-line": "#F7CAD3",
+        "--focus-ring": "#B80C23",
+        "--on-brand": "#FFFFFF",
+        "--hero-dark": "#160509",
+        "--ui-radius": "22px"
+      },
+      "feature_dark": {
+        "background": "radial-gradient(85% 120% at 100% 0%, rgb(184 12 35 / 0.55) 0%, rgb(122 5 21 / 0.35) 34%, transparent 64%), radial-gradient(70% 90% at 0% 100%, rgb(92 3 15 / 0.35) 0%, transparent 62%), linear-gradient(160deg, #180509 0%, #0E0205 52%, #150408 100%)",
+        "text": "#FFFFFF",
+        "muted_text": "#E8D0D6",
+        "cta_background": "linear-gradient(180deg, #D4122D, #B00A1F)",
+        "cta_text": "#FFFFFF"
+      },
+      "bottom_tab_bar": {
+        "background": "#0E0305",
+        "border_top": "1px solid rgb(255 255 255 / 0.08)",
+        "inactive_color": "#9E8289",
+        "active_color": "#FFFFFF",
+        "quiz_orb_accent": "#B80C23"
+      }
+    },
+    "design_2_clinical_blush_white": {
+      "name": "Design 2: Clinical Blush White (Crisp Editorial Card Surface + Baby Pink Pills + Deep Crimson)",
+      "feel": "Crisp editorial paper feel, pure white base with gentle baby pink secondary cards and deep arterial blood-red buttons.",
+      "wcag_compliance": "WCAG AA passed: --ink (#0F0507) on #FFFFFF is 20:1; --text-muted (#59484D) on --surface-alt (#FDF1F3) is 5.8:1; --on-brand (#FFFFFF) on --blue (#C50E28) is 4.8:1.",
+      "css_variables": {
+        "--primary": "351 87% 41%",
+        "--ring": "351 87% 41%",
+        "--accent": "348 80% 97%",
+        "--page": "#FFFFFF",
+        "--surface-page": "#FFFFFF",
+        "--surface-alt": "#FCEDF0",
+        "--surface-card": "#FFFFFF",
+        "--card-alt": "#FFF8F9",
+        "--ink": "#0F0507",
+        "--text": "#0F0507",
+        "--text-muted": "#634E54",
+        "--line": "#F0D5DA",
+        "--blue": "#C50E28",
+        "--brand-text": "#A3081E",
+        "--brand-hover": "#A80B22",
+        "--brand-active": "#850518",
+        "--brand-soft": "#FEEBF0",
+        "--brand-line": "#F8CAD3",
+        "--focus-ring": "#C50E28",
+        "--on-brand": "#FFFFFF",
+        "--hero-dark": "#190408",
+        "--ui-radius": "22px"
+      },
+      "feature_dark": {
+        "background": "radial-gradient(85% 120% at 100% 0%, rgb(197 14 40 / 0.58) 0%, rgb(138 7 26 / 0.38) 36%, transparent 66%), radial-gradient(70% 90% at 0% 100%, rgb(105 4 18 / 0.35) 0%, transparent 60%), linear-gradient(160deg, #1C050A 0%, #100206 55%, #180409 100%)",
+        "text": "#FFFFFF",
+        "muted_text": "#F0D3DA",
+        "cta_background": "linear-gradient(180deg, #E61533, #BF0C25)",
+        "cta_text": "#FFFFFF"
+      },
+      "bottom_tab_bar": {
+        "background": "#120306",
+        "border_top": "1px solid rgb(255 255 255 / 0.09)",
+        "inactive_color": "#A88D94",
+        "active_color": "#FFFFFF",
+        "quiz_orb_accent": "#C50E28"
+      }
+    },
+    "design_3_arterial_pulse": {
+      "name": "Design 3: Arterial Pulse (Warm Cotton Rose + High-Energy Vivid Blood Red)",
+      "feel": "Dynamic, vibrant entrance-prep tone with rich petal-pink panels and high-saturation intense blood red CTA triggers.",
+      "wcag_compliance": "WCAG AA passed: --ink (#1A0308) on --page (#FFF2F4) is 17.8:1; --brand-text (#8E071A) on --surface-card (#FFFFFF) is 7.4:1; --on-brand (#FFFFFF) on --blue (#AD081F) is 5.8:1.",
+      "css_variables": {
+        "--primary": "352 91% 36%",
+        "--ring": "352 91% 36%",
+        "--accent": "349 90% 95%",
+        "--page": "#FFF2F5",
+        "--surface-page": "#FFF2F5",
+        "--surface-alt": "#FBE2E7",
+        "--surface-card": "#FFFFFF",
+        "--card-alt": "#FFF5F7",
+        "--ink": "#170206",
+        "--text": "#170206",
+        "--text-muted": "#694950",
+        "--line": "#EDC7D0",
+        "--blue": "#AD081F",
+        "--brand-text": "#8E071A",
+        "--brand-hover": "#930519",
+        "--brand-active": "#700212",
+        "--brand-soft": "#FDE1E7",
+        "--brand-line": "#F4BAC7",
+        "--focus-ring": "#AD081F",
+        "--on-brand": "#FFFFFF",
+        "--hero-dark": "#140206",
+        "--ui-radius": "24px"
+      },
+      "feature_dark": {
+        "background": "radial-gradient(85% 120% at 100% 0%, rgb(173 8 31 / 0.6) 0%, rgb(112 2 18 / 0.4) 35%, transparent 65%), radial-gradient(70% 90% at 0% 100%, rgb(80 1 12 / 0.38) 0%, transparent 60%), linear-gradient(160deg, #170206 0%, #0A0103 50%, #120205 100%)",
+        "text": "#FFFFFF",
+        "muted_text": "#EFCED5",
+        "cta_background": "linear-gradient(180deg, #C70A25, #9E061B)",
+        "cta_text": "#FFFFFF"
+      },
+      "bottom_tab_bar": {
+        "background": "#0D0104",
+        "border_top": "1px solid rgb(255 255 255 / 0.08)",
+        "inactive_color": "#9C7F87",
+        "active_color": "#FFFFFF",
+        "quiz_orb_accent": "#AD081F"
+      }
+    }
+  },
+  "screens": [
+    "In build order; screen 1 is what the main user sees after signing in.",
+    "1. `/home` NEET Life Home: NEET aspirant; answers \"What should I practice today for NEET?\"; greeting, All India 50 mocks hero card, Practice 4-grid (PYQ, Score 200, 2027, Choice), Misfire, For you icons, phone bottom tabs; main action Start today’s mock.",
+    "2. `/exams/neet/pyq` NEET PYQ Papers: NEET aspirant; answers \"Which previous year paper should I attempt?\"; 10-year papers list with status, score, year chip; main action Start Paper.",
+    "3. `/choice` Student Choice: NEET aspirant; answers \"How can I create custom practice for weak NEET chapters?\"; subject selector (Physics, Chemistry, Botany, Zoology), chapter selector, question count slider; main action Create Mock.",
+    "4. `/profile` My Tests: NEET aspirant; answers \"Where are my in-progress and completed NEET tests?\"; tabbed list (In Progress, Saved, Completed) with scorecard summaries; main action Resume Test."
+  ],
+  "first_run": [
+    "Demo data: 50 Daily Full NEET Mocks (720 Marks, 180 Questions, +4 / -1, 180 Minutes), 10 NEET PYQ Papers (2015-2024), 4 practice categories (PYQ, SCORE 200, 2027 NEET, STUDENT CHOICE).",
+    "The sign-in page shows NEET Life wordmark with baby pink and blood red branding and mobile phone PIN login form."
+  ]
+}

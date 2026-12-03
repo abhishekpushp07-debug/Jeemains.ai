@@ -661,3 +661,10 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 - The owner uploads the real Score 200 PDFs and DNA files himself in preview Super Admin.
 - The main upload machine processes and cuts questions everywhere; each feature then uses its own tools. High chance: the main machine reads and cuts, High chance adds a built test. Score 200: the main machine's cutting engine cuts every question a second time and must agree with the Score 200 reader (the machine's page reader cannot read the Score 200 layout).
 
+
+## 2026-12-03 — NEET Life guide + JEELIVE screen atlas (documents only, no app code changed)
+- Owner asked (talk only, build later): a NEET Life website with the same features, NEET only, baby pink + blood red, built in a separate fork with its own database and a NEW deployment (never "Replace").
+- Done in this job: `/app/memory/neet_life_guide/` (README → 00 first day, 01 platform map, 02 NEET rules, 03 screen atlas, 04 click flows, 05 Super Admin, 06 Android app guide, 07 theme + three Home designs). 593 JEELIVE pictures (phone + laptop, same number = same page) from isolated test worlds; 56 of 66 routes pictured, the other 10 listed with reasons.
+- Skills bundle imported into `/app/memory/skills/` (lean-context always on; Tribe-specific plans are not JEELIVE rules).
+- JEELIVE's `/app/design_guidelines.json` stays the JEELIVE blueprint; NEET colours live only in the guide folder.
+

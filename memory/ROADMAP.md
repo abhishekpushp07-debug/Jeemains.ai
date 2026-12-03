@@ -1,3 +1,5 @@
+## 2026-12-03: NEET Life guide is READY in `/app/memory/neet_life_guide/` (start at README.md). Next, only when the owner says so: owner picks one of the three Home designs, forks this job as "NEET Life", and that job follows 00_FIRST_DAY.md (own database, new deployment, new GitHub repo). Open gaps in the atlas: `/competitions/:id`, `/studio/imports/:id`, and code-sent login states (no sample data). App-first Phase 1 is deployed on jeelive.ai; its switch was Off at the last check.
+
 ## 2026-12-01 (23:05 UTC): Android "App-first" Phase 1 + owner switch DONE on the PREVIEW (not deployed). The switch is OFF on the preview. After `deploy`: owner turns it On in Super Admin home ("Android par App-first"), checks on a real Android phone signed out, and turns it Off with one tap if anything is wrong. Open: Phase 2 of plan/plan.md only when the owner asks; a real-phone check (Android Chrome opening the Play Store app from a direct link) is not done yet.
 
 

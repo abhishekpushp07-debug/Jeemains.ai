@@ -174,7 +174,7 @@ async def dream(x):
 
 def att(aid, uid_, day, score, sub, cid):
     return {'id': aid, 'user_id': uid_, 'series_id': SERIES_ID, 'mode': 'series_live', 'status': 'completed', 'grading_status': 'ready', 'series_date': day,
-            'title': 'TEST All India day ' + day,
+            'title': 'TEST All India day ' + day, 'started_at': sub - 3000,
             'set_id': 'TEST_S' + day, 'version': 1, 'pack_id': None, 'rules': {'minutes': 180}, 'competition_end': time.time() - 60, 'submitted_at': sub,
             'exam': 'JEE Main', 'count': 75, 'class_indexed': cid, 'summary': {'score': score, 'maximum': 300, 'correct': score // 4, 'attempted': score // 4 + 1, 'total_seconds': 3000}}
 
