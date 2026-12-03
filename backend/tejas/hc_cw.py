@@ -62,7 +62,8 @@ class CwMake(CwAsk):
     expected: list[Planned] | None = Field(default=None, max_length=300)
 
 
-CONTRACTS = {'hc_cw.student_chapters': ('signed_in_chapterwise_switch_gated', 'normal', 'read'),
+CONTRACTS = {'hc_cw.chapterwise_open': ('signed_in_own_switch_state', 'normal', 'read'),
+             'hc_cw.student_chapters': ('signed_in_chapterwise_switch_gated', 'normal', 'read'),
              'hc_cw.review': ('signed_in_chapterwise_switch_gated_own_memory', 'normal', 'read_only_post'),
              'hc_cw.make_chapterwise': ('own_paper_only', 'control', 'request_key_same_paper')}
 MODELS = {'hc_cw.review': CwAsk, 'hc_cw.make_chapterwise': CwMake}
@@ -168,16 +169,27 @@ async def plan(u, b):
     return view, L, seen, picked
 
 
+@router.get('/chapterwise/open')
+async def chapterwise_open(exam: str = Query(HC.EXAM, max_length=40), u=Depends(current)):
+    """Whether chapter-wise is open for this student. Always 200, so a page where it is closed makes no failed call."""
+    if exam != HC.EXAM:
+        raise HTTPException(422, HC.NO_EXAM)
+    return {'open': await allowed(u)}
+
+
 @router.get('/chapters')
 async def student_chapters(exam: str = Query(HC.EXAM, max_length=40), u=Depends(current)):
-    """Each open subject's chapters with MCQ / numerical counts (questions without a chapter are not in chapter-wise)."""
+    """Each open subject's chapters with MCQ / numerical counts and their question ids in list order (questions without a chapter are not in chapter-wise)."""
     await gate(u, exam)
     st, out = await HC.state(), []
     for s in SUBJECTS:
         if st['open'][s]:
-            t = await table(s)
+            t, ids = await table(s), {}
+            for i, k, _ in t['items']:
+                if k:
+                    ids.setdefault(k, []).append(i)
             out.append({'name': s, 'short': SHORT[s], 'without_chapter': t['none']['total'],
-                        'chapters': [{k: c[k] for k in ('key', 'name', 'mcq', 'numerical', 'total')} for c in t['chapters']]})
+                        'chapters': [{**{k: c[k] for k in ('key', 'name', 'mcq', 'numerical', 'total')}, 'ids': ids.get(c['key'], [])} for c in t['chapters']]})
     return {'exam': HC.EXAM, 'revision': st['revision'], 'max_questions': TOP, 'minutes_per_question': dict(MINUTES), 'subjects': out}
 
 

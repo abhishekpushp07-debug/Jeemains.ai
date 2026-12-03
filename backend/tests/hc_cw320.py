@@ -92,6 +92,8 @@ async def gates(own, stu, phone):
     r = await own.put(ADMIN + '/settings', json={'open': {'Physics': True, 'Chemistry': True, 'Mathematics': False}, 'expected_revision': await rev(own)})
     check('setup: Physics and Chemistry open, Mathematics closed', r.status_code == 200, r.text[:150])
     got = await doors(stu)
+    o = await stu.get(f'{DOOR}/chapterwise/open')
+    check('switch Off: "is it open" answers 200 {open: false} (a closed page makes no failed call)', o.status_code == 200 and J(o) == {'open': False}, o.text[:100])
     check('switch Off: the three new doors answer 403 "Chapter-wise abhi shuru nahi hua."', got == (403, 403, 403)
           and 'shuru nahi hua' in (await stu.get(f'{DOOR}/chapters')).text, got)
     await switch(own, 'test')
@@ -99,15 +101,19 @@ async def gates(own, stu, phone):
     p = await DB.tejas_phone_profiles.find_one({'phone': {'$regex': phone + '$'}})
     await DB.tejas_phone_profiles.update_one({'id': p['id']}, {'$set': {'test_account': True, 'test_pass': True}})
     a = await stu.get(f'{DOOR}/chapters')
-    check("switch \"Sirf test account\": the owner's test account (Test account + Aage ke AITS) gets the chapter list", a.status_code == 200, a.text[:200])
+    check("switch \"Sirf test account\": the owner's test account (Test account + Aage ke AITS) gets the chapter list, and \"open\" says true", a.status_code == 200
+          and J(await stu.get(f'{DOOR}/chapterwise/open')) == {'open': True}, a.text[:200])
     await DB.tejas_phone_profiles.update_one({'id': p['id']}, {'$unset': {'test_account': '', 'test_pass': ''}})
+    check('switch "Sirf test account": a plain student\'s "open" says false', J(await stu.get(f'{DOOR}/chapterwise/open')) == {'open': False})
     await switch(own, 'all')
-    check('switch "Sab students": a plain student gets it', (await stu.get(f'{DOOR}/chapters')).status_code == 200)
-    check('the new doors need a sign-in (401)', (await client().get(f'{DOOR}/chapters')).status_code == 401)
+    check('switch "Sab students": a plain student gets it, "open" says true', (await stu.get(f'{DOOR}/chapters')).status_code == 200
+          and J(await stu.get(f'{DOOR}/chapterwise/open')) == {'open': True})
+    check('the new doors need a sign-in (401)', (await client().get(f'{DOOR}/chapters')).status_code == 401
+          and (await client().get(f'{DOOR}/chapterwise/open')).status_code == 401 and (await stu.get(f'{DOOR}/chapterwise/open?exam=neet')).status_code == 422)
     return p['id']
 
 
-async def chapter_list(stu):
+async def chapter_list(stu, by):
     d = J(await stu.get(f'{DOOR}/chapters'))
     subs = {s['name']: s for s in d.get('subjects', [])}
     phy = {c['name']: c for c in subs.get('Physics', {}).get('chapters', [])}
@@ -116,8 +122,9 @@ async def chapter_list(stu):
           and phy['TEST Kinematics']['numerical'] == 4 and phy['TEST Kinematics']['total'] == 12 and phy.get('TEST Optics', {}).get('total') == 6, phy)
     check('chapter list: questions without a chapter (3 empty + 1 "Physics") are not chapters, only counted', set(phy) == {'TEST Kinematics', 'TEST Optics', 'TEST Rotation'}
           and subs['Physics']['without_chapter'] == 4, (list(phy), subs['Physics'].get('without_chapter')))
-    check("chapter list: the owner's spellings are not shown to students; 75 and minutes per subject are", all(set(c) == {'key', 'name', 'mcq', 'numerical', 'total'}
-          for s in subs.values() for c in s['chapters']) and d.get('max_questions') == 75 and d.get('minutes_per_question', {}).get('Physics') == 2.4)
+    check("chapter list: the owner's spellings are not shown to students; each chapter's question ids in list order; 75 and minutes per subject",
+          all(set(c) == {'key', 'name', 'mcq', 'numerical', 'total', 'ids'} and len(c['ids']) == c['total'] for s in subs.values() for c in s['chapters'])
+          and phy['TEST Kinematics']['ids'] == by[('Physics', 'TEST Kinematics')] and d.get('max_questions') == 75 and d.get('minutes_per_question', {}).get('Physics') == 2.4)
 
 
 async def reviews(stu, uid):
@@ -304,7 +311,7 @@ async def main():
         check('student signup (isolated)', r.status_code == 200, r.text[:150])
     by = await seed()
     uid = await gates(own, stu, phone)
-    await chapter_list(stu)
+    await chapter_list(stu, by)
     three = await reviews(stu, uid)
     await papers(stu, other, three, by, uid)
     await memory(stu, uid, by)

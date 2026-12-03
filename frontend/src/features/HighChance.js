@@ -8,13 +8,22 @@ import {SHORT,SUBJECTS} from '../lib/choice';
 import {BOX,SLUG,isOpen,useHcBank} from '../lib/highChance';
 import {CountCard} from '../components/highchance/HcParts';
 import {PickList} from '../components/highchance/PickList';
+import {CwDoors} from '../components/highchance/cw/CwDoors';
+import {CwPage} from '../components/highchance/cw/CwPage';
+import {WAYS,useCwOpen,useHcCoverage} from '../lib/hcChapterwise';
 import {ErrorBox} from '../components/Shared';
 import '../choice.css';
 import '../highchance.css';
 
-function Boxes({bank}){
+function Covered({c,subject}){
+ return <span className="hc-cov" data-testid={'hc-cov-'+subject.toLowerCase()}><i role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={c.percent} aria-label={`${c.seen} / ${c.total} sawaal mil chuke`}><b style={{width:c.percent+'%'}}/></i>
+  <small data-testid={'hc-cov-'+subject.toLowerCase()+'-text'}>{c.percent}% list dekh li</small></span>;
+}
+
+function Boxes({bank,cw}){
+ const cov=useHcCoverage(cw===true);
  return <div className="hc-boxes" data-testid="hc-boxes">{SUBJECTS.map(s=>{const open=isOpen(bank,s);
-  return open?<Link key={s} to={'/high-chance?subject='+s.toLowerCase()} className={'hc-box is-'+s.toLowerCase()} data-testid={'hc-box-'+s.toLowerCase()}><b>{BOX[s]}</b><small>{bank.subjects[s].count} sawaal</small></Link>
+  return open?<Link key={s} to={'/high-chance?subject='+s.toLowerCase()} className={'hc-box is-'+s.toLowerCase()} data-testid={'hc-box-'+s.toLowerCase()}><b>{BOX[s]}</b><small>{bank.subjects[s].count} sawaal</small>{cov?.[s]&&<Covered c={cov[s]} subject={s}/>}</Link>
    :<span key={s} className="hc-box is-soon" data-testid={'hc-box-'+s.toLowerCase()}><b>{BOX[s]}</b><small>Jald aa raha hai</small></span>;})}</div>;
 }
 
@@ -29,9 +38,12 @@ function Subject({bank,subject,onMade}){
 }
 
 export default function HighChance(){
- usePageTitle('High chance questions');
- const nav=useNavigate();const [params]=useSearchParams();const {data:bank,error,reload}=useHcBank();
+ const nav=useNavigate();const [params]=useSearchParams();const cw=WAYS.includes(params.get('cw'))?params.get('cw'):null;
+ usePageTitle(cw?'High chance chapter-wise':'High chance questions');
+ const {data:bank,error,reload}=useHcBank(!cw);
  const subject=SLUG[params.get('subject')]||null;
+ const cwOpen=useCwOpen(!cw&&!subject);
+ if(cw)return <CwPage way={cw}/>;
  const onMade=id=>nav('/sets/'+id,{state:{returnTo:'/high-chance'+(subject?'?subject='+subject.toLowerCase():'')}});
  const all=bank&&SUBJECTS.every(s=>isOpen(bank,s));
  const most=bank&&Math.min(75,bank.max_questions||75,SUBJECTS.reduce((n,s)=>n+(bank.subjects?.[s]?.count||0),0));
@@ -44,9 +56,10 @@ export default function HighChance(){
   {bank&&subject&&(isOpen(bank,subject)?<Subject bank={bank} subject={subject} onMade={onMade}/>
    :<section className="ch-card" data-testid="hc-subject-closed"><h2 className="ch-h2"><Flame size={16}/>Jald aa raha hai</h2><p className="ch-muted">{SHORT[subject]} ke high chance sawaal abhi nahi khule hain.</p></section>)}
   {bank&&!subject&&<>
+   <CwDoors enabled={cwOpen}/>
    {all?<CountCard bank={bank} least={3} most={Math.max(3,most)} onMade={onMade} testId="hc-all"/>
     :<section className="ch-card hc-soon" data-testid="hc-all-closed"><h2 className="ch-h2"><Flame size={16}/>Teeno subject ka mock: jald aa raha hai</h2><p className="ch-muted">Jab teeno subject khul jayenge, yahan ek ginti se poora mock banega. Tab tak jo subject khula hai, uske box se mock banao.</p></section>}
-   <Boxes bank={bank}/>
+   <Boxes bank={bank} cw={cwOpen}/>
   </>}
  </div>;
 }
