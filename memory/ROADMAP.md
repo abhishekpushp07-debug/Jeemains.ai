@@ -417,3 +417,10 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
 - P2 (small, optional): near-name warning for short forms (Matrices / Matrix, SHM); a careful number-only warning after a reorder when no sheet was ever applied (tried, taken back because it changed an old message).
 - P2: index on choice papers (user_id, test_kind) if students' High Chance history grows large (chapter-wise memory reads all started mocks).
 
+
+## Next (2026-12-03)
+- P0: Publish Phase 5A, then owner re-uploads Physics / Chemistry / Maths PDFs with "PDF upload karo".
+- P1: "Theek karo" — fill answer/chapter for held AI-read questions; owner-set daily AI page limit.
+- P1: Phase 5 "Mere mocks aur ginti" screen (server door done, 31/31).
+- Later: website-to-app pack, Solution phases (not before Play Store build), Dumar cross.
+

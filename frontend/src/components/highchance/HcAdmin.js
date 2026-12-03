@@ -64,7 +64,7 @@ export function SubjectPanel({d,s,onPage,reload}){
  const flip=it=>run(()=>post(`/admin/high-chance/jee-main/items/${it.id}/remove`,{removed:!it.removed,expected_revision:d.revision}));
  return <section className="ch-card" data-testid={'hc-admin-subject-'+s.name.toLowerCase()}>
   <h2 className="ch-h2">{s.short} · {active.length} sawaal list mein</h2>
-  <div className="ch-sh-head"><h3 className="ch-h2">PDF upload (main machine)</h3><button type="button" className="ch-btn ghost" onClick={reload} data-testid="hc-admin-refresh"><RefreshCw size={15}/>Refresh</button></div>
+  <div className="ch-sh-head"><h3 className="ch-h2">Poori PDF upload (AI padhega)</h3><button type="button" className="ch-btn ghost" onClick={reload} data-testid="hc-admin-refresh"><RefreshCw size={15}/>Refresh</button></div>
   <HcUpload subject={s.name} short={s.short} onDone={reload}/>
   <HcBooks books={s.books||[]} reload={reload} d={d} onPage={onPage}/>
   <h3 className="ch-h2">Bane hue tests</h3>
@@ -75,6 +75,6 @@ export function SubjectPanel({d,s,onPage,reload}){
   <HcGaps subject={s.name} d={d} onPage={onPage}/>
   <TagsSheet d={d} subject={s.name} onPage={onPage}/>
   {s.items.length?<ul className="hc-admin-list" data-testid="hc-admin-list">{s.items.map(it=><Row key={it.id} it={it} busy={busy} first={it.number===1} last={it.number===active.length} move={move} flip={flip}/>)}</ul>
-   :<p className="ch-muted" data-testid="hc-admin-list-empty">List khaali hai. PDF upload kijiye; test ban jaane par "List mein jodo" dabaiye.</p>}
+   :<p className="ch-muted" data-testid="hc-admin-list-empty">List khaali hai. Upar poori PDF upload kijiye; AI ke padhte hi sawaal yahan judenge.</p>}
  </section>;
 }

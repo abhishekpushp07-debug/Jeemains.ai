@@ -597,3 +597,8 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Server: `tejas/hc_cw.py` GET `/api/high-chance/chapterwise/open`, chapter `ids`, 409 (not 422) when the list shrank under a review he saw; new `tejas/hc_coverage.py` GET `/api/high-chance/coverage`; registered in `server.py`, `route_contracts.py`.
 - Tests (isolated): hc_cw320 67/67, hc_cw320_t1 27/27, hc_cov321 18/18, ui_hc_cw321 64/64, ui_hc_cw_t1_321 76/76; 25 API suites + 5 UI walks pass (list in `/app/memory/hc900/PHASE4.md`). Known old failure unchanged: get_ready_iso189 8/9.
 
+
+## 2026-12-03 — Phase 5A High Chance "Poori PDF, AI se" (preview, not deployed)
+- Fixes live empty-list problem: one upload button; AI reads every page (4/step, 600 pages/day own allowance, resumes), joins questions/keys/solutions, official NTA chapters, crops into private pictures, adds to the subject list; unusable kept in "Theek karo" with reason. Main book machine unchanged except one hand-over. Details: memory/hc900/PHASE5A.md.
+- Phase 5 server door `/api/high-chance/my-mocks` (hc_mine.py, 31/31) built earlier; its screen not built yet.
+

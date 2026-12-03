@@ -14,7 +14,7 @@ from .astra import AstraUnavailable
 from .book_pdf import inspect
 from .book_store import digest, fence, identity, renew, save_book
 from .db import db, files, now
-from .hc_ai_read import PAGES_A_DAY, assemble, chapters, read_page, take_page
+from .hc_ai_read import PAGES_A_DAY, assemble, chapters, give_page, read_page, take_page
 from .step_guard import beat
 
 PER_STEP = 4
@@ -111,10 +111,13 @@ async def step(book, token, source):
             try:
                 got, err = await read_page(png, subject), None
             except AstraUnavailable as exc:
-                p['message'] = f'AI abhi nahi mila ({str(exc)[:120]}). Thodi der mein {done + 1} page se aage.'
-                book.state = 'reading'
-                await save_book(book, token)
-                return False
+                if not str(exc).startswith('AI could not return a validated response'):  # a real outage: nothing read, the page goes back
+                    await give_page()
+                    p['message'] = f'AI abhi nahi mila ({str(exc)[:120]}). Thodi der mein {done + 1} page se aage.'
+                    book.state = 'reading'
+                    await save_book(book, token)
+                    return False
+                got, err = None, 'AI ka jawab saaf nahi tha'  # an unreadable reply (not JSON): this page is kept as not read, the rest go on
             except (ValidationError, ValueError) as exc:
                 got, err = None, str(exc)[:200]
             await pages_read.replace_one({'_id': f'{book.id}:{n}'}, {'_id': f'{book.id}:{n}', 'book_id': book.id, 'number': n, 'read': got,
@@ -130,12 +133,17 @@ async def step(book, token, source):
     p['message'] = 'Saare page padhe gaye. Sawaal, jawab aur chapter jode ja rahe hain.'
     await save_book(book, token)
     rows = [r async for r in pages_read.find({'book_id': book.id}, {'_id': 0}).sort('number', 1)]
-    qs = await chapters(subject, assemble([(r['number'], r['read']) for r in rows if r['read']]))
+
+    async def tick():
+        beat(book.id, 'hc chapters')
+        await renew(book, token)
+    qs = await chapters(subject, assemble([(r['number'], r['read']) for r in rows if r['read']]), book.id, tick)
+    dropped = sum((r['read'] or {}).get('dropped', 0) for r in rows)
     added, kept = await keep(book, token, source, subject, qs)
     missed = sum(1 for r in rows if not r['read'])
-    p['hc_result'] = {'pages': total, 'questions': len(qs), 'added': added, 'held': kept, 'unread_pages': missed, 'at': now()}
+    p['hc_result'] = {'pages': total, 'questions': len(qs), 'added': added, 'held': kept, 'unread_pages': missed, 'dropped': dropped, 'at': now()}
     p['message'] = (f'{total} page padhe · {len(qs)} sawaal mile · {added} list mein jude' + (f' · {kept} theek karne hain' if kept else '')
-                    + (f' · {missed} page AI se nahi padhe gaye' if missed else '') + '.')
+                    + (f' · {missed} page AI se nahi padhe gaye' if missed else '') + (f' · {dropped} sawaal AI se saaf nahi padhe' if dropped else '') + '.')
     book.state = 'published'
     await save_book(book, token)
     return False

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="28" time="1.252" timestamp="2026-12-03T23:34:11.109696+00:00" hostname="agent-env-0e3c4ad7-d285-407a-ab97-d2b7db8cd535"><testcase classname="tests.test_hc_whole_review_t1_323" name="test_real_path_extra_field_is_reported_as_ai_unavailable" time="0.002"><failure message="AssertionError: schema-invalid page becomes AstraUnavailable -&gt; the book stops on this page every run&#10;assert not True&#10; +  where True = isinstance(AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.'), &lt;class 'tejas.astra.AstraUnavailable'&gt;)&#10; +    where AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.') = &lt;ExceptionInfo AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.') tblen=10&gt;.value&#10; +    and   &lt;class 'tejas.astra.AstraUnavailable'&gt; = astra.AstraUnavailable">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff98e1988610&gt;
+
+    def test_real_path_extra_field_is_reported_as_ai_unavailable(monkeypatch):
+        bad = '{"kind": "questions", "heading": "", "continued_box": null, "questions": [], "keys": [], "solutions": [], "page_no": 5}'
+        with pytest.raises(Exception) as e:
+            _real_path(bad, monkeypatch)
+        print('EXC TYPE', type(e.value).__name__, str(e.value)[:120])
+        # hc_whole.step treats AstraUnavailable as "AI abhi nahi mila" (stop, retry same page later), ValidationError as "page unreadable, go on"
+&gt;       assert not isinstance(e.value, astra.AstraUnavailable), 'schema-invalid page becomes AstraUnavailable -&gt; the book stops on this page every run'
+E       AssertionError: schema-invalid page becomes AstraUnavailable -&gt; the book stops on this page every run
+E       assert not True
+E        +  where True = isinstance(AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.'), &lt;class 'tejas.astra.AstraUnavailable'&gt;)
+E        +    where AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.') = &lt;ExceptionInfo AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.') tblen=10&gt;.value
+E        +    and   &lt;class 'tejas.astra.AstraUnavailable'&gt; = astra.AstraUnavailable
+
+tests/test_hc_whole_review_t1_323.py:41: AssertionError</failure></testcase><testcase classname="tests.test_hc_whole_review_t1_323" name="test_real_path_too_long_text_is_reported_as_ai_unavailable" time="0.001"><failure message="AssertionError: assert not True&#10; +  where True = isinstance(AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.'), &lt;class 'tejas.astra.AstraUnavailable'&gt;)&#10; +    where AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.') = &lt;ExceptionInfo AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.') tblen=10&gt;.value&#10; +    and   &lt;class 'tejas.astra.AstraUnavailable'&gt; = astra.AstraUnavailable">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff98e1866790&gt;
+
+    def test_real_path_too_long_text_is_reported_as_ai_unavailable(monkeypatch):
+        bad = '{"kind": "questions", "questions": [{"number": 1, "type": "mcq", "text": "' + 'x' * 4100 + '", "options": ["a","b","c","d"], "box": [0,0,1,1]}]}'
+        with pytest.raises(Exception) as e:
+            _real_path(bad, monkeypatch)
+&gt;       assert not isinstance(e.value, astra.AstraUnavailable)
+E       AssertionError: assert not True
+E        +  where True = isinstance(AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.'), &lt;class 'tejas.astra.AstraUnavailable'&gt;)
+E        +    where AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.') = &lt;ExceptionInfo AstraUnavailable('AI could not return a validated response. No explanation was saved; existing test content is unchanged.') tblen=10&gt;.value
+E        +    and   &lt;class 'tejas.astra.AstraUnavailable'&gt; = astra.AstraUnavailable
+
+tests/test_hc_whole_review_t1_323.py:48: AssertionError</failure></testcase><testcase classname="tests.test_hc_whole_review_t1_323" name="test_open_question_takes_later_solution_continuations" time="0.000"><failure message="AssertionError: a solution page continuation was glued to Q2 as part of the QUESTION picture&#10;assert [1, 2, 5] == [1, 2]&#10;  &#10;  Left contains one more item: 5&#10;  Use -v to get more diff">def test_open_question_takes_later_solution_continuations():
+        pages = [(1, _page([_q(1), _q(2, cont=True)], heading='Kinematics')),
+                 (2, _page([], cb=[0, 0, 1, .2])),                          # rest of Q2: right
+                 (3, _page([], keys=[{'number': 1, 'answer': 'B'}, {'number': 2, 'answer': 'C'}], kind='answer_key')),
+                 (4, _page([], sols=[{'number': 1, 'box': [0, .3, 1, .6]}], cb=None, kind='solutions')),
+                 (5, _page([], sols=[{'number': 2, 'box': [0, .3, 1, .6]}], cb=[0, 0, 1, .25], kind='solutions'))]  # rest of solution 1
+        out = R.assemble(pages)
+        q2 = next(q for q in out if q['number'] == 2)
+        print('Q2 boxes', q2['boxes'])
+&gt;       assert [p for p, _ in q2['boxes']] == [1, 2], 'a solution page continuation was glued to Q2 as part of the QUESTION picture'
+E       AssertionError: a solution page continuation was glued to Q2 as part of the QUESTION picture
+E       assert [1, 2, 5] == [1, 2]
+E         
+E         Left contains one more item: 5
+E         Use -v to get more diff
+
+tests/test_hc_whole_review_t1_323.py:69: AssertionError</failure></testcase><testcase classname="tests.test_hc_whole_review_t1_323" name="test_keys_go_to_earliest_unkeyed_and_restart" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_answer_of[B-mcq-B]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_answer_of[(b)-mcq-B]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_answer_of[3-mcq-C]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_answer_of[5-mcq-]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_answer_of[A,C-mcq-]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_answer_of[12.5-integer-12.5]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_answer_of[+4-integer-4]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_answer_of[-3-integer--3]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_answer_of[nan-integer-]" time="0.000"><failure message="AssertionError: assert 'NAN' == ''&#10;  &#10;  + NAN">raw = 'nan', kind = 'integer', want = ''
+
+    @pytest.mark.parametrize('raw,kind,want', [('B', 'mcq', 'B'), ('(b)', 'mcq', 'B'), ('3', 'mcq', 'C'), ('5', 'mcq', ''), ('A,C', 'mcq', ''),
+                                               ('12.5', 'integer', '12.5'), ('+4', 'integer', '4'), ('-3', 'integer', '-3'),
+                                               ('nan', 'integer', ''), ('inf', 'integer', '')])
+    def test_answer_of(raw, kind, want):
+&gt;       assert R.answer_of(raw, kind, ['a', 'b', 'c', 'd'] if kind == 'mcq' else []) == want
+E       AssertionError: assert 'NAN' == ''
+E         
+E         + NAN
+
+tests/test_hc_whole_review_t1_323.py:86: AssertionError</failure></testcase><testcase classname="tests.test_hc_whole_review_t1_323" name="test_answer_of[inf-integer-]" time="0.000"><failure message="AssertionError: assert 'INF' == ''&#10;  &#10;  + INF">raw = 'inf', kind = 'integer', want = ''
+
+    @pytest.mark.parametrize('raw,kind,want', [('B', 'mcq', 'B'), ('(b)', 'mcq', 'B'), ('3', 'mcq', 'C'), ('5', 'mcq', ''), ('A,C', 'mcq', ''),
+                                               ('12.5', 'integer', '12.5'), ('+4', 'integer', '4'), ('-3', 'integer', '-3'),
+                                               ('nan', 'integer', ''), ('inf', 'integer', '')])
+    def test_answer_of(raw, kind, want):
+&gt;       assert R.answer_of(raw, kind, ['a', 'b', 'c', 'd'] if kind == 'mcq' else []) == want
+E       AssertionError: assert 'INF' == ''
+E         
+E         + INF
+
+tests/test_hc_whole_review_t1_323.py:86: AssertionError</failure></testcase><testcase classname="tests.test_hc_whole_review_t1_323" name="test_bare[Chapter 3: Laws of Motion-Laws of Motion]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_bare[Ch. 03 - Laws of Motion-Laws of Motion]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_bare[03 Laws of Motion-Laws of Motion]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_bare[Units and Measurements-Units and Measurements]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_bare[Chemical Bonding-Chemical Bonding]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_bare[3D Geometry-3D Geometry]" time="0.000"><failure message="AssertionError: assert 'D Geometry' == '3D Geometry'&#10;  &#10;  - 3D Geometry&#10;  ? -&#10;  + D Geometry">heading = '3D Geometry', want = '3D Geometry'
+
+    @pytest.mark.parametrize('heading,want', [('Chapter 3: Laws of Motion', 'Laws of Motion'), ('Ch. 03 - Laws of Motion', 'Laws of Motion'),
+                                              ('03 Laws of Motion', 'Laws of Motion'), ('Units and Measurements', 'Units and Measurements'),
+                                              ('Chemical Bonding', 'Chemical Bonding'), ('3D Geometry', '3D Geometry'), ('2D Motion', '2D Motion')])
+    def test_bare(heading, want):
+&gt;       assert R.bare(heading) == want
+E       AssertionError: assert 'D Geometry' == '3D Geometry'
+E         
+E         - 3D Geometry
+E         ? -
+E         + D Geometry
+
+tests/test_hc_whole_review_t1_323.py:93: AssertionError</failure></testcase><testcase classname="tests.test_hc_whole_review_t1_323" name="test_bare[2D Motion-2D Motion]" time="0.000"><failure message="AssertionError: assert 'D Motion' == '2D Motion'&#10;  &#10;  - 2D Motion&#10;  ? -&#10;  + D Motion">heading = '2D Motion', want = '2D Motion'
+
+    @pytest.mark.parametrize('heading,want', [('Chapter 3: Laws of Motion', 'Laws of Motion'), ('Ch. 03 - Laws of Motion', 'Laws of Motion'),
+                                              ('03 Laws of Motion', 'Laws of Motion'), ('Units and Measurements', 'Units and Measurements'),
+                                              ('Chemical Bonding', 'Chemical Bonding'), ('3D Geometry', '3D Geometry'), ('2D Motion', '2D Motion')])
+    def test_bare(heading, want):
+&gt;       assert R.bare(heading) == want
+E       AssertionError: assert 'D Motion' == '2D Motion'
+E         
+E         - 2D Motion
+E         ? -
+E         + D Motion
+
+tests/test_hc_whole_review_t1_323.py:93: AssertionError</failure></testcase><testcase classname="tests.test_hc_whole_review_t1_323" name="test_heading_to_unit[Physics-Kinematics]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_heading_to_unit[Physics-Chapter 5: Laws of Motion]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_heading_to_unit[Chemistry-Redox Reactions and Electrochemistry]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_heading_to_unit[Mathematics-Three Dimensional Geometry]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_heading_to_unit[Mathematics-3D Geometry]" time="0.001"><failure message="AssertionError: 3D Geometry matched no official unit&#10;assert None">subject = 'Mathematics', heading = '3D Geometry'
+
+    @pytest.mark.parametrize('subject,heading', [('Physics', 'Kinematics'), ('Physics', 'Chapter 5: Laws of Motion'), ('Chemistry', 'Redox Reactions and Electrochemistry'),
+                                                 ('Mathematics', 'Three Dimensional Geometry'), ('Mathematics', '3D Geometry'), ('Physics', 'KINEMATICS')])
+    def test_heading_to_unit(subject, heading):
+        subj = subject
+        u = unit_of(subj, key_of(R.bare(heading)))
+        print(subject, heading, '-&gt;', u, R.unit_name(subj, u) if u else '')
+&gt;       assert u, f'{heading} matched no official unit'
+E       AssertionError: 3D Geometry matched no official unit
+E       assert None
+
+tests/test_hc_whole_review_t1_323.py:102: AssertionError</failure></testcase><testcase classname="tests.test_hc_whole_review_t1_323" name="test_heading_to_unit[Physics-KINEMATICS]" time="0.000" /><testcase classname="tests.test_hc_whole_review_t1_323" name="test_inline_answers_do_not_swallow_a_later_chapters_key" time="0.000"><failure message="AssertionError: assert [('Kinematics...b nahi mila')] == [('Kinematics..., 2, 'D', '')]&#10;  &#10;  At index 0 diff: ('Kinematics', 1, 'A', 'Answer key alag-alag mili') != ('Kinematics', 1, 'A', '')&#10;  Use -v to get more diff">def test_inline_answers_do_not_swallow_a_later_chapters_key():
+        # chapter 1 prints the answer beside each question; chapter 2 has its own key page at its end
+        pages = [(1, _page([_q(1, ans='A'), _q(2, ans='B')], heading='Kinematics')),
+                 (2, _page([_q(1), _q(2)], heading='Laws of Motion')),
+                 (3, _page([], keys=[{'number': 1, 'answer': 'C'}, {'number': 2, 'answer': 'D'}], kind='answer_key'))]
+        out = R.assemble(pages)
+        got = [(q['heading'], q['number'], q['answer'], q['why']) for q in out]
+        print('GOT', got)
+&gt;       assert got == [('Kinematics', 1, 'A', ''), ('Kinematics', 2, 'B', ''), ('Laws of Motion', 1, 'C', ''), ('Laws of Motion', 2, 'D', '')]
+E       AssertionError: assert [('Kinematics...b nahi mila')] == [('Kinematics..., 2, 'D', '')]
+E         
+E         At index 0 diff: ('Kinematics', 1, 'A', 'Answer key alag-alag mili') != ('Kinematics', 1, 'A', '')
+E         Use -v to get more diff
+
+tests/test_hc_whole_review_t1_323.py:113: AssertionError</failure></testcase></testsuite></testsuites>

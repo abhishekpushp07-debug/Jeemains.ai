@@ -685,3 +685,7 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 - Owner approved Phase 4 and the coverage badge; badge choice: a small progress bar with "48% list dekh li" (questions of today's list that came in his started mocks).
 - Built: two big buttons "Weightage mock" / "Khud chuno", chapter ticks with counts, Poora paper or Subject-wise counts, "Zyada ×2", Khud chuno up to 75, review box + "Haan, mock banao", fresh counts when the list changes, coverage bar on the subject boxes; all behind the chapter-wise switch (Off). Details: `/app/memory/hc900/PHASE4.md`.
 
+
+## 2026-12-03 — High Chance whole-PDF intake (owner request)
+Owner: "It uploads physics, chemistry, or math, and it becomes the database ... just ask AI to read the complete paper." Built as Phase 5A (see memory/hc900/PHASE5A.md); preview only until published.
+

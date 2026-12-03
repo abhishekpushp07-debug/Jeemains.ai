@@ -32,11 +32,16 @@ export function HcUpload({subject,short,onDone}){
  </div>;
 }
 
+const OWN=/^(AI |Aaj |Saare )/;
+const wait=b=>b.state==='published'?'':b.state==='failed'||OWN.test(b.message||'')?b.message:b.state==='uploading'?'PDF aa rahi hai.':'PDF mil gayi. AI jaldi har page padhna shuru karega.';
+
 function WholeRow({b,busy,act,d,onPage}){
+ const note=wait(b);
  return <li data-testid={'hc-admin-book-'+b.id}>
   <span><b>{b.title}</b> · <span data-testid={'hc-admin-book-state-'+b.id}>{WHOLE[b.state]||b.state}</span>{b.pages?` · ${b.read_pages}/${b.pages} page`:''}
    {b.state==='published'&&<span data-testid={'hc-admin-book-result-'+b.id}> · {b.found} sawaal mile · {b.added} list mein{b.held?` · ${b.held} theek karne hain`:''}</span>}
-   {b.message&&<small className="ch-muted" data-testid={'hc-admin-book-message-'+b.id}> · {b.message}</small>}</span>
+   {b.state==='published'&&b.unread>0&&<span> · {b.unread} page nahi padhe gaye</span>}
+   {note&&<small className="ch-muted hc-whole-note" data-testid={'hc-admin-book-message-'+b.id}>{note}</small>}</span>
   <span className="hc-admin-actions">{b.state==='failed'&&<button type="button" disabled={busy} onClick={()=>act(b,'retry')} data-testid={'hc-admin-book-retry-'+b.id}><RotateCw size={14}/>Dobara chalao</button>}
    {b.state!=='uploading'&&<HcRemoveButton d={d} kind="book" id={b.id} onPage={onPage}/>}</span>
   {b.whole_fix.length>0&&<ul className="hc-fix" data-testid={'hc-admin-book-fix-'+b.id}>{b.whole_fix.map(h=><li key={`${h.page}-${h.number}`} data-testid={`hc-admin-whole-fix-${b.id}-${h.page}-${h.number}`}>
@@ -75,5 +80,5 @@ export function MachineTests({d,subject,short,tests,onPage}){
  return tests.length?<ul className="hc-admin-uploads" data-testid="hc-admin-tests">{tests.map(x=><li key={x.id} data-testid={'hc-admin-test-'+x.id}>
    <span><b>{x.title}</b>{x.book_series_title?` · ${x.book_series_title}`:''} · {SET[x.status]||x.status} · {x.count} sawaal{x.added?` · ${x.added} list mein`:''}</span>
    <span className="hc-admin-actions">{x.added<x.count&&<button type="button" disabled={!!busy} onClick={()=>add(x.id)} data-testid={'hc-admin-test-add-'+x.id}>{busy===x.id?<Loader2 size={14} className="spin"/>:<Plus size={14}/>}List mein jodo</button>}</span></li>)}</ul>
-  :<p className="ch-muted" data-testid="hc-admin-tests-none">{short} ki PDF ka koi test abhi nahi bana. Upar PDF upload kijiye.</p>;
+  :<p className="ch-muted" data-testid="hc-admin-tests-none">{short} ki PDF se koi test nahi bana. Poori PDF ke sawaal seedha list mein judte hain; test sirf purane PDF upload se bante the.</p>;
 }
