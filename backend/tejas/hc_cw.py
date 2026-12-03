@@ -130,7 +130,8 @@ def weightage(b, ticked, have):
         try:
             give.update(share([(t, have[t]) for t in group], n, more))
         except ValueError as e:
-            raise HTTPException(422, str(e)) from None
+            # after a review he saw (expected sent), a share that no longer fits means the list changed: 409 and fresh counts
+            raise HTTPException(409, CHANGED) if getattr(b, 'expected', None) is not None else HTTPException(422, str(e)) from None
     return give, more
 
 

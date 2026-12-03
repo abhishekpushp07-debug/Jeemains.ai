@@ -280,6 +280,18 @@ async def changes(own, stu, three, by):
     same = [x['n'] for x in rv['rows']] == [x['n'] for x in rv2['rows']]
     check('a question left but the parts he saw are the same: the mock is made (no needless 409)', same and r.status_code == 200 or not same and r.status_code == 409,
           (same, r.status_code))
+    d = J(await stu.get(f'{DOOR}/chapters'))
+    full = sum(c['total'] for s in d['subjects'] if s['name'] == 'Physics' for c in s['chapters'] if c['name'] in ('TEST Kinematics', 'TEST Optics'))
+    rv = J(await stu.post(f'{DOOR}/chapterwise/review', json=ask(two, total=full)))
+    kin = [i for i in by[('Physics', 'TEST Kinematics')] if i != opt][0]
+    await own.post(f'{ADMIN}/items/{kin}/remove', json={'removed': True, 'expected_revision': await rev(own)})
+    exp = [{k: x[k] for k in ('subject', 'key', 'n')} for x in rv.get('rows', [])]
+    r = await stu.post(f'{DOOR}/chapterwise/papers', json={**ask(two, total=full), 'expected': exp, 'request_key': 'TESTcw320few1'})
+    r2 = await stu.post(f'{DOOR}/chapterwise/review', json=ask(two, total=full))
+    check('asked for every question, then the list shrank under the review: 409 "ginti badli" (fresh counts), not a dead-end 422; nothing made',
+          r.status_code == 409 and 'ginti abhi badli' in r.text and not await DB.tejas_choice_papers.find_one({'request_key': 'TESTcw320few1'}), r.text[:150])
+    check('the review without "expected" still says plainly that there are not that many (422)', r2.status_code == 422, r2.text[:150])
+
 
 
 async def old_doors(stu, uid):

@@ -7,12 +7,12 @@ import {allChapters,useHcChapters} from '../../../lib/hcChapterwise';
 
 export function CwDoors({enabled}){
  const {data}=useHcChapters(enabled===true);
- const n=allChapters(data).length;
+ const n=allChapters(data).length,open=(data?.subjects||[]).length;
  if(!n)return null;
  return <section className="hc-cw-doors" aria-label="Chapter-wise" data-testid="hc-cw-doors">
   <Link to="/high-chance?cw=weightage" className="hc-cw-door is-weightage" data-testid="hc-cw-door-weightage"><Layers size={24} aria-hidden="true"/>
    <div><strong>Weightage mock</strong><small>Chapters chuno, ginti batao: har chapter apne hisse ke sawaal dega</small></div></Link>
   <Link to="/high-chance?cw=pick" className="hc-cw-door is-pick" data-testid="hc-cw-door-pick"><ListChecks size={24} aria-hidden="true"/>
-   <div><strong>Chapter-wise: sawaal khud chuno</strong><small>Chune chapters ke sawaal, teeno subjects se, {75} tak</small></div></Link>
+   <div><strong>Chapter-wise: sawaal khud chuno</strong><small>Chune chapters ke sawaal{open===3?', teeno subjects se':open===2?', dono subjects se':''}, 75 tak</small></div></Link>
  </section>;
 }

@@ -680,3 +680,8 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 - Owner approved Phase 3 and Chapter Gaps; Gaps choices: too few = below a number the owner sets (10 at start), compare with the official JEE Main syllabus, MCQ-but-no-numerical flagged apart.
 - Built: student chapter-wise doors (chapter list, review box, weightage mock with Zyada x2, Khud chuno up to 75 across subjects), new-first over all started mocks, switch-gated (Off now, students see nothing until the Phase 4 screens); owner "Chapter gaps" card with NTA 2026 syllabus units. Details: `/app/memory/hc900/PHASE3.md`.
 
+
+## 2026-12-03 — High Chance 900, Phase 4 (student screens) + coverage bar built and verified (preview only, NOT deployed)
+- Owner approved Phase 4 and the coverage badge; badge choice: a small progress bar with "48% list dekh li" (questions of today's list that came in his started mocks).
+- Built: two big buttons "Weightage mock" / "Khud chuno", chapter ticks with counts, Poora paper or Subject-wise counts, "Zyada ×2", Khud chuno up to 75, review box + "Haan, mock banao", fresh counts when the list changes, coverage bar on the subject boxes; all behind the chapter-wise switch (Off). Details: `/app/memory/hc900/PHASE4.md`.
+

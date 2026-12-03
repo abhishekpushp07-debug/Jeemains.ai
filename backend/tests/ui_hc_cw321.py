@@ -2,10 +2,12 @@
 Switch Off -> nothing new on the High chance page and the chapter-wise page says it is closed; owner turns it to "Sab students" on his
 page; the student sees the two big buttons, ticks chapters (search, Sab chuno), Weightage: count, "Zyada x2", review box, "Haan, mock
 banao" -> the mock; the ticks are remembered on this browser; Khud chuno: questions of the ticked chapters, review, mock; a chapter
-that left the list loses its tick with one line; owner back to Off -> the buttons go. Desk, then 390 px.
+that left the list loses its tick with one line; the list shrinks under an open review -> "ginti badli" and a fresh review;
+owner back to Off -> the buttons go. Desk, then 390 px.
 /api routed to tests/hc_bridge277.py (isolated DB). Run via tests/runners/hc_ui_cw321.sh
 """
 import asyncio
+import json
 import os
 import sys
 from pathlib import Path
@@ -133,13 +135,75 @@ async def gone(page, size):
     await overflow(page, f'{size} chapters')
 
 
+async def owner_remove(pw, qid, removed):
+    br, page, bad, logs = await open_as(pw, 'owner', 'desk')
+    try:
+        await page.goto(BASE + '/super-admin/high-chance')
+        await page.get_by_test_id('hc-switch-chapterwise-all').wait_for(timeout=30000)
+        return await page.evaluate("""async ([b, id, rm]) => { const j = await (await fetch(b + '/api/admin/high-chance/jee-main', {credentials: 'include'})).json(), a = j.data || j;
+            const r = await fetch(b + `/api/admin/high-chance/jee-main/items/${id}/remove`, {method: 'POST', credentials: 'include',
+                headers: {'Content-Type': 'application/json'}, body: JSON.stringify({removed: rm, expected_revision: a.revision})}); return r.status; }""", [BASE, qid, removed])
+    finally:
+        await br.close()
+
+
+async def review_sum(page):
+    rows = page.locator('[data-testid^="hc-cw-review-row-"][data-testid$="-n"]')
+    return sum([int(await rows.nth(i).inner_text()) for i in range(await rows.count())])
+
+
+async def shrink(pw, page, size):
+    T = page.get_by_test_id
+    await page.goto(BASE + '/high-chance?cw=weightage')
+    await T('hc-cw-chapters-bar-count').wait_for(timeout=20000)
+    if 'chuno' in (await T('hc-cw-select-all').inner_text()).lower():
+        await T('hc-cw-select-all').click()
+    await T('hc-cw-chapters-bar-go').click()
+    await T('hc-cw-split-all').wait_for(timeout=20000)
+    await T('hc-cw-split-all').click()
+    for _ in range(20):
+        if await T('hc-cw-total-plus-5').is_disabled() and await T('hc-cw-total-plus-1').is_disabled():
+            break
+        await T('hc-cw-total-plus-5' if not await T('hc-cw-total-plus-5').is_disabled() else 'hc-cw-total-plus-1').click()
+    full = int(await T('hc-cw-total-value').inner_text())
+    await T('hc-cw-count-bar-go').click()
+    await T('hc-cw-review-rows').wait_for(timeout=20000)
+    say(f'{size}: asked for every question of the ticked chapters, the review shows them all', await review_sum(page) == full, full)
+    got = await page.evaluate("""async (b) => { const r = await fetch(b + '/api/high-chance/chapters?exam=jee-main', {credentials: 'include'});
+        return [r.status, await r.text()]; }""", BASE)
+    print('CHAPTERS', got[0], flush=True)
+    d = json.loads(got[1])
+    qid = d.get('data', d)['subjects'][0]['chapters'][0]['ids'][0]
+    say(f'{size}: owner removes one of those questions while the review box is open', await owner_remove(pw, qid, True) == 200)
+    await T('hc-cw-review-make').click()
+    await T('hc-cw-review-changed').wait_for(timeout=20000)
+    err = await T('hc-cw-review-changed').inner_text()
+    say(f'{size}: "Haan, mock banao" says the counts changed (not a dead end)', 'ginti abhi badli' in err, err)
+    got = 0
+    for _ in range(30):
+        await page.wait_for_timeout(500)
+        if await T('hc-cw-review-rows').count() and await T('hc-cw-review-error').count() == 0:
+            got = await review_sum(page)
+            if got == full - 1:
+                break
+    say(f'{size}: the review refreshes by itself with one question less, no stale error, the "ginti badli" line stays', got == full - 1
+        and await T('hc-cw-review-error').count() == 0 and await T('hc-cw-review-changed').count() == 1, (got, full))
+    await shot(page, f'{size}_changed')
+    await T('hc-cw-review-make').click()
+    await page.wait_for_url('**/sets/**', timeout=30000)
+    say(f'{size}: then "Haan, mock banao" makes the mock', '/sets/' in page.url, page.url)
+    say(f'{size}: (owner puts the question back)', await owner_remove(pw, qid, False) == 200)
+
+
 async def student(pw, size):
     br, page, bad, logs = await open_as(pw, 'student', size)
     try:
         await weightage(page, size)
         await pick(page, size)
         await gone(page, size)
-        b = [x for x in bad if not x[1].startswith('/collect') and not x[1].startswith('/sdk')]
+        await shrink(pw, page, size)
+        b = [x for x in bad if not x[1].startswith('/collect') and not x[1].startswith('/sdk')
+             and not (x[0] == 409 and x[1].endswith('/chapterwise/papers'))]
         print('BAD CALLS', b, 'LOGS', logs[:5], flush=True)
         say(f'{size}: no failed API calls, no page errors', not b and not [x for x in logs if 'PAGEERROR' in x], (b, logs[:3]))
     finally:

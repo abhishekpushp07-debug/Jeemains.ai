@@ -405,7 +405,9 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
 ## Added 2026-12-03 — High Chance 900 plan
 - DONE in preview (not deployed): Phase 1 (High Chance PDF Hatao / Wapas lao, add-all, 300 names).
 - DONE in preview (not deployed): Phase 2 (chapter rule + chapters card, "Chapter nahi diya", near-name warning, tags sheet download with ids, id-first upload, number-only warning, chapter-wise switch Off / test / all, Excel sample with id). Details `/app/memory/hc900/PHASE2.md`.
-- P0 next (needs owner approval): Phase 4 — chapter-wise website screens (two big buttons, chapter ticks, Khud chuno, weightage counts with Zyada x2, review box).
+- DONE in preview (not deployed): Phase 4 student screens (two big buttons, chapter ticks, Khud chuno, counts with Zyada x2, review box, fresh counts on change) + coverage bar "..% list dekh li"; all behind the switch (Off). Details `/app/memory/hc900/PHASE4.md`.
+- P0 next (needs owner approval): turn the switch to "Sirf test account" and try it on the preview; then Phase 5 "मेरे High Chance mocks" + stats (plan.md).
+- P2 (small): dark-mode contrast of the shared main button (old style, seen during Phase 4 checks).
 - DONE in preview (not deployed): Phase 3 chapter-wise server (chapter list, review, weightage + Khud chuno mocks, all-started-mocks memory, switch-gated) and Chapter Gaps (owner number, NTA 2026 syllabus units, no-numerical flag). Details `/app/memory/hc900/PHASE3.md`.
 - P1: Phases 3-5 (chapter-wise weightage selection, Student Choice-like chapter screen, My High Chance mocks + stats). P1: Phases 6-8 (JEE Main practice Solution button, 10 min/question, 5 h − paper time, saved AI solution only). P2: Phase 9 app handoff pack, Phase 10 staged publish.
 - Owner decisions parked: Library "fresh start" can move HC PDFs to the Library (P1_01 note 5).

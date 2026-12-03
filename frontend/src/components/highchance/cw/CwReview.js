@@ -10,28 +10,33 @@ import {Makeup,subjectKey} from '../../choice/ChoiceParts';
 function Rows({view}){
  return <ul className="hc-cw-rows" data-testid="hc-cw-review-rows">{view.rows.filter(r=>r.n).map((r,i)=><li key={r.subject+r.key} data-testid={'hc-cw-review-row-'+i}>
   <i className={'ch-dot is-'+subjectKey(r.subject)}/><span><b>{r.name}</b><small>{SHORT[r.subject]}{r.more?' · Zyada ×2':''}</small></span>
-  <em><b data-testid={`hc-cw-review-row-${i}-n`}>{r.n}</b> sawaal<small>{r.new} naye · {r.again} dobara</small></em></li>)}</ul>;
+  <em><span className="hc-cw-n"><b data-testid={`hc-cw-review-row-${i}-n`}>{r.n}</b> sawaal</span><small>{r.new} naye · {r.again} dobara</small></em></li>)}</ul>;
 }
 
-export function CwReview({open,setOpen,body,per,onMade,onStale}){
- const [view,setView]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[tick,setTick]=useState(0);
- const asked=useRef({body:'',key:''}),text=JSON.stringify(body);
+export function CwReview({open,setOpen,body,per,stamp,onMade,onStale}){
+ const [view,setView]=useState(null),[error,setError]=useState(''),[note,setNote]=useState(''),[busy,setBusy]=useState(false),[tick,setTick]=useState(0);
+ const asked=useRef({body:'',key:''}),wait=useRef(false),tries=useRef(0),ran=useRef(''),text=JSON.stringify(body);
+ // after "ginti badli": ask again only once the fresh chapter list is here (a changed ask re-runs by itself)
+ useEffect(()=>{if(wait.current){wait.current=false;if(ran.current===text)setTick(v=>v+1);}},[stamp]);// eslint-disable-line react-hooks/exhaustive-deps
  useEffect(()=>{
-  if(!open)return undefined;let live=true;setView(null);
-  review(JSON.parse(text)).then(v=>{if(live)setView(v);}).catch(e=>{if(!live)return;setError(e.message||'Ginti nahi aa payi. Dobara try karo.');if(e.status===409&&onStale)onStale();});
+  if(!open)return undefined;let live=true;setView(null);setError('');ran.current=text;
+  review(JSON.parse(text)).then(v=>{if(live){tries.current=0;setView(v);}}).catch(e=>{if(!live)return;const m=e.message||'Ginti nahi aa payi. Dobara try karo.';
+   if(e.status===409&&onStale&&tries.current<1){tries.current+=1;wait.current=true;setNote(m);onStale();}else setError(m);});
   return()=>{live=false;};
  },[open,text,tick,onStale]);
- useEffect(()=>{if(open)setError('');},[open]);
+ useEffect(()=>{if(open){setError('');setNote('');}},[open]);
  async function make(){
   if(busy||!view)return;
   if(asked.current.body!==text)asked.current={body:text,key:newKey()};
-  setBusy(true);setError('');
+  setBusy(true);setError('');setNote('');
   try{onMade(await makeCw({...body,expected:view.rows.filter(r=>r.n).map(r=>({subject:r.subject,key:r.key,n:r.n}))},asked.current.key));}
-  catch(e){setBusy(false);setError(e.message||'Mock ban nahi paaya. Dobara try karo.');if(e.status===409){setTick(v=>v+1);if(onStale)onStale();}}
+  catch(e){setBusy(false);const m=e.message||'Mock ban nahi paaya. Dobara try karo.';
+   if(e.status===409&&onStale){setNote(m);setView(null);wait.current=true;onStale();}else setError(m);}
  }
  const zy=view?view.rows.filter(r=>r.n&&r.more).length:0;
  return <Dialog open={open} onOpenChange={v=>{if(!busy)setOpen(v);}}><DialogContent className="ch-dialog" data-testid="hc-cw-review">
   <DialogHeader><DialogTitle>Aapka chapter-wise mock</DialogTitle><DialogDescription>Har chapter se itne sawaal aayenge. Naye sawaal pehle, phir jo sabse pehle mile the.</DialogDescription></DialogHeader>
+  {note&&<p className="hc-cw-changed" role="status" data-testid="hc-cw-review-changed">{note}</p>}
   {!view&&!error&&<p className="ch-muted" data-testid="hc-cw-review-loading"><Loader2 size={15} className="spin"/>Ginti ban rahi hai…</p>}
   {view&&<>
    <Rows view={view}/>

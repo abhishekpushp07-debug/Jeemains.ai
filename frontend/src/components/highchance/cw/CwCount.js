@@ -51,6 +51,6 @@ export function CwCount({data,go,onMade,onStale}){
   <Zyada mine={mine}/>
   <StepBar testId="hc-cw-count-bar" big={asked?`${asked} sawaal · ${a.split?'':'lagbhag '}${timeLabel(minutes)}`:'Ginti batao'} small={asked?(a.split?subs.map(s=>`${TINY[s]} ${counts[s]}`).join(' · '):'Har chapter ka hissa review mein'):'Kam se kam ek sawaal maango'}
    label="Review dekho" disabled={!asked} onGo={()=>setReview(true)}/>
-  <CwReview open={review} setOpen={setReview} body={body} per={per} onMade={onMade} onStale={onStale}/>
+  <CwReview open={review} setOpen={setReview} body={body} per={per} stamp={data} onMade={onMade} onStale={onStale}/>
  </div>;
 }

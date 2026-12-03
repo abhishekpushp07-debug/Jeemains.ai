@@ -591,3 +591,9 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Frontend: new `components/highchance/HcGaps.js`; `HcAdmin.js` renders it under the chapters card; `highchance.css` gap styles.
 - Tests (isolated): `hc_weight320.py` 14/14, `hc_cw320.py` 63/63, `hc_gaps320.py` 24/24, `hc_cw320_t1.py` 27/27 (testing agent), `ui_hc_gaps320.py` 18/18; regressions all pass (list in `/app/memory/hc900/PHASE3.md`). Known old failure unchanged: get_ready_iso189 8/9.
 
+
+## 2026-12-03 — High Chance 900 Phase 4 (student screens) + coverage bar (preview only, not deployed)
+- New `frontend/src/lib/hcChapterwise.js`, `components/highchance/cw/` (CwDoors, CwPage, CwChapters, CwCount, CwPick, CwReview); `features/HighChance.js` shows the doors and the "..% list dekh li" bar only when open; `highchance.css` styles.
+- Server: `tejas/hc_cw.py` GET `/api/high-chance/chapterwise/open`, chapter `ids`, 409 (not 422) when the list shrank under a review he saw; new `tejas/hc_coverage.py` GET `/api/high-chance/coverage`; registered in `server.py`, `route_contracts.py`.
+- Tests (isolated): hc_cw320 67/67, hc_cw320_t1 27/27, hc_cov321 18/18, ui_hc_cw321 64/64, ui_hc_cw_t1_321 76/76; 25 API suites + 5 UI walks pass (list in `/app/memory/hc900/PHASE4.md`). Known old failure unchanged: get_ready_iso189 8/9.
+

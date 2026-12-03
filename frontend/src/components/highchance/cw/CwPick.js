@@ -41,6 +41,6 @@ export function CwPick({data,go,onMade,onStale}){
     {list.map(q=><QuestionCard key={q.id} q={q} on={hasPick(q.id)} onToggle={toggle}/>)}</React.Fragment>;})}</div>
   <StepBar testId="hc-cw-pick-bar" big={`${ids.length} / ${top} sawaal`} small={ids.length?timeLabel(hcMinutes(counts,data.minutes_per_question)):'Sawaal par tap karke chuno'}
    label="Review dekho" disabled={!ids.length} onGo={()=>setReview(true)}/>
-  <CwReview open={review} setOpen={setReview} body={body} per={data.minutes_per_question} onMade={onMade} onStale={onStale}/>
+  <CwReview open={review} setOpen={setReview} body={body} per={data.minutes_per_question} stamp={data} onMade={onMade} onStale={onStale}/>
  </div>;
 }
