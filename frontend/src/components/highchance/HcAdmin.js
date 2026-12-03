@@ -9,6 +9,7 @@ import {LevelChip} from '../LevelChip';
 import {HcBooks,HcUpload,MachineTests} from './HcMachine';
 import {HcRemoveButton,HcRemoved} from './HcRemove';
 import {HcChapters,HcSheetDownload} from './HcChapters';
+import {HcGaps} from './HcGaps';
 
 const STATUS={queued:'Line mein',organising:'Padh rahe hain',interrupted:'Ruk gaya: Retry',ready:'Taiyaar',blocked:'Galtiyan hain',failed:'Nahi bana'};
 
@@ -71,6 +72,7 @@ export function SubjectPanel({d,s,onPage,reload}){
   <Uploads d={d} subject={s.name} uploads={s.uploads} onPage={onPage}/>
   <HcRemoved d={d} list={s.removed_pdfs} onPage={onPage}/>
   <HcChapters subject={s.name} revision={d.revision}/>
+  <HcGaps subject={s.name} d={d} onPage={onPage}/>
   <TagsSheet d={d} subject={s.name} onPage={onPage}/>
   {s.items.length?<ul className="hc-admin-list" data-testid="hc-admin-list">{s.items.map(it=><Row key={it.id} it={it} busy={busy} first={it.number===1} last={it.number===active.length} move={move} flip={flip}/>)}</ul>
    :<p className="ch-muted" data-testid="hc-admin-list-empty">List khaali hai. PDF upload kijiye; test ban jaane par "List mein jodo" dabaiye.</p>}

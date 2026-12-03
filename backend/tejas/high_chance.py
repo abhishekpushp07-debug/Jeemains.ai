@@ -280,7 +280,7 @@ async def make_paper(data: PaperAsk, u=Depends(current)):
         raise HTTPException(422, NO_EXAM)
     if not KEY.fullmatch(data.request_key):
         raise HTTPException(422, BAD_KEY)
-    pid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"jeelive-high-chance:{u['id']}:{data.request_key}"))
+    pid = paper_id(u, data.request_key)
     if await papers.find_one({'id': pid, 'user_id': u['id']}, {'_id': 0, 'id': 1}):
         return {'set_id': pid}
     st, rng = await state(), random.SystemRandom()
@@ -310,30 +310,42 @@ async def make_paper(data: PaperAsk, u=Depends(current)):
         chosen = list(ids)
     else:
         raise HTTPException(422, NONE_ASKED)
+    return await store(u, data.exam, data.request_key, data.mode, chosen)
+
+
+def paper_id(u, request_key):
+    """The mock's id: one request key, one mock, whichever way it was asked."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"jeelive-high-chance:{u['id']}:{request_key}"))
+
+
+async def store(u, exam, request_key, mode, chosen, extra=None, label=None):
+    """Saves the mock of these list questions (door 3 and chapter-wise): same time rule, same daily safety limit, same copy."""
+    pid = paper_id(u, request_key)
     docs = {d['id']: d async for d in items.find({'id': {'$in': chosen}, 'removed': {'$ne': True}}, {'_id': 0})}
     if len(docs) != len(chosen):
         raise HTTPException(422, GONE)
     rows = sorted(docs.values(), key=lambda d: (SUBJECTS.index(d['subject']), 0 if d['question']['type'] == 'mcq' else 1, d.get('position', 0), d['id']))
     counts = {s: sum(d['subject'] == s for d in rows) for s in SUBJECTS}
     t = await database_now()
-    if not await reserve(u['id'], ist_day(t), data.request_key, CEILING, scope=':hc'):
+    if not await reserve(u['id'], ist_day(t), request_key, CEILING, scope=':hc'):
         raise HTTPException(429, DAILY.format(n=CEILING))
     from .content import valid_rules
     count, d0, one = len(rows), datetime.fromtimestamp(t, IST), [s for s in SUBJECTS if counts[s]]
-    title = f"High chance · {SHORT[one[0]]} · {count} Q · {d0.day} {d0:%b}" if len(one) == 1 else f'High chance · {count} Q · {d0.day} {d0:%b}'
-    doc = {'_id': pid, 'id': pid, 'user_id': u['id'], 'exam': EXAMS[data.exam], 'exam_slug': data.exam, 'mode': data.mode, 'request_key': data.request_key,
+    word = f'{label} · ' if label else ''
+    title = f"High chance · {SHORT[one[0]]} · {word}{count} Q · {d0.day} {d0:%b}" if len(one) == 1 else f'High chance · {word}{count} Q · {d0.day} {d0:%b}'
+    doc = {'_id': pid, 'id': pid, 'user_id': u['id'], 'exam': EXAMS[exam], 'exam_slug': exam, 'mode': mode, 'request_key': request_key,
            'title': title, 'rules': valid_rules({'minutes': min(CUT, minutes_for(counts, MINUTES)), 'correct': 4, 'wrong': -1, 'skipped': 0}),
            'count': count, 'maximum': count * 4, 'counts': counts, 'types': {k: sum(d['question']['type'] == k for d in rows) for k in ('mcq', 'integer')},
            'items': [{'token': token_of(d['id']), 'hc_id': d['id'], 'subject': d['subject'], 'type': d['question']['type']} for d in rows],
            'questions': [copied(d, n) for n, d in enumerate(rows, 1)], 'rights_report': True, 'test_kind': 'high_chance',
-           'version': 1, 'revision': 1, 'day': ist_day(t), 'created_at': t}
+           'version': 1, 'revision': 1, 'day': ist_day(t), 'created_at': t, **(extra or {})}
     try:
         await papers.insert_one(doc)
     except DuplicateKeyError:
         pass
     except Exception:
         # the mock was not saved: today's slot goes back, so a retry with the same key is counted once
-        await db.tejas_choice_days.update_one({'_id': f"{u['id']}:{doc['day']}:hc", 'keys': data.request_key}, {'$inc': {'count': -1}, '$pull': {'keys': data.request_key}})
+        await db.tejas_choice_days.update_one({'_id': f"{u['id']}:{doc['day']}:hc", 'keys': request_key}, {'$inc': {'count': -1}, '$pull': {'keys': request_key}})
         raise
     return {'set_id': pid}
 

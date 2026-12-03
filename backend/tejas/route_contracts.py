@@ -340,6 +340,8 @@ def install_contracts(app):
     from .hc_chapters import CONTRACTS as HC_CH, MODELS as HC_CH_MODELS
     from .hc_sheet import CONTRACTS as HC_SHEET, MODELS as HC_SHEET_MODELS
     from .hc_switch import CONTRACTS as HC_SW, MODELS as HC_SW_MODELS
+    from .hc_cw import CONTRACTS as HC_CW, MODELS as HC_CW_MODELS
+    from .hc_gaps import CONTRACTS as HC_GAPS, MODELS as HC_GAPS_MODELS
     from .question_versions import CONTRACTS as VERSIONS, MODELS as VERSION_MODELS
     from .shift_papers import CONTRACTS as SHIFT
     from .matched_publish import CONTRACTS as PUBLISH, MODELS as PUBLISH_MODELS
@@ -370,7 +372,7 @@ def install_contracts(app):
     MODELS.update(HIGH_MODELS)
     SPEC.update(HC_PDF)
     MODELS.update(HC_PDF_MODELS)
-    for c, m in ((HC_CH, HC_CH_MODELS), (HC_SHEET, HC_SHEET_MODELS), (HC_SW, HC_SW_MODELS)):
+    for c, m in ((HC_CH, HC_CH_MODELS), (HC_SHEET, HC_SHEET_MODELS), (HC_SW, HC_SW_MODELS), (HC_CW, HC_CW_MODELS), (HC_GAPS, HC_GAPS_MODELS)):
         SPEC.update(c)
         MODELS.update(m)
     SPEC.update(DETAILS)
@@ -404,7 +406,7 @@ def install_contracts(app):
         model = (MODELS.get(key, EmptyPayload) if writes and not upload else None)
         if writes and not upload and route.body_field and key not in MODELS:
             raise RuntimeError('Body-bearing route lacks an explicit input model: ' + key)
-        limit = 64 * 1024 if key in ('smart_imports.repair', 'smart_imports.clarify') else 256 * 1024 if key == 'content.edit_question' else 64 * 1024 if key in ('content.create_set', 'content.update_set', 'content.subset') else 4096
+        limit = 64 * 1024 if key in ('smart_imports.repair', 'smart_imports.clarify', 'hc_cw.review', 'hc_cw.make_chapterwise') else 256 * 1024 if key == 'content.edit_question' else 64 * 1024 if key in ('content.create_set', 'content.update_set', 'content.subset') else 4096
         if key == 'app_connect.rank_post':
             limit = 16 * 1024
         elif key in ('app_connect.dream_save', 'app_connect.dream_mocks', 'app_connect.dream_cheered'):
