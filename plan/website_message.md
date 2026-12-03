@@ -17,6 +17,13 @@ is in the app project at `plan/app_requirements_for_website.md`; in short:
    counts, coverage (900 / 300 per subject), the switch state, refusals with sentences. Random mock unchanged.
 5. Both TEST accounts (…4281, …4282) in "test accounts only" on every switch on live.
 
+6. Matched, whole bank: matching stays on the website only (scan of the whole bank, "soul" match, closest 4,
+   publish). Today's published shift already reaches the app with any `source` line (checked). Please add: places
+   per question of ours (fixed key, label, paper or chapter, question number; one question once with all its
+   places), one permanent bank id on every question in Matched and in every paper, up to 4 closest first, later a
+   small "matched bank ids" door for phones, and say whether opening a matched JEE question's solution in a test
+   counts as opening a solution. Real JSON samples please. Keep sending `source` for old apps.
+
 Already done in the app: before every automatic submit at 00:00 it reads the paper again and submits only if the
-website's end time has really passed.
+website's end time has really passed. Leaving a test and coming back now shows "Resume attempt".
 ---

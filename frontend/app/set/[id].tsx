@@ -24,6 +24,7 @@ export default function SetDetail() {
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [reload, setReload] = useState(0);
+  const [open, setOpen] = useState<string | null>(null); // this test's attempt still running, from the website's "in progress" list
   const key = useRef<string | null>(null);
   const [keyed, setKeyed] = useState(false); // this start's retry key has been read from the phone
   const autoStarted = useRef(false);
@@ -33,6 +34,9 @@ export default function SetDetail() {
     let alive = true;
     // A TEST copy whose pass the owner took off (src/testpass): one plain line instead of "not found".
     api(`${user ? "/my/sets/" : "/sets/"}${id}`).then((d) => { if (alive) { setError(""); setS(d); setSaved(!!d.saved); track("test_card_viewed", { set_id: String(id) }); } }).catch((e) => alive && setError(isTestCopy(id) && e?.status === 404 ? PASS_CLOSED : e.message));
+    // The website's test page does not name an open attempt; its "in progress" list does (Home's Continue reads it too).
+    // Not read or not there: Start, which the website answers with the same open attempt.
+    if (user) api("/my/tests?tab=progress&page=1&per_page=100").then((d) => { if (alive) setOpen((d?.items || []).find((x: any) => x?.set_id === id && x.resumable && x.id)?.id ?? null); }).catch(() => { if (alive) setOpen(null); });
     storage.getItem<string | null>(startKeyName, null).then(async (k) => {
       key.current = k || uuid();
       if (!k) await storage.setItem(startKeyName, key.current);
@@ -91,6 +95,7 @@ export default function SetDetail() {
   const count = s.count ?? s.questions?.length;
   const minutes = s.rules?.minutes;
   const subj = s.chapter_subject;
+  const running: string | null = s.attempt?.status === "active" ? s.attempt.id : open;
   const facts: [string, string | number, string][] = [["Questions", count, "set-question-count"], [minutes ? "Minutes" : "Untimed", minutes || "—", "set-duration"], ["Max marks", s.maximum ?? count * s.rules.correct, "set-maximum-marks"]];
   return (
     <View testID="set-detail-screen" style={{ flex: 1, backgroundColor: colors.surface, paddingTop: insets.top + space.sm }}>
@@ -129,7 +134,7 @@ export default function SetDetail() {
         <ErrorBox error={error} testID="set-error" />
         {user ? (
           <>
-            <Pill testID="set-start-button" size="lg" label={s.attempt?.status === "active" ? "Resume attempt" : "Start attempt"} icon="play" busy={busy} onPress={() => { if (s.attempt?.status === "active") { void warmAttempt(s.attempt.id); router.replace(`/attempt/${s.attempt.id}`); } else void start(); }} />
+            <Pill testID="set-start-button" size="lg" label={running ? "Resume attempt" : "Start attempt"} icon="play" busy={busy} onPress={() => { if (running) { void warmAttempt(running); router.replace(`/attempt/${running}`); } else void start(); }} />
             <T testID="set-start-note" size={11} color={colors.custom_eyebrow} style={{ textAlign: "center" }}>Starting accepts the rules above. A 60-second get-ready comes first; your official timer starts after it.</T>
           </>
         ) : <Pill testID="set-signin-button" size="lg" label="Sign in to start" onPress={() => router.push("/entry")} />}

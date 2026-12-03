@@ -1,4 +1,4 @@
-# What the JEELIVE.AI app needs from the website (Solution button + High Chance 900)
+# What the JEELIVE.AI app needs from the website (Solution button + High Chance 900 + Matched whole bank)
 From the app project, 2 Dec 2026. The website owns every rule, time and number; the app only shows what the website
 sends. Until this pack arrives the app builds nothing of Solution or High Chance 900 (not even with made-up data).
 Please answer every point with the real field names, real JSON samples taken from the website code, and phone
@@ -80,3 +80,37 @@ mock does not change.
   clock says the end time has passed. More time there: the clock runs to the new end time.
 - A refused answer save reads the paper again and takes its end time.
 - No line or a busy website at that read: no submit, tried again later; answers stay on the phone.
+
+## D. Matched, whole bank (added 3 Dec 2026)
+Matching is the website's work only: upload of NTA and memory-based questions, the scan of the WHOLE bank (50 Mocks,
+Wing Fire, Bloodline, Chapter-wise, High Chance, Student Choice, AITS), the "soul" match, picking the closest 4, and
+publish. Our server only copies what is published (every 2 minutes, `GET /api/matched` doors as today) and the app only
+shows it. Neither ever matches or estimates a count.
+
+Checked on 3 Dec 2026 with no change: a published shift whose `ours` come from any part of the bank already reaches
+today's app as it is (each `source` line, up to 4 of ours in the website's order, `question_id`, counts). So widening the
+scan needs no app build. Please keep sending `source` (≤ 80 characters, e.g. "Wing Fire · Mock 7 · Q 12") for the apps
+already on phones.
+
+### D1. Places on each of ours (for coloured marks and counts)
+For every question of ours: a list of places, each with a fixed key, the label to show, the paper or chapter, and the
+question number. Proposed keys (please confirm or send yours): `mocks_50`, `wing_fire`, `bloodline`, `chapter`,
+`high_chance`, `choice`, `aits`. A question asked in two places is sent ONCE with both places.
+
+### D2. One bank id per question
+The same permanent bank id on each of ours in Matched AND on every question inside every paper (Wing Fire, Bloodline,
+Chapter-wise, High Chance, Student Choice, AITS), so the app can recognise the question in any paper.
+
+### D3. Order and limit
+Up to 4 of ours per JEE question, closest first, chosen by the website.
+
+### D4. A small list for phones (Phase 3)
+A light door: every bank id that matched, with its shift id and JEE question number, and a version, so a phone can read
+it once when the app opens.
+
+### D5. Solution rules
+Write in the Solution doors whether opening the solution of the matched JEE question during a test counts as opening a
+solution (stopped clock, our answer locked, 10-minute limit).
+
+### D6. Real JSON samples
+One shift with several places, and one question of ours that sits in two places.
