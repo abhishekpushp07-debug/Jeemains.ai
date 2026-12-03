@@ -139,6 +139,13 @@ async def remove_part(own, stu, bid, ids):
     check('its withdrawn test cannot join the list (404)', r.status_code == 404, r.status_code)
     r = await own.post(f'{PDFS}/book/{bid}/add-all', json={'expected_revision': await rev(own)})
     check('add-all on a removed PDF: 404', r.status_code == 404, r.status_code)
+    q = (await DB.tejas_sets.find_one({'id': st[0]['id']}))['questions']
+    await DB.tejas_sets.insert_one({'id': 'TEST_late318', 'title': 'TEST late test', 'exam': 'JEE Main', 'status': 'published', 'live_enabled': True, 'book_import_id': bid,
+                                    'high_chance_upload': 'Physics', 'qa_only': True, 'created_at': time.time(), 'questions': q})   # a step that published at the last moment
+    s, _ = await U.page(own, 'Physics')
+    r = await own.post(f'{ADMIN}/Physics/add-test', json={'set_id': 'TEST_late318', 'expected_revision': await rev(own)})
+    check('a test the machine published at the last moment stays hidden and cannot join (404)', not any(t['id'] == 'TEST_late318' for t in s['tests']) and r.status_code == 404, r.status_code)
+    ORDER_SETS.append('TEST_late318')
     return off
 
 
@@ -150,6 +157,13 @@ def order_sets(_ids):
 
 
 async def restore_part(own, stu, bid, ids, off):
+    mk = (await DB.tejas_books.find_one({'_id': bid}))['payload']['hc_removed']['mark']
+    await DB.tejas_books.update_one({'_id': bid}, {'$set': {'payload.hc_removed.mark': 'TEST-other'}})   # the PDF's row changed meanwhile
+    r = await own.post(f'{PDFS}/book/{bid}/restore', json={'expected_revision': await rev(own)})
+    check('Wapas lao when the PDF row changed: 409, nothing brought back, tests stay withdrawn', r.status_code == 409
+          and await DB.tejas_hc_items.count_documents({'_id': {'$in': ids}, 'removed': True}) == 6
+          and await DB.tejas_sets.count_documents({'book_import_id': bid, 'status': 'withdrawn'}) == 2, (r.status_code, r.text[:150]))
+    await DB.tejas_books.update_one({'_id': bid}, {'$set': {'payload.hc_removed.mark': mk}})
     have = await DB.tejas_hc_items.count_documents({'subject': 'Physics', 'removed': {'$ne': True}})
     fill = [synthetic('Physics', 'fill', n, 10000 + n) for n in range(1, 1998 - have + 1)]
     await DB.tejas_hc_items.insert_many(fill)
@@ -170,11 +184,11 @@ async def restore_part(own, stu, bid, ids, off):
     check('chapter, tag and score kept', all(x['chapter'] == f'TEST chapter {ids.index(x["id"])}' and x['tag'] == 'TEST tag' and x['score'] == 40 + ids.index(x['id']) for x in back))
     check('the removal mark is gone from them', not any(x.get('removed_with') for x in back))
     st = await DB.tejas_sets.find({'book_import_id': bid}).to_list(10)
-    check('its tests are Private again (published, as before)', all(x['status'] == 'published' and x['live_enabled'] for x in st), [(x['status'], x['live_enabled']) for x in st])
+    check('its tests are Private again (published, as before)', all(x['status'] == 'published' and x['live_enabled'] for x in st if x['id'] != 'TEST_late318'), [(x['status'], x['live_enabled']) for x in st])
     bk = await DB.tejas_books.find_one({'_id': bid})
     check('PDF: back as it was (published, not paused, no removal note)', not bk['removed'] and not bk['paused'] and bk['state'] == 'published' and 'hc_removed' not in bk['payload'], (bk['state'], bk['paused']))
     s, _ = await U.page(own, 'Physics')
-    check('page: the PDF and its 2 tests are back; "Hataaye hue" empty', any(b['id'] == bid for b in s['books']) and len([t for t in s['tests'] if t['id'] in ORDER_SETS]) == 2
+    check('page: the PDF and its 2 tests (and the late one) are back; "Hataaye hue" empty', any(b['id'] == bid for b in s['books']) and len([t for t in s['tests'] if t['id'] in ORDER_SETS]) == 3
           and not s.get('removed_pdfs'))
     m = await DB.tejas_hc_pdf_removals.find_one({'key': 'book:' + bid})
     check('owner log: removal and return both kept', m['state'] == 'restored' and [e['what'] for e in m['events']] == ['removed', 'restored']
@@ -210,6 +224,21 @@ async def upload_part(own, own_id):
     s, _ = await U.page(own, 'Physics')
     check('old upload Wapas lao: back in "Purane uploads" with its 2 sawaal', r.status_code == 200 and any(x['id'] == 'TEST_imp318' for x in s['uploads'])
           and await DB.tejas_hc_items.count_documents({'import_id': 'TEST_imp318', 'removed': False}) == 2, r.text[:150])
+    from tejas import high_chance as HCM
+    claim = HCM.claim
+
+    async def racing(expected, u, change=None):
+        await claim(expected, u, change)
+        await DB.tejas_imports.update_one({'id': 'TEST_imp318'}, {'$set': {'hc_removed': {'at': time.time(), 'mark': 'TEST-elsewhere'}}})   # taken off another way meanwhile
+    HCM.claim = racing
+    try:
+        r = await own.post(f'{PDFS}/upload/TEST_imp318/remove', json={'expected_revision': await rev(own)})
+    finally:
+        HCM.claim = claim
+    check('Hatao racing another removal: 409, its mark voided, its sawaal untouched', r.status_code == 409
+          and await DB.tejas_hc_pdf_removals.count_documents({'key': 'upload:TEST_imp318', 'state': 'void'}) == 1
+          and await DB.tejas_hc_items.count_documents({'import_id': 'TEST_imp318', 'removed': False}) == 2, (r.status_code, r.text[:150]))
+    await DB.tejas_imports.update_one({'id': 'TEST_imp318'}, {'$unset': {'hc_removed': ''}})
 
 
 async def unfinished_part(own):

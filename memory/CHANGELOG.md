@@ -570,3 +570,10 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - `/app/memory/neet_life_guide/`: 8 guide files, `make_index.py`, `screens/` (593 pictures + manifest), three NEET Life Home designs (`07_theme_designs_final.json`, measured WCAG contrast).
 - A design subagent briefly overwrote `/app/design_guidelines.json`; restored to the committed JEELIVE version (identical to HEAD), NEET proposal moved to the guide folder.
 
+
+## 2026-12-03 — High Chance 900 Phase 1 (preview only, not deployed)
+- New `backend/tejas/hc_pdf.py` (registered in `server.py`, `route_contracts.py`): GET/POST `/api/admin/high-chance/{exam}/pdfs/{book|upload}/{id}/remove`, POST `.../restore`, POST `.../pdfs/book/{id}/add-all`; collection `tejas_hc_pdf_removals`; audits "High chance PDF removed/restored".
+- `high_chance.py` (additive): `removed_pdfs` and `with_pdf` in the owner page, removed uploads hidden and not joinable, a sawaal removed with its PDF cannot be put back alone, tests of removed HC PDFs never list or join (`gone_books`). `book_imports.control`: "remove" refused for HC PDFs (409, points to Hatao).
+- Frontend: new `components/highchance/HcRemove.js`; small hooks in `HcMachine.js`, `HcAdmin.js`, `HcParts.js` (`onStale`), `PickList.js` (list reloads on "List dobara kholo"), `lib/highChance.js` (BOX names), `AdminHighChance.js` (~300), `highchance.css`.
+- Tests (isolated): `hc_remove318.py` 87/87, `hc_remove318_t1.py` 34/34 (testing agent), `ui_hc_remove318.py` 23/23, `hc_where317.py` 29/29 (pocket 1 map, 34 places); regressions all pass (HC 277/311/t1_311, Choice 229/269/276, Misfire 240, T200 306, Attempt 264, Series board 272, Book publishing 170, Library AITS 180, Pockets 305, Analysis 195, Levels 271, UI 277 48/48, UI 311t1 15/15). Known old failures, unchanged: hc_machine308 (superseded 1 Dec), get_ready_iso189 1/9 (same on 29 Nov).
+

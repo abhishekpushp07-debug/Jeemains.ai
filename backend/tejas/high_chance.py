@@ -380,9 +380,14 @@ async def uploads_of(subject):
 OWN = {'exam': 'JEE Main', 'is_deleted': {'$ne': True}, 'status': {'$nin': ['withdrawn', 'deleted']}, 'archived': {'$ne': True}}
 
 
+async def gone_books(subject):
+    """This subject's High Chance PDFs taken off: a test one of them made at the last moment never lists or joins."""
+    return await db.tejas_books.distinct('_id', {'payload.destination.high_chance': subject, 'removed': True})
+
+
 async def machine_tests_of(subject):
     """Private tests the main upload machine made from this subject's own High Chance PDFs. No other test (AITS, mocks) is offered here."""
-    rows = db.tejas_sets.aggregate([{'$match': {**OWN, 'high_chance_upload': subject}}, {'$sort': {'created_at': -1}}, {'$limit': 60},
+    rows = db.tejas_sets.aggregate([{'$match': {**OWN, 'high_chance_upload': subject, 'book_import_id': {'$nin': await gone_books(subject)}}}, {'$sort': {'created_at': -1}}, {'$limit': 60},
                               {'$project': {'_id': 0, 'id': 1, 'title': 1, 'book_series_title': 1, 'status': 1, 'created_at': 1, 'count': {'$size': {'$filter': {
                                   'input': '$questions', 'cond': {'$eq': ['$$this.subject', subject]}}}}}}])
     return [{**r, 'title': (r.get('title') or '')[:120], 'book_series_title': (r.get('book_series_title') or '')[:120],
@@ -480,7 +485,7 @@ async def add_upload(exam: str, subject: str, body: AddUpload, u=Depends(owner))
 async def add_test(exam: str, subject: str, body: AddTest, u=Depends(owner)):
     """A private test made from this subject's own High Chance PDF: its questions of this subject join the list, once each."""
     _exam(exam); _subject(subject)
-    t = await db.tejas_sets.find_one({**OWN, 'high_chance_upload': subject, 'id': body.set_id}, {'_id': 0, 'id': 1, 'title': 1, 'questions': 1})
+    t = await db.tejas_sets.find_one({**OWN, 'high_chance_upload': subject, 'id': body.set_id, 'book_import_id': {'$nin': await gone_books(subject)}}, {'_id': 0, 'id': 1, 'title': 1, 'questions': 1})
     if not t:
         raise HTTPException(404, f'Yeh test {SHORT[subject]} ke High Chance upload ka nahi hai.')
     mine = [q for q in t.get('questions') or [] if q.get('subject') == subject]

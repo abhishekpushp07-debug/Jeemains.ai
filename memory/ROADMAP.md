@@ -401,3 +401,10 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
 - DONE in preview: AITS all-days analysis (subject trend, you vs average vs topper, accuracy/time, weak list) + normal result buttons on the day page. P1: chapter tags for AITS questions (owner's choice how) so "bar-bar galat chapter" shows real chapters; check the analysis once with real students after 9 Dec.
 - P1: owner to name the CEO "enhancer" if it is not the /alerts endpoint. P2: more events (test_start, analysis_open, solution_open…) and nightly daily facts only if the dashboard needs them.
 
+
+## Added 2026-12-03 — High Chance 900 plan
+- DONE in preview (not deployed): Phase 1 (High Chance PDF Hatao / Wapas lao, add-all, 300 names). Owner to check, then approve Phase 2.
+- P0 next (needs owner approval): Phase 2 — chapter names/counts/warnings, tags sheet with IDs, number-only warning, chapter-wise three-state switch.
+- P1: Phases 3-5 (chapter-wise weightage selection, Student Choice-like chapter screen, My High Chance mocks + stats). P1: Phases 6-8 (JEE Main practice Solution button, 10 min/question, 5 h − paper time, saved AI solution only). P2: Phase 9 app handoff pack, Phase 10 staged publish.
+- Owner decisions parked: Library "fresh start" can move HC PDFs to the Library (P1_01 note 5); whether chapter-wise HC PDFs should be JEE Main question-record sources (P1_01 note 4).
+

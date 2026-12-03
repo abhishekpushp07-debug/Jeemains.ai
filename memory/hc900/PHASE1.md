@@ -18,7 +18,10 @@ Only Phase 1 is approved. Phases 2-10 each need the owner's approval after Phase
 | 11 | "Saare tests list mein jodo" per PDF: PDF order, once each, counts in the message | `POST .../pdfs/book/{id}/add-all` |
 | 12 | Names Physics 300 / Chemistry 300 / Math 300 (HC only; Student Choice names unchanged); owner header "~300 sawaal" | `lib/highChance.js` BOX, `AdminHighChance.js` |
 | 13 | A pick made from a list read before Hatao: existing clear 422 "List dobara kholo"; the pick page now reloads the list itself and says so | `HcParts.MockSheet onStale`, `PickList.js` |
-| 14 | Isolated checks | `tests/hc_remove318.py` (84/84), `tests/ui_hc_remove318.py` + `runners/hc_ui_remove318.sh` |
+| 14 | Isolated checks | `tests/hc_remove318.py` (87/87), `tests/hc_remove318_t1.py` (34/34, independent testing agent), `tests/ui_hc_remove318.py` + `runners/hc_ui_remove318.sh` (23/23 desk + 390 px) |
+
+## Independent verification (2026-12-03, /app/test_reports/iteration_316.json)
+No critical issue. Hardening done after it: Hatao checks the PDF really changed (else 409, its mark set `void`); Wapas lao refuses (409) if the PDF row changed, before touching anything; a test the machine published at the last moment after Hatao never lists or joins (`high_chance.gone_books`); restored sawaal always go after every existing position. Left as is (cosmetic): the confirm box is edge to edge on phones (shadcn default).
 
 Students' made mocks are copies (`tejas_choice_papers`) and are never touched. Nothing is erased by Hatao (no storage, no record).
 New collection: `tejas_hc_pdf_removals` (one row per removal: kind, id, subject, items, tests with their old status, book's old state/paused, events).

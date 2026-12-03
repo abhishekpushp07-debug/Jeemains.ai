@@ -94,12 +94,15 @@ async def remove_pdf(exam: str, kind: Literal['book', 'upload'], body: Ask, id: 
                             'events': [{'what': 'removed', 'at': t, 'by': u['id']}]})
     if kind == 'book':
         # From this moment no list shows it and no running step can save into it (its lock is taken away), as with delete-for-good.
-        await db.tejas_books.update_one({'_id': id, 'removed': False}, {'$set': {'removed': True, 'paused': True, 'state': 'removed', 'payload.hc_removed': {'at': t, 'mark': mid}},
-                                                                     '$unset': {'lock_token': '', 'lock_until': ''}})
-        if tests:
-            await db.tejas_sets.update_many({'id': {'$in': [s['id'] for s in tests]}}, {'$set': {'status': 'withdrawn', 'live_enabled': False}})
+        done = await db.tejas_books.update_one({'_id': id, 'removed': False}, {'$set': {'removed': True, 'paused': True, 'state': 'removed', 'payload.hc_removed': {'at': t, 'mark': mid}},
+                                                                            '$unset': {'lock_token': '', 'lock_until': ''}})
     else:
-        await db.tejas_imports.update_one({'id': id}, {'$set': {'hc_removed': {'at': t, 'mark': mid}}})
+        done = await db.tejas_imports.update_one({'id': id, 'hc_removed': {'$exists': False}}, {'$set': {'hc_removed': {'at': t, 'mark': mid}}})
+    if not done.modified_count:
+        await marks.update_one({'_id': mid}, {'$set': {'state': 'void'}})
+        raise HTTPException(409, 'Yeh PDF abhi kisi aur raaste se hat chuki hai. Page reload kijiye.')
+    if kind == 'book' and tests:
+        await db.tejas_sets.update_many({'id': {'$in': [s['id'] for s in tests]}}, {'$set': {'status': 'withdrawn', 'live_enabled': False}})
     if active:
         await HC.items.update_many({'_id': {'$in': active}, 'removed': {'$ne': True}}, {'$set': {'removed': True, 'removed_at': t, 'removed_with': mid}})
     HC.forget()
@@ -118,9 +121,14 @@ async def restore_pdf(exam: str, kind: Literal['book', 'upload'], body: Ask, bg:
     have = await HC.items.count_documents({'subject': m['subject'], 'removed': {'$ne': True}})
     if have + len(back) > HC.MAX_LIST:
         raise HTTPException(422, f'{HC.SHORT[m["subject"]]} ki list mein {have} sawaal hain; in {len(back)} ke lautne se {HC.MAX_LIST} se zyada ho jayenge. Pehle kuch sawaal hataiye.')
+    b = None
+    if kind == 'book':
+        b = await db.tejas_books.find_one({'_id': id, 'removed': True, 'payload.hc_removed.mark': m['_id']}, {'payload.source_path': 1, 'payload.read_pages': 1, 'payload.pages': 1})
+        if not b:
+            raise HTTPException(409, 'Yeh PDF ab is tarah wapas nahi aa sakti (uski haalat badal chuki hai). Page reload kijiye.')
     await HC.claim(body.expected_revision, u)
     t = now()
-    last = await HC.items.find_one({'subject': m['subject'], 'removed': {'$ne': True}}, {'_id': 0, 'position': 1}, sort=[('position', -1)])
+    last = await HC.items.find_one({'subject': m['subject']}, {'_id': 0, 'position': 1}, sort=[('position', -1)])
     pos = (last or {}).get('position', 0)
     if back:
         await HC.items.bulk_write([UpdateOne({'_id': d['_id'], 'removed_with': m['_id']}, {'$set': {'removed': False, 'restored_at': t, 'position': pos + n},
@@ -131,13 +139,10 @@ async def restore_pdf(exam: str, kind: Literal['book', 'upload'], body: Ask, bg:
             await db.tejas_sets.update_one({'id': s['id'], 'status': 'withdrawn'}, {'$set': {'status': s.get('status') or 'published', 'live_enabled': s.get('live_enabled', True)}})
         was = m.get('book') or {}
         carry = was.get('state') in RUNS and not was.get('paused')
-        b = await db.tejas_books.find_one({'_id': id, 'removed': True, 'payload.hc_removed.mark': m['_id']}, {'payload.source_path': 1, 'payload.read_pages': 1, 'payload.pages': 1})
-        if b:
-            p = b.get('payload') or {}
-            state = ('received' if not p.get('source_path') else 'reading' if p.get('read_pages', 0) < p.get('pages', 0) else 'matching') if carry else was.get('state')
-            await db.tejas_books.update_one({'_id': id, 'payload.hc_removed.mark': m['_id']}, {'$set': {'removed': False, 'paused': bool(was.get('paused')), 'state': state, 'restored_at': t},
-                                                                                            '$unset': {'payload.hc_removed': '', **({'payload.hang': '', 'payload.stuck_round': ''} if carry else {})}})
-        carry = carry and bool(b)
+        p = b.get('payload') or {}
+        state = ('received' if not p.get('source_path') else 'reading' if p.get('read_pages', 0) < p.get('pages', 0) else 'matching') if carry else was.get('state')
+        await db.tejas_books.update_one({'_id': id, 'payload.hc_removed.mark': m['_id']}, {'$set': {'removed': False, 'paused': bool(was.get('paused')), 'state': state, 'restored_at': t},
+                                                                                        '$unset': {'payload.hc_removed': '', **({'payload.hang': '', 'payload.stuck_round': ''} if carry else {})}})
     else:
         await db.tejas_imports.update_one({'id': id}, {'$unset': {'hc_removed': ''}})
     await marks.update_one({'_id': m['_id']}, {'$set': {'state': 'restored', 'restored_at': t, 'restored_by': u['id']},
