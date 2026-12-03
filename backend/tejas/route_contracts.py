@@ -336,6 +336,7 @@ def install_contracts(app):
     from .class_levels import CONTRACTS as CLASSES, MODELS as CLASS_MODELS
     from .rank_details import CONTRACTS as DETAILS, MODELS as DETAIL_MODELS
     from .high_chance import CONTRACTS as HIGH, MODELS as HIGH_MODELS
+    from .hc_pdf import CONTRACTS as HC_PDF, MODELS as HC_PDF_MODELS
     from .question_versions import CONTRACTS as VERSIONS, MODELS as VERSION_MODELS
     from .shift_papers import CONTRACTS as SHIFT
     from .matched_publish import CONTRACTS as PUBLISH, MODELS as PUBLISH_MODELS
@@ -364,6 +365,8 @@ def install_contracts(app):
     MODELS.update(VERSION_MODELS)
     SPEC.update(HIGH)
     MODELS.update(HIGH_MODELS)
+    SPEC.update(HC_PDF)
+    MODELS.update(HC_PDF_MODELS)
     SPEC.update(DETAILS)
     MODELS.update(DETAIL_MODELS)
     SPEC.update(TAGS)

@@ -3,7 +3,7 @@ import {useCallback,useEffect,useState} from 'react';
 import {api,post} from './api';
 import {minutesFor} from './choice';
 
-export const BOX={Physics:'PHY 100',Chemistry:'CHEM 100',Mathematics:'MATHS 100'};
+export const BOX={Physics:'Physics 300',Chemistry:'Chemistry 300',Mathematics:'Math 300'};
 export const SLUG={physics:'Physics',chemistry:'Chemistry',mathematics:'Mathematics'};
 /** A High chance mock is never longer than 3 hours; the number of questions is never lowered for it. */
 export const hcMinutes=(counts,per)=>Math.min(180,minutesFor(counts,per));

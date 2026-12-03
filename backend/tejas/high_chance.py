@@ -369,7 +369,7 @@ async def claim(expected, u, change=None):
 
 async def uploads_of(subject):
     out = []
-    async for r in db.tejas_imports.find({'high_chance': subject}, {'_id': 0, 'id': 1, 'title': 1, 'status': 1, 'message': 1, 'issues': 1, 'questions.id': 1,
+    async for r in db.tejas_imports.find({'high_chance': subject, 'hc_removed': {'$exists': False}}, {'_id': 0, 'id': 1, 'title': 1, 'status': 1, 'message': 1, 'issues': 1, 'questions.id': 1,
                                                                     'created_at': 1, 'lease_until': 1}).sort('created_at', -1).limit(20):
         status = 'interrupted' if r['status'] == 'organising' and r.get('lease_until', 0) < now() else r['status']
         out.append({'id': r['id'], 'title': r.get('title', ''), 'status': status, 'message': (r.get('message') or '')[:300], 'issues': len(r.get('issues') or []),
@@ -414,7 +414,7 @@ async def owner_items(subject):
         q, active = it['question'], not it.get('removed')
         n += active
         shown = shown_of(q)
-        rows.append({'id': it['id'], 'number': n if active else None, 'removed': not active, 'chapter': it.get('chapter') or '', 'tag': it.get('tag') or '',
+        rows.append({'id': it['id'], 'number': n if active else None, 'removed': not active, 'with_pdf': bool(it.get('removed_with')), 'chapter': it.get('chapter') or '', 'tag': it.get('tag') or '',
                      'score': it.get('score'), 'level': it.get('level'), 'type': q.get('type'), 'answer': str(q.get('answer') or '')[:40],
                      'text': ((shown or ('',))[0] or '')[:220], 'pictures': len(shown[1]) if shown else 0,
                      'source': f"{it.get('import_title') or 'Upload'} · Q{it.get('source_number')}"})
@@ -429,13 +429,14 @@ async def stats():
 
 
 async def page():
+    from .hc_pdf import removed_of
     from .levels import state as level_state
     cfg = await settings.find_one({'_id': EXAM}) or {}
     st, lv = await state(), await level_state()
     return {'exam': 'JEE Main', 'revision': cfg.get('revision', 0),
             'updated_at': cfg.get('updated_at'), 'updated_by': cfg.get('updated_by_name') or '', 'levels_on': bool(lv.get('high_chance')),
             'max_questions': TOP, 'minutes_per_question': dict(MINUTES), 'stats': await stats(),
-            'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'books': await machine_books_of(s), 'tests': await machine_tests_of(s), 'items': await owner_items(s)}
+            'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'books': await machine_books_of(s), 'tests': await machine_tests_of(s), 'items': await owner_items(s), 'removed_pdfs': await removed_of(s)}
                          for s in SUBJECTS]}
 
 
@@ -468,6 +469,8 @@ async def add_upload(exam: str, subject: str, body: AddUpload, u=Depends(owner))
     r = await db.tejas_imports.find_one({'id': body.import_id, 'high_chance': subject}, {'_id': 0})
     if not r:
         raise HTTPException(404, 'Yeh upload is subject ki nahi hai.')
+    if r.get('hc_removed'):
+        raise HTTPException(409, 'Yeh upload hataaya gaya hai. "Hataaye hue" mein "Wapas lao" dabaiye.')
     if r['status'] != 'ready' or r.get('issues'):
         raise HTTPException(409, 'Yeh upload abhi taiyaar nahi hai. Galtiyan theek karke PDF dobara upload kijiye.')
     return await _join(subject, r['id'], r.get('title'), r.get('questions') or [], body.expected_revision, u, 'upload')
@@ -533,9 +536,11 @@ async def order(exam: str, subject: str, body: ListOrder, u=Depends(owner)):
 async def remove(exam: str, hc_id: str, body: ItemRemove, u=Depends(owner)):
     """Off the list (or back at its end). A mock already made keeps it; a new one never gets it."""
     _exam(exam)
-    it = await items.find_one({'_id': hc_id}, {'_id': 0, 'subject': 1, 'removed': 1}) if ITEM.fullmatch(hc_id) else None
+    it = await items.find_one({'_id': hc_id}, {'_id': 0, 'subject': 1, 'removed': 1, 'removed_with': 1}) if ITEM.fullmatch(hc_id) else None
     if not it:
         raise HTTPException(404, 'Yeh sawaal list mein nahi hai.')
+    if it.get('removed_with') and not body.removed:
+        raise HTTPException(409, 'Yeh sawaal apni PDF ke saath hata hai. "Hataaye hue" mein us PDF par "Wapas lao" dabaiye.')
     if bool(it.get('removed')) == body.removed:
         return await page()
     change = {'removed': body.removed, 'removed_at' if body.removed else 'restored_at': now()}

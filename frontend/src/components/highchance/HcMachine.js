@@ -5,6 +5,7 @@ import {Link} from 'react-router-dom';
 import {toast} from 'sonner';
 import {post} from '../../lib/api';
 import {sendBook} from '../master/uploadBook';
+import {HcAddAll,HcRemoveButton} from './HcRemove';
 
 const KINDS=[['chapters','Chapter-wise PDF','har chapter alag test banega'],['mocks','Mock-wise PDF','PDF mock ke hisaab se kategi']];
 const BOOK={uploading:'Bhej rahe hain',received:'Line mein',reading:'Padh rahi hai',chapters_needed:'Chapter ke page mark karo',matching:'Kaat rahi hai',
@@ -31,26 +32,28 @@ export function HcUpload({subject,short,onDone}){
  </div>;
 }
 
-function BookRow({b,busy,act}){
+function BookRow({b,busy,act,d,onPage}){
  const open=b.chapters?{to:'/super-admin/chapters/'+b.id,label:b.state==='chapters_needed'?'Chapter mark karo':'Chapters'}:{to:'/super-admin/upload?book='+b.id,label:'Pages'};
  return <li data-testid={'hc-admin-book-'+b.id}>
   <span><b>{b.title}</b> · <span data-testid={'hc-admin-book-state-'+b.id}>{BOOK[b.state]||b.state}</span>{b.pages?` · ${b.read_pages}/${b.pages} page`:''} · {b.made} test bane{b.held?` · ${b.held} theek karne hain`:''}
    {b.state==='failed'&&b.message&&<small className="ch-muted" data-testid={'hc-admin-book-message-'+b.id}> · {b.message}</small>}</span>
   <span className="hc-admin-actions">{b.state!=='uploading'&&<Link to={open.to} data-testid={'hc-admin-book-open-'+b.id}>{open.label}</Link>}
    {b.ready>0&&<button type="button" disabled={busy} onClick={()=>act(b,'publish_ready')} data-testid={'hc-admin-book-make-'+b.id}><Plus size={14}/>Test banao ({b.ready})</button>}
-   {b.state==='failed'&&<button type="button" disabled={busy} onClick={()=>act(b,'retry')} data-testid={'hc-admin-book-retry-'+b.id}><RotateCw size={14}/>Dobara chalao</button>}</span>
+   {b.state==='failed'&&<button type="button" disabled={busy} onClick={()=>act(b,'retry')} data-testid={'hc-admin-book-retry-'+b.id}><RotateCw size={14}/>Dobara chalao</button>}
+   {b.made>0&&<HcAddAll d={d} b={b} onPage={onPage}/>}
+   {b.state!=='uploading'&&<HcRemoveButton d={d} kind="book" id={b.id} onPage={onPage}/>}</span>
   {b.fix.length>0&&<ul className="hc-fix" data-testid={'hc-admin-book-fix-'+b.id}>{b.fix.map(m=><li key={m.id}><Link to={`/super-admin/fix/${b.id}/${m.id}`} data-testid={'hc-admin-fix-'+m.id}><Wrench size={13}/>{m.name}{m.issues?` (${m.issues})`:''}</Link></li>)}</ul>}
  </li>;
 }
 
-export function HcBooks({books,reload}){
+export function HcBooks({books,reload,d,onPage}){
  const [busy,setBusy]=useState(false);
  const working=books.some(b=>WORKING.includes(b.state));
  useEffect(()=>{if(!working)return undefined;const t=setInterval(reload,10000);return ()=>clearInterval(t);},[working,reload]);
  async function act(b,action){setBusy(true);try{await post(`/admin/books/${b.id}/control`,{revision:b.revision,action});toast.success(action==='retry'?'Phir se shuru. Jo pages padhe ja chuke hain woh rakhe gaye hain.':'Taiyaar tests ban rahe hain.');reload();}
   catch(e){toast.error(e.message,{duration:10000});}finally{setBusy(false);}}
  if(!books.length)return null;
- return <ul className="hc-admin-uploads" data-testid="hc-admin-books">{books.map(b=><BookRow key={b.id} b={b} busy={busy} act={act}/>)}</ul>;
+ return <ul className="hc-admin-uploads" data-testid="hc-admin-books">{books.map(b=><BookRow key={b.id} b={b} busy={busy} act={act} d={d} onPage={onPage}/>)}</ul>;
 }
 
 export function MachineTests({d,subject,short,tests,onPage}){

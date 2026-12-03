@@ -1,5 +1,5 @@
 """TEST-ONLY iteration 277 browser walk (Phase 3, charan 7): High chance on the website. Owner: Super Admin › High chance (switches,
-list, order, take off / put back), Level aur Tags row. Student: JEE Main strip (big button, PHY 100 / CHEM 100 / MATHS 100), a subject's
+list, order, take off / put back), Level aur Tags row. Student: JEE Main strip (big button, Physics 300 / Chemistry 300 / Math 300), a subject's
 Random and "Sawaal khud chuno", the sheet, the paper page, start, hand in, marks at once, "Is test par Rank nahi banta".
 Desk: the owner opens Chemistry; mob: the owner opens Mathematics too (all three: the big button opens).
 /api is routed to tests/hc_bridge277.py (127.0.0.1:8797). Run: cd /app/backend && python tests/ui_hc277.py [desk] [mob]
@@ -91,7 +91,7 @@ async def student_walk(sp, size, all_open):
     tags = {s: await S('hc-strip-' + s).evaluate('e => e.tagName') for s in ('physics', 'chemistry', 'mathematics')}
     want = {'physics': 'A', 'chemistry': 'A', 'mathematics': 'A' if all_open else 'SPAN'}
     say(f'{size}: student: JEE Main shows the High chance strip; open boxes are links, the rest "Jald aa raha hai"; big button {"MOCK BANAO" if all_open else "JALD AA RAHA HAI"}',
-        tags == want and state == ('MOCK BANAO' if all_open else 'JALD AA RAHA HAI') and 'PHY 100' in await txt(sp, 'hc-strip'), (tags, state))
+        tags == want and state == ('MOCK BANAO' if all_open else 'JALD AA RAHA HAI') and 'physics 300' in (await txt(sp, 'hc-strip')).lower(), (tags, state))
     await S('hc-strip').scroll_into_view_if_needed(); await sp.screenshot(path=f'{SS}/{size}_strip.jpg', quality=40, type='jpeg')
     if size == 'mob':
         await overflow(sp, size + ' JEE Main with the strip')
@@ -111,7 +111,7 @@ async def student_walk(sp, size, all_open):
             and await txt(sp, 'set-maximum-marks') == '60')
     await sp.goto(BASE + '/exams/jee-main'); await S('hc-strip-physics').wait_for(timeout=30000)
     await S('hc-strip-physics').click(); await S('hc-tab-random').wait_for(timeout=20000)
-    say(f'{size}: PHY 100 opens the Physics page with Random (10 = 24 min · 40 marks)', await txt(sp, 'hc-random-count-value') == '10' and '24 min' in await txt(sp, 'hc-random-note')
+    say(f'{size}: Physics 300 opens the Physics page with Random (10 = 24 min · 40 marks)', await txt(sp, 'hc-random-count-value') == '10' and '24 min' in await txt(sp, 'hc-random-note')
         and '40 marks' in await txt(sp, 'hc-random-note'), await txt(sp, 'hc-random-note'))
     await S('hc-random-count-plus-5').click()
     say(f'{size}: + 5 stops at the list\'s 12', await txt(sp, 'hc-random-count-value') == '12', await txt(sp, 'hc-random-count-value'))

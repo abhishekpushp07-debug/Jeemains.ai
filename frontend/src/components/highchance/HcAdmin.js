@@ -7,6 +7,7 @@ import {toast} from 'sonner';
 import {api,post,put} from '../../lib/api';
 import {LevelChip} from '../LevelChip';
 import {HcBooks,HcUpload,MachineTests} from './HcMachine';
+import {HcRemoveButton,HcRemoved} from './HcRemove';
 
 const STATUS={queued:'Line mein',organising:'Padh rahe hain',interrupted:'Ruk gaya: Retry',ready:'Taiyaar',blocked:'Galtiyan hain',failed:'Nahi bana'};
 
@@ -17,7 +18,8 @@ function Uploads({d,subject,uploads,onPage}){
  return <><h3 className="ch-h2">Purane uploads</h3><ul className="hc-admin-uploads" data-testid="hc-admin-uploads">{uploads.map(x=><li key={x.id} data-testid={'hc-admin-upload-'+x.id}>
   <span><b>{x.title}</b> · <span data-testid={'hc-admin-upload-status-'+x.id}>{STATUS[x.status]||x.status}</span> · {x.count} sawaal{x.issues?` · ${x.issues} galti`:''}{x.added?` · ${x.added} list mein`:''}</span>
   <span className="hc-admin-actions"><Link to={'/studio/imports/'+x.id} data-testid={'hc-admin-upload-open-'+x.id}>Dekho</Link>
-   {x.status==='ready'&&!x.issues&&x.added<x.count&&<button type="button" disabled={!!busy} onClick={()=>add(x.id)} data-testid={'hc-admin-upload-add-'+x.id}>{busy===x.id?<Loader2 size={14} className="spin"/>:<Plus size={14}/>}List mein jodo</button>}</span></li>)}</ul></>;
+   {x.status==='ready'&&!x.issues&&x.added<x.count&&<button type="button" disabled={!!busy} onClick={()=>add(x.id)} data-testid={'hc-admin-upload-add-'+x.id}>{busy===x.id?<Loader2 size={14} className="spin"/>:<Plus size={14}/>}List mein jodo</button>}
+   <HcRemoveButton d={d} kind="upload" id={x.id} onPage={onPage}/></span></li>)}</ul></>;
 }
 
 const LV={easy:'Easy',medium:'Medium',hard:'Hard',extremely_hard:'Extremely hard',none:'Score nahi (Medium)'};
@@ -45,7 +47,8 @@ function Row({it,first,last,busy,move,flip}){
    <small>{it.level?<LevelChip level={it.level}/>:'Level: Medium (score nahi)'}{it.score!=null?` · score ${it.score}`:''}</small></div>
   <span className="hc-admin-actions">{!it.removed&&<><button type="button" disabled={busy||first} onClick={()=>move(it.id,-1)} aria-label="Upar" data-testid={'hc-admin-up-'+it.id}><ArrowUp size={14}/></button>
    <button type="button" disabled={busy||last} onClick={()=>move(it.id,1)} aria-label="Neeche" data-testid={'hc-admin-down-'+it.id}><ArrowDown size={14}/></button></>}
-   <button type="button" disabled={busy} onClick={()=>flip(it)} data-testid={'hc-admin-remove-'+it.id}>{it.removed?'Wapas lao':'Hatao'}</button></span>
+   {it.with_pdf?<small className="ch-muted" data-testid={'hc-admin-item-with-pdf-'+it.id}>PDF ke saath gaya</small>
+    :<button type="button" disabled={busy} onClick={()=>flip(it)} data-testid={'hc-admin-remove-'+it.id}>{it.removed?'Wapas lao':'Hatao'}</button>}</span>
  </li>;
 }
 
@@ -59,10 +62,11 @@ export function SubjectPanel({d,s,onPage,reload}){
   <h2 className="ch-h2">{s.short} · {active.length} sawaal list mein</h2>
   <div className="ch-sh-head"><h3 className="ch-h2">PDF upload (main machine)</h3><button type="button" className="ch-btn ghost" onClick={reload} data-testid="hc-admin-refresh"><RefreshCw size={15}/>Refresh</button></div>
   <HcUpload subject={s.name} short={s.short} onDone={reload}/>
-  <HcBooks books={s.books||[]} reload={reload}/>
+  <HcBooks books={s.books||[]} reload={reload} d={d} onPage={onPage}/>
   <h3 className="ch-h2">Bane hue tests</h3>
   <MachineTests d={d} subject={s.name} short={s.short} tests={s.tests||[]} onPage={onPage}/>
   <Uploads d={d} subject={s.name} uploads={s.uploads} onPage={onPage}/>
+  <HcRemoved d={d} list={s.removed_pdfs} onPage={onPage}/>
   <TagsSheet d={d} subject={s.name} onPage={onPage}/>
   {s.items.length?<ul className="hc-admin-list" data-testid="hc-admin-list">{s.items.map(it=><Row key={it.id} it={it} busy={busy} first={it.number===1} last={it.number===active.length} move={move} flip={flip}/>)}</ul>
    :<p className="ch-muted" data-testid="hc-admin-list-empty">List khaali hai. PDF upload kijiye; test ban jaane par "List mein jodo" dabaiye.</p>}

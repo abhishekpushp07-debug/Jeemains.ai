@@ -34,7 +34,7 @@ export default function AdminHighChance(){
  if(!d)return <div className="ch-admin" data-testid="hc-admin-page"><ErrorBox error={error} retry={load}/>{!error&&<p className="ch-muted"><Loader2 size={15} className="spin"/>Loading…</p>}</div>;
  const s=d.subjects.find(x=>x.name===tab);
  return <div className="ch-admin" data-testid="hc-admin-page">
-  <header><span className="ch-kicker dark">JEE MAIN</span><h1>High chance</h1><p className="ch-muted">Har subject ke ~100 sawaal: sabse zyada repeat hone wale concepts. Mock 75 sawaal aur 180 minute tak, +4 / −1 / 0; Rank, leaderboard aur Dream College meter nahi. Level "Level aur Tags" mein iske switch se.</p></header>
+  <header><span className="ch-kicker dark">JEE MAIN</span><h1>High chance</h1><p className="ch-muted">Har subject ke ~300 sawaal: sabse zyada repeat hone wale concepts. Mock 75 sawaal aur 180 minute tak, +4 / −1 / 0; Rank, leaderboard aur Dream College meter nahi. Level "Level aur Tags" mein iske switch se.</p></header>
   <div className="ch-admin-stats" data-testid="hc-admin-stats">{[['today','Aaj ke mock'],['total','Sab mock'],['makers','Banane wale']].map(([k,l])=><div key={k}><strong data-testid={'hc-admin-stat-'+k}>{d.stats[k]}</strong><span>{l}</span></div>)}</div>
   <Settings key={d.revision} d={d} onPage={x=>setD(x)}/>
   <SubjectTabs prefix="hc-admin-tab" value={tab} onChange={setTab} items={SUBJECTS.map(n=>({subject:n,count:d.subjects.find(x=>x.name===n).count}))}/>

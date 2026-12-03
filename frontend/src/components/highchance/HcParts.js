@@ -15,7 +15,7 @@ export function Stepper({value,least,most,onChange,testId,label}){
 }
 
 /** The sheet before a mock is made: the share of each subject, the time and the marks; one key for every retry of this ask. */
-export function MockSheet({open,setOpen,bank,body,counts,onMade,testId}){
+export function MockSheet({open,setOpen,bank,body,counts,onMade,onStale,testId}){
  const [busy,setBusy]=useState(false),[error,setError]=useState('');const asked=useRef({body:'',key:''});
  useEffect(()=>{if(open)setError('');},[open]);
  async function make(){
@@ -23,7 +23,8 @@ export function MockSheet({open,setOpen,bank,body,counts,onMade,testId}){
   if(asked.current.body!==text)asked.current={body:text,key:uuid()};
   setBusy(true);setError('');
   try{onMade(await makeMock(body,asked.current.key));}
-  catch(e){setError(e.status===404||e.status===405?'High chance mock abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapki ginti yahin rahegi.':e.message||'Mock ban nahi paaya. Dobara try karo.');setBusy(false);}
+  catch(e){setBusy(false);if(onStale&&e.status===422&&/List dobara kholo/.test(e.message||'')){onStale();return;}
+   setError(e.status===404||e.status===405?'High chance mock abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapki ginti yahin rahegi.':e.message||'Mock ban nahi paaya. Dobara try karo.');}
  }
  const per=bank.minutes_per_question,total=totalOf(counts),cut=hcMinutes(counts,per);
  return <Dialog open={open} onOpenChange={v=>{if(!busy)setOpen(v);}}><DialogContent className="ch-dialog" data-testid={testId}>

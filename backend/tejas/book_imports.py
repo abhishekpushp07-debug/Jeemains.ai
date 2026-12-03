@@ -272,6 +272,7 @@ async def control(id:str,body:Control,bg:BackgroundTasks,u=Depends(owner)):
     try:
         if body.action=='pause':book.paused=True;book.state='paused'
         elif body.action=='remove':
+            if (book.payload.get('destination') or {}).get('high_chance'):raise HTTPException(409,'High Chance ki PDF yahan se nahi hatti. High Chance page par "Hatao" dabaiye: uske sawaal bhi list se jayenge, aur woh wapas aa sakti hai.')
             book.paused=True
             await sets.update_many({'book_import_id':id},{'$set':{'status':'withdrawn','live_enabled':False}})
             await save_book(book,token)
