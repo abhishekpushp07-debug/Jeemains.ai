@@ -632,7 +632,7 @@ async def tags_sheet(exam: str, subject: str, revision: int = Query(..., ge=0, l
     """The subject's tags sheet (number or id, chapter, tag, score 0-100 -> its level). All rows or none; a row left out keeps what it had.
     dry=true reads and checks it and says what would change, writing nothing (the owner then presses "Lagao")."""
     _exam(exam); _subject(subject)
-    from .hc_sheet import prepare, remember, said
+    from .hc_sheet import prepare, remember, said, settle
     raw = await file.read(5 * 1024 * 1024 + 1)
     if len(raw) > 5 * 1024 * 1024 or not (file.filename or '').lower().endswith('.xlsx') or not raw.startswith(b'PK'):
         raise HTTPException(422, '5 MB tak ki .xlsx sheet chuniye.')
@@ -648,8 +648,8 @@ async def tags_sheet(exam: str, subject: str, revision: int = Query(..., ge=0, l
         rows = sheet_rows(got, {i: i for i in active}, {n: i for n, i in enumerate(active, 1)})
     except ValueError as exc:
         raise HTTPException(422, (str(exc) + said(notes))[:900]) from None
+    rows, have = await settle(rows)   # a chapter sent back as the download showed it keeps what is stored
     if dry:
-        have = {d['id']: d async for d in items.find({'id': {'$in': [r[0] for r in rows]}}, {'_id': 0, 'id': 1, 'chapter': 1, 'tag': 1, 'score': 1})}
         changed = sum((have[hc].get('chapter'), have[hc].get('tag') or '', have[hc].get('score')) != (chapter, tag, score) for hc, chapter, tag, score in rows)
         levels = {k: sum((R.level(r[3]) or 'none') == k for r in rows) for k in ('easy', 'medium', 'hard', 'extremely_hard', 'none')}
         return {'dry_run': True, 'rows': len(rows), 'changed': changed, 'levels': levels, 'warning': notes['warning'], 'left_out': {'gone': notes['gone'], 'empty': notes['empty']},

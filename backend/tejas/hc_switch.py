@@ -41,6 +41,8 @@ async def save_chapterwise(exam: str, body: Chapterwise, u=Depends(owner)):
 
 async def allowed(u):
     """Whether chapter-wise is open to this signed-in user right now; read fresh at every call."""
+    if not u:
+        return False
     s = state_of(await HC.settings.find_one({'_id': HC.EXAM}, {'chapterwise': 1}))
     if s != 'test':
         return s == 'all'

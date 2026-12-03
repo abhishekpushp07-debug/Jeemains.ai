@@ -8,7 +8,7 @@ import {api,downloadFile} from '../../lib/api';
 export function HcSheetDownload({subject}){
  const [busy,setBusy]=useState(false);
  async function go(){setBusy(true);
-  try{await downloadFile(`/admin/high-chance/jee-main/${subject}/tags-sheet`,`High_chance_${subject}_tags.xlsx`);}
+  try{await downloadFile(`/admin/high-chance/jee-main/${subject}/tags-sheet`,`High_chance_${subject==='Mathematics'?'Maths':subject}_tags.xlsx`);}
   catch(e){toast.error(e.message,{duration:10000});}finally{setBusy(false);}}
  return <button type="button" className="hc-sheet-get" disabled={busy} onClick={go} data-testid="hc-admin-tags-download">{busy?<Loader2 size={15} className="spin"/>:<Download size={15}/>}Sheet download (id ke saath)</button>;
 }

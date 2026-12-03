@@ -68,6 +68,11 @@ def pure():
     check('near: "Ray-Optics" / "Ray Optics" and "&" / "and"', C.near('ray-optics', 'ray optics') and C.near('sequence & series', 'sequences and series'))
     check('not near: "Alkanes" / "Alkenes", "Parabola" / "Hyperbola", "Electrostatics" / "Magnetostatics"',
           not C.near('alkanes', 'alkenes') and not C.near('parabola', 'hyperbola') and not C.near('electrostatics', 'magnetostatics'))
+    check('near: a one-letter / digit word that is the meaning is never warned (p/s block, d and f / p block, 1D/2D, I/II)',
+          not any(C.near(C.key_of(a), C.key_of(b)) for a, b in (('p-Block Elements', 's-Block Elements'), ('d and f Block Elements', 'p Block Elements'),
+                                                               ('Kinematics 1D', 'Kinematics 2D'), ('Organic Chemistry I', 'Organic Chemistry II')))
+          and C.near(C.key_of('p-Block Elements'), C.key_of('p Block Element')))
+    check('near: same words in another order warned', C.near(C.key_of('Work Power Energy'), C.key_of('Work, Energy and Power')))
     check('similar(): pairs by shown names', C.similar({'rotational motion': 'Rotational Motion', 'rotation motion': 'Rotation Motion', 'optics': 'Optics'})
           == [['Rotation Motion', 'Rotational Motion']], C.similar({'rotational motion': 'Rotational Motion', 'rotation motion': 'Rotation Motion'}))
 
@@ -126,6 +131,23 @@ async def download(own, stu, ids):
     check('download: a chapter starting with "=" stays words, never a formula', cell.value == '=SUM(A1:A2)' and cell.data_type == 's', (cell.value, cell.data_type))
     check('download: owner only (student 401/403)', (await stu.get(f'{ADMIN}/Physics/tags-sheet')).status_code in (401, 403))
     return rows
+
+
+async def roundtrip(own, ids):
+    """Fix after T1 review: the downloaded sheet sent back unedited changes nothing; a PDF's own name is never written into old rows."""
+    await DB.tejas_hc_items.update_one({'_id': ids[11]}, {'$set': {'chapter': 'Physics'}})   # made-up name on a chapter-wise PDF question
+    r = await own.get(f'{ADMIN}/Physics/tags-sheet')
+    rows = list(load_workbook(io.BytesIO(r.content)).worksheets[0].iter_rows(values_only=True))
+    by = {x[0]: x for x in rows[1:]}
+    check("download matches the card: a made-up name on a chapter-wise PDF question shows the PDF's name", by[ids[11]][2] == 'Current Electricity', by[ids[11]][2])
+    before = {d['id']: (d.get('chapter'), d.get('score')) async for d in DB.tejas_hc_items.find({'subject': 'Physics'})}
+    r = await send(own, 'Physics', sheet(list(rows[0]), [list(x) for x in rows[1:]]), True)
+    check('round trip: the downloaded sheet sent back unedited -> 0 changes', r.status_code == 200 and J(r).get('changed') == 0, r.text[:250])
+    r = await send(own, 'Physics', sheet(list(rows[0]), [list(x) for x in rows[1:]]), False)
+    after = {d['id']: (d.get('chapter'), d.get('score')) async for d in DB.tejas_hc_items.find({'subject': 'Physics'})}
+    check("round trip Lagao: no old row gets the PDF's name or a tidied spelling (stored chapters as they were)", r.status_code == 200 and before == after,
+          [(k, before[k], after.get(k)) for k in before if before[k] != after.get(k)][:3])
+    await DB.tejas_hc_items.update_one({'_id': ids[11]}, {'$set': {'chapter': ''}})
 
 
 async def upload(own, rows, ids):
@@ -227,6 +249,7 @@ async def main():
     ids = await seed()
     await card(own, ids)
     rows = await download(own, stu, ids)
+    await roundtrip(own, ids)
     await upload(own, rows, ids)
     await switch(own, stu, phone)
     await joins(own, stu)

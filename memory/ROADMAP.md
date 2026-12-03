@@ -403,11 +403,13 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
 
 
 ## Added 2026-12-03 — High Chance 900 plan
-- DONE in preview (not deployed): Phase 1 (High Chance PDF Hatao / Wapas lao, add-all, 300 names). Owner to check, then approve Phase 2.
-- P0 next (needs owner approval): Phase 2 — chapter names/counts/warnings, tags sheet with IDs, number-only warning, chapter-wise three-state switch.
+- DONE in preview (not deployed): Phase 1 (High Chance PDF Hatao / Wapas lao, add-all, 300 names).
+- DONE in preview (not deployed): Phase 2 (chapter rule + chapters card, "Chapter nahi diya", near-name warning, tags sheet download with ids, id-first upload, number-only warning, chapter-wise switch Off / test / all, Excel sample with id). Details `/app/memory/hc900/PHASE2.md`.
+- P0 next (needs owner approval): Phase 3 — chapter-wise weightage selection (reads the Phase 2 switch).
 - P1: Phases 3-5 (chapter-wise weightage selection, Student Choice-like chapter screen, My High Chance mocks + stats). P1: Phases 6-8 (JEE Main practice Solution button, 10 min/question, 5 h − paper time, saved AI solution only). P2: Phase 9 app handoff pack, Phase 10 staged publish.
 - Owner decisions parked: Library "fresh start" can move HC PDFs to the Library (P1_01 note 5).
 - DECIDED 2026-12-03: chapter-wise HC PDFs stay JEE Main question-record sources (owner wants every question available to Matched).
 - LAST PHASE (owner, 2026-12-03, not now; owner's words "Dumar cross. We'll take it up in the last phase, not now."): Matched over EVERY question of the database (PYQ, AITS, Student Choice, Bloodline, Wing Fire, High Chance) with proper sourcing. Matched claims "this question's soul was already on our app" (with guideline videos); the claimed questions come from memory-based or NTA JEE Main 2027 January and April attempts. Today Matched joins only AITS question records ("Jod").
 - Phase 2 (approved 2026-12-03) defaults, the owner did not pick: chapter-wise PDF's chapter name counts for its questions (read, never written back; new joins store it; tags sheet wins); near-name warning includes small spelling differences; number-only old sheet warns, Lagao still allowed.
+- P2 (small, optional): near-name warning for short forms (Matrices / Matrix, SHM); a careful number-only warning after a reorder when no sheet was ever applied (tried, taken back because it changed an old message).
 

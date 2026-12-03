@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, Response
 from . import high_chance as HC
 from .auth import owner
 from .db import db, now
-from .hc_chapters import tidy, titles_of
+from .hc_chapters import key_of, tidy, titles_of
 
 router = APIRouter(prefix='/api/admin/high-chance', tags=['High chance tags sheet'])
 marks = db.tejas_hc_sheet_marks
@@ -28,6 +28,21 @@ async def active_rows(subject):
             .sort([('position', 1), ('id', 1)]).limit(HC.MAX_LIST)]
 
 
+def shown(chapter, title):
+    """The chapter the sheet shows, by the chapters card's rule: the stored one, else the chapter-wise PDF's own name."""
+    return tidy(chapter) if key_of(chapter) or not key_of(title) else tidy(title)
+
+
+async def settle(rows):
+    """(rows, stored): a chapter sent back exactly as the download showed it keeps what is stored, so an unedited sheet changes nothing
+    and the PDF's own name or a tidied spelling is never written into old rows."""
+    have = {d['id']: d async for d in HC.items.find({'id': {'$in': [r[0] for r in rows]}}, {'_id': 0, 'id': 1, 'chapter': 1, 'tag': 1, 'score': 1, 'import_id': 1})}
+    titles = await titles_of({d.get('import_id') for d in have.values()})
+    out = [(hc, have[hc].get('chapter') if tidy(chapter) == shown(have[hc].get('chapter'), titles.get(have[hc].get('import_id'))) else chapter, tag, score)
+           for hc, chapter, tag, score in rows]
+    return out, have
+
+
 def workbook(rows, titles):
     from openpyxl import Workbook
     wb = Workbook()
@@ -35,7 +50,7 @@ def workbook(rows, titles):
     ws.title = 'High chance tags'
     ws.append(HEAD)
     for n, r in enumerate(rows, 1):
-        ws.append([r['id'], n, tidy(r.get('chapter')) or tidy(titles.get(r.get('import_id'))), r.get('tag') or '', r.get('score')])
+        ws.append([r['id'], n, shown(r.get('chapter'), titles.get(r.get('import_id'))), r.get('tag') or '', r.get('score')])
     for row in ws.iter_rows(min_row=2):
         for c in row:
             if isinstance(c.value, str) and c.value.startswith('='):

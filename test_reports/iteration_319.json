@@ -1,0 +1,42 @@
+{
+  "summary": "High Chance 900 Phase 2 (chapters, tags sheet with id, chapter-wise switch) QA. Everything ran in isolated DBs, one suite at a time through solo.sh. Main suite hc_chapters319: 49/49. New T1 suite hc_chapters319_t1: 33/34, the 1 failure is a real finding. Browser walk ui319: 20/20 on desk and 390px, no overflow, no failed API calls. Regressions: ui277 48/48, ui311t1 15/15, ui318 23/23, high_chance_iso277 135/135, hc_remove318 87/87, hc_remove318_t1 34/34, hc_upload311 32/32, levels_iso271 63/63. Preview: home page loads; signed-out calls to the chapters card and sheet download get 401. Nothing written to the preview DB, no login with real accounts. Main issue: if the owner downloads the sheet and sends it back unchanged, the dry run still counts changes, and Lagao then writes the chapter-wise PDF's name and tidied spellings into old rows.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /{subject}/tags-sheet + POST /{subject}/tags (round trip)", "issue": "Downloaded file sent back with no edits: the dry run says 'N sawaal badlenge' (2 in the T1 seed), not 0. Two causes: (a) download fills an empty stored chapter with the chapter-wise PDF's chapter_title, so Lagao WRITES that name into old rows; the plan says the PDF name is only read and never written back to old rows. (b) download tidies spaces ('  Work  Energy ' -> 'Work Energy'), so the stored value differs from the file and counts as a change. The UI walk's 'kuch nahi badla' check always passes because that text is fixed in every dry-run message. In its data every chapter was stored, so changed was 0 there anyway."},
+      {"endpoint": "GET /{subject}/tags-sheet vs GET /chapters", "issue": "A stored made-up chapter ('Physics') on a chapter-wise PDF question: the card counts it under the PDF name ('Laws of Motion', from_pdf), but the download shows 'Physics'. The rule is inconsistent: workbook() uses tidy(chapter) or the title, while table() uses key_of(chapter) or the title."},
+      {"endpoint": "tejas/hc_chapters.near", "issue": "All 6 required pairs are correct. More real JEE names tried. False positives (warning only, nothing renamed): 'p-Block Elements'/'s-Block Elements', 'd and f Block Elements'/'p Block Elements', 'Kinematics 1D'/'Kinematics 2D', 'Organic Chemistry I'/'Organic Chemistry II'. These differ in one letter or digit that changes the meaning. False negatives: 'Matrices'/'Matrix', 'Work Power Energy'/'Work, Energy and Power' (word order), 'Simple Harmonic Motion'/'SHM'. Correctly warned: plural, &/and, punctuation, 'Electro Chemistry', 'Ionic Equilibria', a one-letter typo. Correctly not warned: Haloalkanes/Haloarenes, Solids/Fluids, Wave/Ray Optics, Ionic/Chemical Equilibrium, Gravitation/Gravity."},
+      {"endpoint": "hc_sheet.number_warning", "issue": "No snapshot yet, no question removed, but the owner reordered the list: a number-only sheet gets no warning even though numbers now point at other questions. With a snapshot, reorder is caught correctly (2 moved warned)."},
+      {"endpoint": "tejas/hc_switch.allowed", "issue": "allowed(None) returns False when Off, but with state 'test' it would call holder(None), which raises AttributeError (u.get on None), not HTTPException. No caller yet (Phase 3). Guard 'if not u: return False' before Phase 3 uses it."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Super Admin > High chance > subject > Tags sheet row", "issues": ["The browser's own 'Choose File' input sits next to the 'Sheet download (id ke saath)' button, with a lone file icon on its own line below. It looks loose and unstyled (probably older than Phase 2). Use one styled upload button next to the download button.", "Front-end download name is High_chance_Physics_tags.xlsx (full subject name). Fine for Physics, but for Mathematics it will differ from the server's short-name file name. Cosmetic."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/hc_chapters319.py", "/app/backend/tests/hc_chapters319_t1.py", "/root/p2/ui319.log", "/root/p2/ui277.log", "/root/p2/ui318.log", "/root/p2/suites_t1p2.log"],
+  "action_items": [
+    "Decide the round-trip behaviour. Simplest fix: in the dry-run 'changed' count and in Lagao, skip rows whose chapter equals tidy(stored chapter) or the PDF title, so an unedited download changes nothing and never writes the PDF name into old rows. Or tell the owner that Lagao will store those names.",
+    "Make the download's chapter rule match the card: key_of(stored) or PDF title, so a stored 'Physics' on a chapter-wise PDF shows the PDF name in both places.",
+    "Optional: lower near() false positives when the only difference is a one-character token (p/s/d/f block, 1D/2D, I/II), e.g. skip when the differing part is a standalone 1-2 character word.",
+    "Before Phase 3: in hc_switch.allowed, return False for a None user.",
+    "Optional: give a careful number-only warning when there is no snapshot and the list was reordered, not only when questions were removed."
+  ],
+  "critical_code_review_comments": [
+    "hc_chapters._tables is a per-process cache keyed by subject + revision with a 60 s TTL. Fine with one worker; with several workers each builds its own copy (still correct).",
+    "Card counts only questions the student list can show (subject_view), but download/upload cover all active questions including hidden ones. Intended and documented, but the card total and the sheet row count can differ.",
+    "Additive-only contract kept: page() adds 'chapterwise'; dry run adds 'warning' and 'left_out'. Student door 2 answer is byte-identical across switch Off/test/all (T1 check).",
+    "Switch PUT rejects unknown fields (422, Payload model). Same state twice is 200 and audited again (harmless)."
+  ],
+  "updated_files": ["/app/backend/tests/hc_chapters319_t1.py (new, test-only)"],
+  "success_rate": {"backend": "99% (82/83 Phase 2 checks; 1 real finding) + regressions 351/351", "frontend": "100% (ui319 20/20, ui277 48/48, ui311t1 15/15, ui318 23/23)"},
+  "test_credentials": "None used. Isolated harness creates its own TEST owner/student.",
+  "seed_data_creation": "Only in isolated tejas_isolated_* DBs (kept, listed in /root/p2/kept_test_dbs.txt). Nothing in the preview DB.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run one at a time: bash tests/runners/solo.sh python -u tests/hc_chapters319.py (49) and tests/hc_chapters319_t1.py (34; 'round trip dry: an untouched downloaded sheet reports 0 changes' fails until the round-trip fix; near-name findings are printed as INFO lines). UI: bash tests/runners/solo.sh bash tests/runners/hc_ui_chapters319.sh -> /root/p2/ui319.log. API regressions: run_suites.sh <tag> high_chance_iso277 hc_remove318 hc_remove318_t1 hc_upload311 levels_iso271.",
+  "rca of the issue": "Round trip: hc_sheet.workbook() writes tidy(chapter) or tidy(PDF chapter_title) into the chapter cell. high_chance.tags_sheet compares the file's chapter with the raw stored chapter (dry 'changed') and Lagao $sets it. So an empty stored chapter plus a PDF title, or a stored value with extra spaces, always counts as changed, and Lagao writes it. Reproduce: seed an item with chapter '' and import_id of a set with chapter_title, download, upload the same bytes with dry=true -> changed > 0."
+}

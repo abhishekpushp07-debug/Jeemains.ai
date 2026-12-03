@@ -673,3 +673,6 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 - Owner approved ONLY Phase 1 of the "High Chance 900 + JEE Main Solution button" plan ("Code start"; switches Off / test account / all; counted confirm box; Random history = last 200 mocks, unchanged). Phases 2-10 each need the owner's approval.
 - Built: High Chance "Hatao" / "Wapas lao" for a whole PDF or older upload (count first; machine stops; only its own sawaal leave; nothing erased; students' mocks unchanged), "Hataaye hue" area, "Saare tests list mein jodo", names Physics 300 / Chemistry 300 / Math 300, owner header "~300 sawaal", old "Remove access" refused on HC PDFs. Details: `/app/memory/hc900/PHASE1.md`, `P1_01_WHERE_HC.md`.
 
+## 2026-12-03 — High Chance 900, Phase 2 built and verified (preview only, NOT deployed)
+- Owner approved Phase 2: chapter names and counts, tags sheet with question IDs, the chapter-wise switch. Built: one chapter rule, owner chapters card ("Chapter nahi diya", near names), "Sheet download (id ke saath)", id-first upload (gone / empty rows left out and counted, number-only warning), chapter-wise switch Off / Sirf test account / Sab students (Off; students read nothing until Phase 3), HC Excel sample with id. An unedited downloaded sheet changes nothing. Details: `/app/memory/hc900/PHASE2.md`.
+

@@ -577,3 +577,10 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Frontend: new `components/highchance/HcRemove.js`; small hooks in `HcMachine.js`, `HcAdmin.js`, `HcParts.js` (`onStale`), `PickList.js` (list reloads on "List dobara kholo"), `lib/highChance.js` (BOX names), `AdminHighChance.js` (~300), `highchance.css`.
 - Tests (isolated): `hc_remove318.py` 87/87, `hc_remove318_t1.py` 34/34 (testing agent), `ui_hc_remove318.py` 23/23, `hc_where317.py` 29/29 (pocket 1 map, 34 places); regressions all pass (HC 277/311/t1_311, Choice 229/269/276, Misfire 240, T200 306, Attempt 264, Series board 272, Book publishing 170, Library AITS 180, Pockets 305, Analysis 195, Levels 271, UI 277 48/48, UI 311t1 15/15). Known old failures, unchanged: hc_machine308 (superseded 1 Dec), get_ready_iso189 1/9 (same on 29 Nov).
 
+
+## 2026-12-03 — High Chance 900 Phase 2 (preview only, not deployed)
+- New `backend/tejas/hc_chapters.py` (GET `/api/admin/high-chance/{exam}/chapters?subject=`: chapter rule, counts, "Chapter nahi diya", near names), `hc_sheet.py` (GET `/api/admin/high-chance/{exam}/{subject}/tags-sheet`; upload helpers prepare / settle / remember; collection `tejas_hc_sheet_marks`), `hc_switch.py` (PUT `/api/admin/high-chance/{exam}/chapterwise`, `allowed(u)`); registered in `server.py`, `route_contracts.py`.
+- `high_chance.py` (additive): owner page `chapterwise`; tags upload id first, dry run adds `warning` and `left_out`, an unedited downloaded sheet changes nothing; new joins store the chapter-wise test's chapter. `hc_pdf.py` add-all the same.
+- Frontend: new `components/highchance/HcChapters.js`, `HcSwitch.js`; hooks in `HcAdmin.js`, `AdminHighChance.js`, `highchance.css`. Excel sample `High_chance_tags_namuna.xlsx` + `COLUMNS.md` with the id column.
+- Tests (isolated): `hc_chapters319.py` 54/54, `hc_chapters319_t1.py` 34/34 (testing agent), `ui_hc_chapters319.py` 20/20; regressions all pass (list in `/app/memory/hc900/PHASE2.md`). Known old failure unchanged: get_ready_iso189 8/9.
+

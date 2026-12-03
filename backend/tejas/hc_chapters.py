@@ -1,7 +1,7 @@
 """High Chance 900, Phase 2: each subject's chapters, clean. One rule matches names (case and extra spaces never make a new chapter); an
 empty or made-up chapter ("Physics", "General") is "Chapter nahi diya"; a chapter-wise PDF's own chapter name counts for its questions that
 have none (read here, never written back); a chapter the owner gave (tags sheet) always wins. Built once per list revision. The near-name
-warning (punctuation, "&" / "and", a letter or two apart in a long name) is for the owner only: it never changes a name."""
+warning (punctuation, "&" / "and", word order, a letter or two apart in a long name; never p / s block, 1D / 2D, I / II) is for the owner only: it never changes a name."""
 import re
 import time
 import unicodedata
@@ -33,9 +33,18 @@ def key_of(name):
     return None if not k or k in FAKE else k
 
 
-def loose(k):
+def words(k):
     s = unicodedata.normalize('NFKD', k).encode('ascii', 'ignore').decode().replace('&', ' and ')
-    return ''.join(w[:-1] if len(w) > 3 and w.endswith('s') else w for w in re.split(r'[^a-z0-9]+', s) if w and w not in SMALL)
+    return [w[:-1] if len(w) > 3 and w.endswith('s') else w for w in re.split(r'[^a-z0-9]+', s) if w and w not in SMALL]
+
+
+def loose(k):
+    return ''.join(words(k))
+
+
+def tiny(w):
+    """A word whose one letter is the meaning: p / s block, 1D / 2D, I / II, class 11 / 12."""
+    return len(w) <= 2 or w.isdigit() or set(w) <= set('ivx')
 
 
 def apart(a, b, most):
@@ -55,10 +64,14 @@ def apart(a, b, most):
 
 def near(a, b):
     """Two different chapter keys that look like one chapter written two ways."""
-    la, lb = loose(a), loose(b)
-    short = min(len(la), len(lb))
-    if la == lb:
+    wa, wb = words(a), words(b)
+    la, lb = ''.join(wa), ''.join(wb)
+    if la == lb or sorted(wa) == sorted(wb):
         return bool(la)
+    ca, cb = Counter(wa), Counter(wb)
+    if any(tiny(w) for w in (ca - cb) + (cb - ca)):
+        return False
+    short = min(len(la), len(lb))
     most = 2 if short >= 10 else 1 if short >= 8 else 0
     return bool(most) and apart(la, lb, most) <= most
 
