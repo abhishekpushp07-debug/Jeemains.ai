@@ -253,6 +253,21 @@
 9. App से बने mocks भी list में आते हैं, इसकी जाँच।
 10. पूरी जाँच।
 
+**Phase 5A (owner, 4 Dec, पहले यह): High Chance "पूरी PDF, AI से"**
+Owner के शब्द: "It uploads physics, chemistry, or math, and it becomes the database ... just ask AI to read the complete paper."
+Live की जाँच (4 Dec): तीनों list ख़ाली (0 सवाल)। Physics 502 में से 100 page पर रुकी (chapter का निशान solution page पर था); Maths 436 page पढ़ी पर सिर्फ़ 5 page पर सवाल मिले, 3 test "held" (key नहीं मिली); Chemistry "uploading" में अटकी (upload पूरा नहीं हुआ)।
+1. **एक बटन:** subject पर "PDF डालो (पूरी पढ़ी जाएगी)"। Chapter-wise / Mock-wise का सवाल नए upload में नहीं।
+2. Upload वही पक्का रास्ता (टुकड़ों में, बीच में रुके तो वही PDF दोबारा चुनने पर वहीं से)। अधूरा upload साफ़ दिखे।
+3. PDF मिलते ही नया AI reader: हर page की तस्वीर AI पढ़ता है (सवाल, options, MCQ/numerical, छपा नंबर, चित्र का हिस्सा)। Main upload machine और बाकी site की किताबें बिना बदले।
+4. Answer key और solution के page पहचानकर नंबर से सवाल से जोड़ना।
+5. हर सवाल का chapter AI देगा, NTA JEE Main 2026 syllabus के unit के नाम में (Physics 20 / Chemistry 20 / Maths 14)।
+6. जवाब वाले सवाल सीधे subject की list में। जवाब नहीं या साफ़ नहीं, तो "ठीक करो" में page के साथ। कुछ भी चुपचाप नहीं छूटेगा।
+7. AI का अपना रोज़ का page budget (owner तय करे), students के AI solution वाले budget से अलग। रुके तो वहीं से आगे।
+8. Owner को साफ़ गिनती: "Page 120/502 पढ़े · 340 सवाल मिले · 300 list में · 12 में जवाब नहीं"।
+9. "हटाओ" / "वापस लाओ" (Phase 1) इन PDFs पर भी।
+10. पूरी जाँच: नकली PDF (सवाल, आख़िर में key, solution), अलग test database, AI की नकली जगह, फिर 2 page असली AI पर।
+
+
 **Phase 6: Solution बटन, server की नींव (students को अभी कुछ नहीं दिखेगा)**
 1. **जाँच-pocket (कुछ नहीं बदलेगा):** अंत-समय (deadline) आज किन-किन जगहों पर पढ़ा जाता है (जवाब save, visit, submit, My Tests, app), यह लिखकर पक्का करना।
 2. एक ही नियम कि बटन किस paper में होगा: सिर्फ़ JEE Main, और कभी नहीं AITS, TEST copy, Live exam, Competitions।

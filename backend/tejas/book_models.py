@@ -31,6 +31,7 @@ class UploadInput(Input):
     subject: str = Field(default='', max_length=40)
     paper: AttemptPaper | None = None
     high_chance: str = Field(default='', max_length=40)
+    hc_whole: bool = False
 
     @model_validator(mode='after')
     def schedule(self):

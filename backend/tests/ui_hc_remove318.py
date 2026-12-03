@@ -12,7 +12,18 @@ os.environ.setdefault('BRIDGE_OUT', '/root/p2/uibridge277'); os.environ.setdefau
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.async_api import async_playwright  # noqa: E402
 from ui_cut210 import overflow, BASE, say, RESULT  # noqa: E402
-from ui_hc_t1_311 import open_as, pdf  # noqa: E402
+from ui_hc_t1_311 import open_as  # noqa: E402
+
+
+def pdf():
+    """One page (the stand-in AI reads 3 questions on every page), new bytes each run."""
+    import fitz
+    import uuid
+    doc = fitz.open()
+    doc.new_page().insert_text((60, 80), 'TEST 318 poori PDF ' + uuid.uuid4().hex)
+    raw = doc.tobytes()
+    doc.close()
+    return raw
 
 SS = '/app/.screenshots/ui318'; os.makedirs(SS, exist_ok=True)
 PANEL = '[data-testid="hc-admin-subject-physics"] '
@@ -24,16 +35,17 @@ async def listed(page):
 
 async def made_book(page, size):
     P = lambda t: page.locator(PANEL + f'[data-testid="{t}"]')  # noqa: E731
-    await P('hc-admin-kind-mocks').click()
     await P('hc-admin-upload-file').set_input_files({'name': 'TEST_318_HC_ui.pdf', 'mimeType': 'application/pdf', 'buffer': pdf()})
     for i in range(60):
-        if await page.locator(PANEL + '[data-testid^="hc-add-all-"]').count():
+        if await page.locator(PANEL + '[data-testid^="hc-admin-book-result-"]').count():
             break
         await page.wait_for_timeout(2000)
         if i % 3 == 2:
             await P('hc-admin-refresh').click()
-    bid = (await page.locator(PANEL + '[data-testid^="hc-add-all-"]').first.get_attribute('data-testid') or '').replace('hc-add-all-', '')
-    say(f'{size}: the PDF is made and its row offers "Saare tests list mein jodo" and a red "Hatao"', bool(bid) and await P('hc-remove-book-' + bid).count() == 1, bid)
+    bid = (await page.locator(PANEL + '[data-testid^="hc-admin-book-result-"]').first.get_attribute('data-testid') or '').replace('hc-admin-book-result-', '')
+    say(f'{size}: one button: the whole PDF is read (AI stand-in) and its 3 sawaal join the list by themselves; red "Hatao" on the row',
+        bool(bid) and await P('hc-remove-book-' + bid).count() == 1 and await P('hc-admin-kind-mocks').count() == 0
+        and '3 sawaal mile' in await P('hc-admin-book-result-' + bid).inner_text(), bid)
     return bid
 
 
@@ -41,15 +53,14 @@ async def flow(page, size, bid, first):
     P = lambda t: page.locator(PANEL + f'[data-testid="{t}"]')  # noqa: E731
     G = page.get_by_test_id
     before = await listed(page)
-    await P('hc-add-all-' + bid).click(); await page.wait_for_timeout(2500)
     full = await listed(page)
-    say(f'{size}: "Saare tests list mein jodo" adds its 3 sawaal (none twice when pressed again)', full == before + (3 if first else 0), (before, full))
+    say(f'{size}: its 3 sawaal are in the list (none twice)', full >= 3 if first else full == before, (before, full))
     color = await P('hc-remove-book-' + bid).evaluate('e => getComputedStyle(e).color')
     say(f'{size}: "Hatao" is red', color.replace(' ', '') in ('rgb(180,35,50)', 'rgb(194,16,44)'), color)
     await P('hc-remove-book-' + bid).click()
     await G('hc-remove-confirm-book-' + bid).wait_for(timeout=15000)
     t, q = (await G('hc-remove-confirm-tests').inner_text()), (await G('hc-remove-confirm-questions').inner_text())
-    say(f'{size}: the confirm box counts: 1 test, 3 sawaal, and says nothing is deleted for good', t.startswith('1') and q.startswith('3')
+    say(f'{size}: the confirm box counts: 0 tests (a poori PDF makes none), 3 sawaal, and says nothing is deleted for good', t.startswith('0') and q.startswith('3')
         and 'wapas la sakte' in await G('hc-remove-confirm-message').inner_text() and '(3 sawaal)' in await G('hc-remove-confirm-yes').inner_text(), (t, q))
     await page.screenshot(path=f'{SS}/{size}_confirm.jpg', quality=40, type='jpeg')
     await G('hc-remove-confirm-cancel').click(); await page.wait_for_timeout(800)

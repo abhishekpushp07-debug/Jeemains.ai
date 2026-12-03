@@ -7,32 +7,45 @@ import {post} from '../../lib/api';
 import {sendBook} from '../master/uploadBook';
 import {HcAddAll,HcRemoveButton} from './HcRemove';
 
-const KINDS=[['chapters','Chapter-wise PDF','har chapter alag test banega'],['mocks','Mock-wise PDF','PDF mock ke hisaab se kategi']];
 const BOOK={uploading:'Bhej rahe hain',received:'Line mein',reading:'Padh rahi hai',chapters_needed:'Chapter ke page mark karo',matching:'Kaat rahi hai',
  attention_needed:'Kuch sawaal theek karne hain',ready:'Taiyaar',published:'Test ban gaye',failed:'Ruk gaya'};
+const WHOLE={uploading:'Bhej rahe hain (adhoora ho to wahi PDF dobara chuno)',received:'Line mein',reading:'AI padh raha hai',matching:'Sawaal list mein jud rahe hain',
+ published:'List mein jud gaye',failed:'Ruk gaya'};
 const WORKING=['received','reading','matching'];
 const SET={draft:'Draft',published:'Private',scheduled:'Private'};
 
 export function HcUpload({subject,short,onDone}){
- const ref=useRef(null),stopped=useRef(false),[kind,setKind]=useState('chapters'),[busy,setBusy]=useState(false),[msg,setMsg]=useState('');
+ const ref=useRef(null),stopped=useRef(false),[busy,setBusy]=useState(false),[msg,setMsg]=useState('');
  useEffect(()=>()=>{stopped.current=true;},[]);
  async function send(f){
   if(!f)return;setBusy(true);stopped.current=false;
-  try{await sendBook({file:f,title:f.name.replace(/\.pdf$/i,'').slice(0,160)||'High Chance PDF',sectionId:'jee-main:'+kind,highChance:subject,stopped,onProgress:(m,p)=>setMsg(`${m}${p?` · ${Math.round(p*100)}%`:''}`)});
-   toast.success('PDF machine mein pahunch gayi. Ab woh padh kar har sawaal kaategi.');setMsg('');onDone();}
+  try{await sendBook({file:f,title:f.name.replace(/\.pdf$/i,'').slice(0,160)||'High Chance PDF',sectionId:'jee-main:mocks',highChance:subject,whole:true,stopped,onProgress:(m,p)=>setMsg(`${m}${p?` · ${Math.round(p*100)}%`:''}`)});
+   toast.success('PDF pahunch gayi. Ab AI har page padhega aur sawaal seedha list mein judenge.');setMsg('');onDone();}
   catch(e){toast.error(e.message,{duration:12000});setMsg(e.message);}
   finally{setBusy(false);if(ref.current)ref.current.value='';}
  }
  return <div className="hc-machine" data-testid="hc-admin-machine">
-  <p className="ch-muted">{short} ki PDF yahin daaliye. Wahi main upload machine use padhegi aur har sawaal kaategi. Bana hua test sirf High Chance ka rahega, students ko kahin nahi dikhega.</p>
-  <div className="hc-kind" role="group" aria-label="PDF ka tareeka">{KINDS.map(([k,label,hint])=><button key={k} type="button" aria-pressed={kind===k} disabled={busy} onClick={()=>setKind(k)} data-testid={'hc-admin-kind-'+k}><b>{label}</b><small>{hint}</small></button>)}</div>
+  <p className="ch-muted">{short} ki poori PDF daaliye (100 MB tak). AI har page padhega: har sawaal, uska jawab aur chapter. Sawaal seedha {short} ki list mein judenge; jo saaf nahi, woh page ke saath "Theek karo" mein dikhenge.</p>
   <label className={'ch-btn'+(busy?' is-busy':'')} data-testid="hc-admin-upload-pick">{busy?<Loader2 size={16} className="spin"/>:<Upload size={16}/>}PDF upload karo
    <input ref={ref} type="file" accept="application/pdf,.pdf" hidden disabled={busy} onChange={e=>send(e.target.files?.[0])} data-testid="hc-admin-upload-file"/></label>
   {msg&&<small className="ch-muted" data-testid="hc-admin-upload-progress">{msg}</small>}
  </div>;
 }
 
+function WholeRow({b,busy,act,d,onPage}){
+ return <li data-testid={'hc-admin-book-'+b.id}>
+  <span><b>{b.title}</b> · <span data-testid={'hc-admin-book-state-'+b.id}>{WHOLE[b.state]||b.state}</span>{b.pages?` · ${b.read_pages}/${b.pages} page`:''}
+   {b.state==='published'&&<span data-testid={'hc-admin-book-result-'+b.id}> · {b.found} sawaal mile · {b.added} list mein{b.held?` · ${b.held} theek karne hain`:''}</span>}
+   {b.message&&<small className="ch-muted" data-testid={'hc-admin-book-message-'+b.id}> · {b.message}</small>}</span>
+  <span className="hc-admin-actions">{b.state==='failed'&&<button type="button" disabled={busy} onClick={()=>act(b,'retry')} data-testid={'hc-admin-book-retry-'+b.id}><RotateCw size={14}/>Dobara chalao</button>}
+   {b.state!=='uploading'&&<HcRemoveButton d={d} kind="book" id={b.id} onPage={onPage}/>}</span>
+  {b.whole_fix.length>0&&<ul className="hc-fix" data-testid={'hc-admin-book-fix-'+b.id}>{b.whole_fix.map(h=><li key={`${h.page}-${h.number}`} data-testid={`hc-admin-whole-fix-${b.id}-${h.page}-${h.number}`}>
+   <Wrench size={13}/>Page {h.page} · Q {h.number} · {h.why}{h.text?` · ${h.text.slice(0,70)}`:''}</li>)}</ul>}
+ </li>;
+}
+
 function BookRow({b,busy,act,d,onPage}){
+ if(b.whole)return <WholeRow b={b} busy={busy} act={act} d={d} onPage={onPage}/>;
  const open=b.chapters?{to:'/super-admin/chapters/'+b.id,label:b.state==='chapters_needed'?'Chapter mark karo':'Chapters'}:{to:'/super-admin/upload?book='+b.id,label:'Pages'};
  return <li data-testid={'hc-admin-book-'+b.id}>
   <span><b>{b.title}</b> · <span data-testid={'hc-admin-book-state-'+b.id}>{BOOK[b.state]||b.state}</span>{b.pages?` · ${b.read_pages}/${b.pages} page`:''} · {b.made} test bane{b.held?` · ${b.held} theek karne hain`:''}

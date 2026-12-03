@@ -42,7 +42,9 @@ async def create(body:UploadInput,bg:BackgroundTasks,u=Depends(owner)):
         if body.replace_ids or body.replace_all or body.year or body.paper or body.release_at or body.competitive or body.closes_at:
             raise HTTPException(422,'High Chance ki PDF sirf padhi aur kaati jaati hai. Time, badalna ya paper yahan nahi chunte.')
         subject=hc if body.section_id=='jee-main:chapters' else ''
-    place=f"high-chance:{hc.lower()}:{body.section_id.split(':')[1]}" if hc else body.section_id
+        if body.hc_whole and body.section_id!='jee-main:mocks':raise HTTPException(422,'Poori PDF ek hi tarah se jaati hai.')
+    elif body.hc_whole:raise HTTPException(422,'Poori PDF sirf High Chance mein.')
+    place=f"high-chance:{hc.lower()}:{'whole' if body.hc_whole else body.section_id.split(':')[1]}" if hc else body.section_id
     id=identity('book',u['id'],body.sha256,body.edition.strip());again=False
     # A copy sent while an earlier one was being deleted for good has its own identity: the same PDF in the same type is still that one upload.
     twin=await db.tejas_books.find_one({'owner_id':u['id'],'payload.again':True,'removed':False,'archived':{'$ne':True},'payload.sha256':body.sha256,
@@ -87,7 +89,7 @@ async def create(body:UploadInput,bg:BackgroundTasks,u=Depends(owner)):
         extra={'chapters':True,'subject':match_subject(subject,allowed)}
         if subject and not extra['subject']:raise HTTPException(422,'Choose one of this exam’s subjects, or Read from the PDF.')
     elif subject:raise HTTPException(422,'A subject is chosen only for chapter-wise PDFs.')
-    book=Book(id=id,owner_id=u['id'],created_at=now(),updated_at=now(),payload=body.model_dump(exclude={'replace_ids','replace_all','year','subject','paper','high_chance'})|{'auto_publish':bool(hc),'destination':dest,'rights_attested_at':now(),'rights_attested_by':u['id'],'cut_engine':True}|extra|({'again':True} if again else {}))
+    book=Book(id=id,owner_id=u['id'],created_at=now(),updated_at=now(),payload=body.model_dump(exclude={'replace_ids','replace_all','year','subject','paper','high_chance','hc_whole'})|{'auto_publish':bool(hc),'destination':dest,'rights_attested_at':now(),'rights_attested_by':u['id'],'cut_engine':True}|extra|({'again':True} if again else {})|({'hc_whole':True} if body.hc_whole else {}))
     try:await db.tejas_books.insert_one(book.to_mongo())
     except DuplicateKeyError:return await book_view(await load_book(id,u))
     await mark_replacing(dest,body.title)

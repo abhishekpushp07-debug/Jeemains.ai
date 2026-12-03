@@ -411,7 +411,7 @@ async def machine_books_of(subject):
     out = []
     async for b in db.tejas_books.find({'payload.destination.high_chance': subject, 'removed': False, 'archived': {'$ne': True}},
                                        {'state': 1, 'revision': 1, 'created_at': 1, 'payload.title': 1, 'payload.message': 1, 'payload.read_pages': 1,
-                                        'payload.pages': 1, 'payload.chapters': 1}).sort('created_at', -1).limit(20):
+                                        'payload.pages': 1, 'payload.chapters': 1, 'payload.hc_whole': 1, 'payload.hc_read': 1, 'payload.hc_result': 1}).sort('created_at', -1).limit(20):
         ms = await db.tejas_book_mocks.find({'book_id': b['_id'], 'archived': {'$ne': True}},
                                             {'label': 1, 'chapter.title': 1, 'state': 1, 'issues': 1, 'generation': 1, 'published_generation': 1}).sort('order', 1).to_list(1000)
         p = b.get('payload') or {}
@@ -421,8 +421,17 @@ async def machine_books_of(subject):
                     'message': (p.get('message') or '')[:300], 'read_pages': p.get('read_pages') or 0, 'pages': p.get('pages') or 0,
                     'chapters': bool(p.get('chapters')), 'tests': len(ms), 'made': sum(m.get('state') in ('published', 'scheduled') for m in ms),
                     'ready': sum(m.get('state') == 'ready' and not m.get('issues') and m.get('published_generation') != m.get('generation') for m in ms),
-                    'held': len(held), 'fix': held[:20]})
+                    'held': len(held), 'fix': held[:20], **(await whole_of(b['_id'], p) if p.get('hc_whole') else {})})
     return out
+
+
+async def whole_of(id, p):
+    """A "poori" PDF read by AI (Phase 5A): pages read, what it gave, and its first questions to fix with their reason."""
+    r = p.get('hc_result') or {}
+    fix = [{'page': h['page'], 'number': h['number'], 'why': h['why'], 'text': h.get('text', '')[:160]}
+           async for h in db.tejas_hc_held.find({'book_id': id}, {'_id': 0}).sort([('page', 1), ('number', 1)]).limit(50)]
+    return {'whole': True, 'read_pages': p.get('hc_read') or 0, 'added': r.get('added', 0), 'found': r.get('questions', 0), 'held': r.get('held', 0),
+            'unread': r.get('unread_pages', 0), 'whole_fix': fix}
 
 
 async def owner_items(subject):

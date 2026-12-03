@@ -42,13 +42,10 @@ async def owner_walk(op, size, open_now):
     rows = op.locator('[data-testid^="hc-admin-item-text-"]')
     say(f'{size}: owner: the Physics list shows 12 questions with chapter, key and level', await rows.count() == 12 and 'TEST Kinematics' in await txt(op, 'hc-admin-list')
         and 'key A' in await txt(op, 'hc-admin-list') and 'score 20' in await txt(op, 'hc-admin-list'), (await rows.count()))
-    say(f'{size}: owner: High Chance\'s own PDF upload (main machine): Chapter-wise chosen, Mock-wise offered, no link away, old form gone',
+    say(f'{size}: owner: High Chance\'s own PDF upload: ONE button (poori PDF, AI se), no Chapter-wise / Mock-wise choice, no link away, old form gone',
         await O('hc-admin-machine').count() >= 1 and await O('hc-admin-upload-pick').count() == 1 and await O('hc-admin-upload-file').count() == 1
-        and await O('hc-admin-kind-chapters').get_attribute('aria-pressed') == 'true' and await O('hc-admin-kind-mocks').get_attribute('aria-pressed') == 'false'
+        and await O('hc-admin-kind-chapters').count() == 0 and await O('hc-admin-kind-mocks').count() == 0
         and await O('hc-admin-machine-open').count() == 0 and await O('hc-admin-upload-send').count() == 0, await O('hc-admin-machine').count())
-    await O('hc-admin-kind-mocks').click()
-    say(f'{size}: owner: Mock-wise can be chosen', await O('hc-admin-kind-mocks').get_attribute('aria-pressed') == 'true', '')
-    await O('hc-admin-kind-chapters').click()
 
     await op.screenshot(path=f'{SS}/{size}_owner.jpg', quality=40, type='jpeg')
     if size == 'mob':

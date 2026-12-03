@@ -15,6 +15,11 @@ PAGES_PER_STEP=100
 MOCKS_PER_STEP=5
 
 
+class WholeDone(Exception):
+    """A High Chance "poori" PDF: its step was done by hc_whole (AI reader); nothing else in the machine runs for it."""
+    def __init__(self,more):self.more=more
+
+
 async def extract(source, numbers, alive=None):
     items=[{'action':'text','page':n} for n in numbers]
     try:
@@ -174,6 +179,9 @@ async def step(job):
         if waited and waited.get('mocks'):p['stuck_round']={'since':waited['since'],'mocks':{}}  # a new round: every stuck mock is tried again; "since" is kept
         if book.state=='uploading':return 'Waiting for upload completion.'
         source=await receive(book,token) if not p.get('source_path') else await original(book)
+        if p.get('hc_whole'):
+            from .hc_whole import step as whole
+            raise WholeDone(await whole(book,token,source))
         if p.get('reader_version')!=READER_VERSION:
             # Books read by an older page reader are re-read automatically; owner repairs, AI-approved pages and pages of published mocks are kept.
             published=sorted({n for m in await mocks_for(book) if m.published_generation for numbers in m.pages.values() for n in numbers})
@@ -231,6 +239,8 @@ async def step(job):
             more=more or bool(await db.tejas_book_allowances.find_one({'book_id':id,'state':'queued'}))
         p.pop('hang',None)  # a finished step: the count of silent steps in a row starts again
         await save_book(book,token)
+    except WholeDone as done:
+        more=done.more
     except Exception as exc:
         if isinstance(exc,HTTPException) and exc.status_code==409:raise  # another batch took this PDF: the job waits its turn, the book is not marked failed
         if isinstance(exc,StorageWaiting):

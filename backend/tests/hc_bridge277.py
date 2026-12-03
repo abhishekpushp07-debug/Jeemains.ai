@@ -14,6 +14,15 @@ OUT, PORT = '/root/p2/uibridge277', 8797
 
 async def build():
     A.call_model = no_ai
+    from tejas import hc_ai_read as R
+
+    async def read(system, text, images, schema):  # TEST-ONLY stand-in AI for a "poori" PDF: 3 MCQs with keys, chapter Kinematics
+        if schema is R.Units:
+            return {'units': [2] * len(text.splitlines())}
+        return {'kind': 'questions', 'heading': 'Kinematics', 'continued_box': None, 'keys': [], 'solutions': [],
+                'questions': [{'number': n, 'type': 'mcq', 'text': f'TEST bridge question {n}', 'options': ['1', '2', '3', '4'],
+                               'box': [.1, .05 + .25 * (n - 1), .9, .25 + .25 * (n - 1)], 'continues': False, 'answer': 'B'} for n in (1, 2, 3)]}
+    R.ASK[0] = read
     choice.reset(); HC.forget()
     await structure.seed()
     own, riya, other = await staff('owner'), await student('9811127801'), await student('9811127802')

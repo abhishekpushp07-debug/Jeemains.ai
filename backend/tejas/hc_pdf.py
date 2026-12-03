@@ -57,7 +57,8 @@ async def facts(src):
     tests, owners = [], [src['id']]
     if src['kind'] == 'book':
         made = await db.tejas_sets.find({'book_import_id': src['id']}, {'_id': 0, 'id': 1, 'status': 1, 'live_enabled': 1}).to_list(1000)
-        tests, owners = [s for s in made if s.get('status') not in ('withdrawn', 'deleted')], [s['id'] for s in made]
+        # a "poori" PDF's questions name the book itself (it makes no tests); an older book's never do
+        tests, owners = [s for s in made if s.get('status') not in ('withdrawn', 'deleted')], [s['id'] for s in made] + [src['id']]
     active = [d['_id'] async for d in HC.items.find({'import_id': {'$in': owners}, 'removed': {'$ne': True}}, {'_id': 1})]
     off = await HC.items.count_documents({'import_id': {'$in': owners}, 'removed': True})
     working = src['kind'] == 'book' and src['row'].get('state') in RUNS and not src['row'].get('paused')
