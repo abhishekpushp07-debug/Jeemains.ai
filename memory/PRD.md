@@ -676,3 +676,7 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 ## 2026-12-03 — High Chance 900, Phase 2 built and verified (preview only, NOT deployed)
 - Owner approved Phase 2: chapter names and counts, tags sheet with question IDs, the chapter-wise switch. Built: one chapter rule, owner chapters card ("Chapter nahi diya", near names), "Sheet download (id ke saath)", id-first upload (gone / empty rows left out and counted, number-only warning), chapter-wise switch Off / Sirf test account / Sab students (Off; students read nothing until Phase 3), HC Excel sample with id. An unedited downloaded sheet changes nothing. Details: `/app/memory/hc900/PHASE2.md`.
 
+## 2026-12-03 — High Chance 900, Phase 3 (server) + Chapter Gaps built and verified (preview only, NOT deployed)
+- Owner approved Phase 3 and Chapter Gaps; Gaps choices: too few = below a number the owner sets (10 at start), compare with the official JEE Main syllabus, MCQ-but-no-numerical flagged apart.
+- Built: student chapter-wise doors (chapter list, review box, weightage mock with Zyada x2, Khud chuno up to 75 across subjects), new-first over all started mocks, switch-gated (Off now, students see nothing until the Phase 4 screens); owner "Chapter gaps" card with NTA 2026 syllabus units. Details: `/app/memory/hc900/PHASE3.md`.
+

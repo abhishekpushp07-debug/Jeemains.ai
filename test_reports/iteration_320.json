@@ -1,0 +1,32 @@
+{
+  "summary": "Independent T1 review of High Chance 900 Phase 3 (chapter-wise server) + Chapter Gaps. All runs isolated, one at a time via solo.sh; no preview/live DB, nothing published. Re-ran: hc_weight320 14/14, hc_cw320 61/61, hc_gaps320 24/24, UI ui320 18/18 (desk + 390px, no overflow, no failed calls; screenshots checked). NEW T1 suite tests/hc_cw320_t1.py 27/27: test-account makes a mock under switch 'test' (403 when flag gone), one request key across Random then chapter-wise -> same set_id, daily +1 once, 3 concurrent makes with one key -> 1 paper / +1, twice-ticked chapter deduped, Zyada of unticked chapter ignored, per-subject counts + Zyada largest remainder, refusals (counts all 0, Khud chuno closed subject, chapters?exam=neet, Biology, total 0/true, no chapters) 422, >64KB body 413, a question moved to another chapter after review -> refused and fresh counts at once, daily ':hc' limit full -> chapter-wise 429 and Random 429, gaps neet 404, gaps PUT unknown field 422, ~100 more real chapter names: none under a WRONG unit, no dropped-syllabus chapter under a unit. Pure scan: no syllabus alias near-matches another unit. Regression (one at a time): ui277 48/48, ui319 20/20, ui318 23/23, high_chance_iso277 135/135, hc_chapters319 54/54, hc_remove318 87/87, choice_iso229 91/91, misfire_iso240 115/115, attempt_iso264 45/45.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/admin/high-chance/jee-main/gaps (unit matching)", "issue": "21 common chapter names match NO unit (shown as 'unmatched', never wrong): Physics 'Rotational Mechanics'(5), 'Waves on a String'(10), 'Electrostatic Potential'(11), 'Magnetic Effects of Electric Current'(13), 'Atomic Structure'(18), 'Error Analysis'(1), 'Vernier Calipers'(20), 'Electric Current'(12); Chemistry 'Periodic Classification'(9), 'd-Block'/'f-Block'/'d and f Block'(11), 'Nitrogen Containing Compounds'(18), 'Classification of Elements and Periodicity'(9); Maths 'Sets and Relations'(1), 'P&C'/'Permutation'(4), 'AP GP HP'(6), 'Limits and Continuity'(7), 'Trigonometric Ratios'(14), 'Probability Distribution'(13). Add as aliases in hc_syllabus.py if the owner wants them counted."},
+      {"endpoint": "POST /api/high-chance/chapterwise/review|papers", "issue": "mode 'chapter_pick' quietly ignores a stray total/counts/more, and 'weightage' ignores question_ids (200, not 422). It does no harm, but it is not strict like the rest of the model."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [{"screen": "Super Admin > High chance > Chapter gaps (390px)", "issues": ["MCQ/Numerical columns are hidden on mobile (only Kul/Haal). This is fine, just noting it."]}]
+  },
+  "test_report_links": ["/app/backend/tests/hc_cw320_t1.py", "/root/p2/t1_cw320_t1.log", "/root/p2/t1_cw320.log", "/root/p2/t1_gaps320.log", "/root/p2/ui320.log", "/root/p2/ui277.log", "/root/p2/ui319.log", "/root/p2/ui318.log", "/root/p2/suites_t1p3.log"],
+  "action_items": [
+    "Optional: add the 21 unmatched aliases listed under minor (owner decision)",
+    "Optional: refuse fields the chosen mode does not use (total/counts/more with chapter_pick; question_ids with weightage)"
+  ],
+  "critical_code_review_comments": [
+    "hc_weight.share is correct: capped chapters are shared again, and floor+1 never goes over what a chapter has because have is an integer. The Zyada donor never takes a Zyada chapter below 1.",
+    "make_chapterwise checks the request key before plan(), so the same key returns the same set even across modes. When the switch is turned Off, a retry with an existing key gets 403, not its set_id. That is acceptable.",
+    "seen_all reads every HC paper of the student, with no limit, on every review/make. This is fine now, but it grows with history; consider a projection index on (user_id, test_kind).",
+    "No 64KB problem for a normal client: the largest valid body (300 chapters/300 more/400 ids/300 expected, 120-char keys) could pass 64KB, but real requests are far smaller."
+  ],
+  "updated_files": ["/app/backend/tests/hc_cw320_t1.py (new, test-only)", "/root/p2/t1_chain320.sh (test-only runner)"],
+  "success_rate": {"backend": "100% (14+61+24+27 new; regression 527/527)", "frontend": "100% (ui320 18/18, ui277 48/48, ui319 20/20, ui318 23/23)"},
+  "seed_data_creation": "Only in isolated H.TDB test databases (kept, listed in /root/p2/kept_test_dbs.txt). No preview/live DB writes.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Phase 3 server + gaps verified. Phase 4 (student screens) not built yet. Run suites only via bash tests/runners/solo.sh, one at a time. T1 extra suite: tests/hc_cw320_t1.py. A >64KB body needs padding, because 400 ids + 300 long 'more' is only ~64.2KB."
+}

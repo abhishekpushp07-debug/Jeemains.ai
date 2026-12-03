@@ -24,6 +24,7 @@ router = APIRouter(prefix='/api/high-chance', tags=['High chance chapter-wise'])
 CLOSED = 'Chapter-wise abhi shuru nahi hua.'
 CHANGED = 'Chune hue chapters ki ginti abhi badli hai. Nayi ginti dekh kar dobara banao.'
 NO_CHAPTER = '{s} ka koi chapter nahi chuna.'
+MIXED = 'Weightage mein sawaal khud nahi chunte, aur "Khud chuno" mein ginti ya "Zyada" nahi. Page dobara kholo.'
 NAMES = {'random': 'Random', 'pick': 'Subject', 'weightage': 'Weightage', 'chapter_pick': 'Khud chuno'}
 Subject = Literal['Physics', 'Chemistry', 'Mathematics']
 Key = Annotated[str, Field(min_length=1, max_length=120)]
@@ -134,6 +135,8 @@ def weightage(b, ticked, have):
 
 async def plan(u, b):
     """What the mock would hold, chapter by chapter, with nothing written: (view, pools, seen, picked ids or None)."""
+    if (b.question_ids is not None) if b.mode == 'weightage' else (b.total is not None or b.counts is not None or bool(b.more)):
+        raise HTTPException(422, MIXED)
     ticked = list(dict.fromkeys((c.subject, c.key) for c in b.chapters))
     L, revision = await lists(sorted({s for s, _ in ticked}, key=SUBJECTS.index))
     if any(k not in L[s][0] for s, k in ticked):

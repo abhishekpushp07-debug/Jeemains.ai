@@ -584,3 +584,10 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Frontend: new `components/highchance/HcChapters.js`, `HcSwitch.js`; hooks in `HcAdmin.js`, `AdminHighChance.js`, `highchance.css`. Excel sample `High_chance_tags_namuna.xlsx` + `COLUMNS.md` with the id column.
 - Tests (isolated): `hc_chapters319.py` 54/54, `hc_chapters319_t1.py` 34/34 (testing agent), `ui_hc_chapters319.py` 20/20; regressions all pass (list in `/app/memory/hc900/PHASE2.md`). Known old failure unchanged: get_ready_iso189 8/9.
 
+
+## 2026-12-03 — High Chance 900 Phase 3 (server) + Chapter Gaps (preview only, not deployed)
+- New `backend/tejas/hc_weight.py` (pure weightage share), `hc_cw.py` (GET `/api/high-chance/chapters`, POST `/api/high-chance/chapterwise/review`, POST `/api/high-chance/chapterwise/papers`; `seen_all`, `method_of`), `hc_syllabus.py` (NTA JEE Main 2026 units), `hc_gaps.py` (GET/PUT `/api/admin/high-chance/{exam}/gaps`; settings `gap_few`); registered in `server.py`, `route_contracts.py` (64 KB body for the two chapter-wise POSTs).
+- `high_chance.py`: `paper_id()` and `store()` taken out of `make_paper` unchanged; chapter-wise mocks saved through it (mode `weightage` / `chapter_pick`, additive `chapters`, `more`, `asked`).
+- Frontend: new `components/highchance/HcGaps.js`; `HcAdmin.js` renders it under the chapters card; `highchance.css` gap styles.
+- Tests (isolated): `hc_weight320.py` 14/14, `hc_cw320.py` 63/63, `hc_gaps320.py` 24/24, `hc_cw320_t1.py` 27/27 (testing agent), `ui_hc_gaps320.py` 18/18; regressions all pass (list in `/app/memory/hc900/PHASE3.md`). Known old failure unchanged: get_ready_iso189 8/9.
+

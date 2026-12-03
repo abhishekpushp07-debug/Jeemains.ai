@@ -147,6 +147,8 @@ async def reviews(stu, uid):
            ('neither a total nor counts', ask(three), 422, 'Kam se kam'),
            ('fewer asked than "Zyada" chapters', ask(three, total=2, more=three), 422, 'kam se kam 3'),
            ('an unknown field', {**ask(three, total=3), 'extra': 1}, 422, ''),
+           ('weightage with chosen questions (each way takes only its own fields)', ask(three, total=3, question_ids=['hc-phy-000000000001']), 422, 'Khud chuno'),
+           ('"Khud chuno" with a count or "Zyada"', ask(three, mode='chapter_pick', question_ids=['hc-phy-000000000001'], total=3), 422, 'Khud chuno'),
            ('another exam', {**ask(three, total=3), 'exam': 'neet'}, 422, '')]
     for name, body, code, words in bad:
         r = await stu.post(f'{DOOR}/chapterwise/review', json=body)

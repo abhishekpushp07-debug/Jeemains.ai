@@ -36,13 +36,17 @@ def pure():
           and all([n for n, _, _ in UNITS[s]] == list(range(1, len(UNITS[s]) + 1)) for s in UNITS))
     want = {'Physics': {'Ray Optics': 16, 'Wave Optics': 16, 'Motion in a Straight Line': 2, 'Centre of Mass': 5, 'Thermal Properties of Matter': 7,
                         'Simple Harmonic Motion': 10, 'Electric Charges and Fields': 11, 'Semiconductor Electronics': 19, 'Current Electricity': 12,
-                        'KINEMATICS': 2, 'units and measurement': 1, 'Electro statics': 11, 'Gravity': 6, 'Modern Physics': None, 'Rotation': None},
+                        'KINEMATICS': 2, 'units and measurement': 1, 'Electro statics': 11, 'Gravity': 6, 'Modern Physics': None, 'Rotation': None,
+                        'Rotational Mechanics': 5, 'Waves on a String': 10, 'Electrostatic Potential': 11, 'Magnetic Effects of Electric Current': 13,
+                        'Atomic Structure': 18, 'Error Analysis': 1, 'Vernier Calipers': 20, 'Electric Current': 12},
             'Chemistry': {'Thermodynamics': 4, 'Ionic Equilibrium': 6, 'GOC': 14, 'p-Block Elements': 10, 'd and f Block Elements': 11,
                           's-Block Elements': None, 'Haloalkanes and Haloarenes': 16, 'Aldehydes, Ketones and Carboxylic Acids': 17, 'Amines': 18,
-                          'Hydrocarbons': 15, 'Polymers': None, 'Mole Concept': 1},
+                          'Hydrocarbons': 15, 'Polymers': None, 'Mole Concept': 1, 'Atomic Structure': 2, 'Periodic Classification': 9, 'd-Block': 11,
+                          'f-Block': 11, 'd and f Block': 11, 'Nitrogen Containing Compounds': 18, 'Classification of Elements and Periodicity': 9},
             'Mathematics': {'Matrices': 3, 'Definite Integration': 8, 'Parabola': 10, 'Inverse Trigonometric Functions': 14, 'Trigonometric Functions': 14,
                             'Limits': 7, 'Application of Derivatives': 7, 'Vectors': 12, '3D Geometry': 11, 'Probability': 13, 'Sequences and Series': 6,
-                            'Binomial Theorem': 5, 'Complex Numbers': 2, 'Functions': 1}}
+                            'Binomial Theorem': 5, 'Complex Numbers': 2, 'Functions': 1, 'Sets and Relations': 1, 'P&C': 4, 'Permutation': 4, 'AP GP HP': 6,
+                            'Limits and Continuity': 7, 'Trigonometric Ratios': 14, 'Probability Distribution': 13}}
     wrong = [(s, name, G.unit_of(s, key_of(name)), n) for s, rows in want.items() for name, n in rows.items() if G.unit_of(s, key_of(name)) != n]
     check('matching: usual book names count under the right unit (Ray + Wave Optics -> Optics, ITF -> Trigonometry, s-Block and Modern Physics -> none)', not wrong, wrong)
 
