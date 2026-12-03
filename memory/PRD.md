@@ -6,6 +6,9 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
+## ALWAYS ON (owner, 2026-12-01): skills in /app/memory/skills/ — read /app/memory/skills/HERE.md first; follow lean-context/SKILL.md in every task (code does the bulk work, the chat sees only results). Owner's Tribe bundle, 108/108 files verified.
+
+
 ## Status — 2026-12-01 (23:05 UTC): Android "App-first" (plan/plan.md Phase 1) + owner's one-tap switch BUILT on the PREVIEW; switch OFF there; NOT deployed. Signed-out Android phone/tablet: Home glimpse (no name), profile icon only, Home grid + AITS card open their pages, every other tap -> Play Store with no message (owner: "Rapid Fire jaisa"), direct links -> Play Store; signed-in, laptop, switch Off: website as before; iPhone/iPad Rapid Fire -> "Rapid Fire abhi sirf Android par hai.". Details: CHANGELOG 2026-12-01 23:05.
 
 
