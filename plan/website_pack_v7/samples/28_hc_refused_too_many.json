@@ -1,0 +1,30 @@
+{
+  "request": "POST /api/high-chance/chapterwise/review",
+  "body": {
+    "exam": "jee-main",
+    "mode": "weightage",
+    "chapters": [
+      {
+        "subject": "Physics",
+        "key": "kinematics"
+      },
+      {
+        "subject": "Physics",
+        "key": "laws of motion"
+      }
+    ],
+    "total": 4
+  },
+  "status": 422,
+  "response": {
+    "data": null,
+    "error": {
+      "code": "http_422",
+      "message": "Chune hue chapters mein itne sawaal nahi hain (3). Ginti kam karo ya aur chapters chuno."
+    },
+    "meta": {
+      "api_version": "1",
+      "request_id": "1136bd10-2976-4191-b126-5c5eb055a757"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "request": "GET /api/admin/solution",
+  "body": null,
+  "status": 200,
+  "response": {
+    "data": {
+      "kinds": [
+        {
+          "key": "chapter",
+          "label": "Chapter-wise tests",
+          "state": "off",
+          "opens": 0
+        },
+        {
+          "key": "mock",
+          "label": "Owner ke mocks (Live exam nahi)",
+          "state": "off",
+          "opens": 0
+        },
+        {
+          "key": "pyq",
+          "label": "PYQ aur 2027 Jan Attempt",
+          "state": "off",
+          "opens": 0
+        },
+        "... 6 more in the real reply"
+      ],
+      "states": [
+        "off",
+        "test",
+        "all"
+      ],
+      "opens_today": 1,
+      "opens_total": 1,
+      "top": [
+        {
+          "question_id": "5f06e4df-a626-51ff-87dc-7071b3bfdd82",
+          "set_id": "adf3006f-d9ba-5b3b-b091-cf4bd8e77839",
+          "title": "High chance · Physics · 3 Q · 4 Dec",
+          "number": 1,
+          "opens": 1
+        }
+      ],
+      "revision": 1,
+      "updated_at": 1796383227.3361726,
+      "rules": {
+        "per_question_seconds": 600,
+        "total_hours": 5
+      }
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "450186a4-6437-4c7a-8a6b-49999fd28d40"
+    }
+  },
+  "note": "Owner only. States: off / test / all per kind."
+}

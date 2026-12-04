@@ -1,0 +1,25 @@
+{
+  "request": "PUT /api/attempts/8d8e98f9-715b-4242-8ddd-8fc5c93895ed/answers/5f06e4df-a626-51ff-87dc-7071b3bfdd82",
+  "body": {
+    "value": "D",
+    "marked": false,
+    "revision": 2,
+    "request_id": "TEST51aa038fb8b247008991f00312dc4ce5"
+  },
+  "status": 409,
+  "response": {
+    "data": null,
+    "error": {
+      "code": "answer_locked",
+      "message": "Is sawaal ka solution dekh liya hai, isliye jawab pakka ho gaya. Sirf \"Mark for review\" badal sakte hain.",
+      "question_id": "5f06e4df-a626-51ff-87dc-7071b3bfdd82",
+      "deadline": 1796383708.68,
+      "server_now": 1796383228.874
+    },
+    "meta": {
+      "api_version": "1",
+      "request_id": "91943e95-fa01-4c45-8e1c-ba93bb186858"
+    }
+  },
+  "note": "Not a conflict from another device: show the message as it is; do not reload the paper as for a revision conflict."
+}

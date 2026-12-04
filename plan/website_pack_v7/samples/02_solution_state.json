@@ -1,0 +1,47 @@
+{
+  "request": "GET /api/attempts/8d8e98f9-715b-4242-8ddd-8fc5c93895ed/solution",
+  "body": null,
+  "status": 200,
+  "response": {
+    "data": {
+      "solution": {
+        "offered": true,
+        "reason": "",
+        "server_now": 1796383227.589,
+        "version": 0,
+        "per_question_seconds": 600,
+        "total_seconds": 17520,
+        "total_left": 17520,
+        "open": null,
+        "questions": {
+          "5f06e4df-a626-51ff-87dc-7071b3bfdd82": {
+            "has": true,
+            "locked": false,
+            "seconds_used": 0,
+            "time_over": false
+          },
+          "32530899-c410-5d3b-9db1-47fdc4a5d046": {
+            "has": true,
+            "locked": false,
+            "seconds_used": 0,
+            "time_over": false
+          },
+          "0870a27e-1510-5b50-93b0-e950d49b1ffc": {
+            "has": true,
+            "locked": false,
+            "seconds_used": 0,
+            "time_over": false
+          }
+        }
+      },
+      "status": "active",
+      "deadline": 1796383707.424,
+      "server_now": 1796383227.589
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "4599d0d5-cfb7-4198-b738-3f2b48060e61"
+    }
+  }
+}

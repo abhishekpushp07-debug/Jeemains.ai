@@ -1,0 +1,21 @@
+{
+  "request": "POST /api/attempts/8d8e98f9-715b-4242-8ddd-8fc5c93895ed/solution/open",
+  "body": {
+    "question_id": "32530899-c410-5d3b-9db1-47fdc4a5d046",
+    "request_key": "TEST79102bf9f3a7407393d94d49ae88fe2f"
+  },
+  "status": 409,
+  "response": {
+    "data": null,
+    "error": {
+      "code": "submitted",
+      "message": "Paper submit ho chuka hai. Solution result mein milega.",
+      "deadline": 1796383708.68,
+      "server_now": 1796383228.981
+    },
+    "meta": {
+      "api_version": "1",
+      "request_id": "aa57a14e-77d8-4f82-b134-8dc1565dbfcc"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "request": "POST /api/high-chance/chapterwise/review",
+  "body": {
+    "exam": "jee-main",
+    "mode": "weightage",
+    "chapters": [
+      {
+        "subject": "Physics",
+        "key": "kinematics"
+      },
+      {
+        "subject": "Physics",
+        "key": "laws of motion"
+      }
+    ],
+    "total": 3
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "mode": "weightage",
+      "rows": [
+        {
+          "subject": "Physics",
+          "key": "kinematics",
+          "name": "Kinematics",
+          "have": 2,
+          "n": 2,
+          "more": false,
+          "new": 0,
+          "again": 2
+        },
+        {
+          "subject": "Physics",
+          "key": "laws of motion",
+          "name": "Laws of Motion",
+          "have": 1,
+          "n": 1,
+          "more": false,
+          "new": 0,
+          "again": 1
+        }
+      ],
+      "count": 3,
+      "counts": {
+        "Physics": 3,
+        "Chemistry": 0,
+        "Mathematics": 0
+      },
+      "maximum": 12,
+      "minutes": 8,
+      "revision": 2
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "f2b41131-334b-4ef2-8a83-96100f9f73fd"
+    }
+  },
+  "note": "Makes no paper: what \"Haan, mock banao\" will make."
+}

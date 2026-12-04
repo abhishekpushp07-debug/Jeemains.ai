@@ -1,0 +1,28 @@
+{
+  "request": "GET /api/high-chance/coverage?exam=jee-main",
+  "body": null,
+  "status": 200,
+  "response": {
+    "data": {
+      "exam": "jee-main",
+      "subjects": {
+        "Physics": {
+          "total": 3,
+          "seen": 3,
+          "percent": 100
+        }
+      },
+      "all": {
+        "total": 3,
+        "seen": 3,
+        "percent": 100
+      }
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "07bf9979-e47a-47ba-aa79-0b9174add30d"
+    }
+  },
+  "note": "Unique list questions in started mocks over the whole history; repeats count once."
+}

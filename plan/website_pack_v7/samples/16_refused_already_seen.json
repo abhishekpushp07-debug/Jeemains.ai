@@ -1,0 +1,23 @@
+{
+  "request": "POST /api/attempts/8d8e98f9-715b-4242-8ddd-8fc5c93895ed/solution/open",
+  "body": {
+    "question_id": "5f06e4df-a626-51ff-87dc-7071b3bfdd82",
+    "request_key": "TEST7598ee02c26747e2b477202eb274e4a9"
+  },
+  "status": 409,
+  "response": {
+    "data": null,
+    "error": {
+      "code": "already_seen",
+      "message": "Is sawaal ka solution ek baar dekh liya. Ab yeh result mein milega.",
+      "question_id": "5f06e4df-a626-51ff-87dc-7071b3bfdd82",
+      "deadline": 1796383708.68,
+      "server_now": 1796383228.881
+    },
+    "meta": {
+      "api_version": "1",
+      "request_id": "a12e88a5-0f5a-4694-92b3-4480f2d59935"
+    }
+  },
+  "note": "Once a sheet closed, that question's solution does not open again in this test (it is in the result)."
+}
