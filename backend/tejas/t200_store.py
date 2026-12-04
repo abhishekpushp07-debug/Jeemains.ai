@@ -145,6 +145,8 @@ async def start_import(series, pdf_fid, meta_fid, actor):
             f = await col('files').find_one({'_id': fid, 'series': series, 'role': role, 'state': 'kept'})
             if not f:
                 raise ValueError('Chuni hui file is series ki nahi hai ya abhi poori nahi aayi.')
+            if (f.get('size') or 0) > MAX:   # a file kept under the old 120 MB rule: the machine would refuse every item after the whole dry run
+                raise ValueError('File 100 MB tak ki ho: sawaal kaatne wali machine isse bada PDF nahi kholti. PDF ki picture quality thodi kam karke dobara bhejiye.')
     iid = f'{series}-{uuid.uuid4().hex[:12]}'
     await col('imports').insert_one({'_id': iid, 'series': series, 'pdf': pdf_fid, 'meta': meta_fid, 'state': 'reading', 'step': 'shuru', 'created_at': now(),
                                      'created_by': actor, 'until': now() + LEASE})

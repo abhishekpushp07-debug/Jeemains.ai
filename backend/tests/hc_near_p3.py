@@ -12,10 +12,12 @@ from tejas import hc_chapters as C  # noqa: E402
 WARN = [('Matrices', 'Matrix'), ('Matrices and Determinants', 'Matrix & Determinant'), ('Vertices', 'Vertex'), ('Indices', 'Index'),
         ('SHM', 'Simple Harmonic Motion'), ('Simple Harmonic Motion', 'S.H.M.'), ('AC', 'Alternating Current'), ('AOD', 'Application of Derivatives'),
         ('P & C', 'Permutations and Combinations'), ('P and C', 'Permutation & Combination'), ('GOC', 'General Organic Chemistry'),
-        ('EMI', 'Electro Magnetic Induction')]
+        ('EMI', 'Electro Magnetic Induction'), ('EMI', 'Electromagnetic Induction'), ('EMW', 'Electromagnetic Waves'), ('EM Waves', 'Electromagnetic Waves')]
 QUIET = APART + [('SHM', 'Wave Optics'), ('AC', 'DC Circuits'), ('P & C', 'Probability'), ('GOC', 'Organic Chemistry'), ('Matrices', 'Determinants'),
                  ('AOD', 'Area Under Curves'), ('EMI', 'Electromagnetic Waves'), ('Complex Numbers', 'Coordination Complexes'), ('p Block', 's Block'),
-                 ('Vectors', 'Vertex'), ('Index', 'Indefinite Integration')]
+                 ('Vectors', 'Vertex'), ('Index', 'Indefinite Integration'), ('Definite Integration', 'Indefinite Integration'),
+                 ('Organic Chemistry', 'Inorganic Chemistry'), ('Alkyl Halides', 'Aryl Halides'), ('Elastic Collisions', 'Inelastic Collisions'),
+                 ('Reversible Processes', 'Irreversible Processes'), ('Electromagnetic Waves', 'Electromagnetic Induction')]
 
 
 def run():

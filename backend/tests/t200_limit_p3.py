@@ -25,6 +25,14 @@ async def main():
     check('exactly 100 MB is taken (its upload opens, 25 parts of 4 MB)', r.status_code == 200 and r.json().get('parts') == 25, r.text[:200])
     r = await own.post(A + '/files', json={'series': 'bloodline', 'role': 'pdf', 'filename': 'TEST_zero.pdf', 'size': 0, 'sha256': 'ef' * 32})
     check('an empty file is still refused', r.status_code == 422, r.status_code)
+    await S.col('files').insert_one({'_id': 'TEST_old120', 'series': 'bloodline', 'role': 'pdf', 'state': 'kept', 'size': 110 * 2**20})
+    try:
+        await S.start_import('bloodline', 'TEST_old120', None, 'TEST_owner')
+        refused = None
+    except ValueError as e:
+        refused = str(e)
+    check('a 110 MB file kept under the old 120 MB rule is refused before any dry run', refused and '100 MB tak' in refused, refused)
+    check('...and no dry run was queued for it', await S.col('imports').count_documents({'pdf': 'TEST_old120'}) == 0)
     check('no real DB handle touched', not H.leftover_real_handles())
 
 

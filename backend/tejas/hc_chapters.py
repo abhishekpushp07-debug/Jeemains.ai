@@ -19,6 +19,8 @@ NONE = 'Chapter nahi diya'
 FAKE = {'physics', 'chemistry', 'mathematics', 'maths', 'math', 'phy', 'chem', 'general', 'question', 'questions', 'chapter nahi diya',
         'na', 'n/a', '-', 'none'}
 SMALL = {'and', 'the', 'of', 'a', 'an'}
+JOINED = {'electromagnetic': 'electro magnetic', 'em': 'electro magnetic'}   # one written word, two letters of a short form: EMI, EM Waves
+NOT = ('in', 'ir', 'im', 'il', 'un', 'non', 'dis')   # Definite / Indefinite, Organic / Inorganic, Reversible / Irreversible: two chapters
 CONTRACTS = {'hc_chapters.owner_chapters': ('owner_only_high_chance_list_and_settings', 'normal', 'read')}
 MODELS = {}
 _tables = {}
@@ -36,7 +38,7 @@ def key_of(name):
 
 def raw(k):
     s = unicodedata.normalize('NFKD', k).encode('ascii', 'ignore').decode().replace('&', ' and ')
-    return [w for w in re.split(r'[^a-z0-9]+', s) if w]
+    return [x for w in re.split(r'[^a-z0-9]+', s) if w for x in JOINED.get(w, w).split()]
 
 
 def one(w):
@@ -104,6 +106,11 @@ def near(a, b):
     if short_form(a, b):
         return True
     ca, cb = Counter(wa), Counter(wb)
+    da, db = list((ca - cb).elements()), list((cb - ca).elements())
+    if len(da) == len(db) == 1:
+        x, y = da[0], db[0]
+        if any(x == p + y or y == p + x for p in NOT) or apart(x, y, 2) * 10 > 3 * max(len(x), len(y)):
+            return False   # a word that says "not", or a third of a word changed (Alkyl / Aryl): another chapter
     if any(tiny(w) for w in (ca - cb) + (cb - ca)):
         return False
     short = min(len(la), len(lb))

@@ -28,6 +28,7 @@ MIXED = 'Weightage mein sawaal khud nahi chunte, aur "Khud chuno" mein ginti ya 
 NAMES = {'random': 'Random', 'pick': 'Subject', 'weightage': 'Weightage', 'chapter_pick': 'Khud chuno'}
 memory = db.tejas_hc_memory   # {_id: user id, seen: [[list question, when he last had it]], upto: newest start counted}: ids and times only
 SKEW = 120   # seconds read again around the last count: a start written a little late is never missed (a second count changes nothing)
+FULL = 86400   # once a day the memory is counted again from nothing, so it can never stay wrong
 Subject = Literal['Physics', 'Chemistry', 'Mathematics']
 Key = Annotated[str, Field(min_length=1, max_length=120)]
 
@@ -87,8 +88,11 @@ async def seen_all(user_id):
     """{list question: when he last had it} over ALL the High Chance mocks he started (made and never started does not count). Kept per
     student and brought up to date from the attempts started since the last count (plan Phase 3: as fast at 500 mocks as at 5); the
     same answer as reading every mock again. If his number of started attempts is not what the memory expects (one with an older time
-    came in, or one went away), everything is counted again once."""
+    came in, or one went away, or a start's time moved: their count and their start seconds added up are checked), everything is counted
+    again once; and once a day in any case, so it can never stay wrong for long."""
     m = await memory.find_one({'_id': user_id}) or {}
+    if m and now() - (m.get('full_at') or 0) > FULL:
+        m = {}
     out = await _count(user_id, m)
     return out if out is not None else await _count(user_id, {})
 
@@ -96,18 +100,21 @@ async def seen_all(user_id):
 async def _count(user_id, m):
     out, upto = {h: at for h, at in m.get('seen') or []}, m.get('upto')
     done = {tuple(x) for x in m.get('recent') or []}   # starts already counted inside the re-read window
-    started, read, new = {}, [], 0
+    started, read, new, plus = {}, [], 0, 0
     async for a in attempts.find({'user_id': user_id, 'started_at': {'$gte': upto - SKEW} if upto is not None else {'$gt': 0}},
                                  {'_id': 0, 'set_id': 1, 'started_at': 1}):
         read.append((a.get('set_id'), a['started_at']))
         if read[-1] in done:
             continue
-        new += 1
+        new, plus = new + 1, plus + int(a['started_at'])
         if a.get('set_id') and isinstance(a['started_at'], (int, float)):
             started[a['set_id']] = max(started.get(a['set_id'], 0), a['started_at'])
-    total = m.get('n', 0) + new
-    if m and await attempts.count_documents({'user_id': user_id, 'started_at': {'$gt': 0}}) != total:
-        return None
+    total, whole = m.get('n', 0) + new, m.get('s', 0) + plus
+    if m:   # his started attempts as the memory expects: how many, and their start seconds added up
+        g = await attempts.aggregate([{'$match': {'user_id': user_id, 'started_at': {'$gt': 0}}},
+                                      {'$group': {'_id': None, 'n': {'$sum': 1}, 's': {'$sum': {'$trunc': '$started_at'}}}}]).to_list(1)
+        if (g[0]['n'], int(g[0]['s'])) != (total, whole) if g else (total, whole) != (0, 0):
+            return None
     if not new:
         return out
     ids = list(started)
@@ -118,7 +125,8 @@ async def _count(user_id, m):
                 if i.get('hc_id'):
                     out[i['hc_id']] = max(out.get(i['hc_id'], 0), at)
     top = max([upto or 0] + [at for _, at in read if isinstance(at, (int, float))])
-    await memory.update_one({'_id': user_id}, {'$set': {'seen': [[h, at] for h, at in out.items()], 'upto': top, 'n': total, 'at': now(),
+    await memory.update_one({'_id': user_id}, {'$set': {'seen': [[h, at] for h, at in out.items()], 'upto': top, 'n': total, 's': whole, 'at': now(),
+                                                        **({} if m else {'full_at': now()}),
                                                         'recent': [[s, at] for s, at in read if isinstance(at, (int, float)) and at >= top - SKEW]}}, upsert=True)
     return out
 

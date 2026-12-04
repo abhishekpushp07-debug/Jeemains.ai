@@ -224,8 +224,8 @@ async def score200_paper(set_id, with_tags=True):
              'type': short(d.get('style')), 'skill': short(d.get('skill')), 'source': NAME.get(series, '') if d else ''}
         if any(t.values()):
             items.append({'question_id': i['token'], 'tags': {k: v for k, v in t.items() if v}})
-    bank = await db.tejas_t200_banks.find_one({'_id': series}, {'_id': 0, 'applied_at': 1}) or {}
-    return items, int(bank.get('applied_at') or 0)
+    bank = await db.tejas_t200_banks.find_one({'_id': series}, {'_id': 0, 'applied_at': 1, 'tags_filled_at': 1}) or {}
+    return items, int(max(bank.get('applied_at') or 0, bank.get('tags_filled_at') or 0))   # type / skill filled later also moves it
 
 
 def forget():
