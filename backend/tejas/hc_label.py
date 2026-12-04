@@ -34,6 +34,7 @@ async def pages_of(book, source):
 def finished(card, added, kept):
     plain = card['questions'] - card['chapters']
     return (f"{card['questions']} sawaal mile \u00b7 {added} list mein jude" + (f' \u00b7 {kept} theek karne hain' if kept else '')
+            + (f" ({card['missing']} key mein hain par sawaal nahi mile)" if card.get('missing') else '')
             + (f' \u00b7 {plain} ka chapter kitaab mein nahi chhapa' if plain else '') + '.')
 
 
@@ -56,7 +57,7 @@ async def step(book, token, source):
         return True
     await renew(book, token)
     added, kept = await keep(book, token, source, subject, qs)
-    p['hc_result'] = {'pages': p['pages'], 'questions': len(qs), 'added': added, 'held': kept, 'unread_pages': 0, 'dropped': 0, 'at': now()}
+    p['hc_result'] = {'pages': p['pages'], 'questions': card['questions'], 'added': added, 'held': kept, 'unread_pages': 0, 'dropped': 0, 'at': now()}
     p['message'] = finished(card, added, kept)
     book.state = 'published'
     await save_book(book, token)

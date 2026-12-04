@@ -689,3 +689,7 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 ## 2026-12-03 — High Chance whole-PDF intake (owner request)
 Owner: "It uploads physics, chemistry, or math, and it becomes the database ... just ask AI to read the complete paper." Built as Phase 5A (see memory/hc900/PHASE5A.md); preview only until published.
 
+
+## 2026-12-04 — High Chance: AI is a choice ("button do mai dabaunga")
+Two upload buttons: "Machine se kaato" (free, label books) and "AI se padho"; a PDF the machine does not understand gets "AI se padho" on the same PDF. Owner's Tag Bank (.xlsx) applies chapter/topic/difficulty by label. Real Physics PDF: 300/300/300. See `/app/memory/hc900/PHASE1_MACHINE.md`.
+

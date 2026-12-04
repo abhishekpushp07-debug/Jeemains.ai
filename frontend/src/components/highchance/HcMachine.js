@@ -43,10 +43,10 @@ function Mark({ok}){return ok?<Check size={13} className="hc-ok"/>:<X size={13} 
 // The samajh-card: what the machine understood of the PDF before cutting it.
 function HcCard({c,id}){
  const w=c.where||{},n=c.questions;
- const rows=[['questions',`Sawaal ${n} (${c.mcq} MCQ, ${c.integer} numerical)`,w.question,n>0],['keys',`Key ${c.keys}`,w.key,n>0&&c.keys===n],
+ const rows=[['questions',`Sawaal ${n} (${c.mcq} MCQ, ${c.integer} numerical)${c.missing?` · ${c.missing} key mein hain par sawaal nahi mile`:''}`,w.question,n>0&&!c.missing],['keys',`Key ${c.keys}`,w.key,n>0&&c.keys===n],
   ['solutions',`Solutions ${c.solutions}`,w.solution,n>0&&c.solutions===n],['chapters',`Chapter ${c.chapters}/${n}`,null,n>0&&c.chapters===n]];
  return <div className="hc-card" data-testid={'hc-admin-card-'+id}>
-  <b>Machine ki samajh{c.label?` · label ${c.label}-…`:''}</b>
+  <b>Machine ki samajh{c.label?` · label ${c.label}-001…`:''}</b>
   {rows.map(([k,t,r,ok])=><span key={k} data-testid={`hc-admin-card-${k}-${id}`}><Mark ok={ok}/>{t}{r&&r.length?` · page ${span(r)}`:''}</span>)}
   {w.index&&w.index.length>0&&<span data-testid={'hc-admin-card-index-'+id}><Mark ok/>Index page {span(w.index)} chhode</span>}
  </div>;

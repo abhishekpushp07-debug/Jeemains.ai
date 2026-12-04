@@ -87,6 +87,7 @@ async def keep(book, token, source, subject, qs):
             beat(book.id, 'hc questions cut')
             await renew(book, token)
     if new:
+        await fence(book, token)   # removed (Hatao) while the last pictures were made: nothing joins the list
         try:
             await HC.items.insert_many(new, ordered=False)
         except BulkWriteError:

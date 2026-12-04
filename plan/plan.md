@@ -187,7 +187,7 @@ Jo sawaal padhe ja chuke hain, woh dobara nahi padhe jaayenge. Sirf ginti aur kr
 - High Chance aur Matched ka aaj ka rang-roop waisa hi rahega.
 
 ## Implementation phases
-**Phase 1 (MVP, abhi): Machine se kaato + do button**
+**Phase 1 (MVP, abhi): Machine se kaato + do button** — BANA, preview par jaancha (4 Dec), deploy nahi. Record: `/app/memory/hc900/PHASE1_MACHINE.md`. Aapki Physics PDF: 300 sawaal, 300 key, 300 solution. Saath mein naya pocket 12: aapka Tag Bank (.xlsx) label se lagta hai.
 1. Contents page padhna: hisse aur unke page.
 2. Label se sawaal kaatna (PHY-001 se agle label tak): picture aur text, MCQ ya numerical.
 3. Bina bracket wale A–D options.

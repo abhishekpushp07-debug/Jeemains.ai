@@ -46,7 +46,8 @@ def score_of(v):
 
 
 def read_bank(raw, subject):
-    """{label: {chapter, bank, topic, score, kind}} for the subject's rows of the "Question Tags" sheet."""
+    """{label: {chapter, bank, topic, score, kind}} for the subject's rows of the "Question Tags" sheet. A label written twice gets
+    {'dup': True} and is left alone (the report names it)."""
     import openpyxl
     wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
     if SHEET not in wb.sheetnames:
@@ -63,18 +64,21 @@ def read_bank(raw, subject):
         if not label or get(r, 'Subject') != subject:
             continue
         primary = get(r, 'Primary chapter')
-        out.setdefault(label, {'chapter': official(subject, primary, get(r, 'Secondary chapter')), 'bank': primary, 'topic': get(r, 'Primary topic')[:120],
-                               'score': score_of(r[ix['Difficulty /100']] if ix['Difficulty /100'] < len(r) else None), 'kind': KIND.get(get(r, 'Answer format'), '')})
+        if label in out:
+            out[label] = {'dup': True}
+            continue
+        out[label] = {'chapter': official(subject, primary, get(r, 'Secondary chapter')), 'bank': primary, 'topic': get(r, 'Primary topic')[:120],
+                      'score': score_of(r[ix['Difficulty /100']] if ix['Difficulty /100'] < len(r) else None), 'kind': KIND.get(get(r, 'Answer format'), '')}
     wb.close()
     return out
 
 
 def plan(bank, items):
-    """What "Lagao" would write, and what it reports without writing."""
+    """What "Lagao" would write, and what it reports without writing. A blank bank cell keeps what the question has."""
     rows, conflicts, empty, kinds, seen = [], [], [], [], set()
     for it in items:
         b = bank.get(it['source_label'])
-        if not b:
+        if not b or b.get('dup'):
             continue
         seen.add(it['source_label'])
         have = it.get('chapter') or ''
@@ -84,9 +88,9 @@ def plan(bank, items):
             empty.append(it['source_label'])
         if b['kind'] and b['kind'] != (it.get('question') or {}).get('type'):
             kinds.append(it['source_label'])
-        new = (have or b['chapter'] or None, b['topic'], b['score'])
+        new = (have or b['chapter'] or None, b['topic'] or it.get('tag') or '', b['score'] if b['score'] is not None else it.get('score'))
         rows.append((it['_id'], new, new != (it.get('chapter') or None, it.get('tag') or '', it.get('score')), not have and bool(b['chapter'])))
-    return rows, conflicts, empty, kinds, len(set(bank) - seen)
+    return rows, conflicts, empty, kinds, len({k for k, v in bank.items() if not v.get('dup')} - seen)
 
 
 def said(n, rows, conflicts, empty, kinds, absent):
@@ -127,17 +131,19 @@ async def tag_bank(exam: str, subject: str, revision: int = Query(..., ge=0, le=
         if not dry:
             raise HTTPException(422, msg)
         return {'dry_run': True, 'books': books, 'bank': len(bank), 'matched': 0, 'changed': 0, 'filled': 0, 'conflicts': [], 'conflict_count': 0,
-                'no_chapter': [], 'format_mismatch': [], 'not_in_list': 0, 'levels': {}, 'message': msg}
+                'no_chapter': [], 'format_mismatch': [], 'not_in_list': 0, 'duplicates': [], 'levels': {}, 'message': msg}
     rows, conflicts, empty, kinds, absent = plan(bank, items)
-    msg = said(len(bank), rows, conflicts, empty, kinds, absent)
+    dups = sorted(k for k, v in bank.items() if v.get('dup'))
+    msg = said(len(bank), rows, conflicts, empty, kinds, absent) + (f' {len(dups)} label do baar likhe hain, unhe chhoda: {", ".join(dups[:10])}.' if dups else '')
     levels = {k: sum((R.level(r[1][2]) or 'none') == k for r in rows) for k in ('easy', 'medium', 'hard', 'extremely_hard', 'none')}
     report = {'books': books, 'bank': len(bank), 'matched': len(rows), 'changed': sum(r[2] for r in rows), 'filled': sum(r[3] for r in rows), 'conflicts': conflicts[:20],
-              'conflict_count': len(conflicts), 'no_chapter': empty[:40], 'format_mismatch': kinds[:20], 'not_in_list': absent, 'levels': levels}
+              'conflict_count': len(conflicts), 'no_chapter': empty[:40], 'format_mismatch': kinds[:20], 'not_in_list': absent, 'duplicates': dups[:20], 'levels': levels}
     if dry:
         return {'dry_run': True, **report, 'message': 'Dry run: ' + msg + (' Abhi kuch nahi badla; lagane ke liye "Lagao" dabaiye.' if rows else '')}
     if not rows:
         raise HTTPException(422, msg + ' Lagane ko kuch nahi.')
     await HC.claim(revision, u)
-    await HC.items.bulk_write([UpdateOne({'_id': i}, {'$set': {'chapter': c, 'tag': t, 'score': s, 'level': R.level(s)}}) for i, (c, t, s), _, _ in rows], ordered=False)
+    await HC.items.bulk_write([UpdateOne({'_id': i, 'removed': {'$ne': True}}, {'$set': {'chapter': c, 'tag': t, 'score': s, 'level': R.level(s)}})
+                               for i, (c, t, s), _, _ in rows], ordered=False)
     await audit(u['id'], 'High chance tag bank', f'high-chance:{subject}', f'{len(rows)} sawaal of {books[0]["title"]} ({file.filename}); {len(conflicts)} chapter kitaab wale rahe'[:300])
     return {**report, 'message': msg.replace('badlenge', 'badle').replace('milega', 'mila'), **(await HC.page())}

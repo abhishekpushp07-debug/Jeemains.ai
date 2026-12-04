@@ -602,3 +602,9 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Fixes live empty-list problem: one upload button; AI reads every page (4/step, 600 pages/day own allowance, resumes), joins questions/keys/solutions, official NTA chapters, crops into private pictures, adds to the subject list; unusable kept in "Theek karo" with reason. Main book machine unchanged except one hand-over. Details: memory/hc900/PHASE5A.md.
 - Phase 5 server door `/api/high-chance/my-mocks` (hc_mine.py, 31/31) built earlier; its screen not built yet.
 
+
+
+## 2026-12-04 — High Chance "Machine se kaato" + two buttons + Tag Bank (preview, not deployed)
+- Owner: AI must not be compulsory. Upload now has two buttons: "Machine se kaato" (free, label books PHY-001…) and "AI se padho". New `tejas/hc_label_read.py` (pure reader), `tejas/hc_label.py` (worker + "AI se padho" on the same PDF when the machine did not understand it), `tejas/hc_tagbank.py` (owner's Tag Bank .xlsx by label: chapter/topic/score, dry run then Lagao, book choice when labels repeat). Samajh-card + labels in "Theek karo" on the row.
+- Owner's real Physics PDF: 300 sawaal / 300 key / 300 solution, 300 ready, no AI, ~2 min; real Tag Bank fills the 35 chapters the book does not print → all 300 with chapter, topic, score, level. Independent review `/app/test_reports/iteration_325.json` (1 HIGH + 9 minor) fixed and re-run. Details and every suite total: `/app/memory/hc900/PHASE1_MACHINE.md`.
+
