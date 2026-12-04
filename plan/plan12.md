@@ -71,3 +71,16 @@ Rules for every phase (unchanged golden rules):
 ## Phase 12 — App guide v8 + full check
 - docs/app_reply_v8: everything the app needs after this plan (Score 200 tags, Solution, High Chance, SEO effects = none on
   app doors), full regression chain, independent review, memory files updated.
+
+
+## Status (5 Dec, ~22:25 UTC)
+- Phase 1: done. The app message is docs/app_reply_v7/MESSAGE_FOR_APP.md (refreshed with live facts plus the Matched PYQ rule).
+- Phase 2: done (memory checks 20/20 and 13/13, 340 px header, Score 200 100 MB).
+- Phases 3–8: done on the preview. See docs/seo/SEO_REPORT.md. Still open:
+  - HTTP 404 needs the platform.
+  - Rich Results Test and a live curl, after the publish.
+- Added on the owner's word (5 Dec): Matched "2025 / 2026 PYQ = our database". See memory/CHANGELOG.md.
+- Phase 9: done (36/36).
+- Phase 10: done. See memory/hc900/PHASE10_OLD_SUITES.md (1 real bug fixed; iteration 135–137 classified).
+- Phase 11: waits for the owner's publish (read-only live watch). Checklist: memory/ROADMAP.md, top.
+- Phase 12: no new app door came out of this plan, so v7 stays the app guide (no v8 folder needed).

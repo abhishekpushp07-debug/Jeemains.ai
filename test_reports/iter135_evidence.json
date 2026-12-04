@@ -1,7 +1,7 @@
 {
   "isolation": {
     "test_db": "tejas_isolated_iter134",
-    "patched_handles": 308,
+    "patched_handles": 317,
     "clock_patched": [
       "tejas.db.now",
       "tejas.auth.now",
@@ -81,14 +81,17 @@
       "tejas.high_chance.now",
       "tejas.hc_pdf.now",
       "tejas.hc_sheet.now",
+      "tejas.hc_cw.now",
       "tejas.hc_label.now",
       "tejas.hc_whole.now",
       "tejas.hc_fix.now",
       "tejas.solution_rules.now",
       "tejas.solution_live.now",
+      "tejas.yaad_sync.now",
       "tejas.yaad_read.now",
       "tejas.bank_match.now",
-      "tejas.yaad_sync.now",
+      "tejas.bank_view.now",
+      "tejas.abhyaas.now",
       "tejas.bank_api.now",
       "tejas.question_versions.now",
       "tejas.t200_store.now",
@@ -138,7 +141,7 @@
       "detail": null,
       "db_status": "active",
       "db_reason": null,
-      "real_seconds_left_at_check": 599.9,
+      "real_seconds_left_at_check": 600.0,
       "submitted_before_deadline_by_s": null
     },
     {
@@ -226,13 +229,13 @@
       "loads": 1,
       "decompressobj": 1
     },
-    "cold_ms": 32.2,
+    "cold_ms": 32.6,
     "warm": {
       "find_one": 0,
       "loads": 0,
       "decompressobj": 0
     },
-    "warm_ms": 19.4,
+    "warm_ms": 19.8,
     "baseline_iter134": {
       "cold_find_one": 32,
       "cold_decompress": 32,

@@ -85,7 +85,8 @@ async def student():
 
 # ---------------- size limit 100 MiB
 async def g_size(own):
-    sha = hashlib.sha256(b'x').hexdigest(); base = {'filename': 'a.pdf', 'title': 'TEST_QA171 size', 'sha256': sha, 'rights_confirmed': True}
+    sha = hashlib.sha256(b'x').hexdigest(); base = {'filename': 'a.pdf', 'title': 'TEST_QA171 size', 'sha256': sha, 'rights_confirmed': True,
+                                                   'section_id': 'jee-main:mocks'}   # today an upload names its exam and mock type
     r = await own.post('/api/admin/books', json={**base, 'size': 100 * 1024 * 1024})
     check('exactly 100 MiB accepted (200)', r.status_code == 200, (r.status_code, r.text[:200]))
     if r.status_code == 200: check('100 MiB book exposes 200 expected parts via chunk_size', math.ceil(100 * 1024 * 1024 / r.json()['chunk_size']) == 200, r.json().get('chunk_size'))
@@ -95,8 +96,8 @@ async def g_size(own):
     check('60 MB (previously >50MB) accepted', r.status_code == 200, r.status_code)
     lim = (await own.get('/api/admin/books')).json().get('limits')
     check('listing limits bytes=100MiB pages=None mocks=None', lim == {'bytes': 104857600, 'pages': None, 'mocks': None}, lim)
-    src = open('/app/frontend/src/components/books/BookUpload.js').read()
-    check('frontend copy: 100 MB message + no page/mock limit', 'Choose a PDF within 100 MB.' in src and 'no page or mock limit' in src and '100*1024*1024' in src.replace(' ', ''), 'copy missing')
+    src = open('/app/frontend/src/components/master/uploadBook.js').read()   # the upload moved to Master (BookUpload.js is gone)
+    check('frontend copy: 100 MB message and the same 100 MiB limit', 'PDF 100 MB tak ki chuniye.' in src and '100*1024*1024' in src.replace(' ', ''), 'copy missing')
 
 
 # ---------------- 3-digit mock labels in key headings
@@ -360,6 +361,8 @@ GROUPS = {'size': g_size, 'key3': g_key3, 'pages': g_pages, 'large': g_large, 'c
 async def run(names):
     try:
         own, _ = await mkstaff('owner', 'owner171')
+        from tejas import structure
+        await structure.seed()   # the built-in exams and their mock types: an upload must name one today
         for n in names:
             t = time.time(); print('=== group', n, flush=True)
             try: await GROUPS[n](own)

@@ -40,6 +40,10 @@ function apply({site, pages}, path) {
   meta('property', 'og:title', p ? p.title : null);
   meta('property', 'og:description', p ? p.description : null);
   meta('property', 'og:url', url);
+  meta('property', 'og:type', p ? 'website' : null);
+  meta('property', 'og:image', p ? site.origin + site.image : null);
+  meta('property', 'og:image:alt', p ? site.imageAlt : null);
+  meta('name', 'twitter:card', p ? 'summary_large_image' : null);
   meta('name', 'twitter:title', p ? p.title : null);
   meta('name', 'twitter:description', p ? p.description : null);
 }

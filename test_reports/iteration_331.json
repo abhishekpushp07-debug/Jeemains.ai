@@ -1,0 +1,36 @@
+{
+  "summary": "SEO phase 1 public pages, frontend only, signed out, no data written, rendered DOM checked on the dev preview. PASS: all 11 public URLs render exactly 1 H1, every title is different from the others, breadcrumbs show on every SEO page (home has none by design), the meta description is present, the canonical is https://jeelive.ai/<path> and there is no robots noindex. og:title and og:description are present. #seo-shell is never left in the DOM. Both SEO CTAs are styled as buttons (primary has the red gradient, secondary is outlined) and navigate: cta-0 goes to /series/all-india-jee and cta-1 to /signup. Samples are lettered A-D (ol type=A, 4 options) and the 'Answer and explanation' details opens on click. The FAQ is visible. Header hubs show 5 links on desktop and are hidden on mobile. Footer hubs have 8 hub links plus the badge, 9 links in total, and the badge has the exact Play URL with utm and target _blank. The home page has 2 badges (landing and footer). Client-side navigation via header and footer (free-mocks -> pyq -> bitsat -> about) updates title and canonical, keeps 1 H1 and leaves no shell. /no-such-page-xyz shows the not-found page with links to /exams and / and robots 'noindex, nofollow' with no canonical. /dashboard signed out shows the not-found page with noindex and does not break. /login and /signup open and are noindex. Home hero and All India series card render. At 390 and 340 px there is no horizontal scroll on home, 7 SEO pages or the 404 page, and 'Start free' is visible at 340. The static review of matched_engine register/change_paper/to_database and jobs.py fencing found no logic errors that block anything.",
+  "backend_issues": {"critical": [], "minor": [
+    {"endpoint": "backend/tejas/matched_engine.py to_database()", "issue": "The pre-2027 test differs between in_database() and the to_database query. In Python, in_database() counts a missing or empty date as before 2027, because '' < '2027-01-01'. In Mongo, the query {'date': {'$lt': FIRST}} does not match documents where the date field is missing or null. So a manual paper with no date field that is on=True is never set aside by upkeep, but change_paper(on=True) would refuse it. This is an edge case only; papers normally get date '' or the pyq_date from $setOnInsert, and '' does match $lt."}
+  ]},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Head.js RouteHead (dev preview / SPA)", "issue": "og:image, og:type and twitter:card are missing from the rendered head on all public pages in the preview. index.html has no og:image or twitter:card, and apply() sets only og:title, og:description, og:url, twitter:title and twitter:description. Only scripts/prerender.js writes og:image and twitter:card, so these tags exist only in the production prerendered HTML. Crawlers read the static HTML, so the impact is low, but the requested check fails on the preview.", "selector": "meta[property='og:image'], meta[name='twitter:card']", "priority": "LOW"},
+      {"component": "NotFound page", "issue": "The not-found page has no H1 (0 h1 elements). Not required, but the rest of the site has 1 H1 per page.", "selector": "[data-testid=not-found-page]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Not-found page (desktop)", "issues": ["'Explore exams' primary button sits about 20px lower than the 'Home' and 'Free JEE Main mocks' outline buttons in the same row (vertical misalignment)."]},
+      {"screen": "SEO pages hero", "issues": ["Primary CTA (about 38px) and outline CTA (about 30px) have different heights in the same row.", "The H1 on SEO pages uses a light weight, while the home and accessibility H1s are bold, so heading style differs across pages."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: add og:type, og:image, og:image:alt and twitter:card (summary_large_image) to public/index.html or to Head.js apply(), so the head in the SPA and preview matches the prerendered HTML.",
+    "Optional: align the not-found button row and give the not-found heading an h1.",
+    "Optional: in to_database(), also match a missing date, e.g. {'$or': [{'date': {'$lt': FIRST}}, {'date': {'$exists': False}}, {'date': None}]}, to match in_database()."
+  ],
+  "critical_code_review_comments": [
+    "Head.js: when the user goes from an SEO page to a private or unknown page, canonical, og:* and twitter:title/description are removed and robots is set to noindex. Correct.",
+    "SeoPage useLayoutEffect and RouteHead both remove #seo-shell. RouteHead removes it only if data-seo-static differs from the path, and SeoPage removes it once the page renders. Correct.",
+    "register(): in_database({'date': s.get('pyq_date')}) also refuses an undated PYQ. This is intentional per the docstring. change_paper still allows on=False and origin changes for old papers. Good.",
+    "jobs.py: the to_database call is fenced in try/except with a warning log, so the maintenance run continues. Good.",
+    "MatchedPapers.js: the old/fresh split uses a string compare on the date ('' counts as old), consistent with the backend."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (static review only)", "frontend": "95% (all functional checks pass; og:image and twitter:card missing in the preview head)"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Bottom tabs and the Rapid Fire .webp icon were not verified visually. Tabs render only when signed in, or for Android with the App-first switch On, and an Android UA at 340px showed no tabs, so the switch is likely off. /brand/rapid-fire.webp is served with 200 image/webp. In dev, /sitemap.xml returns index.html; the sitemap is build-only. robots.txt has the Sitemap line. Do not log in."
+}

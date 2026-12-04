@@ -10,6 +10,21 @@ from book_publishing_iso170 import H, mkstaff, client, upload, complete, drain, 
 from structure_iso173 import mkset  # noqa: E402
 from typed_delete_iso185 import two_opt_pdf, M  # noqa: E402
 from tejas import structure, live_series  # noqa: E402
+import fitz  # noqa: E402
+
+
+def four_opt_pdf(tag='FOUR'):
+    """two_opt_pdf with four options on every MCQ: today an MCQ with two options is held, so a paper made of them never builds."""
+    doc = fitz.open(); p = doc.new_page(); p.insert_text((40, 60), 'Physics', fontsize=13); y = 100
+    qs = [(1, f'{tag} a ball falls 20 m. Find time.', ['1 s', '2 s', '3 s', '4 s']), (2, f'{tag} a car speed is', ['1 m/s', '2 m/s', '3 m/s', '4 m/s']),
+          (3, f'{tag} unit of force is', ['joule', 'newton', 'watt', 'pascal'])]
+    for num, text, opts in qs:
+        p.insert_text((40, y), f'Q{num}. {text}', fontsize=11); y += 20
+        for lab, o in zip('ABCD', opts): p.insert_text((60, y), f'({lab}) {o}', fontsize=11); y += 18
+        y += 22
+    p = doc.new_page(); p.insert_text((40, 60), 'Answer Key', fontsize=13); y = 100
+    for num, ans in [(1, 'B'), (2, 'B'), (3, 'B')]: p.insert_text((40, y), f'Q{num}. ({ans})', fontsize=11); y += 20
+    raw = doc.tobytes(); doc.close(); return raw
 from tejas import jobs as JOBS  # noqa: E402
 
 DB = H.TDB; SETS, ATT, BM = DB.tejas_sets, DB.tejas_attempts, DB.tejas_book_mocks
@@ -114,12 +129,12 @@ async def live_cut(own, a):
 
 async def pack(own, stu, other):
     sec = 'jee-main:mocks'
-    b = await upload(own, two_opt_pdf('PACK'), 'TEST_PACK', section_id=sec); await complete(own, b['id']); await drain()
+    b = await upload(own, four_opt_pdf('PACK'), 'TEST_PACK', section_id=sec); await complete(own, b['id']); await drain()
     m = await BM.find_one({'book_id': b['id']}); base = f"/api/admin/books/{b['id']}/mocks/{m['_id']}"
     p = J(await own.get(base + '/problems', params={'all': 'true'}))
     for q in p.get('questions', []):
         p = J(await own.get(base + '/problems', params={'all': 'true'}))
-        await own.post(base + '/fix', json={'revision': p['revision'], 'question_id': q['id'], 'response_type': 'mcq', 'option_labels': ['A', 'B'], 'answer': 'B', 'complete': True}); await drain()
+        await own.post(base + '/fix', json={'revision': p['revision'], 'question_id': q['id'], 'response_type': 'mcq', 'option_labels': ['A', 'B', 'C', 'D'], 'answer': 'B', 'complete': True}); await drain()   # today's rule: an MCQ has four options
     await own.post(M + '/status', json={'items': [{'kind': 'book_mock', 'id': m['_id']}], 'to': 'live'}); await drain()
     sid = (await BM.find_one({'_id': m['_id']})).get('set_id')
     await asyncio.sleep(2); await structure.visibility(force=True)
@@ -152,7 +167,9 @@ async def pack(own, stu, other):
     check('offset beyond end -> empty items', r5.status_code == 200 and h5.get('items') == [], (r5.status_code, h5))
     print('pack took', round(took, 2), 'items', len(imgs), flush=True)
     await stu.post(f'/api/attempts/{aid}/submit')
-    r6 = await stu.get(f'/api/attempts/{aid}/assets/pack'); check('pack after submit -> 409', r6.status_code == 409, r6.status_code)
+    r6 = await stu.get(f'/api/attempts/{aid}/assets/pack')
+    from tejas.pictures import EVERYONE
+    check('pack after submit: review pictures for the picture pilot (everyone by default), else 409', r6.status_code == (200 if EVERYONE else 409), r6.status_code)
 
 
 async def series(own, s1, s2, s3):

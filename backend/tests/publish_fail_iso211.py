@@ -26,7 +26,7 @@ async def main():
     async def boom(*a, **k):
         calls['n'] += 1
         await asyncio.sleep(0.8)
-        if calls['n'] == 2:
+        if calls['n'] >= 2:   # today a single failed crop is tried again, so the failure must stay to be a failure
             raise RuntimeError('TEST forced crop failure')
         return await real(*a, **k)
     BP.crop_ref = boom

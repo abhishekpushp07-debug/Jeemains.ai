@@ -107,7 +107,7 @@ async def change_paper(set_id, on, origin, actor):
 async def to_database():
     """Upkeep: a 2025 / 2026 PYQ once added by hand as a real paper is set aside (on False) once; its reads and pairs are kept, nothing
     is deleted, and its questions stay in the database every 2027 paper is matched against. Writes nothing when none is left."""
-    r = await S.col('papers').update_many({'auto': {'$ne': True}, 'on': True, 'date': {'$lt': FIRST}},
+    r = await S.col('papers').update_many({'auto': {'$ne': True}, 'on': True, '$or': [{'date': {'$lt': FIRST}}, {'date': None}]},
                                           {'$set': {'on': False, 'aside': 'database', 'updated_at': now(), 'by': 'upkeep'}})
     if r.modified_count:
         _cache['at'] = 0

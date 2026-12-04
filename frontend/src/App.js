@@ -145,7 +145,7 @@ function StudioHome() {
   return <Navigate to="/super-admin" replace />;
 }
 function NotFound() {
-  return <div className="container page" data-testid="not-found-page"><Empty title="This page isn’t here" action={<div className="not-found-links">
+  return <div className="container page" data-testid="not-found-page"><h1 className="sr-only">Page not found</h1><Empty title="This page isn’t here" action={<div className="not-found-links">
     <Button asChild className="btn btn-primary"><a href="/exams" data-testid="not-found-exams">Explore exams</a></Button>
     <Button asChild variant="outline"><a href="/" data-testid="not-found-home">Home</a></Button>
     <Button asChild variant="outline"><a href="/jee-main/free-mock-tests" data-testid="not-found-free-mocks">Free JEE Main mocks</a></Button></div>}>

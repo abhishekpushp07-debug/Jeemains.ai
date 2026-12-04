@@ -363,8 +363,11 @@ async def source_questions(book, mock, raw, guard=None, strict=True, again=None)
         jobs+=[save((q['id'],'piece',n),crop,part,'piece') for n,(part,crop) in enumerate(pieces.get(q['id'],[]))]
     if guard:await guard('fence')
     progress['total']=len(jobs);await tell()
-    try:saved=dict(await asyncio.gather(*jobs))
-    finally:await db.tejas_publish_progress.delete_one({'_id':mock.id})  # done or failed: never a stale count
+    tasks=[asyncio.ensure_future(j) for j in jobs]
+    try:saved=dict(await asyncio.gather(*tasks))
+    finally:
+        await asyncio.gather(*tasks,return_exceptions=True)   # after a failed save its siblings end first, so none writes the count again
+        await db.tejas_publish_progress.delete_one({'_id':mock.id})  # done or failed: never a stale count
     if guard:await guard('fence')
     def ref(key):
         r=saved[key]

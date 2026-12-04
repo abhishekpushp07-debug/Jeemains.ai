@@ -1,3 +1,48 @@
+## 2026-12-04/05: plan/plan12.md on the PREVIEW (the owner publishes; nothing written to live by the builder)
+
+### SEO, seo2.pdf only
+- `frontend/src/seo/pages.json` holds the 13 public URLs, with facts read from live (read only).
+- `src/seo/Head.js` sets the head tags. `scripts/prerender.js` is a plain-Node postbuild that writes the HTML and sitemap.
+- `#seo-shell` gives a no-flash first paint. Robots has the Sitemap line. There is a not-found page with noindex.
+- JSON-LD: Organization, WebSite, BreadcrumbList, ItemList, FAQPage and MobileApplication, with no ratings.
+- Header and footer hubs, breadcrumbs, and the official Play badge with UTM.
+- Rapid Fire art is WebP.
+- Report: `docs/seo/SEO_REPORT.md`. Text: `docs/seo/PAGE_TEXT.md`.
+- Lighthouse mobile on SEO pages: Performance 93, LCP 2.1 s, CLS 0 (live home before: 73, 4.2 s).
+
+### Matched (owner, 5 Dec): 2025 / 2026 PYQs are OUR database, never real papers
+- Live (deployer, read only): 30 PYQs (2026: 19, 2025: 11) were added by hand as real papers, on. 2250 questions in the AI
+  line (2223 queued). No shift published to students, no Abhyaas run, and no Yaad cards on live yet.
+- Code:
+  - `matched_engine.register()` and `change_paper(on)` refuse a hand-added paper dated before 2027 (422).
+  - `matched_engine.to_database()` runs in the 15-minute upkeep, fenced in `jobs.py`. It sets those papers aside once
+    (on=false, aside=database, with an audit); reads and pairs are kept.
+  - The Real papers tab shows "2025 aur 2026 ke PYQ: hamara database".
+  - Rehearsal and Abhyaas are out of the Matched menu (screens and records kept).
+  - The January checklist has a PYQ row in place of the Abhyaas row.
+  - The Rehearsal message has changed.
+- Tests, isolated, all pass:
+  - Backend: matched_intake_iso266 53/53, matched_intake_adv_t1_267 24/24 (incl. live-like set-aside), matched_pairs_iso268 30/30,
+    matched_iso246 84/84, matched_held_iso301 24/24, matched_machine_iso280 56/56 (its K now never returns early), students 42/42,
+    bank327 29/29, abhyaas 32/32 + 18/18.
+  - Walks: ui246 21/21 (two lines moved to the 30 Nov 50 Mocks screen), ui266 21/21, ui280 27/27, ui302 21/21, ui1c5 47/47,
+    January 36/36.
+
+### Phase 9: January din checklist on Matched (read only)
+- Walk ui_jan_p9 36/36 at desk, 390 px and 340 px.
+
+### Phase 10: old failing suites
+- The 9 suites with the 20 old lines all pass now.
+- REAL bug fixed in `book_publish.py`: a stale "publishing 1/21" was left after a failed publish.
+- iteration 135–137 classified, not rewritten. `test_ai_pause` retired because it used the real preview DB.
+- Record: `memory/hc900/PHASE10_OLD_SUITES.md`.
+
+### Regression for seo2.pdf acceptance 5
+- reg328: 15 suites pass.
+- Rapid Fire 16/16, App-first 74/74, account 19/19, series 16/16, 2027 attempt 42/42.
+- Testing agent iteration_331: public pages pass; its 2 small findings fixed.
+
+
 ## 2026-12-04 — Last phase, Phase 1 (plan/plan.md 1A–1E), preview only, NOT deployed
 - 1A.4 switches: a Solution type or High Chance chapter-wise never saved by the owner counts as "Sab students" (owner's choice "Agle publish ke saath apne-aap On"); saved Off / Test / All stay as saved. Live read (deployer, 4 Dec): High Chance already saved All; Solution never saved, so it turns On with the next publish.
 - 1B.3/1B.4: the 15-minute upkeep carries Yaad + whole-database matching on after a restart, and refreshes Yaad once a night at about 2:30 AM India time (no AI); each duty fenced so a failure never stops the rest. No new schedule.

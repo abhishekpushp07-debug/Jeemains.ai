@@ -654,20 +654,17 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 - Owner's ask: two JEE Main target series, each 1,800 released questions, 24 original mocks, 600 per subject; original mocks (75 Q, 180 min, +4/−1/0, printed order) AND generated weightage papers in BOTH series; 3-inch question block, 1.2-inch option blocks; Super Admin upload → dry run → Lagao → crop gallery → Live; 5 samples before the fresh-paper switch; no rank / Dream Meter; look = the five app screenshots; deploy only on "deploy".
 - Source briefs: /root/p2/t200src/Prompt_App.pdf, Prompt_Website.pdf, Prompt_Connection.pdf. App pack: /app/handoff/website_to_app/05_SCORE200_CONNECTION.md.
 
-
 ## 2026-12-01 v2 — owner's decisions on Score 200 and the upload machine
 - Student name of the create-your-own-mock feature: "Weightage Precised Mocks" (one paper: "Weightage Precised Mock #n · Mock 07 recipe").
 - Website Score 200 looks exactly like the app screenshots; BITSAT sits below Score 200 on the Score 200 page; Home's BITSAT tile is the SCORE 200 tile.
 - The owner uploads the real Score 200 PDFs and DNA files himself in preview Super Admin.
 - The main upload machine processes and cuts questions everywhere; each feature then uses its own tools. High chance: the main machine reads and cuts, High chance adds a built test. Score 200: the main machine's cutting engine cuts every question a second time and must agree with the Score 200 reader (the machine's page reader cannot read the Score 200 layout).
 
-
 ## 2026-12-03 — NEET Life guide + JEELIVE screen atlas (documents only, no app code changed)
 - Owner asked (talk only, build later): a NEET Life website with the same features, NEET only, baby pink + blood red, built in a separate fork with its own database and a NEW deployment (never "Replace").
 - Done in this job: `/app/memory/neet_life_guide/` (README → 00 first day, 01 platform map, 02 NEET rules, 03 screen atlas, 04 click flows, 05 Super Admin, 06 Android app guide, 07 theme + three Home designs). 593 JEELIVE pictures (phone + laptop, same number = same page) from isolated test worlds; 56 of 66 routes pictured, the other 10 listed with reasons.
 - Skills bundle imported into `/app/memory/skills/` (lean-context always on; Tribe-specific plans are not JEELIVE rules).
 - JEELIVE's `/app/design_guidelines.json` stays the JEELIVE blueprint; NEET colours live only in the guide folder.
-
 
 ## 2026-12-03 — High Chance 900, Phase 1 built and verified (preview only, NOT deployed)
 - Owner approved ONLY Phase 1 of the "High Chance 900 + JEE Main Solution button" plan ("Code start"; switches Off / test account / all; counted confirm box; Random history = last 200 mocks, unchanged). Phases 2-10 each need the owner's approval.
@@ -680,24 +677,21 @@ UseAndroidhandoffv1.1verified133(54operations/36files),notold49-operationcopy;us
 - Owner approved Phase 3 and Chapter Gaps; Gaps choices: too few = below a number the owner sets (10 at start), compare with the official JEE Main syllabus, MCQ-but-no-numerical flagged apart.
 - Built: student chapter-wise doors (chapter list, review box, weightage mock with Zyada x2, Khud chuno up to 75 across subjects), new-first over all started mocks, switch-gated (Off now, students see nothing until the Phase 4 screens); owner "Chapter gaps" card with NTA 2026 syllabus units. Details: `/app/memory/hc900/PHASE3.md`.
 
-
 ## 2026-12-03 — High Chance 900, Phase 4 (student screens) + coverage bar built and verified (preview only, NOT deployed)
 - Owner approved Phase 4 and the coverage badge; badge choice: a small progress bar with "48% list dekh li" (questions of today's list that came in his started mocks).
 - Built: two big buttons "Weightage mock" / "Khud chuno", chapter ticks with counts, Poora paper or Subject-wise counts, "Zyada ×2", Khud chuno up to 75, review box + "Haan, mock banao", fresh counts when the list changes, coverage bar on the subject boxes; all behind the chapter-wise switch (Off). Details: `/app/memory/hc900/PHASE4.md`.
 
-
 ## 2026-12-03 — High Chance whole-PDF intake (owner request)
 Owner: "It uploads physics, chemistry, or math, and it becomes the database ... just ask AI to read the complete paper." Built as Phase 5A (see memory/hc900/PHASE5A.md); preview only until published.
-
 
 ## 2026-12-04 — High Chance: AI is a choice ("button do mai dabaunga")
 Two upload buttons: "Machine se kaato" (free, label books) and "AI se padho"; a PDF the machine does not understand gets "AI se padho" on the same PDF. Owner's Tag Bank (.xlsx) applies chapter/topic/difficulty by label. Real Physics PDF: 300/300/300. See `/app/memory/hc900/PHASE1_MACHINE.md`.
 
-
 ## 2026-12-04 — Solution button, Mere mocks, Matched from the whole database, "Theek karo" fill, app pack v7 (preview only, NOT deployed, every switch Off)
 Owner: "Do not ask me any questions. Take all the decisions." Solution during a JEE Main paper (one sheet per question, 10 min, the answer is locked, the clock stops; never AITS or live papers; Everyone only after the Play Store build). See `memory/hc900/PHASE6_SOLUTION.md`, `memory/hc900/PHASE_MATCHED_BANK.md`, and `docs/app_reply_v7` (send it to the app job).
 
-
-
 ## 2026-12-04 — Last phase, Phase 1 of plan/plan.md (preview only, NOT deployed)
 Owner's release choice: Solution and High Chance chapter-wise / coverage / Mere mocks "Sab students ke liye abhi", "Agle publish ke saath apne-aap On" (a switch the owner saved stays as saved). Phase 1 adds owner-side upkeep, Yaad cost/limit, Abhyaas and a fast bank list. Record: `memory/hc900/PHASE1_LAST.md`; history in CHANGELOG.md.
+
+## 2026-12-04/05 — plan/plan12.md: seo2.pdf SEO + Matched "PYQ = our database" (preview only; the owner publishes)
+Owner: 2025 / 2026 PYQs are part of our database (with AITS, High Chance, Bloodline, Wing Fire, Student Choice chapter-wise); only 2027+ attempt papers are real papers. Live had 30 PYQs added by hand as real papers: the 15-minute upkeep sets them aside once (nothing deleted); adding / turning on an old PYQ is refused; Rehearsal and Abhyaas left the Matched menu. SEO exactly as seo2.pdf: report `docs/seo/SEO_REPORT.md`, page text `docs/seo/PAGE_TEXT.md`. History in CHANGELOG.md.

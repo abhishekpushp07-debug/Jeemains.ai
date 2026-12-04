@@ -5,7 +5,7 @@ import asyncio, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import get_ready_iso188 as G  # noqa: E402,F401
-from get_ready_iso188 import H, mkstaff, client, upload, complete, drain, check, RESULTS, J, go, student, unpack, structure, two_opt_pdf, M, BM  # noqa: E402
+from get_ready_iso188 import H, mkstaff, client, upload, complete, drain, check, RESULTS, J, go, student, unpack, structure, four_opt_pdf, M, BM  # noqa: E402
 from tejas import media as MEDIA  # noqa: E402
 from tejas.admission import workload  # noqa: E402
 
@@ -13,12 +13,12 @@ DB = H.TDB
 
 
 async def paper(own, stu):
-    b = await upload(own, two_opt_pdf('CDN'), 'TEST_CDN', section_id='jee-main:mocks'); await complete(own, b['id']); await drain()
+    b = await upload(own, four_opt_pdf('CDN'), 'TEST_CDN', section_id='jee-main:mocks'); await complete(own, b['id']); await drain()
     m = await BM.find_one({'book_id': b['id']}); base = f"/api/admin/books/{b['id']}/mocks/{m['_id']}"
     p = J(await own.get(base + '/problems', params={'all': 'true'}))
     for q in p.get('questions', []):
         p = J(await own.get(base + '/problems', params={'all': 'true'}))
-        await own.post(base + '/fix', json={'revision': p['revision'], 'question_id': q['id'], 'response_type': 'mcq', 'option_labels': ['A', 'B'], 'answer': 'B', 'complete': True}); await drain()
+        await own.post(base + '/fix', json={'revision': p['revision'], 'question_id': q['id'], 'response_type': 'mcq', 'option_labels': ['A', 'B', 'C', 'D'], 'answer': 'B', 'complete': True}); await drain()   # today's rule: an MCQ has four options
     await own.post(M + '/status', json={'items': [{'kind': 'book_mock', 'id': m['_id']}], 'to': 'live'}); await drain()
     await asyncio.sleep(2); await structure.visibility(force=True)
     sid = (await BM.find_one({'_id': m['_id']})).get('set_id')
@@ -99,7 +99,9 @@ async def links_and_parts(own, stu, other):
     # private pack unchanged
     r = await stu.get(f'/api/attempts/{aid}/assets/pack'); check('private pack still private no-store', r.status_code == 200 and 'no-store' in r.headers.get('cache-control', ''), r.headers.get('cache-control'))
     await stu.post(f'/api/attempts/{aid}/submit')
-    r = await stu.get(f'/api/attempts/{aid}/assets/links'); check('links after submit 409', r.status_code == 409, r.status_code)
+    r = await stu.get(f'/api/attempts/{aid}/assets/links')
+    from tejas.pictures import EVERYONE
+    check('links after submit: review pictures for the picture pilot (everyone by default), else 409', r.status_code == (200 if EVERYONE else 409), r.status_code)
     for _ in range(30):
         r = await stu.get(f'/api/attempts/{aid}/results')
         if r.status_code == 200: break

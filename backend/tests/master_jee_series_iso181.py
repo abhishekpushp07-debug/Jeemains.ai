@@ -27,7 +27,7 @@ async def main():
     rows = J(await own.get(f'{M}/types/jee-main:aits/mocks')); check('JEE series type opens in Master', rows.get('section', {}).get('kind') == 'aits' and rows['section']['series_id'] == S, rows.get('section'))
     cands = [c for c in J(await own.get(f'{M}/series/{S}')).get('candidates', []) if c['kind'] == 'book_mock']
     check('both PDF papers listed, waiting for numerical answers to be confirmed', len(cands) == 2 and all(c['held'] and c['count'] == 75 for c in cands), cands)
-    r = await own.post(f'{M}/series/{S}/assign', json={'kind': 'book_mock', 'id': cands[0]['id'], 'date': '2026-12-05'}); check('paper with things to fix cannot take a day 409', r.status_code == 409, r.status_code)
+    r = await own.post(f'{M}/series/{S}/assign', json={'kind': 'book_mock', 'id': cands[0]['id'], 'date': '2026-12-11'}); check('paper with things to fix cannot take a day 409', r.status_code == 409, r.status_code)
     for c in cands:
         base = f"/api/admin/books/{book['id']}/mocks/{c['id']}"
         for _ in range(40):
@@ -39,15 +39,16 @@ async def main():
             if r.status_code != 200: print('fix fail', q['number'], r.status_code, r.text[:200]); break
     cands = [c for c in J(await own.get(f'{M}/series/{S}')).get('candidates', []) if c['kind'] == 'book_mock']
     check('after Fix both papers can take a day', len(cands) == 2 and all(not c['problem'] and not c['held'] for c in cands), cands)
-    r = await own.post(f'{M}/series/{S}/assign', json={'kind': 'book_mock', 'id': cands[0]['id'], 'date': '2026-12-05'}); await drain()
-    s = await SETS.find_one({'series_id': S, 'series_date': '2026-12-05'}) or {}
+    # the series runs 9 Dec 2026 - 27 Jan 2027 (50 days, series_admin.JEE_DATES_ID); the days below sit inside it
+    r = await own.post(f'{M}/series/{S}/assign', json={'kind': 'book_mock', 'id': cands[0]['id'], 'date': '2026-12-11'}); await drain()
+    s = await SETS.find_one({'series_id': S, 'series_date': '2026-12-11'}) or {}
     check('Give a day builds the JEE paper privately for that day', r.status_code == 200 and s.get('series_import') and s.get('status') == 'published' and len(s.get('questions', [])) == 75 and 'series_pattern' not in s and live_series.valid_paper(s), (r.status_code, r.text[:200], s.get('status')))
-    w = live_series.window('2026-12-05'); check('it keeps the JEE times 12:01 AM / 8:59 PM / 11:59 PM', s.get('series_window') == w and s.get('start_at') == w['opens_at'] and s.get('end_at') == w['closes_at'], s.get('series_window'))
-    r = await own.post(f'{M}/series/{S}/fill'); await drain(); s2 = await SETS.find_one({'series_id': S, 'series_date': '2026-12-01'}) or {}
-    check('Fill days in order puts the next paper on the first free day (1 Dec)', r.status_code == 200 and J(r).get('placed') == 1 and len(s2.get('questions', [])) == 75, (r.status_code, r.text[:200]))
-    v = J(await own.get(f'{M}/series/{S}')); got = {x['date']: x['paper']['title'] for x in v['slots'] if x['paper']}; check('Master day list shows both days', set(got) == {'2026-12-01', '2026-12-05'}, got)
-    old = J(await own.get('/api/studio/all-india-jee')); check('the older series endpoint agrees', {x['date'] for x in old.get('slots', []) if x.get('set_id')} == {'2026-12-01', '2026-12-05'}, [x['date'] for x in old.get('slots', []) if x.get('set_id')])
-    pub = J(await anon.get('/api/series/all-india-jee')); d5 = next(x for x in pub['slots'] if x['date'] == '2026-12-05')
+    w = live_series.window('2026-12-11'); check('it keeps the JEE times 12:01 AM / 8:59 PM / 11:59 PM', s.get('series_window') == w and s.get('start_at') == w['opens_at'] and s.get('end_at') == w['closes_at'], s.get('series_window'))
+    r = await own.post(f'{M}/series/{S}/fill'); await drain(); s2 = await SETS.find_one({'series_id': S, 'series_date': '2026-12-09'}) or {}
+    check('Fill days in order puts the next paper on the first free day (9 Dec)', r.status_code == 200 and J(r).get('placed') == 1 and len(s2.get('questions', [])) == 75, (r.status_code, r.text[:200]))
+    v = J(await own.get(f'{M}/series/{S}')); got = {x['date']: x['paper']['title'] for x in v['slots'] if x['paper']}; check('Master day list shows both days', set(got) == {'2026-12-09', '2026-12-11'}, got)
+    old = J(await own.get('/api/studio/all-india-jee')); check('the older series endpoint agrees', {x['date'] for x in old.get('slots', []) if x.get('set_id')} == {'2026-12-09', '2026-12-11'}, [x['date'] for x in old.get('slots', []) if x.get('set_id')])
+    pub = J(await anon.get('/api/series/all-india-jee')); d5 = next(x for x in pub['slots'] if x['date'] == '2026-12-11')
     check('students do not see the paper before its day', d5['set_id'] is None and d5['ready'] is False and 'AITS1' not in str(pub), d5)
     r = await start(stu, s.get('id', 'x')); check('student cannot start it before its day', r.status_code in (404, 409), r.status_code)
     r = await own.post(f'{M}/series/{S}/unassign', json={'kind': 'set', 'id': s.get('id', 'x')}); back = [c for c in J(await own.get(f'{M}/series/{S}'))['candidates'] if c['id'] == s.get('id')]
@@ -55,7 +56,7 @@ async def main():
     r = await start(stu, s.get('id', 'x')); check('paper without a day is not startable', r.status_code in (404, 409), r.status_code)
     r = await own.post(f'{M}/series/{S}/assign', json={'kind': 'set', 'id': s.get('id', 'x'), 'date': '2026-12-10'}); s3 = await SETS.find_one({'id': s.get('id')}) or {}
     check('built paper takes a new day', r.status_code == 200 and s3.get('series_date') == '2026-12-10' and s3.get('series_id') == S and s3.get('start_at') == live_series.window('2026-12-10')['opens_at'], (r.status_code, r.text[:200]))
-    r = await own.post(f'{M}/series/{S}/assign', json={'kind': 'set', 'id': s.get('id', 'x'), 'date': '2026-11-30'}); check('day outside 1 Dec - 31 Jan refused 422', r.status_code == 422, r.status_code)
+    r = await own.post(f'{M}/series/{S}/assign', json={'kind': 'set', 'id': s.get('id', 'x'), 'date': '2026-11-30'}); check('day outside 9 Dec - 27 Jan refused 422', r.status_code == 422, r.status_code)
     r = await own.post(f'{M}/series/{S}/clear'); n = await SETS.count_documents({'series_id': S}); check('Free all future days', r.status_code == 200 and n == 0, (r.text[:150], n))
     check('no AI calls in whole run', H.AI_CALLS == {'ask': 0, 'solve': 0}, H.AI_CALLS)
 

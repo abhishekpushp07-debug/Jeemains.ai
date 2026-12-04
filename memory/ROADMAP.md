@@ -1,3 +1,15 @@
+## 2026-12-05: plan/plan12.md (SEO seo2.pdf + Matched "PYQ = our database") on the PREVIEW; the owner publishes
+- P0: owner publishes. Then on live:
+  - Within 15 minutes the 30 by-hand 2025 / 2026 PYQ "real papers" are set aside: `tejas_matched_papers` on=false, aside=database, and a `matched.pyq_to_database` audit. The deployer can read this.
+  - curl the 13 SEO URLs (raw HTML with title, H1, canonical and text).
+  - `/sitemap.xml` served as XML (the Cloudflare Worker could fall back to the app shell: check).
+  - Google Rich Results Test on `/` and `/jee-main/free-mock-tests`.
+- P0: the Yaad database (tejas_yaad_cards) does not exist on live yet. The 2:30 AM IST nightly refresh (no AI) builds it, or "Taaza karo" does. Matched against the whole database needs it.
+- P1: Android app builds the Score 200 tags fetch (docs/app_reply_v7/MESSAGE_FOR_APP.md) and is checked on a real phone.
+- P2 (platform, not code): a real HTTP 404 for unknown URLs needs Emergent's serving layer.
+- Superseded 5 Dec: "one Abhyaas on a past shift" below. The owner ruled that 2025 / 2026 PYQs are our database. Abhyaas and Rehearsal are out of the Matched menu, but their screens and records are kept.
+
+
 ## 2026-12-04: Last phase, Phase 1 DONE on the PREVIEW (not deployed). Record: `/app/memory/hc900/PHASE1_LAST.md`.
 - P0: owner publishes. With it, Solution and High Chance chapter-wise / coverage / Mere mocks are On for every student (owner's choice); Off one with a tap if anything is wrong.
 - P0 after publish: three clean 15-minute upkeep runs on live, with Yaad carry-on and the nightly refresh; first live Physics PDF 300/300/300 when the owner uploads it.

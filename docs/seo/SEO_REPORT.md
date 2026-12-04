@@ -74,3 +74,11 @@ Only what seo2.pdf asks. No API route, no database, no auth change. Nothing is l
    - Attempt, Student Choice, Misfire, Matched, Score 200, High Chance and Solution suites: 15 suites, all PASS.
    - Rapid Fire walk 16/16. App-first / Android doors 74/74. Login / account 19/19. Series walk 16/16. 2027 attempt walk 42/42.
 6. Rich Results Test: after the publish (see Phase 4).
+
+## Independent check (testing agent, /app/test_reports/iteration_331.json)
+- All 11 public URLs pass: one H1, unique titles, canonical, breadcrumbs, CTAs, A–D samples, FAQ, header / footer hubs, the Play
+  badge link, the not-found page with noindex, and no overflow at 390 / 340 px.
+- Its findings, fixed after it ran:
+  - og:image, og:type and twitter:card are now also set in the browser (they were only in the built HTML).
+  - The not-found page has an H1.
+- Left as they are (looks only): button heights in the hero row, and the light H1 weight on SEO pages.

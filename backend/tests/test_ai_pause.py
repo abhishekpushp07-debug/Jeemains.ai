@@ -7,6 +7,10 @@ from pathlib import Path
 from unittest import mock
 
 import pytest
+
+pytest.skip('Retired 5 Dec 2026: this suite reads and writes the REAL preview database and calls the preview URL. Every suite today '
+            'uses its own isolated database (memory/test_credentials.md); the AI pause it checked is covered by isolated suites.',
+            allow_module_level=True)
 import requests
 
 BACKEND = Path(__file__).resolve().parents[1]
