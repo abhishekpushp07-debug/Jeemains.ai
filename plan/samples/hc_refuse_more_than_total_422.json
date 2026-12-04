@@ -1,0 +1,41 @@
+{
+ "status": 422,
+ "body": {
+  "asked": {
+   "exam": "jee-main",
+   "mode": "weightage",
+   "chapters": [
+    {
+     "subject": "Physics",
+     "key": "kinematics"
+    },
+    {
+     "subject": "Physics",
+     "key": "gravitation"
+    }
+   ],
+   "total": 1,
+   "more": [
+    {
+     "subject": "Physics",
+     "key": "kinematics"
+    },
+    {
+     "subject": "Physics",
+     "key": "gravitation"
+    }
+   ]
+  },
+  "answer": {
+   "data": null,
+   "error": {
+    "code": "http_422",
+    "message": "\"Zyada ×2\" wale 2 chapters hain; is hisse mein kam se kam 2 sawaal chahiye."
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "e39f4247-c229-4081-83ae-389a4d769639"
+   }
+  }
+ }
+}

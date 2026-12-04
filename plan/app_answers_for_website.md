@@ -10,7 +10,8 @@ App वाली टीम के जवाब (आपके "6. App से म�
    - Website का saved AI solution।
    - साथ में website के tags, और Matched paper हो तो मिला हुआ JEE सवाल।
    - Solution खोलना app `POST /attempts/{id}/questions/{qid}/solution-open` से बताता है।
-   - High Chance live पर अभी बंद है (TEST account पर भी "jald aa raha hai"), इसलिए उसका submitted test बन नहीं सका। Result page हर paper के लिए एक ही है: एक submitted chapter test के Solution page की तस्वीरें app project में `plan/shots/` में हैं।
+   - High Chance के submitted test (TEST …4282, "High chance · Physics · 30 Q · 4 Dec") के Solution page की तस्वीरें app project में `plan/shots/hc_5_solution_top.jpeg` और `hc_6_solution_more_1..5.jpeg` में हैं। एक chapter test की भी: `5_solution_top.jpeg`, `6_solution_more_*.jpeg`।
+   - उस High Chance mock के Q1 पर AI solution का खाना "The AI solution for this question is being prepared" दिखा: High Chance के सवालों के saved AI solutions शायद अभी नहीं हैं।
 
 2. Picture: एक-एक करके, pack में नहीं।
    - रास्ता: `/attempts/{id}/questions/{qid}/asset/{question|solution|piece}/{n}`, साथ में `score_version` और `format=webp` जा सकते हैं।
@@ -40,6 +41,11 @@ App वाली टीम के जवाब (आपके "6. App से म�
 6. Website: हाँ, app का server live jeelive.ai को ही बुलाता है। नए रास्ते live पर आने के बाद ही app में चलेंगे। इसलिए High Chance chapter-wise को जल्दी live पर डालें, switch Off के साथ, ताकि app उसे TEST account पर मिला सके।
 
 7. Test account और phone: TEST accounts 9000004281 और 9000004282। जाँच preview में 390 और 340 चौड़ी screens पर, और owner के Android phone पर नए build के साथ। Switches पहले "सिर्फ़ test account" पर, इन्हीं दोनों पर।
+
+App ने live पर (TEST …4282) देखा, आपके लिए:
+- Bank: Maths 291 कहता है, पर chapters और coverage 286 (without_chapter 0)। 5 सवालों का फ़र्क़।
+- Chapter-wise review में `total` 76 या ज़्यादा पर generic English "Request fields or values do not match this operation's contract." आता है। Random door जैसा Hinglish "Ek mock mein 75 se zyada sawaal nahi ho sakte." दें। (App ख़ुद 75 से ज़्यादा नहीं भेजेगा।)
+- Chapter-wise के doors (open, chapters, review, my-mocks, coverage) live पर चल रहे हैं; app का पूरा नक्शा app project में `plan/high_chance_chapterwise_map.md` में है।
 
 आपका क्रम ठीक है: पहले Chemistry और Maths की PDFs की जाँच, फिर "मेरे mocks", फिर Solution का Phase 6। App की पूरी माँग की list app वाले project में `plan/app_requirements_for_website.md` में है।
 ---

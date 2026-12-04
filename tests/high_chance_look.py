@@ -5,11 +5,14 @@ website's part that does not exist yet. TEST account A only (never the owner's).
 
 What the browser changes, and nothing else:
   - GET /api/high-chance/bank (our own server's answer to the phone): played as closed, one subject open, all open,
-    small, a low top, not answering; `look` = our server's real answer (the owner's preview with made-up questions).
+    small, a low top, not answering; `look` = the owner's preview with made-up questions (`look` + `sample`), `look_live` =
+    the owner's preview of the website's real bank (`look` only), both played by the browser since the website's doors
+    went live (4 Dec 2026): before that `look` was our server's real answer.
   - GET /api/high-chance/questions/<subject>: 100 made-up questions a subject, each with a chapter.
   - POST /api/jl/high-chance/papers (door 3): never reaches the website. The browser keeps what the app asked and
     answers 422 with a sentence, 404, or 200 with the id of a real chapter test (its page opens; nothing is started).
-    In the `look` part the ask really goes to jeelive.ai, which has no such door (404 on 29 Nov 2026) and makes nothing.
+    In the `look` part the browser answers 404, as the website did before its door existed (it now makes real papers,
+    so the test never lets an ask through).
 Every other write to the website and to /api/rf (but the sign-in and the pass) is stopped in the browser.
 Nothing is written anywhere."""
 import asyncio
@@ -43,7 +46,8 @@ def bank_of(p, c, m, top=75):
             "max_questions": top, "max_minutes": 180, "minutes": {"Physics": 2.4, "Chemistry": 1.6, "Mathematics": 3.2}, "marks": {"correct": 4, "wrong": -1}}
 
 
-BANKS = {"closed": bank_of(0, 0, 0), "physics": bank_of(100, 0, 0), "open": bank_of(100, 100, 100), "small": bank_of(25, 10, 25), "three": bank_of(100, 100, 100, 3)}
+BANKS = {"closed": bank_of(0, 0, 0), "physics": bank_of(100, 0, 0), "open": bank_of(100, 100, 100), "small": bank_of(25, 10, 25), "three": bank_of(100, 100, 100, 3),
+         "look": {**bank_of(12, 12, 12), "look": True, "sample": True}, "look_live": {**bank_of(300, 286, 291), "look": True}}
 LISTS = {slug: {"subject": name, "total": 100, "items": [{"id": f"hcq-{slug[:3]}-{i:03d}", "n": i, "type": "integer" if i % 5 == 0 else "mcq",
                                                           "text": f"{name} ka sawaal {i}: agar $x = {i}$ ho to $x^2$ kya hoga?", "stem": [], "chapter": CHAPTERS[(i - 1) % 4]}
                                                          for i in range(1, 101)]} for name, slug in SUBJECTS}
@@ -101,8 +105,6 @@ async def setup(ctx):
 
     async def bank(route):
         S["bank_calls"] += 1
-        if S["play"] == "look":  # our server's answer as it is
-            await route.fallback(); return
         if S["play"] == "down":
             await route.fulfill(status=503, content_type="application/json", body='{"detail":"The website is not answering right now. Please try again in a moment."}'); return
         await route.fulfill(status=200, content_type="application/json", body=json.dumps(BANKS[S["play"]]))
@@ -111,15 +113,11 @@ async def setup(ctx):
     async def questions(route):
         slug = route.request.url.split("/questions/")[1].split("?")[0]
         S["q_calls"].append(slug)
-        if S["play"] == "look":
-            await route.fallback(); return
         await route.fulfill(status=200, content_type="application/json", body=json.dumps(LISTS[slug]))
     await ctx.route(re.compile(r".*/api/high-chance/questions/.*"), questions)
 
     async def papers(route):  # door 3: the browser is the website here
         S["asks"].append(json.loads(route.request.post_data or "{}"))
-        if S["play"] == "look":  # the real website answers
-            await route.continue_(); return
         status, body = S["answers"].pop(0) if S["answers"] else (500, {"detail": "no answer planned"})
         await route.fulfill(status=status, content_type="application/json", body=json.dumps(body))
     await ctx.route(re.compile(r".*/api/jl/high-chance/papers(\?.*)?$"), papers)
@@ -171,7 +169,7 @@ async def closed(page):
     check("closed: the button is as tall as Misfire's 'Naya mock banao' (about 106)", box and 100 <= box["height"] <= 124, box)
     check("closed: the button says 'Jald aa raha hai'", await text(page, "jee-high-chance-soon") == "JALD AA RAHA HAI")
     ids = await page.evaluate("() => [...document.querySelectorAll('[data-testid^=\"exam-destination-\"]')].map(e => e.dataset.testid.replace('exam-destination-', '')).filter(t => !/-(title|description|badge|ribbon|chip|badge-label)$/.test(t))")
-    check("closed: six boxes in order, then the history line; nothing else", ids == BOXES + ["history"], ids)
+    check("closed: six boxes in order, then the history line and 'Mere High chance mocks'; nothing else", ids == BOXES + ["history", "high-chance-mine"], ids)
     r = [await page.locator(tid(f"exam-destination-{b}")).bounding_box() for b in BOXES]
     rows = [(r[0], r[1]), (r[2], r[3]), (r[4], r[5])]
     check("closed: two by three: each pair side by side, the same size, the rows one under the other",
@@ -465,8 +463,8 @@ async def down(page):
 
 
 async def look(page):
-    """The owner's look on the preview: our own server opens the page with made-up questions, and says so."""
-    S.update(asks=[], q_calls=[])
+    """The owner's look on the preview: the page opens with made-up questions, and says so."""
+    S.update(asks=[], q_calls=[], answers=[(404, {"detail": "Not Found"})])
     await go(page, "look")
     check("look: marked PREVIEW, with its switch", await shown(page, "jee-hc-look", 15000) and (await text(page, "jee-hc-look")).startswith("PREVIEW: namoone ke sawaal.") and "Khula" in await text(page, "jee-hc-preview"), await text(page, "jee-hc-look"))
     check("look: the page is open", await count(page, "jee-high-chance-soon") == 0 and await bands(page) == BANDS, (await count(page, "jee-high-chance-soon"), await bands(page)))
@@ -487,13 +485,18 @@ async def look(page):
     check("look: the sheet says a real ask goes to jeelive.ai and no paper is made yet", (await text(page, "jee-hc-sheet-look")).startswith("PREVIEW:") and "paper nahi banega" in await text(page, "jee-hc-sheet-look"), await text(page, "jee-hc-sheet-look"))
     check("look: the made-up bank has 12 a subject: the sheet stops at 36", await text(page, "jee-hc-count-value") == "30" and [await count(page, f"jee-hc-count-quick-{n}") for n in (30, 45)] == [1, 0])
     await page.click(tid("jee-hc-make"))
-    check("look: the website is really asked and has no such door; said plainly", await shown(page, "jee-hc-error", 40000) and (await text(page, "jee-hc-error")).startswith(CLOSED), await text(page, "jee-hc-error"))
-    check("look: one real ask, and no paper's page opened", len(S["asks"]) == 1 and S["asks"][0].get("mode") == "random" and "/set/" not in page.url, (len(S["asks"]), page.url))
+    check("look: a missing door is said plainly", await shown(page, "jee-hc-error", 40000) and (await text(page, "jee-hc-error")).startswith(CLOSED), await text(page, "jee-hc-error"))
+    check("look: one ask (answered by the browser), and no paper's page opened", len(S["asks"]) == 1 and S["asks"][0].get("mode") == "random" and "/set/" not in page.url, (len(S["asks"]), page.url))
     await page.screenshot(path=f"/tmp/shots/hc_look_sheet_{W}.jpg", type="jpeg", quality=40)
     await go(page, "look", "/high-chance/physics", "hc-hero")
     check("look: a subject's page is marked PREVIEW, 12 made-up questions", (await text(page, "hc-look")).startswith("PREVIEW: namoone ke sawaal.") and await text(page, "hc-hero-title") == "Physics · 12 sawaal", await text(page, "hc-hero-title"))
     await page.click(tid("hc-way-pick"))
-    check("look: our server's own list comes, each question with its chapter", await shown(page, "hc-q-hc-sample-phys-01-chapter", 30000) and await text(page, "hc-q-hc-sample-phys-01-chapter") == "KINEMATICS", await text(page, "hc-q-hc-sample-phys-01-chapter"))
+    check("look: the list comes, each question with its chapter", await shown(page, "hc-q-hcq-phy-001-chapter", 30000) and await text(page, "hc-q-hcq-phy-001-chapter") == "KINEMATICS", await text(page, "hc-q-hcq-phy-001-chapter"))
+    await go(page, "look_live")
+    check("look live: the website's real bank, PREVIEW switch without 'namoone'", (await text(page, "jee-hc-look")).startswith("PREVIEW: yeh switch sirf aapko dikhta hai.") and "Khula" in await text(page, "jee-hc-preview"), await text(page, "jee-hc-look"))
+    check("look live: the page is open, the bands stay", await count(page, "jee-high-chance-soon") == 0 and await bands(page) == BANDS)
+    await page.click(tid("jee-high-chance"))
+    check("look live: the sheet opens with no PREVIEW note", await shown(page, "jee-hc-make", 5000) and await count(page, "jee-hc-sheet-look") == 0)
     await page.screenshot(path=f"/tmp/shots/hc_look_pick_{W}.jpg", type="jpeg", quality=40)
 
 

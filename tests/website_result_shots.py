@@ -6,12 +6,15 @@ import asyncio, os
 from playwright.async_api import async_playwright
 
 BASE = [l.split("=", 1)[1].strip().strip('"').rstrip("/") for l in open("/app/frontend/.env") if l.startswith("EXPO_PUBLIC_BACKEND_URL=")][0]
+import sys
+ATTEMPT = sys.argv[1] if len(sys.argv) > 1 else "1768dbea-8d8d-429e-958e-784b2c57b8e8"
+PRE = sys.argv[2] if len(sys.argv) > 2 else ""
 OUT = "/app/plan/shots"
 tid = lambda t: f'[data-testid="{t}"]'
 writes, errors = [], []
 
 async def shot(page, name):
-    await page.screenshot(path=f"{OUT}/{name}.jpeg", quality=60, type="jpeg")
+    await page.screenshot(path=f"{OUT}/{PRE}{name}.jpeg", quality=60, type="jpeg")
     print("shot", name, flush=True)
 
 async def main():
@@ -30,8 +33,11 @@ async def main():
             await page.wait_for_selector(tid("entry-continue-button") + ':not([aria-disabled="true"])', timeout=45000)
             await page.click(tid("entry-continue-button"))
             await page.wait_for_selector(tid("home-tile-score200"), timeout=60000)
-            await page.goto(BASE + "/result/1768dbea-8d8d-429e-958e-784b2c57b8e8")
-            await page.wait_for_selector(tid("result-tab-solutions"), timeout=90000)
+            await page.goto(BASE + "/result/" + ATTEMPT)
+            await page.wait_for_selector(f'{tid("result-tab-solutions")}, {tid("share-gate-later")}', timeout=90000)
+            if await page.locator(tid("share-gate-later")).count():
+                await page.click(tid("share-gate-later"))
+                await page.wait_for_selector(tid("result-tab-solutions"), timeout=60000)
             await asyncio.sleep(3)
             await page.click(tid("result-tab-solutions"))
             await page.wait_for_selector(tid("solution-card"), timeout=60000)

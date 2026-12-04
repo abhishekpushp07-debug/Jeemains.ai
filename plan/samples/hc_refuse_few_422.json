@@ -1,0 +1,31 @@
+{
+ "status": 422,
+ "body": {
+  "asked": {
+   "exam": "jee-main",
+   "mode": "weightage",
+   "chapters": [
+    {
+     "subject": "Physics",
+     "key": "kinematics"
+    },
+    {
+     "subject": "Physics",
+     "key": "gravitation"
+    }
+   ],
+   "total": 29
+  },
+  "answer": {
+   "data": null,
+   "error": {
+    "code": "http_422",
+    "message": "Chune hue chapters mein itne sawaal nahi hain (28). Ginti kam karo ya aur chapters chuno."
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "74909bfc-9ccb-4d1a-9ebd-a3ff306b17e3"
+   }
+  }
+ }
+}

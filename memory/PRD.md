@@ -9,6 +9,12 @@
 6. Take care of everything; do not rush; make it perfect.
 7. (2 Dec 2026, "sabse important golden rule") Answers to the owner: short and to the point, no wasted words.
 
+## While waiting for the website (4 Dec 2026)
+- **High Chance is LIVE on the website** (bank P 300 / C 286 / M 291; chapter-wise switch open for the TEST account). The app opened by itself. Chapter-wise doors mapped in `plan/high_chance_chapterwise_map.md` (+ real samples `plan/samples/hc_*.json`); app screens not built yet.
+- Website answers doc `plan/app_answers_for_website.md` (corrected) + shots `plan/shots/` (a real High Chance mock on TEST …4282, attempt 46fc90a3).
+- Matched pipeline readiness: `backend/tests/test_matched_pipeline_ready.py` 3/3 (inside-`items` details kept; phones unchanged).
+- `tests/high_chance_look.py` updated, 122/122 at 390 + 340; its `look` part no longer lets any ask reach jeelive.ai (the live door now makes real papers).
+
 ## High Chance boxes renamed to 300 + baby-pink band (4 Dec 2026, preview only)
 - Owner: "100 nahi 300" → PHY 300 / CHEM 300 / MATHS 300 (`BOX` in src/highchance/api.ts). "High chance ko proper baby pink band me likho teeno icon pr" → GridItem `ribbonTone: "pink"` (HomeParts) and the three boxes always carry "HIGH CHANCE"; closed boxes still say "jald aa raha hai" on tap.
 - Checks: high_chance_look 110/116 at 390 + 340 (6 older fails, not this change), home_grid_look 14/14.

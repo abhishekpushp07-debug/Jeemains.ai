@@ -1,0 +1,34 @@
+{
+ "status": 422,
+ "body": {
+  "asked": {
+   "exam": "jee-main",
+   "mode": "weightage",
+   "chapters": [
+    {
+     "subject": "Physics",
+     "key": "kinematics"
+    },
+    {
+     "subject": "Physics",
+     "key": "gravitation"
+    }
+   ],
+   "counts": {
+    "Physics": 2,
+    "Chemistry": 2
+   }
+  },
+  "answer": {
+   "data": null,
+   "error": {
+    "code": "http_422",
+    "message": "Chemistry ka koi chapter nahi chuna."
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "21e292c5-ea79-49ee-8858-658b0e046da9"
+   }
+  }
+ }
+}
