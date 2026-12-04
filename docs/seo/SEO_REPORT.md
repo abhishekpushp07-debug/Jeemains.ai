@@ -82,3 +82,22 @@ Only what seo2.pdf asks. No API route, no database, no auth change. Nothing is l
   - og:image, og:type and twitter:card are now also set in the browser (they were only in the built HTML).
   - The not-found page has an H1.
 - Left as they are (looks only): button heights in the hero row, and the light H1 weight on SEO pages.
+
+
+## Gap from the SEO agent (2026-12-04): home canonical / og:url and noindex for every visitor
+- Live check before the change (read-only curl): known bots (Googlebot, Bingbot, WhatsApp, Facebook, X, LinkedIn, Telegram,
+  Slack, Discord, DuckDuckGo, Apple, Yandex) get the platform's rendered HTML, which already had them. A plain browser or tool
+  got the raw build/index.html: no canonical, no og:url, no robots on "/" or on any unknown URL. The 13 SEO pages were fine.
+- Why: build/index.html is both "/" and the host's answer to every unknown address, so one file serves both.
+- Done in scripts/prerender.js:
+  - build/index.html now carries `<link rel="canonical" href="https://jeelive.ai/">` and `og:url` = https://jeelive.ai/.
+  - A tiny first script in its <head> runs before the app: on any address that is not one of the 13 pages it removes the
+    canonical and og:url and adds `<meta name="robots" content="noindex, nofollow">` (the same rule as RouteHead).
+  - Checked in a real browser with the app's JavaScript blocked (only the static HTML and that script): "/" and "/?utm=x" keep
+    the home canonical and og:url, no noindex; an unknown address gets noindex with no canonical / og:url; the SEO pages keep
+    their own canonical. Live after the next publish.
+  - A client that runs no JavaScript at all (and is not a known bot) still reads home's canonical on an unknown URL: the URL is
+    then folded into home, not indexed on its own. No static file can tell the two apart on this host.
+- Real HTTP 404: NOT POSSIBLE from the app (deployer, 2026-12-04). The Worker falls back to index.html with 200 for every path
+  that has no file; a build/404.html, _headers, _redirects, routes.json or not_found_handling file is not read. It needs an
+  Emergent Worker change (a per-app not-found rule or a list of app route prefixes).

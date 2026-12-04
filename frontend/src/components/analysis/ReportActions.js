@@ -9,11 +9,12 @@ const save = (blob, name) => {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 };
 
-export function ReportActions({ id, an }) {
+export function useReportFiles(id, an) {
   const [busy, setBusy] = useState('');
-  const day = new Date((an.submitted_at || 0) * 1000).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-  const name = `JEELIVE_${(an.title || 'Mock').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60) || 'Mock'}_${day}`;
-  const query = an.score_version && an.score_version !== 'original' ? '?score_version=' + encodeURIComponent(an.score_version) : '';
+  const named = () => {
+    const day = new Date((an.submitted_at || 0) * 1000).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    return `JEELIVE_${(an.title || 'Mock').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60) || 'Mock'}_${day}`;
+  };
   const fetchFile = async path => {
     const res = await fetchWithSession(path);
     if (!res.ok) throw new Error('File abhi nahi ban paayi. Thodi der mein dobara try karo.');
@@ -23,15 +24,36 @@ export function ReportActions({ id, an }) {
     setBusy(kind);
     try { await work(); } catch (e) { if (e.name !== 'AbortError') toast.error(e.message); } finally { setBusy(''); }
   };
-  const report = () => run('pdf', async () => save(await fetchFile(`/attempts/${id}/analysis/report.pdf${query}`), name + '.pdf'));
+  const report = () => run('pdf', async () => {
+    const query = an.score_version && an.score_version !== 'original' ? '?score_version=' + encodeURIComponent(an.score_version) : '';
+    save(await fetchFile(`/attempts/${id}/analysis/report.pdf${query}`), named() + '.pdf');
+  });
   const share = () => run('png', async () => {
+    const name = named();
     const file = new File([await fetchFile(`/attempts/${id}/analysis/share.png`)], name + '.png', { type: 'image/png' });
     const o = an.overview;
     if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: an.title, text: `Mera Score ${o.score}/${o.maximum} · JEELIVE.AI` });
     else { save(file, file.name); toast.success('Scorecard download ho gaya. Ab WhatsApp par bhej sakte ho.'); }
   });
-  return <>
-    <button type="button" className="btn btn-secondary" data-testid="a2-download-report" disabled={!!busy} onClick={report}>{busy === 'pdf' ? <Loader2 size={16} className="spin" /> : <Download size={16} />} Analysis report</button>
-    <button type="button" className="btn btn-secondary" data-testid="a2-share-scorecard" disabled={!!busy} onClick={share}>{busy === 'png' ? <Loader2 size={16} className="spin" /> : <Share2 size={16} />} Scorecard share</button>
-  </>;
+  return { busy, report, share };
+}
+
+const Gate = () => <svg className="a2-report-gate" viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke="#F3C969" strokeOpacity=".42" strokeWidth="1.4">
+  <path d="M18 108V40h124v68M18 40l8-12h108l8 12M30 28V18h100v10M44 18l6-8h60l6 8"/><path d="M56 108V72a24 24 0 0148 0v36"/>
+  <path d="M28 52h18v56M114 108V52h18M28 64h18M114 64h18M62 40v-6h36v6M68 52h24"/></g></svg>;
+
+// The app's report card (5 Dec): crimson with a double gold edge, a PDF badge, India Gate lines and a gold download button.
+export function ReportCard({ files }) {
+  const { busy, report } = files;
+  return <button type="button" className="a2-report d6-face" data-testid="a2-download-report" disabled={!!busy} onClick={report} aria-label="Report download: poora analysis ek PDF mein">
+    <span className="a2-report-pdf" aria-hidden="true"><b>PDF</b></span>
+    <span className="a2-report-text"><strong>Report download</strong><small>Poora analysis ek PDF mein</small></span>
+    <Gate />
+    <span className="a2-report-go" aria-hidden="true">{busy === 'pdf' ? <Loader2 size={20} className="spin" /> : <Download size={20} />}</span>
+  </button>;
+}
+
+export function ReportActions({ files }) {
+  const { busy, share } = files;
+  return <button type="button" className="btn btn-secondary" data-testid="a2-share-scorecard" disabled={!!busy} onClick={share}>{busy === 'png' ? <Loader2 size={16} className="spin" /> : <Share2 size={16} />} Scorecard share</button>;
 }

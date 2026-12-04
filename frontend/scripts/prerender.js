@@ -4,7 +4,9 @@
  * - a page drawn by SeoPage: the same markup as SeoPage in #seo-shell before #root; it shows at first paint and SeoPage removes it
  *   once React has drawn the same page (CSS keeps #root hidden while the shell is there, so nothing flashes);
  * - a page with its own screen (home, privacy, series, rank): a plain text block inside #root, hidden at once when JavaScript runs.
- * build/sitemap.xml lists only these pages. A failure here never fails the build: the site then ships exactly as before. */
+ * build/sitemap.xml lists only these pages. A failure here never fails the build: the site then ships exactly as before.
+ * build/index.html (home) is also the host's answer to every unknown address: it carries home's canonical / og:url for clients
+ * without JavaScript, and a tiny first script in <head> removes them and adds noindex on any address that is not one of these pages. */
 const fs = require('fs');
 const path = require('path');
 
@@ -47,13 +49,13 @@ function structured(p) {
 }
 
 function head(p) {
-  const url = abs(p.path), shared = p.path === '/';   // build/index.html also answers every other address: no canonical / og:url there
+  const url = abs(p.path);
   return [
-    shared ? '' : `<link rel="canonical" href="${esc(url)}"/>`,
+    `<link rel="canonical" href="${esc(url)}"/>`,
     `<meta property="og:title" content="${esc(p.title)}"/>`,
     `<meta property="og:description" content="${esc(p.description)}"/>`,
     `<meta property="og:type" content="website"/>`,
-    shared ? '' : `<meta property="og:url" content="${esc(url)}"/>`,
+    `<meta property="og:url" content="${esc(url)}"/>`,
     `<meta property="og:image" content="${esc(site.origin + site.image)}"/>`,
     `<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>`,
     `<meta property="og:image:alt" content="${esc(site.imageAlt)}"/>`,
@@ -110,10 +112,15 @@ function plain(p) {
   return `<div class="seo-static" data-seo-static="${esc(p.path)}">${h.join('')}</div>`;
 }
 
+// only in build/index.html, which also answers unknown addresses: off a listed page, no canonical / og:url and noindex (as RouteHead)
+const guard = () => `<script>(function(){var k=${JSON.stringify(SEO.pages.map(x => x.path))},p=location.pathname.replace(/\\/+$/,'')||'/';`
+  + `if(k.indexOf(p)>-1)return;var h=document.head;['link[rel="canonical"]','meta[property="og:url"]'].forEach(function(s){var e=h.querySelector(s);if(e)e.remove()});`
+  + `var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';h.appendChild(m)})();</script>`;
+
 function render(base, p) {
   let html = base.replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>`);
   html = html.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(p.description)}"/>`);
-  html = html.replace('</head>', head(p) + '</head>');
+  html = html.replace('</head>', head(p) + (p.path === '/' ? guard() : '') + '</head>');
   return p.component ? html.replace('<div id="root"></div>', `<div id="root">${plain(p)}</div>`)
     : html.replace('<div id="root"></div>', `${shell(p)}<div id="root"></div>`);
 }

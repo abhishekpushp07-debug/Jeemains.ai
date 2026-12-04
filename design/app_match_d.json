@@ -1,0 +1,400 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "name": "JEELIVE App-Match Deep Redesign Blueprint (app_match_d)",
+  "version": "1.0.0",
+  "project": "JEELIVE.AI / JLive Mobile App Visual Match",
+  "device_profile": {
+    "viewport_target": "390px (iPhone 12-16 / High-DPI Android baseline)",
+    "target_platform": "Ultra-lightweight React web app matching Jeelive Native Android App",
+    "font_family": "Figtree, system-ui, -apple-system, sans-serif",
+    "performance_constraint": "GPU compositor-only animations (transform / opacity), zero layout thrashing, low-power mode friendly, prefers-reduced-motion respected"
+  },
+  "owner_principles": {
+    "core_directive": "Deeply match the mobile app screenshots provided by owner. Every track/exam wears its specific theme deeply inside. Dynamic light travels along length and breadth of cards. Glossy diagonal sheen corner-to-corner with complementary boundary colors. Ultra fast, ultra efficient, world's lightest, isolated pockets.",
+    "pocket_isolation": "Each pocket uses strictly isolated BEM / utility class prefixes (d1-, d2-, d3-, d4-, d5-, d6-) so editing or loading one pocket never disturbs another."
+  },
+  "pockets": {
+    "D1_SCORE_200_HUB": {
+      "pocket_id": "D1",
+      "target_screen": "/score-200 (Hub and Track Cards)",
+      "scope": "Score 200 Hub page containing WingFire, Bloodline, and the new BITSAT 'Beyond JEE' card, plus deep-themed track entrance links.",
+      "prefix": "d1-s200",
+      "cards": [
+        {
+          "id": "wingfire",
+          "title": "WINGFIRE",
+          "subtitle": "TARGET 220+ · SPEED & ACCURACY",
+          "badge": "140+ TESTS",
+          "theme_name": "WingFire Crimson Obsidian",
+          "palette": {
+            "fill_base": "#0F0406",
+            "fill_gradient": "linear-gradient(145deg, #1C060B 0%, #0F0406 55%, #24080F 100%)",
+            "border_color": "rgba(229, 22, 42, 0.45)",
+            "border_glow": "rgba(229, 22, 42, 0.25)",
+            "accent_primary": "#E5162A",
+            "accent_secondary": "#FF8E98",
+            "text_primary": "#FFFFFF",
+            "text_muted": "#D2C3C8"
+          },
+          "shape": {
+            "border_radius": "24px",
+            "folder_tab_notch": "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)",
+            "corner_cut": "bottom-left 12px cut bevel"
+          }
+        },
+        {
+          "id": "bloodline",
+          "title": "BLOODLINE",
+          "subtitle": "TARGET 260+ · HARD & EXTREME ONLY",
+          "badge": "ELITE AITS",
+          "theme_name": "Bloodline Ruby Flame",
+          "palette": {
+            "fill_base": "#140407",
+            "fill_gradient": "linear-gradient(145deg, #28050D 0%, #140407 50%, #380712 100%)",
+            "border_color": "rgba(255, 45, 63, 0.55)",
+            "border_glow": "rgba(255, 45, 63, 0.35)",
+            "accent_primary": "#FF2D3F",
+            "accent_secondary": "#FFB3BA",
+            "text_primary": "#FFFFFF",
+            "text_muted": "#E5D0D5"
+          },
+          "shape": {
+            "border_radius": "24px",
+            "folder_tab_notch": "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)",
+            "corner_cut": "bottom-left 12px cut bevel"
+          }
+        },
+        {
+          "id": "bitsat_all_in_one",
+          "title": "BITSAT · ALL-IN-ONE",
+          "kicker": "— Beyond JEE",
+          "subtitle": "Full syllabus test series / PYQs / Chapter-wise",
+          "badge": "129 tests · 5 subjects",
+          "chips": [
+            {"label": "129 tests", "bg": "rgba(6, 182, 212, 0.15)", "text": "#22D3EE", "border": "rgba(34, 211, 238, 0.3)"},
+            {"label": "5 subjects", "bg": "rgba(59, 130, 246, 0.15)", "text": "#60A5FA", "border": "rgba(96, 165, 250, 0.3)"}
+          ],
+          "theme_name": "Deep Space Cyan / Aqua Complement",
+          "palette": {
+            "fill_base": "#040D1A",
+            "fill_gradient": "linear-gradient(145deg, #071933 0%, #030A14 60%, #0A2247 100%)",
+            "border_color": "rgba(34, 211, 238, 0.4)",
+            "border_glow": "rgba(6, 182, 212, 0.28)",
+            "accent_primary": "#06B6D4",
+            "accent_secondary": "#22D3EE",
+            "arrow_color": "#22D3EE",
+            "text_primary": "#FFFFFF",
+            "text_muted": "#94A3B8"
+          },
+          "shape": {
+            "border_radius": "24px",
+            "folder_tab_notch": "polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%)",
+            "corner_cut": "bottom-left 12px cut bevel"
+          }
+        }
+      ],
+      "specs_390px": {
+        "card_padding": "18px 20px",
+        "card_gap": "14px",
+        "title_size": "20px",
+        "title_weight": 800,
+        "subtitle_size": "13px",
+        "kicker_size": "11px",
+        "kicker_letter_spacing": "0.18em",
+        "arrow_size": "20px"
+      }
+    },
+    "D2_BITSAT_THEME": {
+      "pocket_id": "D2",
+      "target_screen": "/exams/bitsat and all inner sub-routes (/exams/bitsat/full, /exams/bitsat/pyq, etc.)",
+      "scope": "Comprehensive deep-blue and electric cyan theme for BITSAT tests, test cards, filters, and subject breakdowns.",
+      "prefix": "d2-bitsat",
+      "palette": {
+        "page_bg": "#030811",
+        "card_surface": "#071224",
+        "card_surface_hover": "#0C1D38",
+        "card_border": "rgba(34, 211, 238, 0.22)",
+        "card_border_active": "rgba(34, 211, 238, 0.65)",
+        "ink_primary": "#F8FAFC",
+        "ink_muted": "#94A3B8",
+        "ink_accent": "#22D3EE",
+        "glow_aqua": "rgba(6, 182, 212, 0.35)",
+        "button_primary_gradient": "linear-gradient(180deg, #06B6D4 0%, #0891B2 100%)",
+        "button_primary_border": "#0891B2",
+        "button_primary_text": "#030A14",
+        "badge_cyan": {
+          "bg": "rgba(6, 182, 212, 0.12)",
+          "text": "#22D3EE",
+          "border": "rgba(34, 211, 238, 0.32)"
+        },
+        "badge_blue": {
+          "bg": "rgba(59, 130, 246, 0.12)",
+          "text": "#60A5FA",
+          "border": "rgba(96, 165, 250, 0.32)"
+        }
+      },
+      "typography": {
+        "hero_heading": "clamp(24px, 6vw, 32px)",
+        "sub_kicker": "11px",
+        "card_title": "17px",
+        "stat_number": "22px"
+      },
+      "inner_tab_bar": {
+        "container_bg": "rgba(7, 18, 36, 0.8)",
+        "active_pill_bg": "#22D3EE",
+        "active_pill_text": "#030A14",
+        "inactive_pill_text": "#94A3B8"
+      }
+    },
+    "D3_HOME_MISFIRE_AND_HUB": {
+      "pocket_id": "D3",
+      "target_screen": "Home (/)",
+      "scope": "The flagship Misfire card, practice tiles, 'For You' circular icon row, and Dream College meter.",
+      "prefix": "d3-home",
+      "misfire_card": {
+        "title": "MISFIRE",
+        "title_gradient": "linear-gradient(180deg, #FFE885 0%, #F59E0B 100%)",
+        "title_shadow": "0 2px 10px rgba(245, 158, 11, 0.45)",
+        "title_font_weight": 900,
+        "title_letter_spacing": "0.12em",
+        "card_bg": "linear-gradient(135deg, #1C0308 0%, #450A13 40%, #150205 100%)",
+        "card_border": "rgba(239, 68, 68, 0.45)",
+        "card_box_shadow": "0 20px 40px -15px rgba(220, 38, 38, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2)",
+        "pills": {
+          "open_status": {
+            "label": "N OPEN",
+            "bg": "rgba(245, 158, 11, 0.2)",
+            "text": "#FCD34D",
+            "border": "rgba(245, 158, 11, 0.4)"
+          },
+          "subject_chips": {
+            "bg": "rgba(255, 255, 255, 0.12)",
+            "text": "#FFFFFF",
+            "border": "rgba(255, 255, 255, 0.22)"
+          }
+        },
+        "border_light_effect": "d6-running-light-crimson (dotted/sheen traveling around card perimeter)",
+        "diagonal_gloss": "d6-diagonal-gloss"
+      },
+      "practice_tiles": {
+        "bg": "linear-gradient(180deg, #FFFFFF 0%, #F7F7FA 100%)",
+        "bg_dark": "linear-gradient(180deg, #161114 0%, #0E0A0C 100%)",
+        "border": "#E5E5EB",
+        "border_dark": "rgba(255, 255, 255, 0.1)",
+        "radius": "22px",
+        "icon_circle_size": "52px"
+      },
+      "for_you_row": {
+        "item_size": "72px",
+        "badge_pill": "background: #0B0B0F; color: #FFF; font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 999px;"
+      },
+      "dream_college_meter": {
+        "card_bg": "#0E0507",
+        "border": "rgba(229, 22, 42, 0.25)",
+        "glow": "rgba(229, 22, 42, 0.3)"
+      }
+    },
+    "D4_MY_TESTS_PROFILE": {
+      "pocket_id": "D4",
+      "target_screen": "My Tests (/profile)",
+      "scope": "Order and colors of the 3 primary tabs, exam chips, kind chips with counts, and results cards with SCORED badge.",
+      "prefix": "d4-mytests",
+      "tabs_order_and_colors": [
+        {
+          "index": 0,
+          "id": "completed",
+          "label": "Completed",
+          "color_family": "baby_pink",
+          "active_bg": "#FCE8EC",
+          "active_text": "#BE123C",
+          "active_border": "#F43F5E",
+          "badge_bg": "rgba(244, 63, 94, 0.15)",
+          "badge_text": "#E11D48",
+          "dark_active_bg": "rgba(244, 63, 94, 0.18)",
+          "dark_active_text": "#FDA4AF",
+          "dark_active_border": "#FB7185"
+        },
+        {
+          "index": 1,
+          "id": "in_progress",
+          "label": "In progress",
+          "color_family": "warm_yellow",
+          "active_bg": "#FEF3C7",
+          "active_text": "#B45309",
+          "active_border": "#F59E0B",
+          "badge_bg": "rgba(245, 158, 11, 0.15)",
+          "badge_text": "#D97706",
+          "dark_active_bg": "rgba(245, 158, 11, 0.18)",
+          "dark_active_text": "#FDE68A",
+          "dark_active_border": "#FBBF24"
+        },
+        {
+          "index": 2,
+          "id": "saved",
+          "label": "Saved",
+          "color_family": "electric_blue",
+          "active_bg": "#E0E7FF",
+          "active_text": "#3730A3",
+          "active_border": "#6366F1",
+          "badge_bg": "rgba(99, 102, 241, 0.15)",
+          "badge_text": "#4F46E5",
+          "dark_active_bg": "rgba(99, 102, 241, 0.18)",
+          "dark_active_text": "#C7D2FE",
+          "dark_active_border": "#818CF8"
+        }
+      ],
+      "kind_chips": [
+        {"id": "all", "label": "Sab", "count": 9},
+        {"id": "score200", "label": "Score200", "count": 2},
+        {"id": "student_choice", "label": "Student Choice", "count": 3},
+        {"id": "pyq", "label": "PYQ", "count": 3}
+      ],
+      "result_cards": {
+        "scored_badge": {
+          "label": "SCORED",
+          "bg": "rgba(14, 124, 69, 0.15)",
+          "text": "#0E7C45",
+          "border": "rgba(14, 124, 69, 0.35)",
+          "dark_bg": "rgba(110, 231, 176, 0.15)",
+          "dark_text": "#6EE7B0"
+        },
+        "open_result_pill": {
+          "label": "Open result ›",
+          "bg": "#E5162A",
+          "text": "#FFFFFF",
+          "border": "transparent",
+          "padding": "6px 14px",
+          "border_radius": "999px"
+        }
+      }
+    },
+    "D5_RESULT_PAGE_TOP": {
+      "pocket_id": "D5",
+      "target_screen": "Result Top & Header (/test/:id/result, Wing Fire Mock 22 Analysis)",
+      "scope": "Compact header, scrolling row of tabs, glossy PDF report download card, side-by-side action buttons, full-width red solutions button, and original score card.",
+      "prefix": "d5-result",
+      "compact_header": {
+        "exam_tag": "JEE MAIN · RESULT",
+        "exam_tag_color": "#FF8E98",
+        "exam_tag_size": "11px",
+        "exam_tag_weight": 800,
+        "paper_name": "Wing Fire Mock 22",
+        "paper_name_size": "18px",
+        "back_circle_size": "38px"
+      },
+      "horizontal_tabs": {
+        "style": "overflow-x: auto, flex-nowrap, no-scrollbar, gap 8px",
+        "active_indicator": "solid pill with high contrast border"
+      },
+      "pdf_report_card": {
+        "title": "Report download",
+        "subtitle": "Poora analysis ek PDF mein",
+        "badge_text": "PDF",
+        "theme": "Dark Crimson Glossy with Gold Border Accent",
+        "bg_gradient": "linear-gradient(135deg, #24050B 0%, #120205 60%, #350810 100%)",
+        "border_color": "rgba(245, 158, 11, 0.5)",
+        "download_circle": {
+          "size": "44px",
+          "bg": "linear-gradient(180deg, #F59E0B 0%, #D97706 100%)",
+          "icon_color": "#120205"
+        },
+        "diagonal_gloss": true
+      },
+      "action_buttons": {
+        "side_by_side": {
+          "share_button": {
+            "label": "Share",
+            "bg": "var(--surface-alt)",
+            "border": "var(--line)",
+            "text": "var(--ink)",
+            "radius": "999px",
+            "height": "46px"
+          },
+          "retry_weak_button": {
+            "label": "Galat + chhode dobara",
+            "bg": "rgba(229, 22, 42, 0.08)",
+            "border": "rgba(229, 22, 42, 0.25)",
+            "text": "#E5162A",
+            "radius": "999px",
+            "height": "46px"
+          }
+        },
+        "full_width_solutions": {
+          "label": "Solutions dekho ›",
+          "bg": "linear-gradient(180deg, #E5162A 0%, #CC0D20 100%)",
+          "text": "#FFFFFF",
+          "radius": "999px",
+          "height": "52px",
+          "font_weight": 800,
+          "box_shadow": "0 10px 24px -10px rgba(229, 22, 42, 0.75)"
+        }
+      },
+      "score_card": {
+        "original_pill": {
+          "label": "ORIGINAL",
+          "bg": "rgba(255, 255, 255, 0.12)",
+          "text": "#FFFFFF",
+          "border": "rgba(255, 255, 255, 0.24)",
+          "size": "10px"
+        }
+      }
+    },
+    "D6_LIGHT_SYSTEM": {
+      "pocket_id": "D6",
+      "target_screen": "Global Reusable Architecture",
+      "scope": "Hardware-accelerated boundary light runner + diagonal gloss sweep with zero layout recalculation and strict prefers-reduced-motion safety.",
+      "prefix": "d6-light",
+      "mechanics": {
+        "boundary_runner": {
+          "dom_approach": "Single pseudo-element (::before / ::after) with conic-gradient masked by border-box or rotating transform.",
+          "property_animated": "transform: rotate(0deg) to rotate(360deg)",
+          "duration": "4.5s",
+          "timing_function": "linear",
+          "iteration_count": "infinite",
+          "will_change": "transform",
+          "compositor_thread_only": true,
+          "color_variants": {
+            "crimson": "conic-gradient(from 0deg, transparent 0deg, transparent 300deg, rgba(255, 45, 63, 0.2) 320deg, #FF2D3F 340deg, #FFE4E7 360deg)",
+            "gold": "conic-gradient(from 0deg, transparent 0deg, transparent 300deg, rgba(245, 158, 11, 0.2) 320deg, #F59E0B 340deg, #FFFBEB 360deg)",
+            "aqua": "conic-gradient(from 0deg, transparent 0deg, transparent 300deg, rgba(6, 182, 212, 0.2) 320deg, #06B6D4 340deg, #ECFEFF 360deg)"
+          }
+        },
+        "diagonal_gloss_sweep": {
+          "dom_approach": "Overlay linear-gradient angled at 115 degrees sweeping from top-left to bottom-right.",
+          "property_animated": "transform: translate3d(-100%, -100%, 0) to translate3d(200%, 200%, 0)",
+          "duration": "5s",
+          "delay": "1.5s",
+          "timing_function": "cubic-bezier(0.16, 1, 0.3, 1)",
+          "iteration_count": "infinite",
+          "compositor_thread_only": true,
+          "color_sheen": "linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.08) 48%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.08) 52%, transparent 60%)"
+        }
+      },
+      "css_classes": {
+        "runner_base": "d6-runner-container relative overflow-hidden isolate",
+        "runner_crimson": "d6-runner-crimson",
+        "runner_gold": "d6-runner-gold",
+        "runner_aqua": "d6-runner-aqua",
+        "gloss_sweep": "d6-gloss-sweep"
+      },
+      "reduced_motion": {
+        "media_query": "@media (prefers-reduced-motion: reduce)",
+        "rule": ".d6-runner-container::before, .d6-gloss-sweep::after { animation: none !important; opacity: 0.15; transform: none !important; }"
+      }
+    }
+  },
+  "implementation_contract_for_builder": {
+    "file_destinations": {
+      "app_match_styles": "/app/frontend/src/app-match-d.css",
+      "app_theme_import": "/app/frontend/src/app-theme.css (include @import './app-match-d.css';)"
+    },
+    "data_testids_preservation": "All existing testids (e.g. s200-*, test-*, profile-*, result-*) MUST remain untouched.",
+    "testing_verification_checklist": [
+      "Mobile 390px viewport check: No sideways scroll on /score-200, /exams/bitsat, /, /profile, /test/:id/result",
+      "BITSAT card shows '— Beyond JEE', 'BITSAT · ALL-IN-ONE', '129 tests', '5 subjects', and aqua arrow",
+      "Completed tab is baby pink, In progress is warm yellow, Saved is electric blue with colored boundary lines",
+      "Misfire card shines with red gloss, golden MISFIRE word, and boundary light runner",
+      "Result top displays compact header, PDF download card with gold download button, and 'Galat + chhode dobara' button"
+    ]
+  }
+}

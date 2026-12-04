@@ -42,8 +42,10 @@ async def home(u=Depends(current)):
     for s in SERIES:
         b = await P.bank_of(s)
         live = bool(b.get('live'))
+        ids = [m['paper_id'] async for m in col('mocks').find({'series': s, 'status': 'live'}, {'paper_id': 1})] if live else []
+        done = len(await attempts.distinct('set_id', {'user_id': u['id'], 'set_id': {'$in': ids}, 'status': 'completed', 'mode': {'$ne': 'preview'}})) if ids else 0
         rows.append({'series': s, 'name': P.NAME[s], 'tag': P.TAG[s], 'live': live, 'weightage_on': live and bool(b.get('weightage_on')),
-                     'mocks': await col('mocks').count_documents({'series': s, 'status': 'live'}) if live else 0})
+                     'mocks': len(ids), 'done': done})   # done: this student's finished original mocks (the app's "1/24 done")
     return {'series': rows}
 
 

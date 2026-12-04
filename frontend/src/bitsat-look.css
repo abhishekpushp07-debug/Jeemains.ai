@@ -1,0 +1,55 @@
+/* D2 BITSAT look (owner, 5 Dec: BITSAT ke andar bhi wahi theme): the hub's BITSAT card colours carried into BITSAT's own pages
+   (main page, sections, results). Scoped to .xb-bitsat only; JEE Main and every other page keep their look.
+   Navy page, aqua accents, a two-colour edge (aqua with a coral corner), a glossy diagonal and a light sweep that only moves (transform). */
+html .xb-bitsat{
+ --background:212 80% 6%; --foreground:0 0% 100%; --card:212 75% 10%; --card-foreground:0 0% 100%; --popover:212 75% 10%; --popover-foreground:0 0% 100%;
+ --primary:187 100% 74%; --primary-foreground:205 90% 9%; --secondary:212 60% 14%; --secondary-foreground:0 0% 100%; --muted:212 50% 14%; --muted-foreground:205 30% 72%;
+ --accent:200 60% 16%; --accent-foreground:0 0% 100%; --border:200 50% 22%; --input:200 50% 26%; --ring:187 100% 74%;
+ --page:#020c1a; --surface-page:#020c1a; --surface-alt:#06203a; --surface-card:#051a31; --card-alt:#06203a;
+ --ink:#FFFFFF; --text:#EAF6FF; --text-muted:#9FB9CC; --text-muted-2:#82A0B5; --line:rgba(124,242,255,.18);
+ --blue:#7CF2FF; --brand-text:#7CF2FF; --brand-hover:#A8F7FF; --brand-active:#4FD9EA; --brand-soft:rgba(124,242,255,.10); --brand-line:rgba(124,242,255,.42); --focus-ring:#7CF2FF; --on-brand:#032033;
+ --ui-blue:#7CF2FF; --ui-red:#FF9F6E; --ui-cyan:#7CF2FF; --ui-green:#6FF0C0; --ui-amber:#FFC46E;
+ --exam-accent:#7CF2FF; --exam-line:rgba(124,242,255,.25);
+ --xb-face:linear-gradient(115deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,0) 38%),linear-gradient(150deg,#062544 0%,#041a31 55%,#03142a 100%);
+ --xb-edge:linear-gradient(135deg,#8FF3FF 0%,#2B8FC4 34%,#0B3150 62%,#FF9F6E 100%);
+ position:relative; isolation:isolate; color:var(--text); background:#020c1a; min-height:calc(100dvh - 64px);
+ box-shadow:0 0 0 100vmax #020c1a; clip-path:inset(0 -100vmax);
+}
+html .xb-bitsat :is(.jeelive-tabs [role='tab'].jeelive-tab[data-state='active'],.exam-destinations a[aria-current='page']){background:linear-gradient(180deg,#9DF7FF,#4FD9EA);color:#032033;border-color:#4FD9EA;box-shadow:0 8px 18px -10px rgba(79,217,234,.6)}
+html .xb-bitsat :is(h1,h2,h3){color:#FFFFFF}
+html .xb-bitsat .eyebrow{color:#7CF2FF}
+html .xb-bitsat :is(.exam-breadcrumbs,.exam-breadcrumbs a){color:#9FB9CC}
+
+/* cards: glossy navy face inside a two-colour edge */
+html .xb-bitsat :is(.exam-choice-card,.set-card,.exam-row,.exam-history-row,.test-library-card,.exam-library-row,.pyq-paper-card){
+ position:relative; overflow:hidden; isolation:isolate; color:#EAF6FF;
+ border:1px solid transparent; background:var(--xb-face) padding-box,var(--xb-edge) border-box;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 36px -24px rgba(0,0,0,.85)}
+html .xb-bitsat :is(.exam-choice-card,.set-card,.exam-row,.exam-history-row)::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.13) 50%,transparent 100%);transform:translateX(0) skewX(-16deg);
+ animation:xb-sweep 7s ease-in-out 1.2s infinite;will-change:transform}
+html .xb-bitsat :is(.exam-choice-card,.set-card,.exam-row,.exam-history-row)>*{position:relative;z-index:1}
+@keyframes xb-sweep{0%{transform:translateX(0) skewX(-16deg)}30%,100%{transform:translateX(420%) skewX(-16deg)}}
+html .xb-bitsat .exam-choice-link:hover .exam-choice-card,html .xb-bitsat :is(.set-card,.exam-row,.exam-history-row):hover{
+ box-shadow:0 0 0 1px rgba(124,242,255,.3),0 20px 40px -20px rgba(43,143,196,.65)}
+html .xb-bitsat .exam-choice-link:active .exam-choice-card{background:var(--xb-face) padding-box,var(--xb-edge) border-box}
+html .xb-bitsat .exam-choice-card :is(h2,h3){color:#FFFFFF}
+html .xb-bitsat :is(.exam-choice-card,.set-card,.exam-row,.exam-history-row) p{color:#9FB9CC}
+
+/* accents per card: aqua, mint, coral (all from the BITSAT card) */
+html .xb-bitsat .exam-choice-link,html .xb-bitsat .exam-choice-link[data-nav-tone]{--choice-accent:#7CF2FF}
+html .xb-bitsat .exam-choice-link[data-nav-tone='green']{--choice-accent:#6FF0C0}
+html .xb-bitsat .exam-choice-link[data-nav-tone='red']{--choice-accent:#FF9F6E}
+html .xb-bitsat .exam-choice-icon{background:rgba(124,242,255,.08);border:1px solid rgba(124,242,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+
+/* buttons and inputs */
+html .xb-bitsat .jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary),html .xb-bitsat .btn-primary{
+ background:linear-gradient(180deg,#9DF7FF,#4FD9EA);border-color:#4FD9EA;color:#032033;box-shadow:inset 0 1px rgba(255,255,255,.5),0 10px 22px -12px rgba(79,217,234,.6)}
+html .xb-bitsat .jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary):hover{background:linear-gradient(180deg,#B8FAFF,#6FE6F2);border-color:#6FE6F2;color:#032033}
+html .xb-bitsat .jeelive-button[data-ui-variant='outline']{background:rgba(124,242,255,.06);border-color:rgba(124,242,255,.35);color:#EAF6FF}
+html .xb-bitsat .jeelive-button[data-ui-variant='outline']:hover{background:rgba(124,242,255,.14);border-color:#7CF2FF;color:#FFFFFF}
+html .xb-bitsat :is(input,select,textarea,.exam-section-search){background-color:#041a31;color:#EAF6FF;border-color:rgba(124,242,255,.25)}
+html .xb-bitsat input::placeholder{color:#82A0B5}
+html .xb-bitsat .exam-section-search svg{color:#7CF2FF}
+html .xb-bitsat [class*='skeleton'],html .xb-bitsat .animate-pulse{background-color:rgba(124,242,255,.08)}
+@media (prefers-reduced-motion:reduce){html .xb-bitsat :is(.exam-choice-card,.set-card,.exam-row,.exam-history-row)::after{animation:none;opacity:0}}

@@ -33,7 +33,7 @@ export default function ExamSection({kind='chapters'}){
  const examName=exam?.name||'';
  function update(values){const next=new URLSearchParams(params);Object.entries(values).forEach(([k,v])=>v?next.set(k,String(v)):next.delete(k));setParams(next)}
  const shown=data?byClass(data.items,data.items.some(s=>s.class_level)?cls:''):[];
- return <div className="container page exam-section" data-testid={'exam-section-'+(chapters?'chapters':'mocks')}>
+ return <div className={'container page exam-section'+(examSlug==='bitsat'?' xb-bitsat':'')} data-testid={'exam-section-'+(chapters?'chapters':'mocks')}>
   {exam&&<ExamBreadcrumbs exam={exam} section={{label,to:base}} subject={subject}/>}
   <header className="exam-simple-heading"><span className="eyebrow" data-testid="exam-section-exam">{examName}</span><h1 data-testid="exam-section-title">{pickingSubject?'Choose a subject.':subject?subject:label}</h1><p data-testid="exam-section-description">{pickingSubject?'Start with one subject. Find your next chapter.':data?.section?.description||(chapters?'Pick a chapter. Check its rules, then begin.':'Only live tests in this section appear here.')}</p></header>
   {exam&&<ExamDestinations exam={exam}/>}

@@ -27,6 +27,26 @@ const FireArt=()=><svg className="s2-art" viewBox="0 0 390 290" preserveAspectRa
 
 export const Art=({series})=>series==='wingfire'?<FireArt/>:<BloodArt/>;
 
+// BITSAT (Beyond JEE): a glowing planet in two orbits, an arrow with a warm trail, a wave below; the app's card.
+export const BitsatArt=()=><svg className="s2-art" viewBox="0 0 390 230" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+ <defs>
+  <radialGradient id="s2p1" cx=".4" cy=".35" r=".7"><stop offset="0" stopColor="#ecfeff"/><stop offset=".35" stopColor="#67e8f9"/><stop offset="1" stopColor="#0e7490"/></radialGradient>
+  <radialGradient id="s2p2" r=".5"><stop offset="0" stopColor="#67e8f9" stopOpacity=".55"/><stop offset="1" stopColor="#67e8f9" stopOpacity="0"/></radialGradient>
+  <linearGradient id="s2p3" x1="0" x2="1"><stop offset="0" stopColor="#f97316" stopOpacity="0"/><stop offset="1" stopColor="#fdba74" stopOpacity=".9"/></linearGradient>
+  <linearGradient id="s2p4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38bdf8" stopOpacity=".35"/><stop offset="1" stopColor="#0369a1" stopOpacity=".05"/></linearGradient>
+ </defs>
+ <path d="M120 230 C210 196 300 176 390 150 L390 230 Z" fill="url(#s2p4)"/>
+ <circle cx="300" cy="86" r="62" fill="url(#s2p2)"/>
+ <circle cx="300" cy="86" r="30" fill="url(#s2p1)"/>
+ <ellipse cx="300" cy="86" rx="62" ry="20" transform="rotate(-24 300 86)" fill="none" stroke="#e0f7ff" strokeOpacity=".7" strokeWidth="1.6"/>
+ <ellipse cx="300" cy="86" rx="56" ry="22" transform="rotate(38 300 86)" fill="none" stroke="#e0f7ff" strokeOpacity=".55" strokeWidth="1.4"/>
+ <path d="M244 210 L262 176" stroke="url(#s2p3)" strokeWidth="6" strokeLinecap="round"/>
+ <path d="M262 176 L284 108" stroke="#f0fdff" strokeWidth="2.4" strokeLinecap="round"/>
+ <path d="M286 101 l-10 12 l12 2 Z" fill="#7cf2ff"/>
+ <path d="M338 42 l6 -8 l-2 7 l6 -2 l-7 9" fill="none" stroke="#bff6ff" strokeWidth="1.3"/>
+ <circle cx="350" cy="124" r="2.2" fill="#bff6ff"/><circle cx="318" cy="150" r="1.6" fill="#bff6ff" fillOpacity=".7"/>
+</svg>;
+
 export const WhyBox=({look,testId})=><div className="s2-shape" data-testid={testId}><div>
  <p className="s2-kick">— Why {look.name}</p><h2>{look.why}</h2><p>{look.text}</p>
 </div></div>;

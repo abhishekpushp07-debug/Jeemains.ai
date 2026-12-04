@@ -1,0 +1,18 @@
+/* D6 light system (owner, 5 Dec: "har jagah light chalta hai ... diagonal se us diagonal glossy ... complementary boundary colors").
+   .d6-edge: the element's padding is its edge, painted with --d6-border (two complementary colours); a light (.d6-ray) runs round
+   that edge. .d6-face: the card itself, laid over the edge; its ::after is one glossy sweep from corner to corner.
+   Only transform animates (compositor), nothing on layout or paint; prefers-reduced-motion keeps the colours and stops the motion. */
+.d6-edge{position:relative;isolation:isolate;overflow:hidden;padding:var(--d6-w,1.5px);background:var(--d6-border,rgba(255,255,255,.18))}
+.d6-ray{position:absolute;left:50%;top:50%;width:max(220%,560px);aspect-ratio:1;translate:-50% -50%;z-index:0;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 64%,var(--d6-ray,#fff) 80%,#fff 83%,transparent 92%);animation:d6-spin var(--d6-t,5s) linear infinite}
+.d6-face{position:relative;z-index:1;overflow:hidden;isolation:isolate}
+.d6-face::after{content:"";position:absolute;inset:-20% -60%;z-index:3;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 45%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.07) 55%,transparent 62%);
+  transform:translateX(-75%);animation:d6-gloss var(--d6-g,7s) cubic-bezier(.45,.05,.25,1) var(--d6-gd,1s) infinite}
+@keyframes d6-spin{to{transform:rotate(1turn)}}
+@keyframes d6-gloss{0%{transform:translateX(-75%)}28%,100%{transform:translateX(75%)}}
+@media (prefers-reduced-motion:reduce){.d6-ray{animation:none;opacity:.35}.d6-face::after{animation:none;opacity:0}}
+
+/* Home All India Series card: the app's two-colour edge, pink-red at the top running into amber at the foot (no new motion) */
+.feature-dark.series-feature{border:1.5px solid transparent;
+ background:var(--feature-bg) padding-box,linear-gradient(150deg,#FF5C7A 0%,#E3152C 30%,#7A0B1C 55%,#E0532A 80%,#F7B23B 100%) border-box}

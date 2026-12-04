@@ -13,7 +13,7 @@ import { Journey } from './Journey';
 import { QsByQs } from './QsByQs';
 import { CompareBody, ComparePicker } from './CompareBody';
 import { Leaderboard } from './Leaderboard';
-import { ReportActions } from './ReportActions';
+import { ReportActions, ReportCard, useReportFiles } from './ReportActions';
 import { RESULT, OUT_TONE, TagChip, mmss } from './parts';
 
 export const SECTIONS = [
@@ -67,6 +67,7 @@ export function AnalysisWorkspace({ id, state, onOpen, onSolutions, onRetry, ext
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const [drill, setDrill] = useState(null);
+  const files = useReportFiles(id, an);
   const top = useRef(null), touch = useRef(null);
   let stored = null;
   try { stored = localStorage.getItem(LAST); } catch {}
@@ -101,10 +102,11 @@ export function AnalysisWorkspace({ id, state, onOpen, onSolutions, onRetry, ext
   const toBoard = () => document.querySelector('[data-testid="a2-block-leaderboard"]')?.scrollIntoView({ block: 'start' });
   return (
     <div className="a2" data-testid="analysis2" ref={top}>
+      <ReportCard files={files} />
       <div className="a2-top" data-testid="a2-top-bar">
         <div><span className="a2-kicker">ANALYSIS · {at + 1} / {SECTIONS.length}{compare ? ' · COMPARATIVE' : ''}</span><h2 data-testid="a2-section-title">{label}</h2><p>{about}</p></div>
         <div className="a2-actions">
-          <ReportActions id={id} an={an} />
+          <ReportActions files={files} />
           {extra}
           {onRetry && <button type="button" className="btn btn-secondary" data-testid="a2-retry-mistakes" onClick={onRetry}><RotateCcw size={16} /> Galat + chhode dobara</button>}
           <button type="button" className="btn btn-primary" data-testid="a2-view-solutions" onClick={onSolutions}><BookOpen size={16} /> Solutions dekho</button>
