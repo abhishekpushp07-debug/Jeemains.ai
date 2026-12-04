@@ -97,6 +97,19 @@ async def start(set_id, actor):
     rid = 'A' + uuid.uuid4().hex[:16]
     if not await claim.find_one_and_update({'_id': 'abhyaas', 'active': None}, {'$set': {'active': rid, 'at': now()}}):
         return ((await claim.find_one({'_id': 'abhyaas'})) or {}).get('active'), False
+    try:
+        await _begin(rid, set_id, actor, p)
+    except Exception as e:
+        await end(rid, 'failed')   # a start that broke half-way frees the one-run lock (plan 1E.2 review)
+        await note(rid, 'Shuru nahi ho paya.')
+        if isinstance(e, KeyError):
+            raise ValueError('Yeh Abhyaas shuru nahi ho paya: shift ka ek sawaal Yaad mein nahi mila. Yaad mein "Taaza karo" dabakar dobara koshish kariye.') from None
+        raise
+    kick()
+    return rid, True
+
+
+async def _begin(rid, set_id, actor, p):
     title, qs, own = await _paper(set_id)
     t = now()
     await runs.insert_one({'_id': rid, 'set_id': set_id, 'title': title, 'date': datetime.fromtimestamp(t, BM.IST).date().isoformat(), 'status': 'running',
@@ -109,8 +122,6 @@ async def start(set_id, actor):
                      'format': 'numerical' if x.get('type') == 'integer' else 'mcq', 'card': c['_id'], 'seen': [], 'tries': 0, 'created_at': t,
                      'stage': 'queued' if st == 'done' else 'failed' if st == 'failed' else 'reading'})
     await reals.insert_many(rows)
-    kick()
-    return rid, True
 
 
 async def real(b):
@@ -201,6 +212,13 @@ async def drain():
         if token:
             await S.release('abhyaas', token)
         _state['running'] = False
+    if rid:
+        try:
+            nxt = ((await claim.find_one({'_id': 'abhyaas'})) or {}).get('active')
+            if nxt and nxt != rid:
+                kick()   # a run started while this one finished its last question (after "Roko") goes now, not at the next upkeep
+        except Exception:  # noqa: BLE001
+            log.exception('abhyaas: next run')
 
 
 def kick():

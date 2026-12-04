@@ -1,3 +1,12 @@
+## 2026-12-04: Last phase, Phase 1 DONE on the PREVIEW (not deployed). Record: `/app/memory/hc900/PHASE1_LAST.md`.
+- P0: owner publishes. With it, Solution and High Chance chapter-wise / coverage / Mere mocks are On for every student (owner's choice); Off one with a tap if anything is wrong.
+- P0 after publish: three clean 15-minute upkeep runs on live, with Yaad carry-on and the nightly refresh; first live Physics PDF 300/300/300 when the owner uploads it.
+- P1: owner presses "Padhai chalao" on live when ready to spend; then one Abhyaas on a past shift to judge the matches before trusting them.
+- Open (not this phase): the readiness check lists pre-existing hard deletes in the nightly integrity repair (integrity.py 208/223), the one-time staff cleanup (cohorts.py 93) and TTL indexes on tejas_events / tejas_analysis; change only on the owner's word. Old iteration 135/137 and test_ai_pause suites still fail in their own harnesses; not used by reg1e.
+- Phase 2 (app) and Phase 3 of plan/plan.md only when the owner says so.
+
+
+
 ## 2026-12-04: High Chance "Machine se kaato" + two buttons + Tag Bank DONE on the PREVIEW (not deployed). Record: `/app/memory/hc900/PHASE1_MACHINE.md`. After the owner's `deploy`: on live, Physics/Chemistry/Maths re-uploaded with "Machine se kaato", samajh-card checked, then the Tag Bank per subject (Dekho → Lagao). Next (only on the owner's yes): plan Phase 2 "Matched ki Yaad", Phase 3 "Matched poore database se"; old plan's "Mere mocks" screen (server door 31/31 done) and the Phase 5A owner page budget / inline repair stay open.
 
 

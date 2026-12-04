@@ -1,7 +1,7 @@
 {
-  "request": "POST /api/attempts/967f5f50-6e6a-4c9f-b130-7025275651c9/solution/close",
+  "request": "POST /api/attempts/7c72791b-6d90-49d6-a83a-ba6a39ee1d50/solution/close",
   "body": {
-    "question_id": "800be363-d6e2-5cc0-818b-ddcb7a6635f0"
+    "question_id": "76642317-e76b-5184-8610-fbe424835867"
   },
   "status": 200,
   "response": {
@@ -11,26 +11,26 @@
       "state": {
         "offered": true,
         "reason": "",
-        "server_now": 1796408638.674,
+        "server_now": 1796410138.511,
         "version": 2,
         "per_question_seconds": 600,
         "total_seconds": 17520,
-        "total_left": 17518.737,
+        "total_left": 17518.739,
         "open": null,
         "questions": {
-          "800be363-d6e2-5cc0-818b-ddcb7a6635f0": {
+          "76642317-e76b-5184-8610-fbe424835867": {
             "has": true,
             "locked": true,
             "seconds_used": 1.3,
             "time_over": false
           },
-          "260fe28c-bfcd-5153-8eed-6777268aa9a5": {
+          "4de8cf08-1130-5b2e-a2d2-a1612d2bf6b3": {
             "has": true,
             "locked": false,
             "seconds_used": 0,
             "time_over": false
           },
-          "45a2b944-72ab-52c6-bbde-f7f0603d7213": {
+          "ee4d9f74-fb84-59e4-bceb-e472d9f884df": {
             "has": true,
             "locked": false,
             "seconds_used": 0,
@@ -39,13 +39,13 @@
         }
       },
       "status": "active",
-      "deadline": 1796409118.544,
-      "server_now": 1796408638.674
+      "deadline": 1796410618.389,
+      "server_now": 1796410138.511
     },
     "error": null,
     "meta": {
       "api_version": "1",
-      "request_id": "ee3360d2-47b0-40d9-8e8f-31ee109d48f1"
+      "request_id": "8e540bf2-7556-4158-b9f0-b333c8e4f37d"
     }
   },
   "note": "Unused sheet time comes back: deadline = close time + paper time left at open."

@@ -34,7 +34,7 @@ async def walk(pw, size):
         await page.goto(BASE + '/super-admin/matched?tab=yaad')
         await page.get_by_test_id('matched-yaad').wait_for(timeout=30000)
         cost = await page.get_by_test_id('yaad-cost').inner_text()
-        say(f'{size}: Yaad: what is left to read and its finish ({cost[:60]})', 'Padhne ko kuch baaki nahi' in cost or 'AI calls padhne ke' in cost)
+        say(f'{size}: Yaad: what is left to read and its finish ({cost[:60]})', 'Padhne ko kuch baaki nahi' in cost or 'AI calls sirf padhne ke (shift milaane ke calls alag' in cost)
         say(f'{size}: Yaad: per section "AITS se 1"', 'AITS se 1' in await page.get_by_test_id('yaad-left-aits').inner_text())
         say(f'{size}: Yaad: its own daily AI limit (600)', await page.get_by_test_id('yaad-limit-calls').input_value() == '600')
         await shot(page, f'{size}_yaad')

@@ -125,3 +125,14 @@ his own saved choice always wins. Yaad "Padhai chalao" and "Abhyaas chalao" stay
     - missing source files now give the designed 503 `vault_unavailable` (the app retries) instead of an empty 200
   - Now 15/15. Get Ready code unchanged.
 - `ui_choice229`: "today 0 / 5" and "2 / 5" became "Roz ki koi had nahi" and "Aaj 2 paper bane" (the owner removed the daily limit, 30 Nov / 1 Dec).
+
+
+## 1E.2 End of Phase 1: DONE (4 Dec)
+- `tests/runners/reg1e.sh` (app_pack328 now before bank327, so app sample 34 stays): every backend suite passes; browser walks 47 / 67 / 42 / 35 / 30 / 46 / 65 / 63 at desk / 390 / 340.
+- Independent review: 3 findings, all fixed in `tejas/abhyaas.py` + 2 screens:
+  - a start that broke after taking the one-run lock left it stuck: now the run is marked failed and the lock freed (missing card -> clear 409)
+  - a run started right after "Roko" waited for the 15-minute upkeep: the old worker now starts it when it ends
+  - small: the Abhyaas result reloads every 15 s while running; Yaad's cost line says "sirf padhne ke (shift milaane ke calls alag, isi seema se)"
+- Review suite `tests/abhyaas_adv_t1_1e.py` 18/18 (added to reg1e); abhyaas1c4 32/32; bank327 29/29 (34 samples); abh_ui1c5 47/47.
+- Readiness check (read-only): five pre-existing items (integrity.py 208/223 hard deletes after archiving, cohorts.py 93 one-time staff cleanup, TTL on tejas_events / tejas_analysis). Not from this phase and live since 14 Nov; left for the owner.
+- 1E.1 (first live Physics PDF 300/300/300) waits for the owner's upload after publish.

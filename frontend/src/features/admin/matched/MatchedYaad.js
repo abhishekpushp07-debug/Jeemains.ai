@@ -18,7 +18,7 @@ const day=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numer
 function Cost({c}){
  if(!c)return null;
  if(!c.calls)return <p className="ch-muted" data-testid="yaad-cost">Padhne ko kuch baaki nahi.</p>;
- return <p className="ch-muted" data-testid="yaad-cost">Baaki: {c.left} card{c.figures?` (${c.figures} mein picture bhi)`:''} · ~{c.calls} AI calls padhne ke · Yaad ki roz ki seema {c.a_day} (aaj {c.today_left} bache) → <b data-testid="yaad-finish">{c.days?`lagbhag ${day(c.finish)} tak (${c.days} din aur)`:'aaj hi poora'}</b>, agar padhai chalti rahe. Shift matching ke calls bhi isi seema mein ginte hain. Din subah 5:30 baje badalta hai.</p>;
+ return <p className="ch-muted" data-testid="yaad-cost">Baaki: {c.left} card{c.figures?` (${c.figures} mein picture bhi)`:''} · ~{c.calls} AI calls sirf padhne ke (shift milaane ke calls alag, isi seema se) · Yaad ki roz ki seema {c.a_day} (aaj {c.today_left} bache) → <b data-testid="yaad-finish">{c.days?`lagbhag ${day(c.finish)} tak (${c.days} din aur)`:'aaj hi poora'}</b>, agar padhai chalti rahe. Shift matching ke calls bhi isi seema mein ginte hain. Din subah 5:30 baje badalta hai.</p>;
 }
 
 function Limits({d,onSaved}){

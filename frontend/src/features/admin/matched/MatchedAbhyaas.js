@@ -56,6 +56,8 @@ function Result({id,back}){
  const [v,setV]=useState(null),[error,setError]=useState('');
  const load=useCallback(()=>api('/admin/matched/abhyaas/run/'+id).then(x=>{setV(x);setError('');}).catch(e=>setError(e.message)),[id]);
  useEffect(()=>{load();},[load]);
+ const running=v?.status==='running';
+ useEffect(()=>{if(!running){return undefined;}const t=setInterval(load,15000);return()=>clearInterval(t);},[running,load]);
  if(error&&!v)return <ErrorBox error={error} retry={load}/>;
  if(!v)return wait;
  return <section data-testid="abhyaas-result">
