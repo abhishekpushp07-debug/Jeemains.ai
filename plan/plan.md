@@ -198,6 +198,7 @@ JEELIVE.AI is the JEE Main platform: tests, AITS, Student Choice, High Chance, S
 - **2E After release:** a weekly read of Solution opens, Matched publishes, upkeep runs and AI use. One pocket per problem found.
 
 ### Phase 3 (later, only on the owner's yes)
+Owner's yes (4 Dec): "I give you full authority over the project ... Take all the decisions." All five are built on the preview; record `memory/hc900/PHASE3_LAST.md`.
 - Upload safety for PDFs much larger than any tried so far (memory and storage).
 - Faster chapter-wise memory as student history grows.
 - Main-button contrast in dark mode.

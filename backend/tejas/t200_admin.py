@@ -24,7 +24,7 @@ class NewFile(Payload):
     series: Series
     role: Literal['pdf', 'text', 'xlsx']
     filename: str = Field(min_length=1, max_length=200)
-    size: int = Field(ge=1, le=S.MAX)
+    size: int = Field(ge=1, le=2**31)   # the 100 MB rule is t200_store.open_file's, with its own sentence
     sha256: str = Field(pattern=r'^[0-9a-f]{64}$')
 
 

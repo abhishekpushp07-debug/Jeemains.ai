@@ -14,7 +14,7 @@ from . import high_chance as HC
 from .auth import current
 from .choice import KEY, MINUTES, SHORT, SUBJECTS, TOP, minutes_for, papers
 from .choice_shuffle import take
-from .db import attempts
+from .db import attempts, db, now
 from .hc_chapters import table
 from .hc_switch import allowed
 from .hc_weight import share
@@ -26,6 +26,8 @@ CHANGED = 'Chune hue chapters ki ginti abhi badli hai. Nayi ginti dekh kar dobar
 NO_CHAPTER = '{s} ka koi chapter nahi chuna.'
 MIXED = 'Weightage mein sawaal khud nahi chunte, aur "Khud chuno" mein ginti ya "Zyada" nahi. Page dobara kholo.'
 NAMES = {'random': 'Random', 'pick': 'Subject', 'weightage': 'Weightage', 'chapter_pick': 'Khud chuno'}
+memory = db.tejas_hc_memory   # {_id: user id, seen: [[list question, when he last had it]], upto: newest start counted}: ids and times only
+SKEW = 120   # seconds read again around the last count: a start written a little late is never missed (a second count changes nothing)
 Subject = Literal['Physics', 'Chemistry', 'Mathematics']
 Key = Annotated[str, Field(min_length=1, max_length=120)]
 
@@ -82,19 +84,42 @@ async def gate(u, exam):
 
 
 async def seen_all(user_id):
-    """{list question: when he last had it} over ALL the High Chance mocks he started (made and never started does not count)."""
-    mine = {p['id']: [i['hc_id'] for i in p.get('items') or []]
-            async for p in papers.find({'user_id': user_id, 'test_kind': 'high_chance'}, {'_id': 0, 'id': 1, 'items.hc_id': 1})}
-    ids, started = list(mine), {}
+    """{list question: when he last had it} over ALL the High Chance mocks he started (made and never started does not count). Kept per
+    student and brought up to date from the attempts started since the last count (plan Phase 3: as fast at 500 mocks as at 5); the
+    same answer as reading every mock again. If his number of started attempts is not what the memory expects (one with an older time
+    came in, or one went away), everything is counted again once."""
+    m = await memory.find_one({'_id': user_id}) or {}
+    out = await _count(user_id, m)
+    return out if out is not None else await _count(user_id, {})
+
+
+async def _count(user_id, m):
+    out, upto = {h: at for h, at in m.get('seen') or []}, m.get('upto')
+    done = {tuple(x) for x in m.get('recent') or []}   # starts already counted inside the re-read window
+    started, read, new = {}, [], 0
+    async for a in attempts.find({'user_id': user_id, 'started_at': {'$gte': upto - SKEW} if upto is not None else {'$gt': 0}},
+                                 {'_id': 0, 'set_id': 1, 'started_at': 1}):
+        read.append((a.get('set_id'), a['started_at']))
+        if read[-1] in done:
+            continue
+        new += 1
+        if a.get('set_id') and isinstance(a['started_at'], (int, float)):
+            started[a['set_id']] = max(started.get(a['set_id'], 0), a['started_at'])
+    total = m.get('n', 0) + new
+    if m and await attempts.count_documents({'user_id': user_id, 'started_at': {'$gt': 0}}) != total:
+        return None
+    if not new:
+        return out
+    ids = list(started)
     for n in range(0, len(ids), 1000):
-        async for r in attempts.aggregate([{'$match': {'user_id': user_id, 'set_id': {'$in': ids[n:n + 1000]}}},
-                                           {'$group': {'_id': '$set_id', 'at': {'$max': '$started_at'}}}]):
-            started[r['_id']] = r['at']
-    out = {}
-    for pid, got in mine.items():
-        at = started.get(pid)
-        for h in got if at is not None else []:
-            out[h] = max(out.get(h, 0), at)
+        async for p in papers.find({'user_id': user_id, 'test_kind': 'high_chance', 'id': {'$in': ids[n:n + 1000]}}, {'_id': 0, 'id': 1, 'items.hc_id': 1}):
+            at = started[p['id']]
+            for i in p.get('items') or []:
+                if i.get('hc_id'):
+                    out[i['hc_id']] = max(out.get(i['hc_id'], 0), at)
+    top = max([upto or 0] + [at for _, at in read if isinstance(at, (int, float))])
+    await memory.update_one({'_id': user_id}, {'$set': {'seen': [[h, at] for h, at in out.items()], 'upto': top, 'n': total, 'at': now(),
+                                                        'recent': [[s, at] for s, at in read if isinstance(at, (int, float)) and at >= top - SKEW]}}, upsert=True)
     return out
 
 

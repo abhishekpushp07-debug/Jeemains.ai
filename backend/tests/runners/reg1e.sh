@@ -7,7 +7,8 @@ OUT=/root/p2/reg1e.log; : > "$OUT"
 for t in solution326 hc_cw320 hc_chapters319 bank_resume1b3 yaad_night1b4 yaad_cost1c1 yaad_limit1c2 abhyaas1c4 abhyaas_adv_t1_1e bank_list1d1 hc_day1d2 \
          solution_adv_t1_328 attempt_iso264 get_ready_iso189 choice_iso229 misfire_iso240 matched_iso246 matched_pairs_iso268 matched_students_iso290 \
          matched_held_iso301 matched_intake_iso266 matched_intake_adv_t1_267 storage_stuck_edge232 t200_iso306 chapter_time244 hc_cw320_t1 hc_cov321 \
-         hc_mine322 hc_chapters319_t1 hc_label324 hc_tagbank324 hc_fix328 hc_whole322 question_names256 question_names_edge258 app_pack328 bank327; do
+         hc_mine322 hc_chapters319_t1 hc_label324 hc_tagbank324 hc_fix328 hc_whole322 question_names256 question_names_edge258 app_pack328 bank327 \
+         t200_fill1e t200_limit_p3 sol_pdf_p3 hc_near_p3 hc_memory_p3 analysis_iso195 levels_iso271 high_chance_iso277; do
   echo "=== $t $(date -u +%T)" >> "$OUT"
   timeout 600 python -u "tests/$t.py" > "/root/p2/reg1e_$t.log" 2>&1
   echo "exit $? :: $(grep -E '^TOTAL [0-9]|[0-9]+/[0-9]+ passed|passed$|^RESULT|^OK|^ALL ' "/root/p2/reg1e_$t.log" | tail -n 1)" >> "$OUT"

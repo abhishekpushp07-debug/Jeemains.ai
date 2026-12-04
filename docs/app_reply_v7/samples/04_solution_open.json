@@ -1,14 +1,14 @@
 {
-  "request": "POST /api/attempts/7c72791b-6d90-49d6-a83a-ba6a39ee1d50/solution/open",
+  "request": "POST /api/attempts/8f05362f-1be2-4504-a57f-669f559aee0e/solution/open",
   "body": {
-    "question_id": "76642317-e76b-5184-8610-fbe424835867",
-    "request_key": "TEST4cd2f1a751914f61b7c178dfae6dbcb7"
+    "question_id": "00751efe-e972-56a2-9f77-ca4a34faa632",
+    "request_key": "TEST18f7a99f4ae8444ca2e4ebe98333c180"
   },
   "status": 200,
   "response": {
     "data": {
       "solution": {
-        "question_id": "76642317-e76b-5184-8610-fbe424835867",
+        "question_id": "00751efe-e972-56a2-9f77-ca4a34faa632",
         "type": "mcq",
         "answer": "B",
         "source_option_labels": {},
@@ -17,40 +17,40 @@
         "render_mode": "source",
         "solution_asset_count": 1,
         "pictures": [
-          "/api/attempts/7c72791b-6d90-49d6-a83a-ba6a39ee1d50/questions/76642317-e76b-5184-8610-fbe424835867/asset/solution/0"
+          "/api/attempts/8f05362f-1be2-4504-a57f-669f559aee0e/questions/00751efe-e972-56a2-9f77-ca4a34faa632/asset/solution/0"
         ],
         "ai_solution": null
       },
       "state": {
         "offered": true,
         "reason": "",
-        "server_now": 1796410137.25,
+        "server_now": 1796415167.075,
         "version": 1,
         "per_question_seconds": 600,
         "total_seconds": 17520,
         "total_left": 17520.0,
         "open": {
-          "question_id": "76642317-e76b-5184-8610-fbe424835867",
-          "opened_at": 1796410137.25,
-          "until": 1796410737.25,
+          "question_id": "00751efe-e972-56a2-9f77-ca4a34faa632",
+          "opened_at": 1796415167.075,
+          "until": 1796415767.075,
           "question_left": 600.0,
-          "paper_left": 479.87800002098083,
+          "paper_left": 479.88499999046326,
           "ends_paper": false
         },
         "questions": {
-          "76642317-e76b-5184-8610-fbe424835867": {
+          "00751efe-e972-56a2-9f77-ca4a34faa632": {
             "has": true,
             "locked": true,
             "seconds_used": 0.0,
             "time_over": false
           },
-          "4de8cf08-1130-5b2e-a2d2-a1612d2bf6b3": {
+          "a5291719-1bb2-5c69-a69e-1cb63300a1b6": {
             "has": true,
             "locked": false,
             "seconds_used": 0,
             "time_over": false
           },
-          "ee4d9f74-fb84-59e4-bceb-e472d9f884df": {
+          "b783f51c-1637-5e87-bb7c-efa702f603ff": {
             "has": true,
             "locked": false,
             "seconds_used": 0,
@@ -58,14 +58,14 @@
           }
         }
       },
-      "deadline": 1796411217.128,
-      "server_now": 1796410137.25,
+      "deadline": 1796416246.96,
+      "server_now": 1796415167.075,
       "duplicate": false
     },
     "error": null,
     "meta": {
       "api_version": "1",
-      "request_id": "6edf939c-167e-442e-93a9-81171bce62a6"
+      "request_id": "b6e7533e-4266-4bc4-82e1-9a93512dea89"
     }
   },
   "note": "Opening locks Q1 (answer stays as saved), stops the paper clock (deadline moves by the sheet time), the sheet gets up to 10 minutes."

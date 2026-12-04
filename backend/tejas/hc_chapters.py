@@ -1,7 +1,8 @@
 """High Chance 900, Phase 2: each subject's chapters, clean. One rule matches names (case and extra spaces never make a new chapter); an
 empty or made-up chapter ("Physics", "General") is "Chapter nahi diya"; a chapter-wise PDF's own chapter name counts for its questions that
 have none (read here, never written back); a chapter the owner gave (tags sheet) always wins. Built once per list revision. The near-name
-warning (punctuation, "&" / "and", word order, a letter or two apart in a long name; never p / s block, 1D / 2D, I / II) is for the owner only: it never changes a name."""
+warning (punctuation, "&" / "and", word order, a letter or two apart in a long name, Matrices / Matrix, a short form like SHM / Simple Harmonic
+Motion; never p / s block, 1D / 2D, I / II) is for the owner only: it never changes a name."""
 import re
 import time
 import unicodedata
@@ -33,9 +34,41 @@ def key_of(name):
     return None if not k or k in FAKE else k
 
 
-def words(k):
+def raw(k):
     s = unicodedata.normalize('NFKD', k).encode('ascii', 'ignore').decode().replace('&', ' and ')
-    return [w[:-1] if len(w) > 3 and w.endswith('s') else w for w in re.split(r'[^a-z0-9]+', s) if w and w not in SMALL]
+    return [w for w in re.split(r'[^a-z0-9]+', s) if w]
+
+
+def one(w):
+    """One form for a word and its plural: matrices / matrix, vertices / vertex, indices / index; else a plain plural s comes off."""
+    if len(w) > 5 and w.endswith('ices'):
+        return w[:-4] + 'ix'
+    if len(w) > 4 and w.endswith('ex'):
+        return w[:-2] + 'ix'
+    return w[:-1] if len(w) > 3 and w.endswith('s') else w
+
+
+def words(k):
+    return [one(w) for w in raw(k) if w not in SMALL]
+
+
+def short_form(a, b):
+    """SHM / Simple Harmonic Motion, AOD / Application of Derivatives, P & C / Permutations and Combinations: one side is a short form
+    (one word of 2-6 letters, or single letters) and its letters are the first letters of the other side's words."""
+    ta, tb = raw(a), raw(b)
+    for x, y in ((ta, tb), (tb, ta)):
+        big, full = [w for w in x if w not in SMALL], [w for w in y if w not in SMALL]
+        if not big or not all(w.isalpha() for w in big) or len(full) < 2 or not any(len(w) > 2 for w in full):
+            continue
+        if len(big) == 1 and 2 <= len(big[0]) <= 6:
+            s = big[0]
+        elif len(big) >= 2 and all(len(w) == 1 for w in big):
+            s = ''.join(big)
+        else:
+            continue
+        if s in (''.join(w[0] for w in y), ''.join(w[0] for w in full)):
+            return True
+    return False
 
 
 def loose(k):
@@ -68,6 +101,8 @@ def near(a, b):
     la, lb = ''.join(wa), ''.join(wb)
     if la == lb or sorted(wa) == sorted(wb):
         return bool(la)
+    if short_form(a, b):
+        return True
     ca, cb = Counter(wa), Counter(wb)
     if any(tiny(w) for w in (ca - cb) + (cb - ca)):
         return False

@@ -455,6 +455,11 @@ async def maintain(stop, finalize, ensure_grade, archive_publication):
     except Exception:  # noqa: BLE001  fenced like the line above
         logging.getLogger(__name__).warning('Abhyaas could not be started again; the next run tries.', exc_info=True)
     try:
+        from .t200_store import fill_tags
+        run_later(fill_tags, seconds=0)  # beside this run: a Score 200 bank applied before 1 Dec gets its type / skill tags from its own DNA file, once (no AI)
+    except Exception:  # noqa: BLE001  fenced like the line above
+        logging.getLogger(__name__).warning('Score 200 type / skill fill could not be started; the next run tries.', exc_info=True)
+    try:
         from .yaad_sync import nightly as yaad_night
         run_later(yaad_night, seconds=0)  # beside this run: once a night at about 2:30 AM India time Yaad takes in new questions (no AI)
     except Exception:  # noqa: BLE001  fenced like the line above

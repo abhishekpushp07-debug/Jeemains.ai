@@ -181,11 +181,34 @@ The same `GET /api/matched` list and `GET /api/matched/{shift_id}` (your pipelin
 Only questions visible on the website before that shift began are used. Hidden, deleted and TEST sources are never used, and neither is the
 shift's own paper. AITS shifts published the old way keep their old shape (no `headline`, no `locations`).
 
+## 4.5 Score 200 tags (Bloodline, Wing Fire): the app has to call the door
+Owner's report (4 Dec): "App tags nahi dikha rha." Live check (4 Dec, read-only): the door answers **200** with tags for Score 200 papers
+(for example `s200-bl-24-r1` and a Wing Fire weightage paper), the owner's "Tags students ko" switch is On, and every paper question is joined
+to its bank item (75/75). In 24 hours of live logs the app opened Score 200 papers and attempts but **never called this door** for an
+`s200-…` / `s200w-…` id. It did call it for a High Chance paper. So nothing reaches the screen.
+
+- Call `GET /api/question-tags/{paper_id}` (no sign-in needed) on the Score 200 result, review and solution screens.
+  - `paper_id` is the id the paper was opened with (`s200-bl-01-r1` style for an original mock, `s200w-…` for a Weightage Precised Mock).
+  - It is the attempt's `set_id`.
+  - One call per paper is enough; the website caches it for 60 s.
+- Reply: `{updated_at, questions: [{question_id, tags: {topic, subtopic, concept, type, skill, source}}]}`.
+  - `question_id` is the paper's own question id (the same `id` as in the attempt's questions).
+  - A field with nothing in it is not sent. Every value is at most 40 characters.
+- `404` means nothing to show (the switch is Off, or no question has a tag): show no chips and no error.
+- Show the chips under each question in this order: topic, subtopic, concept, type, skill, source. This is the order the website uses (`CHIP_ORDER`)
+  and the same look as AITS tags.
+- `type` (Question style) and `skill` (Concept / Reasoning / Calculation / Recall / Interpretation): the live banks were put in before
+  these two existed. After the website's next publish, the first 15-minute upkeep fills them from the banks' own DNA files (no AI). Until
+  then the reply has topic, subtopic, concept and source only, so do not wait for all six to show any.
+- Example (Bloodline Mock 01): `{"topic": "Thermodynamics", "subtopic": "Thermal processes", "concept": "Isothermal versus adiabatic paths",
+  "type": "Text-based MCQ", "skill": "Concept", "source": "Bloodline"}`
+
 ## 5. What the app builds
 1. Solution button + full-screen bottom sheet (sheet countdown, stopped paper clock, close), Get Ready rule card, read-only locked answer with
    working "Mark for review", the two new 409 codes handled apart from the revision conflict, `{"auto": true}` on the 00:00 submit with
    `not_yet_ended` handling, refetch on open / foreground resume / before auto-submit / after a refused save, and the result mark + filter.
 2. High Chance: chapter-wise screens, Mere mocks, coverage line, only when `chapterwise/open` is true.
 3. Matched: `headline`, up to 4 matches per question with `tag`, and the `locations` list ("Yeh sawaal yahan bhi hai").
+4. Score 200 tags: call `GET /api/question-tags/{paper_id}` on the Score 200 result / review / solution screens and show the chips (4.5).
 
 Test at 390 px and 340 px, then on the owner's Android phone with the new build, before the owner sets any switch to Everyone.

@@ -91,8 +91,10 @@ async def load(a, u, bg, version='original'):
     jod = await question_records.names_mark(a['series_id']) if a.get('series_id') else ''
     # The card's level (the owner's switches in Level aur Tags): '' while this paper's home is Off, and then nothing here differs from before.
     lvl = await card_levels.mark_for(a)
+    from .solution_rules import seen as seen_of
+    per, seen = seen_of(a)   # solution opened during the paper (fixed once it is submitted)
     floor = a.get('test_kind') == 'pyq' or a.get('exam') == 'BITSAT'   # owner, 30 Nov: no level yet = Medium on PYQ and BITSAT papers
-    mark = [ANALYSIS_VERSION, VERSION, klass['state'], klass.get('computed_at', 0), tl.get('count', 0), name, klass.get('included', True)] + (['jod:' + jod] if jod else []) + (['lvl:' + lvl] if lvl else []) + (['floor:1'] if floor else [])
+    mark = [ANALYSIS_VERSION, VERSION, klass['state'], klass.get('computed_at', 0), tl.get('count', 0), name, klass.get('included', True)] + (['jod:' + jod] if jod else []) + (['lvl:' + lvl] if lvl else []) + (['floor:1'] if floor else []) + ([f"sol:{seen['count']}"] if seen['count'] else [])
     hit = await cache.find_one({'_id': key, 'user_id': u['id'], 'mark': mark}, {'_id': 0, 'z': 1})
     if hit:
         return json.loads(zlib.decompress(hit['z'])), cid, key
@@ -116,6 +118,12 @@ async def load(a, u, bg, version='original'):
     cards = await card_levels.for_questions(a, result['questions']) if lvl else None   # a label for this analysis only: nothing is written into the paper or the attempt
     analysis = await run_in_threadpool(build_analysis, graded, result, stats, RULES, events, hints, klass, {'name': name}, cards, floor)
     analysis['set_id'] = a['set_id']   # the paper's tags door (/api/question-tags/<set_id>)
+    if seen['count']:   # plan Phase 3: "Solution dekha" in the analysis and its PDF; a paper without it stays exactly as before
+        locked = set((a.get('live_solution') or {}).get('locked') or [])
+        for q in analysis['questions']:
+            if q['id'] in locked:
+                q['solution_seen'], q['solution_seconds'] = True, per.get(q['id'], 0)
+        analysis['solution_seen'] = seen
     if stats and klass.get('ranked'):
         groups = (await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'groups.average.subjects': 1, 'groups.top10.subjects': 1, 'groups.topper.subjects': 1}) or {}).get('groups') or {}
         analysis['overview']['class_subjects'] = class_subjects(groups, stats['n'], RULES['compare']['min_finishers'])

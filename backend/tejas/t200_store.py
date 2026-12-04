@@ -4,6 +4,7 @@ Writes only tejas_t200_* and new tejas_files picture records; never a set, attem
 import asyncio
 import hashlib
 import io
+import logging
 import math
 import time
 import uuid
@@ -14,12 +15,13 @@ from pymongo import ReturnDocument, UpdateOne
 from starlette.concurrency import run_in_threadpool
 
 from .db import db, files, now
-from .t200_check import reconcile
+from .t200_check import reconcile, skill_of
 from .t200_machine import machine_cuts
-from .t200_meta import MetaError, read_meta
+from .t200_meta import MetaError, read_meta, tag
 from .t200_read import NAME, read_pdf
 
-CHUNK, LEASE, MAX = 4 * 2**20, 600, 120 * 2**20
+CHUNK, LEASE = 4 * 2**20, 600
+MAX = 100 * 2**20   # the main upload machine's own limit (book_pdf.LIMIT): it makes the second cut, so a bigger PDF could never be checked
 SERIES = ('bloodline', 'wingfire')
 ROLES = {'pdf': ('.pdf', 'Question bank PDF'), 'text': ('.txt', 'Wing Fire source text'), 'xlsx': ('.xlsx', 'Bloodline DNA workbook')}
 SCALE = 2.0
@@ -53,7 +55,7 @@ async def open_file(series, role, filename, size, sha, actor):
     if role == 'text' and series != 'wingfire' or role == 'xlsx' and series != 'bloodline':
         raise ValueError(f'{NAME[series]} ke saath yeh file nahi jaati.')
     if not 0 < size <= MAX:
-        raise ValueError('File 120 MB tak ki ho.')
+        raise ValueError('File 100 MB tak ki ho: sawaal kaatne wali machine isse bada PDF nahi kholti. PDF ki picture quality thodi kam karke dobara bhejiye.')
     fid = f'{series}-{role}-{sha[:24]}'
     doc = await col('files').find_one({'_id': fid})
     if not doc:
@@ -358,3 +360,40 @@ def png_size(png):
 
 def clock():
     return time.time()
+
+
+# ------------------------------------------------------------------ type and skill for a bank applied before the tags door (1 Dec)
+_filling = {'on': False}
+
+
+async def fill_tags():
+    """A bank put in with "Lagao" before 1 Dec has no question style / skill on its items, so the tags door shows no type / skill for it.
+    Once per DNA file, from the very file the bank was applied with (kept with the bank): only those two fields are set, only where they
+    are missing. No version, crop, mock or other field changes, no AI. The 15-minute upkeep calls it. Returns the items filled; never raises."""
+    if _filling['on']:
+        return 0
+    _filling['on'] = True
+    n = 0
+    try:
+        async for b in col('banks').find({'meta_file': {'$nin': [None, '']}}, {'meta_file': 1, 'tags_from': 1}):
+            if b.get('tags_from') != b['meta_file']:
+                try:
+                    n += await _fill(b)
+                except Exception:  # noqa: BLE001  the other bank still goes, the next upkeep run tries this one again
+                    logging.getLogger(__name__).warning('Score 200 %s: type / skill could not be filled; the next run tries.', b['_id'], exc_info=True)
+    finally:
+        _filling['on'] = False
+    return n
+
+
+async def _fill(b):
+    series, n = b['_id'], 0
+    if await col('items').count_documents({'series': series, 'style': {'$exists': False}}, limit=1):
+        mf, raw = await source_bytes(b['meta_file'])
+        recs = (await run_in_threadpool(read_meta, raw, mf['filename']))['items']
+        ops = [UpdateOne({'_id': x['_id'], 'style': {'$exists': False}}, {'$set': {'style': str(tag(r, 'Question style') or ''), 'skill': skill_of(r)}})
+               async for x in col('items').find({'series': series, 'style': {'$exists': False}}, {'qid': 1}) if (r := recs.get(x['qid']))]
+        for k in range(0, len(ops), 300):
+            n += (await col('items').bulk_write(ops[k:k + 300], ordered=False)).modified_count
+    await col('banks').update_one({'_id': series, 'meta_file': b['meta_file']}, {'$set': {'tags_from': b['meta_file'], 'tags_filled_at': now(), 'tags_filled': n}})
+    return n

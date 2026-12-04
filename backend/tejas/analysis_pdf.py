@@ -296,6 +296,12 @@ def render(an, notes=None):
     s.h2('Marks ka hisaab')
     s.stack([('Kamaye', led['earned'], GREEN), ('Galat mein reh gaye', led['left_wrong'], RED), ('Chhode mein reh gaye', led['left_skipped'], MUTE)])
     s.para(f"Negative mein kate: {led['negative']} marks. Net Score: {led['net']} / {led['maximum']}. Bina kisi galat jawab ke Score {led['no_negative']} hota.", 9.5)
+    seen = an.get('solution_seen') or {}
+    if seen.get('count'):
+        n = seen['count']
+        s.para(f"Solution dekha: paper ke dauraan {n} sawaal{'on' if n > 1 else ''} ka solution dekha ({mmss(seen.get('seconds', 0))}). "
+               f"Solution khulne ke baad {'un sawaalon' if n > 1 else 'us sawaal'} ka jawab badla nahi ja sakta tha. Qs by Qs mein S."
+               + (' Solution ka kul samay poora hone par paper apne-aap submit hua.' if seen.get('solution_time_over') else ''), 9.5, INK, True)
     s.h2('Is report mein')
     for i, line in enumerate(('Overview: Score, Rank, subject-wise aur agle mock ke 3 kaam', 'Performance: subject aur chapter ka hisaab', 'Score Potential: yahan se marks bach sakte the',
                               'Attempt Quality: har sawaal ka tag aur Speed-Accuracy map', 'Time kahan gaya: subject, blocks aur pace',
@@ -494,9 +500,10 @@ def render(an, notes=None):
 
     # 8 Qs by Qs
     s.new()
-    s.h1('8. Qs by Qs', 'Har sawaal ka poora hisaab. Class ke column tab bharte hain jab kaafi students ne paper diya ho.')
+    s.h1('8. Qs by Qs', 'Har sawaal ka poora hisaab. Class ke column tab bharte hain jab kaafi students ne paper diya ho.'
+         + (' S = paper ke dauraan solution dekha.' if (an.get('solution_seen') or {}).get('count') else ''))
     s.table(['Q', 'Subject', 'Level', 'Aapka', 'Sahi', 'Result', 'Marks', 'Time', 'Par', 'Class avg', 'Topper', 'Class %', 'Tag'],
-            [[q['number'], q['subject'][:13], copy['bands'][q['band'] or 'unrated'] if bands else L[q['difficulty']], q['response'] or '-', q['answer'], RESULT.get(q['outcome'], '-'), q['marks'], mmss(q['time']),
+            [[f"{q['number']} S" if q.get('solution_seen') else q['number'], q['subject'][:13], copy['bands'][q['band'] or 'unrated'] if bands else L[q['difficulty']], q['response'] or '-', q['answer'], RESULT.get(q['outcome'], '-'), q['marks'], mmss(q['time']),
               mmss(q['par']), mmss((q['class'] or {}).get('avg_time')), mmss((q['class'] or {}).get('topper_time')), pc((q['class'] or {}).get('correct')),
               tags[q['tag']][0] if q['tag'] else '-'] for q in an['questions']],
             [22, 50, 56, 30, 32, 38, 28, 40, 40, 42, 40, 34, 63] if bands else [22, 54, 44, 32, 34, 38, 30, 42, 42, 44, 42, 36, 55], 7)
