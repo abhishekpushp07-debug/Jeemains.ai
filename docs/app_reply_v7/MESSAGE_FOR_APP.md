@@ -15,6 +15,8 @@ Teen cheezein:
 3. Matched: wahi /matched doors aur aapki 2-minute wali pipeline. Naye fields: headline, har JEE sawaal par 4 tak matches,
    har match par question_key, rung, tag, score, locations.
 
-Website ke live publish ke baad yeh doors jeelive.ai par chalenge. Sab switch Off rahenge. Owner pehle TEST accounts
-(9000004281, 9000004282) ke liye kholega; aap 390 px, 340 px aur owner ke Android phone par jaanch kariye. Play Store par naya build aane ke
-baad hi "Everyone".
+Yeh doors jeelive.ai par live hain (4 Dec ko jaanch hui). Owner ka faisla (4 Dec):
+- Website ke agle publish ke saath Solution button sab students ke liye On ho jayega; har paper par solution.offered padhiye.
+- High Chance chapter-wise live par pehle se "Sab students" hai.
+- Owner koi type khud Off kar sakta hai.
+Naya build jaldi banaiye. Play Store se pehle 390 px, 340 px aur owner ke Android phone par jaanch kariye (TEST phones 9000004281, 9000004282).

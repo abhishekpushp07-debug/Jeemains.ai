@@ -36,7 +36,10 @@ async def desk(pw):
         say('home: Student Choice card shows while a way is open', True)
         await page.goto(BASE + '/choice'); await page.get_by_test_id('choice-way-pick').wait_for(timeout=30000)
         say('choice: both ways shown', await page.get_by_test_id('choice-way-random').is_visible())
-        say('choice: today 0 / 5', '0 / 5' in await text(page, 'choice-today'), await text(page, 'choice-today'))
+        # 4 Dec (plan 1D.3): the owner removed Student Choice's daily limit (30 Nov / 1 Dec); the page now says how many were made
+        # today and "Roz ki koi had nahi". These two checks still expected "0 / 5" and "2 / 5".
+        say('choice: no daily limit, nothing made yet', 'Roz ki koi had nahi' in await text(page, 'choice-today') and 'paper bane' not in await text(page, 'choice-today'),
+            await text(page, 'choice-today'))
         say('choice: 25+25+25 = 3 ghante', '3 ghante' in await text(page, 'choice-time-note'), await text(page, 'choice-time-note'))
         await shot(page, 'desk_start')
         await page.get_by_test_id('choice-way-pick').click(); await page.get_by_test_id('choice-pick-screen').wait_for()
@@ -90,7 +93,8 @@ async def desk(pw):
         await page.get_by_test_id('set-duration').wait_for()
         say('random paper page: 15 Q, 36 min', await text(page, 'set-question-count') == '15' and await text(page, 'set-duration') == '36')
         await page.goto(BASE + '/choice'); await page.get_by_test_id('choice-today').wait_for()
-        say('choice: today 2 / 5', '2 / 5' in await text(page, 'choice-today'), await text(page, 'choice-today'))
+        say('choice: today 2 papers made, still no daily limit', 'Aaj 2 paper bane' in await text(page, 'choice-today') and 'Roz ki koi had nahi' in await text(page, 'choice-today'),
+            await text(page, 'choice-today'))
         say('desk: no page overflow', not await page.evaluate(OVERFLOW), await page.evaluate(OVERFLOW))
         bad, logs = quiet(bad, logs)  # the Dream meter's relay to the app cannot answer on a test bridge (503), as in the other walks
         say('desk: no console errors', not logs, (logs[:3], bad[:8]))

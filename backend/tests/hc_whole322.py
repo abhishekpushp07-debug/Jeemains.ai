@@ -5,7 +5,6 @@ import asyncio
 import sys
 import time
 import uuid
-from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -128,7 +127,7 @@ async def whole(own, stu):
 
 
 async def budget(own):
-    day = datetime.now(timezone.utc).date().isoformat()
+    day = R.today()
     await DB.tejas_hc_ai_daily.update_one({'_id': day}, {'$set': {'pages': R.PAGES_A_DAY}}, upsert=True)
     QUEUE[:] = [dict(BOOK[0]), dict(BOOK[1])]
     b = await upload(own, pdf(2), 'TEST_HC Physics budget', section_id='jee-main:mocks', high_chance='Physics', hc_whole=True)

@@ -1,36 +1,104 @@
 {
   "isolation": {
     "test_db": "tejas_isolated_iter134",
-    "patched_handles": 87,
+    "patched_handles": 308,
     "clock_patched": [
       "tejas.db.now",
       "tejas.auth.now",
       "tejas.content.now",
       "tejas.packs.now",
       "tejas.profiles.now",
+      "tejas.live_window.now",
       "tejas.attempts.now",
+      "tejas.step_guard.now",
       "tejas.jobs.now",
       "tejas.reviewers.now",
+      "tejas.reviews.now",
+      "tejas.chapter_books.now",
+      "tejas.cohorts.now",
+      "tejas.live_series.now",
+      "tejas.structure.now",
+      "tejas.library.now",
+      "tejas.master.now",
+      "tejas.written.now",
+      "tejas.series_admin.now",
+      "tejas.book_store.now",
+      "tejas.book_cuts.now",
+      "tejas.book_replace.now",
+      "tejas.book_imports.now",
+      "tejas.book_delete.now",
+      "tejas.question_records.now",
       "tejas.phone.now",
       "tejas.corrections.now",
       "tejas.answers.now",
       "tejas.imports.now",
       "tejas.competitions.now",
-      "tejas.reviews.now",
-      "tejas.chapter_books.now",
       "tejas.ai_solutions.now",
-      "tejas.cohorts.now",
       "tejas.smart_imports.now",
+      "tejas.class_levels.now",
       "tejas.exam_navigation.now",
       "tejas.mock_books.now",
-      "tejas.live_series.now",
       "tejas.mock_solutions.now",
       "tejas.manual_solutions.now",
       "tejas.question_reports.now",
       "tejas.learning_progress.now",
       "tejas.my_tests.now",
+      "tejas.test_accounts.now",
+      "tejas.class_stats.now",
       "tejas.series_streak.now",
-      "tejas.jee_transfer.now"
+      "tejas.jee_transfer.now",
+      "tejas.students.now",
+      "tejas.integrity.now",
+      "tejas.picture_proof.now",
+      "tejas.book_publish.now",
+      "tejas.draft_preview.now",
+      "tejas.names.now",
+      "tejas.matched_store.now",
+      "tejas.levels.now",
+      "tejas.analysis_api.now",
+      "tejas.storage_move.now",
+      "tejas.source_repaint.now",
+      "tejas.misfire.now",
+      "tejas.machine.now",
+      "tejas.ceo.now",
+      "tejas.ceo_signups.now",
+      "tejas.attempt_papers.now",
+      "tejas.matched_engine.now",
+      "tejas.matched_pairs.now",
+      "tejas.choice.now",
+      "tejas.question_tags.now",
+      "tejas.shift_papers.now",
+      "tejas.matched_publish.now",
+      "tejas.final_check.now",
+      "tejas.activity.now",
+      "tejas.contacts.now",
+      "tejas.misfire_mock.now",
+      "tejas.matched_ai.now",
+      "tejas.matched_intake.now",
+      "tejas.matched_review.now",
+      "tejas.series_board.now",
+      "tejas.account_delete.now",
+      "tejas.high_chance.now",
+      "tejas.hc_pdf.now",
+      "tejas.hc_sheet.now",
+      "tejas.hc_label.now",
+      "tejas.hc_whole.now",
+      "tejas.hc_fix.now",
+      "tejas.solution_rules.now",
+      "tejas.solution_live.now",
+      "tejas.yaad_read.now",
+      "tejas.bank_match.now",
+      "tejas.yaad_sync.now",
+      "tejas.bank_api.now",
+      "tejas.question_versions.now",
+      "tejas.t200_store.now",
+      "tejas.t200_papers.now",
+      "tejas.t200_admin.now",
+      "tejas.test_pass.now",
+      "tejas.app_first.now",
+      "tejas.book_ai.now",
+      "tejas.book_worker.now",
+      "tejas.picture_hold.now"
     ]
   },
   "owned_before_hydrate": {
@@ -70,7 +138,7 @@
       "detail": null,
       "db_status": "active",
       "db_reason": null,
-      "real_seconds_left_at_check": 600.0,
+      "real_seconds_left_at_check": 599.9,
       "submitted_before_deadline_by_s": null
     },
     {
@@ -158,13 +226,13 @@
       "loads": 1,
       "decompressobj": 1
     },
-    "cold_ms": 30.8,
+    "cold_ms": 32.2,
     "warm": {
       "find_one": 0,
       "loads": 0,
       "decompressobj": 0
     },
-    "warm_ms": 50.9,
+    "warm_ms": 19.4,
     "baseline_iter134": {
       "cold_find_one": 32,
       "cold_decompress": 32,
@@ -186,34 +254,30 @@
   },
   "limiter_dupkey": {
     "phone_winnerTrue": {
-      "http": 200,
-      "fake_calls": 2,
-      "counters": [
-        {
-          "count": 2
-        }
-      ],
+      "http": 422,
+      "fake_calls": 0,
+      "counters": [],
       "retry_after": null
     },
     "phone_winnerFalse": {
-      "http": 503,
-      "fake_calls": 2,
+      "http": 422,
+      "fake_calls": 0,
       "counters": [],
-      "retry_after": "3"
+      "retry_after": null
     },
     "login_winnerTrue": {
-      "http": 401,
-      "fake_calls": 2,
+      "http": 503,
+      "fake_calls": 1,
       "counters": [
         {
-          "count": 2
+          "count": 1
         }
       ],
-      "retry_after": null
+      "retry_after": "3"
     },
     "login_winnerFalse": {
       "http": 503,
-      "fake_calls": 2,
+      "fake_calls": 1,
       "counters": [],
       "retry_after": "3"
     }
@@ -281,53 +345,43 @@
   "save_vs_seal": [
     {
       "delay_s": 0.0,
-      "acked": 10,
-      "rejected_codes": [
-        409
-      ],
-      "rejected": 10,
-      "sealed_seq": 10,
-      "max_acked_seq": 10
+      "acked": 20,
+      "rejected_codes": [],
+      "rejected": 0,
+      "sealed_seq": 20,
+      "max_acked_seq": 20
     },
     {
       "delay_s": 0.002,
-      "acked": 3,
-      "rejected_codes": [
-        409
-      ],
-      "rejected": 17,
-      "sealed_seq": 3,
-      "max_acked_seq": 3
+      "acked": 20,
+      "rejected_codes": [],
+      "rejected": 0,
+      "sealed_seq": 20,
+      "max_acked_seq": 20
     },
     {
       "delay_s": 0.004,
-      "acked": 17,
-      "rejected_codes": [
-        409
-      ],
-      "rejected": 3,
-      "sealed_seq": 17,
-      "max_acked_seq": 17
+      "acked": 20,
+      "rejected_codes": [],
+      "rejected": 0,
+      "sealed_seq": 20,
+      "max_acked_seq": 20
     },
     {
       "delay_s": 0.008,
-      "acked": 17,
-      "rejected_codes": [
-        409
-      ],
-      "rejected": 3,
-      "sealed_seq": 17,
-      "max_acked_seq": 17
+      "acked": 20,
+      "rejected_codes": [],
+      "rejected": 0,
+      "sealed_seq": 20,
+      "max_acked_seq": 20
     },
     {
       "delay_s": 0.012,
-      "acked": 18,
-      "rejected_codes": [
-        409
-      ],
-      "rejected": 2,
-      "sealed_seq": 18,
-      "max_acked_seq": 18
+      "acked": 20,
+      "rejected_codes": [],
+      "rejected": 0,
+      "sealed_seq": 20,
+      "max_acked_seq": 20
     }
   ]
 }

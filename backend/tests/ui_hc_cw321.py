@@ -213,6 +213,7 @@ async def student(pw, size):
 async def main():
     async with async_playwright() as pw:
         try:
+            say('owner saves chapter-wise Off (never saved = "Sab students" since 4 Dec)', await switch(pw, 'off'))
             await closed(pw, 'desk')
             say('owner turns chapter-wise to "Sab students"', await switch(pw, 'all'))
             for size in ('desk', 'mob'):

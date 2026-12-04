@@ -9,14 +9,24 @@ import {ErrorBox} from '../../../components/Shared';
 function Section({s}){
  const pct=s.cards?Math.round(100*s.read/s.cards):0;
  return <li className="yaad-row" data-testid={'yaad-section-'+s.section.toLowerCase().replace(/\s+/g,'-')}>
-  <span className="yaad-name">{s.section}</span><i className="yaad-bar"><b style={{width:pct+'%'}}/></i><span className="yaad-count">{s.read}/{s.cards}</span></li>;
+  <span className="yaad-name">{s.section}</span><i className="yaad-bar"><b style={{width:pct+'%'}}/></i><span className="yaad-count">{s.read}/{s.cards}</span>
+  <span className="ch-muted yaad-left" style={{gridColumn:'1 / -1',fontSize:12,marginTop:-4}} data-testid={'yaad-left-'+s.section.toLowerCase().replace(/\s+/g,'-')}>{s.reused?`AITS se ${s.reused} · `:''}{s.left?`${s.left} baaki · ~${s.calls} AI calls`:'sab padhe'}</span></li>;
+}
+
+const day=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
+
+function Cost({c}){
+ if(!c)return null;
+ if(!c.calls)return <p className="ch-muted" data-testid="yaad-cost">Padhne ko kuch baaki nahi.</p>;
+ return <p className="ch-muted" data-testid="yaad-cost">Baaki: {c.left} card{c.figures?` (${c.figures} mein picture bhi)`:''} · ~{c.calls} AI calls padhne ke · Yaad ki roz ki seema {c.a_day} (aaj {c.today_left} bache) → <b data-testid="yaad-finish">{c.days?`lagbhag ${day(c.finish)} tak (${c.days} din aur)`:'aaj hi poora'}</b>, agar padhai chalti rahe. Shift matching ke calls bhi isi seema mein ginte hain. Din subah 5:30 baje badalta hai.</p>;
 }
 
 function Limits({d,onSaved}){
- const [low,setLow]=useState(d.limits.low),[high,setHigh]=useState(d.limits.high);
- const save=async()=>{try{await put('/admin/matched/yaad/limits',{low:Number(low),high:Number(high)});toast.success('Seema save hui.');onSaved();}catch(e){toast.error(e.message);}};
+ const [low,setLow]=useState(d.limits.low),[high,setHigh]=useState(d.limits.high),[calls,setCalls]=useState(d.cost?.a_day||600);
+ const save=async()=>{try{await put('/admin/matched/yaad/limits',{low:Number(low),high:Number(high),calls_a_day:Number(calls)});toast.success('Seema save hui.');onSaved();}catch(e){toast.error(e.message);}};
  return <div className="mt-row" data-testid="yaad-limits">Har shift mein match: kam se kam <input type="number" min={1} max={75} value={low} onChange={e=>setLow(e.target.value)} data-testid="yaad-limit-low" className="yaad-num"/>
   zyada se zyada <input type="number" min={1} max={75} value={high} onChange={e=>setHigh(e.target.value)} data-testid="yaad-limit-high" className="yaad-num"/>
+  · Yaad ke roz ke AI calls <input type="number" min={1} max={5000} value={calls} onChange={e=>setCalls(e.target.value)} data-testid="yaad-limit-calls" className="yaad-num"/>
   <button type="button" onClick={save} data-testid="yaad-limits-save">Save</button></div>;
 }
 
@@ -34,9 +44,10 @@ export default function MatchedYaad(){
   <p className="ch-muted" data-testid="yaad-total">{d.read}/{d.cards} card padhe · {d.unread} baaki · {d.failed} ruke · padhne wala AI: {d.model}</p>
   {d.note&&<p className="mt-note" data-testid="yaad-note">{d.note}</p>}
   <ul className="yaad-list">{d.sections.map(s=><Section key={s.section} s={s}/>)}</ul>
+  <Cost c={d.cost}/>
   <p className="ch-muted" data-testid="yaad-today">Aaj ke AI calls: {d.today.calls} (Opus {d.today.opus} · figure {d.today.figure} · doosra checker {d.today.second}) · Matched ki roz ki seema ke andar.
    {d.read>0?` Ab tak ~${(d.today.calls/Math.max(1,d.read)).toFixed(1)} call/card aaj.`:''}</p>
   <p className="ch-muted" data-testid="yaad-reals">Asli sawaal: {Object.entries(d.reals||{}).map(([k,n])=>`${k} ${n}`).join(' · ')||'abhi koi nahi'}</p>
-  <Limits key={d.limits.low+'-'+d.limits.high} d={d} onSaved={load}/>
+  <Limits key={d.limits.low+'-'+d.limits.high+'-'+(d.cost?.a_day||'')} d={d} onSaved={load}/>
  </section>;
 }

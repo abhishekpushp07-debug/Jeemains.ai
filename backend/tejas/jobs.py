@@ -444,6 +444,21 @@ async def maintain(stop, finalize, ensure_grade, archive_publication):
         logging.getLogger(__name__).warning('The picture proofs could not be started again; the next run tries.', exc_info=True)
     from .matched_intake import routine as matched_intake
     await matched_intake()  # a built real paper of an attempt reaches Matched by itself, a question left unread is picked up; writes nothing when nothing changed, never raises
+    try:
+        from .bank_match import resume as yaad_on
+        await yaad_on()  # Yaad reading / whole-database matching left standing by a restart carries on, only while the owner's Yaad switch is On
+    except Exception:  # noqa: BLE001  fenced: closing papers, grading and PDF jobs below always run
+        logging.getLogger(__name__).warning('Yaad could not be started again; the next run tries.', exc_info=True)
+    try:
+        from .abhyaas import resume as abhyaas_on
+        await abhyaas_on()  # an Abhyaas run the owner started carries on after a restart or a stop for the limit (never starts one by itself)
+    except Exception:  # noqa: BLE001  fenced like the line above
+        logging.getLogger(__name__).warning('Abhyaas could not be started again; the next run tries.', exc_info=True)
+    try:
+        from .yaad_sync import nightly as yaad_night
+        run_later(yaad_night, seconds=0)  # beside this run: once a night at about 2:30 AM India time Yaad takes in new questions (no AI)
+    except Exception:  # noqa: BLE001  fenced like the line above
+        logging.getLogger(__name__).warning('The Yaad nightly refresh could not be started; the next run tries.', exc_info=True)
     from .storage_health import routine
     run_later(routine, seconds=0)  # beside this run, never holding it up: the storage record stays fresh, the big-file route is tried when due
     import tejas_storage

@@ -6,7 +6,7 @@ import {toast} from 'sonner';
 import {api,post} from '../../../lib/api';
 import {ErrorBox} from '../../../components/Shared';
 
-function Marks({checks}){
+export function Marks({checks}){
  return <ul className="bank-marks" data-testid="bank-checks">{checks.map(c=><li key={c.key} className={c.ok?'ok':'bad'} data-testid={'bank-check-'+c.key}>{c.ok?<Check size={14}/>:<X size={14}/>}{c.text}</li>)}</ul>;
 }
 

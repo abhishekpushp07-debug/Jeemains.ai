@@ -18,10 +18,11 @@ import MatchedRehearsal from './MatchedRehearsal';
 import MatchedStudents from './MatchedStudents';
 import MatchedYaad from './MatchedYaad';
 import MatchedBank from './MatchedBank';
+import MatchedAbhyaas from './MatchedAbhyaas';
 import '../../../choice.css';
 import '../../../matched.css';
 
-const TABS=[['upload','Upload'],['mocks','50 Mocks'],['review','Jaanch'],['cards','Cards'],['papers','Real papers'],['rehearsal','Rehearsal'],['students','Students tak'],['yaad','Yaad'],['bank','Poora database'],['issues','Issues'],['settings','Settings']];
+const TABS=[['upload','Upload'],['mocks','50 Mocks'],['review','Jaanch'],['cards','Cards'],['papers','Real papers'],['rehearsal','Rehearsal'],['students','Students tak'],['yaad','Yaad'],['bank','Poora database'],['abhyaas','Abhyaas'],['issues','Issues'],['settings','Settings']];
 
 function Stats({s}){
  const c=s.cards,open=Object.values(s.issues||{}).reduce((a,b)=>a+b,0);
@@ -55,6 +56,7 @@ export default function MatchedHome(){
   {tab==='students'&&<MatchedStudents/>}
   {tab==='yaad'&&<MatchedYaad/>}
   {tab==='bank'&&<MatchedBank/>}
+  {tab==='abhyaas'&&<MatchedAbhyaas/>}
   {tab==='cards'&&<MatchedCards/>}
   {tab==='papers'&&<MatchedPapers refresh={refresh}/>}
   {tab==='issues'&&<MatchedIssues key={params.get('kind')||''}/>}

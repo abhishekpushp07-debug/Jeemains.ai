@@ -7,10 +7,11 @@
       "receipt",
       "sealed_seq",
       "server_now",
+      "solution_open",
       "status",
       "submitted_at"
     ],
-    "bytes": 303,
+    "bytes": 324,
     "foreign": 404,
     "anon": 401,
     "ahead_status": "active",
@@ -20,8 +21,8 @@
   "status_expired": {
     "status": "completed",
     "submitted_eq_deadline": true,
-    "status_bytes": 361,
-    "full_bytes": 4345
+    "status_bytes": 380,
+    "full_bytes": 5172
   },
   "submit_contract_keys": [
     "command_state",
@@ -103,7 +104,7 @@
     ]
   },
   "assets": {
-    "own_q": 200,
+    "own_q": 500,
     "foreign_user": 404,
     "foreign_qid": 404,
     "solution_active": 403,
@@ -111,9 +112,9 @@
     "pdf_hash_mismatch": 503,
     "crop_calls_on_mismatch": 0,
     "png_hash_mismatch": 503,
-    "legacy_nohash": 200,
+    "legacy_nohash": 500,
     "solution_embargo_skew": 403,
-    "solution_released": 200,
+    "solution_released": 500,
     "foreign_score_version": 404
   },
   "ledger": {
@@ -173,6 +174,12 @@
         "rejected": 0,
         "failed": 1
       },
+      "media": {
+        "in_flight": 0,
+        "peak": 0,
+        "rejected": 0,
+        "failed": 0
+      },
       "asset": {
         "in_flight": 0,
         "peak": 2,
@@ -209,13 +216,13 @@
       },
       "meta": {
         "api_version": "1",
-        "request_id": "36baa1f0-7ef8-48b1-9ca8-2be8aae4d2be"
+        "request_id": "50691092-5130-49bc-8f63-8a34c6ee5fb0"
       }
     },
     "headers": {
       "retry-after": "2",
       "x-content-type-options": "nosniff",
-      "x-request-id": "36baa1f0-7ef8-48b1-9ca8-2be8aae4d2be",
+      "x-request-id": "50691092-5130-49bc-8f63-8a34c6ee5fb0",
       "access-control-allow-origin": "https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com",
       "access-control-allow-credentials": "true"
     },
@@ -227,7 +234,7 @@
       "s": 403,
       "w": 200
     },
-    "runtime_bytes": 1803
+    "runtime_bytes": 2091
   },
   "jobs": {
     "dup_same_id": true,
@@ -250,7 +257,7 @@
     ]
   },
   "drain": {
-    "claimed": 16,
+    "claimed": 18,
     "quantum": 16,
     "ai_paused": true
   },
@@ -349,20 +356,20 @@
     ]
   },
   "contracts": {
-    "count": 123,
+    "count": 462,
     "status_route": true,
     "runtime": true
   },
   "exam_nav_skew": {
-    "http": 200,
-    "active_reported": "active",
+    "http": 404,
+    "active_reported": null,
     "db_status": "active",
     "embargoed_summary_leaked": null
   },
   "perf_status_vs_full_100q": {
     "status": {
-      "ms_32_concurrent": 68.8,
-      "bytes": 301,
+      "ms_32_concurrent": 33.2,
+      "bytes": 324,
       "codes": [
         200
       ],
@@ -370,8 +377,8 @@
       "retry_after": []
     },
     "full": {
-      "ms_32_concurrent": 82.4,
-      "bytes": 90190,
+      "ms_32_concurrent": 105.5,
+      "bytes": 106285,
       "codes": [
         200,
         503

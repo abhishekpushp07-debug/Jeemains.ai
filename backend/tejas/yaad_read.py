@@ -2,6 +2,7 @@
 with a printed figure first gets its figure written in words, once, by the website's own picture-reading AI. Only the question goes to the
 AI (never a student's data). Inside Matched's own daily AI allowance; stops with the owner's "Roko". The calls of the day are counted."""
 import asyncio
+import contextvars
 import hashlib
 import json
 import os
@@ -12,6 +13,7 @@ from functools import partial
 from . import astra
 from . import matched_ai as A
 from . import matched_store as S
+from . import yaad_sync as YS
 from .db import db, now
 
 cards = db.tejas_yaad_cards
@@ -19,6 +21,7 @@ daily = db.tejas_yaad_daily
 OPUS = ('anthropic', 'claude-opus-5-5')
 VERSION = 'yaad-v1'
 CALLS = {}   # tests put a script in place of a model: CALLS['opus'](system, text), CALLS['figure'](system, text, images)
+RUN = contextvars.ContextVar('abhyaas_run', default=None)   # an Abhyaas run's worker counts its calls on the run
 FIGURE = f"""ROLE You write in words what the printed question shows, so a reader who cannot see pictures can compare it with other questions.
 INPUT the question's printed images and its typed words (data).
 DO 1. Copy the question's words exactly (mathematics in LaTeX). 2. Describe every figure, graph, circuit, structure or table with every
@@ -58,9 +61,27 @@ async def count(kind, chars):
     await daily.update_one({'_id': day}, {'$inc': {'calls': 1, kind: 1, 'chars': chars}}, upsert=True)
 
 
+async def gate():
+    """Before every Yaad call (plan 1C.2): AITS Matched goes first, so Yaad waits while AITS has work (its switch On); then Yaad's own
+    daily limit, taken one call at a time (a call that fails still counts, like Matched's allowance). Both stop Yaad with the reason on
+    its tab; the 15-minute upkeep starts it again. Matched's overall allowance is still taken after this."""
+    if (await S.settings())['ai_on']:
+        lease = await S.col('locks').find_one({'_id': 'ai'}, {'until': 1}) or {}
+        if lease.get('until', 0) > now() or (await A._real_next())[0] or await A._aits_next():
+            raise A.Paused('AITS Matched pehle: uska kaam baaki hai, isliye Yaad ruki hai. AITS ka kaam poora hote hi Yaad apne aap aage chalegi.')
+    limit, day = await YS.a_day(), datetime.now(UTC).date().isoformat()
+    await daily.update_one({'_id': day}, {'$setOnInsert': {'calls': 0, 'taken': 0}}, upsert=True)
+    taken = {'$ifNull': ['$taken', {'$ifNull': ['$calls', 0]}]}   # a day begun before this rule counts its calls so far
+    if not await daily.find_one_and_update({'_id': day, '$expr': {'$lt': [taken, limit]}}, [{'$set': {'taken': {'$add': [taken, 1]}}}]):
+        raise A.Paused(f'Aaj ki Yaad seema ({limit} AI calls) poori. Kal subah 5:30 baje (India) Yaad apne aap aage chalegi, ya seema badhaiye.')
+
+
 async def ask(kind, system, text, images=()):
     """One counted call inside Matched's daily allowance: 'opus' (reads, shortlists, first checker), 'figure' or 'second' (the website's GPT)."""
+    await gate()
     await A._reserve()
+    if RUN.get():
+        await db.tejas_abhyaas_runs.update_one({'_id': RUN.get()}, {'$inc': {'calls': 1}})
     if kind == 'opus':
         call = partial(CALLS['opus'], system, text) if 'opus' in CALLS else partial(call_opus, system, text)
     else:

@@ -43,7 +43,11 @@ async def pack_skip(own, stu):
     p = J(await own.get(base + '/problems', params={'all': 'true'}))
     for q in p.get('questions', []):
         p = J(await own.get(base + '/problems', params={'all': 'true'}))
-        await own.post(base + '/fix', json={'revision': p['revision'], 'question_id': q['id'], 'response_type': 'mcq', 'option_labels': ['A', 'B'], 'answer': 'B', 'complete': True}); await drain()
+        # 4 Dec (plan 1D.3): a JEE Main MCQ needs four options (book_cutter's later rule); this test once fixed all three as two-option
+        # questions, so the mock stayed held. Q2 prints only two options: the owner types the other two, as the rule says.
+        typed = {'C': '3 m/s', 'D': '4 m/s'} if q.get('number') == 2 else {}
+        await own.post(base + '/fix', json={'revision': p['revision'], 'question_id': q['id'], 'response_type': 'mcq', 'option_labels': ['A', 'B', 'C', 'D'],
+                                            'option_texts': typed, 'answer': 'B', 'complete': True}); await drain()
     await own.post(M + '/status', json={'items': [{'kind': 'book_mock', 'id': m['_id']}], 'to': 'live'}); await drain()
     sid = (await BM.find_one({'_id': m['_id']})).get('set_id')
     await asyncio.sleep(2); await structure.visibility(force=True)
@@ -60,10 +64,14 @@ async def pack_skip(own, stu):
         if calls['n'] == 1: raise RuntimeError('TEST broken crop')
         return orig(src, ref)
     ATTMOD.render_crop = bad
+    from tejas import media as MEDIA   # 4 Dec (plan 1D.3): the pack now renders through media._one (its own render_crop); a failing
+    media_orig = MEDIA.render_crop      # picture is still left out there. This test patched only the old place.
+    MEDIA.render_crop = bad
     try:
         r = await stu.get(f'/api/attempts/{aid}/assets/pack'); h2, i2, exact = unpack(r.content) if r.status_code == 200 else ({}, [], False)
     finally:
         ATTMOD.render_crop = orig
+        MEDIA.render_crop = media_orig
     check('pack with 1 failing crop -> 200 (not 500)', r.status_code == 200, (r.status_code, r.text[:200]))
     got = [(i['question_id'], i['index']) for i in h2.get('items', [])]
     check('failing crop omitted, others returned, header lists only rendered', len(got) == len(full) - 1 and set(got) <= set(full) and exact and h2.get('total') == head['total'], (got, full))
@@ -76,11 +84,13 @@ async def pack_skip(own, stu):
     fids = {r_['file_id'] for q in qs for r_ in q.get('q_refs', [])}
     await DB.tejas_files.update_many({'id': {'$in': list(fids)}}, [{'$set': {'id': {'$concat': ['$id', '-hidden189']}}}])
     try:
-        r = await stu.get(f'/api/attempts/{aid}/assets/pack'); h3 = unpack(r.content)[0] if r.status_code == 200 else {}
+        r = await stu.get(f'/api/attempts/{aid}/assets/pack')
     finally:
         for f in fids:
             await DB.tejas_files.update_one({'id': f + '-hidden189'}, {'$set': {'id': f}})
-    check('pack with missing source files -> 200, items empty, total kept', r.status_code == 200 and h3.get('items') == [] and h3.get('total') == head['total'], (r.status_code, r.text[:200], h3))
+    # 4 Dec (plan 1D.3): when not one picture of a part can be read the pack answers 503 vault_unavailable (never cached) so the app
+    # retries; an empty 200 would not (media._build / attempts.asset_pack, a deliberate change after iteration 189).
+    check('pack with missing source files -> 503 vault_unavailable (the app retries), never a 500', r.status_code == 503 and 'vault_unavailable' in r.text, (r.status_code, r.text[:200]))
     r = await stu.get(f'/api/attempts/{aid}/assets/pack'); check('pack recovers after restore', r.status_code == 200 and len(unpack(r.content)[0]['items']) == len(full), r.status_code)
     await stu.post(f'/api/attempts/{aid}/submit')
 

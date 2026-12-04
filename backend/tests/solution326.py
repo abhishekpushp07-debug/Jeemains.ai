@@ -117,7 +117,15 @@ async def main():
     a = await paper(tst)
     aid, qs = a['id'], [q['id'] for q in a['questions']]
     g = J(await tst.get(f'/api/attempts/{aid}'))
-    check('every switch Off at first: the paper says no Solution, reason switch_off', g.get('solution', {}).get('offered') is False
+    o0 = J(await own.get('/api/admin/solution'))
+    check('nothing saved by the owner: every type counts as Everyone (owner\'s decision, 4 Dec), the paper offers Solution',
+          g.get('solution', {}).get('offered') is True and len(o0['kinds']) == 9 and all(k['state'] == 'all' for k in o0['kinds']), (g.get('solution', {}).get('reason'), o0['kinds']))
+    r = await switch(own, choice='off')
+    o1 = {k['key']: k['state'] for k in J(r)['kinds']}
+    check('the owner saves Off for one type: his choice wins for that type only, the rest stay Everyone',
+          o1['choice'] == 'off' and all(v == 'all' for k, v in o1.items() if k != 'choice'), o1)
+    g = J(await tst.get(f'/api/attempts/{aid}'))
+    check('saved Off: the paper says no Solution, reason switch_off', g.get('solution', {}).get('offered') is False
           and g['solution']['reason'] == 'switch_off' and g['solution'].get('reason_text'), g.get('solution'))
     r = await tst.post(f'/api/attempts/{aid}/solution/open', json={'question_id': qs[0], 'request_key': K()})
     check('open with the switch Off: 403 switch_off, Hinglish sentence, end time and server_now', r.status_code == 403 and E(r).get('code') == 'switch_off'

@@ -5,15 +5,18 @@ The 34 complete request/response files are in `samples/` next to this file. Thei
 
 ## 0. When this reaches the app
 
-1. All the doors below exist in the website code now. They answer on **jeelive.ai** only after the next website publish. Your preview server
-   also calls jeelive.ai, so nothing new will answer there before that publish.
-2. After the publish, every new switch is **Off**. Nothing changes for any student until the owner turns a switch on.
-3. Solution order: owner sets the Solution switches to **Test accounts** → you test with the TEST phones (9000004281, 9000004282, both marked
-   "Test account" by the owner) at 390 px and 340 px and on the owner's Android phone → your build reaches the Play Store → only then the
-   owner sets **Everyone**. Play Store review can take hours, 2–3 days, sometimes a week, and many students update late. Old builds never show
-   the button (they never call the new doors). The website also protects them (section 2.8).
-4. High Chance chapter-wise: the owner sets its switch to **Test account** (the phone account needs both marks: "Test account" and
-   "Aage ke AITS"). The Random mock and the 75-question pick are **unchanged**: same doors, same bodies, same replies.
+1. All the doors below are live on **jeelive.ai** (checked 4 Dec: every door answers, signed-out calls get 401). Your preview server also
+   calls jeelive.ai, so you can build against it now.
+2. **Owner's decision (4 Dec): the Solution button is on for every student.** With the website's next publish, every Solution type the owner
+   has not saved himself becomes **Everyone**. Today on live none is saved, so all 9 types turn on. Until that publish, Solution is still Off.
+   The owner may turn a type Off himself. Your app must therefore read `solution.offered` on every paper and never assume Off.
+3. Old builds never show the button (they never call the new doors), and the website also protects them (section 2.8). Build and release the
+   Solution screens as soon as you can. Test with the TEST phones (9000004281, 9000004282) at 390 px and 340 px and on the owner's Android
+   phone before your Play Store release. On live today, neither phone has the "Test account" / "Aage ke AITS" marks. They are not needed
+   for Solution any more, because it is on for everyone.
+4. High Chance chapter-wise is already **"Sab students"** on live (saved by the owner). `GET /api/high-chance/chapterwise/open` answers
+   `open: true` for every signed-in JEE Main student, so build those screens next. The Random mock and the 75-question pick are
+   **unchanged**: same doors, same bodies, same replies.
 5. Matched: nothing changes in your 2-minute published-shift pipeline. A whole-database shift is published into the same `/matched` documents.
    Only new fields are added.
 

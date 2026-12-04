@@ -85,7 +85,7 @@ async def main():
     p3 = await stu.put(f'{ADMIN}/ai-pages', json={'pages': 900, 'expected_revision': J(p1).get('revision', 0)})
     check('owner sets 450: the page shows it and the reader uses it; 0 is refused 422; a student cannot', p1.status_code == 200 and J(p1)['ai_pages']['limit'] == 450
           and await hc_switch.ai_pages() == 450 and p2.status_code == 422 and p3.status_code in (401, 403), (p1.text[:150], p2.status_code, p3.status_code))
-    day = time.strftime('%Y-%m-%d', time.gmtime())
+    day = R.today()
     await DB.tejas_hc_ai_daily.update_one({'_id': day}, {'$set': {'pages': 450}}, upsert=True)
     check('today\'s allowance: at 450 pages read, no more today', await R.take_page(await hc_switch.ai_pages()) is False)
     check('no real DB handle touched', not H.leftover_real_handles())

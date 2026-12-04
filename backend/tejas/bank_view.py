@@ -2,15 +2,18 @@
 Each real question: its nearest 4 database questions (AI-checked pairs with the server's grade; else what the chapter tags share, with the
 code's likeness), closest first, never "Not a match", never a pair the owner took away, never a source the students did not see before the
 shift. Then the shift's 38–51 choice and its five checks ("Pakki jaanch")."""
+from pymongo.errors import DuplicateKeyError
+
 from . import bank_pick as P
 from . import bank_routes as BR
 from . import matched_grade as G
 from . import matched_store as S
-from .bank_match import cards, eligible, pairs, reals, shift_start
-from .db import db
+from .bank_match import cards, eligible, pairs, reals, shift_start, summaries
+from .db import db, now
 
 removed = db.tejas_bank_removed
 REAL = {'number': 1, 'subject': 1, 'format': 1, 'set_id': 1, 'qid': 1, 'read.paths': 1, 'read.fingerprint.F3': 1, 'read.fingerprint.F10': 1}
+SUMMARY = ('set_id', 'title', 'date', 'shift', 'origin', 'asked', 'read', 'checked', 'matched', 'red', 'green', 'checks')
 
 
 async def limits():
@@ -31,13 +34,25 @@ async def view(set_id):
     paper = await S.col('papers').find_one({'_id': set_id})
     if not paper:
         raise LookupError('Yeh paper Matched mein nahi hai.')
-    start, (low, high, gate) = shift_start(paper), await limits()
+    ver = ((await summaries.find_one({'_id': set_id}, {'ver': 1})) or {}).get('ver', 0)   # read before building: a change meanwhile shows
+    done = await cards.count_documents({'read.state': 'done'})   # a card read since can change the tag matches
     rs = [r async for r in S.col('reals').find({'paper': set_id}, REAL).sort('number', 1)]
     bs = {b['_id']: b async for b in reals.find({'paper': set_id})}
     gone = {(x['real'], x['card']) async for x in removed.find({'paper': set_id, 'on': True}, {'real': 1, 'card': 1})}
     ps = {}
     async for p in pairs.find({'paper': set_id}):
         ps.setdefault(p['real'], []).append(p)
+    out = await build(paper, rs, bs, ps, gone)
+    try:
+        await summaries.update_one({'_id': set_id}, {'$set': {'summary': {k: out[k] for k in SUMMARY}, 'built': ver, 'yaad_read': done, 'at': now()}}, upsert=True)
+    except DuplicateKeyError:   # two builds at once: the other one saved it
+        pass
+    return out
+
+
+async def build(paper, rs, bs, ps, gone):
+    """The shift's nearest matches, its 38–51 choice and its five checks: a real shift (view above) or an Abhyaas run (plan 1C.4)."""
+    start, (low, high, gate) = shift_start(paper), await limits()
     keys = {p['card'] for v in ps.values() for p in v} | {c['card'] for b in bs.values() for c in b.get('candidates') or []}
     cs = {c['_id']: c async for c in cards.find({'_id': {'$in': list(keys)}}, {'locations': 1, 'read.paths': 1, 'read.fingerprint.F3': 1,
                                                                              'read.fingerprint.F10': 1, 'type': 1})}
@@ -73,7 +88,7 @@ async def view(set_id):
     read = sum(1 for x in rows if x['read'])
     checked = sum(1 for x in rows if x['stage'] == 'done')
     marks = P.checks(asked, read, checked, pick, start, low, high, again)
-    return {'set_id': set_id, 'title': paper.get('title') or '', 'date': paper.get('date'), 'shift': paper.get('shift'), 'origin': paper.get('origin'),
+    return {'set_id': paper['_id'], 'title': paper.get('title') or '', 'date': paper.get('date'), 'shift': paper.get('shift'), 'origin': paper.get('origin'),
             'asked': asked, 'read': read, 'checked': checked, 'matched': len(pick['chosen']), 'more_firm': len(pick['more_firm']), 'filled': pick['filled'],
             'red': pick['red'], 'checks': marks, 'green': all(m['ok'] for m in marks), 'rows': rows, 'limits': {'low': low, 'high': high, 'gate': gate},
             'signature': P.signature(pick['chosen'])}

@@ -2,6 +2,9 @@
 Chance list and the Score 200 original mocks; writes only tejas_yaad_cards. A question in several places is one card with all its places;
 a card whose places have all gone keeps (with no places) and is never deleted. An AITS question the Matched AI has already read gets that
 reading as it is (never read again). What students could not see (Drafts, Library, TEST, a closed High Chance subject, an Off mock) is no place."""
+import logging
+from datetime import datetime, timedelta, timezone
+
 from pymongo import UpdateOne
 
 from . import matched_store as S
@@ -9,6 +12,13 @@ from . import yaad_cards as Y
 from .db import db, now
 
 cards = db.tejas_yaad_cards
+IST = timezone(timedelta(hours=5, minutes=30))
+log = logging.getLogger(__name__)
+A_DAY = 600   # Yaad's own AI calls a day, inside Matched's daily allowance (the owner can change it)
+_LEFT = {'$eq': ['$read.state', 'unread']}
+SUMS = {'cards': {'$sum': 1}, 'read': {'$sum': {'$cond': [{'$eq': ['$read.state', 'done']}, 1, 0]}},
+        'reused': {'$sum': {'$cond': [{'$eq': ['$read.reused', 'aits']}, 1, 0]}}, 'left': {'$sum': {'$cond': [_LEFT, 1, 0]}},
+        'figures': {'$sum': {'$cond': [{'$and': [_LEFT, {'$eq': ['$pictures', True]}, {'$eq': [{'$ifNull': ['$figure', None]}, None]}]}, 1, 0]}}}
 SET_KINDS = {'chapter': 'Chapter-wise', 'pyq': 'PYQ', 'shift': 'PYQ', 'mock': 'Mocks'}
 SET_FIELDS = {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1, 'test_kind': 1, 'published_at': 1, 'start_at': 1, 'created_at': 1,
               'questions.id': 1, 'questions.number': 1, 'questions.subject': 1, 'questions.type': 1, 'questions.text': 1, 'questions.options': 1,
@@ -111,10 +121,54 @@ async def sync():
     return await counts()
 
 
+async def nightly(at=None):
+    """The 15-minute upkeep, once a night at about 2:30 AM India time: Yaad takes in what was published since and lets go of what was
+    hidden, deleted or turned TEST (sync() above: no AI, every reading kept). Only after Yaad has been brought in once (never starts Yaad
+    by itself); one night = one refresh however many upkeep runs or servers land between 2:30 and 5 AM. Never raises."""
+    at = at or now()
+    t = datetime.fromtimestamp(at, IST)
+    if not ((2, 30) <= (t.hour, t.minute) and t.hour < 5):
+        return False
+    night = t.strftime('%Y-%m-%d')
+    try:
+        won = await db.tejas_yaad_settings.update_one({'_id': 'yaad', 'synced_at': {'$exists': True}, 'night': {'$ne': night}},
+                                                      {'$set': {'night': night}})
+        if not won.modified_count:
+            return False
+        await sync()
+        return True
+    except Exception:  # noqa: BLE001  the next upkeep run of the same night tries again
+        log.exception('Yaad nightly refresh')
+        try:
+            await db.tejas_yaad_settings.update_one({'_id': 'yaad', 'night': night}, {'$unset': {'night': 1}})
+        except Exception:  # noqa: BLE001
+            pass
+        return False
+
+
 async def counts():
-    rows = {s: {'section': s, 'cards': 0, 'read': 0} for s in Y.SECTIONS}
-    async for r in cards.aggregate([{'$match': {'gone': {'$ne': True}}}, {'$unwind': '$sections'},
-                                    {'$group': {'_id': '$sections', 'n': {'$sum': 1}, 'read': {'$sum': {'$cond': [{'$eq': ['$read.state', 'done']}, 1, 0]}}}}]):
+    """Per section: cards, read, readings reused from AITS, still to read, pictures still to read, and their AI calls (no AI)."""
+    rows = {s: {'section': s, **{k: 0 for k in SUMS}, 'calls': 0} for s in Y.SECTIONS}
+    async for r in cards.aggregate([{'$match': {'gone': {'$ne': True}}}, {'$unwind': '$sections'}, {'$group': {'_id': '$sections', **SUMS}}]):
         if r['_id'] in rows:
-            rows[r['_id']].update(cards=r['n'], read=r['read'])
+            rows[r['_id']].update({k: r[k] for k in SUMS}, calls=r['left'] + r['figures'])
     return [rows[s] for s in Y.SECTIONS]
+
+
+async def a_day():
+    st = await db.tejas_yaad_settings.find_one({'_id': 'yaad'}, {'calls_a_day': 1}) or {}
+    return int(st.get('calls_a_day') or A_DAY)
+
+
+async def cost(used_today):
+    """The whole of Yaad, each card once: the reading calls still to come (one Opus read per card left, one picture reading per card left
+    with an unread picture) and the day they finish at Yaad's daily limit (a day = Matched's UTC day, it turns at 5:30 AM India time).
+    Shift matching uses calls of the same limit as well. No AI, nothing started."""
+    t = {k: 0 for k in SUMS}
+    async for r in cards.aggregate([{'$match': {'gone': {'$ne': True}}}, {'$group': {'_id': None, **SUMS}}]):
+        t.update({k: r[k] for k in SUMS})
+    limit, calls = await a_day(), t['left'] + t['figures']
+    rest = max(0, limit - int(used_today or 0))
+    days = 0 if calls <= rest else -(-(calls - rest) // limit)
+    finish = (datetime.now(timezone.utc).date() + timedelta(days=days)).isoformat() if calls else None
+    return {**t, 'calls': calls, 'a_day': limit, 'today_left': rest, 'days': days, 'finish': finish}

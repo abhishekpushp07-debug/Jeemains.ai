@@ -23,6 +23,7 @@ from .db import db, now
 log = logging.getLogger(__name__)
 reals, pairs, settings = db.tejas_bank_reals, db.tejas_bank_pairs, db.tejas_yaad_settings
 cards = db.tejas_yaad_cards
+summaries = db.tejas_bank_summaries   # plan 1D.1: each shift's short summary for the Poora database list, saved when it is built
 IST = timezone(timedelta(hours=5, minutes=30))
 BATCH, MOST = 5, 15
 _state = {'running': False}
@@ -61,6 +62,24 @@ async def pool(subject, paper):
     return out
 
 
+class Box:
+    """Where a run keeps its work: the real shifts (box None = this module's collections, looked up at call time) or one Abhyaas run
+    (plan 1C.4). The engine is the same."""
+    def __init__(self, reals, pairs, pool):
+        self.reals, self.pairs, self.pool = reals, pairs, pool
+
+
+def real_box(box):
+    return box or Box(reals, pairs, pool)
+
+
+async def touched(*paper_ids):
+    """The worker changed these real shifts: their saved summary is built again when the list next opens."""
+    ids = [p for p in paper_ids if p]
+    if ids:
+        await summaries.update_many({'_id': {'$in': ids}}, {'$inc': {'ver': 1}})
+
+
 def line(c):
     fp, read = (c.get('read') or {}).get('fingerprint') or {}, c.get('read') or {}
     fam = ((read.get('paths') or [{}])[0] or {}).get('family') or ''
@@ -78,19 +97,19 @@ async def full(key):
             'fingerprint': (c.get('read') or {}).get('fingerprint')}
 
 
-async def step(b, to, fields):
-    await reals.update_one({'_id': b['_id'], 'stage': b['stage']}, {'$set': {**fields, 'stage': to, 'tries': 0, 'updated_at': now()}})
+async def step(b, to, fields, box=None):
+    await real_box(box).reals.update_one({'_id': b['_id'], 'stage': b['stage']}, {'$set': {**fields, 'stage': to, 'tries': 0, 'updated_at': now()}})
     b.update(fields, stage=to)
 
 
-async def listed(b, r, paper):
-    rows = BR.candidates(r, await pool(r['subject'], paper))
+async def listed(b, r, paper, box=None):
+    rows = BR.candidates(r, await real_box(box).pool(r['subject'], paper))
     seen = set(b.get('seen') or [])
     fresh = [k for k, _, _ in rows if k not in seen]
-    await step(b, 'listed' if fresh else 'done', {'candidates': [{'card': k, 'routes': rs, 'score': s} for k, rs, s in rows], 'fresh': fresh})
+    await step(b, 'listed' if fresh else 'done', {'candidates': [{'card': k, 'routes': rs, 'score': s} for k, rs, s in rows], 'fresh': fresh}, box)
 
 
-async def shortlist(b, r):
+async def shortlist(b, r, box=None):
     by = {c['_id']: c async for c in cards.find({'_id': {'$in': b['fresh']}}, {'read': 1, 'text': 1, 'figure.text': 1})}
     text = json.dumps({'real': {k: r['read'].get(k) for k in ('stem', 'options', 'visual', 'fingerprint')}, 'cards': [line(by[k]) for k in b['fresh'] if k in by]},
                       ensure_ascii=False)
@@ -101,7 +120,7 @@ async def shortlist(b, r):
         if k in got and k not in {x['card'] for x in picks} and len(picks) < MOST:
             picks.append({'card': k, 'why': A._text(p.get('why'), 300)})
     await step(b, 'shortlisted' if picks else 'done', {'picks': picks, 'next': 0, 'seen': sorted(set(b.get('seen') or []) | got),
-                                                       'none_reason': A._text(value.get('none_reason'), 300)})
+                                                       'none_reason': A._text(value.get('none_reason'), 300)}, box)
 
 
 def judged(item, memory):
@@ -111,7 +130,7 @@ def judged(item, memory):
             'score': score, 'grade': grade}
 
 
-async def deep(b, r, paper):
+async def deep(b, r, paper, box=None):
     """One batch of 5: Opus checks; GPT checks what Opus did not call "Not a match"; the lower grade stands."""
     batch = b['picks'][b['next']:b['next'] + BATCH]
     keys = [p['card'] for p in batch]
@@ -151,13 +170,20 @@ async def deep(b, r, paper):
                      'updated_at': t},
             '$setOnInsert': {'real': r['_id'], 'paper': paper['_id'], 'card': k, 'routes': routes.get(k, []), 'why': why.get(k, ''), 'created_at': t}}, upsert=True))
     if ops:
-        await pairs.bulk_write(ops, ordered=False)
+        await real_box(box).pairs.bulk_write(ops, ordered=False)
     nxt = b['next'] + BATCH
     more = best > P.LADDER.index(P.GATE) and nxt < min(len(b['picks']), MOST)
-    await step(b, 'shortlisted' if more else 'done', {'next': nxt, 'checked': b.get('checked', 0) + len(one)})
+    await step(b, 'shortlisted' if more else 'done', {'next': nxt, 'checked': b.get('checked', 0) + len(one)}, box)
 
 
 async def run_real(b, papers):
+    try:
+        await _run_real(b, papers)
+    finally:
+        await touched(b.get('paper'))
+
+
+async def _run_real(b, papers):
     r = await S.col('reals').find_one({'_id': b['_id']}, {'read': 1, 'subject': 1, 'paper': 1, 'number': 1})
     paper = papers.get(b['paper'])
     if not r or not paper or not (r.get('read') or {}).get('paths'):
@@ -188,20 +214,23 @@ async def queue(new_only=False):
     async for x in cards.aggregate([{'$match': {'read.state': 'done', 'gone': {'$ne': True}}}, {'$group': {'_id': '$subject', 'n': {'$sum': 1}}}]):
         read[x['_id']] = x['n']
     have = {b['_id']: b async for b in reals.find({}, {'sig': 1, 'stage': 1})}
-    ops, t = [], now()
+    ops, t, changed = [], now(), set()
     async for r in S.col('reals').find({'paper': {'$in': list(papers)}}, {'paper': 1, 'subject': 1, 'number': 1, 'read.at': 1, 'read.paths': 1}):
         sig = f"{(r.get('read') or {}).get('at')}|{read.get(r.get('subject'), 0)}"
         b = have.get(r['_id'])
         if b and new_only and b.get('stage') != 'waiting':   # a question that was waiting for its read goes on as soon as it is read
             continue
         if (r.get('read') or {}).get('paths') and (not b or b.get('sig') != sig) and (not b or b.get('stage') not in ('listed', 'shortlisted')):
+            changed.add(r['paper'])
             ops.append(UpdateOne({'_id': r['_id']}, {'$set': {'paper': r['paper'], 'subject': r.get('subject'), 'number': r.get('number'), 'sig': sig,
                                                               'stage': 'queued', 'tries': 0, 'updated_at': t}, '$setOnInsert': {'created_at': t, 'seen': []}}, upsert=True))
         elif not b:
+            changed.add(r['paper'])
             ops.append(UpdateOne({'_id': r['_id']}, {'$setOnInsert': {'paper': r['paper'], 'subject': r.get('subject'), 'number': r.get('number'), 'sig': '',
                                                                       'stage': 'waiting', 'created_at': t, 'seen': []}}, upsert=True))
     if ops:
         await reals.bulk_write(ops, ordered=False)
+        await touched(*changed)
     return papers
 
 
@@ -269,3 +298,26 @@ def kick():
             S.spawn(drain())
     except RuntimeError:
         pass
+
+
+async def resume():
+    """The 15-minute upkeep (plan 1B.3): after a restart, Yaad reading and shift matching carry on where they stopped, but only while the
+    owner's Yaad switch is On, work is left and no worker (here or on another server) holds the lease. Off = nothing. Never raises."""
+    try:
+        if _state['running'] or not ((await settings.find_one({'_id': 'yaad'}, {'on': 1})) or {}).get('on'):
+            return False
+        lock = await S.col('locks').find_one({'_id': 'bank'}, {'until': 1})
+        if lock and lock.get('until', 0) > now():
+            return False
+        ids = [p['_id'] async for p in S.col('papers').find({'on': True}, {'_id': 1})]
+        left = await reals.find_one({'paper': {'$in': ids}, 'stage': {'$in': ['queued', 'listed', 'shortlisted']}}, {'_id': 1}) or await YR.next_card()
+        if not left and ids:   # a read real question the matcher has not taken in yet (a new paper, or one whose read finished meanwhile)
+            read = await S.col('reals').count_documents({'paper': {'$in': ids}, 'read.paths.0': {'$exists': True}})
+            left = read > await reals.count_documents({'paper': {'$in': ids}, 'stage': {'$ne': 'waiting'}})
+        if not left:
+            return False
+        kick()
+        return True
+    except Exception:  # noqa: BLE001  the upkeep's other work must never stop because of this
+        log.exception('bank matched: resume')
+        return False

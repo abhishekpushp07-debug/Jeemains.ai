@@ -109,7 +109,8 @@ async def main():
     await rec('owner_solution_page', 'GET', '/api/admin/solution', own, note='Owner only. States: off / test / all per kind.')
 
     # High Chance chapter-wise, coverage and Mere mocks (switch "test": only the phone account with Test account + Aage ke AITS)
-    await rec('hc_chapterwise_open_closed', 'GET', '/api/high-chance/chapterwise/open?exam=jee-main', tst, note='Chapter-wise switch Off: open false (always 200).')
+    await own.put(ADMIN + '/chapterwise', json={'state': 'off', 'expected_revision': J(await own.get(ADMIN))['revision']})
+    await rec('hc_chapterwise_open_closed', 'GET', '/api/high-chance/chapterwise/open?exam=jee-main', tst, note='Chapter-wise switch saved Off by the owner: open false (always 200). Never saved = open for all students.')
     rev = J(await own.get(ADMIN))['revision']
     await own.put(ADMIN + '/chapterwise', json={'state': 'test', 'expected_revision': rev})
     await rec('hc_chapterwise_open', 'GET', '/api/high-chance/chapterwise/open?exam=jee-main', tst)

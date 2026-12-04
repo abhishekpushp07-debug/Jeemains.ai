@@ -191,7 +191,7 @@ async def upload(own, rows, ids):
 
 async def switch(own, stu, stu_phone):
     d = J(await own.get(ADMIN))
-    check('switch: starts Off', d.get('chapterwise') == 'off', d.get('chapterwise'))
+    check('switch: never saved by the owner = "Sab students" (owner\'s decision, 4 Dec)', d.get('chapterwise') == 'all', d.get('chapterwise'))
     r = await own.put(f'{ADMIN}/chapterwise', json={'state': 'test', 'expected_revision': d['revision'] - 1})
     check('switch: old page 409', r.status_code == 409, r.status_code)
     r = await own.put(f'{ADMIN}/chapterwise', json={'state': 'maybe', 'expected_revision': d['revision']})
@@ -199,8 +199,11 @@ async def switch(own, stu, stu_phone):
     check('switch: owner only (student 401/403)', (await stu.put(f'{ADMIN}/chapterwise', json={'state': 'all', 'expected_revision': d['revision']})).status_code in (401, 403))
     p = await DB.tejas_phone_profiles.find_one({'phone': {'$regex': stu_phone + '$'}})
     u = {'id': p['id'], 'phone': p['phone'], 'access_type': 'unverified_phone'}
+    check('never saved: a plain student gets chapter-wise', await SW.allowed(u))
+    r = await own.put(f'{ADMIN}/chapterwise', json={'state': 'off', 'expected_revision': await rev(own)})
+    check('the owner saves Off: his choice wins', r.status_code == 200 and J(r).get('chapterwise') == 'off', r.text[:150])
     check('switch Off: nobody gets chapter-wise', not await SW.allowed(u))
-    r = await own.put(f'{ADMIN}/chapterwise', json={'state': 'test', 'expected_revision': d['revision']})
+    r = await own.put(f'{ADMIN}/chapterwise', json={'state': 'test', 'expected_revision': await rev(own)})
     check('switch: "Sirf test account" saved, page says so, audited', r.status_code == 200 and J(r).get('chapterwise') == 'test'
           and await DB.tejas_audits.count_documents({'action': 'High chance chapter-wise switch', 'detail': 'test'}) == 1, r.text[:200])
     check('switch test: a plain student does not get it', not await SW.allowed(u))

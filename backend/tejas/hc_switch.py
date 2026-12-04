@@ -40,15 +40,16 @@ async def ai_pages():
 
 
 async def ai_pages_view():
-    from datetime import datetime, timezone
     from .db import db
-    day = await db.tejas_hc_ai_daily.find_one({'_id': datetime.now(timezone.utc).date().isoformat()}, {'pages': 1}) or {}
+    from .hc_ai_read import _day
+    day = await db.tejas_hc_ai_daily.find_one({'_id': await _day()}, {'pages': 1}) or {}
     return {'limit': await ai_pages(), 'today': day.get('pages', 0), 'most': MOST}
 
 
 def state_of(cfg):
+    """The chapter-wise switch. Never saved by the owner = "Sab students" (owner's decision, 4 Dec); his own saved choice always wins."""
     s = (cfg or {}).get('chapterwise')
-    return s if s in STATES else 'off'
+    return s if s in STATES else 'all'
 
 
 @router.put('/{exam}/chapterwise')

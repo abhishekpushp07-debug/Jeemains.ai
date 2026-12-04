@@ -19,6 +19,7 @@ TOTAL_HOURS = 5
 SETTINGS = db.tejas_solution_settings
 OPENS = db.tejas_solution_opens
 STATES = ('off', 'test', 'all')
+NEVER_SAVED = 'all'   # owner's decision (4 Dec): a type he never saved counts as Everyone; his own saved choice always wins
 KINDS = {
     'chapter': 'Chapter-wise tests',
     'mock': 'Owner ke mocks (Live exam nahi)',
@@ -90,7 +91,7 @@ async def switches():
     if hit and hit[0] > time.monotonic():
         return hit[1]
     doc = await SETTINGS.find_one({'_id': 'jee-main'}) or {}
-    value = {'switches': {k: (doc.get('switches') or {}).get(k, 'off') for k in KINDS}, 'revision': doc.get('revision', 0),
+    value = {'switches': {k: (doc.get('switches') or {}).get(k, NEVER_SAVED) for k in KINDS}, 'revision': doc.get('revision', 0),
              'updated_at': doc.get('updated_at'), 'updated_by': doc.get('updated_by')}
     _cache['s'] = (time.monotonic() + 5, value)
     return value

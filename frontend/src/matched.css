@@ -20,6 +20,8 @@
 .bank-more { color:var(--text-muted); }
 .mt-back { display:inline-flex; gap:6px; align-items:center; margin-bottom:6px; }
 @media (max-width:640px){ .yaad-row { grid-template-columns:90px 1fr 70px; } .bank-q { flex-wrap:wrap; } }
+.abh-pick { box-sizing:border-box; width:100%; max-width:520px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; margin:6px 0 10px; }
+.abh-near { margin:0; padding-left:18px; display:grid; gap:2px; overflow-wrap:anywhere; }
 .mt-page { display:grid; gap:18px; min-width:0; }
 .mt-page > * { min-width:0; }
 .mt-scroll,.mt-items { width:0; min-width:100%; overflow-x:auto; }

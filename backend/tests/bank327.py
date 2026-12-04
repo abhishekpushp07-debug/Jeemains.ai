@@ -95,8 +95,9 @@ async def fixtures():
         {'id': 'TEST_real', 'exam': 'JEE Main', 'status': 'published', 'test_kind': 'shift', 'title': 'JEE Main 2027 · 21 Jan S1', 'published_at': AFTER,
          'questions': [q('r1q', 1, PROJ_REAL, ['1 s', '2 s', '3 s', '4 s'], 'B'), q('r2q', 2, LENS_REAL, ['15 cm', '30 cm', '45 cm', '60 cm'], 'A'),
                        q('r3q', 3, 'A wave pulse travels on a string. Find its speed', ['1', '2', '3', '4'], 'A'), q('r4q', 4, 'Find the moment of inertia of a rod', ['1', '2', '3', '4'], 'D')]}])
-    await DB.tejas_matched_cards.insert_one({'_id': 'M12Q05', 'link': {'state': 'attached', 'set_id': 'TEST_aits1', 'qid': 'a5'}, 'family': {'family': 'Ray optics'},
-                                             'read': {'state': 'done', 'fingerprint': fp_of(LENS), 'words': ['lens', 'focal', 'object', 'distance'], 'at': BEFORE}})
+    await DB.tejas_matched_cards.insert_one({'_id': 'M12Q05', 'link': {'state': 'attached', 'set_id': 'TEST_aits1', 'qid': 'a5', 'read_key': 'TEST_k5'},
+                                             'family': {'family': 'Ray optics'},
+                                             'read': {'state': 'done', 'key': 'TEST_k5', 'fingerprint': fp_of(LENS), 'words': ['lens', 'focal', 'object', 'distance'], 'at': BEFORE}})
     await DB.tejas_hc_settings.update_one({'_id': 'jee-main'}, {'$set': {'open': {'Physics': True}}}, upsert=True)
     await DB.tejas_hc_items.insert_one({'_id': 'TEST_hc1', 'subject': 'Physics', 'removed': False, 'added_at': BEFORE, 'import_title': 'HC Physics', 'source_number': 45,
                                         'question': {**q('hcq', 45, PROJ + ' (HC)', ['2 s', '4 s', '6 s', '8 s'], 'B'), 'source_label': 'PHY-045'}})

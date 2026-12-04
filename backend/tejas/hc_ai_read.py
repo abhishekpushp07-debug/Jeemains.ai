@@ -5,7 +5,7 @@ a key or solution printed later finds the earliest question of that number still
 cannot be used says why. The chapter: a printed heading that matches an official NTA unit, else AI picks the unit."""
 import asyncio
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -19,6 +19,7 @@ from .hc_syllabus import UNITS
 
 ASK = [None]   # tests put a stand-in here; it gets (system, text, images, schema) and returns the dict
 PAGES_A_DAY = 600
+IST = timezone(timedelta(hours=5, minutes=30))
 LETTERS = 'ABCD'
 _LEAD = re.compile(r'^\s*(?:(?:chapter|ch|unit|topic|lesson)\b\.?\s*[-:.]?\s*\d*|\d+(?=[\s\-:.)]))\s*[-:.)]?\s*', re.I)
 _NUM = re.compile(r'^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$')
@@ -86,23 +87,34 @@ SORT = ('Each line is a JEE Main {subject} question. Give the number of its NTA 
         'Return JSON {{"units": [..]}}; use 0 only when no unit fits. Never solve the questions.')
 
 
+def today():
+    """The Indian day (plan 1D.2): the page count changes over at Indian midnight, like the Solution owner page."""
+    return datetime.now(IST).date().isoformat()
+
+
+async def _day():
+    """Today's row, marked tz IST. The first Indian day takes over what the old UTC day had already used (no double allowance on the
+    changeover day); every later Indian day starts at 0."""
+    day = today()
+    if await db.tejas_hc_ai_daily.find_one({'_id': day, 'tz': 'IST'}, {'_id': 1}):
+        return day
+    old = await db.tejas_hc_ai_daily.find_one({'_id': datetime.now(timezone.utc).date().isoformat(), 'tz': {'$ne': 'IST'}}, {'pages': 1}) or {}
+    try:
+        await db.tejas_hc_ai_daily.update_one({'_id': day}, {'$set': {'tz': 'IST'}, '$setOnInsert': {'pages': int(old.get('pages') or 0)}}, upsert=True)
+    except DuplicateKeyError:   # another book made the row at the same moment
+        pass
+    return day
+
+
 async def take_page(limit=PAGES_A_DAY):
     """One page of today's own AI allowance (apart from the students' AI solutions). False when today's pages are used up."""
-    day = datetime.now(timezone.utc).date().isoformat()
-    r = await db.tejas_hc_ai_daily.find_one_and_update({'_id': day, 'pages': {'$lt': limit}}, {'$inc': {'pages': 1}}, upsert=False)
-    if r:
-        return True
-    try:
-        await db.tejas_hc_ai_daily.insert_one({'_id': day, 'pages': 1})
-        return True
-    except DuplicateKeyError:  # another book made the day's row at the same moment: try once more
-        return bool(await db.tejas_hc_ai_daily.find_one_and_update({'_id': day, 'pages': {'$lt': limit}}, {'$inc': {'pages': 1}}))
+    day = await _day()
+    return bool(await db.tejas_hc_ai_daily.find_one_and_update({'_id': day, 'pages': {'$lt': limit}}, {'$inc': {'pages': 1}}))
 
 
 async def give_page():
     """An AI outage read nothing: the page goes back to today's allowance."""
-    day = datetime.now(timezone.utc).date().isoformat()
-    await db.tejas_hc_ai_daily.update_one({'_id': day, 'pages': {'$gt': 0}}, {'$inc': {'pages': -1}})
+    await db.tejas_hc_ai_daily.update_one({'_id': await _day(), 'pages': {'$gt': 0}}, {'$inc': {'pages': -1}})
 
 
 def _fit(model, x):
