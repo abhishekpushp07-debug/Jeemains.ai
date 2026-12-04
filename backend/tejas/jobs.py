@@ -445,6 +445,11 @@ async def maintain(stop, finalize, ensure_grade, archive_publication):
     from .matched_intake import routine as matched_intake
     await matched_intake()  # a built real paper of an attempt reaches Matched by itself, a question left unread is picked up; writes nothing when nothing changed, never raises
     try:
+        from .matched_engine import to_database
+        await to_database()  # a 2025 / 2026 PYQ once added by hand as a real paper goes back to being database only (set aside, nothing deleted)
+    except Exception:  # noqa: BLE001  fenced: the rest of this run always goes on
+        logging.getLogger(__name__).warning('Old PYQ papers could not be set aside; the next run tries.', exc_info=True)
+    try:
         from .bank_match import resume as yaad_on
         await yaad_on()  # Yaad reading / whole-database matching left standing by a restart carries on, only while the owner's Yaad switch is On
     except Exception:  # noqa: BLE001  fenced: closing papers, grading and PDF jobs below always run

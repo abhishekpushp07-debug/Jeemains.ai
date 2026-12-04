@@ -1,5 +1,6 @@
 """Matched: the real JEE Main papers and the count. A real paper is a paper of the 2027 Jan Attempt (matched_intake brings it in by
-itself) or an old website PYQ paper the owner adds by hand as memory-based or NTA (rehearsal); an exam shift is counted once, by its
+itself) or a website PYQ paper of 2027 or later the owner adds by hand as memory-based or NTA. A PYQ dated before 2027 (2025, 2026)
+is part of our database, matched against, never a real paper (owner, 5 Dec). An exam shift is counted once, by its
 NTA paper when there is one. A mock's count: for each AITS question the strongest rung it reaches
 with any counted real question (the AI grade of a checked pair, else what the tags say: same subtopic, topic or chapter), then the gate
 of matched_grade.mock_view. An AITS day after the shift counts like any other. Only tejas_matched_* is written."""
@@ -19,6 +20,14 @@ PAIR_STATES = ('SUGGESTED', 'CONFIRMED', 'REMOVED')
 _cache = {'at': 0, 'key': None, 'value': None}
 # Papers added by hand (rehearsal). An attempt's own papers (2027 Jan) are not in this list: matched_intake brings them in by itself.
 SETS = {'test_kind': 'pyq', 'exam': 'JEE Main', 'is_deleted': {'$ne': True}, 'catalog_section_id': {'$nin': list(ATTEMPTS)}}
+FIRST = '2027-01-01'   # the first attempt Matched is for; an older PYQ belongs to the database
+IN_DATABASE = ('2025 aur 2026 ke PYQ hamare database ka hissa hain: 2027 ke real papers inse (aur AITS, High Chance, Bloodline, '
+               'Wing Fire, Chapter-wise se) milaaye jaate hain. Real paper sirf 2027 aur aage ke attempt ke hote hain.')
+
+
+def in_database(p):
+    """A paper added by hand dated before 2027: a PYQ of our database, not a real paper."""
+    return not p.get('auto') and str(p.get('date') or '') < FIRST
 
 
 def subject_of(q):
@@ -45,6 +54,8 @@ async def register(set_id, origin, actor):
                                                              **{'questions.' + k: 1 for k in ('id', 'subject', 'section', 'type', 'number', 'answer')}})
     if not s:
         raise LookupError('Website par yeh JEE Main PYQ paper nahi mila.')
+    if in_database({'date': s.get('pyq_date')}):
+        raise ValueError(IN_DATABASE)
     t, qs = now(), s.get('questions') or []
     old = await S.col('papers').find_one_and_update({'_id': set_id}, {'$set': {'origin': origin, 'on': True, 'updated_at': t, 'by': actor}, '$setOnInsert': {
         'title': s.get('display_title') or s.get('title') or '', 'date': s.get('pyq_date') or '', 'shift': s.get('pyq_shift') or 0, 'questions': len(qs),
@@ -80,6 +91,8 @@ async def change_paper(set_id, on, origin, actor):
         raise LookupError('Yeh paper Matched mein nahi hai.')
     if origin and p.get('auto'):
         raise ValueError('Is paper ki kism uski apni row se badalti hai: Master › JEE Main › 2027 Jan Attempt › Pehchaan. Matched khud usi ke saath chalta hai.')
+    if on and in_database(p):
+        raise ValueError(IN_DATABASE)
     upd = {'updated_at': now(), 'by': actor, **({'on': on} if on is not None else {}), **({'origin': origin} if origin else {})}
     await S.col('papers').update_one({'_id': set_id}, {'$set': upd})
     if origin and origin != p.get('origin'):
@@ -89,6 +102,19 @@ async def change_paper(set_id, on, origin, actor):
         from . import matched_ai
         matched_ai.kick()
     return paper_view(await S.col('papers').find_one({'_id': set_id}))
+
+
+async def to_database():
+    """Upkeep: a 2025 / 2026 PYQ once added by hand as a real paper is set aside (on False) once; its reads and pairs are kept, nothing
+    is deleted, and its questions stay in the database every 2027 paper is matched against. Writes nothing when none is left."""
+    r = await S.col('papers').update_many({'auto': {'$ne': True}, 'on': True, 'date': {'$lt': FIRST}},
+                                          {'$set': {'on': False, 'aside': 'database', 'updated_at': now(), 'by': 'upkeep'}})
+    if r.modified_count:
+        _cache['at'] = 0
+        from . import matched_pairs
+        matched_pairs.forget()
+        await audit('upkeep', 'matched.pyq_to_database', 'papers', f'{r.modified_count} old PYQ papers set aside: they are our database, not real papers')
+    return r.modified_count
 
 
 async def paper_detail(set_id):

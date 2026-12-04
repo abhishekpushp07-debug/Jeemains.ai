@@ -17,6 +17,7 @@ import { AppFirstGate, AppleRapidCard } from './components/AppFirst';
 import { useGlimpse } from './lib/appFirst';
 import { Header, Footer, Loading, Empty } from "./components/Shared";
 import Landing from "./features/Landing";
+import { RouteHead } from "./seo/Head";
 import "./App.css";
 import "./exam-refinement.css";
 import "./simple-navigation.css";
@@ -39,6 +40,7 @@ import './master.css';
 import './cut-tool.css';
 import './analysis2.css';
 import './app-theme.css';
+import './seo.css';
 import './series-app.css';
 const Rank = lazy(() => import('./features/Rank'));
 const Matched = lazy(() => import('./features/Matched'));
@@ -66,6 +68,7 @@ const Compare = lazy(() => import('./features/Compare'));
 const StudioImport = lazy(() => import('./features/StudioImport'));
 const ChapterBookStudio = lazy(() => import('./features/ChapterBookStudio'));
 const Info = lazy(() => import("./features/Info"));
+const SeoPage = lazy(() => import("./features/SeoPage"));
 const DeleteAccount = lazy(() => import("./features/DeleteAccount"));
 const SectionPreview = lazy(() => import('./features/SectionPreview'));
 const SeriesPage = lazy(() => import('./features/SeriesPage'));
@@ -141,6 +144,16 @@ function LegacyUploads() {
 function StudioHome() {
   return <Navigate to="/super-admin" replace />;
 }
+function NotFound() {
+  return <div className="container page" data-testid="not-found-page"><Empty title="This page isn’t here" action={<div className="not-found-links">
+    <Button asChild className="btn btn-primary"><a href="/exams" data-testid="not-found-exams">Explore exams</a></Button>
+    <Button asChild variant="outline"><a href="/" data-testid="not-found-home">Home</a></Button>
+    <Button asChild variant="outline"><a href="/jee-main/free-mock-tests" data-testid="not-found-free-mocks">Free JEE Main mocks</a></Button></div>}>
+    Use Explore exams to find an available practice set.
+  </Empty></div>;
+}
+const SEO_PATHS = ['/about', '/jee-main/2027', '/jee-main/free-mock-tests', '/jee-main/pyq', '/jee-main/chapter-wise/physics',
+  '/jee-main/chapter-wise/chemistry', '/jee-main/chapter-wise/mathematics', '/bitsat/free-mock-tests'];
 function Shell() {
   const loc = useLocation();
   const { user } = useAuth();
@@ -160,6 +173,7 @@ function Shell() {
       <a className="skip-link" href="#main" data-testid="skip-content">
         Skip to content
       </a>
+      <RouteHead />
       {!player && <Header />}
       <main id="main" style={!player?{minHeight:'calc(100svh - 72px)'}:undefined}>
         <Suspense fallback={<Loading />}>
@@ -249,14 +263,8 @@ function Shell() {
             <Route path="/privacy" element={<Info />} />
             <Route path="/delete-account" element={<DeleteAccount />} />
             <Route path="/accessibility" element={<Info />} />
-            <Route
-              path="*"
-              element={
-                <div className="container page" data-testid="not-found-page"><Empty title="This page isn’t here">
-                  Use Explore exams to find an available practice set.
-                </Empty></div>
-              }
-            />
+            {SEO_PATHS.map(p => <Route key={p} path={p} element={<SeoPage />} />)}
+            <Route path="*" element={<NotFound />} />
           </Routes>
           </AppFirstGate>
         </Suspense>

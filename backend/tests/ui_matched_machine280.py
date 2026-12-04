@@ -163,11 +163,9 @@ async def hand(page):
 
 
 async def rest(page):
-    await page.get_by_test_id('matched-tab-rehearsal').click()
-    h = await j('/rehearsal')
-    await page.get_by_test_id('rehearsal-summary').wait_for(timeout=20000)
-    say('desk rehearsal: hand grades beside the engine', h['state'] == 'ready' and f"{h['rows']} haath ke grade, {h['read']} sawaal" in await text(page, 'rehearsal-summary')
-        and await page.get_by_test_id('rehearsal-grade-B').count() == 1 and await page.get_by_test_id('rehearsal-q-9').count() == 1, (h.get('state'), await text(page, 'rehearsal-summary')))
+    tabs = await page.locator('nav.mt-tabs button').all_inner_texts()
+    say('desk: Rehearsal and Abhyaas are no longer in the Matched menu (5 Dec: 2025 / 2026 PYQs are database only)',
+        'Rehearsal' not in tabs and 'Abhyaas' not in tabs and 'Real papers' in tabs and 'Poora database' in tabs, tabs)
     await page.get_by_test_id('matched-tab-settings').click()
     await page.get_by_test_id('matched-set-bar').wait_for(timeout=20000)
     say('desk settings: bar 60; extra check and second checker Off', await page.get_by_test_id('matched-set-bar').input_value() == '60'
@@ -201,9 +199,6 @@ async def mob(pw):
         say('mob dekho: the pair fits the screen', not await page.evaluate(OVERFLOW), await page.evaluate(OVERFLOW))
         await page.screenshot(path=f'{SS}/mob_pair.jpeg', quality=30)
         await page.keyboard.press('Escape')
-        await page.get_by_test_id('matched-tab-rehearsal').click()
-        await page.get_by_test_id('rehearsal-summary').wait_for(timeout=20000)
-        say('mob rehearsal: no horizontal overflow', not await page.evaluate(OVERFLOW), await page.evaluate(OVERFLOW))
         say('mob: no console errors / failed API calls', quiet(bad, logs), (logs[:3], bad[:5]))
     finally:
         await br.close()

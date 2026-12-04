@@ -168,7 +168,7 @@ async def main():
     check('E. a question corrected on the website is not paired by its old read', line(await pairs(own)) == line(d) and await S.col('reals').count_documents({'paper': 'TEST_N2', 'stage': 'gone'}) == 1,
           line(await pairs(own)))
 
-    # F. an old PYQ paper added by hand (rehearsal) counts the same way
+    # F. an old PYQ paper (2026) is our database: it cannot be added by hand as a real paper, and nothing pairs with it as one
     old = paper('TEST_OLD', '2026-01-21', 1, 'memory', n=3, catalog_section_id='jee-main:pyq', pyq_year=2026)
     old.pop('attempt_origin')
     TAGS[q('TEST_OLD', 3)] = ('Waves', 'Beats', 'Beat frequency', 'beats frequency tuning fork')
@@ -176,9 +176,9 @@ async def main():
     r = await own.post(PAPERS, json={'set_id': 'TEST_OLD', 'origin': 'memory'})
     await settle()
     rows = {p['card']: p for p in (await pairs(own))['pairs']}
-    check('F. an old PYQ paper added by hand: its pair is named by its date and shift (49%: its stem adds the word "old" to the idea words)',
-          r.status_code == 200 and rows.get('M01-Q05', {}).get('name') == 'Mock 01 · Q5 ↔ 21 Jan 2026 · Shift 1 · Q3 · 49%'
-          and rows['M01-Q05']['by'] == 'tags' and rows['M01-Q05']['origin'] == 'memory', (err(r), rows.get('M01-Q05')))
+    check('F. a 2026 PYQ cannot be added as a real paper (owner, 5 Dec): no paper, no pair with it',
+          r.status_code == 422 and 'database ka hissa' in (err(r) or '') and not await S.col('papers').find_one({'_id': 'TEST_OLD'})
+          and not any('21 Jan 2026' in (p.get('name') or '') for p in rows.values()), (err(r), rows.get('M01-Q05')))
 
     # Z. students see nothing; the real database was never touched
     await structure.visibility(force=True)

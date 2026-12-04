@@ -166,22 +166,44 @@ async def main():
     check('I. cap lifted: the waiting questions are read, once each',
           rows['TEST_LIM']['work'] == work(2, 2, 2, 2) and all(CALLS['real'].count(q('TEST_LIM', i)) == 1 for i in (1, 2)), rows['TEST_LIM'])
 
-    # J. an old PYQ paper, added by hand, is never changed by the intake or the 15-minute run
+    # J. a 2025 / 2026 PYQ is our database (owner, 5 Dec): it cannot be added by hand, and one added before this rule (as on live: 30
+    # such papers, on, some read) is set aside once by the 15-minute run, its reads and pairs kept; a 2027 paper by hand and the
+    # attempt's own papers are never touched; it cannot be turned on again
     old = paper('TEST_OLD_ADV', '2026-01-21', 1, 'memory', n=1, catalog_section_id='jee-main:pyq', pyq_year=2026)
     old.pop('attempt_origin')   # not an attempt paper
     await add(old)
     r = await own.post(PAPERS, json={'set_id': 'TEST_OLD_ADV', 'origin': 'memory'})
-    await settle()
-    before = await S.col('papers').find_one({'_id': 'TEST_OLD_ADV'})
-    before.pop('updated_at', None)
-    # the intake and the 15-minute run leave it alone
-    await auto(own)
-    await I.routine()
+    check('J. a 2026 PYQ cannot be added by hand as a real paper', r.status_code == 422 and 'database ka hissa' in (err(r) or '')
+          and not await S.col('papers').find_one({'_id': 'TEST_OLD_ADV'}), err(r))
+    t0 = time.time()
+    await S.col('papers').insert_many([
+        {'_id': 'TEST_LEGACY_26', 'origin': 'nta', 'on': True, 'title': 'TEST legacy 2026', 'date': '2026-01-28', 'shift': 2, 'questions': 2, 'created_at': t0, 'by': 'TEST'},
+        {'_id': 'TEST_LEGACY_25', 'origin': 'nta', 'on': True, 'title': 'TEST legacy 2025', 'date': '2025-04-08', 'shift': 2, 'questions': 1, 'created_at': t0, 'by': 'TEST'},
+        {'_id': 'TEST_HAND_27', 'origin': 'nta', 'on': True, 'title': 'TEST by hand 2027', 'date': '2027-01-22', 'shift': 1, 'questions': 1, 'created_at': t0, 'by': 'TEST'}])
+    await S.col('reals').insert_many([{'_id': 'TEST_LEGACY_26-r1', 'paper': 'TEST_LEGACY_26', 'set_id': 'TEST_LEGACY_26', 'qid': 'x1', 'number': 1, 'subject': 'Physics',
+                                       'format': 'mcq', 'stage': 'done', 'tries': 0, 'created_at': t0},
+                                      {'_id': 'TEST_LEGACY_26-r2', 'paper': 'TEST_LEGACY_26', 'set_id': 'TEST_LEGACY_26', 'qid': 'x2', 'number': 2, 'subject': 'Physics',
+                                       'format': 'mcq', 'stage': 'queued', 'tries': 0, 'created_at': t0}])
+    await S.col('pairs').insert_one({'_id': 'TEST_LEGACY_26-pair', 'paper': 'TEST_LEGACY_26', 'real': 'TEST_LEGACY_26-r1', 'card': 'TEST-card', 'status': 'SUGGESTED'})
+    autos = {p['_id']: p async for p in S.col('papers').find({'auto': True})}
     await J.maintenance()
-    after = await S.col('papers').find_one({'_id': 'TEST_OLD_ADV'})
-    after.pop('updated_at', None)
-    check('J. an old PYQ paper added by hand is never touched by the intake or the 15-minute run',
-          r.status_code == 200 and before == after and not before.get('auto'), (err(r), before, after))
+    a26, a25, h27 = [await S.col('papers').find_one({'_id': k}) for k in ('TEST_LEGACY_26', 'TEST_LEGACY_25', 'TEST_HAND_27')]
+    check('J. the 15-minute run sets the old by-hand PYQ papers aside (on False, marked database), nothing deleted',
+          a26['on'] is False and a25['on'] is False and a26.get('aside') == 'database' and await S.col('reals').count_documents({'paper': 'TEST_LEGACY_26'}) == 2
+          and await S.col('pairs').count_documents({'paper': 'TEST_LEGACY_26'}) == 1, (a26, a25))
+    check('J. ... a 2027 paper by hand and the attempt\'s own papers are left as they were',
+          h27['on'] is True and not h27.get('aside') and {p['_id']: p async for p in S.col('papers').find({'auto': True})} == autos, h27)
+    n_audit = await T.tejas_audits.count_documents({'action': 'matched.pyq_to_database'})
+    await J.maintenance()
+    check('J. ... once: a second run changes nothing and writes no second record',
+          await S.col('papers').find_one({'_id': 'TEST_LEGACY_26'}) == a26 and n_audit == 1
+          and await T.tejas_audits.count_documents({'action': 'matched.pyq_to_database'}) == 1, n_audit)
+    r = await own.put(PAPERS + '/TEST_LEGACY_26', json={'on': True})
+    check('J. an old PYQ set aside cannot be put back in the count', r.status_code == 422 and 'database ka hissa' in (err(r) or '')
+          and (await S.col('papers').find_one({'_id': 'TEST_LEGACY_26'}))['on'] is False, err(r))
+    await S.col('papers').delete_many({'_id': {'$in': ['TEST_LEGACY_26', 'TEST_LEGACY_25', 'TEST_HAND_27']}})   # this throw-away DB only
+    await S.col('reals').delete_many({'paper': 'TEST_LEGACY_26'})
+    await S.col('pairs').delete_many({'paper': 'TEST_LEGACY_26'})
 
     # K. Students / signed-out visitors: 403 / 401 on several /api/admin/matched/* routes
     routes = [('GET', '/api/admin/matched/papers'), ('GET', '/api/admin/matched/summary'),

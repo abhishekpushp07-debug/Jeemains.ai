@@ -65,7 +65,7 @@ async def main():
     never = p[5]
     await same('first count: the same as reading every mock (a mock made and never started does not count)', u)
     mem = await DB.tejas_hc_memory.find_one({'_id': u})
-    check('the memory keeps ids and times only, up to the newest start', set(mem) <= {'_id', 'seen', 'upto', 'at', 'recent', 'n'} and mem['upto'] == t0 + 3 * 3600)
+    check('the memory keeps ids and times only, up to the newest start', set(mem) <= {'_id', 'seen', 'upto', 'at', 'recent', 'n', 's', 'full_at'} and mem['upto'] == t0 + 3 * 3600)
     check('... and nothing of the never-started mock', not ({i['hc_id'] for i in (await DB.tejas_choice_papers.find_one({'id': never}))['items']}
                                                            - {i['hc_id'] for pid in p[:4] for i in (await DB.tejas_choice_papers.find_one({'id': pid}))['items']})
           & {h for h, _ in mem['seen']})

@@ -1,5 +1,5 @@
-// Matched › Real papers: the 2027 Jan Attempt papers come in by themselves (MatchedAuto); an old PYQ paper is added by hand for rehearsal.
-// AI reads each question once; the owner passes or removes each pair.
+// Matched › Real papers: the 2027 Jan Attempt papers come in by themselves (MatchedAuto). 2025 / 2026 PYQs are our database (matched
+// against), never real papers; a 2027+ PYQ paper can still be added by hand. AI reads each question once; the owner passes or removes each pair.
 import React,{useCallback,useEffect,useState} from 'react';
 import {Loader2,RotateCcw} from 'lucide-react';
 import {toast} from 'sonner';
@@ -51,13 +51,16 @@ export default function MatchedPapers({refresh:outer}){
  useEffect(()=>{api('/admin/matched/papers').then(setD).catch(e=>setError(e.message));},[tick]);
  useEffect(()=>{if(!d?.syncing&&!d?.auto?.some(p=>p.counted&&p.work.waiting>0&&!p.why))return undefined;const t=setTimeout(()=>setTick(x=>x+1),4000);return()=>clearTimeout(t);},[d]);
  if(!d)return <div data-testid="matched-papers"><ErrorBox error={error}/>{!error&&<p className="ch-muted"><Loader2 size={15} className="spin"/>…</p>}</div>;
- const auto=d.auto||[];
+ const auto=d.auto||[],fresh=d.items.filter(p=>(p.date||'')>='2027'),old=d.items.filter(p=>(p.date||'')<'2027');
+ const year=y=>old.filter(p=>(p.date||'').startsWith(y)).length,aside=old.filter(p=>p.registered).length,still=old.filter(p=>p.registered?.on).length;
  return <div data-testid="matched-papers"><ErrorBox error={error}/>
   <h2 className="ch-h2">2027 Jan Attempt ke paper</h2>
   <p className="ch-muted">Master › JEE Main › 2027 Jan Attempt ka paper test bante hi (Live, Scheduled ya Off) yahan apne aap aata hai; koi button nahi dabana. AI har sawaal ek hi baar padhta hai. Ek shift ka NTA paper aate hi ginti usi se hoti hai.</p>
   {auto.length?<ul className="mt-list" data-testid="matched-auto-list">{auto.map(p=><AutoRow key={p.set_id} p={p} refresh={refresh} Detail={Detail}/>)}</ul>:<p className="ch-muted" data-testid="matched-no-auto">Abhi 2027 Jan Attempt ka koi paper test nahi bana.</p>}
-  <h2 className="ch-h2">Purane PYQ paper (rehearsal)</h2>
-  <p className="ch-muted">Website ka purana JEE Main PYQ paper (PYQ Papers mein upload hua) yahan haath se jodiye. Ek shift ka NTA paper aate hi count usi se hota hai.</p>
-  {d.items.length?<ul className="mt-list">{d.items.map(p=><Row key={p.set_id} p={p} refresh={refresh}/>)}</ul>:<p className="ch-muted" data-testid="matched-no-papers">Website par abhi koi JEE Main PYQ paper nahi.</p>}
+  {fresh.length>0&&<><h2 className="ch-h2">2027 ke PYQ paper (haath se)</h2>
+   <ul className="mt-list">{fresh.map(p=><Row key={p.set_id} p={p} refresh={refresh}/>)}</ul></>}
+  <h2 className="ch-h2">2025 aur 2026 ke PYQ: hamara database</h2>
+  <p className="ch-muted" data-testid="matched-pyq-database">{old.length} PYQ paper (2026: {year('2026')}, 2025: {year('2025')}) hamare database mein hain. 2027 ke memory-based aur NTA papers inse, aur AITS, High Chance, Bloodline, Wing Fire aur Chapter-wise se, milaaye jaate hain. Inhe real paper ki tarah joda nahi jaata.</p>
+  {aside>0&&<p className="ch-muted" data-testid="matched-pyq-aside">{still?`${still} purane PYQ abhi real paper ki tarah jude hain; agle upkeep (15 minute ke andar) mein apne-aap side mein chale jayenge.`:`Pehle real paper ki tarah jude ${aside} purane PYQ side mein rakh diye gaye.`} Unke padhe sawaal aur jodiyan save hain; kuch delete nahi hua.</p>}
  </div>;
 }

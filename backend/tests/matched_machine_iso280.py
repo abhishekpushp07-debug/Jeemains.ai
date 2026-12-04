@@ -265,24 +265,17 @@ async def main():
         {'n': 3, 'subject': 'Physics', 'family': 'Ray Optics', 'summary': 'TEST', 'grade': 'B', 'card': 'M01-Q01'},
         {'n': 9, 'subject': 'Physics', 'family': 'Electrostatics', 'summary': 'TEST', 'grade': 'C2', 'card': 'M01-Q04'},
         {'n': 5, 'subject': 'Mathematics', 'family': 'x', 'summary': 'TEST', 'grade': 'B', 'card': ''}]}}, upsert=True)
-    check('K. file there, paper not yet: says to add 21 Jan 2026 Shift 1', (await get(own, '/rehearsal'))['state'] == 'no_paper')
+    check('K. file there, paper not yet: no_paper, and it says the 2025 / 2026 PYQs are our database (5 Dec)', (await get(own, '/rehearsal'))['state'] == 'no_paper'
+          and 'database' in (await get(own, '/rehearsal'))['say'])
     old = paper('TEST_OLD', '2026-01-21', 1, 'memory', n=9, catalog_section_id='jee-main:pyq', pyq_year=2026)
     old.pop('attempt_origin')
-    TAGS[q('TEST_OLD', 3)] = ('Ray Optics', 'Lenses', 'Thin lens formula', 'alpha beta gamma delta')
-    TAGS[q('TEST_OLD', 9)] = ('Electrostatics', 'Coulomb law', 'Force between charges', 'charge force coulomb')
     await T.tejas_sets.insert_one(old)
     r = await own.post(M + '/papers', json={'set_id': 'TEST_OLD', 'origin': 'memory'})
     await settle()
     v = await get(own, '/rehearsal')
-    it = {i['n']: i for i in v.get('items') or []}
-    check('K. ready: 3 hand grades, 9 questions read; the engine\'s % of each hand pair beside it',
-          r.status_code == 200 and v['state'] == 'ready' and v['rows'] == 3 and v['read'] == 9 and it[3]['hand_pct'] == 49 and it[3]['hand_aits'] == 'AITS-M01-Q01'
-          and it[9]['same'] and it[9]['kept'] and 40 <= (it[9]['hand_pct'] or 0) <= 50 and it[5]['hand_aits'] == '' and it[5]['hand_pct'] is None,
-          (r.status_code, r.text[:200], {k: v.get(k) for k in ('state', 'say', 'rows', 'read')}, it))
-    if v.get('state') != 'ready':
-        return
-    check('K. by hand grade: B 2, C2 1 (its average the one pair\'s %)', [(g['grade'], g['n']) for g in v['by_grade']] == [('B', 2), ('C2', 1)]
-          and v['by_grade'][1]['avg'] == it[9]['hand_pct'], v['by_grade'])
+    check('K. the 21 Jan 2026 paper cannot be added as a real paper, so the rehearsal stays closed',
+          r.status_code == 422 and 'database ka hissa' in (err(r) or '') and v['state'] == 'no_paper' and not await S.col('papers').find_one({'_id': 'TEST_OLD'}),
+          (r.status_code, r.text[:200], {k: v.get(k) for k in ('state', 'say')}))
 
     # L. the Excel report
     r = await own.get(M + '/report.xlsx')

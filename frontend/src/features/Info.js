@@ -1,16 +1,18 @@
 import React from "react";
 import { useLocation, Link } from "react-router-dom";
 import { PageTitle } from "../components/Shared";
+import { Crumbs } from "../components/Crumbs";
 export default function Info() {
-  const accessibility = useLocation().pathname === "/accessibility";
+  const accessibility = useLocation().pathname.replace(/\/+$/, "") === "/accessibility";
   return (
     <div className="container page reading-page">
+      <Crumbs crumbs={[["Home", "/"], [accessibility ? "Accessibility" : "Privacy", null]]} />
       <PageTitle
         eyebrow="THE JEELIVE.AI STANDARD"
         title={
           accessibility
-            ? "A place for different ways of learning."
-            : "Simple access. Clear expectations."
+            ? "Accessibility: a place for different ways of learning."
+            : "Privacy: simple access, clear expectations."
         }
         description={
           accessibility

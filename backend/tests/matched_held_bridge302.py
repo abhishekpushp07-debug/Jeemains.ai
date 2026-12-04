@@ -47,7 +47,7 @@ async def main():
     SCRIPT['pick'].update({q('TEST_N1', 3): 'AITS-M01-Q01', q('TEST_N1', 1): 'AITS-M01-Q26', q('TEST_N1', 2): 'AITS-M01-Q51'})
     SCRIPT['verdict'].update({'AITS-M01-Q01': (SAME, True, 'DIRECT'), 'AITS-M01-Q26': (OTHER, False, 'NO'), 'AITS-M01-Q51': (CLOSE, False, 'NO'),
                               'AITS-M01-Q03': (NINETY, True, 'DIRECT')})
-    old = paper('TEST_OLD', '2026-01-21', 1, 'memory', n=9, catalog_section_id='jee-main:pyq', pyq_year=2026)
+    old = paper('TEST_OLD', '2027-01-21', 1, 'memory', n=9, catalog_section_id='jee-main:pyq', pyq_year=2027)   # a 2027 PYQ by hand (5 Dec: 2025 / 2026 are database only)
     old.pop('attempt_origin')
     await T.tejas_sets.insert_many([paper('TEST_N1', '2027-01-22', 1, 'nta', n=12), old])
     await structure.visibility(force=True)

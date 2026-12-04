@@ -45,7 +45,10 @@ async def main():
     await start(u3, r, t0)
     await same('baseline 3', u3)
     await DB.tejas_choice_papers.update_one({'id': r}, {'$set': {'items': [{'hc_id': 'TEST_hnew', 'token': 't0'}]}})
-    await same('mock items changed after count: equals old way', u3)
+    # a made paper is frozen (no code writes its items); if it ever were, the once-a-day full count puts it right
+    await same('mock items changed after count: differs until the daily full count', u3, expect=False)
+    await DB.tejas_hc_memory.update_one({'_id': u3}, {'$set': {'full_at': 0}})
+    await same('...and after the daily full count: equals old way', u3)
     # 4. a start with the same (set, time) as a counted one inside the window
     u4 = 'TEST_u_' + uuid.uuid4().hex[:8]
     s = await mock(u4)

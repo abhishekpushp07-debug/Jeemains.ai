@@ -40,7 +40,7 @@ async def walk(pw, size):
         await shot(page, f'{size}_yaad')
         await overflow(page, f'{size} yaad')
 
-        await page.get_by_test_id('matched-tab-abhyaas').click()
+        await page.goto(BASE + '/super-admin/matched?tab=abhyaas')   # 5 Dec: not in the menu any more; the screen is still there
         await page.get_by_test_id('matched-abhyaas').wait_for(timeout=20000)
         await page.wait_for_timeout(800)
         n0 = await (await runs(page)).count()

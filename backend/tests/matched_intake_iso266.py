@@ -373,7 +373,7 @@ async def main():
     await settle()
     check('O. "Dobara jodo" by hand still answers; no AITS question is read twice', r.status_code == 200 and r.json()['attached'] == 4 and len(CALLS['aits']) == 4, (err(r), len(CALLS['aits'])))
 
-    # P. an old PYQ paper, by hand (rehearsal)
+    # P. an old PYQ paper (2026) is our database, never a real paper
     old = paper('TEST_OLD', '2026-01-21', 1, 'memory', n=2, catalog_section_id='jee-main:pyq', pyq_year=2026)
     old.pop('attempt_origin')
     await add(old)
@@ -382,14 +382,10 @@ async def main():
           and not await S.col('papers').find_one({'_id': 'TEST_OLD'}))
     r = await own.post(PAPERS, json={'set_id': 'TEST_OLD', 'origin': 'memory'})
     await settle()
-    doc = await S.col('papers').find_one({'_id': 'TEST_OLD'}) or {}
-    rows, body = await auto(own)
-    await I.routine()
-    check('P. added by hand: read once, shown in the by-hand list, never touched by the intake', r.status_code == 200 and all(CALLS['real'].count(q('TEST_OLD', i)) == 1 for i in (1, 2)) and not doc.get('auto')
-          and 'TEST_OLD' not in rows and await S.col('papers').find_one({'_id': 'TEST_OLD'}) == doc and any(x['set_id'] == 'TEST_OLD' and x['registered'] for x in body['items'])
-          and (await own.get(PAPERS + '/TEST_OLD')).status_code == 200, (err(r), doc))
+    check('P. a 2025 / 2026 PYQ cannot be added as a real paper: it is our database (owner, 5 Dec)', r.status_code == 422 and 'database ka hissa' in (err(r) or '')
+          and not await S.col('papers').find_one({'_id': 'TEST_OLD'}) and not any(CALLS['real'].count(q('TEST_OLD', i)) for i in (1, 2)), err(r))
     r = await own.put(PAPERS + '/TEST_OLD', json={'origin': 'nta'})
-    check('P. a paper added by hand keeps its "NTA banao / Memory-based banao" button', r.status_code == 200 and r.json()['origin'] == 'nta', err(r))
+    check('P. ... so it has no real-paper buttons (not in Matched)', r.status_code == 404, err(r))
 
     # Z. nothing of the website was deleted, students see nothing, the real database was never touched
     await structure.visibility(force=True)

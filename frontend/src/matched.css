@@ -108,6 +108,13 @@
 .mt-side { min-width:0; padding:12px; border-radius:14px; border:1px solid var(--line); overflow-x:auto; }
 .mt-side img { max-width:100%; height:auto; }
 .mt-opts { display:grid; gap:4px; list-style:none; padding:0; margin-top:8px; font-size:13.5px; }
+.jan-check { display:grid; gap:12px; }
+.jan-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+.jan-ok { color:var(--success); } .jan-wait { color:var(--muted); }
+.jan-head { font-size:15px; margin:8px 0 0; }
+.jan-steps { display:grid; gap:8px; margin:0; padding-left:1.3em; }
+.jan-steps li { line-height:1.5; }
+.jan-steps li span { margin-right:10px; }
 @media (max-width:640px) {
  .mt-sides { grid-template-columns:1fr; }
 }

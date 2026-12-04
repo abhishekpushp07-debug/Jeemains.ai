@@ -75,8 +75,8 @@ async def desk(pw):
         say('desk: "Sawaal dekho": 4 questions, one pair to pass or remove', await page.locator('[data-testid="matched-paper-detail"] tbody tr').count() == 4
             and await page.locator('[data-testid^="matched-pair-pass-"]').count() == 1)
         await page.screenshot(path=f'{SS}/desk_detail.jpeg', quality=30)
-        say('desk: the old PYQ paper is in the by-hand list, with its two buttons', await page.get_by_test_id('matched-paper-add-memory-TEST_OLD').count() == 1
-            and await page.get_by_test_id('matched-paper-add-nta-TEST_OLD').count() == 1 and not await page.get_by_test_id('matched-paper-TEST_N1').count())
+        say('desk: the 2026 PYQ paper is shown as our database, with no add buttons (5 Dec)', '(2026: 1, 2025: 0)' in await text(page, 'matched-pyq-database')
+            and not await page.get_by_test_id('matched-paper-add-memory-TEST_OLD').count() and not await page.get_by_test_id('matched-paper-TEST_N1').count())
         await page.get_by_test_id('matched-aits-join').click()
         await page.wait_for_timeout(2500)
         say('desk: "Dobara jodo" answers and the line stays', await text(page, 'matched-aits-attached') == '4' and await text(page, 'matched-aits-jod') == 'taaza', await text(page, 'matched-aits-line'))

@@ -5,8 +5,10 @@ import {api} from './api';
 import {useAuth} from './auth';
 
 const ua=typeof navigator==='undefined'?'':navigator.userAgent||'';
-export const ANDROID=/Android/i.test(ua);
-export const APPLE=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&typeof navigator!=='undefined'&&navigator.maxTouchPoints>1);
+// a search engine's crawler (Googlebot's phone crawler says "Android" too) always sees the normal site, never the App-first glimpse
+const BOT=/bot|crawl|spider|slurp|lighthouse|chrome-lighthouse|google-inspectiontool|bingpreview/i.test(ua);
+export const ANDROID=!BOT&&/Android/i.test(ua);
+export const APPLE=!BOT&&(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&typeof navigator!=='undefined'&&navigator.maxTouchPoints>1));
 
 let on=ANDROID||APPLE?null:false;
 const subs=new Set();

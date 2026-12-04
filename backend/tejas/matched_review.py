@@ -205,7 +205,7 @@ async def rehearsal():
         return {'state': 'no_file', 'say': 'Engine Pack mein rehearsal ki file (rehearsal_21jan2026_shift1_reference.csv) nahi aayi. Pack dobara upload karke "Lagao" kijiye.'}
     paper = await S.col('papers').find_one({'date': REHEARSAL[0], 'shift': REHEARSAL[1], 'on': True})
     if not paper:
-        return {'state': 'no_paper', 'rows': len(hand), 'say': '21 Jan 2026 Shift 1 ka purana PYQ paper "Real papers" mein haath se jodiye aur count mein rakhiye.'}
+        return {'state': 'no_paper', 'rows': len(hand), 'say': 'Rehearsal band hai: 2025 aur 2026 ke PYQ hamara database hain, real paper nahi (owner, 5 Dec). 2027 ka asli paper aate hi "50 Mocks" aur "Poora database" mein ginti dikhegi.'}
     b, out = await MP.everything()
     if paper['_id'] not in b['papers']:
         return {'state': 'no_paper', 'rows': len(hand), 'say': 'Is shift ka doosra paper ginti mein hai. Rehearsal wala paper count mein laiye.'}
