@@ -429,9 +429,14 @@ async def machine_books_of(subject):
 async def whole_of(id, p):
     """A "poori" PDF read by AI (Phase 5A): pages read, what it gave, and its first questions to fix with their reason."""
     r = p.get('hc_result') or {}
-    fix = [{'page': h['page'], 'number': h['number'], 'why': h['why'], 'text': h.get('text', '')[:160], **({'label': h['label']} if h.get('label') else {})}
-           async for h in db.tejas_hc_held.find({'book_id': id}, {'_id': 0}).sort([('page', 1), ('number', 1)]).limit(50)]
-    return {'whole': True, 'read_pages': p.get('hc_read') or 0, 'added': r.get('added', 0), 'found': r.get('questions', 0), 'held': r.get('held', 0),
+    from .hc_fix import fixable
+    fix = [{'id': h['_id'], 'subject': h['subject'], 'page': h['page'], 'number': h['number'], 'why': h['why'], 'text': h.get('text', '')[:160],
+            'type': h.get('type'), 'chapter': h.get('chapter') or '', 'fixable': fixable(h), **({'label': h['label']} if h.get('label') else {})}
+           async for h in db.tejas_hc_held.find({'book_id': id, 'fixed_at': {'$exists': False}}, {'_id': 1, 'subject': 1, 'page': 1, 'number': 1, 'why': 1, 'text': 1,
+                                                                                                'type': 1, 'chapter': 1, 'boxes': 1, 'label': 1})
+           .sort([('page', 1), ('number', 1)]).limit(50)]
+    open_n = await db.tejas_hc_held.count_documents({'book_id': id, 'fixed_at': {'$exists': False}})
+    return {'whole': True, 'read_pages': p.get('hc_read') or 0, 'added': r.get('added', 0), 'found': r.get('questions', 0), 'held': open_n,
             'unread': r.get('unread_pages', 0), 'whole_fix': fix, 'reader': p.get('hc_reader') or 'ai', 'card': p.get('hc_card')}
 
 
@@ -457,11 +462,13 @@ async def stats():
 
 async def page():
     from .hc_pdf import removed_of
-    from .hc_switch import state_of
+    from .hc_fix import units
+    from .hc_switch import ai_pages_view, state_of
     from .levels import state as level_state
     cfg = await settings.find_one({'_id': EXAM}) or {}
     st, lv = await state(), await level_state()
-    return {'exam': 'JEE Main', 'revision': cfg.get('revision', 0), 'chapterwise': state_of(cfg),
+    return {'exam': 'JEE Main', 'revision': cfg.get('revision', 0), 'chapterwise': state_of(cfg), 'ai_pages': await ai_pages_view(),
+            'units': {s: units(s) for s in SUBJECTS},
             'updated_at': cfg.get('updated_at'), 'updated_by': cfg.get('updated_by_name') or '', 'levels_on': bool(lv.get('high_chance')),
             'max_questions': TOP, 'minutes_per_question': dict(MINUTES), 'stats': await stats(),
             'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'books': await machine_books_of(s), 'tests': await machine_tests_of(s), 'items': await owner_items(s), 'removed_pdfs': await removed_of(s)}

@@ -4,7 +4,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '../ui/tabs';
 import { TAG, Key } from '../analysis/parts';
 
 const TAGGED = { careless: ['wasted'], overtime: ['slow_correct', 'costly_overtime'], confused: ['confused'] };
-export const matchesOutcome = (q, filter) => filter === 'all' || (TAGGED[filter] ? TAGGED[filter].includes(q.tag) : filter === 'marked' ? q.marked : filter === 'bonus-section' ? q.bonus : q.outcome === filter);
+export const matchesOutcome = (q, filter) => filter === 'all' || (TAGGED[filter] ? TAGGED[filter].includes(q.tag) : filter === 'marked' ? q.marked : filter === 'solution-seen' ? !!q.solution_seen_in_test : filter === 'bonus-section' ? q.bonus : q.outcome === filter);
 export const subjectSlug = subject => subject.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const subjectIcons = { Physics: Atom, Chemistry: FlaskConical, Mathematics: Calculator, 'Logical Reasoning': Brain, English: BookOpen };
 

@@ -69,6 +69,8 @@ export async function api(path, options = {}, retry = true) {
           : "This request could not finish. Please try again.",
     );
     err.status = res.status;
+    err.code = data?.error?.code;
+    err.info = data?.error;
     const hint = res.headers.get('Retry-After');
     const seconds = Number(hint);
     err.retryAfterMs = hint ? (Number.isFinite(seconds) ? seconds * 1000 : Math.max(0, Date.parse(hint) - Date.now())) : 0;

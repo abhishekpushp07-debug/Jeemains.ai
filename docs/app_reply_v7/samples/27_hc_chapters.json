@@ -1,0 +1,52 @@
+{
+  "request": "GET /api/high-chance/chapters?exam=jee-main",
+  "body": null,
+  "status": 200,
+  "response": {
+    "data": {
+      "exam": "jee-main",
+      "revision": 2,
+      "max_questions": 75,
+      "minutes_per_question": {
+        "Physics": 2.4,
+        "Chemistry": 1.6,
+        "Mathematics": 3.2
+      },
+      "subjects": [
+        {
+          "name": "Physics",
+          "short": "Physics",
+          "without_chapter": 0,
+          "chapters": [
+            {
+              "key": "kinematics",
+              "name": "Kinematics",
+              "mcq": 1,
+              "numerical": 1,
+              "total": 2,
+              "ids": [
+                "hc-phy-279bece83b45",
+                "hc-phy-f5d04d0222b5"
+              ]
+            },
+            {
+              "key": "laws of motion",
+              "name": "Laws of Motion",
+              "mcq": 1,
+              "numerical": 0,
+              "total": 1,
+              "ids": [
+                "hc-phy-0fee004cff0b"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "154a33e6-85e6-4870-9dac-93f7164204d5"
+    }
+  }
+}

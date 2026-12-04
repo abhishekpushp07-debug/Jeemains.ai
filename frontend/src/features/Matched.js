@@ -29,7 +29,7 @@ function ShiftPage({sid,user}){
  return <>
   <Link className="breadcrumb" to="/matched" data-testid="matched-back"><ArrowLeft size={15}/>Matched</Link>
   <header className="ch-hero mx-hero"><span className="ch-kicker">JEE MAIN · MATCHED</span><h1>{shiftName(sid)}</h1>
-   {d&&<p data-testid="matched-shift-summary">{d.items.length}{d.asked>=d.items.length?` of ${d.asked}`:''} sawaal hamare All India Test Series mein pehle aa chuke the.</p>}
+   {d&&<p data-testid="matched-shift-summary">{d.headline?d.headline+'.':<>{d.items.length}{d.asked>=d.items.length?` of ${d.asked}`:''} sawaal hamare All India Test Series mein pehle aa chuke the.</>}</p>}
    {d?.paper_id&&(user?<Link className="ch-btn mx-light" to={'/sets/'+d.paper_id} state={{returnTo:'/matched/'+sid}} data-testid="matched-attempt-all">Attempt all matched</Link>
     :<Link className="ch-btn mx-light" to="/login" data-testid="matched-attempt-login">Free account banao, phir attempt karo</Link>)}</header>
   {d===undefined&&<p className="ch-muted"><Loader2 size={15} className="spin"/>Load ho raha hai…</p>}

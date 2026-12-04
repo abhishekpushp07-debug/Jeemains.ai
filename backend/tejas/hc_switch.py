@@ -14,7 +14,9 @@ from .request_contracts import Payload
 router = APIRouter(prefix='/api/admin/high-chance', tags=['High chance switches'])
 STATES = ('off', 'test', 'all')
 SAY = {'off': 'Off', 'test': 'sirf test account', 'all': 'sab students'}
-CONTRACTS = {'hc_switch.save_chapterwise': ('owner_only_high_chance_list_and_settings', 'control', 'revision_checked_update_audited')}
+CONTRACTS = {'hc_switch.save_chapterwise': ('owner_only_high_chance_list_and_settings', 'control', 'revision_checked_update_audited'),
+             'hc_switch.save_ai_pages': ('owner_only_high_chance_list_and_settings', 'control', 'revision_checked_update_audited')}
+MOST = 5000
 
 
 class Chapterwise(Payload):
@@ -22,7 +24,26 @@ class Chapterwise(Payload):
     expected_revision: int = Field(ge=0, le=10**9)
 
 
-MODELS = {'hc_switch.save_chapterwise': Chapterwise}
+class AiPages(Payload):
+    pages: int = Field(ge=1, le=MOST)
+    expected_revision: int = Field(ge=0, le=10**9)
+
+
+MODELS = {'hc_switch.save_chapterwise': Chapterwise, 'hc_switch.save_ai_pages': AiPages}
+
+
+async def ai_pages():
+    """Today's AI page allowance for reading High Chance PDFs (the owner sets it; 600 until he does)."""
+    from .hc_ai_read import PAGES_A_DAY
+    cfg = await HC.settings.find_one({'_id': HC.EXAM}, {'ai_pages_a_day': 1}) or {}
+    return int(cfg.get('ai_pages_a_day') or PAGES_A_DAY)
+
+
+async def ai_pages_view():
+    from datetime import datetime, timezone
+    from .db import db
+    day = await db.tejas_hc_ai_daily.find_one({'_id': datetime.now(timezone.utc).date().isoformat()}, {'pages': 1}) or {}
+    return {'limit': await ai_pages(), 'today': day.get('pages', 0), 'most': MOST}
 
 
 def state_of(cfg):
@@ -35,8 +56,17 @@ async def save_chapterwise(exam: str, body: Chapterwise, u=Depends(owner)):
     HC._exam(exam)
     await HC.claim(body.expected_revision, u, {'chapterwise': body.state})
     await audit(u['id'], 'High chance chapter-wise switch', 'high-chance:' + HC.EXAM, body.state)
-    return {'message': f'Chapter-wise: {SAY[body.state]}. Abhi students ko kuch naya nahi dikhta; chapter-wise ke screens bante hi yeh switch lagega.',
+    return {'message': f'Chapter-wise: {SAY[body.state]}. Students ke High Chance page par Chapter-wise, coverage aur "Mere mocks" isi se khulte hain.',
             **(await HC.page())}
+
+
+@router.put('/{exam}/ai-pages')
+async def save_ai_pages(exam: str, body: AiPages, u=Depends(owner)):
+    """How many PDF pages AI may read for High Chance in a day (apart from the students' AI solutions). Takes effect at the next page."""
+    HC._exam(exam)
+    await HC.claim(body.expected_revision, u, {'ai_pages_a_day': body.pages})
+    await audit(u['id'], 'High chance AI pages a day', 'high-chance:' + HC.EXAM, str(body.pages))
+    return {'message': f'AI roz {body.pages} page tak padhega. Ruki hui PDF agle step mein aage chalegi.', **(await HC.page())}
 
 
 async def allowed(u):

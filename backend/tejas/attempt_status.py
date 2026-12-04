@@ -7,7 +7,7 @@ from .attempts import finalize
 
 router = APIRouter(prefix='/api/attempts', tags=['Attempt status'])
 HEADER = {key: 1 for key in ('id', 'user_id', 'set_id', 'status', 'deadline', 'pack_id', 'rules',
-                             'competition_end', 'bonus_unlocked_at', 'solution_events_version',
+                             'competition_end', 'bonus_unlocked_at', 'solution_events_version', 'live_solution', 'mode',
                              'submitted_at', 'receipt', 'grading_status', 'sealed_seq', 'summary', 'series_id', 'set_deleted')}
 HEADER['_id'] = 0
 
@@ -31,9 +31,14 @@ class AttemptStatus(BaseModel):
     submitted_at: float | None = None
     grading_status: str | None = None
     sealed_seq: int | None = None
+    solution_open: dict | None = None   # the open Solution sheet (question_id, until, paper_left, ends_paper), for the light clock poll
 
 
 @router.get('/{id}/status', response_model=AttemptStatus)
 async def status_attempt(id: str, u=Depends(current)):
+    from .solution_rules import active
     a = await owned_header(id, u)
-    return AttemptStatus(**{k: a.get(k) for k in ('id', 'status', 'deadline', 'receipt', 'submitted_at', 'grading_status', 'sealed_seq')}, server_now=a['_database_now'])
+    o = active(a.get('live_solution'), a['_database_now']) if a['status'] == 'active' else None
+    sheet = o and {'question_id': o['qid'], 'until': o.get('until'), 'paper_left': o.get('paper_left'), 'ends_paper': bool(o.get('ends_paper'))}
+    return AttemptStatus(**{k: a.get(k) for k in ('id', 'status', 'deadline', 'receipt', 'submitted_at', 'grading_status', 'sealed_seq')}, server_now=a['_database_now'],
+                         solution_open=sheet or None)

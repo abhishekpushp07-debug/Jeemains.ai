@@ -1,4 +1,25 @@
 /* Super Admin › Matched */
+.yaad { display:grid; gap:12px; }
+.yaad-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.yaad-row { display:grid; grid-template-columns:120px 1fr 90px; align-items:center; gap:10px; font-size:14px; }
+.yaad-name { font-weight:700; }
+.yaad-bar { height:8px; border-radius:999px; background:var(--line); overflow:hidden; }
+.yaad-bar b { display:block; height:100%; background:var(--brand-text); transition:width .4s ease; }
+.yaad-count { text-align:right; font-variant-numeric:tabular-nums; color:var(--text-muted); }
+.yaad-num { width:64px; padding:4px 8px; border:1px solid var(--line); border-radius:10px; }
+.bank-marks { list-style:none; margin:6px 0; padding:0; display:grid; gap:4px; }
+.bank-marks li { display:flex; gap:6px; align-items:center; font-size:14px; }
+.bank-marks li.ok { color:#0d5a2e; }
+.bank-marks li.bad { color:#b42332; }
+.bank-red { background:#fff1f2; color:#b42332; }
+.bank-rows { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.bank-q { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:14px; font-size:14px; background:var(--surface-card); }
+.bank-q.is-chosen { border-color:var(--brand-text); }
+.bank-no { font-weight:800; min-width:40px; }
+.bank-main { flex:1; min-width:0; }
+.bank-more { color:var(--text-muted); }
+.mt-back { display:inline-flex; gap:6px; align-items:center; margin-bottom:6px; }
+@media (max-width:640px){ .yaad-row { grid-template-columns:90px 1fr 70px; } .bank-q { flex-wrap:wrap; } }
 .mt-page { display:grid; gap:18px; min-width:0; }
 .mt-page > * { min-width:0; }
 .mt-scroll,.mt-items { width:0; min-width:100%; overflow-x:auto; }

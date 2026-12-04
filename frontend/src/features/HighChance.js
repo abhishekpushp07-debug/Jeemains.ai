@@ -12,6 +12,7 @@ import {CwDoors} from '../components/highchance/cw/CwDoors';
 import {CwPage} from '../components/highchance/cw/CwPage';
 import {WAYS,useCwOpen,useHcCoverage} from '../lib/hcChapterwise';
 import {ErrorBox} from '../components/Shared';
+import {HcMine} from '../components/highchance/HcMine';
 import '../choice.css';
 import '../highchance.css';
 
@@ -60,6 +61,7 @@ export default function HighChance(){
    {all?<CountCard bank={bank} least={3} most={Math.max(3,most)} onMade={onMade} testId="hc-all"/>
     :<section className="ch-card hc-soon" data-testid="hc-all-closed"><h2 className="ch-h2"><Flame size={16}/>Teeno subject ka mock: jald aa raha hai</h2><p className="ch-muted">Jab teeno subject khul jayenge, yahan ek ginti se poora mock banega. Tab tak jo subject khula hai, uske box se mock banao.</p></section>}
    <Boxes bank={bank} cw={cwOpen}/>
+   {cwOpen===true&&<HcMine/>}
   </>}
  </div>;
 }

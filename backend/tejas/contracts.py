@@ -20,12 +20,12 @@ class EnvelopeResponse(JSONResponse):
         )
 
 
-def error_response(message, status, code="request_failed"):
+def error_response(message, status, code="request_failed", extra=None):
     return EnvelopeResponse(
         {
             "_enveloped": True,
             "data": None,
-            "error": {"code": code, "message": message},
+            "error": {"code": code, "message": message, **(extra or {})},
             "meta": {"api_version": "1", "request_id": request_id.get()},
         },
         status_code=status,

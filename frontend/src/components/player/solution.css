@@ -1,0 +1,72 @@
+.solution-btn { gap: 6px; }
+.question-heading-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.solution-btn.is-seen { color: var(--blue); }
+
+.solution-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(11, 31, 42, .46); backdrop-filter: blur(14px); display: flex; justify-content: flex-end; animation: solFade .18s ease-out; }
+.solution-sheet { width: min(560px, 100%); height: 100%; background: var(--surface-card); display: flex; flex-direction: column; box-shadow: -24px 0 60px rgba(11, 31, 42, .22); animation: solIn .26s cubic-bezier(.2, .8, .2, 1); }
+.solution-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 24px 10px; }
+.solution-head h2 { margin: 4px 0 0; font-size: 1.25rem; color: var(--ink); }
+.solution-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); font-weight: 700; }
+.solution-x { border-radius: 999px; }
+.solution-clocks { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 24px 12px; }
+.solution-left, .solution-paused { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: .85rem; border: 1px solid var(--line); background: var(--card-alt); color: var(--ink); }
+.solution-left { border-color: var(--brand-line); background: var(--brand-soft); transition: background-color .2s, color .2s; }
+.solution-left.urgent { background: var(--danger-soft); border-color: var(--danger-line); color: var(--danger); }
+.solution-paused { color: var(--text-muted); }
+.solution-warn { margin: 0 24px 10px; padding: 10px 12px; border-radius: 12px; background: var(--danger-soft); border: 1px solid var(--danger-line); color: var(--danger); font-size: .85rem; }
+.solution-lock { margin: 0 24px 12px; display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--text-muted); }
+.solution-body { flex: 1; overflow-y: auto; padding: 4px 24px 24px; border-top: 1px solid var(--line); }
+.solution-answer { display: flex; align-items: baseline; gap: 10px; margin: 16px 0; padding: 12px 14px; border-radius: 14px; background: var(--success-soft); border: 1px solid var(--success-line); }
+.solution-answer span { font-size: .8rem; color: var(--text-muted); }
+.solution-answer strong { font-size: 1.15rem; color: var(--ink); }
+.solution-loading { color: var(--text-muted); font-size: .9rem; padding: 16px 0; }
+.solution-foot { padding: 14px 24px 20px; border-top: 1px solid var(--line); }
+
+.solution-rules { position: relative; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; margin: 12px 0; border-radius: 14px; background: var(--brand-soft); border: 1px solid var(--brand-line); color: var(--ink); font-size: .88rem; line-height: 1.5; }
+.solution-rules ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
+.solution-rules svg { flex: none; color: var(--blue); margin-top: 2px; }
+.solution-rules.is-compact { padding-right: 36px; }
+.solution-rules-x { position: absolute; top: 8px; right: 8px; border: 0; background: transparent; color: var(--text-muted); border-radius: 999px; padding: 4px; cursor: pointer; transition: background-color .15s; }
+.solution-rules-x:hover { background: rgba(92, 0, 37, .08); }
+.player-timer .timer-paused { margin-left: 6px; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .16); }
+.solution-seen-note { margin: 8px 0 0; }
+
+.sol-admin { display: grid; gap: 18px; max-width: 980px; }
+.sol-admin header h1 { margin: 6px 0; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--ink); }
+.sol-admin header p { color: var(--text-muted); max-width: 70ch; line-height: 1.6; }
+.sol-admin .card { padding: 6px 18px; }
+.sol-admin .card h2 { font-size: 1rem; margin: 14px 0 6px; }
+.sol-admin-counts { display: flex; gap: 10px; }
+.sol-admin-counts span { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-card); color: var(--text-muted); }
+.sol-admin-counts b { color: var(--ink); margin-right: 4px; }
+.sol-admin-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.sol-admin-row:last-child { border-bottom: 0; }
+.sol-admin-row small { display: block; color: var(--text-muted-2); font-size: .78rem; margin-top: 2px; }
+.sol-admin-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--card-alt); flex: none; }
+.sol-admin-seg button { border: 0; background: transparent; padding: 7px 12px; border-radius: 999px; font-size: .82rem; color: var(--text-muted); cursor: pointer; transition: background-color .15s, color .15s; }
+.sol-admin-seg button.on { background: var(--surface-card); color: var(--ink); box-shadow: 0 1px 3px rgba(11, 31, 42, .14); font-weight: 600; }
+.sol-admin-seg button.on.is-test { background: var(--warning-soft); color: var(--warning); }
+.sol-admin-seg button.on.is-all { background: var(--blue); color: var(--on-brand); }
+.sol-admin-top { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; }
+.sol-admin-top li span { color: var(--ink); }
+.sol-admin-top li b { float: right; color: var(--blue); }
+.sol-admin-empty { color: var(--text-muted); padding-bottom: 12px; }
+@media (max-width: 640px) {
+  .sol-admin-row { flex-direction: column; align-items: flex-start; }
+  .sol-admin-seg button { padding: 7px 10px; }
+}
+
+@media (max-width: 640px) {
+  .solution-backdrop { align-items: flex-end; }
+  .solution-sheet { height: 92%; border-radius: 20px 20px 0 0; animation: solUp .26s cubic-bezier(.2, .8, .2, 1); }
+  .solution-head { padding: 18px 18px 8px; }
+  .solution-clocks, .solution-body, .solution-foot { padding-left: 18px; padding-right: 18px; }
+  .solution-warn, .solution-lock { margin-left: 18px; margin-right: 18px; }
+}
+@keyframes solFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes solIn { from { transform: translateX(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes solUp { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+/* A question whose solution was seen: options dimmed, Clear visibly off; Mark for review stays as it is */
+.answer-fieldset.is-solution-locked .answer-option:not(.selected) { opacity: .5; }
+.answer-fieldset.is-solution-locked .answer-option { cursor: not-allowed; }
+.clear-answer.is-frozen { opacity: .4; cursor: not-allowed; }

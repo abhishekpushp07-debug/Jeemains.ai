@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Loader2, CheckCircle2, ArrowRight, Clock3, Save, Flag, WifiOff, Trophy, Target } from 'lucide-react';
 import { Button } from '../ui/button';
+import { SolutionRuleCard } from './SolutionRuleCard';
 
 const R = 54, RING = 2 * Math.PI * R;
 
@@ -63,6 +64,7 @@ export function GetReady({ attempt: a, seconds, loaded, onBegin }) {
       <ol className="get-ready-rules" data-testid="get-ready-rules">
         {rulesFor(a).map(([Icon, text], i) => <li key={i} style={{ animationDelay: `${i * 90}ms` }}><Icon size={18} aria-hidden="true" /><span>{text}</span></li>)}
       </ol>
+      <SolutionRuleCard block={a.solution} attemptId={a.id} />
       <PaperLoad loaded={loaded} />
       {error && <p className="get-ready-error" role="alert" data-testid="get-ready-error">{error}</p>}
       <Button className="btn btn-primary full-width get-ready-begin" data-testid="get-ready-begin" disabled={!done || busy} onClick={go}>

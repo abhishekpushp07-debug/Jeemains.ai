@@ -1,0 +1,410 @@
+{
+  "request": "GET /api/attempts/627f6020-c731-4eb5-9cde-1d5fd67159c8/results",
+  "body": null,
+  "status": 200,
+  "response": {
+    "data": {
+      "id": "627f6020-c731-4eb5-9cde-1d5fd67159c8",
+      "set_id": "dc8fd68b-8f02-5cb4-9f0b-5caab8397474",
+      "title": "High chance · Physics · 3 Q · 4 Dec",
+      "exam": "JEE Main",
+      "mode": "practice",
+      "version": 1,
+      "rules": {
+        "minutes": 8,
+        "correct": 4,
+        "wrong": -1,
+        "skipped": 0,
+        "navigation": "free",
+        "numeric_policy": "integer_exact",
+        "solution_release": "after_submit",
+        "numeric_rule": "Exact integer value; signs, Unicode minus and leading zeros accepted; up to 20 digits. No decimals or rounding."
+      },
+      "started_at": 1796380706.15,
+      "deadline": 1796381187.4060001,
+      "status": "completed",
+      "answers": {
+        "f23a41ad-f646-505d-91e9-885d5b5fd3c7": {
+          "value": "A",
+          "marked": true,
+          "revision": 2,
+          "request_id": "TEST91a26d088b4b48c1a516b20370ce0901",
+          "normalized_value": "A",
+          "accepted_at": 1796380707.546,
+          "server_seq": 3
+        },
+        "709ccf41-d5fe-5cb9-bd18-3ebce73bcc62": {
+          "value": "",
+          "marked": true,
+          "revision": 1,
+          "request_id": "TEST27bbdfa564ea4bcf97610134e84f917c",
+          "normalized_value": "",
+          "accepted_at": 1796380706.32,
+          "server_seq": 2
+        }
+      },
+      "submitted_at": 1796380707.562,
+      "receipt": "627f6020-c731-4eb5-9cde-1d5fd67159c8",
+      "reason": "submitted",
+      "summary": {
+        "score": -1,
+        "score_exact": "-1",
+        "maximum": 12,
+        "maximum_exact": "12",
+        "percentage": -8.33,
+        "correct": 0,
+        "incorrect": 1,
+        "skipped": 2,
+        "dropped": 0,
+        "bonus": 0,
+        "attempted": 1,
+        "eligible_count": 3,
+        "attempt_rate": 33.3,
+        "accuracy": 0.0,
+        "penalties": 1,
+        "total_seconds": 1,
+        "subjects": {
+          "Physics": {
+            "count": 3,
+            "correct": 0,
+            "attempted": 1,
+            "score": -1,
+            "score_exact": "-1"
+          }
+        },
+        "topics": {
+          "Kinematics": {
+            "count": 2,
+            "correct": 0,
+            "attempted": 1,
+            "score": -1,
+            "score_exact": "-1"
+          },
+          "Laws of Motion": {
+            "count": 1,
+            "correct": 0,
+            "attempted": 0,
+            "score": 0,
+            "score_exact": "0"
+          }
+        }
+      },
+      "profile": {
+        "id": "6e28ded9ec9de25374c5bb20e9d357fc0f0067fffb92417fb5c78ca19a5f7afc",
+        "schema_version": 1,
+        "exam": "JEE Main",
+        "year": "",
+        "mode": "practice",
+        "release_status": "custom_practice_not_official",
+        "sections": [
+          {
+            "name": "Physics",
+            "count": 3,
+            "types": {
+              "mcq": 2,
+              "integer": 1
+            }
+          }
+        ],
+        "duration_minutes": 8,
+        "scoring": {
+          "correct": 4,
+          "wrong": -1,
+          "skipped": 0
+        },
+        "navigation": "free",
+        "numeric_policy": "integer_exact",
+        "solution_release": "after_submit",
+        "question_types": [
+          "integer",
+          "mcq"
+        ],
+        "source_evidence": {
+          "kind": "owner_supplied",
+          "description": "High chance: JEE Main questions on the most repeated concepts, chosen by jeelive.ai.",
+          "official_bulletin_url": null,
+          "official_retrieved_at": null,
+          "official_reviewer": null,
+          "official_checksum": null,
+          "disputed_fields": [],
+          "approval_state": "not_an_official_profile"
+        }
+      },
+      "visited": [
+        "709ccf41-d5fe-5cb9-bd18-3ebce73bcc62",
+        "f23a41ad-f646-505d-91e9-885d5b5fd3c7"
+      ],
+      "test_kind": "high_chance",
+      "bonus_unlocked_at": null,
+      "series_id": null,
+      "series_date": null,
+      "ready_until": null,
+      "competition_end": null,
+      "confidence_observations": {
+        "f23a41ad-f646-505d-91e9-885d5b5fd3c7": {
+          "probability": null,
+          "response": "A"
+        }
+      },
+      "confidence_changed_questions": [],
+      "questions": [
+        {
+          "accessible_text": "TEST 324 39df4d A ball is thrown up. Find its height.\n(A) 2 m\n(B) 3 m\n(C) 4 m\n(D) 5 m",
+          "answer": "B",
+          "disposition": "standard",
+          "id": "f23a41ad-f646-505d-91e9-885d5b5fd3c7",
+          "number": 1,
+          "options": {
+            "A": "2 m",
+            "B": "3 m",
+            "C": "4 m",
+            "D": "5 m"
+          },
+          "original_number": 1,
+          "q_refs": [
+            {
+              "file_id": "d8cfd7e8-8552-5d3b-92c0-c4d67afd0143",
+              "page": 1,
+              "prerendered": true,
+              "rect": [
+                0.05,
+                0.0966,
+                "... 2 more in the real reply"
+              ]
+            }
+          ],
+          "render_mode": "source",
+          "s_refs": [
+            {
+              "file_id": "aa71831b-6430-5cd4-8b41-27ac1e4dc002",
+              "page": 4,
+              "prerendered": true,
+              "rect": [
+                0.05,
+                0.04,
+                "... 2 more in the real reply"
+              ]
+            }
+          ],
+          "section": "Physics",
+          "solution": "",
+          "solution_number": 1,
+          "source_hc_id": "hc-phy-279bece83b45",
+          "source_number": 1,
+          "subject": "Physics",
+          "text": "",
+          "topic": "Kinematics",
+          "type": "mcq",
+          "response": "A",
+          "normalized_response": "A",
+          "accepted_answers": [
+            "B"
+          ],
+          "outcome": "incorrect",
+          "marks": -1,
+          "marks_exact": "-1",
+          "reason_code": "incorrect_response",
+          "accepted_at": 1796380707.546,
+          "content_version": 1,
+          "key_version": 1,
+          "profile_id": "6e28ded9ec9de25374c5bb20e9d357fc0f0067fffb92417fb5c78ca19a5f7afc",
+          "solution_release": "released_after_submission",
+          "marked": true,
+          "asset_count": 1,
+          "solution_asset_count": 1,
+          "asset_revision": "08a7dfbf4917ddbc",
+          "solution_seen_in_test": true,
+          "solution_seen_seconds": 1.3
+        },
+        {
+          "accessible_text": "TEST 324 A block on a smooth plane. Find the force.\n(A) 1 N\n(B) 2 N\n(C) 4 N\n(D) 8 N",
+          "answer": "C",
+          "disposition": "standard",
+          "id": "709ccf41-d5fe-5cb9-bd18-3ebce73bcc62",
+          "number": 2,
+          "options": {
+            "A": "1 N",
+            "B": "2 N",
+            "C": "4 N",
+            "D": "8 N"
+          },
+          "original_number": 3,
+          "q_refs": [
+            {
+              "file_id": "32f8e5b3-84b9-51e4-91b3-15233d2256e1",
+              "page": 2,
+              "prerendered": true,
+              "rect": [
+                0.05,
+                0.1559,
+                "... 2 more in the real reply"
+              ]
+            }
+          ],
+          "render_mode": "source",
+          "s_refs": [
+            {
+              "file_id": "6a32da99-5d2d-58a3-8e2a-f0d7aac91b81",
+              "page": 6,
+              "prerendered": true,
+              "rect": [
+                0.05,
+                0.04,
+                "... 2 more in the real reply"
+              ]
+            }
+          ],
+          "section": "Physics",
+          "solution": "",
+          "solution_number": 3,
+          "source_hc_id": "hc-phy-0fee004cff0b",
+          "source_number": 3,
+          "subject": "Physics",
+          "text": "",
+          "topic": "Laws of Motion",
+          "type": "mcq",
+          "response": "",
+          "normalized_response": "",
+          "accepted_answers": [
+            "C"
+          ],
+          "outcome": "skipped",
+          "marks": 0,
+          "marks_exact": "0",
+          "reason_code": "unanswered",
+          "accepted_at": 1796380706.32,
+          "content_version": 1,
+          "key_version": 1,
+          "profile_id": "6e28ded9ec9de25374c5bb20e9d357fc0f0067fffb92417fb5c78ca19a5f7afc",
+          "solution_release": "released_after_submission",
+          "marked": true,
+          "asset_count": 1,
+          "solution_asset_count": 1,
+          "asset_revision": "2dd8b2ac72802ea9",
+          "solution_seen_in_test": false,
+          "solution_seen_seconds": 0
+        },
+        "... 1 more in the real reply"
+      ],
+      "server_now": 1796380707.638,
+      "count": 3,
+      "analytics": {
+        "registry_version": "guide04-v1.0",
+        "source_sha256": "7364b6e6160fed327869c73bdbb887aa2c9f7207563a876213b345aac899d576",
+        "metrics": [
+          {
+            "metric_id": "A01",
+            "name": "Net awarded marks",
+            "inputs": "signed contributions under the current approved key.",
+            "formula": "S = sum(score_q), including explicitly identified awards.",
+            "evidence": "a finalized grading revision; otherwise show grading pending.",
+            "action": "inspect the largest lost-mark contributors and any adjustment notice.",
+            "limitation": "raw marks compare directly only within the same scoring context; they do not indicate national rank or percentile.",
+            "state": "available",
+            "reason": "Net signed awarded marks, including separately identified special awards.",
+            "value": -1,
+            "unit": "marks",
+            "sample_size": 3,
+            "question_ids": [
+              "f23a41ad-f646-505d-91e9-885d5b5fd3c7",
+              "709ccf41-d5fe-5cb9-bd18-3ebce73bcc62",
+              "... 1 more in the real reply"
+            ],
+            "scope": "This attempt · frozen scoring version"
+          },
+          {
+            "metric_id": "A02",
+            "name": "Fully correct response count",
+            "inputs": "final committed response and full-correct evaluation outcome.",
+            "formula": "C = count(full_correct).",
+            "evidence": "all relevant items graded; preserve a pending count if any remain unresolved.",
+            "action": "revisit correct answers whose reasoning felt uncertain.",
+            "limitation": "an observed correct answer can result from guessing or prior exposure and does not establish concept mastery.",
+            "state": "available",
+            "reason": "Fully correct ordinary responses; bonus/dropped excluded.",
+            "value": 0,
+            "unit": "questions",
+            "sample_size": 0,
+            "question_ids": [],
+            "scope": "This attempt · frozen scoring version"
+          },
+          "... 58 more in the real reply"
+        ],
+        "available_count": 13,
+        "total_count": 60,
+        "computed_at": 1796380707.6398695,
+        "score_version": "original",
+        "note": "Descriptive practice evidence, not ability, admission readiness or official rank. Missing values are not zero. Wall-clock elapsed time is not focused study time."
+      },
+      "review": {
+        "states": {},
+        "assigned": [
+          "f23a41ad-f646-505d-91e9-885d5b5fd3c7",
+          "709ccf41-d5fe-5cb9-bd18-3ebce73bcc62",
+          "... 1 more in the real reply"
+        ],
+        "completed": 0,
+        "categories": {
+          "concept_gap": "Concept gap",
+          "calculation": "Calculation error",
+          "silly_mistake": "Silly mistake",
+          "time_pressure": "Time pressure",
+          "misread": "Misread question",
+          "guess": "Guess",
+          "other": "Other"
+        },
+        "policy": "Four explicit reflection steps per assigned question. Completion records your review actions, not mastery. Notes and categories are private to your profile."
+      },
+      "insights": {
+        "priorities": [
+          {
+            "label": "Kinematics",
+            "count": 2,
+            "attempted": 1,
+            "correct": 0,
+            "incorrect": 1,
+            "skipped": 1,
+            "questions": [
+              1,
+              3
+            ],
+            "accuracy": 0.0,
+            "evidence": "Limited sample",
+            "action": "Read the matched explanations, then use an untimed mistake retry."
+          },
+          {
+            "label": "Laws of Motion",
+            "count": 1,
+            "attempted": 0,
+            "correct": 0,
+            "incorrect": 0,
+            "skipped": 1,
+            "questions": [
+              2
+            ],
+            "accuracy": null,
+            "evidence": "Limited sample",
+            "action": "Review these unattempted questions before an untimed retry."
+          }
+        ],
+        "basis": "Accepted server answers and the supplied frozen key only. Topic names come from source tags; subject is used when topics are absent. Not a mastery estimate, predicted rank, or official percentile. Per-question timing is not collected."
+      },
+      "grade_versions": [],
+      "score_version": "original",
+      "change_note": "Original scoring, preserved as submitted.",
+      "report_allowed": true,
+      "attribution": "",
+      "solution_seen": {
+        "count": 1,
+        "seconds": 1.3,
+        "solution_time_over": false
+      }
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "8e9b1c3c-4f84-4072-af85-2240a165f3c3"
+    }
+  },
+  "note": "Result: solution_seen (count, seconds, time over) and per question solution_seen_in_test / solution_seen_seconds."
+}

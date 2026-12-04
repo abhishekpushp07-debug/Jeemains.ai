@@ -139,5 +139,32 @@ a.hc-box:hover { transform:translateY(-1px); color:var(--ink); }
 .hc-card span{display:inline-flex;align-items:center;gap:4px}
 .hc-ok{color:#15803d}
 .hc-bad{color:#b91c1c}
+.hc-mine { margin-top:16px; }
+.hc-mine-counts { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 10px; }
+.hc-mine-counts span { padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card-alt); font-size:.82rem; color:var(--text-muted); }
+.hc-mine-counts b { color:var(--ink); margin-right:3px; }
+.hc-mine-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.hc-mine-row { display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid var(--line); border-radius:14px; background:var(--surface-card); transition:border-color .15s; }
+.hc-mine-row:hover { border-color:var(--brand-line); }
+.hc-mine-no { font-weight:700; color:var(--blue); min-width:36px; }
+.hc-mine-main { flex:1; min-width:0; display:grid; gap:2px; }
+.hc-mine-main small { color:var(--text-muted); font-size:.78rem; }
+.hc-mine-go { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--brand-line); background:var(--brand-soft); color:var(--blue); border-radius:999px; padding:7px 14px; font-weight:600; font-size:.85rem; cursor:pointer; transition:background-color .15s,color .15s; }
+.hc-mine-go:hover { background:var(--blue); color:var(--on-brand); }
+.hc-mine-go.is-result { background:var(--surface-card); }
+.hc-mine-more { margin-top:10px; border:0; background:transparent; color:var(--blue); font-weight:600; cursor:pointer; display:inline-flex; gap:6px; align-items:center; }
+@media (max-width:640px){ .hc-mine-row { flex-wrap:wrap; } .hc-mine-go { margin-left:auto; } }
+/* Super Admin › High chance: AI pages a day, and the "Theek karo" fill row */
+.hc-ai-pages { flex-basis:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:12px; border-top:1px solid var(--line); }
+.hc-ai-pages input { width:90px; padding:6px 8px; border:1px solid var(--line); border-radius:10px; background:var(--surface-card); color:var(--ink); }
+.hc-ai-pages button { margin-left:8px; padding:6px 12px; border-radius:999px; border:1px solid var(--brand-line); background:var(--brand-soft); color:var(--ink); font-weight:700; display:inline-flex; gap:6px; align-items:center; }
+.hc-fix li { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.hc-fix-form { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.hc-fix-form select, .hc-fix-num { padding:6px 8px; border:1px solid var(--line); border-radius:10px; background:var(--surface-card); color:var(--ink); max-width:100%; }
+.hc-fix-num { width:130px; }
+.hc-fix .hc-fix-what { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px; }
+.hc-fix-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; border:1px solid var(--brand-line); background:var(--brand-soft); color:var(--ink); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; transition:background-color .15s ease; }
+.hc-fix-btn:hover:not(:disabled) { background:var(--brand-line); }
+.hc-fix-btn:disabled { opacity:.5; cursor:not-allowed; }
 
 

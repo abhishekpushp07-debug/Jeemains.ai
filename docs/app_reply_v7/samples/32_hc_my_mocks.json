@@ -1,0 +1,82 @@
+{
+  "request": "GET /api/high-chance/my-mocks?exam=jee-main",
+  "body": null,
+  "status": 200,
+  "response": {
+    "data": {
+      "exam": "jee-main",
+      "items": [
+        {
+          "number": 2,
+          "paper_id": "18086ab0-d38d-5354-8c48-5f5bcecc971f",
+          "title": "High chance · Physics · Chapter-wise · 3 Q · 4 Dec",
+          "kind": "Weightage",
+          "mode": "weightage",
+          "questions": 3,
+          "maximum": 12,
+          "minutes": 8,
+          "chapters": 2,
+          "subjects": {
+            "Physics": 3
+          },
+          "created_at": 1796380707.749,
+          "state": "resume",
+          "attempt": {
+            "id": "5b92e1b7-28db-45d2-9f2f-d3561e169383",
+            "status": "active",
+            "deadline": 1796381187.758
+          },
+          "score": null,
+          "best": null,
+          "tries": 1
+        },
+        {
+          "number": 1,
+          "paper_id": "dc8fd68b-8f02-5cb4-9f0b-5caab8397474",
+          "title": "High chance · Physics · 3 Q · 4 Dec",
+          "kind": "Random",
+          "mode": "random",
+          "questions": 3,
+          "maximum": 12,
+          "minutes": 8,
+          "chapters": 0,
+          "subjects": {
+            "Physics": 3
+          },
+          "created_at": 1796380706.096,
+          "state": "result",
+          "attempt": {
+            "id": "627f6020-c731-4eb5-9cde-1d5fd67159c8",
+            "status": "completed",
+            "deadline": 1796381187.4060001
+          },
+          "score": -1,
+          "best": -1,
+          "tries": 1
+        }
+      ],
+      "page": 1,
+      "per_page": 12,
+      "total": 2,
+      "pages": 1,
+      "counts": {
+        "made": 2,
+        "taken": 1,
+        "best": {
+          "number": 1,
+          "paper_id": "dc8fd68b-8f02-5cb4-9f0b-5caab8397474",
+          "score": -1,
+          "maximum": 12,
+          "percent": -8
+        }
+      },
+      "server_now": 1796380707.793
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "2862b5d0-b589-4590-b7f5-de19058beea4"
+    }
+  },
+  "note": "Newest first; state start / resume / result; counts made / taken / best."
+}

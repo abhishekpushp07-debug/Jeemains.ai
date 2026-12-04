@@ -338,7 +338,7 @@ async def publish_shift(set_id: str = Path(pattern=r'^[A-Za-z0-9_-]{3,80}$'), u=
     pid = 'matched-' + x['sid'] if tokens else None
     t = stamp((other or {}).get('updated_at'))
     doc = {'set_id': set_id, 'asked': x['asked'], 'updated_at': t, 'paper_id': pid, 'items': x['items'], 'pictures': x['pics'],
-           'mine': [{k2: m[k2] for k2 in ('card', 'token', 'subject', 'n', 'tag')} for m in x['mine']], 'matched': len(x['items']),
+           'mine': [{k2: m[k2] for k2 in ('card', 'token', 'subject', 'n', 'tag')} for m in x['mine']], 'matched': len(x['items']), 'engine': 'aits', 'headline': None,
            'published': True, 'published_at': t, 'by': u['id'], 'notes': x['notes'], 'list_only': list_only}
     await shifts.update_one({'_id': x['sid']}, {'$set': doc, '$inc': {'revision': 1}, '$setOnInsert': {'created_at': t}}, upsert=True)
     if pid:
@@ -471,8 +471,9 @@ async def matched_list():
     hit = _cache.get('list')
     if not hit or hit[0] < time.monotonic():
         rows = [{'id': d['_id'], 'updated_at': d.get('updated_at'), 'asked': d.get('asked'), 'matched': d.get('matched', 0),
-                 'paper_id': d.get('paper_id') or '', 'subjects': dict(Counter(it['subject'] for it in d.get('items') or [] if it.get('subject')))}
-                async for d in shifts.find({'published': True}, {'updated_at': 1, 'asked': 1, 'matched': 1, 'paper_id': 1, 'items.subject': 1}).sort('_id', -1).limit(200)]
+                 'paper_id': d.get('paper_id') or '', 'subjects': dict(Counter(it['subject'] for it in d.get('items') or [] if it.get('subject'))),
+                 **({'headline': d['headline']} if d.get('headline') else {})}
+                async for d in shifts.find({'published': True}, {'updated_at': 1, 'asked': 1, 'matched': 1, 'paper_id': 1, 'items.subject': 1, 'headline': 1}).sort('_id', -1).limit(200)]
         ms = [mock_row(m) async for m in mocks.find({'published': True}).sort('number', 1)]
         card = (await S.col('students').find_one({'_id': 'card'}) or {}).get('value', 'auto')
         hit = (time.monotonic() + 15, {'shifts': rows, 'mocks': [{k: v for k, v in m.items() if k != 'published'} for m in ms], 'card': card})
@@ -482,11 +483,12 @@ async def matched_list():
 
 @router.get('/matched/{sid}')
 async def matched_shift(sid: str = Path(pattern=SID)):
-    d = await shifts.find_one({'_id': sid, 'published': True}, {'asked': 1, 'updated_at': 1, 'paper_id': 1, 'items': 1})
+    d = await shifts.find_one({'_id': sid, 'published': True}, {'asked': 1, 'updated_at': 1, 'paper_id': 1, 'items': 1, 'headline': 1, 'engine': 1})
     if not d:
         raise HTTPException(404, 'Yeh shift abhi Matched mein nahi hai.')
     return {'id': sid, **({'asked': d['asked']} if d.get('asked') else {}), 'updated_at': d['updated_at'],
-            **({'paper_id': d['paper_id']} if d.get('paper_id') else {}), 'items': d.get('items') or []}
+            **({'paper_id': d['paper_id']} if d.get('paper_id') else {}), **({'headline': d['headline'], 'engine': d.get('engine')} if d.get('headline') else {}),
+            'items': d.get('items') or []}
 
 
 @router.get('/media/matched/{sid}/{token}')

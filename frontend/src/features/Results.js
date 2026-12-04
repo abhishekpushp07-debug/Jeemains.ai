@@ -81,7 +81,7 @@ function ResultsView() {
   const nav = useNavigate();
   const [r, setR] = useState(null);
   const [error, setError] = useState("");
-  const filter = ['all','marked','bonus-section','incorrect','skipped','correct','dropped','bonus','careless','overtime','confused'].includes(params.get('filter')) ? params.get('filter') : 'all';
+  const filter = ['all','marked','bonus-section','incorrect','skipped','correct','dropped','bonus','careless','overtime','confused','solution-seen'].includes(params.get('filter')) ? params.get('filter') : 'all';
   function setFilter(value) {
     const next = new URLSearchParams(params); next.set('filter', value);
     const matching = allQuestions.filter(q => q.subject === activeSubject && matchesOutcome(q, value));
@@ -363,6 +363,12 @@ function ResultsView() {
         </div>
         <span data-testid="solution-current-question-label">{activeQuestion ? `${activeSubject} · Question ${activeQuestion.number}` : 'Choose another filter'}</span>
       </div>
+      {r.solution_seen?.count > 0 && (
+        <p className="notice" data-testid="results-solution-seen-note">
+          Paper ke dauraan {r.solution_seen.count} sawaal{r.solution_seen.count > 1 ? "on" : ""} ka solution dekha ({Math.round(r.solution_seen.seconds / 60)} min). Un sawaalon ka jawab wahi gina gaya jo solution kholne se pehle tha.
+          {r.solution_seen.solution_time_over ? " Solution ka kul samay poora hone par paper apne-aap submit hua." : ""}
+        </p>
+      )}
       <div className="filter-tabs" data-testid="results-filter-tabs">
         {[
           ["all", "All questions"],
@@ -374,6 +380,7 @@ function ResultsView() {
           ["bonus", "Bonus-to-all"],
           ...(s.sections ? [["bonus-section", "Bonus section"]] : []),
           ...(analysis.data?.quality?.available ? [["careless", "Careless galti"], ["overtime", "Overtime"], ["confused", "Confused"]] : []),
+          ...(r.solution_seen?.count > 0 ? [["solution-seen", "Solution dekha"]] : []),
         ].map(([v, l]) => (
           <button
             data-testid={"results-filter-" + v}
@@ -422,6 +429,7 @@ function ResultsView() {
               >
                 {q.outcome}
               </Badge>
+              {q.solution_seen_in_test && <span className="badge" data-testid={"results-solution-seen-" + q.number}>Solution dekha</span>}
               <strong className="review-marks">
                 {q.marks > 0 ? "+" : ""}
                 {q.marks} marks

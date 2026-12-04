@@ -1,0 +1,39 @@
+{
+  "request": "POST /api/high-chance/chapterwise/papers",
+  "body": {
+    "exam": "jee-main",
+    "mode": "weightage",
+    "chapters": [
+      {
+        "subject": "Physics",
+        "key": "kinematics"
+      },
+      {
+        "subject": "Physics",
+        "key": "laws of motion"
+      }
+    ],
+    "total": 3,
+    "request_key": "TESTpackTEST58ffe8",
+    "expected": [
+      {
+        "subject": "Physics",
+        "key": "kinematics",
+        "n": 3
+      }
+    ]
+  },
+  "status": 409,
+  "response": {
+    "data": null,
+    "error": {
+      "code": "http_409",
+      "message": "Chune hue chapters ki ginti abhi badli hai. Nayi ginti dekh kar dobara banao."
+    },
+    "meta": {
+      "api_version": "1",
+      "request_id": "44cabdeb-fcfe-4db9-8560-d4419137a606"
+    }
+  },
+  "note": "\"expected\" = the rows the student saw. If the counts changed: 409, show the new review."
+}

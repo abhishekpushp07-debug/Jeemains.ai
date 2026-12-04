@@ -27,6 +27,9 @@ import {Button} from '../components/ui/button';
 import {Input} from '../components/ui/input';
 import {preloadPaper} from '../lib/privateResources';
 import { GetReady } from '../components/player/GetReady';
+import { SolutionButton } from '../components/player/SolutionButton';
+import { SolutionSheet } from '../components/player/SolutionSheet';
+import { SolutionRuleCard } from '../components/player/SolutionRuleCard';
 
 export default function Player() {
   const { id } = useParams();
@@ -54,6 +57,8 @@ export default function Player() {
     discard,
     submit,
     enterBonus,
+    solution: solutionAction,
+    serverNow,
   } = useAttempt(id, user);
   const [index, setIndex] = useState(0),
     [confirm, setConfirm] = useState(false),
@@ -62,7 +67,8 @@ export default function Player() {
     [blocked, setBlocked] = useState({}),
     [bonusConfirm, setBonusConfirm] = useState(false),
     [enteringBonus, setEnteringBonus] = useState(false),
-    [loaded, setLoaded] = useState({ done: 0, total: 0 });
+    [loaded, setLoaded] = useState({ done: 0, total: 0 }),
+    [solContent, setSolContent] = useState(null);
   const readying = ready > 0;
   const bonusRule = a?.rules?.bonus_rule;
   const bonusOpen = !!a?.bonus_unlocked_at;
@@ -146,14 +152,27 @@ export default function Player() {
   const gate = bonusRule && <BonusGate rule={bonusRule} open={bonusOpen} answered={mainCommitted} pending={nPendingCount(pending)} ended={seconds === 0} online={online} onEnter={() => setBonusConfirm(true)} />;
   const marked = qs.filter((x) => all[x.id]?.marked).length,
     nPending = Object.keys(pending).length;
+  const sheet = a.solution?.offered ? a.solution.open : null;
   const time =
     seconds === null
       ? "Untimed"
+      : sheet && sheet.paper_left != null ? clock(Math.ceil(sheet.paper_left))
       : clock(a.rules.minutes ? Math.min(seconds, a.rules.minutes * 60) : seconds);
   const assetBlocked = Object.keys(blocked).some((k) =>
     k.startsWith(q.id + ":"),
   );
   const locked = seconds === 0 || conflict || assetBlocked;
+  const seenLock = !!a.solution?.questions?.[q.id]?.locked;
+  const solFrozen = !!sheet || seenLock;
+  async function openSolution(qid) {
+    setError("");
+    try { const r = await solutionAction("open", qid); setSolContent(r.solution); } catch (e) { setError(e.message); }
+  }
+  async function closeSolution(auto) {
+    const at = qs.findIndex((x) => x.id === sheet.question_id);
+    try { await solutionAction("close", sheet.question_id); } catch (e) { setError(e.message); } finally { setSolContent(null); }
+    if (auto && at >= 0) { if (at < qs.length - 1) setIndex(at + 1); else setNavOpen(true); }   // 10 minutes up: on to the next question (last one: the navigator)
+  }
   function assetState(i, failed) {
     setBlocked((old) => {
       const b = { ...old };
@@ -192,6 +211,7 @@ export default function Player() {
         >
           <Clock3 size={18} />
           <span data-testid="player-timer">{time}</span>
+          {sheet && seconds !== null && <span className="timer-paused" data-testid="player-timer-paused">Ruki hai</span>}
         </div>
       </header>
       <div className="player-savebar">
@@ -338,6 +358,7 @@ export default function Player() {
               retrieve your result.
             </div>
           )}
+          <SolutionRuleCard block={a.solution} attemptId={a.id} compact />
           <article className="card question-card">
             <div className="question-topline">
               <Badge>{q.subject}</Badge>
@@ -348,6 +369,7 @@ export default function Player() {
             </div>
             <div className="question-heading">
               <h2 data-testid="player-question-heading">Question {q.number}</h2>
+              <div className="question-heading-actions">
               <Button variant="ghost"
                 className={
                   "btn btn-quiet " + (current.marked ? "review-active" : "")
@@ -360,6 +382,8 @@ export default function Player() {
                 <Flag size={17} />
                 {current.marked ? "Marked for review" : "Mark for review"}
               </Button>
+              <SolutionButton block={a.solution} qid={q.id} onOpen={openSolution} disabled={locked} online={online} />
+              </div>
             </div>
             <PieceScaleProvider key={"pieces-" + q.id} pieces={cut || NO_PIECES}>
             <div data-testid="player-question-stem">
@@ -378,7 +402,12 @@ export default function Player() {
               </div>
             )}
             {!cut&&q.type==='mcq'&&q.render_mode==='source'&&<p className="source-options-hint" data-testid="player-source-options-hint">{Object.keys(q.typed_options||{}).length ? 'Read the options in the picture above. Options the picture does not show are typed below.' : q.source_option_labels ? 'Read options 1–4 in the original image above, then select the matching number.' : 'Read options A–D in the original image above, then select the matching letter.'}</p>}
-            <fieldset disabled={cut && q.type === "mcq" ? seconds === 0 || conflict : locked} className="answer-fieldset">
+            {seenLock && (
+              <div className="notice solution-seen-note" data-testid="player-solution-locked-note">
+                Is sawaal ka solution dekh liya hai, isliye jawab pakka hai. Sirf “Mark for review” badal sakte hain.
+              </div>
+            )}
+            <fieldset disabled={(cut && q.type === "mcq" ? seconds === 0 || conflict : locked) || solFrozen} className={"answer-fieldset" + (seenLock ? " is-solution-locked" : "")}>
               <legend>
                 {q.type === "mcq"
                   ? "Select one answer"
@@ -386,7 +415,7 @@ export default function Player() {
               </legend>
               {q.type === "mcq" && cut ? (
                 <PieceOptions pieces={cut} options={Object.keys(q.options || {})} labels={q.source_option_labels || {}} typed={q.typed_options || {}}
-                  draw={drawPiece} name={q.id} value={current.value} disabled={locked} onPick={(key) => edit(q.id, { value: key })} />
+                  draw={drawPiece} name={q.id} value={current.value} disabled={locked || solFrozen} onPick={(key) => edit(q.id, { value: key })} />
               ) : q.type === "mcq" ? (
                 <div className={'answer-options ' + (q.render_mode==='source'?'answer-options-source'+(Object.keys(q.typed_options||{}).length?' has-typed':''):'')}>
                   {Object.entries(q.options || {}).map(([key, value]) => (
@@ -442,9 +471,9 @@ export default function Player() {
             </fieldset>
             </PieceScaleProvider>
             <Button variant="ghost"
-              className="text-button clear-answer"
+              className={"text-button clear-answer" + (solFrozen ? " is-frozen" : "")}
               data-testid="player-clear-response-button"
-              disabled={!current.value || locked}
+              disabled={!current.value || locked || solFrozen}
               onClick={() => edit(q.id, { value: "" })}
             >
               <RotateCcw size={14} /> Clear response
@@ -457,7 +486,7 @@ export default function Player() {
               observation={a.confidence_observations?.[q.id]}
               changed={a.confidence_changed_questions?.includes(q.id)}
               answerChosen={!!String(current.value || '').trim()}
-              disabled={locked}
+              disabled={locked || solFrozen}
               onSave={chooseConfidence}
               online={online}
             />
@@ -541,6 +570,8 @@ export default function Player() {
       <Confirm open={exitOpen} onClose={()=>setExitOpen(false)} title="Leave this test for now?" button="Leave test" onConfirm={()=>nav(a.test_pass?'/test-pass':safeExamReturn(location.state?.returnTo,a.series_id?seriesPath(a.series_id):examPath(a.exam)+'/results'))}>
         <p>Your original timer keeps running. Server-saved answers remain; {nPending} local draft(s) are not yet acknowledged. Resume this same attempt from My Tests.</p>
       </Confirm>
+      {sheet && <SolutionSheet key={sheet.question_id + ':' + sheet.opened_at} attemptId={id} open={sheet} number={a.questions.find((x) => x.id === sheet.question_id)?.number}
+        initial={solContent} serverNow={serverNow} onClose={closeSolution} />}
     </div></QuestionReportsProvider>
   );
 }

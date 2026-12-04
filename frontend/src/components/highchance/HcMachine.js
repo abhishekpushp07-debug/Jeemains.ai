@@ -6,6 +6,7 @@ import {toast} from 'sonner';
 import {post} from '../../lib/api';
 import {sendBook} from '../master/uploadBook';
 import {HcAddAll,HcRemoveButton} from './HcRemove';
+import {HcFixRow} from './HcFixRow';
 
 const BOOK={uploading:'Bhej rahe hain',received:'Line mein',reading:'Padh rahi hai',chapters_needed:'Chapter ke page mark karo',matching:'Kaat rahi hai',
  attention_needed:'Kuch sawaal theek karne hain',ready:'Taiyaar',published:'Test ban gaye',failed:'Ruk gaya'};
@@ -75,8 +76,7 @@ function WholeRow({b,busy,act,d,onPage}){
    {b.state==='failed'&&!lost&&<button type="button" disabled={busy} onClick={()=>act(b,'retry')} data-testid={'hc-admin-book-retry-'+b.id}><RotateCw size={14}/>Dobara chalao</button>}
    {b.state!=='uploading'&&<HcRemoveButton d={d} kind="book" id={b.id} onPage={onPage}/>}</span>
   {b.card&&<HcCard c={b.card} id={b.id}/>}
-  {b.whole_fix.length>0&&<ul className="hc-fix" data-testid={'hc-admin-book-fix-'+b.id}>{b.whole_fix.map(h=><li key={`${h.page}-${h.number}`} data-testid={`hc-admin-whole-fix-${b.id}-${h.page}-${h.number}`}>
-   <Wrench size={13}/>Page {h.page} · {h.label||`Q ${h.number}`} · {h.why}{h.text?` · ${h.text.slice(0,70)}`:''}</li>)}</ul>}
+  {b.whole_fix.length>0&&<ul className="hc-fix" data-testid={'hc-admin-book-fix-'+b.id}>{b.whole_fix.map(h=><HcFixRow key={`${h.page}-${h.number}`} b={b} h={h} d={d} onPage={onPage}/>)}</ul>}
  </li>;
 }
 

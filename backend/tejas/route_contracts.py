@@ -346,6 +346,9 @@ def install_contracts(app):
     from .hc_mine import CONTRACTS as HC_MINE, MODELS as HC_MINE_MODELS
     from .hc_label import CONTRACTS as HC_LABEL, MODELS as HC_LABEL_MODELS
     from .hc_tagbank import CONTRACTS as HC_TAGBANK, MODELS as HC_TAGBANK_MODELS
+    from .solution_live import CONTRACTS as SOL_LIVE, MODELS as SOL_LIVE_MODELS
+    from .bank_api import CONTRACTS as BANK_API, MODELS as BANK_API_MODELS
+    from .hc_fix import CONTRACTS as HC_FIX, MODELS as HC_FIX_MODELS
     from .question_versions import CONTRACTS as VERSIONS, MODELS as VERSION_MODELS
     from .shift_papers import CONTRACTS as SHIFT
     from .matched_publish import CONTRACTS as PUBLISH, MODELS as PUBLISH_MODELS
@@ -376,7 +379,7 @@ def install_contracts(app):
     MODELS.update(HIGH_MODELS)
     SPEC.update(HC_PDF)
     MODELS.update(HC_PDF_MODELS)
-    for c, m in ((HC_CH, HC_CH_MODELS), (HC_SHEET, HC_SHEET_MODELS), (HC_SW, HC_SW_MODELS), (HC_CW, HC_CW_MODELS), (HC_GAPS, HC_GAPS_MODELS), (HC_COV, HC_COV_MODELS), (HC_MINE, HC_MINE_MODELS), (HC_LABEL, HC_LABEL_MODELS), (HC_TAGBANK, HC_TAGBANK_MODELS)):
+    for c, m in ((HC_CH, HC_CH_MODELS), (HC_SHEET, HC_SHEET_MODELS), (HC_SW, HC_SW_MODELS), (HC_CW, HC_CW_MODELS), (HC_GAPS, HC_GAPS_MODELS), (HC_COV, HC_COV_MODELS), (HC_MINE, HC_MINE_MODELS), (HC_LABEL, HC_LABEL_MODELS), (HC_TAGBANK, HC_TAGBANK_MODELS), (SOL_LIVE, SOL_LIVE_MODELS), (BANK_API, BANK_API_MODELS), (HC_FIX, HC_FIX_MODELS)):
         SPEC.update(c)
         MODELS.update(m)
     SPEC.update(DETAILS)

@@ -85,7 +85,7 @@ from tejas import (
     account_delete,
 )
 from tejas.db import indexes, client
-from tejas import question_tags, class_levels, rank_details, high_chance, hc_pdf, hc_chapters, hc_sheet, hc_switch, hc_cw, hc_gaps, hc_coverage, hc_mine, hc_label, hc_tagbank, question_versions, shift_papers, matched_publish
+from tejas import question_tags, class_levels, rank_details, high_chance, hc_pdf, hc_chapters, hc_sheet, hc_switch, hc_cw, hc_gaps, hc_coverage, hc_mine, hc_label, hc_tagbank, hc_fix, solution_live, bank_api, question_versions, shift_papers, matched_publish
 from tejas import t200_admin, t200_student
 from tejas import test_pass
 from tejas import app_first
@@ -224,7 +224,11 @@ app.add_middleware(Protections)
 
 @app.exception_handler(HTTPException)
 async def http_error(request, exc):
-    response = error_response(exc.detail, exc.status_code, "http_" + str(exc.status_code))
+    if isinstance(exc.detail, dict) and 'code' in exc.detail:   # a refusal with its own code and fields (Solution during a paper)
+        d = dict(exc.detail)
+        response = error_response(d.pop('message', ''), exc.status_code, d.pop('code'), d)
+    else:
+        response = error_response(exc.detail, exc.status_code, "http_" + str(exc.status_code))
     if exc.headers:
         response.headers.update(exc.headers)
     if exc.status_code in (429, 503) and "Retry-After" not in response.headers:
@@ -389,6 +393,9 @@ for module in [
     hc_mine,
     hc_label,
     hc_tagbank,
+    solution_live,
+    bank_api,
+    hc_fix,
     question_versions,
     shift_papers,
     matched_publish,

@@ -319,6 +319,7 @@ class AnswerPayload(Payload):
 
 class SubmitPayload(Payload):
     timeline: TimeBatch | None = None
+    auto: bool = False   # an automatic submit at 00:00: refused (with the new end time) when the paper's time is not really up
 
 
 class NamePayload(Payload):

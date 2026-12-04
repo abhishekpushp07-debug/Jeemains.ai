@@ -42,6 +42,7 @@ class AnswerReceipt(BaseModel):
     current_revision: int
     duplicate: bool = False
     command_state: str = 'applied'
+    deadline: float | None = None   # the paper's end time as it stands (Solution during a paper moves it)
 
 
 def receipt_result(receipt, body_hash, current_revision, server_now=None):
@@ -61,7 +62,8 @@ async def save_answer(id: str, qid: str, data: AnswerSave, u=Depends(current)):
     body_hash = fingerprint(body)
     projection = {'_id': 0, 'id': 1, 'user_id': 1, 'status': 1, 'deadline': 1, 'pack_id': 1,
                   f'answers.{qid}': 1, f'response_schema.{qid}': 1,
-                  f'command_receipts.{key}': 1, 'command_count': 1, 'rules.bonus_rule': 1, 'bonus_unlocked_at': 1, 'ready_until': 1}
+                  f'command_receipts.{key}': 1, 'command_count': 1, 'rules.bonus_rule': 1, 'bonus_unlocked_at': 1, 'ready_until': 1,
+                  'live_solution.open': 1, 'live_solution.locked': 1}
     if data.timeline:
         del projection[f'response_schema.{qid}']
         projection.update(response_schema=1, started_at=1)
@@ -108,6 +110,8 @@ async def save_answer(id: str, qid: str, data: AnswerSave, u=Depends(current)):
         raise HTTPException(400, str(exc))
     if value and q['type'] == 'mcq' and value not in q['options']:
         raise HTTPException(400, 'Choose an available option.')
+    from .solution_rules import guard_save
+    sheet_guard = guard_save(a, qid, old, {**body, 'value': value}, a['_database_now'])   # a seen question's answer stays; nothing changes while a solution is open
     if data.revision != old.get('revision', 0) + 1:
         raise HTTPException(409, 'Another tab or device changed this answer. Reload the saved response before editing.')
     if a.get('command_count', 0) >= MAX_ANSWER_COMMANDS:
@@ -118,7 +122,8 @@ async def save_answer(id: str, qid: str, data: AnswerSave, u=Depends(current)):
              '$expr': {'$and': [
                  {'$or': [{'$eq': ['$deadline', 0]}, {'$gt': ['$deadline', epoch]}]},
                  {'$lt': [{'$ifNull': ['$command_count', 0]}, MAX_ANSWER_COMMANDS]}]},
-             '$or': [{f'answers.{qid}.revision': data.revision - 1}] + ([{f'answers.{qid}': {'$exists': False}}] if data.revision == 1 else [])}
+             '$or': [{f'answers.{qid}.revision': data.revision - 1}] + ([{f'answers.{qid}': {'$exists': False}}] if data.revision == 1 else []),
+             **sheet_guard}
     updated = await attempts.find_one_and_update(guard, [
         {'$set': {f'answers.{qid}': {'$literal': {**body, 'normalized_value': value}},
                   'server_seq': {'$add': [{'$ifNull': ['$server_seq', 0]}, 1]},
@@ -142,8 +147,12 @@ async def save_answer(id: str, qid: str, data: AnswerSave, u=Depends(current)):
         existing = (latest or {}).get('command_receipts', {}).get(key)
         if existing:
             return receipt_result(existing, body_hash, latest.get('answers', {}).get(qid, {}).get('revision', 0), latest['_database_now'])
+        if sheet_guard:   # a solution opened in between: its own refusal
+            fresh = await clocked_one(attempts, {'id': id, 'user_id': u['id']}, {'_id': 0, 'deadline': 1, 'live_solution.open': 1, 'live_solution.locked': 1})
+            guard_save(fresh or {}, qid, old, {**body, 'value': value}, (fresh or {}).get('_database_now', 0))
         raise HTTPException(409, 'Save conflict or deadline reached. Reconnect to check the accepted response.')
-    result = {'accepted': updated['answers'][qid], 'server_now': updated['answers'][qid]['accepted_at'], 'current_revision': data.revision}
+    result = {'accepted': updated['answers'][qid], 'server_now': updated['answers'][qid]['accepted_at'], 'current_revision': data.revision,
+              'deadline': a.get('deadline')}
     if not data.timeline:
         return result
     # The answer is already saved; a time record that cannot be stored never fails the save.

@@ -1,0 +1,42 @@
+{
+  "request": "POST /api/high-chance/chapterwise/papers",
+  "body": {
+    "exam": "jee-main",
+    "mode": "weightage",
+    "chapters": [
+      {
+        "subject": "Physics",
+        "key": "kinematics"
+      },
+      {
+        "subject": "Physics",
+        "key": "laws of motion"
+      }
+    ],
+    "total": 3,
+    "request_key": "TESTpackTEST5ea9f4",
+    "expected": [
+      {
+        "subject": "Physics",
+        "key": "kinematics",
+        "n": 2
+      },
+      {
+        "subject": "Physics",
+        "key": "laws of motion",
+        "n": 1
+      }
+    ]
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "set_id": "18086ab0-d38d-5354-8c48-5f5bcecc971f"
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "0c277131-4d16-4626-8c48-f41f0fbf4efb"
+    }
+  }
+}

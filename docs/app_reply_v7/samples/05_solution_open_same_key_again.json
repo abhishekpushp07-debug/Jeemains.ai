@@ -1,0 +1,72 @@
+{
+  "request": "POST /api/attempts/627f6020-c731-4eb5-9cde-1d5fd67159c8/solution/open",
+  "body": {
+    "question_id": "f23a41ad-f646-505d-91e9-885d5b5fd3c7",
+    "request_key": "TEST45aaaf3b0bdd4dc0a31b25f052d67369"
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "solution": {
+        "question_id": "f23a41ad-f646-505d-91e9-885d5b5fd3c7",
+        "type": "mcq",
+        "answer": "B",
+        "source_option_labels": {},
+        "solution": "",
+        "solution_kind": "picture",
+        "render_mode": "source",
+        "solution_asset_count": 1,
+        "pictures": [
+          "/api/attempts/627f6020-c731-4eb5-9cde-1d5fd67159c8/questions/f23a41ad-f646-505d-91e9-885d5b5fd3c7/asset/solution/0"
+        ],
+        "ai_solution": null
+      },
+      "state": {
+        "offered": true,
+        "reason": "",
+        "server_now": 1796380706.311,
+        "version": 1,
+        "per_question_seconds": 600,
+        "total_seconds": 17520,
+        "total_left": 17519.96499991417,
+        "open": {
+          "question_id": "f23a41ad-f646-505d-91e9-885d5b5fd3c7",
+          "opened_at": 1796380706.276,
+          "until": 1796381306.276,
+          "question_left": 599.9649999141693,
+          "paper_left": 479.87400007247925,
+          "ends_paper": false
+        },
+        "questions": {
+          "f23a41ad-f646-505d-91e9-885d5b5fd3c7": {
+            "has": true,
+            "locked": true,
+            "seconds_used": 0.0,
+            "time_over": false
+          },
+          "709ccf41-d5fe-5cb9-bd18-3ebce73bcc62": {
+            "has": true,
+            "locked": false,
+            "seconds_used": 0,
+            "time_over": false
+          },
+          "6177528e-626b-56a0-b102-f63a28c210a9": {
+            "has": true,
+            "locked": false,
+            "seconds_used": 0,
+            "time_over": false
+          }
+        }
+      },
+      "deadline": 1796381786.15,
+      "server_now": 1796380706.311,
+      "duplicate": true
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "96268767-6c0d-453a-a40e-95398889b3e4"
+    }
+  },
+  "note": "Retry of the same press: duplicate true, nothing moves."
+}

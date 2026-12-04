@@ -321,9 +321,12 @@ export function useAttempt(id, user) {
   }, []);
   const edit = (qid, change) => {
     if (seconds === 0 || conflictRef.current) return;
+    const sol = data.current?.solution;
+    const frozen = !!(sol?.open || sol?.questions?.[qid]?.locked);   // a seen answer stays; nothing changes while a solution is open
+    if (frozen && "value" in change) return;
     const old = drafts.current[qid] ||
       data.current.answers[qid] || { value: "", marked: false };
-    const probability=Object.prototype.hasOwnProperty.call(confidencePreferences,qid)?confidencePreferences[qid]:old.confidence;
+    const probability=!frozen&&Object.prototype.hasOwnProperty.call(confidencePreferences,qid)?confidencePreferences[qid]:old.confidence;
     drafts.current[qid] = {
       ...(typeof probability==='number' && Number.isFinite(probability) && probability>=0 && probability<=1 ? {confidence:probability}:{}),
       value: old.value,
@@ -399,6 +402,30 @@ export function useAttempt(id, user) {
     data.current = { ...data.current, bonus_unlocked_at: r.bonus_unlocked_at };
     setAttempt(data.current);
   };
+  const serverNow = () => anchor.current.server + performance.now() - anchor.current.mono;
+  const applySolution = (r, block) => {
+    if (r?.server_now) syncClock(r.server_now);
+    data.current = { ...data.current, ...(typeof r?.deadline === "number" ? { deadline: r.deadline } : {}), ...(block ? { solution: block } : {}) };
+    setAttempt(data.current);
+  };
+  // Solution during a paper: every reply carries the new end time and server time; the paper clock follows it.
+  const solution = async (action, qid) => {
+    if (action === "open" && Object.keys(drafts.current).length) await flush();
+    if (action === "open" && Object.keys(drafts.current).length) throw new Error("Pehle jawab save hone dijiye, phir Solution kholiye.");
+    try {
+      const r = action === "open" ? await post("/attempts/" + id + "/solution/open", { question_id: qid, request_key: crypto.randomUUID() })
+        : action === "close" ? await post("/attempts/" + id + "/solution/close", { question_id: qid })
+          : await api("/attempts/" + id + "/solution");
+      applySolution(r, action === "state" ? r.solution : r.state);
+      if (r.status === "completed") openResult();
+      return r;
+    } catch (e) {
+      if (e.info?.deadline) applySolution(e.info, null);
+      if (e.code === "submitted") openResult();
+      else if (e.code && e.code !== "not_ready") api("/attempts/" + id + "/solution").then((s) => applySolution(s, s.solution)).catch(() => {});
+      throw e;
+    }
+  };
   return {
     attempt,
     pending,
@@ -419,5 +446,7 @@ export function useAttempt(id, user) {
     discard,
     submit,
     enterBonus,
+    solution,
+    serverNow,
   };
 }

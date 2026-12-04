@@ -133,6 +133,8 @@ async def indexes():
     await sets.create_index([('series_id', 1), ('series_date', 1)], unique=True, name='series_day_unique',
                             partialFilterExpression={'series_date': {'$type': 'string'}})
     await attempts.create_index([('user_id', 1), ('series_id', 1), ('started_at', -1)])
+    await db.tejas_solution_opens.create_index([('at', -1)])   # Solution during a paper: the owner's counts
+    await db.tejas_solution_opens.create_index([('question_id', 1), ('set_id', 1)])
     for name in ('tejas_smart_imports', 'tejas_smart_papers', 'tejas_smart_questions',
                  'tejas_smart_keys', 'tejas_ai_solutions', 'tejas_ai_settings',
                  'tejas_ai_daily', 'tejas_ai_limits', 'tejas_cohorts', 'tejas_cohort_snapshots',

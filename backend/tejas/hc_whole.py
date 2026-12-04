@@ -14,7 +14,7 @@ from .astra import AstraUnavailable
 from .book_pdf import inspect
 from .book_store import digest, fence, identity, renew, save_book
 from .db import db, files, now
-from .hc_ai_read import PAGES_A_DAY, assemble, chapters, give_page, read_page, take_page
+from .hc_ai_read import assemble, chapters, give_page, read_page, take_page
 from .step_guard import beat
 
 PER_STEP = 4
@@ -57,6 +57,16 @@ def question_of(subject, k, q, q_refs, s_refs):
             **({'source_label': q['label']} if q.get('label') else {})}
 
 
+def item_of(book, subject, k, q, q_refs, s_refs, pos, t):
+    """One list row of a cut question (the reader's own, or one the owner filled in "Theek karo")."""
+    question = question_of(subject, k, q, q_refs, s_refs)
+    iid = HC.item_id(subject, book.id, question['id'])
+    return {'_id': iid, 'id': iid, 'subject': subject, 'import_id': book.id, 'import_title': book.payload.get('title', '')[:120],
+            'source_number': q['number'], 'position': pos, 'removed': False, 'chapter': q['chapter'][:120], 'tag': '', 'score': None,
+            'level': None, 'question': question, 'added_at': t, 'added_by': book.owner_id, 'read_by': question['read_by'],
+            **({'source_label': q['label']} if q.get('label') else {})}
+
+
 async def keep(book, token, source, subject, qs):
     """Usable questions into the list (once each, 2000 at most); the rest into "Theek karo" with the reason. -> (added, held)."""
     have = await HC.items.count_documents({'subject': subject, 'removed': {'$ne': True}})
@@ -71,18 +81,17 @@ async def keep(book, token, source, subject, qs):
             why = 'Sawaal ki jagah page par saaf nahi mili'
         if why:
             out.append({'_id': f'{book.id}:{k}', 'book_id': book.id, 'subject': subject, 'page': q['page'], 'number': q['number'], 'why': why,
-                        'chapter': q['chapter'], 'text': q['text'][:300], 'boxes': q['boxes'], 'at': t, **({'label': q['label']} if q.get('label') else {})})
+                        'chapter': q['chapter'], 'text': q['text'][:300], 'boxes': q['boxes'], 'at': t, **({'label': q['label']} if q.get('label') else {}),
+                        # what "Theek karo" needs to cut it later from the same PDF
+                        'type': q['type'], 'options': list(q.get('options') or [])[:4], 'solutions': q.get('solutions') or [],
+                        'answer': q.get('answer') or '', 'full_text': q['text'][:4000]})
             continue
         s_refs = [r for p, b in q['solutions'] if (r := await picture(book, source, p, b))]
-        question = question_of(subject, k, q, q_refs, s_refs)
-        iid = HC.item_id(subject, book.id, question['id'])
-        if iid in known:
+        row = item_of(book, subject, k, q, q_refs, s_refs, pos + 1, t)
+        if row['id'] in known:
             continue
         pos += 1
-        new.append({'_id': iid, 'id': iid, 'subject': subject, 'import_id': book.id, 'import_title': book.payload.get('title', '')[:120],
-                    'source_number': q['number'], 'position': pos, 'removed': False, 'chapter': q['chapter'][:120], 'tag': '', 'score': None,
-                    'level': None, 'question': question, 'added_at': t, 'added_by': book.owner_id, 'read_by': question['read_by'],
-                    **({'source_label': q['label']} if q.get('label') else {})})
+        new.append(row)
         if len(new) % 25 == 0:
             beat(book.id, 'hc questions cut')
             await renew(book, token)
@@ -106,10 +115,12 @@ async def step(book, token, source):
     p, subject = book.payload, book.payload['destination']['high_chance']
     total, done = p['pages'], p.get('hc_read', 0)
     if done < total:
+        from .hc_switch import ai_pages
+        limit = await ai_pages()   # the owner's own daily AI page allowance (Phase 5A, point 7)
         for n in range(done + 1, min(total, done + PER_STEP) + 1):
             await fence(book, token)
-            if not await take_page(PAGES_A_DAY):
-                p['message'] = f'Aaj ke AI pages poore ({PAGES_A_DAY}). Kal yahin se aage: {done} / {total} page padhe.'
+            if not await take_page(limit):
+                p['message'] = f'Aaj ke AI pages poore ({limit}). Kal yahin se aage: {done} / {total} page padhe.'
                 book.state = 'reading'
                 await save_book(book, token)
                 return False

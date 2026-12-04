@@ -388,6 +388,8 @@ async def read_attempt(id: str, u=Depends(current)):
     view = attempt_view(a)
     if pilot(u):
         await stamp(view["questions"], a)
+    from .solution_live import attach
+    view["solution"], view["deadline"] = await attach(a, u)
     return view
 
 
@@ -510,10 +512,10 @@ async def visit_question(id: str, data: Visit, u=Depends(current)):
     if qid not in a.get("response_schema", {}) and not any(q["id"] == qid for q in a.get("questions", [])):
         raise HTTPException(400, "Unknown question identity.")
     t = {"$divide": [{"$toLong": "$$NOW"}, 1000]}
-    updated = await attempts.find_one_and_update({"id": id, "user_id": u["id"], "status": "active", "$expr": {"$or": [{"$eq": ["$deadline", 0]}, {"$gt": ["$deadline", t]}]}}, {"$addToSet": {"visited": qid}}, projection={"_id": 0, "visited": 1}, return_document=ReturnDocument.AFTER)
+    updated = await attempts.find_one_and_update({"id": id, "user_id": u["id"], "status": "active", "$expr": {"$or": [{"$eq": ["$deadline", 0]}, {"$gt": ["$deadline", t]}]}}, {"$addToSet": {"visited": qid}}, projection={"_id": 0, "visited": 1, "deadline": 1}, return_document=ReturnDocument.AFTER)
     if not updated:
         raise HTTPException(409, "The attempt has ended.")
-    return updated
+    return {**updated, "server_now": a['_database_now']}
 
 
 class BonusEntry(BaseModel):
@@ -565,10 +567,18 @@ class SubmissionReceipt(BaseModel):
 class SubmitBody(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     timeline: Batch | None = None  # the last time events ride on the submit
+    auto: bool = False  # an automatic submit at 00:00 (apps): refused with the new end time while the paper's time is not up
 
 
 @router.post("/attempts/{id}/submit", response_model=SubmissionReceipt)
 async def submit(id: str, bg: BackgroundTasks, response: Response, data: SubmitBody | None = None, u=Depends(current)):
+    h = await clocked_one(attempts, {"id": id, "user_id": u["id"]}, {"_id": 0, "status": 1, "deadline": 1, "live_solution.past_deadlines": 1})
+    if h and h["status"] == "active" and h.get("deadline") and h["deadline"] - h["_database_now"] > 1:
+        t0 = h["_database_now"]
+        stale = any(p - 5 <= t0 <= p + 45 for p in (h.get("live_solution") or {}).get("past_deadlines") or [])   # an old phone counting to an old end time
+        if (data and data.auto) or stale:
+            from .solution_rules import refuse
+            refuse('not_yet_ended', deadline=h['deadline'], server_now=t0)
     timeline = data.timeline if data else None
     cursor = None
     if timeline:
@@ -652,6 +662,12 @@ async def results(id: str, bg: BackgroundTasks, score_version: str = "original",
     a['review_states'] = await states_for(a)
     a['review_tracking_enabled'] = True
     from .analytics import build_analytics
+    from .solution_rules import seen as seen_of
+    per, solution_seen = seen_of(a)
+    locked = set((a.get('live_solution') or {}).get('locked') or [])
+    for q in result['questions']:
+        q['solution_seen_in_test'] = q['id'] in locked
+        q['solution_seen_seconds'] = per.get(q['id'], 0)
     mock_card = None
     if a.get('test_kind') == 'misfire':
         from .misfire_mock import card
@@ -674,6 +690,7 @@ async def results(id: str, bg: BackgroundTasks, score_version: str = "original",
         ),
         "report_allowed": a.get("report_allowed", False),
         "attribution": a.get("attribution", ""),
+        'solution_seen': solution_seen,
         **({'misfire': mock_card} if mock_card else {}),
     }
 
@@ -692,7 +709,10 @@ async def asset(
     from .attempt_status import owned_header
     from .packs import question
     a = await owned_header(id, u)
-    if kind not in ['question', 'solution', 'piece'] or kind == 'solution' and (a['status'] != 'completed' or answers_sealed(a, a['_database_now'])):
+    from .solution_rules import active as sheet_open
+    o = sheet_open(a.get('live_solution'), a['_database_now']) if a['status'] == 'active' else None
+    live = a['status'] == 'active' and (bool(o and o['qid'] == qid) or a.get('mode') == 'preview')   # its sheet is open in the paper
+    if kind not in ['question', 'solution', 'piece'] or kind == 'solution' and not live and (a['status'] != 'completed' or answers_sealed(a, a['_database_now'])):
         raise HTTPException(403, 'Solution assets remain private until submission.')
     pack_id = a.get('pack_id')
     if a['status'] == 'completed' and score_version and score_version != 'original':
@@ -827,6 +847,7 @@ async def retry(id: str, data: dict, u=Depends(current)):
         'bonus_unlocked_at',
         'series_id',
         'series_date',
+        'live_solution',   # a retry starts with no solution seen, nothing locked, no time used
     ]:
         a.pop(k, None)
     a['start_request_keys'] = [start_key]
