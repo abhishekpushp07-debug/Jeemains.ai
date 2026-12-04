@@ -32,11 +32,14 @@ export class ApiError extends Error {
   status: number;
   retryAfterMs: number;
   code?: string;
-  constructor(message: string, status = 0, retryAfterMs = 0, code?: string) {
+  // The whole refusal as the website wrote it (pack v7 §2.7: its new end time and clock, the question it names).
+  info?: Record<string, any>;
+  constructor(message: string, status = 0, retryAfterMs = 0, code?: string, info?: Record<string, any>) {
     super(message);
     this.status = status;
     this.retryAfterMs = retryAfterMs;
     this.code = code;
+    this.info = info;
   }
 }
 
@@ -276,7 +279,8 @@ export async function apiRaw<T = any>(path: string, opts: { method?: string; bod
   if (!res.ok) {
     const d = payload?.error?.message || payload?.detail;
     const msg = typeof d === "string" ? d : Array.isArray(d) ? d.map((x: any) => x.msg).join(". ") : "This request could not finish. Please try again.";
-    throw new ApiError(plainMessage(res.status, msg), res.status, retryAfter(res), payload?.error?.code);
+    const refusal = payload?.error && typeof payload.error === "object" && !Array.isArray(payload.error) ? payload.error : undefined;
+    throw new ApiError(plainMessage(res.status, msg), res.status, retryAfter(res), payload?.error?.code, refusal);
   }
   return { status: res.status, data, retryAfterMs: retryAfter(res) };
 }

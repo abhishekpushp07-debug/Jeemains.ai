@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { FadeInDown, useReducedMotion } from "react-native-reanimated";
 import { Icon, IconName, T } from "@/src/components/ui";
 import { Pill, RoundButton } from "@/src/components/design";
+import { SolutionRules } from "@/src/solution/SolutionRow";
 import { colors, radius, space } from "@/src/theme";
 
 const R = 54, C = 2 * Math.PI * R;
@@ -25,8 +26,9 @@ function rules(a: any): [IconName, string][] {
   ];
 }
 
-export function GetReady({ attempt, seconds, loaded, onBegin, onLeave }: {
+export function GetReady({ attempt, seconds, loaded, onBegin, onLeave, solution }: {
   attempt: any; seconds: number; loaded: { done: number; total: number }; onBegin: () => Promise<void>; onLeave: () => void;
+  solution?: string[]; // the website's Solution rule lines, only on a paper where it offers Solution
 }) {
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
@@ -66,6 +68,7 @@ export function GetReady({ attempt, seconds, loaded, onBegin, onLeave }: {
           </Animated.View>
         ))}
       </View>
+      {solution?.length ? <SolutionRules lines={solution} testID="get-ready-solution-rules" /> : null}
       <View testID="get-ready-load" style={[styles.load, ready && styles.loadDone]}>
         <View style={styles.loadRow}>
           {ready ? <Icon name="check-circle" size={17} color={colors.success} /> : <ActivityIndicator size="small" color={colors.brandPrimary} />}

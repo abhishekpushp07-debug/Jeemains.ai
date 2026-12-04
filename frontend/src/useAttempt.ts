@@ -5,6 +5,7 @@ import { Draft, DraftMap, loadDrafts, saveDrafts } from "@/src/drafts";
 import { loadAttempt, receivedAt, warmResult, prepareImages } from "@/src/api/paperOpening";
 import { createRecorder, Recorder } from "@/src/analysis/timeCapture";
 import { originalLook } from "@/src/assets/pieces";
+import { newerSolution, SOLUTION_SAVE_REFUSALS } from "@/src/solution/state";
 
 export type Attempt = any;
 const mono = () => (globalThis.performance?.now ? globalThis.performance.now() : Date.now());
@@ -57,6 +58,28 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
 
   const syncClock = (server: number, at = mono()) => (anchor.current = { server: server * 1000, mono: at });
   const secondsLeft = () => data.current?.deadline ? (data.current.deadline * 1000 - (anchor.current.server + mono() - anchor.current.mono)) / 1000 : null;
+  const relearn = useRef<() => void>(() => {});
+  // The website's clock and end time from any of its answers (a save receipt, a visit, the light status, a refusal:
+  // pack v7 §1). The website clock is the only clock; a value that is not a number is not used. An end time that moved
+  // on a paper with Solution means a sheet opened or closed somewhere: the paper is read once more for its state.
+  const takeClock = (from: any, learn = true) => {
+    if (!from || !data.current) return;
+    if (Number.isFinite(from.server_now)) anchor.current = { server: from.server_now * 1000, mono: mono() }; // = syncClock
+    if (Number.isFinite(from.deadline) && from.deadline !== data.current.deadline) {
+      data.current = { ...data.current, deadline: from.deadline };
+      setAttempt(data.current);
+      if (learn && data.current.solution?.offered === true) setTimeout(() => relearn.current(), 0);
+    }
+  };
+  // A Solution reply (open, close: pack v7 §2.3, §2.4): its state block and its clock.
+  const takeSolution = useCallback((reply: any) => {
+    if (reply?.state && data.current) {
+      data.current = { ...data.current, solution: newerSolution(data.current.solution, reply.state) };
+      setAttempt(data.current);
+    }
+    takeClock(reply, false);
+  }, []);
+  const serverNow = useCallback(() => (anchor.current.server + mono() - anchor.current.mono) / 1000, []);
   const persist = useCallback(() => {
     setPending({ ...drafts.current });
     saveDrafts(uid, id, data.current?.title || "Attempt", drafts.current);
@@ -69,6 +92,7 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
     try {
       const d = await loadAttempt(id);
       if (!d) throw new Error("Sign in to open this attempt.");
+      if (data.current?.id === d.id) d.solution = newerSolution(data.current.solution, d.solution);
       syncClock(d.server_now, receivedAt(d));
       data.current = d;
       setAttempt(d);
@@ -133,7 +157,7 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
           data.current.answers = { ...data.current.answers, [qid]: res.accepted };
           data.current.visited = [...new Set([...(data.current.visited || []), qid])];
           setAttempt({ ...data.current });
-          syncClock(res.server_now);
+          takeClock(res); // the receipt carries the website's end time too (a Solution opened elsewhere moves it)
           // Only clear the draft if this ACK matches the exact pending command.
           if (drafts.current[qid]?.request_id === draft.request_id) delete drafts.current[qid];
           else if (drafts.current[qid]) drafts.current[qid].revision = res.accepted.revision + 1;
@@ -141,6 +165,30 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
           setError("");
         } catch (e: any) {
           net(e);
+          takeClock(e?.info);
+          // A Solution refusal (pack v7 §2.6) is not "another device changed this paper": the website's own sentence,
+          // the screen stays, no conflict box, no reload.
+          if (e instanceof ApiError && e.code && SOLUTION_SAVE_REFUSALS.has(e.code)) {
+            saveOffline.current = false;
+            if (e.code === "answer_locked") {
+              // The solution was seen, so the website keeps the answer it had: the phone's change goes and the
+              // website's answer shows (read once, quietly). A review mark changed with it is sent on its own.
+              if (drafts.current[qid]?.request_id === draft.request_id) delete drafts.current[qid];
+              const latest = originalLook(await api("/attempts/" + id).catch(() => null));
+              if (latest?.status === "completed") { persist(); done.current(); return; }
+              if (latest?.answers && data.current) {
+                data.current = { ...data.current, answers: latest.answers, ...(latest.solution !== undefined ? { solution: newerSolution(data.current.solution, latest.solution) } : {}) };
+                setAttempt(data.current);
+                takeClock(latest, false);
+                const kept = latest.answers[qid] || { value: "", marked: false, revision: 0 };
+                if (!drafts.current[qid] && !!kept.marked !== !!draft.marked)
+                  drafts.current[qid] = { value: kept.value ?? "", marked: !!draft.marked, revision: (kept.revision || 0) + 1, request_id: uuid() };
+              }
+              persist();
+            } else postpone(retryState.current, e, secondsLeft()); // solution_open: the answer waits on the phone
+            setError(e.message);
+            break;
+          }
           saveOffline.current = transient(e);
           postpone(retryState.current, e, secondsLeft());
           setError(saveTrouble(e));
@@ -193,6 +241,21 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
     retryState.current.after = 0;
     await flush();
   }, [flush]);
+  // Before a Solution opens (pack v7 §2.3: the answer saved before the press is the one that counts): every answer
+  // still on the phone goes first, and only when the website has taken them all may it open.
+  const prepareOpen = useCallback(async () => {
+    await drain();
+    return !conflictRef.current && !running.current && !Object.keys(drafts.current).length;
+  }, [drain]);
+  useEffect(() => {
+    // Only the Solution state and the clock are read again (light), never the whole paper: answers on the phone stay as they are.
+    relearn.current = () => {
+      void api(`/attempts/${id}/solution`).then(r => {
+        if (r?.status === "completed") { done.current(); return; }
+        takeSolution({ state: r?.solution, deadline: r?.deadline, server_now: r?.server_now });
+      }).catch(() => {});
+    };
+  }, [id, takeSolution]);
 
   useEffect(() => {
     let alive = true;
@@ -238,18 +301,20 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
     const beat = setInterval(() => recorder.current?.beat(), 5000);
     return () => { alive.current = false; clearInterval(beat); recorder.current?.show(null); };
   }, []);
-  const watch = useCallback((qid: string) => {
+  // null = no question is being read (a Solution sheet covers it): its clock stops.
+  const watch = useCallback((qid: string | null) => {
     shown.current = qid;
     if (visible()) recorder.current?.show(qid);
   }, []);
-  // The submit carries the last time events; a failed submit puts the question back on the clock.
-  const sendSubmit = useCallback(async () => {
+  // The submit carries the last time events; a failed submit puts the question back on the clock. `auto` = the phone's
+  // own 00:00 submit (the website refuses it while time remains), `manual` = the student's Submit (pack v7 §2.8).
+  const sendSubmit = useCallback(async (how: "auto" | "manual") => {
     const rec = recorder.current;
     rec?.show(null);
     if ((rec?.pending() || 0) > 200) await rec!.flush().catch(() => {});
     const batch = rec?.take();
     let receipt: any;
-    try { receipt = await post(`/attempts/${id}/submit`, batch ? { timeline: batch } : {}); }
+    try { receipt = await post(`/attempts/${id}/submit`, { [how]: true, ...(batch ? { timeline: batch } : {}) }); }
     catch (e) { if (visible()) rec?.show(shown.current); throw e; }
     rec?.ack(receipt?.timeline_cursor);
     if (rec && !rec.pending()) rec.clear();
@@ -273,8 +338,13 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
     const seal = async (round: number) => {
       if (over()) return;
       try {
-        // Refused outright (not offline, not busy): nothing clear to go by, so the phone does what it always did.
-        const latest = await api("/attempts/" + id).catch(e => { if (transient(e)) throw e; return null; });
+        // The light clock read first (pack v7 §2.8: status, end time, website clock). A website that refuses it outright
+        // is read the old way (the whole paper); refused outright again (not offline, not busy): nothing clear to go
+        // by, so the phone does what it always did.
+        const latest = await api(`/attempts/${id}/status`).catch(e => {
+          if (transient(e)) throw e;
+          return api("/attempts/" + id).catch(e2 => { if (transient(e2)) throw e2; return null; });
+        });
         if (over()) return;
         if (latest?.status === "completed") { await saveDrafts(uid, id, "", {}); if (!stopped) done.current(); return; }
         if (endsLater(latest)) {
@@ -287,14 +357,22 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
         if (over()) return;
         if (round < 3 && saveOffline.current && Object.keys(drafts.current).length)
           throw new ApiError("Kuch answers abhi save nahi hue. Internet check karo, hum dobara bhej rahe hain.", 0);
-        await sendSubmit();
+        await sendSubmit("auto");
         void warmResult(id).catch(() => {});
         await saveDrafts(uid, id, "", {});
         if (!stopped) done.current();
       } catch (e: any) {
         net(e);
         if (stopped) return;
-        if (!transient(e)) {
+        if (e instanceof ApiError && e.code === "not_yet_ended") {
+          // Still time on the website (a Solution opened elsewhere moved the end): no submit, the clock goes to the
+          // website's end time and the paper continues. Without its numbers it is simply tried again later.
+          if (Number.isFinite(e.info?.server_now)) {
+            takeClock(e.info);
+            if (!over()) sealing = false;
+            return;
+          }
+        } else if (!transient(e)) {
           // Refused (for example already sealed by the server): one look tells whether the paper is completed.
           const latest = await api("/attempts/" + id).catch(() => null);
           if (latest?.status === "completed") { await saveDrafts(uid, id, "", {}); if (!stopped) done.current(); }
@@ -341,11 +419,13 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
     if (!d || d.status !== "active" || d.visited?.includes(qid)) return;
     try {
       const r = await post(`/attempts/${id}/visit`, { question_id: qid });
-      if (Array.isArray(r?.visited)) {
-        d.visited = r.visited;
-        setAttempt({ ...d });
+      takeClock(r);
+      if (Array.isArray(r?.visited) && data.current) {
+        data.current.visited = r.visited;
+        setAttempt({ ...data.current });
       }
     } catch (e: any) {
+      takeClock(e?.info);
       if (e.status === 409) load();
     }
   }, [id, load]);
@@ -373,7 +453,7 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
   const submit = async () => {
     setError("");
     await settle();
-    const receipt = await sendSubmit();
+    const receipt = await sendSubmit("manual");
     // Grading/embargo rules stay authoritative. Warm only a released result.
     void warmResult(id).catch(() => {});
     await saveDrafts(uid, id, "", {});
@@ -407,5 +487,6 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
     setAttempt(data.current);
   }, [id]);
 
-  return { attempt, pending, inflight, error, setError, online, seconds, ready, begin, conflict, load, edit, visit, watch, discard, submit, enterBonus };
+  return { attempt, pending, inflight, error, setError, online, seconds, ready, begin, conflict, load, edit, visit, watch, discard, submit, enterBonus,
+    takeClock, takeSolution, serverNow, prepareOpen };
 }

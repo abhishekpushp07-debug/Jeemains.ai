@@ -24,6 +24,10 @@ import { fmtClock } from "@/src/navigation";
 import { lockResult } from "@/src/mission/gate";
 import { MatchedWith } from "@/src/matched/MatchedWith";
 import { isTestCopy } from "@/src/testpass/data";
+import { useSolution } from "@/src/solution/useSolution";
+import { SolutionRow, SolutionRules, useRulesOnce } from "@/src/solution/SolutionRow";
+import { SolutionSheet } from "@/src/solution/SolutionSheet";
+import { solutionRules } from "@/src/solution/state";
 
 const CONF = [[0.25, "Guess"], [0.5, "Unsure"], [1, "Sure"]] as const;
 const ZOOM = [1, 1.2, 1.4];
@@ -77,10 +81,18 @@ export default function Player() {
   const q = nav.question;
   // Get-ready minute: the paper stays closed (no question clock, no visit) while every picture loads.
   const getReady = A.ready > 0;
+  // Solution during the paper (website pack v7): nothing at all unless the website offers it on this paper.
+  const S = useSolution(id!, A, afterSheetTime, qid => nav.select(qid));
+  const [rulesShown, hideRules] = useRulesOnce(id!, !!S.sol, getReady);
+  const sheetUp = !!S.shown;
+  // The open sheet's pictures load with the paper's own pictures, only while that sheet is open.
+  const picQ = S.pictures?.qid, picN = S.pictures?.count ?? 0;
+  const assetRows = useMemo(() => (picQ ? questions.map((x: any) => ({ ...x, solution_asset_count: x.id === picQ ? picN : 0 })) : questions), [questions, picQ, picN]);
   const pack = usePaperPack(id!, questions, getReady);
-  const warmPaths = usePaperAssets(id!, questions, q?.id, false, "original", !getReady);
+  const warmPaths = usePaperAssets(id!, assetRows, q?.id, !!picQ, "original", !getReady);
   const warmSizes = useMemo(() => pieceWarmSizes(id!, questions, q?.id, column, PIECE_ZOOM[pieceStep]), [id, questions, q?.id, column, pieceStep]);
-  useEffect(() => { if (q && !getReady) { A.visit(q.id); A.watch(q.id); } }, [q?.id, getReady]); // eslint-disable-line react-hooks/exhaustive-deps
+  // While a solution sheet covers the question, the question's own clock stops.
+  useEffect(() => { if (q && !getReady) { A.visit(q.id); A.watch(sheetUp ? null : q.id); } }, [q?.id, getReady, sheetUp]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     reading.current?.scrollTo({ y: 0, animated: false });
   }, [q?.id]);
@@ -88,6 +100,20 @@ export default function Player() {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => { setSheet("exit"); return true; });
     return () => sub.remove();
   }, []);
+
+  // A solution sheet's 10 minutes are over: the next question; at a subject's end the next subject's first question;
+  // at the paper's end the question palette.
+  function afterSheetTime(qid: string) {
+    const at = questions.find((x: any) => x.id === qid);
+    if (!at) return;
+    const same = questions.filter((x: any) => subjectOf(x) === subjectOf(at));
+    const i = same.findIndex((x: any) => x.id === qid);
+    if (i >= 0 && i < same.length - 1) return nav.select(same[i + 1].id);
+    const next = nav.subjects[nav.subjects.indexOf(subjectOf(at)) + 1];
+    const first = next ? questions.find((x: any) => subjectOf(x) === next) : null;
+    if (first) return nav.select(first.id);
+    setSheet("palette");
+  }
 
   if (!a || !q) return (
     <View style={{ flex: 1, backgroundColor: colors.surface, paddingTop: insets.top + space.lg, padding: space.lg, gap: space.md }}>
@@ -110,6 +136,9 @@ export default function Player() {
   const timeUp = A.seconds === 0;
   // Options stay open while a question image is still loading: a slow image must never stop a student from answering.
   const disabled = timeUp || A.conflict || lockedMain;
+  // A question whose solution was seen in this paper: its answer is final, its review marks still work (pack v7 §2.6).
+  const locked = S.locked(q.id);
+  const answerOff = disabled || locked;
   const pendingCount = Object.keys(A.pending).length;
   // Unsent answers live on this phone until the website takes them: said in a second line under the count.
   const saveState = A.conflict ? ["Conflict", colors.error] : !A.online ? ["Offline", colors.error]
@@ -123,7 +152,8 @@ export default function Player() {
   const bonusEligible = bonusRule && !bonusOpen && (a.questions || []).filter((x: any) => !x.bonus).every((x: any) => has(answer(x)));
   const rule = q.scoring || a.rules || {};
   const marking = rule.correct != null ? `+${rule.correct} · ${Number(rule.wrong) < 0 ? "−" + Math.abs(rule.wrong) : rule.wrong ?? 0}` : "";
-  const seconds = A.seconds ?? 99999;
+  const shownSeconds = S.frozen ?? A.seconds; // a solution sheet stops the paper's clock at what was left
+  const seconds = shownSeconds ?? 99999;
   const timerTone = seconds <= 120 ? colors.custom_qNotAnswered : seconds <= 600 ? colors.custom_timerAmber : colors.onSurface;
   // A question the website supplies in cut pieces is drawn from them: the question on its paper, every option with its own content.
   const pieces = piecesOf(q);
@@ -176,7 +206,7 @@ export default function Player() {
   );
   if (getReady) return (
     <View testID="player-screen" style={{ flex: 1, backgroundColor: colors.surface }}>
-      <GetReady attempt={a} seconds={A.ready} loaded={pack} onBegin={A.begin} onLeave={() => setSheet("exit")} />
+      <GetReady attempt={a} seconds={A.ready} loaded={pack} onBegin={A.begin} onLeave={() => setSheet("exit")} solution={S.sol ? solutionRules(S.sol) : undefined} />
       {exitSheet}
     </View>
   );
@@ -196,9 +226,9 @@ export default function Player() {
             {saveNote ? <T testID="player-save-note" w="semibold" size={10} color={colors.custom_softText} numberOfLines={1} style={styles.saveNote}>{saveNote}</T> : null}
           </View>
           {a.deadline ? (
-            <View testID="player-timer" accessibilityLabel={`Time left ${fmtClock(A.seconds ?? 0)}`} style={[styles.timer, seconds <= 600 && { borderColor: timerTone }]}>
-              <Icon name="clock-outline" size={15} color={timerTone} />
-              <T w="heavy" size={14} color={timerTone} style={{ fontVariant: ["tabular-nums"], letterSpacing: 0.4 }}>{fmtClock(A.seconds ?? 0)}</T>
+            <View testID="player-timer" accessibilityLabel={`Time left ${fmtClock(shownSeconds ?? 0)}${S.frozen != null ? ", stopped while the solution is open" : ""}`} style={[styles.timer, seconds <= 600 && { borderColor: timerTone }]}>
+              <Icon name={S.frozen != null ? "pause-circle-outline" : "clock-outline"} size={15} color={timerTone} />
+              <T w="heavy" size={14} color={timerTone} style={{ fontVariant: ["tabular-nums"], letterSpacing: 0.4 }}>{fmtClock(shownSeconds ?? 0)}</T>
             </View>
           ) : <T size={11} w="bold" color={colors.custom_eyebrow}>Untimed</T>}
           <Press testID="player-submit-top" onPress={() => setSheet("submit")} accessibilityLabel="Submit test" style={styles.submitTop}>
@@ -226,6 +256,8 @@ export default function Player() {
         ) : null}
         {A.error && !A.conflict ? <ErrorBox error={A.error} testID="player-error" /> : null}
         {lockedMain ? <Notice tone="info">Main answers are locked after entering the bonus section.</Notice> : null}
+        {S.lost ? <Notice tone="warning" testID="solution-close-offline">Solution band kiya. Internet aate hi ghadi theek hogi.</Notice> : null}
+        {rulesShown && S.sol ? <SolutionRules lines={solutionRules(S.sol)} onClose={hideRules} testID="player-solution-rules" /> : null}
 
         <View style={styles.qHead}>
           <View style={{ flex: 1, gap: 8 }}>
@@ -240,7 +272,10 @@ export default function Player() {
           <RoundButton testID="player-zoom-button" icon={largest ? "magnify-minus-outline" : "magnify-plus-outline"} label={`Text size ${Math.round(scale * 100)}%`} onPress={nextZoom} />
         </View>
 
-        {pieces ? <PieceQuestion id={id!} q={q} width={column} value={cur.value} onPick={pick} disabled={disabled} /> : (
+        {S.sol ? <SolutionRow look={S.look(q.id, !!sheet || A.conflict || timeUp)} busy={S.busy} note={S.noteFor(q.id)} locked={locked}
+          onPress={() => { tap(); void S.press(q.id); }} /> : null}
+
+        {pieces ? <PieceQuestion id={id!} q={q} width={column} value={cur.value} onPick={pick} disabled={answerOff} /> : (
           <View testID="question-reading-surface" style={styles.question}>
             {!source && q.text ? <MathText testID="player-question-text" size={Math.round(16 * scale)} text={q.text} /> : null}
             {imagePaths(id!, q, "question").map((path, i) => <View key={path} style={{ gap: 6 }}>
@@ -254,7 +289,7 @@ export default function Player() {
         {q.type === "integer" ? (
           <View style={{ gap: 6 }}>
             <T w="heavy" size={10} color={colors.custom_eyebrow} style={{ letterSpacing: 1.8 }}>YOUR ANSWER</T>
-            <TextInput testID="player-integer-input" editable={!disabled} value={cur.value} onChangeText={(v) => A.edit(q.id, { value: v.slice(0, 30) })} keyboardType="numbers-and-punctuation" placeholder="Type an exact integer"
+            <TextInput testID="player-integer-input" editable={!answerOff} value={cur.value} onChangeText={(v) => A.edit(q.id, { value: v.slice(0, 30) })} keyboardType="numbers-and-punctuation" placeholder="Type an exact integer"
               placeholderTextColor={colors.custom_dim} style={[styles.numeric, has(cur) && { borderColor: colors.onSurface }]} />
           </View>
         ) : pieces ? null : optionTiles ? (
@@ -262,7 +297,7 @@ export default function Player() {
             {optionKeys.map(k => {
               const sel = cur.value === k;
               return (
-                <Press key={k} testID={`player-option-${k}`} disabled={disabled} onPress={() => pick(k)}
+                <Press key={k} testID={`player-option-${k}`} disabled={answerOff} onPress={() => pick(k)}
                   accessibilityLabel={`Option ${labelOf(k)}, as shown in the picture${sel ? ", selected" : ""}`} accessibilityState={{ selected: sel }} scaleTo={0.96} style={[styles.tile, sel && styles.tileOn]}>
                   <T testID={`player-option-label-${k}`} w="mono" size={Math.round(24 * scale)} color={sel ? colors.custom_pickInk : colors.onSurface}>{labelOf(k)}</T>
                   {sel ? <View style={styles.tileCheck}><Icon name="check" size={11} color={colors.onSuccess} /></View> : null}
@@ -276,7 +311,7 @@ export default function Player() {
               const sel = cur.value === k;
               const text = source ? typed[k] || `Option ${labelOf(k)} (as shown above)` : String(label).startsWith("See original") ? `Option ${k} (see image)` : String(label);
               return (
-                <Press key={k} testID={`player-option-${k}`} disabled={disabled} onPress={() => pick(k)} accessibilityLabel={`Option ${labelOf(k)}${sel ? ", selected" : ""}`} accessibilityState={{ selected: sel }} scaleTo={0.985}
+                <Press key={k} testID={`player-option-${k}`} disabled={answerOff} onPress={() => pick(k)} accessibilityLabel={`Option ${labelOf(k)}${sel ? ", selected" : ""}`} accessibilityState={{ selected: sel }} scaleTo={0.985}
                   style={[styles.option, sel && styles.optionOn]}>
                   <View style={[styles.letter, sel && styles.letterOn]}>
                     <T w="heavy" size={13} color={sel ? colors.onSuccess : colors.custom_softText}>{labelOf(k)}</T>
@@ -293,7 +328,7 @@ export default function Player() {
         {/* A Matched paper (the JEE Main questions that matched ours): the JEE question this one matched, without options. Nothing for any other paper. */}
         <MatchedWith paper={a.set_id} kind={a.test_kind} qid={q.id} width={column} />
 
-        {!a.confidence_observations?.[q.id] ? (
+        {!a.confidence_observations?.[q.id] && !locked ? (
           <View testID="player-confidence" style={styles.conf}>
             <T size={11} color={colors.custom_eyebrow}>How sure?</T>
             {CONF.map(([v, l]) => {
@@ -318,7 +353,7 @@ export default function Player() {
             <Icon name={cur.marked ? "flag" : "flag-outline"} size={17} color={colors.custom_qMarkedInk} />
             <T w="heavy" size={12.5} numberOfLines={1} color={colors.custom_qMarkedInk}>{cur.marked ? "Marked" : "Mark for review"}</T>
           </Press>
-          <Press testID="player-clear-button" disabled={disabled || !has(cur)} onPress={() => A.edit(q.id, { value: "" })} accessibilityLabel="Clear response" style={styles.clear}>
+          <Press testID="player-clear-button" disabled={answerOff || !has(cur)} onPress={() => A.edit(q.id, { value: "" })} accessibilityLabel="Clear response" style={styles.clear}>
             <T w="bold" size={12.5} color={colors.custom_softText}>Clear</T>
           </Press>
           <Press testID={primary.testID} onPress={primary.onPress} accessibilityLabel={primary.a11y} style={styles.next}>
@@ -399,6 +434,9 @@ export default function Player() {
         <Pill testID="player-bonus-confirm" kind="brand" label="Lock main answers & enter bonus" busy={busy} onPress={doBonus} />
         <Pill testID="player-bonus-cancel" kind="outline" label="Not yet" onPress={() => setSheet(null)} />
       </DSheet>
+
+      {S.shown ? <SolutionSheet attemptId={id!} number={questions.find((x: any) => x.id === S.shown!.question_id)?.number ?? ""} open={S.shown} timed={S.timed}
+        content={S.content} error={S.contentError} onRetry={S.retryContent} onClose={() => { void S.close(S.shown!.question_id); }} serverNow={A.serverNow} /> : null}
 
       {exitSheet}
     </View>

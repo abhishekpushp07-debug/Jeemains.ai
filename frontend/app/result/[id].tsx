@@ -50,7 +50,9 @@ const TAGGED: Record<string, string[]> = { careless: ["wasted"], overtime: ["slo
 const OUT: Record<string, [string, IconName]> = { correct: [colors.success, "check"], incorrect: [colors.error, "close"], skipped: [colors.muted, "minus"], dropped: [colors.muted, "cancel"], bonus: [colors.custom_amber, "star"] };
 const LEGEND: [string, IconName, string][] = [["Correct", "check", colors.success], ["Incorrect", "close", colors.error], ["Skipped / other", "minus", colors.muted], ["Marked", "flag", colors.custom_neonAmber]];
 const CATS = [["concept_gap", "Concept gap"], ["calculation", "Calculation"], ["silly_mistake", "Silly mistake"], ["time_pressure", "Time pressure"], ["misread", "Misread"], ["guess", "Guess"], ["other", "Other"]];
-const matches = (q: any, f: string) => f === "all" || (f === "marked" ? q.marked : TAGGED[f] ? TAGGED[f].includes(q.tag) : q.outcome === f);
+const matches = (q: any, f: string) => f === "all" || (f === "marked" ? q.marked : f === "seen" ? q.solution_seen_in_test === true : TAGGED[f] ? TAGGED[f].includes(q.tag) : q.outcome === f);
+// Questions whose solution was opened during the paper (website pack v7 §2.9): their own filter, only when there are any.
+const SEEN_FILTER: [string, string] = ["seen", "Solution dekha"];
 // What the student was looking at in this result; a different result starts on its Analysis.
 const view = { id: "", tab: "analysis" as Tab, filter: "all", subject: "", qid: "", from: false };
 
@@ -147,7 +149,9 @@ function Solutions({ r, id, version, an, onAnalysis }: { r: any; id: string; ver
   // Each question carries its Analysis 2.0 tag, so Careless / Overtime / Confused can be filtered here too.
   const insight = useMemo<Record<string, any>>(() => (an ? index(an) : {}), [an]);
   const rows: any[] = useMemo(() => (r.questions || []).map((x: any) => ({ ...x, tag: insight[x.id]?.tag })), [r.questions, insight]);
-  const filters = an?.quality?.available ? [...FILTERS, ...TAG_FILTERS] : FILTERS;
+  const seenAny = rows.some((x) => x.solution_seen_in_test === true);
+  const filters = [...(an?.quality?.available ? [...FILTERS, ...TAG_FILTERS] : FILTERS), ...(seenAny ? [SEEN_FILTER] : [])];
+  const seen = r.solution_seen && Number(r.solution_seen.count) > 0 ? r.solution_seen : null;
   const subjects = useMemo(() => [...new Set(rows.map(subjectOf))], [rows]);
   const [filter, setFilter] = useState(view.filter);
   const initial = rows.find((q) => q.id === view.qid);
@@ -188,6 +192,13 @@ function Solutions({ r, id, version, an, onAnalysis }: { r: any; id: string; ver
       {onAnalysis ? <Press testID="solution-back-to-analysis" onPress={onAnalysis} accessibilityLabel="Analysis par wapas" style={learningStyles.backLink}>
         <Icon name="arrow-left" size={16} color={colors.brandText} /><T size={13} w="heavy" color={colors.brandText}>Analysis par wapas</T>
       </Press> : null}
+      {seen ? <View testID="solution-seen-summary" style={learningStyles.seenLine}>
+        <Icon name="lightbulb-on-outline" size={16} color={colors.custom_hcBlood} />
+        <T size={12.5} w="semibold" color={colors.custom_hcSoft} style={{ flex: 1 }}>
+          Paper ke dauraan {seen.count} sawaal ka solution dekha ({Math.round((Number(seen.seconds) || 0) / 60)} min). Un sawaalon ka jawab wahi gina gaya jo solution kholne se pehle tha.
+          {seen.solution_time_over ? " Is paper mein solution ka kul samay poora ho gaya tha." : ""}
+        </T>
+      </View> : null}
       {/* As on jeelive.ai: pick the subject and the number first, then read the one question below. */}
       <View testID="solution-subject-question-panel" style={learningStyles.panelCard}>
         <View style={learningStyles.panelHead}>
@@ -238,6 +249,9 @@ function Solutions({ r, id, version, an, onAnalysis }: { r: any; id: string; ver
             <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
               <T w="heavy" size={16}>Question <T w="mono" size={16}>{q.number}</T>{q.marked ? "  " : ""}{q.marked ? <Icon name="flag" size={15} color={colors.custom_neonAmber} /> : null}</T>
               <T size={12} color={colors.muted} numberOfLines={1}>{subjectOf(q)} · {q.type === "integer" ? "Numerical" : "Single correct"}</T>
+              {q.solution_seen_in_test === true ? <View testID="solution-seen-mark" style={learningStyles.seenMark}>
+                <Icon name="lightbulb-on-outline" size={12} color={colors.custom_hcBlood} /><T w="heavy" size={10.5} color={colors.custom_hcBlood}>Solution dekha</T>
+              </View> : null}
             </View>
             <View style={{ alignItems: "flex-end", gap: 3 }}>
               <View style={{ paddingHorizontal: 9, paddingVertical: 3, borderRadius: radius.pill, backgroundColor: (OUT[q.outcome] || OUT.skipped)[0] }}>
@@ -550,6 +564,8 @@ export default function Result() {
 }
 
 const learningStyles = StyleSheet.create({
+  seenLine: { flexDirection: "row", alignItems: "flex-start", gap: 8, padding: space.md, borderRadius: 16, backgroundColor: colors.custom_hcPink, borderWidth: 1, borderColor: colors.custom_hcRose },
+  seenMark: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 4, marginTop: 4, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill, backgroundColor: colors.custom_hcPink },
   score: { gap: space.md, borderRadius: 24, padding: 20, borderWidth: 1, borderColor: colors.brandLine },
   navigation: { minHeight: 60, paddingVertical: space.sm, justifyContent: "center" },
   panel: { gap: space.md },
