@@ -1,13 +1,15 @@
 {
-  "request": "POST /api/attempts/627f6020-c731-4eb5-9cde-1d5fd67159c8/submit",
-  "body": {},
+  "request": "POST /api/attempts/8d8e98f9-715b-4242-8ddd-8fc5c93895ed/submit",
+  "body": {
+    "manual": true
+  },
   "status": 202,
   "response": {
     "data": {
-      "id": "627f6020-c731-4eb5-9cde-1d5fd67159c8",
-      "receipt": "627f6020-c731-4eb5-9cde-1d5fd67159c8",
+      "id": "8d8e98f9-715b-4242-8ddd-8fc5c93895ed",
+      "receipt": "8d8e98f9-715b-4242-8ddd-8fc5c93895ed",
       "status": "completed",
-      "submitted_at": 1796380707.562,
+      "submitted_at": 1796383228.89,
       "sealed_seq": 3,
       "grading_status": "queued",
       "command_state": "applied"
@@ -15,7 +17,8 @@
     "error": null,
     "meta": {
       "api_version": "1",
-      "request_id": "cae4e2a6-45b5-4bb6-97a4-81d5069b3a64"
+      "request_id": "0ffa53a5-759c-47c1-87d0-f7a0bd7bad62"
     }
-  }
+  },
+  "note": "The student's own Submit press. 202 as before."
 }

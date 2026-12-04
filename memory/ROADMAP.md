@@ -421,7 +421,17 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
 - P2: index on choice papers (user_id, test_kind) if students' High Chance history grows large (chapter-wise memory reads all started mocks).
 
 
-## Next (2026-12-03)
+## Next (2026-12-04)
+- P0 (owner's yes): publish the website live with every new switch Off. Then send `docs/app_reply_v7` + MESSAGE_FOR_APP.md to the app job.
+  Then the owner sets Solution and chapter-wise to "test" for the TEST phones 9000004281/82, and the app tests at 390/340 px and on his Android phone.
+- P0 after Play Store release: Solution switches to "all", one kind at a time (chapter-wise tests first). Watch the owner page counts for a day.
+- P1: on live, re-upload Physics / Chemistry / Maths PDFs with "Machine se kaato" (AI se padho only if the machine cannot read one).
+  Turn Yaad "Padhai chalao" on when ready (it uses Matched's daily AI allowance).
+- P2: owner bank list (`GET /api/admin/matched/bank`) builds every shift's view on each load. Add a light summary if shifts grow large.
+- P2: AI-page day is UTC (resets 5:30 AM IST), while the Solution owner page's "today" is IST.
+- Later (not now): Dumar cross; NEET Live; analysis PDF "Solution dekha".
+
+## Next (2026-12-03, superseded by 2026-12-04 above)
 - P0: Publish Phase 5A, then owner re-uploads Physics / Chemistry / Maths PDFs with "PDF upload karo".
 - P1: "Theek karo" — fill answer/chapter for held AI-read questions; owner-set daily AI page limit.
 - P1: Phase 5 "Mere mocks aur ginti" screen (server door done, 31/31).

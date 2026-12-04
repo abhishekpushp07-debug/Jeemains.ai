@@ -5,6 +5,7 @@ needs the owner's explicit word). Publication writes the same shift document the
 each match with its rung name as the tag, its source line, its Yaad id (question_key) and all its places; "Wapas lo" is today's door."""
 from fastapi import APIRouter, Depends, HTTPException, Path
 from pydantic import Field
+from pymongo.errors import DuplicateKeyError
 
 from . import bank_match as BM
 from . import bank_pick as P
@@ -203,7 +204,11 @@ async def bank_publish(body: Publish, set_id: str = Path(pattern=SET), u=Depends
     doc = {'set_id': set_id, 'asked': v['asked'], 'updated_at': t, 'paper_id': pid, 'items': items, 'pictures': pics, 'engine': 'bank', 'headline': headline,
            'mine': [{k: m[k] for k in ('card', 'token', 'subject', 'n', 'tag')} for m in mine], 'matched': len(items), 'published': True, 'published_at': t,
            'by': u['id'], 'notes': {'red_ok': body.red_ok, 'filled': v['filled'], 'signature': v['signature']}, 'list_only': list_only}
-    await MPub.shifts.update_one({'_id': sid}, {'$set': doc, '$inc': {'revision': 1}, '$setOnInsert': {'created_at': t}}, upsert=True)
+    try:   # guarded: if another paper of this shift was published meanwhile, this one is refused, not written over it
+        await MPub.shifts.update_one({'_id': sid, '$or': [{'set_id': set_id}, {'published': {'$ne': True}}]},
+                                     {'$set': doc, '$inc': {'revision': 1}, '$setOnInsert': {'created_at': t}}, upsert=True)
+    except DuplicateKeyError:
+        raise HTTPException(409, 'Is shift ka doosra paper abhi publish hua. Page reload kijiye.') from None
     if pid:
         await papers.update_one({'id': pid}, {'$set': {'open': True}})
     await audit(u['id'], 'Matched shift published (whole database)', sid, f"{len(items)} matched, red_ok {body.red_ok}, paper {pid or '-'}")

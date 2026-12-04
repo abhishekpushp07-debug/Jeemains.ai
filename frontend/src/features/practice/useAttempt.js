@@ -380,7 +380,7 @@ export function useAttempt(id, user) {
     const batch = rec?.take();
     let receipt;
     try {
-      receipt = await post("/attempts/" + id + "/submit", batch ? { timeline: batch } : {});
+      receipt = await post("/attempts/" + id + "/submit", { ...(batch ? { timeline: batch } : {}), manual: true });
     } catch (e) {
       rec?.show(shown.current);
       throw e;

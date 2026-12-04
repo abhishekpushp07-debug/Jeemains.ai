@@ -568,6 +568,7 @@ class SubmitBody(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     timeline: Batch | None = None  # the last time events ride on the submit
     auto: bool = False  # an automatic submit at 00:00 (apps): refused with the new end time while the paper's time is not up
+    manual: bool = False  # the student's own Submit press (website, new app): never taken for an old phone counting to an old end time
 
 
 @router.post("/attempts/{id}/submit", response_model=SubmissionReceipt)
@@ -575,7 +576,7 @@ async def submit(id: str, bg: BackgroundTasks, response: Response, data: SubmitB
     h = await clocked_one(attempts, {"id": id, "user_id": u["id"]}, {"_id": 0, "status": 1, "deadline": 1, "live_solution.past_deadlines": 1})
     if h and h["status"] == "active" and h.get("deadline") and h["deadline"] - h["_database_now"] > 1:
         t0 = h["_database_now"]
-        stale = any(p - 5 <= t0 <= p + 45 for p in (h.get("live_solution") or {}).get("past_deadlines") or [])   # an old phone counting to an old end time
+        stale = not (data and data.manual) and any(p - 5 <= t0 <= p + 45 for p in (h.get("live_solution") or {}).get("past_deadlines") or [])   # an old phone counting to an old end time
         if (data and data.auto) or stale:
             from .solution_rules import refuse
             refuse('not_yet_ended', deadline=h['deadline'], server_now=t0)
@@ -712,6 +713,11 @@ async def asset(
     from .solution_rules import active as sheet_open
     o = sheet_open(a.get('live_solution'), a['_database_now']) if a['status'] == 'active' else None
     live = a['status'] == 'active' and (bool(o and o['qid'] == qid) or a.get('mode') == 'preview')   # its sheet is open in the paper
+    if live and a.get('mode') != 'preview':   # the owner may have switched Solution off since: no more pictures from that sheet
+        from .solution_rules import offer
+        k = await attempts.find_one({'id': id, 'user_id': u['id']}, {'_id': 0, 'exam': 1, 'rules': 1, 'mode': 1, 'test_kind': 1, 'series_id': 1,
+                                                                  'test_pass': 1, 'competition_end': 1})
+        live = (await offer(k or {}, u['id']))[0]
     if kind not in ['question', 'solution', 'piece'] or kind == 'solution' and not live and (a['status'] != 'completed' or answers_sealed(a, a['_database_now'])):
         raise HTTPException(403, 'Solution assets remain private until submission.')
     pack_id = a.get('pack_id')

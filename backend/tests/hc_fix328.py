@@ -64,6 +64,19 @@ async def main():
           and row_of(d2, b['id'])['whole_fix'] == [] and row_of(d2, b['id'])['held'] == 0, h and {k: h.get(k) for k in ('fixed_at', 'item_id')})
     again = await own.post(url, json={'answer': 'D', 'chapter': 'Laws of Motion', 'expected_revision': d2['revision']})
     check('a second fix of the same row: 409', again.status_code == 409, again.text[:150])
+    from tejas import hc_label as HL, hc_whole as HW
+    from tejas.book_store import lock_book, original, unlock
+    from tejas.hc_label_read import understand
+    book, token = await lock_book(b['id'])
+    try:
+        source = await original(book)
+        _, qs = understand(await HL.pages_of(book, source), 'Physics')
+        added, _ = await HW.keep(book, token, source, 'Physics', qs)
+    finally:
+        await unlock(book, token)
+    h2 = await DB.tejas_hc_held.find_one({'_id': fix[0]['id']})
+    check('the reader running again over the same PDF: nothing added twice, the fixed row stays fixed', added == 0 and h2.get('fixed_at')
+          and await DB.tejas_hc_items.count_documents({'import_id': b['id']}) == 4, (added, h2.get('fixed_at')))
     check('written in the audit trail', await DB.tejas_audits.count_documents({'action': 'High chance question fixed'}) == 1)
 
     check('AI pages a day: 600 until the owner sets it', d['ai_pages']['limit'] == 600 and await hc_switch.ai_pages() == 600, d['ai_pages'])

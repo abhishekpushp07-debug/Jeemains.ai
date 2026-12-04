@@ -33,11 +33,19 @@ export function SolutionSheet({ attemptId, open, number, initial, serverNow, onC
     if (left === 0 && !fired.current) { fired.current = true; onClose(true); }
   }, [left, onClose]);
   const close = async () => { setBusy(true); try { await onClose(false); } finally { setBusy(false); } };
+  const shut = useRef(null), closeRef = useRef(close);
+  closeRef.current = close;
+  useEffect(() => {   // keyboard: focus starts on the close button, Escape closes
+    shut.current?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); closeRef.current(); } };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
   return createPortal(<div className="solution-backdrop" data-testid="solution-sheet">
     <section className="solution-sheet" role="dialog" aria-modal="true" aria-label={`Question ${number} ka solution`}>
       <header className="solution-head">
         <div><span className="solution-kicker"><BookOpenCheck size={15} /> Solution</span><h2 data-testid="solution-sheet-title">Question {number}</h2></div>
-        <Button variant="ghost" className="solution-x" aria-label="Solution band karo" data-testid="solution-sheet-x" disabled={busy} onClick={close}><X size={20} /></Button>
+        <Button ref={shut} variant="ghost" className="solution-x" aria-label="Solution band karo" data-testid="solution-sheet-x" disabled={busy} onClick={close}><X size={20} /></Button>
       </header>
       <div className="solution-clocks">
         <div className={'solution-left' + (left !== null && left <= 60 ? ' urgent' : '')} data-testid="solution-sheet-left">

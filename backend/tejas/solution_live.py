@@ -159,7 +159,7 @@ async def open_solution(id: str, body: Open, u=Depends(current)):
     rk = hashlib.sha256(body.request_key.encode()).hexdigest()[:32]
     seen = (sol.get('receipts') or {}).get(rk)
     if seen and seen != qid:
-        raise HTTPException(409, {'code': 'request_key_reused', 'message': 'Yeh request key kisi aur sawaal ke liye use ho chuki hai.', 'server_now': t})
+        raise HTTPException(409, {'code': 'request_key_reused', 'message': 'Yeh request key kisi aur sawaal ke liye use ho chuki hai.', 'deadline': a.get('deadline'), 'server_now': t})
     if a['status'] != 'active':
         S.refuse('submitted', deadline=a.get('deadline'), server_now=t)
     if a.get('ready_until', 0) > t:
@@ -247,12 +247,11 @@ async def owner_switches(body: Switches, u=Depends(owner)):
     bad = {k: v for k, v in body.switches.items() if k not in S.KINDS or v not in S.STATES}
     if bad or not body.switches:
         raise HTTPException(422, 'Har switch off, test ya all hona chahiye, aur sirf jaane-pehchaane papers ke liye.')
-    sw = await S.switches()
-    new = {**sw['switches'], **body.switches}
-    try:
+    try:   # only the named kinds are written, so a stale cache in another worker can never write old values back
         done = await S.SETTINGS.update_one({'_id': 'jee-main', 'revision': body.expected_revision} if body.expected_revision else
                                            {'_id': 'jee-main', '$or': [{'revision': 0}, {'revision': {'$exists': False}}]},
-                                           {'$set': {'switches': new, 'updated_at': now(), 'updated_by': u['id']}, '$inc': {'revision': 1}},
+                                           {'$set': {**{f'switches.{k}': v for k, v in body.switches.items()}, 'updated_at': now(), 'updated_by': u['id']},
+                                            '$inc': {'revision': 1}},
                                            upsert=not body.expected_revision)
     except DuplicateKeyError:
         done = None

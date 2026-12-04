@@ -1,0 +1,58 @@
+{
+  "summary": "Iteration 328 independent QA (Solution button during a JEE Main paper, Mere mocks, Matched Yaad + whole-database bank, High Chance 'Theek karo' fill + AI pages a day, app guide v7). I ran every suite one at a time through tests/runners/solo.sh, all in isolated tejas_isolated_* DBs. Nothing was written to the preview DB, no switch was changed there, and no paid AI was called. Results: solution326 47/47, hc_fix328 14/14, app_pack328 6/6, bank327 29/29 (run after app_pack328, so sample 34 is back; samples 01-34 are present). Regression chain reg328.sh finished (REGDONE): attempt_iso264 45/45, get_ready_iso189 8/9 (the known 'pskip set built :: held'), choice_iso229 91/91, misfire_iso240 115/115, matched_iso246 84/84, matched_pairs_iso268 30/30, matched_students_iso290 42/42, matched_held_iso301 24/24, t200_iso306 55/55, chapter_time244 13/13, hc_label324 28/28, hc_tagbank324 14/14, hc_label_real324 11/11, solution326 47/47, bank327 29/29; test_iter116 printed no total, as expected. Browser walk sol_ui328.sh: 67/67 (UIDONE, bridge stopped). I also added an adversarial suite, tests/solution_adv_t1_328.py: 11/13 pass. Passing checks: two opens fired at the same moment give exactly one sheet; an open racing an answer save never lets the save through after the lock; bad bodies give 422, an unknown question 404, another attempt 404. Two checks fail, and both are real defects: (1) a student who presses Submit himself shortly after an earlier end time gets refused; (2) request_key_reused has no deadline. git diff confirms the High Chance Random mock code path (POST /api/high-chance/papers) was not touched; only page() and whole_of were edited, and choice_iso229 plus the HC suites pass.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/attempts/{id}/submit (backend/tejas/attempts.py lines 576-581)", "issue": "A student's own Submit is refused with 409 not_yet_ended. This happens when the press falls within [p-5 s, p+45 s] of any earlier end time p in live_solution.past_deadlines and the paper still has more than 1 s left. The website's Submit button (frontend/src/features/practice/useAttempt.js line 383) sends {} or {timeline}, and the guide (section 2.8) tells the new app to send {} too. So the server cannot tell a real manual submit from an old phone's 00:00 auto-submit. Realistic case: the student opens a solution 10 min before the end, keeps it open 2 min, closes it, and presses Submit 10 s after the original end time with 110 s left. He gets 'Paper ka samay abhi baaki hai, isliye abhi apne-aap submit nahi hua.' (wrong wording for a manual press) and cannot submit for up to ~50 s. Reproduced in tests/solution_adv_t1_328.py (last check). Fix: add an explicit manual flag (for example SubmitBody.manual: bool, sent by the website and the new app's Submit button) that skips the stale check, and update WEBSITE_REPLY_V7 2.8.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/attempts/{id}/solution/open (backend/tejas/solution_live.py line 162)", "issue": "The request_key_reused refusal carries only server_now, not deadline. The guide (section 2.7) says every refusal carries deadline and server_now."},
+      {"endpoint": "PUT /api/admin/solution/switches (solution_live.py lines 250-256)", "issue": "The merge base comes from the 5 s per-process cache (S.switches()), not from the document matched by expected_revision. With more than one worker, a worker holding a stale cache passes the revision check (the owner's page revision is fresh) and writes back old values for kinds the owner did not touch. Preview runs --workers 1, so this cannot be seen here. Fix: read SETTINGS fresh in owner_switches before merging, or set only the named keys with $set switches.<kind>."},
+      {"endpoint": "backend/tejas/hc_whole.py keep() line 106", "issue": "held.replace_one(..., upsert=True) replaces the whole row. If keep() runs again for the same book (for example a worker restart between the held writes and save_book), a row the owner already fixed loses fixed_at/item_id and comes back in 'Theek karo'. The list item itself does not duplicate. Fix: add {'fixed_at': {'$exists': False}} to the filter or use $setOnInsert."},
+      {"endpoint": "GET /api/attempts/{id}/questions/{qid}/asset/solution/{i} (attempts.py line 713)", "issue": "This route does not call settle(). After the owner turns a switch Off, an open sheet's pictures keep serving until the next solution/status read closes it. Low impact."},
+      {"endpoint": "POST /api/admin/matched/bank/{set_id}/publish (bank_api.py lines 166-206)", "issue": "The check that no other paper is published for this shift, and the upsert, are separate steps with no guard. Two papers of the same shift published at the same moment can both pass, and the last write wins. Owner-only and rare."},
+      {"endpoint": "GET /api/admin/matched/bank (bank_api.py lines 100-105)", "issue": "Runs BV.view() plus two queries for every paper that is On. This gets slow as the number of shifts grows. Consider caching or a lighter summary."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SolutionSheet", "issue": "role=dialog aria-modal, but Escape does not close it and focus is not trapped (accessibility, minor).", "selector": "[data-testid=solution-sheet]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Player manual Submit after a solution was opened and closed", "issue": "The submit is refused with not_yet_ended (see the backend issue). Player.doSubmit only shows e.message, which says 'apne-aap submit nahi hua' (not submitted automatically), and the student pressed the button himself.", "affected_selectors": ["[data-testid=player-submit]"]}
+    ],
+    "design_issues": []
+  },
+  "doc_mismatches_WEBSITE_REPLY_V7": [
+    "Section 2.7 table: all 15 codes, HTTP statuses and Hinglish messages match tejas/solution_rules.py REFUSE (plus request_key_reused in solution_live.py) exactly, and every refusal sample (07, 08, 13, 14, 16, 17, 20, 22) matches code, status and message.",
+    "Section 2.7 line 127 says 'Every one carries deadline and server_now': request_key_reused carries no deadline.",
+    "Section 2.1 line 46 says Solution is never in owner previews. The code (solution_rules.kind_of/offer) offers it in every owner/reviewer preview, with no switch.",
+    "Section 2.8 line 134 says 'A student's own Submit button keeps sending {}'. That {} is refused near an earlier end time (the HIGH backend issue).",
+    "Section 2.9 line 143 calls the filter 'Solution dekhe'. The website's filter and badge read 'Solution dekha' (frontend/src/features/Results.js lines 383, 432).",
+    "Section 2.2 line 59 lists reasons (switch_off, aits, live, ...). Not documented: exam, test_copy, bonus, no_time (solution_rules.WHY).",
+    "Samples that exist but are never cited: 13 (closed), 16 (already_seen), 20 (submitted), 21 (normal student), 22 (switch_off), 23 (owner page). All cited numbers (01-12, 14, 15, 17, 19, 24-34) point to the right files. Sample 18 (submit) returns HTTP 202 with status 'completed', which the doc does not mention.",
+    "Field names in 01/02/03/04/06/10/11/12/19/34 match the doc: solution block keys, open keys, content keys, status solution_open, close reply, solution_seen and the per-question flags, and the matched headline plus question_key/rung/tag/score/locations, with up to 4 ours per item."
+  ],
+  "test_report_links": ["/app/backend/tests/solution_adv_t1_328.py", "/root/p2/reg328.log", "/root/p2/ui328.log", "/root/p2/adv328.log", "/root/p2/my_sol326.log", "/root/p2/my_bank327.log", "/root/p2/my_hc_fix328.log", "/root/p2/my_app_pack328.log"],
+  "action_items": [
+    "HIGH: backend/tejas/attempts.py lines 576-581: add an explicit manual-submit flag (SubmitBody has extra='forbid', so add a field such as manual: bool), send it from frontend/src/features/practice/useAttempt.js line 383, skip the past_deadlines stale check when it is set, and update WEBSITE_REPLY_V7 2.8 so the new app sends it from its Submit button.",
+    "backend/tejas/solution_live.py line 162: add deadline to the request_key_reused refusal (or change doc 2.7).",
+    "backend/tejas/solution_live.py lines 250-256: merge the switches from a fresh SETTINGS read, not from the 5 s cache.",
+    "backend/tejas/hc_whole.py line 106: do not overwrite held rows that are already fixed.",
+    "docs/app_reply_v7/WEBSITE_REPLY_V7.md: fix the owner-preview line (2.1), 'Solution dekhe' -> 'Solution dekha' (2.9), add the missing reason codes, and mention the 202 status of submit."
+  ],
+  "critical_code_review_comments": [
+    "solution_rules/solution_live: the clock math (opening/closing/ends_paper), the CAS on live_solution.version plus deadline > $$NOW, the idempotent request_key and the settle-on-read are correct. The adversarial races hold (two opens: one wins with 'changed'; open vs save: the save is refused with solution_open).",
+    "answers.py guard_save adds the DB-level guard (live_solution.locked $ne qid, and open null/expired) to the CAS filter, so a sheet opened between the read and the write still wins. Mark-only saves skip it, as designed.",
+    "attempts.retry pops live_solution (verified by solution326). results add solution_seen and per-question flags without touching scoring.",
+    "receipts in live_solution grow by one entry per open (bounded by the number of questions, because a question never reopens), so this is fine. past_deadlines is sliced to the last 20.",
+    "yaad_sync never deletes cards (gone=True). yaad_read writes read only where read.state is 'unread' (no double read). The OPUS model tuple is as briefed.",
+    "hc_fix: revision CAS through HC.claim, the list cap is checked, a duplicate cut is ignored, and the held row is marked fixed only once. hc_switch ai-pages is in 1..5000 with a default of 600. Note that AI-page days use UTC dates, while the Solution owner page's 'today' uses IST."
+  ],
+  "updated_files": ["/app/backend/tests/solution_adv_t1_328.py"],
+  "success_rate": {"backend": "100% of the requested suites (solution326 47, bank327 29, hc_fix328 14, app_pack328 6, chain all green except the known get_ready_iso189 8/9); adversarial suite 11/13", "frontend": "100% (sol_ui328 67/67)"},
+  "seed_data_creation": "None in the preview DB. Each suite and my adversarial suite made TEST data only inside their own isolated tejas_isolated_* DBs (names appended to /root/p2/kept_test_dbs.txt).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run suites only through tests/runners/solo.sh, one at a time. Run app_pack328 before bank327 (sample 34). New suite tests/solution_adv_t1_328.py imports helpers from solution326.py. Once the manual-submit flag is added, its last check should pass; its request_key_reused deadline check depends on the fix in solution_live.py line 162 (or adjust the check if the doc is changed instead). UI walk: setsid nohup bash tests/runners/solo.sh bash tests/runners/sol_ui328.sh -> /root/p2/ui328.log; screenshots /app/.screenshots/ui328.",
+  "rca of the issue": "Manual submit refusal: submit() treats any flagless submit near a past end time as an old phone's auto-submit (attempts.py line 578), but a flagless body is also what the website's own Submit button sends. The server has no signal for 'pressed by the student'. Repro: open and close a solution, then POST /submit {} within 45 s after the pre-open end time while time remains -> 409 not_yet_ended. Mitigation: a positive manual flag from current clients; keep the stale heuristic only for bodies with neither auto nor manual."
+}

@@ -693,3 +693,7 @@ Owner: "It uploads physics, chemistry, or math, and it becomes the database ... 
 ## 2026-12-04 — High Chance: AI is a choice ("button do mai dabaunga")
 Two upload buttons: "Machine se kaato" (free, label books) and "AI se padho"; a PDF the machine does not understand gets "AI se padho" on the same PDF. Owner's Tag Bank (.xlsx) applies chapter/topic/difficulty by label. Real Physics PDF: 300/300/300. See `/app/memory/hc900/PHASE1_MACHINE.md`.
 
+
+## 2026-12-04 — Solution button, Mere mocks, Matched from the whole database, "Theek karo" fill, app pack v7 (preview only, NOT deployed, every switch Off)
+Owner: "Do not ask me any questions. Take all the decisions." Solution during a JEE Main paper (one sheet per question, 10 min, the answer is locked, the clock stops; never AITS or live papers; Everyone only after the Play Store build). See `memory/hc900/PHASE6_SOLUTION.md`, `memory/hc900/PHASE_MATCHED_BANK.md`, and `docs/app_reply_v7` (send it to the app job).
+

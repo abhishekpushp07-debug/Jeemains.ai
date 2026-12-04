@@ -608,3 +608,23 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Owner: AI must not be compulsory. Upload now has two buttons: "Machine se kaato" (free, label books PHY-001…) and "AI se padho". New `tejas/hc_label_read.py` (pure reader), `tejas/hc_label.py` (worker + "AI se padho" on the same PDF when the machine did not understand it), `tejas/hc_tagbank.py` (owner's Tag Bank .xlsx by label: chapter/topic/score, dry run then Lagao, book choice when labels repeat). Samajh-card + labels in "Theek karo" on the row.
 - Owner's real Physics PDF: 300 sawaal / 300 key / 300 solution, 300 ready, no AI, ~2 min; real Tag Bank fills the 35 chapters the book does not print → all 300 with chapter, topic, score, level. Independent review `/app/test_reports/iteration_325.json` (1 HIGH + 9 minor) fixed and re-run. Details and every suite total: `/app/memory/hc900/PHASE1_MACHINE.md`.
 
+
+
+## 2026-12-04 — Solution during a paper + Mere mocks + Matched whole database + "Theek karo" fill + AI pages a day + app pack v7 (preview, not deployed)
+- Solution (Phases 6–8): server doors `/api/attempts/{id}/solution*`, owner `/api/admin/solution*`.
+  - Rules: one sheet per question (`already_seen`), a lock with mark-only saves, the paper clock stopped, 5 h − paper time in total.
+  - Submits: `{auto:true}`/`{manual:true}`; old phones protected via `past_deadlines`.
+  - Results flags. A Mistake retry drops `live_solution`.
+  - Website button/sheet as a portal, no confirm, the plan's states, Clear off, next question after 10 min, the result note and filter, and the owner page.
+- Mere High Chance mocks screen (HcMine.js).
+- Matched whole database:
+  - Yaad cards over the 7 sections. Bank matcher: Opus 5.5 `claude-opus-5-5` + GPT second checker, 38–51, five checks.
+  - Owner tabs Yaad / Poora database. Publish into the same /matched docs with headline, question_key, rung, score, locations, up to 4 per question.
+- High Chance "Theek karo" inline fill (hc_fix.py) and owner-set AI pages a day (default 600).
+- App pack `docs/app_reply_v7`: guide, 34 real JSON samples, screens, MESSAGE_FOR_APP.md.
+- Tests:
+  - solution326 47/47, solution_adv_t1_328 14/14, bank327 29/29, hc_fix328 15/15, app_pack328 6/6.
+  - Regression chain reg328 all pass (get_ready_iso189 8/9 known, same as before).
+  - Browser ui_sol328 67/67 (desk/390/340).
+  - Independent review `/app/test_reports/iteration_328.json`: 1 HIGH (manual submit near an old end time) and 5 minor, all fixed. Not fixed: the owner bank list slowness (P2).
+

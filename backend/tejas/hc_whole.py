@@ -6,7 +6,7 @@ official chapter. A question that cannot be used is kept with its reason for the
 import time
 
 from pydantic import ValidationError
-from pymongo.errors import BulkWriteError
+from pymongo.errors import BulkWriteError, DuplicateKeyError
 from starlette.concurrency import run_in_threadpool
 
 from . import high_chance as HC
@@ -102,8 +102,11 @@ async def keep(book, token, source, subject, qs):
         except BulkWriteError:
             pass  # a question already there stays there once
         HC.forget()
-    for h in out:
-        await held.replace_one({'_id': h['_id']}, h, upsert=True)  # one row per question of this PDF; nothing is deleted
+    for h in out:   # one row per question of this PDF; nothing is deleted, and a row the owner already fixed stays fixed
+        try:
+            await held.replace_one({'_id': h['_id'], 'fixed_at': {'$exists': False}}, h, upsert=True)
+        except DuplicateKeyError:
+            pass
     return len(new), len(out)
 
 

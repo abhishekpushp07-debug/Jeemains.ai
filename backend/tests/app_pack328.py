@@ -94,7 +94,7 @@ async def main():
     await rec('refused_already_seen', 'POST', A + '/solution/open', tst, {'question_id': qs[0], 'request_key': K()},
               note='Once a sheet closed, that question\'s solution does not open again in this test (it is in the result).')
     await rec('refused_auto_submit_early', 'POST', A + '/submit', tst, {'auto': True}, note='auto: true = the phone\'s 00:00 submit. Refused while time remains; set the clock to error.deadline.')
-    await rec('submit', 'POST', A + '/submit', tst, {})
+    await rec('submit', 'POST', A + '/submit', tst, {'manual': True}, note='The student\'s own Submit press. 202 as before.')
     for _ in range(30):
         res = J(await tst.get(A + '/results'))
         if res.get('summary'):

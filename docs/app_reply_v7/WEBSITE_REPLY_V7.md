@@ -43,7 +43,8 @@ One switch per kind: `off` / `test` / `all`. Keys and the owner's labels:
 | `retry` | Galtiyan dobara (Mistake retry) |
 | `practice` | Baaki JEE Main practice tests |
 
-**Never** in: AITS (any series paper), "Aage ke AITS" TEST copies, live / competition papers, bonus-rule papers, owner previews, other exams.
+**Never** in: AITS (any series paper), "Aage ke AITS" TEST copies, live / competition papers, bonus-rule papers, other exams.
+An owner preview always shows it, so the owner can check the sheet.
 The website decides. The phone only reads `solution.offered`.
 
 ### 2.2 Reading the state: `GET /api/attempts/{id}` (sample 01) or `GET /api/attempts/{id}/solution` (02)
@@ -56,7 +57,8 @@ The paper reply is unchanged, plus a `solution` block:
 - Show the **Solution** button only if `offered` is true. Its states, as on the website: **Solution** (on); dimmed while another sheet
   is open; **Internet chahiye** when offline; **Solution result mein milega** when `locked` (seen once), `time_over`, or `total_left` is 0;
   **Solution nahi** when `has` is false. No confirm box on press: the rules are shown once on Get Ready.
-- `offered: false` comes with `reason` (`switch_off`, `aits`, `live`, …) and `reason_text`. Show no button at all.
+- `offered: false` comes with `reason` and `reason_text` (show `reason_text` if you show anything). Reasons: `switch_off`, `exam`, `aits`,
+  `test_copy`, `live`, `bonus`, `no_time` (a paper of 5 hours or more). Show no button at all.
 - `total_seconds` = 5 hours − the paper's own time. `per_question_seconds` = 600 (one sheet per question, up to 10 minutes).
 - `locked: true`: the solution was seen. The answer is final and that solution does not open again in this test (it is in the result).
   Show the answer read-only and keep "Mark for review" working.
@@ -131,16 +133,18 @@ On any of them, set your clock from `error.deadline` / `error.server_now`.
 - Before the phone's automatic submit, refetch `GET /api/attempts/{id}/status` (11, light: `status`, `deadline`, `server_now`,
   `solution_open`). If time remains, keep the paper open.
 - Send the automatic submit as `POST /api/attempts/{id}/submit` with body `{"auto": true}`. If the website still has time left, it refuses with
-  409 `not_yet_ended` (17) and the real `deadline`. Set the clock and continue the paper. A student's own Submit button keeps sending `{}`.
-- Old builds: they send `{}` at their 00:00. If that moment is one of the paper's earlier end times (moved by a Solution opened on the website
-  on the same paper), the website refuses it the same way. Old builds therefore never lose minutes.
+  409 `not_yet_ended` (17) and the real `deadline`. Set the clock and continue the paper.
+- The student's own Submit button sends `{"manual": true}`. It is never refused for time. A successful submit answers **202** (sample 18),
+  as before.
+- Old builds: they send `{}` for both presses. If that moment is within a few seconds of one of the paper's earlier end times (moved by a
+  Solution opened on the website on the same paper), the website refuses it the same way. Old builds therefore never lose minutes.
 
 ### 2.9 Result (sample 19)
 `GET /api/attempts/{id}/results` adds:
 - top level `solution_seen: {"count": 1, "seconds": 1.3, "solution_time_over": false}`
 - per question `solution_seen_in_test: true|false` and `solution_seen_seconds`.
 
-Show a small "Solution dekha" mark on those questions and a filter "Solution dekhe". Scoring is unchanged: the locked answer is scored as saved.
+Show a small "Solution dekha" mark on those questions and a filter "Solution dekha". Scoring is unchanged: the locked answer is scored as saved.
 
 ## 3. High Chance: chapter-wise, coverage, Mere mocks
 All need the chapter-wise switch open for the account (Off → `open: false`; Test account → only the phone with both marks; Everyone).
