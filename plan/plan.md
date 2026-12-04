@@ -1,4 +1,251 @@
-# High Chance 900 + JEE Main के हर practice test में "Solution" बटन (पक्का, बिना जोखिम का plan)
+# High Chance "Machine se kaato" + Matched ki ek Yaad (poore database se)
+
+High Chance ki PDF machine se poori aur sahi kategi: free, turant, bina AI. AI sirf tab padhega jab aap uska button dabayenge.
+Database ka har sawaal sirf ek baar AI se padha jaayega aur Matched ki ek "Yaad" mein jaayega. Phir 2027 ke asli (NTA / memory-based) sawaal sirf AITS se nahi, poore database se milaaye jaayenge.
+
+## Who it's for
+- **Owner (Super Admin):** PDF daalta hai aur button chunta hai. Matched ki Yaad mein padhai chalata ya rokta hai.
+- **JEE Main students:** High Chance ke Random aur chapter-wise mocks dete hain. Matched mein dekhte hain ki asli paper ka sawaal pehle se app par kahan tha.
+- **NEET Live (alag project):** yahi kaatne ka tareeka wahan le jaaya ja sakta hai.
+
+## Core features and experience
+
+### 1. Machine kahan atki (aapki Physics PDF ke page 1, 3, 157, 158, 170 padhe)
+| Kitaab mein kya chhapa hai | Machine kya dhoondhti hai | Nateeja |
+|---|---|---|
+| Sawaal ka number "PHY-001 Single-correct MCQ" | "1." / "Q.1" / "Question 1" | Sawaal ki shuruaat hi nahi mili. Live par Physics ke saare 148 hisse "ignore" hue. |
+| Options "A 0.1 m/s²  B 0.3 m/s²" (bina bracket) | "(A)" / "(1)" / "A." | Options alag nahi hote, isliye type "samajh nahi aaya" aata hai. |
+| Key table: QUESTION · KEY · RESULT · PAGE ("PHY-001 D 0.50 m/s² 170") | "1 D" jaise do khaane | Key nahi padhi gayi. Beech ke RESULT aur PAGE ke number bhi key jaise dikh sakte hain. |
+| Har solution page ke upar "Question 1" | "Question 1" yaani sawaal shuru | Solution pages ko sawaal samjha gaya. Isi wajah se chapter ka nishaan page 170/251 par gaya. |
+| Aakhir ke index (page 470–499) mein bhi PHY-xxx | (kuch nahi) | Aage chalkar galat jod ho sakta tha. |
+
+**Seedha jawab:** machine sawaal pehchaan hi nahi paayi. Jab sawaal hi nahi mile, to key aur solution jodne ki baari hi nahi aayi.
+
+AITS ki PDFs "1." aur "(A)" chhaapti hain, isliye wahan sab theek kat-ta hai. Maths (436 page, sirf 5 page par sawaal) mein bhi yahi wajah lagti hai; woh PDF dekhi nahi gayi. Chemistry ka upload beech mein ruka tha, isliye woh machine tak pahuncha hi nahi.
+
+### 2. "Machine se kaato" (naya, free, bina AI)
+**Kitaab ke apne chhape dhaanche se kaatna:** is tarah ki "label wali" kitaab:
+- **Contents page se hisse:** sawaal page 3 se, key 158 se, solutions 170 se. Index (470 se) chhod diya jaayega.
+- **Har sawaal:** "PHY-001" se agle label tak, poori picture ke saath (figures bhi). MCQ ya numerical uske label se.
+- **Options:** A, B, C, D, bina bracket ke bhi.
+- **Jawab aur solution:** jawab key table se. PAGE column se us sawaal ka solution page milega, jo agle solution ke page tak chalega.
+- **Dohri jaanch:** solution par chhapa "Answer (D)" key se milaya jaayega. Dono alag hon to sawaal "Theek karo" mein jaayega.
+- **Chapter:** "UNIT 01 Units and Measurements" jaisi heading se, NTA ke official unit naam mein. Ismein AI nahi lagega.
+
+**Samajh-card:** kaatne se pehle machine apni samajh ek card par dikhayegi, phir khud kaat kar list mein jodegi. Jaise: "Sawaal page 3–157: 300 (240 MCQ, 60 numerical) · Key 158–169: 300 · Solutions 170–469: 300 · Index 470–499 chhoda".
+
+**Kuch bhi chupchaap nahi chhootega:** jo sawaal poora na mile, woh page ke saath "Theek karo" mein dikhega.
+
+**Har subject ka label:** label kisi bhi subject ka ho (PHY, CHE, MAT, BIO…), chalega. Isliye NEET ki aisi kitaab bhi kategi.
+
+**Machine na samjhe to:** woh saaf likhegi "Machine ko yeh PDF samajh nahi aayi". Usi PDF par "AI se padho" ka button aa jaayega, dobara upload nahi karna padega.
+
+**Purani machine waisi hi:** AITS aur baaki site wali purani machine bilkul nahi badlegi.
+
+### 3. Do button, chunaav aapka
+- Upload par do button honge: **"Machine se kaato"** (free, turant) aur **"AI se padho"** (AI balance se).
+- "AI se padho" wahi hai jo abhi live hai.
+- Hatao / Wapas lao dono par chalenge.
+
+### 4. Matched ki ek "Yaad" (poore database ke liye)
+**Yaad-card:** har sawaal ka ek card. Usmein:
+- sawaal, options, jawab, chapter;
+- figure ka shabdon mein varnan;
+- Matched ki pehchaan (F1–F10, wahi jo aaj AITS ke liye banti hai);
+- woh sawaal kahan-kahan hai: section, paper, number.
+
+**Sirf ek baar padhna:**
+- Ek jaisa sawaal (wahi shabd, options, jawab) ek hi card banega, chahe kitne sections mein ho.
+- AI ne kabhi bhi, kisi bhi section mein jo padha, woh 100% save hoga. Use dobara kabhi nahi padha jaayega.
+- Agar kisi reading mein kuch hissa baaki ho, to sirf woh hissa padha jaayega, saved text se. Page dobara nahi padha jaayega.
+
+**Aaj ki AITS readings:** AITS ke jo sawaal aaj padhe ja chuke hain, woh waise hi rahenge.
+
+**Owner ka Matched › Yaad page:**
+- Har section ki ginti, jaise "AITS 3750/3750 · PYQ 820/5400 · High Chance 0/900 · Student Choice … · Bloodline … · Wing Fire …".
+- Ek "Padhai chalao / Roko" button.
+- Aaj ka AI kharch.
+
+**Purane sawaal:** dheere-dheere padhe jaayenge, roz ki seema ke andar (Matched Settings wali seema).
+
+**Padhne wala AI:** Claude Opus 5.5.
+- Opus is raaste se sirf text padhta hai, picture nahi dekh sakta.
+- Isliye figure wale sawaal ki picture pehle picture padhne wala AI ek baar shabdon mein likhega. Phir Opus padhega.
+
+**Aapka "lean" skill wahan kaise pahunchega:**
+- Woh skill chat wale agent ke kaam karne ka tareeka hai. App ke andar ki AI calls koi skill load nahi karti.
+- Isliye uske chhe niyam seedhe code mein banenge:
+  1. Bhaari kaam code karega (filter, shortlist, ginti). AI sirf zaroori hissa dekhega.
+  2. Ek baar padho, hamesha save.
+  3. Loop server ka worker chalayega. Har sawaal par aapko kuch nahi dabana.
+  4. Students ka koi personal data AI ko kabhi nahi jaayega, sirf sawaal.
+  5. Jo prompt kaam kar gaya, woh version ke saath save hoga.
+  6. Sabse taakatwar model sirf mushkil faisle par lagega.
+- Yaad page par har sawaal ka asli average AI kharch dikhega, naapa hua.
+
+### 5. Matched poore database se: 5 pakke vaade
+1. **Shift ka koi sawaal nahi chhootega.**
+   - Har shift ke 75 ke 75 sawaal padhe aur jaanche jaayenge.
+   - Har sawaal ki halat dikhegi: padha, jaancha, ya ruka (wajah ke saath). Ruka sawaal apne aap dobara chalega.
+   - Jab tak 75/75 poore na hon, students ko us shift ki ginti nahi dikhegi. Owner ko progress dikhegi.
+2. **Database ka koi sawaal nahi chhootega.** Har asli sawaal ke paas wale sawaal 5 alag raaston se dhoondhe jaayenge:
+   - same chapter (official unit) ke saare sawaal, pehchaan (F1–F10) se naap kar;
+   - poore subject mein shabdon ka mel;
+   - same jawab aur same numbers, taaki bilkul wahi sawaal pakda jaaye, chahe uska chapter galat likha ho;
+   - concept aur decisive step (F1, F7, F8) ka mel, poore subject mein;
+   - AI ke bataye doosre chapter naam.
+   
+   Har raaste ke sabse paas wale 8 hamesha jaanch mein jaayenge. Code kul 40 chunega, Opus unmein se 5, aur phir do AI (Opus aur doosri company ka GPT) gehri jaanch karenge. Agar in 5 mein sabse accha bhi "Close variant" se neeche ho, to agle 5 jaanche jaayenge, zyada se zyada 15 tak.
+   
+   Agar Yaad abhi poori nahi padhi gayi, to bina padhe sawaal bhi shabdon aur jawab se jaanch mein aayenge. Jab woh padhe jaayenge, purani shifts ke saath sirf unki jaanch apne aap hogi.
+3. **Kuch bhi bekaar nahi dikhega.**
+   - "Not a match" kabhi nahi dikhega.
+   - Har match apni asli seedhi (rung) ke naam ke saath dikhega.
+   - Source sirf woh hoga jo exam ki shift se pehle students ko website par dikh raha tha. Chhupe hue, TEST copy ya delete kiye sawaal kabhi nahi ginenge. AITS ka aaj ka niyam waisa hi rahega.
+   - Koi asli paper khud se match nahi hoga. Ek sawaal ke kai sources hon to sab dikhenge, sabse purana pehle.
+4. **Hard limit:** har shift mein kam se kam 38 aur zyada se zyada 51 match dikhenge.
+5. **Hamesha wahi nateeja:** dobara chalane par wahi list aayegi, kyunki barabari todne ka niyam bhi pakka hai.
+
+**Apna rule waisa hi rahega:**
+- AI kabhi score ya grade nahi deta, server rule v1 se deta hai.
+- Memory-based paper par A nahi milta.
+- Dono AI alag grade dein to neeche wala grade lagega.
+
+### 6. "Sabse paas" (closest) ka rule
+**Har asli sawaal ka ek "sabse paas" database sawaal chuna jaayega.** Kram neeche hai; jahan pehla farq mile, wahi faisla:
+1. **Seedhi (rung):** Same question › Twin › Mirror › Close variant › Same concept › Same subtopic › Same topic › Same chapter.
+2. **Same rung mein:** rule v1 ka score (0–100) zyada. Jahan sirf tags se rung mila hai (Same subtopic / topic / chapter), wahan code ka pehchaan-mel score ki jagah lega.
+3. **Seedha transfer:** "bina kuch naya seekhe hal ho jaaye" (DIRECT) pehle, phir "ek kadam aur" (ONE_STEP).
+4. **AI ki sahmati:** dono AI ek grade par (CONFIRMED) pehle, alag grade (DISPUTED) baad mein.
+5. **Same data form aur structure** (F3, F10).
+6. **Same answer format** (MCQ / numerical).
+7. **Website par pehle aaya:** sabse purana saboot pehle.
+8. **Fixed id,** taaki nateeja kabhi na badle.
+
+**Shift mein 38–51 kaise chune jaayenge:**
+- Shift ke 75 sawaal unke "sabse paas" match ke kram mein lagenge, poore paper mein ek saath. Subject ka koi quota nahi.
+- "Pakka" match woh hai jo aapke gate (Close variant) tak ya usse upar ho.
+- **Pakke 38 se 51 ke beech hon:** saare pakke dikhenge.
+- **Pakke 51 se zyada hon:** sirf sabse paas wale 51 dikhenge. Baaki owner ko "aur bhi pakke the" mein dikhenge.
+- **Pakke 38 se kam hon:** kram se bhare jaayenge, har rung ke andar sabse paas wala pehle, jab tak 38 na ho jaayein:
+  1. Same concept
+  2. Same subtopic
+  3. Same topic
+- **Same topic tak bhi 38 na banein** (poore database ke saath lagbhag namumkin): sirf tab Same chapter ke sabse paas wale lagenge, aur owner ko laal sandesh jaayega. 38 kabhi nahi chhootega.
+- **51 ki seema par barabari:** upar ke kram ke 7 aur 8 number faisla karenge.
+- **Ek database sawaal, do asli sawaal:** ek database sawaal do asli sawaalon ka "sabse paas" ho sakta hai, kyunki dono ke liye sach hai. Barabari ho to alag sawaal pehle liya jaayega.
+
+**Owner ka hatana:** aap koi daava hatayenge to us sawaal ka agla sabse paas, ya kram ka agla sawaal, apne aap uski jagah lega. Isse 38–51 bana rahega.
+
+**Har shift ki "Pakki jaanch":** shift students ko tabhi dikhegi jab yeh sab hara ho:
+- 75/75 padhe, 75/75 jaanche;
+- koi match Same topic se neeche nahi (warna laal sandesh);
+- koi source shift ke baad ka nahi;
+- ginti 38 aur 51 ke beech;
+- dobara chalane par wahi list.
+
+**Dobara jaanch kab, aur sirf jo badla:**
+- NTA ki final key aaye;
+- database ka koi sawaal badle;
+- koi naya padha sawaal (shift se pehle ka) Yaad mein aaye;
+- aap gate badlein.
+
+Jo sawaal padhe ja chuke hain, woh dobara nahi padhe jaayenge. Sirf ginti aur kram code dobara lagayega.
+
+**AITS mock ki ginti** (aim 45, floor 40) aaj jaisi hi rahegi.
+
+### 7. Pocket ka pakka tareeka (aapka niyam)
+- Har pocket alag, chhoti files mein banega.
+- Purane hisse sirf judne ki jagah par chhuye jaayenge.
+- Live par kuch bhi sirf aapki haan se jaayega.
+
+## User flow
+**Owner, High Chance PDF:**
+1. Super Admin › JEE Main › High chance › Physics › "Machine se kaato" › PDF chunein.
+2. Machine ka samajh-card aata hai, phir sawaal apne aap kat kar list mein judte hain: "300 sawaal · 300 list mein".
+3. Kuch bacha ho to woh "Theek karo" mein dikhega.
+4. Machine na samjhe to usi PDF par "AI se padho".
+
+**Owner, Yaad:** Matched › Yaad › "Padhai chalao". Har section ki ginti badhti dikhegi. Chahein to "Roko".
+
+**Exam ke din:**
+1. Asli paper aata hai.
+2. Matched apne aap 75/75 padhta, milata aur grade karta hai.
+3. "Sabse paas" ke rule se 38–51 match chune jaate hain.
+4. Pakki jaanch hari hoti hai, aur shift students ko dikhne lagti hai.
+5. Aap koi daava hatayenge to agla apne aap uski jagah le lega.
+
+**Student:**
+- Shift card par likha hoga: "75 mein se 44 sawaalon ki aatma pehle se hamare app par thi".
+- Neeche list hogi, sabse paas wala pehle. Har sawaal par uska label (jaise Twin, Same concept) aur source (jaise "High Chance Physics PHY-045", ya "AITS Day 12 Q5").
+
+## UI/UX feel
+- **High Chance upload:** do bade button barabar mein, har ek ke neeche ek line (free / turant ya AI balance). Samajh-card ek seedhi table hogi, hare aur laal nishaan ke saath.
+- **Matched Yaad:** ek seedhi list. Har section ki patli progress bar aur ginti, upar ek bada button, neeche aaj ka kharch. Phone par bhi saaf.
+- **Student Matched card:** shift ki ginti badi likhi hogi. Har match par uska label aur source ek chhoti line mein.
+- **Owner shift page:** upar "Pakki jaanch" ke paanch hare ya laal nishaan. Neeche 75 sawaal, har ek ka sabse paas match, uska rung, score, source aur AI ki wajah.
+- High Chance aur Matched ka aaj ka rang-roop waisa hi rahega.
+
+## Implementation phases
+**Phase 1 (MVP, abhi): Machine se kaato + do button**
+1. Contents page padhna: hisse aur unke page.
+2. Label se sawaal kaatna (PHY-001 se agle label tak): picture aur text, MCQ ya numerical.
+3. Bina bracket wale A–D options.
+4. Key table padhna (QUESTION · KEY · RESULT · PAGE).
+5. Solution page jodna (PAGE column se), aur "Answer (D)" se key ki dohri jaanch.
+6. UNIT heading se official chapter.
+7. Index pages chhodna.
+8. Samajh-card, phir apne aap list mein. Jo bache, woh "Theek karo" mein.
+9. Upload par do button. Machine na samjhe to usi PDF par "AI se padho".
+10. Machine wali PDF par Hatao / Wapas lao.
+11. Aapki Physics PDF par poori jaanch: 300 sawaal, 300 key, 300 solution.
+
+**Phase 2: Matched ki Yaad**
+1. Yaad-card, aur "ek jaisa sawaal = ek card".
+2. Har section ke sawaal Yaad se jodna: AITS, PYQ, Student Choice, Bloodline, Wing Fire, High Chance aur baaki JEE Main tests. Sirf padhkar; purane data par koi likhai nahi.
+3. Kahin bhi hui AI reading ka Yaad mein save hona (High Chance ka "AI se padho" bhi).
+4. Figure ko ek baar shabdon mein likhna.
+5. Opus 5.5 se padhai: roz ki seema, chalao / roko.
+6. Yaad page: section-wise ginti aur kharch.
+
+**Phase 3: Matched poore database se**
+1. Paanch raaston se paas wale sawaal dhoondhna (code se). Har raaste ke top 8 hamesha jaanch mein.
+2. Opus ki shortlist aur do AI ki gehri jaanch. Zaroorat ho to agle 5, kul 15 tak. Grade rule v1 se.
+3. "Sabse paas" ka rule (kram 1–8).
+4. Shift ka 38–51 chunaav: bharne ka kram aur barabari ka niyam.
+5. "Exam se pehle website par tha" ka niyam, aur kai sources dikhana.
+6. Pakki jaanch; uske hare hone par hi students ko dikhna.
+7. Owner ka daava hatana, aur agle ka apne aap jagah lena.
+8. Sirf badle hue sawaalon ki dobara jaanch.
+9. Students ka shift card aur list, aur app ke liye pack.
+
+**Purana plan:** "Mere mocks" ki screen (Phase 5), Solution ke Phase 6–10 aur app pack neeche wale purane plan mein waise hi hain. Yeh teen phases unke saath ek alag track hain. Purane plan ka "Aakhri phase: Matched mein database ke saare sawaal" ab is plan ke Phase 2–3 mein aa gaya hai.
+
+## Assumptions
+- **"Machine se kaato" kin kitaabon ke liye:** label wali kitaabon (PHY-001 jaisi) ke liye. Baaki tarah ki PDF par machine saaf bata degi ki samajh nahi aayi, aur wahan "AI se padho" chalega.
+- **Maths aur Chemistry:** inki PDFs isi "TEJAS 200 High Chance 300" dhaanche ki maani gayi hain. Inki jaanch tab hogi jab aap ye PDFs yahan bhejenge, ya live par samajh-card dekhkar.
+- **Live ki teen PDFs:** publish ke baad aap Physics, Chemistry aur Maths "Machine se kaato" se dobara daalenge.
+- **Solution aur chapter:** original solution us solution page ki picture hogi. Chapter kitaab ki UNIT heading se aayega, AI se nahi.
+- **Chapter-wise / Mock-wise ka chunaav** High Chance upload mein wapas nahi aayega.
+- **Purani readings:** AITS ki jo readings aaj ho chuki hain, woh Opus se dobara nahi padhi jaayengi.
+- **Opus aur pictures:** Opus is raaste se sirf text padhta hai. Figure ko shabdon mein website ka aaj wala picture padhne wala AI likhega, sirf ek baar.
+- **Jaanch wale do AI:** naye matches mein Opus pehla checker hoga aur GPT doosra. Aaj ke ho chuke faisle waise hi rahenge.
+- **Ek hi sawaal ki pehchaan:** wahi shabd, options aur jawab ho to ek hi sawaal maana jaayega. Sawaal badla to sirf wahi dobara padha jaayega.
+- **"Pehle se" ka niyam:** naye sections ka sawaal sirf tab ginaa jaayega jab woh exam ki shift se pehle website par tha. AITS ka aaj ka niyam nahi badlega.
+- **Pakka match:** rule v1 ke hisaab se apne aap dikhega. Do AI alag hon to neeche wala grade lagega. Aap koi bhi daava hata sakte hain.
+- **38 aur 51:** har shift ke 75 sawaalon par hard limit hai. Matched Settings mein yeh shuru mein 38 aur 51 rahenge.
+- **Pakke ka gate:** "Pakka" ka gate aaj ki setting (Close variant) se hi chalega.
+- **Bharne ki had:** bharna Same topic tak hoga. Same chapter sirf aakhri raasta hai, laal sandesh ke saath.
+- **Shift kab dikhegi:** students ko shift tabhi dikhegi jab uske saare 75 sawaal jaanch liye jaayein. Tab tak owner ko progress dikhegi.
+- **"Sabse paas" ka kram:** yeh poore paper par lagta hai. Subject ka koi quota nahi.
+- **Purane sawaal padhne ka kram:** PYQ › High Chance › Student Choice › Bloodline › Wing Fire › baaki. Yeh roz ki seema ke andar hoga, aur kabhi bhi roka ja sakta hai.
+- **AI kharch aur personal data:** AI kharch aapke AI balance se hoga. Students ka koi personal data AI ko nahi jaayega.
+- **NEET Live:** alag project hai. Yahan ka tareeka wahan le jaana alag kaam hoga.
+
+---
+
+
+## Purana manzoor plan (waisa hi): High Chance 900 + JEE Main के हर practice test में "Solution" बटन
 
 दो बड़े pipelines, 10 phases और 100 से ज़्यादा छोटे pockets में:
 - **High Chance 900:** Physics 300, Chemistry 300, Math 300 पर Random, chapter-wise, weightage mock और "मेरे mocks", और ग़लत PDF हटाना।

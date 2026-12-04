@@ -42,8 +42,9 @@ async def owner_walk(op, size, open_now):
     rows = op.locator('[data-testid^="hc-admin-item-text-"]')
     say(f'{size}: owner: the Physics list shows 12 questions with chapter, key and level', await rows.count() == 12 and 'TEST Kinematics' in await txt(op, 'hc-admin-list')
         and 'key A' in await txt(op, 'hc-admin-list') and 'score 20' in await txt(op, 'hc-admin-list'), (await rows.count()))
-    say(f'{size}: owner: High Chance\'s own PDF upload: ONE button (poori PDF, AI se), no Chapter-wise / Mock-wise choice, no link away, old form gone',
-        await O('hc-admin-machine').count() >= 1 and await O('hc-admin-upload-pick').count() == 1 and await O('hc-admin-upload-file').count() == 1
+    say(f'{size}: owner: High Chance\'s own PDF upload: TWO buttons (Machine se kaato, AI se padho), no Chapter-wise / Mock-wise choice, no link away, old form gone',
+        await O('hc-admin-machine').count() >= 1 and await O('hc-admin-upload-machine').count() == 1 and await O('hc-admin-upload-ai').count() == 1
+        and await O('hc-admin-upload-file').count() == 1
         and await O('hc-admin-kind-chapters').count() == 0 and await O('hc-admin-kind-mocks').count() == 0
         and await O('hc-admin-machine-open').count() == 0 and await O('hc-admin-upload-send').count() == 0, await O('hc-admin-machine').count())
 

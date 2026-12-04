@@ -130,4 +130,14 @@ a.hc-box:hover { transform:translateY(-1px); color:var(--ink); }
  .hc-admin-actions { grid-column:1 / -1; justify-content:flex-end; }
 }
 .hc-whole-note{display:block;margin-top:2px}
+.hc-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0;align-self:stretch;max-width:720px}
+.hc-two .ch-btn{justify-content:flex-start;text-align:left;height:auto;padding:12px 14px;gap:10px}
+.hc-two .ch-btn span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hc-two .ch-btn small{font-weight:500;color:inherit;opacity:.85;font-size:12px;white-space:normal}
+.hc-card{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;padding:8px 10px;border:1px solid var(--ch-line,#e5e5e5);border-radius:10px;font-size:13px}
+.hc-card b{flex-basis:100%;font-size:13px}
+.hc-card span{display:inline-flex;align-items:center;gap:4px}
+.hc-ok{color:#15803d}
+.hc-bad{color:#b91c1c}
+
 

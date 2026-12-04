@@ -53,7 +53,8 @@ def question_of(subject, k, q, q_refs, s_refs):
     text = q['text'].strip() + ''.join(f'\n({k}) {v}' for k, v in options.items())
     return {'id': qid, 'number': k, 'original_number': q['number'], 'subject': subject, 'section': subject, 'type': q['type'], 'text': text,
             'options': options, 'answer': q['answer'], 'render_mode': 'source', 'q_refs': q_refs, 's_refs': s_refs, 'solution': '',
-            'accessible_text': text, 'topic': q['chapter'], 'solution_number': q['number'], 'source_page': q['page'], 'read_by': 'ai'}
+            'accessible_text': text, 'topic': q['chapter'], 'solution_number': q['number'], 'source_page': q['page'], 'read_by': 'ai' if not q.get('label') else 'machine',
+            **({'source_label': q['label']} if q.get('label') else {})}
 
 
 async def keep(book, token, source, subject, qs):
@@ -70,7 +71,7 @@ async def keep(book, token, source, subject, qs):
             why = 'Sawaal ki jagah page par saaf nahi mili'
         if why:
             out.append({'_id': f'{book.id}:{k}', 'book_id': book.id, 'subject': subject, 'page': q['page'], 'number': q['number'], 'why': why,
-                        'chapter': q['chapter'], 'text': q['text'][:300], 'boxes': q['boxes'], 'at': t})
+                        'chapter': q['chapter'], 'text': q['text'][:300], 'boxes': q['boxes'], 'at': t, **({'label': q['label']} if q.get('label') else {})})
             continue
         s_refs = [r for p, b in q['solutions'] if (r := await picture(book, source, p, b))]
         question = question_of(subject, k, q, q_refs, s_refs)
@@ -80,7 +81,8 @@ async def keep(book, token, source, subject, qs):
         pos += 1
         new.append({'_id': iid, 'id': iid, 'subject': subject, 'import_id': book.id, 'import_title': book.payload.get('title', '')[:120],
                     'source_number': q['number'], 'position': pos, 'removed': False, 'chapter': q['chapter'][:120], 'tag': '', 'score': None,
-                    'level': None, 'question': question, 'added_at': t, 'added_by': book.owner_id, 'read_by': 'ai'})
+                    'level': None, 'question': question, 'added_at': t, 'added_by': book.owner_id, 'read_by': question['read_by'],
+                    **({'source_label': q['label']} if q.get('label') else {})})
         if len(new) % 25 == 0:
             beat(book.id, 'hc questions cut')
             await renew(book, token)
@@ -97,6 +99,9 @@ async def keep(book, token, source, subject, qs):
 
 async def step(book, token, source):
     """One step of a "poori" High Chance PDF. True when there is more to do now."""
+    if book.payload.get('hc_reader') == 'machine':   # "Machine se kaato": the book's own print, no AI
+        from .hc_label import step as cut
+        return await cut(book, token, source)
     p, subject = book.payload, book.payload['destination']['high_chance']
     total, done = p['pages'], p.get('hc_read', 0)
     if done < total:

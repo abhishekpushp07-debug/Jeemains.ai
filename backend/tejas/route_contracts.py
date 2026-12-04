@@ -344,6 +344,8 @@ def install_contracts(app):
     from .hc_gaps import CONTRACTS as HC_GAPS, MODELS as HC_GAPS_MODELS
     from .hc_coverage import CONTRACTS as HC_COV, MODELS as HC_COV_MODELS
     from .hc_mine import CONTRACTS as HC_MINE, MODELS as HC_MINE_MODELS
+    from .hc_label import CONTRACTS as HC_LABEL, MODELS as HC_LABEL_MODELS
+    from .hc_tagbank import CONTRACTS as HC_TAGBANK, MODELS as HC_TAGBANK_MODELS
     from .question_versions import CONTRACTS as VERSIONS, MODELS as VERSION_MODELS
     from .shift_papers import CONTRACTS as SHIFT
     from .matched_publish import CONTRACTS as PUBLISH, MODELS as PUBLISH_MODELS
@@ -374,7 +376,7 @@ def install_contracts(app):
     MODELS.update(HIGH_MODELS)
     SPEC.update(HC_PDF)
     MODELS.update(HC_PDF_MODELS)
-    for c, m in ((HC_CH, HC_CH_MODELS), (HC_SHEET, HC_SHEET_MODELS), (HC_SW, HC_SW_MODELS), (HC_CW, HC_CW_MODELS), (HC_GAPS, HC_GAPS_MODELS), (HC_COV, HC_COV_MODELS), (HC_MINE, HC_MINE_MODELS)):
+    for c, m in ((HC_CH, HC_CH_MODELS), (HC_SHEET, HC_SHEET_MODELS), (HC_SW, HC_SW_MODELS), (HC_CW, HC_CW_MODELS), (HC_GAPS, HC_GAPS_MODELS), (HC_COV, HC_COV_MODELS), (HC_MINE, HC_MINE_MODELS), (HC_LABEL, HC_LABEL_MODELS), (HC_TAGBANK, HC_TAGBANK_MODELS)):
         SPEC.update(c)
         MODELS.update(m)
     SPEC.update(DETAILS)
@@ -404,7 +406,7 @@ def install_contracts(app):
             raise RuntimeError('API route lacks an explicit local contract: ' + key)
         owner, tier, idem = SPEC[key]
         writes = bool(route.methods & {'POST', 'PUT', 'PATCH', 'DELETE'})
-        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'book_replace.source_part', 'written.upload_image', 'written.excel', 'matched_api.part', 't200_admin.part', 'high_chance.tags_sheet', 'question_versions.new_sheet', 'shift_papers.level_sheet')
+        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'book_replace.source_part', 'written.upload_image', 'written.excel', 'matched_api.part', 't200_admin.part', 'high_chance.tags_sheet', 'hc_tagbank.tag_bank', 'question_versions.new_sheet', 'shift_papers.level_sheet')
         model = (MODELS.get(key, EmptyPayload) if writes and not upload else None)
         if writes and not upload and route.body_field and key not in MODELS:
             raise RuntimeError('Body-bearing route lacks an explicit input model: ' + key)

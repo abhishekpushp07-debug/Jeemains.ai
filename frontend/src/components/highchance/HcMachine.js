@@ -1,6 +1,6 @@
-// Super Admin › High chance, one subject: its own PDF goes to the main upload machine (read + cut as usual); the private tests it makes list here.
+// Super Admin › High chance, one subject: its own PDF, cut by the machine from its own print (free) or read by AI; the private tests older uploads made list here.
 import React,{useEffect,useRef,useState} from 'react';
-import {Loader2,Plus,RotateCw,Upload,Wrench} from 'lucide-react';
+import {Check,Loader2,Plus,RotateCw,Scissors,Sparkles,Upload,Wrench,X} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import {toast} from 'sonner';
 import {post} from '../../lib/api';
@@ -15,37 +15,68 @@ const WORKING=['received','reading','matching'];
 const SET={draft:'Draft',published:'Private',scheduled:'Private'};
 
 export function HcUpload({subject,short,onDone}){
- const ref=useRef(null),stopped=useRef(false),[busy,setBusy]=useState(false),[msg,setMsg]=useState('');
+ const ref=useRef(null),mode=useRef('ai'),stopped=useRef(false),[busy,setBusy]=useState(''),[msg,setMsg]=useState('');
  useEffect(()=>()=>{stopped.current=true;},[]);
+ function pick(m){mode.current=m;ref.current?.click();}
  async function send(f){
-  if(!f)return;setBusy(true);stopped.current=false;
-  try{await sendBook({file:f,title:f.name.replace(/\.pdf$/i,'').slice(0,160)||'High Chance PDF',sectionId:'jee-main:mocks',highChance:subject,whole:true,stopped,onProgress:(m,p)=>setMsg(`${m}${p?` · ${Math.round(p*100)}%`:''}`)});
-   toast.success('PDF pahunch gayi. Ab AI har page padhega aur sawaal seedha list mein judenge.');setMsg('');onDone();}
+  if(!f)return;const m=mode.current;setBusy(m);stopped.current=false;
+  try{await sendBook({file:f,title:f.name.replace(/\.pdf$/i,'').slice(0,160)||'High Chance PDF',sectionId:'jee-main:mocks',highChance:subject,whole:true,reader:m,stopped,onProgress:(t,p)=>setMsg(`${t}${p?` · ${Math.round(p*100)}%`:''}`)});
+   toast.success(m==='machine'?'PDF pahunch gayi. Machine apni samajh dikhayegi, phir sawaal kaat kar list mein jodegi.':'PDF pahunch gayi. Ab AI har page padhega aur sawaal seedha list mein judenge.');setMsg('');onDone();}
   catch(e){toast.error(e.message,{duration:12000});setMsg(e.message);}
-  finally{setBusy(false);if(ref.current)ref.current.value='';}
+  finally{setBusy('');mode.current='ai';if(ref.current)ref.current.value='';}
  }
+ const Spin=<Loader2 size={16} className="spin"/>;
  return <div className="hc-machine" data-testid="hc-admin-machine">
-  <p className="ch-muted">{short} ki poori PDF daaliye (100 MB tak). AI har page padhega: har sawaal, uska jawab aur chapter. Sawaal seedha {short} ki list mein judenge; jo saaf nahi, woh page ke saath "Theek karo" mein dikhenge.</p>
-  <label className={'ch-btn'+(busy?' is-busy':'')} data-testid="hc-admin-upload-pick">{busy?<Loader2 size={16} className="spin"/>:<Upload size={16}/>}PDF upload karo
-   <input ref={ref} type="file" accept="application/pdf,.pdf" hidden disabled={busy} onChange={e=>send(e.target.files?.[0])} data-testid="hc-admin-upload-file"/></label>
-  {msg&&<small className="ch-muted" data-testid="hc-admin-upload-progress">{msg}</small>}
+  <p className="ch-muted">{short} ki poori PDF daaliye (100 MB tak). Do raaste, chunaav aapka. Sawaal seedha {short} ki list mein judenge; jo saaf nahi, woh page ke saath "Theek karo" mein dikhenge.</p>
+  <div className="hc-two">
+   <button type="button" className="ch-btn" disabled={!!busy} onClick={()=>pick('machine')} data-testid="hc-admin-upload-machine">{busy==='machine'?Spin:<Scissors size={16}/>}<span><b>Machine se kaato</b><small>free · turant · PHY-001 jaise label wali kitaab</small></span></button>
+   <button type="button" className="ch-btn ghost" disabled={!!busy} onClick={()=>pick('ai')} data-testid="hc-admin-upload-ai">{busy==='ai'?Spin:<Sparkles size={16}/>}<span><b>AI se padho</b><small>kisi bhi PDF ke liye · AI balance se</small></span></button>
+  </div>
+  <input ref={ref} type="file" accept="application/pdf,.pdf" hidden disabled={!!busy} onChange={e=>send(e.target.files?.[0])} data-testid="hc-admin-upload-file"/>
+  {msg&&<small className="ch-muted" data-testid="hc-admin-upload-progress"><Upload size={13}/> {msg}</small>}
  </div>;
 }
 
-const OWN=/^(AI |Aaj |Saare )/;
-const wait=b=>b.state==='published'?'':b.state==='failed'||OWN.test(b.message||'')?b.message:b.state==='uploading'?'PDF aa rahi hai.':'PDF mil gayi. AI jaldi har page padhna shuru karega.';
+const span=r=>(r||[]).map(([a,b])=>a===b?`${a}`:`${a}–${b}`).join(', ');
+function Mark({ok}){return ok?<Check size={13} className="hc-ok"/>:<X size={13} className="hc-bad"/>;}
+
+// The samajh-card: what the machine understood of the PDF before cutting it.
+function HcCard({c,id}){
+ const w=c.where||{},n=c.questions;
+ const rows=[['questions',`Sawaal ${n} (${c.mcq} MCQ, ${c.integer} numerical)`,w.question,n>0],['keys',`Key ${c.keys}`,w.key,n>0&&c.keys===n],
+  ['solutions',`Solutions ${c.solutions}`,w.solution,n>0&&c.solutions===n],['chapters',`Chapter ${c.chapters}/${n}`,null,n>0&&c.chapters===n]];
+ return <div className="hc-card" data-testid={'hc-admin-card-'+id}>
+  <b>Machine ki samajh{c.label?` · label ${c.label}-…`:''}</b>
+  {rows.map(([k,t,r,ok])=><span key={k} data-testid={`hc-admin-card-${k}-${id}`}><Mark ok={ok}/>{t}{r&&r.length?` · page ${span(r)}`:''}</span>)}
+  {w.index&&w.index.length>0&&<span data-testid={'hc-admin-card-index-'+id}><Mark ok/>Index page {span(w.index)} chhode</span>}
+ </div>;
+}
+
+const OWN=/^(AI |Aaj |Saare |Machine )/;
+const wait=b=>b.state==='published'?'':b.state==='failed'||OWN.test(b.message||'')?b.message:b.state==='uploading'?'PDF aa rahi hai.'
+ :b.reader==='machine'?'PDF mil gayi. Machine kuch second mein har page padhegi.':'PDF mil gayi. AI jaldi har page padhna shuru karega.';
+const stateOf=b=>b.reader==='machine'&&b.state==='reading'?'Machine padh rahi hai':b.reader==='machine'&&b.state==='failed'&&b.card&&!b.card.ok?'Machine ko samajh nahi aayi':WHOLE[b.state]||b.state;
+
+function AiButton({b,d,onPage}){
+ const [busy,setBusy]=useState(false);
+ async function go(){setBusy(true);try{const r=await post(`/admin/high-chance/jee-main/pdfs/book/${b.id}/read-with-ai`,{expected_revision:d.revision});toast.success(r.message);onPage(r);}
+  catch(e){toast.error(e.message,{duration:10000});}finally{setBusy(false);}}
+ return <button type="button" className="hc-icon" disabled={busy} onClick={go} data-testid={'hc-admin-book-ai-'+b.id}>{busy?<Loader2 size={14} className="spin"/>:<Sparkles size={14}/>}AI se padho</button>;
+}
 
 function WholeRow({b,busy,act,d,onPage}){
- const note=wait(b);
+ const note=wait(b),lost=b.reader==='machine'&&b.state==='failed'&&b.card&&!b.card.ok;
  return <li data-testid={'hc-admin-book-'+b.id}>
-  <span><b>{b.title}</b> · <span data-testid={'hc-admin-book-state-'+b.id}>{WHOLE[b.state]||b.state}</span>{b.pages?` · ${b.read_pages}/${b.pages} page`:''}
+  <span><b>{b.title}</b> · <span data-testid={'hc-admin-book-state-'+b.id}>{stateOf(b)}</span>{b.pages?` · ${b.read_pages}/${b.pages} page`:''}
    {b.state==='published'&&<span data-testid={'hc-admin-book-result-'+b.id}> · {b.found} sawaal mile · {b.added} list mein{b.held?` · ${b.held} theek karne hain`:''}</span>}
    {b.state==='published'&&b.unread>0&&<span> · {b.unread} page nahi padhe gaye</span>}
    {note&&<small className="ch-muted hc-whole-note" data-testid={'hc-admin-book-message-'+b.id}>{note}</small>}</span>
-  <span className="hc-admin-actions">{b.state==='failed'&&<button type="button" disabled={busy} onClick={()=>act(b,'retry')} data-testid={'hc-admin-book-retry-'+b.id}><RotateCw size={14}/>Dobara chalao</button>}
+  <span className="hc-admin-actions">{lost&&<AiButton b={b} d={d} onPage={onPage}/>}
+   {b.state==='failed'&&!lost&&<button type="button" disabled={busy} onClick={()=>act(b,'retry')} data-testid={'hc-admin-book-retry-'+b.id}><RotateCw size={14}/>Dobara chalao</button>}
    {b.state!=='uploading'&&<HcRemoveButton d={d} kind="book" id={b.id} onPage={onPage}/>}</span>
+  {b.card&&<HcCard c={b.card} id={b.id}/>}
   {b.whole_fix.length>0&&<ul className="hc-fix" data-testid={'hc-admin-book-fix-'+b.id}>{b.whole_fix.map(h=><li key={`${h.page}-${h.number}`} data-testid={`hc-admin-whole-fix-${b.id}-${h.page}-${h.number}`}>
-   <Wrench size={13}/>Page {h.page} · Q {h.number} · {h.why}{h.text?` · ${h.text.slice(0,70)}`:''}</li>)}</ul>}
+   <Wrench size={13}/>Page {h.page} · {h.label||`Q ${h.number}`} · {h.why}{h.text?` · ${h.text.slice(0,70)}`:''}</li>)}</ul>}
  </li>;
 }
 

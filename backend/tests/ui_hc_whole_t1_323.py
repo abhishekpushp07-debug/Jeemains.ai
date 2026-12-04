@@ -41,9 +41,11 @@ async def walk(pw, size, state):
         await page.goto(BASE + '/super-admin/high-chance')
         await page.get_by_test_id('hc-admin-subject-physics').wait_for(timeout=30000)
         txt = await P('hc-admin-machine').inner_text()
-        say(f'{size}: ONE upload button, old Chapter-wise/Mock-wise gone', await P('hc-admin-upload-pick').count() == 1 and await P('hc-admin-upload-file').count() == 1
+        say(f'{size}: TWO upload buttons (Machine se kaato, AI se padho), old Chapter-wise/Mock-wise gone', await P('hc-admin-upload-machine').count() == 1
+            and await P('hc-admin-upload-ai').count() == 1 and await P('hc-admin-upload-file').count() == 1
             and await P('hc-admin-kind-chapters').count() == 0 and await P('hc-admin-kind-mocks').count() == 0, txt[:200])
-        say(f'{size}: text says whole PDF read by AI, questions join list directly', 'AI har page padhega' in txt and 'seedha' in txt and 'list mein judenge' in txt, txt[:200])
+        say(f'{size}: text says the owner chooses, questions join the list directly', 'chunaav aapka' in txt and 'Machine se kaato' in txt and 'AI se padho' in txt
+            and 'seedha' in txt and 'list mein judenge' in txt, txt[:200])
         await P('hc-admin-machine').scroll_into_view_if_needed()
         await page.screenshot(path=f'{SS}/{size}_panel.jpg', quality=40, type='jpeg')
         if not state.get('bid'):
