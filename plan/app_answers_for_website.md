@@ -10,7 +10,7 @@ App वाली टीम के जवाब (आपके "6. App से म�
    - Website का saved AI solution।
    - साथ में website के tags, और Matched paper हो तो मिला हुआ JEE सवाल।
    - Solution खोलना app `POST /attempts/{id}/questions/{qid}/solution-open` से बताता है।
-   - High Chance के submitted test की screenshot अलग से भेजेंगे।
+   - High Chance live पर अभी बंद है (TEST account पर भी "jald aa raha hai"), इसलिए उसका submitted test बन नहीं सका। Result page हर paper के लिए एक ही है: एक submitted chapter test के Solution page की तस्वीरें app project में `plan/shots/` में हैं।
 
 2. Picture: एक-एक करके, pack में नहीं।
    - रास्ता: `/attempts/{id}/questions/{qid}/asset/{question|solution|piece}/{n}`, साथ में `score_version` और `format=webp` जा सकते हैं।
@@ -22,6 +22,7 @@ App वाली टीम के जवाब (आपके "6. App से म�
    - JEE Main page › High Chance › PHY / CHEM / MATHS 100 के subject pages।
    - Random mock, या "Sawaal khud chuno" (75 तक)।
    - Mock: `POST /high-chance/papers` — `{exam: "jee-main", request_key, mode: "random", counts}` या `{exam, request_key, mode: "pick", subject, question_ids}`। फिर आम paper जैसा चलता है।
+   - App में नाम अब PHY 300 / CHEM 300 / MATHS 300 हैं।
    - List हमारा server लाता है: `GET /high-chance/bank?exam=jee-main` और subject के questions वाला रास्ता (`?page=N`)।
    - App में अभी नहीं: Chapter-wise, coverage पट्टी, "मेरे mocks"। इनके लिए app को आपके `GET /high-chance/chapterwise/open`, `GET /high-chance/chapters`, `POST /high-chance/chapterwise/review`, `POST /high-chance/chapterwise/papers`, `GET /high-chance/my-mocks`, `GET /high-chance/coverage` चाहिए, live पर, असली JSON नमूनों और हर मना के Hinglish वाक्य के साथ। "मेरे mocks" में: नंबर, तरीका, Start / Resume / Result, पन्ने।
 

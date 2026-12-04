@@ -1,8 +1,8 @@
-// JEE Main's page: the big "High chance questions" button, then six boxes, two by three (PYQ, Chapter wise, PHY 100,
-// CHEM 100, MATHS 100, AITS), and a thin "Results & history" line at the bottom. PYQ and Chapter wise leave with their
+// JEE Main's page: the big "High chance questions" button, then six boxes, two by three (PYQ, Chapter wise, PHY 300,
+// CHEM 300, MATHS 300, AITS), and a thin "Results & history" line at the bottom. PYQ and Chapter wise leave with their
 // section when the owner hides it on the website, as before; a new section the website sends gets a box after the six.
 // The button and the three subject boxes open as the website puts their questions up (src/highchance/api.ts); until
-// then they say "Jald aa raha hai". BITSAT and COMEDK keep their own page (src/components/ExamHub.tsx).
+// then a tap says "Jald aa raha hai". BITSAT and COMEDK keep their own page (src/components/ExamHub.tsx).
 import React, { useCallback, useEffect, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -70,8 +70,9 @@ export function JeeMainPage() {
     ...(!sent || sections.some(s => s.kind === "pyq") ? [{ id: "pyq", icon: "file-document-check-outline" as IconName, label: "PYQ", value: "pyq papers", to: "/pyq" }] : []),
     ...(!sent || chapters ? [{ id: "chapters", icon: "book-open-page-variant-outline" as IconName, label: "CHAPTER WISE", value: "chapter-wise practice", wrap: true,
       to: chapters ? sectionTo(chapters) : `/catalogue?slug=${SLUG_JEE}&kind=chapters` }] : []),
+    // Each subject box wears a baby-pink "HIGH CHANCE" band (owner, 4 Dec 2026); tapped before its questions are up it says "Jald aa raha hai".
     ...SUBJECTS.map(s => ({ id: SLUG[s], icon: ICON[s], label: BOX[s], value: "high chance · high repetitive concepts", wrap: true, to: `/high-chance/${SLUG[s]}`,
-      ...(open(s) || unknown ? {} : { ribbon: "JALD AA RAHA HAI", onPress: () => say(soonOf(BOX[s])) }) })),
+      ribbon: "HIGH CHANCE", ribbonTone: "pink" as const, ...(open(s) || unknown ? {} : { onPress: () => say(soonOf(BOX[s])) }) })),
     { id: "aits", icon: "calendar-check-outline", label: "AITS", value: "50 mocks", to: "/live" },
     // A section the website adds for JEE Main shows here at once, without an app update.
     ...site.filter(s => s !== chapters).map(s => ({ id: `section-${s.slug}`, icon: (s.layout === "chapters" ? "book-open-page-variant-outline" : "file-document-multiple-outline") as IconName,

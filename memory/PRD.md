@@ -9,6 +9,11 @@
 6. Take care of everything; do not rush; make it perfect.
 7. (2 Dec 2026, "sabse important golden rule") Answers to the owner: short and to the point, no wasted words.
 
+## High Chance boxes renamed to 300 + baby-pink band (4 Dec 2026, preview only)
+- Owner: "100 nahi 300" → PHY 300 / CHEM 300 / MATHS 300 (`BOX` in src/highchance/api.ts). "High chance ko proper baby pink band me likho teeno icon pr" → GridItem `ribbonTone: "pink"` (HomeParts) and the three boxes always carry "HIGH CHANCE"; closed boxes still say "jald aa raha hai" on tap.
+- Checks: high_chance_look 110/116 at 390 + 340 (6 older fails, not this change), home_grid_look 14/14.
+- Website answers doc `plan/app_answers_for_website.md` + result shots in `plan/shots/` (High Chance is closed on live: no High Chance attempt possible yet).
+
 ## Resume on the test page + Matched whole bank, Phase 1 (3 Dec 2026, preview only)
 - Plan `/app/plan/plan.md` (Matched whole bank, 3 phases; only Phase 1 now). The Solution plan (8 phases) is kept as it was in `/app/plan/plan_solution_button.md`.
 - **Owner's idea (binding):** matching is the WEBSITE's work only (NTA + memory-based upload, scan of the whole bank: 50 Mocks, Wing Fire, Bloodline, Chapter-wise, High Chance, Student Choice; "soul" match; closest 4; publish). Our server only copies what is published; the app only shows it. Never match or guess counts in the app or our server.

@@ -1452,3 +1452,10 @@ iteration167_shift_tile:
 - testing_agent iteration_185: all pass (fixture 26/26 tests/t1_resume_fixture_check.py; one live run 9/9 tests/t1_resume_live_once.py wrote attempt 1768dbea on TEST B, submitted; matched 9 + 15/15; phase1 29/29; smoke 20/20; regression 20/20). Its one low tip applied: a failed progress read clears an earlier Resume.
 - No code change for Matched: backend/tests/test_matched_whole_bank.py 2/2, tests/matched_bank_look_check.py 15/15 (browser-only shift with 50 Mocks / Wing Fire / Bloodline / Chapter-wise / High Chance / Student Choice sources, 390 + 340).
 - Docs: plan/plan_solution_button.md (old Solution plan kept), plan/app_requirements_for_website.md §D, plan/website_message.md point 6.
+
+## 4 Dec 2026 — High Chance boxes: PHY 300 / CHEM 300 / MATHS 300 + baby-pink "HIGH CHANCE" band (preview only)
+- src/highchance/api.ts `BOX` → PHY 300, CHEM 300, MATHS 300 (titles, subject page header, "… : jald aa raha hai" notes).
+- src/components/home/HomeParts.tsx: GridItem `ribbonTone?: "pink"` → the corner band as a baby-pink gradient (custom_hcPink → custom_hcRose → custom_hcPink), white lines, soft pink glow, blood-red words (custom_hcBlood). Red ribbons (Home's "COMING SOON") unchanged.
+- src/highchance/JeeMainPage.tsx: the three subject boxes always wear "HIGH CHANCE" (pink), open or not; a closed box's tap still says "PHY 300: jald aa raha hai" and stays. The big button's "JALD AA RAHA HAI" badge unchanged.
+- tests/high_chance_look.py updated (names 300, bands always, band colour rgb(255,217,227)): 110/116 at 390 and 340; the 6 fails are older (since 29 Nov: "Mere High chance mocks" line after history; the look PREVIEW wording/state), not from this change. tests/home_grid_look.py 14/14.
+- Website answers: plan/app_answers_for_website.md; result-page shots plan/shots/5_solution_top.jpeg, 6_solution_more_1..5.jpeg (submitted chapter test on TEST …4282; High Chance is closed on live, so no High Chance attempt could be made).

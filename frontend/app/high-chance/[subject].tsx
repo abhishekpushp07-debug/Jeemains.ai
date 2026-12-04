@@ -1,4 +1,4 @@
-// A High chance subject (PHY 100, CHEM 100, MATHS 100): its questions on highly repetitive concepts, two ways to a mock.
+// A High chance subject (PHY 300, CHEM 300, MATHS 300): its questions on highly repetitive concepts, two ways to a mock.
 // "Random": only say how many (1 to 75); jeelive.ai picks them from this subject's high chance questions, new ones first.
 // "Sawaal khud chuno": the subject's questions listed WITHOUT options, each with its chapter; tick 1 to 75.
 // Either way "Mock banao" asks jeelive.ai to make the mock (src/highchance/api.ts) and its page opens; from there it is

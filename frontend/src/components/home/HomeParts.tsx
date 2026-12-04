@@ -8,9 +8,10 @@ import { colors, radius, space } from "@/src/theme";
 import { fmtClock } from "@/src/navigation";
 
 /** CRED-style 2×2 grid: soft hairline tiles, icon in a circle, caps label, value with chevron. `chip`: a small caps word
- *  over the name ("JEE MAIN"); `ribbon`: a red band across the top right corner ("COMING SOON"). `onPress` in place of
+ *  over the name ("JEE MAIN"); `ribbon`: a red band across the top right corner ("COMING SOON"); `ribbonTone: "pink"`:
+ *  that band in baby pink with blood-red words (JEE Main's "HIGH CHANCE" boxes). `onPress` in place of
  *  opening `to`; `wrap`: the value may take two lines. (`prefix` / `testID`: the JEE Main page's own boxes.) */
-export type GridItem = { id: string; icon: IconName; label: string; value: string; badge?: string; chip?: string; ribbon?: string; to: string; onPress?: () => void; wrap?: boolean };
+export type GridItem = { id: string; icon: IconName; label: string; value: string; badge?: string; chip?: string; ribbon?: string; ribbonTone?: "pink"; to: string; onPress?: () => void; wrap?: boolean };
 export function ExamGrid({ items, prefix = "home-tile", testID = "home-exam-grid" }: { items: GridItem[]; prefix?: string; testID?: string }) {
   const router = useRouter();
   const narrow = useWindowDimensions().width < 360;
@@ -35,7 +36,10 @@ export function ExamGrid({ items, prefix = "home-tile", testID = "home-exam-grid
             <T testID={`${prefix}-${it.id}-description`} w="semibold" size={it.wrap ? (narrow ? 11 : 12) : narrow ? 12.5 : 13.5} color={colors.muted} numberOfLines={it.wrap ? 2 : 1} style={{ flexShrink: 1 }}>{it.value}</T>
             <Glyph name="chevron-right" size={15} color={colors.muted} />
           </View>
-          {it.ribbon ? <View testID={`${prefix}-${it.id}-ribbon`} pointerEvents="none" style={[styles.ribbon, narrow && styles.ribbonNarrow]}>
+          {it.ribbon && it.ribbonTone === "pink" ? <LinearGradient testID={`${prefix}-${it.id}-ribbon`} pointerEvents="none" colors={[colors.custom_hcPink, colors.custom_hcRose, colors.custom_hcPink]}
+            start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={[styles.ribbon, narrow && styles.ribbonNarrow, styles.ribbonPink]}>
+            <T w="heavy" size={narrow ? 8 : 9.5} color={colors.custom_hcBlood} style={narrow ? styles.ribbonWordNarrow : styles.ribbonWord} numberOfLines={1}>{it.ribbon}</T>
+          </LinearGradient> : it.ribbon ? <View testID={`${prefix}-${it.id}-ribbon`} pointerEvents="none" style={[styles.ribbon, narrow && styles.ribbonNarrow]}>
             <T w="heavy" size={it.ribbon.length > 14 ? (narrow ? 7 : 8.5) : narrow ? 8 : 9.5} color={colors.custom_chipBloodInk}
               style={it.ribbon.length > 14 ? styles.ribbonWordLong : narrow || it.ribbon.length > 11 ? styles.ribbonWordNarrow : styles.ribbonWord} numberOfLines={1}>{it.ribbon}</T>
           </View> : null}
@@ -109,6 +113,8 @@ const styles = StyleSheet.create({
   // The corner band: wide enough to run past both edges of the corner, which the tile's rounded clip cuts off.
   ribbon: { position: "absolute", top: 22, right: -46, width: 170, paddingVertical: 5, backgroundColor: colors.custom_chipBlood, alignItems: "center", transform: [{ rotate: "45deg" }] },
   ribbonNarrow: { top: 21, right: -38, width: 150, paddingVertical: 4 },
+  ribbonPink: { backgroundColor: colors.custom_hcPink, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.custom_hcLine, paddingVertical: 6,
+    shadowColor: colors.custom_tabPinkGlow, shadowOpacity: 0.45, shadowRadius: 5, shadowOffset: { width: 0, height: 1 }, elevation: 3 },
   ribbonWord: { letterSpacing: 1.8 },
   ribbonWordNarrow: { letterSpacing: 1.1 },
   // A longer word ("JALD AA RAHA HAI" on JEE Main's boxes; Home's ribbons are 12 letters at most) is set smaller to fit the corner.

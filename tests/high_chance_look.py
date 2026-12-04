@@ -150,6 +150,13 @@ async def sheet_counts(page, prefix):
     return tuple([(await text(page, f"{prefix}-{s}")).replace(" | ", " ") for s in ("physics", "chemistry", "mathematics")])
 
 
+BANDS = ["", "", "HIGH CHANCE", "HIGH CHANCE", "HIGH CHANCE", ""]  # owner, 4 Dec 2026: always, open or not
+
+
+async def bands(page):
+    return [await text(page, f"exam-destination-{b}-ribbon") for b in BOXES]
+
+
 def made(set_id=SET):
     return 200, {"data": {"set_id": set_id}, "error": None, "meta": {"api_version": "1"}}
 
@@ -171,12 +178,13 @@ async def closed(page):
           all(abs(a["y"] - b["y"]) <= 1 and a["x"] < b["x"] and abs(a["width"] - b["width"]) <= 1 and abs(a["height"] - b["height"]) <= 1 for a, b in rows)
           and rows[0][0]["y"] < rows[1][0]["y"] < rows[2][0]["y"], [(round(a["x"]), round(a["y"]), round(a["width"]), round(a["height"])) for a in r])
     check("closed: every box is big enough for a thumb", all(a["width"] >= 120 and a["height"] >= 120 for a in r))
-    check("closed: the boxes' names", [await text(page, f"exam-destination-{b}-title") for b in BOXES] == ["PYQ", "CHAPTER WISE", "PHY 100", "CHEM 100", "MATHS 100", "AITS"],
+    check("closed: the boxes' names", [await text(page, f"exam-destination-{b}-title") for b in BOXES] == ["PYQ", "CHAPTER WISE", "PHY 300", "CHEM 300", "MATHS 300", "AITS"],
           [await text(page, f"exam-destination-{b}-title") for b in BOXES])
     check("closed: the boxes' small lines", [await text(page, f"exam-destination-{b}-description") for b in BOXES]
           == ["pyq papers", "chapter-wise practice"] + ["high chance · high repetitive concepts"] * 3 + ["50 mocks"], [await text(page, f"exam-destination-{b}-description") for b in BOXES])
-    check("closed: 'Jald aa raha hai' on the three subject boxes only", [await text(page, f"exam-destination-{b}-ribbon") for b in BOXES] == ["", "", "JALD AA RAHA HAI", "JALD AA RAHA HAI", "JALD AA RAHA HAI", ""],
-          [await text(page, f"exam-destination-{b}-ribbon") for b in BOXES])
+    check("closed: the baby-pink 'HIGH CHANCE' band on the three subject boxes only", await bands(page) == BANDS, await bands(page))
+    pink = await page.evaluate("() => getComputedStyle(document.querySelector('[data-testid=\"exam-destination-physics-ribbon\"]')).backgroundColor")
+    check("closed: the band is baby pink", pink == "rgb(255, 217, 227)", pink)
     h = await page.locator(tid("exam-destination-history")).bounding_box()
     check("closed: 'Results & history' is a thin line under the boxes, not a box", await text(page, "exam-history-title") == "Results & history" and h["y"] > r[5]["y"] + r[5]["height"] and 44 <= h["height"] <= 60, h)
     check("closed: the old big card, the old list's rows and the small note are gone",
@@ -192,7 +200,7 @@ async def closed(page):
           and await count(page, "jee-hc-sheet") == 0, await text(page, "jee-hc-note"))
     await page.click(tid("exam-destination-chemistry"))
     await page.wait_for_timeout(400)
-    check("closed: a tap on a subject box says so, and stays on the page", (await text(page, "jee-hc-note")).startswith("CHEM 100: jald aa raha hai.") and page.url.endswith("/exam/jee-main"), (await text(page, "jee-hc-note"), page.url))
+    check("closed: a tap on a subject box says so, and stays on the page", (await text(page, "jee-hc-note")).startswith("CHEM 300: jald aa raha hai.") and page.url.endswith("/exam/jee-main"), (await text(page, "jee-hc-note"), page.url))
     check("closed: the line goes by itself", await gone(page, "jee-hc-note", 6000))
 
     for box, where, mark in (("pyq", "/pyq", "pyq-screen"), ("chapters", "kind=chapters", "catalogue-list"), ("aits", "/live", ""), ("history", "kind=history", "")):
@@ -206,7 +214,7 @@ async def closed(page):
         await back_to_page(page)
 
     await go(page, "closed", "/high-chance/chemistry", "hc-subject-screen")
-    check("closed: a subject's own address says 'Jald aa raha hai'", await shown(page, "hc-soon") and "CHEM 100: jald aa raha hai" in await text(page, "hc-soon"), await text(page, "hc-soon"))
+    check("closed: a subject's own address says 'Jald aa raha hai'", await shown(page, "hc-soon") and "CHEM 300: jald aa raha hai" in await text(page, "hc-soon"), await text(page, "hc-soon"))
     check("closed: no tabs, no count, no bar there", sum([await count(page, t) for t in ("hc-way-random", "hc-random", "hc-bar", "hc-question-list-row")]) == 0)
     await page.click(tid("hc-soon-back"))
     check("closed: 'JEE Main par wapas' goes to the page", await shown(page, "jee-high-chance", 30000) and page.url.endswith("/exam/jee-main"), page.url)
@@ -218,13 +226,16 @@ async def closed(page):
 async def one_subject(page):
     """The website has opened Physics only."""
     await go(page, "physics")
-    check("one subject: its box opens, the other two wait", [await count(page, f"exam-destination-{b}-ribbon") for b in ("physics", "chemistry", "mathematics")] == [0, 1, 1])
+    check("one subject: all three boxes keep the band", await bands(page) == BANDS, await bands(page))
+    await page.click(tid("exam-destination-chemistry"))
+    await page.wait_for_timeout(400)
+    check("one subject: a waiting box says so and stays", (await text(page, "jee-hc-note")).startswith("CHEM 300: jald aa raha hai.") and page.url.endswith("/exam/jee-main"), page.url)
     check("one subject: the big button still waits for all three", await count(page, "jee-high-chance-soon") == 1)
     await page.click(tid("jee-high-chance"))
     check("one subject: a tap on the button opens no sheet", await shown(page, "jee-hc-note", 4000) and await count(page, "jee-hc-sheet") == 0)
     await page.click(tid("exam-destination-physics"))
     check("one subject: its box opens its page", await shown(page, "hc-hero", 30000) and "/high-chance/physics" in page.url, page.url)
-    check("subject page: its name and how many questions it has", await text(page, "hc-subject-header-title") == "PHY 100" and await text(page, "hc-hero-title") == "Physics · 100 sawaal", await text(page, "hc-hero-title"))
+    check("subject page: its name and how many questions it has", await text(page, "hc-subject-header-title") == "PHY 300" and await text(page, "hc-hero-title") == "Physics · 100 sawaal", await text(page, "hc-hero-title"))
     check("subject page: two ways, Random first", await text(page, "hc-way-random") == "Random" and await text(page, "hc-way-pick") == "Sawaal khud chuno" and await count(page, "hc-random") == 1)
     check("subject page: not marked PREVIEW", await count(page, "hc-look") == 0)
     check("Random: 75 at most", await text(page, "hc-random-most") == "Max 75")
@@ -242,14 +253,14 @@ async def one_subject(page):
           (await text(page, "hc-count-value"), await text(page, "hc-random-time")))
     await fits(page, "subject page")
     await go(page, "physics", "/high-chance/mathematics", "hc-subject-screen")
-    check("one subject: another subject's address still says 'Jald aa raha hai'", await shown(page, "hc-soon") and "MATHS 100: jald aa raha hai" in await text(page, "hc-soon"))
+    check("one subject: another subject's address still says 'Jald aa raha hai'", await shown(page, "hc-soon") and "MATHS 300: jald aa raha hai" in await text(page, "hc-soon"))
 
 
 async def all_open(page):
     """The website has opened all three: the big button, its sheet, door 3."""
     S.update(asks=[], q_calls=[])
     await go(page, "open")
-    check("open: no 'Jald aa raha hai' anywhere", await count(page, "jee-high-chance-soon") == 0 and sum([await count(page, f"exam-destination-{b}-ribbon") for b in BOXES]) == 0)
+    check("open: no 'Jald aa raha hai' anywhere, the bands stay", await count(page, "jee-high-chance-soon") == 0 and await bands(page) == BANDS)
     check("open: not marked PREVIEW (the website opened it)", await count(page, "jee-hc-look") == 0)
     await page.screenshot(path=f"/tmp/shots/hc_open_{W}.jpg", type="jpeg", quality=40)
     await page.click(tid("jee-high-chance"))
@@ -422,14 +433,13 @@ async def unlock(page):
     """The day the website says yes: the page opens by itself, the app is not loaded again."""
     await go(page, "closed")
     await page.evaluate("() => { window.__same = 1; }")
-    check("unlock: closed at first", await count(page, "jee-high-chance-soon") == 1 and await count(page, "exam-destination-physics-ribbon") == 1)
+    check("unlock: closed at first", await count(page, "jee-high-chance-soon") == 1 and await bands(page) == BANDS)
     await page.click(tid("exam-destination-history"))
     await page.wait_for_url(re.compile(r".*kind=history.*"), timeout=20000)
     S["play"] = "open"  # the website says yes
     await page.go_back()
     await shown(page, "jee-high-chance", 30000)
-    check("unlock: back on the page, the boxes open by themselves", await gone(page, "exam-destination-physics-ribbon", 15000) and await gone(page, "jee-high-chance-soon", 5000)
-          and sum([await count(page, f"exam-destination-{b}-ribbon") for b in BOXES]) == 0)
+    check("unlock: back on the page, the boxes open by themselves", await gone(page, "jee-high-chance-soon", 15000) and await bands(page) == BANDS)
     check("unlock: the app was not loaded again", await page.evaluate("() => window.__same") == 1)
     await page.click(tid("jee-high-chance"))
     check("unlock: the button now opens its sheet", await shown(page, "jee-hc-make", 5000))
@@ -439,7 +449,7 @@ async def down(page):
     """Our server (or the website) does not answer: nothing is called 'Jald aa raha hai', the rest of the page works."""
     await go(page, "down")
     check("no answer: the page is there, nothing says 'Jald aa raha hai'", await count(page, "jee-high-chance") == 1 and await count(page, "jee-high-chance-soon") == 0
-          and sum([await count(page, f"exam-destination-{b}-ribbon") for b in BOXES]) == 0 and await count(page, "exam-destination-pyq") == 1)
+          and await bands(page) == BANDS and await count(page, "exam-destination-pyq") == 1)
     before = S["bank_calls"]
     S["play"] = "open"  # it answers again
     await page.click(tid("jee-high-chance"))
@@ -459,12 +469,12 @@ async def look(page):
     S.update(asks=[], q_calls=[])
     await go(page, "look")
     check("look: marked PREVIEW, with its switch", await shown(page, "jee-hc-look", 15000) and (await text(page, "jee-hc-look")).startswith("PREVIEW: namoone ke sawaal.") and "Khula" in await text(page, "jee-hc-preview"), await text(page, "jee-hc-look"))
-    check("look: the page is open", await count(page, "jee-high-chance-soon") == 0 and sum([await count(page, f"exam-destination-{b}-ribbon") for b in BOXES]) == 0)
+    check("look: the page is open", await count(page, "jee-high-chance-soon") == 0 and await bands(page) == BANDS, (await count(page, "jee-high-chance-soon"), await bands(page)))
     await fits(page, "look page")
     await page.click(tid("jee-hc-preview"))
     await page.wait_for_timeout(500)
     check("look: the switch shows the 'Jald aa raha hai' page", "Jald aa raha" in await text(page, "jee-hc-preview") and await count(page, "jee-high-chance-soon") == 1
-          and [await count(page, f"exam-destination-{b}-ribbon") for b in BOXES] == [0, 0, 1, 1, 1, 0])
+          and await bands(page) == BANDS)
     await page.screenshot(path=f"/tmp/shots/hc_look_soon_{W}.jpg", type="jpeg", quality=40)
     await page.click(tid("jee-high-chance"))
     check("look: on that page a tap opens nothing", await shown(page, "jee-hc-note", 4000) and await count(page, "jee-hc-make") == 0)

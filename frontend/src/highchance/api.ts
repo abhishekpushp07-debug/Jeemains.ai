@@ -1,4 +1,4 @@
-// High chance questions: JEE Main questions on highly repetitive concepts, about 100 a subject, chosen by the owner and
+// High chance questions: JEE Main questions on highly repetitive concepts, about 300 a subject, chosen by the owner and
 // put up by jeelive.ai. Our server (backend/high_chance.py) says which subjects are open and lists a subject's questions
 // WITHOUT options; a mock is made by jeelive.ai (POST /high-chance/papers, the student's own request) and is then an
 // ordinary paper: started, solved, marked and analysed like every other one. Until the website says yes for a subject,
@@ -19,11 +19,11 @@ export type HcQuestions = { subject: Subject; total: number; items: HcQuestion[]
 
 export const SLUG: Record<Subject, string> = { Physics: "physics", Chemistry: "chemistry", Mathematics: "mathematics" };
 /** The subject's box on the JEE Main page (the real count is inside, from the website). */
-export const BOX: Record<Subject, string> = { Physics: "PHY 100", Chemistry: "CHEM 100", Mathematics: "MATHS 100" };
+export const BOX: Record<Subject, string> = { Physics: "PHY 300", Chemistry: "CHEM 300", Mathematics: "MATHS 300" };
 export const subjectOfSlug = (slug?: string) => SUBJECTS.find(s => SLUG[s] === slug);
 /** A mock's least and most questions (the owner's rule: 75 at most; a three-subject mock has at least one of each). */
 export const MOST = 75, LEAST_MIX = 3;
-/** "PHY 100: jald aa raha hai. …" (a box, or the big button, tapped before the website has put its questions up). */
+/** "PHY 300: jald aa raha hai. …" (a box, or the big button, tapped before the website has put its questions up). */
 export const soonOf = (name: string) => `${name}: jald aa raha hai. Sawaal jeelive.ai par lag rahe hain; jaise hi lagenge, yeh yahin khul jayega.`;
 export const CLOSED = "High chance mock abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapki ginti yahin rahegi.";
 
