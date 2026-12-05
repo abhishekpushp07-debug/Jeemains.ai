@@ -54,6 +54,8 @@ INLINE = re.compile(r'(\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^)\s]+\))')
 
 
 def safe_href(h):
+    if '\\' in h:  # browsers read /\x as //x (another site)
+        return None
     return h if (h.startswith('/') and not h.startswith('//')) or h.startswith('https://') else None
 
 
@@ -224,6 +226,7 @@ async def public_one(slug: str = SLUG):
         return {**card(d), 'blocks': d['blocks'], 'practice': d['practice'], 'more': more}
     d = await cached(('one', slug), make)
     if not d:
+        _cache.pop(('one', slug), None)  # misses are not kept: random slugs must not grow memory
         raise HTTPException(404, 'Ye guide abhi nahi hai.')
     return d
 

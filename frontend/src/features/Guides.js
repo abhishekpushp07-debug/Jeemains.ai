@@ -50,7 +50,7 @@ function Missing({path}) {
 export function GuideIndex() {
   const [d, setD] = useState(null), [failed, setFailed] = useState(false);
   useEffect(() => { api('/guides').then(setD, () => setFailed(true)); }, []);
-  useEffect(() => { if (d) guideHead({title: G.title, description: G.description, path: G.path, index: d.total > 0}); }, [d]);
+  useEffect(() => { if (d) guideHead({title: G.title, description: G.description, path: G.path, index: d.total > 0, type: 'website'}); }, [d]);
   useLayoutEffect(() => { if (d) shell()?.remove(); }, [d]);
   if (failed && shell()) return null;   // the build's copy of this page stays on screen
   if (!d && !failed) return <Loading text="Loading…"/>;

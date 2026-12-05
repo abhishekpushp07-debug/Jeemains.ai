@@ -18,7 +18,7 @@ export function useSeoData() {
 export const GUIDES = /^\/guides(\/|$)/;
 
 /** A /guides page's head: indexable only when `index` (a published article or the list); otherwise noindex and no canonical. */
-export function guideHead({title, description, path, index}) {
+export function guideHead({title, description, path, index, type = 'article'}) {
   load().then(({site}) => {
     const url = index ? site.origin + path : null;
     document.head.querySelectorAll('script[data-seo-path]').forEach(s => { if (s.dataset.seoPath !== path) s.remove(); });
@@ -29,7 +29,7 @@ export function guideHead({title, description, path, index}) {
     meta('property', 'og:title', index ? title : null);
     meta('property', 'og:description', index ? description : null);
     meta('property', 'og:url', url);
-    meta('property', 'og:type', index ? 'article' : null);
+    meta('property', 'og:type', index ? type : null);
     meta('property', 'og:image', index ? site.origin + site.image : null);
     meta('property', 'og:image:alt', index ? site.imageAlt : null);
     meta('name', 'twitter:card', index ? 'summary_large_image' : null);

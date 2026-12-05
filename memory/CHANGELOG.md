@@ -1,3 +1,28 @@
+## 2026-12-05: JEE Guides + app look round 3 (JEE Main hub, High chance sheet, AITS, Misfire chapters) on the PREVIEW
+- Guides server tejas/guides.py: GET /api/guides (?full=1 adds blocks for the build), /api/guides/sitemap.xml, /api/guides/{slug}
+  (published only); owner-only /api/admin/guides (list, one, POST save by slug = create or update, PUT {slug}/status, DELETE = hide
+  via deleted_at), POST /api/admin/guides/docx (Word -> text). Text format: optional slug/title/description/kicker/practice lines,
+  "# H1", paragraphs, ##/### headings, - / 1. lists, **bold**, [link](/path or https). Stored as typed blocks, never HTML; links with
+  javascript:, //, http:, or any backslash are dropped to text. 30 s in-process cache, cleared on every owner change; misses not cached.
+  Contracts in route_contracts (160 KB save body, docx upload route); index in db.py.
+- Website: features/Guides.js (/guides, /guides/:slug; owner sees a draft preview with a banner, noindex), seo/guides.json, Head.js
+  guideHead (index only when published; og:type website on the list), guides.css (global, so the no-JS HTML is styled), footer
+  "JEE Guides", "JEE Guides" sections on free-mocks + PYQ pages (pages.json), robots.txt lists /api/guides/sitemap.xml too.
+  Super Admin › Guides (features/admin/AdminGuides.js): many .md/.txt/.docx files at once or paste, "publish now" box, per-file log,
+  Publish/Unpublish, hide; a failed paste keeps its text.
+- scripts/prerender.js: at build time fetches published guides (wrapped {data} or bare), writes build/guides.html +
+  build/guides/<slug>.html (full article, canonical, og article, Article + BreadcrumbList JSON-LD) and adds them to sitemap.xml;
+  API down or unset -> the 13 old pages exactly as before. Home guard skips /guides. T1 fix: every String.replace uses a function
+  (a "$&" in article text broke the HTML).
+- Look: features/JeeMainHub.js + jee-hub.css (JEE Main only: EXAM / JEE Main, pink High chance banner, 2-col tiles with HIGH CHANCE
+  ribbon, AITS 50 mocks, Results & history / Mere High chance mocks (only when chapter-wise is open) / Matched rows; same testids
+  hc-strip*, exam-hub-card-*); HcParts CountCard = the app's "High chance mock" sheet (pills, stepper, split box, rules, black Mock
+  banao; confirm dialog unchanged); Misfire chapter filter = bottom sheet "Chapter chuno" (row text stays "Name (count)");
+  series-app.css: SCORE TREND / MY RESULTS sky glass, 50-DAY MAP pink glass (light theme only).
+- Tests (isolated only): guides_iso 49/49, test_guides_parse_t1 11/11, ui_guides_g1 40/40 (390 + 1920), ui_hc277 46/46,
+  ui_misfire_pick_t1 34/34, ui_look_t1_333 112/112. Report /app/test_reports/iteration_334.json.
+
+
 ## 2026-12-05: app look round 2 (owner's 5 app shots: WingFire, Bloodline, BITSAT, Result, My Tests) on the PREVIEW
 - Score 200 inside (score200.css, parts.js, glow.css): app-measured colours per series (--bg/--card/--line/--tile/--hero), quiet
   card edges with gloss, NEXT UP row with its own edge, gold/pink outlined Resume, WingFire gold chip (--pick) + yellow Create

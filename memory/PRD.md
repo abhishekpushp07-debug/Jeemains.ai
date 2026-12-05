@@ -700,3 +700,7 @@ Owner's release choice: Solution and High Chance chapter-wise / coverage / Mere 
 
 ## 2026-12-04/05 — plan/plan12.md: seo2.pdf SEO + Matched "PYQ = our database" (preview only; the owner publishes)
 Owner: 2025 / 2026 PYQs are part of our database (with AITS, High Chance, Bloodline, Wing Fire, Student Choice chapter-wise); only 2027+ attempt papers are real papers. Live had 30 PYQs added by hand as real papers: the 15-minute upkeep sets them aside once (nothing deleted); adding / turning on an old PYQ is refused; Rehearsal and Abhyaas left the Matched menu. SEO exactly as seo2.pdf: report `docs/seo/SEO_REPORT.md`, page text `docs/seo/PAGE_TEXT.md`. History in CHANGELOG.md.
+
+
+## 2026-12-05 — JEE Guides (owner uploads, 200+ articles) + app look round 3 (preview only; the owner publishes)
+Owner: "हाँ, Emergent को jeelive.ai/guides बनाने बोलो। Menu में नाम JEE Guides रखो। पूरे articles वहीं होंगे… हर article बिना login और JavaScript के पूरा पढ़ा जाए… सिर्फ publish-ready URLs sitemap में जोड़ो… Matched, app, login, mock flow, scoring और existing URLs में बदलाव मत करना… मेरी approval से पहले production publish मत करना।" Then: "Yaar tum jagah banao na jha upload kru toh dikhe warna emergent credit kharch hoga har article pr. Article toh 200 se zyada aayega" -> owner-only Super Admin › Guides desk (Mongo `tejas_guides`, soft hide). Also: "Maine high chance and aits card ke andar wala diya hai usko kr lo" (JEE Main hub, High chance count sheet, AITS, Misfire chapter sheet like the app). History in CHANGELOG.md.

@@ -182,13 +182,14 @@ function guidePages(items) {
     more: items.filter(m => m.slug !== g.slug).slice(0, 3), crumbs: [['Home', '/'], ['JEE Guides', '/guides'], [g.h1, null]], render: guideShell})));
 }
 
+// replacements are passed as functions: an article text with "$&" or "$'" must not be read as a String.replace pattern
 function render(base, p, known) {
-  let html = base.replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>`);
-  html = html.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(p.description)}"/>`);
-  html = html.replace('</head>', head(p) + (p.path === '/' ? guard(known) : '') + '</head>');
-  if (p.render) return html.replace('<div id="root"></div>', `${p.render(p)}<div id="root"></div>`);
-  return p.component ? html.replace('<div id="root"></div>', `<div id="root">${plain(p)}</div>`)
-    : html.replace('<div id="root"></div>', `${shell(p)}<div id="root"></div>`);
+  let html = base.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(p.title)}</title>`);
+  html = html.replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(p.description)}"/>`);
+  html = html.replace('</head>', () => head(p) + (p.path === '/' ? guard(known) : '') + '</head>');
+  if (p.render) return html.replace('<div id="root"></div>', () => `${p.render(p)}<div id="root"></div>`);
+  return p.component ? html.replace('<div id="root"></div>', () => `<div id="root">${plain(p)}</div>`)
+    : html.replace('<div id="root"></div>', () => `${shell(p)}<div id="root"></div>`);
 }
 
 function sitemap(day, pages) {

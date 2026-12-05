@@ -1,3 +1,13 @@
+## 2026-12-05: JEE Guides desk + app look round 3 DONE on the PREVIEW; the owner publishes
+- Owner: Super Admin › Guides -> upload the 3 articles with the slugs jee-main-mock-score-leak, how-to-review-jee-main-pyqs,
+  jee-main-two-pass-mock-strategy (or put "slug: ..." on top), Publish. They are live at /guides/<slug> at once (JS page) and in
+  /api/guides/sitemap.xml; the NEXT deploy writes them as no-JS HTML and into /sitemap.xml (prerender reads the live API).
+- After publish, check on a phone signed out: /guides, one article with JS off (view-source), /sitemap.xml, footer link;
+  /exams/jee-main hub, /high-chance count card, /series/all-india-jee cards, /misfire chapter sheet.
+- Not done: articles published between deploys are JS-rendered until the next deploy (Worker has no server rendering).
+- Optional polish: HIGH CHANCE ribbon a bit narrower/stronger pink like the app.
+
+
 ## 2026-12-05: app look round 2 DONE on the PREVIEW; owner is sending 5 more app shots
 - Next: the owner's next 5 screenshots, same rule (one small pocket per screen, local CSS, no shared rule changes).
 - After publish, check on a phone: WingFire/Bloodline inside, /exams/bitsat, a result's tabs + bottom bar, My Tests kind row.
