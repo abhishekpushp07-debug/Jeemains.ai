@@ -1,0 +1,52 @@
+{
+ "label": "live_c5",
+ "base": "https://jeelive-mobile.emergent.host",
+ "concurrency": 5,
+ "seconds": 20.1,
+ "requests": 928,
+ "rps": 46.2,
+ "p50": 104,
+ "p95": 131,
+ "p99": 320,
+ "status": {
+  "200": 928
+ },
+ "stop": "",
+ "per_path": {
+  "/api/matched": {
+   "n": 162,
+   "p50": 104,
+   "p95": 125
+  },
+  "/api/rf/catalog?exam=JEE": {
+   "n": 146,
+   "p50": 103,
+   "p95": 140
+  },
+  "/api/app/switches": {
+   "n": 259,
+   "p50": 102,
+   "p95": 131
+  },
+  "/api/shift/home": {
+   "n": 132,
+   "p50": 105,
+   "p95": 126
+  },
+  "/health": {
+   "n": 83,
+   "p50": 105,
+   "p95": 124
+  },
+  "/api/rank/meta": {
+   "n": 76,
+   "p50": 105,
+   "p95": 130
+  },
+  "/api/app/classes": {
+   "n": 70,
+   "p50": 101,
+   "p95": 136
+  }
+ }
+}

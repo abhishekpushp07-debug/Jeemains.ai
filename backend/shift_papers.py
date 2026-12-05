@@ -98,7 +98,7 @@ NOTICE_META = "shift:notice"  # rf_meta {"_id": "shift:notice", "value": the web
 PUBLIC = {"Cache-Control": "public, max-age=60"}
 PRIVATE = {"Cache-Control": "private, no-store"}
 BUSY = "The website is not answering right now. Please try again in a moment."
-cache = MetadataCache()
+cache = MetadataCache(shared="shift")
 
 
 def _finite(value) -> bool:

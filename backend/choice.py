@@ -58,7 +58,7 @@ SHUFFLE_NOTE = ("Sawaal aapke chune chapters se random aate hain. Jo sawaal aap 
 # For the owner's eyes on the preview only: with the row rf_meta {"_id": "choice:shuffle_look", "value": true} the screen
 # opens before the website has built its part (backend/tests/choice_shuffle_look.py). Production never reads the row.
 LOOK_META = "choice:shuffle_look"
-cache = MetadataCache()
+cache = MetadataCache(shared="choice")
 _sample = {"value": False, "read": float("-inf")}
 _look = {"value": False, "read": float("-inf")}
 

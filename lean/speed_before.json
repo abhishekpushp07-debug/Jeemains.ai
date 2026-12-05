@@ -1,0 +1,428 @@
+{
+ "label": "before",
+ "at": "2026-12-05 20:58:21",
+ "cold": [
+  {
+   "screen": "home",
+   "ok": true,
+   "ready_ms": 2299,
+   "boot_ms": 1726,
+   "data_ms": 573,
+   "api_calls": 12,
+   "slow": [
+    {
+     "path": "jl/catalog/exams",
+     "ms": 307,
+     "server": {
+      "app": 185
+     }
+    },
+    {
+     "path": "rf/access",
+     "ms": 299,
+     "server": {
+      "app": 125
+     }
+    },
+    {
+     "path": "jl/test-pass/aits",
+     "ms": 295,
+     "server": {
+      "app": 164
+     }
+    }
+   ]
+  },
+  {
+   "screen": "my_tests",
+   "ok": true,
+   "ready_ms": 2759,
+   "boot_ms": 1740,
+   "data_ms": 1019,
+   "api_calls": 8,
+   "slow": [
+    {
+     "path": "jl/my/tests",
+     "ms": 548,
+     "server": {
+      "app": 429
+     }
+    },
+    {
+     "path": "jl/my/tests",
+     "ms": 531,
+     "server": {
+      "app": 442
+     }
+    },
+    {
+     "path": "jl/catalog/exams",
+     "ms": 497,
+     "server": {
+      "app": 404
+     }
+    }
+   ]
+  },
+  {
+   "screen": "chapters",
+   "ok": true,
+   "ready_ms": 3139,
+   "boot_ms": 1761,
+   "data_ms": 1378,
+   "api_calls": 7,
+   "slow": [
+    {
+     "path": "jl/exam-navigation/jee-main/catalogue",
+     "ms": 934,
+     "server": {
+      "app": 844
+     }
+    },
+    {
+     "path": "jl/my/tests",
+     "ms": 580,
+     "server": {
+      "app": 496
+     }
+    },
+    {
+     "path": "rf/access",
+     "ms": 220,
+     "server": {
+      "app": 136
+     }
+    }
+   ]
+  },
+  {
+   "screen": "score200",
+   "ok": true,
+   "ready_ms": 1708,
+   "boot_ms": 1630,
+   "data_ms": 78,
+   "api_calls": 2,
+   "slow": [
+    {
+     "path": "jl/auth/session",
+     "ms": 178,
+     "server": {
+      "app": 100
+     }
+    },
+    {
+     "path": "app/switches",
+     "ms": 81,
+     "server": {
+      "app": 1
+     }
+    }
+   ]
+  },
+  {
+   "screen": "matched",
+   "ok": true,
+   "ready_ms": 1785,
+   "boot_ms": 1702,
+   "data_ms": 83,
+   "api_calls": 3,
+   "slow": [
+    {
+     "path": "jl/auth/session",
+     "ms": 204,
+     "server": {
+      "app": 123
+     }
+    },
+    {
+     "path": "app/switches",
+     "ms": 143,
+     "server": {
+      "app": 1
+     }
+    },
+    {
+     "path": "matched",
+     "ms": 82,
+     "server": {
+      "app": 1
+     }
+    }
+   ]
+  },
+  {
+   "screen": "rank",
+   "ok": true,
+   "ready_ms": 2028,
+   "boot_ms": 1893,
+   "data_ms": 136,
+   "api_calls": 3,
+   "slow": [
+    {
+     "path": "jl/auth/session",
+     "ms": 243,
+     "server": {
+      "app": 129
+     }
+    },
+    {
+     "path": "rank/meta",
+     "ms": 125,
+     "server": {
+      "app": 2
+     }
+    },
+    {
+     "path": "app/switches",
+     "ms": 121,
+     "server": {
+      "app": 1
+     }
+    }
+   ]
+  },
+  {
+   "screen": "result",
+   "ok": true,
+   "ready_ms": 3074,
+   "boot_ms": 1505,
+   "data_ms": 1569,
+   "api_calls": 18,
+   "slow": [
+    {
+     "path": "jl/attempts/9a9fae60-016a-43be-9f33-d9a76332c5a4/results",
+     "ms": 977,
+     "server": {
+      "app": 894
+     }
+    },
+    {
+     "path": "jl/attempts/9a9fae60-016a-43be-9f33-d9a76332c5a4/analysis",
+     "ms": 581,
+     "server": {
+      "app": 506
+     }
+    },
+    {
+     "path": "jl/my/tests",
+     "ms": 516,
+     "server": {
+      "app": 433
+     }
+    }
+   ]
+  }
+ ],
+ "warm": [
+  {
+   "screen": "home",
+   "ok": true,
+   "ready_ms": 2248,
+   "boot_ms": 1619,
+   "data_ms": 630,
+   "api_calls": 12,
+   "slow": [
+    {
+     "path": "rf/access",
+     "ms": 296,
+     "server": {
+      "app": 112
+     }
+    },
+    {
+     "path": "jl/series/all-india-jee/streak",
+     "ms": 294,
+     "server": {
+      "app": 192
+     }
+    },
+    {
+     "path": "jl/test-pass/aits",
+     "ms": 293,
+     "server": {
+      "app": 179
+     }
+    }
+   ]
+  },
+  {
+   "screen": "my_tests",
+   "ok": true,
+   "ready_ms": 2308,
+   "boot_ms": 1676,
+   "data_ms": 632,
+   "api_calls": 5,
+   "slow": [
+    {
+     "path": "jl/my/tests",
+     "ms": 560,
+     "server": {
+      "app": 436
+     }
+    },
+    {
+     "path": "rf/access",
+     "ms": 373,
+     "server": {
+      "app": 226
+     }
+    },
+    {
+     "path": "jl/catalog/exams",
+     "ms": 305,
+     "server": {
+      "app": 137
+     }
+    }
+   ]
+  },
+  {
+   "screen": "chapters",
+   "ok": true,
+   "ready_ms": 2158,
+   "boot_ms": 1644,
+   "data_ms": 514,
+   "api_calls": 7,
+   "slow": [
+    {
+     "path": "jl/auth/session",
+     "ms": 207,
+     "server": {
+      "app": 115
+     }
+    },
+    {
+     "path": "rf/access",
+     "ms": 204,
+     "server": {
+      "app": 105
+     }
+    },
+    {
+     "path": "rf/inbox",
+     "ms": 93,
+     "server": {
+      "app": 4
+     }
+    }
+   ]
+  },
+  {
+   "screen": "score200",
+   "ok": true,
+   "ready_ms": 1685,
+   "boot_ms": 1608,
+   "data_ms": 77,
+   "api_calls": 2,
+   "slow": [
+    {
+     "path": "jl/auth/session",
+     "ms": 187,
+     "server": {
+      "app": 103
+     }
+    },
+    {
+     "path": "app/switches",
+     "ms": 90,
+     "server": {
+      "app": 1
+     }
+    }
+   ]
+  },
+  {
+   "screen": "matched",
+   "ok": true,
+   "ready_ms": 1905,
+   "boot_ms": 1775,
+   "data_ms": 130,
+   "api_calls": 3,
+   "slow": [
+    {
+     "path": "jl/auth/session",
+     "ms": 187,
+     "server": {
+      "app": 97
+     }
+    },
+    {
+     "path": "matched",
+     "ms": 100,
+     "server": {
+      "app": 1
+     }
+    },
+    {
+     "path": "app/switches",
+     "ms": 100,
+     "server": {
+      "app": 1
+     }
+    }
+   ]
+  },
+  {
+   "screen": "rank",
+   "ok": true,
+   "ready_ms": 2065,
+   "boot_ms": 1931,
+   "data_ms": 134,
+   "api_calls": 3,
+   "slow": [
+    {
+     "path": "jl/auth/session",
+     "ms": 204,
+     "server": {
+      "app": 121
+     }
+    },
+    {
+     "path": "rank/meta",
+     "ms": 120,
+     "server": {
+      "app": 1
+     }
+    },
+    {
+     "path": "app/switches",
+     "ms": 120,
+     "server": {
+      "app": 1
+     }
+    }
+   ]
+  },
+  {
+   "screen": "result",
+   "ok": true,
+   "ready_ms": 3081,
+   "boot_ms": 1567,
+   "data_ms": 1514,
+   "api_calls": 23,
+   "slow": [
+    {
+     "path": "jl/attempts/9a9fae60-016a-43be-9f33-d9a76332c5a4/results",
+     "ms": 817,
+     "server": {
+      "app": 731
+     }
+    },
+    {
+     "path": "jl/attempts/9a9fae60-016a-43be-9f33-d9a76332c5a4/questions/fa910f1f-a4",
+     "ms": 550,
+     "server": {
+      "app": 248
+     }
+    },
+    {
+     "path": "jl/my/tests",
+     "ms": 531,
+     "server": {
+      "app": 453
+     }
+    }
+   ]
+  }
+ ]
+}

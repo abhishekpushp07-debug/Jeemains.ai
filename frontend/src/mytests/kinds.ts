@@ -27,6 +27,11 @@ export const siteKind = (kind: string, kc: Record<string, number> | null) => !!k
 /** Kinds in the list the website does not count (a row without a kind is "other"; a kind new to the app): their chips have no number. */
 export const uncountedKinds = (keys: string[]) => keys.filter((k) => !SITE_KINDS.includes(k) && k !== OFFLINE);
 
+/** My Tests' own read of a tab's first page (before a kind): the website's query and the phone's cache key. Home warms the
+ *  same key before the tap (plan_speed.md, S3), so the two can never drift apart. */
+export const testsSearch = (tab: string, query = "", exam = "") => new URLSearchParams({ tab, page: "1", q: query, status: "all", exam }).toString();
+export const testsKey = (uid: string, search: string) => `u.${uid}.tests.${search}`;
+
 /** "Sab"'s number and the chips after it, the chosen one first (as before). `rows` = the kinds of the rows on the phone with
  *  how many; `offline` = the Offline Misfires in the list; `listed` = every row on the phone; `seen` = uncounted kinds seen
  *  in the whole list for these filters (kept while the website's narrowed list, which has none of them, is open). */

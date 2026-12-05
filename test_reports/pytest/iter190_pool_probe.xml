@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.062" timestamp="2026-12-05T21:51:46.308981+00:00" hostname="agent-env-72bd2b29-877f-4f5d-97ea-00bd5071266c"><testcase classname="tests.test_shared_cache_pool_t1" name="test_burst_over_pool_does_not_pause_shared_copy" time="0.012"><failure message="AssertionError: 21st concurrent read over a pool of 20: MaxConnectionsError -&gt; shared copy paused 30 s (after=None)&#10;assert (1 == 0)">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xfc2a1166f690&gt;
+
+    def test_burst_over_pool_does_not_pause_shared_copy(monkeypatch):
+        async def main():
+            server = fakeredis.FakeServer()
+            client = fakeredis.aioredis.FakeRedis(server=server, max_connections=shared_cache.POOL)
+            monkeypatch.setattr(shared_cache, "_client", client)
+            monkeypatch.setattr(shared_cache, "_made", True)
+            monkeypatch.setattr(shared_cache, "_down_until", 0.0)
+            shared_cache.stats.clear()
+            await client.set(shared_cache.namespace() + "rf:k", b"1", ex=60)
+            # 20 reads in flight at once (a real network Redis holds each connection for one round trip)
+            held = [await client.connection_pool.get_connection() for _ in range(shared_cache.POOL)]
+            got = await shared_cache.get("rf:k")  # the 21st concurrent read
+            for c in held:
+                await client.connection_pool.release(c)
+            after = await shared_cache.get("rf:k")  # pool free again
+            return got, after
+        got, after = asyncio.new_event_loop().run_until_complete(main())
+        errors = shared_cache.stats["errors"]
+        print("errors", errors, "after", after)
+&gt;       assert errors == 0 and after is not None, (
+            f"21st concurrent read over a pool of {shared_cache.POOL}: MaxConnectionsError -&gt; shared copy paused 30 s "
+            f"(after={after})")
+E       AssertionError: 21st concurrent read over a pool of 20: MaxConnectionsError -&gt; shared copy paused 30 s (after=None)
+E       assert (1 == 0)
+
+tests/test_shared_cache_pool_t1.py:36: AssertionError</failure></testcase></testsuite></testsuites>

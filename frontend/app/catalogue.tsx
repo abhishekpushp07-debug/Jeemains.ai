@@ -13,7 +13,7 @@ import { Glyph } from "@/src/components/Glyph";
 import { GlossTabs, TabLook } from "@/src/components/GlossTabs";
 import { colors, fonts, noOutline, radius, space, tabEdges } from "@/src/theme";
 import { fmtClock, unixDate } from "@/src/navigation";
-import { cachedExamName, catalogueAll, cataloguePath } from "@/src/api/examCatalog";
+import { cachedExamName, catalogueAll, catalogueKey, cataloguePath } from "@/src/api/examCatalog";
 import { ClassLevel, hasClasses, rowClass, useClassBook } from "@/src/classLevel";
 import { useSearchTrack } from "@/src/searchTrack";
 
@@ -146,7 +146,7 @@ function Catalogue() {
     ? `/exam-navigation/${slug}/history?page=${page}`
     : cataloguePath(slug, section ? "mocks" : kind!, section, kind === "chapters" ? subject : "", query, classy ? 1 : page);
   const valid = !!slug && (kind === "history" || kind === "mocks" || kind === "chapters");
-  const fullKey = user && valid ? `u.${user.id}.${path}${classy ? "#all" : ""}` : null;
+  const fullKey = user && valid ? catalogueKey(user.id, path, classy) : null;
   const res = useCached<any>(fullKey, (signal) => (classy ? catalogueAll(slug, "chapters", "", subject, query, signal) : api(path, { signal })));
   useListFocus(res.revalidate);
   const items: any[] = res.data && res.dataKey === fullKey ? res.data.items : NONE;

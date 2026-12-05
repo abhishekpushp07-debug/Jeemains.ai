@@ -38,7 +38,7 @@ MAX_POOL = 2000  # questions of one subject (about 100 today)
 MAX_ITEMS, MAX_PAGES = 400, 8
 SLUGS = {"physics": "Physics", "chemistry": "Chemistry", "mathematics": "Mathematics"}
 LOOK_META = "high_chance:look"
-cache = MetadataCache()
+cache = MetadataCache(shared="hc")
 _look = {"value": False, "read": float("-inf")}
 
 

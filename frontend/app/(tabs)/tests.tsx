@@ -22,7 +22,7 @@ import { MockRow, mockOver, useMocks } from "@/src/misfire/mock/store";
 import { useSendWaiting } from "@/src/misfire/mock/marking";
 import { useSearchTrack } from "@/src/searchTrack";
 import { PillRow } from "@/src/misfire/parts";
-import { OFFLINE, kindChips, readKindCounts, siteKind, uncountedKinds } from "@/src/mytests/kinds";
+import { OFFLINE, kindChips, readKindCounts, siteKind, testsKey, testsSearch, uncountedKinds } from "@/src/mytests/kinds";
 
 type Tab = "progress" | "saved" | "completed";
 const TABS: Tab[] = ["completed", "progress", "saved"];
@@ -120,13 +120,13 @@ export default function MyTests() {
     const t = setTimeout(() => setQuery(q.trim()), 300);
     return () => clearTimeout(t);
   }, [q]);
-  const base = new URLSearchParams({ tab, page: "1", q: query, status: "all", exam }).toString();
+  const base = testsSearch(tab, query, exam);
   // The website's numbers for these filters, kept from its last answer for them: with them, a chip it counted opens the
   // website's own narrowed list (kind=), so "Chapter-wise 5" shows those 5 even past the first page.
   const [counted, setCounted] = useState<{ key: string; kc: Record<string, number> } | null>(null);
   const known = counted?.key === base ? counted.kc : null;
   const search = tab !== "saved" && siteKind(kind, known) ? `${base}&kind=${kind}` : base;
-  const list = useCached<any>(user ? `u.${user.id}.tests.${search}` : null, (signal) => api("/my/tests?" + search, { signal }));
+  const list = useCached<any>(user ? testsKey(user.id, search) : null, (signal) => api("/my/tests?" + search, { signal }));
   const kcNow = tab === "saved" ? null : readKindCounts(list.data);
   const kcText = kcNow ? JSON.stringify(kcNow) : "";
   useEffect(() => { if (kcText) setCounted({ key: base, kc: JSON.parse(kcText) }); }, [base, kcText]);

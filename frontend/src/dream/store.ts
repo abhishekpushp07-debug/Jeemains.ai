@@ -7,6 +7,8 @@ import { useSyncExternalStore } from "react";
 import { storage } from "@/src/utils/storage";
 import { api, ApiError, rf } from "@/src/api/client";
 import { isTestCopy } from "@/src/testpass/data";
+import { resources } from "@/src/resourceCache";
+import { testsKey, testsSearch } from "@/src/mytests/kinds";
 
 const TEST_COPY = "test_pass";
 /** The paper's kind for the meter: the website's test_kind, except the owner's TEST copies (they say "mock"). */
@@ -173,7 +175,9 @@ async function send(uid: string) {
  *  once. A paper whose kind could not be read is left out (opening its result remembers it). */
 async function backfill(uid: string): Promise<Mock[]> {
   try {
-    const d = await api<{ items: any[] }>("/my/tests?" + new URLSearchParams({ tab: "completed", page: "1", q: "", status: "all", exam: "" }).toString());
+    // The same read (and key) as My Tests and Home's warm-up, so an app start asks the website for it once.
+    const search = testsSearch("completed");
+    const d = await resources.request<{ items: any[] }>(testsKey(uid, search), (signal) => api("/my/tests?" + search, { signal }));
     const rows = (d?.items || []).filter(t => t.result_available && t.summary && isFullMock({ exam: t.exam, maximum: t.summary.maximum, questions: t.count, kind: kindOf(t.set_id, t.test_kind) }));
     const kinds = new Map<string, string>();
     await Promise.all([...new Set(rows.filter(t => !t.test_kind && typeof t.set_id === "string").map(t => t.set_id as string))].map(async id => {

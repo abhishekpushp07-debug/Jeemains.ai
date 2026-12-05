@@ -118,7 +118,7 @@ class PaperCache(MetadataCache):
         return entry[1] if entry else None
 
 
-cache = PaperCache()
+cache = PaperCache(shared="tags")
 
 
 class Busy(Exception):

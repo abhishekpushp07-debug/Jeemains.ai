@@ -19,6 +19,10 @@ run "node ready_clock" node tests/ready_clock_check.js
 run "node my_tests_kinds" node tests/my_tests_kinds_check.js
 run "backend matched+tags+namune+shots" python3 -m pytest -q backend/tests/test_matched.py backend/tests/test_matched_pipeline_ready.py backend/tests/test_matched_sync.py backend/tests/test_matched_whole_bank.py backend/tests/test_matched_v7.py backend/tests/test_question_tags.py backend/tests/test_question_tags_t1_extra.py backend/tests/test_website_namune.py backend/tests/test_preview_shots.py backend/tests/test_t1_phase1_edges.py
 run "preview_shots 390+340" python3 tests/preview_shots_check.py
+run "backend shared cache (speed S5)" python3 -m pytest -q backend/tests/test_shared_cache.py backend/tests/test_shared_cache_pool_t1.py backend/tests/test_shared_cache_blocking_pool_t1.py backend/tests/test_iter190_smoke_no_redis.py
+run "dream backfill (speed S3 fix)" python3 tests/t1_iter191_dream_backfill_check.py inject 390
+run "home warm-up 390 (speed S3/S4)" python3 tests/t1_iter190_home_warm_check.py 390
+run "home warm-up 340 (speed S3/S4)" python3 tests/t1_iter190_home_warm_check.py 340
 run "t1_my_tests_saved_kind" python3 tests/t1_my_tests_saved_kind_check.py
 run "matched_bank_look 390+340" python3 tests/matched_bank_look_check.py
 for W in 390 340; do

@@ -18,7 +18,8 @@ import { getPyqCatalogue } from "@/src/api/pyq";
 import { colors, space } from "@/src/theme";
 import { EXAMS, usesNativeTabs } from "@/src/navigation";
 import { useSeriesData, useSeriesWatch } from "@/src/series";
-import { examIcon, useExams } from "@/src/api/examCatalog";
+import { examIcon, useExams, warmChapters, warmExam } from "@/src/api/examCatalog";
+import { testsKey, testsSearch } from "@/src/mytests/kinds";
 import { useListFocus } from "@/src/useListFocus";
 import { HomeDream } from "@/src/dream/HomeDream";
 import { HomeMisfire } from "@/src/misfire/HomeMisfire";
@@ -68,6 +69,12 @@ export default function Home() {
     const t = setTimeout(() => {
       prefetch(`u.${uid}.pyq.jee-main`, signal => getPyqCatalogue(signal), false);
       prefetch("rf.catalog.JEE.portrait", () => rf("/catalog?exam=JEE", uid));
+      // The next screens most opened from Home, read before the tap with their own keys (plan_speed.md, S3); skipped
+      // when this phone already holds a copy, one at a time behind the two above.
+      const done = testsSearch("completed");
+      prefetch(testsKey(uid, done), signal => api("/my/tests?" + done, { signal }));
+      warmExam(uid, "jee-main");
+      warmChapters(uid, "jee-main");
     }, 300);
     return () => { clearTimeout(t); cancelPrefetch(`u.${uid}.`); };
   }, [uid]));

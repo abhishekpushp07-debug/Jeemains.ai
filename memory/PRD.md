@@ -1847,3 +1847,12 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - Files: backend/matched.py, backend/preview_shots.py (new), backend/server.py; frontend src/matched/{api.ts,MatchedCard.tsx,parts.tsx,Pair.tsx,Places.tsx(new)}, app/matched/[id].tsx, src/mytests/kinds.ts (new), app/(tabs)/tests.tsx.
 - Still open: 00:00 auto-submit on the live website (needs a short TEST paper); a real 2027 shift; a real AI solution sample; Phase 2 build + phone QA.
 
+
+## 6 Dec 2026 — speed + scale audit and first pockets (preview only, no deploy) — plan/plan_speed.md
+- Lean tools: /app/lean (ctx.py, SKILL.md, speed_probe, calls_probe, cacheable_probe, longtask_probe, nav_probe, load_probe).
+- Found: website reads are all `private, no-store` + signed-in (never shared across students); website floor ~100 ms/call, heavy reads 0.4-1 s; Home waits sign-in check → first render (~270 ms main thread) → 9 reads. Saved profile is never shown before the server confirms (kept, by design).
+- Built: Home's idle lane warms My Tests, JEE Main page and the first chapter list with each screen's own key → taps 7.5x (JEE Main), 7.7x (Chapters), 3.3x (My Tests) faster in nav_probe.
+- Built, OFF until REDIS_URL: optional shared Redis level under MetadataCache (shared_cache.py), fail-open, public copies only.
+- Live night probe (read only, nothing created): 46/s at 5 at a time all OK, p50 104 ms; Cloudflare per-address limit at ~1,000 quick calls.
+- Website asks: plan/website_message_v11.md (public cacheable copies + ETag, one Home read, their 1-lakh plan).
+

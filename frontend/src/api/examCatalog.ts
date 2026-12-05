@@ -1,7 +1,8 @@
 import { api, ApiError } from "./client";
 import { resources } from "@/src/resourceCache";
 import { useAuth } from "@/src/auth";
-import { useCached } from "@/src/useCached";
+import { prefetch, useCached } from "@/src/useCached";
+import { hasClasses } from "@/src/classLevel";
 import { EXAMS } from "@/src/navigation";
 import type { IconName } from "@/src/components/ui";
 
@@ -26,15 +27,18 @@ export function useExams() {
 }
 
 const examKey = (uid: string, slug: string) => `u.${uid}.catalog.exam.${slug}`;
+// The website answers 404 for an exam the owner has hidden: that means "not available", not a network problem.
+const readExam = (slug: string) => (signal: AbortSignal) => api<CatalogExam>(`/catalog/exams/${encodeURIComponent(slug)}`, { signal })
+  .catch(e => { if (e instanceof ApiError && e.status === 404) return { slug, key: "", name: "", shown: false }; throw e; });
+/** An exam's page read before the tap (Home, once idle: plan_speed.md, S3): the same key and read as useExam. */
+export const warmExam = (uid: string, slug: string) => prefetch(examKey(uid, slug), readExam(slug));
 /** The exam's name without another request: what this phone last heard from the website, else the built-in name. */
 export const cachedExamName = (uid?: string, slug?: string) =>
   (uid && slug ? resources.peek<CatalogExam>(examKey(uid, slug))?.name : "") || EXAMS.find(e => e.slug === slug)?.name || "";
 
 export function useExam(slug?: string) {
   const { user } = useAuth();
-  // The website answers 404 for an exam the owner has hidden: that means "not available", not a network problem.
-  const res = useCached<CatalogExam>(user && slug ? examKey(user.id, slug) : null, signal => api<CatalogExam>(`/catalog/exams/${encodeURIComponent(slug!)}`, { signal })
-    .catch(e => { if (e instanceof ApiError && e.status === 404) return { slug: slug!, key: "", name: "", shown: false }; throw e; }));
+  const res = useCached<CatalogExam>(user && slug ? examKey(user.id, slug) : null, readExam(slug!));
   const exam = res.data ? (res.data.shown === false ? null : res.data) : res.error ? BUILT_IN.find(e => e.slug === slug) ?? null : null;
   const sections = (exam?.sections || []).filter(s => s?.slug && !s.hidden).sort(byOrder);
   return { ...res, exam, sections };
@@ -60,4 +64,13 @@ export async function catalogueAll(slug: string, kind: string, section: string, 
   const ids = new Set<string>(); // a test published between two pages must not be listed twice
   const items = [first, ...rest].flatMap(p => p?.items || []).filter(s => s?.id && !ids.has(s.id) && ids.add(s.id));
   return { ...first, items, page: 1, pages: 1 };
+}
+
+/** The catalogue screen's own key, shared with Home's warm-up so the two never drift apart. */
+export const catalogueKey = (uid: string, path: string, whole: boolean) => `u.${uid}.${path}${whole ? "#all" : ""}`;
+/** The chapter-wise list the catalogue opens on first (Physics), read in Home's background lane so a tap shows it at once. */
+export function warmChapters(uid: string, slug: string, subject = "Physics") {
+  const whole = hasClasses(slug, subject);
+  const path = cataloguePath(slug, "chapters", "", subject, "", 1);
+  prefetch(catalogueKey(uid, path, whole), (signal) => (whole ? catalogueAll(slug, "chapters", "", subject, "", signal) : api(path, { signal })));
 }

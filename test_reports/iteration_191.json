@@ -1,0 +1,42 @@
+{
+  "summary": "Re-check of iteration_190's 2 fixes plus a light regression. Preview only, TEST accounts A (9000004281) and B (9000004282). Non-GET /api/jl outside /auth was blocked (none were attempted). Every /api/rf/dream** write was answered in the browser, so the real Dream meter was never written. FIX 1 works: the exact URL jl/my/tests?tab=completed&page=1&q=&status=all&exam= goes out once on Home after sign-in and once after a reload. Tested with A at 390 (normal and injected modes) and with B at 340. The &per_page=100 offline sync is a separate read. The Dream backfill still finds full mocks: two TEST_ full JEE Main rows were added to the completed list in the browser. One had test_kind and was kept directly. The other had no kind, and its paper was asked once (my/sets, answered in the browser). Both were in the faked POST /dream/mocks (scores 150 and 210). The Home Dream meter showed '2 FULL MOCKS, best 210' and was the same after reload. On their real data, A and B have no full mocks and the server has none for them, so the meter correctly shows 'Pehla full JEE Main mock do'. FIX 2 works: the given backend command passes (22 passed). A new T1 probe uses the real redis.asyncio.BlockingConnectionPool and passes 2/2. With all 20 connections held, the 21st read is a 'busy' miss with no pause. With a Redis that never answers, one slow read is 'busy' with no pause (8/8 runs). REDIS_URL is not set in preview, and the public GET smoke test passes. Regression: t1_iter190_home_warm_check.py passes 20/20 at 390 and at 340 (JEE Main ~180-206 ms, Chapters ~213 ms, My Tests ~310 ms). Kind chips, Score 200, Aur tests dikhao, Parabola search, Saved and the warm chapter list (same as direct open) all pass. No page errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "shared_cache.get/put (REDIS_URL set only)", "issue": "In redis-py 7.4.1, a BlockingConnectionPool that waits too long raises redis.exceptions.ConnectionError('No connection available.'). It does not raise MaxConnectionsError. A socket_timeout raises redis.exceptions.TimeoutError, which is not asyncio.TimeoutError. _failed() treats both as errors and pauses at once. Today the outer asyncio.wait_for(TIMEOUT=0.25) always fires first because it starts earlier with the same 0.25 s. I checked this: busy, no pause. But it depends on the two timeouts being equal. If someone lowers the pool or socket timeout below TIMEOUT, every burst or slow read would pause the cache for 30 s again."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_shared_cache.py",
+    "/app/backend/tests/test_shared_cache_pool_t1.py",
+    "/app/backend/tests/test_iter190_smoke_no_redis.py",
+    "/app/backend/tests/test_shared_cache_blocking_pool_t1.py",
+    "/app/tests/t1_iter190_home_warm_check.py",
+    "/app/tests/t1_iter191_dream_backfill_check.py",
+    "/app/test_reports/pytest/iter191_shared_cache.xml"
+  ],
+  "action_items": [
+    "Optional hardening in shared_cache._failed(): also treat redis.exceptions.TimeoutError and the pool's ConnectionError('No connection available.') as _busy(). Or give the pool a timeout slightly longer than TIMEOUT. Then the 'busy, not paused' behaviour no longer depends on the two timeouts being equal.",
+    "Optional: add tests/t1_iter191_dream_backfill_check.py (modes real|inject, width) and backend/tests/test_shared_cache_blocking_pool_t1.py to regress_all.sh."
+  ],
+  "critical_code_review_comments": [
+    "dream/store.ts backfill: it now uses resources.request with the same key and loader as tests.tsx and the Home prefetch, so the cached value has the same shape. Edge case: a resources.invalidate('u.<uid>.') during the read aborts the shared flight. backfill() then returns [], and since pull() sets fetchedAt, the backfill is not tried again until the next account switch or sign-in. The old direct api() call could not be aborted. This is unlikely and only means a missing meter fill for one session.",
+    "shared_cache.py: see the minor backend issue. Classifying errors by exception type does not match what redis-py 7.4.1 actually raises from BlockingConnectionPool; the fix works only because of the order of the timeouts."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_shared_cache_blocking_pool_t1.py (new T1 probe)",
+    "/app/tests/t1_iter191_dream_backfill_check.py (new T1 browser check)"
+  ],
+  "success_rate": {"backend": "100% (24/24 incl. 2 new probes)", "frontend": "100% (20/20 x2 home warm; dream backfill 6/6 A real, 9/9 A inject, 6/6 B real)"},
+  "seed_data_creation": "None. The TEST_ mock rows in inject mode lived only in the browser (route answers). Nothing was written to the website, the app server or the DB.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Dream backfill check: python3 tests/t1_iter191_dream_backfill_check.py real|force|inject [width]. The default account is A; use T1_PHONE/T1_PIN for B. inject adds 2 full JEE Main rows to the exact completed URL in the browser and answers my/sets/T1_191_SET_B in the browser. All /api/rf/dream non-GETs are faked. TEST A and B have no real full mocks, and their server Dream mocks are []. Backend pytest.ini uses xdist; use -n 0 to run one file serially.",
+  "rca_of_issue": ""
+}

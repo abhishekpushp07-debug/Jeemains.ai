@@ -8,16 +8,22 @@ from collections import Counter, OrderedDict
 import json
 import time
 
+import shared_cache
+
 # The budget must hold every subject's card pool at once: when it was smaller than the pools of a PCM Mixed round, each
 # new round pushed one pool out and read thousands of cards from the database again (tools/db_audit.py shows it).
 BUDGET_BYTES, MAX_ENTRY_BYTES, MAX_ENTRIES, MAX_FLIGHTS = 24 * 1024 * 1024, 2 * 1024 * 1024, 64, 64
+PRIVATE = ("mine:",)  # a student's own copy: kept in this server's memory only, never in the shared copy
 
 
 class MetadataCache:
     """A copy past its time keeps answering for one more `ttl` while a single reload runs in the background, so after the
-    first load no request waits for the database (a PCM round used to wait ~100 ms for three pools every 2 minutes)."""
-    def __init__(self, *, disabled=False):
+    first load no request waits for the database (a PCM round used to wait ~100 ms for three pools every 2 minutes).
+    `shared`: this cache's name in the optional shared copy (shared_cache.py, off without REDIS_URL); None = memory only.
+    A load first looks there, so many servers read the source once between them."""
+    def __init__(self, *, disabled=False, shared=None):
         self.disabled = disabled
+        self.shared = shared
         self.stats = Counter()
         self._l1, self._flights = OrderedDict(), {}
         self._bytes, self._epoch = 0, 0
@@ -77,6 +83,18 @@ class MetadataCache:
         return task
 
     async def _load(self, key, loader, ttl, epoch):
+        skey = f"{self.shared}:{key}" if self.shared and not key.startswith(PRIVATE) else None
+        got = await shared_cache.get(skey) if skey else None
+        if got:
+            try:
+                value = json.loads(got[0])
+            except ValueError:
+                value = None
+            if value is not None:
+                self.stats['shared_hits'] += 1
+                if epoch == self._epoch:
+                    self._remember(key, value, got[0], min(ttl, max(1.0, got[1])))  # no longer than the shared copy has left
+                return value, 'HIT-SHARED'
         value = await loader()  # never catch/cache source exceptions
         self.stats['source_loads'] += 1
         try:
@@ -85,6 +103,8 @@ class MetadataCache:
             return value, 'BYPASS'
         if epoch == self._epoch and value is not None:
             self._remember(key, value, raw, ttl)
+            if skey and json.loads(raw) == value:  # only a copy that reads back exactly the same (no tuples, no number keys)
+                await shared_cache.put(skey, raw, ttl)
         return value, 'MISS'
 
     async def invalidate_prefix(self, prefix):
@@ -95,9 +115,12 @@ class MetadataCache:
         for key in list(self._flights):
             if key.startswith(prefix):
                 self._flights.pop(key, None)
+        if self.shared:
+            await shared_cache.drop_prefix(f"{self.shared}:{prefix}")
 
     async def close(self):
         self._l1.clear()
+        await shared_cache.close()  # the server is stopping: its connection to the shared copy goes too
 
 
-metadata_cache = MetadataCache()
+metadata_cache = MetadataCache(shared="rf")

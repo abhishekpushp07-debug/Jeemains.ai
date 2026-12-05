@@ -57,7 +57,7 @@ PUBLIC = {"Cache-Control": "public, max-age=60"}
 SERIES_META = "matched:aits_last_day"
 SERIES_PATH = "series/all-india-jee"
 # Its own small cache: the Rapid Fire one is sized for the card pools and must not lose a pool to a Matched shift.
-cache = MetadataCache()
+cache = MetadataCache(shared="matched")
 
 
 def _text(value, limit: int) -> str:
