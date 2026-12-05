@@ -93,6 +93,7 @@ async def misfire(pw, mobile):
     br, ctx, page, bad, logs = await open_as(pw, 'hero', mobile)
     try:
         await page.goto(BASE + '/home'); await page.wait_for_selector('[data-testid="home-misfire-card"]', timeout=30000)
+        await page.wait_for_selector('[data-testid="home-misfire-count"]', timeout=20000)   # the card's numbers come from /my/misfire/summary
         order = await page.evaluate("""() => { const q = s => document.querySelector(`[data-testid="${s}"]`); const a=q('exam-home-exam-card-grid'), m=q('home-misfire-card'), f=q('home-for-you');
           const pos=(x,y)=>x&&y?!!(x.compareDocumentPosition(y)&Node.DOCUMENT_POSITION_FOLLOWING):null; const ra=a&&a.getBoundingClientRect(), rm=m.getBoundingClientRect(), rf=f&&f.getBoundingClientRect();
           return {grid_before_card: pos(a,m), card_before_foryou: pos(m,f), y:[ra&&ra.bottom, rm.top, rm.bottom, rf&&rf.top], href: m.getAttribute('href') || (m.querySelector('a')||{}).href}; }""")
@@ -102,7 +103,7 @@ async def misfire(pw, mobile):
         ok(f'{tag}: card text "sawaal dobara solve karne hain"', 'sawaal dobara solve karne hain' in txt, txt)
         chips = await page.locator('[data-testid^="home-misfire-subject-"]').count(); ok(f'{tag}: subject chips', chips >= 1, chips)
         cnt_vis = await page.is_visible('[data-testid="home-misfire-count"]')
-        ok(f'{tag}: count chip {"hidden" if mobile else "visible"}', cnt_vis != mobile, cnt_vis)
+        ok(f'{tag}: count chip visible (the app shows it on phones too, 5 Dec)', cnt_vis, cnt_vis)
         if mobile:
             o = await page.evaluate(HOVF); ok(f'{tag}: home no overflow', o['sw'] <= o['vw'] + 1 and not o['out'], o)
         await page.locator('[data-testid="home-misfire-card"]').scroll_into_view_if_needed()
@@ -182,7 +183,8 @@ async def results(pw):
 
 
 async def main():
-    which = sys.argv[1:] or ['gate', 'misfire', 'results']
+    # the share gate of iteration 217 was replaced later (components/mission/gate.js): its step runs only when asked for by name
+    which = sys.argv[1:] or ['misfire', 'results']
     async with async_playwright() as pw:
         if 'gate' in which:
             await gate(pw, False); await gate(pw, True)

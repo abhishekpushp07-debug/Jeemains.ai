@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import { BookOpen, Users, User, WifiOff, RotateCcw, ArrowLeft, ArrowRight } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../ui/dialog';
@@ -52,12 +52,12 @@ function DrillList({ drill, an, onClose, onOpen }) {
   );
 }
 
-function Pager({ at, open }) {
+function Pager({ at, step }) {
   const prev = SECTIONS[at - 1], next = SECTIONS[at + 1];
   return (
     <div className="a2-pager">
-      {prev ? <button type="button" data-testid="a2-prev-section" onClick={() => open(prev[0])}><ArrowLeft size={16} /><span><small>Pichhla</small>{prev[1]}</span></button> : <i />}
-      {next && <button type="button" className="next" data-testid="a2-next-section" onClick={() => open(next[0])}><span><small>Agla</small>{next[1]}</span><ArrowRight size={16} /></button>}
+      {prev ? <button type="button" data-testid="a2-prev-section" onClick={() => step(-1)}><ArrowLeft size={16} /><span><small>Pichhla</small>{prev[1]}</span></button> : <i />}
+      {next && <button type="button" className="next" data-testid="a2-next-section" onClick={() => step(1)}><span><small>Agla</small>{next[1]}</span><ArrowRight size={16} /></button>}
     </div>
   );
 }
@@ -72,6 +72,8 @@ export function AnalysisWorkspace({ id, state, onOpen, onSolutions, onRetry, ext
   let stored = null;
   try { stored = localStorage.getItem(LAST); } catch {}
   const key = known(params.get('a')) ? params.get('a') : known(stored) ? stored : 'overview';
+  const cur = useRef(key);
+  useEffect(() => { cur.current = key; }, [key]);
   const compare = params.get('mode') === 'compare';
   const vs = params.get('vs') || 'topper';
   const set = change => setParams(prev => {
@@ -80,18 +82,20 @@ export function AnalysisWorkspace({ id, state, onOpen, onSolutions, onRetry, ext
     return next;
   }, { state: location.state, replace: true });
   const open = k => {
+    cur.current = k;
     try { localStorage.setItem(LAST, k); } catch {}
     set({ a: k });
     top.current?.scrollIntoView({ block: 'start' });
   };
+  // one step from the section the last click asked for, so quick clicks before the page has redrawn are not lost
+  const step = d => { const n = SECTIONS[SECTIONS.findIndex(s => s[0] === cur.current) + d]; if (n) open(n[0]); };
   const start = e => { const t = e.touches[0]; touch.current = e.target.closest('.a2-scroll, .a2-pills, .a2-toggles, .recharts-wrapper, .a2-qgrid, input, select') ? null : [t.clientX, t.clientY]; };
   const finish = e => {
     if (!touch.current) return;
     const t = e.changedTouches[0], dx = t.clientX - touch.current[0], dy = t.clientY - touch.current[1];
     touch.current = null;
     if (Math.abs(dx) < 80 || Math.abs(dx) < 2.5 * Math.abs(dy)) return;
-    const next = SECTIONS[SECTIONS.findIndex(s => s[0] === key) + (dx < 0 ? 1 : -1)];
-    if (next) open(next[0]);
+    step(dx < 0 ? 1 : -1);
   };
   if (!an) return <div className="a2" data-testid="analysis2"><ErrorBox error={error} retry={reload} />{!error && <Loading text="Analysis khul raha hai…" />}</div>;
   const at = SECTIONS.findIndex(s => s[0] === key);
@@ -118,7 +122,7 @@ export function AnalysisWorkspace({ id, state, onOpen, onSolutions, onRetry, ext
       <div className="a2-stage" key={key + (compare ? ':c' : '')} data-testid={'a2-section-' + key} onTouchStart={start} onTouchEnd={finish}>
         {compare && <CompareBody an={an} part={key} />}
         <Section an={an} id={id} onDrill={(title, ids) => setDrill({ title, ids })} onOpen={onOpen} go={open} board={board} toBoard={board ? toBoard : null} />
-        <Pager at={at} open={open} />
+        <Pager at={at} step={step} />
       </div>
       <nav className="a2-bar" aria-label="Analysis sections" data-testid="a2-bottom-bar">
         <div className="a2-mode" role="group" aria-label="Personal ya Comparative">

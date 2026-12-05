@@ -27,6 +27,7 @@
  min-height:48px;padding:0 22px;border-radius:999px;background:#FFFFFF;border:1px solid #E2E2E8;color:#0B0B0F;font-weight:700;box-shadow:0 1px 2px rgb(17 10 12 / .06)}
 :root .profile-library .test-library-card .test-card-actions .jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary):hover{background:#F6F6F8;border-color:#0B0B0F;color:#0B0B0F}
 .dark .profile-library .test-card-top .library-status::before{box-shadow:0 0 0 2px rgb(255 255 255 / .12)}
+:root.dark .library-tabs.mt-look.mt-look [role='tab'].jeelive-tab.mt-pill.mt-pill[data-state='active']{box-shadow:0 0 0 2px #FFFFFF,0 10px 24px -8px var(--mt-glow)}
 :root.dark .profile-library .test-library-card .test-card-actions .jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary){background:#1C1C22;border-color:#33333B;color:#FFFFFF}
 @media (max-width:640px){
  :root .library-tabs.mt-look.mt-look [role='tab'].jeelive-tab.mt-pill.mt-pill{min-height:56px;font-size:14px}

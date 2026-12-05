@@ -1,3 +1,12 @@
+## 2026-12-05: app look on the website (D1-D6) + SEO static gap DONE on the PREVIEW; the owner publishes
+- After publish, check on live: "/" raw HTML has canonical + og:url; an unknown URL in a plain browser ends with noindex;
+  /score-200, /exams/bitsat, Home Misfire, My Tests, a result's Report download card on a phone.
+- Real HTTP 404 needs an Emergent Worker change (deployer 2026-12-04); nothing in the app repo can do it.
+- Next look pockets, same rule (small, isolated): Rank page glossy tiles vs app_rank_* shots; Student Choice inner screens vs
+  app_student_choice / app_choice_chapters; Dream College meter (purple head, black body) once a student has a dream set.
+- Housekeeping, owner's word needed: ~790 old `tejas_isolated_book170_*` test DBs on the preview MongoDB (not the app's DB).
+
+
 ## 2026-12-05: plan/plan12.md (SEO seo2.pdf + Matched "PYQ = our database") on the PREVIEW; the owner publishes
 - P0: owner publishes. Then on live:
   - Within 15 minutes the 30 by-hand 2025 / 2026 PYQ "real papers" are set aside: `tejas_matched_papers` on=false, aside=database, and a `matched.pyq_to_database` audit. The deployer can read this.

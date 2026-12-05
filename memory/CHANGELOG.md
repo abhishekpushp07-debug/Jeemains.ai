@@ -1,3 +1,31 @@
+## 2026-12-04/05 (night): the website takes the Android app's look ("deep me mila le") + SEO static gap, on the PREVIEW
+- D6 light system `frontend/src/glow.css`: `.d6-edge` (two-colour edge) + `.d6-ray` (a light running round it, transform only) +
+  `.d6-face` (glossy sweep corner to corner); reduced motion stops the motion. Home All India Series card: pink-red -> amber edge.
+  Dark feature pages colour the body (`body:has(...)`) so no white strip shows under the phone tab bar.
+- D1 Score 200 hub (`features/score200/Score200Hub.js`, `parts.js` BitsatArt, `score200.css`): deep crimson page; WingFire,
+  Bloodline and a new BITSAT card (-> /exams/bitsat, "5 subjects", tests count when live) in the app's folder shape with the
+  track's edge and light; "N/24 done" chip from the additive `done` field of GET /api/score200/home (tejas/t200_student.py).
+- Inside Bloodline / WingFire: Why box, stats, info box and mock rows carry the track's two-colour edge and a glossy diagonal;
+  the NEXT UP row has a light sweep.
+- D2 BITSAT inside (`bitsat-look.css`, class `xb-bitsat` on the BITSAT hub / section / results pages only): navy page, aqua
+  accents, aqua->coral card edges, readable active pills, inputs. JEE Main unchanged.
+- D3 Home Misfire card (`components/home/MisfireCard.js`, `misfire.css` .mf-glow): red glossy face in a dark frame of bulbs that
+  light in turn, gold MISFIRE, "N OPEN" pill (now on phones too), white chips. Student Choice card keeps its own look.
+- D4 My Tests (`features/Profile.js`, `mytests-look.css`): tabs right under the header in the app's order Completed / In
+  progress / Saved as bright pills (pink / yellow / blue, two-colour edges, white count pill on the open one); default tab still
+  In progress; PIN notice, settings and Account delete moved below the list; attempt cards: status first with a dot, white pill.
+- D5 Result: "Report download" card above "ANALYSIS · 1 / 8" (crimson, gold double edge, PDF badge, India Gate lines, gold
+  button) using the existing /attempts/{id}/analysis/report.pdf (`components/analysis/ReportActions.js` useReportFiles /
+  ReportCard / ReportActions). Pager fix: quick double clicks on Pichhla / Agla (and swipes) are no longer lost.
+- SEO (agent's gap): `scripts/prerender.js` puts home's canonical + og:url in build/index.html and a tiny first script that, on
+  any address not among the 13 pages, removes them and adds noindex. Real 404: not possible from the app (deployer).
+- Tests: Score 200 walk 65/65; testing agent iteration_332 (66/66 UI, 8/8 SEO); d_look_reg.sh: analysis mobile 7/7, desktop
+  84/84, student Misfire 37/39 (only /api/dream 503 = bridge has no Rapid Fire service), Misfire empty 5/5, account 19/19.
+  Stale tests brought up to date: ui_student217 (gate step on demand, waits for the summary, OPEN pill on phones),
+  ui_analysis2_t1 (waterfall labels, "Class topper", file downloads), ui_cut210 OVERFLOW (clipped boxes), ui_t200_306.
+- Cleanup: 17 disposable test DBs from today's runs (QA users only) dropped; ~790 older ones left for the owner's word.
+
+
 ## 2026-12-04/05: plan/plan12.md on the PREVIEW (the owner publishes; nothing written to live by the builder)
 
 ### SEO, seo2.pdf only

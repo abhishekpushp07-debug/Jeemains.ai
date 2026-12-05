@@ -8,6 +8,8 @@
 
 ## ALWAYS ON (owner, 2026-12-01): skills in /app/memory/skills/ — read /app/memory/skills/HERE.md first; follow lean-context/SKILL.md in every task (code does the bulk work, the chat sees only results). Owner's Tribe bundle, 108/108 files verified.
 
+## Status — 2026-12-05: owner's words "app se tumhara look bahut alag hai. Sab theek kar do achhe se. Mila le, deep me mila le" (Bloodline, Wing Fire, BITSAT inside too; glossy diagonal light, complementary edges) -> the website follows the Android app's look (D1-D6) on the PREVIEW, plus the SEO agent's static canonical / noindex gap. Details: CHANGELOG 2026-12-04/05 (night); next: ROADMAP 2026-12-05.
+
 
 ## Status — 2026-12-01 (23:05 UTC): Android "App-first" (plan/plan.md Phase 1) + owner's one-tap switch BUILT on the PREVIEW; switch OFF there; NOT deployed. Signed-out Android phone/tablet: Home glimpse (no name), profile icon only, Home grid + AITS card open their pages, every other tap -> Play Store with no message (owner: "Rapid Fire jaisa"), direct links -> Play Store; signed-in, laptop, switch Off: website as before; iPhone/iPad Rapid Fire -> "Rapid Fire abhi sirf Android par hai.". Details: CHANGELOG 2026-12-01 23:05.
 

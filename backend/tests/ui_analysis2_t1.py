@@ -183,7 +183,7 @@ async def desktop(pw, w=1920, h=800):
             c = await page.locator('[data-testid^="a2-qs-row-"]').count()
             check(f'[{w}] qs filter {k} = {n}', c == n, c)
         heads = await page.locator('[data-testid="a2-qs-table"] thead th').all_inner_texts()
-        ti = next((i for i, x in enumerate(heads) if x.lower().startswith('topper')), None)
+        ti = next((i for i, x in enumerate(heads) if 'topper' in x.lower()), None)   # the column is called "Class topper"
         for qn in (5, 21):
             cells = await page.locator(f'[data-testid="a2-qs-row-{qn}"] td').all_inner_texts()
             check(f'[{w}] Q{qn} topper time is —', ti is not None and cells[ti].strip() == '—', [heads, cells])
@@ -250,17 +250,18 @@ async def desktop(pw, w=1920, h=800):
         await page.screenshot(path=f'{SS}/{w}_compare_user_qs.jpg', quality=40)
         # report + share
         await go(page, 'hero', '?a=overview')
-        async with page.expect_response(lambda r: 'report.pdf' in r.url, timeout=60000) as ri:
+        # what the student gets: the downloaded file itself (the routed response body is not kept by Playwright here)
+        async with page.expect_response(lambda r: 'report.pdf' in r.url, timeout=60000) as ri, page.expect_download(timeout=60000) as di:
             await page.click('[data-testid="a2-download-report"]')
-        r = await ri.value
-        body = await r.body()
-        check(f'[{w}] report pdf', r.status == 200 and body[:5] == b'%PDF-' and 'pdf' in r.headers.get('content-type', ''), [r.status, r.headers.get('content-type'), body[:8]])
+        r = await ri.value; d = await di.value
+        body = open(await d.path(), 'rb').read()
+        check(f'[{w}] report pdf', r.status == 200 and body[:5] == b'%PDF-' and d.suggested_filename.endswith('.pdf'), [r.status, d.suggested_filename, body[:8]])
         await page.wait_for_timeout(1000)
-        async with page.expect_response(lambda r: 'share.png' in r.url, timeout=60000) as ri:
+        async with page.expect_response(lambda r: 'share.png' in r.url, timeout=60000) as ri, page.expect_download(timeout=60000) as di:
             await page.click('[data-testid="a2-share-scorecard"]')
-        r = await ri.value
-        body = await r.body()
-        check(f'[{w}] share png', r.status == 200 and body[:4] == b'\x89PNG', [r.status, body[:8]])
+        r = await ri.value; d = await di.value
+        body = open(await d.path(), 'rb').read()
+        check(f'[{w}] share png', r.status == 200 and body[:4] == b'\x89PNG' and d.suggested_filename.endswith('.png'), [r.status, d.suggested_filename, body[:8]])
         await page.wait_for_timeout(1500)
     except Exception as e:
         check(f'[{w}] desktop flow exception', False, str(e)[:400])
@@ -296,7 +297,8 @@ async def mobile(pw, w=390, h=844):
         await page.wait_for_timeout(1500)
         await page.screenshot(path=f'{SS}/390_waterfall.jpg', quality=40)
         print('WF HTML', (await page.locator('[data-testid="a2-potential-waterfall"]').inner_html())[:300])
-        boxes = await page.evaluate("() => [...document.querySelectorAll('[data-testid=a2-potential-waterfall] .recharts-xAxis text, [data-testid=a2-potential-waterfall] .xAxis text')].map(t => {const b=t.getBoundingClientRect(); return [t.textContent, b.left, b.right]})")
+        # the x labels are the bottom row of the chart's svg text (newer recharts renamed the axis layer classes)
+        boxes = await page.evaluate("() => { const t = [...document.querySelectorAll('[data-testid=a2-potential-waterfall] svg text')].map(e => { const b = e.getBoundingClientRect(); return [e.textContent, b.left, b.right, Math.round(b.top)]; }); if (!t.length) return []; const y = Math.max(...t.map(x => x[3])); return t.filter(x => Math.abs(x[3] - y) <= 2).sort((a, b) => a[1] - b[1]).map(x => x.slice(0, 3)); }")
         print('WATERFALL TICKS', boxes)
         ovl = any(boxes[i][2] > boxes[i + 1][1] for i in range(len(boxes) - 1))
         check('[390] waterfall x labels do not overlap', boxes and not ovl, boxes)
