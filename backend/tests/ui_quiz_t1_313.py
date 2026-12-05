@@ -10,6 +10,7 @@ os.environ.setdefault('BRIDGE_OUT', '/tmp/uibridge309'); os.environ.setdefault('
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.async_api import async_playwright  # noqa: E402
 from ui_cut210 import BASE, RESULT, open_as, overflow, say  # noqa: E402
+from android_ua import as_android  # noqa: E402  (the Google Play contract is Android's since 5 Dec)
 
 PLAY = 'https://play.google.com/store/apps/details?id=com.emergent.jeelivemobile.kt2g15'
 SS = '/app/.screenshots/ui313_t1'; os.makedirs(SS, exist_ok=True)
@@ -25,6 +26,7 @@ GEO = """() => { const a = document.querySelector('[data-testid="bottom-tab-rapi
 async def phone(pw, width, reduce_first=False):
     tag = f'{width}px' + (' RM' if reduce_first else '')
     br, page, bad, logs = await open_as(pw, 'student', 'mob')
+    await as_android(page)
     asked = []
 
     async def play(route):
@@ -102,6 +104,7 @@ async def phone(pw, width, reduce_first=False):
 
 async def desk(pw):
     br, page, bad, logs = await open_as(pw, 'student', 'desk')
+    await as_android(page)
     try:
         await page.goto(BASE + '/home'); h = page.get_by_test_id('header-rapid-fire'); await h.wait_for(timeout=30000); await page.wait_for_timeout(800)
         d = await h.evaluate("e => {const i = e.querySelector('img'), b = i.getBoundingClientRect(); return {txt: e.innerText.trim(), orb: e.querySelectorAll('.quiz-orb').length, iw: b.width, ih: b.height, anim: getComputedStyle(i).animationName, href: e.getAttribute('href'), t: e.getAttribute('target')}}")

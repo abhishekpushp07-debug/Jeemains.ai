@@ -33,7 +33,8 @@ import { EmbargoedResult, DeletedResult } from '../components/results/EmbargoedR
 import { SolutionsPdf } from "../components/ReportButton";
 import {BitsatBranchView} from '../components/results/BitsatBranchView';
 import {useLearningMeters,JourneyView,ConfidenceView,HistoricalRankView} from '../components/results/LearningMeters';
-import { BarChart3,TrendingUp,Target,Trophy,BookOpen,Crosshair } from 'lucide-react';
+import { BarChart3,TrendingUp,Target,Trophy,BookOpen,Crosshair,Zap } from 'lucide-react';
+import { ARENA,IN_BROWSER } from '../lib/rapidFire';
 import { AiSolution, PeerQuestionStat } from '../components/results/AiSolution';
 import { useResultExtras } from '../components/results/useResultExtras';
 import { SeriesRankCard } from '../components/results/SeriesRankCard';
@@ -301,7 +302,7 @@ function ResultsView() {
         </section>
       )}
       {r.misfire&&<div className="result-misfire-card" data-testid="result-misfire-card"><Crosshair size={22}/><div><strong>Samajh gaya: <b data-testid="result-misfire-understood">{r.misfire.understood}</b> / <span data-testid="result-misfire-total">{r.misfire.total}</span></strong><p>Is mock ke sahi sawaal Misfire mein "Samajh gaya" mein chale gaye. Galat ya chhode sawaal waise hi khule hain.</p></div><Link className="btn btn-secondary" to="/misfire" data-testid="result-misfire-open">Misfire kholo</Link></div>}
-      <div className="results-review-shortcuts" data-testid="results-review-shortcuts"><p data-testid="results-attempt-immutable-notice"><ShieldCheck size={16}/> Your submitted answers are sealed. Review notes won’t change your score.</p></div>
+      <div className="results-review-shortcuts" data-testid="results-review-shortcuts"><p data-testid="results-attempt-immutable-notice"><ShieldCheck size={16}/> Your submitted answers are sealed. Review notes won’t change your score.</p>{IN_BROWSER&&<a className="btn btn-secondary" href={ARENA} aria-label="Revise in Rapid Fire: play in your browser" data-testid="results-rapid-fire"><Zap size={16}/>Revise in Rapid Fire</a>}</div>
       {r.questions.every(q=>q.solution_kind==='answer_key_only')&&<p className="results-key-notice" data-testid="results-answer-keys-only-disclosure">The source supplies official keys, not worked solutions. Saved owner or AI explanations appear in Solutions where available.</p>}
       {(view !== 'analysis' || !analysis.data || due) && <div className="results-summary" data-testid="results-summary-tiles">
         <div className="score-card feature-dark">

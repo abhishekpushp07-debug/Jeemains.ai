@@ -1,6 +1,6 @@
 // App-first glimpse (signed-out Android, owner's switch On): Home, Rank, the series page and the Home grid's pages open; on them any tap
 // on a card, tab or button goes straight to Google Play (like Rapid Fire), no message; only Back / Home stay. A paper, result or any
-// other page opened straight from a link goes straight to Google Play too. iPhone / iPad: Rapid Fire says "abhi sirf Android par".
+// other page opened straight from a link goes straight to Google Play too. iPhone / iPad: a Google Play badge says "app abhi sirf Android par" (Rapid Fire plays in the browser there).
 // Signed in, laptop, or switch Off: nothing here acts.
 import React,{lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {Navigate,useLocation,useNavigate} from 'react-router-dom';

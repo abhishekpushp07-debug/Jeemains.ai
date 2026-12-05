@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.async_api import async_playwright  # noqa: E402
 from ui_cut210 import BASE, RESULT, open_as, quiet, say  # noqa: E402
+from android_ua import as_android  # noqa: E402  (the Google Play contract is Android's since 5 Dec)
 
 SS = '/app/.screenshots/ui313'; os.makedirs(SS, exist_ok=True)
 ANGLE = """() => { const i = document.querySelector('[data-testid="bottom-tab-quiz-orb"] img'); const m = getComputedStyle(i).transform;
@@ -23,6 +24,7 @@ ANGLE = """() => { const i = document.querySelector('[data-testid="bottom-tab-qu
 async def phone(pw, width):
     tag = f'{width}px'
     br, page, bad, logs = await open_as(pw, 'student', 'mob')
+    await as_android(page)
     try:
         await page.set_viewport_size({'width': width, 'height': 780})
         await page.goto(BASE + '/home')
@@ -66,6 +68,7 @@ async def phone(pw, width):
 
 async def desk(pw):
     br, page, bad, logs = await open_as(pw, 'student', 'desk')
+    await as_android(page)
     try:
         await page.goto(BASE + '/home')
         await page.get_by_test_id('header-rapid-fire').wait_for(timeout=30000)

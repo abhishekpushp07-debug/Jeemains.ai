@@ -1,6 +1,9 @@
 import React from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {House,ChartNoAxesColumn,ClipboardList,Compass} from 'lucide-react';
+import {PLAY_STORE,rapidLink,rapidTitle} from '../lib/rapidFire';
+
+export {PLAY_STORE};
 
 const TABS=[
  {id:'home',to:'/home',label:'Home',Icon:House,match:p=>p==='/home'||/^\/(exams|series|sets|competitions)/.test(p)},
@@ -10,9 +13,7 @@ const TABS=[
  {id:'mission',to:'/mission',label:'Mission',Icon:Compass,match:p=>p.startsWith('/mission')},
 ];
 
-export const PLAY_STORE='https://play.google.com/store/apps/details?id=com.emergent.jeelivemobile.kt2g15';
-
-export const RapidFireMark=({className='',testId,label='Rapid Fire',orb=false})=><a href={PLAY_STORE} target="_blank" rel="noopener noreferrer" className={'rapid-fire-mark '+className} aria-label="Rapid Fire: JEELIVE.AI app on Google Play" title="Rapid Fire · app on Google Play" data-testid={testId}>{orb?<i className="quiz-orb" aria-hidden="true" data-testid="bottom-tab-quiz-orb"><img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/></i>:<img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/>}<span>{label}</span></a>;
+export const RapidFireMark=({className='',testId,label='Rapid Fire',orb=false})=><a {...rapidLink()} title={rapidTitle()} className={'rapid-fire-mark '+className} data-testid={testId}>{orb?<i className="quiz-orb" aria-hidden="true" data-testid="bottom-tab-quiz-orb"><img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/></i>:<img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/>}<span>{label}</span></a>;
 
 export const BottomTabs=({glimpse=false})=>{
  const {pathname}=useLocation();

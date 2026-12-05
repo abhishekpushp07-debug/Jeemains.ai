@@ -3,7 +3,8 @@ A  signed-out Android phone, switch On: / opens Home's glimpse (no name), only a
    Mission; the four practice cards and the series card open their pages; every click inside them goes to Google Play; any other page shows
    "Yeh JEELIVE app mein khulta hai"; Privacy / Delete account / login / signup work.
 T  Android tablet: the header's My Tests goes to Play Store.  S  signed-in Android: the full website; sign out brings the glimpse back.
-I  iPhone / iPad: website as today; Rapid Fire says "abhi sirf Android par hai".  D  laptop: unchanged.
+I  iPhone / iPad: website as today; Rapid Fire opens the browser Rapid Fire in the same tab (5 Dec), a Google Play badge says
+   "JEELIVE.AI app abhi sirf Android par hai."  D  laptop: unchanged.
 O  owner's switch in Super Admin turns it Off: Android and iPhone are as before at once.
 Run via tests/runners/af_ui.sh
 """
@@ -27,6 +28,8 @@ UA = {'android': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (K
       'desk': None}
 SIZE = {'android': (390, 844), 'tablet': (800, 1280), 'iphone': (390, 844), 'ipad': (820, 1180), 'desk': (1920, 800)}
 PLAY = 'play.google.com/store/apps/details'
+ARENA = 'https://jeelive-mobile.emergent.host/api/arena'
+APPLE_TITLE = 'JEELIVE.AI app abhi sirf Android par hai.'
 RESULT = []
 NOISE = ('/collect/v1/batch', '/master/exams', '/dream')
 
@@ -292,8 +295,20 @@ async def apple(pw, dev, want_card):
         await page.goto(BASE + '/'); await page.wait_for_timeout(2500)
         say(f'I: {dev} signed out: the website as today (landing, Log in)', not page.url.endswith('/home') and await T('public-header-login-link').count() == 1
             and await T('glimpse-header-profile').count() == 0, page.url)
+        badge = T('landing-play-badge')
+        await badge.scroll_into_view_if_needed()
+        if want_card:
+            await badge.click()
+            await T('apple-rapid-card').wait_for(timeout=5000)
+            say(f'I: {dev}: a Google Play badge -> "{APPLE_TITLE}"', (await T('apple-rapid-title').inner_text()).strip() == APPLE_TITLE and len(ctx.pages) == 1)
+            await page.screenshot(path=f'{SS}/{dev}_rapid_card.png')
+            await T('apple-rapid-close').click(); await page.wait_for_timeout(400)
+            say(f'I: {dev}: the card closes, page as it was', await T('apple-rapid-card').count() == 0 and not page.url.endswith('/home'))
+        else:
+            await to_play(ctx, page, badge, f'O: switch Off: {dev} Play badge opens Play Store as before')
         await br.close()
         br, ctx, page, bad, logs, calls = await open_dev(pw, dev, 'student')
+        await page.route(ARENA + '**', lambda r: r.fulfill(status=200, body='<html><body>ARENA</body></html>', content_type='text/html'))
         T = page.get_by_test_id
         await page.goto(BASE + '/home'); await T('home-greeting').wait_for(timeout=30000); await page.wait_for_timeout(800)
         mark = None
@@ -301,18 +316,14 @@ async def apple(pw, dev, want_card):
             if await T(tid).count() and await T(tid).first.is_visible():
                 mark = T(tid).first; break
         say(f'I: {dev}: a Rapid Fire mark is on screen', mark is not None)
+        attrs = (await mark.get_attribute('href'), await mark.get_attribute('target'))
+        say(f'I: {dev}: Rapid Fire is a same-tab link to the browser Rapid Fire', attrs == (ARENA, None), attrs)
+        await mark.click(); await page.wait_for_url(ARENA + '**', timeout=10000)
+        say(f'I: {dev}: Rapid Fire opens the browser Rapid Fire, no card, no new tab', page.url.startswith(ARENA) and len(ctx.pages) == 1)
         if want_card:
-            await mark.click()
-            await T('apple-rapid-card').wait_for(timeout=5000)
-            say(f'I: {dev}: Rapid Fire -> "Rapid Fire abhi sirf Android par hai."', (await T('apple-rapid-title').inner_text()).strip() == 'Rapid Fire abhi sirf Android par hai.'
-                and len(ctx.pages) == 1)
-            await page.screenshot(path=f'{SS}/{dev}_rapid_card.png')
-            await T('apple-rapid-close').click(); await page.wait_for_timeout(400)
-            say(f'I: {dev}: the card closes, page as it was', await T('apple-rapid-card').count() == 0 and page.url.endswith('/home'))
+            await page.goto(BASE + '/home'); await T('home-greeting').wait_for(timeout=30000)
             await T('exam-home-exam-card-jee-main').click(); await page.wait_for_url('**/exams/jee-main/pyq', timeout=10000)
             say(f'I: {dev}: the rest of the website as today', page.url.endswith('/exams/jee-main/pyq'))
-        else:
-            await to_play(ctx, page, mark, f'O: switch Off: {dev} Rapid Fire opens Play Store as before')
     finally:
         await br.close()
 

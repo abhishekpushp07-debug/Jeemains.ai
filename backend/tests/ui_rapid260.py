@@ -10,6 +10,7 @@ os.environ.setdefault('BRIDGE_OUT', '/tmp/uibridge260'); os.environ.setdefault('
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.async_api import async_playwright  # noqa: E402
 from ui_cut210 import open_as, overflow, BASE, say, RESULT  # noqa: E402
+from android_ua import as_android  # noqa: E402  (the Google Play contract is Android's since 5 Dec)
 
 PLAY = 'https://play.google.com/store/apps/details?id=com.emergent.jeelivemobile.kt2g15'
 SS = '/app/.screenshots/ui260'; os.makedirs(SS, exist_ok=True)
@@ -20,6 +21,7 @@ HEADER = ['header-nav-home', 'header-nav-rank', 'header-my-tests', 'header-nav-m
 
 async def walk(pw, size):
     br, page, bad, logs = await open_as(pw, 'hero', size)
+    await as_android(page)
     asked = []
 
     async def play(route):
