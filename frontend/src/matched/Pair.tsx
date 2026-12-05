@@ -6,6 +6,7 @@ import { GlossTabs } from "@/src/components/GlossTabs";
 import { colors } from "@/src/theme";
 import type { MatchedItem } from "./api";
 import { QuestionBlock } from "./QuestionBlock";
+import { Places } from "./Places";
 import { BOX, FLAME, Ribbon, SUN, Seal, SideHead, cardStyles, kept } from "./parts";
 
 type Tab = "question" | "solution";
@@ -24,10 +25,11 @@ export const Pair = memo(function Pair({ it, k, width, year, where }: { it: Matc
         <QuestionBlock side={it.jee} width={inner} testID={`${id}-jee`} open={open} paper={colors.custom_flameSoft} />
       </View>
       {it.ours.map((o, j) => <React.Fragment key={j}>
-        <Seal tag={o.tag} testID={`${id}-ours-${j}-tag`} />
+        <Seal tag={o.tag} score={o.score} testID={`${id}-ours-${j}-tag`} />
         <View style={[cardStyles.panel, cardStyles.ours]}>
           <SideHead label="HAMARA QUESTION" tint={colors.custom_goldDeep} detail={o.source} testID={`${id}-ours-${j}-source`} />
           <QuestionBlock side={o} width={inner} testID={`${id}-ours-${j}`} open={open} paper={colors.custom_goldSoft} />
+          <Places places={o.locations} testID={`${id}-ours-${j}-places`} />
         </View>
       </React.Fragment>)}
     </View>

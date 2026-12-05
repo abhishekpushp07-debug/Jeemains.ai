@@ -22,6 +22,7 @@ import { MockRow, mockOver, useMocks } from "@/src/misfire/mock/store";
 import { useSendWaiting } from "@/src/misfire/mock/marking";
 import { useSearchTrack } from "@/src/searchTrack";
 import { PillRow } from "@/src/misfire/parts";
+import { OFFLINE, kindChips, readKindCounts, siteKind, uncountedKinds } from "@/src/mytests/kinds";
 
 type Tab = "progress" | "saved" | "completed";
 const TABS: Tab[] = ["completed", "progress", "saved"];
@@ -36,13 +37,13 @@ const STATUS_LABEL: Record<string, string> = {
 };
 // The kind of paper after the exam's name ("JEE Main · Shift paper"); an ordinary paper shows the exam alone.
 const KIND_WORD: Record<string, string> = { misfire: "Misfire Mock", shift: "Shift paper", matched: "Matched", high_chance: "High chance", choice: "Student Choice" };
-// The kinds a student can narrow the list to (the website's test_kind on each row; "mock" = an Offline Misfire made on
-// this phone). A kind the app does not know yet keeps its own word; a row without one is "Baaki".
+// The kinds a student can narrow the list to (the website's test_kind on each row: "mock" = the owner's mocks; "offline" =
+// an Offline Misfire made on this phone). A kind the app does not know yet keeps its own word; a row without one is "Baaki".
 const KIND_LABEL: Record<string, string> = {
   chapter: "Chapter-wise", pyq: "PYQ", series: "AITS", choice: "Student Choice", high_chance: "High chance", matched: "Matched",
-  shift: "Shift paper", misfire: "Misfire Mock", mock: "Offline Misfire", full: "Full mock",
+  shift: "Shift paper", misfire: "Misfire Mock", mock: "Mocks", [OFFLINE]: "Offline Misfire", full: "Full mock", score200: "Score 200",
 };
-const kindOf = (it: any) => (it.kind === "mock" ? "mock" : typeof it.test_kind === "string" && it.test_kind ? it.test_kind : "other");
+const kindOf = (it: any) => (it.kind === "mock" ? OFFLINE : typeof it.test_kind === "string" && it.test_kind ? it.test_kind : "other");
 const kindLabel = (k: string) => KIND_LABEL[k] || (k === "other" ? "Baaki" : k.replace(/_/g, " ").replace(/^./, c => c.toUpperCase()));
 // Kept at module level so returning to this tab restores the same view.
 const memo = { tab: "completed" as Tab, q: "", exam: "", kind: "" };
@@ -119,8 +120,17 @@ export default function MyTests() {
     const t = setTimeout(() => setQuery(q.trim()), 300);
     return () => clearTimeout(t);
   }, [q]);
-  const search = new URLSearchParams({ tab, page: "1", q: query, status: "all", exam }).toString();
+  const base = new URLSearchParams({ tab, page: "1", q: query, status: "all", exam }).toString();
+  // The website's numbers for these filters, kept from its last answer for them: with them, a chip it counted opens the
+  // website's own narrowed list (kind=), so "Chapter-wise 5" shows those 5 even past the first page.
+  const [counted, setCounted] = useState<{ key: string; kc: Record<string, number> } | null>(null);
+  const known = counted?.key === base ? counted.kc : null;
+  const search = tab !== "saved" && siteKind(kind, known) ? `${base}&kind=${kind}` : base;
   const list = useCached<any>(user ? `u.${user.id}.tests.${search}` : null, (signal) => api("/my/tests?" + search, { signal }));
+  const kcNow = tab === "saved" ? null : readKindCounts(list.data);
+  const kcText = kcNow ? JSON.stringify(kcNow) : "";
+  useEffect(() => { if (kcText) setCounted({ key: base, kc: JSON.parse(kcText) }); }, [base, kcText]);
+  const kc = kcNow || known;
   useSearchTrack("my_tests", query, list.data ? (list.data.items || []).length : null);
   useListFocus(list.revalidate);
   // Exam filters follow the website's exam list, so attempts of a newly added exam can be filtered too.
@@ -148,7 +158,9 @@ export default function MyTests() {
     const page = extra.page + 1, key = search;
     setMore({ ...extra, busy: true });
     try {
-      const d = await api<any>("/my/tests?" + new URLSearchParams({ tab, page: String(page), q: query, status: "all", exam }).toString());
+      const next = new URLSearchParams(search);
+      next.set("page", String(page));
+      const d = await api<any>("/my/tests?" + next.toString());
       setMore(m => (m.key === key ? { key, items: [...m.items, ...(d?.items ?? [])], page } : m));
     } catch (e: any) {
       setMore(m => (m.key === key ? { ...m, busy: false, error: e.message } : m));
@@ -159,7 +171,14 @@ export default function MyTests() {
   const all = withMocks(rows, mine);
   // The kinds of paper in the list so far, for the row of kind filters (only when there is more than one, or one is chosen).
   const kinds = all.reduce((m: Map<string, number>, it: any) => m.set(kindOf(it), (m.get(kindOf(it)) || 0) + 1), new Map<string, number>());
-  const items = kind ? all.filter((it: any) => kindOf(it) === kind) : all;
+  // Saved has no kind chips: a kind chosen on Completed or In progress never hides a saved paper.
+  const items = kind && tab !== "saved" ? all.filter((it: any) => kindOf(it) === kind) : all;
+  // The row of kind chips: the website's numbers when it sends them, else counted from the rows on the phone (as before).
+  // Kinds the website does not count ("Baaki") are kept from the whole list while one of its narrowed lists is open.
+  const [others, setOthers] = useState({ key: "", list: "" });
+  const othersNow = search === base && list.data ? uncountedKinds([...kinds.keys()]).join("|") : null;
+  useEffect(() => { if (othersNow !== null) setOthers({ key: base, list: othersNow }); }, [base, othersNow]);
+  const chipRow = kindChips(kind, kc, kinds, mine.length, all.length, others.key === base && others.list ? others.list.split("|") : []);
   const local = { completed: mocks.filter(mockOver).length, progress: mocks.filter(m => !mockOver(m)).length, saved: 0 };
 
   const choose = (item: any) => setSelected((o) => (o.some((x) => x.id === item.id) ? o.filter((x) => x.id !== item.id) : o.length < 2 ? [...o, item] : o));
@@ -249,9 +268,9 @@ export default function MyTests() {
       </View>
       <View testID="my-tests-exam-filters" style={styles.filters}>
         <RedTabs prefix="my-tests-exam" value={exam} onChange={(k) => { if (k !== exam) setSelected([]); setExam(k); }} items={examTabs} />
-        {tab !== "saved" && (kinds.size > 1 || kind) ? <View testID="my-tests-kinds" style={{ marginTop: space.sm }}>
+        {tab !== "saved" && chipRow.show ? <View testID="my-tests-kinds" style={{ marginTop: space.sm }}>
           <PillRow prefix="my-tests-kind" value={kind} onChange={(k) => { if (k !== kind) setSelected([]); setKind(k); }}
-            items={[{ key: "", label: "Sab", count: all.length }, ...(kind ? [kind] : []).concat([...kinds.keys()].filter(k => k !== kind)).map(k => ({ key: k, label: kindLabel(k), count: kinds.get(k) || 0 }))]} />
+            items={[{ key: "", label: "Sab", count: chipRow.all }, ...chipRow.chips.map(c => ({ key: c.key, label: kindLabel(c.key), count: c.count }))]} />
         </View> : null}
       </View>
       {selected.length > 0 ? (

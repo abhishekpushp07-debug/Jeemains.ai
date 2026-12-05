@@ -44,13 +44,15 @@ export function SideHead({ label, tint, detail, tag, testID }: { label: string; 
   </View>;
 }
 
-/** Between the JEE question and ours when both are on the card together: how close the match is ("SAME CONCEPT"). */
-export function Seal({ tag, testID }: { tag?: string; testID?: string }) {
+/** Between the JEE question and ours when both are on the card together: how close the match is ("SAME CONCEPT"), and
+ *  the website's score when it sent one ("TWIN · 92%"). */
+export function Seal({ tag, score, testID }: { tag?: string; score?: number | null; testID?: string }) {
+  const pct = typeof score === "number" && Number.isFinite(score) && score >= 0 && score <= 100 ? ` · ${Math.round(score)}%` : "";
   return <View style={styles.join}>
     <View style={styles.rule} />
     <View style={styles.joint}>
       <Glyph name="compare-horizontal" size={13} color={INK} stroke={2.2} />
-      <T testID={testID} w="heavy" size={10} color={INK} style={styles.tagText} numberOfLines={1}>{(tag || "Matched").toUpperCase()}</T>
+      <T testID={testID} w="heavy" size={10} color={INK} style={styles.tagText} numberOfLines={1}>{(tag || "Matched").toUpperCase() + pct}</T>
     </View>
     <View style={styles.rule} />
   </View>;

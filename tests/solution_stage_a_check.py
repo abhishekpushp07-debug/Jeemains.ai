@@ -10,8 +10,9 @@
 #   S. 00:00                                      -> the light status read, then the submit with {"auto": true}.
 #   N. 00:00 but the website says not_yet_ended   -> no submit, the clock to its end time, the paper continues.
 #   M. The student's Submit                       -> {"manual": true}.
-import asyncio, json, os, re, time
+import asyncio, json, os, re, sys, time
 from playwright.async_api import async_playwright
+WIDTH = int(sys.argv[1]) if len(sys.argv) > 1 else 390  # python3 tests/solution_stage_a_check.py [390|340]
 
 def env(k):
     for line in open("/app/frontend/.env"):
@@ -151,7 +152,7 @@ async def main():
     errors = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
-        ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        ctx = await b.new_context(viewport={"width": WIDTH, "height": 844}, device_scale_factor=2)
         async def jl(route):
             r = route.request
             if r.method != "GET" and "/api/jl/auth" not in r.url:
@@ -230,11 +231,11 @@ async def main():
         check("O: then saved, the sentence gone", await wait_for(lambda: _has_text(page, "player-save-label", "Saved"), 8) and not await visible(page, "player-error"))
         await page.close()
 
-        # S. 00:00 really over: the light status, then {"auto": true}.
-        S = Paper("fx-sa-s", 8)
+        # S. 00:00 really over: the light status, then {"auto": true}. 25 s: room for a slow page load before 00:00.
+        S = Paper("fx-sa-s", 25)
         page = await open_paper(ctx, S, errors)
         gets = S.count("get")
-        check("S: the submit goes after 00:00", await wait_for(soon(lambda: S.count("submit") == 1), 30), S.log)
+        check("S: the submit goes after 00:00", await wait_for(soon(lambda: S.count("submit") == 1), 50), S.log)
         kinds = [k for k, _ in S.log]
         at = kinds.index("submit") if "submit" in kinds else 0
         check("S: the light status was read right before it", at > 0 and kinds[at - 1] == "status", kinds)

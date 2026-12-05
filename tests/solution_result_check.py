@@ -1,8 +1,9 @@
 # Solution pocket 17 (4 Dec 2026): the result marks the questions whose solution was opened during the paper. Read-only:
 # a real submitted High Chance result of TEST 9000004282 (46fc90a3…) is read from the website; inside this check only,
 # its reply gets the website's new fields (pack v7 §2.9, sample 19) on question 1. A second look without them: nothing new.
-import asyncio, json, os, time
+import asyncio, json, os, sys, time
 from playwright.async_api import async_playwright
+WIDTH = int(sys.argv[1]) if len(sys.argv) > 1 else 390  # python3 tests/solution_result_check.py [390|340]
 
 def env(k):
     for line in open("/app/frontend/.env"):
@@ -46,7 +47,7 @@ async def main():
     os.makedirs(OUT, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
-        ctx = await b.new_context(viewport={"width": 390, "height": 844})
+        ctx = await b.new_context(viewport={"width": WIDTH, "height": 844})
         async def jl(route):
             r = route.request
             if r.method != "GET" and "/api/jl/auth" not in r.url and "/solution-open" not in r.url:

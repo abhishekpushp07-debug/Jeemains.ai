@@ -1837,3 +1837,13 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - Matched: only 2027 and later shifts count as real papers (backend guard); 2025/2026 PYQs never shown as a real paper.
 - For the website: plan/website_message_v9.md + plan/screens_for_website_5dec/ (preview screenshots, not a real phone).
 
+
+
+## 5 Dec 2026 (d) — plan.md Phase 1 done (preview): Matched new look, My Tests counts, screenshots page, live check
+- Matched: the website's headline on a shift's top card; up to 4 matches per JEE question in the website's order, named with the score ("TWIN · 92%", name only without a score); under each match a read-only "Yeh sawaal yahan bhi hai" list (section + label, oldest first, a place once; tapping opens nothing; 2025/2026 PYQs appear only here). Old shifts unchanged.
+- My Tests: every kind chip carries the website's number; "Score 200" chip; a chip opens the website's own narrowed list (so "Chapter-wise 5" shows those 5 past the first page); Offline Misfire counted on the phone; a website without counts keeps the old row.
+- Owner's preview only: /api/preview/shots, the 20 screenshots for the website, each with "Save karein" (404 for students).
+- Live (TEST accounts only): Solution button from the start reply, open/close, 10-minute end, clock stop, result marks; chapter-wise Start/Resume/Result; Score 200 tags on both servers; kind_counts. Reply for the website: plan/website_message_v10.md.
+- Files: backend/matched.py, backend/preview_shots.py (new), backend/server.py; frontend src/matched/{api.ts,MatchedCard.tsx,parts.tsx,Pair.tsx,Places.tsx(new)}, app/matched/[id].tsx, src/mytests/kinds.ts (new), app/(tabs)/tests.tsx.
+- Still open: 00:00 auto-submit on the live website (needs a short TEST paper); a real 2027 shift; a real AI solution sample; Phase 2 build + phone QA.
+

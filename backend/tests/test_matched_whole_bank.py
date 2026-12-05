@@ -47,7 +47,7 @@ def test_future_fields_do_not_reach_old_phones():
     s = matched.shape_shift(DOC)
     for it in s["items"]:
         for o in it["ours"]:
-            assert set(o) == {"text", "options", "images", "correct", "answer", "solution", "solution_images", "source", "tag", "qid"}
+            assert set(o) == {"text", "options", "images", "correct", "answer", "solution", "solution_images", "source", "tag", "qid", "score", "locations"}
 
 
 if __name__ == "__main__":

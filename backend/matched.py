@@ -45,6 +45,11 @@ DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SUBJECTS = ("Physics", "Chemistry", "Mathematics")
 LETTERS = "ABCDEF"
 MAX_SHIFTS, MAX_ITEMS, MAX_OURS, MAX_OPTIONS, MAX_IMAGES = 200, 150, 4, 6, 6
+
+# Where else one of our questions appears in the app (the website's `locations`, 5 Dec 2026): its section, one of these
+# fixed names, and its label ("AITS Mock 12 · Q 5"). A place in any other section, or without a label, is left out.
+SECTIONS = ("AITS", "PYQ", "High Chance", "Chapter-wise", "Bloodline", "Wing Fire", "Mocks")
+MAX_PLACES = 20
 # Matched mocks (the owner, 30 Nov 2026): several shifts' matched questions in one paper, 75 at most, 25 a subject at most.
 MOCK_QUESTIONS, MOCK_PER_SUBJECT, MAX_MOCKS, MAX_MOCK_SHIFTS = 75, 25, 100, 40
 MOCK_TENTHS = {"Physics": 24, "Chemistry": 16, "Mathematics": 32}  # minutes a question, in tenths
@@ -98,6 +103,30 @@ def _right(value, count: int):
     return place if 0 <= place < count else None
 
 
+def _score(value):
+    """How close a match is, as the website scores it (0-100), in whole numbers, halves up as on the website: 92.4 -> 92,
+    92.5 -> 93. None when it sent none, or anything that is not a number from 0 to 100: the name is then shown alone."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 100:
+        return None
+    return int(value + 0.5)
+
+
+def _places(value) -> list:
+    """Every place this question of ours appears in (the website's `locations`), in the website's order (oldest first):
+    {section, label}, the same place once. Only read on the phone: no paper is opened from it."""
+    out, seen = [], set()
+    for row in value if isinstance(value, list) else []:
+        section = row.get("section") if isinstance(row, dict) else None
+        label = _text(row.get("label"), 80) if section in SECTIONS else ""
+        if not label or (section, label) in seen:
+            continue
+        seen.add((section, label))
+        out.append({"section": section, "label": label})
+        if len(out) == MAX_PLACES:
+            break
+    return out
+
+
 def _side(value, ours: bool = False):
     """One question (the JEE one, or one of ours): its words, options and pictures, and its solution when given (which
     option is right, the answer in words, the worked solution and its pictures). None when there is nothing to show."""
@@ -110,7 +139,8 @@ def _side(value, ours: bool = False):
     if not side["text"] and not side["images"]:
         return None
     if ours:  # `qid` = this question's id inside the shift's real paper: the player finds the JEE question it matched by it
-        side.update(source=_text(value.get("source"), 80), tag=_text(value.get("tag"), 40), qid=_id(value.get("question_id")))
+        side.update(source=_text(value.get("source"), 80), tag=_text(value.get("tag"), 40), qid=_id(value.get("question_id")),
+                    score=_score(value.get("score")), locations=_places(value.get("locations")))
     return side
 
 
@@ -119,7 +149,9 @@ def shape_item(row):
     if not isinstance(row, dict):
         return None
     jee, ours = _side(row.get("jee")), row.get("ours")
-    ours = [s for s in (_side(o, True) for o in (ours if isinstance(ours, list) else [ours])[:MAX_OURS]) if s]
+    # The first MAX_OURS good ones in the website's order: an empty match among them does not push a good fifth out.
+    good = (s for s in (_side(o, True) for o in (ours if isinstance(ours, list) else [ours])) if s)
+    ours = [s for _, s in zip(range(MAX_OURS), good)]
     if not jee or not ours:
         return None
     return {"n": _number(row.get("n"), 300), "subject": row.get("subject") if row.get("subject") in SUBJECTS else "",
@@ -141,7 +173,9 @@ def shape_shift(doc):
     asked, stamp, paper = _number(doc.get("asked"), 300), doc.get("updated_at"), _id(doc.get("paper_id"))
     # The real paper on the website ("Attempt all matched") and how many of ours are in it; "" and 0 until it is attached.
     in_paper = len({o["qid"] for i in items for o in i["ours"] if o["qid"]}) if paper else 0
+    # The website's own line for a shift matched from its whole database (5 Dec 2026), "" for one published the old way.
     return {"id": sid, "day": sid[:10], "shift": int(sid[-1]), "asked": asked if asked and asked >= len(items) else None, "matched": len(items),
+            "headline": _text(doc.get("headline"), 160),
             "paper_id": paper if in_paper else "", "paper_questions": in_paper,
             "subjects": [{"name": s, "n": n} for s in SUBJECTS if (n := sum(1 for i in items if i["subject"] == s))],
             "updated_at": int(stamp) if isinstance(stamp, (int, float)) and not isinstance(stamp, bool) and stamp > 0 else 0, "items": items}
@@ -369,7 +403,7 @@ async def watch_series(db, client):
 
 # ---- The website's shifts, copied here ------------------------------------------------------------------------------
 SITE_PATH = "matched"
-SITE_FIELDS = ("asked", "updated_at", "paper_id", "items")
+SITE_FIELDS = ("asked", "updated_at", "paper_id", "items", "headline")
 SITE_EVERY, SITE_RECHECK, SITE_BATCH = 120, 600, 20
 
 

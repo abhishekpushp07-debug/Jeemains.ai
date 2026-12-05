@@ -49,8 +49,8 @@ def test_old_phones_still_get_only_todays_fields(monkeypatch):
     db = Db()
     asyncio.run(matched.sync_site(db, None))
     sent = matched.shape_shift(copy.deepcopy(db.matched_shifts.docs[S1]))
-    for o in sent["items"][0]["ours"]:
-        assert set(o) == {"text", "options", "images", "correct", "answer", "solution", "solution_images", "source", "tag", "qid"}
+    for o in sent["items"][0]["ours"]:  # today's fields, the score and the places (5 Dec 2026): an old phone does not read them
+        assert set(o) == {"text", "options", "images", "correct", "answer", "solution", "solution_images", "source", "tag", "qid", "score", "locations"}
     assert [o["source"] for o in sent["items"][0]["ours"]] == ["Wing Fire · Mock 7 · Q 12"] * 2
     assert "bank_id" not in sent["items"][0]["jee"]
 

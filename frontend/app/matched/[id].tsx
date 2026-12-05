@@ -50,7 +50,7 @@ export default function MatchedShiftScreen() {
         ListHeaderComponent={<View style={{ gap: space.md }}>
           <ErrorBox testID="matched-shift-error" error={res.error} retry={res.reload} />
           {!d && !res.error ? <View testID="matched-shift-loading" style={{ gap: space.md }}><Skeleton h={96} /><Skeleton h={220} /></View> : null}
-          {d ? <AttemptCard matched={d.matched} asked={d.asked} year={year} questions={d.paper_id ? d.paper_questions || 0 : 0}
+          {d ? <AttemptCard matched={d.matched} asked={d.asked} year={year} questions={d.paper_id ? d.paper_questions || 0 : 0} headline={d.headline}
             note={user ? "Hamare woh sawaal jo JEE Main mein match hue, ek paper mein.\nTimer, result, analysis aur solutions: har paper ki tarah."
               : "Dekhna sabke liye khula hai.\nPaper attempt karne ke liye free account banao."}
             onAttempt={() => (user ? router.push(`/set/${d.paper_id}`) : setAsking(true))} /> : null}

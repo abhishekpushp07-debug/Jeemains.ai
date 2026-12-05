@@ -41,7 +41,8 @@ def test_high_chance_paper_shows_its_concept():
 
 def test_a_matched_shift_comes_through_with_ours_under_it():
     data = namuna("07_matched_shift.json")
-    shift = matched.shape_shift({"_id": data["id"], **{k: data[k] for k in matched.SITE_FIELDS}})
+    # As sync_site copies it: a field the website does not send (this older sample has no headline) is None.
+    shift = matched.shape_shift({"_id": data["id"], **{k: data.get(k) for k in matched.SITE_FIELDS}})
     assert shift["id"] == "2027-01-22-s1" and shift["day"] == "2027-01-22" and shift["shift"] == 1 and shift["asked"] == 12 and shift["matched"] == 1
     item = shift["items"][0]
     assert item["n"] == 2 and item["subject"] == "Mathematics" and item["chapter"] == "Matrices"

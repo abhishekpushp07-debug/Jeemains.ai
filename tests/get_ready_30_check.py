@@ -84,7 +84,12 @@ async def main():
         s, t = await seconds(page), time.time()
         want = max(0, -(-(45 - (t - P.started_at)) // 1.5))
         check("auto: reopened late shows the same moment's number", abs(s - want) <= 1, (s, want, round(t - P.started_at, 1)))
-        check("auto: the paper opens by itself at 45 s", await wait_for(lambda: visible(page, "player-option-A"), 20))
+        opened_ok = await wait_for(lambda: visible(page, "player-option-A"), 20)
+        if not opened_ok:  # what the page was doing: is it alive, seen as visible, what does the wait show
+            diag = await page.evaluate("() => [document.visibilityState, document.hasFocus(), Math.round(performance.now()), (document.querySelector('[data-testid=\"get-ready-seconds\"]') || {}).innerText]")
+            await page.screenshot(path=f"/tmp/get_ready_30_auto_fail_{WIDTH}.png")
+            print("AUTO DIAG", diag, P.kinds(), round(time.time() - P.started_at, 1), flush=True)
+        check("auto: the paper opens by itself at 45 s", opened_ok)
         opened = time.time()
         check("auto: the app sent begin once, about 45 s in, before the website's 60", P.count("begin") == 1 and opened - P.started_at < 52, (P.kinds(), round(opened - P.started_at, 1)))
         check("auto: the paper's clock runs after it", await wait_for(lambda: visible(page, "player-timer"), 8))

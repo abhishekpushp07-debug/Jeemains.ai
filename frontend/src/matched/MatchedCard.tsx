@@ -103,10 +103,11 @@ export function MatchedHero({ total, shifts }: { total: number; shifts: number }
 /**
  * A shift's top card: how many of its questions matched ours, and the way into the shift's real paper on jeelive.ai
  * ("Attempt all matched"). `questions` = how many of ours are in that paper (0 = no paper is attached to the shift yet);
- * `note` = the line above the button.
+ * `note` = the line above the button; `headline` = the website's own line for the shift (a shift matched from its whole
+ * database), under the count; a shift published the old way has none and its card is as before.
  */
-export function AttemptCard({ matched, asked, year, questions, note, onAttempt }: {
-  matched: number; asked: number | null; year: string; questions: number; note: string; onAttempt: () => void;
+export function AttemptCard({ matched, asked, year, questions, note, onAttempt, headline }: {
+  matched: number; asked: number | null; year: string; questions: number; note: string; onAttempt: () => void; headline?: string;
 }) {
   return <Shine radius={24} {...matchedShine} sparkles={3} backdrop={<MatchedBackdrop />} face={styles.attempt}>
     <Fireworks testID="matched-shift-fireworks" />
@@ -126,6 +127,7 @@ export function AttemptCard({ matched, asked, year, questions, note, onAttempt }
       </View>
       <Cup testID="matched-shift-cup" size={156} lift={12} />
     </View>
+    {typeof headline === "string" && headline.trim() ? <T testID="matched-shift-headline" w="bold" size={14} color={INK} style={styles.headline}>{headline.trim()}</T> : null}
     {questions ? <>
       <View testID="matched-attempt-facts" style={styles.facts}>
         <View style={styles.fact}><T testID="matched-attempt-questions" w="heavy" size={20} color={INK}>{questions}</T><T size={11} color={INK}>{questions === 1 ? "question" : "questions"}</T></View>
@@ -146,6 +148,7 @@ const styles = StyleSheet.create({
   countLine: { flexShrink: 1, lineHeight: 19 },
   chipLeft: { alignSelf: "flex-start", marginBottom: 4 },
   note: { textAlign: "center", lineHeight: 18 },
+  headline: { lineHeight: 20, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.custom_matchedLine, backgroundColor: colors.custom_matchedGlass },
   track: { height: 8, borderRadius: 4, marginTop: 6, overflow: "hidden", backgroundColor: colors.custom_matchedTrack },
   fill: { height: 8, borderRadius: 4, backgroundColor: INK },
   // 17 inside the 3-point running edge: the same 20 from the card's outer edge as the All India card it replaces.

@@ -98,7 +98,8 @@ def test_a_shift_is_copied_and_read_again_only_when_the_website_changed_it(monke
     doc = db.matched_shifts.docs[S1]
     assert doc["source"] == "website" and doc["published"] is True and "sample" not in doc
     assert (doc["asked"], doc["updated_at"], doc["paper_id"], len(doc["items"])) == (75, 5, "paper-0001", 1)
-    assert set(doc) == {"_id", "asked", "updated_at", "paper_id", "items", "published", "source", "synced_at"}  # nothing else is kept
+    # nothing else is kept (the headline since 5 Dec 2026: None when the website sends none)
+    assert set(doc) == {"_id", "asked", "updated_at", "paper_id", "items", "headline", "published", "source", "synced_at"}
     assert S2 not in db.matched_shifts.docs and "not-a-shift" not in db.matched_shifts.docs
     assert matched.shape_shift(doc)["paper_questions"] == 1  # what students then get: the paper, with one of ours in it
 

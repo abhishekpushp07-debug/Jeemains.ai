@@ -6,11 +6,16 @@ import { storage } from "@/src/utils/storage";
 export type Picture = { url: string; w: number | null; h: number | null };
 /** One question as it was supplied: words (maths in $…$), options, pictures; and its solution when given: the place of the
  *  right option (from 0), the answer in words, the worked solution and its pictures. On one of ours, `qid` = its id in the
- *  shift's real paper. */
-export type Side = { text: string; options: string[]; images: Picture[]; correct: number | null; answer: string; solution: string; solution_images: Picture[]; source?: string; tag?: string; qid?: string };
+ *  shift's real paper; `score` = how close the match is (0-100, whole numbers), null when the website sent none;
+ *  `locations` = every place this question of ours appears in the app, oldest first (only read: nothing opens from it). */
+export type Side = { text: string; options: string[]; images: Picture[]; correct: number | null; answer: string; solution: string; solution_images: Picture[]; source?: string; tag?: string; qid?: string; score?: number | null; locations?: Place[] };
+/** A place one of our questions appears in: its section (AITS, PYQ, High Chance, Chapter-wise, Bloodline, Wing Fire, Mocks)
+ *  and its label ("AITS Mock 12 · Q 5"). */
+export type Place = { section: string; label: string };
 export type MatchedItem = { n: number | null; subject: string; chapter: string; jee: Side; ours: Side[]; day?: string; shift?: number };
-/** `paper_id` = the shift's real paper on jeelive.ai ("Attempt all matched"), "" until one is attached; `paper_questions` = how many of ours are in it. */
-export type ShiftSummary = { id: string; day: string; shift: number; asked: number | null; matched: number; paper_id?: string; paper_questions?: number; subjects: { name: string; n: number }[]; updated_at?: number };
+/** `paper_id` = the shift's real paper on jeelive.ai ("Attempt all matched"), "" until one is attached; `paper_questions` = how many of ours are in it.
+ *  `headline` = the website's own line for a shift matched from its whole database; "" (or missing) for one published the old way. */
+export type ShiftSummary = { id: string; day: string; shift: number; asked: number | null; matched: number; headline?: string; paper_id?: string; paper_questions?: number; subjects: { name: string; n: number }[]; updated_at?: number };
 /** A Matched mock: several shifts' matched questions in one paper of the website (75 at most, 25 a subject). `paper_id` "" = not attached yet. */
 export type MockSummary = { id: string; number: number | null; title: string; paper_id: string; shifts: string[]; subjects: { name: string; n: number }[]; questions: number; minutes: number; marks: number; updated_at: number };
 export type MatchedIndex = { total: number; updated_at: number; shifts: ShiftSummary[]; mocks?: MockSummary[] };
