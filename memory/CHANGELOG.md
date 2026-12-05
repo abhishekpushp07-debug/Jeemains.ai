@@ -1,3 +1,13 @@
+## 2026-12-05: Rapid Fire on the website for desktop / laptop / iPhone / iPad on the PREVIEW (owner publishes)
+- New `lib/rapidFire.js` (IN_BROWSER = !ANDROID). Header RAPID FIRE, bottom-bar QUIZ orb and Home For you item open
+  `https://jeelive-mobile.emergent.host/api/arena` in the same tab on non-Android; Android phone + tablet keep Google Play exactly.
+- New Home + landing Rapid Fire card (`RapidFireCard.js`, `rapidfire.css`) and result "Revise in Rapid Fire" (non-Android only).
+- Apple dialog text now about the app, not Rapid Fire (iPhone / iPad play Rapid Fire in the browser).
+- Tests: ui_rapid_web 81/81, testing agent iteration_336 186/186, ui_af314 80/80, ui_rapid260 16/16, ui_quiz313 17/17,
+  ui_quiz_t1_313 48/48; build in a copy exit 0. Record: `/app/memory/hc900/RAPID_FIRE_WEB.md`.
+- Owner's ChatGPT launch-audit screenshot kept in `/app/memory/hc900/CHATGPT_AUDIT_2026-12-05.md` (not investigated, by choice).
+
+
 ## 2026-12-05: Speed plan Phase 1 on the PREVIEW (owner: "Phase 1 poora abhi shuru karo")
 - Frontend: first JS 174.6 -> 129.3 KB gzip (SharedHeavy.js, lazy AccountMenu, lazy Landing FAQ with FaqStub, lazy JourneyChart),
   route preloads (scripts/route-preload.js via prerender.js) + src/lib/prefetch.js. Mobile slow-4G first-visit LCP -4% to -25%,

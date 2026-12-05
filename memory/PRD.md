@@ -707,3 +707,7 @@ Owner: 2025 / 2026 PYQs are part of our database (with AITS, High Chance, Bloodl
 
 ## 2026-12-05 — JEE Guides (owner uploads, 200+ articles) + app look round 3 (preview only; the owner publishes)
 Owner: "हाँ, Emergent को jeelive.ai/guides बनाने बोलो। Menu में नाम JEE Guides रखो। पूरे articles वहीं होंगे… हर article बिना login और JavaScript के पूरा पढ़ा जाए… सिर्फ publish-ready URLs sitemap में जोड़ो… Matched, app, login, mock flow, scoring और existing URLs में बदलाव मत करना… मेरी approval से पहले production publish मत करना।" Then: "Yaar tum jagah banao na jha upload kru toh dikhe warna emergent credit kharch hoga har article pr. Article toh 200 se zyada aayega" -> owner-only Super Admin › Guides desk (Mongo `tejas_guides`, soft hide). Also: "Maine high chance and aits card ke andar wala diya hai usko kr lo" (JEE Main hub, High chance count sheet, AITS, Misfire chapter sheet like the app). History in CHANGELOG.md.
+
+
+## 2026-12-05 — Rapid Fire on the website for desktop, laptop, iPhone, iPad (preview only; the owner publishes)
+Owner: "Bnana hai tum phle bana lo complete pipeline but only for desktop and laptop and ios not android mobile. Android mobile jaisa hai waisa hi rhega website android mobile pr." + "Rapid fire bina sign in ke bi chle. Sidha chle." Plain same-tab link to the app's browser Rapid Fire; Android unchanged. Record: `memory/hc900/RAPID_FIRE_WEB.md`. ChatGPT audit kept (not acted on): `memory/hc900/CHATGPT_AUDIT_2026-12-05.md`.

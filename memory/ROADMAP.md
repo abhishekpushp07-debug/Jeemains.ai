@@ -1,3 +1,10 @@
+## 2026-12-05: Rapid Fire web link DONE on the PREVIEW (owner publishes). Record: `/app/memory/hc900/RAPID_FIRE_WEB.md`.
+- After publish: on a laptop, header RAPID FIRE / Home card / result link open jeelive-mobile.emergent.host/api/arena in the
+  same tab; on an Android phone the QUIZ orb still opens Google Play in a new tab.
+- Waiting on the owner: ChatGPT launch audit (`hc900/CHATGPT_AUDIT_2026-12-05.md`), point 1 "Matched shift / full-mock
+  answer-save mismatch" first, read-only; capacity track still waits for the hosting reply.
+
+
 ## 2026-12-05: Speed plan Phase 1 DONE on the PREVIEW (NOT deployed). Record: `/app/memory/hc900/SPEED_PHASE1.md`.
 - Deploy only on the owner's one final "haan". After deploy: check live / and /jee-main/free-mock-tests HTML still has one
   #root + google-site-verification + the route-preload script; AITS page loads; sign-in + a paper + a result work.

@@ -22,6 +22,12 @@
   .rf-sub { font-size:14px; }
   .rf-play { padding:9px 13px; font-size:13px; }
 }
+@media (max-width:360px) {
+  .rf-card { flex-wrap:wrap; row-gap:12px; }
+  .rf-body { flex:1 1 calc(100% - 64px); }
+  .rf-title { white-space:nowrap; }
+  .rf-play { margin-left:64px; }
+}
 @media (prefers-reduced-motion:reduce) {
   .rf-card,.rf-play { transition:none; }
   .rf-card:hover,.rf-card:hover .rf-play { transform:none; }

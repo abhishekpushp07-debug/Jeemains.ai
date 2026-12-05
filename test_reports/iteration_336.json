@@ -1,0 +1,25 @@
+{
+  "summary": "I tested the Rapid Fire web links on my own, frontend only, with Python Playwright against the preview site. All /api calls went to the isolated bridge on 8787. The arena and the Play Store were stand-in pages, and any request to the real jeelive-mobile host was caught, aborted and counted (none happened). I used 8 device setups: desktop 1920x800, laptop 1366x768, iPhone 390x844, iPhone 340x740, iPad portrait 820x1180 (Mac UA with touch points = 5), iPad landscape 1180x820, Android phone 390x844 and Android tablet 800x1280. My script ran 186 checks and all 186 passed. Covered: signed-out landing page, signed-in /home, /results/<id>, the full attributes of every Rapid Fire mark, clicks staying in the same tab (and Google Play opening in a new tab on Android), the bottom-bar QUIZ label, where the new cards sit on the page, the gold pill, the round orb, the spin animation, no sideways scroll at 390 and 340 px, hover lift, keyboard focus ring, no spin and no lift with reduced motion, light and dark theme, and no page errors or failing website calls (the known /dream 503 is ignored). Extra checks: with the App-first switch forced On (/api/app-first mocked to on:true), tapping the iPhone QUIZ orb or the Home card goes to the arena with no Apple dialog, while the landing Google Play badge still opens the dialog with the new text. A signed-out Android visit with App-first On still has every Rapid Fire mark pointing to Google Play and shows no card.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home / landing Rapid Fire card at 340px (small iPhone / SE width)", "issues": ["Still usable, with no overflow and the pill on one line, but cramped: the title wraps to 'RAPID / FIRE' and the sub text runs to 5 lines next to the Play now pill. Optional: below ~360px, move the pill under the text or shorten the sub. At 390px it looks good."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/ui_rapid_web_t1.py"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "No real defects found. rapidFire.js (IN_BROWSER = !ANDROID) is a small, separate module. Android output is unchanged, attribute for attribute, including the title on the header and bottom marks.",
+    "The 'right after the Choice card' position depends on the owner's Choice switches: ChoiceCard renders nothing while both are Off (the case in this bridge), so the Rapid Fire card follows the Misfire card. This is expected.",
+    "In the preview dev build, results-rapid-fire's direct parent is a SPAN added by the visual-edit tooling (x-file-name attributes). Tests should use closest('[data-testid=results-review-shortcuts]') and not parentElement.",
+    "Detection relies on the user agent: an iPad in 'request desktop site' mode is caught by the maxTouchPoints check. An Android tablet in desktop mode (Chrome sends a Linux x86 UA) would get the browser arena link instead of Google Play. This is an edge case and only worth noting."
+  ],
+  "updated_files": ["/app/backend/tests/ui_rapid_web_t1.py (new test file only; no app code changed)"],
+  "success_rate": {"backend": "N/A (frontend-only request)", "frontend": "100% (186/186)"},
+  "seed_data_creation": "None. Only the bridge's disposable student was used, read-only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run: cd /app/backend/tests && BRIDGE_JSON=/tmp/uibridge_rf_ta/bridge.json BRIDGE_PORT=8787 python ui_rapid_web_t1.py (needs the bridge running; takes about 4.5 minutes). Screenshots are in /app/.screenshots/rapid_web_t1/. The default theme is light; the toggle switches to dark. ChoiceCard is hidden when the owner's Choice switches are Off."
+}
