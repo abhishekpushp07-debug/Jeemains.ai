@@ -1830,3 +1830,10 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - Files: src/components/player/readyClock.ts, src/highchance/cw/{api,ticks,parts,CwEntry}.ts(x), app/high-chance/{chapterwise,chapterwise-make,mine}.tsx (new); useAttempt.ts, GetReady.tsx, attempt/[id].tsx, useSolution.ts, JeeMainPage.tsx, set/[id].tsx, live.tsx (small joins).
 - Still open: one real chapter-wise mock made on a TEST account; Phase 3 Matched; Solution switches on the website; new Android build.
 
+
+## 5 Dec 2026 (c) — website notes: Solution from the start reply, Score 200 tags on, Matched only 2027+
+- Paper open uses the start reply (already); a reply without the Solution block now reads the state once before the first question.
+- Score 200 (and every result) tags: our server's tags switch turned on (it was off for students); live after Publish, no new build needed.
+- Matched: only 2027 and later shifts count as real papers (backend guard); 2025/2026 PYQs never shown as a real paper.
+- For the website: plan/website_message_v9.md + plan/screens_for_website_5dec/ (preview screenshots, not a real phone).
+

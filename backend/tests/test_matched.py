@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import matched  # noqa: E402
 
 BASE = os.environ["EXPO_BACKEND_URL"].rstrip("/") + "/api"
-FIX = "2001-01-01-s1"
+FIX = "2099-01-01-s1"
 
 
 def item(n=None, subject="Physics", **change):
@@ -151,7 +151,7 @@ def test_a_published_shift_is_read_and_a_taken_back_one_is_not():
                                                                "items": [item(2), item(1, "Chemistry"), {"jee": {}}]}, upsert=True)
             index = await matched.load_index(db)
             row = next(s for s in index["shifts"] if s["id"] == FIX)
-            assert (row["day"], row["shift"], row["asked"], row["matched"]) == ("2001-01-01", 1, 75, 2) and "items" not in row
+            assert (row["day"], row["shift"], row["asked"], row["matched"]) == ("2099-01-01", 1, 75, 2) and "items" not in row
             assert index["shifts"] == sorted(index["shifts"], key=lambda s: s["id"], reverse=True)
             shift = await matched.load_shift(db, FIX)
             assert [i["n"] for i in shift["items"]] == [1, 2] and shift["items"][0]["ours"][0]["source"] == "AITS Day 12 · Q 7"
@@ -196,8 +196,8 @@ def test_a_mocks_paper_shows_the_jee_question_of_each_of_its_questions_with_its_
             row = next(m for m in (await matched.load_index(db))["mocks"] if m["id"] == mid)
             assert (row["questions"], row["minutes"], row["marks"], row["shifts"]) == (1, 3, 4, [FIX]) and "question_ids" not in row
             got = await matched.load_paper(db, paper)
-            assert (got["id"], got["day"], got["shift"], got["paper_questions"]) == (mid, "2001-01-01", 1, 1)
-            assert [(i["n"], i["day"], i["shift"]) for i in got["items"]] == [(4, "2001-01-01", 1)]  # only the mock's own question
+            assert (got["id"], got["day"], got["shift"], got["paper_questions"]) == (mid, "2099-01-01", 1, 1)
+            assert [(i["n"], i["day"], i["shift"]) for i in got["items"]] == [(4, "2099-01-01", 1)]  # only the mock's own question
         finally:
             await db.matched_mocks.update_one({"_id": mid}, {"$set": {"published": False}})
             await db.matched_shifts.update_one({"_id": FIX}, {"$set": {"published": False}})

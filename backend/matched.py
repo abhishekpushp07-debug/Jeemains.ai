@@ -32,6 +32,14 @@ from metadata_cache import MetadataCache
 logger = logging.getLogger("jeelive")
 IST = timezone(timedelta(hours=5, minutes=30))
 SHIFT_ID = r"^\d{4}-\d{2}-\d{2}-s[1-9]$"  # the exam day in India + the shift: 2027-01-25-s1
+# Matched's rule (the owner, 5 Dec 2026): a real paper is a JEE Main attempt of 2027 or later (memory based first, then
+# NTA official). The 2025 and 2026 PYQs are our own question bank, never a paper we match against: a shift of an earlier
+# year is never shown as one (the list, a shift's page, a Matched mock, the JEE question under a tag).
+REAL_FROM = 2027
+
+
+def real_shift(sid) -> bool:
+    return isinstance(sid, str) and bool(re.match(SHIFT_ID, sid)) and int(sid[:4]) >= REAL_FROM
 ID = r"^[A-Za-z0-9_-]{6,80}$"  # a paper's or a question's id on the website
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SUBJECTS = ("Physics", "Chemistry", "Mathematics")
@@ -121,7 +129,7 @@ def shape_item(row):
 def shape_shift(doc):
     """A shift as the app shows it; the day and the shift number come from its id. None for a document that is not a shift."""
     sid = doc.get("_id") if isinstance(doc, dict) else None
-    if not isinstance(sid, str) or not re.match(SHIFT_ID, sid):
+    if not real_shift(sid):
         return None
     try:
         datetime.strptime(sid[:10], "%Y-%m-%d")
@@ -174,7 +182,7 @@ def shape_mock(doc):
     if not 1 <= total <= MOCK_QUESTIONS:
         return None
     raw = doc.get("shifts") if isinstance(doc.get("shifts"), list) else []
-    shifts = sorted({s for s in raw if isinstance(s, str) and re.match(SHIFT_ID, s)})[:MAX_MOCK_SHIFTS]
+    shifts = sorted({s for s in raw if real_shift(s)})[:MAX_MOCK_SHIFTS]
     ids = doc.get("question_ids") if isinstance(doc.get("question_ids"), list) else []
     number, minutes, stamp = _number(doc.get("number"), 999), _number(doc.get("minutes"), 180), doc.get("updated_at")
     return {"id": doc["_id"], "number": number, "title": _text(doc.get("title"), 60) or (f"Matched Mock {number}" if number else "Matched Mock"),
@@ -376,7 +384,7 @@ def site_rows(data) -> dict:
     for row in (data.get("shifts") if isinstance(data, dict) else None) or []:
         sid = row.get("id") if isinstance(row, dict) else row
         stamp = row.get("updated_at") if isinstance(row, dict) else None
-        if isinstance(sid, str) and re.match(SHIFT_ID, sid) and len(out) < MAX_SHIFTS:
+        if real_shift(sid) and len(out) < MAX_SHIFTS:
             out[sid] = stamp if isinstance(stamp, (int, float)) and not isinstance(stamp, bool) else None
     return out
 

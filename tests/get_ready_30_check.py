@@ -108,6 +108,15 @@ async def main():
         check("noline: tried again until it went through", await wait_for(lambda: visible(page, "player-option-A"), 20) and fails["n"] == 2 and P.count("begin") == 1, (fails, P.kinds()))
         await page.close()
 
+        # 3b. A reply without the Solution block (pack v7 §2.2, 5 Dec): the state is read once, and the button shows.
+        P = Paper(f"fx-gr-noblock-{RUN}")
+        body = P.body
+        P.body = lambda: {k: v for k, v in body().items() if k != "solution"} if P.count("state") == 0 else body()
+        page = await open_paper(ctx, P, errors, wait="player-option-A")
+        check("noblock: the state read once", await wait_for(soon(lambda: P.count("state") >= 1), 8) and P.count("state") == 1, P.kinds())
+        check("noblock: the button shows", await wait_for(lambda: visible(page, "player-solution-button"), 8))
+        await page.close()
+
         # 4. An untimed paper and a paper with no Get Ready are unchanged (straight to the question, no begin sent).
         P = Paper(f"fx-gr-straight-{RUN}")
         page = await open_paper(ctx, P, errors)

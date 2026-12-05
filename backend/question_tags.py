@@ -30,7 +30,7 @@ import matched
 import workspace
 from fast_json import FastJSONResponse
 from jl_transport import UpstreamError, canonical_request
-from matched import ID, SHIFT_ID, _id, _number, _side, _text, site_data
+from matched import ID, _id, _number, _side, _text, real_shift, site_data
 from metadata_cache import MetadataCache
 
 logger = logging.getLogger("jeelive")
@@ -38,7 +38,8 @@ logger = logging.getLogger("jeelive")
 # ---- What the owner can change after the store build (edit, then Publish) -------------------------------------------
 # The switch for students. "off": no phone asks for tags and this server gives none (every screen as before).
 # "on": tags show wherever the website has sent them. The workspace's own server (the preview) is always on.
-TAGS = "off"
+# On since 5 Dec 2026 (the owner: "App tags nahi dikha rha"; the website's own "Tags students ko" switch is On).
+TAGS = "on"
 # The website's door (on JEELIVE_API, which ends in /api), and how long one answer is kept for a paper: 30 seconds, so
 # a highlight card leaves the phones about 90 seconds after the owner takes its Matched shift back ("Wapas lo"; the
 # website keeps its own answer 60 seconds, its note of 30 Nov 2026).
@@ -180,7 +181,7 @@ def _notes(value) -> list:
 
 
 def _shift(value) -> str:
-    if not isinstance(value, str) or not re.match(SHIFT_ID, value):
+    if not real_shift(value):
         return ""
     try:
         datetime.strptime(value[:10], "%Y-%m-%d")

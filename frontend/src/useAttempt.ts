@@ -98,6 +98,8 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
       data.current = d;
       setAttempt(d);
       setOnline(true);
+      // A reply without the Solution block (pack v7 §2.2, 5 Dec): its state is read once before the first question.
+      if (d.status === "active" && !("solution" in d)) setTimeout(() => relearn.current(), 0);
       if (d.status === "active" && uid !== "anon" && !recorder.current && !making.current) {
         making.current = true;
         void createRecorder(uid, id, () => (anchor.current.server + mono() - anchor.current.mono) / 1000)

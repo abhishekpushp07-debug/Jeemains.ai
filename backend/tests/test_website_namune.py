@@ -27,8 +27,9 @@ def test_tags_on_every_kind_of_paper_come_through_whole():
         assert [n["title"] for n in mine["notes"]] == ["Trap", "Shortcut", "Nirnayak kadam"], name
         assert s["cards"] == [{"title": "JEE Main 2026 mein aaya", "text": "Is test ka 1 sawaal 21 Jan · Shift 1 mein aaya", "tone": qt.CARD_TONE, "ids": [qid]}], name
         assert s["updated_at"] == data["updated_at"], name
-        # The JEE question of its matched shift is fetched from Matched (not sent along): the shift is asked for.
-        assert qt.wanted(data) == ["2026-01-21-s1"], name
+        # The JEE question of its matched shift: the sample's shift is a 2026 PYQ, which Matched never treats as a real
+        # paper (the owner, 5 Dec 2026: only 2027 and later), so nothing is asked for.
+        assert qt.wanted(data) == [], name
 
 
 def test_high_chance_paper_shows_its_concept():
