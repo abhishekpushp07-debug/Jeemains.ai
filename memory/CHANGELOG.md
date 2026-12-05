@@ -1,3 +1,10 @@
+## 2026-12-05: Google Search Console verification tag (owner's prompt file)
+- public/index.html <head>: <meta name="google-site-verification" content="7tcjSNgNi76rdiZiE9MRuNI8lfmtgVGOtJ5H96QvihA" />
+  (token copied from the owner's .txt, not the screenshot). Must stay forever. prerender keeps it (only <title> and the
+  description meta are rewritten); scratch build: home differs from before by exactly this line, every page likewise, sitemap
+  identical, home title unchanged. Deploy dispatched. After deploy: curl -s https://jeelive.ai/ | grep google-site-verification
+
+
 ## 2026-12-05: Google had listed /login, /signup (owner) -> robots.txt no longer blocks them; noindex baked into their HTML
 - Root cause (live check, Googlebot UA): the host's bot snapshots of /login, /signup, /forgot-pin, /owner-login, /super-admin,
   /studio already carried noindex (Auth.js / AdminWorkspace useNoIndex), but robots.txt Disallowed exactly these paths, so Google
