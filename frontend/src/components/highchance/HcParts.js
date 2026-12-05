@@ -1,6 +1,6 @@
 // High chance: the count sheet ("Mock banao") for the big button and a subject's Random tab, and the subject's question list.
 import React,{useEffect,useRef,useState} from 'react';
-import {Check,Loader2} from 'lucide-react';
+import {Check,Loader2,Target} from 'lucide-react';
 import {Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle} from '../ui/dialog';
 import {MARKS,NONE,SHORT,SUBJECTS,splitOf,timeLabel,totalOf,uuid} from '../../lib/choice';
 import {hcMinutes,makeMock} from '../../lib/highChance';
@@ -37,18 +37,24 @@ export function MockSheet({open,setOpen,bank,body,counts,onMade,onStale,testId})
  </DialogContent></Dialog>;
 }
 
-/** A count from least to most with quick numbers; subject = one subject's Random, else the three shared equally (10 = 4 + 3 + 3). */
+/** A count from least to most with quick numbers; subject = one subject's Random, else the three shared equally (10 = 4 + 3 + 3).
+    Drawn like the app's "High chance mock" sheet (5 Dec shot). */
 export function CountCard({bank,subject,least,most,onMade,testId}){
  const [n,setN]=useState(Math.min(most,Math.max(least,subject?10:30))),[sheet,setSheet]=useState(false);
  const counts=subject?{...NONE,[subject]:n}:splitOf(n);
- const per=bank.minutes_per_question;
+ const per=bank.minutes_per_question,quick=QUICK.filter(q=>q>=least&&q<=most);
  return <section className="ch-card hc-count" data-testid={testId}>
-  <div className="ch-sh-head"><div className="ch-sh-name"><strong>{subject?`${SHORT[subject]} · kitne sawaal`:'Teeno subject · kitne sawaal'}</strong>
-   <small data-testid={testId+'-note'}>{timeLabel(hcMinutes(counts,per))} · {n*MARKS.correct} marks · {least} se {most} tak</small></div>
-   <Stepper testId={testId+'-count'} label="Mock ke sawaal" value={n} least={least} most={most} onChange={setN}/></div>
-  <div className="ch-quick">{QUICK.filter(q=>q>=least&&q<=most).map(q=><button type="button" key={q} className={'ch-chip'+(n===q?' is-on':'')} aria-pressed={n===q} onClick={()=>setN(q)} data-testid={`${testId}-quick-${q}`}>{q}</button>)}</div>
-  {!subject&&<p className="ch-muted" data-testid={testId+'-share'}>{SUBJECTS.map(s=>`${SHORT[s]} ${counts[s]}`).join(' · ')}</p>}
-  <button type="button" className="ch-btn ch-btn-lg" onClick={()=>setSheet(true)} data-testid={testId+'-go'}>Mock banao</button>
+  <div className="hc-count-head"><strong>{subject?`${SHORT[subject]} · High chance mock`:'High chance mock'}</strong>
+   <small>{subject?`Kitne sawaal? Sab ${SHORT[subject]} se aayenge.`:'Kitne sawaal? Physics, Chemistry aur Maths se barabar aayenge.'} {least} se {most} tak.</small></div>
+  {quick.length>0&&<div className="hc-quick" role="group" aria-label="Jaldi chuno">{quick.map(q=><button type="button" key={q} className={'hc-q'+(n===q?' is-on':'')} aria-pressed={n===q} onClick={()=>setN(q)} data-testid={`${testId}-quick-${q}`}>{q}</button>)}</div>}
+  <Stepper testId={testId+'-count'} label="Mock ke sawaal" value={n} least={least} most={most} onChange={setN}/>
+  <div className="hc-split" data-testid={testId+'-share'}>
+   {(subject?[subject]:SUBJECTS).map(s=><div key={s} className={'hc-split-row is-'+s.toLowerCase()} data-testid={`${testId}-share-${s.toLowerCase()}`}><span><i aria-hidden="true"/>{SHORT[s]}</span><span><b>{counts[s]}</b> sawaal</span></div>)}
+   <div className="hc-split-row is-total"><span>Poora mock</span><span><b>{n}</b> sawaal</span></div>
+   <div className="hc-split-row is-time"><span>Time · marks</span><b data-testid={testId+'-note'}>{timeLabel(hcMinutes(counts,per))} · {n*MARKS.correct} marks</b></div>
+  </div>
+  <p className="hc-rules" data-testid={testId+'-rules'}>Poore {n*MARKS.correct} marks. Sahi jawab +{MARKS.correct}, galat {MARKS.wrong}, chhoda hua 0. Result, analysis aur solutions har paper ki tarah milenge. Pehle woh sawaal aate hain jo aapne kisi High chance mock mein abhi tak nahi kiye. Is mock par Rank nahi banta.</p>
+  <button type="button" className="hc-make" onClick={()=>setSheet(true)} data-testid={testId+'-go'}><Target size={18} aria-hidden="true"/>Mock banao</button>
   <MockSheet open={sheet} setOpen={setSheet} bank={bank} body={{mode:'random',counts}} counts={counts} onMade={onMade} testId={testId+'-sheet'}/>
  </section>;
 }

@@ -108,6 +108,7 @@ async def indexes():
     g = globals()
     db, users, sessions, sets, attempts, files, jobs, audits = (SafeIndexes(g[n]) for n in ('db', 'users', 'sessions', 'sets', 'attempts', 'files', 'jobs', 'audits'))
     await db.tejas_books.create_index([('owner_id', 1), ('created_at', -1)])
+    await db.tejas_guides.create_index([('status', 1), ('deleted_at', 1), ('published_at', -1)])
     await db.tejas_step_hangs.create_index('at')
     await db.tejas_choice_papers.create_index('id', unique=True)
     await db.tejas_choice_papers.create_index([('user_id', 1), ('created_at', -1)])

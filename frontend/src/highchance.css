@@ -168,3 +168,37 @@ a.hc-box:hover { transform:translateY(-1px); color:var(--ink); }
 .hc-fix-btn:disabled { opacity:.5; cursor:not-allowed; }
 
 
+/* The count card (HcParts CountCard) as the app's "High chance mock" sheet (5 Dec shot): six equal quick pills (red when on),
+   a wide stepper, the subject split with coloured dots, the rules and one black "Mock banao". */
+.hc-count { gap:16px; }
+.hc-count-head strong { display:block; font-size:20px; font-weight:800; color:var(--ink); }
+.hc-count-head small { display:block; margin-top:6px; font-size:14px; line-height:1.5; color:var(--text-muted); }
+.hc-quick { display:flex; gap:8px; }
+.hc-q { flex:1 1 0; min-width:0; min-height:44px; border-radius:999px; border:1px solid var(--line); background:var(--surface-card); color:var(--ink); font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; cursor:pointer; transition:background-color .15s,border-color .15s,transform .15s; }
+.hc-q:hover { border-color:#E7A1B1; }
+.hc-q:active { transform:scale(.96); }
+.hc-q.is-on { background:linear-gradient(180deg,#D11A36,#A8102A); border-color:#A8102A; color:#fff; box-shadow:0 8px 18px -10px rgba(168,16,42,.7); }
+.hc-q:focus-visible,.hc-make:focus-visible { outline:2px solid #D11A36; outline-offset:2px; }
+.hc-count .ch-stepper { display:grid; grid-template-columns:auto auto 1fr auto auto; gap:10px; align-items:center; }
+.hc-count .ch-stepper button { min-width:46px; min-height:46px; border-radius:50%; font-weight:600; }
+.hc-count .ch-stepper output { font-size:24px; line-height:1.1; }
+.hc-count .ch-stepper output::after { content:'sawaal'; display:block; font-size:12px; font-weight:500; color:var(--text-muted); }
+.hc-split { display:grid; gap:10px; padding:16px; border-radius:16px; border:1px solid var(--line); background:var(--surface-alt,#F6F6F8); }
+.hc-split-row { display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-size:15px; color:var(--ink); }
+.hc-split-row>span:first-child { display:flex; align-items:center; gap:10px; font-weight:600; }
+.hc-split-row i { width:9px; height:9px; border-radius:50%; background:#E5484D; }
+.hc-split-row.is-chemistry i { background:#D9822B; }
+.hc-split-row.is-mathematics i { background:#12A594; }
+.hc-split-row>span:last-child { font-size:13.5px; color:var(--text-muted); }
+.hc-split-row b { font-size:15px; font-weight:800; color:var(--ink); }
+.hc-split-row.is-total { padding-top:12px; border-top:1px solid var(--line); }
+.hc-split-row.is-total>span:first-child { font-weight:800; }
+.hc-split-row.is-time>span:first-child { font-weight:400; color:var(--text-muted); }
+.hc-rules { margin:0; font-size:13.5px; line-height:1.6; color:var(--text-muted); }
+.hc-make { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:54px; border-radius:999px; border:0; background:#0B0B0F; color:#fff; font-size:16px; font-weight:700; cursor:pointer; transition:transform .15s,background-color .15s; }
+.hc-make:hover { background:#24242B; }
+.hc-make:active { transform:scale(.98); }
+.dark .hc-make { background:#F4F4F6; color:#0B0B0F; }
+.dark .hc-make:hover { background:#fff; }
+@media (max-width:380px) { .hc-quick { flex-wrap:wrap; } .hc-q { flex:1 1 calc(33% - 8px); } .hc-count .ch-stepper { gap:6px; } .hc-count .ch-stepper button { min-width:40px; min-height:40px; } }
+

@@ -89,15 +89,17 @@ async def student_walk(sp, size, all_open):
     tags = {s: await S('hc-strip-' + s).evaluate('e => e.tagName') for s in ('physics', 'chemistry', 'mathematics')}
     want = {'physics': 'A', 'chemistry': 'A', 'mathematics': 'A' if all_open else 'SPAN'}
     say(f'{size}: student: JEE Main shows the High chance strip; open boxes are links, the rest "Jald aa raha hai"; big button {"MOCK BANAO" if all_open else "JALD AA RAHA HAI"}',
-        tags == want and state == ('MOCK BANAO' if all_open else 'JALD AA RAHA HAI') and 'physics 300' in (await txt(sp, 'hc-strip')).lower(), (tags, state))
+        tags == want and state == ('MOCK BANAO' if all_open else 'JALD AA RAHA HAI') and 'phy 300' in (await txt(sp, 'hc-strip')).lower(), (tags, state))
     await S('hc-strip').scroll_into_view_if_needed(); await sp.screenshot(path=f'{SS}/{size}_strip.jpg', quality=40, type='jpeg')
     if size == 'mob':
         await overflow(sp, size + ' JEE Main with the strip')
     if all_open:
         await S('hc-strip-big').click(); await S('hc-all').wait_for(timeout=20000)
         await S('hc-all-quick-15').click()
-        say(f'{size}: big button: 15 = 5 + 5 + 5, 36 min', 'Physics 5 · Chemistry 5 · Maths 5' in await txt(sp, 'hc-all-share') and '36 min' in await txt(sp, 'hc-all-note'),
-            (await txt(sp, 'hc-all-share'), await txt(sp, 'hc-all-note')))
+        await sp.wait_for_timeout(400); await S('hc-all').screenshot(path=f'{SS}/{size}_count.jpg', quality=45, type='jpeg')
+        rows = [await txt(sp, 'hc-all-share-' + s) for s in ('physics', 'chemistry', 'mathematics')]
+        say(f'{size}: big button: 15 = 5 + 5 + 5, 36 min', all('5 sawaal' in r for r in rows) and '36 min' in await txt(sp, 'hc-all-note'),
+            (rows, await txt(sp, 'hc-all-note')))
         await S('hc-all-go').click(); await S('hc-all-sheet').wait_for(timeout=10000)
         async with sp.expect_response(lambda r: '/high-chance/papers' in r.url and r.request.method == 'POST', timeout=20000) as resp:
             await S('hc-all-sheet-make').click()

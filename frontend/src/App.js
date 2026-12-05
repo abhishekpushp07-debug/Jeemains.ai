@@ -45,6 +45,7 @@ import './bitsat-look.css';
 import './mytests-look.css';
 import './result-look.css';
 import './seo.css';
+import './guides.css';
 import './series-app.css';
 const Rank = lazy(() => import('./features/Rank'));
 const Matched = lazy(() => import('./features/Matched'));
@@ -73,6 +74,8 @@ const StudioImport = lazy(() => import('./features/StudioImport'));
 const ChapterBookStudio = lazy(() => import('./features/ChapterBookStudio'));
 const Info = lazy(() => import("./features/Info"));
 const SeoPage = lazy(() => import("./features/SeoPage"));
+const GuideIndex = lazy(() => import("./features/Guides").then(m => ({default: m.GuideIndex})));
+const GuideArticle = lazy(() => import("./features/Guides").then(m => ({default: m.GuideArticle})));
 const DeleteAccount = lazy(() => import("./features/DeleteAccount"));
 const SectionPreview = lazy(() => import('./features/SectionPreview'));
 const SeriesPage = lazy(() => import('./features/SeriesPage'));
@@ -268,6 +271,8 @@ function Shell() {
             <Route path="/delete-account" element={<DeleteAccount />} />
             <Route path="/accessibility" element={<Info />} />
             {SEO_PATHS.map(p => <Route key={p} path={p} element={<SeoPage />} />)}
+            <Route path="/guides" element={<GuideIndex />} />
+            <Route path="/guides/:slug" element={<GuideArticle />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           </AppFirstGate>

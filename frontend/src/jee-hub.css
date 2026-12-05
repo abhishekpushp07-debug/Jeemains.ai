@@ -1,0 +1,48 @@
+/* JEE Main's page (features/JeeMainHub.js), the app's look from the 5 Dec shot: EXAM / JEE Main, the pink High chance banner
+   with a gold-to-red edge, a two-column grid of tiles (HIGH CHANCE ribbon on the 300s) and the rows below. Scoped to .jh-hub. */
+.jh-hub { --jh-ink:#7A1730; --jh-red:#B5132B; --jh-tile:linear-gradient(180deg,#FBFBFC,#F1F1F4); --jh-line:#E3E3E8; --jh-sub:#5C5F66;
+ max-width:880px; margin:0 auto; padding:16px 16px 96px; font-family:"Figtree",var(--font-ui),sans-serif; }
+.dark .jh-hub { --jh-ink:#FF9CB2; --jh-red:#E0344F; --jh-tile:linear-gradient(180deg,#1A1C22,#14161B); --jh-line:#2A2D35; --jh-sub:#A9ADB6; }
+.jh-head { display:flex; align-items:center; gap:14px; margin:4px 0 20px; }
+.jh-back { flex:none; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; border:1px solid var(--jh-line); background:var(--surface-card); color:var(--ink); transition:transform .2s, border-color .2s; }
+.jh-back:hover { transform:translateX(-2px); border-color:var(--jh-ink); }
+.jh-kick { margin:0; font-size:11.5px; font-weight:700; letter-spacing:.16em; color:var(--text-muted); }
+.jh-hub .jh-title { margin:2px 0 0; font-size:26px; line-height:1.1; font-weight:800; letter-spacing:-.01em; color:var(--jh-ink); }
+
+.jh-hc { position:relative; overflow:hidden; isolation:isolate; display:flex; align-items:center; gap:14px; padding:20px 18px; border-radius:22px; border:2px solid transparent; color:var(--jh-ink);
+ background:linear-gradient(100deg,#FFE9EF 0%,#FFCCD8 55%,#FFB8C9 100%) padding-box,linear-gradient(90deg,#F2C66D,#F7A5B5 45%,#D7263D) border-box;
+ box-shadow:0 16px 32px -22px rgba(215,38,61,.55); transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s; }
+.dark .jh-hc { background:linear-gradient(100deg,#3A1420,#511A2B 60%,#64203A) padding-box,linear-gradient(90deg,#F2C66D,#F7A5B5 45%,#D7263D) border-box; }
+.jh-hc::after { content:''; position:absolute; top:0; bottom:0; left:42%; width:18%; z-index:-1; pointer-events:none; background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-16deg); }
+a.jh-hc:hover { transform:translateY(-2px); box-shadow:0 20px 36px -20px rgba(215,38,61,.6); }
+.jh-hc-ico { flex:none; width:52px; height:52px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.75); color:var(--jh-red); }
+.jh-hc-text { flex:1; min-width:0; }
+.jh-hc-text strong { display:block; font-size:19px; font-weight:800; line-height:1.2; }
+.jh-hc-text small { display:block; margin-top:3px; font-size:13.5px; color:#6B2233; }
+.dark .jh-hc-text small { color:#F3C3CF; }
+.jh-hc-go { flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--jh-red); color:#fff; }
+.jh-hc-soon { display:inline-block; margin-top:8px; font-style:normal; font-size:10.5px; font-weight:800; letter-spacing:.12em; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.7); color:var(--jh-red); }
+
+.jh-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.jh-tile { position:relative; overflow:hidden; display:flex; flex-direction:column; gap:4px; min-height:150px; padding:16px; border-radius:22px;
+ border:1px solid var(--jh-line); background:var(--jh-tile); color:var(--ink); transition:transform .2s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .2s; }
+a.jh-tile:hover { transform:translateY(-2px); border-color:#E7A1B1; box-shadow:0 16px 30px -22px rgba(122,23,48,.45); }
+.jh-tile:focus-visible,.jh-row:focus-visible,.jh-hc:focus-visible,.jh-back:focus-visible { outline:2px solid var(--jh-red); outline-offset:2px; }
+.jh-ico { flex:none; width:46px; height:46px; margin-bottom:auto; border-radius:50%; display:grid; place-items:center; background:var(--surface-card); border:1px solid var(--jh-line); color:var(--ink); }
+.jh-tile b { margin-top:14px; font-size:18px; font-weight:800; letter-spacing:.01em; text-transform:uppercase; color:var(--jh-ink); overflow-wrap:anywhere; }
+.jh-sub { display:flex; align-items:center; gap:4px; font-size:13px; color:var(--jh-sub); }
+.jh-ribbon { position:absolute; top:22px; right:-38px; width:150px; padding:5px 0; transform:rotate(40deg); text-align:center; font-size:9.5px; font-weight:800; letter-spacing:.14em; color:var(--jh-ink); background:#FFC6D3; }
+.dark .jh-ribbon { background:#5A1F30; }
+.jh-tile.is-soon { opacity:.8; }
+
+.jh-rows { display:grid; gap:10px; margin-top:14px; }
+.jh-row { display:flex; align-items:center; gap:12px; padding:15px 16px; border-radius:16px; border:1px solid var(--jh-line); background:var(--surface-card); color:var(--ink); transition:border-color .2s,transform .2s; }
+.jh-row svg:first-child { flex:none; color:#2F6FDE; }
+.jh-row b { flex:1; font-size:15px; font-weight:600; }
+.jh-row svg:last-child { color:var(--text-muted); }
+.jh-row:hover { border-color:#E7A1B1; transform:translateX(2px); }
+.jh-empty { margin:14px 0 0; font-size:14px; color:var(--text-muted); }
+.jh-hub .owner-preview-note { margin:0 0 14px; }
+@media (min-width:760px) { .jh-hub .jh-title { font-size:30px; } .jh-tile { min-height:170px; } }
+@media (max-width:360px) { .jh-tile { min-height:136px; padding:14px; } .jh-tile b { font-size:16px; } .jh-hc-text strong { font-size:17px; } }
+@media (prefers-reduced-motion:reduce) { .jh-tile,.jh-hc,.jh-row,.jh-back { transition:none; } }

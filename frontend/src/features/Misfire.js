@@ -1,13 +1,13 @@
 // Misfire: every wrong or skipped question from every paper, in one place. Solve again; once right, "Samajh gaya".
 import React,{useCallback,useEffect,useState} from 'react';
 import {useSearchParams} from 'react-router-dom';
-import {Crosshair,Loader2} from 'lucide-react';
+import {ChevronDown,Crosshair,Loader2} from 'lucide-react';
 import {api} from '../lib/api';
 import {useMockHome} from '../lib/misfireMock';
 import {MisfireItem} from '../components/misfire/MisfireItem';
 import {ChapterReport} from '../components/misfire/ChapterReport';
 import {MockTab} from '../components/misfire/MockTab';
-import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from '../components/ui/select';
+import {Sheet,SheetContent,SheetDescription,SheetHeader,SheetTitle,SheetTrigger} from '../components/ui/sheet';
 import '../misfire.css';
 
 const TABS=[['open','Galtiyan'],['fixed','Samajh gaya'],['chapters','Chapter report'],['mock','Mock']];
@@ -23,13 +23,25 @@ function useList(status,subject,chapter,kind){
  return {d,items,setItems,busy,error,more:()=>load((d?.page||1)+1)};
 }
 
+// The chapter filter as the app's bottom sheet ("Chapter chuno", 5 Dec shot); each row keeps "name (count)" as its text.
+function ChapterPick({chapters,chapter,setChapter}){
+ const [open,setOpen]=useState(false);const pick=v=>{setChapter(v);setOpen(false);};
+ return <Sheet open={open} onOpenChange={setOpen}>
+  <SheetTrigger asChild><button type="button" className="mf-select" aria-label="Chapter" data-testid="misfire-chapter-filter"><span>{chapter||'Saare chapter'}</span><ChevronDown size={16} aria-hidden="true"/></button></SheetTrigger>
+  <SheetContent side="bottom" className="mf-sheet" data-testid="misfire-chapters-sheet">
+   <SheetHeader className="mf-sheet-head"><SheetTitle>Chapter chuno</SheetTitle><SheetDescription className="sr-only">Ek chapter chuno; list mein sirf uske sawaal dikhenge.</SheetDescription></SheetHeader>
+   <div className="mf-sheet-list">
+    <button type="button" className={'mf-sheet-row'+(chapter?'':' is-on')} aria-pressed={!chapter} onClick={()=>pick('')} data-testid="misfire-chapter-all"><span>Saare chapter</span></button>
+    {chapters.map((c,i)=><button type="button" key={c.name} className={'mf-sheet-row'+(chapter===c.name?' is-on':'')} aria-pressed={chapter===c.name} onClick={()=>pick(c.name)} data-testid={'misfire-chapter-'+i}><span>{c.name}</span><small><i> (</i>{c.count}<i>)</i></small></button>)}
+   </div>
+  </SheetContent></Sheet>;
+}
+
 function Filters({subjects,subject,setSubject,chapters,chapter,setChapter}){
  return <div className="mf-filters">
   <div className="mf-chips" role="group" aria-label="Subject">{[{name:'',label:'Sab'},...subjects.map(s=>({name:s.name,label:s.name}))].map(s=>
    <button type="button" key={s.name||'all'} className={'mf-chip'+(subject===s.name?' is-on':'')} onClick={()=>{setSubject(s.name);setChapter('');}} data-testid={'misfire-subject-'+(s.name||'all').toLowerCase()}>{s.label}</button>)}</div>
-  {chapters.length>0&&<Select value={chapter||'all'} onValueChange={v=>setChapter(v==='all'?'':v)}>
-   <SelectTrigger className="mf-select" aria-label="Chapter" data-testid="misfire-chapter-filter"><SelectValue placeholder="Saare chapter"/></SelectTrigger>
-   <SelectContent><SelectItem value="all" data-testid="misfire-chapter-all">Saare chapter</SelectItem>{chapters.map((c,i)=><SelectItem key={c.name} value={c.name} data-testid={'misfire-chapter-'+i}>{c.name} ({c.count})</SelectItem>)}</SelectContent></Select>}
+  {chapters.length>0&&<ChapterPick chapters={chapters} chapter={chapter} setChapter={setChapter}/>}
  </div>;
 }
 

@@ -154,3 +154,21 @@
  .mf-glow .mf-sub { font-size:14px; }
 }
 @media (prefers-reduced-motion:reduce) { .mf-glow::before,.mf-glow::after { animation:none; } }
+/* Chapter filter as the app's bottom sheet ("Chapter chuno", 5 Dec shot) */
+.mf-select { display:inline-flex; align-items:center; justify-content:space-between; gap:10px; min-width:200px; cursor:pointer; }
+.mf-select span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mf-sheet { max-height:82dvh; display:flex; flex-direction:column; gap:14px; padding:14px 18px calc(18px + env(safe-area-inset-bottom)); border-radius:26px 26px 0 0; }
+.mf-sheet::before { content:''; align-self:center; width:44px; height:4px; border-radius:4px; background:var(--line); }
+.mf-sheet-head { text-align:left; }
+.mf-sheet-head h2 { font-size:20px; font-weight:800; color:var(--ink); }
+.mf-sheet>button[data-testid='sheet-close'] { top:22px; right:18px; width:40px; height:40px; display:grid; place-items:center; border-radius:50%; background:var(--surface-alt,#F2F2F4); opacity:1; }
+.mf-sheet>button[data-testid='sheet-close']:focus:not(:focus-visible) { box-shadow:none; }
+.mf-sheet-list { display:grid; gap:10px; overflow-y:auto; padding-bottom:4px; }
+.mf-sheet-row { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:50px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--surface-card); color:var(--ink); font-size:15px; text-align:left; cursor:pointer; transition:border-color .15s,background-color .15s; }
+.mf-sheet-row:hover { border-color:var(--ink); }
+.mf-sheet-row:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.mf-sheet-row.is-on { border:1.5px solid var(--ink); font-weight:700; }
+.mf-sheet-row small { flex:none; font-size:13px; font-weight:700; color:var(--text-muted); font-variant-numeric:tabular-nums; }
+.mf-sheet-row small i { display:none; }
+@media (min-width:760px) { .mf-sheet { max-width:640px; margin:0 auto; } }
+

@@ -280,3 +280,9 @@
 @media (max-width:640px) { .fc { padding:14px; } .fc-tally { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (prefers-reduced-motion:reduce) { .fc { animation:none; } }
 
+/* 5 Dec app shot: SCORE TREND and MY RESULTS as sky glass, the 50-DAY MAP as pink glass, each inside a colour edge (light theme). */
+.light .sh-hub :is(.sh-trend,.sh-card.sh-empty,.sh-map) { position:relative; overflow:hidden; isolation:isolate; border:2px solid transparent; }
+.light .sh-hub :is(.sh-trend,.sh-card.sh-empty) { background:linear-gradient(160deg,#F1F9FF 0%,#DDF0FF 55%,#CBE8FF 100%) padding-box,linear-gradient(120deg,#8FD3FF,#7B8CFF 45%,#B983FF 75%,#5CE1E6) border-box; }
+.light .sh-hub .sh-map { background:linear-gradient(160deg,#FFF4F6 0%,#FBE6EA 60%,#F8EAE2 100%) padding-box,linear-gradient(120deg,#FF9A62,#FF5C8A 40%,#B983FF 75%,#FFC857) border-box; }
+.light .sh-hub :is(.sh-trend,.sh-card.sh-empty,.sh-map)::after { content:''; position:absolute; top:-20%; bottom:-20%; right:14%; width:16%; z-index:-1; pointer-events:none; background:linear-gradient(105deg,transparent,rgb(255 255 255 / .7),transparent); transform:skewX(-18deg); }
+

@@ -1,0 +1,31 @@
+/* Super Admin › Guides (AdminGuides.js) */
+.ga-page { max-width:880px; }
+.ga-head { display:flex; gap:12px; align-items:flex-start; margin-bottom:8px; }
+.ga-head h1 { font-size:1.6rem; margin:0; }
+.ga-head p, .ga-note { color:var(--muted); font-size:var(--text-sm); margin:4px 0 0; }
+.ga-head a { color:var(--brand-text); font-weight:600; }
+.ga-note { margin:0 0 16px; }
+.ga-card { display:grid; gap:12px; padding:18px; border:1px solid var(--line); border-radius:18px; background:var(--surface-card,#fff); margin-bottom:18px; }
+.ga-card h2 { display:flex; align-items:center; gap:8px; font-size:1.1rem; margin:0; }
+.ga-check { display:flex; align-items:center; gap:8px; font-weight:600; font-size:var(--text-sm); cursor:pointer; }
+.ga-drop { position:relative; display:flex; align-items:center; gap:10px; min-height:64px; padding:0 18px; border:1.5px dashed var(--line); border-radius:14px; font-weight:600; cursor:pointer; transition:border-color .2s, background-color .2s; }
+.ga-drop:hover, .ga-drop:focus-within { border-color:var(--ink); background:rgb(0 0 0 / .02); }
+.ga-drop.is-busy { opacity:.7; cursor:progress; }
+.ga-drop input { position:absolute; inset:0; opacity:0; cursor:inherit; }
+.ga-card textarea { width:100%; border:1px solid var(--line); border-radius:12px; padding:12px; font:inherit; font-size:14px; background:transparent; color:inherit; resize:vertical; }
+.ga-log { list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:13.5px; }
+.ga-log li { padding:8px 12px; border-radius:10px; }
+.ga-log .is-ok { background:rgb(22 163 74 / .08); }
+.ga-log .is-bad { background:rgb(200 16 46 / .08); color:#9c0b1e; }
+.ga-help summary { cursor:pointer; font-weight:600; font-size:var(--text-sm); }
+.ga-help pre { white-space:pre-wrap; font-size:12.5px; background:rgb(0 0 0 / .04); border-radius:10px; padding:12px; margin:10px 0; }
+.ga-help p { font-size:13px; color:var(--muted); margin:0; }
+.ga-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.ga-row { display:flex; align-items:center; gap:10px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; }
+.ga-row-main { flex:1; min-width:0; display:grid; }
+.ga-row-main a { font-weight:700; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ga-row-main small { color:var(--muted); font-size:12px; }
+.ga-status { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:999px; background:rgb(0 0 0 / .06); }
+.ga-status.is-live { background:rgb(22 163 74 / .14); color:#15803d; }
+.ga-empty { color:var(--muted); }
+@media (max-width:640px) { .ga-row { flex-wrap:wrap; } .ga-row-main { flex-basis:100%; } }

@@ -9,7 +9,7 @@ rm -rf "$BRIDGE_OUT"; mkdir -p "$BRIDGE_OUT"
 setsid nohup python tests/analysis_bridge196.py 900 > /root/p2/bridge_d0.log 2>&1 < /dev/null &
 for i in $(seq 1 420); do grep -q "^READY" /root/p2/bridge_d0.log && break; pgrep -f "tests/analysis_bridge196.py" > /dev/null || break; sleep 1; done
 if grep -q "^READY" /root/p2/bridge_d0.log; then
-  python tests/ui_look_d0.py > /root/p2/look_d0.log 2>&1
+  python "${LOOK_SCRIPT:-tests/ui_look_d0.py}" > /root/p2/look_d0.log 2>&1
   echo "UI exit $?" >> /root/p2/look_d0.log
 else
   echo "BRIDGE NOT READY" > /root/p2/look_d0.log

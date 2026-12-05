@@ -13,6 +13,7 @@ const path = require('path');
 const BUILD = path.join(__dirname, '..', 'build');
 const SEO = require('../src/seo/pages.json');
 const HUBS = require('../src/seo/hubs.json');
+const GUIDE = require('../src/seo/guides.json');
 const {site} = SEO;
 const PLAY = HUBS.play + '&utm_source=website&utm_medium=badge';
 const BTN = 'jeelive-button inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors h-9 px-4 py-2';
@@ -45,6 +46,13 @@ function structured(p) {
     out.push({'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map(([q, ans]) => ({
       '@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: ans}}))});
   }
+  if (p.article) {
+    const t = s => new Date(s * 1000).toISOString();
+    out.push({'@context': 'https://schema.org', '@type': 'Article', headline: p.h1, description: p.description, inLanguage: 'en-IN',
+      mainEntityOfPage: abs(p.path), image: site.origin + site.image, author: {'@type': 'Organization', name: site.name, url: abs('/')},
+      publisher: {'@type': 'Organization', name: site.name, logo: {'@type': 'ImageObject', url: site.origin + site.logo}},
+      ...(p.article.published_at ? {datePublished: t(p.article.published_at)} : {}), ...(p.article.updated_at ? {dateModified: t(p.article.updated_at)} : {})});
+  }
   return out.map(o => ld(o, p)).join('');
 }
 
@@ -54,7 +62,7 @@ function head(p) {
     `<link rel="canonical" href="${esc(url)}"/>`,
     `<meta property="og:title" content="${esc(p.title)}"/>`,
     `<meta property="og:description" content="${esc(p.description)}"/>`,
-    `<meta property="og:type" content="website"/>`,
+    `<meta property="og:type" content="${p.article ? 'article' : 'website'}"/>`,
     `<meta property="og:url" content="${esc(url)}"/>`,
     `<meta property="og:image" content="${esc(site.origin + site.image)}"/>`,
     `<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>`,
@@ -112,31 +120,91 @@ function plain(p) {
   return `<div class="seo-static" data-seo-static="${esc(p.path)}">${h.join('')}</div>`;
 }
 
-// only in build/index.html, which also answers unknown addresses: off a listed page, no canonical / og:url and noindex (as RouteHead)
-const guard = () => `<script>(function(){var k=${JSON.stringify(SEO.pages.map(x => x.path))},p=location.pathname.replace(/\\/+$/,'')||'/';`
-  + `if(k.indexOf(p)>-1)return;var h=document.head;['link[rel="canonical"]','meta[property="og:url"]'].forEach(function(s){var e=h.querySelector(s);if(e)e.remove()});`
+// only in build/index.html, which also answers unknown addresses: off a listed page, no canonical / og:url and noindex (as RouteHead).
+// /guides addresses are left to features/Guides.js (an article published after this build is still a real page there).
+const guard = known => `<script>(function(){var k=${JSON.stringify(known)},p=location.pathname.replace(/\\/+$/,'')||'/';`
+  + `if(k.indexOf(p)>-1||/^\\/guides(\\/|$)/.test(p))return;var h=document.head;['link[rel="canonical"]','meta[property="og:url"]'].forEach(function(s){var e=h.querySelector(s);if(e)e.remove()});`
   + `var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';h.appendChild(m)})();</script>`;
 
-function render(base, p) {
+// ---- JEE Guides: the articles published when the site is built (GET /api/guides?full=1), same markup as features/Guides.js ----
+const PRACTICE = [{text: 'Free JEE Main mock tests', href: '/jee-main/free-mock-tests'}, {text: 'JEE Main PYQ papers with solutions', href: '/jee-main/pyq'}];
+const readTime = w => `${Math.max(1, Math.round((w || 0) / 200))} min read`;
+const day = t => new Date(t * 1000).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
+const line = x => x.map(s => (s.t === 'b' ? `<strong>${esc(s.v)}</strong>` : s.t === 'a' && s.href ? a(s.href, esc(s.v)) : esc(s.v))).join('');
+const block = b => (b.t === 'h2' || b.t === 'h3' || b.t === 'p' ? `<${b.t}>${line(b.x)}</${b.t}>`
+  : `<${b.t === 'ol' ? 'ol' : 'ul'}>${b.items.map(it => `<li>${line(it)}</li>`).join('')}</${b.t === 'ol' ? 'ol' : 'ul'}>`);
+const go = (l, i) => a(l.href, esc(l.text), 'gd-go' + (i ? '' : ' is-main'));
+const moreFree = `<section class="seo-section seo-more card"><h2>More free practice</h2><ul class="seo-hubs"><li>${a('/guides', 'All JEE Guides')}</li>`
+  + `${PRACTICE.map(l => `<li>${a(l.href, esc(l.text))}</li>`).join('')}</ul>${badge}</section>`;
+const page = (path, body) => `<div id="seo-shell" data-seo-static="${esc(path)}"><header class="site-header simple-header"><div class="container header-inner">`
+  + `<a class="logo simple-brand official-brand" href="/" aria-label="JEELIVE.AI home"><img class="official-logo seo-logo-l" src="/brand/jeelive-vector-light.svg" alt="JEELIVE.AI — Score 200+ with AI" width="1415" height="565"/><img class="official-logo seo-logo-d" src="/brand/jeelive-vector.svg" alt="" width="1415" height="565"/></a>`
+  + `</div></header><main><div class="container page seo-page gd-page">${body}</div></main></div>`;
+
+function guideShell(p) {
+  const g = p.article, more = p.more.length ? `<section class="seo-section card"><h2>More JEE Guides</h2><ul class="seo-list">${p.more.map(m => `<li>${a('/guides/' + m.slug, esc(m.h1))}</li>`).join('')}</ul></section>` : '';
+  return page(p.path, crumbs(p) + `<header class="seo-hero"><span class="eyebrow">${esc(g.kicker)}</span><h1>${esc(g.h1)}</h1>`
+    + `<p class="gd-meta">${readTime(g.words)}${g.updated_at ? ` · Updated ${day(g.updated_at)}` : ''}</p></header>`
+    + `<article class="gd-body">${g.blocks.map(block).join('')}</article>`
+    + `<section class="seo-section card gd-practice"><h2>Practise it now, free</h2><div class="seo-cta">${(g.practice && g.practice.length ? g.practice : PRACTICE).map(go).join('')}</div></section>`
+    + more + moreFree);
+}
+
+function indexShell(p) {
+  const cards = p.items.map(g => `<li><a class="gd-card" href="/guides/${esc(g.slug)}"><span class="gd-kicker">${esc(g.kicker)}</span><strong>${esc(g.h1)}</strong>`
+    + `<span class="gd-desc">${esc(g.description)}</span><span class="gd-meta">${readTime(g.words)}</span></a></li>`).join('');
+  return page(p.path, crumbs(p) + `<header class="seo-hero"><span class="eyebrow">${esc(GUIDE.kicker)}</span><h1>${esc(GUIDE.h1)}</h1><p>${esc(GUIDE.intro)}</p></header>`
+    + `<ul class="gd-list">${cards}</ul>` + moreFree);
+}
+
+const SLUG = /^[a-z0-9][a-z0-9-]{2,79}$/;
+async function publishedGuides() {
+  const api = (process.env.REACT_APP_BACKEND_URL || '').replace(/\/+$/, '');
+  if (!api || typeof fetch !== 'function') return [];
+  try {
+    const r = await fetch(api + '/api/guides?full=1', {signal: AbortSignal.timeout(15000), headers: {Accept: 'application/json'}});
+    if (!r.ok) { console.log(`prerender: guides not added (GET /api/guides answered ${r.status})`); return []; }
+    const j = await r.json(), body = j && typeof j === 'object' && 'data' in j && 'meta' in j ? j.data : j;   // the API's v1 envelope
+    const items = ((body && body.items) || []).filter(g => g && SLUG.test(g.slug) && g.h1 && g.title && Array.isArray(g.blocks) && g.blocks.length);
+    return items;
+  } catch (e) {
+    console.log('prerender: guides not added (' + (e && e.message) + ')');
+    return [];
+  }
+}
+
+function guidePages(items) {
+  if (!items.length) return [];
+  const newest = Math.max(...items.map(g => g.updated_at || 0));
+  const updated = t => (t ? new Date(t * 1000).toISOString().slice(0, 10) : undefined);
+  return [{path: GUIDE.path, title: GUIDE.title, description: GUIDE.description, h1: GUIDE.h1, updated: updated(newest), items,
+    crumbs: [['Home', '/'], ['JEE Guides', null]], render: indexShell}].concat(items.map(g => ({
+    path: '/guides/' + g.slug, title: g.title, description: g.description, h1: g.h1, updated: updated(g.updated_at), article: g,
+    more: items.filter(m => m.slug !== g.slug).slice(0, 3), crumbs: [['Home', '/'], ['JEE Guides', '/guides'], [g.h1, null]], render: guideShell})));
+}
+
+function render(base, p, known) {
   let html = base.replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>`);
   html = html.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(p.description)}"/>`);
-  html = html.replace('</head>', head(p) + (p.path === '/' ? guard() : '') + '</head>');
+  html = html.replace('</head>', head(p) + (p.path === '/' ? guard(known) : '') + '</head>');
+  if (p.render) return html.replace('<div id="root"></div>', `${p.render(p)}<div id="root"></div>`);
   return p.component ? html.replace('<div id="root"></div>', `<div id="root">${plain(p)}</div>`)
     : html.replace('<div id="root"></div>', `${shell(p)}<div id="root"></div>`);
 }
 
-function sitemap(day) {
-  const urls = SEO.pages.map(p => `<url><loc>${esc(abs(p.path))}</loc><lastmod>${esc(p.updated || day)}</lastmod></url>`);
+function sitemap(day, pages) {
+  const urls = pages.map(p => `<url><loc>${esc(abs(p.path))}</loc><lastmod>${esc(p.updated || day)}</lastmod></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>\n`;
 }
 
-function main() {
+async function main() {
   const indexPath = path.join(BUILD, 'index.html');
   const base = fs.readFileSync(indexPath, 'utf8');
   if (!base.includes('<div id="root"></div>') || !/<title>/.test(base)) throw new Error('index.html has no empty #root or <title>');
+  const guides = guidePages(await publishedGuides());
+  const pages = SEO.pages.concat(guides), known = pages.map(x => x.path);
   let n = 0;
-  for (const p of SEO.pages) {
-    const html = render(base, p), parts = p.path.split('/').filter(Boolean);
+  for (const p of pages) {
+    const html = render(base, p, known), parts = p.path.split('/').filter(Boolean);
     // the host's rule is not known: write both /x/y.html and /x/y/index.html (a clean URL meets one of them)
     const outs = p.path === '/' ? [indexPath] : [path.join(BUILD, ...parts) + '.html', path.join(BUILD, ...parts, 'index.html')];
     for (const out of outs) {
@@ -145,12 +213,10 @@ function main() {
     }
     n += 1;
   }
-  fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), sitemap(new Date().toISOString().slice(0, 10)));
-  console.log(`prerender: ${n} pages + sitemap.xml written`);
+  fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), sitemap(new Date().toISOString().slice(0, 10), pages));
+  console.log(`prerender: ${n} pages (${Math.max(0, guides.length - 1)} guides) + sitemap.xml written`);
 }
 
-try {
-  main();
-} catch (e) {
+main().catch(e => {
   console.error('PRERENDER FAILED (the site ships without the SEO pages):', e && e.message);
-}
+});

@@ -15,6 +15,29 @@ export function useSeoData() {
   return s;
 }
 
+export const GUIDES = /^\/guides(\/|$)/;
+
+/** A /guides page's head: indexable only when `index` (a published article or the list); otherwise noindex and no canonical. */
+export function guideHead({title, description, path, index}) {
+  load().then(({site}) => {
+    const url = index ? site.origin + path : null;
+    document.head.querySelectorAll('script[data-seo-path]').forEach(s => { if (s.dataset.seoPath !== path) s.remove(); });
+    document.title = title || site.title;
+    meta('name', 'description', description || site.description);
+    meta('name', 'robots', index ? null : 'noindex, nofollow');
+    canonical(url);
+    meta('property', 'og:title', index ? title : null);
+    meta('property', 'og:description', index ? description : null);
+    meta('property', 'og:url', url);
+    meta('property', 'og:type', index ? 'article' : null);
+    meta('property', 'og:image', index ? site.origin + site.image : null);
+    meta('property', 'og:image:alt', index ? site.imageAlt : null);
+    meta('name', 'twitter:card', index ? 'summary_large_image' : null);
+    meta('name', 'twitter:title', index ? title : null);
+    meta('name', 'twitter:description', index ? description : null);
+  }, () => {});
+}
+
 function meta(attr, key, content) {
   let m = document.head.querySelector(`meta[${attr}="${key}"]`);
   if (content == null) { if (m) m.remove(); return; }
@@ -30,6 +53,7 @@ function canonical(href) {
 }
 
 function apply({site, pages}, path) {
+  if (GUIDES.test(path)) return;   // /guides pages set their own tags (features/Guides.js, from the published article)
   const p = pages.find(x => x.path === path), url = p ? site.origin + (path === '/' ? '/' : path) : null;
   document.head.querySelectorAll('script[data-seo-path]').forEach(s => { if (s.dataset.seoPath !== path) s.remove(); });
   if (p) document.title = p.title;

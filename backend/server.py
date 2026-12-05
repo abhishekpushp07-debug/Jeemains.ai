@@ -89,6 +89,7 @@ from tejas import question_tags, class_levels, rank_details, high_chance, hc_pdf
 from tejas import t200_admin, t200_student
 from tejas import test_pass
 from tejas import app_first
+from tejas import guides
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
 
@@ -403,6 +404,7 @@ for module in [
     t200_student,
     test_pass,
     app_first,
+    guides,
 ]:
     app.include_router(module.router)
 

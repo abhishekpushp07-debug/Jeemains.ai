@@ -85,7 +85,7 @@ async def walk(pw, size):
             say(f'{t} bitsat section row navigates', page.url.endswith(sec[0][1]), (page.url, sec[0]))
         await page.goto(BASE + '/exams/jee-main'); await page.wait_for_selector('[data-testid=exam-hub-page]', timeout=30000); await page.wait_for_timeout(2000)
         j = await page.evaluate(ST, '[data-testid=exam-hub-page]')
-        say(f'{t} jee-main still old ExamHub', j and 'xb-hub' not in j['cls'] and 'exam-home' in j['cls'] and 'What would you like' in await page.get_by_test_id('exam-hub-title').inner_text(), j)
+        say(f'{t} jee-main uses its own app hub (not BITSAT)', j and 'xb-hub' not in j['cls'] and 'jh-hub' in j['cls'] and (await page.get_by_test_id('exam-hub-title').inner_text()).strip() == 'JEE Main', j)
         # 3) Result page
         await page.goto(f"{BASE}/results/{B['hero_attempt']}"); await page.wait_for_selector('[data-testid=result-view-navigation]', timeout=45000); await page.wait_for_timeout(4000)
         home = await page.evaluate(ST, '[data-testid=results-home]')

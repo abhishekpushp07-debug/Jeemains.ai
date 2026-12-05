@@ -359,6 +359,9 @@ def install_contracts(app):
     from .t200_student import CONTRACTS as T200S, MODELS as T200S_MODELS
     from .test_pass import CONTRACTS as PASS
     from .app_first import CONTRACTS as FIRST, MODELS as FIRST_MODELS
+    from .guides import CONTRACTS as GUIDES, MODELS as GUIDE_MODELS
+    SPEC.update(GUIDES)
+    MODELS.update(GUIDE_MODELS)
     SPEC.update(FIRST)
     MODELS.update(FIRST_MODELS)
     SPEC.update(PASS)
@@ -409,13 +412,15 @@ def install_contracts(app):
             raise RuntimeError('API route lacks an explicit local contract: ' + key)
         owner, tier, idem = SPEC[key]
         writes = bool(route.methods & {'POST', 'PUT', 'PATCH', 'DELETE'})
-        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'book_replace.source_part', 'written.upload_image', 'written.excel', 'matched_api.part', 't200_admin.part', 'high_chance.tags_sheet', 'hc_tagbank.tag_bank', 'question_versions.new_sheet', 'shift_papers.level_sheet')
+        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'book_replace.source_part', 'written.upload_image', 'written.excel', 'matched_api.part', 't200_admin.part', 'high_chance.tags_sheet', 'hc_tagbank.tag_bank', 'question_versions.new_sheet', 'shift_papers.level_sheet', 'guides.docx_text')
         model = (MODELS.get(key, EmptyPayload) if writes and not upload else None)
         if writes and not upload and route.body_field and key not in MODELS:
             raise RuntimeError('Body-bearing route lacks an explicit input model: ' + key)
         limit = 64 * 1024 if key in ('smart_imports.repair', 'smart_imports.clarify', 'hc_cw.review', 'hc_cw.make_chapterwise') else 256 * 1024 if key == 'content.edit_question' else 64 * 1024 if key in ('content.create_set', 'content.update_set', 'content.subset') else 4096
         if key == 'app_connect.rank_post':
             limit = 16 * 1024
+        elif key == 'guides.save':
+            limit = 160 * 1024   # one article's text (up to 120,000 characters)
         elif key in ('app_connect.dream_save', 'app_connect.dream_mocks', 'app_connect.dream_cheered'):
             limit = 64 * 1024
         elif key in ('contacts.save_contacts', 'choice.make_paper', 'high_chance.make_paper', 'high_chance.order'):
