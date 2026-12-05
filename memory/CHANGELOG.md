@@ -1,3 +1,13 @@
+## 2026-12-05: Google had listed /login, /signup (owner) -> robots.txt no longer blocks them; noindex baked into their HTML
+- Root cause (live check, Googlebot UA): the host's bot snapshots of /login, /signup, /forgot-pin, /owner-login, /super-admin,
+  /studio already carried noindex (Auth.js / AdminWorkspace useNoIndex), but robots.txt Disallowed exactly these paths, so Google
+  never fetched them, never saw noindex, and kept the bare URLs ("Indexed, though blocked by robots.txt").
+- Fix: public/robots.txt = Allow all + both sitemaps (no Disallow). scripts/prerender.js PRIVATE list writes build/<page>.html and
+  build/<page>/index.html = the plain app shell + <meta name="robots" content="noindex, nofollow"> (no canonical, no home text).
+  Checked on a scratch build: 6 shells, home/13 pages/sitemap unchanged, sitemap has no auth URLs. Deployed on the owner's word.
+- The owner's attached PDF was another product's playbook ("Div" dictation, 1000 pages); not used.
+
+
 ## 2026-12-05: JEE Guides + app look round 3 (JEE Main hub, High chance sheet, AITS, Misfire chapters) on the PREVIEW
 - Guides server tejas/guides.py: GET /api/guides (?full=1 adds blocks for the build), /api/guides/sitemap.xml, /api/guides/{slug}
   (published only); owner-only /api/admin/guides (list, one, POST save by slug = create or update, PUT {slug}/status, DELETE = hide

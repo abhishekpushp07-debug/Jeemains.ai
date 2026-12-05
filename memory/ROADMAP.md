@@ -1,3 +1,9 @@
+## 2026-12-05: auth pages out of Google (deploy dispatched)
+- After the deploy: live https://jeelive.ai/robots.txt has no Disallow; raw HTML of /login and /signup has noindex.
+- Owner in Search Console: Pages › "Indexed, though blocked by robots.txt" › Validate fix; Removals › temporary removal of
+  /login, /signup, /forgot-pin, /owner-login for faster drop (Google re-crawls in days to a few weeks).
+
+
 ## 2026-12-05: JEE Guides desk + app look round 3 DONE on the PREVIEW; the owner publishes
 - Owner: Super Admin › Guides -> upload the 3 articles with the slugs jee-main-mock-score-leak, how-to-review-jee-main-pyqs,
   jee-main-two-pass-mock-strategy (or put "slug: ..." on top), Publish. They are live at /guides/<slug> at once (JS page) and in

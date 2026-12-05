@@ -14,6 +14,7 @@ const BUILD = path.join(__dirname, '..', 'build');
 const SEO = require('../src/seo/pages.json');
 const HUBS = require('../src/seo/hubs.json');
 const GUIDE = require('../src/seo/guides.json');
+const PRIVATE = ['login', 'signup', 'forgot-pin', 'owner-login', 'super-admin', 'studio'];  // never in search (5 Dec: Google had listed them)
 const {site} = SEO;
 const PLAY = HUBS.play + '&utm_source=website&utm_medium=badge';
 const BTN = 'jeelive-button inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors h-9 px-4 py-2';
@@ -215,7 +216,15 @@ async function main() {
     n += 1;
   }
   fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), sitemap(new Date().toISOString().slice(0, 10), pages));
-  console.log(`prerender: ${n} pages (${Math.max(0, guides.length - 1)} guides) + sitemap.xml written`);
+  // sign-in and owner screens: the plain app shell with noindex in the HTML itself (robots.txt lets crawlers in to read it)
+  const shell = base.replace('</head>', () => '<meta name="robots" content="noindex, nofollow"/></head>');
+  for (const p of PRIVATE) {
+    for (const out of [path.join(BUILD, p) + '.html', path.join(BUILD, p, 'index.html')]) {
+      fs.mkdirSync(path.dirname(out), {recursive: true});
+      fs.writeFileSync(out, shell);
+    }
+  }
+  console.log(`prerender: ${n} pages (${Math.max(0, guides.length - 1)} guides) + sitemap.xml + ${PRIVATE.length} noindex sign-in pages written`);
 }
 
 main().catch(e => {
