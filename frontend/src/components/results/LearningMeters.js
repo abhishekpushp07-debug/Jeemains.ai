@@ -1,9 +1,9 @@
 import React,{lazy,Suspense,useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {TrendingUp,Target,ShieldQuestion,ArrowUpRight,RefreshCw,Info,GraduationCap} from 'lucide-react';
-const JourneyChart=lazy(()=>import('./JourneyChart'));  // recharts only when the chart is drawn (speed plan)
 import {api} from '../../lib/api';
 import {Button} from '../ui/button';
+const JourneyChart=lazy(()=>import('./JourneyChart'));  // recharts only when the chart is drawn (speed plan)
 const signed=n=>n==null?'—':`${n>0?'+':''}${n}`;
 export function useLearningMeters(id,scoreVersion,enabled){
  const [data,setData]=useState({}),[refresh,setRefresh]=useState(0);

@@ -3,6 +3,6 @@
 import React from 'react';
 import {Accordion,AccordionItem,AccordionTrigger,AccordionContent} from '../ui/accordion';
 
-export default function LandingFaq({faqs}){
-  return <Accordion type="single" collapsible className="free-faq-list">{faqs.map(([question,answer],i)=><AccordionItem key={question} value={'faq-'+i}><AccordionTrigger data-testid={'faq-'+i}>{question}</AccordionTrigger><AccordionContent data-testid={'faq-answer-'+i}>{answer}</AccordionContent></AccordionItem>)}</Accordion>;
+export default function LandingFaq({faqs,defaultValue}){
+  return <Accordion type="single" collapsible defaultValue={defaultValue||undefined} className="free-faq-list">{faqs.map(([question,answer],i)=><AccordionItem key={question} value={'faq-'+i}><AccordionTrigger data-testid={'faq-'+i}>{question}</AccordionTrigger><AccordionContent data-testid={'faq-answer-'+i}>{answer}</AccordionContent></AccordionItem>)}</Accordion>;
 }

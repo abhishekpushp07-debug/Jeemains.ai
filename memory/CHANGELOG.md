@@ -1,3 +1,14 @@
+## 2026-12-05: Speed plan Phase 1 on the PREVIEW (owner: "Phase 1 poora abhi shuru karo")
+- Frontend: first JS 174.6 -> 129.3 KB gzip (SharedHeavy.js, lazy AccountMenu, lazy Landing FAQ with FaqStub, lazy JourneyChart),
+  route preloads (scripts/route-preload.js via prerender.js) + src/lib/prefetch.js. Mobile slow-4G first-visit LCP -4% to -25%,
+  AITS 5364 -> 4036 ms (JS 306 -> 173 KB), paper -> result in the app 3449 -> 1084 ms.
+- Backend: tejas/shared_cache.py (memory -> optional Upstash -> MongoDB, public only), AITS catalogue 10 s, leaderboard top 15 s,
+  start/retry duplicate check index-friendly (3,001 -> 1 docs on 3,000 attempts), partial index test_accounts_only.
+- Tests: speed_p1 chain no new failure; shared_cache_standin 21/21; testing agent iteration_335 pass (FAQ early tap fixed after).
+  Details and the 1 lakh capacity model (planning only): /app/memory/hc900/SPEED_PHASE1.md.
+
+
+
 ## 2026-12-05: Google Search Console verification tag (owner's prompt file)
 - public/index.html <head>: <meta name="google-site-verification" content="7tcjSNgNi76rdiZiE9MRuNI8lfmtgVGOtJ5H96QvihA" />
   (token copied from the owner's .txt, not the screenshot). Must stay forever. prerender keeps it (only <title> and the

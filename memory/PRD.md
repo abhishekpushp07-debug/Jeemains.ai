@@ -8,6 +8,9 @@
 
 ## ALWAYS ON (owner, 2026-12-01): skills in /app/memory/skills/ — read /app/memory/skills/HERE.md first; follow lean-context/SKILL.md in every task (code does the bulk work, the chat sees only results). Owner's Tribe bundle, 108/108 files verified.
 
+## Status — 2026-12-05 (night): speed plan Phase 1 (owner: "Phase 1 poora abhi shuru karo", "Keys added, please continue.") DONE on the PREVIEW, NOT deployed; requirement: much faster loading (aim 5x, measured honestly) with nothing else changed, optional shared Upstash Redis with MongoDB fallback, and an honest 1 lakh capacity model. Record: /app/memory/hc900/SPEED_PHASE1.md.
+
+
 ## Status — 2026-12-05 (later): owner sent 5 app shots "deep me read krke better kro, fir 5 aur dunga" -> round 2 of the app look on the PREVIEW: WingFire/Bloodline inside, BITSAT main page (BitsatHub.js), Result header/tabs/bottom bar, My Tests (exam + kind rows, kind_counts API). Details: CHANGELOG top block; next: ROADMAP top block (owner's next 5 shots).
 
 

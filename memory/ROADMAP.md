@@ -1,3 +1,12 @@
+## 2026-12-05: Speed plan Phase 1 DONE on the PREVIEW (NOT deployed). Record: `/app/memory/hc900/SPEED_PHASE1.md`.
+- Deploy only on the owner's one final "haan". After deploy: check live / and /jee-main/free-mock-tests HTML still has one
+  #root + google-site-verification + the route-preload script; AITS page loads; sign-in + a paper + a result work.
+- Phase 2 for the owner to choose: critical CSS inline, early API read from the HTML, dead CSS, staged load test on a copy
+  (1k -> 100k) and the optional live read-only test 2-4 a.m. IST (<= 2,000 visitors). Upstash should sit in the app's region.
+- 5x on first visits was NOT reached (slow-4G floor ~2.3 s while the CSS is one global file); 3.2x for paper -> result.
+
+
+
 ## 2026-12-05: auth pages out of Google (deploy dispatched)
 - After the deploy: live https://jeelive.ai/robots.txt has no Disallow; raw HTML of /login and /signup has noindex.
 - Owner in Search Console: Pages › "Indexed, though blocked by robots.txt" › Validate fix; Removals › temporary removal of
