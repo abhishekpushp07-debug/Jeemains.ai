@@ -146,7 +146,7 @@ export function useSolution(id: string, A: Player, onTimeOver: (qid: string) => 
     // While a sheet is open the paper's clock stands still at `paper_left` (its end time moved on by the sheet's time).
     frozen: open && A.attempt?.deadline ? Math.max(0, Math.ceil(open.paper_left)) : null,
     pictures: shown && sheetContent ? { qid: shown.question_id, count: pictureCount(sheetContent) } : null,
-    look: (qid: string, blocked: boolean) => (sol ? buttonLook(sol, qid, A.online, blocked || busy) : null),
+    look: (qid: string, blocked: boolean, chosenOff: boolean) => (sol ? buttonLook(sol, qid, A.online, blocked || busy, chosenOff) : null),
     locked: (qid: string) => !!sol?.questions[qid]?.locked,
   };
 }

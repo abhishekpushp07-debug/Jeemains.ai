@@ -51,12 +51,13 @@ export function solutionRules(s: SolutionState): string[] {
     `Har sawaal ke solution ke liye ${Math.floor(s.per_question_seconds / 60)} minute; is paper mein solution ka kul samay ${Math.floor(total / 60)} minute.`];
 }
 
-export type ButtonLook = { kind: "on" | "dim" | "offline" | "later" | "none"; label: string };
+export type ButtonLook = { kind: "on" | "dim" | "offline" | "later" | "none" | "band"; label: string };
 /** The button on one question, in the website's words. null = this question has no button at all. `blocked` = another
- *  sheet or box of the player is open, or time is up. */
-export function buttonLook(s: SolutionState, qid: string, online: boolean, blocked: boolean): ButtonLook | null {
+ *  sheet or box of the player is open, or time is up. `chosenOff` = the student turned Solution off on Get Ready. */
+export function buttonLook(s: SolutionState, qid: string, online: boolean, blocked: boolean, chosenOff = false): ButtonLook | null {
   const q = s.questions[qid];
   if (!q) return null;
+  if (chosenOff) return { kind: "band", label: "Solution band" };
   if (!q.has) return { kind: "none", label: "Solution nahi" };
   if (q.locked || q.time_over || (s.per_question_seconds != null && (s.total_left ?? 0) <= 0)) return { kind: "later", label: "Solution result mein milega" };
   if (!online) return { kind: "offline", label: "Internet chahiye" };

@@ -1816,3 +1816,10 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - Plan: plan/plan.md (18 pockets). Pack: plan/website_pack_v7/. Files: src/solution/{state.ts,useSolution.ts,SolutionSheet.tsx,SolutionRow.tsx}; joining points only in src/useAttempt.ts, src/api/client.ts, app/attempt/[id].tsx, src/components/player/GetReady.tsx, app/result/[id].tsx.
 - Shows only where the website says `solution.offered: true`; live switches are Off (owner sets "Test accounts" for 9000004281/4282, then Everyone only after the Play Store build).
 - Pending: Stage C (independent test + TEST-phone check once switches are "test" + owner's Android phone), ask website for a sample with a written ai_solution. Phase 2 High Chance chapter-wise, Phase 3 Matched fields.
+
+## 5 Dec 2026 — Solution choice on the 60-second Get Ready screen (preview only)
+- Teal card under the countdown (only where the website offers Solution): "Kya sawaalon par Solution dekhna hai?" with a big switch, default "Haan, dekhne hain"; the website's 3 rule lines moved here (no rule card on the question screen any more).
+- Off → every question shows a grey "Solution band" button that does not open, for the whole paper (cannot be turned on inside the paper). Kept on the phone per attempt.
+- Files: src/solution/choice.ts, src/solution/SolutionChoice.tsx (new); state.ts, useSolution.ts, SolutionRow.tsx, GetReady.tsx, app/attempt/[id].tsx (joins).
+- Website switch (read-only look at website code, 5 Dec): switches are saved in the website DB and read fresh on every paper (5 s cache); a kind never saved counts as Everyone (owner's 4 Dec decision), a saved choice always wins. The app keeps no switch of its own.
+

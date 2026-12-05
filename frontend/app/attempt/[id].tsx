@@ -25,7 +25,9 @@ import { lockResult } from "@/src/mission/gate";
 import { MatchedWith } from "@/src/matched/MatchedWith";
 import { isTestCopy } from "@/src/testpass/data";
 import { useSolution } from "@/src/solution/useSolution";
-import { SolutionRow, SolutionRules, useRulesOnce } from "@/src/solution/SolutionRow";
+import { SolutionRow } from "@/src/solution/SolutionRow";
+import { SolutionChoice } from "@/src/solution/SolutionChoice";
+import { useSolutionChoice } from "@/src/solution/choice";
 import { SolutionSheet } from "@/src/solution/SolutionSheet";
 import { solutionRules } from "@/src/solution/state";
 
@@ -83,7 +85,7 @@ export default function Player() {
   const getReady = A.ready > 0;
   // Solution during the paper (website pack v7): nothing at all unless the website offers it on this paper.
   const S = useSolution(id!, A, afterSheetTime, qid => nav.select(qid));
-  const [rulesShown, hideRules] = useRulesOnce(id!, !!S.sol, getReady);
+  const [wanted, choose] = useSolutionChoice(id!); // the student's own choice on Get Ready (default: yes)
   const sheetUp = !!S.shown;
   // The open sheet's pictures load with the paper's own pictures, only while that sheet is open.
   const picQ = S.pictures?.qid, picN = S.pictures?.count ?? 0;
@@ -206,7 +208,7 @@ export default function Player() {
   );
   if (getReady) return (
     <View testID="player-screen" style={{ flex: 1, backgroundColor: colors.surface }}>
-      <GetReady attempt={a} seconds={A.ready} loaded={pack} onBegin={A.begin} onLeave={() => setSheet("exit")} solution={S.sol ? solutionRules(S.sol) : undefined} />
+      <GetReady attempt={a} seconds={A.ready} loaded={pack} onBegin={A.begin} onLeave={() => setSheet("exit")} solution={S.sol ? <SolutionChoice lines={solutionRules(S.sol)} on={wanted !== false} onChange={choose} /> : undefined} />
       {exitSheet}
     </View>
   );
@@ -257,7 +259,6 @@ export default function Player() {
         {A.error && !A.conflict ? <ErrorBox error={A.error} testID="player-error" /> : null}
         {lockedMain ? <Notice tone="info">Main answers are locked after entering the bonus section.</Notice> : null}
         {S.lost ? <Notice tone="warning" testID="solution-close-offline">Solution band kiya. Internet aate hi ghadi theek hogi.</Notice> : null}
-        {rulesShown && S.sol ? <SolutionRules lines={solutionRules(S.sol)} onClose={hideRules} testID="player-solution-rules" /> : null}
 
         <View style={styles.qHead}>
           <View style={{ flex: 1, gap: 8 }}>
@@ -272,7 +273,7 @@ export default function Player() {
           <RoundButton testID="player-zoom-button" icon={largest ? "magnify-minus-outline" : "magnify-plus-outline"} label={`Text size ${Math.round(scale * 100)}%`} onPress={nextZoom} />
         </View>
 
-        {S.sol ? <SolutionRow look={S.look(q.id, !!sheet || A.conflict || timeUp)} busy={S.busy} note={S.noteFor(q.id)} locked={locked}
+        {S.sol ? <SolutionRow look={wanted == null ? null : S.look(q.id, !!sheet || A.conflict || timeUp, !wanted)} busy={S.busy} note={S.noteFor(q.id)} locked={locked}
           onPress={() => { tap(); void S.press(q.id); }} /> : null}
 
         {pieces ? <PieceQuestion id={id!} q={q} width={column} value={cur.value} onPick={pick} disabled={answerOff} /> : (

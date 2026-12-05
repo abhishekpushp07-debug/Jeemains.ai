@@ -5,7 +5,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { FadeInDown, useReducedMotion } from "react-native-reanimated";
 import { Icon, IconName, T } from "@/src/components/ui";
 import { Pill, RoundButton } from "@/src/components/design";
-import { SolutionRules } from "@/src/solution/SolutionRow";
 import { colors, radius, space } from "@/src/theme";
 
 const R = 54, C = 2 * Math.PI * R;
@@ -28,7 +27,7 @@ function rules(a: any): [IconName, string][] {
 
 export function GetReady({ attempt, seconds, loaded, onBegin, onLeave, solution }: {
   attempt: any; seconds: number; loaded: { done: number; total: number }; onBegin: () => Promise<void>; onLeave: () => void;
-  solution?: string[]; // the website's Solution rule lines, only on a paper where it offers Solution
+  solution?: React.ReactNode; // the Solution choice card, only on a paper where the website offers Solution
 }) {
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
@@ -60,6 +59,7 @@ export function GetReady({ attempt, seconds, loaded, onBegin, onLeave, solution 
         <T testID="get-ready-title" w="heavy" size={24} style={styles.center}>Deep breath. You’ve got this.</T>
         <T testID="get-ready-paper" size={13} color={colors.muted} style={styles.center}>{attempt.title} · {attempt.count ?? attempt.questions?.length} questions{attempt.rules?.minutes ? ` · ${attempt.rules.minutes} minutes` : ""}</T>
       </View>
+      {solution ?? null}
       <View testID="get-ready-rules" style={styles.card}>
         {rules(attempt).map(([icon, text], i) => (
           <Animated.View key={icon} entering={reduced ? undefined : FadeInDown.delay(90 * i).duration(360)} style={[styles.rule, i > 0 && styles.ruleLine]}>
@@ -68,7 +68,6 @@ export function GetReady({ attempt, seconds, loaded, onBegin, onLeave, solution 
           </Animated.View>
         ))}
       </View>
-      {solution?.length ? <SolutionRules lines={solution} testID="get-ready-solution-rules" /> : null}
       <View testID="get-ready-load" style={[styles.load, ready && styles.loadDone]}>
         <View style={styles.loadRow}>
           {ready ? <Icon name="check-circle" size={17} color={colors.success} /> : <ActivityIndicator size="small" color={colors.brandPrimary} />}
