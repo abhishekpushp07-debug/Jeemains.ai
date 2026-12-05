@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BUILD = path.join(__dirname, '..', 'build');
+const {withRoutePreload} = require('./route-preload');
 const SEO = require('../src/seo/pages.json');
 const HUBS = require('../src/seo/hubs.json');
 const GUIDE = require('../src/seo/guides.json');
@@ -200,7 +201,7 @@ function sitemap(day, pages) {
 
 async function main() {
   const indexPath = path.join(BUILD, 'index.html');
-  const base = fs.readFileSync(indexPath, 'utf8');
+  const base = withRoutePreload(fs.readFileSync(indexPath, 'utf8'), BUILD);
   if (!base.includes('<div id="root"></div>') || !/<title>/.test(base)) throw new Error('index.html has no empty #root or <title>');
   const guides = guidePages(await publishedGuides());
   const pages = SEO.pages.concat(guides), known = pages.map(x => x.path);

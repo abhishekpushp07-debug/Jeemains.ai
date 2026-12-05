@@ -11,6 +11,7 @@ import { Toaster } from "./components/ui/sonner";
 import { Button } from './components/ui/button';
 import { AuthProvider, useAuth } from "./lib/auth";
 import { captureSource, trackPage } from "./lib/track";
+import { prefetchNext } from "./lib/prefetch";
 import "./lib/theme";
 import { BottomTabs } from './components/BottomTabs';
 import { AppFirstGate, AppleRapidCard } from './components/AppFirst';
@@ -175,6 +176,7 @@ function Shell() {
   }, [loc.pathname, loc.hash]);
   useEffect(() => { captureSource(); }, []);
   useEffect(() => { trackPage(loc.pathname); }, [loc.pathname]);
+  useEffect(() => { if (user && user.role === 'student') prefetchNext(loc.pathname); }, [user, loc.pathname]);
   return (
     <>
       <a className="skip-link" href="#main" data-testid="skip-content">

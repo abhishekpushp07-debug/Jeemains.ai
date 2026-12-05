@@ -5,7 +5,8 @@ import {Button} from '../../components/ui/button';
 import {Input} from '../../components/ui/input';
 import {Label} from '../../components/ui/label';
 import {Skeleton} from '../../components/ui/skeleton';
-import {ErrorBox,Confirm} from '../../components/Shared';
+import {ErrorBox} from '../../components/Shared';
+import {Confirm} from '../../components/SharedHeavy';
 import {AdminCrumbs,AdminHeading} from '../../components/admin/AdminShared';
 import {toast} from 'sonner';
 

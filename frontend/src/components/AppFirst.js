@@ -2,7 +2,7 @@
 // on a card, tab or button goes straight to Google Play (like Rapid Fire), no message; only Back / Home stay. A paper, result or any
 // other page opened straight from a link goes straight to Google Play too. iPhone / iPad: Rapid Fire says "abhi sirf Android par".
 // Signed in, laptop, or switch Off: nothing here acts.
-import React,{useEffect,useState} from 'react';
+import React,{lazy,Suspense,useEffect,useRef,useState} from 'react';
 import {Navigate,useLocation,useNavigate} from 'react-router-dom';
 import {setGlimpse} from '../lib/api';
 import {ANDROID,APPLE,useAppFirstOn} from '../lib/appFirst';
@@ -10,7 +10,7 @@ import {useAuth} from '../lib/auth';
 import {PLAY_STORE} from './BottomTabs';
 import {SERIES_PATH} from './LiveSeriesBanner';
 import {Loading} from './Shared';
-import {AlertDialog,AlertDialogAction,AlertDialogContent,AlertDialogDescription,AlertDialogFooter,AlertDialogHeader,AlertDialogTitle} from './ui/alert-dialog';
+const AppleRapidDialog=lazy(()=>import('./AppleRapidDialog'));  // loads the first time it opens (speed plan)
 import '../appfirst.css';
 
 const PAGES=/^\/(home|rank|series\/all-india-jee|exams\/jee-main\/pyq|exams\/jee-main\/jan-2027|score-200|choice|exams\/[a-z0-9-]+)\/?$/;
@@ -94,9 +94,6 @@ export function AppleRapidCard(){
   document.addEventListener('click',f,true);
   return()=>document.removeEventListener('click',f,true);
  },[on]);
- return <AlertDialog open={open} onOpenChange={setOpen}><AlertDialogContent className="apple-rapid-card" data-testid="apple-rapid-card">
-  <AlertDialogHeader><AlertDialogTitle data-testid="apple-rapid-title">Rapid Fire abhi sirf Android par hai.</AlertDialogTitle>
-   <AlertDialogDescription>Website par baaki sab aaj jaisa chalta hai.</AlertDialogDescription></AlertDialogHeader>
-  <AlertDialogFooter><AlertDialogAction data-testid="apple-rapid-close">Theek hai</AlertDialogAction></AlertDialogFooter>
- </AlertDialogContent></AlertDialog>;
+ const seen=useRef(false);if(open)seen.current=true;  // once shown it stays mounted, so closing keeps its animation
+ return seen.current?<Suspense fallback={null}><AppleRapidDialog open={open} setOpen={setOpen}/></Suspense>:null;
 }

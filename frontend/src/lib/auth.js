@@ -1,10 +1,9 @@
-import React,{createContext,useCallback,useContext,useEffect,useMemo,useRef,useState} from 'react';
+import React,{createContext,lazy,Suspense,useCallback,useContext,useEffect,useMemo,useRef,useState} from 'react';
 import {api,post} from './api';
 import {resetPrivateResources} from './privateResources';
 import {profileDrafts,discardProfileDraft} from './drafts';
 import {jlConsent} from './track';
-import {AlertDialog,AlertDialogContent,AlertDialogHeader,AlertDialogTitle,AlertDialogDescription,AlertDialogFooter} from '../components/ui/alert-dialog';
-import {Button} from '../components/ui/button';
+const SignoutDraftDialog=lazy(()=>import('../components/SignoutDraftDialog'));  // loads the first time it is needed (speed plan)
 const AuthContext=createContext();
 /** JLive Command: only a student is identified (by user.id, never the phone), after his own analytics choice is applied. */
 function identify(u){
@@ -31,8 +30,9 @@ export function AuthProvider({children}){
   if(mounted.current){resetPrivateResources();commitUser(null);setChecking(false);}return true;
  },[user?.id]);
  const value=useMemo(()=>({user,setUser,checking,logout}),[user,setUser,checking,logout]);
+ const dialogSeen=useRef(false);if(signoutDrafts)dialogSeen.current=true;  // once shown it stays mounted, so closing keeps its animation
  return <AuthContext.Provider value={value}>{children}
-  <AlertDialog open={!!signoutDrafts} onOpenChange={open=>!open&&choose('cancel')}><AlertDialogContent data-testid="signout-draft-dialog"><AlertDialogHeader><AlertDialogTitle>Unsynced answers found</AlertDialogTitle><AlertDialogDescription data-testid="signout-draft-warning">{signoutDrafts?.length} attempt draft(s) for this profile are saved on this device but not acknowledged. Keeping them allows recovery after signing in with the same number. A deadline still applies; late drafts cannot change a sealed score. On a shared device, discard only if you are sure.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter className="signout-draft-actions"><Button variant="outline" data-testid="signout-draft-cancel-button" onClick={()=>choose('cancel')}>Stay signed in</Button><Button className="btn btn-primary" data-testid="signout-draft-keep-button" onClick={()=>choose('keep')}>Keep drafts & sign out</Button><Button variant="ghost" data-testid="signout-draft-discard-button" onClick={()=>choose('discard')}>Discard my drafts & sign out</Button></AlertDialogFooter></AlertDialogContent></AlertDialog>
+  {dialogSeen.current&&<Suspense fallback={null}><SignoutDraftDialog drafts={signoutDrafts} choose={choose}/></Suspense>}
  </AuthContext.Provider>;
 }
 export const useAuth=()=>useContext(AuthContext);

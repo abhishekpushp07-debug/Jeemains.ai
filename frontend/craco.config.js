@@ -77,6 +77,20 @@ const webpackConfig = {
             });
           });
         }});
+        // speed plan (5 Dec): the final JS/CSS files of every lazy screen in src/App.js -> build/route-chunks.json,
+        // read (and removed) by scripts/route-preload.js to preload the current address's screen alongside main.js
+        webpackConfig.plugins.push({apply(compiler) {
+          compiler.hooks.done.tap('RouteChunkMap', stats => {
+            const map = {};
+            for (const group of stats.compilation.chunkGroups) {
+              for (const o of group.origins || []) {
+                if (!o.request || !o.module || !/[\\/]src[\\/]App\.js$/.test(o.module.resource || '')) continue;
+                map[o.request] = [...new Set(group.chunks.flatMap(c => [...c.files]).filter(f => /\.(js|css)$/.test(f)))];
+              }
+            }
+            require('fs').writeFileSync(path.join(compiler.outputPath, 'route-chunks.json'), JSON.stringify(map));
+          });
+        }});
       }
       return webpackConfig;
     },

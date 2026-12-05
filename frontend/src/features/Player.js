@@ -15,7 +15,8 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useAuth } from "../lib/auth";
-import { Logo, Loading, ErrorBox, Badge, Confirm } from "../components/Shared";
+import { Logo, Loading, ErrorBox, Badge } from "../components/Shared";
+import { Confirm } from "../components/SharedHeavy";
 import { QuestionContent, MathText } from "../components/QuestionContent";
 import { PieceScaleProvider, PieceStem, PieceOptions, PieceImage } from "../components/QuestionPieces";
 import { useAttempt } from "./practice/useAttempt";

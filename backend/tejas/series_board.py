@@ -27,6 +27,8 @@ ROW = {'_id': 1, 'handle': 1, 'total': 1, 'days': 1, 'attempted': 1, 'correct': 
 CONTRACTS = {'series_board.leaderboard': ('signed_in_series_totals_names_only_no_phone', 'normal', 'read')}
 MODELS = {}
 _seen = {}
+TOP_TTL = 15   # speed plan (5 Dec): the top 50 with their ranks, names and the row count are shared for 15 s (the leaderboard may be 15 s old);
+# kept inside _seen so a fixed score / a new table (_seen.clear()) drops it at once
 
 
 async def touch():
@@ -102,6 +104,25 @@ def view(r, names, rank, me):
             'attempted': r['attempted'], 'accuracy': pct(r['correct'], r['attempted']), 'time': r['secs'], 'is_you': r['_id'] == me}
 
 
+async def shared_top(m, base):
+    """The part every student of one table sees alike (same hidden test accounts): read from the DB at most once per 15 s per server."""
+    key = (m['gen'], tuple(base.get('_id', {}).get('$nin', ())))
+    tops = _seen.setdefault('top', {})
+    hit = tops.get(key)
+    if hit and hit[0] > time.monotonic():
+        return hit[1]
+    rows = await board.find(base, ROW).sort(ORDER).limit(TOP).to_list(TOP)
+    ranks = {}
+    for r in rows:
+        if r['total'] not in ranks:
+            ranks[r['total']] = 1 + await board.count_documents({**base, 'total': {'$gt': r['total']}})
+    value = (rows, ranks, await names_for([r['_id'] for r in rows]), await board.count_documents(base))
+    if len(tops) >= 64:
+        tops.clear()
+    tops[key] = (time.monotonic() + TOP_TTL, value)
+    return value
+
+
 @router.get('/leaderboard')
 async def leaderboard(bg: BackgroundTasks, q: str = Query('', max_length=20), u=Depends(current)):
     """Top 50, the students around you, and a search by name or Rank. Names and totals only."""
@@ -111,13 +132,13 @@ async def leaderboard(bg: BackgroundTasks, q: str = Query('', max_length=20), u=
                 'release_at': (m or {}).get('release_at')}
     hidden = await test_accounts.others(u['id'])
     base = {'gen': m['gen'], **({'_id': {'$nin': hidden}} if hidden else {})}
-    ranks = {}
+    top, top_ranks, top_names, n = await shared_top(m, base)
+    ranks = dict(top_ranks)
 
     async def rank(total):
         if total not in ranks:
             ranks[total] = 1 + await board.count_documents({**base, 'total': {'$gt': total}})
         return ranks[total]
-    top = await board.find(base, ROW).sort(ORDER).limit(TOP).to_list(TOP)
     mine = await board.find_one({'gen': m['gen'], '_id': u['id']}, ROW)
     around = []
     if mine:
@@ -138,10 +159,10 @@ async def leaderboard(bg: BackgroundTasks, q: str = Query('', max_length=20), u=
         if named:
             found += await board.find({**base, '_id': {'$in': named[:500], **({'$nin': hidden} if hidden else {})}}, ROW).sort(ORDER).limit(20).to_list(20)
         found = list({r['_id']: r for r in found}.values())   # a Learner code and a name can both match one student
-    names = await names_for([r['_id'] for r in top + around + found])
+    names = {**top_names, **await names_for([r['_id'] for r in around + found])}
     out = lambda items: [view(r, names, ranks[r['total']], u['id']) for r in items]   # noqa: E731
-    for r in top + around + found:
+    for r in around + found:
         await rank(r['total'])
-    return {'state': 'ready', 'n': await board.count_documents(base), 'title': 'All India Test Series · Poori series', 'days_counted': m['days_counted'],
+    return {'state': 'ready', 'n': n, 'title': 'All India Test Series · Poori series', 'days_counted': m['days_counted'],
             'maximum': m['maximum'], 'rows': out(top), 'around': out(around), 'found': out(found), 'query': term,
             'you': view(mine, names, ranks[mine['total']], u['id']) if mine else None, 'updated_at': m['at'], 'release_at': m.get('release_at')}

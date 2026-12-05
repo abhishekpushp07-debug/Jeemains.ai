@@ -181,6 +181,8 @@ async def indexes():
     await attempts.create_index([('set_id',1),('mode',1),('competition_ranked',1),('summary.score',-1)])
     await db.tejas_phone_profiles.create_index("id", unique=True)
     await db.tejas_phone_profiles.create_index("phone", unique=True)
+    # speed plan (5 Dec): test_accounts.ids() reads only the handful of test accounts, not every student's profile
+    await db.tejas_phone_profiles.create_index('test_account', name='test_accounts_only', partialFilterExpression={'test_account': True})
     await db.tejas_phone_limits.create_index("expires_at", expireAfterSeconds=0)
     for c in [
         users,

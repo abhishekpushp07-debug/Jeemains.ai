@@ -2,7 +2,7 @@ import React,{useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {BarChart3,TrendingUp,Target,Trophy,BookOpen} from 'lucide-react';
 import {Tabs,TabsList,TabsTrigger} from '../ui/tabs';
-import {Confirm} from '../Shared';
+import {Confirm} from '../SharedHeavy';
 import {post} from '../../lib/api';
 import {detailPath} from './seriesData';
 

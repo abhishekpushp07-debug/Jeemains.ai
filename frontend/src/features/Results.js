@@ -23,8 +23,8 @@ import {
   Loading,
   ErrorBox,
   Empty,
-  Confirm,
 } from "../components/Shared";
+import { Confirm } from "../components/SharedHeavy";
 import { QuestionContent, MathText } from "../components/QuestionContent";
 import { PieceReview } from "../components/QuestionPieces";
 import { ResultsAnalyticsWorkspace } from '../components/results/ResultsAnalyticsWorkspace';

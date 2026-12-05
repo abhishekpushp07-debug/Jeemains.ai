@@ -1,7 +1,7 @@
 import React from 'react';
 import {Lock,Unlock,Gift} from 'lucide-react';
 import {Button} from '../ui/button';
-import {Confirm} from '../Shared';
+import {Confirm} from '../SharedHeavy';
 
 export const BonusGate=({rule,open,answered,pending,ended,online,onEnter,testId='player-bonus-gate'})=>{
  const total=rule.main_count,left=total-answered;

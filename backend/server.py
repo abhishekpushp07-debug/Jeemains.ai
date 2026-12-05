@@ -97,6 +97,8 @@ from tejas_storage import StorageError, StorageWaiting
 @asynccontextmanager
 async def lifespan(app):
     await indexes()
+    from tejas import shared_cache
+    await shared_cache.start()   # optional Upstash Redis for public data; absent or failing -> MongoDB, never an error
     await auth.seed_owner()
     await structure.seed()
     import asyncio
@@ -131,6 +133,7 @@ async def lifespan(app):
     yield
     app.state.storage_watch.cancel()
     await app_connect.close()
+    await shared_cache.close()
     client.close()
 
 

@@ -117,8 +117,8 @@ async def main():
     check('Weightage switch refused before samples', r.status_code == 422, r.text[:200])
     await own.put(f'{A}/bloodline/switches', json={'live': True})
     h = (await riya.get('/api/score200/home')).json()['series']
-    check('home: Bloodline open with 2 mocks, weightage off; Wing Fire closed', h == [{'series': 'bloodline', 'name': 'Bloodline', 'tag': 'Push to 160', 'live': True, 'weightage_on': False, 'mocks': 2},
-                                                                                 {'series': 'wingfire', 'name': P.NAME['wingfire'], 'tag': P.TAG['wingfire'], 'live': False, 'weightage_on': False, 'mocks': 0}], h)
+    check('home: Bloodline open with 2 mocks, weightage off; Wing Fire closed', h == [{'series': 'bloodline', 'name': 'Bloodline', 'tag': 'Push to 160', 'live': True, 'weightage_on': False, 'mocks': 2, 'done': 0},
+                                                                                 {'series': 'wingfire', 'name': P.NAME['wingfire'], 'tag': P.TAG['wingfire'], 'live': False, 'weightage_on': False, 'mocks': 0, 'done': 0}], h)
     sp = (await riya.get('/api/score200/bloodline')).json()
     check('series page: 6 phases of 4, mock 1 and 2 open, 3 and 4 Coming soon', sp['phases'][0]['label'].startswith('01–04') and len(sp['phases']) == 6
           and [(m['mock'], m['open']) for m in sp['phases'][0]['mocks']] == [(1, True), (2, True), (3, False), (4, False)], sp['phases'][0])

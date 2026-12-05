@@ -8,6 +8,7 @@ from pymongo.errors import DuplicateKeyError
 from .auth import current, owner, maybe_current
 from .db import db, sets, attempts, get, now, audit
 from .canonical import database_now
+from . import shared_cache
 
 router = APIRouter(prefix='/api', tags=['All India series'])
 SERIES_ID = 'all-india-jee-2026-27'
@@ -105,7 +106,9 @@ async def schedule_data(studio=False, early=False):
     from .content import permitted
     t = await database_now()
     projection = {'_id': 0, 'questions': 0, 'allowed_emails': 0, 'allowed_phones': 0}
-    rows = await sets.find({'series_id': SERIES_ID}, projection).limit(TOTAL + 20).to_list(TOTAL + 20)
+    load = lambda: sets.find({'series_id': SERIES_ID}, projection).limit(TOTAL + 20).to_list(TOTAL + 20)   # noqa: E731
+    # the owner's studio reads MongoDB itself; every public read shares one copy for at most 10 s (speed plan); times are worked out per request
+    rows = await load() if studio else await shared_cache.read('aits:series-sets', 10, load)
     by_day = {s['series_date']: s for s in rows}
     slots = []
     for i in range(TOTAL):

@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
-import { SourceImage } from "./Shared";
+import { SourceImage } from "./SharedHeavy";
 export function MathText({ text = "" }) {
   const parts = useMemo(
     () => String(text).split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g),

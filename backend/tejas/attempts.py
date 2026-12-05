@@ -247,8 +247,8 @@ async def with_solution(a, u, view):
 
 @router.post("/sets/{id}/start")
 async def start(id: str, data: Start, u=Depends(current)):
-    existing = await attempts.find_one(
-        {"user_id": u["id"], "$or": [{"start_key": data.start_key}, {"start_request_keys": data.start_key}]}, {"_id": 0, "command_receipts": 0, "response_schema": 0}
+    existing = await attempts.find_one(   # user_id inside each branch: each uses its own index instead of reading all of this student's attempts
+        {"$or": [{"user_id": u["id"], "start_key": data.start_key}, {"user_id": u["id"], "start_request_keys": data.start_key}]}, {"_id": 0, "command_receipts": 0, "response_schema": 0}
     )
     if existing:
         verify_start(existing, id, data)
@@ -802,7 +802,7 @@ async def retry(id: str, data: dict, u=Depends(current)):
         raise HTTPException(400, "A retry request identifier of 8–100 characters is required.")
     retry_hash = fingerprint({"operation": "retry", "parent_attempt": id, "score_version": data.get("score_version") or "original"})
     started = a.get('_database_now') or now()
-    existing = await attempts.find_one({"user_id": u["id"], "$or": [{"start_key": start_key}, {"start_request_keys": start_key}]}, {"id": 1, "parent_attempt": 1, "retry_fingerprint": 1})
+    existing = await attempts.find_one({"$or": [{"user_id": u["id"], "start_key": start_key}, {"user_id": u["id"], "start_request_keys": start_key}]}, {"id": 1, "parent_attempt": 1, "retry_fingerprint": 1})
     if existing:
         if existing.get("parent_attempt") != id or (existing.get("retry_fingerprint") and existing["retry_fingerprint"] != retry_hash):
             raise HTTPException(409, "This retry identifier belongs to a different request.")
