@@ -1,3 +1,9 @@
+## 2026-12-05: app look round 2 DONE on the PREVIEW; owner is sending 5 more app shots
+- Next: the owner's next 5 screenshots, same rule (one small pocket per screen, local CSS, no shared rule changes).
+- After publish, check on a phone: WingFire/Bloodline inside, /exams/bitsat, a result's tabs + bottom bar, My Tests kind row.
+- Android: send WEBSITE_REPLY_V7.md 4.6 (kind_counts, kind=score200/mock) with the 2.2 Solution-start note.
+
+
 ## 2026-12-05: app look on the website (D1-D6) + SEO static gap DONE on the PREVIEW; the owner publishes
 - After publish, check on live: "/" raw HTML has canonical + og:url; an unknown URL in a plain browser ends with noindex;
   /score-200, /exams/bitsat, Home Misfire, My Tests, a result's Report download card on a phone.

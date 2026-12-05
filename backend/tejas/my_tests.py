@@ -20,7 +20,7 @@ from .live_window import answers_sealed
 router = APIRouter(prefix='/api/my/tests', tags=['My Tests'])
 saved = db.tejas_saved_tests
 SIZE = 12
-KINDS = ('chapter', 'pyq', 'series', 'choice', 'high_chance', 'matched', 'shift', 'misfire', 'full', 'score200')
+KINDS = ('chapter', 'pyq', 'series', 'choice', 'high_chance', 'matched', 'shift', 'misfire', 'full', 'score200', 'mock')
 EXAMS = {'JEE Main', 'BITSAT', 'COMEDK'}
 
 
@@ -181,7 +181,7 @@ async def my_tests(tab: Literal['progress', 'saved', 'completed'] = 'progress', 
         elif status == 'active': match['$and'].append(active)
         # per-kind counts under the same filters (app: "Sab 11 · Chapter-wise 2 · Student Choice 4 ...")
         groups = await attempts.aggregate([{'$match': match}, {'$group': {'_id': '$test_kind', 'n': {'$sum': 1}}}]).to_list(None)
-        kind_counts = {'all': sum(g['n'] for g in groups), **{g['_id']: g['n'] for g in groups if g['_id']}}
+        kind_counts = {'all': sum(g['n'] for g in groups), **{g['_id']: g['n'] for g in groups if g['_id'] in KINDS}}
         if kind:
             match['test_kind'] = kind   # the kind every row already carries (app: a section's "Mere papers")
         total = await attempts.count_documents(match)

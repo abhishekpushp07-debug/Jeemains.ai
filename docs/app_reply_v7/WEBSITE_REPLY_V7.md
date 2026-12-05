@@ -209,8 +209,9 @@ to its bank item (75/75). In 24 hours of live logs the app opened Score 200 pape
 ## 4.6 My Tests kind row counts (added 5 Dec, nothing removed)
 - `GET /api/my/tests` (tabs `completed` and `progress`) now also returns `kind_counts`: `{"all": 11, "chapter": 2, "choice": 4, "score200": 2, "pyq": 3, ...}`.
   The counts use the same tab, exam, search, date and outcome filters as the list, but not `kind`, so the row "Sab · Chapter-wise · Student
-  Choice · Score200 · PYQ" can show every chip's number at once. A kind with no attempts is missing; show `0`. Tab `saved` returns `{}`.
-- `kind=score200` is now accepted (it was refused with 422 before). The other kinds work as before.
+  Choice · Score200 · PYQ" can show every chip's number at once. Only kinds that `kind=` accepts appear (`all` is the full total, so it
+  can be larger than the sum of the chips: e.g. catalog mocks, `mock`). A kind with no attempts is missing; show `0`. Tab `saved` returns `{}`.
+- `kind=score200` and `kind=mock` are now accepted (they were refused with 422 before). The other kinds work as before.
 
 
 ## 5. What the app builds

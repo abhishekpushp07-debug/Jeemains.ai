@@ -1,3 +1,21 @@
+## 2026-12-05: app look round 2 (owner's 5 app shots: WingFire, Bloodline, BITSAT, Result, My Tests) on the PREVIEW
+- Score 200 inside (score200.css, parts.js, glow.css): app-measured colours per series (--bg/--card/--line/--tile/--hero), quiet
+  card edges with gloss, NEXT UP row with its own edge, gold/pink outlined Resume, WingFire gold chip (--pick) + yellow Create
+  (--make), rounded "Why" box shape, WingFire art = fan of 9 gold blades + cream swoosh. LEARNING: no JSX .map inside an <svg>
+  (preview tooling wraps the items, the paths got 0x0 boxes and were invisible); blades are now two plain joined paths.
+- BITSAT main page: new features/BitsatHub.js (ExamHub returns it only for bitsat; JEE Main untouched) + bitsat-look.css .xb-*:
+  navy hero with the planet art, 3 stats, PRACTICE rows, YOUR PROGRESS row; desktop art kept at its own ratio with soft edges.
+- Result page (new result-look.css + ReportActions.js folder tab): round back button, compact title, one scrolling row of tab
+  pills (black active), "Rank" label for JEE Main, pastel gradient section pills with a solid red active one, black Personal.
+  LEARNING: `background:#c padding-box,#c border-box` is invalid CSS (a colour only in the last layer).
+- My Tests (Profile.js, mytests-look.css, tejas/my_tests.py): only "My Tests" on top, full search, exam row (red active), new kind
+  row Sab/Chapter-wise/Student Choice/Score200/PYQ with counts, dates/outcomes/refresh under "More filters" (own open state),
+  identity card moved below the list. API: additive `kind_counts`, kind=score200 and kind=mock accepted (app guide 4.6).
+- Tests: t200_ui 65/65, analysis 84/84 + 7/7, misfire 30/30 + 5/5, account 19/19, student 37/39 (2 = bridge /dream 503, known),
+  new test_my_tests_kinds_t1_333 11/11, new ui_look_t1_333 56/56 at 390 and 1920. Report /app/test_reports/iteration_333.json.
+  Not runtime-checked: WingFire open-mock rows/chip/CTA (no bridge has published WingFire mocks).
+
+
 ## 2026-12-05: Solution button shows as the paper opens (owner: "har baar jakar dabana padta hai ... smooth default nahi chalta")
 - Live, read-only (deployer): all 9 switches already 'all'; the owner's 6 writes were test->all toggles a few seconds apart, each
   followed by a Solution open; nothing ever reset them. Cause: POST /api/sets/{id}/start (new start and every resume path) returned

@@ -8,6 +8,9 @@
 
 ## ALWAYS ON (owner, 2026-12-01): skills in /app/memory/skills/ — read /app/memory/skills/HERE.md first; follow lean-context/SKILL.md in every task (code does the bulk work, the chat sees only results). Owner's Tribe bundle, 108/108 files verified.
 
+## Status — 2026-12-05 (later): owner sent 5 app shots "deep me read krke better kro, fir 5 aur dunga" -> round 2 of the app look on the PREVIEW: WingFire/Bloodline inside, BITSAT main page (BitsatHub.js), Result header/tabs/bottom bar, My Tests (exam + kind rows, kind_counts API). Details: CHANGELOG top block; next: ROADMAP top block (owner's next 5 shots).
+
+
 ## Status — 2026-12-05: owner's words "app se tumhara look bahut alag hai. Sab theek kar do achhe se. Mila le, deep me mila le" (Bloodline, Wing Fire, BITSAT inside too; glossy diagonal light, complementary edges) -> the website follows the Android app's look (D1-D6) on the PREVIEW, plus the SEO agent's static canonical / noindex gap. Details: CHANGELOG 2026-12-04/05 (night); next: ROADMAP 2026-12-05.
 
 

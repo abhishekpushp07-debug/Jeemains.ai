@@ -60,6 +60,8 @@ html .xb-bitsat.xb-hub{background:#010717;box-shadow:0 0 0 100vmax #010717;paddi
 .xb-wrap{position:relative;max-width:640px;margin:0 auto;padding:0 16px}
 .xb-hero{position:relative;overflow:hidden;min-height:300px;padding:16px 0 30px;background:linear-gradient(160deg,#021223 0%,#041b36 52%,#0d4267 100%)}
 .xb-hero .s2-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (min-width:760px){.xb-hero .s2-art{left:auto;right:max(0px,calc(50% - 420px));width:auto;aspect-ratio:390/290;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}}
 .xb-back{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.16);color:#fff;transition:background-color .2s,transform .2s}
 .xb-back:hover{background:rgba(0,0,0,.45);transform:translateX(-2px)}
 .xb-back:focus-visible{outline:2px solid #81EDF8;outline-offset:2px}
