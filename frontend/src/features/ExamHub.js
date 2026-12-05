@@ -9,6 +9,7 @@ import {Button} from '../components/ui/button';
 import {Skeleton} from '../components/ui/skeleton';
 import {HighChanceStrip} from '../components/highchance/HighChanceStrip';
 import {useMatchedList} from '../lib/matched';
+import BitsatHub from './BitsatHub';
 
 const ICONS={pyq:ClipboardList,mocks:ClipboardList,chapters:Layers3};
 const index=n=>String(n).padStart(2,'0');
@@ -25,7 +26,8 @@ export default function ExamHub(){
  if(error)return <div className="container page"><Empty title="Choose an available exam." action={<Button asChild><Link to="/home" data-testid="unknown-exam-home">Back to Home</Link></Button>}>This exam is not open yet. Pick another exam from Home.</Empty></div>;
  if(!exam)return <div className="container page exam-home" data-testid="exam-hub-loading"><Skeleton className="h-64"/></div>;
  const sections=data?.sections;
- return <div className={'container page exam-home'+(examSlug==='bitsat'?' xb-bitsat':'')} data-testid="exam-hub-page"><ExamBreadcrumbs exam={exam}/>{data&&!data.shown&&<OwnerHiddenNote exam={data}/>}
+ if(examSlug==='bitsat')return <BitsatHub exam={exam} data={data}/>;   // the app's BITSAT page (5 Dec)
+ return <div className="container page exam-home" data-testid="exam-hub-page"><ExamBreadcrumbs exam={exam}/>{data&&!data.shown&&<OwnerHiddenNote exam={data}/>}
   <header className="exam-simple-heading"><span className="eyebrow" data-testid="exam-hub-eyebrow">YOUR {exam.name.toUpperCase()} SPACE</span><h1 data-testid="exam-hub-title">What would you like to do?</h1><p data-testid="exam-hub-description">One clear path from practice to understanding.</p></header>
   {examSlug==='jee-main'&&<HighChanceStrip/>}
   {!sections?<div className="exam-choice-grid" data-testid="exam-hub-sections-loading">{[1,2,3].map(n=><Skeleton key={n} className="h-56"/>)}</div>:<div className="exam-choice-grid" data-testid="exam-hub-card-grid">

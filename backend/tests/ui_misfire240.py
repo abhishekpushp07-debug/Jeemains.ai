@@ -147,8 +147,8 @@ async def extra(pw):
     try:
         await page.goto(BASE + '/misfire?tab=mock'); await page.get_by_test_id('mock-card-1').wait_for(timeout=30000)
         await page.get_by_test_id('mock-card-action-1').click(); await page.get_by_test_id('result-misfire-card').wait_for(timeout=30000)
-        await page.get_by_role('tab', name=re.compile('Real-exam rank')).click(); await page.get_by_test_id('result-misfire-no-rank').wait_for(timeout=15000)
-        say('result: Real-exam rank tab says no rank for a Misfire Mock', 'Rank nahi banta' in await text(page, 'result-misfire-no-rank'))
+        await page.get_by_test_id('result-view-rank').click(); await page.get_by_test_id('result-misfire-no-rank').wait_for(timeout=15000)   # the tab is called "Rank" (the app's name, 5 Dec)
+        say('result: Rank tab says no rank for a Misfire Mock', 'Rank nahi banta' in await text(page, 'result-misfire-no-rank'))
         await page.goto(BASE + '/misfire?tab=mock'); await page.get_by_test_id('mock-setup').wait_for(timeout=30000)
         await page.get_by_test_id('mock-plus-chemistry').click(); await page.get_by_test_id('mock-make').click()
         await page.wait_for_url(re.compile(r'/sets/'), timeout=30000); await page.get_by_test_id('set-preflight-start-button').click()

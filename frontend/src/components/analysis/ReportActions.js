@@ -45,12 +45,12 @@ const Gate = () => <svg className="a2-report-gate" viewBox="0 0 160 110" aria-hi
 // The app's report card (5 Dec): crimson with a double gold edge, a PDF badge, India Gate lines and a gold download button.
 export function ReportCard({ files }) {
   const { busy, report } = files;
-  return <button type="button" className="a2-report d6-face" data-testid="a2-download-report" disabled={!!busy} onClick={report} aria-label="Report download: poora analysis ek PDF mein">
+  return <div className="a2-report-wrap"><span className="a2-report-tab" aria-hidden="true" /><button type="button" className="a2-report d6-face" data-testid="a2-download-report" disabled={!!busy} onClick={report} aria-label="Report download: poora analysis ek PDF mein">
     <span className="a2-report-pdf" aria-hidden="true"><b>PDF</b></span>
     <span className="a2-report-text"><strong>Report download</strong><small>Poora analysis ek PDF mein</small></span>
     <Gate />
     <span className="a2-report-go" aria-hidden="true">{busy === 'pdf' ? <Loader2 size={20} className="spin" /> : <Download size={20} />}</span>
-  </button>;
+  </button></div>;
 }
 
 export function ReportActions({ files }) {

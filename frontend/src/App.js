@@ -43,6 +43,7 @@ import './app-theme.css';
 import './glow.css';
 import './bitsat-look.css';
 import './mytests-look.css';
+import './result-look.css';
 import './seo.css';
 import './series-app.css';
 const Rank = lazy(() => import('./features/Rank'));

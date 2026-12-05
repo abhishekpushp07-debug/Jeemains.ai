@@ -34,3 +34,33 @@
  .profile-library .test-library-card{padding:18px;border-radius:26px}
 }
 @media (prefers-reduced-motion:reduce){:root .library-tabs.mt-look.mt-look [role='tab'].jeelive-tab.mt-pill.mt-pill{transition:none}}
+
+/* 5 Dec shots: just "My Tests" on top, a full-width search, the exam row (All exams red, the rest outlined, filling the
+   line) and the kind row with counts (Sab black). Dates and outcomes stay, folded under "More filters". */
+.profile-library .profile-library-header .eyebrow,.profile-library .profile-library-header p{display:none}
+.profile-library .library-filters.mt-search{display:block;margin-top:18px}
+.profile-library .library-filters.mt-search .library-search{width:100%;max-width:none}
+.profile-library .chip-row.mt-exams{margin:16px 0 0;-webkit-mask-image:none;mask-image:none;padding-right:2px}
+.profile-library .chip-row.mt-exams .chip{flex:1 0 auto;min-height:50px;font-weight:600;border-color:#E2E2E8;transition:transform .15s,box-shadow .2s,border-color .2s}
+.profile-library .chip-row.mt-exams .chip.is-on{background:linear-gradient(180deg,#D3142F 0%,#9C0B1E 100%);color:#fff;border-color:transparent;font-weight:700;box-shadow:0 10px 20px -12px rgb(200 16 46 / .7)}
+.profile-library .chip-row.mt-kinds{margin:12px 0 0}
+.profile-library .chip-row.mt-kinds .chip{min-height:50px;font-weight:600;gap:8px;border-color:#E2E2E8;display:inline-flex;align-items:center}
+.profile-library .chip-row.mt-kinds .chip>span{font-size:14px;font-weight:600;color:var(--text-muted)}
+.profile-library .chip-row.mt-kinds .chip.is-on{background:#0B0B0F;color:#fff;border-color:#0B0B0F;font-weight:800}
+.profile-library .chip-row.mt-kinds .chip.is-on>span{color:rgb(255 255 255 / .8)}
+.profile-library .mt-more{margin:10px 0 4px}
+.profile-library .mt-more>summary{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #E2E2E8;font-size:13.5px;font-weight:600;color:var(--text-muted);cursor:pointer;list-style:none;transition:border-color .2s,color .2s}
+.profile-library .mt-more>summary::-webkit-details-marker{display:none}
+.profile-library .mt-more>summary:hover,.profile-library .mt-more[open]>summary{border-color:var(--ink);color:var(--ink)}
+.profile-library .mt-more>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.profile-library .mt-more .library-filters{margin-top:12px}
+.profile-library .mt-identity{margin-top:28px}
+.dark .profile-library :is(.chip-row.mt-exams,.chip-row.mt-kinds) .chip:not(.is-on),.dark .profile-library .mt-more>summary{border-color:#33333B}
+.dark .profile-library .chip-row.mt-kinds .chip.is-on{background:#fff;color:#0B0B0F;border-color:#fff}
+.dark .profile-library .chip-row.mt-kinds .chip.is-on>span{color:#55555F}
+@media (max-width:640px){
+ .profile-library>.breadcrumb[data-testid='profile-home']{display:none}
+ .profile-library .chip-row.mt-exams{gap:6px}
+ .profile-library .chip-row.mt-exams .chip{flex:1 1 auto;min-width:0;min-height:46px;padding:0 8px;font-size:14px}
+ .profile-library .chip-row.mt-kinds .chip{min-height:46px;padding:0 16px;font-size:14.5px}
+}

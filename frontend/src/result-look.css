@@ -1,0 +1,39 @@
+/* Result page, the app's look (5 Dec shots). Only .results-page: a round back button beside a small kicker and title, the five
+   result tabs as one row of pills (the open one black), and in Analysis the bottom bar's Personal pill black with pastel
+   section pills in a blue-teal-gold edge (light theme; the open one red). The report card gets the app's folder tab. */
+:root .results-page>.breadcrumb[data-testid='results-home']{float:left;width:44px;height:44px;margin:2px 14px 0 0;padding:0;display:grid;place-items:center;
+ border:1px solid var(--line);border-radius:50%;background:var(--surface-card);color:var(--ink);font-size:0;transition:transform .2s,border-color .2s}
+:root .results-page>.breadcrumb[data-testid='results-home'] svg{width:20px;height:20px}
+:root .results-page>.breadcrumb[data-testid='results-home']:hover{transform:translateX(-2px);border-color:var(--ink)}
+:root .results-page>.breadcrumb[data-testid='results-home']:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+:root .results-page>.page-title{display:flow-root;margin:0 0 18px}
+:root .results-page>.page-title .eyebrow{color:var(--text-muted);font-size:11.5px;letter-spacing:.18em}
+:root .results-page>.page-title h1{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:4px 0 0}
+:root .results-page>.page-title p{display:none}
+:root .results-page>.page-title~*{clear:both}
+
+:root .results-page .result-destinations.result-destinations{position:static;margin:16px 0 18px;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none}
+:root .results-page .result-destinations.result-destinations [role='tablist']{display:flex;flex-wrap:nowrap;justify-content:flex-start;width:100%;gap:10px;padding:2px;overflow-x:auto;scrollbar-width:none;grid-template-columns:none;border:0;background:none}
+:root .results-page .result-destinations.result-destinations [role='tablist']::-webkit-scrollbar{display:none}
+:root .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab{flex:none;flex-direction:row;gap:8px;min-height:48px;padding:0 18px;border:1px solid #E2E2E8;border-radius:999px;
+ background:#FFFFFF;color:#0B0B0F;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:none;transition:transform .2s,border-color .2s}
+:root .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab:not([data-state='active']):hover:not(:disabled){background:#FFFFFF;color:#0B0B0F;border-color:#0B0B0F;transform:translateY(-1px)}
+:root .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab[data-state='active']{background:#0B0B0F;border-color:#0B0B0F;color:#FFFFFF}
+:root.dark .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab:not([data-state='active']){background:#16161B;border-color:#2E2E36;color:#FFFFFF}
+:root.dark .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab[data-state='active']{background:#FFFFFF;border-color:#FFFFFF;color:#0B0B0F}
+
+:root.light .results-page .a2-mode{flex:1;padding:4px;border:1px solid #E6E6EA;border-radius:999px;background:#F3F3F6}
+:root.light .results-page .a2-mode button{flex:1;justify-content:center;border-radius:999px;color:#2A2A30;font-size:14px}
+:root.light .results-page .a2-mode button.on{background:#0B0B0F;color:#FFFFFF;box-shadow:none}
+:root.light .results-page .a2-nav button{min-height:44px;padding:0 16px;border:2px solid transparent;color:#0B0B0F;font-size:14px;
+ background:linear-gradient(135deg,#C6E4FF 0%,#AAF0DB 100%) padding-box,linear-gradient(120deg,#3C63E6 0%,#22B8C4 55%,#D9C447 100%) border-box}
+:root.light .results-page .a2-nav button:hover{transform:translateY(-1px)}
+:root.light .results-page .a2-nav button.on{background:#D7132A;border-color:transparent;color:#FFFFFF;box-shadow:0 8px 18px -10px rgb(215 19 42 / .6)}
+:root.light .results-page .a2-nav button i{opacity:.8}
+
+.a2-report-wrap{position:relative;padding-top:13px;margin:4px 0 22px}
+.a2-report-wrap>.a2-report{margin:0}
+.a2-report-tab{position:absolute;left:0;top:0;width:min(42%,260px);height:30px;border-radius:14px 12px 0 0;background:linear-gradient(180deg,#5C0A14,#7A0F1C);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 100%,0 100%)}
+.a2-report-tab::after{content:"";position:absolute;left:26px;right:48px;top:9px;height:1px;background:rgb(243 201 105 / .35)}
+@media (max-width:640px){:root .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab{min-height:44px;padding:0 15px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){:root .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab,:root.light .results-page .a2-nav button{transition:none}}

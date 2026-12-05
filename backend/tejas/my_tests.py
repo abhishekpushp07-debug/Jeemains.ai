@@ -20,7 +20,7 @@ from .live_window import answers_sealed
 router = APIRouter(prefix='/api/my/tests', tags=['My Tests'])
 saved = db.tejas_saved_tests
 SIZE = 12
-KINDS = ('chapter', 'pyq', 'series', 'choice', 'high_chance', 'matched', 'shift', 'misfire', 'full')
+KINDS = ('chapter', 'pyq', 'series', 'choice', 'high_chance', 'matched', 'shift', 'misfire', 'full', 'score200')
 EXAMS = {'JEE Main', 'BITSAT', 'COMEDK'}
 
 
@@ -169,6 +169,7 @@ async def my_tests(tab: Literal['progress', 'saved', 'completed'] = 'progress', 
     counts = {'progress': await attempts.count_documents({'$and': [base, active]}),
               'completed': await attempts.count_documents({'$and': [base, {'$or': [{'status': 'completed'}, expired]}]}),
               'saved': await saved.count_documents({'user_id': u['id']})}
+    kind_counts = {}
     if tab == 'saved':
         items, total = await saved_page(u, exam, q, start, end, status, page, per_page)
     else:
@@ -178,13 +179,16 @@ async def my_tests(tab: Literal['progress', 'saved', 'completed'] = 'progress', 
         elif status == 'completed': match['$and'].append({'status': 'completed', 'summary': {'$ne': None}})
         elif status == 'grading': match['$and'].append({'status': 'completed', 'summary': None})
         elif status == 'active': match['$and'].append(active)
+        # per-kind counts under the same filters (app: "Sab 11 · Chapter-wise 2 · Student Choice 4 ...")
+        groups = await attempts.aggregate([{'$match': match}, {'$group': {'_id': '$test_kind', 'n': {'$sum': 1}}}]).to_list(None)
+        kind_counts = {'all': sum(g['n'] for g in groups), **{g['_id']: g['n'] for g in groups if g['_id']}}
         if kind:
             match['test_kind'] = kind   # the kind every row already carries (app: a section's "Mere papers")
         total = await attempts.count_documents(match)
         projection = {k: 1 for k in ('id', 'set_id', 'title', 'exam', 'status', 'mode', 'started_at', 'submitted_at', 'deadline', 'count', 'summary', 'version', 'report_allowed', 'answers', 'competition_end', 'parent_attempt', 'series_id', 'set_deleted', 'test_kind')}
         rows = await attempts.find(match, {'_id': 0, **projection}).sort([('started_at', -1), ('id', -1)]).skip((page-1)*per_page).limit(per_page).to_list(per_page)
         items = [history_item(a, t).model_dump() for a in rows]
-    return {'items': items, 'total': total, 'page': page, 'pages': max(1, math.ceil(total/per_page)), 'counts': counts, 'server_now': t}
+    return {'items': items, 'total': total, 'page': page, 'pages': max(1, math.ceil(total/per_page)), 'counts': counts, 'kind_counts': kind_counts, 'server_now': t}
 
 
 @router.post('/compare')

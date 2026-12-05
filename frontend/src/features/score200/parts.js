@@ -18,11 +18,18 @@ const BloodArt=()=><svg className="s2-art" viewBox="0 0 390 290" preserveAspectR
  <polyline points="120,236 232,236 244,204 257,262 270,188 283,236 390,236" fill="none" stroke="#ff2b47" strokeWidth="2.2"/>
 </svg>;
 
+// WingFire, as the app draws it: a fan of slim gold blades opening up-left from one point low on the right, and a wide cream
+// swoosh rising from the left with a thin one below it. Two plain paths (even / odd blades), no .map inside the svg.
+const BLADES=[96,106,116,126,136,146,156,166,175].map((t,i)=>{const r=t*Math.PI/180,L=228-i*11,w=15+(i%2)*4,px=352,py=284;
+ const tx=px+L*Math.cos(r),ty=py-L*Math.sin(r),mx=(px+tx)/2,my=(py+ty)/2,nx=Math.sin(r)*w,ny=Math.cos(r)*w;
+ return `M${px} ${py}Q${(mx+nx).toFixed(1)} ${(my+ny).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${(mx-nx).toFixed(1)} ${(my-ny).toFixed(1)} ${px} ${py}Z`;});
+const BLADES_A=BLADES.filter((_,i)=>i%2===0).join(''),BLADES_B=BLADES.filter((_,i)=>i%2===1).join('');
 const FireArt=()=><svg className="s2-art" viewBox="0 0 390 290" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
- <defs><linearGradient id="s2f1" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#ffd27a" stopOpacity=".9"/><stop offset="1" stopColor="#ff7a1a" stopOpacity="0"/></linearGradient></defs>
- {[0,1,2,3,4,5].map(i=><path key={i} d={`M390 ${262-i*6} C${330-i*22} ${230-i*26} ${290-i*30} ${170-i*28} ${250-i*26} ${70-i*12}`} stroke="url(#s2f1)" strokeWidth={18-i*2} fill="none" strokeOpacity={.55-i*.06}/>)}
- <path d="M150 290 C250 240 320 220 390 215" stroke="#ffe0a8" strokeOpacity=".35" strokeWidth="30" fill="none"/>
- <path d="M205 48 L352 272" stroke="#fff" strokeOpacity=".55" strokeWidth="1.2"/>
+ <defs><linearGradient id="s2f2" x1="0" x2="1"><stop offset="0" stopColor="#ffe2a8" stopOpacity="0"/><stop offset=".55" stopColor="#f4c27a" stopOpacity=".45"/><stop offset="1" stopColor="#ffe9bf" stopOpacity=".9"/></linearGradient></defs>
+ <path d={BLADES_A} fill="#f6c46a" fillOpacity=".2" stroke="#ffe3a6" strokeOpacity=".14" strokeWidth=".6"/>
+ <path d={BLADES_B} fill="#f6c46a" fillOpacity=".3" stroke="#ffe3a6" strokeOpacity=".14" strokeWidth=".6"/>
+ <path d="M70 290C170 262 268 222 390 118L390 150C276 246 180 280 104 290Z" fill="url(#s2f2)"/>
+ <path d="M150 290C238 274 318 252 390 226" stroke="#ffd08a" strokeOpacity=".38" strokeWidth="5" fill="none"/>
 </svg>;
 
 export const Art=({series})=>series==='wingfire'?<FireArt/>:<BloodArt/>;

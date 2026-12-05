@@ -33,6 +33,10 @@ async def main():
             if await page.evaluate(TOP, '[data-testid=a2-download-report]'): await shot('result_report')
             await shot('result_full', True)
             await page.goto(BASE + '/score-200'); await page.wait_for_timeout(3000); await shot('score200_hub', True)
+            for s in ('bloodline', 'wingfire'):
+                await page.goto(f'{BASE}/score-200/{s}'); await page.wait_for_timeout(3500); await shot('s2_' + s, True)
+                print('ART', s, await page.evaluate("""() => [...document.querySelectorAll('[data-testid=s2-hero] svg.s2-art path')].map(p => Math.round(p.getBoundingClientRect().width))"""), flush=True)
+                await page.evaluate('scrollTo(0,0)'); await page.locator('[data-testid=s2-hero]').screenshot(path=f'{SS}/hero_{s}.png')
             await page.goto(BASE + '/exams/bitsat'); await page.wait_for_timeout(3500); await shot('bitsat', True)
             await page.goto(BASE + '/exams/bitsat/results'); await page.wait_for_timeout(3500); await shot('bitsat_results', True)
             await page.goto(BASE + '/exams/jee-main'); await page.wait_for_timeout(3500); await shot('jee_main', True)
