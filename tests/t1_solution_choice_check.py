@@ -81,13 +81,14 @@ async def main():
         await page.close()
 
         # B. Countdown ends by itself with the toggle off (no Begin press): band on every question; offline stays band.
+        # (5 Dec: the 30 shown seconds last 45; at 45 s the app begins the paper itself, before the website's 60.)
         P = Paper(f"fx-t1c-auto-{RUN}", get_ready=True)
-        P.ready_until = time.time() + 14
+        P.started_at = time.time() - 36; P.ready_until = P.started_at + 60
         page = await open_paper(ctx, P, errors, wait="get-ready-solution-toggle")
         await page.click(tid("get-ready-solution-toggle"))
-        check("B: off before the minute ends", await wait_for(lambda: _attr(page, "get-ready-solution-toggle", "aria-checked", "false"), 4))
-        check("B: the paper opens by itself at ready_until", await wait_for(lambda: visible(page, "player-option-A"), 30))
-        check("B: no Begin was sent", P.count("begin") == 0, P.kinds())
+        check("B: off before the wait ends", await wait_for(lambda: _attr(page, "get-ready-solution-toggle", "aria-checked", "false"), 4))
+        check("B: the paper opens by itself at 45 s", await wait_for(lambda: visible(page, "player-option-A"), 30))
+        check("B: the app sent Begin itself, once, before the website's own end", P.count("begin") == 1 and time.time() < P.started_at + 60, P.kinds())
         check("B: Solution band on Q1", await wait_for(lambda: _is(page, "player-solution-label", "Solution band"), 6), await text_of(page, "player-solution-label"))
         check("B: aria-disabled true", await disabled(page, "player-solution-button"))
         check("B: no toggle and no old rule card in the paper", not await visible(page, "get-ready-solution-toggle") and await page.locator(tid("player-solution-rules")).count() == 0)

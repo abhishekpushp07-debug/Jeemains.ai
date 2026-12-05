@@ -38,6 +38,7 @@ class Paper:
         self.pid, self.offered, self.sheet, self.untimed = pid, offered, sheet, untimed
         self.deadline = None if untimed else time.time() + ends_in
         self.ready_until = time.time() + 60 if get_ready else None
+        self.started_at = time.time()
         self.answers, self.log, self.opens, self.closes = {}, [], [], []
         self.q = {x["id"]: {"has": True, "locked": False, "seconds_used": 0, "time_over": False} for x in QS}
         self.open, self.version, self.total_left = None, 0, 17520.0
@@ -53,7 +54,7 @@ class Paper:
         return b
     def body(self):
         return {"id": self.pid, "title": "Fixture paper " + self.pid, "status": "active", "server_now": self.now(), "deadline": self.deadline,
-                "ready_until": self.ready_until, "rules": {"correct": 4, "wrong": -1, "minutes": 15}, "answers": self.answers, "visited": [],
+                "started_at": self.started_at, "ready_until": self.ready_until, "rules": {"correct": 4, "wrong": -1, "minutes": 15}, "answers": self.answers, "visited": [],
                 "questions": QS, "count": len(QS), "solution": self.block()}
     def content(self, qid):
         return {"question_id": qid, "type": "mcq", "answer": "B", "source_option_labels": {}, "solution": "Fixture solution text for " + qid,

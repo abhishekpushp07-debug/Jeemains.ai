@@ -113,7 +113,7 @@ export default function Live() {
     <SeriesExplainer open={open} onClose={() => setOpen(false)} days={total} />
     <DSheet visible={!!confirm} onClose={() => setConfirm(null)} testID="series-start-confirm" title="Is din ka test shuru karein?">
       {confirm ? <>
-        <T size={13.5} color={colors.custom_softText}>Day {confirm.day} · {confirm.slot.title}. 75 sawaal · 180 minute · +4 / −1. Haan dabate hi 60-second get-ready khulega, phir aapka timer chalega. Submit final hota hai.</T>
+        <T size={13.5} color={colors.custom_softText}>Day {confirm.day} · {confirm.slot.title}. 75 sawaal · 180 minute · +4 / −1. Haan dabate hi 30-second get-ready khulega, phir aapka timer chalega. Submit final hota hai.</T>
         {confirm.slot.state === "archive" ? <T testID="series-start-confirm-practice" size={12.5} color={colors.custom_eyebrow}>Yeh din nikal chuka hai, isliye yeh practice attempt hai — live streak aur live result mein nahi judega.</T> : null}
         {/* start=1: the paper's own page runs its usual checked start by itself, so there is no second Start button to press. */}
         <Pill testID="series-start-confirm-yes" size="lg" icon="play" label="Haan, shuru karo" onPress={() => { const sid = confirm.slot.set_id; setConfirm(null); if (sid) router.push({ pathname: "/set/[id]", params: { id: sid, start: "1" } }); }} />

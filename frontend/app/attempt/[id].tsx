@@ -86,6 +86,10 @@ export default function Player() {
   // Solution during the paper (website pack v7): nothing at all unless the website offers it on this paper.
   const S = useSolution(id!, A, afterSheetTime, qid => nav.select(qid));
   const [wanted, choose] = useSolutionChoice(id!); // the student's own choice on Get Ready (default: yes)
+  // The moment the paper opens after Get Ready, the website's Solution state is read again (a switch changed meanwhile).
+  const solAgain = S.refresh;
+  const wasReady = useRef(getReady);
+  useEffect(() => { if (wasReady.current && !getReady && S.sol) void solAgain(); wasReady.current = getReady; }, [getReady]); // eslint-disable-line react-hooks/exhaustive-deps
   const sheetUp = !!S.shown;
   // The open sheet's pictures load with the paper's own pictures, only while that sheet is open.
   const picQ = S.pictures?.qid, picN = S.pictures?.count ?? 0;
@@ -208,7 +212,7 @@ export default function Player() {
   );
   if (getReady) return (
     <View testID="player-screen" style={{ flex: 1, backgroundColor: colors.surface }}>
-      <GetReady attempt={a} seconds={A.ready} loaded={pack} onBegin={A.begin} onLeave={() => setSheet("exit")} solution={S.sol ? <SolutionChoice lines={solutionRules(S.sol)} on={wanted !== false} onChange={choose} /> : undefined} />
+      <GetReady attempt={a} seconds={A.readyShown} total={A.readyTotal} loaded={pack} onBegin={A.begin} onLeave={() => setSheet("exit")} solution={S.sol ? <SolutionChoice lines={solutionRules(S.sol)} on={wanted !== false} onChange={choose} /> : undefined} />
       {exitSheet}
     </View>
   );

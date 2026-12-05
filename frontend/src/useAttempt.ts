@@ -3,6 +3,7 @@ import { AppState } from "react-native";
 import { api, ApiError, post, put, uuid } from "@/src/api/client";
 import { Draft, DraftMap, loadDrafts, saveDrafts } from "@/src/drafts";
 import { loadAttempt, receivedAt, warmResult, prepareImages } from "@/src/api/paperOpening";
+import { SHOWN, readyView } from "@/src/components/player/readyClock";
 import { createRecorder, Recorder } from "@/src/analysis/timeCapture";
 import { originalLook } from "@/src/assets/pieces";
 import { newerSolution, SOLUTION_SAVE_REFUSALS } from "@/src/solution/state";
@@ -474,6 +475,8 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
   const ready = attempt?.status === "active" && Number(attempt?.ready_until) > 0
     ? Math.max(0, Math.ceil((attempt.ready_until * 1000 - (anchor.current.server + mono() - anchor.current.mono)) / 1000)) : 0;
   const gettingReady = ready > 0;
+  // On the screen (owner, 5 Dec 2026): 30 seconds that last 45, then the paper begins by itself (readyClock.ts).
+  const view = gettingReady ? readyView(Number(attempt.ready_until), Number(attempt.started_at) || 0, serverNow()) : null;
   useEffect(() => {
     if (!gettingReady) return;
     const timer = setInterval(() => setBeat(b => b + 1), 250);
@@ -486,7 +489,17 @@ export function useAttempt(id: string, uid: string, onCompleted: () => void) {
     data.current = { ...data.current, ready_until: r?.ready_until ?? null, deadline: r?.deadline ?? data.current.deadline };
     setAttempt(data.current);
   }, [id]);
+  // The wait has run out on the screen: the app begins the paper. No line: tried again every 3 s; the website's own
+  // window opens it anyway (the same Begin as the button, so a press at the same moment does no harm).
+  const due = !!view?.due;
+  const [beginTry, setBeginTry] = useState(0);
+  useEffect(() => {
+    if (!due) return;
+    let alive = true, again: ReturnType<typeof setTimeout> | undefined;
+    begin().catch(() => { if (alive) again = setTimeout(() => setBeginTry(n => n + 1), 3000); });
+    return () => { alive = false; if (again) clearTimeout(again); };
+  }, [due, beginTry, begin]);
 
-  return { attempt, pending, inflight, error, setError, online, seconds, ready, begin, conflict, load, edit, visit, watch, discard, submit, enterBonus,
+  return { attempt, pending, inflight, error, setError, online, seconds, ready, readyShown: view?.shown ?? 0, readyTotal: view?.total ?? SHOWN, begin, conflict, load, edit, visit, watch, discard, submit, enterBonus,
     takeClock, takeSolution, serverNow, prepareOpen };
 }

@@ -1823,3 +1823,10 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - Files: src/solution/choice.ts, src/solution/SolutionChoice.tsx (new); state.ts, useSolution.ts, SolutionRow.tsx, GetReady.tsx, app/attempt/[id].tsx (joins).
 - Website switch (read-only look at website code, 5 Dec): switches are saved in the website DB and read fresh on every paper (5 s cache); a kind never saved counts as Everyone (owner's 4 Dec decision), a saved choice always wins. The app keeps no switch of its own.
 
+
+## 5 Dec 2026 (b) — Get Ready 30 s (lasting 45 s) + Begin always at the bottom; High chance chapter-wise Phase 2 (preview only)
+- Get Ready shows 30 seconds that last 45 real seconds; at 45 s the app presses Begin itself (the website's own 60 s window stays as the safety). Begin now, the loading bar and the note sit fixed at the bottom. The whole paper keeps loading during the test (already so). Solution state is read again the moment the paper opens. Website needs nothing for this.
+- High chance chapter-wise, only when the website says open: JEE Main gets a "Chapter-wise mock" button and a "N% High chance list dekh li" line under the big High chance button; chapters screen (subject tabs, search, Sab chuno, MCQ/numerical counts, ticks kept per student); make screen (Weightage total or per subject with Zyada ×2, or Sawaal khud chuno ≤75; the website's review before "Haan, mock banao"; changed counts → fresh review); "Mere High chance mocks" (made/taken/best, coverage by subject, every mock with #number, way, Start/Resume/Result, pages). Closed → today's pages exactly as before.
+- Files: src/components/player/readyClock.ts, src/highchance/cw/{api,ticks,parts,CwEntry}.ts(x), app/high-chance/{chapterwise,chapterwise-make,mine}.tsx (new); useAttempt.ts, GetReady.tsx, attempt/[id].tsx, useSolution.ts, JeeMainPage.tsx, set/[id].tsx, live.tsx (small joins).
+- Still open: one real chapter-wise mock made on a TEST account; Phase 3 Matched; Solution switches on the website; new Android build.
+

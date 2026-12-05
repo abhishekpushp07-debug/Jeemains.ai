@@ -1,0 +1,36 @@
+{
+  "summary": "Frontend-only edge testing with independent browser fixture checks (new files tests/t1_hc_cw_edge_check.py and tests/t1_get_ready_edge_check.py), run one at a time at 390x844 and 340x844, signed in as TEST 9000004282. The browser stopped every non-GET to the real website (0 blocked, so nothing was written). HC chapter-wise: 30/32 at each width. Passing: ticks kept after reload; a revision change drops the chapter that left the list, and it does not come back ticked when it returns; double or triple taps on 'Haan, mock banao' send exactly 1 make; a retry after a network abort reuses the same request_key; a 409 on chapter_pick shows the website sentence with no loop (1 make, no extra review); 'Max 75' with 100 ticked questions; 'Har subject alag' counts pushed to the top sum to 75 (38+27+10) and the review body agrees; in khud chuno 75 picks show '75 / 75' and the 76th tap shows the 75 note and changes nothing; review 422 shows the website sentence and Make stays off; a review network failure shows a sentence and retry works; chapters 403 while open:true shows the website sentence; malformed my-mocks rows are skipped without a crash. FAILED: a malformed chapters answer leaves an endless skeleton on /high-chance/chapterwise and /high-chance/chapterwise-make, and the JEE Main Chapter-wise button still shows. Get Ready edges: 17/17 at each width. Passing: with no started_at the app assumes a 60 s window (number matched, first begin at ready_until-15); begin refused twice shows 'Paper khul raha hai…' and retries 3.0 s apart, and the paper opens before the website's 60 s; the Solution state is read again after begin; hidden then shown across the 45 s mark gives exactly 1 begin at 45.1 s; a 20 s website window starts at 20 and the paper opens at 20.1 s (the app sends no begin in that case); a manual Begin at the auto-begin moment gives 1 begin. No deprecated Expo packages found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "High chance chapter-wise list / make (malformed chapters answer)", "issue": "When GET /high-chance/chapters answers 200 with an odd body, readList() returns null instead of throwing. list.data is then null and list.error is empty, so the 'ready' and 'error' flags never change and the skeleton shows forever. Nothing tells the student what happened and there is no retry. The JEE Main 'Chapter-wise mock' button still shows because it checks only /open. References: src/highchance/cw/api.ts:100-101 (useCwList), app/high-chance/chapterwise.tsx:55, app/high-chance/chapterwise-make.tsx:179", "testID": "hc-cw-loading / hc-cwm-screen", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "chapterwise-make review sheet", "issues": [
+        "A network failure on review or make shows the generic English 'Connection interrupted. Your last saved work is safe. Please try again.' That is misleading here (no work is being saved) and does not match the Hinglish copy around it.",
+        "After a 409 on chapter_pick, 'Haan, mock banao' stays enabled with the old review, so another tap repeats the same 409 (same request_key). Consider disabling it and pointing the student to 'Aur sawaal chuno'."
+      ]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/tests/t1_hc_cw_edge_check.py", "/app/tests/t1_get_ready_edge_check.py", "/tmp/t1_hc_cw_edge_390", "/tmp/t1_hc_cw_edge_340", "/tmp/t1_get_ready_edge_390", "/tmp/t1_get_ready_edge_340"],
+  "action_items": [
+    "useCwList: when readList() returns null, throw an ApiError with a plain Hinglish sentence (as reviewCw does) so hc-cw-error / hc-cwm-error with retry shows instead of an endless skeleton. Optionally hide the JEE Main Chapter-wise button when the chapters answer is unusable.",
+    "Chapter-wise review and make: for network failures, use a fitting Hinglish sentence instead of the generic 'Your last saved work is safe' text.",
+    "Optional: after a 409 on chapter_pick, disable 'Haan, mock banao' until the student picks again.",
+    "Note, no change needed: with a website window shorter than 45 s the app never POSTs /begin; the paper opens at ready_until through the website's own window. In the web preview, a hidden tab still sends begin at 45 s. On native, JS timers pause in the background, so begin goes out on foreground or the website starts at 60 s. Native timing was not checked."
+  ],
+  "critical_code_review_comments": [
+    "api.ts readList fails closed to null, but the hook treats null as 'not loaded yet' (no error), so it shows an endless skeleton instead of failing visibly.",
+    "make() guards double taps with the 'busy' state, and the same request_key backs that up. Verified: 3 rapid taps sent 1 POST.",
+    "Per-subject counts are filled greedily in subject order (Physics first), so with everything at the top Maths stays at its default of 10. The total never goes above 75 (correct), but the split can feel arbitrary.",
+    "readyView/useAttempt: the due flag can only be true while ready>0. When window<45, left equals ready_until-now, so due never becomes true before gettingReady turns false and the app sends no begin. This is consistent with the 'never past the website window' rule."
+  ],
+  "updated_files": ["/app/tests/t1_hc_cw_edge_check.py (new)", "/app/tests/t1_get_ready_edge_check.py (new)"],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "94% (HC edge 30/32 x2 widths, Get Ready edge 17/17 x2 widths)"},
+  "seed_data_creation": "None. All website answers were fixtures in the browser; nothing was written to the website or the database.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run python3 tests/t1_hc_cw_edge_check.py [390|340] (about 2.5 min) and python3 tests/t1_get_ready_edge_check.py [390|340] (about 2.5 min) ONE AT A TIME. Both reuse fixtures from hc_cw_check.py and solution_stage_b_check.py via exec. The 2 H checks fail until useCwList throws on a malformed answer. The Get Ready check sets started_at when the first attempt GET arrives (offset), so slow bundle loads do not skew the timing."
+}

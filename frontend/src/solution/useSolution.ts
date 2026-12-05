@@ -135,7 +135,7 @@ export function useSolution(id: string, A: Player, onTimeOver: (qid: string) => 
 
   const sheetContent = shown ? content[shown.question_id] : undefined;
   return {
-    sol, shown, timed, lost,
+    sol, shown, timed, lost, refresh,
     content: sheetContent,
     contentError: shown && !sheetContent ? contentError : "",
     retryContent: () => setContentTry(n => n + 1),
