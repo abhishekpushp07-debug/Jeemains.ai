@@ -116,6 +116,12 @@ async def main():
 
     a = await paper(tst)
     aid, qs = a['id'], [q['id'] for q in a['questions']]
+    sb = a.get('solution') or {}
+    check('the start reply itself carries the Solution block (the button shows as the paper opens, owner 5 Dec): offered, every question has its solution',
+          sb.get('offered') is True and set(sb.get('questions') or {}) == set(qs) and all(v.get('has') for v in sb['questions'].values()), sb)
+    again = J(await tst.post(f"/api/sets/{a['set_id']}/start", json={'start_key': K()}))
+    check('starting the same paper again (resume) also carries the block', again.get('id') == aid and (again.get('solution') or {}).get('offered') is True
+          and set(again['solution'].get('questions') or {}) == set(qs), (again.get('id'), again.get('solution')))
     g = J(await tst.get(f'/api/attempts/{aid}'))
     o0 = J(await own.get('/api/admin/solution'))
     check('nothing saved by the owner: every type counts as Everyone (owner\'s decision, 4 Dec), the paper offers Solution',

@@ -84,6 +84,12 @@ export function useAttempt(id, user) {
       syncClock(d.server_now);
       data.current = d;
       setAttempt(d);
+      if (!d.solution && d.status === "active")   // a start reply without the Solution block: read it now, not only after a reload
+        api("/attempts/" + id + "/solution").then((s) => {
+          if (!s?.solution) return;
+          data.current = { ...data.current, solution: s.solution, ...(typeof s.deadline === "number" ? { deadline: s.deadline } : {}) };
+          setAttempt(data.current);
+        }).catch(() => {});
       if (d.status === "active" && !recorder.current)
         recorder.current = createRecorder(user.id, id, () => (anchor.current.server + performance.now() - anchor.current.mono) / 1000);
       let stored = {};

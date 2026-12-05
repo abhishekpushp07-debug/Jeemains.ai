@@ -1,3 +1,15 @@
+## 2026-12-05: Solution button shows as the paper opens (owner: "har baar jakar dabana padta hai ... smooth default nahi chalta")
+- Live, read-only (deployer): all 9 switches already 'all'; the owner's 6 writes were test->all toggles a few seconds apart, each
+  followed by a Solution open; nothing ever reset them. Cause: POST /api/sets/{id}/start (new start and every resume path) returned
+  the paper without the `solution` block that only GET /api/attempts/{id} added, and the website player reuses the start reply,
+  so a paper opened from Start had no button until it was read again (leaving for Super Admin and coming back did that).
+- Fix: tejas/attempts.py `with_solution()` gives every start reply the same block and end time as GET /attempts/{id} (no extra
+  question read; the switches' 5 s cache); features/practice/useAttempt.js reads GET .../solution once if a reply still lacks it.
+  App guide: docs/app_reply_v7/WEBSITE_REPLY_V7.md 2.2 note for the Android app.
+- Tests: solution326 51/51 (2 new: start reply and resume carry the block); ui_sol328 73/73 (6 new "from Start" checks, desk +
+  390 px: Get Ready rules, button on the first question without reload, no extra read). Test DBs dropped.
+
+
 ## 2026-12-04/05 (night): the website takes the Android app's look ("deep me mila le") + SEO static gap, on the PREVIEW
 - D6 light system `frontend/src/glow.css`: `.d6-edge` (two-colour edge) + `.d6-ray` (a light running round it, transform only) +
   `.d6-face` (glossy sweep corner to corner); reduced motion stops the motion. Home All India Series card: pink-red -> amber edge.

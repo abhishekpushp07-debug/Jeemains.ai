@@ -30,6 +30,35 @@ async def shot(page, name):
     await page.screenshot(path=f'{SS}/{name}.jpeg', quality=40, type='jpeg')
 
 
+JS_SET = """async () => { const k = 'TESTui328s' + Math.random().toString(16).slice(2, 10);
+  const p = await (await fetch('/api/high-chance/papers', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'include',
+    body: JSON.stringify({exam: 'jee-main', request_key: k, mode: 'random', counts: {Physics: 3, Chemistry: 0, Mathematics: 0}})})).json();
+  return p.data.set_id; }"""
+
+
+async def from_start(pw, size):
+    """Owner, 5 Dec: the button must be there as the paper opens from its Start button (no reload, no visit to Super Admin)."""
+    br, page, bad, logs = await open_as(pw, 'test', size)
+    late = []
+    page.on('request', lambda r: late.append(r.url) if r.url.endswith('/solution') and '/api/attempts/' in r.url else None)
+    try:
+        await page.goto(BASE + '/high-chance')
+        sid = await page.evaluate(JS_SET)
+        await page.goto(BASE + '/sets/' + sid)
+        await page.get_by_test_id('set-preflight-start-button').click()
+        await page.get_by_test_id('get-ready-screen').wait_for(timeout=30000)
+        say(f'{size}: from Start: Get Ready shows the Solution rules', await page.get_by_test_id('get-ready-solution-rules').count() == 1)
+        begin = page.get_by_test_id('get-ready-begin')
+        await page.wait_for_function("() => { const b = document.querySelector('[data-testid=get-ready-begin]'); return b && !b.disabled; }", timeout=60000)
+        await begin.click()
+        btn = page.get_by_test_id('player-solution-button')
+        await btn.wait_for(timeout=20000)
+        say(f'{size}: from Start: the Solution button is on the first question without a reload', await btn.is_enabled() and 'Solution' in await btn.inner_text())
+        say(f'{size}: from Start: the block came with the start reply (no extra read needed)', not late, late[:3])
+    finally:
+        await br.close()
+
+
 async def player(pw, size):
     br, page, bad, logs = await open_as(pw, 'test', size)
     try:
@@ -191,6 +220,8 @@ async def main():
     async with async_playwright() as pw:
         for size in ('desk', 'm390'):
             await hc_owner(pw, size)
+        for size in ('desk', 'm390'):
+            await from_start(pw, size)
         for size in ('desk', 'm390', 'm340'):
             await player(pw, size)
         await plain_student(pw)

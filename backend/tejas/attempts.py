@@ -238,6 +238,13 @@ async def preflight_checks(id, data, u):
     }
 
 
+async def with_solution(a, u, view):
+    """The attempt view with its Solution block and end time, as GET /attempts/{id} gives them (a paper opens with its button, owner 5 Dec)."""
+    from .solution_live import attach
+    view["solution"], view["deadline"] = await attach(a, u)
+    return view
+
+
 @router.post("/sets/{id}/start")
 async def start(id: str, data: Start, u=Depends(current)):
     existing = await attempts.find_one(
@@ -245,7 +252,8 @@ async def start(id: str, data: Start, u=Depends(current)):
     )
     if existing:
         verify_start(existing, id, data)
-        return attempt_view(await expire(existing))
+        existing = await expire(existing)
+        return await with_solution(existing, u, attempt_view(existing))
     from .papers import HEADER, paper, start_data
     s = await clocked_one(sets, {'id': id}, HEADER)
     chosen = None
@@ -264,7 +272,8 @@ async def start(id: str, data: Start, u=Depends(current)):
         first = await attempts.find_one({'id': competition_id}, {'_id': 0, 'command_receipts': 0, 'response_schema': 0})
         if first:
             await bind_start_alias(first, id, data)
-            return attempt_view(await expire(first))
+            first = await expire(first)
+            return await with_solution(first, u, attempt_view(first))
     active = await attempts.find_one(
         {"user_id": u["id"], "set_id": id, "mode": mode, "status": "active"}, {"_id": 0}
     )
@@ -272,7 +281,7 @@ async def start(id: str, data: Start, u=Depends(current)):
         active = await expire(active)
         if active["status"] == "active":
             await bind_start_alias(active, id, data)
-            return attempt_view(active)
+            return await with_solution(active, u, attempt_view(active))
     from .structure import hidden_from
     if not preview and (s["status"] != "published" or not permitted(s, u, at=started_at) or await hidden_from(s, u)):
         from .structure import visibility
@@ -366,7 +375,9 @@ async def start(id: str, data: Start, u=Depends(current)):
             raise HTTPException(409, "Another start is being resolved. Retry with the same identifier.")
         await bind_start_alias(a, id, data)
     await audit(u["id"], "Attempt started", a["id"], mode)
-    return attempt_view(a, entry.public) if inserted else attempt_view(await hydrate(a))
+    if not inserted:
+        a = await hydrate(a)
+    return await with_solution(a, u, attempt_view(a, entry.public) if inserted else attempt_view(a))
 
 
 @router.get("/attempts")

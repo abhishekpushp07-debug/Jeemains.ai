@@ -51,6 +51,9 @@ An owner preview always shows it, so the owner can check the sheet.
 The website decides. The phone only reads `solution.offered`.
 
 ### 2.2 Reading the state: `GET /api/attempts/{id}` (sample 01) or `GET /api/attempts/{id}/solution` (02)
+**New (5 Dec): `POST /api/sets/{id}/start` carries the same `solution` block** (a new start and a resume alike). Before this the
+start reply had none, so a paper opened straight from Start showed no Solution button until it was read again. Show the button
+from the start reply; if a reply ever comes without the block, read `GET /api/attempts/{id}/solution` once before the first question.
 The paper reply is unchanged, plus a `solution` block:
 ```json
 "solution": {"offered": true, "reason": "", "server_now": 1796380378.604, "version": 0,
