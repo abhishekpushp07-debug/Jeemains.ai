@@ -9,7 +9,8 @@ import { BrandMark } from "@/src/components/BrandMark";
 import { PhoneField, PinField } from "@/src/components/auth/Fields";
 import { AuthShell } from "@/src/components/auth/AuthShell";
 import { colors, radius, space } from "@/src/theme";
-import { ARENA, HOME_ROUTE } from "@/src/arenaMode";
+import { ARENA, HOME_ROUTE, WEB_DESKTOP } from "@/src/arenaMode";
+import { websiteHomeUrl } from "@/src/api/client";
 import { isRoomPath } from "@/src/rapid/social";
 import { isMatchedPath } from "@/src/matched/api";
 import { useMatchedOn } from "@/src/matched/gate";
@@ -55,6 +56,12 @@ export default function Entry() {
   };
   const invalid = !validPhone(phone) || !validPin(pin) || (signup && !validPin(confirm));
   return <AuthShell testID="entry-screen">
+    {/* Rapid Fire in a desktop/laptop browser, opened from jeelive.ai: a way back to the site (not on phones). */}
+    {ARENA && WEB_DESKTOP ? <Press testID="entry-back-website" accessibilityRole="link" accessibilityLabel="Back to jeelive.ai"
+      onPress={() => window.location.assign(websiteHomeUrl())} style={styles.back}>
+      <Icon name="arrow-left" size={18} color={colors.brandText} />
+      <T testID="entry-back-website-label" size={13} w="bold" color={colors.brandText}>Back to jeelive.ai</T>
+    </Press> : null}
     <Animated.View entering={reduced ? undefined : FadeInDown.duration(300)} style={styles.intro}>
       <BrandMark testID="entry-brand" />
       <T testID="entry-eyebrow" size={11} w="bold" color={colors.brandText} style={styles.eyebrow}>{ARENA ? "RAPID FIRE · ONE ACCOUNT" : "YOUR PRACTICE. ONE ACCOUNT."}</T>
@@ -107,4 +114,5 @@ const styles = StyleSheet.create({
   footer: { gap: space.md, paddingBottom: space.sm }, center: { textAlign: "center" },
   remembered: { flexDirection: "row", alignItems: "center", gap: space.sm, marginTop: -space.sm, paddingLeft: space.xs },
   grow: { flex: 1 }, change: { minHeight: 44, justifyContent: "center", paddingHorizontal: space.sm },
+  back: { flexDirection: "row", alignItems: "center", gap: space.xs, alignSelf: "flex-start", minHeight: 44, paddingRight: space.sm },
 });

@@ -32,6 +32,9 @@ run "stories rail 390 (stories P4)" python3 tests/stories_rail_check.py 390
 run "stories rail 340 (stories P4)" python3 tests/stories_rail_check.py 340
 run "stories ring 390 (SR1)" python3 tests/stories_ring_check.py 390
 run "stories ring 340 (SR1)" python3 tests/stories_ring_check.py 340
+run "arena direct play desktop (RF1-RF3)" python3 tests/arena_direct_play_check.py desktop ai
+run "arena direct play iphone (RF1-RF3)" python3 tests/arena_direct_play_check.py iphone solo
+run "arena direct play android (RF1-RF3)" python3 tests/arena_direct_play_check.py android ai
 run "t1_stories_iter192 390 (stories, independent)" python3 tests/t1_stories_iter192.py 390 all
 run "t1_stories_iter192 340 (stories, independent)" python3 tests/t1_stories_iter192.py 340 all
 run "t1_my_tests_saved_kind" python3 tests/t1_my_tests_saved_kind_check.py

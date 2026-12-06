@@ -65,7 +65,9 @@ async def main():
                 res = await route.fetch()
                 data = await res.json()
                 real_dream.update(data)
-                if MODE == "force":
+                # force and inject both need an account with no Dream mocks yet (backfill only runs then). Answered in
+                # the browser, so the check never depends on what earlier sign-ins kept for TEST A on the server.
+                if MODE in ("force", "inject"):
                     data = {**data, "mocks": []}
                 await route.fulfill(response=res, body=json.dumps(data)); return
             await route.continue_()
