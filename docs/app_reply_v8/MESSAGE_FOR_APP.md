@@ -1,59 +1,64 @@
-Website message to the app project (6 Dec 2026). Paste this into the app job. The owner sends it; the website does not write to the app
-side itself. Nothing about students' contacts is in this message (owner's choice).
+Website message to the app project (final, 6 Dec 2026). Paste this into the app job. The owner sends it; the website does not write to
+the app side itself. Nothing about students' contacts is in this message (owner's choice).
 
 ---
 
-## 1. Aapka sawaal: kya website apna Rapid Fire bana rahi hai?
+# JEELIVE.AI website → app team: Rapid Fire ke liye kya banana hai
 
-Nahi. Website apna Rapid Fire nahi bana rahi, aur banayegi bhi nahi. Website sirf ek button aur ek link deti hai, jaisa aapne khud app book
-(Part 5.3, "a link, nothing else") mein likha tha. Rapid Fire ke cards, rules, coins, friends aur data sab aapke paas hi rehte hain. Website
-`/api/arena` ya `/api/rf/...` ke neeche kuch nahi chhooti.
+## 1. Website ne kya banaya hai (sirf link, aapka game nahi)
 
-- **Link:** `https://jeelive-mobile.emergent.host/api/arena`, usi tab mein khulta hai.
-- **Link mein kuch nahi jaata:** na session, na cookie, na PIN. Website koi data nahi bhejti. "Bina PIN dobara daale" wala ticket (book 5.4)
-  nahi bana; wo sirf tab banega jab owner kahenge, aur tab aap apna hissa saath mein banayenge.
-- **Kin devices par:** laptop, desktop, iPhone aur iPad. **Android phone aur Android tablet par Google Play pehle jaisa** (naya tab), har jagah.
+- Website apna Rapid Fire nahi banati. Wo sirf aapke game ka link deti hai: `https://jeelive-mobile.emergent.host/api/arena`, usi tab mein.
+- Link ke saath kuch nahi jaata: na session, na cookie, na PIN, na student ka data. Website `/api/arena` ya `/api/rf/...` ko nahi chhooti.
+- **Kin devices par:** laptop, desktop, iPhone, iPad aur Mac. **Android phone aur tablet par Google Play pehle jaisa.**
 - **Kahan-kahan:**
-  - header ka "RAPID FIRE" button (1024 px aur upar pehle se; ab 768-1023 px par bhi: iPad, chhota laptop; 768-819 px par sirf icon).
-    Android tablet par ye button Google Play kholta hai; Android phone ka header, seedha ya tircha, bilkul pehle jaisa.
+  - header ka "RAPID FIRE" button (iPad aur chhote laptop par bhi)
   - iPhone ki neeche wali patti ka QUIZ gola
-  - Home ka Rapid Fire card ("20-second formula duels with friends. Same account." + "Play now") aur "For you" item
-  - Landing page (bina sign-in) ka Rapid Fire card
+  - Home ka Rapid Fire card aur "For you"
+  - Landing page ka Rapid Fire card
   - Result page ka "Revise in Rapid Fire"
-- **Halka warm-up:** sign-in kiye laptop / desktop / iPhone / iPad students ke liye website page khulne ke thodi der baad, aur Rapid Fire
-  button par ungli / mouse aate hi, aapke server se sirf connection pehle jod leti hai (`<link rel="preconnect">`: DNS + TLS). Isme koi
-  request, koi card, koi data nahi jaata. Aapke server par bina request wale kuch TLS connection dikh sakte hain; wo yahi hain.
+- **Warm-up:** sign-in kiye students ke liye website aapke server se sirf connection pehle jod leti hai (`preconnect`: DNS + TLS). Koi request ya data nahi jaata. Aapko bina request wale kuch TLS connection dikh sakte hain; wo yahi hain.
+- **Zaroori:** owner ne 6 Dec ko website publish kar di hai, isliye **ye links ab live jeelive.ai par hain**. iPhone aur laptop ke students abhi se aapke `/api/arena` par aa rahe hain.
 
-## 2. Website ne kya jaancha (6 Dec 2026, Safari ka engine WebKit, sirf dekha, kuch type ya submit nahi)
+## 2. Aapse kya banana hai (zaroori, sabse pehle)
 
-- iPhone 15, naya iPad (iPadOS "Mac" wala) aur Mac Safari par `/api/arena` -> `/api/arena/entry` khulta hai: "RAPID FIRE · ONE ACCOUNT",
-  Sign in / Create account, mobile number (`type=tel`) aur 4-digit PIN (`inputmode=numeric`). Page errors nahi, sideways scroll nahi.
-- Bina sign-in ke `GET /api/jl/auth/refresh` 401 deta hai; ye theek lagta hai.
-- **Nahi jaancha ja saka:** game khelna (iske liye aapka account chahiye aur ye aapke live data mein likhta), aur asli iPhone (yahan sirf
-  Safari ka engine hai; notch, asli keyboard, Safari toolbar nahi).
+1. **Bina match link ke seedha khelna.** iPhone aur laptop par student `/api/arena` khole, apne mobile number + PIN se sign-in kare, aur turant game khel sake. Abhi aapke hisaab se browser game sirf match link wale doston ke liye chalta hai. **Sabse bada aur sabse zaroori kaam yahi hai.**
+2. **Game ke end ka card iPhone aur laptop par sahi baat kahe.** "App download karo" ki jagah ye likhein:
+   - "JEELIVE.AI app abhi sirf Android par hai."
+   - "Rapid Fire aur baaki sab yahin website par chalta hai."
+   Android par jaisa hai, waisa hi rakhein.
+3. **Asli iPhone aur laptop par ek poora game khel kar jaanchein:** sign-in se game ke end card tak.
 
-## 3. Rapid Fire ke liye aapse maang
+## 3. Aapse kya banana hai (achha ho to)
 
-1. **Sign-in page par "Back to jeelive.ai" link.** Abhi `/api/arena/entry` par jeelive.ai wapas jaane ka koi link nahi hai (sirf browser ka Back).
-2. **iPhone aur laptop par Rapid Fire seedha khule, match link ki zaroorat na ho.** Owner ke mutabik aapne bataya hai ki browser Rapid Fire
-   abhi sirf match link wale doston ke liye chalta hai, aur ise aapne apna bacha kaam bataya hai. Owner website ka Rapid Fire tabhi publish
-   karna chahte hain jab ye live ho jaaye.
-3. **Game ke end ka "app download karo" card** iPhone aur laptop par sahi baat kahe. Website ka apna sandesh: "JEELIVE.AI app abhi sirf
-   Android par hai." Aur: "Rapid Fire aur baaki sab yahin website par chalta hai."
-4. **Cards pehli baar khulne ke baad browser mein rahein**, taaki agli baar Rapid Fire turant khule. Asli tezi yahi hai; website ka warm-up
-   sirf second ka ek hissa bachata hai.
-5. **Asli iPhone aur laptop par ek poora game khel kar jaanch**, sign-in se game ke end tak.
-6. **Rapid Fire ka pata na badle.** Badle to website ko pehle bata dein; website mein ye ek hi jagah (`frontend/src/lib/rapidFire.js`) hai.
-7. **Inke live hone par owner ko bata dein**, taaki website sirf dekhne wali dobara jaanch kare (bina match link ke seedha khulna, Back link,
-   end ka card).
+4. **Sign-in page (`/api/arena/entry`) par aur game ke end par "Back to jeelive.ai" link** → `https://jeelive.ai/`. Abhi wahan se wapas aane ka sirf browser ka Back hai.
+5. **Cards browser mein yaad rahein** (pehli baar khulne ke baad), taaki agli baar Rapid Fire turant khule.
+6. **Pata na badle:** `https://jeelive-mobile.emergent.host/api/arena`. Badalna ho to pehle batayein; website mein ye ek hi jagah hai.
 
-## 4. Baaki features ke liye aapse maang
+## 4. Baaki
 
-1. **Dream aur Mission:** pakka kijiye ki aapka server live par `/api/dream` aur `/api/mission/me` (website ke relay se) ka jawab deta hai.
-   Website ke preview mein abhi 503 aata hai.
-2. **Bheed wali jaanch** (website aur app ka traffic ek saath): hosting ka jawab aane ke baad milkar, owner ki likhit manzoori ke saath.
+7. **Dream aur Mission:** pakka kijiye ki aapka live server `/api/dream` aur `/api/mission/me` ka jawab deta hai (website ke relay se). Website ke preview mein abhi 503 aata hai.
+8. **Bheed wali saajhi jaanch** (website aur app ka traffic ek saath): baad mein, hosting ke jawab aur owner ki likhit manzoori ke saath.
+
+## 5. Kaam ho jaane par website ko kya bhejna hai
+
+- **"Live ho gaya"** + tareekh, har kaam ke liye (1, 2, 4, 5).
+- **Game end card ka aakhri text**, taaki website aur game ek hi baat kahein.
+- **Pata wahi hai**, ya naya pata kya hai.
+- **Jaanch ka surakshit tareeka:** ek TEST account jo sirf test data mein khele, **ya** asli iPhone aur laptop par khele gaye poore game ki screen recording. Website aapke asli data mein kuch nahi likhegi.
+- **Dream / Mission:** live par jawab aata hai, haan ya naa.
+
+## 6. Kya NAHI chahiye
+
+- Student ka koi data, login, PIN ya cookie website ko nahi chahiye.
+- "Bina PIN dobara daale" wala ticket (app book 5.4) abhi nahi banana; sirf tab, jab owner kahenge.
+- Android ke contracts (Play Store link, App-first switch, Dream / Mission relay) jaise hain waise rahein.
+
+## 7. Website par naya (sirf jaankari, aapko kuch nahi karna)
+
+- Sign-out ke baad student ab homepage par aata hai.
+- Laptop aur iPhone ke homepage par 5 second baad sign-in pop-up aata hai; ye website ka apna sign-in hai (`/api/auth/phone`).
+- Contact page: `https://jeelive.ai/contact` (email witcircle07@gmail.com).
 
 ---
 
-Is message ke saath website ka koi naya door, field ya JSON nahi badla. Android ke saare contracts (Play Store link, App-first switch,
-Dream / Mission relay) pehle jaise hain.
+Is message ke saath website ka koi naya door, field ya JSON nahi badla.
