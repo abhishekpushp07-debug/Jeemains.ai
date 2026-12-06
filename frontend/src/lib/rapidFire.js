@@ -11,3 +11,25 @@ const BROWSER={href:ARENA,'aria-label':'Rapid Fire: play in your browser'};
 const PLAY={href:PLAY_STORE,target:'_blank',rel:'noopener noreferrer','aria-label':'Rapid Fire: JEELIVE.AI app on Google Play'};
 export const rapidLink=()=>IN_BROWSER?BROWSER:PLAY;
 export const rapidTitle=()=>IN_BROWSER?'Rapid Fire · play in your browser':'Rapid Fire · app on Google Play';
+
+const ua=typeof navigator==='undefined'?'':navigator.userAgent||'';
+// Header Rapid Fire at 768-1023 px (owner, 6 Dec 2026): everyone except an Android phone (its browser says "Mobile"), upright or sideways
+export const HEADER_MID=!(ANDROID&&/Mobile/i.test(ua));
+
+// Warm-up (owner, 6 Dec 2026): signed-in, not Android. Opens the connection to the app's server only (DNS + TLS): no request, no card, no data.
+const ORIGIN=new URL(ARENA).origin;
+let on=false,hooked=false,last=0,links=[];
+function connect(){
+  const now=Date.now();if(!on||now-last<8000)return;last=now;
+  links.forEach(l=>l.remove());
+  links=['dns-prefetch','preconnect'].map(rel=>{const l=document.createElement('link');l.rel=rel;l.href=ORIGIN;l.setAttribute('data-rapid-warm','');document.head.appendChild(l);return l;});
+}
+const intent=e=>{if(e.target?.closest?.(`a[href^="${ORIGIN}"]`))connect();};
+export function warmArena(signedIn){
+  on=IN_BROWSER&&signedIn;
+  if(!on){links.forEach(l=>l.remove());links=[];}
+  if(!on||hooked||typeof document==='undefined')return;hooked=true;
+  const later=()=>setTimeout(connect,1500);
+  if(document.readyState==='complete')later();else window.addEventListener('load',later,{once:true});
+  for(const n of ['pointerover','touchstart','focusin'])document.addEventListener(n,intent,{capture:true,passive:true});
+}

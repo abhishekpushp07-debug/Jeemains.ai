@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -13,6 +13,8 @@ import { useAuth } from "../lib/auth";
 import { useTheme } from '../lib/theme';
 import { ThemeToggle } from './ThemeToggle';
 import { RapidFireMark } from './BottomTabs';
+import { HEADER_MID, warmArena } from '../lib/rapidFire';
+import '../rapidfire.css';
 import { useGlimpse } from '../lib/appFirst';
 import { PlayBadge } from './PlayBadge';
 import HUBS from '../seo/hubs.json';
@@ -39,10 +41,11 @@ const NAV=[
 ];
 const HeaderNav=()=>{
   const {pathname}=useLocation();
-  return <nav className="header-nav" aria-label="Main" data-testid="header-nav">{NAV.map(([to,label,id,match])=><Link key={to} to={to} className={match(pathname)?'is-active':''} aria-current={match(pathname)?'page':undefined} data-testid={id}>{label}</Link>)}<RapidFireMark className="header-rapid" testId="header-rapid-fire"/></nav>;
+  return <nav className="header-nav" aria-label="Main" data-testid="header-nav">{NAV.map(([to,label,id,match])=><Link key={to} to={to} className={match(pathname)?'is-active':''} aria-current={match(pathname)?'page':undefined} data-testid={id}>{label}</Link>)}<RapidFireMark className={'header-rapid'+(HEADER_MID?' header-rapid-mid':'')} testId="header-rapid-fire"/></nav>;
 };
 export function Header() {
   const {user,logout}=useAuth();const nav=useNavigate();const glimpse=useGlimpse();
+  useEffect(()=>{warmArena(!!user);},[user]);
   async function signOut(){try{if(await logout())nav('/')}catch(e){toast.error(e.message)}}
   return <header className="site-header simple-header" data-testid="simple-header"><div className="container header-inner"><Logo testId={user?'app-header-logo':'public-header-logo'}/>{(user||glimpse)&&<HeaderNav/>}{!user&&!glimpse&&<nav className="header-hubs" aria-label="Free practice" data-testid="header-hubs">{HUBS.hubs.slice(0,3).concat([['Chapter-wise','/jee-main/chapter-wise/physics'],['BITSAT','/bitsat/free-mock-tests']]).map(([n,to])=><Link key={to} to={to} data-testid={'header-hub-'+to.replace(/[^a-z0-9]+/g,'-').replace(/^-/,'')}>{n.replace('Free JEE Main mock tests','Free mocks').replace('JEE Main PYQ','PYQ')}</Link>)}</nav>}<div className="header-actions simple-header-actions">{!user&&!glimpse&&<span className="header-free-label" data-testid="header-free-label">100% free</span>}<ThemeToggle/>{user?<AccountSlot role={user.role} onSignOut={signOut}/>:glimpse?<Button asChild variant="outline" className="account-trigger"><Link to="/login" aria-label="Sign in" data-testid="glimpse-header-profile"><UserRound size={20}/></Link></Button>:<><Button asChild variant="ghost" className="public-login-link"><Link to="/login" data-testid="public-header-login-link">Log in</Link></Button><Button asChild className="btn btn-primary"><Link to="/login" data-testid="public-header-start-free-button">Start free<ArrowUpRight size={16}/></Link></Button></>}</div></div></header>;
 }

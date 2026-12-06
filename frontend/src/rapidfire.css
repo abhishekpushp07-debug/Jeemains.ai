@@ -33,3 +33,14 @@
   .rf-card:hover,.rf-card:hover .rf-play { transform:none; }
   .rf-gem img { animation:none; }
 }
+/* Header Rapid Fire at 768-1023 px (owner, 6 Dec 2026): everyone except an Android phone (it never gets .header-rapid-mid).
+   820 px and up keeps the label (measured: one line, 39 px to spare); 768-819 px shows the icon only, its name stays in aria-label + title. */
+@media (min-width:768px) and (max-width:1023px) {
+  .header-nav .header-rapid.header-rapid-mid { display:inline-flex; }
+}
+@media (min-width:768px) and (max-width:819px) {
+  .header-nav .header-rapid.header-rapid-mid { padding:0 9px; }
+  .header-nav .header-rapid.header-rapid-mid span { display:none; }
+  .header-nav .header-rapid.header-rapid-mid img { flex:none; max-width:none; }
+}
+
