@@ -529,5 +529,9 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
   website, speed). Dream/Mission preview 503 re-check then.
 - DONE 2026-12-06: Apple card even lines; login PIN boxes 16px. Still owner's call: tribeapp.pro analytics blocked in
   Safari tests (pre-existing, check its dashboard for Safari data); staff (owner) login password box is still 14px (iPhone zoom there).
+- SEO Phase 1 (2026-12-06): pockets 1-5 DONE (assetlinks, prerender .env fix, PYQ data + switches, PYQ pages, owner card, hub links).
+  NEXT, one pocket at a time: 6 try-it + student data strip; 7 chapter-wise PYQ pages; 8 trust pages + Report a mistake; 9 Search Console /
+  Bing codes (owner gives) + IndexNow + robots AI bots; 10 "Search se students" card. See hc900/SEO_PHASE1.md.
+
 - Owner decisions: real High Chance mocks, AI Solution sample, live test-pass entry; 100k load test needs hosting + written approval.
 

@@ -25,6 +25,17 @@ const plain = t => String(t || '').replace(/\$/g, '').replace(/\^\s*\{?\\circ\}?
   .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/\\([a-zA-Z]+)/g, (m, w) => SYM[w] || w).replace(/\\[,;:! ]/g, ' ')
   .replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
 const cut = (t, n) => (t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t);
+/** The start of a text with maths, cut only between pieces so no $…$ is broken, then drawn by math(). */
+const mathCut = (t, n) => {
+  let out = '', len = 0;
+  for (const p of String(t || '').split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g)) {
+    if (!p) continue;
+    if (len + p.length > n && len) return math(out) + '…';
+    out += p.startsWith('$') || len + p.length <= n ? p : cut(p, n - len);
+    len += p.length;
+  }
+  return math(out);
+};
 
 const yearPath = y => `/jee-main/pyq/${y}`;
 const paperPath = p => `/jee-main/pyq/${p.slug}`;
@@ -44,7 +55,7 @@ function questionPage(p, q, prev, next) {
   const opts = q.type === 'mcq' ? `<ol type="A" class="seo-options pyq-options">${q.options.map((o, i) => `<li data-key="${LETTERS[i]}">${math(o)}</li>`).join('')}</ol>` : '<p class="pyq-numerical">Numerical answer: type the value.</p>';
   const s = q.solution;
   const steps = `<ol class="pyq-steps">${s.steps.map(x => `<li>${x.title ? `<strong>${esc(x.title)}.</strong> ` : ''}${math(x.work)}</li>`).join('')}</ol>`;
-  const sol = `<div class="pyq-solution"><p class="pyq-key"><b>Answer: ${esc(keyText(q))}</b> (official NTA key)</p>`
+  const sol = `<div class="pyq-solution"><p class="pyq-key"><b>Answer: ${esc(keyText(q))}</b> (the paper's answer key)</p>`
     + (s.concept ? `<p><b>Concept:</b> ${math(s.concept)}</p>` : '') + `<h3>Step-by-step solution</h3>${steps}`
     + (s.insight ? `<p><b>Key step:</b> ${math(s.insight)}</p>` : '') + (s.shortcut ? `<p><b>Shortcut:</b> ${math(s.shortcut)}</p>` : '')
     + (q.pictures.s ? `<figure class="pyq-figure"><img src="${picture(p, q.n, 's')}" alt="${esc(`Original solution of ${name}`)}" loading="lazy" decoding="async"/><figcaption>The paper's original solution</figcaption></figure>` : '') + '</div>';
@@ -76,25 +87,25 @@ function questionPage(p, q, prev, next) {
 
 function paperPage(p) {
   const by = SUBJECTS.map(sub => [sub, p.questions.filter(q => q.subject === sub)]).filter(([, qs]) => qs.length);
-  const lists = by.map(([sub, qs]) => `<section class="seo-section card"><h2>${esc(sub)} (${qs.length})</h2><ul class="seo-list pyq-list">${qs.map(q => `<li>${a(qPath(p, q.n), esc(`Question ${q.n}: ${cut(plain(q.stem), 90)}`))}</li>`).join('')}</ul></section>`).join('');
+  const lists = by.map(([sub, qs]) => `<section class="seo-section card"><h2>${esc(sub)} (${qs.length})</h2><ul class="seo-list pyq-list">${qs.map(q => `<li>${a(qPath(p, q.n), `Question ${q.n}: ${mathCut(q.stem, 90)}`)}</li>`).join('')}</ul></section>`).join('');
   const key = `<section class="seo-section card"><h2>Answer key</h2><table class="pyq-keys"><thead><tr><th>Question</th><th>Subject</th><th>Answer</th></tr></thead><tbody>`
     + p.questions.map(q => `<tr><td>${a(qPath(p, q.n), 'Q' + q.n)}</td><td>${esc(q.subject)}</td><td>${esc(keyText(q))}</td></tr>`).join('') + '</tbody></table></section>';
   const crumbs = [['Home', '/'], ['JEE Main PYQ', '/jee-main/pyq'], [String(p.year), yearPath(p.year)], [`${p.date} Shift ${p.shift}`, null]];
   const inner = crumbsOf(crumbs) + `<header class="seo-hero"><span class="eyebrow">${esc(`JEE MAIN ${p.year} · ${p.session.toUpperCase()} SESSION`)}</span><h1>${esc(`${p.name}: questions, answer key and solutions`)}</h1>`
-    + `<p>${esc(`${p.questions.length} of the paper's ${p.total} questions are here with their full text, the official answer and a step-by-step solution. More appear as each one is checked.`)}</p>`
+    + `<p>${esc(`${p.questions.length} of the paper's ${p.total} questions are here with their full text, the answer key and a step-by-step solution. More appear as each one is checked.`)}</p>`
     + `<div class="seo-cta">${a('/exams/jee-main/pyq', 'Sit this paper as a timed test', 'jeelive-button btn btn-primary')}</div></header>` + lists + key + more(null, null);
   return {path: paperPath(p), kind: 'paper', crumbs, inner, title: `JEE Main ${p.date} Shift ${p.shift} Paper with Solutions | JEELIVE.AI`,
-    description: `JEE Main ${p.date} Shift ${p.shift}: ${p.questions.length} questions with the official answer key and step-by-step solutions, free.`,
+    description: `JEE Main ${p.date} Shift ${p.shift}: ${p.questions.length} questions with the answer key and step-by-step solutions, free.`,
     ld: [{'@context': 'https://schema.org', '@type': 'ItemList', name: `${p.name} questions`, itemListElement: p.questions.map((q, i) => ({'@type': 'ListItem', position: i + 1, url: ORIGIN + qPath(p, q.n), name: `Question ${q.n} (${q.subject})`}))}]};
 }
 
 function yearPage(year, papers) {
   const crumbs = [['Home', '/'], ['JEE Main PYQ', '/jee-main/pyq'], [String(year), null]];
   const inner = crumbsOf(crumbs) + `<header class="seo-hero"><span class="eyebrow">JEE MAIN · PREVIOUS YEAR PAPERS</span><h1>${esc(`JEE Main ${year} PYQ papers, shift-wise, with solutions`)}</h1>`
-    + `<p>${esc(`Every JEE Main ${year} shift on JEELIVE.AI with its questions, official answers and step-by-step solutions.`)}</p></header>`
+    + `<p>${esc(`Every JEE Main ${year} shift on JEELIVE.AI with its questions, answer keys and step-by-step solutions.`)}</p></header>`
     + `<section class="seo-section card"><h2>${esc(`JEE Main ${year} papers (${papers.length})`)}</h2><ul class="seo-list">${papers.map(p => `<li>${a(paperPath(p), esc(p.name))}<em> — ${p.ready} questions with solutions</em></li>`).join('')}</ul></section>` + more(null, null);
   return {path: yearPath(year), kind: 'year', crumbs, inner, title: `JEE Main ${year} PYQ Papers with Solutions, Shift-wise | JEELIVE.AI`,
-    description: `All JEE Main ${year} shifts: questions with the official answer key and step-by-step solutions, free on JEELIVE.AI.`,
+    description: `All JEE Main ${year} shifts: questions with the answer key and step-by-step solutions, free on JEELIVE.AI.`,
     ld: [{'@context': 'https://schema.org', '@type': 'ItemList', name: `JEE Main ${year} papers`, itemListElement: papers.map((p, i) => ({'@type': 'ListItem', position: i + 1, url: ORIGIN + paperPath(p), name: p.name}))}]};
 }
 
@@ -109,4 +120,4 @@ function pagesOf(papers) {
   return out;
 }
 
-module.exports = {PYQ, pagesOf, math, plain};
+module.exports = {ORIGIN, PYQ, pagesOf, math, plain};

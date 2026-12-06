@@ -23,7 +23,12 @@ question text: reuse what AI already read, never read twice ("dekho kha save hot
 4. DONE owner card components/admin/SeoPyqSwitch.js on Super Admin home (two switches, ready/total, held reasons).
 5. DONE hub /jee-main/pyq: a paper name links to its page once built (prerender linkHub + SeoPage useHubLinks, same rule).
    Tests: backend/tests/seo_pyq_bridge.py (port 8791, TEST owner in /tmp/seo_bridge.json 0600) + /root/p2/pyq_static.py (same-origin host+proxy)
-   + /root/p2/pyq_walk.py (Chrome 1440 + WebKit iPhone 390): 37/37.
+   + /root/p2/pyq_walk.py (Chrome 1440 + WebKit iPhone 390): 39/39. Testing agent iteration_339 + its files backend/tests/t1_* :
+   gate unit 12/12 (tests/test_t1_seo_pyq_gate.py), build check 164/164 (t1_seo_pyq_build_check.py), adversarial walk 46/46 x2 (t1_pyq_walk_adv.py).
+   Fixed after 339: empty/invalid key held ('key'); in-markup links move in-app (no reload); paper list maths via KaTeX (mathCut);
+   title + canonical set in the same frame as the page; 'official NTA key' wording removed (keys come from the owner's PDF folder, not
+   checked against NTA's final key): now "the paper's answer key". Known by design: after switching Off, built pages stay until the next
+   publish and their pictures 404 meanwhile (owner card says: publish right after Off).
 6. NEXT try-it without sign-in (pick option -> right/wrong) + JEELIVE student data strip (>=30 first attempts, no names).
 7. NEXT chapter-wise PYQ pages (81 + 3) from Matched read.paths, weightage table.
 8. NEXT trust pages ("how we check") + Report a mistake on each question.

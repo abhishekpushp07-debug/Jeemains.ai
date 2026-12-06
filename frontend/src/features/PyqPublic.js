@@ -1,11 +1,11 @@
 // JEE Main PYQ Google pages inside the app (SEO Phase 1 · pocket 3, owner, 6 Dec 2026): /jee-main/pyq/<year>, /<paper>, /<paper>/q<n>.
 // The same markup the build writes (src/seo/pyqMarkup.js), from GET /api/public/pyq. The build's copy stays on screen until this one is drawn.
 import React, {useEffect, useLayoutEffect, useState} from 'react';
-import {Link, useLocation} from 'react-router-dom';
+import {Link, useLocation, useNavigate} from 'react-router-dom';
 import 'katex/dist/katex.min.css';
 import {api} from '../lib/api';
 import {cleanPath, guideHead} from '../seo/Head';
-import {pagesOf, PYQ} from '../seo/pyqMarkup';
+import {ORIGIN, pagesOf, PYQ} from '../seo/pyqMarkup';
 import {Loading} from '../components/Shared';
 
 const shell = path => document.querySelector(`#seo-shell[data-seo-static="${path}"]`);
@@ -18,7 +18,7 @@ function Missing({path}) {
 }
 
 export default function PyqPublic() {
-  const path = cleanPath(useLocation().pathname);
+  const path = cleanPath(useLocation().pathname), nav = useNavigate();
   const [p, setP] = useState(null), [state, setState] = useState('load');
   useEffect(() => {
     let live = true;
@@ -34,10 +34,26 @@ export default function PyqPublic() {
     return () => { live = false; };
   }, [path]);
   useEffect(() => { if (p) guideHead({title: p.title, description: p.description, path, index: true, type: 'website'}); }, [p, path]);
-  useLayoutEffect(() => { if (p) document.getElementById('seo-shell')?.remove(); }, [p]);
+  useLayoutEffect(() => {
+    if (!p) return;
+    document.title = p.title;   // in the same frame as the page (guideHead then sets the rest)
+    const c = document.head.querySelector('link[rel="canonical"]');
+    if (c) c.setAttribute('href', ORIGIN + path);
+    document.getElementById('seo-shell')?.remove();
+  }, [p, path]);
   if (state !== 'live' && state !== 'load' && shell(path)) return null;   // the page as built stays
   if (state === 'missing') return <Missing path={path}/>;
   if (state === 'failed') return <div className="container page seo-page" data-testid="pyq-failed"><p>This page could not load just now. Please try again.</p></div>;
   if (!p) return shell(path) ? null : <Loading text="Loading…"/>;
-  return <div className="container page seo-page pyq-page" data-testid={'pyq-' + p.kind + '-page'} dangerouslySetInnerHTML={{__html: p.inner}}/>;
+  // links inside the markup move within the app (no full reload); new-tab, modified and outside links behave as usual
+  const inApp = e => {
+    const el = e.target.closest && e.target.closest('a[href]');
+    if (!el || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || el.target) return;
+    const href = el.getAttribute('href');
+    if (!href || !href.startsWith('/') || href.startsWith('//') || href.startsWith('/api/')) return;
+    e.preventDefault();
+    nav(href);
+    window.scrollTo(0, 0);
+  };
+  return <div className="container page seo-page pyq-page" data-testid={'pyq-' + p.kind + '-page'} onClick={inApp} dangerouslySetInnerHTML={{__html: p.inner}}/>;
 }

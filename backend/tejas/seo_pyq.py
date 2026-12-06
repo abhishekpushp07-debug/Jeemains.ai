@@ -23,7 +23,7 @@ TITLE = re.compile(r'(\d{1,2}) (Jan|Apr) (20\d\d) · Shift ([12])\s*$')
 SLUG = Path(pattern=r'^20\d\d-(jan|apr)-\d{2}-shift-[12]$')
 REASONS = {'unread': 'AI ne abhi padha nahi (Matched › Real papers)', 'bonus': 'Bonus sawaal (sabko marks mile)',
            'stem': 'Sawaal ka text nahi', 'options': 'Chaaron options nahi', 'solution': 'Solution ke steps nahi',
-           'key': 'AI ka jawab official key se mel nahi khaata', 'problems': 'AI ne padhte waqt kami batayi'}
+           'key': 'Official key ya AI ka jawab theek nahi (AI ka jawab key se mel nahi khaata, ya key khaali hai)', 'problems': 'AI ne padhte waqt kami batayi'}
 
 
 class Switches(Payload):
@@ -80,10 +80,12 @@ def gate(q, read):
         return None, 'key'
     if read.get('problems'):
         return None, 'problems'
+    keys = [str(k).strip() for k in (q.get('accepted_answers') if q.get('disposition') == 'multiple_accepted' else [q.get('answer')]) or [] if str(k if k is not None else '').strip()]
+    if not keys or (mcq and any(k not in 'ABCD' or len(k) != 1 for k in keys)):
+        return None, 'key'
     path = (read.get('paths') or [{}])[0] or {}
-    keys = q.get('accepted_answers') if q.get('disposition') == 'multiple_accepted' else [q.get('answer')]
     return {'n': int(q['number']), 'subject': q.get('subject') or '', 'type': 'mcq' if mcq else 'numerical', 'stem': stem,
-            'options': opts if mcq else [], 'answer': [str(k) for k in keys if str(k or '').strip()],
+            'options': opts if mcq else [], 'answer': keys,
             'visual': _t((read.get('visual') or {}).get('description') if isinstance(read.get('visual'), dict) else '', 3000),
             'solution': {'concept': _t(sol.get('concept'), 1500), 'steps': steps, 'insight': _t(sol.get('insight'), 1500),
                          'shortcut': _t(sol.get('shortcut'), 1500)},

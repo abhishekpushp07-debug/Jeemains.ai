@@ -41,7 +41,7 @@
 .pyq-options li { padding:4px 0; }
 .pyq-reveal > summary { cursor:pointer; font-weight:700; color:var(--brand-text); list-style:none; padding:10px 0; }
 .pyq-reveal > summary::-webkit-details-marker { display:none; }
-.pyq-reveal > summary::before { content:'▸ '; display:inline-block; transition:transform .2s ease; }
+.pyq-reveal > summary::before { content:'▸'; display:inline-block; margin-right:.5em; transition:transform .2s ease; }
 .pyq-reveal[open] > summary::before { transform:rotate(90deg); }
 .pyq-key { font-size:1.05rem; }
 .pyq-steps { padding-left:1.3em; line-height:1.75; }

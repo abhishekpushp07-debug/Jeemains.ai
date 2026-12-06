@@ -726,3 +726,9 @@ Owner: "rapid fire ka diamond ghumta hua exact niche quiz likha hua top bar me d
 ## 2026-12-06 — Apple card lines + login PIN 16px (preview; the owner publishes)
 Owner: "Apple wale pop-up mein shabd ka toot jaana. Login page ka PIN khaana 14px se 16px karna ... Fix . Tb tk app bna rha apna. Aur koi kaam bacha ho toh kr lo." Done: both, CSS only. Details in CHANGELOG 2026-12-06.
 
+
+## 2026-12-06 — SEO Phase 1 (pockets 1-5 done in preview; the owner publishes)
+Owner: "Plan v2 ka Phase 1, chhote pockets mein ... World best seo full detailed but in perfect small pockets." Choices: 2025 + 2026 all 30 papers;
+"Haan, poora solution sabke liye khula"; "Ai ne agar super admin me pdh liya hai questions solutions toh aisa kuch kro ki dubara na pdhna pde".
+Also the two Instinct prompts (assetlinks.json; public PYQ pages with Education Q&A). Status and next pockets: hc900/SEO_PHASE1.md.
+

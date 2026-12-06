@@ -860,3 +860,15 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Proof: /root/p2/probe_auth_apple.py (read-only, WebKit, 320/375/390/430/iPad, before + after). Regression: ui_signin_pop 295/295,
   rapid_ios 111/111, af314 80/80, ui_signout_home 105/105. af_bridge314 leaves its DB: this run's tejas_isolated_book170_1c045233 dropped.
 
+
+## 2026-12-06 - SEO Phase 1, pockets 1-5 (owner: "Plan v2 ka Phase 1, chhote pockets mein"; details hc900/SEO_PHASE1.md)
+- assetlinks: frontend/public/.well-known/assetlinks.json (owner's exact body, package com.emergent.jeelivemobile.kt2g15).
+- Live bug (deployer RCA): scripts/prerender.js never read frontend/.env, so the 50 published guides were never prerendered or in
+  sitemap.xml. Now dotenv (existing values win) + a log line when the URL is missing. Production-like build: 65 pages (50 guides).
+- Backend tejas/seo_pyq.py (+ route_contracts, server.py): public PYQ data from Matched › Real papers readings (nothing read twice),
+  quality gate, owner switches tejas_site_flags 'seo' (both Off), pictures at /api/media/pyq/... (WebP, public cache).
+- Frontend: src/seo/pyqMarkup.js (shared markup, KaTeX, Quiz JSON-LD), prerender PYQ pages + sitemap + build/katex, PyqPublic.js routes,
+  Head.js / AppFirst.js allow the new paths, seo.css .pyq-*, Super Admin home card SeoPyqSwitch, PYQ hub links a paper once built.
+- Tests: seo_pyq_api 32/32, gate 12/12, build check 164/164, walks 39/39 + 46/46 (x2), af_ui 80/80. Testing agent iteration_339.
+- Live facts (counts only): Yaad cards do not exist on live; Matched reals 2250 rows, 61 already read.
+
