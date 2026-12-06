@@ -48,6 +48,12 @@ function structured(p) {
     out.push({'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map(([q, ans]) => ({
       '@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: ans}}))});
   }
+  if (p.contact) {   // the Contact page (6 Dec): who runs the site and how to reach them
+    const c = p.contact;
+    out.push({'@context': 'https://schema.org', '@type': 'ContactPage', name: p.title, url: abs(p.path)});
+    out.push({'@context': 'https://schema.org', '@type': 'Organization', name: site.name, legalName: c.company, url: abs('/'), logo: site.origin + site.logo,
+      email: c.email, contactPoint: {'@type': 'ContactPoint', email: c.email, contactType: 'customer support'}});
+  }
   if (p.article) {
     const t = s => new Date(s * 1000).toISOString();
     out.push({'@context': 'https://schema.org', '@type': 'Article', headline: p.h1, description: p.description, inLanguage: 'en-IN',

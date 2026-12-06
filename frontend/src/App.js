@@ -75,6 +75,7 @@ const Compare = lazy(() => import('./features/Compare'));
 const StudioImport = lazy(() => import('./features/StudioImport'));
 const ChapterBookStudio = lazy(() => import('./features/ChapterBookStudio'));
 const Info = lazy(() => import("./features/Info"));
+const Contact = lazy(() => import("./features/Contact"));
 const SeoPage = lazy(() => import("./features/SeoPage"));
 const GuideIndex = lazy(() => import("./features/Guides").then(m => ({default: m.GuideIndex})));
 const GuideArticle = lazy(() => import("./features/Guides").then(m => ({default: m.GuideArticle})));
@@ -274,6 +275,7 @@ function Shell() {
             <Route path="/privacy" element={<Info />} />
             <Route path="/delete-account" element={<DeleteAccount />} />
             <Route path="/accessibility" element={<Info />} />
+            <Route path="/contact" element={<Contact />} />
             {SEO_PATHS.map(p => <Route key={p} path={p} element={<SeoPage />} />)}
             <Route path="/guides" element={<GuideIndex />} />
             <Route path="/guides/:slug" element={<GuideArticle />} />

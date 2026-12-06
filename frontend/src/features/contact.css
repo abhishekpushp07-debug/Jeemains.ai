@@ -1,0 +1,29 @@
+/* Contact page (owner, 6 Dec): one card. Only ct-* here. */
+.ct-page .ct-card { max-width:760px; display:grid; gap:20px; padding:30px; border-radius:24px; position:relative; overflow:hidden;
+ animation:ct-in .45s cubic-bezier(.2,.8,.2,1) both; }
+.ct-page .ct-card::before { content:''; position:absolute; inset:0 0 auto 0; height:4px; background:var(--blue); }
+.ct-who { display:flex; align-items:center; gap:16px; }
+.ct-mark { flex:none; display:grid; place-items:center; width:62px; height:62px; border-radius:18px; background:var(--brand-soft); color:var(--brand-text);
+ border:1px solid var(--line); font-size:21px; font-weight:800; letter-spacing:-.5px; }
+.ct-who h2 { margin:0; font-size:26px; line-height:1.15; letter-spacing:-.7px; }
+.ct-who p { margin:4px 0 0; font-size:14px; font-weight:600; color:var(--text-muted); }
+.ct-company { display:flex; align-items:center; gap:9px; margin:0; padding:12px 14px; border-radius:14px; background:var(--surface-alt); font-size:14px; font-weight:700; }
+.ct-company svg { flex:none; color:var(--brand-text); }
+.ct-ways { display:grid; grid-template-columns:minmax(0,440px); gap:12px; }
+.ct-way { display:flex; align-items:center; gap:6px; padding:6px 6px 6px 8px; border:1px solid var(--line); border-radius:16px;
+ transition:border-color .18s ease,background-color .18s ease,transform .18s ease; }
+.ct-way:hover { background:var(--brand-soft); transform:translateY(-1px); }
+.ct-way-link { flex:1; min-width:0; display:flex; align-items:center; gap:12px; padding:8px 4px; color:inherit; text-decoration:none; }
+.ct-way-icon { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:13px; background:var(--blue); color:var(--on-brand); }
+.ct-way-link small { display:block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
+.ct-way-link b { display:block; font-size:16px; overflow-wrap:break-word; }
+.ct-page .ct-copy { flex:none; width:42px; height:42px; border-radius:999px; color:var(--text-muted); transition:color .18s ease,background-color .18s ease; }
+.ct-page .ct-copy:hover { color:var(--brand-text); }
+@keyframes ct-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+@media (max-width:640px) {
+ .ct-ways { grid-template-columns:minmax(0,1fr); }
+ .ct-page .ct-card { padding:24px 18px; }
+ .ct-who h2 { font-size:22px; }
+}
+@media (max-width:400px) { .ct-way-link b { font-size:15px; } }
+@media (prefers-reduced-motion:reduce) { .ct-page .ct-card { animation:none; } .ct-way:hover { transform:none; } }

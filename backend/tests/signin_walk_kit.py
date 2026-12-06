@@ -22,6 +22,7 @@ DEVICES = {
     'ipad_old': ('webkit', 768, 1024, IPAD, True),
     'iphone': ('webkit', 390, 844, IPHONE, True),
     'iphone_se': ('webkit', 375, 667, IPHONE, True),
+    'phone_340': ('webkit', 340, 740, IPHONE, True),
     'android_phone': ('chromium', 390, 844, PHONE, True),
     'android_phone_side': ('chromium', 851, 393, PHONE, True),
     'android_tab': ('chromium', 800, 1280, TAB, True),

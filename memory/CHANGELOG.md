@@ -1,3 +1,9 @@
+## 2026-12-06: Contact page on the PREVIEW (owner publishes)
+- /contact: card with Abhishek Pushp (Owner, JEELIVE.AI), KKT 07 Tech Private Limited, email witcircle07@gmail.com (mailto + Copy).
+  No mobile number anywhere (owner: "Mobile number hta do"). Footer "Contact us" + account menu "Contact us"; Android (switch On) keeps
+  /contact. Prerendered page, sitemap, ContactPage + Organization structured data. Proof: ui_contact 385/385. Record: /app/memory/hc900/CONTACT.md.
+
+
 ## 2026-12-06: sign-out lands on the homepage + homepage sign-in pop-up, on the PREVIEW (owner publishes)
 - Sign-out from any page -> '/' (was /login?next=... on every device: React Router 7 transition race). Staff pages keep the owner
   login; Android glimpse (switch On) as before. Files: lib/signOutHome.js (new), components/Shared.js Header, App.js Protected (1 line).

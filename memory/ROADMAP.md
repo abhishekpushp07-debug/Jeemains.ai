@@ -1,3 +1,7 @@
+## 2026-12-06: Contact page DONE on the PREVIEW (owner publishes; `/app/memory/hc900/CONTACT.md`). Owner decides: Android phone
+signed-out visitors (switch On) do not see the footer behind the bottom tabs, so no visible Contact link there (same as Privacy today).
+
+
 ## 2026-12-06: sign-out -> homepage + homepage sign-in pop-up DONE on the PREVIEW (owner publishes). Owner decides (`/app/memory/hc900/SIGNIN_POP.md`):
 - /login's PIN box is 14 px, so iPhone Safari zooms in on tap there (the pop-up uses 16 px). After publish: check the bottom sheet with
   the keyboard and autofill on a real iPhone.
