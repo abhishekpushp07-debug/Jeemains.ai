@@ -53,7 +53,7 @@ browser Rapid Fire asks for mobile + PIN on its own page (`/api/arena/entry`) an
 2. 768-1023 px (iPad portrait, small laptops): `.header-nav .header-rapid{display:none}` (app-theme.css:67, older CSS) so the main menu
    has no Rapid Fire there (book 5.3 #2); For you item + Home card still carry it. DONE 2026-12-06 (plan Phase 1 below; the owner's
    plan gives Android TABLETS the button too, to Google Play; Android phones unchanged).
-3. Apple card on iPhone: the title and line end with a lone "hai." (polish: text-wrap: balance on .apple-rapid-card).
+3. Apple card on iPhone: the title and line end with a lone "hai." FIXED 2026-12-06 (text-wrap: balance on .apple-rapid-card h2, p).
 4. App side: the arena sign-in page has no link back to jeelive.ai (book 5.1 says Home in its bar after sign-in; not checkable here).
 
 ## Plan Phase 1, 2026-12-06 (owner pasted plan/plan.md + "Phle tum sb bna lo tb app se bnwaunga pipeline taki data mile tumko")

@@ -6147,6 +6147,10 @@ code {
   font-size: 10px;
   font-weight: 400;
 }
+/* PIN boxes (login, sign-up, forgot PIN) at 16px so iPhone Safari does not zoom in on tap; the pop-up already uses 16px (owner, 6 Dec 2026) */
+.phone-auth-card .field input[inputmode="numeric"] {
+  font-size: 16px;
+}
 .phone-disclosure {
   background: var(--brand-soft);
   border: 1px solid var(--line);

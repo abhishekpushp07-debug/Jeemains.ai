@@ -849,3 +849,14 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Test kit fix: signin_walk_kit's `**/api/**` route aborted the app's /api/arena navigation -> now route.fallback(). Safari notices from the
   pre-existing tribeapp.pro analytics (index.html since 2026-11-28) are noted as third-party, not app errors.
 
+
+## 2026-12-06 - Two small Safari fixes (owner: "Fix")
+- Apple card (Google Play badge on iPhone / iPad, switch On): appfirst.css `.apple-rapid-card h2, p { text-wrap:balance }`. 390px before:
+  "...Android par" / "hai." and "...par chalta" / "hai."; now "JEELIVE.AI app abhi" / "sirf Android par hai." and "Rapid Fire aur baaki
+  sab" / "yahin website par chalta hai." (320/375/390); 430px and iPad one line as before. Words unchanged. Safari < 17.4 ignores it.
+- PIN boxes: App.css `.phone-auth-card .field input[inputmode="numeric"] { font-size:16px }` -> PIN + Confirm PIN on /login, /signup,
+  /forgot-pin 14px -> 16px (iPhone Safari no longer zooms in on tap). Box heights unchanged (47px phone / 44px desktop). The global
+  `.field input` 14px (every other form), the phone box (19-20px), staff email/password and the pop-up are untouched.
+- Proof: /root/p2/probe_auth_apple.py (read-only, WebKit, 320/375/390/430/iPad, before + after). Regression: ui_signin_pop 295/295,
+  rapid_ios 111/111, af314 80/80, ui_signout_home 105/105. af_bridge314 leaves its DB: this run's tejas_isolated_book170_1c045233 dropped.
+

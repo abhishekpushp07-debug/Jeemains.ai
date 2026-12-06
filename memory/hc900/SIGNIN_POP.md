@@ -38,7 +38,7 @@ par, jaisa abhi".
 - NOT checked: a real iPhone / iPad (keyboard over the bottom sheet, autofill), real students' accounts, production.
 
 ## Findings, not acted on
-- /login's PIN box is 14 px, so iPhone Safari zooms in on tap there (the pop-up uses 16 px). Separate pocket, owner decides.
+- /login's PIN box was 14 px (iPhone Safari zoomed in on tap). FIXED 2026-12-06: PIN boxes on /login, /signup, /forgot-pin are 16 px.
 - The preview's CDN (Cloudflare /cdn-cgi/challenge-platform) starts a blob: worker on every full page load; WebKit can report
   "blob ... due to access control checks" when the next page loads mid-way. Not the app; the kit counts it apart (NOTE lines).
 - WebKit (/pw-browsers/webkit-2370) disappeared after an environment restart: reinstall with

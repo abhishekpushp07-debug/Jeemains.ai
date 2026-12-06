@@ -722,3 +722,7 @@ Owner: "Mujhe iphone nahi hai. Cant you just build all phases but in small perfe
 ## 2026-12-06 — Header QUIZ orb on desktop / laptop (preview; the owner publishes)
 Owner: "rapid fire ka diamond ghumta hua exact niche quiz likha hua top bar me do" + "bas desktoo laptop pr upar dikhe ... Jha hai wha rhe hi" + "Bilkul neeche wali patti jaisa" + tablet: "Tablet par aaj wala button" ("Desktop laptop ka alag look hai mobile ka alag look hai"). Done: desktop/laptop header orb + QUIZ; tablets/phones unchanged. Details in CHANGELOG 2026-12-06.
 
+
+## 2026-12-06 — Apple card lines + login PIN 16px (preview; the owner publishes)
+Owner: "Apple wale pop-up mein shabd ka toot jaana. Login page ka PIN khaana 14px se 16px karna ... Fix . Tb tk app bna rha apna. Aur koi kaam bacha ho toh kr lo." Done: both, CSS only. Details in CHANGELOG 2026-12-06.
+
