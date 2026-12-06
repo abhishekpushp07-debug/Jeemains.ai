@@ -52,7 +52,13 @@ const org = {'@type': 'Organization', name: 'JEELIVE.AI', url: ORIGIN + '/'};
 
 function questionPage(p, q, prev, next) {
   const name = `${p.name}, Question ${q.n}`;
-  const opts = q.type === 'mcq' ? `<ol type="A" class="seo-options pyq-options">${q.options.map((o, i) => `<li data-key="${LETTERS[i]}">${math(o)}</li>`).join('')}</ol>` : '<p class="pyq-numerical">Numerical answer: type the value.</p>';
+  // Try It Free (pocket 6): options are buttons, a numerical question has a box; src/seo/pyqTry.js checks the answer in the page
+  const opts = q.type === 'mcq'
+    ? `<p class="pyq-try-note">Pick an option to check your answer. Free, no sign-in.</p><ol type="A" class="seo-options pyq-options">${q.options.map((o, i) => `<li data-key="${LETTERS[i]}"><button type="button" class="pyq-opt" data-key="${LETTERS[i]}" data-testid="pyq-option-${LETTERS[i]}"><span class="pyq-opt-key">${LETTERS[i]}</span><span class="pyq-opt-text">${math(o)}</span></button></li>`).join('')}</ol>`
+    : `<form class="pyq-try-num" data-testid="pyq-num-form"><label for="pyq-num-${q.n}">Numerical answer: type your value and check it. Free, no sign-in.</label>`
+      + `<span class="pyq-num-row"><input id="pyq-num-${q.n}" name="answer" type="text" inputmode="decimal" autocomplete="off" data-testid="pyq-num-input"/>`
+      + '<button type="submit" class="btn btn-primary pyq-num-check" data-testid="pyq-num-check">Check</button></span></form>';
+  const verdict = '<p class="pyq-verdict" role="status" aria-live="polite" data-testid="pyq-verdict"></p>';
   const s = q.solution;
   const steps = `<ol class="pyq-steps">${s.steps.map(x => `<li>${x.title ? `<strong>${esc(x.title)}.</strong> ` : ''}${math(x.work)}</li>`).join('')}</ol>`;
   const sol = `<div class="pyq-solution"><p class="pyq-key"><b>Answer: ${esc(keyText(q))}</b> (the paper's answer key)</p>`
@@ -68,8 +74,8 @@ function questionPage(p, q, prev, next) {
     + `<article class="seo-section card pyq-q" data-type="${q.type}" data-answer="${esc(q.answer.join(','))}"><h2>Question</h2><div class="pyq-stem">${math(q.stem)}</div>`
     + (q.visual ? `<p class="pyq-visual"><b>Figure:</b> ${math(q.visual)}</p>` : '')
     + (q.pictures.q ? `<figure class="pyq-figure"><img src="${picture(p, q.n, 'q')}" alt="${esc(`${name} as printed: ${cut(plain(q.stem), 140)}`)}" loading="lazy" decoding="async"/><figcaption>As printed in the paper</figcaption></figure>` : '')
-    + opts + '</article>'
-    + `<section class="seo-section card pyq-answer"><details class="pyq-reveal"><summary>Answer and step-by-step solution</summary>${sol}</details></section>`
+    + opts + verdict + '</article>'
+    + `<section class="seo-section card pyq-answer"><details class="pyq-reveal"><summary data-testid="pyq-solution-toggle">Answer and step-by-step solution</summary>${sol}</details></section>`
     + nav + more(q.subject, p);
   const text = plain(q.stem), explain = cut(plain([s.concept, ...s.steps.map(x => x.work)].filter(Boolean).join(' ')), 1500);
   const correct = q.answer.map(k => (q.type === 'mcq' ? {'@type': 'Answer', position: LETTERS.indexOf(k) + 1, text: plain(q.options[LETTERS.indexOf(k)]) || k} : {'@type': 'Answer', text: k}))

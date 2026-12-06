@@ -732,3 +732,5 @@ Owner: "Plan v2 ka Phase 1, chhote pockets mein ... World best seo full detailed
 "Haan, poora solution sabke liye khula"; "Ai ne agar super admin me pdh liya hai questions solutions toh aisa kuch kro ki dubara na pdhna pde".
 Also the two Instinct prompts (assetlinks.json; public PYQ pages with Education Q&A). Status and next pockets: hc900/SEO_PHASE1.md.
 
+Pocket 6a "Try It Free" done on preview 6 Dec (owner: "Top only SEO tumko karna zaroori hai"); next 6b, 6c, 7 (Chapter PYQ Pages), 8, 11, 9, 10.
+

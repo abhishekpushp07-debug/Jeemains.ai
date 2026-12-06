@@ -880,3 +880,11 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Notes: memory/APP_RF_V1_REPLY_2026-12-06.md; reply for the owner to paste: docs/app_reply_rf_v1/MESSAGE_FOR_APP.md.
 - Queued next (owner): SEO pocket 6 "Try It Free", then pocket 7 "Chapter PYQ Pages" (hc900/SEO_PHASE1.md).
 
+
+## 2026-12-06 — SEO Phase 1 pocket 6a "Try It Free" (preview; live on the owner's next publish)
+- PYQ question pages: tap an option (or type a number for a numerical) -> "Correct!" / "Not this one" with the answer, then the solution opens.
+  One try per question; nothing sent or saved; works on the built page and in the app; the solution stays in the HTML for Google.
+- Files: src/seo/pyqMarkup.js (buttons, number box, verdict line), new src/seo/pyqTry.js, features/PyqPublic.js (document listener + carry-over), seo.css.
+- Tests: new tests/seo_pyq_try_walk.py 37/37; pyq_walk 39/39, t1_pyq_walk_adv 46/46, t1_seo_pyq_build_check 164/164. Test DB dropped.
+- Live check 6 Dec after the owner's publish: assetlinks 200 application/json byte-identical; sitemap 65 URLs with 50 guides; Rapid Fire card line live.
+

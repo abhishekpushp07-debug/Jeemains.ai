@@ -6,9 +6,11 @@ import 'katex/dist/katex.min.css';
 import {api} from '../lib/api';
 import {cleanPath, guideHead} from '../seo/Head';
 import {ORIGIN, pagesOf, PYQ} from '../seo/pyqMarkup';
+import {show, tryFrom} from '../seo/pyqTry';
 import {Loading} from '../components/Shared';
 
 const shell = path => document.querySelector(`#seo-shell[data-seo-static="${path}"]`);
+let tried = null;   // {path, given}: a try made on the built page stays when the app draws its copy
 
 function Missing({path}) {
   useEffect(() => { guideHead({title: 'Page not found | JEELIVE.AI', path, index: false}); }, [path]);
@@ -34,12 +36,20 @@ export default function PyqPublic() {
     return () => { live = false; };
   }, [path]);
   useEffect(() => { if (p) guideHead({title: p.title, description: p.description, path, index: true, type: 'website'}); }, [p, path]);
+  useEffect(() => {
+    const on = e => { const given = tryFrom(e); if (given != null) tried = {path, given}; };
+    document.addEventListener('click', on);
+    document.addEventListener('submit', on);
+    return () => { document.removeEventListener('click', on); document.removeEventListener('submit', on); };
+  }, [path]);
   useLayoutEffect(() => {
     if (!p) return;
     document.title = p.title;   // in the same frame as the page (guideHead then sets the rest)
     const c = document.head.querySelector('link[rel="canonical"]');
     if (c) c.setAttribute('href', ORIGIN + path);
     document.getElementById('seo-shell')?.remove();
+    const q = tried && tried.path === path && document.querySelector('.pyq-page .pyq-q');
+    if (q && !q.dataset.tried) show(q, tried.given);
   }, [p, path]);
   if (state !== 'live' && state !== 'load' && shell(path)) return null;   // the page as built stays
   if (state === 'missing') return <Missing path={path}/>;

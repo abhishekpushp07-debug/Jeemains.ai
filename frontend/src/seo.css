@@ -54,4 +54,29 @@
 .pyq-keys th, .pyq-keys td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--brand-line, rgba(0,0,0,.1)); }
 .pyq-keys a { color:var(--brand-text); font-weight:600; }
 @media (max-width:640px) { .pyq-nav { flex-direction:column; } .pyq-stem { font-size:1rem; } }
+/* Try It Free (SEO Phase 1 · pocket 6, 6 Dec 2026): src/seo/pyqTry.js */
+.pyq-try-note { font-size:var(--text-sm); font-weight:700; color:var(--brand-text); margin:0 0 var(--space-2); }
+.pyq-options.seo-options { list-style:none; padding-left:0; }
+.pyq-options li { padding:0; margin:0 0 var(--space-2); }
+.pyq-opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; font:inherit; line-height:1.6; color:inherit; background:var(--surface-card); border:1.5px solid var(--brand-line); border-radius:14px; padding:10px 14px; cursor:pointer; transition:border-color .15s ease, background-color .15s ease, transform .15s ease; }
+.pyq-opt:hover:not(:disabled) { border-color:var(--brand-text); transform:translateY(-1px); }
+.pyq-opt:focus-visible { outline:2px solid var(--brand-text); outline-offset:2px; }
+.pyq-opt:disabled { cursor:default; color:inherit; opacity:1; }
+.pyq-opt-key { flex:none; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1.5px solid currentColor; font-weight:800; font-size:.85rem; }
+.pyq-opt-text { min-width:0; overflow-x:auto; padding-top:1px; }
+.pyq-opt.is-key { border-color:var(--success); background:var(--success-soft); }
+.pyq-opt.is-key .pyq-opt-key { color:var(--success); }
+.pyq-opt.is-wrong { border-color:var(--danger); background:var(--danger-soft); }
+.pyq-opt.is-wrong .pyq-opt-key { color:var(--danger); }
+.pyq-try-num label { display:block; font-weight:700; margin-bottom:8px; }
+.pyq-num-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.pyq-try-num input { flex:1 1 160px; max-width:260px; min-width:0; font-size:16px; padding:10px 12px; border:1.5px solid var(--brand-line); border-radius:12px; background:var(--surface-card); color:inherit; }
+.pyq-try-num input:focus-visible { outline:2px solid var(--brand-text); outline-offset:1px; }
+.pyq-verdict { margin:var(--space-3) 0 0; padding:10px 14px; border-radius:12px; font-weight:700; }
+.pyq-verdict:empty { display:none; }
+.pyq-verdict.is-right { color:var(--success); background:var(--success-soft); border:1px solid var(--success-line); }
+.pyq-verdict.is-wrong { color:var(--danger); background:var(--danger-soft); border:1px solid var(--danger-line); }
+.pyq-verdict.is-hint { color:var(--brand-text); border:1px solid var(--brand-line); }
+@media (prefers-reduced-motion:reduce) { .pyq-opt { transition:none; } .pyq-opt:hover:not(:disabled) { transform:none; } }
+
 
