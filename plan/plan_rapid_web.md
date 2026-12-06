@@ -58,3 +58,7 @@ Owner's choices (6 Dec): build in preview, ask before Publish; "Back to jeelive.
   - Publish: when, and with everything else in preview.
   - A real-iPhone game and a laptop game before telling the website it is live.
   - Should the Solo Sprint summary also get the end card (with "Back to jeelive.ai" on desktop)?
+
+## LIVE — 6 Dec 2026, 19:58 UTC
+- Owner published. Live /api/arena = preview copy (70/70 files). Read-only live checks passed (desktop Back link, iPhone none, typed path → sign-in, Dream/Mission 401 signed out).
+- Website did R1–R3. Open: R4 signed-in status codes, R5 real iPhone + laptop game (website, TEST account via owner). Note: docs/app_reply_rf_v1/LIVE_FOR_WEBSITE.md.
