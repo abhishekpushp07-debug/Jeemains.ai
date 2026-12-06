@@ -6,7 +6,7 @@ import {useAuth} from './auth';
 
 const ua=typeof navigator==='undefined'?'':navigator.userAgent||'';
 // a search engine's crawler (Googlebot's phone crawler says "Android" too) always sees the normal site, never the App-first glimpse
-const BOT=/bot|crawl|spider|slurp|lighthouse|chrome-lighthouse|google-inspectiontool|bingpreview/i.test(ua);
+export const BOT=/bot|crawl|spider|slurp|lighthouse|chrome-lighthouse|google-inspectiontool|bingpreview/i.test(ua);
 export const ANDROID=!BOT&&/Android/i.test(ua);
 export const APPLE=!BOT&&(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&typeof navigator!=='undefined'&&navigator.maxTouchPoints>1));
 

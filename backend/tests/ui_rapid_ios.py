@@ -84,6 +84,14 @@ async def press(dev, loc):
     await (loc.tap(timeout=60000) if dev in TOUCH else loc.click(timeout=60000))
 
 
+async def calm_pop(page):
+    """The homepage sign-in pop-up (6 Dec) comes 5 s after a signed-out homepage opens; a student closes it, then goes on as before."""
+    pop = page.get_by_test_id('signin-pop')
+    await pop.wait_for(timeout=15000)
+    await pop.get_by_test_id('signin-pop-close').click(timeout=10000)
+    await page.wait_for_timeout(300)
+
+
 async def opens_arena(ctx, page, dev, loc, tag):
     await press(dev, loc); await page.wait_for_url(ARENA + '**', timeout=10000)
     say(f'{tag} opens the browser Rapid Fire in the same tab', page.url.startswith(ARENA) and len(ctx.pages) == 1, page.url)
@@ -109,7 +117,7 @@ async def signed_out(pw, br, dev):
     ctx, page, bad, errs = await open_dev(pw, br, dev, False)
     T = page.get_by_test_id
     try:
-        await page.goto(BASE + '/'); await T('landing-play').wait_for(timeout=30000)
+        await page.goto(BASE + '/'); await T('landing-play').wait_for(timeout=30000); await calm_pop(page)
         say(f'{dev} signed out: the header is as before (no Rapid Fire mark)', await T('header-rapid-fire').count() == 0)
         await card_ok(page, dev, T('landing-rapid-fire-card'), 'landing-rapid-fire-card', 'landing_card')
         if dev in PHONES:
@@ -125,7 +133,7 @@ async def switch_on(pw, br, dev):
     ctx, page, bad, errs = await open_dev(pw, br, dev, False, app_first=True)
     T = page.get_by_test_id
     try:
-        await page.goto(BASE + '/'); await T('landing-play').wait_for(timeout=30000); await page.wait_for_timeout(1500)
+        await page.goto(BASE + '/'); await T('landing-play').wait_for(timeout=30000); await calm_pop(page)
         badge = T('landing-play-badge')
         if dev in IOS:
             await press(dev, badge); await T('apple-rapid-card').wait_for(timeout=8000)

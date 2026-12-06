@@ -9,6 +9,7 @@ import {SeriesFeatureCard,PracticeGrid} from '../components/home/HomeParts';
 import {FaqStub} from '../components/home/FaqStub';
 import {PlayBadge} from '../components/PlayBadge';
 import {RapidFireCard} from '../components/home/RapidFireCard';
+import {SignInNudge} from '../components/home/SignInNudge';
 const LandingFaq=lazy(()=>import('../components/home/LandingFaq'));  // the accordion arrives after the first paint (speed plan)
 
 const faqs=[
@@ -29,5 +30,6 @@ export default function Landing(){
   <section className="container free-process-section" id="how-it-works" data-testid="poster-how-it-works"><header className="free-section-heading"><div><span className="eyebrow">LESS NAVIGATION. MORE LEARNING.</span><h2 data-testid="landing-process-title">Pick. Practise. Understand.</h2></div></header><div className="free-process-grid">{[['01','Choose your exam','JEE Main or BITSAT. Your own focused space.'],['02','Find your practice','Live full mocks or subject-wise chapter tests. Check the rules and begin.'],['03','Learn from your attempt','Submit, see your marks and review every question with the available answers and solutions.']].map(([n,title,description])=><article key={n} data-testid={'landing-process-'+n}><span>{n}</span><h3>{title}</h3><p>{description}</p></article>)}</div></section>
   <section className="container free-faq-section"><div><span className="eyebrow">STRAIGHT ANSWERS</span><h2 data-testid="landing-faq-title">Before you begin.</h2></div><Suspense fallback={<FaqStub faqs={faqs} onPick={setFaqOpen}/>}><LandingFaq faqs={faqs} defaultValue={faqOpen}/></Suspense></section>
   <section className="container free-final-section"><Card className="free-final-card"><div><span className="free-label" data-testid="landing-final-free">100% FREE. FOR ALL STUDENTS.</span><h2 data-testid="landing-final-title">Your effort is the only investment.</h2></div><Button asChild className="btn btn-primary btn-large"><Link to={entry} data-testid="landing-final-cta">Let's get started<ArrowUpRight size={19}/></Link></Button></Card></section>
+  <SignInNudge/>
  </div>;
 }

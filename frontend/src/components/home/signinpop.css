@@ -1,0 +1,26 @@
+/* Homepage sign-in pop-up (owner, 6 Dec): a card on the right on wider screens, a sheet from the bottom on phones. Only sp-* here. */
+.sp { position:fixed; z-index:40; right:24px; bottom:24px; width:min(384px,calc(100vw - 48px)); max-height:calc(100dvh - 112px); overflow-y:auto; overscroll-behavior:contain;
+ background:linear-gradient(var(--surface-card),var(--surface-card)),var(--page); color:var(--ink); border:1px solid var(--line); border-radius:22px;
+ box-shadow:0 28px 64px -22px rgb(17 10 12 / .38),0 2px 8px rgb(17 10 12 / .08); padding:24px 24px 16px; animation:sp-in .42s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes sp-in { from { opacity:0; transform:translateY(20px) scale(.98); } to { opacity:1; transform:none; } }
+.sp .sp-close { position:absolute; top:12px; right:12px; width:40px; height:40px; border-radius:999px; color:var(--text-muted); transition:background-color .18s ease,color .18s ease; }
+.sp .sp-close:hover { background:var(--brand-soft); color:var(--brand-text); }
+.sp-free { display:block; font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--brand-text); padding-right:44px; }
+.sp h2 { font-size:22px; line-height:1.15; letter-spacing:-.6px; margin:8px 44px 6px 0; }
+.sp > p { font-size:13px; color:var(--text-muted); margin:0; }
+.sp form .field { margin:12px 0; }
+.sp .field input { font-size:16px; }
+.sp .phone-input-shell input { min-height:50px; font-size:18px !important; }
+.sp .sp-forgot { display:inline-flex; align-items:center; min-height:40px; margin-top:-8px; font-size:12px; font-weight:600; color:var(--brand-text); transition:opacity .18s ease; }
+.sp .sp-forgot:hover { opacity:.8; text-decoration:underline; }
+.sp form > .btn { margin-top:6px; }
+.sp-new { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); font-size:13px; font-weight:600; color:var(--text-muted); }
+.sp .sp-signup { border-radius:999px; font-weight:700; gap:6px; transition:background-color .18s ease,color .18s ease,border-color .18s ease; }
+.sp .sp-signup:hover { background:var(--brand-soft); color:var(--brand-text); border-color:var(--brand-line); }
+.sp-note { font-size:10px; line-height:1.7; color:var(--text-muted); margin:12px 0 0; }
+.sp-note a { text-decoration:underline; }
+@media (max-width:767px) {
+ .sp { left:0; right:0; bottom:0; width:auto; max-height:88dvh; border-radius:22px 22px 0 0; border-bottom:0; padding:20px 18px calc(14px + env(safe-area-inset-bottom)); }
+ .sp h2 { font-size:20px; }
+}
+@media (prefers-reduced-motion:reduce) { .sp { animation:none; } }

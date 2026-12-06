@@ -1,5 +1,12 @@
 # Authentication testing contract
 
+## Sign-out landing + homepage sign-in pop-up — 2026-12-06
+No backend auth change. Frontend only: after a student signs out on a page that needs sign-in, Protected sends that one page to '/'
+(lib/signOutHome.js); staff pages keep /owner-login?next=. The homepage pop-up (not Android, not bots, signed out, 5 s) signs in with the
+same POST /api/auth/phone as /login. Test only through tests/signin_bridge.py (disposable DB; TEST students PIN 8261 + TEST owner in its
+bridge.json) with the browser's /api routed to it, as tests/signin_walk_kit.py does; never sign in against the preview DB.
+
+
 ## Performance auth/privacy verification — 2026-10-27
 Currentperfphase163baseline→164changes: no backendauth/claims/cookie/ownercredentialchanges. Frontend fetchWithSession sharesone401refreshpromise acrossJSON/assets/downloads; staggered401responsesfromsameoldgenerationretryoncewithoutnewrefresh. Neverrefreshon403/429/503/image-decodeerror. AbortError preserved. Every write contract/ACK unchanged.
 Private source cache is MEMORY-ONLY percurrentuser/sessionepoch,12MiB cachedblob budget plusactivelydisplayedleases,4inflightbounded; no localStorage/CacheStorage/HTTPpubliccache. SourceassetHTTPheadersremainprivate,no-store; solutions alwaysserverreleased/owned oninitialfetch. Logout/setUser/PINchange/switch/failed401clear and revokeURLs/abortinflight; lateoldscopecompletioncannotcache/render undernewuser. TestA→Bswitchduringimagefetchandpendingprefetch, oldgenerationrelease, cacheevictionrefcounts, oversizedactiveentry, manualretry, zoomlease, rowunmount, allrequests401staggeredthenonecookie-refresh. No cachedAimageforB evenifpathguessed; no pre-release solution prefetch. Nextquestiononlymax2images and4queuedrequests; Save-Data skips.

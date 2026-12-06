@@ -16,6 +16,7 @@ import "./lib/theme";
 import { BottomTabs } from './components/BottomTabs';
 import { AppFirstGate, AppleRapidCard } from './components/AppFirst';
 import { useGlimpse } from './lib/appFirst';
+import { leavingHere } from './lib/signOutHome';
 import { Header, Footer, Loading, Empty } from "./components/Shared";
 import Landing from "./features/Landing";
 import { RouteHead } from "./seo/Head";
@@ -86,6 +87,7 @@ function Protected({ children, staff = false }) {
   const glimpse = useGlimpse();
   if (checking) return <Loading />;
   if (!user && glimpse && !staff) return children;
+  if (!user && !staff && leavingHere(loc.pathname + loc.search)) return <Navigate to="/" replace />;
   if (!user)
     return (
       <Navigate
