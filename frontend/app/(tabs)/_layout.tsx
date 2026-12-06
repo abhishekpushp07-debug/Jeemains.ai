@@ -12,6 +12,7 @@ import { colors, fx, gemColors, space } from "@/src/theme";
 import { usesNativeTabs } from "@/src/navigation";
 import { ChallengeBanner } from "@/src/rapid/ChallengeBanner";
 import { useInbox } from "@/src/rapid/social";
+import { arenaTabLayout } from "@/src/arenaGate";
 
 const ITEMS: Record<string, { label: string; icon: IconName }> = {
   index: { label: "Home", icon: "home-variant-outline" },
@@ -127,7 +128,7 @@ function TabsBody() {
   }
   return (
     <View style={styles.root}>
-      <Tabs screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.surface } }} tabBar={(p) => <JeeTabBar {...p} />}>
+      <Tabs screenLayout={arenaTabLayout} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.surface } }} tabBar={(p) => <JeeTabBar {...p} />}>
         <Tabs.Screen name="index" />
         <Tabs.Screen name="rank" />
         <Tabs.Screen name="rapid" />

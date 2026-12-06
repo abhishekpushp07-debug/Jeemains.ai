@@ -1,0 +1,30 @@
+{
+  "summary": "Independent browser check of the rebuilt arena copy (/api/arena) per device with my own script tests/t1_arena_devices_check.py (not the main agent's). The rebuilt bundle contains the new code (entry-back-website, arena-play-here-line). All requested flows passed: direct play with no match link (sign-in -> lobby in ~1.5 s, All India popup closed, Solo Sprint 30 cards to rf-summary, Practice Rival duel to duel-result) on desktop 1366, iPhone 390 and 340, iPad (iPad UA 820), iPad-as-Mac (Macintosh UA + touch) and Android 412. End card: desktop = KEEP PLAYING HERE + both website lines + BACK TO JEELIVE.AI (61px tall) -> https://jeelive.ai/ (stubbed); iPhone/iPad/Mac+touch = same two lines, no Back, no store buttons, no 'download'/'Google Play'/'App Store' words; Android = old PLAY IN THE APP + Google Play, no play-here. Extra: with a browser stand-in stores.ios link, iPhone switches to the store card with APP STORE only (no Google Play). All India daily result (browser stand-in via rf_daily_fixture) on desktop also shows the website lines + Back. Sign-in Back link: desktop (Windows and Mac UA without touch) shows 'Back to jeelive.ai' at the top (44px tall, above the brand) -> https://jeelive.ai/; absent on iPhone/iPad/Mac+touch/Android; no overlap/clip/side-scroll at 340/390/412/820/1366. Normal Metro app (/): no entry-back-website (desktop and phones), Home at 390 and 340 fine, its Rapid Fire tab shows no arena cards. Arena guard: /api/arena/pyq, /stories/pyq, /live -> lobby; arena bar Home -> https://jeelive.ai/ (stubbed). No page errors, no 'Maximum update depth', 0 blocked website writes, 0 production-host calls in every run. Backend arena pytest (test_arena_web_complete, test_iter76_arena_brand): 20 passed, 1 skipped. LIMITATION: real Safari/WebKit not available; iPhone/iPad = Chromium with iPhone/iPad UA + touch only.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Arena guard with a crafted URL /api/arena/(tabs)", "issue": "The URL is sent back to /api/arena/rapid and the lobby shows on top (the user only sees the lobby), but the app's Home screen (home-screen) stays mounted under it and makes its reads: GET /api/jl/my/tests?tab=progress, /my/misfire/summary, /series/all-india-jee(+/streak), /test-pass/aits, /catalog/exams. Read-only and only reachable by typing a group name in the URL; /api/arena/, /pyq, /stories/pyq, /live do not do this. LOW. Root cause: _layout.tsx:86 redirects after the (tabs) navigator has already mounted its index (Home) tab.", "affected_testIDs": ["home-screen", "rapid-fire-home"]}
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/tests/t1_arena_devices_check.py", "/app/test_reports/pytest/t1_arena_iter193.xml", "/tmp/t1_arena/"],
+  "action_items": [
+    "Optional (LOW): in the arena, keep the (tabs) Home tab from mounting (e.g. return null in app/(tabs)/index when ARENA) so /api/arena/(tabs) does not fetch app Home data under the lobby.",
+    "Owner decision (not a bug, by plan): the Solo Sprint summary (app/rapid/session.tsx rf-summary) has no end card, so a desktop student who plays only Solo Sprint gets no 'Back to jeelive.ai' at game end (only the arena bar Home goes to the site). The end card is on the duel result and the All India result only."
+  ],
+  "critical_code_review_comments": [
+    "GetTheApp.tsx: device logic correct: desktop never gets a store card even if stores.ios is set; iPhone/iPad get APP STORE only once stores.ios is an https link; Android unchanged. Before /api/app/switches answers, iPhone shows PlayHere and would switch to the store card once ios is set (brief swap, acceptable).",
+    "arenaMode.ts: Windows touch laptops count as desktop (only Macintosh+touch counts as iPad) - correct for the website's intent.",
+    "arena_web.py: path traversal (/api/arena/..%2F..%2Fserver.py) returns index.html, missing hashed asset returns 404 - safe.",
+    "Built copy carries no workspace or production host (build script guards this)."
+  ],
+  "updated_files": ["/app/tests/t1_arena_devices_check.py (new test file only; no app code changed)"],
+  "success_rate": {"backend": "100% (20/20, 1 skipped)", "frontend": "99% (all requested checks passed; 1 extra crafted-URL check found a LOW issue)"},
+  "seed_data_creation": "None. Games played wrote Rapid Fire records to the PREVIEW server for TEST A (9000004281) only: 7 Practice Rival duels and 1 Solo Sprint. TEST A's All India daily round was NOT played (popup closed with rf-daily-popup-exit; the daily result check used browser stand-ins). Note: TEST A already had a running All India round ('Card 4 of 45') before/independent of these runs. No /api/jl writes went out (0 blocked); jeelive.ai stubbed; production never called.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "python3 tests/t1_arena_devices_check.py <desktop|macdesk|iphone|ipad|macipad|android> <entry|appentry|ai|solo|guard|daily|app> [width]; T1_IOS=1 answers /api/app/switches in the browser with a stand-in stores.ios. Screens in /tmp/t1_arena. Run browsers one at a time. Chromium only (no Safari).",
+  "rca_of_issue": "/api/arena/(tabs): expo-router matches the (tabs) group index (Home) first; the arena guard in app/_layout.tsx then router.replace(HOME_ROUTE='/(tabs)/rapid'), but the tab navigator keeps the already-mounted Home tab alive, so its queries run once."
+}

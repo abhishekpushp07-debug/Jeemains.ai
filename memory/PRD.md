@@ -1867,3 +1867,9 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - SR1b: Instagram-style moving ring (one blended gradient, no gaps, 4 s/turn, glossy face, diagonal light ray), paused off-Home / background, still under Reduce Motion. 16/16 at 390 + 340.
 - Full runner after SR1b: 47/48 suites; home warm-up 390 "Score 200 chip opens its list" failed once (list not drawn 2.5 s after tap), passed 3/3 alone; diagnostics added. get_ready_30 at 390 failed once on 6 Dec morning (no begin reached fixture), passed in all later runs.
 - Next: SC2 (COMEDK / WB / JEE Advanced proper stories: picture + "It's coming soon", dates from server, Rank Predictor link) → SC1 Solution card colours → Contacts (Mission tab).
+
+## 6 Dec 2026 (e) — Rapid Fire browser arena, closed in preview (not published)
+- RF1 direct play (no match link) verified; RF2 end card by device (GetTheApp.tsx); RF3 desktop-only "Back to jeelive.ai" on sign-in; RF4 cards already kept (measured, nothing built); RF5 browser copy rebuilt.
+- Arena gate (src/arenaGate.tsx + arenaMode.arenaAllowsRoute/arenaAllowsTab, navigator screenLayout, arena only): non-Rapid Fire screens never mount in the arena; app/+not-found.tsx and app/_sitemap.tsx bring expo-router's own pages inside the root layout (arena → lobby / sign-in; app unchanged, public).
+- Testing agent iterations 193 + 194; gate 42/42 and app-untouched 13/13 at 390/340; full runner 56 suites, 0 failed.
+- Website reply: docs/app_reply_rf_v1/MESSAGE_FOR_WEBSITE.md. Open for the owner: Publish (carries all of preview), a real iPhone + laptop game, Solo Sprint summary end card (yes/no).

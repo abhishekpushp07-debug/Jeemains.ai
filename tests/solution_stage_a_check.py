@@ -35,8 +35,10 @@ QS = [{"id": f"saq{n}", "number": n, "subject": s, "type": "mcq", "text": f"Fixt
       for n, s in [(1, "Physics"), (2, "Physics"), (3, "Chemistry")]]
 
 class Paper:
-    def __init__(self, pid, ends_in):
-        self.pid, self.deadline = pid, time.time() + ends_in
+    def __init__(self, pid, ends_in, from_open=False):
+        # from_open: the website's end time is counted from the paper's first read (not from when the test made it),
+        # so a slow app start under load cannot eat the seconds the case needs (iteration 194).
+        self.pid, self.deadline, self.ends_in, self.from_open = pid, time.time() + ends_in, ends_in, from_open
         self.log, self.answers, self.bodies = [], {}, []
         self.receipt_deadline = self.visit_deadline = None
         self.locked, self.sheet_open, self.early_once = set(), False, None
@@ -60,6 +62,8 @@ async def handler(route, paper):
     u = r.url.split("?")[0]
     root = "/attempts/" + paper.pid
     if r.method == "GET" and u.endswith(root):
+        if paper.from_open and not paper.count("get"):
+            paper.deadline = time.time() + paper.ends_in
         paper.log.append(("get", time.time()))
         await route.fulfill(status=200, content_type="application/json", body=envelope(paper.body())); return
     if r.method == "GET" and u.endswith(root + "/status"):
@@ -136,14 +140,18 @@ async def selected(page, k):
 async def open_paper(ctx, paper, errors):
     page = await ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)))
+    t0, auth = time.time(), []
+    page.on("response", lambda r: auth.append((r.status, round(time.time() - t0, 1))) if "/api/jl/auth/session" in r.url else None)
     await page.route("**/attempts/" + paper.pid + "**", lambda route: handler(route, paper))
     await page.goto(BASE + "/attempt/" + paper.pid)
     try:
-        await page.wait_for_selector(tid("player-timer"), timeout=60000)
+        # the app's start-up session check may use its retries under a long run's load: up to 150 s before the paper shows
+        await page.wait_for_selector(tid("player-timer"), timeout=150000)
         await page.wait_for_selector(tid("player-option-A"), timeout=30000)
     except Exception:
         await page.screenshot(path=f"{OUT}/open_failed_{paper.pid}.png")
-        print("OPEN FAILED", paper.pid, page.url, paper.log, paper.bodies, flush=True)
+        slow = await page.locator(tid("session-verifying")).count() > 0
+        print("WEBSITE SESSION SLOW" if slow else "OPEN FAILED", paper.pid, page.url, paper.log, paper.bodies, "auth/session:", auth, flush=True)
         raise
     return page
 
@@ -153,6 +161,9 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
         ctx = await b.new_context(viewport={"width": WIDTH, "height": 844}, device_scale_factor=2)
+        # notes the moment "Time's up" is drawn, so a short appearance between two polls is not missed (iteration 194)
+        await ctx.add_init_script("""(() => { const seen = () => { if (!window.__timeUpAt && document.querySelector('[data-testid="player-time-up"]')) window.__timeUpAt = Date.now(); };
+            new MutationObserver(seen).observe(document, { childList: true, subtree: true }); })()""")
         async def jl(route):
             r = route.request
             if r.method != "GET" and "/api/jl/auth" not in r.url:
@@ -246,10 +257,12 @@ async def main():
         await page.close()
 
         # N. 00:00 on the phone, but the website still has time (not_yet_ended): the paper continues.
-        N = Paper("fx-sa-n", 8)
+        N = Paper("fx-sa-n", 8, from_open=True)
         N.early_once = 120
         page = await open_paper(ctx, N, errors)
-        check("N: Time's up shows at 00:00, as today", await wait_for(lambda: visible(page, "player-time-up"), 20))
+        async def time_up_seen():
+            return await visible(page, "player-time-up") or bool(await page.evaluate("window.__timeUpAt || 0"))
+        check("N: Time's up shows at 00:00, as today", await wait_for(time_up_seen, 20))
         check("N: the auto submit is refused not_yet_ended", await wait_for(soon(lambda: N.count("submit-early") == 1), 20), N.log)
         check("N: Time's up goes, the paper opens again", await wait_for(lambda: _gone(page), 6))
         await asyncio.sleep(1.5)

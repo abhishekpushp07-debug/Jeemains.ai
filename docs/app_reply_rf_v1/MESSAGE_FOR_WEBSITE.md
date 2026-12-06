@@ -43,6 +43,8 @@ Status: built and checked in the app's **preview**. **Not live yet**: it goes li
 
 ## 5. Address unchanged
 - `https://jeelive-mobile.emergent.host/api/arena`. It does not change; if it ever must, we tell you first.
+- Only Rapid Fire opens there. Any other address typed under `/api/arena/...` (another app screen, an unknown
+  path) goes to the Rapid Fire lobby, or to the sign-in page when signed out (in preview, live after Publish).
 
 ## 6. Dream and Mission on our live server
 - Read-only, not signed in, 6 Dec: our live `GET /api/rf/dream` and `GET /api/rf/mission/me` both answer

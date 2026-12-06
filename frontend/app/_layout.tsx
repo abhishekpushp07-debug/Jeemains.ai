@@ -16,11 +16,13 @@ import { OfflineDoor, OfflineKeeper } from "@/src/offline/door";
 import { init, ScreenTracker } from "@/src/jlTracker";
 import { FeatureTracker } from "@/src/featureTrack";
 import { PushKeeper } from "@/src/push/PushKeeper";
+import { arenaScreenLayout } from "@/src/arenaGate";
 import { colors, space } from "@/src/theme";
 
 // "matched" (JEE Main questions that matched ours) is open to people who have not signed in.
 // "offline" (what this phone keeps, used without a line) has its own rule of who may enter: src/offline/door.tsx.
-const PUBLIC_ROUTES = ["entry", "forgot-pin", "privacy", "delete-account", "matched", "offline"];
+// expo-router's own not-found and route-list pages stay open to everyone in the app, as before; the arena sends them on.
+const PUBLIC_ROUTES = ["entry", "forgot-pin", "privacy", "delete-account", "matched", "offline", ...(ARENA ? [] : ["+not-found", "_sitemap"])];
 
 LogBox.ignoreAllLogs(true);
 // JLive Command analytics (first-party; src/jlTracker.ts): app_open, sessions, heartbeats and screens. Never awaited.
@@ -56,7 +58,7 @@ export default function RootLayout() {
             <ScreenTracker />
             <FeatureTracker />
             <PushKeeper />
-            <SessionBoundary><Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface }, animation: "slide_from_right" }}>
+            <SessionBoundary><Stack screenLayout={arenaScreenLayout} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface }, animation: "slide_from_right" }}>
               <Stack.Screen name="offline/index" options={{ animation: "none" }} />
               <Stack.Screen name="offline/rapid" options={{ gestureEnabled: false, animation: "none" }} />
               <Stack.Screen name="attempt/[id]" options={{ gestureEnabled: false }} />

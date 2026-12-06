@@ -42,3 +42,19 @@ Owner's choices (6 Dec): build in preview, ask before Publish; "Back to jeelive.
   account way to check), and the Publish question to the owner. Publish carries all of preview together (Stories, the
   new ring, Redis settings): it is the owner's call.
 - Address `/api/arena` does not change.
+
+## Done 6 Dec (preview, not published)
+- RF1 direct play checked. RF2 end card and RF3 sign-in Back link built. RF4 measured: nothing to build. RF5 copy
+  rebuilt and checked per device.
+- Testing agent iteration 193: everything asked passed; its one LOW note (a typed /api/arena/(tabs) mounted Home
+  under the lobby) is fixed for every non-Rapid Fire route by src/arenaGate.tsx (navigator screenLayout, arena only).
+- Testing agent iteration 194: the gate verified; it found typed unknown paths (/api/arena/nothing-here) and
+  /api/arena/_sitemap showed expo-router's own pages (they sat above the root layout; older than this work). Fixed
+  by app/+not-found.tsx and app/_sitemap.tsx (same pages, now inside the root layout): the arena sends them to the
+  lobby or sign-in; the app shows them as before. Gate check 42/42 at 390 and 340. Two intermittent regression
+  suites made deterministic in the tests only (same assertions).
+- Reply for the website: docs/app_reply_rf_v1/MESSAGE_FOR_WEBSITE.md.
+- Open for the owner:
+  - Publish: when, and with everything else in preview.
+  - A real-iPhone game and a laptop game before telling the website it is live.
+  - Should the Solo Sprint summary also get the end card (with "Back to jeelive.ai" on desktop)?

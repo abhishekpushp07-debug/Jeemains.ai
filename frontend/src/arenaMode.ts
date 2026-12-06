@@ -18,6 +18,10 @@ export const WEB_DESKTOP = Platform.OS === "web" && !WEB_IPHONE && !WEB_ANDROID;
 // "offline": a Solo Sprint from the cards this browser keeps, when the server cannot be heard (src/offline).
 const ARENA_ROUTES = ["rapid", "entry", "forgot-pin", "privacy", "delete-account", "account", "change-pin", "offline"];
 export const arenaAllows = (segments: string[]) => !segments.length || ARENA_ROUTES.includes(segments[0]) || (segments[0] === "(tabs)" && segments[1] === "rapid");
+/** The same rule by a navigator's route name: a root screen ("pyq", "rapid/duel", "(tabs)") or a tab ("rapid").
+ *  "index" is the root "/" (app/index.tsx), which sends a student to sign-in or the lobby: always allowed. */
+export const arenaAllowsRoute = (name: string) => name === "index" || name === "(tabs)" || ARENA_ROUTES.includes(name.split("/")[0]);
+export const arenaAllowsTab = (name: string) => name === "rapid";
 
 // On a laptop the arena stays a phone-wide column with the blood-red stage on both sides.
 const COLUMN = 480;

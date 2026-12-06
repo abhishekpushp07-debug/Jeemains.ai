@@ -173,12 +173,17 @@ async def position(page):
 async def open_paper(ctx, P, errors, wait="player-option-A"):
     page = await ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)))
+    t0, auth = time.time(), []
+    page.on("response", lambda r: auth.append((r.status, round(time.time() - t0, 1))) if "/api/jl/auth/session" in r.url else None)
     await page.route("**/attempts/" + P.pid + "**", lambda route: handler(route, P))
     await page.goto(BASE + "/attempt/" + P.pid)
     try:
-        await page.wait_for_selector(tid(wait), timeout=60000)
+        # the app's start-up session check may use its retries under a long run's load: up to 150 s (iteration 194)
+        await page.wait_for_selector(tid(wait), timeout=150000)
     except Exception:
-        await page.screenshot(path=f"{OUT}/open_failed_{P.pid}.png"); print("OPEN FAILED", P.pid, P.log, flush=True); raise
+        await page.screenshot(path=f"{OUT}/open_failed_{P.pid}.png")
+        slow = await page.locator(tid("session-verifying")).count() > 0
+        print("WEBSITE SESSION SLOW" if slow else "OPEN FAILED", P.pid, P.log, "auth/session:", auth, flush=True); raise
     await asyncio.sleep(0.8)
     return page
 
