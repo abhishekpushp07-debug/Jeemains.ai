@@ -360,6 +360,9 @@ def install_contracts(app):
     from .test_pass import CONTRACTS as PASS
     from .app_first import CONTRACTS as FIRST, MODELS as FIRST_MODELS
     from .guides import CONTRACTS as GUIDES, MODELS as GUIDE_MODELS
+    from .seo_pyq import CONTRACTS as SEO_PYQ, MODELS as SEO_PYQ_MODELS
+    SPEC.update(SEO_PYQ)
+    MODELS.update(SEO_PYQ_MODELS)
     SPEC.update(GUIDES)
     MODELS.update(GUIDE_MODELS)
     SPEC.update(FIRST)

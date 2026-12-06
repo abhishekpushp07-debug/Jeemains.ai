@@ -30,3 +30,28 @@
   .seo-section { padding:var(--space-5) var(--space-4); }
   .seo-hero p { font-size:1rem; }
 }
+/* JEE Main PYQ Google pages (SEO Phase 1 · pocket 3, 6 Dec 2026): src/seo/pyqMarkup.js */
+.pyq-meta { font-size:var(--text-sm) !important; font-weight:600; color:var(--muted) !important; }
+.pyq-stem { font-size:1.06rem; line-height:1.75; overflow-x:auto; margin-bottom:var(--space-4); }
+.pyq-stem .katex-display, .pyq-solution .katex-display { overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.pyq-visual { font-size:.95rem; color:var(--muted); }
+.pyq-figure { margin:0 0 var(--space-4); }
+.pyq-figure img { display:block; max-width:100%; height:auto; background:#fff; border:1px solid var(--brand-line, rgba(0,0,0,.12)); border-radius:12px; padding:6px; }
+.pyq-figure figcaption { font-size:var(--text-xs); color:var(--muted); margin-top:6px; }
+.pyq-options li { padding:4px 0; }
+.pyq-reveal > summary { cursor:pointer; font-weight:700; color:var(--brand-text); list-style:none; padding:10px 0; }
+.pyq-reveal > summary::-webkit-details-marker { display:none; }
+.pyq-reveal > summary::before { content:'▸ '; display:inline-block; transition:transform .2s ease; }
+.pyq-reveal[open] > summary::before { transform:rotate(90deg); }
+.pyq-key { font-size:1.05rem; }
+.pyq-steps { padding-left:1.3em; line-height:1.75; }
+.pyq-steps li { margin-bottom:var(--space-2); overflow-x:auto; }
+.pyq-solution h3 { font-size:1.05rem; margin:var(--space-4) 0 var(--space-2); }
+.pyq-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-3); margin:0 0 var(--space-5); font-weight:600; }
+.pyq-nav a { color:var(--brand-text); text-decoration:none; }
+.pyq-nav a:hover { text-decoration:underline; }
+.pyq-keys { width:100%; border-collapse:collapse; font-size:.95rem; }
+.pyq-keys th, .pyq-keys td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--brand-line, rgba(0,0,0,.1)); }
+.pyq-keys a { color:var(--brand-text); font-weight:600; }
+@media (max-width:640px) { .pyq-nav { flex-direction:column; } .pyq-stem { font-size:1rem; } }
+

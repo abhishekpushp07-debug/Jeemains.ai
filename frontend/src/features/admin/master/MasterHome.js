@@ -12,6 +12,7 @@ import {FixItems} from './FixList';
 import {QuestionReportsPanel} from '../../../components/studio/QuestionReportsPanel';
 import {StorageAlert} from '../../../components/master/StorageBadge';
 import {AppFirstSwitch} from '../../../components/admin/AppFirstSwitch';
+import {SeoPyqSwitch} from '../../../components/admin/SeoPyqSwitch';
 
 export function AttentionLine(){
  const [s,setS]=useState(null);
@@ -42,6 +43,7 @@ function OwnerHome(){
   <AttentionLine/>
   <StorageAlert/>
   <AppFirstSwitch/>
+  <SeoPyqSwitch/>
   <AdminHeading testId="super-admin-title" title="Master" text="Exam › mock type › mock. Students website aur app par jo bhi dekhte hain, sab yahin se shuru hota hai." action={<Button onClick={()=>setOpen(true)} data-testid="master-new-exam"><Plus size={16}/>Naya exam</Button>}/>
   <ErrorBox error={error} retry={()=>setReload(n=>n+1)}/>
   {!data&&!error?<div className="master-exam-grid">{[1,2,3].map(n=><Skeleton key={n} className="h-44"/>)}</div>:data&&<div className="master-exam-grid" data-testid="master-exam-grid">{data.items.map(e=><ExamCard key={e.slug} e={e}/>)}</div>}

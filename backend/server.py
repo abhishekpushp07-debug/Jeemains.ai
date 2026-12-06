@@ -90,6 +90,7 @@ from tejas import t200_admin, t200_student
 from tejas import test_pass
 from tejas import app_first
 from tejas import guides
+from tejas import seo_pyq
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
 
@@ -408,6 +409,7 @@ for module in [
     test_pass,
     app_first,
     guides,
+    seo_pyq,
 ]:
     app.include_router(module.router)
 

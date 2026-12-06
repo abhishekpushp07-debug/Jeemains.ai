@@ -16,6 +16,7 @@ export function useSeoData() {
 }
 
 export const GUIDES = /^\/guides(\/|$)/;
+const PYQ_PAGES = /^\/jee-main\/pyq\/./;   // features/PyqPublic.js sets their tags (from GET /api/public/pyq)
 
 /** A /guides page's head: indexable only when `index` (a published article or the list); otherwise noindex and no canonical. */
 export function guideHead({title, description, path, index, type = 'article'}) {
@@ -53,7 +54,7 @@ function canonical(href) {
 }
 
 function apply({site, pages}, path) {
-  if (GUIDES.test(path)) return;   // /guides pages set their own tags (features/Guides.js, from the published article)
+  if (GUIDES.test(path) || PYQ_PAGES.test(path)) return;   // /guides and PYQ pages set their own tags (features/Guides.js, features/PyqPublic.js)
   const p = pages.find(x => x.path === path), url = p ? site.origin + (path === '/' ? '/' : path) : null;
   document.head.querySelectorAll('script[data-seo-path]').forEach(s => { if (s.dataset.seoPath !== path) s.remove(); });
   if (p) document.title = p.title;

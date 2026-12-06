@@ -9,12 +9,15 @@
  * without JavaScript, and a tiny first script in <head> removes them and adds noindex on any address that is not one of these pages. */
 const fs = require('fs');
 const path = require('path');
+// this runs as its own node process after craco: read frontend/.env like craco.config.js does (values already set win)
+require('dotenv').config({path: path.join(__dirname, '..', '.env')});
 
 const BUILD = path.join(__dirname, '..', 'build');
 const {withRoutePreload} = require('./route-preload');
 const SEO = require('../src/seo/pages.json');
 const HUBS = require('../src/seo/hubs.json');
 const GUIDE = require('../src/seo/guides.json');
+const PYQM = require('../src/seo/pyqMarkup');
 const PRIVATE = ['login', 'signup', 'forgot-pin', 'owner-login', 'super-admin', 'studio'];  // never in search (5 Dec: Google had listed them)
 const {site} = SEO;
 const PLAY = HUBS.play + '&utm_source=website&utm_medium=badge';
@@ -61,6 +64,7 @@ function structured(p) {
       publisher: {'@type': 'Organization', name: site.name, logo: {'@type': 'ImageObject', url: site.origin + site.logo}},
       ...(p.article.published_at ? {datePublished: t(p.article.published_at)} : {}), ...(p.article.updated_at ? {dateModified: t(p.article.updated_at)} : {})});
   }
+  if (p.ld) p.ld.forEach(o => out.push(o));   // PYQ pages: Quiz / ItemList (src/seo/pyqMarkup.js)
   return out.map(o => ld(o, p)).join('');
 }
 
@@ -82,6 +86,7 @@ function head(p) {
     `<meta name="twitter:description" content="${esc(p.description)}"/>`,
     `<meta name="twitter:image" content="${esc(site.origin + site.image)}"/>`,
     structured(p),
+    p.katex ? '<link rel="stylesheet" href="/katex/katex.min.css"/>' : '',
   ].join('');
 }
 
@@ -131,7 +136,7 @@ function plain(p) {
 // only in build/index.html, which also answers unknown addresses: off a listed page, no canonical / og:url and noindex (as RouteHead).
 // /guides addresses are left to features/Guides.js (an article published after this build is still a real page there).
 const guard = known => `<script>(function(){var k=${JSON.stringify(known)},p=location.pathname.replace(/\\/+$/,'')||'/';`
-  + `if(k.indexOf(p)>-1||/^\\/guides(\\/|$)/.test(p))return;var h=document.head;['link[rel="canonical"]','meta[property="og:url"]'].forEach(function(s){var e=h.querySelector(s);if(e)e.remove()});`
+  + `if(k.indexOf(p)>-1||/^\\/guides(\\/|$)/.test(p)||${PYQM.PYQ}.test(p))return;var h=document.head;['link[rel="canonical"]','meta[property="og:url"]'].forEach(function(s){var e=h.querySelector(s);if(e)e.remove()});`
   + `var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';h.appendChild(m)})();</script>`;
 
 // ---- JEE Guides: the articles published when the site is built (GET /api/guides?full=1), same markup as features/Guides.js ----
@@ -144,9 +149,9 @@ const block = b => (b.t === 'h2' || b.t === 'h3' || b.t === 'p' ? `<${b.t}>${lin
 const go = (l, i) => a(l.href, esc(l.text), 'gd-go' + (i ? '' : ' is-main'));
 const moreFree = `<section class="seo-section seo-more card"><h2>More free practice</h2><ul class="seo-hubs"><li>${a('/guides', 'All JEE Guides')}</li>`
   + `${PRACTICE.map(l => `<li>${a(l.href, esc(l.text))}</li>`).join('')}</ul>${badge}</section>`;
-const page = (path, body) => `<div id="seo-shell" data-seo-static="${esc(path)}"><header class="site-header simple-header"><div class="container header-inner">`
+const page = (path, body, cls = 'gd-page') => `<div id="seo-shell" data-seo-static="${esc(path)}"><header class="site-header simple-header"><div class="container header-inner">`
   + `<a class="logo simple-brand official-brand" href="/" aria-label="JEELIVE.AI home"><img class="official-logo seo-logo-l" src="/brand/jeelive-vector-light.svg" alt="JEELIVE.AI — Score 200+ with AI" width="1415" height="565"/><img class="official-logo seo-logo-d" src="/brand/jeelive-vector.svg" alt="" width="1415" height="565"/></a>`
-  + `</div></header><main><div class="container page seo-page gd-page">${body}</div></main></div>`;
+  + `</div></header><main><div class="container page seo-page ${cls}">${body}</div></main></div>`;
 
 function guideShell(p) {
   const g = p.article, more = p.more.length ? `<section class="seo-section card"><h2>More JEE Guides</h2><ul class="seo-list">${p.more.map(m => `<li>${a('/guides/' + m.slug, esc(m.h1))}</li>`).join('')}</ul></section>` : '';
@@ -167,7 +172,7 @@ function indexShell(p) {
 const SLUG = /^[a-z0-9][a-z0-9-]{2,79}$/;
 async function publishedGuides() {
   const api = (process.env.REACT_APP_BACKEND_URL || '').replace(/\/+$/, '');
-  if (!api || typeof fetch !== 'function') return [];
+  if (!api || typeof fetch !== 'function') { console.log('prerender: guides not added (' + (api ? 'no fetch in this node' : 'REACT_APP_BACKEND_URL not set') + ')'); return []; }
   try {
     const r = await fetch(api + '/api/guides?full=1', {signal: AbortSignal.timeout(15000), headers: {Accept: 'application/json'}});
     if (!r.ok) { console.log(`prerender: guides not added (GET /api/guides answered ${r.status})`); return []; }
@@ -178,6 +183,37 @@ async function publishedGuides() {
     console.log('prerender: guides not added (' + (e && e.message) + ')');
     return [];
   }
+}
+
+// ---- JEE Main PYQ Google pages (SEO Phase 1 · pocket 3): GET /api/public/pyq?full=1, empty while the owner's switches are Off ----
+async function publishedPyq() {
+  const api = (process.env.REACT_APP_BACKEND_URL || '').replace(/\/+$/, '');
+  if (!api || typeof fetch !== 'function') { console.log('prerender: PYQ pages not added (' + (api ? 'no fetch in this node' : 'REACT_APP_BACKEND_URL not set') + ')'); return []; }
+  try {
+    const r = await fetch(api + '/api/public/pyq?full=1', {signal: AbortSignal.timeout(90000), headers: {Accept: 'application/json'}});
+    if (!r.ok) { console.log(`prerender: PYQ pages not added (GET /api/public/pyq answered ${r.status})`); return []; }
+    const j = await r.json(), body = j && typeof j === 'object' && 'data' in j && 'meta' in j ? j.data : j;
+    return body && body.on && Array.isArray(body.papers) ? body.papers : [];
+  } catch (e) {
+    console.log('prerender: PYQ pages not added (' + (e && e.message) + ')');
+    return [];
+  }
+}
+
+const pyqPages = papers => PYQM.pagesOf(papers).map(p => ({...p, katex: true, render: x => page(x.path, x.inner, 'pyq-page')}));
+
+// the existing PYQ hub: a paper's name becomes a link once that paper has its public page (the same rule as features/SeoPage.js)
+const linkHub = (pages, papers) => pages.map(p => (p.path !== '/jee-main/pyq' || !papers.length ? p : {...p, sections: (p.sections || []).map(s => ({...s,
+  items: s.items && s.items.map(it => {
+    const hit = papers.find(x => x.name === it.text);
+    return hit && !it.href ? {...it, href: '/jee-main/pyq/' + hit.slug} : it;
+  })}))}));
+
+function copyKatex() {
+  const dist = path.dirname(require.resolve('katex/dist/katex.min.css')), out = path.join(BUILD, 'katex');
+  fs.mkdirSync(path.join(out, 'fonts'), {recursive: true});
+  fs.copyFileSync(path.join(dist, 'katex.min.css'), path.join(out, 'katex.min.css'));
+  fs.readdirSync(path.join(dist, 'fonts')).filter(f => f.endsWith('.woff2')).forEach(f => fs.copyFileSync(path.join(dist, 'fonts', f), path.join(out, 'fonts', f)));
 }
 
 function guidePages(items) {
@@ -210,7 +246,9 @@ async function main() {
   const base = withRoutePreload(fs.readFileSync(indexPath, 'utf8'), BUILD);
   if (!base.includes('<div id="root"></div>') || !/<title>/.test(base)) throw new Error('index.html has no empty #root or <title>');
   const guides = guidePages(await publishedGuides());
-  const pages = SEO.pages.concat(guides), known = pages.map(x => x.path);
+  const papers = await publishedPyq(), pyq = pyqPages(papers);
+  const pages = linkHub(SEO.pages, papers).concat(guides, pyq), known = SEO.pages.concat(guides).map(x => x.path);
+  if (pyq.length) copyKatex();
   let n = 0;
   for (const p of pages) {
     const html = render(base, p, known), parts = p.path.split('/').filter(Boolean);
@@ -231,7 +269,7 @@ async function main() {
       fs.writeFileSync(out, shell);
     }
   }
-  console.log(`prerender: ${n} pages (${Math.max(0, guides.length - 1)} guides) + sitemap.xml + ${PRIVATE.length} noindex sign-in pages written`);
+  console.log(`prerender: ${n} pages (${Math.max(0, guides.length - 1)} guides, ${pyq.length} PYQ) + sitemap.xml + ${PRIVATE.length} noindex sign-in pages written`);
 }
 
 main().catch(e => {

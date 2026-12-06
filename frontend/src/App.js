@@ -79,6 +79,7 @@ const Contact = lazy(() => import("./features/Contact"));
 const SeoPage = lazy(() => import("./features/SeoPage"));
 const GuideIndex = lazy(() => import("./features/Guides").then(m => ({default: m.GuideIndex})));
 const GuideArticle = lazy(() => import("./features/Guides").then(m => ({default: m.GuideArticle})));
+const PyqPublic = lazy(() => import("./features/PyqPublic"));
 const DeleteAccount = lazy(() => import("./features/DeleteAccount"));
 const SectionPreview = lazy(() => import('./features/SectionPreview'));
 const SeriesPage = lazy(() => import('./features/SeriesPage'));
@@ -279,6 +280,8 @@ function Shell() {
             {SEO_PATHS.map(p => <Route key={p} path={p} element={<SeoPage />} />)}
             <Route path="/guides" element={<GuideIndex />} />
             <Route path="/guides/:slug" element={<GuideArticle />} />
+            <Route path="/jee-main/pyq/:paper" element={<PyqPublic />} />
+            <Route path="/jee-main/pyq/:paper/:q" element={<PyqPublic />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           </AppFirstGate>

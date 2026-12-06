@@ -1,5 +1,5 @@
 // SEO public pages (seo2.pdf phase 3): drawn from src/seo/pages.json, the same text the build writes into the page's HTML.
-import React, {useLayoutEffect} from 'react';
+import React, {useEffect, useLayoutEffect, useState} from 'react';
 import {Link, useLocation} from 'react-router-dom';
 import {ArrowUpRight} from 'lucide-react';
 import {Button} from '../components/ui/button';
@@ -8,6 +8,22 @@ import {cleanPath, useSeoData} from '../seo/Head';
 import {PlayBadge} from '../components/PlayBadge';
 import {Crumbs} from '../components/Crumbs';
 import {Loading} from '../components/Shared';
+import {api} from '../lib/api';
+
+const HUB = '/jee-main/pyq';
+
+/** On the PYQ hub only: a paper's name links to its public page once it has one (the same rule as scripts/prerender.js linkHub). */
+function useHubLinks(p) {
+  const [names, setNames] = useState(null);
+  useEffect(() => {
+    if (!p || p.path !== HUB) return undefined;
+    let live = true;
+    api('/public/pyq').then(d => { if (live) setNames(Object.fromEntries((d.papers || []).map(x => [x.name, HUB + '/' + x.slug]))); }, () => {});
+    return () => { live = false; };
+  }, [p]);
+  if (!p || !names) return p;
+  return {...p, sections: (p.sections || []).map(s => ({...s, items: s.items && s.items.map(it => (names[it.text] && !it.href ? {...it, href: names[it.text]} : it))}))};
+}
 
 const id = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -41,7 +57,7 @@ function Faqs({faqs}) {
 
 export default function SeoPage() {
   const path = cleanPath(useLocation().pathname), S = useSeoData();
-  const p = S && S.pages.find(x => x.path === path);
+  const p = useHubLinks(S && S.pages.find(x => x.path === path));
   // the build's own copy of this page (#seo-shell) stays on screen until this one is drawn, then goes in the same frame
   useLayoutEffect(() => { if (p) document.getElementById('seo-shell')?.remove(); }, [p]);
   if (!S) return <Loading text="Loading…"/>;
