@@ -872,3 +872,11 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Tests: seo_pyq_api 32/32, gate 12/12, build check 164/164, walks 39/39 + 46/46 (x2), af_ui 80/80. Testing agent iteration_339.
 - Live facts (counts only): Yaad cards do not exist on live; Matched reals 2250 rows, 61 already read.
 
+
+## 2026-12-06 — app's "rf v1" reply (Rapid Fire in the browser) handled on the website side
+- R2: RapidFireCard line (Home + Landing) → "Rapid Fire khelo — apne JEELIVE.AI mobile number aur PIN se sign in karo." (preview; live on next publish).
+  Tests ui_rapid_web.py / ui_rapid_ios.py / ui_rapid_web_t1.py updated; rapid_web_ui.sh walk 81/81 (6 devices). No other file touched.
+- R1 unchanged; R3 keep https://jeelive.ai/; R4 live codes without sign-in all 401 (ours + app's); signed-in check waits for the app's TEST account.
+- Notes: memory/APP_RF_V1_REPLY_2026-12-06.md; reply for the owner to paste: docs/app_reply_rf_v1/MESSAGE_FOR_APP.md.
+- Queued next (owner): SEO pocket 6 "Try It Free", then pocket 7 "Chapter PYQ Pages" (hc900/SEO_PHASE1.md).
+

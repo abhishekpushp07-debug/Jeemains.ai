@@ -525,12 +525,15 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
 
 
 ## Next (2026-12-06) — while the app team builds
-- Waiting on app: once they say ready -> on live, check website -> Rapid Fire on laptop + iPhone Safari (direct play, end card, Back to
-  website, speed). Dream/Mission preview 503 re-check then.
+- App's rf v1 reply received 6 Dec (memory/APP_RF_V1_REPLY_2026-12-06.md; our answer docs/app_reply_rf_v1/MESSAGE_FOR_APP.md).
+  R2 card line DONE on preview; R3 keep https://jeelive.ai/. Waiting on app: one-line "LIVE" + time, and their TEST account (via owner).
+  Then: R4 signed-in Dream/Mission status codes on live + R5 one full game on a real iPhone Safari and a real laptop (end card, Back).
 - DONE 2026-12-06: Apple card even lines; login PIN boxes 16px. Still owner's call: tribeapp.pro analytics blocked in
   Safari tests (pre-existing, check its dashboard for Safari data); staff (owner) login password box is still 14px (iPhone zoom there).
 - SEO Phase 1 (2026-12-06): pockets 1-5 DONE (assetlinks, prerender .env fix, PYQ data + switches, PYQ pages, owner card, hub links).
-  NEXT, one pocket at a time: 6 try-it + student data strip; 7 chapter-wise PYQ pages; 8 trust pages + Report a mistake; 9 Search Console /
+  NEXT (owner queued these two on 6 Dec, after the app's rf v1 work): "Try It Free" (tap an option on each PYQ page, see right/wrong
+  before the solution opens) and "Chapter PYQ Pages" (chapter-wise PYQ pages + weightage table from Matched's saved chapter tags).
+  Then, one pocket at a time: 6 try-it + student data strip; 7 chapter-wise PYQ pages; 8 trust pages + Report a mistake; 9 Search Console /
   Bing codes (owner gives) + IndexNow + robots AI bots; 10 "Search se students" card. See hc900/SEO_PHASE1.md.
 
 - Owner decisions: real High Chance mocks, AI Solution sample, live test-pass entry; 100k load test needs hosting + written approval.

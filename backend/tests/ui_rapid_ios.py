@@ -107,7 +107,7 @@ async def card_ok(page, dev, card, tid, name):
     a = await card.get_attribute('href'), await card.get_attribute('target')
     sub = (await page.get_by_test_id(tid + '-sub').inner_text()).strip(); play = (await page.get_by_test_id(tid + '-play').inner_text()).strip()
     say(f'{dev}: {tid} -> browser Rapid Fire, book 5.3 text', await card.is_visible() and a == (ARENA, None)
-        and sub == '20-second formula duels with friends. Same account.' and play == 'Play now', (a, sub, play))
+        and sub == 'Rapid Fire khelo — apne JEELIVE.AI mobile number aur PIN se sign in karo.' and play == 'Play now', (a, sub, play))
     spin = await card.locator('.rf-gem img').evaluate('e => getComputedStyle(e).animationName')
     say(f'{dev}: {tid} diamond spins in Safari', spin == 'quiz-spin', spin)
     await shot(page, card, f'{SS}/{dev}_{name}.png')

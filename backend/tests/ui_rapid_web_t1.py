@@ -145,7 +145,7 @@ async def signed_in(pw, dev):
             choice = await T('home-choice-card').count()  # ChoiceCard renders null while the owner's Choice switches are Off
             say(f'{dev} /home: card right after Choice card (or Misfire card when Choice is hidden)', prev == ('home-choice-card' if choice else 'home-misfire-card'), (prev, choice))
             sub = (await T('home-rapid-fire-card-sub').inner_text()).strip(); pl = (await T('home-rapid-fire-card-play').inner_text()).strip()
-            say(f'{dev} /home: card texts', sub == '20-second formula duels with friends. Same account.' and pl == 'Play now', (sub, pl))
+            say(f'{dev} /home: card texts', sub == 'Rapid Fire khelo — apne JEELIVE.AI mobile number aur PIN se sign in karo.' and pl == 'Play now', (sub, pl))
             await card.scroll_into_view_if_needed()
             await card_checks(page, card, f'{dev} /home', dev in ('desk', 'laptop', 'ipad_land'))
             if dev.startswith('iphone'):

@@ -132,7 +132,7 @@ async def signed_in(pw, dev):
             await card.scroll_into_view_if_needed()
             a = await card.get_attribute('href'), await card.get_attribute('target')
             say(f'{dev}: Home Rapid Fire card -> browser Rapid Fire', await card.is_visible() and a == (ARENA, None)
-                and (await T('home-rapid-fire-card-sub').inner_text()).strip() == '20-second formula duels with friends. Same account.', a)
+                and (await T('home-rapid-fire-card-sub').inner_text()).strip() == 'Rapid Fire khelo — apne JEELIVE.AI mobile number aur PIN se sign in karo.', a)
             await card.screenshot(path=f'{SS}/{dev}_home_card.png')
             await opens_arena(ctx, page, card, f'{dev} Home card')
             await page.goto(BASE + '/home'); await T('home-greeting').wait_for(timeout=45000)

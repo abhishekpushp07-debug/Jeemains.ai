@@ -29,8 +29,12 @@ question text: reuse what AI already read, never read twice ("dekho kha save hot
    title + canonical set in the same frame as the page; 'official NTA key' wording removed (keys come from the owner's PDF folder, not
    checked against NTA's final key): now "the paper's answer key". Known by design: after switching Off, built pages stay until the next
    publish and their pictures 404 meanwhile (owner card says: publish right after Off).
-6. NEXT try-it without sign-in (pick option -> right/wrong) + JEELIVE student data strip (>=30 first attempts, no names).
-7. NEXT chapter-wise PYQ pages (81 + 3) from Matched read.paths, weightage table.
+6. QUEUED (owner, 6 Dec: "Try It Free: Let students tap an option on each PYQ page and instantly see right or wrong before the
+   solution opens") try-it without sign-in (pick option -> right/wrong) + JEELIVE student data strip (>=30 first attempts, no names).
+   The solution stays in the page HTML for Google; only its opening waits for the tap.
+7. QUEUED (owner, 6 Dec: "Chapter PYQ Pages: Add chapter-wise PYQ pages with a weightage table, built from the chapter tags Matched
+   already saves") chapter-wise PYQ pages (81 + 3) from Matched read.paths, weightage table.
+   Order: the app's rf v1 items first (memory/APP_RF_V1_REPLY_2026-12-06.md), then 6, then 7.
 8. NEXT trust pages ("how we check") + Report a mistake on each question.
 9. NEXT Search Console / Bing verification (owner gives codes), IndexNow, robots AI bots, split sitemaps.
 10. NEXT owner dashboard "Search se students" card.
