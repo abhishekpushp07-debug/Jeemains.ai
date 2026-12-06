@@ -1,3 +1,10 @@
+## 2026-12-06: Safari-engine (iPhone / iPad / Mac Safari) check of the website + Rapid Fire on the PREVIEW (no app code changed)
+- WebKit installed for tests only. New walks: ui_rapid_ios 109/109, ui_ios_journeys 76/76, ui_arena_ios_live 12/12 (live app page,
+  read-only); ui_rapid_web_t1 186/186 re-run after the <=360 px card CSS. Every bridge DB dropped.
+- Findings kept for the owner in `/app/memory/hc900/RAPID_FIRE_WEB.md` (result-page blur cost in WebKit, no header Rapid Fire at
+  768-1023 px, Apple card lone word, arena sign-in has no link back).
+
+
 ## 2026-12-05: Rapid Fire on the website for desktop / laptop / iPhone / iPad on the PREVIEW (owner publishes)
 - New `lib/rapidFire.js` (IN_BROWSER = !ANDROID). Header RAPID FIRE, bottom-bar QUIZ orb and Home For you item open
   `https://jeelive-mobile.emergent.host/api/arena` in the same tab on non-Android; Android phone + tablet keep Google Play exactly.

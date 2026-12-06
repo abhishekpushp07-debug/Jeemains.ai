@@ -711,3 +711,7 @@ Owner: "हाँ, Emergent को jeelive.ai/guides बनाने बोल�
 
 ## 2026-12-05 — Rapid Fire on the website for desktop, laptop, iPhone, iPad (preview only; the owner publishes)
 Owner: "Bnana hai tum phle bana lo complete pipeline but only for desktop and laptop and ios not android mobile. Android mobile jaisa hai waisa hi rhega website android mobile pr." + "Rapid fire bina sign in ke bi chle. Sidha chle." Plain same-tab link to the app's browser Rapid Fire; Android unchanged. Record: `memory/hc900/RAPID_FIRE_WEB.md`. ChatGPT audit kept (not acted on): `memory/hc900/CHATGPT_AUDIT_2026-12-05.md`.
+
+## 2026-12-06 — iPhone / iPad / Mac Safari check in Safari's engine (preview; no app code changed)
+Owner: "Mujhe iphone nahi hai. Cant you just build all phases but in small perfect pockets" -> chose "iPhone wali jaanch main khud karun"; plan Phase 1-5 approved ("Haan, isi tarah shuru karo"). Results and 4 open findings: `memory/hc900/RAPID_FIRE_WEB.md`.
+

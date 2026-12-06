@@ -1,3 +1,8 @@
+## 2026-12-06: Safari-engine check DONE (preview). Owner decides on 4 small findings (`/app/memory/hc900/RAPID_FIRE_WEB.md`):
+- Rapid Fire in the header at 768-1023 px for non-Android only; Apple card text-wrap balance; optional lighter result blurs on Safari
+  (only if a real iPhone shows lag); app-team note: a "Back to jeelive.ai" link on the arena sign-in page.
+
+
 ## 2026-12-05: Rapid Fire web link DONE on the PREVIEW (owner publishes). Record: `/app/memory/hc900/RAPID_FIRE_WEB.md`.
 - After publish: on a laptop, header RAPID FIRE / Home card / result link open jeelive-mobile.emergent.host/api/arena in the
   same tab; on an Android phone the QUIZ orb still opens Google Play in a new tab.
