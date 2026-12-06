@@ -113,6 +113,15 @@ async def main():
             n = await page.locator('[data-testid^="attempt-container-"]').count()
             empty = await page.locator(tid("my-tests-empty")).count()
             check("Score 200 chip opens its list (rows or empty)", n > 0 or empty > 0, (n, empty))
+            if not (n > 0 or empty > 0):
+                # Diagnostics only (the check above stays as it is): how long the list took after all, and what the
+                # website answered for the Score 200 read.
+                t0 = time.time()
+                while time.time() - t0 < 12 and not (await page.locator('[data-testid^="attempt-container-"]').count() or await page.locator(tid("my-tests-empty")).count()):
+                    await asyncio.sleep(0.25)
+                print("  DIAG score200 list appeared", round(2.5 + time.time() - t0, 1), "s after the tap;",
+                      [r[2][:120] for r in reqs[n2:] if "score200" in r[2] or "kind=" in r[2]][-4:], flush=True)
+                await page.screenshot(path=f"{OUT}/score200_late_{W}.jpeg", quality=40)
             await page.click(tid("my-tests-kind-all"))
             await asyncio.sleep(2.5)
         else:

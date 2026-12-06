@@ -323,6 +323,11 @@ const dark = {
   custom_btLight: "#DDFBFF", custom_btFlame: "#FF9A3C", custom_btInk: "#021826", custom_btLine: "rgba(34,211,238,0.45)",
   // BITSAT's lists on that navy: a paper's state in bright tones that read on it (in progress, completed, saved).
   custom_btAmber: "#FFB547", custom_btMint: "#3DDC97", custom_btSaved: "#9DB8FF",
+  // Home's Stories ring (src/stories/Ring.tsx): Instagram's ring colours, blended into one smooth gradient that turns,
+  // a glossy sheen on the face and a light ray that crosses it. The same in light and dark.
+  custom_storyRing1: "#FEDA75", custom_storyRing2: "#FA7E1E", custom_storyRing3: "#D62976", custom_storyRing4: "#962FBF",
+  custom_storyRing5: "#4F5BD5", custom_storyGloss: "rgba(255,255,255,0.28)", custom_storyRay: "rgba(255,255,255,0.85)",
+  custom_storyClear: "rgba(255,255,255,0)",
 };
 
 export type ThemeColors = typeof dark;

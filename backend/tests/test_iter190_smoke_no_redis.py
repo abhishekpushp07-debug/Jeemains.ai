@@ -50,8 +50,14 @@ def test_high_chance_and_choice_banks(s):
         print(p, r.status_code, r.text[:120])
 
 
-def test_shared_cache_off_in_preview():
+def test_shared_cache_off_without_redis_url(monkeypatch):
+    # 6 Dec 2026: the owner turned the shared copy on for the preview (REDIS_URL, test side), so it is no longer
+    # absent here. What must hold: without the address the shared copy is off (and no .env line ever carries it).
     import sys
     sys.path.insert(0, "/app/backend")
-    assert not os.environ.get("REDIS_URL")
+    import shared_cache
+    monkeypatch.delenv("REDIS_URL", raising=False)
+    monkeypatch.setattr(shared_cache, "_client", None)
+    monkeypatch.setattr(shared_cache, "_made", False)
+    assert shared_cache._redis() is None
     assert "REDIS_URL" not in open("/app/backend/.env").read()

@@ -64,6 +64,7 @@ export default function RootLayout() {
               <Stack.Screen name="rapid/daily" options={{ gestureEnabled: false, animation: "fade_from_bottom" }} />
               <Stack.Screen name="rapid/duel" options={{ gestureEnabled: false, animation: "fade" }} />
               <Stack.Screen name="rapid/room/[cid]" options={{ gestureEnabled: false, animation: "fade_from_bottom" }} />
+              <Stack.Screen name="stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
             </Stack></SessionBoundary>
           </KeyboardProvider>
         </AuthProvider>

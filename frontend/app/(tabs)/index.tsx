@@ -30,6 +30,7 @@ import { ScreenMotion } from "@/src/motion";
 import { PushCard } from "@/src/push/PushCard";
 import { useTestPass } from "@/src/testpass/data";
 import { TestPassStrip } from "@/src/testpass/HomeStrip";
+import { StoriesRail } from "@/src/stories/StoriesRail";
 
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? "good night" : h < 12 ? "good morning" : h < 17 ? "good afternoon" : "good evening"; };
 // The three exams keep their own tile look; the names come from the website.
@@ -123,6 +124,8 @@ export default function Home() {
           <T testID="home-greeting" w="heavy" size={26}>{greeting()}{first ? `, ${first.toLowerCase()}` : ""}.</T>
           <T size={14} color={colors.muted}>one focused step today.</T>
         </View>
+        {/* The nine feature stories, in the owner's order (src/stories; order and names from /api/owner/stories). */}
+        <StoriesRail />
       </View>
 
       {expired ? (

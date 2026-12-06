@@ -20,9 +20,20 @@ run "node my_tests_kinds" node tests/my_tests_kinds_check.js
 run "backend matched+tags+namune+shots" python3 -m pytest -q backend/tests/test_matched.py backend/tests/test_matched_pipeline_ready.py backend/tests/test_matched_sync.py backend/tests/test_matched_whole_bank.py backend/tests/test_matched_v7.py backend/tests/test_question_tags.py backend/tests/test_question_tags_t1_extra.py backend/tests/test_website_namune.py backend/tests/test_preview_shots.py backend/tests/test_t1_phase1_edges.py
 run "preview_shots 390+340" python3 tests/preview_shots_check.py
 run "backend shared cache (speed S5)" python3 -m pytest -q backend/tests/test_shared_cache.py backend/tests/test_shared_cache_pool_t1.py backend/tests/test_shared_cache_blocking_pool_t1.py backend/tests/test_iter190_smoke_no_redis.py
+run "backend stories config (stories P1)" python3 -m pytest -q backend/tests/test_stories_public_t1.py backend/tests/test_stories_config.py
 run "dream backfill (speed S3 fix)" python3 tests/t1_iter191_dream_backfill_check.py inject 390
 run "home warm-up 390 (speed S3/S4)" python3 tests/t1_iter190_home_warm_check.py 390
 run "home warm-up 340 (speed S3/S4)" python3 tests/t1_iter190_home_warm_check.py 340
+run "stories viewer 390 (stories P2)" python3 tests/stories_viewer_check.py 390
+run "stories viewer 340 (stories P2)" python3 tests/stories_viewer_check.py 340
+run "stories slides 390 (stories P3)" python3 tests/stories_slides_check.py 390
+run "stories slides 340 (stories P3)" python3 tests/stories_slides_check.py 340
+run "stories rail 390 (stories P4)" python3 tests/stories_rail_check.py 390
+run "stories rail 340 (stories P4)" python3 tests/stories_rail_check.py 340
+run "stories ring 390 (SR1)" python3 tests/stories_ring_check.py 390
+run "stories ring 340 (SR1)" python3 tests/stories_ring_check.py 340
+run "t1_stories_iter192 390 (stories, independent)" python3 tests/t1_stories_iter192.py 390 all
+run "t1_stories_iter192 340 (stories, independent)" python3 tests/t1_stories_iter192.py 340 all
 run "t1_my_tests_saved_kind" python3 tests/t1_my_tests_saved_kind_check.py
 run "matched_bank_look 390+340" python3 tests/matched_bank_look_check.py
 for W in 390 340; do

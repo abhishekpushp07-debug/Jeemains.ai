@@ -1856,3 +1856,14 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - Live night probe (read only, nothing created): 46/s at 5 at a time all OK, p50 104 ms; Cloudflare per-address limit at ~1,000 quick calls.
 - Website asks: plan/website_message_v11.md (public cacheable copies + ETag, one Home read, their 1-lakh plan).
 
+
+## Queued (6 Dec 2026, owner): Solution card colours — SC1
+- Get Ready Solution card (src/solution/SolutionChoice.tsx): whole card baby pink, toggle royal blue. Queued after the Stories pockets as its own pocket; plan in plan/plan_contacts_stories.md (SC1). Not started; no behaviour change intended.
+- Queued (6 Dec 2026, owner): SR1 moving story ring — 5 hard-edged colours turning, glossy, light ray upper→lower corner; plan_contacts_stories.md (SR1). Next Stories pocket, before Contacts.
+- Queued (6 Dec 2026, owner): SC2 COMEDK/WB/JEE Advanced stories made proper — moving ring, picture + "It's coming soon", exam date (Adv 23 May 2027 official; WBJEE/COMEDK not announced, expected May 2027), Rank Predictor link to /(tabs)/rank college predictor per exam; plan_contacts_stories.md (SC2).
+
+## 6 Dec 2026 — Stories on Home (preview only, no deploy)
+- Done + checked: P1 server config /api/app/stories + owner page /api/owner/stories (order, names, live/soon/hidden); P2 full-screen viewer (bars, tap, hold, swipe, cube, swipe-down close); P3 live sub-feature slides (Friends, JEE PYQs, BITSAT, Bloodline, Wing Fire, Chapter-wise) with buttons into each screen; P4 Home row under the greeting (114 px fixed). Independent test iteration 192: 54/54 stories checks, no website writes; its two notes fixed (2-line names, owner's name on the track button).
+- SR1b: Instagram-style moving ring (one blended gradient, no gaps, 4 s/turn, glossy face, diagonal light ray), paused off-Home / background, still under Reduce Motion. 16/16 at 390 + 340.
+- Full runner after SR1b: 47/48 suites; home warm-up 390 "Score 200 chip opens its list" failed once (list not drawn 2.5 s after tap), passed 3/3 alone; diagnostics added. get_ready_30 at 390 failed once on 6 Dec morning (no begin reached fixture), passed in all later runs.
+- Next: SC2 (COMEDK / WB / JEE Advanced proper stories: picture + "It's coming soon", dates from server, Rank Predictor link) → SC1 Solution card colours → Contacts (Mission tab).

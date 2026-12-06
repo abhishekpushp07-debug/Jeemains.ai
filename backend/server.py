@@ -48,6 +48,7 @@ import question_tags
 import shift_papers
 import preview_shots
 import sprints
+import stories
 from arena_web import router as arena_web_router
 from branding import router as branding_router
 from cors_config import allowed_origins
@@ -137,6 +138,7 @@ api.include_router(score200.make_router(db, jl_proxy.client))  # Score 200: Bloo
 api.include_router(shift_papers.make_router(db, jl_proxy.client))
 api.include_router(question_tags.make_router(db, jl_proxy.client))
 api.include_router(push_devices.make_router(db))  # notifications: the phones that turned them on (Phase 2)
+api.include_router(stories.make_router(db))  # Home's Stories row: /api/app/stories + the owner's /api/owner/stories
 api.include_router(push_panel.make_router(db))  # notifications: the owner's page /api/owner/notify
 api.include_router(preview_shots.make_router())  # the owner's preview only: screenshots for the website (/api/preview/shots)
 app.include_router(api)

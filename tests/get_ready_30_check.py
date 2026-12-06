@@ -81,6 +81,11 @@ async def main():
         P = Paper(f"fx-gr-auto-{RUN}", get_ready=True)
         P.started_at = time.time() - 25; P.ready_until = P.started_at + 60
         page = await open_paper(ctx, P, errors, wait="get-ready-seconds")
+        # If the paper does not open by itself, these tell why: did the page try /begin, did a request fail, what did it log.
+        seen_req, failed_req, logs = [], [], []
+        page.on("request", lambda r: seen_req.append(f"{round(time.time() - P.started_at, 1)} {r.method} {r.url.split('/api/')[-1][:90]}") if "/api/" in r.url else None)
+        page.on("requestfailed", lambda r: failed_req.append(f"{round(time.time() - P.started_at, 1)} {r.method} {r.url.split('/api/')[-1][:90]} {r.failure}"))
+        page.on("console", lambda m: logs.append(f"{m.type}: {m.text[:160]}") if m.type in ("error", "warning") else None)
         s, t = await seconds(page), time.time()
         want = max(0, -(-(45 - (t - P.started_at)) // 1.5))
         check("auto: reopened late shows the same moment's number", abs(s - want) <= 1, (s, want, round(t - P.started_at, 1)))
@@ -89,6 +94,9 @@ async def main():
             diag = await page.evaluate("() => [document.visibilityState, document.hasFocus(), Math.round(performance.now()), (document.querySelector('[data-testid=\"get-ready-seconds\"]') || {}).innerText]")
             await page.screenshot(path=f"/tmp/get_ready_30_auto_fail_{WIDTH}.png")
             print("AUTO DIAG", diag, P.kinds(), round(time.time() - P.started_at, 1), flush=True)
+            print("AUTO REQUESTS", seen_req[-25:], flush=True)
+            print("AUTO FAILED", failed_req[-10:], flush=True)
+            print("AUTO CONSOLE", logs[-10:], flush=True)
         check("auto: the paper opens by itself at 45 s", opened_ok)
         opened = time.time()
         check("auto: the app sent begin once, about 45 s in, before the website's 60", P.count("begin") == 1 and opened - P.started_at < 52, (P.kinds(), round(opened - P.started_at, 1)))

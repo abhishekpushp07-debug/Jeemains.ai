@@ -122,12 +122,13 @@ export default function CatalogueRoute() {
 }
 
 function Catalogue() {
-  const { slug, kind, section = "" } = useLocalSearchParams<{ slug: string; kind: "mocks" | "chapters" | "history"; section?: string }>();
+  // subject: a Home story can open the chapter list on one subject (?subject=Chemistry); otherwise as before.
+  const { slug, kind, section = "", subject: asked } = useLocalSearchParams<{ slug: string; kind: "mocks" | "chapters" | "history"; section?: string; subject?: string }>();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { user } = useAuth();
   const memKey = `${user?.id}.${slug}.${kind}.${section}`;
-  const [subject, setSubject] = useState(remembered[memKey]?.subject ?? (kind === "chapters" ? "Physics" : ""));
+  const [subject, setSubject] = useState(kind === "chapters" && asked ? asked : remembered[memKey]?.subject ?? (kind === "chapters" ? "Physics" : ""));
   const [q, setQ] = useState(remembered[memKey]?.q ?? "");
   const [query, setQuery] = useState(q);
   const [page, setPage] = useState(1);

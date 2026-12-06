@@ -1,0 +1,40 @@
+# One-off (plan SC2): pictures for the three "Jaldi aa raha" stories (JEE Advanced, WBJEE, COMEDK), made with the
+# Gemini image playbook (integration_expert). Saves PNGs in /tmp/story_pics; they are then cropped and saved as small
+# webp files in frontend/assets/stories. Usage: EMERGENT_LLM_KEY=... python3 gen_story_pics.py [adv|wb|comedk ...]
+import asyncio, base64, os, sys, uuid
+from emergentintegrations.llm.chat import LlmChat, UserMessage
+
+COMMON = ("Premium cinematic digital illustration for a student exam-preparation app, wide 4:3 landscape. Rich colour, "
+          "soft volumetric light, gentle glow particles, calm and aspirational mood, clean composition with the main subject "
+          "in the lower two thirds and open sky above. Absolutely no text, no letters, no numbers, no logos, no signs, "
+          "no watermarks, no people's faces.")
+PROMPTS = {
+    "adv": "A grand Indian institute of technology campus at golden-hour dusk: a majestic red-brick and glass main building "
+           "with a central tower, a long still reflecting pool in front, rows of trees, small walking silhouettes far away, "
+           "deep indigo and warm amber sky. Feeling: the summit of engineering ambition. " + COMMON,
+    "wb": "Kolkata at sunrise: the great steel cantilever bridge over the Hooghly river, a small wooden boat on calm water, "
+          "soft mist, pink, coral and teal sky, faint blueprint-style engineering line drawings blended into the clouds. "
+          "Feeling: a fresh start in Bengal. " + COMMON,
+    "comedk": "Bengaluru at blue hour: a grand granite heritage government building with domes and columns in front, a "
+              "futuristic glowing tech-park skyline behind it, lush rain trees, violet and electric-blue city lights, "
+              "faint circuit-like light trails in the sky. Feeling: Karnataka's engineering future. " + COMMON,
+}
+
+async def make(key: str):
+    chat = LlmChat(api_key=os.environ["EMERGENT_LLM_KEY"], session_id=f"story-pic-{key}-{uuid.uuid4().hex[:8]}",
+                   system_message="You create beautiful illustrations.")
+    chat.with_model("gemini", "gemini-3.1-flash-image-preview").with_params(modalities=["image", "text"])
+    _text, images = await chat.send_message_multimodal_response(UserMessage(text=PROMPTS[key]))
+    if not images:
+        print(key, "no image"); return
+    os.makedirs("/tmp/story_pics", exist_ok=True)
+    path = f"/tmp/story_pics/{key}.png"
+    with open(path, "wb") as f:
+        f.write(base64.b64decode(images[0]["data"]))
+    print(key, "saved", path, images[0]["mime_type"], os.path.getsize(path), "bytes")
+
+async def main():
+    keys = sys.argv[1:] or list(PROMPTS)
+    await asyncio.gather(*(make(k) for k in keys))
+
+asyncio.run(main())

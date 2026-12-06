@@ -68,9 +68,14 @@ export async function catalogueAll(slug: string, kind: string, section: string, 
 
 /** The catalogue screen's own key, shared with Home's warm-up so the two never drift apart. */
 export const catalogueKey = (uid: string, path: string, whole: boolean) => `u.${uid}.${path}${whole ? "#all" : ""}`;
-/** The chapter-wise list the catalogue opens on first (Physics), read in Home's background lane so a tap shows it at once. */
-export function warmChapters(uid: string, slug: string, subject = "Physics") {
+/** One subject's chapter-wise list exactly as the catalogue reads it: its key and its read (Home warms it, Stories show it). */
+export function chaptersRead(uid: string, slug: string, subject = "Physics") {
   const whole = hasClasses(slug, subject);
   const path = cataloguePath(slug, "chapters", "", subject, "", 1);
-  prefetch(catalogueKey(uid, path, whole), (signal) => (whole ? catalogueAll(slug, "chapters", "", subject, "", signal) : api(path, { signal })));
+  return { key: catalogueKey(uid, path, whole), load: (signal: AbortSignal) => (whole ? catalogueAll(slug, "chapters", "", subject, "", signal) : api(path, { signal })) };
+}
+/** The chapter-wise list the catalogue opens on first (Physics), read in Home's background lane so a tap shows it at once. */
+export function warmChapters(uid: string, slug: string, subject = "Physics") {
+  const { key, load } = chaptersRead(uid, slug, subject);
+  prefetch(key, load);
 }
