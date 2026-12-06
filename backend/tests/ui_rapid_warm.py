@@ -103,10 +103,9 @@ async def device(pw, name):
         if warmed:
             ctx, page, errs, reqs = await open_dev(br, name, False)
             await page.goto(BASE + '/', wait_until='domcontentloaded'); await page.wait_for_timeout(5000)
-            card = page.get_by_test_id('landing-rapid-fire-card')
-            if await card.count():
-                await page.evaluate("() => document.querySelector('[data-testid=landing-rapid-fire-card] a[href^=\"https://jeelive-mobile\"]')?.dispatchEvent(new Event('touchstart', {bubbles: true}))")
-                await page.wait_for_timeout(300)
+            touched = await page.evaluate("() => { const a = document.querySelector('a[data-testid=landing-rapid-fire-card][href^=\"https://jeelive-mobile\"]'); if (!a) return false; a.dispatchEvent(new Event('touchstart', {bubbles: true})); return true; }")
+            await page.wait_for_timeout(300)
+            say(f'{name}: signed out, the landing Rapid Fire card is there and was touched', touched)
             say(f'{name}: signed out, no warm-up (even touching the Rapid Fire card)', await page.evaluate(WARM) == [], await page.evaluate(WARM))
             say(f'{name}: signed out, not one request to the app server', reqs == [], reqs[:4])
             await ctx.close()
@@ -120,6 +119,7 @@ async def sign_out_check(pw):
         ctx, page, errs, reqs = await open_dev(br, 'laptop', True)
         await home(page, 'header-rapid-fire')
         say('sign-out: warmed before signing out', len(await page.evaluate(WARM)) == 2, await page.evaluate(WARM))
+        await page.evaluate('() => { window.__samePage = 1; }')
         await page.get_by_test_id('app-header-profile-menu').click()
         await page.get_by_test_id('logout').click()
         await page.wait_for_timeout(1500)
@@ -127,11 +127,14 @@ async def sign_out_check(pw):
             await page.get_by_test_id('signout-draft-discard-button').click(); await page.wait_for_timeout(1500)
         await page.get_by_test_id('public-header-login-link').wait_for(timeout=20000)
         say('sign-out: the warm-up tags are gone', await page.evaluate(WARM) == [], await page.evaluate(WARM))
+        print('after sign-out the page is at', page.url.replace(BASE, ''))
+        await page.get_by_test_id('public-header-logo').click()  # in-app move to the landing page: same page, same warm-up state
+        play = page.locator('a[data-testid=landing-rapid-fire-card][href^="https://jeelive-mobile"]').first
+        await play.wait_for(timeout=20000)
+        say('sign-out: same page session kept (no reload) on the landing page', await page.evaluate('() => window.__samePage === 1'))
         await page.wait_for_timeout(8600)
-        play = page.locator('[data-testid=landing-rapid-fire-card] a[href^="https://jeelive-mobile"]')
-        if await play.count():
-            await play.first.hover(); await page.wait_for_timeout(400)
-        say('sign-out: hovering Rapid Fire afterwards warms nothing', await page.evaluate(WARM) == [], await page.evaluate(WARM))
+        await play.hover(); await page.wait_for_timeout(400)
+        say('sign-out: hovering the landing Rapid Fire card afterwards warms nothing', await page.evaluate(WARM) == [], await page.evaluate(WARM))
         say('sign-out: not one request to the app server', reqs == [], reqs[:4])
         say('sign-out: no page errors', not errs, errs[:3])
         await ctx.close()

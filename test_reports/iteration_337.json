@@ -1,0 +1,27 @@
+{
+  "summary": "Independent frontend walk of Phase 1 (header Rapid Fire at 768-1023 px + arena warm-up). New script /app/backend/tests/ui_rapid_mid_t1.py, with routing to the bridge on 127.0.0.1:8787 and the arena, Play and posthog stubbed. Results: 12/12 in part2 (signed-out landing on desktop and iPhone, iPhone warm-up, re-arm and 8 s throttle, iPhone QUIZ orb opening the arena in the same tab), 77/77 in main up to the sign-out step (desktop UA at 767/768/800/819/820/900/1023/1024/1440, old iPad webkit at 768 and 810, new iPad as Mac UA with 5 touch points at 834, Android tablet at 800x1280 and 1000x700, Android phone sideways at 851 and 915 plus upright 390, desktop 1280 warm-up, re-arm and throttle) and 3/5 in the separate sign-out walk. Both failed checks come from a sign-out redirect that existed before this change, not from Phase 1. Everything else matches the spec: icon only at 768-819 (icon 18 px, aria-label and title kept); label from 820 up; at 767 the nav is hidden; at every width the header heights match the hidden-button baseline, the 4 links are visible, nothing overlaps .header-actions and there is no sideways scroll. Desktop and iPad open the arena in the same tab with no target. Android tablet opens Play in a new tab with rel=noopener noreferrer. Android phone shows no header button. Warm-up adds exactly 2 tags (dns-prefetch + preconnect) on desktop, iPhone and new iPad, and 0 on Android phone, Android tablet and signed-out visitors. Re-arm swaps in 2 fresh tags after 8 s with no pile-up, and a repeat touch within 8 s changes nothing. Not one request went to jeelive-mobile.emergent.host except the deliberate clicks. After sign-out the tags are removed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Sign-out from /home (existed before this change, not Phase 1)", "issue": "After Sign out the page goes to '/' and then immediately to /login?next=%2Fhome, so the landing page is never reached. Navigation trail: /home -> POST /api/auth/logout 200 -> / -> /login?next=/home. Likely cause: logout() sets user=null while the Protected /home route is still mounted, so its <Navigate to='/login?next=...'> races nav('/') in Header.signOut. The Phase 1 diff does not touch signOut or Protected. Because of this, the check 'hover the landing Rapid Fire card after sign-out' could not be run on the landing page; it was only confirmed by reading the code (on=false makes connect() return).", "affected_selectors": ["logout", "landing-rapid-fire-card"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/ui_rapid_mid_t1.py"],
+  "action_items": [
+    "Optional, separate from Phase 1: decide whether signing out from a protected page should land on '/' (the owner's spec says the public page), then fix the race between Protected's Navigate and nav('/') in signOut, for example by navigating before clearing the user or making Protected ignore a sign-out in progress.",
+    "Optional: warmArena never resets 'last', and the load-time warm-up runs only once because hooked stays true. So signing out and back in within the same page load only warms on a hover or touch, not 1.5 s after sign-in. Probably acceptable; please confirm this is intended."
+  ],
+  "critical_code_review_comments": [
+    "rapidfire.css rule '.header-rapid-mid span{display:none}' also matches the preview's visual-editor wrapper spans (display:contents inline style). The inline style wins, so it does no harm, and production has no such wrappers.",
+    "HEADER_MID is computed once at module load from the UA. That is fine, because rotating the device does not change the UA."
+  ],
+  "updated_files": ["/app/backend/tests/ui_rapid_mid_t1.py"],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "92/94 checks pass; both failures are the earlier sign-out redirect, not Phase 1 (100% of Phase 1 checks)"},
+  "seed_data_creation": "None. Only the bridge's disposable sessions were used. The sign-out steps ended the 'hero', 'friend' and 'old' bridge sessions; hero died in the first main run, whose sign-out step then crashed, before part2 had run.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: PLAYWRIGHT_BROWSERS_PATH=/pw-browsers T1_KEY=<bridge key> python3 /app/backend/tests/ui_rapid_mid_t1.py [part2|signout]. With no argument it runs main, which ends with a sign-out that kills that session; 'part2' covers signed-out visitors and the iPhone; 'signout' is a standalone sign-out walk. Note that main still waits for pathname '/' after sign-out and times out because of the redirect race. In the preview, the visual-editor wrapper spans (display:contents) break naive 'a span' / nav.children measurements; the script works around this. Screenshots: /app/.screenshots/rapid_mid_ta/.",
+  "rca of the issue": "Sign-out redirect: Header.signOut awaits logout() (which clears the user) and then calls nav('/'). Protected (App.js line ~89) sees !user on the still-mounted /home route and renders Navigate to /login?next=/home, which ends up winning. This was not introduced by Phase 1."
+}

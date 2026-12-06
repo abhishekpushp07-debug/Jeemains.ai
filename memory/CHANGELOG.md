@@ -1,3 +1,10 @@
+## 2026-12-06: plan Phase 1 (owner: "Phle tum sb bna lo tb app se bnwaunga pipeline taki data mile tumko") on the PREVIEW (owner publishes)
+- Header "RAPID FIRE" now also at 768-1023 px: icon only 768-819, label from 820. iPad/laptop -> browser arena same tab; Android
+  tablet -> Google Play new tab; Android phone (upright or sideways) unchanged. Files: lib/rapidFire.js, components/Shared.js, rapidfire.css.
+- Warm-up: signed-in, not Android -> dns-prefetch + preconnect to the app's server after load / on hover or touch (no request, no data).
+- Note for the app team: /app/docs/app_reply_v8/MESSAGE_FOR_APP.md. Proof + findings: /app/memory/hc900/RAPID_FIRE_WEB.md.
+
+
 ## 2026-12-06: Safari-engine (iPhone / iPad / Mac Safari) check of the website + Rapid Fire on the PREVIEW (no app code changed)
 - WebKit installed for tests only. New walks: ui_rapid_ios 109/109, ui_ios_journeys 76/76, ui_arena_ios_live 12/12 (live app page,
   read-only); ui_rapid_web_t1 186/186 re-run after the <=360 px card CSS. Every bridge DB dropped.

@@ -1,5 +1,10 @@
+## 2026-12-06: plan Phase 1 DONE on the PREVIEW (owner publishes). Next (`/app/memory/hc900/RAPID_FIRE_WEB.md`):
+- Owner forwards /app/docs/app_reply_v8/MESSAGE_FOR_APP.md to the app team. Phase 2 (read-only checks of direct play, back link,
+  end card) ONLY after the app's changes are live. Phase 3 (Apple card wrap, Safari blur, real High Chance mocks, written AI Solution
+  sample, live test-pass door): each needs the owner's own plan. Owner decides: sign-out from /home lands on /login?next=%2Fhome.
+
 ## 2026-12-06: Safari-engine check DONE (preview). Owner decides on 4 small findings (`/app/memory/hc900/RAPID_FIRE_WEB.md`):
-- Rapid Fire in the header at 768-1023 px for non-Android only; Apple card text-wrap balance; optional lighter result blurs on Safari
+- Rapid Fire in the header at 768-1023 px (DONE in plan Phase 1 above); Apple card text-wrap balance; optional lighter result blurs on Safari
   (only if a real iPhone shows lag); app-team note: a "Back to jeelive.ai" link on the arena sign-in page.
 
 

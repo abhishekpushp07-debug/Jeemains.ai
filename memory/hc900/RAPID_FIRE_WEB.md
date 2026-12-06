@@ -51,11 +51,39 @@ browser Rapid Fire asks for mobile + PIN on its own page (`/api/arena/entry`) an
    ~11 backdrop blurs (a2 tiles, verdict, a2-bar) + header blur + drop-shadows. Same on the production build (not dev tooling). Real
    iPhones blur on the GPU, so the real effect is UNKNOWN. Probes: /root/p2/probe_ipad_result{3..7}.py.
 2. 768-1023 px (iPad portrait, small laptops): `.header-nav .header-rapid{display:none}` (app-theme.css:67, older CSS) so the main menu
-   has no Rapid Fire there (book 5.3 #2); For you item + Home card still carry it. A fix must stay non-Android (Android tablets as is).
+   has no Rapid Fire there (book 5.3 #2); For you item + Home card still carry it. DONE 2026-12-06 (plan Phase 1 below; the owner's
+   plan gives Android TABLETS the button too, to Google Play; Android phones unchanged).
 3. Apple card on iPhone: the title and line end with a lone "hai." (polish: text-wrap: balance on .apple-rapid-card).
 4. App side: the arena sign-in page has no link back to jeelive.ai (book 5.1 says Home in its bar after sign-in; not checkable here).
 
+## Plan Phase 1, 2026-12-06 (owner pasted plan/plan.md + "Phle tum sb bna lo tb app se bnwaunga pipeline taki data mile tumko")
+- Pocket A, header button at 768-1023 px. lib/rapidFire.js `HEADER_MID` = not (Android UA with "Mobile"); Shared.js HeaderNav adds
+  class `header-rapid-mid` when HEADER_MID and imports '../rapidfire.css' (was only imported by the Home/Landing card); rapidfire.css:
+  768-1023 show `.header-nav .header-rapid.header-rapid-mid` (beats app-theme.css:67, left as is); 768-819 icon only (span hidden,
+  padding 0 9px, img flex:none + max-width:none, else the icon collapses to 0 px). Measured first (/root/p2/probe_mid_fit.py): with
+  the label the nav grows 49 -> 70 px at 768-800; from 820 it fits (39 px spare). iPad/laptop -> arena same tab; Android tablet ->
+  Google Play new tab; Android phone upright or sideways (851/915 px) -> no header button, as before. 767 and 1024+ unchanged.
+- Pocket B, warm-up. lib/rapidFire.js `warmArena(signedIn)`, called from Header: useEffect(()=>{warmArena(!!user);},[user]). Not
+  Android + signed in: 1.5 s after load (and after every new sign-in) adds <link rel=dns-prefetch> + <link rel=preconnect> to
+  https://jeelive-mobile.emergent.host (data-rapid-warm); pointerover / touchstart / focusin on a Rapid Fire link re-warms, at most
+  once per 8 s, old tags removed; sign-out removes the tags and stops it. No request, no data. Benefit NOT measured (small).
+- Pocket C, note for the app team: /app/docs/app_reply_v8/MESSAGE_FOR_APP.md (Hinglish; no contact section, per the owner). Claims
+  only in the owner's plan (match-link-only browser play, direct entry = app's remaining work) are written as "owner ke mutabik".
+- Proof (disposable bridges, DBs dropped; arena + Play stubbed): tests/ui_rapid_mid.py via runners/rapid_mid_ui.sh 96/96 (15 setups);
+  tests/ui_rapid_warm.py via runners/rapid_warm_ui.sh 38/38; after both pockets: ui_rapid_web 81/81, ui_rapid_ios 111/111, ui_af314
+  80/80, ui_rapid260 16/16, ui_quiz313 17/17, ui_rapid_web_t1 188/188, ui_quiz_t1_313 47/48 (timing, below). Testing agent
+  iteration_337 (its walk tests/ui_rapid_mid_t1.py): 92/94, both misses = the sign-out redirect below; then its warm-up note fixed.
+- NOT checked: a real device; signing out and back in on the same page re-warming 1.5 s later (code reading only: `was` flag).
+- Findings (none acted on): (a) sign-out from /home lands on /login?next=%2Fhome, not / (Protected's Navigate races nav('/') in
+  Header.signOut; older than Phase 1; auth pocket, owner decides). (b) Minor test quirks, older tests left as is: ui_rapid260 "gem
+  stands out above the bottom bar" measures the SPINNING gem (fails near 90 deg; orb + upright gem identical with/without Phase 1
+  CSS, /root/p2/probe_gem2.py); ui_quiz_t1_313 "22.5 deg per 0.5s" has screenshots inside the sampling loop (first steps jitter,
+  later steps 22-23 deg exactly).
+- Next: Phase 2 only after the app team's changes are live (read-only checks). Phase 3 items each need the owner's own plan.
+
 ## WebKit test lessons (for later walks)
+- Playwright route handlers with two parameters get (route, request): never use `async def h(route, ctx=ctx)`.
+- Tests must REQUIRE the element they act on (a conditional `if count():` let a missing landing card pass silently, 6 Dec).
 - WebKit reports navigator.maxTouchPoints 0: new-iPad walks need the init script (5). Old iPad descriptors use the "iPad" UA.
 - Heavy pages paint at a few frames/s: Playwright's "stable" wait times out. Scroll with element.scrollIntoView, picture with
   page.screenshot(clip=box), give taps 60 s.

@@ -26,10 +26,11 @@ function connect(){
 }
 const intent=e=>{if(e.target?.closest?.(`a[href^="${ORIGIN}"]`))connect();};
 export function warmArena(signedIn){
-  on=IN_BROWSER&&signedIn;
-  if(!on){links.forEach(l=>l.remove());links=[];}
-  if(!on||hooked||typeof document==='undefined')return;hooked=true;
-  const later=()=>setTimeout(connect,1500);
+  const was=on;on=IN_BROWSER&&signedIn;
+  if(!on){links.forEach(l=>l.remove());links=[];return;}
+  if(was||typeof document==='undefined')return;
+  last=0;const later=()=>setTimeout(connect,1500);
   if(document.readyState==='complete')later();else window.addEventListener('load',later,{once:true});
+  if(hooked)return;hooked=true;
   for(const n of ['pointerover','touchstart','focusin'])document.addEventListener(n,intent,{capture:true,passive:true});
 }

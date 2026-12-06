@@ -8,6 +8,9 @@
 
 ## ALWAYS ON (owner, 2026-12-01): skills in /app/memory/skills/ — read /app/memory/skills/HERE.md first; follow lean-context/SKILL.md in every task (code does the bulk work, the chat sees only results). Owner's Tribe bundle, 108/108 files verified.
 
+## Status — 2026-12-06: plan Phase 1 (header Rapid Fire at 768-1023 px, warm-up, note for the app team) DONE on the PREVIEW, NOT deployed; app side next. Record: /app/memory/hc900/RAPID_FIRE_WEB.md.
+
+
 ## Status — 2026-12-05 (night): speed plan Phase 1 (owner: "Phase 1 poora abhi shuru karo", "Keys added, please continue.") DONE on the PREVIEW, NOT deployed; requirement: much faster loading (aim 5x, measured honestly) with nothing else changed, optional shared Upstash Redis with MongoDB fallback, and an honest 1 lakh capacity model. Record: /app/memory/hc900/SPEED_PHASE1.md.
 
 
