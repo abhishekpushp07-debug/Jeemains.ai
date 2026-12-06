@@ -20,12 +20,13 @@ MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHT
 IPAD = 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
 TAB = 'Mozilla/5.0 (Linux; Android 13; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
 PHONE = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36'
-# name: (engine, width, height, user agent, touch, expect) - expect: None = no header button, 'icon' / 'label' = shown that way
+# name: (engine, width, height, user agent, touch, expect) - expect: None = no header button, 'icon' / 'label' = shown that way,
+# 'orb' = desktop / laptop's QUIZ orb (owner, 6 Dec 2026: orb + QUIZ label; walked in detail by ui_header_orb.py)
 DEVICES = {
-    'laptop767': ('chromium', 767, 900, None, False, None), 'laptop768': ('chromium', 768, 900, None, False, 'icon'),
-    'laptop800': ('chromium', 800, 900, None, False, 'icon'), 'laptop819': ('chromium', 819, 900, None, False, 'icon'),
-    'laptop820': ('chromium', 820, 900, None, False, 'label'), 'laptop900': ('chromium', 900, 900, None, False, 'label'),
-    'laptop1023': ('chromium', 1023, 900, None, False, 'label'), 'laptop1024': ('chromium', 1024, 900, None, False, 'label'),
+    'laptop767': ('chromium', 767, 900, None, False, None), 'laptop768': ('chromium', 768, 900, None, False, 'orb'),
+    'laptop800': ('chromium', 800, 900, None, False, 'orb'), 'laptop819': ('chromium', 819, 900, None, False, 'orb'),
+    'laptop820': ('chromium', 820, 900, None, False, 'orb'), 'laptop900': ('chromium', 900, 900, None, False, 'orb'),
+    'laptop1023': ('chromium', 1023, 900, None, False, 'orb'), 'laptop1024': ('chromium', 1024, 900, None, False, 'orb'),
     'ipad_mini768': ('webkit', 768, 1024, IPAD, True, 'icon'), 'ipad_old810': ('webkit', 810, 1080, IPAD, True, 'icon'),
     'ipad_new834': ('webkit', 834, 1194, MAC, True, 'label'),
     'android_tab800': ('chromium', 800, 1280, TAB, True, 'icon'), 'android_tab1000': ('chromium', 1000, 700, TAB, True, 'label'),
@@ -87,7 +88,8 @@ async def walk(br, name):
         if expect is None:
             say(f'{name}: no header Rapid Fire, header as before', not s['mark'], s)
         else:
-            say(f'{name}: header Rapid Fire shows ({expect})', s['mark'] and s['label'] == (expect == 'label') and s['iconW'] >= 16, s)
+            say(f'{name}: header Rapid Fire shows ({expect})', s['mark'] and s['label'] == (expect != 'icon') and s['iconW'] >= 16
+                and (expect == 'orb') == (await T('header-quiz-orb').count() == 1), s)
             a = {k: await T('header-rapid-fire').get_attribute(k) for k in ('href', 'target', 'aria-label', 'title')}
             want = ({'href': PLAY, 'target': '_blank', 'aria-label': 'Rapid Fire: JEELIVE.AI app on Google Play', 'title': 'Rapid Fire · app on Google Play'}
                     if name in ANDROID else {'href': ARENA, 'target': None, 'aria-label': 'Rapid Fire: play in your browser', 'title': 'Rapid Fire · play in your browser'})

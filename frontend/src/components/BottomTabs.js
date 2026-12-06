@@ -13,7 +13,7 @@ const TABS=[
  {id:'mission',to:'/mission',label:'Mission',Icon:Compass,match:p=>p.startsWith('/mission')},
 ];
 
-export const RapidFireMark=({className='',testId,label='Rapid Fire',orb=false})=><a {...rapidLink()} title={rapidTitle()} className={'rapid-fire-mark '+className} data-testid={testId}>{orb?<i className="quiz-orb" aria-hidden="true" data-testid="bottom-tab-quiz-orb"><img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/></i>:<img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/>}<span>{label}</span></a>;
+export const RapidFireMark=({className='',testId,label='Rapid Fire',orb=false,orbId='bottom-tab-quiz-orb'})=><a {...rapidLink()} title={rapidTitle()} className={'rapid-fire-mark '+className} data-testid={testId}>{orb?<i className="quiz-orb" aria-hidden="true" data-testid={orbId}><img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/></i>:<img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/>}<span>{label}</span></a>;
 
 export const BottomTabs=({glimpse=false})=>{
  const {pathname}=useLocation();

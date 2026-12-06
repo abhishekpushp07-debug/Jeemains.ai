@@ -44,3 +44,18 @@
   .header-nav .header-rapid.header-rapid-mid img { flex:none; max-width:none; }
 }
 
+/* Header QUIZ orb (owner, 6 Dec 2026): desktop / laptop only (.header-rapid-orb, lib/rapidFire.js HEADER_ORB). The bottom bar's orb in
+   the top bar: the dark blue circle, the spinning glowing diamond and "QUIZ" exactly below, drawn inside the nav pill: a fixed 36px
+   box (under the pill's shortest link, 37px) with the orb + QUIZ centred in it, so pill and header heights never change. Tablets and
+   phones keep their button; the bottom bar's orb is untouched. */
+.header-nav .header-rapid.header-rapid-orb { flex-direction:column; justify-content:center; gap:3px; height:36px; padding:0 10px; color:#F5A524; }
+@media (min-width:768px) and (max-width:1023px) { .header-nav .header-rapid.header-rapid-orb { display:inline-flex; } }
+.header-nav .header-rapid.header-rapid-orb .quiz-orb { display:grid; place-items:center; width:32px; height:32px; flex:none; box-sizing:border-box; border-radius:50%; overflow:hidden;
+  background:radial-gradient(circle at 50% 42%,#173A9E 0%,#0C1E5E 58%,#06102F 100%); border:2px solid #4F74FF;
+  box-shadow:0 0 0 3px rgb(46 91 255 / .22),0 0 12px rgb(46 91 255 / .6),0 6px 14px rgb(0 0 0 / .22),inset 0 0 10px rgb(79 116 255 / .55); transition:transform .18s ease; }
+.header-nav .header-rapid.header-rapid-orb .quiz-orb img { width:15px; height:26px; max-width:none; filter:drop-shadow(0 0 3px rgb(150 185 255 / .85)); animation:quiz-spin 8s linear infinite; }
+.header-nav .header-rapid.header-rapid-orb span { flex:none; font-size:10px; line-height:10px; letter-spacing:.13em; color:#F7A928; text-shadow:0 0 2px rgb(255 196 92 / .9),0 0 9px rgb(255 122 0 / .6); }
+.header-nav .header-rapid.header-rapid-orb:hover .quiz-orb { transform:scale(1.06); }
+.header-nav .header-rapid.header-rapid-orb:active .quiz-orb { transform:scale(.94); }
+@media (prefers-reduced-motion:reduce) { .header-nav .header-rapid.header-rapid-orb .quiz-orb img { animation:none; } }
+

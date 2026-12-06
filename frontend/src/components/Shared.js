@@ -13,7 +13,7 @@ import { useAuth } from "../lib/auth";
 import { useTheme } from '../lib/theme';
 import { ThemeToggle } from './ThemeToggle';
 import { RapidFireMark } from './BottomTabs';
-import { HEADER_MID, warmArena } from '../lib/rapidFire';
+import { HEADER_MID, HEADER_ORB, warmArena } from '../lib/rapidFire';
 import '../rapidfire.css';
 import { useGlimpse } from '../lib/appFirst';
 import { leaving, stay } from '../lib/signOutHome';
@@ -42,7 +42,7 @@ const NAV=[
 ];
 const HeaderNav=()=>{
   const {pathname}=useLocation();
-  return <nav className="header-nav" aria-label="Main" data-testid="header-nav">{NAV.map(([to,label,id,match])=><Link key={to} to={to} className={match(pathname)?'is-active':''} aria-current={match(pathname)?'page':undefined} data-testid={id}>{label}</Link>)}<RapidFireMark className={'header-rapid'+(HEADER_MID?' header-rapid-mid':'')} testId="header-rapid-fire"/></nav>;
+  return <nav className="header-nav" aria-label="Main" data-testid="header-nav">{NAV.map(([to,label,id,match])=><Link key={to} to={to} className={match(pathname)?'is-active':''} aria-current={match(pathname)?'page':undefined} data-testid={id}>{label}</Link>)}{HEADER_ORB?<RapidFireMark className="header-rapid header-rapid-orb" testId="header-rapid-fire" label="Quiz" orb orbId="header-quiz-orb"/>:<RapidFireMark className={'header-rapid'+(HEADER_MID?' header-rapid-mid':'')} testId="header-rapid-fire"/>}</nav>;
 };
 export function Header() {
   const {user,logout}=useAuth();const nav=useNavigate();const loc=useLocation();const glimpse=useGlimpse();

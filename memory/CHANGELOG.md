@@ -834,3 +834,18 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
   - Browser ui_sol328 67/67 (desk/390/340).
   - Independent review `/app/test_reports/iteration_328.json`: 1 HIGH (manual submit near an old end time) and 5 minor, all fixed. Not fixed: the owner bank list slowness (P2).
 
+
+## 2026-12-06 - Header QUIZ orb (desktop / laptop only)
+- Owner: "Bilkul neeche wali patti jaisa" - on desktop / laptop the header's Rapid Fire item is now the bottom bar's orb (dark blue circle,
+  spinning glowing diamond, gold "QUIZ" exactly below), in the same place inside the nav pill. Tablets (iPad incl. iPadOS "Mac", Android
+  tablet, any width) keep today's RAPID FIRE button; phones unchanged (bottom bar orb untouched).
+- Code: lib/rapidFire.js `HEADER_ORB = !ANDROID && !APPLE` (device, not width: an iPad sideways is >1024px, an iPhone sideways >768px);
+  Shared.js HeaderNav picks the orb or the old button; BottomTabs.js RapidFireMark gained `orbId` (default keeps bottom-tab-quiz-orb);
+  rapidfire.css block "Header QUIZ orb": fixed 36px box (pill's shortest link is 37px below 1024px), orb 32px, gem 15x26, QUIZ 10px,
+  reduced-motion stops the spin. Link, title, aria-label, same tab - unchanged. New test ids: header-quiz-orb.
+- Tests: ui_header_orb.py 153/153 (laptop/desktop/1024/900/800/768/Mac Safari orb; iPads upright + sideways, Android tablet both ways,
+  iPhone sideways keep the old button; phones keep the bottom orb; header AND nav pill heights unchanged; one line; spin; reduced motion;
+  same-tab click). ui_rapid_mid 96/96 (desktop rows now expect 'orb'), rapid_web 81/81, rapid_ios 111/111, rapid_warm 38/38, quiz313 17/17.
+- Test kit fix: signin_walk_kit's `**/api/**` route aborted the app's /api/arena navigation -> now route.fallback(). Safari notices from the
+  pre-existing tribeapp.pro analytics (index.html since 2026-11-28) are noted as third-party, not app errors.
+

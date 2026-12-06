@@ -89,3 +89,9 @@ browser Rapid Fire asks for mobile + PIN on its own page (`/api/arena/entry`) an
   page.screenshot(clip=box), give taps 60 s.
 - Answer radios are 1 px inside label.answer-option: tap the tile's centre with page.touchscreen.tap (mouse.click on Mac).
 - Phones: the navigator (with player-submit-button) is folded; submit via player-next ... player-finish.
+
+## Header QUIZ orb (2026-12-06)
+- Desktop / laptop (HEADER_ORB = !ANDROID && !APPLE) show the bottom bar's orb + QUIZ in the header; all tablets/phones keep the old
+  button. Fixed 36px box so the nav pill (51px >=1024, 49px below) never grows. Walk: tests/ui_header_orb.py via runners/signin_ui.sh.
+- Measuring tip: dev build wraps text in extra spans (display:contents, 0x0 box). Measure a label with a Range over its text node.
+

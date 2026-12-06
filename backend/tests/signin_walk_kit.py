@@ -27,12 +27,20 @@ DEVICES = {
     'android_phone_side': ('chromium', 851, 393, PHONE, True),
     'android_tab': ('chromium', 800, 1280, TAB, True),
     'bot': ('chromium', 1280, 800, BOT, False),
+    'laptop_1024': ('chromium', 1024, 700, None, False),
+    'laptop_900': ('chromium', 900, 700, None, False),
+    'laptop_800': ('chromium', 800, 700, None, False),
+    'laptop_768': ('chromium', 768, 700, None, False),
+    'ipad_new_side': ('webkit', 1194, 834, MAC, True),
+    'ipad_old_side': ('webkit', 1024, 768, IPAD, True),
+    'android_tab_side': ('chromium', 1280, 800, TAB, True),
+    'iphone_side': ('webkit', 852, 393, IPHONE, True),
 }
 RESULT = []
 # The preview's CDN (Cloudflare) adds /cdn-cgi/challenge-platform/.../main.js to every full page load; it starts a blob: worker, and WebKit
 # reports that blob as a page error when the walk loads the next page mid-way (probe /root/p2/probe_blob.py, 6 Dec). Not the app's code:
 # counted apart and printed, never hidden; any other page error still fails.
-CDN_BLOB = re.compile(r'/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} due to access control checks\.?$')
+CDN_BLOB = re.compile(r'(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|tribeapp\.pro/api/collect/\S*) due to access control checks\.?$')
 
 
 def say(name, ok, detail=''):
@@ -50,7 +58,7 @@ def path_of(page):
 
 def no_errors(page, tag):
     if page.cdn:
-        print(f'NOTE {tag}: {len(page.cdn)} CDN blob notice(s) (Cloudflare challenge script, not the app):', page.cdn[0][-90:], flush=True)
+        print(f'NOTE {tag}: {len(page.cdn)} third-party notice(s) (Cloudflare challenge / tribeapp.pro analytics, not the app):', page.cdn[0][-90:], flush=True)
     say(tag + ': no page errors', not page.errs, page.errs)
 
 
@@ -65,8 +73,8 @@ async def open_dev(pw, name, switch=False):
 
     async def to_bridge(route):
         req = route.request
-        if not req.url.startswith(BASE):
-            return await route.abort()
+        if not req.url.startswith(BASE):  # e.g. the app's /api/arena: left to the stubs below
+            return await route.fallback()
         if req.url.split('?')[0].endswith('/api/app-first'):
             return await route.fulfill(status=200, content_type='application/json',
                                        body=json.dumps({'data': {'on': switch}, 'error': None, 'meta': {'api_version': '1', 'request_id': 'walk'}}))

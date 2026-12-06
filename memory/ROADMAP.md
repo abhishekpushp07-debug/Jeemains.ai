@@ -523,3 +523,11 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
 - P1: Phase 5 "Mere mocks aur ginti" screen (server door done, 31/31).
 - Later: website-to-app pack, Solution phases (not before Play Store build), Dumar cross.
 
+
+## Next (2026-12-06) — while the app team builds
+- Waiting on app: once they say ready -> on live, check website -> Rapid Fire on laptop + iPhone Safari (direct play, end card, Back to
+  website, speed). Dream/Mission preview 503 re-check then.
+- Small, owner's yes needed: Apple dialog word wrap; login PIN field 14px -> 16px (iPhone zoom); tribeapp.pro analytics blocked in
+  Safari tests (pre-existing, check its dashboard for Safari data).
+- Owner decisions: real High Chance mocks, AI Solution sample, live test-pass entry; 100k load test needs hosting + written approval.
+

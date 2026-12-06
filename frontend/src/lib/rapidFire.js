@@ -1,7 +1,7 @@
 // Rapid Fire on the website (owner, 5 Dec 2026): on a laptop, desktop, iPhone or iPad every Rapid Fire link opens the app's own
 // browser Rapid Fire in the same tab (app book Part 5: a plain link, no ticket, nothing of the session in it). Every Android phone
 // and tablet keeps Google Play exactly as before.
-import {ANDROID} from './appFirst';
+import {ANDROID,APPLE} from './appFirst';
 
 export const PLAY_STORE='https://play.google.com/store/apps/details?id=com.emergent.jeelivemobile.kt2g15';
 export const ARENA='https://jeelive-mobile.emergent.host/api/arena';
@@ -15,6 +15,8 @@ export const rapidTitle=()=>IN_BROWSER?'Rapid Fire · play in your browser':'Rap
 const ua=typeof navigator==='undefined'?'':navigator.userAgent||'';
 // Header Rapid Fire at 768-1023 px (owner, 6 Dec 2026): everyone except an Android phone (its browser says "Mobile"), upright or sideways
 export const HEADER_MID=!(ANDROID&&/Mobile/i.test(ua));
+// Header QUIZ orb (owner, 6 Dec 2026): a desktop / laptop browser only. Every iPhone, iPad (iPadOS's "Mac" too) and Android device keeps its button.
+export const HEADER_ORB=!ANDROID&&!APPLE;
 
 // Warm-up (owner, 6 Dec 2026): signed-in, not Android. Opens the connection to the app's server only (DNS + TLS): no request, no card, no data.
 const ORIGIN=new URL(ARENA).origin;

@@ -718,3 +718,7 @@ Owner: "Bnana hai tum phle bana lo complete pipeline but only for desktop and la
 ## 2026-12-06 — iPhone / iPad / Mac Safari check in Safari's engine (preview; no app code changed)
 Owner: "Mujhe iphone nahi hai. Cant you just build all phases but in small perfect pockets" -> chose "iPhone wali jaanch main khud karun"; plan Phase 1-5 approved ("Haan, isi tarah shuru karo"). Results and 4 open findings: `memory/hc900/RAPID_FIRE_WEB.md`.
 
+
+## 2026-12-06 — Header QUIZ orb on desktop / laptop (preview; the owner publishes)
+Owner: "rapid fire ka diamond ghumta hua exact niche quiz likha hua top bar me do" + "bas desktoo laptop pr upar dikhe ... Jha hai wha rhe hi" + "Bilkul neeche wali patti jaisa" + tablet: "Tablet par aaj wala button" ("Desktop laptop ka alag look hai mobile ka alag look hai"). Done: desktop/laptop header orb + QUIZ; tablets/phones unchanged. Details in CHANGELOG 2026-12-06.
+
