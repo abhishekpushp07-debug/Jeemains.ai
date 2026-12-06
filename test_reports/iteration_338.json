@@ -1,0 +1,39 @@
+{
+  "summary": "Frontend-only independent T1 walk (own script tests/ui_signin_t1.py, not E1's walks) of POCKET 1 (sign-out lands on '/') and POCKET 2 (homepage sign-in pop-up after 5 s). Browser /api was routed to the disposable bridge 127.0.0.1:8790 (tejas_isolated DB) via signin_walk_kit.open_dev. Nothing signed in on the preview DB. 107 checks were run and 105 passed. The 2 failures were mistakes in my own script and passed after I fixed it: the page-level '**/api/**' route also caught the arena URL https://jeelive-mobile.emergent.host/api/arena, and header-rapid-fire only shows for signed-in users. No product bugs. One minor UX edge case is noted below.",
+  "verified": [
+    "P1: sign-out lands on '/' (free-landing-page + public-header-login-link) and the URL never passes through /login or /owner-login. Checked from /home, /mission, /exams/jee-main/pyq and /rank (laptop Chromium), /profile and /jee-main/2027 (iPhone WebKit), and /home (iPad new WebKit).",
+    "P1 one-shot: after landing on '/', opening /home by SPA navigation or by reload goes to /login?next=%2Fhome (laptop, iPhone, iPad).",
+    "P1 draft dialog (Mac WebKit): Cancel keeps the student signed in on /profile; Keep lands on '/' and the draft key stays; Discard lands on '/' and the key is removed.",
+    "P1 unchanged paths: owner sign-out from /super-admin goes to /owner-login?next=... (laptop and Mac), with no pop-up there. Android phone with switch Off: sign-out goes to '/' with no pop-up. Android phone with switch On: sign-out goes to the glimpse /home (exam-home-page + glimpse-header-profile).",
+    "P2 timing: no pop-up at about 3 s, pop-up by about 5 s (desktop, iPhone, iPad old, iPhone SE, laptop). It also appears about 5 s after signing out on '/'. All 8 parts are present, the +91 prefix shows, and keyboard focus stays outside the card.",
+    "P2 layout: at width >= 768 it is a card 24 px from the right and bottom, 384 px wide (1920, 1280 and 768 px wide). At width < 768 it is a full-width bottom sheet (390 and 375 px). It fits the screen (top >= 0) with no sideways scroll. The background is opaque in light (#fff) and dark (rgb 20,20,28) theme. Input font sizes are 18 and 16 px. The page behind scrolls and the card stays.",
+    "P2 closing: ✕ closes it; Esc with focus inside closes it; a click on theme-toggle closes it and still changes the theme. It stays closed for the rest of that visit. It comes back 5 s after the homepage opens again (logo from /privacy, or reload), not sooner. Leaving '/' at 3 s means no pop-up on /privacy. No pop-up on /login, /signup or /forgot-pin.",
+    "P2 sign-in inside the card: a wrong PIN (used once, on phone[1]) shows request-error containing 'incorrect' and the card stays. The correct PIN goes to /home signed in and the card is gone. A signed-in visitor on '/' gets no pop-up. Sign up goes to /signup ('Create your student account.'). Forgot PIN goes to /forgot-pin ('Set a new PIN.').",
+    "P2 never shown: Android phone with switch Off and On, Android phone landscape 851x393, Android tablet with switch Off and On, and Googlebot.",
+    "P2 iPhone with switch On: with the pop-up open, tapping landing-play-badge closes the pop-up and opens apple-rapid-card; apple-rapid-close closes it.",
+    "Regression: at 900 px, landing-rapid-fire-card (signed out) and header-rapid-fire (signed in) both open the browser arena (stubbed). No app page errors anywhere; only the known Cloudflare blob notices on WebKit."
+  ],
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SignInNudge", "issue": "Minor edge case: after closing the pop-up on '/', clicking the header logo while already on '/' does not bring it back, because Landing does not remount. It does come back after a reload, or when '/' is reached from another page. The owner said 'comes back EVERY time the homepage opens', so decide whether a same-page logo click counts.", "selector": "[data-testid=public-header-logo]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Homepage pop-up (all sizes)", "issues": ["The privacy note (10px) and the 'Outside India?' helper (about 9-10px) are very small to read, especially on the iPhone sheet. Consider 11-12px.", "On iPhone 390x844 the sheet covers about 66% of the screen. This matches the request, but it is a large first impression."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/ui_signin_t1.py"],
+  "action_items": ["Optional: decide whether clicking public-header-logo while already on '/' should restart the 5 s pop-up (e.g. key SignInNudge on location.key).", "Optional: raise the 10px text in signinpop.css (.sp-note and the helper small text)."],
+  "critical_code_review_comments": [
+    "signOutHome.js keeps its state in a module variable (leaving/stay). It is cleared only when '/' renders a Header or a user is set. It is safe because the match is on the exact path and search, but it is never cleared if logout() throws after nav. That path is covered by the stay() in the catch.",
+    "SignInPop uses a capture-phase pointerdown listener to close on outside taps. The tap's own action still runs, which is correct. Keyboard-only users can close it only with Esc after focusing inside it (by design: it does not steal focus).",
+    "ANDROID and BOT are read once from the user agent at module load, so the pop-up is never shown on Android or to bots, as required."
+  ],
+  "updated_files": ["/app/backend/tests/ui_signin_t1.py"],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "100% of app checks (105 of 107 at first; the 2 failures were my script's mistakes and passed after the fix)"},
+  "seed_data_creation": "None. Only the bridge's TEST students and owner were used, in the bridge's disposable DB. Wrong PIN used once, on phone[1].",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && BRIDGE_OUT=<bridge dir> BRIDGE_PORT=8790 PLAYWRIGHT_BROWSERS_PATH=/pw-browsers python tests/ui_signin_t1.py [a|b|c|r|all]. Groups: a = sign-out / draft, b = pop-up layout and closing, c = sign-in in the pop-up, never-shown devices, owner and Apple card, r = Rapid Fire. Pitfall: the kit's page-level '**/api/**' route aborts the arena URL (it contains /api/), so add a page-level route for jeelive-mobile. header-rapid-fire exists only for signed-in users or the glimpse."
+}

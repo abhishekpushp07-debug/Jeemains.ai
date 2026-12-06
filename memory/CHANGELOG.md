@@ -1,3 +1,12 @@
+## 2026-12-06: sign-out lands on the homepage + homepage sign-in pop-up, on the PREVIEW (owner publishes)
+- Sign-out from any page -> '/' (was /login?next=... on every device: React Router 7 transition race). Staff pages keep the owner
+  login; Android glimpse (switch On) as before. Files: lib/signOutHome.js (new), components/Shared.js Header, App.js Protected (1 line).
+- Not Android / not bots, signed out: 5 s after the homepage opens a sign-in card (right; phones: bottom sheet) with mobile + PIN
+  (same POST /auth/phone), Forgot PIN, Sign up; ✕ / Esc / a tap elsewhere closes it; back on every opening of the homepage.
+  Files: components/home/SignInNudge.js, SignInPop.js (lazy, 1.7 KB gzip), signinpop.css; lib/appFirst.js exports BOT; Landing.js 1 line.
+- Proof: ui_signout_home 105/105, ui_signin_pop 295/295, testing agent iteration_338 (no product bugs). Record: /app/memory/hc900/SIGNIN_POP.md.
+
+
 ## 2026-12-06: plan Phase 1 (owner: "Phle tum sb bna lo tb app se bnwaunga pipeline taki data mile tumko") on the PREVIEW (owner publishes)
 - Header "RAPID FIRE" now also at 768-1023 px: icon only 768-819, label from 820. iPad/laptop -> browser arena same tab; Android
   tablet -> Google Play new tab; Android phone (upright or sideways) unchanged. Files: lib/rapidFire.js, components/Shared.js, rapidfire.css.

@@ -17,7 +17,8 @@
 .sp-new { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); font-size:13px; font-weight:600; color:var(--text-muted); }
 .sp .sp-signup { border-radius:999px; font-weight:700; gap:6px; transition:background-color .18s ease,color .18s ease,border-color .18s ease; }
 .sp .sp-signup:hover { background:var(--brand-soft); color:var(--brand-text); border-color:var(--brand-line); }
-.sp-note { font-size:10px; line-height:1.7; color:var(--text-muted); margin:12px 0 0; }
+.sp-note { font-size:11px; line-height:1.65; color:var(--text-muted); margin:12px 0 0; }
+.sp .field small { font-size:11px; }
 .sp-note a { text-decoration:underline; }
 @media (max-width:767px) {
  .sp { left:0; right:0; bottom:0; width:auto; max-height:88dvh; border-radius:22px 22px 0 0; border-bottom:0; padding:20px 18px calc(14px + env(safe-area-inset-bottom)); }
