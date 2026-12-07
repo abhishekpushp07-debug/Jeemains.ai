@@ -1,3 +1,12 @@
+## 2026-12-08 (IST night): app team report (owner pasted). Guest play built on the APP PREVIEW only (not published): browser arena
+opens as "Guest N" with no PIN screen; native sign-in screen has a QUIZ button; Guest N permanent/never reused; 60 new guests/network/hour;
+guests excluded from Friends, gangs, inbox, duel code, Dream, Mission, notifications; open Cups + Store allowed (ask: no prizes / no real money
+for guests, point 16); sign-up nudge on the result screen (exact words of point 17 not confirmed). Website silent login NOT built: the v2
+contract was not on GitHub (they saw main 5aa6231 = 7 Dec 07:40 UTC; our contract commit d78f6c8 is 09:36 UTC, after it) -> owner must
+"Save to GitHub" from this website job (or paste the file to them). Their note for us: docs/app_reply_rf_v2/MESSAGE_FOR_WEBSITE.md in THEIR
+repo (not here). Website switch stays Off. Four missing Rapid Fire pictures (spark, friends, coins, trophy) are in the app's storage; the
+website never references or touches them.
+
 ## 2026-12-07: Rapid Fire no sign-in wall, Phase 1 website half DONE on the PREVIEW (owner publishes; dormant). Next:
 - Owner forwards docs/app_reply_rf_v2/MESSAGE_FOR_APP.md to the app team. Owner turns Super Admin "Rapid Fire: ek hi sign-in" On ONLY
   after their LIVE reply with real laptop + iPhone Safari TEST results (point 18). Phase 2 (native "Continue with JEELIVE.AI") and
