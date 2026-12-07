@@ -121,7 +121,7 @@ function shell(p) {
   h.push(`<section class="seo-section seo-more card"><h2>More free practice</h2>${hubs(p)}${badge}</section>`);
   const logo = `<a class="logo simple-brand official-brand" href="/" aria-label="JEELIVE.AI home"><img class="official-logo seo-logo-l" src="/brand/jeelive-vector-light.svg" alt="JEELIVE.AI — Score 200+ with AI" width="1415" height="565"/><img class="official-logo seo-logo-d" src="/brand/jeelive-vector.svg" alt="" width="1415" height="565"/></a>`;
   return `<div id="seo-shell" data-seo-static="${esc(p.path)}"><header class="site-header simple-header"><div class="container header-inner">${logo}</div></header>`
-    + `<main><div class="container page seo-page">${h.join('')}</div></main></div>`;
+    + `<main><div class="container page seo-page${p.class ? ' ' + esc(p.class) : ''}">${h.join('')}</div></main></div>`;
 }
 
 // a page with its own screen: plain text for crawlers without JavaScript, hidden as soon as JavaScript runs

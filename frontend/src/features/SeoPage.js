@@ -62,7 +62,7 @@ export default function SeoPage() {
   useLayoutEffect(() => { if (p) document.getElementById('seo-shell')?.remove(); }, [p]);
   if (!S) return <Loading text="Loading…"/>;
   if (!p) return null;
-  return <div className="container page seo-page" data-testid="seo-page">
+  return <div className={'container page seo-page' + (p.class ? ' ' + p.class : '')} data-testid="seo-page">
     <Crumbs crumbs={p.crumbs}/>
     <header className="seo-hero">{p.kicker && <span className="eyebrow" data-testid="seo-kicker">{p.kicker}</span>}
       <h1 data-testid="seo-h1">{p.h1}</h1>{(p.intro || []).map(t => <p key={t}>{t}</p>)}

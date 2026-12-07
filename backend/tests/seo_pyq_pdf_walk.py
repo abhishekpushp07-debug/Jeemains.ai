@@ -56,6 +56,13 @@ async def walk(br, label, kw, real_pdf=False):
     vis = await page.evaluate("""() => ({root: getComputedStyle(document.getElementById('root')).display,
       print: getComputedStyle(document.getElementById('pyq-print')).display})""")
     check(f'{label}: in print only the paper shows (the site is hidden)', vis == {'root': 'none', 'print': 'block'}, vis)
+    brk = await page.evaluate("""() => { const q = document.querySelector('#pyq-print .pp-q'), s = getComputedStyle;
+      return {q: s(q).breakInside, h2: s(q.querySelector('h2')).breakAfter, stem: s(q.querySelector(':scope > div')).breakInside,
+              step: s(q.querySelector('.pp-steps li')).breakInside}; }""")
+    check(f'{label}: a long question may go on to the next page, each part stays whole', brk['q'] == 'auto' and brk['h2'] in ('avoid', 'avoid-page')
+          and brk['stem'] == 'avoid' and brk['step'] == 'avoid', brk)
+    ls = await page.evaluate("() => [...document.querySelectorAll('#pyq-print h1, #pyq-print h2')].slice(0, 3).map(h => getComputedStyle(h).letterSpacing)")
+    check(f'{label}: PDF headings are not squeezed', ls and all(x == 'normal' for x in ls), ls)
     await page.emulate_media(media='screen')
     hidden = await page.evaluate("() => getComputedStyle(document.getElementById('pyq-print')).display")
     check(f'{label}: on screen the print copy is never seen', hidden == 'none', hidden)

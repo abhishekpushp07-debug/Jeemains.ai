@@ -41,6 +41,9 @@ check('built q2: the report line sits outside the folded solution (always visibl
 check('built q2: How we check solutions link + in Keep practising', 'href="/how-we-check" data-testid="pyq-how-we-check"' in q and '>How we check every PYQ solution</a>' in q)
 for p in ('/jee-main/pyq/2025-jan-22-shift-1', '/jee-main/pyq/mathematics', '/jee-main/pyq/mathematics/test-chapter-a', '/jee-main/pyq/2025'):
     check(f'built {p}: links How we check', 'href="/how-we-check"' in (BUILD / (p.strip('/') + '.html')).read_text())
+check('built /how-we-check carries its own look class (seo-trust)', '<div class="container page seo-page seo-trust">' in t)
+other = (BUILD / 'jee-main/free-mock-tests.html').read_text()
+check('built /jee-main/free-mock-tests is unchanged (no extra class)', '<div class="container page seo-page">' in other and 'seo-trust' not in other)
 
 
 async def browser():
@@ -63,6 +66,15 @@ async def browser():
                   and await pg.get_by_test_id('seo-h1').inner_text() == 'How we check every PYQ solution' and 'How We Check' in await pg.title(), pg.url)
             canon = await pg.evaluate("() => (document.querySelector('link[rel=canonical]') || {}).href")
             check(f'{kind}: canonical follows', (canon or '').endswith('/how-we-check'), canon)
+            spacing = "() => [...document.querySelectorAll('[data-testid=seo-page] .seo-section h2')].map(h => getComputedStyle(h).letterSpacing)"
+            ls = await pg.evaluate(spacing)
+            check(f'{kind}: /how-we-check card headings are not squeezed (-0.2px, was -1.8px)', ls and all(x == '-0.2px' for x in ls), ls)
+            await pg.goto(BASE + '/jee-main/free-mock-tests', wait_until='domcontentloaded')
+            await pg.get_by_test_id('seo-h1').wait_for(timeout=30000)
+            ls = await pg.evaluate(spacing)
+            check(f'{kind}: other Google pages keep their headings exactly as before (-1.8px)', ls and all(x == '-1.8px' for x in ls), ls)
+            await pg.go_back()
+            await pg.get_by_test_id('seo-h1').wait_for(timeout=30000)
             if kind == 'iphone390':
                 sw = await pg.evaluate('() => document.documentElement.scrollWidth - window.innerWidth')
                 check(f'{kind}: no sideways scroll on /how-we-check', sw <= 1, sw)

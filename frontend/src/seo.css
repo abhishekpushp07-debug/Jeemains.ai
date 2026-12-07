@@ -10,6 +10,7 @@
 .seo-cta { display:flex; flex-wrap:wrap; gap:var(--space-3); margin-top:var(--space-5); }
 .seo-section { padding:var(--space-6); margin-bottom:var(--space-5); border-radius:var(--radius-lg,18px); }
 .seo-section h2 { font-size:1.25rem; margin:0 0 var(--space-3); }
+.seo-trust .seo-section h2 { letter-spacing:-.01em; } /* /how-we-check only: the site-wide h1,h2 -1.8px is for big headings */
 .seo-section p { line-height:1.7; margin:0 0 var(--space-3); }
 .seo-list { margin:0; padding-left:1.2em; line-height:1.8; }
 .seo-list-cols { columns:2 260px; column-gap:var(--space-6); }
@@ -96,8 +97,12 @@
   body.pyq-printing #pyq-print { display:block; color:#000; background:#fff; font-size:11pt; line-height:1.5; }
   .pyq-print .pp-head { margin:0 0 14pt; border-bottom:2px solid #000; }
   .pyq-print .pp-head h1 { font-size:16pt; margin:0 0 4pt; }
-  .pyq-print .pp-q { break-inside:avoid; page-break-inside:avoid; margin:0 0 12pt; padding:0 0 10pt; border-bottom:1px solid #bbb; }
-  .pyq-print .pp-q h2 { font-size:12pt; margin:0 0 4pt; }
+  .pyq-print h1, .pyq-print h2 { letter-spacing:normal; }
+  .pyq-print .pp-q { margin:0 0 12pt; padding:0 0 10pt; border-bottom:1px solid #bbb; }
+  .pyq-print .pp-q h2 { font-size:12pt; margin:0 0 4pt; break-after:avoid; page-break-after:avoid; }
+  /* a long question may carry on to the next page (no half-empty page); each part of it stays whole */
+  .pyq-print .pp-q > div, .pyq-print .pp-q > p, .pyq-print .pp-q img, .pyq-print .pp-opts, .pyq-print .pp-steps li { break-inside:avoid; page-break-inside:avoid; }
+  .pyq-print p, .pyq-print li { orphans:3; widows:3; }
   .pyq-print .pp-opts { list-style:none; padding-left:0; margin:4pt 0; }
   .pyq-print .pp-steps { list-style:decimal; padding-left:18pt; margin:4pt 0 0; }
   .pyq-print img { max-width:100%; max-height:9cm; }

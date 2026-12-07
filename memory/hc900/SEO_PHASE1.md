@@ -87,6 +87,13 @@ pockets 1-5 + 6a code (switches Off, so 0 PYQ pages). Owner questions still open
    /login?next=<paper page>. Signed in: label "Save as PDF"; click builds #pyq-print (src/seo/pyqPrint.js + pyqMarkup printOf: every
    public question, options (A)-(D), figure description + printed picture when the question has a figure, answer key, steps) and
    calls window.print(); print CSS hides the site; removed on afterprint. No server PDF, no cost. Test tests/seo_pyq_pdf_walk.py.
+12. DONE (7 Dec, preview) the two cosmetic points the owner asked to fix: /how-we-check card headings were squeezed by the site-wide
+   `h1, h2 { letter-spacing:-1.8px }` -> pages.json "class": "seo-trust" (SeoPage + prerender add it) and `.seo-trust .seo-section h2
+   { letter-spacing:-.01em }` (other Google pages untouched, tested). PDF: .pp-q may break across pages (h2 kept with its text; stem,
+   options, picture, each step stay whole; orphans/widows 3), PDF h1/h2 letter-spacing normal. Tests trust 34/34, pdf walk 30/30.
+   LIVE 7 Dec ~13:15 IST: owner switched Google pages On; /api/public/pyq on=true, 1 paper (2026-jan-28-shift-2, 46/75 ready); the live
+   sitemap still has 0 PYQ (66 URLs) until the next publish rebuilds the static pages. IndexNow key file live 200, cron route live (401).
+
 
 ## Owner steps to make pages appear on live
 - Publish (code). Then Super Admin home › "Google pages: JEE Main PYQ" › both On. Then publish again (pages are built at publish).
