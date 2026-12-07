@@ -50,6 +50,11 @@ async def main():
     check('preview never sends', r['status'].startswith('Preview') and WORLD['posts'] == [], (r, WORLD['posts']))
     st = (await own.get('/api/admin/seo/indexnow')).json()
     check('preview: state says live False', st['live'] is False, st)
+    for odd in ('', 'https://jeelive.ai.evil.com', 'http://localhost:3000', 'https://evil.example'):
+        os.environ['FRONTEND_URL'] = odd
+        check(f'fail closed: {odd or "no FRONTEND_URL"} never sends', X.live() is False)
+    os.environ['FRONTEND_URL'] = 'https://jee-mock-tests-9.emergent.host'
+    check('the emergent.host deploy address counts as live', X.live() is True)
 
     os.environ['FRONTEND_URL'] = 'https://jeelive.ai'
     rows = [('https://jeelive.ai/', '2026-12-07'), ('https://jeelive.ai/jee-main/pyq/2025-jan-22-shift-1/q1', '2026-12-07'),
@@ -88,6 +93,8 @@ async def main():
     os.environ['WEBHOOK_CRON_SECRET'] = 'test-cron-secret-0123456789abcdef-xyz'
     env = {'event': 'schedule.triggered', 'run_id': 'run-1', 'data': None}
     check('cron: no auth 401', (await anon.post('/api/cron/indexnow', json=env)).status_code == 401)
+    check('cron: no auth + empty body still 401', (await anon.post('/api/cron/indexnow', json={})).status_code == 401)
+    check('cron: no auth + not JSON still 401', (await anon.post('/api/cron/indexnow', content=b'x', headers={'Content-Type': 'application/json'})).status_code == 401)
     check('cron: wrong auth 401', (await anon.post('/api/cron/indexnow', json=env, headers={'Authorization': 'Bearer nope'})).status_code == 401)
     auth = {'Authorization': 'Bearer ' + os.environ['WEBHOOK_CRON_SECRET'], 'X-Webhook-Id': 'run-1'}
     check('cron: bad envelope 400', (await anon.post('/api/cron/indexnow', json={'event': 'x'}, headers={'Authorization': auth['Authorization']})).status_code in (400, 422))

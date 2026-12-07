@@ -14,9 +14,9 @@ from .db import now
 
 router = APIRouter(prefix='/api', tags=['SEO search students'])
 CONTRACTS = {'seo_students.search_students': ('owner_only_search_students_counts', 'normal', 'read')}
-ENGINES = [('Google', re.compile(r'(^|\.)google\.|googlequicksearchbox')), ('Bing', re.compile(r'(^|\.)bing\.com$')),
-           ('DuckDuckGo', re.compile(r'(^|\.)duckduckgo\.com$')), ('Yahoo', re.compile(r'(^|\.)yahoo\.')),
-           ('Other search', re.compile(r'(^|\.)(yandex|ecosia|baidu|search\.brave|startpage|qwant)\.'))]
+ENGINES = [('Google', re.compile(r'^(www\.)?google\.[a-z]{2,3}(\.[a-z]{2})?$|googlequicksearchbox')), ('Bing', re.compile(r'(^|\.)bing\.com$')),
+           ('DuckDuckGo', re.compile(r'(^|\.)duckduckgo\.com$')), ('Yahoo', re.compile(r'(^|\.)search\.yahoo\.[a-z]{2,3}(\.[a-z]{2})?$')),
+           ('Other search', re.compile(r'^(www\.)?(yandex\.[a-z]{2,3}|ecosia\.org|baidu\.com|search\.brave\.com|startpage\.com|qwant\.com)$'))]
 KINDS = [('PYQ question', re.compile(r'^/jee-main/pyq/20\d\d-[a-z0-9-]+/q\d+$')), ('PYQ paper', re.compile(r'^/jee-main/pyq/20\d\d-[a-z0-9-]+$')),
          ('PYQ list', re.compile(r'^/jee-main/pyq(/20\d\d)?$')), ('PYQ chapter', re.compile(r'^/jee-main/pyq/(physics|chemistry|mathematics)(/[a-z0-9-]+)?$')),
          ('Guide', re.compile(r'^/guides(/|$)')), ('Home', re.compile(r'^/$'))]
@@ -27,6 +27,7 @@ def engine(host):
 
 
 def kind(path):
+    path = path[:-1] if path and len(path) > 1 and path.endswith('/') else path
     return next((name for name, rx in KINDS if path and rx.match(path)), 'Other pages' if path else 'Unknown')
 
 

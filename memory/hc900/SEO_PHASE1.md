@@ -69,10 +69,11 @@ pockets 1-5 + 6a code (switches Off, so 0 PYQ pages). Owner questions still open
    Regressions 7 Dec: build check 164/164 (sitemap now 26, originals 15), try 37/37, invite 25/25, pyq_walk 39/39, adv walk 46/46,
    adversarial API 51/51, seo_pyq_api 32/32.
 9. DONE (7 Dec, preview) IndexNow: tejas/seo_indexnow.py. Key file frontend/public/a32d1aaef965f4a45233cd0c11928cf1.txt (public by
-   design). Cron 'seo-indexnow' (.emergent/crons.yml, "17 * * * *" Asia/Kolkata) -> POST /api/cron/indexnow (WEBHOOK_CRON_SECRET,
+   design). Cron 'seo-indexnow' (.emergent/crons.yml, "7 * * * *" Asia/Kolkata) -> POST /api/cron/indexnow (WEBHOOK_CRON_SECRET,
    receipt 'indexnow:<run_id>' in tejas_cron_receipts) reads the LIVE https://jeelive.ai/sitemap.xml and sends only new/changed
-   (url|lastmod) jeelive.ai addresses to api.indexnow.org; remembered only after 200/202 (tejas_site_flags 'indexnow'). Preview never
-   sends (FRONTEND_URL contains preview.emergentagent.com). Super Admin Google-pages card shows the last send + "Abhi bhejo"
+   (url|lastmod) jeelive.ai addresses to api.indexnow.org; remembered only after 200/202 (tejas_site_flags 'indexnow'). Sends ONLY
+   when FRONTEND_URL host is jeelive.ai / www.jeelive.ai / *.emergent.host (fail closed; preview never). The cron secret is checked
+   before the body (http_limits CRON_KEYS). Super Admin Google-pages card shows the last send + "Abhi bhejo"
    (GET/POST /api/admin/seo/indexnow, owner, audited). Google ignores IndexNow (it reads the sitemap). Test tests/seo_indexnow_api.py
    22/22 (fake sitemap + fake IndexNow, nothing leaves the machine). robots.txt already allows every bot incl. AI search: unchanged.
    One sitemap is enough (<50,000 URLs): no split. Google verification meta already live; Bing: owner imports the site from Search

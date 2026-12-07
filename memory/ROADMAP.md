@@ -528,8 +528,9 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
 - App's rf v1 reply received 6 Dec (memory/APP_RF_V1_REPLY_2026-12-06.md; our answer docs/app_reply_rf_v1/MESSAGE_FOR_APP.md).
   App LIVE 7 Dec 01:28 IST; website published + live-checked 7 Dec. R1-R3 done and live. R4 DONE 7 Dec 11:19 IST (signed in on live:
   /api/dream 200, /api/mission/me 200). R5 real iPhone Safari + real laptop game is the owner's (no real device here).
-- SEO PAUSED 7 Dec by the owner ("seo ko thoda memory me rakhte hain, sham me karenge"): resume with pocket 6b; two owner answers
-  pending (whose solution pictures are in the PYQ folder; one-paper AI reading trial yes/no). Details hc900/SEO_PHASE1.md.
+- SEO resumed 7 Dec (owner: full authority, never stop). Pockets 6b, 6c, 7, 8, 9, 10, 11 DONE on the PREVIEW (not yet published);
+  independent test iteration_340, hardening applied. Two owner answers still open (whose solution pictures are in the PYQ folder;
+  one-paper AI reading trial yes/no). Details hc900/SEO_PHASE1.md.
   R2 card line DONE on preview; R3 keep https://jeelive.ai/. Waiting on app: one-line "LIVE" + time, and their TEST account (via owner).
   Then: R4 signed-in Dream/Mission status codes on live + R5 one full game on a real iPhone Safari and a real laptop (end card, Back).
 - DONE 2026-12-06: Apple card even lines; login PIN boxes 16px. Still owner's call: tribeapp.pro analytics blocked in
@@ -538,8 +539,8 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
   NEXT (owner queued these two on 6 Dec, after the app's rf v1 work): "Try It Free" (tap an option on each PYQ page, see right/wrong
   before the solution opens) and "Chapter PYQ Pages" (chapter-wise PYQ pages + weightage table from Matched's saved chapter tags).
   6a "Try It Free" DONE on preview 6 Dec (tap an option / type a number -> right or wrong, then the solution opens).
-  Then, one pocket at a time: 6b student data strip, 6c sign-up card after 3 tries; 7 chapter-wise PYQ pages; 8 trust pages + Report a mistake; 11 paper PDF after sign-in; 9 Search Console /
-  Bing codes (owner gives) + IndexNow + robots AI bots; 10 "Search se students" card. See hc900/SEO_PHASE1.md.
+  6b-11 DONE on preview 7 Dec. NEXT: owner publishes; then Super Admin › Google pages On + publish again; pages grow only as
+  Matched reads more papers (owner's AI choice, costs money). Bing: import the site from Search Console in Bing Webmaster Tools.
 
 - Owner decisions: real High Chance mocks, AI Solution sample, live test-pass entry; 100k load test needs hosting + written approval.
 

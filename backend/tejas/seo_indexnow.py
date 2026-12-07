@@ -6,6 +6,7 @@ import os
 import re
 import secrets
 from html import unescape
+from urllib.parse import urlsplit
 
 import httpx
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
@@ -26,7 +27,9 @@ flags = db.tejas_site_flags
 
 
 def live():
-    return 'preview.emergentagent.com' not in os.environ.get('FRONTEND_URL', '')
+    """Fail closed: only the live site's own address (jeelive.ai or its emergent.host deploy) sends; preview and anything else never."""
+    host = (urlsplit(os.environ.get('FRONTEND_URL', '')).hostname or '').lower()
+    return host in (HOST, 'www.' + HOST) or host.endswith('.emergent.host')
 
 
 async def _note(status, **more):

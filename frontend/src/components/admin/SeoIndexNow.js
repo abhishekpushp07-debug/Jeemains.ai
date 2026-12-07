@@ -8,11 +8,11 @@ import {Button} from '../ui/button';
 const when=t=>t?new Date(t*1000).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
 
 export function SeoIndexNow(){
- const [d,setD]=useState(null),[busy,setBusy]=useState(false);
- const load=()=>api('/admin/seo/indexnow',{cache:'no-store'}).then(setD).catch(()=>setD(null));
+ const [d,setD]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const load=()=>api('/admin/seo/indexnow',{cache:'no-store'}).then(r=>{setD(r);setError('');}).catch(e=>setError(e.message));
  useEffect(()=>{load();},[]);
  async function go(){setBusy(true);try{const r=await post('/admin/seo/indexnow');toast.success(r.status);await load();}catch(e){toast.error(e.message);}finally{setBusy(false);}}
- if(!d)return null;
+ if(!d)return error?<p className="admin-note seo-indexnow" data-testid="seo-indexnow-error">Bing (IndexNow): {error}</p>:null;
  return <div className="seo-indexnow" data-testid="seo-indexnow">
   <p className="admin-note"><b>Bing (IndexNow):</b> <span data-testid="seo-indexnow-status">{d.status}</span>{d.at?` · ${when(d.at)}`:''}{d.last_sent?` · ${d.last_sent} pages bheje`:''}{!d.live?' · preview se nahi bhejta':''}</p>
   <p className="admin-note">Live site har ghante khud naye pages Bing ko batati hai. Google sitemap se padhta hai (Search Console).</p>

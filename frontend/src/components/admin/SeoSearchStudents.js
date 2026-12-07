@@ -12,7 +12,7 @@ function Rows({items,label,testId,keyOf}){
 
 export function SeoSearchStudents(){
  const [days,setDays]=useState(30),[d,setD]=useState(null),[error,setError]=useState('');
- useEffect(()=>{setD(null);api(`/admin/seo/search-students?days=${days}`,{cache:'no-store'}).then(r=>{setD(r);setError('');}).catch(e=>setError(e.message));},[days]);
+ useEffect(()=>{let on=true;setD(null);api(`/admin/seo/search-students?days=${days}`,{cache:'no-store'}).then(r=>{if(on){setD(r);setError('');}}).catch(e=>{if(on)setError(e.message);});return ()=>{on=false;};},[days]);
  return <section className="admin-panel seo-students" data-testid="seo-search-students">
   <div className="seo-students-head"><h2>Search se students</h2>
    <div className="seo-students-spans" role="group" aria-label="Kitne din">{SPANS.map(n=><button key={n} type="button" className={n===days?'is-on':''} aria-pressed={n===days} onClick={()=>setDays(n)} data-testid={`seo-students-days-${n}`}>{n} din</button>)}</div></div>

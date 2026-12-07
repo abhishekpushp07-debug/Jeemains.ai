@@ -1,0 +1,52 @@
+{
+  "summary": "Independent adversarial testing of SEO Phase 1 pockets 9 (IndexNow), 10 (Search se students), 11 (Save as PDF), plus pocket 8 links and 6c/7 regressions. All on disposable data (isolated tejas_isolated_* DBs, dropped; my 3 DBs confirmed gone). Nothing written to the preview DB, no sign-in on the preview, nothing sent to IndexNow. Backend: my own suite tests/t1_seo_p9_p10_adv.py 38/46. The 8 fails are 1 wrong expectation of mine (7 days means today plus the 6 calendar days before it, IST, so a sign-up 6.9 days old can fall outside; that is how it is designed) and 7 real but minor findings (below). Browser (fixture runner, production build 'prerender: 26 pages (0 guides, 11 PYQ)'): tests/t1_seo_p11_walk.py 56/58 on Chrome 1440 and WebKit iPhone 390; tests/t1_seo_p11_pdf.py 7/7 (a real Chrome page.pdf read back with PyMuPDF: 3 pages, 7 'Question N ·' = 7 public questions, 7 'Answer:', (A)-(D), numbered steps, no raw TeX, no site menus or footer). Regression after a runner build: t1_seo_pyq_build_check 164/164, seo_pyq_invite_walk 25/25. Preview read-only: the key file returns 200 text/plain, 32 bytes, exactly the key; /how-we-check, /, /jee-main/pyq return 200 with no page errors; /api/admin/seo/* return 401 to signed-out visitors; GET /api/cron/indexnow returns 405.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/cron/indexnow", "issue": "The request check runs before the secret check. A signed-out caller with body {} gets 422 validation_error, and one with a non-JSON body gets 400 invalid_request_body, instead of 401. POST /api/cron/maintenance gives 401 for the same calls. Cause: route_contracts.py:369 MODELS['seo_indexnow.cron_indexnow'] = CronEnvelope, so the contract middleware checks the body before the handler's secret check. With the right secret, a bad envelope gets 422 from the middleware, not the handler's 400 (E1's own test accepts either). No security hole, but this does not match the '401 otherwise' spec and differs from maintenance."},
+      {"endpoint": "GET /api/admin/seo/search-students (seo_students.ENGINES)", "issue": "The Google pattern (^|\\.)google\\. counts non-search Google sites and look-alike hosts as Google search: google.evil.com, accounts.google.com, mail.google.com (and docs/classroom/sites.google.com). Yahoo's (^|\\.)yahoo\\. also counts mail.yahoo.com. Bing and DuckDuckGo are end-anchored and correct (bing.com.evil.net and notbing.com are not counted). Impact: search numbers can be too high. Suggest ^(www\\.)?google\\.[a-z.]{2,6}$ | googlequicksearchbox, and an end-anchored search.yahoo.com."},
+      {"endpoint": "seo_students.kind()", "issue": "A trailing-slash landing such as /jee-main/pyq/2025-jan-22-shift-1/ is labelled 'Other pages', not 'PYQ paper'. The prerender writes x/index.html, so trailing-slash URLs can happen. Suggest stripping one trailing '/' before matching, except on '/'."},
+      {"endpoint": "seo_indexnow.live()", "issue": "Fails open. With FRONTEND_URL unset, live() returns True (a preview with no FRONTEND_URL would send real IndexNow pings for jeelive.ai and write state). Any preview host other than *.preview.emergentagent.com (e.g. *.emergentcf.cloud) also counts as live. Safer: live() == (FRONTEND_URL host == 'jeelive.ai' or 'www.jeelive.ai')."},
+      {"endpoint": ".emergent/crons.yml seo-indexnow", "issue": "The schedule is '7 * * * *' (hourly at :07) with no timezone. The review brief says ':17 Asia/Kolkata'. Still hourly, so it only matters if :17 was chosen on purpose (e.g. to stay clear of the */15 maintenance run at :15)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Super Admin > Search se students (Chrome 1440 and WebKit 390)", "issues": ["The 7/30/90 din buttons are 30px tall, below the 44px tap size on phones (Abhi bhejo is 44px)."]},
+      {"screen": "/how-we-check cards (preview, Chrome 1920)", "issues": ["The card headings (h2) look letter-squeezed; at screenshot resolution the words almost run together ('Where the questions come from'). Check the h2 letter-spacing on .seo-page cards."]},
+      {"screen": "PDF output", "issues": ["Page 1 holds only 2 questions and is half empty, because .pp-q has break-inside:avoid and question 3 is long. Acceptable; optionally allow breaks inside long solutions."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/t1_seo_p9_p10_adv.py", "/app/backend/tests/t1_seo_p11_walk.py", "/app/backend/tests/t1_seo_p11_pdf.py"],
+  "action_items": [
+    "Optional: make POST /api/cron/indexnow return 401 before checking the body (drop MODELS['seo_indexnow.cron_indexnow'] or check the secret in a dependency that runs first), to match /api/cron/maintenance.",
+    "Tighten seo_students ENGINES: Google = www.google.<tld> / google.<tld> / googlequicksearchbox only (not accounts/mail/docs, not google.evil.com); end-anchor Yahoo to search.yahoo.com.",
+    "seo_students.kind(): ignore one trailing slash.",
+    "seo_indexnow.live(): fail closed (send only when the FRONTEND_URL host is exactly jeelive.ai).",
+    "Confirm the cron minute (:07 in crons.yml vs ':17' in the brief).",
+    "Optional: make the 7/30/90 din buttons at least 40-44px tall on mobile."
+  ],
+  "critical_code_review_comments": [
+    "SeoSearchStudents: switching quickly between periods can show a stale answer, because the fetch is not aborted or ignored when days changes (e.g. 7 arrives after 90). The summary would then read '7 din' while 90 is pressed. Ignore results that no longer match the current days.",
+    "SeoIndexNow: when GET /admin/seo/indexnow fails, the whole IndexNow block silently disappears (if(!d) return null). Show an error line instead.",
+    "seo_indexnow.send: an owner 'Abhi bhejo' and the cron can run at the same time (no lock) and send the same new URLs twice. Harmless for IndexNow, but the saved state is last-writer-wins.",
+    "pyqPrint: if afterprint never fires (some mobile browsers), an older 'done' listener stays attached. The next print still removes the copy correctly (I clicked twice and there was exactly one #pyq-print), so no visible bug.",
+    "Housekeeping: Mongo holds hundreds of leftover tejas_isolated_book170_* DBs from earlier runs (not mine; mine were dropped). Not deleted by me; consider an owner-approved cleanup of tejas_isolated_* only."
+  ],
+  "verified_passing": [
+    "P11: no Save as PDF on question, subject or chapter pages, signed in or out. Signed-out label 'Save as PDF (free sign-in)'; keyboard Enter goes to /login?next=%2Fjee-main%2Fpyq%2F2025-jan-22-shift-1 inside the app (no reload), nothing printed. Signed in, an in-app hop from a question page to the paper changes the label to 'Save as PDF'; Enter or click prints and stays on the paper; two clicks leave exactly one #pyq-print; .pp-q count = public questions linked on the paper (7); header '7 of the paper's 75 questions'; MCQs have 4 options; every question has steps; 0 KaTeX errors, no broken pictures, no internal ids; afterprint cleans up; a plain browser print without the button still prints the page; no page errors. Chrome and WebKit 390.",
+    "P10: the card comes after the Google pages card; Enter or Space on the period buttons switches them and only one is aria-pressed; no names or phones on the card; no sideways scroll at 390. API: anon 401, reviewer 403, days abc/-1/1.5 422, days 1/365/default (30) 200; leaves out TEST_ display_name and profiles with no created_at; no PII in the answer; top_pages at most 5; read-only.",
+    "P9: the IndexNow line says 'preview se nahi bhejta'; Abhi bhejo shows the toast 'Preview: kuch nahi bheja'. Cron: GET 405; lowercase 'bearer', trailing space, X-Webhook-Secret only, and an empty server secret all 401; bad envelopes (array, wrong event, no run_id, 201 chars, int, empty) refused; good run accepted; same run_id is a duplicate; X-Webhook-Id header beats body run_id; receipts are namespaced 'indexnow:'; on preview nothing left the machine (httpx trap) and no state was written. Owner GET shows live False with no 'sent' list; reviewer and anon POST refused.",
+    "P8: question pages have the 'Report a mistake' mailto (subject names the question) and the /how-we-check link; /how-we-check renders on the preview.",
+    "Super Admin: the AppFirstSwitch and SeoPyqSwitch are still present (1 each)."
+  ],
+  "updated_files": ["/app/backend/tests/t1_seo_p9_p10_adv.py", "/app/backend/tests/t1_seo_p11_walk.py", "/app/backend/tests/t1_seo_p11_pdf.py"],
+  "success_rate": {"backend": "100% of specified behaviour; 7 minor hardening findings (own suite 38/46, 1 fail was a wrong test expectation)", "frontend": "96.5% (56/58 walk, 7/7 PDF; the 2 fails are the 30px tap size)"},
+  "seed_data_creation": "Only inside isolated tejas_isolated_* DBs (TEST owner/reviewer, t1stu-* profiles), all dropped. /tmp/t1_340_paper.pdf removed. Screenshots in /app/.screenshots/t1_340_*.",
+  "test_credentials": "No permanent credentials used. The bridge's TEST owner came from /tmp/seo_bridge.json (removed by the runner).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: (1) cd /app/backend && python tests/t1_seo_p9_p10_adv.py (isolated DB; known fails: cron anon 422/400 vs 401, live() fail-open x2, Google over-match x2, trailing-slash kind, plus 1 wrong 7-day expectation of mine that should expect 16). (2) bash tests/runners/seo_pyq_build_walk.sh \"python3 tests/t1_seo_p11_walk.py \\$BASE\" \"python3 tests/t1_seo_p11_pdf.py \\$BASE\" in the background (~7 min) -> 56/58 + 7/7 (the tap-size check fails until the buttons are made taller). Not tested: dark mode of the admin cards, real iOS Safari print dialog (afterprint behaviour), live IndexNow (must never be triggered from tests)."
+}

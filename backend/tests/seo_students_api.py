@@ -28,7 +28,10 @@ async def main():
             prof(10, {'referrer': 'notgoogle.example', 'landing': '/'}),
             prof(11, {'referrer': 'www.google.com', 'landing': '/jee-main/pyq'}, name='TEST_student'),
             prof(12, {'referrer': 'www.google.com', 'landing': '/jee-main/pyq'}, test_account=True),
-            prof(13, {'referrer': 'www.google.com', 'landing': '/jee-main/pyq'}, age=200)]
+            prof(13, {'referrer': 'www.google.com', 'landing': '/jee-main/pyq'}, age=200),
+            prof(14, {'referrer': 'google.evil.com', 'landing': '/'}), prof(15, {'referrer': 'accounts.google.com', 'landing': '/'}),
+            prof(16, {'referrer': 'mail.yahoo.com', 'landing': '/'}), prof(17, {'referrer': 'www.google.com.evil.net', 'landing': '/'}),
+            prof(18, {'referrer': 'search.yahoo.com', 'landing': '/jee-main/pyq/2025-jan-22-shift-1/'})]
     await H.TDB.tejas_phone_profiles.insert_many(rows)
     own, _ = await mkstaff('owner', 'sss')
     rev, _ = await mkstaff('reviewer', 'sss')
@@ -41,20 +44,21 @@ async def main():
     r = await own.get('/api/admin/seo/search-students?days=7')
     d = r.json()
     check('7 days: 200', r.status_code == 200, r.text)
-    check('7 days: 9 sign-ups (TEST_, owner-test, older left out)', d['signups'] == 9, d)
-    check('7 days: 5 from search (Google x3 incl. Google app, Bing, DuckDuckGo; notgoogle.example not)', d['from_search'] == 5 and d['share'] == 56, d)
+    check('7 days: 14 sign-ups (TEST_, owner-test, older left out)', d['signups'] == 14, d)
+    check('7 days: 6 from search (Google x3 incl. Google app, Bing, DuckDuckGo, search.yahoo; look-alikes and mail/accounts not)',
+          d['from_search'] == 6 and d['share'] == 43, d)
     eng = {e['name']: e['count'] for e in d['engines']}
-    check('engines split', eng == {'Google': 3, 'Bing': 1, 'DuckDuckGo': 1}, eng)
+    check('engines split', eng == {'Google': 3, 'Bing': 1, 'DuckDuckGo': 1, 'Yahoo': 1}, eng)
     kinds = {e['name']: e['count'] for e in d['landings']}
-    check('first page kinds', kinds == {'PYQ question': 2, 'PYQ chapter': 1, 'PYQ paper': 1, 'Guide': 1}, kinds)
+    check('first page kinds (a trailing slash is still the paper)', kinds == {'PYQ question': 2, 'PYQ chapter': 1, 'PYQ paper': 2, 'Guide': 1}, kinds)
     check('top page first: the q2 page with 2', d['top_pages'][0] == {'path': '/jee-main/pyq/2025-jan-22-shift-1/q2', 'count': 2}, d['top_pages'])
     text = r.text
     check('no names or numbers in the answer', 'Student' not in text and '+91' not in text and 'stu-' not in text, text[:200])
 
     d = (await own.get('/api/admin/seo/search-students?days=30')).json()
-    check('30 days: the 20-day-old Google sign-up counts, Home kind', d['signups'] == 10 and d['from_search'] == 6 and
+    check('30 days: the 20-day-old Google sign-up counts, Home kind', d['signups'] == 15 and d['from_search'] == 7 and
           {e['name']: e['count'] for e in d['landings']}.get('Home') == 1, d)
-    check('nothing written', await H.TDB.tejas_phone_profiles.count_documents({}) == 13)
+    check('nothing written', await H.TDB.tejas_phone_profiles.count_documents({}) == 18)
 
 
 async def run():

@@ -902,3 +902,13 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Tests: stats 12/12, invite 25/25, chapter 34/34, trust 28/28; regressions build 164/164, try 37/37, pyq_walk 39/39, adv 46/46,
   adversarial 51/51, api 32/32. Runner tests/runners/seo_pyq_build_walk.sh. Details hc900/SEO_PHASE1.md.
 
+## 2026-12-07 — SEO Phase 1 pockets 9, 10, 11 (preview)
+- 9 IndexNow: hourly cron 'seo-indexnow' (:07, Asia/Kolkata) -> POST /api/cron/indexnow reads the LIVE sitemap and sends only new/changed
+  jeelive.ai addresses; fail closed (sends only when FRONTEND_URL host is jeelive.ai / www / *.emergent.host). Secret checked before the
+  body (http_limits CRON_KEYS, same as maintenance). Owner line + "Abhi bhejo" in the Google-pages card. Key file in frontend/public.
+- 10 Super Admin "Search se students" card (7/30/90 din), counts from saved signup_source; strict search-engine hosts.
+- 11 Paper pages "Save as PDF (free sign-in)" -> browser print of the whole public paper (no server cost).
+- Independent test iteration_340: no critical; hardening applied (cron 401 first, fail-closed live(), strict Google/Yahoo hosts, trailing
+  slash, stale-fetch guard, IndexNow error line, 40/44px period buttons). Tests: seo_indexnow_api 29/29, seo_students_api 13/13,
+  t1_seo_p9_p10_adv 46/46 (made time-of-day proof), seo_admin_cards_walk, t1_seo_p11_walk, t1_seo_p11_pdf, seo_pyq_pdf_walk 26/26.
+

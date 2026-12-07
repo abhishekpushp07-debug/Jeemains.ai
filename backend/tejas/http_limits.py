@@ -16,6 +16,7 @@ MAX_JSON_BYTES = 1024 * 1024  # Compatibility fallback for standalone middleware
 MAX_DEPTH = 40
 MAX_NODES = 50000
 READ_SECONDS = 10
+CRON_KEYS = ('jobs.cron', 'seo_indexnow.cron_indexnow')  # secret checked before the body, like maintenance
 
 
 def unique_object(pairs):
@@ -69,7 +70,7 @@ class JsonBodyLimits:
             return await self.app(scope, receive, send)
         contract = next((c for c in self.contracts if method in c.route.methods and c.route.path_regex.fullmatch(path)), None)
         raw_headers = scope.get('headers', [])
-        if contract and contract.key == 'jobs.cron':
+        if contract and contract.key in CRON_KEYS:
             expected = os.environ.get('WEBHOOK_CRON_SECRET', '')
             credentials = [v.decode('latin-1') for k, v in raw_headers if k.lower() == b'authorization']
             if not expected or len(credentials) != 1 or not secrets.compare_digest(credentials[0], 'Bearer ' + expected):
@@ -133,7 +134,7 @@ class JsonBodyLimits:
                 contract.model.model_validate(value)
             except ValidationError:
                 # No input values, keys or credential echoes in errors/logs.
-                return await reject('Request fields or values do not match this operation’s contract.', 400 if contract.key == 'jobs.cron' else 422, 'validation_error')
+                return await reject('Request fields or values do not match this operation’s contract.', 400 if contract.key in CRON_KEYS else 422, 'validation_error')
         if not media:
             scope = {**scope, 'headers': [*raw_headers, (b'content-type', b'application/json')]}
         delivered = False

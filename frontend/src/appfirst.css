@@ -17,8 +17,9 @@
 .seo-students-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
 .seo-students-head h2 { margin:0; font-size:17px; }
 .seo-students-spans { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
-.seo-students-spans button { padding:5px 12px; font-size:13px; font-weight:700; background:transparent; color:var(--text-muted); transition:background-color .15s, color .15s; }
+.seo-students-spans button { min-height:40px; padding:5px 14px; font-size:13px; font-weight:700; background:transparent; color:var(--text-muted); transition:background-color .15s, color .15s; }
 .seo-students-spans button.is-on { background:var(--blue); color:var(--on-brand); }
+@media (max-width:640px) { .seo-students-spans button { min-height:44px; padding:0 16px; } }
 .seo-students-big { margin:10px 0 8px; font-size:15px; }
 .seo-students-big b { font-size:22px; margin-right:4px; }
 .seo-students-rows { display:inline-block; vertical-align:top; min-width:200px; margin:0 28px 10px 0; }
