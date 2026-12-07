@@ -895,3 +895,10 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - R4 with the owner's TEST account (secure keys RF_TEST_MOBILE / RF_TEST_PIN): sign-in 200, /api/dream 200, /api/mission/me 200, sign-out 200
   (11:19 IST). Reply: docs/app_reply_rf_v1/R4_FOR_APP.md. R5 (real iPhone Safari + real laptop) is with the owner. SEO paused till evening.
 
+
+## 2026-12-07 — SEO Phase 1 pockets 6b, 6c, 7, 8 (preview; owner gave full authority to continue)
+- 6b students line (>=30 first attempts, staff/test left out), 6c quiet sign-up card after 3 tries (signed-out only), 7 chapter-wise
+  subject + chapter pages with honest "how often" (fully tagged papers only), 8 /how-we-check + Report a mistake (mailto) on every solution.
+- Tests: stats 12/12, invite 25/25, chapter 34/34, trust 28/28; regressions build 164/164, try 37/37, pyq_walk 39/39, adv 46/46,
+  adversarial 51/51, api 32/32. Runner tests/runners/seo_pyq_build_walk.sh. Details hc900/SEO_PHASE1.md.
+

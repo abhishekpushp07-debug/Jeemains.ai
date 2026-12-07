@@ -78,5 +78,37 @@
 .pyq-verdict.is-wrong { color:var(--danger); background:var(--danger-soft); border:1px solid var(--danger-line); }
 .pyq-verdict.is-hint { color:var(--brand-text); border:1px solid var(--brand-line); }
 @media (prefers-reduced-motion:reduce) { .pyq-opt { transition:none; } .pyq-opt:hover:not(:disabled) { transform:none; } }
+/* pocket 6b: real JEELIVE students line (>=30 first attempts) */
+.pyq-stats { margin:var(--space-3) 0 var(--space-2); font-size:var(--text-sm); color:var(--brand-text); }
+.pyq-stats b { font-weight:800; }
+/* pocket 7: chapter-wise pages */
+.pyq-note { margin:var(--space-3) 0 0; font-size:var(--text-sm); color:var(--muted-foreground, inherit); opacity:.9; }
+.pyq-note a, .pyq-meta a { color:var(--brand-text); font-weight:700; }
+.pyq-weights td:not(:first-child), .pyq-weights th:not(:first-child) { text-align:right; white-space:nowrap; }
+@media (max-width:480px) { .pyq-weights th, .pyq-weights td { padding:6px 4px; font-size:.85rem; } }
+/* pocket 8: report a mistake + how we check */
+.pyq-report { margin:var(--space-3) 0 0; font-size:var(--text-sm); }
+.pyq-report a { color:var(--brand-text); font-weight:700; }
+/* pocket 11: Save as PDF — only #pyq-print prints (src/seo/pyqPrint.js) */
+.pyq-print { display:none; }
+@media print {
+  body.pyq-printing > *:not(#pyq-print) { display:none !important; }
+  body.pyq-printing #pyq-print { display:block; color:#000; background:#fff; font-size:11pt; line-height:1.5; }
+  .pyq-print .pp-head { margin:0 0 14pt; border-bottom:2px solid #000; }
+  .pyq-print .pp-head h1 { font-size:16pt; margin:0 0 4pt; }
+  .pyq-print .pp-q { break-inside:avoid; page-break-inside:avoid; margin:0 0 12pt; padding:0 0 10pt; border-bottom:1px solid #bbb; }
+  .pyq-print .pp-q h2 { font-size:12pt; margin:0 0 4pt; }
+  .pyq-print .pp-opts { list-style:none; padding-left:0; margin:4pt 0; }
+  .pyq-print .pp-steps { list-style:decimal; padding-left:18pt; margin:4pt 0 0; }
+  .pyq-print img { max-width:100%; max-height:9cm; }
+}
+/* pocket 6c: the quiet sign-up card after 3 tries (signed-out only) */
+.pyq-invite { margin:var(--space-3) 0 0; padding:14px 16px; border:1.5px dashed var(--brand-line); border-radius:14px; background:var(--brand-soft); animation:pyq-in .25s ease-out; }
+.pyq-invite p { margin:0 0 10px; }
+.pyq-invite-go { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+.pyq-invite-login { font-weight:700; color:var(--brand-text); }
+.pyq-invite-off { background:none; border:0; padding:4px 0; font:inherit; font-size:var(--text-sm); color:inherit; opacity:.75; text-decoration:underline; cursor:pointer; }
+@keyframes pyq-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce) { .pyq-invite { animation:none; } }
 
 

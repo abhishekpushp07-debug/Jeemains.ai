@@ -1,0 +1,21 @@
+// Super Admin › Google pages card: IndexNow (SEO Phase 1 · pocket 9). The live site tells Bing about new pages once an hour by itself;
+// this line shows the last send and "Abhi bhejo" sends now. The preview never sends.
+import React,{useEffect,useState} from 'react';
+import {toast} from 'sonner';
+import {api,post} from '../../lib/api';
+import {Button} from '../ui/button';
+
+const when=t=>t?new Date(t*1000).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
+
+export function SeoIndexNow(){
+ const [d,setD]=useState(null),[busy,setBusy]=useState(false);
+ const load=()=>api('/admin/seo/indexnow',{cache:'no-store'}).then(setD).catch(()=>setD(null));
+ useEffect(()=>{load();},[]);
+ async function go(){setBusy(true);try{const r=await post('/admin/seo/indexnow');toast.success(r.status);await load();}catch(e){toast.error(e.message);}finally{setBusy(false);}}
+ if(!d)return null;
+ return <div className="seo-indexnow" data-testid="seo-indexnow">
+  <p className="admin-note"><b>Bing (IndexNow):</b> <span data-testid="seo-indexnow-status">{d.status}</span>{d.at?` · ${when(d.at)}`:''}{d.last_sent?` · ${d.last_sent} pages bheje`:''}{!d.live?' · preview se nahi bhejta':''}</p>
+  <p className="admin-note">Live site har ghante khud naye pages Bing ko batati hai. Google sitemap se padhta hai (Search Console).</p>
+  <Button type="button" variant="outline" size="sm" disabled={busy} onClick={go} data-testid="seo-indexnow-send">{busy?'Bhej rahe hain…':'Abhi bhejo'}</Button>
+ </div>;
+}

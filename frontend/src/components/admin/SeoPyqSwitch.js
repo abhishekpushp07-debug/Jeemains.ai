@@ -4,6 +4,7 @@ import React,{useEffect,useState} from 'react';
 import {toast} from 'sonner';
 import {api,put} from '../../lib/api';
 import {Switch} from '../ui/switch';
+import {SeoIndexNow} from './SeoIndexNow';
 import '../../appfirst.css';
 
 function Toggle({label,on,busy,onChange,testId}){
@@ -29,5 +30,6 @@ export function SeoPyqSwitch(){
    <ul>{d.held_counts.map(h=><li key={h.reason} data-testid={'seo-held-'+h.reason}>{h.why}: <b>{h.count}</b></li>)}</ul>
    <ul className="seo-pyq-held-list">{d.held.filter(h=>h.reason!=='unread').slice(0,200).map(h=><li key={h.slug+h.n}>{h.paper} · Q{h.n} ({h.subject}): {h.why}</li>)}</ul>
   </details>}
+  <SeoIndexNow/>
  </section>;
 }

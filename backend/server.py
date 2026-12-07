@@ -91,6 +91,8 @@ from tejas import test_pass
 from tejas import app_first
 from tejas import guides
 from tejas import seo_pyq
+from tejas import seo_indexnow
+from tejas import seo_students
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
 
@@ -410,6 +412,8 @@ for module in [
     app_first,
     guides,
     seo_pyq,
+    seo_indexnow,
+    seo_students,
 ]:
     app.include_router(module.router)
 

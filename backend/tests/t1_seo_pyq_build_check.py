@@ -27,11 +27,11 @@ for q in qs:
 
 sm = rd('sitemap.xml')
 locs = re.findall(r'<loc>([^<]+)</loc>', sm)
-check('sitemap: 23 urls', len(locs) == 23, len(locs))
+check('sitemap: 26 urls (23 + the Maths subject and Chapter A pages of pocket 7 + /how-we-check of pocket 8)', len(locs) == 26, len(locs))
 check('sitemap: unique urls', len(set(locs)) == len(locs))
 check('sitemap: has year, paper, questions', 'https://jeelive.ai/jee-main/pyq/2025' in locs and f'https://jeelive.ai/{P}' in locs and f'https://jeelive.ai/{P}/q1' in locs)
 orig = [l for l in locs if '/jee-main/pyq/' not in l]
-check('sitemap: 14 original urls', len(orig) == 14, orig)
+check('sitemap: 15 original urls (14 + /how-we-check)', len(orig) == 15, orig)
 check('sitemap: no private urls', not any(x in sm for x in ('login', 'super-admin', 'studio', 'signup')))
 
 check('katex css copied', os.path.isfile(os.path.join(B, 'katex/katex.min.css')))

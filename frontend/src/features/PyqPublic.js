@@ -5,8 +5,10 @@ import {Link, useLocation, useNavigate} from 'react-router-dom';
 import 'katex/dist/katex.min.css';
 import {api} from '../lib/api';
 import {cleanPath, guideHead} from '../seo/Head';
-import {ORIGIN, pagesOf, PYQ} from '../seo/pyqMarkup';
-import {show, tryFrom} from '../seo/pyqTry';
+import {ORIGIN, pagesOf, PYQ, subjectPagesOf} from '../seo/pyqMarkup';
+import {countTry, dismiss, invite, show, tries, tryFrom} from '../seo/pyqTry';
+import {printPaper} from '../seo/pyqPrint';
+import {useAuth} from '../lib/auth';
 import {Loading} from '../components/Shared';
 
 const shell = path => document.querySelector(`#seo-shell[data-seo-static="${path}"]`);
@@ -20,28 +22,36 @@ function Missing({path}) {
 }
 
 export default function PyqPublic() {
-  const path = cleanPath(useLocation().pathname), nav = useNavigate();
+  const path = cleanPath(useLocation().pathname), nav = useNavigate(), {user, checking} = useAuth(), guest = !checking && !user;
   const [p, setP] = useState(null), [state, setState] = useState('load');
   useEffect(() => {
     let live = true;
     setP(null); setState('load');
     const m = path.match(PYQ);
     if (!m) { setState('missing'); return undefined; }
-    const year = /^\d{4}$/.test(m[1]);
-    api(year ? '/public/pyq' : '/public/pyq/' + m[1]).then(d => {
+    const [, pp, , , sub, chapter] = m, year = /^\d{4}$/.test(pp || '');
+    const url = sub ? `/public/pyq/subject/${sub}${chapter ? '/' + chapter : ''}` : year ? '/public/pyq' : '/public/pyq/' + pp;
+    api(url).then(d => {
       if (!live) return;
-      const found = pagesOf(year ? d.papers || [] : [d]).find(x => x.path === path);
-      if (found) { setP(found); setState('live'); } else setState('missing');
+      const found = (sub ? subjectPagesOf([d]) : pagesOf(year ? d.papers || [] : [d])).find(x => x.path === path);
+      if (found) { setP(found.kind === 'paper' ? {...found, paper: d} : found); setState('live'); } else setState('missing');
     }, e => live && setState(e.status === 404 ? 'missing' : 'failed'));
     return () => { live = false; };
   }, [path]);
   useEffect(() => { if (p) guideHead({title: p.title, description: p.description, path, index: true, type: 'website'}); }, [p, path]);
   useEffect(() => {
-    const on = e => { const given = tryFrom(e); if (given != null) tried = {path, given}; };
+    const on = e => {
+      if (dismiss(e)) return;
+      const given = tryFrom(e);
+      if (given == null) return;
+      tried = {path, given};
+      const n = countTry();
+      if (guest) invite(e.target.closest('.pyq-q'), n);
+    };
     document.addEventListener('click', on);
     document.addEventListener('submit', on);
     return () => { document.removeEventListener('click', on); document.removeEventListener('submit', on); };
-  }, [path]);
+  }, [path, guest]);
   useLayoutEffect(() => {
     if (!p) return;
     document.title = p.title;   // in the same frame as the page (guideHead then sets the rest)
@@ -49,14 +59,24 @@ export default function PyqPublic() {
     if (c) c.setAttribute('href', ORIGIN + path);
     document.getElementById('seo-shell')?.remove();
     const q = tried && tried.path === path && document.querySelector('.pyq-page .pyq-q');
-    if (q && !q.dataset.tried) show(q, tried.given);
-  }, [p, path]);
+    if (q && !q.dataset.tried) {
+      show(q, tried.given);
+      if (guest) invite(q, tries());
+    }
+    const pdf = user && document.querySelector('.pyq-page [data-pyq-pdf]');
+    if (pdf) pdf.textContent = 'Save as PDF';
+  }, [p, path, guest, user]);
   if (state !== 'live' && state !== 'load' && shell(path)) return null;   // the page as built stays
   if (state === 'missing') return <Missing path={path}/>;
   if (state === 'failed') return <div className="container page seo-page" data-testid="pyq-failed"><p>This page could not load just now. Please try again.</p></div>;
   if (!p) return shell(path) ? null : <Loading text="Loading…"/>;
   // links inside the markup move within the app (no full reload); new-tab, modified and outside links behave as usual
   const inApp = e => {
+    if (user && p.paper && e.target.closest && e.target.closest('[data-pyq-pdf]')) {   // pocket 11: signed in -> the paper as PDF
+      e.preventDefault();
+      printPaper(p.paper);
+      return;
+    }
     const el = e.target.closest && e.target.closest('a[href]');
     if (!el || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || el.target) return;
     const href = el.getAttribute('href');

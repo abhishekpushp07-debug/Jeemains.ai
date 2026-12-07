@@ -185,22 +185,24 @@ async function publishedGuides() {
   }
 }
 
-// ---- JEE Main PYQ Google pages (SEO Phase 1 · pocket 3): GET /api/public/pyq?full=1, empty while the owner's switches are Off ----
+// ---- JEE Main PYQ Google pages (SEO Phase 1 · pocket 3; chapter-wise pocket 7): GET /api/public/pyq?full=1, empty while the owner's switches are Off ----
 async function publishedPyq() {
+  const none = {papers: [], subjects: []};
   const api = (process.env.REACT_APP_BACKEND_URL || '').replace(/\/+$/, '');
-  if (!api || typeof fetch !== 'function') { console.log('prerender: PYQ pages not added (' + (api ? 'no fetch in this node' : 'REACT_APP_BACKEND_URL not set') + ')'); return []; }
+  if (!api || typeof fetch !== 'function') { console.log('prerender: PYQ pages not added (' + (api ? 'no fetch in this node' : 'REACT_APP_BACKEND_URL not set') + ')'); return none; }
   try {
     const r = await fetch(api + '/api/public/pyq?full=1', {signal: AbortSignal.timeout(90000), headers: {Accept: 'application/json'}});
-    if (!r.ok) { console.log(`prerender: PYQ pages not added (GET /api/public/pyq answered ${r.status})`); return []; }
+    if (!r.ok) { console.log(`prerender: PYQ pages not added (GET /api/public/pyq answered ${r.status})`); return none; }
     const j = await r.json(), body = j && typeof j === 'object' && 'data' in j && 'meta' in j ? j.data : j;
-    return body && body.on && Array.isArray(body.papers) ? body.papers : [];
+    return body && body.on && Array.isArray(body.papers) ? {papers: body.papers, subjects: Array.isArray(body.subjects) ? body.subjects : []} : none;
   } catch (e) {
     console.log('prerender: PYQ pages not added (' + (e && e.message) + ')');
-    return [];
+    return none;
   }
 }
 
-const pyqPages = papers => PYQM.pagesOf(papers).map(p => ({...p, katex: true, render: x => page(x.path, x.inner, 'pyq-page')}));
+const pyqPages = (papers, subjects) => PYQM.pagesOf(papers).concat(PYQM.subjectPagesOf(subjects))
+  .map(p => ({...p, katex: true, render: x => page(x.path, x.inner, 'pyq-page')}));
 
 // the existing PYQ hub: a paper's name becomes a link once that paper has its public page (the same rule as features/SeoPage.js)
 const linkHub = (pages, papers) => pages.map(p => (p.path !== '/jee-main/pyq' || !papers.length ? p : {...p, sections: (p.sections || []).map(s => ({...s,
@@ -246,7 +248,7 @@ async function main() {
   const base = withRoutePreload(fs.readFileSync(indexPath, 'utf8'), BUILD);
   if (!base.includes('<div id="root"></div>') || !/<title>/.test(base)) throw new Error('index.html has no empty #root or <title>');
   const guides = guidePages(await publishedGuides());
-  const papers = await publishedPyq(), pyq = pyqPages(papers);
+  const {papers, subjects} = await publishedPyq(), pyq = pyqPages(papers, subjects);
   const pages = linkHub(SEO.pages, papers).concat(guides, pyq), known = SEO.pages.concat(guides).map(x => x.path);
   if (pyq.length) copyKatex();
   let n = 0;

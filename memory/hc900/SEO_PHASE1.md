@@ -48,14 +48,44 @@ pockets 1-5 + 6a code (switches Off, so 0 PYQ pages). Owner questions still open
    REACT_APP_BACKEND_URL=http://127.0.0.1:8792 yarn build (the build must use the same-origin 8792, not the bridge port).
    QUEUED (owner, 6 Dec: "Try It Free: Let students tap an option on each PYQ page and instantly see right or wrong before the
    solution opens").
-   6b NEXT: JEELIVE student data strip (>=30 first attempts, no names). 6c NEXT: sign-up card after 3 tries (no wall, no pop-up).
-7. QUEUED (owner, 6 Dec: "Chapter PYQ Pages: Add chapter-wise PYQ pages with a weightage table, built from the chapter tags Matched
-   already saves") chapter-wise PYQ pages (81 + 3) from Matched read.paths, weightage table.
-   Order: the app's rf v1 items first (memory/APP_RF_V1_REPLY_2026-12-06.md), then 6, then 7.
-8. NEXT trust pages ("how we check") + Report a mistake on each question.
-9. NEXT Search Console / Bing verification (owner gives codes), IndexNow, robots AI bots, split sitemaps.
-10. NEXT owner dashboard "Search se students" card.
-11. NEXT (was missing from this list; in the approved plan): paper PDF download after the free sign-in (page content stays public).
+   6b DONE (7 Dec, preview): line "On JEELIVE, X% of N students got this right in their first attempt at this paper." (pyq-stats, above the
+   options) from each real student's FIRST completed attempt (tejas_attempts answers, one aggregation, cached 10 min, ceo.left_out() drops
+   staff + TEST_ + CEO_EXCLUDE_PHONES), only from 30 answers up (seo_pyq.MIN_STUDENTS). Test tests/seo_pyq_stats_check.py 12/12.
+   6c DONE (7 Dec, preview): after 3 tries in one browser (localStorage jl_pyq_tries) a signed-out student gets one quiet card under the
+   answer (pyq-invite: Sign up free / Sign in -> next=/exams/jee-main/pyq, "Not now" hides it for the visit via sessionStorage); never for
+   signed-in; no pop-up, no wall. src/seo/pyqTry.js countTry/invite/dismiss. Test tests/seo_pyq_invite_walk.py 25/25.
+7. DONE (7 Dec, preview) chapter-wise: /jee-main/pyq/<physics|chemistry|mathematics> and /jee-main/pyq/<subject>/<chapter-slug>.
+   A chapter page needs 3+ public questions (MIN_CHAPTER); a subject page needs 1+ chapter page. "How often" (questions per paper, share
+   of the subject, per year) counts ONLY papers whose every question has a Matched chapter tag (papers_counted, said on the page); until
+   then the page says it appears once whole papers are read. APIs /api/public/pyq/subject/<s>[/<chapter>]; the build gets all in
+   /api/public/pyq?full=1 'subjects'. Question pages link their chapter (meta + Keep practising) when it has a page; paper pages link
+   the subject. Number of chapter pages = what the data allows (the plan's "81 + 3" is the ceiling once all papers are read), no
+   empty pages. AppFirst ALWAYS + PYQ regex extended. Test tests/seo_pyq_chapter_check.py 34/34.
+8. DONE (7 Dec, preview) /how-we-check (pages.json page: where questions/answers/solutions come from, AI disclosed, the gate, the
+   students line, chapter counting, report, who runs it; no "official" claim) + under every solution "Report a mistake" (mailto the
+   Contact page address, subject "Mistake: <paper>, Question n", body with the page address) and "How we check solutions"; every PYQ
+   page's Keep practising links /how-we-check. Test tests/seo_trust_check.py 28/28.
+   All SEO walks in one go: bash tests/runners/seo_pyq_build_walk.sh "<cmd>" ... (bridge + static server + build + cmds + cleanup).
+   Regressions 7 Dec: build check 164/164 (sitemap now 26, originals 15), try 37/37, invite 25/25, pyq_walk 39/39, adv walk 46/46,
+   adversarial API 51/51, seo_pyq_api 32/32.
+9. DONE (7 Dec, preview) IndexNow: tejas/seo_indexnow.py. Key file frontend/public/a32d1aaef965f4a45233cd0c11928cf1.txt (public by
+   design). Cron 'seo-indexnow' (.emergent/crons.yml, "17 * * * *" Asia/Kolkata) -> POST /api/cron/indexnow (WEBHOOK_CRON_SECRET,
+   receipt 'indexnow:<run_id>' in tejas_cron_receipts) reads the LIVE https://jeelive.ai/sitemap.xml and sends only new/changed
+   (url|lastmod) jeelive.ai addresses to api.indexnow.org; remembered only after 200/202 (tejas_site_flags 'indexnow'). Preview never
+   sends (FRONTEND_URL contains preview.emergentagent.com). Super Admin Google-pages card shows the last send + "Abhi bhejo"
+   (GET/POST /api/admin/seo/indexnow, owner, audited). Google ignores IndexNow (it reads the sitemap). Test tests/seo_indexnow_api.py
+   22/22 (fake sitemap + fake IndexNow, nothing leaves the machine). robots.txt already allows every bot incl. AI search: unchanged.
+   One sitemap is enough (<50,000 URLs): no split. Google verification meta already live; Bing: owner imports the site from Search
+   Console in Bing Webmaster Tools (no code needed). OWNER STEP still open: none required for IndexNow.
+10. DONE (7 Dec, preview) Super Admin "Search se students" card (components/admin/SeoSearchStudents.js, under the Google-pages card):
+   GET /api/admin/seo/search-students?days=7|30|90 (owner; tejas/seo_students.py) counts new students whose saved signup_source
+   referrer is Google (incl. the Google app)/Bing/DuckDuckGo/Yahoo/other search, split by engine, by first-page kind (PYQ question,
+   paper, list, chapter, guide, home, other) and top 5 first pages. ceo.left_out exclusions; counts only. A floor (browsers can hide
+   the referrer). Test tests/seo_students_api.py 13/13.
+11. DONE (7 Dec, preview) paper pages "Save as PDF (free sign-in)" (data-pyq-pdf, pyq-pdf). Signed out: link to
+   /login?next=<paper page>. Signed in: label "Save as PDF"; click builds #pyq-print (src/seo/pyqPrint.js + pyqMarkup printOf: every
+   public question, options (A)-(D), figure description + printed picture when the question has a figure, answer key, steps) and
+   calls window.print(); print CSS hides the site; removed on afterprint. No server PDF, no cost. Test tests/seo_pyq_pdf_walk.py.
 
 ## Owner steps to make pages appear on live
 - Publish (code). Then Super Admin home › "Google pages: JEE Main PYQ" › both On. Then publish again (pages are built at publish).

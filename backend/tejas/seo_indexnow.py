@@ -1,0 +1,93 @@
+"""SEO Phase 1 · pocket 9 (7 Dec 2026): IndexNow. Once an hour (.emergent/crons.yml 'seo-indexnow') the live server reads the live
+https://jeelive.ai/sitemap.xml and tells IndexNow (Bing and the other IndexNow engines) only the addresses that are new or changed since
+its last send, so a publish reaches them within the hour. The preview never sends. Google does not use IndexNow; it reads the sitemap.
+The key file is frontend/public/<KEY>.txt. Writes only tejas_site_flags 'indexnow' (what was sent, when, the answer)."""
+import os
+import re
+import secrets
+from html import unescape
+
+import httpx
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
+from pymongo.errors import DuplicateKeyError
+
+from .auth import owner
+from .db import audit, db, now
+
+router = APIRouter(prefix='/api', tags=['SEO IndexNow'])
+KEY = 'a32d1aaef965f4a45233cd0c11928cf1'
+SITE, HOST = 'https://jeelive.ai', 'jeelive.ai'
+ENDPOINT = 'https://api.indexnow.org/IndexNow'
+LOC = re.compile(r'<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]*)</lastmod>)?')
+CONTRACTS = {'seo_indexnow.cron_indexnow': ('cron_secret_dependency', 'batch', 'indexnow_new_addresses_once'),
+             'seo_indexnow.indexnow_state': ('owner_only_indexnow_state', 'normal', 'read'),
+             'seo_indexnow.send_now': ('owner_only_indexnow_send', 'control', 'indexnow_new_addresses_once_audited')}
+flags = db.tejas_site_flags
+
+
+def live():
+    return 'preview.emergentagent.com' not in os.environ.get('FRONTEND_URL', '')
+
+
+async def _note(status, **more):
+    await flags.update_one({'_id': 'indexnow'}, {'$set': {'status': status, 'at': now(), **more}}, upsert=True)
+    return {'status': status, **more}
+
+
+async def send(by='cron'):
+    """Tell IndexNow the live sitemap's new or changed addresses; remember them only once IndexNow accepted them."""
+    if not live():
+        return {'status': 'Preview: kuch nahi bheja (sirf live site bhejti hai).', 'last_sent': 0}
+    try:
+        async with httpx.AsyncClient(timeout=30, follow_redirects=False) as c:
+            r = await c.get(SITE + '/sitemap.xml')
+            if r.status_code != 200:
+                return await _note(f'Sitemap nahi mila ({r.status_code}). Agli baar phir.', last_sent=0)
+            locs = {unescape(u).strip(): (m or '').strip() for u, m in LOC.findall(r.text) if unescape(u).startswith(SITE + '/')}
+            doc = await flags.find_one({'_id': 'indexnow'}, {'sent': 1}) or {}
+            have = set(doc.get('sent') or [])
+            fresh = [u for u, m in locs.items() if f'{u}|{m}' not in have]
+            for i in range(0, len(fresh), 10000):
+                a = await c.post(ENDPOINT, json={'host': HOST, 'key': KEY, 'keyLocation': f'{SITE}/{KEY}.txt', 'urlList': fresh[i:i + 10000]},
+                                 headers={'Content-Type': 'application/json; charset=utf-8'})
+                if a.status_code not in (200, 202):
+                    return await _note(f'IndexNow ne mana kiya ({a.status_code}). Agli baar phir.', last_sent=0)
+    except httpx.HTTPError as e:
+        return await _note(f'Network: {type(e).__name__}. Agli baar phir.', last_sent=0)
+    return await _note('Theek: IndexNow ko bata diya.' if fresh else 'Theek: koi naya page nahi tha.', last_sent=len(fresh), total=len(locs),
+                       sent=[f'{u}|{m}' for u, m in locs.items()], by=by)
+
+
+@router.post('/cron/indexnow')
+async def cron_indexnow(request: Request, bg: BackgroundTasks):
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    expected = os.environ.get('WEBHOOK_CRON_SECRET', '')
+    if not expected or not secrets.compare_digest(request.headers.get('authorization', ''), 'Bearer ' + expected):
+        raise HTTPException(401, 'Unauthorized')
+    try:
+        body = await request.json()
+        rid = request.headers.get('x-webhook-id') or (body.get('run_id') if isinstance(body, dict) else None)
+        if not isinstance(body, dict) or body.get('event') != 'schedule.triggered' or not isinstance(rid, str) or not 1 <= len(rid) <= 200:
+            raise ValueError()
+    except Exception:
+        raise HTTPException(400, 'Invalid schedule envelope')
+    try:
+        await db.tejas_cron_receipts.insert_one({'_id': 'indexnow:' + rid, 'at': now()})
+    except DuplicateKeyError:
+        return {'accepted': True, 'duplicate': True}
+    bg.add_task(send)
+    return {'accepted': True}
+
+
+@router.get('/admin/seo/indexnow')
+async def indexnow_state(u=Depends(owner)):
+    d = await flags.find_one({'_id': 'indexnow'}, {'_id': 0, 'sent': 0}) or {}
+    return {'live': live(), 'at': d.get('at'), 'status': d.get('status') or 'Abhi tak nahi chala.', 'last_sent': d.get('last_sent', 0),
+            'total': d.get('total', 0), 'by': d.get('by')}
+
+
+@router.post('/admin/seo/indexnow')
+async def send_now(u=Depends(owner)):
+    r = await send('owner')
+    await audit(u['id'], 'IndexNow send', 'indexnow', r['status'])
+    return {'status': r['status'], 'last_sent': r.get('last_sent', 0)}

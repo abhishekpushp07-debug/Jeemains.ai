@@ -164,7 +164,7 @@ function NotFound() {
     Use Explore exams to find an available practice set.
   </Empty></div>;
 }
-const SEO_PATHS = ['/about', '/jee-main/2027', '/jee-main/free-mock-tests', '/jee-main/pyq', '/jee-main/chapter-wise/physics',
+const SEO_PATHS = ['/about', '/how-we-check', '/jee-main/2027', '/jee-main/free-mock-tests', '/jee-main/pyq', '/jee-main/chapter-wise/physics',
   '/jee-main/chapter-wise/chemistry', '/jee-main/chapter-wise/mathematics', '/bitsat/free-mock-tests'];
 function Shell() {
   const loc = useLocation();

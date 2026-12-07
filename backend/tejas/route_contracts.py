@@ -361,6 +361,12 @@ def install_contracts(app):
     from .app_first import CONTRACTS as FIRST, MODELS as FIRST_MODELS
     from .guides import CONTRACTS as GUIDES, MODELS as GUIDE_MODELS
     from .seo_pyq import CONTRACTS as SEO_PYQ, MODELS as SEO_PYQ_MODELS
+    from .seo_indexnow import CONTRACTS as INDEXNOW
+    from .seo_students import CONTRACTS as SEO_STUDENTS
+    from .request_contracts import CronEnvelope
+    SPEC.update(INDEXNOW)
+    SPEC.update(SEO_STUDENTS)
+    MODELS['seo_indexnow.cron_indexnow'] = CronEnvelope
     SPEC.update(SEO_PYQ)
     MODELS.update(SEO_PYQ_MODELS)
     SPEC.update(GUIDES)
