@@ -14,7 +14,7 @@ from .book_replace import replaced_bytes
 router=APIRouter(prefix='/api',tags=['Source-first book publishing'])
 HC_LAYOUTS=('jee-main:chapters','jee-main:mocks')  # a High Chance PDF is read like a JEE Main chapter-wise or mock-wise PDF
 # Old holds written when storage did not give a saved picture back (live 7 Dec: Mock 5 / Mock 7): nothing in the mock to fix.
-STORAGE_NOTE=re.compile(r'^Supabase (file unavailable|abhi file nahi de raha) \(\d{3}\)')
+STORAGE_NOTE=re.compile(r'^Supabase (file unavailable|abhi file nahi de raha) \((403|408|429|5(?!40)\d\d)\)')   # storage briefly away; a missing picture (404) is not one
 
 
 async def dispatch(book,bg):

@@ -2,7 +2,10 @@
 - Owner forwards docs/app_reply_rf_v2/MESSAGE_FOR_APP.md to the app team. Owner turns Super Admin "Rapid Fire: ek hi sign-in" On ONLY
   after their LIVE reply with real laptop + iPhone Safari TEST results (point 18). Phase 2 (native "Continue with JEELIVE.AI") and
   Phase 3 (Super Admin Rapid Fire metrics) not started.
-- Still open from before: Super Admin Mock 5/7 live storage RCA, IndexNow first live receipt, publish of How-we-check/PDF fixes, R5 real devices.
+- Super Admin Mock 5/7: fix built + redeploy queued 7 Dec. Owner then opens each in Fix -> "Dobara koshish karo" -> it moves to
+  "Live ke liye taiyaar" -> Live. Then confirm on live via deployer (read-only: both mocks published, set_id present, no publish_hold).
+- After that (owner's order): solution-picture ownership + paid one-paper AI reading trial (needs explicit approval/cost).
+- Still open from before: IndexNow first live receipt, How-we-check/PDF fixes live check after this deploy, R5 real devices.
 
 
 

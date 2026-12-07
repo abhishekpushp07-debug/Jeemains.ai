@@ -737,6 +737,8 @@ Pocket 6a "Try It Free" done on preview 6 Dec (owner: "Top only SEO tumko karna 
 7 Dec (owner: "full authority… never stop"): SEO pockets 6b, 6c, 7, 8, 9 (IndexNow), 10 (Search se students), 11 (Save as PDF) done on preview; not published yet.
 7 Dec (owner's plan "Rapid Fire With No Sign-in Wall", "Dont rush follow the golden rules… start building perfectly"): Phase 1 website half done on preview,
 dormant until the app team ships and says LIVE (owner switch, default Off). App message: docs/app_reply_rf_v2/MESSAGE_FOR_APP.md. Phase 2/3 later.
+7 Dec ("Mock 5 aur Mock 7 ki live storage problem ki jaanch karke fix karo, phir live par confirm karo"): a brief storage hiccup while reading
+a saved picture must never hold a mock; the book waits and retries itself. Old holds: owner's "Dobara koshish karo" on the Fix page.
 
 
 

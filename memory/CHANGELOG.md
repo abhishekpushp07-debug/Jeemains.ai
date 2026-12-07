@@ -924,3 +924,16 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
   test_iter154 / test_iter161 were already stale (Nov profile fields), not regressions.
 
 
+## 2026-12-07 — Super Admin Mock 5 / Mock 7 held by a storage read (live RCA by deployer, fixed, redeploy queued)
+- Live cause (read-only RCA): book "1 to 20 bits mocks" (BITSAT, bucket jeelive-jeelive-ai): Supabase answered a transient 403 (Mock 7,
+  5 Dec ~19:27 UTC) and 530 Cloudflare edge (Mock 5, ~20:42 UTC) on crop reads during publish (publish_ready -> publish_validated ->
+  validate_refs -> render_crop -> get_object -> sb_get). sb_get raised a plain StorageError, publish_batch held the mock permanently.
+  Key fine, files exist, 18 other mocks of the book Live. Both mocks: state held, publish_requested false.
+- Fix: tejas_storage TRANSIENT adds 520-527/530; sb_get: 5xx/408/429 and read-403 -> StorageWaiting 'away' (book waits, retries itself),
+  401/402/540 -> 'blocked', other codes -> StorageError with .code. explain(): key text for 401/403 only when scope != 'away'.
+  book_imports.STORAGE_NOTE + mock_problems 'storage_hold'; HeldFixer StorageRetry box "Dobara koshish karo" (owner) = book control retry,
+  raw note hidden beside it.
+- Tests: storage_read530 16/16 (was 2/12, exact live text reproduced), storage_read530_adv 32/32, ui_storage_retry530 12/12 (bridge
+  storage_retry_bridge530, runner /root/p2/r530.sh), all storage/proof/repaint/publishing suites green, source_repaint_full251 10/10
+  (Draft to Live 1311 s, unchanged).
+
