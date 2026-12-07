@@ -231,6 +231,10 @@ async def indexes():
     await db.tejas_invite_contacts.create_index([('user_id', 1), ('phone', 1)], unique=True)
     await db.tejas_invite_contacts.create_index([('at', -1)])
     await db.tejas_invite_contacts.create_index('phone')
+    await db.tejas_rf_codes.create_index('expires_at', expireAfterSeconds=0)   # Rapid Fire one-time codes: 60 s
+    await db.tejas_rf_links.create_index('sid')
+    await db.tejas_rf_links.create_index('user_id')
+    await db.tejas_rf_links.create_index('expires_at', expireAfterSeconds=0)   # a day after its website session runs out
 
     await jobs.create_index([("status", 1), ("lease_until", 1)])
     await audits.create_index([("resource", 1), ("at", -1)])

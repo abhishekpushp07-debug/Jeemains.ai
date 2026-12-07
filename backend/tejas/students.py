@@ -74,6 +74,8 @@ async def block_student(id: str, response: Response, u=Depends(owner)):
     # Sign-in records are kept but switched off, so no device of this student stays signed in, now or after an unblock.
     await db.tejas_sessions.update_many({'user_id': id, 'access_type': 'unverified_phone', 'revoked_at': None}, {'$set': {'revoked_at': now()}})
     forget_student(user_id=id)
+    from .rapid_fire_link import ended
+    await ended(user_id=id, reason='blocked')
     if done.matched_count:
         await audit(u['id'], 'owner_student_blocked', id)
     return {'ok': True, 'blocked': True, 'message': 'Account band ho gaya. Yeh number har device se sign out ho gaya hai. Purane attempt aur rank waise hi hain.'}

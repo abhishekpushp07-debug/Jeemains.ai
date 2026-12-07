@@ -14,7 +14,7 @@ const AppleRapidDialog=lazy(()=>import('./AppleRapidDialog'));  // loads the fir
 import '../appfirst.css';
 
 const PAGES=/^\/(home|rank|series\/all-india-jee|exams\/jee-main\/pyq|exams\/jee-main\/jan-2027|score-200|choice|exams\/[a-z0-9-]+)\/?$/;
-const ALWAYS=/^\/(login|signup|forgot-pin|owner-login|privacy|delete-account|accessibility|about|how-we-check|contact|jee-main\/(2027|free-mock-tests|pyq(\/(20\d\d|20\d\d-(jan|apr)-\d{2}-shift-[12])(\/q\d{1,2})?|\/(physics|chemistry|mathematics)(\/[a-z0-9-]{1,80})?)?|chapter-wise\/(physics|chemistry|mathematics))|bitsat\/free-mock-tests|preview\/s\/[^/]+|super-admin(\/.*)?)\/?$/;
+const ALWAYS=/^\/(login|signup|forgot-pin|owner-login|rapid-fire\/continue|privacy|delete-account|accessibility|about|how-we-check|contact|jee-main\/(2027|free-mock-tests|pyq(\/(20\d\d|20\d\d-(jan|apr)-\d{2}-shift-[12])(\/q\d{1,2})?|\/(physics|chemistry|mathematics)(\/[a-z0-9-]{1,80})?)?|chapter-wise\/(physics|chemistry|mathematics))|bitsat\/free-mock-tests|preview\/s\/[^/]+|super-admin(\/.*)?)\/?$/;
 const HEADER_OK=p=>p==='/'||ALWAYS.test(p)||/^\/(home|rank)\/?$/.test(p);
 const ACT='a,button,input,select,textarea,label,summary,[role="button"],[role="tab"],[role="link"],[role="checkbox"],[role="radio"],[role="switch"],[role="menuitem"],[role="option"],[tabindex]:not([tabindex="-1"])';
 const FREE='[data-glimpse-free],[data-testid="bottom-tabs"],footer,[role="dialog"],[role="alertdialog"],[data-sonner-toaster]';

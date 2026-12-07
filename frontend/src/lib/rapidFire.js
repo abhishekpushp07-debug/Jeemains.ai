@@ -1,7 +1,9 @@
 // Rapid Fire on the website (owner, 5 Dec 2026): on a laptop, desktop, iPhone or iPad every Rapid Fire link opens the app's own
 // browser Rapid Fire in the same tab (app book Part 5: a plain link, no ticket, nothing of the session in it). Every Android phone
 // and tablet keeps Google Play exactly as before.
+import {useEffect,useState} from 'react';
 import {ANDROID,APPLE} from './appFirst';
+import {api} from './api';
 
 export const PLAY_STORE='https://play.google.com/store/apps/details?id=com.emergent.jeelivemobile.kt2g15';
 export const ARENA='https://jeelive-mobile.emergent.host/api/arena';
@@ -11,6 +13,21 @@ const BROWSER={href:ARENA,'aria-label':'Rapid Fire: play in your browser'};
 const PLAY={href:PLAY_STORE,target:'_blank',rel:'noopener noreferrer','aria-label':'Rapid Fire: JEELIVE.AI app on Google Play'};
 export const rapidLink=()=>IN_BROWSER?BROWSER:PLAY;
 export const rapidTitle=()=>IN_BROWSER?'Rapid Fire · play in your browser':'Rapid Fire · app on Google Play';
+
+// One sign-in (owner's plan, 7 Dec 2026): the owner's switch, asked once per page load and only where a Rapid Fire card is drawn.
+// The last answer is kept in this browser so the card's words do not change in front of the student on the next visit.
+const KEPT='jl-rf-one-sign-in';
+let one=null,asked=false;const oneSubs=new Set();
+try{const k=localStorage.getItem(KEPT);one=k===null?null:k==='1';}catch{}
+export function useRapidOneSignIn(){
+ const [v,setV]=useState(one);
+ useEffect(()=>{
+  oneSubs.add(setV);setV(one);
+  if(!asked&&IN_BROWSER){asked=true;api('/rapid-fire/state').then(d=>!!d.one_sign_in,()=>one===true).then(x=>{one=x;try{localStorage.setItem(KEPT,x?'1':'0');}catch{}oneSubs.forEach(f=>f(x));});}
+  return()=>{oneSubs.delete(setV);};
+ },[]);
+ return v;
+}
 
 const ua=typeof navigator==='undefined'?'':navigator.userAgent||'';
 // Header Rapid Fire at 768-1023 px (owner, 6 Dec 2026): everyone except an Android phone (its browser says "Mobile"), upright or sideways

@@ -274,7 +274,34 @@ async def login(data: Credentials, request: Request, response: Response):
             f"Staff email ya password galat hai. {left} koshish baaki, phir {STAFF_WAIT // 60} minute ki rok. Students mobile number aur PIN se sign in karte hain.",
         )
     await db.tejas_login_limits.delete_one({"_id": keys[0][0]})
-    return await new_session(u, response)
+    result = await new_session(u, response)
+    await end_previous(request)
+    return result
+
+
+async def end_previous(request, reason='another_sign_in'):
+    """A browser's new sign-in replaces the one it had (a shared or school computer): that earlier website session is switched off, so
+    nothing, Rapid Fire included, carries on as the previous person. Browsers only (they send Origin / Sec-Fetch-Site): an app or a
+    server calling sign-in keeps every session it has. The person's other devices are untouched."""
+    if not (request.headers.get('origin') or request.headers.get('sec-fetch-site')):
+        return
+    from .rapid_fire_link import ended
+    done = set()
+    for name in ('access_token', 'refresh_token'):
+        try:
+            p = jwt.decode(request.cookies.get(name) or '', os.environ['JWT_SECRET'], algorithms=['HS256'], options={'verify_exp': False})
+        except jwt.PyJWTError:
+            continue
+        sid = p.get('sid')
+        if not sid or sid in done:
+            continue
+        done.add(sid)
+        try:
+            await sessions.update_one({'id': sid, 'revoked_at': None}, {'$set': {'revoked_at': now()}})
+        except PyMongoError:
+            continue  # the new sign-in stands; the old session still runs out by itself
+        forget_student(user_id=p.get('sub'))
+        await ended(sid=sid, reason=reason)
 
 
 @router.get("/session")
@@ -344,6 +371,8 @@ async def logout(request: Request, response: Response):
         if p and p.get("sid"):
             await sessions.delete_one({"id": p["sid"]})
             forget_student(user_id=p.get("sub"))
+            from .rapid_fire_link import ended
+            await ended(sid=p["sid"], reason='signed_out')
         response.delete_cookie(
             name, path="/", secure=True, httponly=True, samesite="lax"
         )

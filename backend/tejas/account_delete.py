@@ -53,6 +53,8 @@ async def delete_me(data: DeletePayload, request: Request, response: Response, u
                                                                                       '$unset': {'display_name': '', 'display_key': ''}})
     await sessions.update_many({'user_id': u['id'], 'access_type': 'unverified_phone', 'revoked_at': None}, {'$set': {'revoked_at': t}})
     forget_student(user_id=u['id'])
+    from .rapid_fire_link import ended
+    await ended(user_id=u['id'], reason='deleted')
     if kept:
         await audit(u['id'], 'review_account_delete_kept', u['id'])
     elif done.modified_count:   # a new request, also after a "Wapas lao": the record starts again

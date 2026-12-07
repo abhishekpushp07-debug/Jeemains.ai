@@ -12,6 +12,7 @@ import {FixItems} from './FixList';
 import {QuestionReportsPanel} from '../../../components/studio/QuestionReportsPanel';
 import {StorageAlert} from '../../../components/master/StorageBadge';
 import {AppFirstSwitch} from '../../../components/admin/AppFirstSwitch';
+import {RapidFireSwitch} from '../../../components/admin/RapidFireSwitch';
 import {SeoPyqSwitch} from '../../../components/admin/SeoPyqSwitch';
 import {SeoSearchStudents} from '../../../components/admin/SeoSearchStudents';
 
@@ -44,6 +45,7 @@ function OwnerHome(){
   <AttentionLine/>
   <StorageAlert/>
   <AppFirstSwitch/>
+  <RapidFireSwitch/>
   <SeoPyqSwitch/>
   <SeoSearchStudents/>
   <AdminHeading testId="super-admin-title" title="Master" text="Exam › mock type › mock. Students website aur app par jo bhi dekhte hain, sab yahin se shuru hota hai." action={<Button onClick={()=>setOpen(true)} data-testid="master-new-exam"><Plus size={16}/>Naya exam</Button>}/>

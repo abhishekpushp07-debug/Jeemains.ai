@@ -363,9 +363,12 @@ def install_contracts(app):
     from .seo_pyq import CONTRACTS as SEO_PYQ, MODELS as SEO_PYQ_MODELS
     from .seo_indexnow import CONTRACTS as INDEXNOW
     from .seo_students import CONTRACTS as SEO_STUDENTS
+    from .rapid_fire_link import CONTRACTS as RAPID_FIRE, MODELS as RAPID_FIRE_MODELS
     from .request_contracts import CronEnvelope
     SPEC.update(INDEXNOW)
     SPEC.update(SEO_STUDENTS)
+    SPEC.update(RAPID_FIRE)
+    MODELS.update(RAPID_FIRE_MODELS)
     MODELS['seo_indexnow.cron_indexnow'] = CronEnvelope
     SPEC.update(SEO_PYQ)
     MODELS.update(SEO_PYQ_MODELS)
@@ -432,6 +435,8 @@ def install_contracts(app):
             limit = 160 * 1024   # one article's text (up to 120,000 characters)
         elif key in ('app_connect.dream_save', 'app_connect.dream_mocks', 'app_connect.dream_cheered'):
             limit = 64 * 1024
+        elif key == 'rapid_fire_link.check':
+            limit = 32 * 1024   # up to 500 Rapid Fire link ids
         elif key in ('contacts.save_contacts', 'choice.make_paper', 'high_chance.make_paper', 'high_chance.order'):
             limit = 48 * 1024 if key != 'high_chance.order' else 128 * 1024
         elif key == 'question_versions.mark':

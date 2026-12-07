@@ -12,7 +12,7 @@ from starlette.concurrency import run_in_threadpool
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError, PyMongoError
 from .db import audit, db, uid, now
-from .auth import BLOCKED, GONE, current, forget_student, hash_pin, new_session, owner, pin_hash_heavy, verify
+from .auth import BLOCKED, GONE, current, end_previous, forget_student, hash_pin, new_session, owner, pin_hash_heavy, verify
 from .documents import BaseDocument
 from .request_contracts import PhonePayload, PhoneSignupPayload, PinChangePayload, OwnerPinResetPayload
 from .rate_limits import increment, wrong_gate, count_wrong
@@ -180,6 +180,7 @@ async def access(data: PhonePayload, request: Request, response: Response):
         change['pin_hash'] = await run_in_threadpool(hash_pin, data.pin)
     await db.tejas_phone_profiles.update_one({'id': u['id'], 'pin_hash': u['pin_hash']}, {'$set': change})
     result = await new_session({**u, 'role': 'student', 'access_type': 'unverified_phone'}, response)
+    await end_previous(request)
     await db.tejas_phone_limits.delete_one({'_id': keys[0][0]})
     track_server('login_succeeded', u['id'], {'method': 'phone'})
     return result
@@ -207,7 +208,9 @@ async def signup(data: PhoneSignupPayload, request: Request, response: Response)
     except DuplicateKeyError:
         raise HTTPException(409, 'This number already has a profile. Sign in instead.')
     track_server('account_created', pid, {'method': 'phone', 'exam': 'jee', 'ref': ref}, key=pid)
-    return await new_session(profile.model_dump(by_alias=True, exclude={'id', 'pin_hash'}), response)
+    result = await new_session(profile.model_dump(by_alias=True, exclude={'id', 'pin_hash'}), response)
+    await end_previous(request)
+    return result
 
 
 async def replace_pin(u, phone, new_pin, response, action, extra=None):
@@ -228,6 +231,8 @@ async def replace_pin(u, phone, new_pin, response, action, extra=None):
             {'pin_version': {'$lt': updated['pin_version']}}, {'pin_version': {'$exists': False}}]})
     except PyMongoError:
         logging.getLogger(__name__).warning('Stale PIN sessions remain fenced; physical cleanup deferred to expiry.')
+    from .rapid_fire_link import ended
+    await ended(user_id=u['id'], reason='pin_changed')
     return result
 
 
@@ -263,8 +268,10 @@ async def reset_pin(data: PinChangePayload, request: Request, response: Response
     if u.get('deleted_at'):
         raise HTTPException(403, GONE)
     await live_paper_guard(u['id'], 'Forgot PIN')
-    return await replace_pin(u, phone, data.new_pin, response, 'student_pin_reset_forgot',
-                             {'pin_reset_at': now(), 'pin_reset_via': 'forgot_pin'})
+    result = await replace_pin(u, phone, data.new_pin, response, 'student_pin_reset_forgot',
+                               {'pin_reset_at': now(), 'pin_reset_via': 'forgot_pin'})
+    await end_previous(request)
+    return result
 
 
 class OwnerPinResetReceipt(BaseModel):
@@ -304,4 +311,6 @@ async def owner_reset_pin(data: OwnerPinResetPayload, response: Response, u=Depe
             {'pin_version': {'$lt': updated['pin_version']}}, {'pin_version': {'$exists': False}}]})
     except PyMongoError:
         logging.getLogger(__name__).warning('Reset student sessions remain version-fenced; physical cleanup deferred to expiry.')
+    from .rapid_fire_link import ended
+    await ended(user_id=updated['id'], reason='pin_changed')
     return OwnerPinResetReceipt(student_id=updated['id'], pin_version=updated['pin_version'])

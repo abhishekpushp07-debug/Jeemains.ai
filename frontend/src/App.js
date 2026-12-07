@@ -26,6 +26,7 @@ import "./simple-navigation.css";
 import "./full-mocks.css";
 import "./result-analysis.css";
 const Auth = lazy(() => import("./features/Auth"));
+const RapidFireContinue = lazy(() => import("./features/RapidFireContinue"));
 const Exams = lazy(() => import("./features/Exams"));
 const AdminWorkspace = lazy(() => import('./features/admin/AdminWorkspace'));
 const BookSeries = lazy(() => import('./features/BookSeries'));
@@ -227,6 +228,7 @@ function Shell() {
             <Route path="/signup" element={<Auth />} />
             <Route path="/forgot-pin" element={<Auth />} />
             <Route path="/owner-login" element={<Auth staff />} />
+            <Route path="/rapid-fire/continue" element={<RapidFireContinue />} />
             <Route
               path="/home"
               element={
