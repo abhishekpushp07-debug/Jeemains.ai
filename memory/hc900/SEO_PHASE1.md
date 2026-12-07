@@ -93,6 +93,8 @@ pockets 1-5 + 6a code (switches Off, so 0 PYQ pages). Owner questions still open
    options, picture, each step stay whole; orphans/widows 3), PDF h1/h2 letter-spacing normal. Tests trust 34/34, pdf walk 30/30.
    LIVE 7 Dec ~13:15 IST: owner switched Google pages On; /api/public/pyq on=true, 1 paper (2026-jan-28-shift-2, 46/75 ready); the live
    sitemap still has 0 PYQ (66 URLs) until the next publish rebuilds the static pages. IndexNow key file live 200, cron route live (401).
+   Deployer RCA 7 Dec 07:50 UTC: 'seo-indexnow' cron registered + enabled on live, prod FRONTEND_URL passes live() (YES); first run due
+   08:07 UTC (13:37 IST); no 'indexnow' flag doc / receipts yet (not fired yet, no defect). Re-check after that run.
 
 
 ## Owner steps to make pages appear on live
