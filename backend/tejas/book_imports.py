@@ -13,6 +13,8 @@ from .book_replace import replaced_bytes
 
 router=APIRouter(prefix='/api',tags=['Source-first book publishing'])
 HC_LAYOUTS=('jee-main:chapters','jee-main:mocks')  # a High Chance PDF is read like a JEE Main chapter-wise or mock-wise PDF
+# Old holds written when storage did not give a saved picture back (live 7 Dec: Mock 5 / Mock 7): nothing in the mock to fix.
+STORAGE_NOTE=re.compile(r'^Supabase (file unavailable|abhi file nahi de raha) \(\d{3}\)')
 
 
 async def dispatch(book,bg):
@@ -387,7 +389,8 @@ async def mock_problems(id:str,mid:str,every:bool=Query(False,alias='all'),u=Dep
     await load_book(id);row=await db.tejas_book_mocks.find_one({'_id':mid,'book_id':id})
     if not row or (u['role']!='owner' and row['state']!='held'):raise HTTPException(404,'Mock not found.')
     mock=BookMock.from_mongo(row);questions,general=question_problems(mock,every and u['role']=='owner')
-    return {'id':mock.id,'label':(mock.chapter or {}).get('title') or mock.label,'state':mock.state,'revision':mock.revision,'questions':questions,'general':general,
+    storage=mock.state=='held' and bool(general) and not any(q['issues'] for q in questions) and all(STORAGE_NOTE.match(x) for x in general)
+    return {'id':mock.id,'label':(mock.chapter or {}).get('title') or mock.label,'state':mock.state,'revision':mock.revision,'questions':questions,'general':general,'storage_hold':storage,
             'total':len(mock.questions),'rules_missing':not mock.rules,'frozen':mock.published_generation==mock.generation,'pages':mock.pages,'cut_summary':mock.cut_summary or None}
 
 

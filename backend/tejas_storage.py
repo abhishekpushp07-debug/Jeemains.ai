@@ -17,7 +17,7 @@ _source_cache = ByteCache(64 * 1024 * 1024)
 _source_locks = [threading.Lock() for _ in range(32)]
 SB = 'sb://'
 TUS_CHUNK = 6 * 1024 * 1024   # Supabase resumable uploads take exactly 6 MB per piece (the last one may be smaller)
-TRANSIENT = (408, 429, 500, 502, 503, 504)
+TRANSIENT = (408, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524, 525, 526, 527, 530)   # 52x/530: Supabase's Cloudflare edge
 
 
 def source_lock(path):
@@ -109,7 +109,7 @@ def explain(code, scope):
         why, step = 'Supabase project par billing ya usage ki rok hai', 'Supabase dashboard me Billing aur Usage dekhiye. Rok hatte hi kaam apne aap aage chalega.'
     elif code == 540:
         why, step = 'Supabase project paused hai', 'Supabase dashboard me project ko Resume kijiye. Uske baad kaam apne aap aage chalega.'
-    elif code in (401, 403):
+    elif code in (401, 403) and scope != 'away':   # a 403 read while the key works elsewhere is Supabase's edge (sb_get)
         why, step = 'Supabase ne secret key nahi maani', 'Supabase dashboard › Project Settings › API keys me secret key dekhiye aur wahi key app ke Secrets me rakhiye.'
     elif scope == 'away':
         why = 'Supabase se jawab nahi aaya' if code is None else 'Supabase ki apni galti ya bheed'
@@ -507,11 +507,14 @@ def sb_get(bucket, path, tries=4):
         r = _call('GET', _object_url(bucket, path, 'authenticated'), tries=tries)
     except StorageError as exc:
         raise StorageWaiting(f'Supabase abhi file nahi de raha ({exc}). Thodi der mein apne aap phir koshish hogi.') from None
-    if r.status_code in TRANSIENT:
-        raise StorageWaiting(f'Supabase abhi file nahi de raha ({r.status_code}). Thodi der mein apne aap phir koshish hogi.')
-    if r.status_code != 200:
-        raise StorageError(f'Supabase file unavailable ({r.status_code}). Retry later.')
-    return r.content
+    if r.status_code == 200:
+        return r.content
+    code = _answer(r)[0]
+    # A read refused with 403 while the same key works everywhere else was Supabase's edge (live 5 Dec, Mock 7): it waits, like a 5xx.
+    scope = 'away' if code == 403 else scope_of(_error('', code))
+    if scope in ('away', 'blocked'):  # Supabase away (5xx, its Cloudflare edge) or the project refused: the work waits, never one file's fault
+        raise _wait(StorageWaiting, f'Supabase abhi file nahi de raha ({code}). Thodi der mein apne aap phir koshish hogi.', code, scope, f'Supabase read answered {code}')
+    raise _error(f'Supabase file unavailable ({code}). Retry later.', code)
 
 
 # ---------- Removing files from Supabase: only the files of one upload's own folder. Any other path is refused here, whoever asks. ----------

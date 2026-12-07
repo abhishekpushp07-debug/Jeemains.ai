@@ -76,6 +76,16 @@ export function CutSummary({cut,testId='cut-summary'}){
  return <p className="cut-summary" data-testid={testId}><strong>{cut.total}</strong> sawaal · <strong>{cut.clean}</strong> saaf kate{cut.by_hand>0?` (${cut.by_hand} aapke boxes se)`:''}{cut.held>0&&<> · <b className="is-held">{cut.held} aapko dekhne hain</b></>}{cut.whole>0&&<> · {cut.whole} poori picture me</>}</p>;
 }
 
+function StorageRetry({bookId,onDone}){
+ const [busy,setBusy]=useState(false),[error,setError]=useState('');
+ async function go(){setBusy(true);setError('');try{const b=await api(`/admin/books/${bookId}`);await post(`/admin/books/${bookId}/control`,{revision:b.revision,action:'retry'});toast.success('Dobara check shuru. Thodi der me yeh mock is list se hat kar "Live ke liye taiyaar" me aa jayega (ya Live ho chuka hoga).');onDone();}catch(e){setError(e.message);}finally{setBusy(false);}}
+ return <div className="held-override" data-testid="held-storage-retry">
+  <p>Is mock ke sawaalon me koi galti nahi hai. Live karte waqt storage ne ek picture wapas nahi di thi, isliye yeh ruka. Aapko kuch theek nahi karna.</p>
+  <Button disabled={busy} onClick={go} data-testid="held-storage-retry-button">{busy?<Loader2 size={16} className="spin"/>:null}Dobara koshish karo</Button>
+  <BookError error={error}/>
+ </div>;
+}
+
 export function HeldFixer({bookId,mockId,onClose,onOpenPage,onOpenRules,onSaved}){
  const {user}=useAuth();
  const [data,setData]=useState(null),[error,setError]=useState(''),[reload,setReload]=useState(0);
@@ -89,6 +99,7 @@ export function HeldFixer({bookId,mockId,onClose,onOpenPage,onOpenRules,onSaved}
    {data.state!=='held'&&<p className="admin-note" data-testid="held-fixer-clear">Yahan theek karne ko kuch nahi bacha. Wapas list me jao aur ise Live karo.</p>}
    {user?.role==='owner'&&data.state==='held'&&!data.frozen&&data.questions.length>0&&<MockOverride bookId={bookId} mockId={mockId} revision={data.revision} count={data.total||data.questions.length} onDone={saved}/>}
    {data.frozen&&<p className="admin-note warn">Yeh mock Live ho chuka hai. Jawab, options ya cut badalne ke liye iska naya sudhaara hua version banao. Koi picture "Picture badlo" se yahin seedha badal sakte ho.</p>}
+   {user?.role==='owner'&&data.storage_hold&&<StorageRetry bookId={bookId} onDone={saved}/>}
    {data.general.length>0&&<div className="held-general" data-testid="held-general"><strong>Aur cheezein jo dekhni hain</strong><ul>{data.general.map((x,i)=><li key={i}><span>{plain(x)}</span>{onOpenPage&&pagesIn(x).map(n=><Button key={n} variant="link" size="sm" onClick={()=>onOpenPage(n)} data-testid={`held-general-page-${i}-${n}`}>Page {n} kholo</Button>)}</li>)}</ul>{onOpenRules&&(data.rules_missing||data.general.some(rulesIssue))&&<Button variant="outline" onClick={onOpenRules} data-testid="held-open-rules">Is mock ke rules kholo</Button>}</div>}
    {data.questions.map(q=><QuestionCard key={q.id+data.revision} q={q} bookId={bookId} mockId={mockId} revision={data.revision} frozen={data.frozen} onSaved={saved} onReplaced={()=>{onSaved?.();setReload(n=>n+1);}} onOpenPage={onOpenPage}/>)}
    {!data.questions.length&&!data.general.length&&data.state==='held'&&<p data-testid="held-fixer-none">Abhi koi dikkat list me nahi hai. Thodi der me Refresh dabao.</p>}
