@@ -526,6 +526,10 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
 
 ## Next (2026-12-06) — while the app team builds
 - App's rf v1 reply received 6 Dec (memory/APP_RF_V1_REPLY_2026-12-06.md; our answer docs/app_reply_rf_v1/MESSAGE_FOR_APP.md).
+  App LIVE 7 Dec 01:28 IST; website published + live-checked 7 Dec. R1-R3 done and live. R4 DONE 7 Dec 11:19 IST (signed in on live:
+  /api/dream 200, /api/mission/me 200). R5 real iPhone Safari + real laptop game is the owner's (no real device here).
+- SEO PAUSED 7 Dec by the owner ("seo ko thoda memory me rakhte hain, sham me karenge"): resume with pocket 6b; two owner answers
+  pending (whose solution pictures are in the PYQ folder; one-paper AI reading trial yes/no). Details hc900/SEO_PHASE1.md.
   R2 card line DONE on preview; R3 keep https://jeelive.ai/. Waiting on app: one-line "LIVE" + time, and their TEST account (via owner).
   Then: R4 signed-in Dream/Mission status codes on live + R5 one full game on a real iPhone Safari and a real laptop (end card, Back).
 - DONE 2026-12-06: Apple card even lines; login PIN boxes 16px. Still owner's call: tribeapp.pro analytics blocked in

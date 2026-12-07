@@ -38,6 +38,15 @@ Owner forwarded it on 6 Dec 2026 ("App ne bheja, phle ye khatm kro"). The app's 
 - Not asked: no "play without typing the PIN again" ticket; no load test without hosting answer + owner's written yes.
 
 ## Still open on our side
-- Website Publish by the owner (also carries assetlinks.json, prerender .env fix, SEO PYQ pockets 1-5). On 6 Dec live
-  /.well-known/assetlinks.json still answered 200 text/html (not yet published).
+- Website Publish by the owner: DONE (6 Dec). Live checks 7 Dec 11:04 IST: /.well-known/assetlinks.json 200 application/json
+  (byte-identical), card line "Rapid Fire khelo — ..." and the /api/arena link in the live bundle, jeelive.ai/api/dream + /api/mission/me 401
+  without sign-in, app /api/arena and /api/arena/nothing-here 200 html.
+- App said LIVE: 7 Dec 2026, checked by the app at 01:28 IST (live /api/arena = the tested copy, 70/70 files; desktop sign-in page shows
+  "Back to jeelive.ai"; iPhone-like browser no Back link; unknown address -> sign-in; Dream/Mission 401 without sign-in). App's file:
+  their /app/docs/app_reply_rf_v1/LIVE_FOR_WEBSITE.md (not in this repo).
+- R4 DONE 7 Dec 11:19 IST on live with the owner's TEST account (secure keys RF_TEST_MOBILE / RF_TEST_PIN, backend, never printed):
+  sign-in 200, /api/dream 200, /api/mission/me 200, sign-out 200. Reply for the app: docs/app_reply_rf_v1/R4_FOR_APP.md.
+  The two TEST keys stay in the app's keys; the owner may remove them later from the keys panel.
+- R5 (one full game on a REAL iPhone Safari and a REAL laptop): the owner does it (we have no real device); send the app device, browser,
+  time (IST) and an end-card screenshot.
 - After the app's LIVE line: R4 signed-in status codes + R5 real-device game, then tell the app.

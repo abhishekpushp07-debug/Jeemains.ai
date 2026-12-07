@@ -9,6 +9,15 @@ question text: reuse what AI already read, never read twice ("dekho kha save hot
   tejas_ai_solutions 0. => the only saved AI reading is Matched › Real papers (Astra model, owner's AI switch + daily allowance).
 - Live guides were never prerendered: scripts/prerender.js runs as its own node process and never read frontend/.env (FIXED, pocket 1b).
 
+
+PAUSED 7 Dec 2026 (owner: "seo ko thoda memory me rakhte hain, sham me karenge"). Resume with 6b. Live after the 6-7 Dec publish:
+pockets 1-5 + 6a code (switches Off, so 0 PYQ pages). Owner questions still open (asked 6 Dec):
+- Whose are the solution pictures in the PYQ folder? If a coaching/book's, show only our AI-written solution publicly, hide those pictures
+  (the question picture is the paper's own and stays).
+- One-paper (75 questions) Matched AI reading trial first to see real cost + quality (old estimate ~$0.10/question, NOT measured;
+  ~2,189 unread on live). Only 61 live questions are read today; pages exist only for read + key-agreeing questions.
+- "Redirect" question answered: no redirects; new addresses only, linked from hub/paper/chapter pages + sitemap.
+
 ## Pockets
 1. DONE public/.well-known/assetlinks.json (exact body; 200 application/json in preview; in build). Live check after publish:
    curl -s -o /dev/null -w '%{http_code} %{content_type}' https://jeelive.ai/.well-known/assetlinks.json  -> 200 application/json

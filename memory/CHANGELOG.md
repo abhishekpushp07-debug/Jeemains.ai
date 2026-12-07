@@ -888,3 +888,10 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Tests: new tests/seo_pyq_try_walk.py 37/37; pyq_walk 39/39, t1_pyq_walk_adv 46/46, t1_seo_pyq_build_check 164/164. Test DB dropped.
 - Live check 6 Dec after the owner's publish: assetlinks 200 application/json byte-identical; sitemap 65 URLs with 50 guides; Rapid Fire card line live.
 
+
+## 2026-12-07 — Rapid Fire browser LIVE (app) + website R4 on live
+- App LIVE 7 Dec 01:28 IST. Website live checks 11:04 IST: assetlinks 200 application/json byte-identical, card line + arena link in the live
+  bundle, Dream/Mission 401 without sign-in.
+- R4 with the owner's TEST account (secure keys RF_TEST_MOBILE / RF_TEST_PIN): sign-in 200, /api/dream 200, /api/mission/me 200, sign-out 200
+  (11:19 IST). Reply: docs/app_reply_rf_v1/R4_FOR_APP.md. R5 (real iPhone Safari + real laptop) is with the owner. SEO paused till evening.
+
