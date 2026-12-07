@@ -9,6 +9,7 @@ import { useAuth } from "@/src/auth";
 import { rewardsReady, useGameProfile } from "@/src/components/game";
 import { arena } from "@/src/theme";
 import { ARENA } from "@/src/arenaMode";
+import { useGuestMode } from "@/src/guestMode";
 import { websiteHomeUrl } from "@/src/api/client";
 import { GameIcon, GameIconName, PhoenixDiamond } from "./Art";
 import { Badge } from "./arena";
@@ -43,16 +44,19 @@ function Item({ item, on, badge, onPress }: { item: (typeof ITEMS)[number]; on: 
 
 /** The arena's own bottom bar: Home, Trophy, Arena (raised Phoenix Diamond), Gang, Store. */
 export function ArenaBar() {
-  const insets = useSafeAreaInsets(), router = useRouter(), tab = useArenaTab(), inbox = useInbox();
+  const insets = useSafeAreaInsets(), router = useRouter(), tab = useArenaTab(), inbox = useInbox(), guest = useGuestMode();
   const profile = useGameProfile(useAuth().user?.id).data;
   const badges: Partial<Record<Key, number>> = {
     trophy: rewardsReady(profile),
     gang: (inbox?.challenges.length || 0) + gangNotices(inbox).length,
   };
+  // Home: the website in the browser arena; the app's Home tab for a student; for a guest in the app, the sign-in screen,
+  // so there it says "Sign in" (its Quiz key brings them straight back here). The top strip stays as a student's.
+  const signIn = guest && !ARENA;
   return <View testID="arena-bar" style={[styles.bar, { paddingBottom: insets.bottom, height: 66 + insets.bottom }]}>
     <LinearGradient pointerEvents="none" colors={[arena.clear, arena.gold, arena.clear]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={styles.line} />
-    {ITEMS.map((item) => <Item key={item.key} item={item} on={item.key === tab} badge={badges[item.key] || 0}
-      onPress={() => (item.key !== "home" ? setArenaTab(item.key) : ARENA ? window.location.assign(websiteHomeUrl()) : router.navigate("/(tabs)"))} />)}
+    {ITEMS.map((item) => <Item key={item.key} item={signIn && item.key === "home" ? { ...item, label: "Sign in" } : item} on={item.key === tab} badge={badges[item.key] || 0}
+      onPress={() => (item.key !== "home" ? setArenaTab(item.key) : ARENA ? window.location.assign(websiteHomeUrl()) : signIn ? router.push("/entry") : router.navigate("/(tabs)"))} />)}
   </View>;
 }
 

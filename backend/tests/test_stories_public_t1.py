@@ -72,5 +72,7 @@ class TestOwnerDoors:
         assert r.status_code == 403
 
     def test_public_unchanged_after_rejected_puts(self, stories):
+        # The row (version, order, names, states) is unchanged; the clock fields (Stories 2.0) move with time by design.
         r = requests.get(f"{BASE}/api/app/stories", timeout=20)
-        assert r.json() == stories
+        row = lambda b: {k: v for k, v in b.items() if k not in ("now", "edition", "next_at")}
+        assert row(r.json()) == row(stories)

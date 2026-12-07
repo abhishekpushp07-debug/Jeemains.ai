@@ -17,6 +17,7 @@ import { FriendsLeague, GangWarBoard } from "./Leagues";
 import { ErrorBox } from "./ui";
 import { Glitter } from "./Glitter";
 import { go, ordinal, takeArenaPart } from "./social";
+import { useGuestMode } from "@/src/guestMode";
 
 type Part = "ranks" | "rewards" | "matches";
 const MEDAL = [arena.gold, "#D8DEE9", "#E0A36B"];
@@ -25,9 +26,10 @@ const day = (iso?: string) => (iso ? new Date(iso).toLocaleDateString("en-IN", {
 /** Ranks: everyone (All India), just your friends (weekly league), or the Gang War top 100. */
 function Ranks({ uid }: { uid: string }) {
   const [board, setBoard] = useState<"all" | "friends" | "gangwar">("all");
+  const guest = useGuestMode(); // a guest is on the All India board as "Guest N"; the friends league and gang war are a student's
   return <View style={styles.list}>
-    <Segment prefix="rf-board-kind" value={board} onChange={setBoard} items={[["all", "All India"], ["friends", "Friends"], ["gangwar", "Gang War"]]} />
-    {board === "all" ? <AllIndia uid={uid} /> : board === "friends" ? <FriendsLeague uid={uid} /> : <GangWarBoard uid={uid} />}
+    {guest ? null : <Segment prefix="rf-board-kind" value={board} onChange={setBoard} items={[["all", "All India"], ["friends", "Friends"], ["gangwar", "Gang War"]]} />}
+    {board === "all" || guest ? <AllIndia uid={uid} /> : board === "friends" ? <FriendsLeague uid={uid} /> : <GangWarBoard uid={uid} />}
   </View>;
 }
 

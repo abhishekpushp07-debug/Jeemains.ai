@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { nameOf, useAuth } from "@/src/auth";
+import { isGuestId } from "@/src/guestMode";
 import { uuid } from "@/src/api/client";
 import { ARENA, HOME_ROUTE } from "@/src/arenaMode";
 import { openBank, useBank } from "@/src/offline/bank";
@@ -32,10 +33,12 @@ function Home() {
   useEffect(() => {
     let alive = true;
     void openBank();
-    (async () => { const mine = user ? { uid: user.id, name: nameOf(user) } : await offlineIdentity(); if (alive) setWho(mine); })();
+    // A Rapid Fire guest keeps no offline round (and never plays as the student this phone last knew): the door stays shut.
+    (async () => { const mine = isGuestId(user?.id) ? null : user ? { uid: user.id, name: nameOf(user) } : await offlineIdentity(); if (alive) setWho(mine); })();
     return () => { alive = false; };
   }, [user]);
-  const leave = () => router.replace(user ? HOME_ROUTE : "/entry");
+  // Back to the screen this was opened from when it is beneath (the sign-in screen or Home), never a second copy of it.
+  const leave = () => { const to = user ? HOME_ROUTE : "/entry"; if (router.canDismiss()) router.dismissTo(to); else router.replace(to); };
   const start = (picks: Pick[]) => {
     const n = fitCount(getCardCount(), cardCount(picks, bank.subjects));
     if (n) router.push({ pathname: "/offline/rapid", params: { picks: encodePicks(picks), n: String(n), r: uuid() } } as any);

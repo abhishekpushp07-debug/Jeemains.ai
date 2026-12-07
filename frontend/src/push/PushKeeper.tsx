@@ -5,11 +5,12 @@ import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 import { useRouter, useSegments } from "expo-router";
 import { useAuth } from "@/src/auth";
+import { studentId } from "@/src/guestMode";
 import { PUSH_SUPPORTED, onPushOpen, syncPush, watchAddress } from "./push";
 
 export function PushKeeper() {
   const { user, ready } = useAuth();
-  const uid = user?.id;
+  const uid = studentId(user?.id); // a Rapid Fire guest (src/guestMode.ts) gets no notifications
   const router = useRouter();
   const seg = useSegments() as string[];
   const [route, setRoute] = useState<string | null>(null);

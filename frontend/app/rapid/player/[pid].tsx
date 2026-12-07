@@ -9,6 +9,7 @@ import { EntryShow, effectOf } from "@/src/components/Entry";
 import { BADGE_ICON } from "@/src/components/game";
 import { arena } from "@/src/theme";
 import { ARENA } from "@/src/arenaMode";
+import { useGuestMode } from "@/src/guestMode";
 import { Emblem } from "@/src/rapid/Art";
 import { GoldTitle, Panel, RaisedButton, SectionTitle } from "@/src/rapid/arena";
 import { HeadToHeadCard } from "@/src/rapid/HeadToHead";
@@ -37,6 +38,7 @@ function Player() {
   const reload = q.reload;
   useFocusEffect(useCallback(() => { reload(); }, [reload]));
   const p = q.data, rel = p?.relation, s = p?.stats;
+  const guest = useGuestMode(); // a guest has no Friend Code, friends or blocks (src/guestMode.ts)
   useEffect(() => { prefetchSquad(p?.squad?.level); }, [p?.squad?.level]); // the squad's poses are ready before Cheer is tapped
   // The wings are 2.5 portraits wide; shrink the portrait on narrow phones so they stay inside the card.
   const portrait = Math.min(104, (Math.min(useWindowDimensions().width, 560) - 80) / 2.5);
@@ -71,8 +73,8 @@ function Player() {
           <RaisedButton testID="player-change-avatar" label="Avatar & frame" onPress={() => arenaTab("store", "avatar")} style={styles.flex} />
           <RaisedButton testID="player-change-entry" label="Entry effect" onPress={() => arenaTab("store", "entry")} style={styles.flex} />
         </View>
-        <RaisedButton testID="player-share-code" tone="wine" glyph="whatsapp" height={58} label="Send my Friend Code" sub={`${prettyCode(p.friend_code)} · ${p.friend_count} friend${p.friend_count === 1 ? "" : "s"} so far`} onPress={() => shareFriendCode(p.friend_code)} />
-      </> : rel?.blocked ? <RaisedButton testID="player-unblock" tone="wine" label="Unblock" busy={busy === "unblock"} onPress={() => act("unblock", () => rf(`/blocks/${pid}`, uid, { method: "DELETE" }))} /> : <>
+        {guest ? null : <RaisedButton testID="player-share-code" tone="wine" glyph="whatsapp" height={58} label="Send my Friend Code" sub={`${prettyCode(p.friend_code)} · ${p.friend_count} friend${p.friend_count === 1 ? "" : "s"} so far`} onPress={() => shareFriendCode(p.friend_code)} />}
+      </> : guest ? null : rel?.blocked ? <RaisedButton testID="player-unblock" tone="wine" label="Unblock" busy={busy === "unblock"} onPress={() => act("unblock", () => rf(`/blocks/${pid}`, uid, { method: "DELETE" }))} /> : <>
         <View style={styles.row}>
           {rel?.friend ? <View testID="player-friends-badge" style={styles.friends}><T w="heavy" size={14} color={arena.gold}>Friends ✓</T></View>
             : <RaisedButton testID="player-add-friend" label="Enter code" icon="friends" onPress={() => arenaTab("gang")} style={styles.flex} />}
@@ -118,7 +120,7 @@ function Player() {
       </View>)}
       {!p.recent.length ? <Note testID="player-matches-empty">No matches yet.</Note> : null}
 
-      {!p.is_me && !rel?.blocked ? <RaisedButton testID="player-more" tone="wine" label="Remove or block" onPress={() => setMore(true)} /> : null}
+      {!p.is_me && !rel?.blocked && !guest ? <RaisedButton testID="player-more" tone="wine" label="Remove or block" onPress={() => setMore(true)} /> : null}
       {/* Browser arena: a shared computer needs a way to sign out (the app does this from Home → Account). */}
       {p.is_me && ARENA ? <RaisedButton testID="player-account" tone="wine" glyph="account" label="Account & sign out" onPress={() => router.push("/account")} /> : null}
     </>}

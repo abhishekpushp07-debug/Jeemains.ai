@@ -2,7 +2,7 @@
 // College -> all its branches. Branch -> its 100 most wanted college-branches. JEE Main, BITSAT and COMEDK.
 // A score is optional: with it only the rows the student can reach stay, tagged Safe, Likely or Borderline.
 // The server does all the working out (POST /api/rank/cutoff), so the app and the website always agree.
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { ErrorBox, T } from "@/src/components/ui";
 import { rankColors as colors, space } from "@/src/theme";
@@ -17,6 +17,7 @@ import { SAVED, useProfileSaves } from "./profile";
 import { track } from "@/src/jlTracker";
 import { isX, X_ITEMS, XExam } from "./xApi";
 import { XCutoff } from "./XLists";
+import type { Ask } from "./ToolGrid";
 
 const CATS: Category[] = ["GEN", "EWS", "OBC-NCL", "SC", "ST"];
 /** One exam's choice. `text` is what is typed in the score box; `score` is the one the list is filtered by (null = show all). */
@@ -41,20 +42,37 @@ const ABOUT: Record<CutoffExam, string> = {
   bitsat: "BITS round-wise cutoff publish nahi karta, isliye 2022 se 2026 tak ke final cutoff score dikhenge. Category se cutoff nahi badalta.",
 };
 
-export function Cutoff({ states }: { states: string[] }) {
+export function Cutoff({ states, ask, own }: { states: string[]; ask?: Ask; own?: number }) {
   const [st, setSt] = useState<State>(DEFAULT);
+  const [loaded, setLoaded] = useState(false); // the saved choice is read: only then may a link pick the exam
   const [picker, setPicker] = useState<"key" | "state" | null>(null);
   const [x, setX] = useState<XExam | null>(null); // JEE Advanced / WBJEE have their own panel
   const saves = useProfileSaves();
   useEffect(() => {
     storage.getItem<string | null>(SAVED.cutoff, null).then(raw => {
-      if (!raw) return;
-      try {
+      if (raw) try {
         const v = JSON.parse(raw);
         setSt({ ...DEFAULT, ...v, jee: { ...PICK, ...v.jee }, comedk: { ...PICK, ...v.comedk }, bitsat: { ...PICK, ...v.bitsat } });
       } catch { /* keep defaults */ }
+      setLoaded(true);
     });
   }, [saves]);
+  // A story's Rank button (src/stories): this exam in front; nothing saved changes until the student does something.
+  const before = useRef<{ x: XExam | null; exam: CutoffExam } | null>(null); // the exam in front before a story's visit
+  useEffect(() => {
+    if (!ask || !loaded) return;
+    if (!before.current) before.current = { x, exam: st.exam };
+    if (isX(ask.exam)) setX(ask.exam);
+    else if (ask.exam === "jee" || ask.exam === "comedk" || ask.exam === "bitsat") { setX(null); setSt(prev => ({ ...prev, exam: ask.exam as CutoffExam })); }
+  }, [ask?.at, ask?.exam, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The exam from before a story's visit, given back when the student opens the tab again (`own` changes); the list stays.
+  useEffect(() => {
+    const b = before.current;
+    if (!own || !b) return;
+    before.current = null;
+    setX(b.x);
+    setSt(prev => ({ ...prev, exam: b.exam }));
+  }, [own]);
   const patch = (x: Partial<State>) => setSt(prev => { const next = { ...prev, ...x }; storage.setItem(SAVED.cutoff, JSON.stringify(next)); return next; });
   const exam = st.exam, p = st[exam], w = WORDS[exam];
   const pick = (x: Partial<Pick>) => patch({ [exam]: { ...p, ...x } });

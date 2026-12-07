@@ -110,11 +110,11 @@ async def main():
         lab = await label(page)
         check("swipe right -> back to JEE PYQs", lab.startswith("JEE PYQs"), lab)
 
-        # 6. A "Jaldi aa raha" story: no button, its title.
+        # 6. A coming-soon story (Stories 2.0, pocket 5): its exam and where its date stands, two Rank buttons.
         await open_story(page, "comedk")
         lab = await label(page)
-        check("COMEDK Mocks says 'Jaldi aa raha hai'", lab.startswith("COMEDK Mocks") and "Jaldi aa raha hai" in lab, lab)
-        check("no button on a soon story", await page.locator(tid("story-action")).count() == 0)
+        check("COMEDK Mocks says its exam and date state", lab.startswith("COMEDK Mocks: COMEDK · "), lab)
+        check("two Rank buttons on a soon story", await page.locator(tid("story-action")).count() == 1 and await page.locator(tid("story-action-2")).count() == 1)
         await page.screenshot(path=f"{OUT}/comedk_{W}.jpeg", quality=40)
 
         # 7. Past the last story closes (tap right on JEE Advanced Mock).

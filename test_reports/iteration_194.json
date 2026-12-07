@@ -1,0 +1,60 @@
+{
+  "summary": "Stories 2.0 Phase 1 independent edge testing (backend + Expo web at 390/340 widths, 844 and 667 heights, normal + Reduce Motion), TEST A 9000004281 only, read-only (no non-GET /api/jl outside auth in any run; no page errors). Backend: 25/25 new public-URL tests + 34/34 existing stories tests pass. Frontend: 125 of 129 independent checks pass. 4 issues found: (1) on 667-high screens the coming-soon slide's date block runs under the top button (COMEDK/WB 'not announced' second line cut at 340x667; JEE Advanced 'Exam: 23 May 2027' at 390x667); (2) when a story's numbers arrive after the 2.5 s plain fallback, the story jumps back from the Rank slide to a middle slide and the new slide gets only part of its 5 s; (3) after a story opens Rank on a tool/exam, tapping Home and then the Rank tab still shows the story's tool/exam with the ?tool=&exam=&at= params (the plan says a direct Rank tab open should look exactly as before); (4) the existing backend test test_stories_dates_art.py writes to the real app_settings.stories document. Everything else asked for works: ring order, JALDI badges, row height 114 at both widths, slide shapes, the two buttons with correct heights and no jewel overlap at 667, Rank landing tool/exam, feature buttons, gestures, Reduce Motion timing and stillness, coming-soon pictures and date states, edition freshness and no going back, and the owner Exam dates card (answered inside the browser). No deprecated Expo packages and no SafeAreaView issues found in the stories code.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/app/stories", "issue": "The server's own header is 'Cache-Control: public, max-age=60' but the answer carries the live clock (now/edition/next_at). A native HTTP cache that obeys max-age (iOS NSURLCache) can hand back a 'now' up to 60 s old, so the phone's clock offset can be off by up to 60 s near 12 o'clock. The preview proxy rewrites it to no-store, which hides this here. Suggest no-store or a short max-age for this answer."},
+      {"endpoint": "GET /api/app/stories/art/{id}", "issue": "Sends an ETag but never answers If-None-Match with 304: it always sends the full 20 KB body (checked through the preview). Low impact because requests carry ?v=<sha>."},
+      {"endpoint": "backend/tests/test_stories_dates_art.py::owner fixture", "issue": "Data side effect. The test writes to the REAL app_settings.stories document: it PUTs WB dates, and its cleanup PUTs the old value back as an explicit owner entry. Each run adds 3 date_history rows and leaves an owner_sessions row (expires after 5 minutes, never removed). The preview DB now has all three dates stored as 'by te***@test', so the owner page shows 'Saved by te***@test' for JEE Advanced instead of 'Shipped with the app', and date_history has 11 test rows. My own run of this suite added 3 of them. Nothing was deleted."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SoonCard (coming-soon slide) on 667-high screens", "issue": "The date block overlaps the top button. At 340x667, COMEDK/WB 'not announced': the block ends at y=545 but story-action starts at y=539, so 'Official tareekh aate hi yahan ulti ginti dikhegi.' is cut under 'Colleges dekho'. At 390x667, JEE Advanced: the 'Exam: 23 May 2027' line (ends at y=544) touches and goes under the button (y=539). Fine at 740+ heights. Cause: SlideCard body has paddingBottom 136, but SoonCard's art height (min(height*0.45-72, ...)) plus pill, exam name and state block is taller than the space left on short screens. Screens: /tmp/t1_194_soon_comedk_340x667.jpg, /tmp/t1_194_soon_advanced_390x667.jpg", "testID": "story-soon-state-none / story-soon-state-days vs story-action", "priority": "MEDIUM"},
+      {"component": "StoryPage / useSlides when live data is late (>2.5 s)", "issue": "Reproduced on pyq with /api/jl GETs delayed 7 s. Timeline: plain hero at 2.5 s, student taps to the plain Rank slide at 3.3 s, live data arrives at 7.3 s, and the story jumps BACK to the spotlight '2 saal ke papers' (index 1 in the full list), shows it for about 1 s, then goes to the Rank slide. With no tap, the live hero replaced the plain hero at 7.3 s and moved on after 0.2 s, because it took over the plain hero's nearly full bar. Cause: StoryPage keeps a numeric index (at) and the bar progress across the plain-to-full slide swap, even though slide.key changes ('open' -> hero key, Rank stays last).", "testID": "story-viewer / story-bar-*", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Story Rank button -> Rank tab, then a direct Rank tab tap", "issue": "Home -> story (advanced 'Cut off dekho', comedk 'Colleges dekho', bitsat 'Colleges dekho') -> Rank opens correctly (cutoff exam=adv, college exam=comedk, college exam=bitsat). Then tab-index -> tab-rank: the URL is still /rank?tool=...&exam=...&at=... and the story's tool/exam is still showing. The baseline direct open was /rank with rank-tool-rank and rp-exam-jee. plan.md line 71 says 'Seedha Rank tab kholne par sab bilkul pehle jaisa'. Saved inputs are not written (code review: Cutoff/Target/RankPredictor ask paths only change memory), but the view does not go back to the student's own choice until the app reloads. Suggest: after applying the ask, clear the params (router.setParams({tool: undefined, exam: undefined, at: undefined})) and bring back the saved choice when the tab is opened without a new 'at'.", "affected_testIDs": ["tab-rank", "rank-tool-*", "cut-exam-*", "rank-exam-*"]},
+      {"flow": "Friends 'Rapid Fire kholo' -> browser Back (web only)", "issue": "Back from /rapid goes to about:blank (it leaves the app) because a tab switch on web replaces the history entry. The pyq/bitsat/track/chapters screens go back to '/'. The story never reopens. Low priority, web only.", "affected_testIDs": ["story-action"]}
+    ],
+    "design_issues": [
+      {"screen": "Coming-soon slide 'today' state", "issues": ["The slide's accessibility label says 'Exam aaj hai' but the visible text says 'Aaj exam hai' (plan.md uses 'Aaj exam hai'). Trivial."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_t1_iter194_stories_public.py",
+    "/app/test_reports/pytest/iter194_stories_public.xml",
+    "/app/tests/t1_iter194_stories_edges.py",
+    "/app/tests/t1_iter194_rank_return.py",
+    "/app/tests/t1_iter194_soon_fallback.py",
+    "/app/tests/t1_iter194_feature_back.py",
+    "/app/tests/t1_iter194_owner_dates_ui.py",
+    "/app/tests/t1_iter194_edition_rings.py",
+    "/app/tests/t1_iter194_soon_layout.py"
+  ],
+  "action_items": [
+    "MEDIUM: Fix the SoonCard overlap on 667-high screens. Fit art height to the space actually left (window height - 72 top - footer height - text block), or shrink the art and sub-lines on short screens, so story-soon-state-* ends above story-action at 340x667 and 390x667. Recheck with tests/t1_iter194_soon_layout.py 340 667 and 390 667.",
+    "MEDIUM: When useSlides swaps plain -> full slides, keep the student on the same kind of slide (a Rank slide stays on the new last index) and reset prog when slide.key changes (keep progress only for the same key). Recheck with tests/t1_iter194_soon_fallback.py 390 slow.",
+    "MEDIUM (product, plan line 71): A direct Rank tab tap after a story visit should show the student's own saved tool/exam. Clear the story params once applied, and bring back the saved state when the tab is opened without a new 'at'. Recheck with tests/t1_iter194_rank_return.py.",
+    "LOW: Make test_stories_dates_art.py's owner test opt-in (env flag), or point it at a scratch document, so regression runs stop writing dates and date_history to the real stories settings.",
+    "LOW: Use Cache-Control no-store (or max-age<=5) on GET /api/app/stories, since it carries the server clock.",
+    "LOW: Optionally answer If-None-Match with 304 on /api/app/stories/art/{id}."
+  ],
+  "critical_code_review_comments": [
+    "slides.ts soonSlide: the day count uses serverNow() inside a useMemo that does not depend on time, so it does not change while a viewer stays mounted across midnight. Harmless for a 5 s slide.",
+    "edition.ts: a stored offset from an earlier session is trusted until the server answers. If the phone's clock was changed in between, the edition can be briefly wrong, but floor stops it from going backwards. Acceptable.",
+    "stories.py fetch_art: a storage failure is not remembered, so every picture request during an outage calls the storage service again. Minor.",
+    "Writing files under backend/tests makes uvicorn --reload restart the backend (seen in the backend log). Be aware during regression runs."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_t1_iter194_stories_public.py (new)",
+    "/app/tests/t1_iter194_*.py (new test scripts)"
+  ],
+  "success_rate": {"backend": "100% (59/59: 25 new + 34 existing)", "frontend": "97% (125/129 checks; failures: 3 soon-layout at 667 height across 2 runs, 3 Rank-tab return counted as 1 issue; slow-data jump shown by timeline)"},
+  "seed_data_creation": "None created by me. Running the existing test_stories_dates_art.py added 3 date_history entries ('te***@test', WB) and 1 short-lived owner_sessions row to the preview DB. The WB date ends up null as before.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Launch Chromium with executable_path=/usr/bin/chromium and --no-sandbox, one browser at a time. Tab bar testIDs are tab-index and tab-rank (role 'tab' also matches the rank-tool-* tiles, so do not use get_by_role). Saved Rank inputs live in AsyncStorage's IndexedDB shim, not localStorage, so comparing localStorage rank.* keys proves nothing. Ring freshness shows as story-ring-<id>-new. The proxy turns '..' and '%2e%2e' paths into /api/app/stories (200), so path-traversal checks through the public URL are not meaningful. Run python3 tests/t1_iter194_soon_layout.py 340 667 rm and tests/t1_iter194_rank_return.py to check fixes.",
+  "rca_of_issue": "Soon overlap: SlideCard reserves a fixed paddingBottom of 136 for a footer of 56 + 48 + gaps + insets, but SoonCard's content (art about 228 px at 667 height + pill + 46 px name + 94-104 px state) is taller than the remaining 459 px, so with justifyContent center it spills past the bottom padding under the buttons. Late-data jump: StoryPage index 'at' and shared value 'prog' survive the plain [hero, rank] -> full [hero, next?, spot, rank] swap; index 1 now points to a middle slide, and 'left = 1 - prog' keeps the old bar progress. Rank tab return: rank.tsx reads useLocalSearchParams, and expo-router tabs keep each tab's last params, so a tab tap shows /rank?tool&exam&at again, and the tool components keep the story's exam in memory."
+}

@@ -17,6 +17,7 @@ import { init, ScreenTracker } from "@/src/jlTracker";
 import { FeatureTracker } from "@/src/featureTrack";
 import { PushKeeper } from "@/src/push/PushKeeper";
 import { arenaScreenLayout } from "@/src/arenaGate";
+import { GUEST_HOME, guestAllows, useGuestMode } from "@/src/guestMode";
 import { colors, space } from "@/src/theme";
 
 // "matched" (JEE Main questions that matched ours) is open to people who have not signed in.
@@ -79,26 +80,32 @@ export default function RootLayout() {
 // The browser arena is Rapid Fire only: tests stay on the website, so their routes lead back to the lobby.
 function AuthGate() {
   const { user, ready } = useAuth();
+  const guest = useGuestMode();
   const segments = useSegments();
   const pathname = usePathname();
   const router = useRouter();
   useEffect(() => {
     const first = segments[0] as string | undefined;
     if (ready && !user && first && !PUBLIC_ROUTES.includes(first)) router.replace(isRoomPath(pathname) ? { pathname: "/entry", params: { next: pathname } } : "/entry");
+    // A Rapid Fire guest plays Rapid Fire only (src/guestMode.ts): a match link asks for a sign-in first, as for anyone
+    // signed out; any other screen leads to the lobby.
+    else if (ready && user && guest && !guestAllows(segments as string[])) router.replace(isRoomPath(pathname) ? { pathname: "/entry", params: { next: pathname } } : GUEST_HOME);
     else if (ARENA && ready && user && !arenaAllows(segments as string[])) router.replace(HOME_ROUTE);
-  }, [ready, user, segments, pathname, router]);
+  }, [ready, user, guest, segments, pathname, router]);
   return null;
 }
 
 function SessionBoundary({ children }: { children: React.ReactNode }) {
   const { ready, user } = useAuth();
+  const guest = useGuestMode();
   const segments = useSegments();
   const first = segments[0] as string;
   const publicScreen = PUBLIC_ROUTES.includes(first);
   // Public help/entry/policy must stay usable while the account server connects.
   // Private routes remain covered until a verified session has settled.
-  // In the browser arena a test route is never shown, not even for the moment before it leads back to the lobby.
-  const blocked = (!publicScreen && (!ready || !user)) || (ARENA && !arenaAllows(segments as string[]));
+  // In the browser arena a test route is never shown, not even for the moment before it leads back to the lobby; nor,
+  // anywhere, a screen outside Rapid Fire to a guest.
+  const blocked = (!publicScreen && (!ready || !user)) || (ARENA && !arenaAllows(segments as string[])) || (guest && !guestAllows(segments as string[]));
   // Keep the root navigator mounted (required for Expo deep links), but never
   // expose a private route while validating or redirecting an expired session.
   return <View style={styles.root}>

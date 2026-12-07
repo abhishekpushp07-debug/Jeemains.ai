@@ -27,6 +27,8 @@ import { dailyStyleName, useDaily, useDailyLook } from "./daily";
 import { WeakSprintStrip, useWeakTopics } from "./WeakSprint";
 import { WeakChapters, WeakSheet } from "./WeakSheet";
 import { useArenaFrameWatch, useStill } from "@/src/motion";
+import { useGuestMode } from "@/src/guestMode";
+import { StudentsOnly } from "./GuestDoor";
 import Animated, { css } from "react-native-reanimated";
 
 const NONE: Pick[] = [];
@@ -89,6 +91,8 @@ export function LobbyTab() {
   const [sheet, setSheet] = useState<"" | "chapters" | "weak">(""), [pending, setPending] = useState<"" | "ai" | "solo">("");
   const [quick, setQuick] = useState<{ gang?: GangRow; friend?: Friend } | null>(null);
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
+  // A Rapid Fire guest (src/guestMode.ts): every game here, but friends and gangs come with signing in.
+  const guest = useGuestMode(), [friendsDoor, setFriendsDoor] = useState(false);
   const cat = useCached<any>("rf.catalog.JEE.portrait", () => rf("/catalog?exam=JEE", uid));
   const prof = useGameProfile(uid), friends = useFriends(uid), gangs = useGangs(uid);
   const weak = useCached<WeakChapters>(uid ? `u.${uid}.revision.JEE` : null, () => rf("/revision?exam=JEE", uid), false);
@@ -141,7 +145,7 @@ export function LobbyTab() {
       <ErrorBox testID="rf-catalog-error" error={cat.error || prof.error} retry={() => { cat.reload(); prof.reload(); }} />
 
       <View style={styles.tiles}>
-        <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => router.push(go.challenge())} />
+        <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={guest ? "Sign in karke" : online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => (guest ? setFriendsDoor(true) : router.push(go.challenge()))} />
         <PictureTile testID="rf-duel-ai" label="PHY CHEM MATHS" sub="Revision" disabled={!can} onPress={() => start("ai")} />
         <Tile testID="rf-start-button" icon="bolt" label="Solo Sprint" sub={`${chosen} cards · ${CARD_SECONDS} s`} delay={2300} narrow={narrow} disabled={!can} onPress={() => start("solo")} />
       </View>
@@ -176,6 +180,7 @@ export function LobbyTab() {
       <LiveStrip uid={uid} />
       <BadlaStrip uid={uid} />
 
+      {guest ? null : <>
       <SectionTitle title="Your gang & friends" action="See all" testID="rf-open-gang-tab" onAction={() => setArenaTab("gang")} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.people} testID="rf-people-strip">
         <Jelly testID="rf-people-add" accessibilityLabel="Add a friend or start a gang" onPress={() => setArenaTab("gang")} style={styles.person}>
@@ -194,6 +199,7 @@ export function LobbyTab() {
         </Jelly>)}
         {friends.data && !friends.data.items.length && !gangs.data?.items.length ? <T testID="rf-people-empty" size={12} color={arena.muted} style={styles.peopleEmpty}>No friends yet. Tap + and bring your gang in!</T> : null}
       </ScrollView>
+      </>}
 
       <Jelly testID="rf-vault-strip" accessibilityLabel="Diamond Vault" onPress={() => router.push("/rapid/vault" as any)}>
         <Panel flat style={styles.vault}>
@@ -224,6 +230,9 @@ export function LobbyTab() {
         <RaisedButton testID="rf-quick-open-profile" label="View profile" tone="wine" onPress={() => { const f = quick.friend!; setQuick(null); router.push(go.player(f.pid)); }} style={styles.stretch} />
       </View> : null}
       <ErrorBox testID="rf-quick-error" error={error} />
+    </Sheet>
+    <Sheet visible={friendsDoor} onClose={() => setFriendsDoor(false)} testID="rf-guest-friends-sheet">
+      <StudentsOnly testID="rf-guest-friends" title="Play Friends" onLeave={() => setFriendsDoor(false)} />
     </Sheet>
   </View>;
 }

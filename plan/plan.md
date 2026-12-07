@@ -1,83 +1,191 @@
-# JEELIVE.AI app: agla kadam (Matched ka naya roop, My Tests ki ginti, website ke liye screenshots, live jaanch)
+# Stories 2.0: har 12 ghante nayi, chamakdaar, aur har slide ek kaam ki jagah le jaaye
 
-Website live ho chuki hai aur uski taraf ka saara kaam app ke liye taiyaar hai. Ab app ko website ka bana hua Matched ka naya data
-dikhana hai, My Tests ke har chip par ginti dikhani hai, website ko maangi hui screenshots deni hain, aur asli website par TEST accounts se jaanch karni hai.
-
-(Pichhla plan, yaani paper ke beech Solution button ke 18 pockets, poora ho chuka hai. Uska hisaab test_result.md aur PRD.md mein hai.)
+Home ki naukon stories ek zinda, rangeen row banengi. Har 12 ghante har story naye roop mein aayegi, aur har slide par do button honge: ek uske feature ka shortcut, ek Rank tool.
+Jin teen ke feature abhi bane nahi hain (COMEDK Mocks, WB Mocks, JEE Advanced Mock), woh bhi poori rangeen, tasveer wali stories banengi. Unme exam ki tareekh aur Rank / cutoff ke rasta hoga, grey kabhi nahi.
 
 ## Kiske liye
-- **JEE Main ke students**, jo Matched mein dekhte hain ki naye 2027 paper ka sawaal pehle kahan aa chuka tha, aur jo My Tests mein apne papers dhoondhte hain.
-- **Owner**, jise website team ko screenshots bhejni hain aur naye build se pehle sab kuch asli website par jaancha hua chahiye.
+- **Students**, jo Home par ek tap mein apne kaam ki jagah pahunchna chahte hain: agla paper, adhoora mock, dost, ya rank aur cutoff.
+- **Owner**, jo owner Stories page se kram, naam aur on/off tay karta hai. Ab woh coming-soon exams ki official tareekh bhi likhega.
 
 ## Mukhya features aur anubhav
 
-### 1. Matched ka naya roop (website ke poore database se match)
-- **Headline:** shift ke upar website ki apni headline dikhegi, jaise "4 mein se 2 sawaalon ki aatma pehle se hamare app par thi". Jahan headline aati hai, wahan purana AITS wala vakya uski jagah nahi aayega.
-- **4 tak milte-julte sawaal:** har JEE sawaal ke neeche 4 tak milte-julte sawaal honge, sabse kareeb wala pehle, jaisa website bhejti hai.
-- **Naam aur %:** har match par uska naam aur website ka score, jaise **"Twin · 92%"**, "Same concept · 64%". Naam waise hi rahenge jaise website likhti hai:
-  Same question, Twin, Mirror, Close variant, Same concept, Same subtopic, Same topic, Same chapter.
-- **"Yeh sawaal yahan bhi hai":** har match ke neeche woh saari jagah jahan wahi sawaal aaya tha, sabse purani pehle. Section ka naam (AITS, PYQ, High Chance, Chapter-wise, Bloodline, Wing Fire, Mocks) aur label dikhega, jaise "AITS Mock 12 · Q 5".
-- **PYQ ka niyam:** 2025/2026 ke PYQ sirf is "yahan bhi hai" list mein dikhenge, kabhi asli paper ya shift ki list mein nahi. App ka server ye niyam pehle se maanta hai: sirf 2027 aur aage ki shift asli paper hai.
-- **Bina badlaav:** purane tareeke se publish hui AITS shifts (jinme headline ya jagah ki list nahi hoti) bilkul waisi hi dikhengi jaisi aaj dikhti hain. 2-minute wali pipeline, Matched mock, sawaal kholna aur jawab sab waise hi rahenge.
-- **Adhoori jaankari:** website ki taraf se adhoori ya galat jaankari aayi to woh hissa nahi dikhega, aur baaki screen aaj jaisi rahegi.
+### 1. 12 ghante ka edition: kab, kaise, aur kya badlega
+- **Ek ghadi, sabke liye:** naya edition raat 12:00 aur dopahar 12:00 (India time) par shuru hoga.
+  - Edition ka number hamara server batayega, usi jawab mein jo stories ka kram pehle se laata hai. Koi nayi request nahi.
+  - Phone server se apni ghadi ka farq yaad rakhega. Galat ghadi wala phone ya offline phone bhi sahi edition dikhayega.
+  - Edition kabhi peeche nahi jaayega.
+- **Ring:**
+  - Naye edition mein naukon rings phir chalengi, coming-soon samet.
+  - Story khulte hi us edition ke liye "dekhi hui" (patli, shaant ring) ho jaayegi, aur agle edition par phir nayi.
+  - Aaj ka "ek baar khola to hamesha grey" khatam.
+- **Home khula ho tab 12 baje:** rings wahin, usi pal phir chal padengi. Page reload nahi hoga, kuch uchhlega nahi. App background se lautne par turant jaanch hogi.
+- **Story dekhte-dekhte 12 baje:** jo story chal rahi hai, woh beech mein nahi badlegi. Naya edition agli baar kholne par.
+- **Owner ke badlaav:**
+  - Owner kisi story ko coming-soon se live kare to woh usi pal "nayi" ho jaayegi.
+  - Sirf naam badalne se ring nahi badlegi.
+- **Kram:** hamesha owner ka hi rahega. Dekhi hui stories peeche nahi khiskengi, taaki row angoothe ke neeche kabhi na hile.
 
-### 2. My Tests ki ginti
-- **Har chip par ginti:** Completed aur In progress mein "Sab · Chapter-wise · Student Choice · Score 200 · PYQ…" wale har chip par uski ginti, jaise "Chapter-wise 2". Ye ginti website deti hai, aur search, exam aur date ke filter ke hisaab se badalti hai.
-- **Naya chip:** "Score 200" ka chip aur uska naam saaf likha hoga.
-- **Ginti na aaye to:** kisi chip ki ginti na aaye to woh 0 dikhayega. Website ginti hi na bheje to chips aaj jaise bina ginti ke rahenge. Saved tab mein ginti nahi hogi.
+### 2. Har story ka ek pakka dhaancha (zyada se zyada 4 slides, lagbhag 20 second)
+1. **Hero slide (hamesha):** feature ka sabse bada asli number aur uski chhoti jhalak.
+2. **"Tumhara agla kadam" (sirf jab kuch adhoora ho):** adhoora paper ya mock, "jahan chhoda tha wahin se". Ye rotation se upar hai: student ka apna kaam pehle.
+3. **Spotlight (har edition badlegi):** us story ke apne pool se ek sub-feature.
+   - Jis cheez ka data student ke paas nahi, woh chhod kar agli li jaayegi.
+   - Pool mein do ya zyada cheezein hon to lagaataar do editions mein wahi nahi aayegi.
+4. **Rank slide (hamesha aakhri):** is edition ka Rank tool.
 
-### 3. Website ke liye screenshots ka link
-- **Ek chhota preview page:** aap use phone par kholenge aur har tasveer dabakar save kar lenge, phir website job mein upload kar denge.
-- **Tasveerein:** Dream College meter (dream college chuna hua), Solution sheet, Get Ready ka toggle, paper mein Solution button, aur Score 200, Bloodline, Wing Fire aur BITSAT ki andar wali screens.
-- **Kahan dikhega:** ye page sirf preview par hoga. App ke andar kisi student ko kabhi nahi dikhega.
+**Har story ka spotlight pool** (sirf wahi jo app mein aaj sach mein hai):
 
-### 4. Asli website par jaanch, sirf TEST accounts se (9000004281 / 9000004282)
-- **Solution button:** paper shuru hote hi, Start wale jawab se, pehle sawaal par button aana. Kholna, band karna, ek sawaal par jawab pakka hona, 10 minute ka khatam hona, paper ki ghadi rukna, 00:00 par apne aap submit, aur result par "Solution dekha" ka nishaan.
-- **Chapter-wise:** TEST account par ek mock banana, use Start karna, aur "Mere High chance mocks" mein uska Resume / Result dikhna.
-- **Score 200 tags:** live app ke server se Wing Fire / Bloodline ke result par chips aana.
-- **My Tests ki ginti:** live website se ginti aana.
-- **Report:** website ke liye ek chhota sa paste-ready jawab, ki kya chala aur kya nahi.
+| Story | Spotlight pool |
+|---|---|
+| Friends | Online dost · Tumhara Friend Code · Gang · Kisi dost ko 1v1 challenge |
+| JEE PYQs | Sabse naye papers · Saal-wise ginti · "Aaj ka paper" (ek shift) · Kitne kiye |
+| BITSAT | Agla mock · Kitne kiye / baaki · Full mock ka pattern |
+| Bloodline, Wing Fire | Agla mock · Best score vs Target · "Apna naya paper" (weightage mock) |
+| Chapter-wise | Physics → Chemistry → Maths baari-baari · Kitne chapters baaki |
+
+**Kabhi khaali nahi:**
+- Number 2.5 second mein na aayein, ya padhne mein galti ho: wahi dhaancha bane hue card ke saath, dono button samet.
+- Naya student, koi activity nahi: "pehla kadam" wali baat. Jaise "Pehla paper shuru karo", ya "Apna Friend Code bhejo".
+
+### 3. Do button, har slide par, bina kisi apvaad ke
+- **Aam slide par:**
+  - **Upar (bada):** us slide ka feature ya sub-feature, jaise "Wapas shuru karo", "Mock 4 shuru karo", "Physics chapters", "Gang kholo".
+  - **Neeche:** is edition ka Rank tool, jaise "Cut off dekho", "Rank predict karo".
+- **Rank slide par:** upar Rank tool, neeche story ka mukhya feature. Har slide par dono rehte hain.
+- **Lambai:** button ka label ek line, lagbhag 22 akshar tak, 340 chaudi screen par bhi poora dikhe.
+- **Dabane par:**
+  - Story band ho kar seedha wahi jagah khulegi. Wahan se Back = Home, jaisa aaj.
+  - Upar swipe = upar wala button, jaisa aaj.
+- **Jagah na mile to:** jaise paper khatam ho gaya ya hat gaya, us feature ki apni main screen khulegi. Kabhi khaali ya galat screen nahi.
+- **Ungli button par:** slide ruki rahegi, aur button dabana "agli slide" nahi ginega.
+
+### 4. Rank tool ki rotation, exam ke hisaab se
+- **JEE Main wali stories** (Friends, JEE PYQs, Bloodline, Wing Fire, Chapter-wise): Rank predictor → Cut off → Target marks → College predictor → College compare → Dream college.
+- **JEE Advanced aur WBJEE:** Rank tab mein unke apne tools.
+- **BITSAT aur COMEDK:** Rank tab mein inka aaj ek hi tool hai (college predictor). Inke Rank slide ki baat har edition badlegi, jaise "Apne score se college dekho" ya "Pichhle saal ka closing rank dekho".
+- **Niyam:**
+  - Tool edition aur story ki jagah se tay hoga. Ek hi edition mein paas-paas ki stories alag tool dikhayengi.
+  - Koi story lagaataar do editions mein ek hi tool nahi dikhayegi, jahan tool ek se zyada hon.
+- **Rank seedha sahi jagah:**
+  - Story se khulne par Rank tab usi tool (aur exam) par khulega, us tak scroll kiya hua. Student ki bhari hui details pehle jaisi bhari rahengi.
+  - Seedha Rank tab kholne par sab bilkul pehle jaisa.
+
+### 5. Teen coming-soon stories: poori, rangeen, kaam ki
+- **3 slides, har ek 5 second:**
+  1. **Tasveer, "IT'S COMING SOON", exam ka naam aur tareekh.**
+  2. **"Abhi kya karein":** us exam ka college predictor aur pichhle saal ka cutoff.
+  3. **Rank slide.**
+- **Tareekh ke chaar haal** (India ki tareekh se, kabhi minus mein nahi):
+
+| Haal | Kya dikhega |
+|---|---|
+| Announce nahi hui | "Exam date abhi announce nahi hui" |
+| Announce ho gayi | "23 May 2027 · Sunday", bada "167 din baaki" |
+| Exam ka din | "Aaj exam hai — all the best!" |
+| Exam ke baad | "Exam ho gaya — ab cutoff aur college dekho" |
+
+- **Kaun si tareekh:**
+  - JEE Advanced 2027: 23 May 2027, official site se, pehle se bhari.
+  - WBJEE 2027 aur COMEDK 2027: "announce nahi hui", jab tak owner official tareekh na likhe. Koi tareekh andaaze se nahi.
+- **Owner page:** har coming-soon story ke liye tareekh, official source ka link (chahe to), aur "hatao". Saving par hi badlega.
+- **Button:**
+  - Dono button us exam ke Rank tools kholenge, kyunki mocks abhi bane nahi.
+  - Mocks banne par owner story ko live karega, aur woh feature slides dikhayegi (Phase 3).
 
 ## User flow
-- **Matched:** student Matched kholta hai aur ek 2027 shift chunta hai. Upar headline dikhti hai. Kisi sawaal ko kholne par JEE ka sawaal, phir 4 tak milte-julte sawaal "Twin · 92%" ke saath, aur har ek ke neeche "Yeh sawaal yahan bhi hai" ki list.
-- **My Tests:** student My Tests kholta hai aur chips par ginti dekhta hai. "Chapter-wise 2" dabane par wahi 2 papers aate hain.
-- **Owner aur screenshots:** owner ko link milta hai, woh phone par kholta hai, tasveerein save karke website job mein bhej deta hai.
+1. Student Home kholta hai. Row mein is edition ki har nayi story ki ring chal rahi hai.
+2. Ring tap karne par story poori screen par khulti hai.
+   - Slide 5 second mein aage badhti hai.
+   - Tap daayein / baayein = aage / peeche, dabaakar rakho = ruko, side swipe = agli story, neeche swipe = band.
+3. Upar wala button student ko us kaam par le jaata hai. Neeche wala Rank tab ko usi tool par kholta hai.
+4. Rank slide ke baad agli story apne aap shuru hoti hai. Aakhri story ke baad viewer band hota hai.
+5. Dopahar 12 / raat 12 baje rings phir chalti hain, aur har story mein naya spotlight aur naya Rank tool hota hai.
+6. Exam ki tareekh announce hone par owner use likhta hai, aur coming-soon story usi pal tareekh aur ulti ginti dikhane lagti hai.
 
-## UI/UX ka ehsaas
-- **Matched:** aaj ke Matched cards jaisa hi saaf look. Naam aur % ek chhoti pill mein ho, aur "Yeh sawaal yahan bhi hai" halki, chhoti list ho, taaki sawaal padhne mein rukawat na aaye.
-- **My Tests:** ginti chip ke andar chhote, halke ank mein ho. Chip ka rang aur jagah nahi badlegi.
-- **Screen ki chaudai:** sab kuch 390 px aur 340 px chaudi screen par bina kate text ke dikhe.
+## UI/UX ka ehsaas: "jewel-box"
+- **Jo pasand hai, woh nahi chhua jaayega:**
+  - Home ki row aur uski oonchai.
+  - Lagaataar chalti, paanch-rang wali Instagram jaisi ring, uski gloss aur kone se kone ki roshni.
+  - Viewer ka cube-turn aur saare gestures.
+- **Page:** har story ki apni gehri, do-rang wali duniya (kaala nahi), aur do bade, dhundhle roshni ke gole jo bahut dheere tairte hain. Koi chaand, nadi ya nazara nahi.
+- **Hero card (Rank tab ke jewel tiles ki family):**
+  - Badi, gol kone wali chamakdaar tile, story ke rangon mein kone se kone tak.
+  - Upar ke aadhe par gloss, aur har ~3.6 second ek roshni ki lakeer kone se kone tak.
+  - Kinaare par story ke rangon ki patli chalti dhaar.
+  - Bada number (56–64 size, bhaari font) jo 0 se ginti karta hua aata hai.
+  - Neeche kaanch jaisi 2–3 lines, rangeen bindu ke saath: jaise naye papers, ya online dost.
+- **Rank slide:** card us tool ke apne jewel rang mein, jo Rank tab mein hai: maroon, indigo, teal, blood red, gold ya violet. Kone mein heera. Student ko turant lage "ye Rank hai".
+- **Coming-soon slide:**
+  - Upar ~45% par tasveer, gol kono ke saath, neeche page ke rang mein ghulti hui.
+  - Uske neeche "IT'S COMING SOON" ek sunehri, chamakti pill mein, halki chingaariyon ke saath.
+  - Exam ka naam bade akshar mein, aur tareekh ya ulti ginti sabse bade number mein.
+- **Teen nayi rangeen duniyayein** (chhe live stories ke rang jaise hain waise rahenge):
+  - COMEDK: kesariya → gehra narangi.
+  - WB: emerald → gehra hara.
+  - Advanced: shahi violet → sona.
+  - Row mein inke chehre bhi isi rang ke honge, aur "JALDI" badge sunehra hoga.
+- **Button:**
+  - Upar: 56 ooncha, story ke rang mein bhara pill, gehra text aur teer.
+  - Neeche: 48 ooncha pill, Rank tool ke jewel rang mein, chhote heere ke saath.
+  - Dono poori chaudai mein, angoothe ki pahunch mein, phone ke neeche ke safe hisse ke upar.
+- **Chaal:**
+  - Slide aate hi card 12 point upar uth kar 220 ms mein ubharta hai.
+  - Number 600 ms mein ginti karte hain, aur roshni ki lakeer chalti hai.
+  - Phone "kam motion" maange to sab sthir. Kamzor phone par apne aap shaant ho jaata hai, jaise Rank ke tiles mein aaj hota hai.
+- **Halka aur tez:**
+  - Chhe live stories mein koi tasveer nahi, sab bana hua.
+  - Number unhi reads se aate hain jo Home pehle se garam rakhta hai, isliye story turant khulti hai.
+  - Teen tasveerein, har ek lagbhag 60 KB tak, ek baar aakar phone par rakh li jaayengi. Tab tak ek rangeen bana hua scene dikhega, kabhi khaali dibba nahi.
+- **Sabke liye:**
+  - Screen reader story ka naam, slide ka title aur dono button padhega.
+  - Har likha hua apne rang par saaf padha jaaye.
+  - Har button 44 point se bada.
 
 ## Kaam ke teen phase
 
-**Phase 1 (abhi, MVP): chhe alag pockets.** Har pocket sirf apni jagah chhuega, kisi doosre pocket ya pehle ke kaam ko nahi.
-1. **Matched: headline.** Sirf shift ke upar ki ek line. Jahan headline nahi hai, wahan aaj jaisa hi.
-2. **Matched: 4 matches aur "Naam · %".** Sirf match wale hisse ki ek chhoti pill. Sawaal, options, jawab aur "Attempt all matched" bilkul waise hi.
-3. **Matched: "Yeh sawaal yahan bhi hai".** Har match ke neeche ek alag chhota hissa, sirf padhne ke liye.
-4. **My Tests: ginti aur Score 200 chip.** Sirf chips ke andar ka ank aur ek naya naam. List, filter aur tabs waise hi.
-5. **Screenshots ka preview link.** App ke bahar ek alag page. App ki kisi screen ko nahi chhuega.
-6. **Asli website par jaanch, TEST accounts se,** aur website ke liye paste-ready jawab. Isme koi code nahi badlega.
+**Phase 1, MVP (abhi): paanch alag pockets.**
+1. **12 ghante ke editions:** ghadi, ring ka phir chalna, aur "dekhi hui" sirf us edition tak.
+2. **Rank kisi bhi tool aur exam par seedha khule.** Seedha kholne par Rank tab bilkul pehle jaisa.
+3. **Har story ka dhaancha:** hero, agla kadam, spotlight aur Rank slide, do button har slide par, aur edition ke hisaab se rotation.
+4. **Chhe live stories ka "jewel-box" roop.**
+5. **Teen coming-soon stories:** rangeen duniya, tasveer, tareekh ke chaar haal, Rank / cutoff button, aur owner ka tareekh wala khana.
 
-Har pocket ke baad us pocket ki apni jaanch hogi, phir pehle ke saare test (Solution, Get Ready, Chapter-wise, Matched, tags) dobara chalenge, 390 px aur 340 px dono par. Ek bhi fail hua to kaam wahin rukega aur aage nahi badhega.
+Har pocket sirf apni jagah chhuega, aur apni jaanch ke baad hi agla shuru hoga.
 
 **Phase 2:**
-- Naya Android build aur owner ke phone par jaanch: Solution sheet ka Back button aur swipe, app peeche (background) ho tab 45 second par apne aap paper shuru hona, tags, Chapter-wise aur Matched ka naya roop.
-- Ye sab theek ho tab Play Store.
+- Owner, owner page se, apne extra story cards likh sake: title, ek line, button kahan le jaaye, aur kin editions mein dikhe.
+- Owner teeno tasveerein bina naye build ke badal sake.
 
 **Phase 3:**
-- Website jab nakli nahi, asli AI solution ka namuna bheje, tab Solution sheet mein AI wala hissa jaanch kar chalu karna.
-- Har chapter par "itne High chance sawaal dekh liye" ka chhota nishaan.
-- Security jaanch ki "jaldi theek karo" wali kamiyan theek karna (aapki ijaazat ke baad).
+- COMEDK, WB ya Advanced ke mocks bante hi owner unhe live kare, aur woh baaki chhe jaisi feature slides dikhayein.
+- Owner page par dikhe ki kaunsi story aur kaunsa button sabse zyada dabaya gaya.
 
 ## Assumptions (jo faisle maine khud liye)
-- **Website ki publish:** website live ho chuki hai (aapne bataya). App ko website mein koi naya code nahi chahiye.
-- **Matched ka score:** 0–100 ka score poore number mein dikhega, jaise 92%. Website kisi match par score na bheje to sirf naam dikhega.
-- **4 se zyada match:** website ne 4 se zyada bheje to bhi app sirf pehle 4 dikhayega, usi kram mein jisme website ne bheje.
-- **"Yeh sawaal yahan bhi hai" ki list:** Phase 1 mein sirf dikhegi, dabane par koi paper nahi khulega, taaki galti se koi test shuru na ho.
-- **Jagah ki ginti:** ek hi jagah do baar aaye to ek hi baar gini jayegi. Section ke naam waise hi rahenge jaise website bhejti hai.
-- **Purani shifts:** jin shifts mein headline nahi hai, unmein aaj wala AITS vakya hi rahega.
-- **My Tests ki ginti:** sirf website ki ginti dikhegi. App apne aap kuch nahi ginega, sivaay phone par bane Offline Misfire ke, jo aaj bhi list mein alag judte hain.
-- **Screenshots:** preview ki hain (Android jaisa web view), asli phone ki nahi. Asli phone ki screenshots Phase 2 ke build ke baad hi milengi.
-- **Live jaanch:** sirf TEST accounts par hogi. TEST account par jo papers aur mocks banenge, woh rehne diye jayenge, kuch delete nahi hoga.
-- **Website ka apna kaam app nahi chhuega:** teen Guides articles upload karna, ya website ke 790 purane test DB hatana. Ye app ke liye zaroori nahi. In par faisla aapka hai, aur app ko inki zaroorat nahi.
-- **Saare switches:** koi bhi switch (Solution, Chapter-wise, tags) app khud nahi badlega. Jo website kehti hai, app wahi maanta hai.
+- **Edition:** raat 12 / dopahar 12 (India time), sabke liye ek saath, server ki ghadi se.
+- **"Dekhi hui":** story kholte hi maani jaayegi, jaise Instagram. Poori dekhna zaroori nahi.
+- **Kram:** owner ka hi rahega. Dekhi hui stories peeche nahi jaayengi.
+- **Slides:**
+  - Har story mein zyada se zyada 4 slides.
+  - Coming-soon slides bhi 5 second chalengi (aaj 3 second chalti hain).
+  - Adhoora kaam hamesha rotation se pehle aayega.
+- **Do button + Rank slide:** aapne dono chune, isliye har slide par dono button, aur ant mein Rank slide.
+- **BITSAT / COMEDK:** inke Rank slide ki baat badlegi, tool nahi (Rank tab mein inka ek hi tool hai).
+- **Coming-soon button:** dono Rank tools kholenge. Koi "mujhe batana" button nahi.
+- **Tasveerein:**
+  - Teen tasveerein, sirf exam ki duniya se: exam hall mein students, OMR sheet aur pencil, trophy ya medal, engineering college ka gate.
+  - Inke andar koi likha hua nahi hoga. Saare shabd app khud likhega, taaki har screen par saaf dikhein.
+  - Gemini Nano Banana se ek baar banengi, Emergent LLM key par. Emergent Object Storage mein rahengi aur hamare server se aayengi.
+  - Pehle bani chaand, nadi aur nazaron wali tasveerein istemaal nahi hongi.
+- **Tareekh:**
+  - JEE Advanced 2027 ki official tareekh 23 May 2027.
+  - WBJEE aur COMEDK "announce nahi hui", jab tak owner na likhe. Ulti ginti India ki tareekh se.
+- **Rang:** chhe live stories ke apne rang wahi rahenge. Sirf teen coming-soon ko nayi rangeen duniya milegi.
+- **Baaki sab waisa hi:**
+  - Kram, naam aur on/off par owner ka control.
+  - Har feature jise button kholte hain.
+  - Browser arena mein stories band.
+  - Database se kuch delete nahi.
+- **Jaanch:**
+  - Sirf TEST accounts istemaal honge.
+  - Har pocket ke baad poore test 390 aur 340 par. Ek bhi fail hua to kaam wahin rukega.
+  - Aapke publish kiye bina kuch live nahi jaayega.

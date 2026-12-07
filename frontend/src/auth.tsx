@@ -1,6 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AppState } from "react-native";
-import { advanceAuthEpoch, ApiError, api, clearAssetCache, clearRapidAccess, post, resetSessionHandle, setAssetAccount, setAuthLostHandler } from "@/src/api/client";
+import { advanceAuthEpoch, ApiError, api, clearAssetCache, clearRapidAccess, guestPass, post, resetSessionHandle, setAssetAccount, setAuthLostHandler } from "@/src/api/client";
+import { ARENA } from "@/src/arenaMode";
+import { setGuestMode } from "@/src/guestMode";
 import { storage } from "@/src/utils/storage";
 import { draftIndex, discardAllDrafts } from "@/src/drafts";
 import { flushDreams, setDreamAccount } from "@/src/dream/store";
@@ -10,6 +12,9 @@ import { unlinkPush } from "@/src/push/push";
 // A busy or unreachable server is not a signed-out student: the session check retries by itself (honouring the
 // server's Retry-After, spread a little so a crowd does not come back at the same second) before showing an error.
 const SESSION_RETRIES = [2000, 5000, 10000, 20000];
+// The browser arena never keeps a player waiting on the website (the website's point 8): after one quick retry it plays
+// as a guest.
+const ARENA_RETRIES = [2000];
 const transient = (e: any) => e instanceof ApiError && (e.status === 0 || e.status === 408 || e.status === 429 || e.status >= 500);
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 // After a session ends by itself the sign-in screen keeps the number, so coming back needs only the PIN.
@@ -32,6 +37,8 @@ type Ctx = {
   signOut: (drafts: "keep" | "discard", serverEnded?: boolean) => Promise<void>;
   checkSession: () => Promise<void>;
   pendingDraftCount: () => Promise<number>;
+  /** Rapid Fire as "Guest N", with no account (the sign-in screen's Quiz key). */
+  playAsGuest: () => Promise<User>;
 };
 const AuthContext = createContext<Ctx | null>(null);
 
@@ -44,6 +51,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [lastPhone, setLastPhone] = useState("");
   const generation = useRef(0), checking = useRef<Promise<void> | null>(null);
   const signedIn = useRef(false), ended = useRef(false);
+  // A Rapid Fire guest is in front (see enterGuest below).
+  const guest = useRef(false);
   const invalidateProbe = useCallback(() => { generation.current++; checking.current = null; }, []);
 
   const forgetPrivateProfile = useCallback(async (purgeDownloads = false) => {
@@ -79,28 +88,51 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (ended.current) { ended.current = false; await storage.removeItem(ENDED); }
     if (version !== generation.current) return u;
     signedIn.current = true;
+    if (guest.current) { guest.current = false; setGuestMode(false); } // signing in or up is a fresh start as a student
     setAssetAccount(u.id); setDreamAccount(u.id);
     setUser(u); setExpired(false); setSessionError(""); setSignOutWarning(""); setReady(true);
     if (identified !== u.id) { identified = u.id; identify(u.id); } // the website's user id only, never the number
     return u;
   }, []);
+  // Rapid Fire guests (backend/rf_guest.py; the owner, 7 Dec 2026): no account, "Guest N", Rapid Fire only. In the app
+  // a guest is chosen with the sign-in screen's Quiz key and lasts while the app runs; in the browser arena anyone
+  // without a session plays as a guest at once. A guest never asks the website anything (src/guestMode.ts keeps it to
+  // Rapid Fire), and nothing the website says about sessions ends a guest.
+  const enterGuest = useCallback(async (version: number) => {
+    const pass = await guestPass();
+    if (version !== generation.current) return null;
+    const u: User = { id: pass.user_id, name: pass.guest.name, display_name: pass.guest.name, role: "guest" };
+    guest.current = true; setGuestMode(true); signedIn.current = false;
+    setUser(u); setExpired(false); setSessionError(""); setReady(true);
+    return u;
+  }, []);
+  // The browser arena's way: no session, so a guest (a guest that cannot be made leaves the sign-in screen, with its Quiz key).
+  const arenaGuest = useCallback(async (version: number) => { if (ARENA) await enterGuest(version).catch(() => null); }, [enterGuest]);
+  const playAsGuest = useCallback(async () => {
+    generation.current++; advanceAuthEpoch();
+    const u = await enterGuest(generation.current);
+    if (!u) throw Object.assign(new Error("An older request was stopped."), { name: "AbortError" });
+    return u;
+  }, [enterGuest]);
   const checkSession = useCallback((): Promise<void> => {
     if (checking.current) return checking.current;
     const version = generation.current;
     const probe = (async () => {
     try {
-      if (await storage.getItem<boolean>("jl_signed_out", false)) return;
+      if (guest.current) return; // a guest never asks the website about a session
+      if (await storage.getItem<boolean>("jl_signed_out", false)) { await arenaGuest(version); return; }
       setSessionError("");
       for (let attempt = 0; ; attempt++) {
         try {
           const s = await api<{ user: User | null }>("/auth/session");
           if (version !== generation.current) return;
           if (s?.user) await acceptUser(s.user, version);
-          else { advanceAuthEpoch(); await sessionEnded(version); }
+          else { advanceAuthEpoch(); await sessionEnded(version); await arenaGuest(version); }
           return;
         } catch (error: any) {
-          if (version !== generation.current || !transient(error) || attempt >= SESSION_RETRIES.length) throw error;
-          await pause(Math.max(error.retryAfterMs || 0, SESSION_RETRIES[attempt]) + Math.random() * 1500);
+          const retries = ARENA ? ARENA_RETRIES : SESSION_RETRIES;
+          if (version !== generation.current || !transient(error) || attempt >= retries.length) throw error;
+          await pause(Math.max(error.retryAfterMs || 0, retries[attempt]) + Math.random() * 1500);
           if (version !== generation.current) return;
         }
       }
@@ -110,19 +142,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         else if (error instanceof ApiError && error.status === 429) setSessionError("Abhi bahut students ek saath aa rahe hain. Aapka saved kaam safe hai, thodi der baad Retry dabao.");
         else if (error instanceof ApiError && error.status >= 500) setSessionError("Server abhi busy hai. Aapka account aur saved kaam safe hai, thodi der baad Retry dabao.");
         else setSessionError("Couldn't check your session. Connect to the internet and retry, or sign in below.");
+        await arenaGuest(version);
       }
     } finally { if (version === generation.current) setReady(true); }
     })();
     checking.current = probe;
     void probe.finally(() => { if (checking.current === probe) checking.current = null; });
     return probe;
-  }, [acceptUser, sessionEnded]);
+  }, [acceptUser, sessionEnded, arenaGuest]);
 
   useEffect(() => {
     // A cached profile is not proof of authentication; never render it first.
     let mounted = true;
     Promise.resolve().then(() => { if (mounted) void checkSession(); });
-    setAuthLostHandler(() => { invalidateProbe(); setReady(true); void sessionEnded(generation.current, true); });
+    setAuthLostHandler(() => { if (guest.current) return; invalidateProbe(); setReady(true); void sessionEnded(generation.current, true); });
     const listener = AppState.addEventListener("change", state => { if (state === "active") void checkSession(); });
     return () => { mounted = false; invalidateProbe(); advanceAuthEpoch(); setAuthLostHandler(null); listener.remove(); };
   }, [checkSession, sessionEnded, invalidateProbe]);
@@ -175,11 +208,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Signing out on purpose leaves no number behind (a shared phone stays private).
     ended.current = false; setLastPhone("");
     await Promise.all([storage.removeItem(LAST_PHONE), storage.removeItem(ENDED)]);
-  }, [user, forgetPrivateProfile]);
+    await arenaGuest(generation.current); // the browser arena goes back to its Guest number
+  }, [user, forgetPrivateProfile, arenaGuest]);
   const forgetPhone = useCallback(() => { setLastPhone(""); void storage.removeItem(LAST_PHONE); }, []);
   const pendingDraftCount = useCallback(async () => user ? (await draftIndex(user.id)).length : 0, [user]);
-  const value = useMemo(() => ({ user, ready, expired, sessionError, signOutWarning, lastPhone, forgetPhone, signIn, signUp, changePin, signOut, checkSession, pendingDraftCount }),
-    [user, ready, expired, sessionError, signOutWarning, lastPhone, forgetPhone, signIn, signUp, changePin, signOut, checkSession, pendingDraftCount]);
+  const value = useMemo(() => ({ user, ready, expired, sessionError, signOutWarning, lastPhone, forgetPhone, signIn, signUp, changePin, signOut, checkSession, pendingDraftCount, playAsGuest }),
+    [user, ready, expired, sessionError, signOutWarning, lastPhone, forgetPhone, signIn, signUp, changePin, signOut, checkSession, pendingDraftCount, playAsGuest]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 export function useAuth() { const ctx = useContext(AuthContext); if (!ctx) throw new Error("useAuth outside AuthProvider"); return ctx; }

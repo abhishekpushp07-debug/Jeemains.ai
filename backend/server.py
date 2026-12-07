@@ -75,6 +75,7 @@ from rapid_deck import selection_pool
 from revision import live_cards, make_router as make_revision
 import rf_bank
 from rf_access import install_access_guard, make_access_router, rf_user
+import rf_guest
 from rooms import make_router as make_rooms
 from social import make_router as make_social
 from squads import make_router as make_squads
@@ -123,6 +124,7 @@ api.include_router(make_rank())
 api.include_router(make_mission_links(db, rf_user))
 api.include_router(make_dream(db, rf_user))
 api.include_router(make_access_router(db, jl_proxy.client))
+api.include_router(rf_guest.make_router(db))  # Rapid Fire guests: POST /api/rf/guest ("Guest N", no account)
 api.include_router(account_deletion.make_router(db, jl_proxy.client))
 api.include_router(owner_panel.make_router(db, jl_proxy.client))
 api.include_router(health_panel.make_router(db))

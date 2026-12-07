@@ -14,9 +14,16 @@ import { Face, Note, PersonRow } from "./parts";
 import { ErrorBox } from "./ui";
 import { Glitter } from "./Glitter";
 import { gangNotices, go, refreshInbox, seenText, shareFriendCode, useFriendCode, useFriends, useGangs, useInbox } from "./social";
+import { useGuestMode } from "@/src/guestMode";
+import { StudentsOnly } from "./GuestDoor";
 
-/** Gang tab: your gangs and friends in one place. Add a friend with a Friend Code, see who added you, and challenge in one tap. */
+/** Gang tab. A Rapid Fire guest (src/guestMode.ts) sees what signing in brings; a student their gangs and friends. */
 export function GangTab() {
+  return useGuestMode() ? <ScrollView testID="arena-gang" showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}><StudentsOnly testID="rf-gang-guest" /></ScrollView> : <FriendsAndGangs />;
+}
+
+/** Your gangs and friends in one place. Add a friend with a Friend Code, see who added you, and challenge in one tap. */
+function FriendsAndGangs() {
   const router = useRouter(), uid = useAuth().user?.id || "";
   const inbox = useInbox(), friends = useFriends(uid), gangs = useGangs(uid), myCode = useFriendCode(uid).data?.code;
   const [busy, setBusy] = useState(""), [error, setError] = useState("");

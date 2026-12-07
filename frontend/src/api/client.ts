@@ -10,6 +10,7 @@ import { ImageResponse, loadOriginalImage } from "@/src/assets/imageDownload";
 import { resources } from "@/src/resourceCache";
 import { requestDeadline, RequestDeadlineError } from "./requestDeadline";
 import { ARENA } from "@/src/arenaMode";
+import { isGuestId } from "@/src/guestMode";
 
 // Every platform talks to jeelive.ai through our thin pass-through proxy: browsers cannot carry jeelive.ai
 // cookies cross-origin, and some phones cannot reach jeelive.ai directly ("Connection interrupted" at sign-in).
@@ -388,12 +389,48 @@ export function clearRapidAccess() {
   rfGrant = null; rfGeneration++;
   if (old) void fetch(RF_BASE + "/access/revoke", { method: "POST", headers: { Authorization: `Bearer ${old.token}` } }).catch(() => {});
 }
+// Rapid Fire guests (backend/rf_guest.py; the owner, 7 Dec 2026): no account, "Guest N". This device keeps the guest's
+// secret (the Keychain on a phone, app storage in a browser; never in a link or a log). The same secret brings back the
+// same guest and Guest number, also after a sign-out; a guest the server no longer knows is made anew. Two tabs of one
+// browser wait for each other here, so they share one guest.
+const GUEST_KEY = "rf_guest_secret";
+export type GuestPass = { token: string; user_id: string; expires_at: string; guest: { n: number; name: string } };
+let guestFlight: Promise<GuestPass> | null = null;
+const keptGuest = async () => (WEB ? null : await storage.secureGet<string | null>(GUEST_KEY, null)) || await storage.getItem<string | null>(GUEST_KEY, null);
+async function askGuest(body: { secret?: string }) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+  try { return await fetch(RF_BASE + "/guest", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
+  catch { throw new ApiError(ctl.signal.aborted ? "Rapid Fire is taking too long. Check your connection and retry." : "You're offline. Rapid Fire needs a connection to start.", 0); }
+  finally { clearTimeout(timer); }
+}
+const oneTab = <T>(run: () => Promise<T>): Promise<T> => {
+  const locks = WEB && typeof navigator !== "undefined" ? (navigator as any).locks : null;
+  return locks?.request ? locks.request("jl-rf-guest", run) : run();
+};
+export function guestPass(): Promise<GuestPass> {
+  return guestFlight ??= oneTab(async () => {
+    const kept = await keptGuest();
+    let res = await askGuest(kept ? { secret: kept } : {});
+    if (res.status === 401 && kept) res = await askGuest({});
+    const pass = await res.json().catch(() => null);
+    if (!res.ok || typeof pass?.token !== "string" || !isGuestId(pass?.user_id)) throw new ApiError(typeof pass?.detail === "string" ? pass.detail : "Quiz abhi shuru nahi ho saka. Retry dabao.", res.status, retryAfter(res));
+    if (typeof pass.secret === "string" && (WEB || !await storage.secureSet(GUEST_KEY, pass.secret))) await storage.setItem(GUEST_KEY, pass.secret);
+    rfGrant = { token: pass.token, uid: pass.user_id, until: Date.parse(pass.expires_at) };
+    return { token: pass.token, user_id: pass.user_id, expires_at: pass.expires_at, guest: pass.guest };
+  }).finally(() => { guestFlight = null; });
+}
 export async function rapidAccess(userId: string): Promise<string> {
   if (!userId) throw new ApiError("Signing you in…", 0); // the account is still loading: nothing to exchange yet
   if (rfGrant?.uid === userId && rfGrant.until > Date.now() + 30000) return rfGrant.token;
   if (grantFlight) { await grantFlight.catch(() => {}); if (rfGrant?.uid === userId && rfGrant.until > Date.now() + 30000) return rfGrant.token; }
   const generation = rfGeneration;
   grantFlight = (async () => {
+    if (isGuestId(userId)) { // a guest: its own pass from the secret this device keeps (no website session to refresh)
+      const pass = await guestPass();
+      if (generation !== rfGeneration) return "";
+      if (pass.user_id !== userId) throw new ApiError("Is device par ab doosra guest khel raha hai. Rapid Fire dobara kholo.", 401);
+      return pass.token;
+    }
     const h: Record<string, string> = { "Content-Type": "application/json", "X-JL-Sid": await sessionHandle() };
     const exchange = () => boundedAuthFetch(RF_BASE + "/access", { method: "POST", headers: h, body: "{}" });
     let res = await exchange();

@@ -21,6 +21,10 @@ async def sign_in(page, aits="done", board=True, width=390, height=844, landing=
     """Signs the QA learner in from the entry screen. Stand-ins are registered first, so no stand-in day ever asks the website.
     `landing` = the part that shows the sign-in is through: Home's tile in the app, "rapid-fire-home" in the browser copy (/api/arena)."""
     await page.set_viewport_size({"width": width, "height": height})
+    await page.wait_for_selector('[data-testid="entry-phone-input"],[data-testid="rapid-fire-home"]', timeout=60000)
+    if not await page.locator('[data-testid="entry-phone-input"]').count():
+        # Rapid Fire guests (7 Dec 2026): the browser arena opens as "Guest N"; a student signs in on its sign-in page.
+        await page.goto(page.url.split("/api/arena")[0] + "/api/arena/entry")
     await page.wait_for_selector('[data-testid="entry-phone-input"]', timeout=60000)
     if aits:
         await fake_aits(page, aits)

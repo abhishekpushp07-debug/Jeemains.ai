@@ -4,6 +4,7 @@ import { useSegments } from "expo-router";
 import { RF_BASE, rf } from "@/src/api/client";
 import { useAuth } from "@/src/auth";
 import { useCached } from "@/src/useCached";
+import { studentId } from "@/src/guestMode";
 import { getCardCount, type Pick } from "./scope";
 
 // Rapid Fire social data shared by the arena screens: the inbox (presence, challenge banner, notices), friends and gangs.
@@ -33,7 +34,8 @@ export const shareRoom = (room: { id: string; link?: boolean; revenge?: boolean;
 // Friend Code: the only way to become friends. Shown in two groups of four so it is easy to read out.
 export const cleanCode = (text: string) => text.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
 export const prettyCode = (code?: string | null) => (code ? `${code.slice(0, 4)} ${code.slice(4)}` : "");
-export const useFriendCode = (uid?: string) => useCached<{ code: string }>(uid ? `u.${uid}.rfcode` : null, () => rf("/friends/code", uid!));
+// Friends, gangs, Badla and the Friend Code are a student's: for a guest (src/guestMode.ts) nothing is asked.
+export const useFriendCode = (uid?: string) => useCached<{ code: string }>(studentId(uid) ? `u.${uid}.rfcode` : null, () => rf("/friends/code", uid!));
 export const shareFriendCode = (code: string) =>
   sendWhatsApp(`Add me on JEELIVE.AI Rapid Fire and let’s see who is faster!\nMy Friend Code: ${prettyCode(code)}\nIn the app: Rapid Fire → Gang → Enter a friend’s code.`);
 
@@ -55,6 +57,7 @@ const subscribe = (f: () => void) => { listeners.add(f); return () => { listener
 const read = () => inbox;
 
 export async function refreshInbox(uid: string) {
+  if (!studentId(uid)) return; // a guest has no challenges, gang news or notices (the server keeps the inbox for students)
   try { inbox = await rf<Inbox>("/inbox", uid); fetchedAt = Date.now(); emit(); } catch { /* the next poll retries */ }
 }
 export const useInbox = () => useSyncExternalStore(subscribe, read, read);
@@ -68,7 +71,7 @@ export function InboxPoller() {
   const seg = useSegments() as string[];
   const inTest = seg[0] === "attempt";
   const playing = seg[0] === "rapid" && ["duel", "session", "watch"].includes(seg[1] || "");
-  const uid = user?.id;
+  const uid = studentId(user?.id); // friend challenges and gang news: students only (a guest has neither)
   useEffect(() => {
     if (!uid) { inbox = null; emit(); return; }
     if (inTest) return;
@@ -125,7 +128,7 @@ export const useLiveMatches = (uid?: string) => useCached<{ items: LiveMatch[] }
 
 // Badla pending: friends whose latest 1 v 1s you lost (up to 4 in a row; at 5 the Badla is dropped).
 export type BadlaRow = PlayerCard & { streak: number; left: number; match_id: string; picks: Pick[]; label: string; lost_at: string };
-export const useBadlaPending = (uid?: string) => useCached<{ items: BadlaRow[]; max: number }>(uid ? `u.${uid}.rfbadla` : null, () => rf("/badla", uid!), false);
+export const useBadlaPending = (uid?: string) => useCached<{ items: BadlaRow[]; max: number }>(studentId(uid) ? `u.${uid}.rfbadla` : null, () => rf("/badla", uid!), false);
 
 // Cup Night: a free Open Cup every day at 8 pm IST, seats from 7 pm, cups of up to 16.
 export type NightCup = { id: string; no: number; size: number; status: string; code: string; mine: boolean; real_players: number; round: string | null;
@@ -137,7 +140,7 @@ export const useCupNight = (uid?: string) => useCached<CupNight>(uid ? `u.${uid}
 /** Notices that belong in the Gang tab list (the Cup Night reminder has its own banner). */
 export const gangNotices = (i?: Inbox | null) => (i?.notices || []).filter((n) => n.kind !== "cup_night");
 /** Dismiss a notice (seen, or acted on). */
-export const dismissNotice = (uid: string, id: string) => rf(`/notices/${id}/dismiss`, uid, { method: "POST", body: {} });
+export const dismissNotice = (uid: string, id: string) => (studentId(uid) ? rf(`/notices/${id}/dismiss`, uid, { method: "POST", body: {} }) : Promise.resolve());
 
 // Champions Wall: the last Cup Night's champions, in the lobby until the next night's doors open.
 export type Champion = PlayerCard & { cup_id: string; no: number; size: number; real_players: number; title_no: number; you: boolean };
@@ -164,5 +167,5 @@ export const seenText = (p: { online?: boolean; seen_ts?: number | null }) => (p
 export type FeedItem = { id: string; kind: "win" | "run" | "gem" | "level" | "badge"; data: Record<string, any>; ts: number; from: PlayerCard };
 export const useFeed = (uid?: string) => useCached<{ items: FeedItem[] }>(uid ? `u.${uid}.rffeed` : null, () => rf("/feed", uid!), false);
 
-export const useFriends = (uid?: string) => useCached<{ items: Friend[] }>(uid ? `u.${uid}.rffriends` : null, () => rf("/friends", uid!), false);
-export const useGangs = (uid?: string) => useCached<{ items: GangRow[] }>(uid ? `u.${uid}.rfgangs` : null, () => rf("/gangs", uid!), false);
+export const useFriends = (uid?: string) => useCached<{ items: Friend[] }>(studentId(uid) ? `u.${uid}.rffriends` : null, () => rf("/friends", uid!), false);
+export const useGangs = (uid?: string) => useCached<{ items: GangRow[] }>(studentId(uid) ? `u.${uid}.rfgangs` : null, () => rf("/gangs", uid!), false);

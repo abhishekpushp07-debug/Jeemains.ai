@@ -150,6 +150,20 @@ def make_access_router(db, client):
     return router
 
 
+# A guest (rf_guest.py) plays everything in Rapid Fire except what needs a real account (owner, 7 Dec 2026): friends and
+# their feed, Badla, friend challenges and the challenge inbox, gangs and gang notices, the friends league and gang war,
+# a name of its own, notifications, Dream and Mission. A friend's duel code is a friend's too (Quick Match and Practice
+# Rival start with POST /api/rf/duels and stay open).
+STUDENTS_ONLY = 'Friends, gangs aur apna naam sign in karke milte hain.'
+_STUDENTS_ONLY = ('/api/rf/friends', '/api/rf/blocks', '/api/rf/feed', '/api/rf/badla', '/api/rf/challenges', '/api/rf/inbox', '/api/rf/notices',
+                  '/api/rf/gangs', '/api/rf/league/friends', '/api/rf/league/gangwar', '/api/rf/profile/name', '/api/rf/name', '/api/rf/push',
+                  '/api/rf/dream', '/api/rf/mission', '/api/rf/duels/join')
+
+
+def students_only(path: str) -> bool:
+    return any(path == p or path.startswith(p + '/') for p in _STUDENTS_ONLY)
+
+
 class RFAccessGuard:
     """Same authorization, pure ASGI: no streaming/task wrapper around every response."""
     def __init__(self, app, db):
@@ -165,12 +179,16 @@ class RFAccessGuard:
             response = JSONResponse({'detail': 'Rapid Fire is refreshing its question bank. Please retry shortly.'}, status_code=503, headers={'Retry-After': '15', 'Cache-Control': 'no-store'})
             return await response(scope, receive, send)
         # WhatsApp link pages are public HTML that reveal only a display name, subject and player code.
-        public = path in ('/api/rf/catalog', '/api/rf/cards', '/api/rf/access') or path.startswith(('/api/rf/invite/', '/api/rf/c/', '/api/rf/g/', '/api/rf/art/'))
+        # /api/rf/guest makes or brings back a guest (rf_guest.py) and hands out its grant, like /api/rf/access.
+        public = path in ('/api/rf/catalog', '/api/rf/cards', '/api/rf/access', '/api/rf/guest') or path.startswith(('/api/rf/invite/', '/api/rf/c/', '/api/rf/g/', '/api/rf/art/'))
         if not public and scope['method'] != 'OPTIONS':
             try:
                 grant = await verified_grant(self.db, Headers(scope=scope).get('authorization', '').removeprefix('Bearer '))
             except HTTPException as exc:
                 response = JSONResponse({'detail': exc.detail}, status_code=exc.status_code, headers={'Cache-Control': 'no-store'})
+                return await response(scope, receive, send)
+            if grant.get('guest') and students_only(path):
+                response = JSONResponse({'detail': STUDENTS_ONLY, 'code': 'students_only'}, status_code=403, headers={'Cache-Control': 'no-store'})
                 return await response(scope, receive, send)
             if not player_allowed(grant['uid']):
                 response = JSONResponse({'detail': SLOW_DOWN, 'code': 'slow_down'}, status_code=429, headers={'Retry-After': '2', 'Cache-Control': 'no-store'})

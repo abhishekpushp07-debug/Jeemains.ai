@@ -78,7 +78,8 @@ async def main():
         page.on("pageerror", lambda e: errs.append(str(e)[:200]))
         page.on("console", lambda m: loops.append(m.text[:160]) if "Maximum update depth" in m.text else None)
         arena = FLOW not in ("app", "appentry")
-        await page.goto(BASE + ("/api/arena" if arena else "/"))
+        # The arena's sign-in page (since 7 Dec 2026 /api/arena itself opens Rapid Fire as a guest).
+        await page.goto(BASE + ("/api/arena/entry" if arena else "/"))
         await page.wait_for_selector(tid("entry-phone-input"), timeout=120000)
         await asyncio.sleep(1.5)
         tag = f"{DEV}_{FLOW}_{view[0]}"

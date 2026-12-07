@@ -16,6 +16,7 @@ import { ScopeSheet } from "@/src/rapid/ScopeSheet";
 import { cardCount, scopeLabel, scopeSubjects, setScope, useScope } from "@/src/rapid/scope";
 import { ErrorBox, withRapid } from "@/src/rapid/ui";
 import { clock, cleanCode, go, inboxAge, refreshInbox, seenText, useFriends, useGangs, useInbox } from "@/src/rapid/social";
+import { useGuestMode } from "@/src/guestMode";
 
 export const CUP_SIZES = [4, 8, 16] as const;
 type Size = (typeof CUP_SIZES)[number];
@@ -39,6 +40,7 @@ function CupHub() {
   const cat = useCached<any>("rf.catalog.JEE.portrait", () => rf("/catalog?exam=JEE", uid));
   const mine = useCached<any>(uid ? `u.${uid}.rfcups` : null, () => rf("/cups", uid), false);
   const [kind, setKind] = useState<"open" | "private">("open"), [size, setSize] = useState<Size>(4);
+  const guest = useGuestMode(); // a guest starts Open Cups (a Friends Cup needs friends or a gang)
   const [picked, setPicked] = useState<string[]>([]), [gang, setGang] = useState("");
   const [sheet, setSheet] = useState(false), [busy, setBusy] = useState(""), [error, setError] = useState(""), [watchError, setWatchError] = useState(""), [code, setCode] = useState("");
   const reload = mine.reload;
@@ -91,7 +93,7 @@ function CupHub() {
     })}
 
     <SectionTitle title="1 · Who plays?" />
-    <Segment prefix="cup-kind" value={kind} onChange={(k) => { setKind(k); setError(""); }} items={[["open", "Open · anyone"], ["private", "Friends · invite"]]} />
+    {guest ? null : <Segment prefix="cup-kind" value={kind} onChange={(k) => { setKind(k); setError(""); }} items={[["open", "Open · anyone"], ["private", "Friends · invite"]]} />}
     <T testID="cup-kind-note" size={12} color={arena.muted} style={styles.center}>{kind === "open" ? "Players from all over join in 40 s. Practice rivals take the empty seats." : "Only friends or one gang you pick. You start it when ready; empty seats become byes."}</T>
 
     <SectionTitle title="2 · How many players?" />

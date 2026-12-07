@@ -80,7 +80,8 @@ async def main():
         for i in range(3):
             await page.screenshot(path=f"{OUT}/ring_{W}_{i}.jpeg", quality=60, clip={"x": 0, "y": 140, "width": W, "height": 90}); await asyncio.sleep(0.4)
         n_new = await page.locator("[data-testid$='-new'][data-testid^='story-ring-']").count()
-        check("every live ring not opened today is moving (6)", n_new == 6, n_new)
+        # Stories 2.0 (plan/plan.md §1): in a new 12-hour edition all nine rings move, "Jaldi aa raha" ones too.
+        check("every ring not opened in this edition is moving (9)", n_new == 9, n_new)
 
         # 2. Smooth: 60 fps, no long tasks, while the rings turn.
         fr = await page.evaluate("""() => new Promise(res => { const t = []; let last = performance.now(); const end = last + 3000;

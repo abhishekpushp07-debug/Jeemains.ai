@@ -1,48 +1,79 @@
 import { useEffect, useMemo, useState } from "react";
+import { BACKEND } from "@/src/api/client";
 import { useAuth } from "@/src/auth";
+import type { IconName } from "@/src/components/ui";
 import type { ArenaTab } from "@/src/rapid/social";
-import type { Story, StoryId } from "./config";
+import type { Tool } from "@/src/rank/ToolGrid";
+import { HOME_ACTION, useStoryExtras, type Story, type StoryExtras } from "./config";
+import { serverNow } from "./edition";
+import { dateState, type DateState } from "./examDate";
 import { PARTS } from "./parts";
+import { EXAM_NAME, EXAM_OF, rankAction, rankSlide, rankTool, soonTools } from "./rankSlide";
 
-// What a story shows: its slides, one sub-feature each, and the one button that opens that sub-feature.
+// What a story shows (Stories 2.0, plan/plan.md §2–3): up to four slides — its hero; "tumhara agla kadam" when
+// something is left half-done (always before the rest); one spotlight from the story's own pool, a different one each
+// 12-hour edition; and the edition's Rank slide. Every slide has two buttons: on top the slide's own feature, below
+// the edition's Rank tool; the Rank slide turns them round.
 export type Stat = { label: string; value: string };
 export type Row = { title: string; sub?: string };
-/** to = the screen; tab = for Rapid Fire, which of its tabs is in front when it opens. */
-export type SlideAction = { label: string; to: string; tab?: ArenaTab };
-export type Slide = { key: string; eyebrow?: string; title: string; subtitle?: string; stats?: Stat[]; rows?: Row[];
-  action?: SlideAction; soon?: boolean };
+/** to = the screen; tab = for Rapid Fire, which of its tabs is in front; params = the screen's own (Rank: tool, exam);
+ *  rank = the button opens this Rank tool (drawn in the tool's jewel colour). */
+export type SlideAction = { label: string; to: string; tab?: ArenaTab; params?: Record<string, string>; rank?: Tool };
+export type Slide = { key: string; kind?: "hero" | "next" | "spot" | "rank" | "soon"; eyebrow?: string; title: string; subtitle?: string;
+  stats?: Stat[]; rows?: Row[]; icon?: IconName; tool?: Tool; action?: SlideAction; second?: SlideAction; soon?: boolean;
+  /** A coming-soon story's slide: the exam's name, where its date stands, and its picture (null: the drawn scene only). */
+  soonInfo?: { exam: string; state: DateState; art: string | null } };
+/** A live story's content: its hero, the half-done thing if any, and its spotlight pool (only things with data). */
+export type Parts = { hero: Slide; next?: Slide | null; pool: Slide[] };
+/** null = nothing heard yet (the page waits a moment); false = the read failed. */
+export type PartResult = Parts | null | false;
 
-/** How long a story waits for its first numbers before it shows its plain slide instead. */
+/** How long a story waits for its first numbers before it shows its plain slides instead. */
 const WAIT_MS = 2500;
+const mod = (a: number, n: number) => ((a % n) + n) % n;
 
-/** The screen each story opens when it has nothing more specific to point at. */
-export const HOME_OF: Record<StoryId, string | null> = {
-  friends: "/(tabs)/rapid", pyq: "/pyq", bitsat: "/catalogue?slug=bitsat&kind=mocks", bloodline: "/score200/bloodline",
-  wingfire: "/score200/wingfire", chapters: "/catalogue?slug=jee-main&kind=chapters", comedk: "/catalogue?slug=comedk&kind=mocks", wb: null, advanced: null,
+export const soonSlide = (story: Story, edition: number, pos: number, extras: StoryExtras): Slide => {
+  const exam = EXAM_NAME[EXAM_OF[story.id]], state = dateState(extras.dates[story.id], serverNow());
+  const [one, two] = soonTools(story.id, edition, pos);
+  const sha = extras.art[story.id];
+  const said = state.kind === "days" ? `${state.days} din baaki` : state.kind === "today" ? "Aaj exam hai"
+    : state.kind === "over" ? "Exam ho gaya" : "Tareekh abhi announce nahi hui";
+  return {
+    key: "soon", kind: "soon", soon: true, title: `${exam} · ${said}`,
+    action: rankAction(story.id, one), second: rankAction(story.id, two),
+    soonInfo: { exam, state, art: sha && BACKEND ? `${BACKEND}/api/app/stories/art/${story.id}?v=${encodeURIComponent(sha)}` : null },
+  };
 };
 
-export const soonSlide = (story: Story): Slide => ({
-  key: "soon", soon: true, eyebrow: story.name.toUpperCase(), title: "Jaldi aa raha hai",
-  subtitle: "Is par kaam chal raha hai. Tayaar hote hi yahin se khulega.",
+/** The plain hero, before the numbers arrive or when they cannot be read: it still opens the story's feature. */
+const plainHero = (story: Story): Slide => ({
+  key: "open", kind: "hero", eyebrow: "JEELIVE", title: story.name, subtitle: "Ek tap mein seedha wahin.", action: HOME_ACTION[story.id] ?? undefined,
 });
 
-/** One plain slide that opens the story's own screen: before its numbers arrive, or when they cannot be read. */
-export const plainSlide = (story: Story): Slide => {
-  const to = HOME_OF[story.id];
-  return to ? { key: "open", eyebrow: "JEELIVE", title: story.name, subtitle: "Ek tap mein seedha wahin.", action: { label: `${story.name} kholo`, to } }
-    : soonSlide(story);
-};
+/** The slides in order, both buttons on each. */
+export function compose(story: Story, parts: Parts, edition: number, pos: number): Slide[] {
+  const home = HOME_ACTION[story.id];
+  const tool = rankTool(story.id, edition, pos), rank = rankAction(story.id, tool);
+  const spot = parts.pool.length ? parts.pool[mod(edition, parts.pool.length)] : null;
+  const body = [parts.hero, parts.next, spot].filter((s): s is Slide => !!s)
+    .map(s => ({ ...s, action: s.action ?? home ?? undefined, second: rank }));
+  return [...body, rankSlide(story.id, tool, home)];
+}
 
-/** A story's slides from live data (src/stories/parts.ts). Until they arrive the page waits (its bar does not run);
- *  after WAIT_MS, or if the read fails, the plain slide shows, and the live ones take its place when they come. */
-export function useSlides(story: Story): { slides: Slide[]; ready: boolean } {
+/** A story's slides from live data (src/stories/parts.ts) for this edition and its place in the row. Until they
+ *  arrive the page waits (its bar does not run); after WAIT_MS, or if the read fails, the plain slides show, and the
+ *  live ones take their place when they come. */
+export function useSlides(story: Story, edition: number, pos: number): { slides: Slide[]; ready: boolean } {
   const { user } = useAuth();
+  const extras = useStoryExtras();
   const soon = story.state === "soon";
-  const live = PARTS[story.id](story, soon ? "" : user?.id ?? "");
+  const live = PARTS[story.id](story, soon ? "" : user?.id ?? "", edition);
   const [late, setLate] = useState(false);
   useEffect(() => { const t = setTimeout(() => setLate(true), WAIT_MS); return () => clearTimeout(t); }, []);
   // The same slides (the same objects) until something in them changes: the page and the viewer compare them.
-  const plain = useMemo(() => [soon ? soonSlide(story) : plainSlide(story)], [story, soon]);
-  if (soon || (live && !live.length)) return { slides: plain, ready: true };
-  return live ? { slides: live, ready: true } : { slides: plain, ready: late };
+  const plain = useMemo(() => (soon ? [soonSlide(story, edition, pos, extras)] : compose(story, { hero: plainHero(story), pool: [] }, edition, pos)),
+    [story, soon, edition, pos, extras]);
+  const full = useMemo(() => (live ? compose(story, live, edition, pos) : null), [live, story, edition, pos]);
+  if (soon || live === false) return { slides: plain, ready: true };
+  return full ? { slides: full, ready: true } : { slides: plain, ready: late };
 }

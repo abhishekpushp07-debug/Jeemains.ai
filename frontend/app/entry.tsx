@@ -16,6 +16,8 @@ import { isMatchedPath } from "@/src/matched/api";
 import { useMatchedOn } from "@/src/matched/gate";
 import { MatchedBanner } from "@/src/matched/MatchedCard";
 import { OfflineDoor } from "@/src/offline/door";
+import { QuizDoor } from "@/src/components/auth/QuizDoor";
+import { isGuestId } from "@/src/guestMode";
 
 export default function Entry() {
   const { signIn, signUp, user, ready, sessionError, checkSession, expired, signOutWarning, lastPhone, forgetPhone } = useAuth();
@@ -38,7 +40,8 @@ export default function Entry() {
   const pinRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const signup = mode === "signup";
   useFocusEffect(useCallback(() => { entryFocused.current = true; return () => { entryFocused.current = false; }; }, []));
-  useFocusEffect(useCallback(() => { if (ready && user) router.replace(target); }, [ready, user, router, target]));
+  // A Rapid Fire guest came here to sign in: they stay until they do (or tap Quiz to go back to playing).
+  useFocusEffect(useCallback(() => { if (ready && user && !isGuestId(user.id)) router.replace(target); }, [ready, user, router, target]));
   // Session ended with the number kept: the PIN box is ready to type in straight away (also on coming back from Forgot PIN).
   useFocusEffect(useCallback(() => { if (expired && remembered && !signup) pinRef.current?.focus(); }, [expired, remembered, signup]));
   function switchMode(next: typeof mode) { setMode(next); setPin(""); setConfirm(""); submit.setError(""); }
@@ -68,6 +71,9 @@ export default function Entry() {
       <T testID="entry-title" size={30} w="heavy">{signup ? "Start your next chapter." : "Welcome back."}</T>
       <T testID="entry-description" size={14} color={colors.muted}>{signup ? "Create a PIN for your JEELIVE.AI account. It works on the website and the app too." : "Sign in with the same mobile number and PIN you use on our website."}</T>
     </Animated.View>
+    {/* Quiz (the owner, 7 Dec 2026): Rapid Fire at once as a guest, no sign-up. Also on a match link (the seat needs an
+        account, but a guest is never left at a closed door); not on a Matched paper, which is taken with an account. */}
+    {toMatched ? null : <QuizDoor />}
     {matched ? <MatchedBanner /> : null}
     {room ? <Notice testID="entry-match-note" tone="info">Sign in or create an account to take your seat in the Rapid Fire match.</Notice> : null}
     {toMatched ? <Notice testID="entry-matched-note" tone="info">Account banao ya sign in karo. Uske baad Matched paper attempt kar sakte ho.</Notice> : null}

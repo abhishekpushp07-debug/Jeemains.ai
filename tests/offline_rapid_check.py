@@ -316,7 +316,8 @@ async def main():
         await page.goto(BASE + "/account", wait_until="domcontentloaded")
         await page.wait_for_selector('[data-testid="account-signout-button"]', timeout=45000)
         await page.click('[data-testid="account-signout-button"]')
-        await page.wait_for_selector('[data-testid="entry-phone-input"]', timeout=45000)
+        # The browser arena goes on as its guest (7 Dec 2026); the app shows its sign-in screen.
+        await page.wait_for_selector('[data-testid="rapid-fire-home"]' if ARENA else '[data-testid="entry-phone-input"]', timeout=45000)
         await page.route(NO_LINE, cut)
         await page.goto(BASE + "/offline", wait_until="domcontentloaded")
         await page.wait_for_selector('[data-testid="offline-closed"]', timeout=60000)

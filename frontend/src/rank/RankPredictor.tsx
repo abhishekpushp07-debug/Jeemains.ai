@@ -19,6 +19,7 @@ import { shareCard } from "@/src/shareCard";
 import { useShareLink } from "@/src/mission/stats";
 import { isX, X_ITEMS, XExam } from "./xApi";
 import { XRank } from "./XTools";
+import type { Ask } from "./ToolGrid";
 
 const LEVELS: Level[] = ["tough", "normal", "easy"];
 const CATS: Category[] = ["GEN", "EWS", "OBC-NCL", "SC", "ST"];
@@ -40,8 +41,9 @@ const summaryOf = (q: EstimateIn) => q.exam === "jee"
   ? [`${q.marks} / 300 marks`, `${LEVEL[q.level].label} paper`, CATEGORY_LABEL[q.category], q.pwd ? "PwD" : null, "JEE Main 2026"].filter(Boolean).join(" · ")
   : `${q.marks} / 180 marks · COMEDK 2026`;
 
-export function RankPredictor({ onColleges, onX }: { onColleges: (q: EstimateIn) => void; onX: (e: XExam) => void }) {
+export function RankPredictor({ onColleges, onX, ask, own }: { onColleges: (q: EstimateIn) => void; onX: (e: XExam) => void; ask?: Ask; own?: number }) {
   const [form, setForm] = useState<Form>(DEFAULT);
+  const [loaded, setLoaded] = useState(false); // the saved form is read: only then may a link pick the exam
   const [x, setX] = useState<XExam | null>(null); // JEE Advanced / WBJEE: their own panel, the JEE Main / COMEDK form stays as it was
   const [open, setOpen] = useState(true);
   // One question and answer per exam, so switching JEE <-> COMEDK never shows the other exam's card.
@@ -61,6 +63,7 @@ export function RankPredictor({ onColleges, onX }: { onColleges: (q: EstimateIn)
       // After a profile save the student stays on the exam they were looking at.
       if (raw) try { const v = JSON.parse(raw); setForm(f => ({ ...DEFAULT, ...v, ...(saves ? { exam: f.exam } : {}) })); } catch { /* keep defaults */ }
       if (saves) setOpen(true);
+      setLoaded(true);
     });
   }, [saves]);
   useEffect(() => {
@@ -83,6 +86,22 @@ export function RankPredictor({ onColleges, onX }: { onColleges: (q: EstimateIn)
   // Tapping a paper type in the comparison re-reads the card for that paper.
   const pickLevel = (level: Level) => { const f = { ...form, level }; setForm(f); run(f); };
   const switchExam = (exam: Exam) => { patch({ exam }); setOpen(!queries[exam]); setError(null); };
+  // A story's Rank button (src/stories): this exam in front, the saved marks untouched. The exam from before the visit is
+  // kept and given back when the student opens the tab again (`own` changes); the answers stay as they were.
+  const before = useRef<{ x: XExam | null; exam: Exam } | null>(null);
+  useEffect(() => {
+    if (!ask || !loaded) return;
+    if (!before.current) before.current = { x, exam: form.exam };
+    if (isX(ask.exam)) setX(ask.exam);
+    else if (ask.exam === "jee" || ask.exam === "comedk") { setX(null); switchExam(ask.exam); }
+  }, [ask?.at, ask?.exam, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const b = before.current;
+    if (!own || !b) return;
+    before.current = null;
+    setX(b.x);
+    if (b.exam !== form.exam) switchExam(b.exam);
+  }, [own]); // eslint-disable-line react-hooks/exhaustive-deps
   const found = results[form.exam];
   const shown = found && query && found.exam === form.exam ? found : null;
 

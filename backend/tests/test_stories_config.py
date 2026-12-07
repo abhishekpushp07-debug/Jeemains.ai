@@ -58,7 +58,8 @@ def test_checked_needs_each_story_once():
 
 def test_public_read():
     r = requests.get(f"{BASE}/app/stories", timeout=20)
-    assert r.status_code == 200 and "public" in r.headers.get("cache-control", "")
+    # Stories 2.0: the answer carries our server's clock, so no cache may keep it (it would be off by its age).
+    assert r.status_code == 200 and r.headers.get("cache-control", "") == "no-store"
     b = r.json()
     assert len(b["version"]) == 12 and sorted(s["id"] for s in b["items"]) == sorted(IDS)
     assert all(set(s) == {"id", "name", "state"} for s in b["items"])

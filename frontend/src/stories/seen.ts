@@ -2,14 +2,14 @@ import { useSyncExternalStore } from "react";
 import { storage } from "@/src/utils/storage";
 import type { Story } from "./config";
 
-// Which stories this phone has opened: a live story lights up again each new day (India time), a "Jaldi aa raha" one
-// stays grey once opened until it goes live. Nothing personal: kept on the phone only.
-const KEY = "stories.seen.v1";
+// Which stories this phone has opened, for each 12-hour edition (src/stories/edition.ts): every ring, "Jaldi aa raha"
+// ones too, lights up again in a new edition. The mark also holds the story's state, so a story the owner turns from
+// "Jaldi aa raha" to live is new at once; a new name alone changes nothing. Nothing personal: kept on the phone only.
+const KEY = "stories.seen.v2";
 const listeners = new Set<() => void>();
 let seen: Record<string, string> = {};
 
-const today = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
-const stampOf = (story: Story) => (story.state === "soon" ? "soon" : today());
+const stampOf = (story: Story, edition: number) => `${edition}:${story.state}`;
 const emit = () => listeners.forEach(f => f());
 
 storage.getItem<string>(KEY, "").then(raw => {
@@ -19,10 +19,10 @@ storage.getItem<string>(KEY, "").then(raw => {
   } catch { /* an unreadable copy is simply forgotten */ }
 });
 
-export const isSeen = (marks: Record<string, string>, story: Story) => marks[story.id] === stampOf(story);
+export const isSeen = (marks: Record<string, string>, story: Story, edition: number) => marks[story.id] === stampOf(story, edition);
 
-export function markSeen(story: Story) {
-  const stamp = stampOf(story);
+export function markSeen(story: Story, edition: number) {
+  const stamp = stampOf(story, edition);
   if (seen[story.id] === stamp) return;
   seen = { ...seen, [story.id]: stamp };
   storage.setItem(KEY, JSON.stringify(seen));

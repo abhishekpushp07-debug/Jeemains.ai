@@ -17,6 +17,7 @@ import { RapidText } from "@/src/rapid/RapidText";
 import { playSfx } from "@/src/sfx";
 import { GemColor } from "@/src/rapid/Art";
 import { ArenaBg } from "@/src/rapid/arena";
+import { GuestNudge } from "@/src/rapid/GuestDoor";
 import { CARD_COUNTS, CARD_SECONDS, decodePicks, isBitsat } from "@/src/rapid/scope";
 import { ArenaWait, useArenaWait } from "@/src/rapid/ArenaWait";
 import { track } from "@/src/jlTracker";
@@ -39,6 +40,7 @@ function Summary({ s, cards, onRepeat, onAgain, onExit, historical }: { s: any; 
   return (
     <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.md }} testID="rf-summary">
       <RewardPanel reward={s.reward} historical={historical} title={!sum.answered ? "No cards answered" : sum.accuracy >= 80 && sum.answered >= 10 ? "What a run!" : "Sprint complete"} />
+      <GuestNudge testID="rf-summary-guest-nudge" />
       {s.kept ? <T testID="rf-kept-note" w="bold" size={13} color={colors.custom_neonCyan}>Internet chala gaya, par aapke answers phone par rakhe hain. Line aate hi apne aap bhej diye jayenge; coins aur XP tab judenge.</T> : null}
       {s.mode === "fresh" ? <DiamondsWon reward={s.reward} /> : null}
       <T testID="rf-summary-exam" w="bold" size={12} color={colors.custom_neonCyan}>{s.mode !== "weak_topics" && cards.length && cards.every((c) => isBitsat(c.subject)) ? "BITSAT" : s.exam} · {s.mode === "weak_revision" ? "Weak chapter revision" : s.mode === "weak_topics" ? "Weak Topic Sprint" : "Solo Sprint"}</T>

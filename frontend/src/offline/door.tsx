@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "expo-router";
 import { nameOf, useAuth } from "@/src/auth";
 import { onAppSwitches } from "@/src/api/client";
 import { ARENA } from "@/src/arenaMode";
+import { isGuestId } from "@/src/guestMode";
 import { Button, T } from "@/src/components/ui";
 import { storage } from "@/src/utils/storage";
 import { colors, space } from "@/src/theme";
@@ -22,7 +23,8 @@ import { refreshKnown } from "@/src/misfire/mock/offline";
 export function OfflineKeeper() {
   const { user, ready, expired } = useAuth();
   useEffect(() => {
-    if (!ready) return;
+    // A Rapid Fire guest (src/guestMode.ts) keeps nothing of the website's on this phone, and asks it nothing.
+    if (!ready || isGuestId(user?.id)) return;
     if (!user) {
       // The server ended the session: nothing opens without a line, and the phone stops its background run. Signed out
       // on purpose: the same. No line at all (no user, nothing ended): the background run stays, it is meant for that.

@@ -46,11 +46,16 @@ async def main():
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))
 
-        # 1. Straight to /api/arena, no match link: the sign-in page, then the lobby.
+        # 1. Straight to /api/arena, no match link: Rapid Fire at once as "Guest N" (7 Dec 2026), no sign-in page.
         t0 = time.time()
         await page.goto(BASE + "/api/arena")
+        await page.wait_for_selector(tid("rapid-fire-home"), timeout=90000)
+        await asyncio.sleep(1.5)
+        guest = (await page.locator(tid("arena-top-name")).first.text_content() or "").strip()
+        check("no link: /api/arena plays at once as a guest", "/api/arena" in page.url and guest.startswith("Guest ") and await page.locator(tid("entry-phone-input")).count() == 0, f"{guest!r} {page.url}")
+        # A student signs in on the arena's sign-in page.
+        await page.goto(BASE + "/api/arena/entry")
         await page.wait_for_selector(tid("entry-phone-input"), timeout=90000)
-        check("no link: /api/arena opens the sign-in page", "/api/arena" in page.url, page.url)
         # RF3: "Back to jeelive.ai" on the sign-in page, desktop/laptop only.
         await asyncio.sleep(1)
         back = await page.locator(tid("entry-back-website")).count()

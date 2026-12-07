@@ -45,22 +45,29 @@ async def main():
         page = await ctx.new_page()
         errs = []; page.on("pageerror", lambda e: errs.append(str(e)[:200]))
         jlreq = []; page.on("request", lambda r: jlreq.append(r.url.split("/api/jl/", 1)[1]) if "/api/jl/" in r.url else None)
-        # (a) signed out
+        # (a) signed out: Rapid Fire at once as "Guest N" (7 Dec 2026), never a sign-in wall, nothing outside Rapid Fire
         await page.goto(BASE + "/api/arena")
         try:
-            await page.wait_for_selector(tid("entry-phone-input"), timeout=120000)
-            check("(a) signed out /api/arena -> sign-in page", True, page.url)
+            await page.wait_for_selector(tid("rapid-fire-home"), timeout=120000); await asyncio.sleep(2)
+            name = (await page.locator(tid("arena-top-name")).first.text_content() or "").strip()
+            check("(a) signed out /api/arena -> lobby as a guest", name.startswith("Guest ") and await page.locator(tid("entry-phone-input")).count() == 0, f"{name!r} {page.url}")
         except Exception as e:
-            check("(a) signed out /api/arena -> sign-in page", False, f"{page.url} {e}"[:200]); await page.screenshot(path="/tmp/gate_a.jpeg", quality=40); return
-        check(f"(f) Back link {'shown' if DESK else 'absent'} on sign-in", await page.locator(tid("entry-back-website")).count() == (1 if DESK else 0))
-        # signed out typed paths (a tab, an unknown path, the route list) -> sign-in too
+            check("(a) signed out /api/arena -> lobby as a guest", False, f"{page.url} {e}"[:200]); await page.screenshot(path="/tmp/gate_a.jpeg", quality=40); return
+        # signed out typed paths (a tab, an unknown path, the route list) -> the guest's lobby too
         for path in ("/api/arena/(tabs)/tests", "/api/arena/nothing-here", "/api/arena/_sitemap"):
+            n0 = len(jlreq)
             await page.goto(BASE + path)
             try:
-                await page.wait_for_selector(tid("entry-phone-input"), timeout=60000); await asyncio.sleep(1.5)
-                check(f"signed out {path} -> sign-in", "/api/arena/entry" in page.url, page.url)
+                await page.wait_for_selector(tid("rapid-fire-home"), timeout=60000); await asyncio.sleep(2.5)
+                seen = await page.evaluate("() => [...window.__seen]")
+                reads = [u for u in jlreq[n0:] if FORBID.match(u)]
+                check(f"signed out {path} -> guest lobby", "/api/arena" in page.url and not seen and not reads, f"{page.url} {seen[:4]} {reads[:3]}")
             except Exception:
-                check(f"signed out {path} -> sign-in", False, page.url); await page.screenshot(path="/tmp/gate_signed_out.jpeg", quality=40)
+                check(f"signed out {path} -> guest lobby", False, page.url); await page.screenshot(path="/tmp/gate_signed_out.jpeg", quality=40)
+        # the arena's sign-in page, for a student
+        await page.goto(BASE + "/api/arena/entry")
+        await page.wait_for_selector(tid("entry-phone-input"), timeout=60000); await asyncio.sleep(1.5)
+        check(f"(f) Back link {'shown' if DESK else 'absent'} on sign-in", await page.locator(tid("entry-back-website")).count() == (1 if DESK else 0))
         # (b) sign in
         await page.fill(tid("entry-phone-input"), PHONE); await page.fill(tid("entry-pin-input"), PHONE[-4:])
         await page.wait_for_selector(tid("entry-continue-button") + ':not([aria-disabled="true"])', timeout=45000)

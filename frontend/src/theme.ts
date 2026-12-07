@@ -414,6 +414,21 @@ export const arena = {
 // The five streak diamonds, and the lights used by entry effects.
 export const gemColors = { red: "#FF4D5E", blue: "#4D7CFF", emerald: "#2FD27A", gold: "#FFD75E", kohinoor: "#F4F8FF" };
 export const fx = { fire: "#FF7A2F", ember: "#FFC24D", bolt: "#7DF9FF", white: "#FFFFFF", smoke: "#C9CED6", gold: "#FFD75E", crimson: "#FF4D5E", sky: "#4D7CFF", ice: "#9EF3E6", night: "#0B1026" };
+// Stories 2.0's "jewel-box" (src/stories/config.ts): each story's deep two-colour world behind its slides (never black)
+// and what its tile is made of where no other colour here fits. A story is always its own world, in light or dark.
+export const storyFx = {
+  pyqWorld: "#4A0A1C", pyqNight: "#22040D", pyqDeep: "#6E0A24", pyqChip: "#A50E2A",
+  btNight: "#041A33", btSoft: "#D8F7FF", btChip: "#0B5C8F",
+  blNight: "#250309", blChip: "#7A0818", blLine: "#FF8A99",
+  wfNight: "#260A02", wfChip: "#8A2606",
+  chWorld: "#4A2E06", chNight: "#241603",
+  ckSaffron: "#FF9933", ckDeep: "#B23A05", ckPage: "#7A2A04", ckNight: "#3D1402", ckChip: "#D9560B", ckLine: "#FFC680", ckSoft: "#FFE3C2",
+  wbEmerald: "#10B981", wbDeep: "#04704F", wbPage: "#064E3B", wbNight: "#022C22", wbChip: "#0A8F66", wbLine: "#8CF5CF", wbSoft: "#D1FAE5",
+  advViolet: "#7C3AED", advGold: "#F5B700", advPage: "#3B1675", advNight: "#1E0A3C", advChip: "#5B21B6", advLine: "#FFD966", advSoft: "#EDE3FF",
+  gloss: "rgba(255,255,255,0.22)", glint: "rgba(255,255,255,0.5)",
+  glass: "rgba(255,255,255,0.12)", glassLine: "rgba(255,255,255,0.22)",
+};
+
 // The glittering border that runs round every Rapid Fire card: pink → gold → teal → sky → violet, and back to pink.
 export const glitterColors = ["#FF5EDB", "#FFD75E", "#3EE6D0", "#7DB4FF", "#B57BFF", "#FF5EDB"] as const;
 // The five colours that run round the Analysis pills and report card (pink, gold, aqua, blue, violet; deeper than the

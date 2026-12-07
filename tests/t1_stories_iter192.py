@@ -184,7 +184,8 @@ async def main():
         names = [await page.locator(tid(f"story-ring-{i}")).inner_text() for i in ORDER]
         check("A4 ring names", all(e in n for n, e in zip(names, ["Friends", "JEE PYQs", "BITSAT", "Bloodline", "Wing Fire", "Chapter-wise", "COMEDK Mocks", "WB Mocks", "JEE Advanced Mock"])), names)
         news = [i for i in ORDER if await page.locator(tid(f"story-ring-{i}-new")).count()]
-        check("A5 6 live rings new (fresh browser)", news == ORDER[:6], news)
+        # Stories 2.0 (plan/plan.md §1): in a new 12-hour edition all nine rings are new, "Jaldi aa raha" ones too.
+        check("A5 all 9 rings new (fresh browser)", news == ORDER, news)
         jaldi = [i for i in ORDER if "JALDI" in await page.locator(tid(f"story-ring-{i}")).inner_text()]
         check("A6 JALDI on soon only", jaldi == ["comedk", "wb", "advanced"], jaldi)
         for t in ["home-header", "home-greeting", "home-exams-label", "home-my-tests-entry", "home-rapid-fire-entry"]:
@@ -254,17 +255,17 @@ async def main():
         y_after = (await page.locator(tid("home-exams-label")).bounding_box())["y"]
         check("B17 Home did not jump (exams label y)", abs(y_after - y_before) < 2, (y_before, y_after))
 
-        # C. soon stories: no button, Jaldi; past last story closes
+        # C. soon stories (Stories 2.0, pocket 5): exam + date state, two Rank buttons; past last story closes
         await open_ring(page, "comedk")
         lab = await wait_label(page, lambda l: l.startswith("COMEDK Mocks:"), 5)
-        check("C1 comedk Jaldi slide", "Jaldi aa raha" in lab, lab)
-        check("C2 comedk no story-action", await page.locator(tid("story-action")).count() == 0)
+        check("C1 comedk exam + date slide", lab.startswith("COMEDK Mocks: COMEDK · "), lab)
+        check("C2 comedk has its two Rank buttons", await page.locator(tid("story-action")).count() == 1 and await page.locator(tid("story-action-2")).count() == 1)
         await page.mouse.click(W * 0.85, H / 2); await asyncio.sleep(0.8)
         lab = await label(page)
-        check("C3 tap right -> WB Mocks, no button", lab.startswith("WB Mocks:") and "Jaldi" in lab and await page.locator(tid("story-action")).count() == 0, lab)
+        check("C3 tap right -> WB Mocks, with buttons", lab.startswith("WB Mocks: WBJEE · ") and await page.locator(tid("story-action")).count() == 1, lab)
         await page.mouse.click(W * 0.85, H / 2); await asyncio.sleep(0.8)
         lab = await label(page)
-        check("C4 -> JEE Advanced Mock, no button", lab.startswith("JEE Advanced Mock:") and await page.locator(tid("story-action")).count() == 0, lab)
+        check("C4 -> JEE Advanced Mock, with buttons", lab.startswith("JEE Advanced Mock: JEE Advanced · ") and await page.locator(tid("story-action")).count() == 1, lab)
         await page.screenshot(path=f"{OUT}/advanced_{W}.jpeg", quality=40)
         await page.mouse.click(W * 0.85, H / 2); await asyncio.sleep(1.2)
         check("C5 past last story closes", await page.locator(tid("story-viewer")).count() == 0, page.url)
@@ -365,11 +366,12 @@ async def main():
         print("INFO catalogue w/o subject requested subjects:", subs)
         check("I1 catalogue w/o subject opens (requests made)", len(subs) > 0, subs)
 
-        # J. 340 / viewer text layout: direct story page overflow check
+        # J. 340 / viewer text layout: direct story page overflow check (visible text only: the cube's neighbouring
+        # faces sit turned 90 degrees at opacity 0, and their thin projected sliver at the edge is never seen)
         for sid in ["chapters", "advanced", "friends"]:
             await page.goto(f"{BASE}/stories/{sid}")
             await page.wait_for_selector(tid(f"story-page-{sid}"), timeout=30000); await asyncio.sleep(3)
-            ov = await page.evaluate("""(W) => { const r=[]; document.querySelectorAll('[data-testid="story-viewer"] div').forEach(d => { if (d.childElementCount===0 && d.textContent.trim()) { const b=d.getBoundingClientRect(); if (b.width && (b.left < -1 || b.right > W+1) && b.left > -W/2 && b.left < W) r.push(d.textContent.slice(0,30)); } }); return r; }""", W)
+            ov = await page.evaluate("""(W) => { const r=[]; document.querySelectorAll('[data-testid="story-viewer"] div').forEach(d => { if (d.childElementCount===0 && d.textContent.trim() && !(() => { for (let e = d; e; e = e.parentElement) if (getComputedStyle(e).opacity === '0') return true; return false; })()) { const b=d.getBoundingClientRect(); if (b.width && (b.left < -1 || b.right > W+1) && b.left > -W/2 && b.left < W) r.push(d.textContent.slice(0,30)); } }); return r; }""", W)
             check(f"J {sid} viewer text inside screen", len(ov) == 0, ov)
 
         print(f"\nBLOCKED writes: {blocked}")

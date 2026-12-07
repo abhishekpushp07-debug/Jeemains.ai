@@ -1,6 +1,6 @@
 // Target marks (Rank tab tile): pick a college and see, branch by branch, how many marks 2026's closing rank needed —
 // JEE Main per paper type and round, COMEDK as the range of the 3 analyses, BITSAT straight from the official cutoff.
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, StyleSheet, useWindowDimensions, View } from "react-native";
 import { ErrorBox, Press, T } from "@/src/components/ui";
 import { Glyph } from "@/src/components/Glyph";
@@ -19,6 +19,7 @@ import { useAccent } from "./accent";
 import { SAVED, useProfileSaves } from "./profile";
 import { isX, X_ITEMS, XExam } from "./xApi";
 import { XTarget } from "./XLists";
+import type { Ask } from "./ToolGrid";
 
 const CATS: Category[] = ["GEN", "EWS", "OBC-NCL", "SC", "ST"];
 type Exam = "jee" | "bitsat" | "comedk";
@@ -41,17 +42,34 @@ export function useOnce<T>(load: (() => Promise<T>) | null) {
   return { data, error, retry: () => setTries(t => t + 1) };
 }
 
-export function TargetMarks({ states }: { states: string[] }) {
+export function TargetMarks({ states, ask, own }: { states: string[]; ask?: Ask; own?: number }) {
   const [p, setP] = useState<Profile>(DEFAULT);
+  const [loaded, setLoaded] = useState(false); // the saved choice is read: only then may a link pick the exam
   const [x, setX] = useState<XExam | null>(null); // JEE Advanced / WBJEE have their own panel
   // Read when the tool opens and again after "Meri details" is saved (that fills every tool's form).
   const saves = useProfileSaves();
   useEffect(() => {
     storage.getItem<string | null>(SAVED.target, null).then(raw => {
-      if (!raw) return;
-      try { setP({ ...DEFAULT, ...JSON.parse(raw) }); } catch { /* keep defaults */ }
+      if (raw) try { setP({ ...DEFAULT, ...JSON.parse(raw) }); } catch { /* keep defaults */ }
+      setLoaded(true);
     });
   }, [saves]);
+  // A story's Rank button (src/stories): this exam in front; nothing saved changes until the student does something.
+  const before = useRef<{ x: XExam | null; exam: Exam } | null>(null); // the exam in front before a story's visit
+  useEffect(() => {
+    if (!ask || !loaded) return;
+    if (!before.current) before.current = { x, exam: p.exam };
+    if (isX(ask.exam)) setX(ask.exam);
+    else if (ask.exam === "jee" || ask.exam === "comedk" || ask.exam === "bitsat") { setX(null); setP(prev => ({ ...prev, exam: ask.exam as Exam })); }
+  }, [ask?.at, ask?.exam, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The exam from before a story's visit, given back when the student opens the tab again (`own` changes); the marks stay.
+  useEffect(() => {
+    const b = before.current;
+    if (!own || !b) return;
+    before.current = null;
+    setX(b.x);
+    setP(prev => ({ ...prev, exam: b.exam }));
+  }, [own]);
   const patch = (x: Partial<Profile>) => setP(prev => { const next = { ...prev, ...x }; storage.setItem(SAVED.target, JSON.stringify(next)); return next; });
   const lists = useOnce(p.exam === "bitsat" ? null : getColleges);
   return <>

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
-import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { setStatusBarStyle } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ErrorBox, Press, T } from "@/src/components/ui";
@@ -17,7 +17,7 @@ import { PercentileChart } from "@/src/rank/PercentileChart";
 import { Picker, RuleTitle, Switch } from "@/src/rank/controls";
 import { BitsatPanel } from "@/src/rank/Bitsat";
 import { ComedkPanel } from "@/src/rank/Comedk";
-import { ToolGrid, Tool } from "@/src/rank/ToolGrid";
+import { ToolGrid, Tool, TOOLS, type Ask } from "@/src/rank/ToolGrid";
 import { RankPredictor } from "@/src/rank/RankPredictor";
 import { Cutoff } from "@/src/rank/Cutoff";
 import { ProfileBar } from "@/src/rank/ProfileBar";
@@ -41,6 +41,7 @@ import { X_ITEMS, XExam } from "@/src/rank/xApi";
 import { XColleges } from "@/src/rank/XTools";
 
 type Exam = "jee" | "bitsat" | "comedk" | XExam;
+const COLLEGE_EXAMS: Exam[] = ["jee", "bitsat", "comedk", "adv", "wb"];
 
 function summaryOf(b: FormBody) {
   const marks = b.rank === undefined && b.percentile === undefined;
@@ -92,11 +93,47 @@ export default function RankTab() {
     if (formTop.current - scrollY.current > winH * 0.62) scroll.current?.scrollTo({ y: Math.max(0, formTop.current - winH * 0.3), animated: true });
   };
   useFocusEffect(useCallback(() => { setStatusBarStyle("light"); return () => setStatusBarStyle("dark"); }, []));
-  // Home's Dream card links here: "college" opens the College predictor, "dream" opens the Dream college tool.
-  const params = useLocalSearchParams<{ tool?: string; at?: string }>();
+  // Home's Dream card links here ("college" opens the College predictor, "dream" the Dream college tool), and a story's
+  // Rank button opens any tool, on its exam too (exam=jee|bitsat|comedk|adv|wb). Opened from the tab bar, nothing changes.
+  const params = useLocalSearchParams<{ tool?: string; exam?: string; at?: string; src?: string }>();
+  // A story's visit (src=story) is only a visit. Opened again from the tab bar the tab is the student's own again: the
+  // tool from before the visit, the visit's params gone, and the tools that showed the story's exam read the saved choice anew.
+  const navigation = useNavigation();
+  const visit = useRef<{ tool: Tool; exam: Exam } | null>(null);
+  const [own, setOwn] = useState(0);
+  // The `at` of a visit already given back: if the tab bar brings its params back with the tab, they are not a new visit.
+  const [spent, setSpent] = useState<string | null>(null);
+  const clearing = useRef(false);
+  const clearParams = useCallback(() => navigation.setParams({ tool: undefined, exam: undefined, at: undefined, src: undefined } as never), [navigation]);
+  useFocusEffect(useCallback(() => { if (clearing.current) { clearing.current = false; clearParams(); } }, [clearParams]));
   useEffect(() => {
-    if (params.tool === "college" || params.tool === "dream") { openTool(params.tool); scroll.current?.scrollTo({ y: 0, animated: false }); }
-  }, [params.tool, params.at]);
+    const t = params.tool as Tool;
+    if (!TOOLS.includes(t) || (params.at && params.at === spent)) return;
+    if (params.src === "story") { if (!visit.current) visit.current = { tool, exam }; }
+    else if (visit.current) {
+      // Another link (the Dream card) after a story's visit: the visit is over; the tools give back the student's exams,
+      // and this link's tool stays in front.
+      const b = visit.current;
+      visit.current = null;
+      setExamNow(b.exam);
+      setOwn(n => n + 1);
+    }
+    openTool(t);
+    if (t === "college" && COLLEGE_EXAMS.includes(params.exam as Exam)) setExam(params.exam as Exam);
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [params.tool, params.exam, params.at, params.src]); // eslint-disable-line react-hooks/exhaustive-deps -- tool/exam: read once, as the visit starts
+  useEffect(() => navigation.addListener("tabPress" as never, () => {
+    const b = visit.current;
+    if (!b) return;
+    visit.current = null;
+    clearing.current = true;
+    setSpent(params.at ?? null);
+    clearParams();
+    setTool(b.tool);
+    setExamNow(b.exam);
+    setOwn(n => n + 1);
+  }), [navigation, params.at, clearParams]);
+  const ask = (t: Tool): Ask | undefined => (params.tool === t && params.exam && params.at && params.at !== spent ? { exam: params.exam, at: params.at } : undefined);
   // JEE dream colleges get their marks for the category, gender, PwD and state in the College predictor form.
   useEffect(() => { setJeeProfile({ category: form.category, female: form.female, pwd: form.pwd, state: form.state }); }, [form.category, form.female, form.pwd, form.state]);
 
@@ -179,10 +216,10 @@ export default function RankTab() {
           <ToolGrid value={tool} onChange={tapTool} saved={saved.length} colleges={colleges.length} dreams={dreams.dreams.length} />
         </View>
 
-        {pane("rank", <RankPredictor onColleges={goColleges}
+        {pane("rank", <RankPredictor own={own} ask={ask("rank")} onColleges={goColleges}
           onX={e => { setExam(e); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false }); }} />)}
-        {pane("cutoff", <Cutoff states={meta?.states ?? []} />)}
-        {pane("target", <TargetMarks states={meta?.states ?? []} />)}
+        {pane("cutoff", <Cutoff own={own} ask={ask("cutoff")} states={meta?.states ?? []} />)}
+        {pane("target", <TargetMarks own={own} ask={ask("target")} states={meta?.states ?? []} />)}
         {pane("compare", <Compare onGoCollege={() => openTool("college")}
           profile={{ category: form.category, female: form.female, pwd: form.pwd, state: form.state }} />)}
         {pane("dream", <DreamPanel onAdd={() => tapTool("college")} />)}

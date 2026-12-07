@@ -39,7 +39,8 @@ export default function Account() {
     await signOut(mode);
     setBusy(false);
     if (router.canDismiss()) router.dismissAll();
-    router.replace("/entry");
+    // The browser arena goes on as its guest (src/auth.tsx); the app shows its sign-in screen.
+    router.replace(ARENA ? HOME_ROUTE : "/entry");
   }
 
   return (

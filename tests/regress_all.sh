@@ -20,7 +20,7 @@ run "node my_tests_kinds" node tests/my_tests_kinds_check.js
 run "backend matched+tags+namune+shots" python3 -m pytest -q backend/tests/test_matched.py backend/tests/test_matched_pipeline_ready.py backend/tests/test_matched_sync.py backend/tests/test_matched_whole_bank.py backend/tests/test_matched_v7.py backend/tests/test_question_tags.py backend/tests/test_question_tags_t1_extra.py backend/tests/test_website_namune.py backend/tests/test_preview_shots.py backend/tests/test_t1_phase1_edges.py
 run "preview_shots 390+340" python3 tests/preview_shots_check.py
 run "backend shared cache (speed S5)" python3 -m pytest -q backend/tests/test_shared_cache.py backend/tests/test_shared_cache_pool_t1.py backend/tests/test_shared_cache_blocking_pool_t1.py backend/tests/test_iter190_smoke_no_redis.py
-run "backend stories config (stories P1)" python3 -m pytest -q backend/tests/test_stories_public_t1.py backend/tests/test_stories_config.py
+run "backend stories config (stories P1 + 2.0 editions)" python3 -m pytest -q backend/tests/test_stories_public_t1.py backend/tests/test_stories_config.py backend/tests/test_stories_edition.py backend/tests/test_stories_dates_art.py
 run "dream backfill (speed S3 fix)" python3 tests/t1_iter191_dream_backfill_check.py inject 390
 run "home warm-up 390 (speed S3/S4)" python3 tests/t1_iter190_home_warm_check.py 390
 run "home warm-up 340 (speed S3/S4)" python3 tests/t1_iter190_home_warm_check.py 340
@@ -28,14 +28,50 @@ run "stories viewer 390 (stories P2)" python3 tests/stories_viewer_check.py 390
 run "stories viewer 340 (stories P2)" python3 tests/stories_viewer_check.py 340
 run "stories slides 390 (stories P3)" python3 tests/stories_slides_check.py 390
 run "stories slides 340 (stories P3)" python3 tests/stories_slides_check.py 340
+run "stories buttons 390 (Stories 2.0 P3)" python3 tests/stories_buttons_check.py 390
+run "stories buttons 340 (Stories 2.0 P3)" python3 tests/stories_buttons_check.py 340
+run "stories jewel-box 390 (Stories 2.0 P4)" python3 tests/stories_jewel_check.py 390
+run "stories jewel-box 340 (Stories 2.0 P4)" python3 tests/stories_jewel_check.py 340
+run "stories coming soon 390 (Stories 2.0 P5)" python3 tests/stories_soon2_check.py 390
+run "stories coming soon 340 (Stories 2.0 P5)" python3 tests/stories_soon2_check.py 340
+run "rank story visit 390 (iteration 194 #3)" python3 tests/rank_visit_check.py 390
+run "rank story visit 340 (iteration 194 #3)" python3 tests/rank_visit_check.py 340
+run "t1_iter194 rank return 390" python3 tests/t1_iter194_rank_return.py 390
+run "t1_iter194 soon layout 340x667" python3 tests/t1_iter194_soon_layout.py 340 667
+run "t1_iter195 rank answer kept 390" python3 tests/t1_iter195_rank_answer_kept.py 390
+run "t1_iter195 rank answer kept 340" python3 tests/t1_iter195_rank_answer_kept.py 340
+run "t1_iter195 rank return in-app 390" python3 tests/t1_iter195_rank_return_inapp.py 390
+run "t1_iter195 rank return in-app 340" python3 tests/t1_iter195_rank_return_inapp.py 340
+run "t1_iter195 late data hero 390" python3 tests/t1_iter195_late_data.py 390 hero 3.5
+run "t1_iter195 late data rank 340" python3 tests/t1_iter195_late_data.py 340 rank 6
+run "t1_iter195 soon box 340x667" python3 tests/t1_iter195_soon_box.py 340 667
+run "t1_iter195 soon box 390x844" python3 tests/t1_iter195_soon_box.py 390 844
+run "t1_iter194 soon layout 390x667" python3 tests/t1_iter194_soon_layout.py 390 667
+run "t1_iter194 soon dates 390" python3 tests/t1_iter194_soon_fallback.py 390 dates
+run "t1_iter194 late data 390" python3 tests/t1_iter194_soon_fallback.py 390 slow
 run "stories rail 390 (stories P4)" python3 tests/stories_rail_check.py 390
 run "stories rail 340 (stories P4)" python3 tests/stories_rail_check.py 340
 run "stories ring 390 (SR1)" python3 tests/stories_ring_check.py 390
 run "stories ring 340 (SR1)" python3 tests/stories_ring_check.py 340
+run "stories editions 390 (Stories 2.0 P1)" python3 tests/stories_edition_check.py 390
+run "stories editions 340 (Stories 2.0 P1)" python3 tests/stories_edition_check.py 340
+run "rank opens on a tool + exam 390 (Stories 2.0 P2)" python3 tests/rank_ask_check.py 390
+run "rank opens on a tool + exam 340 (Stories 2.0 P2)" python3 tests/rank_ask_check.py 340
 run "arena direct play desktop (RF1-RF3)" python3 tests/arena_direct_play_check.py desktop ai
 run "arena direct play iphone (RF1-RF3)" python3 tests/arena_direct_play_check.py iphone solo
 run "arena direct play android (RF1-RF3)" python3 tests/arena_direct_play_check.py android ai
 run "arena guard desktop (iteration 193 note)" python3 tests/t1_arena_devices_check.py desktop guard
+run "backend rf guests (Rapid Fire bina sign-in P1)" python3 -m pytest -q backend/tests/test_rf_guest.py
+run "backend rf guests live (iteration 195)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_rf_guest_e2e_t1.py"
+for W in 390 340; do
+  run "rf guest app $W (Quiz key, Guest N, students-only doors)" python3 tests/rf_guest_check.py $W
+  run "rf guest arena $W (browser opens as Guest N)" python3 tests/rf_guest_arena_check.py $W
+done
+run "rf guest arena desktop 1280" python3 tests/rf_guest_arena_check.py 1280
+run "t1 rf guest doors 390 (iteration 195)" python3 tests/t1_rf_guest_doors.py 390 844
+run "t1 rf guest doors 340 (iteration 195)" python3 tests/t1_rf_guest_doors.py 340 667
+run "t1 rf guest games 390 (iteration 195)" python3 tests/t1_rf_guest_games.py 390 844
+run "t1 rf guest games 340 (iteration 195)" python3 tests/t1_rf_guest_games.py 340 667
 for W in 390 340; do
   run "arena gate $W (iteration 194: typed paths, unknown path, route list)" python3 tests/t1_arena_gate_check.py $W
   run "app untouched by arena gate $W" python3 tests/t1_app_gate_untouched_check.py $W

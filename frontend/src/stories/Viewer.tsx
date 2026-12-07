@@ -6,7 +6,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, Press, T, tap } from "@/src/components/ui";
 import { arena, colors, radius, space } from "@/src/theme";
 import { useLowMotion } from "@/src/motion";
-import { LOOK, type Story } from "./config";
+import { Diamond } from "@/src/rank/Diamond";
+import { JEWELS } from "@/src/rank/JewelFace";
+import { TOOL_JEWEL } from "@/src/rank/ToolGrid";
+import { LOOK, type Look, type Story } from "./config";
 import { markSeen } from "./seen";
 import type { Slide, SlideAction } from "./slides";
 import { StoryPage, type PageControls } from "./StoryPage";
@@ -17,7 +20,7 @@ const noop = () => {};
 // The full-screen stories, Instagram's way: tap right = next, tap left = back, hold = pause, swipe sideways = the next
 // story with a cube turn, swipe down = close, swipe up = the slide's button. Every move runs on the UI thread; only the
 // story in front and its two neighbours are drawn.
-export function Viewer({ stories, start, onClose, onAction }: { stories: Story[]; start: number; onClose: () => void; onAction: (a: SlideAction) => void }) {
+export function Viewer({ stories, start, edition, onClose, onAction }: { stories: Story[]; start: number; edition: number; onClose: () => void; onAction: (a: SlideAction) => void }) {
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const still = useLowMotion();
@@ -34,7 +37,7 @@ export function Viewer({ stories, start, onClose, onAction }: { stories: Story[]
   const look = story ? LOOK[story.id] : null;
 
   useEffect(() => { shown.set(withTiming(1, { duration: 250, easing: Easing.out(Easing.poly(4)) })); }, [shown]);
-  useEffect(() => { at.set(index); if (stories[index]) markSeen(stories[index]); }, [index, stories, at]);
+  useEffect(() => { at.set(index); if (stories[index]) markSeen(stories[index], edition); }, [index, stories, edition, at]);
 
   const go = useCallback((to: number) => {
     if (to >= n) { onClose(); return; }
@@ -115,7 +118,7 @@ export function Viewer({ stories, start, onClose, onAction }: { stories: Story[]
             onAccessibilityAction={e => page.current?.step(e.nativeEvent.actionName === "decrement" ? -1 : 1)}>
             {visible.map(k => (
               <Face key={stories[k].id} k={k} x={x} W={W} still={still}>
-                <StoryPage ref={k === index ? page : undefined} story={stories[k]} active={k === index} held={held} chrome={chrome}
+                <StoryPage ref={k === index ? page : undefined} story={stories[k]} edition={edition} pos={k} active={k === index} held={held} chrome={chrome}
                   onLeave={leave} onSlide={k === index ? setSlide : noop} />
               </Face>
             ))}
@@ -126,16 +129,30 @@ export function Viewer({ stories, start, onClose, onAction }: { stories: Story[]
             <Icon name="close" size={26} color={colors.custom_s2Ink} />
           </Press>
         </Animated.View>
+        {/* Two buttons on every slide: on top the slide's own feature (swipe up does the same), below the edition's Rank
+            tool (the Rank slide turns them round). A finger on them holds the slide; a tap on them never counts as "next". */}
         <Animated.View style={[styles.foot, { paddingBottom: insets.bottom + space.lg }, foot]} pointerEvents="box-none">
-          {slide?.action && look ? (
-            <Press testID="story-action" onPress={act} accessibilityLabel={slide.action.label} style={[styles.cta, { backgroundColor: look.accent }]}>
-              <T w="heavy" size={16} color={look.ink} numberOfLines={1}>{slide.action.label}</T>
-              <Icon name="arrow-right" size={20} color={look.ink} />
-            </Press>
-          ) : <View style={styles.ctaSpace} />}
+          <View style={styles.buttons} onTouchStart={() => setTouch(true)} onTouchEnd={() => setTouch(false)} onTouchCancel={() => setTouch(false)}>
+            {slide?.action && look ? <StoryButton testID="story-action" big action={slide.action} look={look} onPress={act} /> : <View style={styles.ctaSpace} />}
+            {slide?.second && look ? <StoryButton testID="story-action-2" action={slide.second} look={look} onPress={() => onAction(slide.second!)} /> : null}
+          </View>
         </Animated.View>
       </Animated.View>
     </View>
+  );
+}
+
+/** A feature button is filled with the story's own colour; a Rank button with its tool's jewel colour and a diamond. */
+function StoryButton({ action, look, big, testID, onPress }: { action: SlideAction; look: Look; big?: boolean; testID: string; onPress: () => void }) {
+  const j = action.rank ? JEWELS[TOOL_JEWEL[action.rank]] : null;
+  const ink = j ? j.ink : look.ink;
+  return (
+    <Press testID={testID} onPress={onPress} accessibilityLabel={action.label}
+      style={[big ? styles.cta : styles.cta2, { backgroundColor: j ? j.to : look.accent }, j && { borderWidth: 1, borderColor: j.line }]}>
+      {j ? <Diamond width={big ? 16 : 14} tint={ink} /> : null}
+      <T w="heavy" size={big ? 16 : 14.5} color={ink} numberOfLines={1}>{action.label}</T>
+      <Icon name="arrow-right" size={big ? 20 : 18} color={ink} />
+    </Press>
   );
 }
 
@@ -164,6 +181,8 @@ const styles = StyleSheet.create({
   close: { position: "absolute", right: space.sm, zIndex: 5 },
   closeBtn: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   foot: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: space.lg, zIndex: 5 },
+  buttons: { gap: space.sm },
   cta: { minHeight: 56, borderRadius: radius.pill, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm, paddingHorizontal: space.xl },
+  cta2: { minHeight: 48, borderRadius: radius.pill, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm, paddingHorizontal: space.xl },
   ctaSpace: { minHeight: 56 },
 });
