@@ -210,7 +210,7 @@ class Protections:
                                 "Server-Timing": f"app;dur={(time.perf_counter()-started)*1000:.1f}"})
                 if media and "cache-control" not in headers:
                     headers["Cache-Control"] = "private, no-store"
-                if scope["path"].startswith("/api/ceo/"):
+                if scope["path"].startswith(("/api/ceo/", "/api/rapid-fire/")):
                     headers["Referrer-Policy"] = "no-referrer"
             await send(message)
 

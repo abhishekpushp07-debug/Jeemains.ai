@@ -912,3 +912,15 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
   slash, stale-fetch guard, IndexNow error line, 40/44px period buttons). Tests: seo_indexnow_api 29/29, seo_students_api 13/13,
   t1_seo_p9_p10_adv 46/46 (made time-of-day proof), seo_admin_cards_walk, t1_seo_p11_walk, t1_seo_p11_pdf, seo_pyq_pdf_walk 26/26.
 
+## 2026-12-07 — Rapid Fire with no sign-in wall, Phase 1 website half (preview; dormant until the app team says LIVE)
+- tejas/rapid_fire_link.py: GET /api/rapid-fire/connect (top-level bounce -> registered return address with a 60 s one-time code, or
+  guest=1 for visitors/staff; prompt=login|signup via the normal sign-in and /rapid-fire/continue), POST /api/rapid-fire/exchange (PKCE +
+  APP_SERVER_KEY in X-JL-Relay, code spent once, soft-used + TTL), POST /api/rapid-fire/check (<=500 link ids, 32 KB body), sign-out notice
+  to {JEELIVE_APP_API}/rf/website-signout (sha256 ids, reason, key header, retries 0/2/10 s). Codes/links stored only as SHA-256.
+- Hooks: logout, another sign-in in the same browser (browser requests only, after a correct PIN/password: earlier session revoked),
+  PIN change, Forgot PIN, owner PIN reset, block, delete. Env RAPID_FIRE_RETURN_URLS. Referrer-Policy no-referrer for /api/rapid-fire/.
+- Owner switch (Super Admin home, default Off) changes only the Rapid Fire card words. App-team message: docs/app_reply_rf_v2/MESSAGE_FOR_APP.md (18 points).
+- Tests: rapid_fire_link_api 47/47, rapid_fire_link_adv 42/42, ui_rapid_fire_link 32/32 (iteration_341), auth regressions 145/145.
+  test_iter154 / test_iter161 were already stale (Nov profile fields), not regressions.
+
+

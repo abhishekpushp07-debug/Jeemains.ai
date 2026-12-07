@@ -115,9 +115,9 @@ def _back(return_to, **params):
 
 
 @router.get('/rapid-fire/connect', include_in_schema=False)
-async def connect(request: Request, return_to: str = Query(max_length=300), state: str = Query(max_length=128),
-                  challenge: str = Query(max_length=43), prompt: str = Query('none', pattern='^(none|login|signup)$')):
-    if return_to not in RETURNS or not STATE.fullmatch(state) or not CHALLENGE.fullmatch(challenge):
+async def connect(request: Request, return_to: str = Query(), state: str = Query(), challenge: str = Query(),
+                  prompt: str = Query('none', pattern='^(none|login|signup)$')):
+    if return_to not in RETURNS or not STATE.fullmatch(state) or not CHALLENGE.fullmatch(challenge):   # every bad value, any length: 400
         raise HTTPException(400, 'This Rapid Fire sign-in link is not valid.')
     await _limit(request, 'connect', 120)
     jar = Response()

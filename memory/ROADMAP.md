@@ -1,3 +1,11 @@
+## 2026-12-07: Rapid Fire no sign-in wall, Phase 1 website half DONE on the PREVIEW (owner publishes; dormant). Next:
+- Owner forwards docs/app_reply_rf_v2/MESSAGE_FOR_APP.md to the app team. Owner turns Super Admin "Rapid Fire: ek hi sign-in" On ONLY
+  after their LIVE reply with real laptop + iPhone Safari TEST results (point 18). Phase 2 (native "Continue with JEELIVE.AI") and
+  Phase 3 (Super Admin Rapid Fire metrics) not started.
+- Still open from before: Super Admin Mock 5/7 live storage RCA, IndexNow first live receipt, publish of How-we-check/PDF fixes, R5 real devices.
+
+
+
 ## 2026-12-06: Contact page DONE on the PREVIEW (owner publishes; `/app/memory/hc900/CONTACT.md`). Owner decides: Android phone
 signed-out visitors (switch On) do not see the footer behind the bottom tabs, so no visible Contact link there (same as Privacy today).
 
