@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, "/app/tests")
 from aits_board_fixture import NAMES, build, fake_board  # noqa: E402
 from misfire_fixture import fake_aits  # noqa: E402
+from web_signin_kit import allow_bounce, website_sign_in  # noqa: E402
 
 PHONE, PIN = "7004186276", "5524"
 
@@ -22,9 +23,19 @@ async def sign_in(page, aits="done", board=True, width=390, height=844, landing=
     `landing` = the part that shows the sign-in is through: Home's tile in the app, "rapid-fire-home" in the browser copy (/api/arena)."""
     await page.set_viewport_size({"width": width, "height": height})
     await page.wait_for_selector('[data-testid="entry-phone-input"],[data-testid="rapid-fire-home"]', timeout=60000)
-    if not await page.locator('[data-testid="entry-phone-input"]').count():
-        # Rapid Fire guests (7 Dec 2026): the browser arena opens as "Guest N"; a student signs in on its sign-in page.
-        await page.goto(page.url.split("/api/arena")[0] + "/api/arena/entry")
+    if "/api/arena" in page.url:
+        # The browser arena (website contract v2): the QA learner signs in on jeelive.ai itself, and the arena's one
+        # bounce brings them in as themselves (tests/web_signin_kit.py). Stand-ins first, as for the app.
+        if aits:
+            await fake_aits(page, aits)
+        if board:
+            await fake_board(page, **board_args)
+        base = page.url.split("/api/arena")[0]
+        await website_sign_in(page.context, PHONE, PIN)
+        await allow_bounce(page.context, base)
+        await page.goto(base + "/api/arena")
+        await page.wait_for_selector(f'[data-testid="{landing}"]', timeout=60000)
+        return
     await page.wait_for_selector('[data-testid="entry-phone-input"]', timeout=60000)
     if aits:
         await fake_aits(page, aits)

@@ -4,13 +4,17 @@ import { useRouter } from "expo-router";
 import { nameOf, useAuth } from "@/src/auth";
 import { T } from "@/src/components/ui";
 import { useGuestMode } from "@/src/guestMode";
+import { ARENA } from "@/src/arenaMode";
+import { websiteSignIn } from "@/src/api/client";
 import { arena } from "@/src/theme";
 import { GoldTitle, Panel, RaisedButton } from "./arena";
 
 // A guest (src/guestMode.ts) plays all of Rapid Fire except what needs an account: friends, gangs and a name of its
 // own. Signing in or up is offered, never forced, and is a fresh start: the guest's games stay with its Guest number.
 type Router = ReturnType<typeof useRouter>;
-export const signInFromGuest = (router: Router, signup = false) => router.push(signup ? { pathname: "/entry", params: { mode: "signup" } } : "/entry");
+// In the browser arena signing in and up happen on jeelive.ai itself, and the student comes straight back (contract v2).
+export const signInFromGuest = (router: Router, signup = false) => (ARENA ? websiteSignIn(signup ? "signup" : "login")
+  : router.push(signup ? { pathname: "/entry", params: { mode: "signup" } } : "/entry"));
 
 /** In place of friends and gangs, for a guest: what signing in brings, and the way there. */
 export function StudentsOnly({ testID = "rf-students-only", title = "Gang & Friends", onLeave }: { testID?: string; title?: string; onLeave?: () => void }) {

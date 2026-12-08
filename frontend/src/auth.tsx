@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AppState } from "react-native";
-import { advanceAuthEpoch, ApiError, api, clearAssetCache, clearRapidAccess, guestPass, post, resetSessionHandle, setAssetAccount, setAuthLostHandler } from "@/src/api/client";
+import { advanceAuthEpoch, ApiError, api, backFromBounce, clearAssetCache, clearRapidAccess, guestPass, post, resetSessionHandle, setAssetAccount, setAuthLostHandler,
+  setWebLostHandler, setWebStudent, webSession, webSignOut, webStatus, websiteSignIn, type WebPass } from "@/src/api/client";
 import { ARENA } from "@/src/arenaMode";
 import { setGuestMode } from "@/src/guestMode";
 import { storage } from "@/src/utils/storage";
@@ -53,6 +54,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signedIn = useRef(false), ended = useRef(false);
   // A Rapid Fire guest is in front (see enterGuest below).
   const guest = useRef(false);
+  // The browser arena's jeelive.ai student (backend/rf_website.py): `web` while one is in front; `watchWeb` while this
+  // browser has a website sign-in to keep an eye on (its student, or a guest while the website is out of reach);
+  // `bounced`: this load already asked the website once (contract point 2: one bounce per arena load at most).
+  const web = useRef(false), watchWeb = useRef(false), bounced = useRef(backFromBounce);
   const invalidateProbe = useCallback(() => { generation.current++; checking.current = null; }, []);
 
   const forgetPrivateProfile = useCallback(async (purgeDownloads = false) => {
@@ -114,12 +119,49 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!u) throw Object.assign(new Error("An older request was stopped."), { name: "AbortError" });
     return u;
   }, [enterGuest]);
+  const acceptWeb = useCallback(async (pass: WebPass, version: number) => {
+    if (version !== generation.current) return;
+    setWebStudent(pass.user_id); web.current = true; watchWeb.current = true;
+    await acceptUser({ id: pass.user_id, name: pass.user.name, display_name: pass.user.name, role: "student" }, version);
+  }, [acceptUser]);
+  // That website sign-in ended (signed out there, someone else signed in, PIN changed, blocked, deleted) or could not be
+  // checked for a minute: the browser plays as its own guest from now on, with nothing of the student's left in view.
+  const leaveWeb = useCallback(async (code: string) => {
+    if (!web.current) return;
+    generation.current++; advanceAuthEpoch();
+    web.current = false; setWebStudent(null); watchWeb.current = code === "unverified";
+    clearAssetCache(false); clearRapidAccess(); setDreamAccount(null, false); signedIn.current = false;
+    await storage.removeItem("jl_user");
+    await arenaGuest(generation.current);
+    if (!guest.current) setUser(null);
+  }, [arenaGuest]);
+  // The browser arena on opening: the website's student if this browser has one, else one silent bounce to the website,
+  // else the guest. The website out of reach never blocks the game (contract point 11).
+  const arenaSession = useCallback(async (version: number) => {
+    if (web.current) return; // the 25-second look keeps a student's sign-in true
+    try {
+      await acceptWeb(await webSession(), version);
+    } catch (error: any) {
+      if (version !== generation.current) return;
+      const code = error instanceof ApiError ? error.code : undefined;
+      if ((code === "no_link" || code === "link_ended") && !bounced.current) {
+        bounced.current = true; websiteSignIn("none");
+        await pause(8000); // on its way to the website and back; a page that never left plays on as a guest
+        if (version !== generation.current) return;
+      }
+      // Our own server out of reach or busy (not a 401): the 25-second watch asks again and brings the student in.
+      watchWeb.current = code === "unverified" || !(error instanceof ApiError && error.status === 401);
+      await arenaGuest(version);
+      if (version === generation.current && !guest.current && error instanceof ApiError && error.status === 0) setSessionError("Couldn't check your session. Connect to the internet and retry.");
+    }
+  }, [acceptWeb, arenaGuest]);
   const checkSession = useCallback((): Promise<void> => {
     if (checking.current) return checking.current;
     const version = generation.current;
     const probe = (async () => {
     try {
       if (guest.current) return; // a guest never asks the website about a session
+      if (ARENA) return await arenaSession(version); // the browser arena follows the jeelive.ai sign-in, never a PIN of its own
       if (await storage.getItem<boolean>("jl_signed_out", false)) { await arenaGuest(version); return; }
       setSessionError("");
       for (let attempt = 0; ; attempt++) {
@@ -149,13 +191,35 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     checking.current = probe;
     void probe.finally(() => { if (checking.current === probe) checking.current = null; });
     return probe;
-  }, [acceptUser, sessionEnded, arenaGuest]);
+  }, [acceptUser, sessionEnded, arenaGuest, arenaSession]);
+
+  useEffect(() => {
+    // The browser arena's look at its jeelive.ai sign-in: every 25 s and whenever the tab is seen again (contract point 8).
+    if (!ARENA) return;
+    let alive = true;
+    setWebLostHandler(code => { void leaveWeb(code); });
+    const look = async () => {
+      if (!alive || !watchWeb.current) return;
+      const state = await webStatus();
+      if (!alive || state === null) return; // our own server could not be asked: the next look
+      if (web.current) { if (state !== "on") await leaveWeb(state); return; }
+      if (state === "on") { // the website answers again: the student is back
+        const version = ++generation.current; advanceAuthEpoch();
+        try { await acceptWeb(await webSession(), version); } catch { /* the next look */ }
+      } else if (state !== "unverified") watchWeb.current = false;
+    };
+    const timer = setInterval(() => void look(), 25000);
+    const seen = () => { if (document.visibilityState === "visible") void look(); };
+    document.addEventListener("visibilitychange", seen);
+    return () => { alive = false; clearInterval(timer); document.removeEventListener("visibilitychange", seen); setWebLostHandler(null); };
+  }, [leaveWeb, acceptWeb]);
 
   useEffect(() => {
     // A cached profile is not proof of authentication; never render it first.
     let mounted = true;
     Promise.resolve().then(() => { if (mounted) void checkSession(); });
-    setAuthLostHandler(() => { if (guest.current) return; invalidateProbe(); setReady(true); void sessionEnded(generation.current, true); });
+    // A guest, and the browser arena's jeelive.ai student (whose sign-in is the website link's, watched above), never lose it here.
+    setAuthLostHandler(() => { if (guest.current || web.current) return; invalidateProbe(); setReady(true); void sessionEnded(generation.current, true); });
     const listener = AppState.addEventListener("change", state => { if (state === "active") void checkSession(); });
     return () => { mounted = false; invalidateProbe(); advanceAuthEpoch(); setAuthLostHandler(null); listener.remove(); };
   }, [checkSession, sessionEnded, invalidateProbe]);
@@ -191,6 +255,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [user, acceptUser]);
 
   const signOut = useCallback(async (drafts: "keep" | "discard", serverEnded = false) => {
+    if (ARENA && web.current) { // the browser's jeelive.ai student: this browser stops being theirs (the website sign-in is the website's)
+      await flushDreams();
+      generation.current++; advanceAuthEpoch();
+      web.current = false; watchWeb.current = false; bounced.current = true; setWebStudent(null);
+      await webSignOut();
+      await forgetPrivateProfile(true); identified = ""; resetTracker();
+      await arenaGuest(generation.current);
+      return;
+    }
     if (user) await unlinkPush(user.id); // this phone stops getting that account's notifications (at most 3 s)
     await flushDreams(); // the last dream changes go up while the session still works
     generation.current++; advanceAuthEpoch();

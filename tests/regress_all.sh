@@ -63,6 +63,18 @@ run "arena direct play android (RF1-RF3)" python3 tests/arena_direct_play_check.
 run "arena guard desktop (iteration 193 note)" python3 tests/t1_arena_devices_check.py desktop guard
 run "backend rf guests (Rapid Fire bina sign-in P1)" python3 -m pytest -q backend/tests/test_rf_guest.py
 run "backend rf guests live (iteration 195)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_rf_guest_e2e_t1.py"
+run "backend rf website (silent login, website contract v2)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_rf_website.py"
+for W in 390 340; do
+  run "rf website $W (silent login: one bounce, website sign-out -> guest in 30 s)" python3 tests/rf_website_check.py $W
+done
+run "rf website desktop 1280" python3 tests/rf_website_check.py 1280
+run "backend rf website edges, public URL (iteration 195 #2)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_rf_website_edges_public.py"
+run "rf website edges: guest 340 (iteration 195 #2)" python3 tests/t1_rf_website_edges_ui.py guest 340
+run "rf website edges: no test pass 340" python3 tests/t1_rf_website_edges_ui.py nocookie 340
+run "rf website edges: student + arena account 390" python3 tests/t1_rf_website_edges_ui.py student 390
+run "rf website edges: website sign-out 340" python3 tests/t1_rf_website_edges_ui.py webout 340
+run "rf website edges: phone app untouched 390" python3 tests/t1_rf_website_edges_ui.py phone 390
+run "rf website edges: arena name and sign-out note 340" python3 tests/t1_rf_website_edges_ui.py name 340
 for W in 390 340; do
   run "rf guest app $W (Quiz key, Guest N, students-only doors)" python3 tests/rf_guest_check.py $W
   run "rf guest arena $W (browser opens as Guest N)" python3 tests/rf_guest_arena_check.py $W

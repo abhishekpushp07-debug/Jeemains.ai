@@ -46,7 +46,14 @@ class Run:
         self.page, self.server = page, server
 
     async def home(self):
-        await self.page.goto(BASE)
+        for attempt in range(2):
+            try:
+                await self.page.goto(BASE)
+                break
+            except Exception as e:  # the story's own close can still be navigating (net::ERR_ABORTED, 8 Dec gate): once more
+                if attempt or "ERR_ABORTED" not in str(e):
+                    raise
+                await asyncio.sleep(1.5)
         await self.page.wait_for_selector(tid("home-stories"), timeout=90000)
         await asyncio.sleep(2.5)
 

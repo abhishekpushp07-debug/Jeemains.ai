@@ -7,6 +7,7 @@
 # arena's sign-in page and plays as themselves; signing out goes on as the same guest.
 import asyncio, re, sys, time
 from playwright.async_api import async_playwright
+from web_signin_kit import allow_bounce, website_sign_in, website_sign_out
 
 def env(k):
     for line in open("/app/frontend/.env"):
@@ -53,6 +54,8 @@ async def main():
         await ctx.route("https://jeelive-mobile.emergent.host/**", lambda r: r.abort())
         page = await ctx.new_page(); page.on("pageerror", lambda e: errs.append(str(e)[:200]))
         page.on("response", lambda r: rf403.append(r.url.split("/api/")[1][:80]) if "/api/rf/" in r.url and r.status == 403 else None)
+        asked = []  # the arena asking the website about a sign-in (backend/rf_website.py)
+        page.on("request", lambda r: asked.append(r.url) if "/api/arena/website-connect" in r.url else None)
 
         phase["guest"] = True
         t0 = time.time()
@@ -67,29 +70,29 @@ async def main():
         n = await lobby(page, 60000)
         check("typed gang path: the guest's lobby", "/gang/new" not in page.url and n == name1, page.url)
         await page.goto(BASE + "/api/arena/rapid/room/00000000-0000-4000-8000-000000000000")
-        await page.wait_for_selector(tid("entry-phone-input"), timeout=60000); await asyncio.sleep(1.5)
-        check("a match link asks a guest to sign in", "/entry" in page.url, page.url)
+        await page.wait_for_selector(tid("entry-website-signin"), timeout=60000); await asyncio.sleep(1.5)
+        check("a match link asks a guest to sign in (on jeelive.ai, no number or PIN here)", "/entry" in page.url and await page.locator(tid("entry-phone-input")).count() == 0, page.url)
         check("and Quiz is there too (no dead end for a guest)", await visible(page, "entry-quiz"))
         await page.click(tid("entry-quiz"))
         check("Quiz there: back to the same guest", await lobby(page, 60000) == name1)
         await page.click(tid("arena-tab-gang")); await asyncio.sleep(2)
         check("Gang tab: friends and gangs come with signing in", await visible(page, "rf-gang-guest"))
+        n_asked = len(asked)
         await page.click(tid("rf-gang-guest-signin"))
-        await page.wait_for_selector(tid("entry-phone-input"), timeout=30000); await asyncio.sleep(1.5)
-        check("Gang's Sign in: the arena's sign-in page", "/api/arena/entry" in page.url, page.url)
-        await page.click(tid("entry-quiz"))
-        check("and Quiz: the same guest again", await lobby(page, 60000) == name1)
+        # Sign in is jeelive.ai's own (website contract v2); this preview browser has no pass to ask the website, so
+        # the arena comes straight back, as the same guest (tests/rf_website_check.py follows it to the website).
+        back = await lobby(page, 60000)
+        check("Gang's Sign in: asks jeelive.ai's sign-in (prompt=login)", any("prompt=login" in u for u in asked[n_asked:]), asked[n_asked:][:2])
+        check("and comes back as the same guest", back == name1, (name1, back))
         check("one Rapid Fire only", await page.locator(tid("arena-bar")).count() == 1, await page.locator(tid("arena-bar")).count())
         check("a guest reads nothing from the website", not jl_reads, jl_reads[:6])
         check("a guest never meets a students-only door", not rf403, rf403[:4])
 
-        # TEST A signs in on the arena's sign-in page.
+        # TEST A signs in on jeelive.ai itself (website contract v2): the arena's one bounce brings them in as themselves.
         phase["guest"] = False
-        await page.goto(BASE + "/api/arena/entry")
-        await page.wait_for_selector(tid("entry-phone-input"), timeout=60000); await asyncio.sleep(1.5)
-        await page.fill(tid("entry-phone-input"), "9000004281"); await page.fill(tid("entry-pin-input"), "4281")
-        await page.wait_for_selector(tid("entry-continue-button") + ':not([aria-disabled="true"])', timeout=45000)
-        await page.click(tid("entry-continue-button"))
+        await website_sign_in(ctx, "9000004281", "4281")
+        await allow_bounce(ctx, BASE)
+        await page.goto(BASE + "/api/arena")
         student = await lobby(page)
         check("signed in: Rapid Fire as the student", student and not student.startswith("Guest"), student)
         check("the student's friends strip", await page.locator(tid("rf-open-gang-tab")).count() == 1)
@@ -109,6 +112,7 @@ async def main():
         check("Home leads to jeelive.ai", page.url.startswith("https://jeelive.ai/"), page.url)
         check("no page errors", not errs, errs[:3])
         check("nothing written to the website", not blocked, blocked[:5])
+        await website_sign_out(ctx)  # the TEST student's website sign-in made above ends here
         await b.close()
     print(f"\n{len(OK)}/{len(OK) + len(BAD)} passed at {W}px", flush=True)
     sys.exit(1 if BAD else 0)

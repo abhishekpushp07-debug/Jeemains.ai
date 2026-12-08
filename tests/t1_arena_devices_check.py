@@ -6,6 +6,7 @@
 # Chromium with device UA/touch only (no real Safari on this machine).
 import asyncio, os, sys, time
 from playwright.async_api import async_playwright
+from web_signin_kit import allow_bounce, website_leave, website_sign_in, website_sign_out
 
 def env(k):
     for line in open("/app/frontend/.env"):
@@ -43,7 +44,16 @@ OVERLAP_JS = """(ids) => { const r = [], W = document.documentElement.clientWidt
 ENTRY_IDS = ["entry-back-website", "entry-brand", "entry-eyebrow", "entry-title", "entry-description", "entry-tabs-x", "entry-tab-login", "entry-tab-signup",
              "entry-phone-input", "entry-pin-input", "entry-forgot-pin", "entry-continue-button", "entry-privacy-link", "entry-sync-note", "entry-pin-notice"]
 
-async def sign_in(page):
+# The arena's sign-in page since website contract v2 (no number or PIN; "Sign in on JEELIVE.AI" and Quiz).
+ARENA_ENTRY_IDS = ["entry-back-website", "entry-brand", "entry-eyebrow", "entry-title", "entry-description", "entry-quiz",
+                   "entry-website-signin", "entry-website-signup", "entry-sync-note"]
+
+async def sign_in(page, arena):
+    if arena:  # TEST A signs in on jeelive.ai itself; "Sign in on JEELIVE.AI" brings them back as themselves
+        await website_sign_in(page.context, "9000004281", "4281")
+        await allow_bounce(page.context, BASE)
+        await page.click(tid("entry-website-signin"))
+        return
     await page.fill(tid("entry-phone-input"), "9000004281")
     await page.fill(tid("entry-pin-input"), "4281")
     await page.wait_for_selector(tid("entry-continue-button") + ':not([aria-disabled="true"])', timeout=45000)
@@ -80,7 +90,7 @@ async def main():
         arena = FLOW not in ("app", "appentry")
         # The arena's sign-in page (since 7 Dec 2026 /api/arena itself opens Rapid Fire as a guest).
         await page.goto(BASE + ("/api/arena/entry" if arena else "/"))
-        await page.wait_for_selector(tid("entry-phone-input"), timeout=120000)
+        await page.wait_for_selector(tid("entry-website-signin" if arena else "entry-phone-input"), timeout=120000)
         await asyncio.sleep(1.5)
         tag = f"{DEV}_{FLOW}_{view[0]}"
         info = await page.evaluate("() => ({w: window.innerWidth, touch: 'ontouchend' in document, path: location.pathname})")
@@ -92,7 +102,7 @@ async def main():
             lab = (await page.locator(tid("entry-back-website-label")).inner_text()).strip()
             bb = await page.locator(tid("entry-back-website")).bounding_box(); brand = await page.locator(tid("entry-brand")).bounding_box()
             check(f"{tag}: Back label + at the top (above brand), >=44 tall", lab == "Back to jeelive.ai" and bb["y"] < brand["y"] and bb["height"] >= 44, f"{lab!r} {bb}")
-        issues = await page.evaluate(OVERLAP_JS, ENTRY_IDS)
+        issues = await page.evaluate(OVERLAP_JS, ARENA_ENTRY_IDS if arena else ENTRY_IDS)
         check(f"{tag}: entry layout no overlap/clip", not issues, issues)
         await page.screenshot(path=f"{OUT}/{tag}_entry.jpeg", quality=40)
         if FLOW == "entry" and back:
@@ -103,7 +113,7 @@ async def main():
             return await done(b, errs, loops)
 
         t0 = time.time()
-        await sign_in(page)
+        await sign_in(page, arena)
         await page.wait_for_selector(tid("rapid-fire-home") if arena else tid("home-screen") + "," + '[data-testid^="home-"]', timeout=90000)
         check(f"{tag}: signed in -> {'lobby' if arena else 'Home'}", True, f"{round(time.time() - t0, 1)} s, {page.url}")
         await asyncio.sleep(2.5)
@@ -241,6 +251,8 @@ async def done(b, errs, loops):
     check("no website writes (blocked non-GET /api/jl)", not blocked, blocked)
     check("no production host calls", not prod, prod[:3])
     print("  jeelive.ai stub hits:", site[:3])
+    for c in b.contexts:
+        await website_leave(c)  # the TEST student's website sign-in (arena flows) ends here
     await b.close()
     print(f"\nRESULT {DEV} {FLOW}: {len(OK)} passed, {len(BAD)} failed: {BAD}")
 

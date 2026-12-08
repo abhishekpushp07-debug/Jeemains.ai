@@ -419,6 +419,52 @@ export function guestPass(): Promise<GuestPass> {
     return { token: pass.token, user_id: pass.user_id, expires_at: pass.expires_at, guest: pass.guest };
   }).finally(() => { guestFlight = null; });
 }
+// The browser arena follows the jeelive.ai sign-in (backend/rf_website.py; website contract docs/app_reply_rf_v2). At most
+// one top-level visit to the website (a "bounce") per arena load: a signed-in student comes back as themselves, anybody
+// else plays as their guest. This page never sees the website's code or link id; only our server does, and the browser
+// keeps just an httpOnly cookie naming its session there.
+export type WebState = "on" | "link_ended" | "unverified" | "no_link";
+export type WebPass = { token: string; user_id: string; expires_at: string; user: { id: string; name: string } };
+let webUid: string | null = null;
+export const setWebStudent = (uid: string | null) => { webUid = uid; };
+let webLost: ((code: string) => void) | null = null;
+export const setWebLostHandler = (handler: ((code: string) => void) | null) => { webLost = handler; };
+// This load came straight back from a bounce: our server says so with a 60-second note (backend/rf_website.py, read
+// and dropped here once), so no second bounce now (contract point 2). A browser that keeps no cookies never bounces
+// (it could not hold a sign-in anyway), so it can never go round and round.
+export const backFromBounce = (() => {
+  if (!ARENA || typeof document === "undefined") return false;
+  if (typeof navigator !== "undefined" && navigator.cookieEnabled === false) return true;
+  const back = /(?:^|;\s*)jl_rf_back=1(?:;|$)/.test(document.cookie);
+  if (back) document.cookie = "jl_rf_back=; Max-Age=0; path=/api/arena; secure; samesite=lax";
+  return back;
+})();
+/** A top-level visit to the website and back (never fetch, iframe or popup: Safari sends the website's cookie only so). */
+export function websiteSignIn(prompt: "none" | "login" | "signup", next = window.location.pathname) {
+  window.location.assign(`${BACKEND}/api/arena/website-connect?${new URLSearchParams({ prompt, next }).toString()}`);
+}
+async function webFetch(path: string, method = "GET") {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
+  try { return await fetch(RF_BASE + path, { method, credentials: "include", cache: "no-store", signal: ctl.signal }); }
+  catch { throw new ApiError(ctl.signal.aborted ? "Rapid Fire is taking too long. Check your connection and retry." : "You're offline. Rapid Fire needs a connection to start.", 0); }
+  finally { clearTimeout(timer); }
+}
+/** The browser's jeelive.ai student and a Rapid Fire grant, or an ApiError whose code says why not. */
+export async function webSession(): Promise<WebPass> {
+  const res = await webFetch("/web/session");
+  const data = await res.json().catch(() => null);
+  if (!res.ok || typeof data?.token !== "string" || typeof data?.user_id !== "string") {
+    if (res.status === 401 && webUid) webLost?.(data?.code || "link_ended");
+    throw new ApiError(typeof data?.detail === "string" ? data.detail : "Rapid Fire could not check your jeelive.ai sign-in.", res.status, retryAfter(res), data?.code);
+  }
+  rfGrant = { token: data.token, uid: data.user_id, until: Date.parse(data.expires_at) };
+  return data as WebPass;
+}
+/** The tab's own look, at least every 25 s (null: our server could not be asked this time). */
+export async function webStatus(): Promise<WebState | null> {
+  try { const res = await webFetch("/web/status"); const data = await res.json(); return res.ok ? data.state : null; } catch { return null; }
+}
+export const webSignOut = () => webFetch("/web/signout", "POST").then(() => {}, () => {});
 export async function rapidAccess(userId: string): Promise<string> {
   if (!userId) throw new ApiError("Signing you in…", 0); // the account is still loading: nothing to exchange yet
   if (rfGrant?.uid === userId && rfGrant.until > Date.now() + 30000) return rfGrant.token;
@@ -429,6 +475,12 @@ export async function rapidAccess(userId: string): Promise<string> {
       const pass = await guestPass();
       if (generation !== rfGeneration) return "";
       if (pass.user_id !== userId) throw new ApiError("Is device par ab doosra guest khel raha hai. Rapid Fire dobara kholo.", 401);
+      return pass.token;
+    }
+    if (ARENA && webUid === userId) { // the browser's jeelive.ai student: a grant while that website sign-in is on
+      const pass = await webSession();
+      if (generation !== rfGeneration) return "";
+      if (pass.user_id !== userId) { webLost?.("link_ended"); throw new ApiError("Is browser mein ab koi aur student hai. Rapid Fire dobara kholo.", 401); }
       return pass.token;
     }
     const h: Record<string, string> = { "Content-Type": "application/json", "X-JL-Sid": await sessionHandle() };

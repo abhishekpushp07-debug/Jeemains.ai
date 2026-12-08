@@ -17,6 +17,7 @@ import { useMatchedOn } from "@/src/matched/gate";
 import { MatchedBanner } from "@/src/matched/MatchedCard";
 import { OfflineDoor } from "@/src/offline/door";
 import { QuizDoor } from "@/src/components/auth/QuizDoor";
+import { ArenaDoor } from "@/src/components/auth/ArenaDoor";
 import { isGuestId } from "@/src/guestMode";
 
 export default function Entry() {
@@ -58,6 +59,8 @@ export default function Entry() {
     });
   };
   const invalid = !validPhone(phone) || !validPin(pin) || (signup && !validPin(confirm));
+  // The browser arena never asks for a number or PIN (website contract v2): Quiz, or sign in on jeelive.ai.
+  if (ARENA) return <ArenaDoor next={params.next} />;
   return <AuthShell testID="entry-screen">
     {/* Rapid Fire in a desktop/laptop browser, opened from jeelive.ai: a way back to the site (not on phones). */}
     {ARENA && WEB_DESKTOP ? <Press testID="entry-back-website" accessibilityRole="link" accessibilityLabel="Back to jeelive.ai"

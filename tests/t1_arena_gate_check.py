@@ -3,6 +3,7 @@
 # Usage: python3 tests/t1_arena_gate_check.py <width>   (iPhone UA, Chromium; desktop if width >= 1000)
 import asyncio, os, re, sys, time
 from playwright.async_api import async_playwright
+from web_signin_kit import allow_bounce, website_leave, website_sign_in, website_sign_out
 
 def env(k):
     for line in open("/app/frontend/.env"):
@@ -64,14 +65,15 @@ async def main():
                 check(f"signed out {path} -> guest lobby", "/api/arena" in page.url and not seen and not reads, f"{page.url} {seen[:4]} {reads[:3]}")
             except Exception:
                 check(f"signed out {path} -> guest lobby", False, page.url); await page.screenshot(path="/tmp/gate_signed_out.jpeg", quality=40)
-        # the arena's sign-in page, for a student
+        # the arena's sign-in page (website contract v2: no number or PIN; "Sign in on JEELIVE.AI" and Quiz)
         await page.goto(BASE + "/api/arena/entry")
-        await page.wait_for_selector(tid("entry-phone-input"), timeout=60000); await asyncio.sleep(1.5)
+        await page.wait_for_selector(tid("entry-website-signin"), timeout=60000); await asyncio.sleep(1.5)
         check(f"(f) Back link {'shown' if DESK else 'absent'} on sign-in", await page.locator(tid("entry-back-website")).count() == (1 if DESK else 0))
-        # (b) sign in
-        await page.fill(tid("entry-phone-input"), PHONE); await page.fill(tid("entry-pin-input"), PHONE[-4:])
-        await page.wait_for_selector(tid("entry-continue-button") + ':not([aria-disabled="true"])', timeout=45000)
-        await page.click(tid("entry-continue-button"))
+        check("(f) no number or PIN on the arena's sign-in page", await page.locator(tid("entry-phone-input")).count() == 0)
+        # (b) TEST A signs in on jeelive.ai itself; the one bounce brings them back as themselves
+        await website_sign_in(ctx, PHONE, PHONE[-4:])
+        await allow_bounce(ctx, BASE)
+        await page.click(tid("entry-website-signin"))
         try:
             await page.wait_for_selector(tid("rapid-fire-home"), timeout=90000)
             check("(b) TEST A sign-in -> Rapid Fire lobby", True, page.url)
@@ -100,6 +102,7 @@ async def main():
         check("no page errors", not errs, errs[:3])
         check("no writes blocked outside auth", not blocked, blocked[:5])
         print(f"RESULT {len(OK)} pass / {len(BAD)} fail")
+        await website_leave(ctx)  # the TEST student's website sign-in made above ends here
         await b.close()
 
 asyncio.run(main())

@@ -319,6 +319,9 @@ async def main():
         await page.mouse.click(W * 0.85, H / 2); await asyncio.sleep(0.8)
         txt = await page.locator(tid("story-action")).inner_text() if await page.locator(tid("story-action")).count() else ""
         print("INFO bitsat slide2:", await label(page), txt)
+        # Slide 2 is the half-done mock if any, else this 12-hour edition's ONE spotlight (src/stories/slides.ts:
+        # pool[edition mod pool size]): "Shuru karo" (the next mock) in some editions, "Mocks kholo" (count or pattern)
+        # in the others. Whichever this edition shows, its key goes where it says and starts nothing.
         if "Shuru karo" in txt or "Jaari rakho" in txt:
             await page.click(tid("story-action"))
             try:
@@ -327,7 +330,12 @@ async def main():
                 ok = False
             check("F3 Shuru karo -> set-detail-screen (nothing started)", ok and "/set/" in page.url, page.url)
         else:
-            check("F3 bitsat next-mock slide present", False, txt)
+            await page.click(tid("story-action"))
+            try:
+                await page.wait_for_selector("[data-testid^='set-row-']", timeout=30000); ok = True
+            except Exception:
+                ok = False
+            check("F3 this edition's BITSAT spotlight 'Mocks kholo' -> the mocks list (nothing started)", "Mocks kholo" in txt and ok, (txt, page.url))
 
         # G. Tracks
         for sid, nm in [("bloodline", "Bloodline"), ("wingfire", "Wing Fire")]:
@@ -347,17 +355,24 @@ async def main():
         await open_ring(page, "chapters")
         lab = await live_ready(page, "Chapter-wise")
         check("H1 '<n> chapter tests'", re.search(r"\d+ chapter tests", lab) is not None, lab)
-        for _ in range(4):
-            if "Chemistry" in await label(page): break
-            await page.mouse.click(W * 0.85, H / 2); await asyncio.sleep(0.8)
+        # Slide 2 is a half-done chapter test if any, else this 12-hour edition's ONE spotlight (src/stories/slides.ts:
+        # pool[edition mod pool size]): Physics, Chemistry or Mathematics, or "Physics · kitne baaki". Whichever this
+        # edition shows, its key opens the catalogue on that subject.
+        await page.mouse.click(W * 0.85, H / 2); await asyncio.sleep(0.8)
         txt = await page.locator(tid("story-action")).inner_text()
-        check("H2 Chemistry slide button", "Chemistry chapters" in txt, (await label(page), txt))
+        if "Jaari rakho" in txt:
+            await page.mouse.click(W * 0.85, H / 2); await asyncio.sleep(0.8)
+            txt = await page.locator(tid("story-action")).inner_text()
+        m = re.search(r"(Physics|Chemistry|Maths) chapters", txt)
+        subj = {"Physics": "Physics", "Chemistry": "Chemistry", "Maths": "Mathematics"}[m.group(1)] if m else ""
+        lab2 = await label(page)
+        check(f"H2 this edition's chapter-wise slide has its subject key ({subj or '?'})", bool(subj) and lab2.startswith("Chapter-wise"), (lab2, txt))
         await page.screenshot(path=f"{OUT}/chem_{W}.jpeg", quality=40)
         n0 = len(reqs)
         await page.click(tid("story-action")); await asyncio.sleep(4)
-        check("H3 url has subject=Chemistry", "subject=Chemistry" in page.url, page.url)
-        chem = [u for u in reqs[n0:] if "subject=Chemistry" in u]
-        check("H4 catalogue request subject=Chemistry", len(chem) > 0, [u.split("/api/")[-1][:90] for u in reqs[n0:]][:4])
+        check(f"H3 url has subject={subj or '?'}", bool(subj) and f"subject={subj}" in page.url, page.url)
+        chem = [u for u in reqs[n0:] if subj and f"subject={subj}" in u]
+        check(f"H4 catalogue request subject={subj or '?'}", len(chem) > 0, [u.split("/api/")[-1][:90] for u in reqs[n0:]][:4])
         await page.screenshot(path=f"{OUT}/chem_list_{W}.jpeg", quality=40)
         # I. catalogue without subject
         n0 = len(reqs)

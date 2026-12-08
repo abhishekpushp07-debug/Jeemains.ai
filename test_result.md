@@ -1571,3 +1571,10 @@ iteration167_shift_tile:
 - Own checks: rf_guest_check 32/32 (390, 340), rf_guest_arena_check 20/20 (390, 340, 1280), test_rf_guest 4/4, arena gate 42/42, offline arena/app 33/33, picker arena 42/42, direct play desktop 10/10, devices guard 17/17.
 - Website handover (silent identity, 30 s revoke) not built: contract file not yet in the website repo.
 - Iteration 195 agent (guest QA): one bug (guest GET /api/rf/inbox 403 from cups page) fixed in src/rapid/social.ts (refreshInbox/dismissNotice skip guests); /api/rf/duels/join added to students-only. Re-run: t1_rf_guest_doors 27/27 at 390 + 340, t1_rf_guest_games 20/20 at 340, backend 33/33.
+
+## 8 Dec 2026 — Website silent login (contract v2), preview only
+- Backend: backend/tests/test_rf_website.py 10/10 (fake website; bounce state+PKCE, clean return, one-time code, replacement, notice key check, batched check, score saves need a 5 s check, 60 s website-down rule, log redaction). Guest/access suites 37/37 unchanged.
+- Real website, TEST accounts: tests/rf_website_check.py 23/23 at 390, 340, 1280. Helper tests/web_signin_kit.py (website sign-in with a browser's Origin; the website's return turned to the preview; the live address blocked).
+- Arena suites moved from the arena PIN form to the website sign-in: rf_guest_arena_check, t1_arena_gate_check, arena_direct_play_check, t1_arena_devices_check, shine_helpers.sign_in (arena), offline_rapid_check (arena entry). Gate (tests/regress_all.sh) now also runs the backend website test and rf_website_check 390/340/1280.
+- Not covered: the live return address (only after Publish), real Safari/iPhone, the website's 429 page (asked of the website).
+- 8 Dec, after the independent QA (iteration 195) fixes: full gate tests/regress_all.sh 103 suites, every one exit 0, 0 FAIL lines (390 and 340; plus the website suites at 1280). Includes backend test_rf_website 11/11, test_rf_website_edges_public 29/29, rf_website_check 23/23 x3 widths, t1_rf_website_edges_ui parts, all earlier suites.

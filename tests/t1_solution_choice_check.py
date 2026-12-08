@@ -33,6 +33,12 @@ async def main():
             else:
                 await route.continue_()
         await ctx.route("**/api/jl/**", jl)
+        # What the browser saw of the paper's Begin (8 Dec gate: B's own begin never reached the fixture once, the same as
+        # get_ready_30 once on 5 Dec; cause not established yet). Shown with B's check when it fails.
+        diag, t_ref = [], time.time()
+        ctx.on("request", lambda r: diag.append(f"{round(time.time() - t_ref, 1)} sent {r.method} {r.url.split('/api/')[-1][:70]}") if "/begin" in r.url else None)
+        ctx.on("requestfailed", lambda r: diag.append(f"{round(time.time() - t_ref, 1)} failed {r.method} {r.url.split('/api/')[-1][:70]} {r.failure}") if "/api/" in r.url else None)
+        ctx.on("console", lambda m: diag.append(f"{round(time.time() - t_ref, 1)} console {m.type}: {m.text[:140]}") if m.type in ("error", "warning") else None)
         page = await ctx.new_page()
         await page.goto(BASE)
         await page.wait_for_selector(tid("entry-phone-input"), timeout=90000)
@@ -89,7 +95,7 @@ async def main():
         await page.click(tid("get-ready-solution-toggle"))
         check("B: off before the wait ends", await wait_for(lambda: _attr(page, "get-ready-solution-toggle", "aria-checked", "false"), 4))
         check("B: the paper opens by itself at 45 s", await wait_for(lambda: visible(page, "player-option-A"), 30), round(time.time() - P.started_at, 1))
-        check("B: the app sent Begin itself, once, before the website's own end", P.count("begin") == 1 and time.time() < P.started_at + 60, (P.kinds(), round(time.time() - P.started_at, 1), blocked[-3:]))
+        check("B: the app sent Begin itself, once, before the website's own end", P.count("begin") == 1 and time.time() < P.started_at + 60, (P.kinds(), round(time.time() - P.started_at, 1), blocked[-3:], f"opened at {round(P.started_at + 25 - t_ref, 1)}+25 s", diag[-8:]))
         check("B: Solution band on Q1", await wait_for(lambda: _is(page, "player-solution-label", "Solution band"), 6), await text_of(page, "player-solution-label"))
         check("B: aria-disabled true", await disabled(page, "player-solution-button"))
         check("B: no toggle and no old rule card in the paper", not await visible(page, "get-ready-solution-toggle") and await page.locator(tid("player-solution-rules")).count() == 0)

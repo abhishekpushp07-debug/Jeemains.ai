@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { useAuth } from "@/src/auth";
@@ -16,9 +16,12 @@ export function QuizDoor() {
   const router = useRouter();
   const narrow = useWindowDimensions().width < 360;
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
-  const play = async () => {
-    if (busy || !ready) return;
-    setBusy(true); setError("");
+  // A tap while the session check still runs is kept and plays the moment it ends (iteration 195: never a dead tap).
+  const [wanted, setWanted] = useState(false);
+  const play = useCallback(async () => {
+    if (busy) return;
+    if (!ready) { setWanted(true); return; }
+    setWanted(false); setBusy(true); setError("");
     try {
       await playAsGuest();
       setArenaTab("arena"); // Quiz means play: the lobby, whichever arena tab was open before
@@ -27,9 +30,10 @@ export function QuizDoor() {
       else router.replace(GUEST_HOME);
     } catch (e: any) { setError(e?.message || "Quiz abhi shuru nahi ho saka. Retry dabao."); }
     finally { setBusy(false); }
-  };
+  }, [busy, ready, playAsGuest, router]);
+  useEffect(() => { if (ready && wanted) void play(); }, [ready, wanted, play]);
   return <View style={styles.wrap}>
-    <Press testID="entry-quiz" onPress={play} disabled={busy || !ready} accessibilityRole="button" scaleTo={0.96} style={styles.press}
+    <Press testID="entry-quiz" onPress={play} disabled={busy} accessibilityRole="button" scaleTo={0.96} style={[styles.press, !ready && !wanted && styles.waiting]}
       accessibilityLabel="Quiz. Challenge yourself in a pen-down fight of Physics, Chemistry and Mathematics concepts. No pen, only brain. Bina sign-in ke khelo.">
       {/* The tab bar's Quiz key as it stands on Home: the turning diamond and its glowing name on the ink-black dock. */}
       <View testID="entry-quiz-dock" style={styles.dock}>
@@ -41,7 +45,7 @@ export function QuizDoor() {
         <T testID="entry-quiz-line" w="semibold" size={narrow ? 12 : 12.5} color={arena.tealOutline} style={styles.center}>Challenge yourself in a pen-down fight of Physics, Chemistry and Mathematics concepts.</T>
         <T testID="entry-quiz-motto" w="heavy" size={narrow ? 12.5 : 13} color={arena.tealOutline} style={[styles.center, styles.motto]}>NO PEN, ONLY BRAIN.</T>
       </View>
-      {busy ? <ActivityIndicator testID="entry-quiz-busy" color={colors.brandPrimary} /> : null}
+      {busy || wanted ? <ActivityIndicator testID="entry-quiz-busy" color={colors.brandPrimary} /> : null}
     </Press>
     <ErrorBox testID="entry-quiz-error" error={error} />
   </View>;
@@ -50,6 +54,7 @@ export function QuizDoor() {
 const styles = StyleSheet.create({
   wrap: { gap: space.sm },
   press: { alignItems: "center", gap: 8, paddingVertical: space.xs },
+  waiting: { opacity: 0.55 }, // the session check is still running: a tap now plays the moment it ends
   dock: { alignItems: "center", gap: 4, paddingTop: 10, paddingBottom: 8, paddingHorizontal: space.xl, borderRadius: radius.lg, backgroundColor: colors.custom_dock },
   label: { letterSpacing: 0.9, textShadowColor: fx.fire, textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 6 },
   // A raised teal key, like the teal keys inside Rapid Fire; the deep teal words read clearly on it.

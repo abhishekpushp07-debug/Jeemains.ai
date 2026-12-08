@@ -54,17 +54,19 @@ export default function Account() {
             <T testID="account-phone-summary" size={13} color={colors.muted}>{user?.phone ? "Number ending " + user.phone.slice(-4) : "Signed-in JEELIVE profile"}</T>
           </View>
         </DCard>
-        {user && !expired ? <GroupList title="Profile" testID="account-group-profile">
+        {/* In the browser arena the name belongs to the jeelive.ai account (no website session here to change it from). */}
+        {user && !expired && !ARENA ? <GroupList title="Profile" testID="account-group-profile">
           <ListRow testID="account-name-button" icon="account-edit-outline" label={mine ? "Change your name" : "Add your name"}
             sub={mine ? "Shown on leaderboards and in Rapid Fire" : "Leaderboards and Rapid Fire show “Learner” until you add one"} onPress={() => setNaming(true)} />
         </GroupList> : null}
         <PushGroup />
-        <Notice testID="account-pin-notice">Sign in with your mobile number and 4-digit PIN. A PIN does not verify phone ownership; no OTP is sent.</Notice>
+        {/* In the browser arena the PIN and the account itself are looked after on jeelive.ai (website contract v2). */}
+        {ARENA ? null : <Notice testID="account-pin-notice">Sign in with your mobile number and 4-digit PIN. A PIN does not verify phone ownership; no OTP is sent.</Notice>}
         {expired ? <Pill testID="account-reenter-button" size="lg" label="Sign in again" icon="login" onPress={() => finish("keep")} /> : null}
-        <GroupList title="Security" testID="account-group-security">
+        {ARENA ? null : <GroupList title="Security" testID="account-group-security">
           {user?.role === "student" ? <ListRow testID="account-change-pin-button" icon="lock-reset" label="Change PIN" sub="Set a new 4-digit PIN" onPress={() => router.push("/change-pin")} /> : null}
           <ListRow testID="account-pin-help-button" icon="help-circle-outline" label="PIN & account access help" onPress={() => router.push("/forgot-pin")} />
-        </GroupList>
+        </GroupList>}
         {user && !expired ? <GroupList title="Bina internet" testID="account-group-offline">
           <ListRow testID="account-offline-rapid" icon="lightning-bolt-outline" label="Rapid Fire bina internet"
             sub={bank.ready ? `${bank.cards.toLocaleString("en-IN")} cards phone par${bank.busy ? " · aur aa rahe hain" : " · ready"}` : bank.busy ? "Cards phone par aa rahe hain…" : "Cards abhi phone par nahi aaye"}
@@ -82,10 +84,12 @@ export default function Account() {
           {ARENA ? null : <ListRow testID="account-loading-performance" icon="speedometer" label="Loading performance" sub="Check how fast papers and images load" onPress={() => router.push("/performance")} />}
         </GroupList>
         <GroupList title="Account" testID="account-group-account">
-          <ListRow testID="account-deletion" icon="account-remove-outline" label="Delete account" sub="Erase your account and game data" onPress={() => router.push("/delete-account")} />
+          {ARENA ? null : <ListRow testID="account-deletion" icon="account-remove-outline" label="Delete account" sub="Erase your account and game data" onPress={() => router.push("/delete-account")} />}
           <ListRow testID="account-signout-button" icon="logout" label="Sign out" danger busy={busy} onPress={begin} />
         </GroupList>
-        <T testID="account-signout-note" size={12} color={colors.custom_eyebrow}>Signing out clears this device’s session and cached question images. Saved answers and results stay with your existing JEELIVE account.</T>
+        <T testID="account-signout-note" size={12} color={colors.custom_eyebrow}>{ARENA
+          ? "Sign out ends Rapid Fire on this browser for now. While you stay signed in on JEELIVE.AI, opening Rapid Fire again brings you back, so on a shared computer sign out on JEELIVE.AI too. Your name, PIN and account are changed on JEELIVE.AI."
+          : "Signing out clears this device’s session and cached question images. Saved answers and results stay with your existing JEELIVE account."}</T>
       </ScrollView>
       <DSheet visible={sheet !== null} onClose={() => setSheet(null)} testID="signout-drafts-sheet" title="Unsynced work on this phone">
         <T size={13} color={colors.muted}>{sheet} attempt{sheet === 1 ? "" : "s"} still have answers waiting for server acknowledgement. They are not submitted or scored.</T>

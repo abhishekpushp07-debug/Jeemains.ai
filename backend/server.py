@@ -76,6 +76,7 @@ from revision import live_cards, make_router as make_revision
 import rf_bank
 from rf_access import install_access_guard, make_access_router, rf_user
 import rf_guest
+import rf_website
 from rooms import make_router as make_rooms
 from social import make_router as make_social
 from squads import make_router as make_squads
@@ -119,6 +120,7 @@ api.include_router(make_owner_downloads(db))
 api.include_router(branding_router)
 api.include_router(marketing_router)
 api.include_router(legal_router)
+api.include_router(rf_website.make_router(db))  # the browser arena follows the jeelive.ai sign-in (before the arena's own pages)
 api.include_router(arena_web_router)
 api.include_router(make_rank())
 api.include_router(make_mission_links(db, rf_user))

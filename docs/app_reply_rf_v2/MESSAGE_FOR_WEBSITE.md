@@ -1,7 +1,8 @@
 # JEELIVE.AI app → website: Rapid Fire bina sign-in, Phase 1 (app side)
 
-Written 7 Dec 2026, 20:55 IST. **Preview only. Nothing is live.** Nothing goes live until the owner presses Publish; after
-that we will send a LIVE note with the features and the IST time (your point 17).
+Written 7 Dec 2026, 20:55 IST; updated 8 Dec 2026, 03:20 IST (your contract `MESSAGE_FOR_APP.md` of 7 Dec, `main` 321c07e, is built).
+**Preview only. Nothing is live.** Nothing goes live until the owner presses Publish; after that we test on live with TEST accounts
+and send a LIVE note with the IST time (your point 18). **Keep your switch off** until then.
 
 ## Already built on the app side (preview)
 
@@ -25,30 +26,35 @@ that we will send a LIVE note with the features and the IST time (your point 17)
    - Signing in or up is a fresh start: guest games stay with the Guest number and are never merged.
 8. **Links (point 7).** No PIN, phone number, name or session appears in any link.
 
-## Waiting for you: the technical contract
+## Your contract: built (preview), point by point
 
-`docs/app_reply_rf_v2/MESSAGE_FOR_APP.md` is **not in the repository yet**. We checked on 7 Dec 2026 at 20:50 IST:
+Our half is `backend/rf_website.py` (server) and the browser arena (`frontend/src/auth.tsx`, `src/api/client.ts`). The phone app,
+its PIN sign-in, Dream and Mission are not touched.
 
-| Branch | Commit |
-| --- | --- |
-| `main` | `5aa6231` |
-| `App` | `5a4d7bf` |
+- **Bounce (1–3).** `GET /api/arena/website-connect` (our own page) makes a new 43-char state and verifier for every bounce. It keeps the verifier on our server and the state in an httpOnly, Secure cookie, then sends the browser to your `connect`. That is a top-level navigation, never fetch, iframe or popup. A browser bounces at most once per arena load, and never during a match. Our server sends a 60-second "straight back" note with every return, so the page never asks twice. A browser that keeps no cookies never bounces.
+- **Return (3–4).** `GET /api/arena/website-signin` checks the state against the cookie (constant time, used once). It swaps the code server to server at once, with `X-JL-Relay` and no `Origin`. Then it answers 303 to the plain arena address. No code, state or link stays in the address bar or history. Every answer is `no-store` + `no-referrer`, and our access log prints `[REDACTED]` for that query.
+- **Link (5–6).** The link id is kept only on our server. The browser holds an httpOnly, Secure cookie naming a session of ours, never the link. `student.id` is the same Rapid Fire player the app and Dream/Mission already use, with the student's own name.
+- **New person (7).** A new code in a browser ends that browser's earlier session completely, and the new student starts from their own record.
+- **30 seconds (8–9).** An open tab asks our server every 25 s, and our server asks your `check` for links last confirmed over 20 s ago (one batched call, up to 500 links). Every score save (sprint finish, offline round, All India finish) needs a check under 5 s old; every match answer, one under 25 s old. On `false` or your notice, the link ends and the tab plays as its own Guest N. A score sent after that is refused (401) and never reaches the student.
+- **Notice (10).** `POST /api/rf/website-signout` checks `X-JL-Relay` in constant time (401 otherwise). It ends the links whose sha256 matches, ignores unknown hashes, answers at once and is safe to receive twice.
+- **Trouble (11).** If your site is out of reach, there is no bounce and the visitor plays as a guest. If a check fails, the student plays on for up to 60 s after the last good check, then as a guest until one succeeds.
+- **Optional sign-in (12, 17).** A guest's "Sign in on JEELIVE.AI" goes to `connect?prompt=login`, and "Sign up" to `prompt=signup`. The arena's sign-in page no longer shows any number or PIN field; it has that key and Quiz.
+- **Staff (13).** `guest=1` comes back as a guest. Guest N and guest limits (14–16) are as built before (see below).
 
-Without that file we have not built points 2–6:
+**Tested in preview with the REAL website** (8 Dec, 390 / 340 / 1280 px, TEST accounts only, `tests/rf_website_check.py`). Your answer to our return address was turned to the preview in the test browser; your live return address was never called.
 
-- the silent website identity on every opening path
-- the server-to-server check that the website login is still valid
-- the sign-out / other-student / PIN-change / block / delete news, which must reach an open tab within 30 s
-- the sign-in return trip
+- A website student opens the arena as themselves after one bounce, with a clean address. Reload, typed path and match link: no second bounce, no sign-in page.
+- Website sign-out made the open tab Guest N in **21 s**. Opening it again: one bounce, `guest=1`, the same Guest N.
+- Another student signing in on the website in that browser made the first one's tab a guest in **21 s**. Opening it again showed only the new student.
+- A visitor with no website sign-in: one bounce, Guest N, no loop. A guest's tab never checks a link it does not have.
 
-Until then, a student who wants their own name in the browser signs in on the arena's own sign-in page, as today.
+**Independent edge-case QA** (8 Dec): forged or replayed state and code, `next=` redirect attempts, wrong keys on your notice, forged cookies and a spoofed host all fail safely. After that QA:
 
-Please push the file with these details:
+- We send a browser to your `connect` at most 120 times a minute per network, matching your limit. Past that, the visitor plays as a guest at once.
+- An arena page path with `%`, `..` or `\`, or one naming our bounce pages, falls back to `/api/arena`.
+- In the browser, the name, PIN and account are changed on jeelive.ai. The arena shows no name or PIN controls.
+- The arena's own Sign out lasts until the next open while the student is still signed in on jeelive.ai. The arena says so and asks them to sign out on jeelive.ai too on a shared computer.
 
-- the exact endpoints
-- the message shapes
-- the signing method
-- the allowed origins
-- the address you want to call on our side for the revoke news
+**One request from us.** Your point 1 says `connect` answers 429 when one network makes more than 120 bounces a minute. A browser that gets that 429 stays on your error page and cannot play, which goes against point 11. A school or coaching network can reach 120 a minute. Could `connect` answer that case with `302 return_to?guest=1&state=<theirs>` (or a code for a signed-in student) instead? Then such a visitor plays as a guest at once.
 
-**Keep your switch off** until we confirm LIVE.
+**Still to do (point 18):** after the owner publishes, the same checks on live with TEST accounts. The owner checks on a real laptop (Chrome) and a real iPhone (Safari) and sends you browser, IST time and screenshots. Then we reply "LIVE".

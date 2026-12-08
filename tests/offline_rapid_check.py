@@ -324,7 +324,8 @@ async def main():
         after = await page.evaluate(KEPT)
         check("I1 signed out: the phone's Rapid Fire is shut, the cards are still there", not await page.locator('[data-testid="offline-start"]').count() and len(after["bank"]["parts"]) == 5, "")
         await page.goto(BASE + "/entry", wait_until="domcontentloaded")
-        await page.wait_for_selector('[data-testid="entry-phone-input"]', timeout=60000)
+        # The arena's sign-in page has no number or PIN since website contract v2 ("Sign in on JEELIVE.AI" instead).
+        await page.wait_for_selector('[data-testid="entry-website-signin"]' if ARENA else '[data-testid="entry-phone-input"]', timeout=60000)
         await page.wait_for_timeout(7000)
         check("I2 and the sign-in screen has no door", not await page.locator('[data-testid="offline-door"]').count(), "")
         await page.unroute(NO_LINE, cut)

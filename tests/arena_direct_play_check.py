@@ -6,6 +6,7 @@
 # Not a real iPhone: Chromium with an iPhone's screen, touch and user agent (no Safari engine on this machine).
 import asyncio, os, sys, time
 from playwright.async_api import async_playwright
+from web_signin_kit import allow_bounce, website_leave, website_sign_in, website_sign_out
 
 def env(k):
     for line in open("/app/frontend/.env"):
@@ -53,9 +54,10 @@ async def main():
         await asyncio.sleep(1.5)
         guest = (await page.locator(tid("arena-top-name")).first.text_content() or "").strip()
         check("no link: /api/arena plays at once as a guest", "/api/arena" in page.url and guest.startswith("Guest ") and await page.locator(tid("entry-phone-input")).count() == 0, f"{guest!r} {page.url}")
-        # A student signs in on the arena's sign-in page.
+        # The arena's sign-in page (website contract v2): no number or PIN here; "Sign in on JEELIVE.AI" and Quiz.
         await page.goto(BASE + "/api/arena/entry")
-        await page.wait_for_selector(tid("entry-phone-input"), timeout=90000)
+        await page.wait_for_selector(tid("entry-website-signin"), timeout=90000)
+        check("the arena's sign-in page asks for no number or PIN", await page.locator(tid("entry-phone-input")).count() == 0)
         # RF3: "Back to jeelive.ai" on the sign-in page, desktop/laptop only.
         await asyncio.sleep(1)
         back = await page.locator(tid("entry-back-website")).count()
@@ -65,13 +67,14 @@ async def main():
         else:
             check(f"{DEVICE}: no 'Back to jeelive.ai' on the sign-in page", back == 0, back)
         await page.screenshot(path=f"{OUT}/{DEVICE}_entry.jpeg", quality=40)
-        await page.fill(tid("entry-phone-input"), "9000004281")
-        await page.fill(tid("entry-pin-input"), "4281")
-        await page.wait_for_selector(tid("entry-continue-button") + ':not([aria-disabled="true"])', timeout=45000)
-        await page.click(tid("entry-continue-button"))
-        await page.wait_for_selector(tid("rapid-fire-home"), timeout=60000)
-        check("signed in: the Rapid Fire lobby", True, f"{round(time.time() - t0, 1)} s from opening")
+        # TEST A signs in on jeelive.ai itself; "Sign in on JEELIVE.AI" brings them back as themselves (one bounce).
+        await website_sign_in(ctx, "9000004281", "4281")
+        await allow_bounce(ctx, BASE)
+        await page.click(tid("entry-website-signin"))
+        await page.wait_for_selector(tid("rapid-fire-home"), timeout=90000)
         await asyncio.sleep(2)
+        me = (await page.locator(tid("arena-top-name")).first.text_content() or "").strip()
+        check("signed in: the Rapid Fire lobby as the student", me and not me.startswith("Guest"), f"{me!r} {round(time.time() - t0, 1)} s from opening")
         if await page.locator(tid("rf-daily-popup")).count():
             await page.click(tid("rf-daily-popup-exit"))
             await page.wait_for_selector(tid("rf-daily-popup"), state="detached", timeout=15000)
@@ -157,6 +160,7 @@ async def main():
 
         check("no page errors", not errs, errs[:3])
         check("no website writes", not blocked, blocked)
+        await website_leave(ctx)  # the TEST student's website sign-in made above ends here
         await b.close()
     print(f"\n{len(OK)} passed, {len(BAD)} failed: {BAD}")
 
