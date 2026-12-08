@@ -747,3 +747,6 @@ a saved picture must never hold a mock; the book waits and retries itself. Old h
 "Haan, ek paper padho"; golden rules: small isolated pockets, never disturb what is built): small fixes + Speed Phase 2 + Matched
 one-paper reading trial (Super Admin › Matched › Real papers) with money guards done on preview; High Chance Phase 5 was already built.
 
+8 Dec (owner's plan "Students aur public pages par 'AI' nahi, 'JEE experts'"): "AI" removed from every student / public screen and the
+server texts students see; machine-written text is labelled "Auto-generated" (not "JEE experts"); brand, logo, Super Admin unchanged.
+

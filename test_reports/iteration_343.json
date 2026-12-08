@@ -1,0 +1,43 @@
+{
+  "summary": "No-'AI'-word change (8 Dec 2026) tested on the preview frontend, Chromium only, with /api sent to my own isolated bridge (tejas_isolated_* DB, TEST students and TEST owner, stub solution tags, no paid AI; I stopped the bridge and it dropped its DB). 1) Results solutions, which the builder had not shown on screen: I built a TEST answer-key-only paper. Q1-10 have tags that agree with the key, Q11-12 disagree (under review), Q14 disagrees with the owner marking 'key_wrong', and the rest have no tag. Checked at 1280, 390 and 340 px: 66/66 passed. The badge says 'Auto-generated', the fine print matches exactly, and so do the 'An auto-generated step-by-step solution is shown below.', 'No saved auto-generated solution...' and '...being double-checked...' lines and the 'Saved owner or auto-generated explanations' notice. The Overview kicker reads 'SIRF AAPKE DATA SE · KOI ANDAZA NAHI'. The Analysis, Progress, Confidence and Rank views have no 'AI' word. Nothing is clipped or overlapping and there are no page errors. GET /api/attempts/{id}/ai-solutions returns label 'Auto-generated' on every item and a disclosure with no 'AI' or 'gpt'; only the data field `model` is 'gpt-6-astra', which was kept on purpose. The report PDF, rendered in the bridge process the same way jobs.py does (no file storage), has 11 'Auto-generated step-by-step solution' blocks, no 'gpt-6-astra' and no standalone 'AI'. Q14 says 'this explanation differs from the supplied key'. 2) Public pages signed out at 340, 390 and 1280 px, plus the raw prerendered HTML Google reads (title, meta, alt, text): no 'AI' word, and all the new words are there (landing '100% Astra' and 'Are worked solutions available?'; hub '100% Astra', 'Score 200+', 'Created by Astra'; pop-up 'PYQ analysed test series' and '80-factor analysis on PYQs'). /mission needs sign-in (signed out it shows the login page), so I checked its card signed in: '100% MADE BY ASTRA', the letter line and the disclaimer '100% made by Astra' are all correct at 340, 390 and 1280. The '100% Astra' pill wraps to its own line cleanly at 390 and 340 and sits inline at 1280. 3) Signed-in /home, /profile, /rank, /exams/jee-main and /my-tests: no 'AI' word. The builder's ui_no_ai_words1208 walk, run against my bridge: 60/60. 4) Super Admin /super-admin/matched and /super-admin/high-chance still render and still say AI, as intended. 5) Guard no_ai_word_check.py: 5/5, exit 0. It failed with exit 1 when I added an 'AI' string to frontend/src/lib/deepInsights.js, and again when I set the server label back to 'AI generated'; I restored both files and checked them with cmp.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Every page header (logo picture)", "issues": ["The logo image still reads 'SCORE 200+ WITH AI', and students can see it on every page. Its alt text now says 'Score 200+'. The builder already lists this as Phase 2 (logo files); I note it here only because it is the one visible 'AI' left on student screens."]},
+      {"screen": "Results > Solutions, owner-flagged key (Q14, laptop)", "issues": ["Cosmetic: the yellow flag note sits right against the 'CONCEPT' row with almost no gap. This was not caused by the wording change."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/t1_noai_results_bridge.py",
+    "/app/backend/tests/t1_ui_noai_results.py",
+    "/app/backend/tests/t1_ui_noai_public.py",
+    "/app/backend/tests/t1_ui_noai_mission.py",
+    "/app/backend/tests/ui_no_ai_words1208.py",
+    "/app/backend/tests/no_ai_word_check.py"
+  ],
+  "action_items": [
+    "No blocking issues.",
+    "Optional, owner's call: the student report PDF header says 'JEEMAINS.AI / RESULTS & ANSWER KEYS', and its fine print says 'outside jeemains.ai access controls'. That is an older brand name, not JEELIVE.AI. It is not a standalone 'AI', but it is inconsistent with the brand.",
+    "Phase 2, already planned: logo pictures still show 'WITH AI'."
+  ],
+  "critical_code_review_comments": [
+    "The words come from hard-coded strings in AiSolution.js, Results.js and mock_solutions.py, and the guard covers both the frontend and the server strings, which is good.",
+    "The API field `model: 'gpt-6-astra'` still goes to students in /api/attempts/{id}/ai-solutions. The screen does not show it, but anyone reading the network response can see it. The brief accepts this (kept as data).",
+    "The staff-only HTTPException messages that still say 'AI' (mock_solutions.py:392, hc_label.py:76, smart_imports.py) sit behind owner or staff checks. That is correct and they do not reach students.",
+    "My first 'cut off' detector flagged the rotated 'COMING SOON' and '100% MADE BY ASTRA' corner ribbons. Screenshots show these are deliberate diagonal ribbons that read correctly, so these were false positives and I did not report them."
+  ],
+  "updated_files": [
+    "/app/backend/tests/t1_noai_results_bridge.py (new, test-only)",
+    "/app/backend/tests/t1_ui_noai_results.py (new, test-only)",
+    "/app/backend/tests/t1_ui_noai_public.py (new, test-only)",
+    "/app/backend/tests/t1_ui_noai_mission.py (new, test-only)",
+    "No product file changed. deepInsights.js and mock_solutions.py were edited for the guard test, restored at once and checked with cmp."
+  ],
+  "success_rate": {"backend": "n/a (frontend-only request; the ai-solutions API and the PDF were checked inside the isolated bridge)", "frontend": "100% for the change under test (66/66 results, 60/60 builder walk, 12/12 mission, 147/159 public walk: the 12 failures were 9 checks of /mission while signed out, where the page requires sign-in, and 3 rotated-ribbon false positives, all looked into and explained)"},
+  "seed_data_creation": "Only inside the disposable bridge DBs tejas_isolated_book170_* (TEST paper TEST_T1 Key Only Mock, 2 TEST students, 1 TEST owner). All were dropped when the bridge stopped. The preview DB was not touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Results solutions bridge: cd /app/backend && BRIDGE_OUT=/tmp/t1noai BRIDGE_PORT=8790 setsid nohup bash tests/runners/solo.sh python -u tests/t1_noai_results_bridge.py 2400 > /root/p2/t1noai_bridge.log 2>&1 &. Wait for READY. It writes bridge.json (phones, pin, owner, attempt), ai_solutions.json, results.json and report.txt (the PDF text) into BRIDGE_OUT. Then run, with PLAYWRIGHT_BROWSERS_PATH=/pw-browsers and the same env: tests/t1_ui_noai_results.py (66), tests/t1_ui_noai_public.py, tests/t1_ui_noai_mission.py, tests/ui_no_ai_words1208.py (60). Stop with pkill -INT -f t1_noai_results_bridge.py; the log ends with 'dropped'. The fixture's RULES needs 'numeric_rule' or the report PDF fails with KeyError (this is a test-fixture gap, not a product bug). Screenshots: /app/.screenshots/t1_noai/."
+}

@@ -1,4 +1,9 @@
-## 2026-12-08 (night): NEXT JOB = /app/plan/plan.md "Ek sawaal, ek card: poora database 20 Dec tak padha hua" (116 lines, Hinglish).
+## 2026-12-08 (night, later): owner's plan.md = no "AI" word on student / public screens. DONE on the PREVIEW (owner publishes).
+Record + change list: /app/memory/hc900/NO_AI_WORD.md. Not "JEE experts" (would claim people wrote machine text): "Auto-generated" /
+"Astra". Guard: `python3 tests/no_ai_word_check.py` before every publish. App note: docs/app_reply_no_ai/MESSAGE_FOR_APP.md (Save to
+GitHub). Phase 2 = new name + logo pictures (still "SCORE 200+ WITH AI"). After that: plan_ek_sawaal_ek_card.md (below).
+
+## 2026-12-08 (night): NEXT JOB = /app/plan/plan_ek_sawaal_ek_card.md "Ek sawaal, ek card: poora database 20 Dec tak padha hua" (Hinglish).
 Owner 8 Dec: "Do not ask me anything… I give you full authority… Always work in small and perfect pockets… be very, very sensitive to
 what we have already built." Build Phase 1 in order 1a (cards, no AI, no money) -> 1b (sample 100, then full run to 20 Dec, guards) ->
 1c (own solution only, switch Off), each pocket its own tests + publish. Follow /app/memory/LEAN_CONTEXT.md. Old Rapid Fire plan kept in

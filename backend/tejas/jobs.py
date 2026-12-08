@@ -367,7 +367,7 @@ async def download(id: str, u=Depends(current)):
         raise HTTPException(403, 'Reports unlock when the competition window closes.')
     if j['status'] != 'done':
         raise HTTPException(409, 'The report is not ready yet.', headers={'Retry-After': '3'})
-    return Response(await run_in_threadpool(get_object, j['path']), media_type='application/pdf', headers={'Content-Disposition': 'attachment; filename="jeemains-ai-results.pdf"', 'Cache-Control': 'private, no-store'})
+    return Response(await run_in_threadpool(get_object, j['path']), media_type='application/pdf', headers={'Content-Disposition': 'attachment; filename="jeelive-results.pdf"', 'Cache-Control': 'private, no-store'})
 
 
 async def drain_grades(stop):

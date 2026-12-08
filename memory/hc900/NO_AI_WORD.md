@@ -50,6 +50,13 @@ Phase 2 (logo, with the new name): the logo pictures still show "SCORE 200+ WITH
 jeelive-logo.webp, jeelive-original.jpg, og-jeelive-1200x630.png share picture, icons).
 
 ## Proof
+- Independent testing agent iteration_343: no product bugs; Results solutions 66/66 at 1280 / 390 / 340 (agree, under review,
+  key flagged, none; API label + disclosure; report PDF 11 "Auto-generated step-by-step solution" blocks, no gpt-6-astra), public pages
+  + raw prerendered HTML clean, signed-in pages clean, Super Admin unchanged, guard fails when "AI" is put back (then restored).
+- Beyond the ask (found by that test, student-visible old brand): report PDF header "JEEMAINS.AI / RESULTS & …" -> "JEELIVE.AI / RESULTS & …",
+  its note "outside jeemains.ai access controls" -> "outside jeelive.ai…", download name jeemains-ai-results.pdf -> jeelive-results.pdf
+  (reports.py, jobs.py). Internal ids / storage paths with "jeemains" untouched.
+- Left as is (cosmetic, not from this change): on Results the yellow "key flagged" note sits close to the CONCEPT row.
 - tests/no_ai_word_check.py 5/5 (288 student / public files + the server texts; run before every publish).
 - tests/ui_no_ai_words1208.py 60/60: 17 public pages signed out + 10 student pages signed in + the series pop-up, on a 390 px phone and a
   laptop; reads visible words, tab title, Google line, share tags, alt / aria-label / title / placeholder.

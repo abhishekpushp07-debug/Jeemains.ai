@@ -979,3 +979,14 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Proof: matched_trial_iso1208 21/21; ui_matched_trial1208 14/14 (390 + desktop); Matched regressions iso246 84, intake266 53,
   pairs268 30, machine280 56, students290 42, held301 24 (all pass).
 
+
+
+## 2026-12-08 — no "AI" word on student / public screens (preview, not published)
+- Words only, 17 website files + 5 server files; brand JEELIVE.AI, logo, addresses, Super Admin, Content Studio unchanged. Machine-written
+  solutions say "Auto-generated" (honesty note kept); series identity "Astra"; "Score 200+ with AI" -> "Score 200+". Not "JEE experts"
+  (that would claim people wrote machine text). Full list: /app/memory/hc900/NO_AI_WORD.md. App note: docs/app_reply_no_ai/MESSAGE_FOR_APP.md.
+- Beyond the ask: student report PDF old brand "JEEMAINS.AI" -> "JEELIVE.AI", download name jeelive-results.pdf.
+- Proof: tests/no_ai_word_check.py 5/5 (guard, run before publish), ui_no_ai_words1208 60/60, testing agent iteration_343 (no bugs;
+  Results 66/66), regressions analysis_iso195 62, choice_iso229 91, misfire_iso240 115, high_chance_iso277 135. Before/after pictures:
+  /app/.screenshots/no_ai/.
+
