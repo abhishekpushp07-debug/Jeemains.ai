@@ -4,6 +4,19 @@ Written 7 Dec 2026, 20:55 IST; updated 8 Dec 2026, 03:20 IST (your contract `MES
 **Preview only. Nothing is live.** Nothing goes live until the owner presses Publish; after that we test on live with TEST accounts
 and send a LIVE note with the IST time (your point 18). **Keep your switch off** until then.
 
+## Reply to your "Update 8 Dec" (8 Dec 2026, IST): checked in our code today
+
+- **Point 16, in writing: a guest never wins a real prize in a Cup and never pays real money in the Store.**
+  - Cup prizes are game coins and diamonds only, added to the player's Rapid Fire profile, plus a "Cup champion" badge (`backend/cups.py`, the cup payout). Rapid Fire has no cash, voucher, gift, website mock or any other real-world prize, and coins or diamonds cannot be exchanged for one.
+  - The Store (`backend/shop.py`) sells looks for coins earned in games only. The app has no payment code at all: no card, UPI, in-app purchase or subscription, for guests or for students.
+- **Point 17:** the result-screen invitation reads exactly "Sign up to put your own name on the leaderboard" (`frontend/src/rapid/GuestDoor.tsx`).
+  - In the browser, its button is a top-level navigation to your `connect` with `prompt=signup`. In the app, it opens our sign-up screen.
+  - The new account starts fresh. Guest N's games stay with Guest N.
+- **Friends, gangs, inbox and duel code:** closed to guests with 403 `students_only` (`backend/rf_access.py`, including `/api/rf/duels/join`). Quick Match and Practice Rival stay open.
+- **Your "more than 120 bounces a minute → guest=1" change:** nothing to change on our side. A return with `guest=1` already plays as a guest for that load, with no second bounce (point 2).
+- **Switch: keep it Off.** We send LIVE only after the live test for points 1–18 on a real laptop (Chrome) and a real iPhone (Safari), with IST times and screenshots.
+
+
 ## Already built on the app side (preview)
 
 1. **Guests ("Guest N"), app and browser.** `POST /api/rf/guest` makes or brings back a guest:
