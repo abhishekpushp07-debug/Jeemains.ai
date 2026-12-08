@@ -995,3 +995,8 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Exam packs, free canonical cards, owner card viewer, owner-controlled database reading, paper cards, full-database matching (exam
   wall, one-AI option), automatic gated publication ("Naya Matched students ko", default Off) with removal/undo/tombstones, student
   page kind + section counts. Record /app/memory/hc900/MATCHED_ENGINE.md. Testing agent iteration_344: 100% backend + frontend.
+
+## 2026-12-08 (later): "Hataye hue" removed-matches log on the PREVIEW
+- One owner screen listing every removed match, whole question and whole paper with "Wapas lo"; read-only GET
+  /api/admin/matched/bank-removed. Tests: bank_removed_iso1208 12/12, ui_bank_removed1208 20/20, regressions green.
+

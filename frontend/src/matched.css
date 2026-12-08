@@ -15,6 +15,9 @@
 .bank-rows { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
 .bank-q { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:14px; font-size:14px; background:var(--surface-card); }
 .bank-q.is-chosen { border-color:var(--brand-text); }
+.bank-removed-h { font-size:14px; font-weight:800; margin:18px 0 8px; }
+[data-testid="bank-removed-log"] .bank-q button { display:inline-flex; align-items:center; gap:5px; flex-shrink:0; }
+[data-testid="bank-removed-log"] .bank-main { min-width:0; overflow-wrap:anywhere; flex:1; }
 .bank-no { font-weight:800; min-width:40px; }
 .bank-main { flex:1; min-width:0; }
 .bank-more { color:var(--text-muted); }

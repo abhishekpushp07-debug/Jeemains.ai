@@ -6,7 +6,7 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
-## Status — 2026-12-08: Matched engine Phase 1 (plan_ek_sawaal_ek_card.md, 8 pockets) built + tested on the PREVIEW, record /app/memory/hc900/MATCHED_ENGINE.md. New student exposure "Naya Matched students ko" starts Off. Paid database reading only when the owner presses it.
+## Status — 2026-12-08: Matched engine Phase 1 (plan_ek_sawaal_ek_card.md, 8 pockets) built + tested on the PREVIEW, record /app/memory/hc900/MATCHED_ENGINE.md. New student exposure "Naya Matched students ko" starts Off. Paid database reading only when the owner presses it. Added the same day: "Hataye hue" removed-matches log (owner screen with undo).
 
 
 ## ALWAYS ON (owner, 2026-12-01): skills in /app/memory/skills/ — read /app/memory/skills/HERE.md first; follow lean-context/SKILL.md in every task (code does the bulk work, the chat sees only results). Owner's Tribe bundle, 108/108 files verified.

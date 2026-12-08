@@ -16,6 +16,7 @@ from pymongo.errors import DuplicateKeyError
 from . import abhyaas as AB
 from . import bank_match as BM
 from . import bank_pick as P
+from . import bank_removed as BR
 from . import bank_view as BV
 from . import matched_pairs as MP
 from . import matched_publish as MPub
@@ -53,6 +54,7 @@ CONTRACTS = {'bank_api.yaad_view': ('owner_only_matched_yaad', 'normal', 'read')
              'bank_api.bank_list': ('owner_only_matched_bank', 'normal', 'read'),
              'bank_api.bank_shift': ('owner_only_matched_bank', 'normal', 'read'),
              'bank_api.bank_remove': ('owner_only_matched_bank', 'control', 'flag_audited'),
+             'bank_api.bank_removed': ('owner_only_matched_bank', 'normal', 'read'),
              'bank_api.bank_publish': ('owner_only_matched_bank', 'control', 'rebuild_snapshot_audited'),
              'bank_api.abhyaas_list': ('owner_only_matched_abhyaas', 'normal', 'read'),
              'bank_api.abhyaas_plan': ('owner_only_matched_abhyaas', 'normal', 'read'),
@@ -266,6 +268,12 @@ async def bank_remove(body: Remove, set_id: str = Path(pattern=SET), u=Depends(o
     await auto_round()
     return {'message': ('Hata diya; uski jagah koi aur nahi aayega.' if body.card != '*' else 'Is sawaal ke saare match hata diye.') if body.on else 'Wapas laga diya.',
             'matched': v['matched'], 'checks': v['checks']}
+
+
+@router.get('/bank-removed')
+async def bank_removed(u=Depends(owner)):
+    """"Hataye hue": everything the owner took off the students' page and has not put back, newest first (read only)."""
+    return await BR.log()
 
 
 @router.put('/bank/auto')

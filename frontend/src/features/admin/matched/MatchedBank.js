@@ -5,6 +5,7 @@ import {Check,X,Loader2,ArrowLeft} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post,put} from '../../../lib/api';
 import {ErrorBox} from '../../../components/Shared';
+import BankRemoved from './BankRemoved';
 
 export function Marks({checks}){
  return <ul className="bank-marks" data-testid="bank-checks">{checks.map(c=><li key={c.key} className={c.ok?'ok':'bad'} data-testid={'bank-check-'+c.key}>{c.ok?<Check size={14}/>:<X size={14}/>}{c.text}</li>)}</ul>;
@@ -54,14 +55,16 @@ function Auto({on,reload}){
 }
 
 export default function MatchedBank(){
- const [d,setD]=useState(null),[error,setError]=useState(''),[open,setOpen]=useState(null);
+ const [d,setD]=useState(null),[error,setError]=useState(''),[open,setOpen]=useState(null),[log,setLog]=useState(false);
  const load=useCallback(()=>api('/admin/matched/bank').then(x=>{setD(x);setError('');}).catch(e=>setError(e.message)),[]);
  useEffect(()=>{load();},[load]);
  if(open)return <Shift id={open} back={()=>{setOpen(null);load();}}/>;
+ if(log)return <BankRemoved back={()=>{setLog(false);load();}}/>;
  if(error&&!d)return <ErrorBox error={error} retry={load}/>;
  if(!d)return <p className="ch-muted"><Loader2 size={15} className="spin"/>Load ho raha hai…</p>;
  return <section data-testid="matched-bank"><h2 className="ch-h2">Matched · poore database se</h2>
   <Auto on={d.auto} reload={load}/>
+  <div className="mt-row" style={{margin:'0 0 10px'}}><button type="button" onClick={()=>setLog(true)} data-testid="bank-removed-open">Hataye hue dekho</button></div>
   {!d.shifts.length&&<p className="ch-muted" data-testid="bank-empty">Abhi koi asli paper ginti mein nahi (Real papers mein On kijiye).</p>}
   <ul className="mt-list">{d.shifts.map(s=><li key={s.set_id} className="ch-card" data-testid={'bank-shift-'+s.set_id}>
    <div className="mt-row"><b>{s.title}</b><span className="mt-badge">{s.read}/{s.asked} padhe · {s.checked}/{s.asked} jaanche</span>

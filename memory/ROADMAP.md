@@ -1,3 +1,6 @@
+## 2026-12-08 (later): "Hataye hue" removed-matches log DONE on the PREVIEW (record in /app/memory/hc900/MATCHED_ENGINE.md).
+
+
 ## 2026-12-08 (late night): Matched engine Phase 1, all 8 pockets built + tested on the PREVIEW (owner publishes). Record:
 /app/memory/hc900/MATCHED_ENGINE.md. Testing agent iteration_344 100%/100%. Next (owner): publish; press the paid 100-card sample in
 Matched › Yaad › database reading; review 10–20 cards; then the full run toward 20 Dec; turn "Naya Matched students ko" On when ready.

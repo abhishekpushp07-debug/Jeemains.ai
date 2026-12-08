@@ -24,6 +24,12 @@ Testing agent iteration_344: backend 100%, frontend 100%, all suites above + ban
 abhyaas1c4 32, abhyaas_adv_t1_1e 18, yaad_night1b4 19, yaad_cost1c1 17, yaad_limit1c2 26. Cosmetic notes: owner toasts stack under the
 sticky header (pre-existing), student tab pills touch the empty card (pre-existing).
 
+## Added 2026-12-08: "Hataye hue" (removed matches log)
+Matched › Poora database › "Hataye hue dekho": one owner screen (features/admin/matched/BankRemoved.js) listing every whole paper,
+whole question and match taken off and not put back, newest first, each with "Wapas lo" (existing doors: bank remove on=False, bank
+hide on=False). Read-only GET /api/admin/matched/bank-removed (tejas/bank_removed.py, owner only, newest 500). Tests:
+tests/bank_removed_iso1208.py 12/12, tests/ui_bank_removed1208.py 20/20 (340/390/laptop); bank_publish 20, bank327 29, bank_list1d1 23.
+
 ## Open (owner)
 - Paid sample of 100 cards with the chosen models; owner reviews 10–20; then the full run toward 20 Dec (a target, not measured).
 - Turning "Naya Matched students ko" On on live is the owner's choice after publish.
