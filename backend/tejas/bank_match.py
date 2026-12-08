@@ -52,11 +52,16 @@ def eligible(card, paper, start):
     return [x for x in card.get('locations') or [] if x.get('visible_from') and x['visible_from'] < start and x.get('set_id') != paper['_id']]
 
 
+def exam_of(paper):
+    """The exam pack of a real paper (every attempt paper so far is JEE Main)."""
+    return paper.get('exam') or 'jee-main'
+
+
 async def pool(subject, paper):
     start = shift_start(paper)
     out = []
-    async for c in cards.find({'subject': subject, 'gone': {'$ne': True}}, {'words': 1, 'numbers': 1, 'answer': 1, 'read': 1, 'locations': 1, 'text': 1,
-                                                                          'figure.text': 1, 'type': 1}):
+    async for c in cards.find({'subject': subject, 'gone': {'$ne': True}, 'exam': {'$in': [exam_of(paper), None]}},
+                              {'words': 1, 'numbers': 1, 'answer': 1, 'read': 1, 'locations': 1, 'text': 1, 'figure.text': 1, 'type': 1}):
         if eligible(c, paper, start):
             out.append(c)
     return out
@@ -80,11 +85,17 @@ async def touched(*paper_ids):
         await summaries.update_many({'_id': {'$in': ids}}, {'$inc': {'ver': 1}})
 
 
+def words_of(c):
+    """The question's words: for a card whose words are only a pointer to its picture, what the database reading copied from the picture."""
+    fig = (c.get('figure') or {}).get('text')
+    return fig if fig and (c.get('read') or {}).get('by') == 'db' else c.get('text') or fig
+
+
 def line(c):
     fp, read = (c.get('read') or {}).get('fingerprint') or {}, c.get('read') or {}
     fam = ((read.get('paths') or [{}])[0] or {}).get('family') or ''
     if not fp:
-        return ' | '.join([c['_id'], fam, 'unread: ' + A._text(c.get('text') or (c.get('figure') or {}).get('text'), 300)])
+        return ' | '.join([c['_id'], fam, 'unread: ' + A._text(words_of(c), 300)])
     return ' | '.join([c['_id'], fam, fp.get('F1', ''), fp.get('F2', '')[:160], fp.get('F4', ''), fp.get('F6', '')[:160], fp.get('F7', '')])
 
 
@@ -92,7 +103,7 @@ async def full(key):
     c = await cards.find_one({'_id': key}, {'text': 1, 'options': 1, 'read': 1, 'figure': 1, 'home': 1})
     q = await YR.home_question(c) if c else None
     sol = (q or {}).get('solution') if isinstance((q or {}).get('solution'), str) and (q or {}).get('solution_kind') != 'answer_key_only' else ''
-    return {'card_id': key, 'stem': A._text(c.get('text') or (c.get('figure') or {}).get('text'), 3000), 'options': c.get('options') or [],
+    return {'card_id': key, 'stem': A._text(words_of(c), 3000), 'options': c.get('options') if any(c.get('options') or []) else (c.get('figure') or {}).get('options') or [],
             'visual': (c.get('read') or {}).get('visual') or {'description': (c.get('figure') or {}).get('figure', '')}, 'solution': A._text(sol, 3000),
             'fingerprint': (c.get('read') or {}).get('fingerprint')}
 
@@ -147,7 +158,7 @@ async def deep(b, r, paper, box=None):
             except ValueError:
                 continue
     two, ask2 = {}, [k for k, v in one.items() if v['grade'] != 'E']
-    if ask2:
+    if ask2 and not paper.get('one_ai'):   # the owner's "Sirf ek AI se bhejo" for this paper: the second checker is not asked
         second, meta2 = await YR.ask('second', DEEP, json.dumps({'REAL': real, 'DATABASE': [fulls[k] for k in ask2]}, ensure_ascii=False))
         for item in second.get('pairs') or []:
             k = A._text((item or {}).get('card_id'), 30) if isinstance(item, dict) else ''
@@ -209,7 +220,7 @@ async def _run_real(b, papers):
 async def queue(new_only=False):
     """Every real question of a counted paper comes in; one whose read or whose Yaad changed since its last look is looked at again
     (only the new cards go to the AI). new_only: only questions never seen (the worker's check during a run)."""
-    papers = {p['_id']: p async for p in S.col('papers').find({'on': True}, {'origin': 1, 'date': 1, 'shift': 1, 'title': 1, 'questions': 1})}
+    papers = {p['_id']: p async for p in S.col('papers').find({'on': True}, {'origin': 1, 'date': 1, 'shift': 1, 'title': 1, 'questions': 1, 'one_ai': 1})}
     read = {}
     async for x in cards.aggregate([{'$match': {'read.state': 'done', 'gone': {'$ne': True}}}, {'$group': {'_id': '$subject', 'n': {'$sum': 1}}}]):
         read[x['_id']] = x['n']
@@ -261,7 +272,7 @@ async def drain():
             if b:
                 await run_real(b, papers)
             else:
-                c = await YR.next_card()
+                c = None if await db_reader() else await YR.next_card()   # the database reading reads the cards now (yaad_padhai)
                 if not c:
                     if not await queue_again(papers):
                         break
@@ -272,6 +283,8 @@ async def drain():
                 papers = await queue(new_only=True)   # a new exam paper goes ahead of the Yaad reads
             await S.renew('bank', token, 180)
         await settings.update_one({'_id': 'yaad'}, {'$set': {'last_run': now(), 'last_count': done}}, upsert=True)
+        from .bank_api import auto_round
+        await auto_round()   # "Naya Matched students ko": only when the owner has turned it On
     except A.Paused as e:
         await note(str(e))
     except astra.AstraUnavailable as e:
@@ -300,6 +313,11 @@ def kick():
         pass
 
 
+async def db_reader():
+    """True once the owner has used the database reading (Yaad › Database ki padhai): from then on this worker only matches shifts."""
+    return ((await settings.find_one({'_id': 'yaad'}, {'reader': 1})) or {}).get('reader') == 'db'
+
+
 async def resume():
     """The 15-minute upkeep (plan 1B.3): after a restart, Yaad reading and shift matching carry on where they stopped, but only while the
     owner's Yaad switch is On, work is left and no worker (here or on another server) holds the lease. Off = nothing. Never raises."""
@@ -310,7 +328,8 @@ async def resume():
         if lock and lock.get('until', 0) > now():
             return False
         ids = [p['_id'] async for p in S.col('papers').find({'on': True}, {'_id': 1})]
-        left = await reals.find_one({'paper': {'$in': ids}, 'stage': {'$in': ['queued', 'listed', 'shortlisted']}}, {'_id': 1}) or await YR.next_card()
+        left = await reals.find_one({'paper': {'$in': ids}, 'stage': {'$in': ['queued', 'listed', 'shortlisted']}}, {'_id': 1}) or (
+            None if await db_reader() else await YR.next_card())
         if not left and ids:   # a read real question the matcher has not taken in yet (a new paper, or one whose read finished meanwhile)
             read = await S.col('reals').count_documents({'paper': {'$in': ids}, 'read.paths.0': {'$exists': True}})
             left = read > await reals.count_documents({'paper': {'$in': ids}, 'stage': {'$ne': 'waiting'}})

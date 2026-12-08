@@ -5,6 +5,7 @@ import {Loader2,Play,Square,RefreshCw} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post,put} from '../../../lib/api';
 import {ErrorBox} from '../../../components/Shared';
+import YaadCards from './YaadCards';
 
 function Section({s}){
  const pct=s.cards?Math.round(100*s.read/s.cards):0;
@@ -39,7 +40,7 @@ export default function MatchedYaad(){
  if(!d)return <p className="ch-muted"><Loader2 size={15} className="spin"/>Load ho raha hai…</p>;
  return <section className="yaad" data-testid="matched-yaad">
   <div className="mt-row"><h2 className="ch-h2">Yaad · poore database ka ek card har sawaal</h2>
-   <button type="button" className="ch-btn" disabled={busy} onClick={()=>run('/admin/matched/yaad/switch',{on:!d.on})} data-testid="yaad-switch">{d.on?<><Square size={14}/>Roko</>:<><Play size={14}/>Padhai chalao</>}</button>
+   <button type="button" className="ch-btn" disabled={busy} onClick={()=>run('/admin/matched/yaad/switch',{on:!d.on})} data-testid="yaad-switch">{d.on?<><Square size={14}/>Roko</>:<><Play size={14}/>{d.reader==='db'?'Shift milan chalao':'Padhai chalao'}</>}</button>
    <button type="button" disabled={busy} onClick={()=>run('/admin/matched/yaad/sync',{},post)} data-testid="yaad-sync"><RefreshCw size={14}/>Taaza karo</button></div>
   <p className="ch-muted" data-testid="yaad-total">{d.read}/{d.cards} card padhe · {d.unread} baaki · {d.failed} ruke · padhne wala AI: {d.model}</p>
   {d.note&&<p className="mt-note" data-testid="yaad-note">{d.note}</p>}
@@ -49,5 +50,6 @@ export default function MatchedYaad(){
    {d.read>0?` Ab tak ~${(d.today.calls/Math.max(1,d.read)).toFixed(1)} call/card aaj.`:''}</p>
   <p className="ch-muted" data-testid="yaad-reals">Asli sawaal: {Object.entries(d.reals||{}).map(([k,n])=>`${k} ${n}`).join(' · ')||'abhi koi nahi'}</p>
   <Limits key={d.limits.low+'-'+d.limits.high+'-'+(d.cost?.a_day||'')} d={d} onSaved={load}/>
+  <YaadCards/>
  </section>;
 }

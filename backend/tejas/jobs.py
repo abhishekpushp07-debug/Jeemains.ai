@@ -460,6 +460,13 @@ async def maintain(stop, finalize, ensure_grade, archive_publication):
     except Exception:  # noqa: BLE001  fenced like the line above
         logging.getLogger(__name__).warning('Abhyaas could not be started again; the next run tries.', exc_info=True)
     try:
+        from .yaad_padhai import resume as yaad_db_on
+        await yaad_db_on()  # a database reading the owner started carries on after a stop for the daily limit (never starts one by itself)
+    except Exception:  # noqa: BLE001  fenced like the line above
+        logging.getLogger(__name__).warning('The Yaad database reading could not be started again; the next run tries.', exc_info=True)
+    from .bank_api import auto_round
+    await auto_round()  # "Naya Matched students ko": nothing at all while the owner keeps it Off (never raises)
+    try:
         from .t200_store import fill_tags
         run_later(fill_tags, seconds=0)  # beside this run: a Score 200 bank applied before 1 Dec gets its type / skill tags from its own DNA file, once (no AI)
     except Exception:  # noqa: BLE001  fenced like the line above

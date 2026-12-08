@@ -9,6 +9,13 @@ a.mx-card:hover { transform:translateY(-2px); border-color:#2f8f6f; color:var(--
 .mx-big small { font-size:14px; font-weight:600; color:var(--muted-ink,#667); }
 .mx-subjects { display:flex; gap:6px; flex-wrap:wrap; }
 .mx-sub { padding:2px 9px; border-radius:999px; font-size:12px; font-weight:800; background:hsl(var(--muted)); }
+.mx-origin { align-self:flex-start; display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.02em; border:1px solid currentColor; }
+.mx-origin.is-memory { color:#9a5b00; background:#fff6e5; }
+.mx-origin.is-nta { color:#0b6b3a; background:#e9f8ef; }
+.mx-hero .mx-origin { margin:4px 0 6px; }
+.mx-sections { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; margin:6px 0 0; }
+.mx-sections b { font-weight:800; }
+
 .mx-items { display:grid; gap:14px; }
 .mx-item { display:flex; flex-direction:column; gap:10px; margin:0; }
 .mx-line { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; }

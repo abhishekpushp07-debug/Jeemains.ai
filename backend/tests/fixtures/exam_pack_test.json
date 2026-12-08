@@ -1,0 +1,37 @@
+{
+  "id": "test-exam",
+  "version": 1,
+  "name": "TEST exam",
+  "subjects": ["TEST Alpha", "TEST Beta"],
+  "formats": {"choice4": {"options": "ABCD"}},
+  "shifts": ["TEST Morning"],
+  "sections": [{"id": "test_bank", "name": "TEST bank"}, {"id": "test_old", "name": "TEST old papers"}],
+  "chapters": {"families": [{"subject": "TEST Alpha", "family": "TEST rays", "topics": ["TEST mirrors"]}, {"subject": "TEST Beta", "family": "TEST cells", "topics": ["TEST walls"]}]},
+  "tags": {
+    "fields": [
+      {"id": "T1", "name": "Idea", "kind": "text", "words": 12, "required": true},
+      {"id": "T2", "name": "Shape", "kind": "choice", "choices": ["PLAIN", "PICTURE"]},
+      {"id": "T3", "name": "Route", "kind": "text", "words": 20}
+    ],
+    "max_chars": 120,
+    "match_words": ["T1", "T3"],
+    "writing_rules": "TEST rules"
+  },
+  "scores": {"scale": [0, 10], "difficulty": "hardness", "inputs": ["depth", "length"], "weights": [60, 40], "others": ["picture_need"]},
+  "levels": {"rule": "test-levels-2", "bands": [[4, "low", "Low"], [10, "high", "High"]]},
+  "grading": {
+    "rule": 7,
+    "fields": {"idea": 60, "route": 40},
+    "credit": {"SAME": 1.0, "CLOSE": 0.5, "DIFFERENT": 0.0},
+    "transfer": ["YES", "NO"],
+    "grades": [
+      {"id": "X", "when": {"all_same": true, "same_data": true, "transfer": ["YES"]}, "memory": "Y"},
+      {"id": "Y", "when": {"close": ["idea"], "score_min": 50}}
+    ],
+    "fallback": "N",
+    "ladder": ["X", "Y", "Z"],
+    "names": {"X": "TEST identical", "Y": "TEST near", "Z": "TEST family", "N": "TEST none"},
+    "defaults": {"aim": 3, "floor": 2, "gate": "Y", "last": "Z"},
+    "pool": {"text_top": 5, "family_bonus": 0.2, "keep": 8, "shortlist_max": 2}
+  }
+}

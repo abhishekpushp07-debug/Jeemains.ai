@@ -47,6 +47,26 @@
 .mt-table { width:100%; border-collapse:collapse; font-size:13.5px; margin:8px 0; }
 .mt-table th,.mt-table td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
 .mt-table th { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:hsl(var(--muted-foreground)); }
+.yc-browse { margin-top:14px; }
+.yc-filters { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.yc-filters select,.yc-search { min-height:38px; font-size:16px; border:1px solid var(--line); border-radius:8px; padding:4px 8px; background:transparent; color:inherit; }
+.yc-search { display:flex; align-items:center; gap:6px; flex:1 1 180px; min-width:0; }
+.yc-search input { border:0; outline:0; background:transparent; color:inherit; font-size:16px; width:100%; min-width:0; }
+.yc-list { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.yc-item { display:grid; gap:2px; width:100%; text-align:left; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:transparent; color:inherit; cursor:pointer; transition:background-color .15s; }
+.yc-item:hover,.yc-item.is-open { background:hsl(var(--muted)); }
+.yc-item-top { font-size:12.5px; }
+.yc-item-text { font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.yc-ok { color:hsl(142 60% 38%); } .yc-todo { color:hsl(32 90% 42%); }
+.yc-view { border:1px solid var(--line); border-radius:10px; padding:10px 12px; display:grid; gap:6px; min-width:0; overflow-wrap:anywhere; }
+.yc-text { white-space:pre-wrap; font-size:14px; margin:0; max-height:220px; overflow:auto; }
+.yc-opts { margin:0; padding-left:4px; list-style:none; font-size:13.5px; }
+.yc-kv { display:grid; grid-template-columns:150px minmax(0,1fr) 130px; gap:8px; font-size:13px; padding:4px 0; border-bottom:1px dashed var(--line); }
+.yc-k { color:hsl(var(--muted-foreground)); } .yc-from { font-size:12px; color:hsl(var(--muted-foreground)); }
+.yc-chip { display:inline-block; margin:0 6px 4px 0; padding:1px 6px; border:1px solid var(--line); border-radius:6px; font-size:12px; }
+.yc-h { font-size:13px; margin:6px 0 0; } .yc-locs { margin:0; padding-left:18px; font-size:13px; }
+@media (max-width:640px){ .yc-kv { grid-template-columns:minmax(0,1fr); gap:2px; } .yc-from:empty { display:none; } }
+
 .mt-table tr.is-gate td { background:hsl(var(--accent)); font-weight:800; }
 .mt-click tbody tr { cursor:pointer; transition:background-color .12s; }
 .mt-click tbody tr:hover { background:hsl(var(--muted)); }

@@ -27,9 +27,20 @@ export function Subjects({counts,testId}){
  return rows.length?<span className="mx-subjects" data-testid={testId}>{rows.map(([s,n])=><span key={s} className={'mx-sub is-'+s.toLowerCase()}>{SUBJECT_SHORT[s]||s} {n}</span>)}</span>:null;
 }
 
+const ORIGIN={memory:'Memory-based paper',nta:'Asli paper (NTA)'};
+export function Origin({origin,testId}){
+ return ORIGIN[origin]?<span className={'mx-origin is-'+origin} data-testid={testId}>{ORIGIN[origin]}</span>:null;
+}
+
+export function Sections({counts,testId}){
+ const rows=Object.entries(counts||{}).filter(([s,n])=>s&&n>0).sort((a,b)=>b[1]-a[1]);
+ return rows.length?<p className="mx-sections" data-testid={testId}>{rows.map(([s,n])=><span key={s}>{s} <b>{n}</b></span>)}</p>:null;
+}
+
 export function ShiftCard({s}){
  return <Link to={'/matched/'+s.id} className="ch-card mx-card" data-testid={'matched-shift-card-'+s.id}>
   <span className="mx-card-kicker">JEE MAIN {s.id.slice(0,4)}</span><b>{shiftName(s.id)}</b>
+  <Origin origin={s.origin} testId={'matched-shift-origin-'+s.id}/>
   <span className="mx-big" data-testid={'matched-shift-count-'+s.id}>{s.matched}{s.asked>=s.matched?<small> of {s.asked} matched</small>:<small> matched</small>}</span>
   <Subjects counts={s.subjects} testId={'matched-shift-subjects-'+s.id}/>
  </Link>;

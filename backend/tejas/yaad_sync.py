@@ -15,12 +15,13 @@ cards = db.tejas_yaad_cards
 IST = timezone(timedelta(hours=5, minutes=30))
 log = logging.getLogger(__name__)
 A_DAY = 600   # Yaad's own AI calls a day, inside Matched's daily allowance (the owner can change it)
+EXAM = 'jee-main'   # the exam pack of this database: a card is only ever compared with a paper of its own exam
 _LEFT = {'$eq': ['$read.state', 'unread']}
 SUMS = {'cards': {'$sum': 1}, 'read': {'$sum': {'$cond': [{'$eq': ['$read.state', 'done']}, 1, 0]}},
         'reused': {'$sum': {'$cond': [{'$eq': ['$read.reused', 'aits']}, 1, 0]}}, 'left': {'$sum': {'$cond': [_LEFT, 1, 0]}},
         'figures': {'$sum': {'$cond': [{'$and': [_LEFT, {'$eq': ['$pictures', True]}, {'$eq': [{'$ifNull': ['$figure', None]}, None]}]}, 1, 0]}}}
 SET_KINDS = {'chapter': 'Chapter-wise', 'pyq': 'PYQ', 'shift': 'PYQ', 'mock': 'Mocks'}
-SET_FIELDS = {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1, 'test_kind': 1, 'published_at': 1, 'start_at': 1, 'created_at': 1,
+SET_FIELDS = {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1, 'test_kind': 1, 'published_at': 1, 'start_at': 1, 'created_at': 1, 'attempt_origin': 1,
               'questions.id': 1, 'questions.number': 1, 'questions.subject': 1, 'questions.type': 1, 'questions.text': 1, 'questions.options': 1,
               'questions.answer': 1, 'questions.accepted_answers': 1, 'questions.disposition': 1, 'questions.topic': 1, 'questions.q_refs': 1}
 
@@ -38,7 +39,7 @@ async def from_sets(add):
     q = {'exam': 'JEE Main', 'status': 'published', 'archived': {'$ne': True}, 'test_kind': {'$in': list(SET_KINDS)}}
     async for s in db.tejas_sets.find(q, SET_FIELDS):
         title = s.get('display_title') or s.get('title') or ''
-        if hidden(title):
+        if hidden(title) or s.get('attempt_origin') == 'memory':   # a memory-based paper never joins the database (an NTA paper does, once published)
             continue
         section = 'AITS' if s['id'] in aits else SET_KINDS[s['test_kind']]
         seen = s.get('published_at') or s.get('start_at') or s.get('created_at')
@@ -106,7 +107,7 @@ async def sync():
     for yid, c in merged.items():
         content = {k: c[k] for k in ('subject', 'type', 'text', 'options', 'answer', 'chapter', 'pictures', 'words', 'numbers', 'home')}
         change = {'$set': {'locations': c['locations'], 'sections': c['sections'], 'visible_from': c['visible_from'], 'order': c['order'], 'gone': False,
-                           'updated_at': t}, '$setOnInsert': {**content, 'created_at': t}}
+                           'exam': EXAM, 'updated_at': t}, '$setOnInsert': {**content, 'created_at': t}}
         if yid in reused and have.get(yid) in (None, 'unread', 'failed'):
             change['$set']['read'] = reused[yid]
         elif yid not in have:

@@ -64,20 +64,25 @@ async def build(paper, rs, bs, ps, gone):
             if p.get('grade') not in P.LADDER:
                 continue   # the AI's "Not a match" is never shown; what the tags share still may be, by its own name
             checked.add(p['card'])
-            if (r['_id'], p['card']) in gone or not c or not eligible(c, paper, start):
+            if not c or not eligible(c, paper, start):
                 continue
             ms.append(match(p['card'], p['grade'], p.get('score'), r, c, start, paper,
-                            {'transfer': p.get('transfer'), 'agree': p.get('agree') or '', 'why': p.get('why') or '', 'by': 'ai'}))
+                            {'transfer': p.get('transfer'), 'agree': p.get('agree') or '', 'why': p.get('why') or '', 'by': 'ai',
+                             'removed': (r['_id'], p['card']) in gone}))
         for x in (bs.get(r['_id']) or {}).get('candidates') or []:
             c = cs.get(x['card'])
-            if x['card'] in checked or (r['_id'], x['card']) in gone or not c or not eligible(c, paper, start):
+            if x['card'] in checked or not c or not eligible(c, paper, start):
                 continue
             rung = BR.tag_rung((r.get('read') or {}).get('paths'), (c.get('read') or {}).get('paths'))
             if rung:
-                ms.append(match(x['card'], rung, x['score'] * 100, r, c, start, paper, {'transfer': None, 'agree': '', 'why': '', 'by': 'tags'}))
+                ms.append(match(x['card'], rung, x['score'] * 100, r, c, start, paper, {'transfer': None, 'agree': '', 'why': '', 'by': 'tags',
+                                                                                         'removed': (r['_id'], x['card']) in gone}))
         b = bs.get(r['_id']) or {}
+        near, all_gone = P.nearest(ms), (r['_id'], '*') in gone
+        # a match the owner took away leaves its place empty: the next one never moves up into it (pocket 7)
         rows.append({'real': r['_id'], 'number': r.get('number'), 'subject': r.get('subject'), 'stage': b.get('stage') or 'waiting',
-                     'read': bool((r.get('read') or {}).get('paths')), 'nearest': P.nearest(ms)})
+                     'read': bool((r.get('read') or {}).get('paths')), 'nearest': [] if all_gone else [m for m in near if not m['removed']],
+                     'removed': [m for m in near if m['removed']], 'all_removed': all_gone})
     best = [(x['real'], x['nearest'][0]) for x in rows if x['nearest']]
     pick = P.choose(best, low, high, gate)
     again = P.signature(P.choose(list(reversed(best)), low, high, gate)['chosen'])
@@ -88,7 +93,8 @@ async def build(paper, rs, bs, ps, gone):
     read = sum(1 for x in rows if x['read'])
     checked = sum(1 for x in rows if x['stage'] == 'done')
     marks = P.checks(asked, read, checked, pick, start, low, high, again)
+    stuck = sum(1 for x in rows if x['stage'] == 'failed')
     return {'set_id': paper['_id'], 'title': paper.get('title') or '', 'date': paper.get('date'), 'shift': paper.get('shift'), 'origin': paper.get('origin'),
             'asked': asked, 'read': read, 'checked': checked, 'matched': len(pick['chosen']), 'more_firm': len(pick['more_firm']), 'filled': pick['filled'],
             'red': pick['red'], 'checks': marks, 'green': all(m['ok'] for m in marks), 'rows': rows, 'limits': {'low': low, 'high': high, 'gate': gate},
-            'signature': P.signature(pick['chosen'])}
+            'signature': P.signature(pick['chosen']), 'stuck': stuck, 'one_ai': bool(paper.get('one_ai')), 'student_hidden': bool(paper.get('student_hidden'))}

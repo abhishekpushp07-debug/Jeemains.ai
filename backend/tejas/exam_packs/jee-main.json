@@ -1,0 +1,68 @@
+{
+  "id": "jee-main",
+  "version": 1,
+  "name": "JEE Main",
+  "subjects": ["Physics", "Chemistry", "Mathematics"],
+  "formats": {"mcq": {"options": "ABCD"}, "numerical": {}},
+  "shifts": ["Shift 1", "Shift 2"],
+  "sections": [
+    {"id": "aits", "name": "AITS"},
+    {"id": "pyq", "name": "PYQ"},
+    {"id": "high_chance", "name": "High Chance"},
+    {"id": "chapter_wise", "name": "Chapter-wise"},
+    {"id": "bloodline", "name": "Bloodline"},
+    {"id": "wing_fire", "name": "Wing Fire"},
+    {"id": "mocks", "name": "Mocks"}
+  ],
+  "chapters": {"source": "owner_engine_pack"},
+  "tags": {
+    "fields": [
+      {"id": "F1", "name": "Concept", "kind": "text", "words": 20, "required": true, "rule": "the exact idea tested, one line"},
+      {"id": "F2", "name": "Given situation", "kind": "text", "words": 40, "rule": "objects, set-up and conditions"},
+      {"id": "F3", "name": "Data form", "kind": "choice", "choices": ["NUMBERS", "SYMBOLS", "GRAPH", "FIGURE", "STRUCTURE", "TABLE", "TEXT_ONLY"]},
+      {"id": "F4", "name": "What is asked", "kind": "text", "words": 20, "rule": "the question sentence in plain words"},
+      {"id": "F5", "name": "Ask type", "kind": "choice", "choices": ["VALUE", "EXPRESSION", "COUNT", "IDENTIFY", "STATEMENTS", "ORDER", "MATCH", "GRAPH"]},
+      {"id": "F6", "name": "Solution route", "kind": "text", "words": 40, "rule": "2 to 6 step names in order"},
+      {"id": "F7", "name": "Decisive step", "kind": "text", "words": 30, "required": true, "rule": "the one step that unlocks the question"},
+      {"id": "F8", "name": "Key relations", "kind": "text", "words": 40, "rule": "formulas, laws, reactions or facts used, the main one first"},
+      {"id": "F9", "name": "Second idea", "kind": "text", "words": 15, "rule": "another chapter or concept that is really needed, or \"none\""},
+      {"id": "F10", "name": "Structure", "kind": "choice", "choices": ["STANDARD", "STATEMENT_PAIR", "ASSERTION_REASON", "MULTI_STATEMENT", "MATCH_LIST", "SEQUENCE_ORDER", "GRAPH_FIGURE", "PASSAGE_DATA"]}
+    ],
+    "max_chars": 400,
+    "match_words": ["F1", "F2", "F4", "F6", "F7", "F8", "F9"],
+    "writing_rules": "no numbers (\"a point between two parallel lines at given distances\", not \"at distances 6 and 3\"); name roles, not labels (\"the fixed charge\"); use the words of the topic list where they fit; English only and never the answer value; F7 holds one step."
+  },
+  "scores": {
+    "scale": [0, 100],
+    "difficulty": "difficulty",
+    "rubric": "difficulty-v1",
+    "inputs": ["concept_depth", "reasoning_load", "execution_load", "recall_demand", "interpretation", "trap_risk"],
+    "weights": [25, 24, 21, 10, 10, 10],
+    "others": ["numerical_emphasis", "graph_presence", "visual_presence", "graph_reasoning", "directness", "time_demand", "shortcut_value",
+               "chapter_integration", "historical_chapter_significance", "internal_repeat_strength", "precision_and_constraints", "numerical_entry",
+               "taxonomy_evidence", "printed_key_alignment", "search_evidence_completeness"]
+  },
+  "levels": {
+    "rule": "levels-4-v1",
+    "bands": [[37, "easy", "Easy"], [50, "medium", "Medium"], [59, "hard", "Hard"], [100, "extremely_hard", "Extremely hard"]]
+  },
+  "grading": {
+    "rule": 1,
+    "fields": {"concept": 20, "given": 20, "asked": 15, "method": 20, "decisive_step": 15, "relations": 5, "structure": 5},
+    "credit": {"SAME": 1.0, "CLOSE": 0.5, "SWAPPED": 0.6666666666666666, "DIFFERENT": 0.0},
+    "swappable": ["asked"],
+    "transfer": ["DIRECT", "ONE_STEP", "NO"],
+    "grades": [
+      {"id": "A", "when": {"all_same": true, "same_data": true, "transfer": ["DIRECT"]}, "memory": "B"},
+      {"id": "B", "when": {"same": ["concept", "given", "asked", "method", "decisive_step"], "score_min": 90, "transfer": ["DIRECT"]}},
+      {"id": "C1", "when": {"same": ["concept", "given", "decisive_step"], "not_different": ["asked"], "close": ["method"], "score_min": 80, "transfer": ["DIRECT", "ONE_STEP"]}},
+      {"id": "C2", "when": {"close": ["concept", "method", "decisive_step"], "one_same_of": ["method", "decisive_step"], "not_different": ["asked"], "score_min": 60, "transfer": ["DIRECT", "ONE_STEP"]}},
+      {"id": "D", "when": {"close": ["concept"]}}
+    ],
+    "fallback": "E",
+    "ladder": ["A", "B", "C1", "C2", "D", "S", "T", "F"],
+    "names": {"A": "Same question", "B": "Twin", "C1": "Mirror", "C2": "Close variant", "D": "Same concept", "S": "Same subtopic", "T": "Same topic", "F": "Same chapter", "E": "Not a match"},
+    "defaults": {"aim": 45, "floor": 40, "gate": "C2", "last": "F"},
+    "pool": {"text_top": 20, "family_bonus": 0.12, "keep": 40, "shortlist_max": 5}
+  }
+}

@@ -5,7 +5,7 @@ import {ArrowLeft,Loader2} from 'lucide-react';
 import {usePageTitle} from '../lib/pageMeta';
 import {useAuth} from '../lib/auth';
 import {shiftName,useMatchedList,useShift} from '../lib/matched';
-import {MockCard,QuestionBlock,ShiftCard} from '../components/matched/MatchedParts';
+import {MockCard,Origin,QuestionBlock,Sections,ShiftCard} from '../components/matched/MatchedParts';
 import {ErrorBox} from '../components/Shared';
 import '../choice.css';
 import '../matched-student.css';
@@ -29,7 +29,9 @@ function ShiftPage({sid,user}){
  return <>
   <Link className="breadcrumb" to="/matched" data-testid="matched-back"><ArrowLeft size={15}/>Matched</Link>
   <header className="ch-hero mx-hero"><span className="ch-kicker">JEE MAIN · MATCHED</span><h1>{shiftName(sid)}</h1>
+   {d&&<Origin origin={d.origin} testId="matched-origin"/>}
    {d&&<p data-testid="matched-shift-summary">{d.headline?d.headline+'.':<>{d.items.length}{d.asked>=d.items.length?` of ${d.asked}`:''} sawaal hamare All India Test Series mein pehle aa chuke the.</>}</p>}
+   {d&&<Sections counts={d.sections} testId="matched-sections"/>}
    {d?.paper_id&&(user?<Link className="ch-btn mx-light" to={'/sets/'+d.paper_id} state={{returnTo:'/matched/'+sid}} data-testid="matched-attempt-all">Attempt all matched</Link>
     :<Link className="ch-btn mx-light" to="/login" data-testid="matched-attempt-login">Free account banao, phir attempt karo</Link>)}</header>
   {d===undefined&&<p className="ch-muted"><Loader2 size={15} className="spin"/>Load ho raha hai…</p>}
