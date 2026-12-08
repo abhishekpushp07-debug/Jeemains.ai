@@ -990,3 +990,8 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
   Results 66/66), regressions analysis_iso195 62, choice_iso229 91, misfire_iso240 115, high_chance_iso277 135. Before/after pictures:
   /app/.screenshots/no_ai/.
 
+
+## 2026-12-08 (late night): Matched engine Phase 1 (8 pockets) on the PREVIEW
+- Exam packs, free canonical cards, owner card viewer, owner-controlled database reading, paper cards, full-database matching (exam
+  wall, one-AI option), automatic gated publication ("Naya Matched students ko", default Off) with removal/undo/tombstones, student
+  page kind + section counts. Record /app/memory/hc900/MATCHED_ENGINE.md. Testing agent iteration_344: 100% backend + frontend.

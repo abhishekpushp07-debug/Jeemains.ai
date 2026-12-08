@@ -39,7 +39,7 @@ function Shift({id,back}){
    onClick={()=>act(`/admin/matched/bank/${id}/publish`,{red_ok:v.red})} data-testid="bank-publish">{v.red?'Laal ke saath publish':'Publish'}</button>
    {v.stuck>0&&v.checks.filter(c=>!c.ok).every(c=>c.key==='read')&&<button type="button" disabled={busy} onClick={()=>act(`/admin/matched/bank/${id}/publish`,{red_ok:false,skip_stuck:true})} data-testid="bank-publish-skip">Ruke sawaal ({v.stuck}) chhod kar bhejo</button>}
    {v.more_firm>0&&<span className="ch-muted">{v.more_firm} aur bhi pakke the (seema {v.limits.high})</span>}</div>
-  <div className="mt-row"><button type="button" disabled={busy} onClick={()=>act(`/admin/matched/bank/${id}/hide`,{on:!v.student_hidden})} data-testid="bank-hide">{v.student_hidden?'Paper students ko wapas do':'Poora paper students se hatao'}</button>
+  <div className="mt-row" style={{margin:'8px 0 12px'}}><button type="button" disabled={busy} onClick={()=>act(`/admin/matched/bank/${id}/hide`,{on:!v.student_hidden})} data-testid="bank-hide">{v.student_hidden?'Paper students ko wapas do':'Poora paper students se hatao'}</button>
    <button type="button" disabled={busy} onClick={()=>act(`/admin/matched/bank/${id}/one-ai`,{on:!v.one_ai})} data-testid="bank-one-ai">{v.one_ai?'Dono AI se jaancho':'Sirf ek AI se bhejo'}</button>
    {v.student_hidden&&<span className="mt-badge" data-testid="bank-hidden-badge">Students se hataya hua</span>}</div>
   <ul className="bank-rows">{v.rows.map(x=><Row key={x.real} x={x} remove={(x2,m,on)=>act(`/admin/matched/bank/${id}/remove`,{real:x2.real,card:m.card,on})}/>)}</ul>

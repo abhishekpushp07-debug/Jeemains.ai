@@ -1,3 +1,8 @@
+## 2026-12-08 (late night): Matched engine Phase 1, all 8 pockets built + tested on the PREVIEW (owner publishes). Record:
+/app/memory/hc900/MATCHED_ENGINE.md. Testing agent iteration_344 100%/100%. Next (owner): publish; press the paid 100-card sample in
+Matched › Yaad › database reading; review 10–20 cards; then the full run toward 20 Dec; turn "Naya Matched students ko" On when ready.
+
+
 ## 2026-12-08 (night, later): owner's plan.md = no "AI" word on student / public screens. DONE on the PREVIEW (owner publishes).
 Record + change list: /app/memory/hc900/NO_AI_WORD.md. Not "JEE experts" (would claim people wrote machine text): "Auto-generated" /
 "Astra". Guard: `python3 tests/no_ai_word_check.py` before every publish. App note: docs/app_reply_no_ai/MESSAGE_FOR_APP.md (Save to
