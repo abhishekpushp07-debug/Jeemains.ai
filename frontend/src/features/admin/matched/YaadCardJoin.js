@@ -14,7 +14,7 @@ function Copy({x,onSplit,busy}){
 function Form({d,yid,done}){
  const [other,setOther]=useState(''),[kind,setKind]=useState('language'),[peek,setPeek]=useState(null),[busy,setBusy]=useState(false);
  const id=other.trim();
- const look=async()=>{setBusy(true);try{setPeek(await api('/admin/matched/yaad/cards/'+id));}catch(e){toast.error(e.message);}finally{setBusy(false);}};
+ const look=async()=>{setBusy(true);try{setPeek(await api(`/admin/matched/yaad/cards/${id}/brief`));}catch(e){toast.error(e.message);}finally{setBusy(false);}};
  const join=async()=>{setBusy(true);try{const r=await post(`/admin/matched/yaad/cards/${yid}/join`,{other:id,kind});toast.success(r.message);setOther('');setPeek(null);done(r);}catch(e){toast.error(e.message);}finally{setBusy(false);}};
  return <div className="yj-form" data-testid="yaad-join-form">
   <label className="yj-field">Doosre card ki Yaad id<input value={other} maxLength={21} onChange={e=>{setOther(e.target.value);setPeek(null);}} placeholder="Y…" data-testid="yaad-join-other"/></label>

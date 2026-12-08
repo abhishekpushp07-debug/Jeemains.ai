@@ -1,3 +1,16 @@
+## 2026-12-09: AITS hub start + Matched Phase 2 and Phase 3 on the PREVIEW (owner publishes; not during a live AITS window)
+- AITS: homepage card "Start" -> inner hub; hub "Start" -> StartSheet pop-up -> the existing checked start (components/series/StartSheet.js).
+  RankTrend.js (one /my-days request), SeriesShare.js (rank + streak message with the student's own Mission link). Walk 67/67, hub 24/24.
+- Phase 2: one_solution.py ("Sirf mera hal dikhao", Off; AI text kept, answer-key crops are not a worked solution; 31/31),
+  card_student.py + YaadStudents.js ("AI wale level aur tags students ko", Off; no student screen reads card level/tags yet; 18/18),
+  card Badlo / card Excel (25/25). 340 px fix: the card-sheet file input no longer pushes the page sideways.
+- Phase 3: exam_packs/neet-ug.json (Physics, Chemistry, Botany, Zoology; MCQ; 82 NCERT chapters) and bitsat.json (+ English
+  Proficiency, Logical Reasoning; MCQ; 50 units); exam_cards.py (own store tejas_exam_cards, "Card banao" per exam from published live
+  tests incl. chapter books with no kind, no AI, never deletes, reading "waiting"); bank_match.pool: an old card with no exam is JEE only;
+  card_join.py + yaad_sync.joined() ("Ek sawaal, do bhasha": join / Alag karo, any exam, chain guard, survives Card banao);
+  MatchedExams.js (Matched › Exams), ExamCards.js, YaadCardJoin.js. Tests exam_cards_iso1209 52/52, ui_exam_join1209 38/38.
+
+
 ## 2026-12-06: Contact page on the PREVIEW (owner publishes)
 - /contact: card with Abhishek Pushp (Owner, JEELIVE.AI), KKT 07 Tech Private Limited, email witcircle07@gmail.com (mailto + Copy).
   No mobile number anywhere (owner: "Mobile number hta do"). Footer "Contact us" + account menu "Contact us"; Android (switch On) keeps

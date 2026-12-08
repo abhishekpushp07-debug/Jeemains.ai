@@ -100,6 +100,8 @@
 .ex-more svg { transition:transform .15s; flex:none; } .ex-more svg.is-open { transform:rotate(180deg); }
 .ex-chapters { display:grid; gap:8px; } .ex-chapters p { margin:2px 0 0; font-size:13px; }
 .ex-small { font-size:12px; }
+.ex-cards { display:grid; gap:8px; min-width:0; }
+.ex-more span { min-width:0; }
 
 
 .mt-table tr.is-gate td { background:hsl(var(--accent)); font-weight:800; }

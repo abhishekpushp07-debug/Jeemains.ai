@@ -42,6 +42,9 @@ async def main():
         check(f'6. {p.name}: level rules and grading read as JEE Main today', p.bands == jee.bands and p.ladder == jee.ladder and p.inputs == jee.inputs)
 
     same = 'A ball is thrown up with speed u; find the greatest height it reaches.'
+    hindi = 'Ek gend ko u veg se upar phenka jata hai; adhiktam oonchai gyat kijiye.'
+    book = test('TEST_b6', 'BITSAT', 'Equilibrium', [q('b6q1', 'Chemistry', 'A chapter-book question on Le Chatelier.', 'C')], chapter_book_id='TEST_book')
+    book.pop('test_kind')
     await DB.tejas_sets.insert_many([
         test('TEST_b1', 'BITSAT', 'BITSAT Full Mock 01', [q('b1q1', 'Physics', same), q('b1q2', 'English Proficiency', 'Pick the synonym of brisk.', 'A'),
                                                           q('b1q3', 'Physics', 'Numerical one', '4', 'integer'), q('b1q4', 'Biology', 'Not a BITSAT subject')]),
@@ -50,15 +53,18 @@ async def main():
         test('TEST_b4', 'BITSAT', 'Old mock', [q('b4q1', 'Physics', 'library test')], archived=True),
         test('TEST_b5', 'BITSAT', 'Memory mock', [q('b5q1', 'Physics', 'memory test')], attempt_origin='memory'),
         test('TEST_j1', 'JEE Main', 'JEE Mock 01', [q('j1q1', 'Physics', same)]),
+        book, test('TEST_b7', 'BITSAT', 'BITSAT Full Mock 03 Hindi', [q('b7q1', 'Physics', hindi)]),
     ])
     jee_before = await DB.tejas_yaad_cards.count_documents({})
     row = await X.build('bitsat')
     cs = [c async for c in DB.tejas_exam_cards.find({'exam': 'bitsat'})]
-    check('7. BITSAT: one card per question across both mocks (2 cards)', row['database']['cards'] == 2 and len(cs) == 2, row['database'])
-    phys = next((c for c in cs if c['subject'] == 'Physics'), {})
+    check('7. BITSAT: one card per question across both mocks (4 cards)', row['database']['cards'] == 4 and len(cs) == 4, row['database'])
+    phys = next((c for c in cs if c['subject'] == 'Physics' and c['text'] == same), {})
     check('8. the shared question has both mock places', sorted(x['set_id'] for x in phys.get('locations', [])) == ['TEST_b1', 'TEST_b2'], phys.get('locations'))
-    check('9. no TEST, Library or memory test, no numerical, no subject outside the pack', row['skipped'] == 2
+    check('9. no TEST, Library or memory test; numerical and subjects outside the pack left out, each counted once', row['skipped'] == {'subject': 1, 'type': 1}
           and not any(x['set_id'] in ('TEST_b3', 'TEST_b4', 'TEST_b5') for c in cs for x in c['locations']), row['skipped'])
+    chem = next((c for c in cs if c['subject'] == 'Chemistry'), {})
+    check('9b. a chapter-book test with no kind comes in as Chapter-wise', chem.get('sections') == ['Chapter-wise'], chem.get('sections'))
     check('10. reading waits (no AI) and the section is the pack\'s', phys.get('read') == {'state': 'waiting'} and phys.get('sections') == ['Mocks'])
     check('11. the JEE cards are not touched', await DB.tejas_yaad_cards.count_documents({}) == jee_before)
     check('12. the same text in JEE and BITSAT is two different cards', phys['_id'] != Y.yaad_id(q('x', 'Physics', same), 'Physics') and phys['_id'].startswith('Y') and len(phys['_id']) == 21)
@@ -80,12 +86,12 @@ async def main():
     check('17. a BITSAT or NEET paper never does', await BM.pool('Physics', {**paper, 'exam': 'bitsat'}) == [] and await BM.pool('Physics', {**paper, 'exam': 'neet-ug'}) == [])
     await DB.tejas_yaad_cards.delete_one({'_id': 'Y' + '0' * 20})
 
-    hindi = 'Ek gend ko u veg se upar phenka jata hai; adhiktam oonchai gyat kijiye.'
-    await DB.tejas_sets.insert_many([test('TEST_j2', 'JEE Main', 'JEE Mock 02 Hindi', [q('j2q1', 'Physics', hindi)]),
+    hindi_jee = 'Ek gend ko u veg se upar phenka jata hai; adhiktam oonchai gyat karo.'
+    await DB.tejas_sets.insert_many([test('TEST_j2', 'JEE Main', 'JEE Mock 02 Hindi', [q('j2q1', 'Physics', hindi_jee)]),
                                      test('TEST_j3', 'JEE Main', 'JEE Mock 03', [q('j3q1', 'Physics', 'Different answer question', 'C'),
                                                                                  q('j3q2', 'Chemistry', 'A chemistry one')])])
     await YS.sync()
-    a, b = Y.yaad_id(q('', 'Physics', same), 'Physics'), Y.yaad_id(q('', 'Physics', hindi), 'Physics')
+    a, b = Y.yaad_id(q('', 'Physics', same), 'Physics'), Y.yaad_id(q('', 'Physics', hindi_jee), 'Physics')
     c_ans, c_chem = Y.yaad_id(q('', 'Physics', 'Different answer question', 'C'), 'Physics'), Y.yaad_id(q('', 'Chemistry', 'A chemistry one'), 'Chemistry')
     check('18. before the join: English and Hindi copies are two cards', bool(await DB.tejas_yaad_cards.find_one({'_id': a})) and bool(await DB.tejas_yaad_cards.find_one({'_id': b})))
 
@@ -98,7 +104,7 @@ async def main():
         check(f'19. {who} cannot use exams or joins', all(r.status_code == code for r in rs), [r.status_code for r in rs])
     r = await own.get('/api/admin/matched/exams')
     d = {x['id']: x for x in r.json().get('exams', [])} if r.status_code == 200 else {}
-    check('20. owner: exams screen shows each pack with its own database', r.status_code == 200 and d.get('bitsat', {}).get('database', {}).get('cards') == 1
+    check('20. owner: exams screen shows each pack with its own database', r.status_code == 200 and d.get('bitsat', {}).get('database', {}).get('cards') == 3
           and d.get('neet-ug', {}).get('database', {}).get('cards') == 0 and d.get('jee-main', {}).get('own_store') is False
           and len(d.get('neet-ug', {}).get('chapters', {}).get('Botany', [])) > 10, {k: v.get('database') for k, v in d.items()})
     r = await own.post('/api/admin/matched/exams/unknown-exam/cards', json={})
@@ -117,7 +123,7 @@ async def main():
     r = await own.post(base + '/join', json={'other': b, 'kind': 'language'})
     ca, cb = await DB.tejas_yaad_cards.find_one({'_id': a}), await DB.tejas_yaad_cards.find_one({'_id': b})
     check('24. joined: the Hindi copy\'s place is on the English card', r.status_code == 200 and sorted(x['set_id'] for x in ca['locations']) == ['TEST_j1', 'TEST_j2'], r.text[:200])
-    check('25. the copy keeps its text and reading, no places, never deleted', cb and cb['gone'] is True and cb['locations'] == [] and cb['text'] == hindi)
+    check('25. the copy keeps its text and reading, no places, never deleted', cb and cb['gone'] is True and cb['locations'] == [] and cb['text'] == hindi_jee)
     check('26. the join screen lists the copy', [x['id'] for x in r.json().get('copies', [])] == [b] and r.json()['copies'][0]['name'] == 'Doosri bhasha')
     v = (await own.get(f'/api/admin/matched/yaad/cards/{b}/joins')).json()
     check('27. the copy says where it lives', (v.get('into') or {}).get('id') == a, v)
@@ -142,6 +148,28 @@ async def main():
     check('34. it can be joined again after undo', r.status_code == 200 and len((await DB.tejas_yaad_cards.find_one({'_id': a}))['locations']) == 2, r.text[:160])
     n = {k: await DB.tejas_audits.count_documents({'action': k}) for k in ('Matched card joined', 'Matched card unjoined', 'Matched exam cards built')}
     check('35. every join, undo and exam build is audited', n == {'Matched card joined': 2, 'Matched card unjoined': 1, 'Matched exam cards built': 0}, n)
+
+    bp = phys['_id']
+    bh = next(c['_id'] for c in cs if c['text'] == hindi)
+    r = await own.get(f'/api/admin/matched/exams/bitsat/cards?q=gend')
+    check('36. BITSAT card list finds the Hindi copy by a word', r.status_code == 200 and [x['id'] for x in r.json()['rows']] == [bh], r.text[:200])
+    r = await own.get(f'/api/admin/matched/exams/bitsat/cards?q={bp}')
+    check('37. ... and a card by its id; JEE Main has no list here', [x['id'] for x in r.json()['rows']] == [bp]
+          and (await own.get('/api/admin/matched/exams/jee-main/cards')).status_code == 404)
+    r = await own.get(f'/api/admin/matched/yaad/cards/{bh}/brief')
+    check('38. brief of a BITSAT card (to look at before "Jodo")', r.status_code == 200 and r.json()['exam'] == 'bitsat' and r.json()['text'] == hindi, r.text[:200])
+    r = await own.post(f'/api/admin/matched/yaad/cards/{a}/join', json={'other': bh, 'kind': 'language'})
+    check('39. a BITSAT card cannot join a JEE card', r.status_code == 409 and 'exam' in r.text, r.text[:160])
+    r = await own.post(f'/api/admin/matched/yaad/cards/{bp}/join', json={'other': bh, 'kind': 'language'})
+    p1 = await DB.tejas_exam_cards.find_one({'_id': bp})
+    check('40. BITSAT: the Hindi copy joins, its place moves', r.status_code == 200 and sorted(x['set_id'] for x in p1['locations']) == ['TEST_b2', 'TEST_b7'], r.text[:200])
+    await X.build('bitsat')
+    p1, h1 = await DB.tejas_exam_cards.find_one({'_id': bp}), await DB.tejas_exam_cards.find_one({'_id': bh})
+    check('41. a BITSAT rebuild keeps the join', len(p1['locations']) == 2 and h1['gone'] is True and h1['text'] == hindi)
+    check('42. the JEE cards were never written by BITSAT joins', await DB.tejas_yaad_cards.count_documents({'_id': {'$in': [bp, bh]}}) == 0)
+    r = await own.post(f'/api/admin/matched/yaad/cards/{bp}/unjoin', json={'other': bh})
+    h1 = await DB.tejas_exam_cards.find_one({'_id': bh})
+    check('43. BITSAT "Alag karo" gives the copy its place back', r.status_code == 200 and h1['gone'] is False and [x['set_id'] for x in h1['locations']] == ['TEST_b7'], r.text[:200])
 
     ok = sum(1 for x in RESULTS if x[1])
     print(f'TOTAL {len(RESULTS)} PASS {ok} FAIL {len(RESULTS) - ok}')

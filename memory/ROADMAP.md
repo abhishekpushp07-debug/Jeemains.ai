@@ -1,3 +1,10 @@
+## 2026-12-09: plan.md Phases 1-3 built on the PREVIEW. Open:
+- Publish after the day's AITS window (not during a live mock); then a read-only production check.
+- NEET UG / BITSAT readers (AI) are not built: their cards stay "waiting"; preview BITSAT tests are all in the Library (0 cards there).
+- "NEET Live ki website aur app par yahi engine": NEET Live is a separate product, not in this repo; the packs are ready to copy.
+- Owner: paid 100-card sample + 10-20 review, then full run toward 20 Dec (target, not measured). Older open items unchanged below.
+
+
 ## 2026-12-08 (later): "Hataye hue" removed-matches log DONE on the PREVIEW (record in /app/memory/hc900/MATCHED_ENGINE.md).
 
 

@@ -30,6 +30,19 @@ whole question and match taken off and not put back, newest first, each with "Wa
 hide on=False). Read-only GET /api/admin/matched/bank-removed (tejas/bank_removed.py, owner only, newest 500). Tests:
 tests/bank_removed_iso1208.py 12/12, tests/ui_bank_removed1208.py 20/20 (340/390/laptop); bank_publish 20, bank327 29, bank_list1d1 23.
 
+## Added 2026-12-09: plan.md Phase 2 and Phase 3
+- Phase 2: card Badlo (owner > sheet > AI > site), card Excel out/in (check, then Lagao), per-upload "AI se padhwayein" estimate,
+  "Sirf mera hal dikhao" (one_solution.py, Off), "AI wale level aur tags students ko" (card_student.py, Off; the gate for any future
+  student surface; none reads card fields today).
+- Phase 3: packs neet-ug.json / bitsat.json (same tag, score, level and grading rules as JEE Main today); own database tejas_exam_cards
+  (exam_cards.py; JEE stays in tejas_yaad_cards, untouched); a non-JEE paper never sees an old card with no exam (bank_match.pool);
+  "Ek sawaal, do bhasha" (card_join.py, tejas_yaad_joins: the copy keeps everything, its places move, yaad_sync.joined() keeps it on
+  every Card banao, Alag karo undoes). Owner screens: Matched › Exams, card view "Ek sawaal, do bhasha".
+- Not built: NEET/BITSAT AI reading and matching (cards wait); NEET Live site/app is another product.
+- Evidence: exam_cards_iso1209 52/52, ui_exam_join1209 38/38 (340/390/laptop), card_phase2 25/25, ui_card_phase2 35/35,
+  one_solution 31/31, card_student 18/18, exam_pack_check 27/27, yaad_fill 40/40, bank_engine 12/12; testing agent iteration 345.
+
+
 ## Open (owner)
 - Paid sample of 100 cards with the chosen models; owner reviews 10–20; then the full run toward 20 Dec (a target, not measured).
 - Turning "Naya Matched students ko" On on live is the owner's choice after publish.

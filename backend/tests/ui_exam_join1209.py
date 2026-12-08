@@ -38,11 +38,12 @@ def mongo():
 async def seed():
     await mongo().tejas_sets.insert_many([test('TEST_J1', 'JEE Main', 'QA JEE Mock English', [q('TEST_J1-q1', 'Physics', EN)]),
                                           test('TEST_J2', 'JEE Main', 'QA JEE Mock Hindi', [q('TEST_J2-q1', 'Physics', HI)]),
-                                          test('TEST_B1', 'BITSAT', 'QA BITSAT Mock', [q('TEST_B1-q1', 'Physics', EN), q('TEST_B1-q2', 'English Proficiency', 'QA pick the synonym of brisk.')])])
+                                          test('TEST_B1', 'BITSAT', 'QA BITSAT Mock', [q('TEST_B1-q1', 'Physics', EN), q('TEST_B1-q2', 'English Proficiency', 'QA pick the synonym of brisk.')]),
+                                          test('TEST_B2', 'BITSAT', 'QA BITSAT Mock Hindi', [q('TEST_B2-q1', 'Physics', HI)])])
 
 
-async def ids():
-    cs = {c['text'][:8]: c['_id'] async for c in mongo().tejas_yaad_cards.find({}, {'text': 1})}
+async def ids(store='tejas_yaad_cards'):
+    cs = {c['text'][:8]: c['_id'] async for c in mongo()[store].find({}, {'text': 1})}
     return cs.get('QA Engli'), cs.get('QA Hindi')
 
 
@@ -51,8 +52,16 @@ async def locs(page):
 
 
 async def exams(page, name, i):
+    errs = []
+    page.on('pageerror', lambda e: errs.append(str(e)[:400]))
+    page.on('console', lambda m: errs.append(m.text[:400]) if m.type == 'error' else None)
     await page.goto(BASE + '/super-admin/matched?tab=exams', wait_until='domcontentloaded')
-    await page.get_by_test_id('matched-exams').wait_for(timeout=45000)
+    try:
+        await page.get_by_test_id('matched-exams').wait_for(timeout=45000)
+    except Exception:
+        await page.screenshot(path='/root/p2/exam_dbg.png')
+        print('DEBUG', page.url, (await page.locator('body').inner_text())[:300], errs)
+        raise
     names = [await page.get_by_test_id(f'exam-{e}-name').inner_text() for e in ('jee-main', 'neet-ug', 'bitsat')]
     say(f'{name}: Exams shows JEE Main, NEET UG and BITSAT', names == ['JEE Main', 'NEET UG', 'BITSAT'], names)
     sub = await page.get_by_test_id('exam-neet-ug-subjects').inner_text()
@@ -60,9 +69,9 @@ async def exams(page, name, i):
     if i == 0:
         say(f'{name}: BITSAT has no cards before "Card banao"', (await page.get_by_test_id('exam-bitsat-cards').inner_text()).startswith('0 card'))
         await page.get_by_test_id('exam-bitsat-build').click()
-        await page.wait_for_function("() => (document.querySelector('[data-testid=exam-bitsat-cards]')?.textContent || '').startsWith('2 card')", timeout=30000)
+        await page.wait_for_function("() => (document.querySelector('[data-testid=exam-bitsat-cards]')?.textContent || '').startsWith('3 card')", timeout=30000)
     c = await page.get_by_test_id('exam-bitsat-cards').inner_text()
-    say(f'{name}: BITSAT has its own 2 cards (Mocks 2)', c.startswith('2 card') and 'Mocks 2' in c, c)
+    say(f'{name}: BITSAT has its own 3 cards (Mocks 3)', c.startswith('3 card') and 'Mocks 3' in c, c)
     say(f'{name}: JEE Main cards stay in Yaad', 'Yaad' in await page.get_by_test_id('exam-jee-main-reader').inner_text())
     await page.get_by_test_id('exam-neet-ug-chapters-toggle').click()
     lst = await page.get_by_test_id('exam-neet-ug-chapter-list').inner_text()
@@ -70,6 +79,25 @@ async def exams(page, name, i):
     say(f'{name}: no sideways scroll on Exams', await page.evaluate(OVER) <= 1, await page.evaluate(OVER))
     await page.get_by_test_id('exam-neet-ug').scroll_into_view_if_needed()
     await page.screenshot(path=f'/root/p2/exam_p3_exams_{name}.png')
+    if i == 2:
+        en, hi = await ids('tejas_exam_cards')
+        await page.get_by_test_id('exam-bitsat-cards-toggle').click()
+        await page.wait_for_function("() => (document.querySelector('[data-testid=exam-bitsat-card-total]')?.textContent || '').startsWith('3 card')", timeout=30000)
+        await page.get_by_test_id('exam-bitsat-card-search').fill('QA English')
+        await page.wait_for_function("() => (document.querySelector('[data-testid=exam-bitsat-card-total]')?.textContent || '').startsWith('1 card')", timeout=30000)
+        await page.get_by_test_id('exam-card-row-' + en).click()
+        await page.get_by_test_id('yaad-join').wait_for(timeout=30000)
+        say(f'{name}: a BITSAT card opens with one place', await page.locator('[data-testid="exam-card-locations"] li').count() == 1)
+        await page.get_by_test_id('yaad-join-other').fill(hi)
+        await page.get_by_test_id('yaad-join-look').click()
+        await page.get_by_test_id('yaad-join-peek').wait_for(timeout=20000)
+        await page.get_by_test_id('yaad-join-yes').click()
+        await page.get_by_test_id('yaad-join-copy-' + hi).wait_for(timeout=30000)
+        await page.wait_for_function("() => document.querySelectorAll('[data-testid=exam-card-locations] li').length === 2", timeout=20000)
+        say(f'{name}: BITSAT Hindi copy joined: both places on one card', True)
+        say(f'{name}: no sideways scroll on the BITSAT card', await page.evaluate(OVER) <= 1, await page.evaluate(OVER))
+        await page.get_by_test_id('yaad-join').scroll_into_view_if_needed()
+        await page.screenshot(path=f'/root/p2/exam_p3_bitsat_join_{name}.png')
 
 
 async def open_card(page, yid):
