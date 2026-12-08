@@ -13,6 +13,7 @@ import { LOOK, type Look, type Story } from "./config";
 import { markSeen } from "./seen";
 import type { Slide, SlideAction } from "./slides";
 import { StoryPage, type PageControls } from "./StoryPage";
+import { countTap } from "./taps";
 
 const SPRING = { damping: 20, stiffness: 180, mass: 0.8 };
 const noop = () => {};
@@ -37,7 +38,15 @@ export function Viewer({ stories, start, edition, onClose, onAction }: { stories
   const look = story ? LOOK[story.id] : null;
 
   useEffect(() => { shown.set(withTiming(1, { duration: 250, easing: Easing.out(Easing.poly(4)) })); }, [shown]);
-  useEffect(() => { at.set(index); if (stories[index]) markSeen(stories[index], edition); }, [index, stories, edition, at]);
+  // Each story counted once each time it comes on (its own story, swiped to, or the next one), not on every redraw.
+  const opened = useRef(-1);
+  useEffect(() => {
+    at.set(index);
+    const s = stories[index];
+    if (!s) return;
+    markSeen(s, edition);
+    if (opened.current !== index) { opened.current = index; countTap(s.id, "open"); }
+  }, [index, stories, edition, at]);
 
   const go = useCallback((to: number) => {
     if (to >= n) { onClose(); return; }
@@ -46,7 +55,17 @@ export function Viewer({ stories, start, edition, onClose, onAction }: { stories
     x.set(withSpring(target, SPRING));
   }, [n, index, onClose, x]);
   const leave = useCallback((dir: 1 | -1) => go(index + dir), [go, index]);
-  const act = useCallback(() => { if (slide?.action) onAction(slide.action); }, [slide, onAction]);
+  const act = useCallback(() => {
+    if (!slide?.action) return;
+    const s = stories[index], card = slide.key.startsWith("card-") ? slide.key.slice(5) : undefined;
+    if (s) countTap(s.id, card ? "card" : "main", card);
+    onAction(slide.action);
+  }, [slide, onAction, stories, index]);
+  const second = useCallback(() => {
+    if (!slide?.second) return;
+    if (stories[index]) countTap(stories[index].id, "second");
+    onAction(slide.second);
+  }, [slide, onAction, stories, index]);
   const stepAt = useCallback((px: number) => { page.current?.step(px < W * 0.3 ? -1 : 1); }, [W]);
 
   const pan = Gesture.Pan()
@@ -134,7 +153,7 @@ export function Viewer({ stories, start, edition, onClose, onAction }: { stories
         <Animated.View style={[styles.foot, { paddingBottom: insets.bottom + space.lg }, foot]} pointerEvents="box-none">
           <View style={styles.buttons} onTouchStart={() => setTouch(true)} onTouchEnd={() => setTouch(false)} onTouchCancel={() => setTouch(false)}>
             {slide?.action && look ? <StoryButton testID="story-action" big action={slide.action} look={look} onPress={act} /> : <View style={styles.ctaSpace} />}
-            {slide?.second && look ? <StoryButton testID="story-action-2" action={slide.second} look={look} onPress={() => onAction(slide.second!)} /> : null}
+            {slide?.second && look ? <StoryButton testID="story-action-2" action={slide.second} look={look} onPress={second} /> : null}
           </View>
         </Animated.View>
       </Animated.View>

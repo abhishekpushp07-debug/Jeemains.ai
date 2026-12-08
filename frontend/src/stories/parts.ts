@@ -7,7 +7,7 @@ import { prettyCode, useFriendCode, useFriends } from "@/src/rapid/social";
 import { bestScore, doneCount, nextUp, useTrackMocks } from "@/src/score200/data";
 import { MOCKS, TRACKS, type TrackId } from "@/src/score200/tracks";
 import { attemptAction } from "@/app/catalogue";
-import { HOME_ACTION, type Story, type StoryId } from "./config";
+import { HOME_ACTION, MOCK_EXAMS, type Story, type StoryId } from "./config";
 import type { PartResult, Slide, SlideAction } from "./slides";
 
 // Each live story's content (Stories 2.0, plan/plan.md §2): its hero, the half-done thing if any, and its spotlight
@@ -176,9 +176,45 @@ const useChaptersSlides: Part = (_story, uid) => {
   }, [d, res.error]);
 };
 
-const none: Part = () => false;
+// Stories 2.0 Phase 2 (mocks on): COMEDK, WB and JEE Advanced once the owner puts the story live. Their full mocks
+// from the website's own catalogue (the catalogue screen's own key, so "Mocks kholo" finds the list already read). No
+// catalogue for the exam yet, or no mock in it: false, and the phone keeps the coming-soon story.
+const useExamMockSlides: Part = (story, uid) => {
+  const exam = MOCK_EXAMS[story.id]!, path = cataloguePath(exam.slug, "mocks", "", "", "", 1);
+  const res = useCached<any>(uid ? catalogueKey(uid, path, false) : null, signal => api(path, { signal }));
+  const d = res.data;
+  return useMemo(() => {
+    if (!d || !Array.isArray(d.items)) return failed(res.error || (d ? "bad" : ""));
+    const items: any[] = d.items.filter((s: any) => s?.id);
+    if (!items.length) return false;
+    const list = exam.action, name = exam.name;
+    const total = Number(d.total) || items.length;
+    const done = items.filter(s => attemptAction(s).label === "Result").length, left = Math.max(0, total - done);
+    const open = items.filter(s => s.live_enabled !== false && s.status === "published");
+    const resume = open.find(s => attemptAction(s).label === "Resume"), start = open.find(s => attemptAction(s).label === "Start");
+    const shape = items.find(s => Number(s.count) > 0);
+    const pool: Slide[] = [];
+    if (start) pool.push({ key: "start", kind: "spot", eyebrow: "AGLA MOCK", title: String(start.title || `${name} Mock`), subtitle: start.count ? `${start.count} sawal, asli ${name} jaisa.` : undefined, action: { label: "Shuru karo", to: attemptAction(start).to } });
+    pool.push({ key: "count", kind: "spot", eyebrow: "KITNE KIYE", title: done ? `${done} mocks kiye` : "Abhi 0 mocks kiye", subtitle: done ? `${left} baaki. Agla aaj hi do.` : "Pehla full mock aaj do.",
+      stats: [{ label: "Kiye", value: String(done) }, { label: "Baaki", value: String(left) }, { label: "Mocks", value: String(total) }], action: list });
+    if (shape) {
+      const r = shape.rules || {}, mins = Number(r.minutes) || 0;
+      pool.push({ key: "pattern", kind: "spot", eyebrow: "FULL MOCK KA PATTERN", title: mins ? `${shape.count} sawal · ${mins} min` : `${shape.count} sawal`,
+        subtitle: r.correct !== undefined ? `Har sahi par ${signed(r.correct)}, har galat par ${signed(r.wrong)}.` : undefined,
+        stats: [{ label: "Sawal", value: String(shape.count) }, ...(mins ? [{ label: "Minute", value: String(mins) }] : []), ...(shape.maximum ? [{ label: "Marks", value: String(shape.maximum) }] : [])], action: list });
+    }
+    return {
+      hero: {
+        key: "all", kind: "hero", eyebrow: `${name.toUpperCase()} · FULL MOCKS`, title: `${total} full mocks`, subtitle: done ? `Asli ${name} jaisa paper, asli time ke saath.` : `Pehla mock shuru karo. Asli ${name} jaisa paper.`,
+        stats: [{ label: "Mocks", value: String(total) }, { label: "Kiye", value: String(done) }, { label: "Baaki", value: String(left) }], action: list,
+      },
+      next: resume ? { key: "next", kind: "next", eyebrow: "ADHOORA MOCK", title: String(resume.title || `${name} Mock`), subtitle: `${resume.count ? `${resume.count} sawal · ` : ""}jahan chhoda tha wahin se`, action: { label: "Jaari rakho", to: attemptAction(resume).to } } : null,
+      pool,
+    };
+  }, [d, res.error, exam]);
+};
 /** Picked by the story's id; a page keeps one story for its whole life (it is keyed by the id), so its hooks never change. */
 export const PARTS: Record<StoryId, Part> = {
   friends: useFriendsSlides, pyq: usePyqSlides, bitsat: useBitsatSlides, bloodline: useTrackSlides, wingfire: useTrackSlides,
-  chapters: useChaptersSlides, comedk: none, wb: none, advanced: none,
+  chapters: useChaptersSlides, comedk: useExamMockSlides, wb: useExamMockSlides, advanced: useExamMockSlides,
 };

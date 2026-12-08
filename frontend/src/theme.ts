@@ -268,6 +268,11 @@ const dark = {
   custom_tileTeal: "#0A7B70", custom_tileTealDeep: "#06574F", custom_tileTealChip: "#07665D", custom_tileTealLine: "#6FE9D7", custom_tileTealSoft: "#DFFBF6",
   custom_tileBlood: "#D10F2A", custom_tileBloodDeep: "#B00C22", custom_tileBloodChip: "#A80B21", custom_tileBloodLine: "#FF6B78", custom_tileBloodSoft: "#FFE1E5",
   custom_tileGold: "#F2C14E", custom_tileGoldDeep: "#C98C16", custom_tileGoldChip: "#FFE08A", custom_tileGoldLine: "#8A5D00", custom_tileGoldSoft: "#3A2700",
+  // Get Ready's Solution card (owner, 6 Dec 2026, SC1): the whole card baby pink, the toggle royal blue. On the pink,
+  // words are deep plum (12 : 1 title, 7 : 1 small lines) and the kicker royal blue (4.9 : 1); on the royal blue, white
+  // (5.8 : 1) and periwinkle-white small lines (4.6 : 1). Same in both palettes.
+  custom_solPink: "#FFE0EA", custom_solPinkDeep: "#FFC2D4", custom_solInk: "#4A1830", custom_solInkSoft: "#6B2E48",
+  custom_solRoyal: "#2F56E0", custom_solRoyalDeep: "#1E3BB3", custom_solRoyalLine: "#9DB6FF", custom_solRoyalSoft: "#DCE5FF",
   custom_tileViolet: "#8E3BD9", custom_tileVioletDeep: "#58169A", custom_tileVioletChip: "#6C22B5", custom_tileVioletLine: "#D2A8FF", custom_tileVioletSoft: "#F0E2FF",
   custom_tileInk: "#FFFFFF", custom_tileGoldInk: "#1C1300", custom_tileBadge: "#FFFFFF",
   custom_tileGloss: "rgba(255,255,255,0.22)", custom_tileGlint: "rgba(255,255,255,0.5)", custom_tileGoldGloss: "rgba(255,255,255,0.5)", custom_tileGoldGlint: "rgba(255,255,255,0.9)",

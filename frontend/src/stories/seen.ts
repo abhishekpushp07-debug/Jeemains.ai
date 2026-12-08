@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { storage } from "@/src/utils/storage";
 import type { Story } from "./config";
+import { clockKnown, editionNow, onClockKnown } from "./edition";
 
 // Which stories this phone has opened, for each 12-hour edition (src/stories/edition.ts): every ring, "Jaldi aa raha"
 // ones too, lights up again in a new edition. The mark also holds the story's state, so a story the owner turns from
@@ -21,7 +22,17 @@ storage.getItem<string>(KEY, "").then(raw => {
 
 export const isSeen = (marks: Record<string, string>, story: Story, edition: number) => marks[story.id] === stampOf(story, edition);
 
+// A story opened before our server's time is known (a new phone whose clock is wrong, in its first seconds) was
+// marked with this phone's own edition; it is marked again with the right edition as soon as the time is known.
+const early = new Map<string, Story>();
+onClockKnown(() => {
+  const list = [...early.values()];
+  early.clear();
+  list.forEach(s => markSeen(s, editionNow()));
+});
+
 export function markSeen(story: Story, edition: number) {
+  if (!clockKnown()) early.set(story.id, story);
   const stamp = stampOf(story, edition);
   if (seen[story.id] === stamp) return;
   seen = { ...seen, [story.id]: stamp };

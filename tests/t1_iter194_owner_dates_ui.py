@@ -29,6 +29,8 @@ async def main():
                     else:
                         dates[body["id"]] = {"date": body["date"], "source": body.get("source"), "by": "te***@test", "at": "2026-12-07T10:00:00+00:00"}
                         await route.fulfill(json={"who": "te***@test", "dates": dates})
+                elif r.url.endswith("/owner/stories/taps") and r.method == "GET":
+                    await route.fulfill(json={"from": "2026-11-25", "to": "2026-12-08", "stories": [], "days": [], "cards": {}})
                 elif r.url.split("?")[0].endswith("/owner/stories"):
                     await route.continue_()
                 else:

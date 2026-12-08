@@ -83,6 +83,8 @@ export function reset() { uid = undefined; anon = uuid(); ssn = { id: "", t: 0 }
 // opt_out stays queued (alone) until it is delivered; nothing else is recorded until opt_in.
 export function optOut() { push("opt_out"); optedOut = true; q = q.filter((e) => e.event_name === "opt_out"); save(); AsyncStorage.setItem("jl_optout", "1").catch(() => {}); flush(); }
 export function optIn() { optedOut = false; AsyncStorage.removeItem("jl_optout").catch(() => {}); push("opt_in"); }
+/** True when the student has turned analytics off in this run (src/stories/taps.ts also reads the kept choice itself). */
+export const trackingOff = () => optedOut;
 
 function viewed() { if (ready && shown && shown !== counted) { counted = shown; push("screen_view"); } }
 export function ScreenTracker(): null {

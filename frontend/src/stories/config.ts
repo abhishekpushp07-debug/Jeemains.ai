@@ -101,3 +101,35 @@ export function useStoryExtras(): StoryExtras {
     art: art && typeof art === "object" ? art : {},
   }), [dates, art]);
 }
+
+/** The owner's own story cards (backend/stories.py, Stories 2.0 Phase 2), from the same answer as the row. In the
+ *  editions a card is set for it takes the place of its story's spotlight; its button opens one of the app's screens. */
+export type OwnerCard = { id: string; story: StoryId; title: string; line: string; label: string; to: string;
+  when: "all" | "morning" | "evening"; start: string | null; end: string | null };
+const DEST: Record<string, Omit<SlideAction, "label">> = {
+  rank: { to: "/(tabs)/rank" }, pyq: { to: "/pyq" }, bitsat: { to: "/catalogue?slug=bitsat&kind=mocks" },
+  bloodline: { to: "/score200/bloodline" }, wingfire: { to: "/score200/wingfire" }, chapters: { to: "/catalogue?slug=jee-main&kind=chapters" },
+  rapid: { to: "/(tabs)/rapid", tab: "arena" }, gang: { to: "/(tabs)/rapid", tab: "gang" }, tests: { to: "/(tabs)/tests" }, mission: { to: "/(tabs)/mission" },
+};
+/** Where a card's button goes ("story" = its story's own screen); null when that story has none (a coming-soon one). */
+export function cardAction(card: OwnerCard): SlideAction | null {
+  const base = card.to === "story" ? HOME_ACTION[card.story] : DEST[card.to];
+  return base ? { ...base, label: card.label } : null;
+}
+const goodCard = (c: any): c is OwnerCard => !!c && typeof c.id === "string" && IDS.has(c.story) && typeof c.title === "string" && !!c.title.trim()
+  && typeof c.label === "string" && !!c.label.trim() && (c.to === "story" || c.to in DEST) && ["all", "morning", "evening"].includes(c.when);
+const NO_CARDS: OwnerCard[] = [];
+export function useStoryCards(): OwnerCard[] {
+  const res = useCached<{ cards?: OwnerCard[] }>(BACKEND ? "app.stories" : null, readStories);
+  const cards = res.data?.cards;
+  return useMemo(() => (Array.isArray(cards) ? cards.filter(goodCard) : NO_CARDS), [cards]);
+}
+
+/** COMEDK, WB and JEE Advanced: the website catalogue their full mocks are in, and the button to that list. Read only
+ *  once the owner puts the story live (backend/stories.py); until that list has a mock, the phone keeps showing the
+ *  coming-soon story (src/stories/slides.ts). */
+export const MOCK_EXAMS: Partial<Record<StoryId, { slug: string; name: string; action: SlideAction }>> = {
+  comedk: { slug: "comedk", name: "COMEDK", action: { label: "Mocks kholo", to: "/catalogue?slug=comedk&kind=mocks" } },
+  wb: { slug: "wbjee", name: "WBJEE", action: { label: "Mocks kholo", to: "/catalogue?slug=wbjee&kind=mocks" } },
+  advanced: { slug: "jee-advanced", name: "JEE Advanced", action: { label: "Mocks kholo", to: "/catalogue?slug=jee-advanced&kind=mocks" } },
+};

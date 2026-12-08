@@ -20,6 +20,7 @@ from fastapi import APIRouter, Header, HTTPException, Query
 from fastapi.responses import JSONResponse
 
 import student_numbers
+from stories import STORY_ORDER, blank_taps, taps_of
 
 IST = timezone(timedelta(hours=5, minutes=30))
 MOST_DAYS = 92  # the longest from..to one daily call answers
@@ -355,6 +356,16 @@ def make_router(db) -> APIRouter:
             exams = sorted(set(seen.get(d, {})) | set(made.get(d, {})))
             rows.append({"date": d, "first_seen": sum(seen.get(d, {}).values()), "app_created": sum(made.get(d, {}).values()),
                          "by_exam": {e: {"first_seen": seen.get(d, {}).get(e, 0), "app_created": made.get(d, {}).get(e, 0)} for e in exams}})
+        return JSONResponse({"from": days[0], "to": days[-1], "rows": rows}, headers=NO_STORE)
+
+    @router.get("/stories/daily")
+    async def stories_daily(authorization: str = Header(default=""), from_: str = Query("", alias="from"), to: str = ""):
+        """Per IST day and story: how often it was opened and its buttons tapped (main = the slide's first button,
+        second = its Rank button, card = an owner card's button, also by card id). Counts only: no student is kept."""
+        _auth(authorization)
+        days = _days(from_, to)
+        got = await taps_of(db, days)
+        rows = [{"date": d, "stories": {sid: got.get(d, {}).get(sid) or blank_taps() for sid in STORY_ORDER}} for d in days]
         return JSONResponse({"from": days[0], "to": days[-1], "rows": rows}, headers=NO_STORE)
 
     return router

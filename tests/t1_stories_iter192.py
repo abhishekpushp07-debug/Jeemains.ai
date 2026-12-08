@@ -372,7 +372,18 @@ async def main():
         await page.click(tid("story-action")); await asyncio.sleep(4)
         check(f"H3 url has subject={subj or '?'}", bool(subj) and f"subject={subj}" in page.url, page.url)
         chem = [u for u in reqs[n0:] if subj and f"subject={subj}" in u]
-        check(f"H4 catalogue request subject={subj or '?'}", len(chem) > 0, [u.split("/api/")[-1][:90] for u in reqs[n0:]][:4])
+        # Physics is the list Home already read for this story (src/stories/parts.ts chaptersRead, the same cached key):
+        # the catalogue paints it with no new request. Then the list itself must be on Physics, with its rows.
+        warm, seen = False, None
+        if subj == "Physics" and not chem:
+            # The shared Chip says it is picked only by its colour (src/components/ui.tsx): Physics' differs from Chemistry's.
+            bg = lambda s: page.locator(tid(f"catalogue-subject-{s}")).first.evaluate("e => getComputedStyle(e).backgroundColor")
+            on = await bg("physics") != await bg("chemistry") if await page.locator(tid("catalogue-subject-chemistry")).count() else None
+            rows = await page.locator('[data-testid^="set-row-"]').count()
+            seen = (on, rows, page.url[-60:])
+            warm = on is True and rows > 0
+        check(f"H4 catalogue list on subject={subj or '?'} (asked for, or Physics from Home's own read)", len(chem) > 0 or warm,
+              (seen, [u.split("/api/")[-1][:90] for u in reqs[n0:]][:4]))
         await page.screenshot(path=f"{OUT}/chem_list_{W}.jpeg", quality=40)
         # I. catalogue without subject
         n0 = len(reqs)

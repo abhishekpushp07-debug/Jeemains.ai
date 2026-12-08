@@ -4,7 +4,7 @@ import { useAuth } from "@/src/auth";
 import type { IconName } from "@/src/components/ui";
 import type { ArenaTab } from "@/src/rapid/social";
 import type { Tool } from "@/src/rank/ToolGrid";
-import { HOME_ACTION, useStoryExtras, type Story, type StoryExtras } from "./config";
+import { cardAction, HOME_ACTION, MOCK_EXAMS, useStoryCards, useStoryExtras, type OwnerCard, type Story, type StoryExtras } from "./config";
 import { serverNow } from "./edition";
 import { dateState, type DateState } from "./examDate";
 import { PARTS } from "./parts";
@@ -50,14 +50,25 @@ const plainHero = (story: Story): Slide => ({
   key: "open", kind: "hero", eyebrow: "JEELIVE", title: story.name, subtitle: "Ek tap mein seedha wahin.", action: HOME_ACTION[story.id] ?? undefined,
 });
 
-/** The slides in order, both buttons on each. */
-export function compose(story: Story, parts: Parts, edition: number, pos: number): Slide[] {
-  const home = HOME_ACTION[story.id];
+/** The slides in order, both buttons on each. The owner's card for this edition, if any, is the spotlight. */
+export function compose(story: Story, parts: Parts, edition: number, pos: number, card?: Slide | null, homeAction?: SlideAction | null): Slide[] {
+  const home = homeAction ?? HOME_ACTION[story.id];
   const tool = rankTool(story.id, edition, pos), rank = rankAction(story.id, tool);
-  const spot = parts.pool.length ? parts.pool[mod(edition, parts.pool.length)] : null;
+  const spot = card ?? (parts.pool.length ? parts.pool[mod(edition, parts.pool.length)] : null);
   const body = [parts.hero, parts.next, spot].filter((s): s is Slide => !!s)
     .map(s => ({ ...s, action: s.action ?? home ?? undefined, second: rank }));
   return [...body, rankSlide(story.id, tool, home)];
+}
+
+const IST_MS = 5.5 * 3600_000;
+/** The owner's card for this story in this edition (Stories 2.0 Phase 2): the cards set for this half of the day
+ *  (morning = the 00:00 edition) and within their days (India's date) take turns by edition. */
+export function ownerCard(cards: OwnerCard[], story: Story, edition: number, now: number): Slide | null {
+  const day = new Date(now + IST_MS).toISOString().slice(0, 10), half = mod(edition, 2) === 0 ? "morning" : "evening";
+  const mine = cards.filter(c => c.story === story.id && (c.when === "all" || c.when === half) && (!c.start || c.start <= day) && (!c.end || day <= c.end));
+  if (!mine.length) return null;
+  const c = mine[mod(edition, mine.length)];
+  return { key: `card-${c.id}`, kind: "spot", eyebrow: "JEELIVE SE", title: c.title, subtitle: c.line || undefined, action: cardAction(c) ?? undefined };
 }
 
 /** A story's slides from live data (src/stories/parts.ts) for this edition and its place in the row. Until they
@@ -66,14 +77,21 @@ export function compose(story: Story, parts: Parts, edition: number, pos: number
 export function useSlides(story: Story, edition: number, pos: number): { slides: Slide[]; ready: boolean } {
   const { user } = useAuth();
   const extras = useStoryExtras();
+  const cards = useStoryCards();
   const soon = story.state === "soon";
   const live = PARTS[story.id](story, soon ? "" : user?.id ?? "", edition);
   const [late, setLate] = useState(false);
   useEffect(() => { const t = setTimeout(() => setLate(true), WAIT_MS); return () => clearTimeout(t); }, []);
+  const card = useMemo(() => ownerCard(cards, story, edition, serverNow()), [cards, story, edition]);
   // The same slides (the same objects) until something in them changes: the page and the viewer compare them.
-  const plain = useMemo(() => (soon ? [soonSlide(story, edition, pos, extras)] : compose(story, { hero: plainHero(story), pool: [] }, edition, pos)),
-    [story, soon, edition, pos, extras]);
-  const full = useMemo(() => (live ? compose(story, live, edition, pos) : null), [live, story, edition, pos]);
+  // COMEDK, WB and JEE Advanced show the coming-soon story until their mocks are read, even once live.
+  const mockExam = MOCK_EXAMS[story.id];
+  const plain = useMemo(() => {
+    if (!soon && !mockExam) return compose(story, { hero: plainHero(story), pool: [] }, edition, pos, card);
+    const s = soonSlide(story, edition, pos, extras);
+    return card ? [s, { ...card, action: card.action ?? s.action, second: s.second }] : [s];
+  }, [story, soon, mockExam, edition, pos, extras, card]);
+  const full = useMemo(() => (live ? compose(story, live, edition, pos, card, mockExam?.action) : null), [live, story, edition, pos, card, mockExam]);
   if (soon || live === false) return { slides: plain, ready: true };
   return full ? { slides: full, ready: true } : { slides: plain, ready: late };
 }

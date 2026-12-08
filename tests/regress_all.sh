@@ -20,7 +20,7 @@ run "node my_tests_kinds" node tests/my_tests_kinds_check.js
 run "backend matched+tags+namune+shots" python3 -m pytest -q backend/tests/test_matched.py backend/tests/test_matched_pipeline_ready.py backend/tests/test_matched_sync.py backend/tests/test_matched_whole_bank.py backend/tests/test_matched_v7.py backend/tests/test_question_tags.py backend/tests/test_question_tags_t1_extra.py backend/tests/test_website_namune.py backend/tests/test_preview_shots.py backend/tests/test_t1_phase1_edges.py
 run "preview_shots 390+340" python3 tests/preview_shots_check.py
 run "backend shared cache (speed S5)" python3 -m pytest -q backend/tests/test_shared_cache.py backend/tests/test_shared_cache_pool_t1.py backend/tests/test_shared_cache_blocking_pool_t1.py backend/tests/test_iter190_smoke_no_redis.py
-run "backend stories config (stories P1 + 2.0 editions)" python3 -m pytest -q backend/tests/test_stories_public_t1.py backend/tests/test_stories_config.py backend/tests/test_stories_edition.py backend/tests/test_stories_dates_art.py
+run "backend stories config (stories P1 + 2.0 editions)" python3 -m pytest -q backend/tests/test_stories_public_t1.py backend/tests/test_stories_config.py backend/tests/test_stories_cards.py backend/tests/test_stories_art_owner.py backend/tests/test_stories_taps.py backend/tests/test_stories_edition.py backend/tests/test_stories_dates_art.py
 run "dream backfill (speed S3 fix)" python3 tests/t1_iter191_dream_backfill_check.py inject 390
 run "home warm-up 390 (speed S3/S4)" python3 tests/t1_iter190_home_warm_check.py 390
 run "home warm-up 340 (speed S3/S4)" python3 tests/t1_iter190_home_warm_check.py 340
@@ -30,6 +30,14 @@ run "stories slides 390 (stories P3)" python3 tests/stories_slides_check.py 390
 run "stories slides 340 (stories P3)" python3 tests/stories_slides_check.py 340
 run "stories buttons 390 (Stories 2.0 P3)" python3 tests/stories_buttons_check.py 390
 run "stories buttons 340 (Stories 2.0 P3)" python3 tests/stories_buttons_check.py 340
+run "stories owner cards 390 (Stories Phase 2)" python3 tests/stories_cards_check.py 390
+run "stories owner cards 340 (Stories Phase 2)" python3 tests/stories_cards_check.py 340
+run "stories owner page cards 390+340 (Stories Phase 2)" python3 tests/stories_owner_cards_ui.py
+run "stories owner page pictures 390+340 (Stories Phase 2)" python3 tests/stories_owner_art_ui.py
+run "stories mocks on 390 (Stories Phase 2)" python3 tests/stories_mocks_check.py 390
+run "stories mocks on 340 (Stories Phase 2)" python3 tests/stories_mocks_check.py 340
+run "stories taps counted 390 (Stories Phase 2)" python3 tests/stories_taps_check.py 390
+run "stories taps counted 340 (Stories Phase 2)" python3 tests/stories_taps_check.py 340
 run "stories jewel-box 390 (Stories 2.0 P4)" python3 tests/stories_jewel_check.py 390
 run "stories jewel-box 340 (Stories 2.0 P4)" python3 tests/stories_jewel_check.py 340
 run "stories coming soon 390 (Stories 2.0 P5)" python3 tests/stories_soon2_check.py 390
@@ -55,6 +63,8 @@ run "stories ring 390 (SR1)" python3 tests/stories_ring_check.py 390
 run "stories ring 340 (SR1)" python3 tests/stories_ring_check.py 340
 run "stories editions 390 (Stories 2.0 P1)" python3 tests/stories_edition_check.py 390
 run "stories editions 340 (Stories 2.0 P1)" python3 tests/stories_edition_check.py 340
+run "stories seen before the first answer 390 (wrong phone clock)" python3 tests/stories_seen_early_check.py 390
+run "stories seen before the first answer 340 (wrong phone clock)" python3 tests/stories_seen_early_check.py 340
 run "rank opens on a tool + exam 390 (Stories 2.0 P2)" python3 tests/rank_ask_check.py 390
 run "rank opens on a tool + exam 340 (Stories 2.0 P2)" python3 tests/rank_ask_check.py 340
 run "arena direct play desktop (RF1-RF3)" python3 tests/arena_direct_play_check.py desktop ai

@@ -15,6 +15,8 @@ let trusted = false; // the offset came from our server (now or on an earlier da
 let learned = false; // the server answered since the app started: a stored offset is older, so it is not used
 let floor = 0; // the newest edition shown with the server's time: never shown older again
 const listeners = new Set<() => void>();
+const known = new Set<() => void>(); // told once the server's time is known (src/stories/seen.ts)
+const tellKnown = () => known.forEach(f => f());
 const editionAt = (ms: number) => Math.floor((ms + IST_MS) / EDITION_MS);
 const compute = () => Math.max(floor, editionAt(Date.now() + offset));
 let edition = compute();
@@ -49,6 +51,7 @@ storage.getItem<string>(KEY, "").then(raw => {
     floor = Math.max(floor, v.floor);
     if (!learned) { offset = v.offset; trusted = true; }
     tick();
+    tellKnown();
   } catch { /* an unreadable copy is simply forgotten */ }
 });
 
@@ -64,7 +67,13 @@ export function learnClock(serverNow: unknown, serverEdition: unknown, sentAt: n
   floor = Math.max(floor, editionAt(serverNow));
   save();
   tick();
+  tellKnown();
 }
+
+/** Whether this phone's clock has been corrected by our server (now, or a kept correction from an earlier day). */
+export const clockKnown = () => trusted;
+/** Called each time the server's time becomes known. */
+export const onClockKnown = (f: () => void) => { known.add(f); };
 
 /** The edition right now, for a story viewer that keeps it for its whole life. */
 export const editionNow = () => compute();

@@ -77,6 +77,8 @@ async def main():
         page.on("request", lambda r: reqs.append((time.monotonic(), r.method, r.url.split("/api/", 1)[-1])) if "/api/jl/" in r.url else None)
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))
+        cut = {"armed": False, "at": 0}
+        page.on("framenavigated", lambda f: cut.update(armed=False, at=len(reqs)) if cut["armed"] and f == page.main_frame else None)
         await page.goto(BASE)
         await page.wait_for_selector(tid("entry-phone-input"), timeout=90000)
         await page.fill(tid("entry-phone-input"), PHONE)
@@ -109,11 +111,15 @@ async def main():
             check("[inject] backfill keeps the mock with test_kind", "T1_191_MOCK_A" in up, up)
             check("[inject] backfill asks the paper's kind (my/sets) and keeps it", "T1_191_MOCK_B" in up and len(sets_b) == 1, (up, sets_b))
             check("[inject] Home Dream meter shows the backfilled mocks (no 'Pehla full JEE Main mock do')", "Pehla full" not in meter_txt, meter_txt)
-        # reload
-        n0 = len(reqs)
+        # reload: the count starts when the new page's document arrives (the first main-frame navigation after reload).
+        # A read the old page had already sent while the reload was on its way is the old page's, not a duplicate.
+        n_old = len(reqs)
+        cut["armed"] = True
         await page.reload()
         await page.wait_for_selector(tid("home-tile-jee-main"), timeout=60000)
         await asyncio.sleep(10)
+        n0 = cut["at"] if not cut["armed"] else n_old
+        print(f"INFO reads from the old page after reload began: {n0 - n_old}")
         e2 = exact(n0)
         print("reload jl reads:"); [print("   ", m, u[:150]) for (_, m, u) in reqs[n0:]]
         check(f"[{MODE}] after reload: exact completed URL requested at most once (0 = fresh cache hit)", len(e2) <= 1, e2)
