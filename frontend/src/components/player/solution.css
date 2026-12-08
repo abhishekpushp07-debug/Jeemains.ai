@@ -70,3 +70,16 @@
 .answer-fieldset.is-solution-locked .answer-option:not(.selected) { opacity: .5; }
 .answer-fieldset.is-solution-locked .answer-option { cursor: not-allowed; }
 .clear-answer.is-frozen { opacity: .4; cursor: not-allowed; }
+/* "Sirf mera hal dikhao" (one solution) */
+.sol-admin .sol-one { padding: 16px 18px; display: grid; gap: 10px; }
+.sol-one-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.sol-one-head h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
+.sol-one-head p, .sol-one-note { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.55; max-width: 70ch; }
+.sol-one-state { margin: 0; font-weight: 800; font-size: 13px; color: var(--ink); }
+.sol-admin .sol-one h3 { margin: 6px 0 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.sol-one-places { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sol-one-place { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.sol-one-place strong { display: block; font-size: 14px; }
+.sol-one-place small { color: var(--text-muted); font-size: 12px; }
+.sol-one-place ul { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: var(--text-muted); }
+

@@ -71,11 +71,12 @@ function questionPage(p, q, prev, next) {
   const verdict = '<p class="pyq-verdict" role="status" aria-live="polite" data-testid="pyq-verdict"></p>';
   // pocket 6b: real JEELIVE students' first attempts, only from 30 students up (the API leaves it out below that)
   const stats = q.students ? `<p class="pyq-stats" data-testid="pyq-stats">On JEELIVE, <b>${Math.round(Number(q.students.right))}%</b> of ${Math.round(Number(q.students.answered))} students got this right in their first attempt at this paper.</p>` : '';
-  const s = q.solution;
+  const s = q.solution, own = !s.steps.length;   // own: the owner's "Sirf mera hal dikhao" left only the paper's own solution
   const steps = `<ol class="pyq-steps">${s.steps.map(x => `<li>${x.title ? `<strong>${esc(x.title)}.</strong> ` : ''}${math(x.work)}</li>`).join('')}</ol>`;
   const sol = `<div class="pyq-solution"><p class="pyq-key"><b>Answer: ${esc(keyText(q))}</b> (the paper's answer key)</p>`
-    + (s.concept ? `<p><b>Concept:</b> ${math(s.concept)}</p>` : '') + `<h3>Step-by-step solution</h3>${steps}`
-    + (s.insight ? `<p><b>Key step:</b> ${math(s.insight)}</p>` : '') + (s.shortcut ? `<p><b>Shortcut:</b> ${math(s.shortcut)}</p>` : '')
+    + (own ? '<h3>Solution</h3>' + (s.own ? `<div class="pyq-own" data-testid="pyq-own-solution">${math(s.own)}</div>` : '')
+      : (s.concept ? `<p><b>Concept:</b> ${math(s.concept)}</p>` : '') + `<h3>Step-by-step solution</h3>${steps}`
+      + (s.insight ? `<p><b>Key step:</b> ${math(s.insight)}</p>` : '') + (s.shortcut ? `<p><b>Shortcut:</b> ${math(s.shortcut)}</p>` : ''))
     + (q.pictures.s ? `<figure class="pyq-figure"><img src="${picture(p, q.n, 's')}" alt="${esc(`Original solution of ${name}`)}" loading="lazy" decoding="async"/><figcaption>The paper's original solution</figcaption></figure>` : '') + '</div>';
   const nav = `<nav class="pyq-nav" aria-label="Questions of this paper">${prev ? a(qPath(p, prev.n), esc(`← Question ${prev.n} (${prev.subject})`), 'pyq-prev') : '<span></span>'}`
     + a(paperPath(p), esc(`All questions of ${p.name}`), 'pyq-all') + (next ? a(qPath(p, next.n), esc(`Question ${next.n} (${next.subject}) →`), 'pyq-next') : '<span></span>') + '</nav>';
@@ -89,7 +90,7 @@ function questionPage(p, q, prev, next) {
     + stats + opts + verdict + '</article>'
     + `<section class="seo-section card pyq-answer"><details class="pyq-reveal"><summary data-testid="pyq-solution-toggle">Answer and step-by-step solution</summary>${sol}</details>${report(name, qPath(p, q.n))}</section>`
     + nav + more(q.subject, p, q);
-  const text = plain(q.stem), explain = cut(plain([s.concept, ...s.steps.map(x => x.work)].filter(Boolean).join(' ')), 1500);
+  const text = plain(q.stem), explain = cut(plain([s.concept, ...s.steps.map(x => x.work), s.own].filter(Boolean).join(' ')), 1500);
   const correct = q.answer.map(k => (q.type === 'mcq' ? {'@type': 'Answer', position: LETTERS.indexOf(k) + 1, text: plain(q.options[LETTERS.indexOf(k)]) || k} : {'@type': 'Answer', text: k}))
     .map(x => ({...x, answerExplanation: {'@type': 'Comment', text: explain}}));
   const question = {'@type': 'Question', eduQuestionType: q.type === 'mcq' ? 'Multiple choice' : 'Flashcard', learningResourceType: 'Practice problem', text,
@@ -196,7 +197,8 @@ function printOf(p) {
     + (q.visual ? `<p><b>Figure:</b> ${math(q.visual)}</p>` + (q.pictures.q ? `<img src="${picture(p, q.n, 'q')}" alt="${esc(`Question ${q.n} as printed`)}"/>` : '') : '')
     + (q.type === 'mcq' ? `<ol class="pp-opts">${q.options.map((o, i) => `<li><b>(${LETTERS[i]})</b> ${math(o)}</li>`).join('')}</ol>` : '')
     + `<p><b>Answer: ${esc(keyText(q))}</b> (the paper's answer key)</p>`
-    + `<ol class="pp-steps">${q.solution.steps.map(x => `<li>${x.title ? `<b>${esc(x.title)}.</b> ` : ''}${math(x.work)}</li>`).join('')}</ol></section>`).join('');
+    + (q.solution.steps.length ? `<ol class="pp-steps">${q.solution.steps.map(x => `<li>${x.title ? `<b>${esc(x.title)}.</b> ` : ''}${math(x.work)}</li>`).join('')}</ol>`
+      : (q.solution.own ? `<div>${math(q.solution.own)}</div>` : '') + (q.pictures.s ? `<img src="${picture(p, q.n, 's')}" alt="${esc(`Solution of question ${q.n}`)}"/>` : '')) + '</section>').join('');
   return `<header class="pp-head"><h1>${esc(`${p.name}: questions, answers and solutions`)}</h1>`
     + `<p>${esc(`${p.questions.length} of the paper's ${p.total} questions · jeelive.ai${paperPath(p)}`)}</p></header>${items}`;
 }

@@ -167,6 +167,8 @@ async def _all():
     async for r in reals.find({'paper': {'$in': [s['id'] for s, _ in sets]}, 'stage': {'$ne': 'gone'}, 'read': {'$exists': True}}, {'paper': 1, 'qid': 1, 'read': 1}):
         seen[(r['paper'], r['qid'])] = r.get('read') or None
     counts = await _students([s['id'] for s, _ in sets])
+    from .one_solution import on as one_on, own
+    hide = await one_on()   # "Sirf mera hal dikhao": a question with its own solution shows only that (the AI's steps are kept, not shown)
     out = []
     for s, p in sets:
         qs, held, tags = [], [], []
@@ -176,6 +178,9 @@ async def _all():
                 tags.append((q.get('subject') or '', family(rd)))
             pub, why = gate(q, rd)
             if pub:
+                if hide and own(q):
+                    pub['solution'] = {'concept': '', 'steps': [], 'insight': '', 'shortcut': '',
+                                       'own': _t(q.get('solution') if q.get('solution_kind') != 'answer_key_only' else '', 6000)}
                 st = share(counts.get((s['id'], q['id'])), q.get('type'), pub['answer'])
                 qs.append({**pub, **({'students': st} if st else {}), '_qid': q['id']})
             else:

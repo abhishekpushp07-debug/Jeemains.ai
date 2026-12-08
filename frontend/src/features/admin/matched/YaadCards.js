@@ -7,6 +7,8 @@ import {api,post} from '../../../lib/api';
 import {say} from './yaadSay';
 import YaadCardList from './YaadCardList';
 import YaadPadhai from './YaadPadhai';
+import YaadSheet from './YaadSheet';
+import YaadStudents from './YaadStudents';
 
 const slug=s=>s.toLowerCase().replace(/\s+/g,'-');
 
@@ -39,6 +41,8 @@ export default function YaadCards(){
   <Sources src={d.sources||{}}/>
   <p className="ch-muted" style={{fontSize:12}} data-testid="yaad-cards-note">Ek jaisa sawaal kai sections mein ho to ek hi card. Pehle aapka badlaav, phir aapki sheet, phir AI ki padhai — AI sirf khaali khaane bharta hai, aur sirf aapke kehne par padhta hai.</p>
   <YaadPadhai onChanged={()=>{load();setStamp(Date.now());}}/>
+  <YaadSheet stamp={stamp} onChanged={()=>{load();setStamp(Date.now());}}/>
+  <YaadStudents stamp={stamp}/>
   <YaadCardList stamp={stamp}/>
  </section>;
 }

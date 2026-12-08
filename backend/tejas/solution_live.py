@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 from pymongo.errors import DuplicateKeyError
 
+from . import one_solution
 from . import solution_rules as S
 from .auth import current, owner
 from .canonical import EPOCH_NOW, clocked_one
@@ -118,15 +119,16 @@ async def settle(a, t, offered):
     return (await load(a['id'], {'id': a['user_id']}))[0]
 
 
-def content(a, q):
-    """One question's solution as the result page gives it: the correct answer, the written or picture solution, the saved AI solution."""
+def content(a, q, hide=False):
+    """One question's solution as the result page gives it: the correct answer, the written or picture solution, the saved AI solution
+    (left out when `hide`, the owner's "Sirf mera hal dikhao", and the question has its own)."""
     refs = q.get('s_refs') or []
     written = (q.get('solution') or '') if q.get('solution_kind') != 'answer_key_only' else ''
     return {'question_id': q['id'], 'type': q.get('type'), 'answer': q.get('answer'), 'source_option_labels': q.get('source_option_labels') or {},
             'solution': written, 'solution_kind': q.get('solution_kind') or ('written' if written else 'picture' if refs else 'ai'),
             'render_mode': q.get('render_mode'), 'solution_asset_count': len(refs),
             'pictures': [f"/api/attempts/{a['id']}/questions/{q['id']}/asset/solution/{i}" for i in range(len(refs))],
-            'ai_solution': q.get('ai_solution') or None}
+            'ai_solution': None if hide and one_solution.own(q) else q.get('ai_solution') or None}
 
 
 async def state_of(a, u, t):
@@ -173,7 +175,7 @@ async def open_solution(id: str, body: Open, u=Depends(current)):
     o = S.active(sol, t)
     if o and o['qid'] == qid:   # already open (the same press again, or another tab): the same sheet
         a, b = await state_of(a, u, t)
-        return {'solution': content(a, q), 'state': b, 'deadline': a['deadline'], 'server_now': t, 'duplicate': True}
+        return {'solution': content(a, q, await one_solution.on()), 'state': b, 'deadline': a['deadline'], 'server_now': t, 'duplicate': True}
     if seen:   # the same request key after that sheet closed: nothing new opens
         a, b = await state_of(a, u, t)
         return {'solution': None, 'state': b, 'deadline': a['deadline'], 'server_now': t, 'duplicate': True}
@@ -196,7 +198,7 @@ async def open_solution(id: str, body: Open, u=Depends(current)):
         S.refuse('changed', deadline=a['deadline'], server_now=t)
     await S.log_open({**a, 'number': q.get('number')}, qid, kind, t)
     a, b = await state_of((await load(id, u))[0], u, t)
-    return {'solution': content(a, q), 'state': b, 'deadline': a['deadline'], 'server_now': t, 'duplicate': False}
+    return {'solution': content(a, q, await one_solution.on()), 'state': b, 'deadline': a['deadline'], 'server_now': t, 'duplicate': False}
 
 
 @router.post('/attempts/{id}/solution/close')
@@ -223,7 +225,7 @@ async def content_of(id: str, qid: str, u=Depends(current)):
         S.refuse('submitted', deadline=a.get('deadline'), server_now=t)
     if a.get('mode') != 'preview' and not (o and o['qid'] == qid):
         S.refuse('closed', question_id=qid, deadline=a.get('deadline'), server_now=t)
-    return {'solution': content(a, await question_of(a, qid)), 'deadline': a.get('deadline'), 'server_now': t}
+    return {'solution': content(a, await question_of(a, qid), await one_solution.on()), 'deadline': a.get('deadline'), 'server_now': t}
 
 
 @router.get('/admin/solution')

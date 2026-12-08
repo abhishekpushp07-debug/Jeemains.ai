@@ -348,6 +348,11 @@ def install_contracts(app):
     from .hc_tagbank import CONTRACTS as HC_TAGBANK, MODELS as HC_TAGBANK_MODELS
     from .solution_live import CONTRACTS as SOL_LIVE, MODELS as SOL_LIVE_MODELS
     from .bank_api import CONTRACTS as BANK_API, MODELS as BANK_API_MODELS
+    from .card_api import CONTRACTS as CARD_API, MODELS as CARD_API_MODELS
+    from .one_solution import CONTRACTS as ONE_SOL, MODELS as ONE_SOL_MODELS
+    from .card_student import CONTRACTS as CARD_STU, MODELS as CARD_STU_MODELS
+    from .exam_cards import CONTRACTS as EXAM_CARDS, MODELS as EXAM_CARDS_MODELS
+    from .card_join import CONTRACTS as CARD_JOIN, MODELS as CARD_JOIN_MODELS
     from .hc_fix import CONTRACTS as HC_FIX, MODELS as HC_FIX_MODELS
     from .question_versions import CONTRACTS as VERSIONS, MODELS as VERSION_MODELS
     from .shift_papers import CONTRACTS as SHIFT
@@ -394,7 +399,7 @@ def install_contracts(app):
     MODELS.update(HIGH_MODELS)
     SPEC.update(HC_PDF)
     MODELS.update(HC_PDF_MODELS)
-    for c, m in ((HC_CH, HC_CH_MODELS), (HC_SHEET, HC_SHEET_MODELS), (HC_SW, HC_SW_MODELS), (HC_CW, HC_CW_MODELS), (HC_GAPS, HC_GAPS_MODELS), (HC_COV, HC_COV_MODELS), (HC_MINE, HC_MINE_MODELS), (HC_LABEL, HC_LABEL_MODELS), (HC_TAGBANK, HC_TAGBANK_MODELS), (SOL_LIVE, SOL_LIVE_MODELS), (BANK_API, BANK_API_MODELS), (HC_FIX, HC_FIX_MODELS)):
+    for c, m in ((HC_CH, HC_CH_MODELS), (HC_SHEET, HC_SHEET_MODELS), (HC_SW, HC_SW_MODELS), (HC_CW, HC_CW_MODELS), (HC_GAPS, HC_GAPS_MODELS), (HC_COV, HC_COV_MODELS), (HC_MINE, HC_MINE_MODELS), (HC_LABEL, HC_LABEL_MODELS), (HC_TAGBANK, HC_TAGBANK_MODELS), (SOL_LIVE, SOL_LIVE_MODELS), (BANK_API, BANK_API_MODELS), (CARD_API, CARD_API_MODELS), (ONE_SOL, ONE_SOL_MODELS), (CARD_STU, CARD_STU_MODELS), (EXAM_CARDS, EXAM_CARDS_MODELS), (CARD_JOIN, CARD_JOIN_MODELS), (HC_FIX, HC_FIX_MODELS)):
         SPEC.update(c)
         MODELS.update(m)
     SPEC.update(DETAILS)
@@ -424,7 +429,7 @@ def install_contracts(app):
             raise RuntimeError('API route lacks an explicit local contract: ' + key)
         owner, tier, idem = SPEC[key]
         writes = bool(route.methods & {'POST', 'PUT', 'PATCH', 'DELETE'})
-        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'book_replace.source_part', 'written.upload_image', 'written.excel', 'matched_api.part', 't200_admin.part', 'high_chance.tags_sheet', 'hc_tagbank.tag_bank', 'question_versions.new_sheet', 'shift_papers.level_sheet', 'guides.docx_text')
+        upload = key in ('content.upload', 'imports.create_import', 'chapter_books.upload_book', 'smart_imports.upload', 'book_imports.part', 'book_replace.source_part', 'written.upload_image', 'written.excel', 'matched_api.part', 't200_admin.part', 'high_chance.tags_sheet', 'hc_tagbank.tag_bank', 'question_versions.new_sheet', 'shift_papers.level_sheet', 'guides.docx_text', 'card_api.sheet_in')
         model = (MODELS.get(key, EmptyPayload) if writes and not upload else None)
         if writes and not upload and route.body_field and key not in MODELS:
             raise RuntimeError('Body-bearing route lacks an explicit input model: ' + key)
@@ -441,6 +446,8 @@ def install_contracts(app):
             limit = 48 * 1024 if key != 'high_chance.order' else 128 * 1024
         elif key == 'question_versions.mark':
             limit = 96 * 1024   # up to 300 addresses, each with the copies the owner saw
+        elif key == 'card_api.card_edit':
+            limit = 16 * 1024   # one card: 10 tags of up to 400 characters, the scores, the path
         if key == 'book_imports.repair_page':
             limit = 512 * 1024
         elif key in ('book_imports.rules', 'book_imports.allowance'):

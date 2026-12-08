@@ -28,11 +28,13 @@ def _ai(read, src, order):
             'path': {'chapter': p.get('family'), 'topic': p.get('topic'), 'subtopic': p.get('subtopic_family')}}
 
 
-async def _aits():
+async def _aits(keys=None):
     """{(set id, question id): [evidence]}: the owner's edits, the two workbooks (Source B's own Difficulty only where A gives no level)
-    and the Matched AI's reading of that AITS question."""
-    rows = [c async for c in S.col('cards').find({'link.set_id': {'$nin': [None, '']}, 'link.qid': {'$nin': [None, '']}},
-                                                 {'link': 1, 'sources': 1, 'overrides': 1, 'read': 1})]
+    and the Matched AI's reading of that AITS question. keys: only these (set id, question id) places (one card's refill)."""
+    f = {'link.set_id': {'$nin': [None, '']}, 'link.qid': {'$nin': [None, '']}}
+    if keys is not None:
+        f = {'$or': [{'link.set_id': s, 'link.qid': q} for s, q in keys]} if keys else {'_id': None}
+    rows = [c async for c in S.col('cards').find(f, {'link': 1, 'sources': 1, 'overrides': 1, 'read': 1})]
     vals = await S._values([S._src(c, k) for c in rows for k in ('A', 'B')])
     out = {}
     for c in rows:
@@ -51,19 +53,22 @@ async def _aits():
     return out
 
 
-async def _reals():
-    return {(r.get('set_id'), r.get('qid')): r['read'] async for r in S.col('reals').find({'read.fingerprint': {'$exists': True}},
-                                                                                        {'set_id': 1, 'qid': 1, 'read': 1})}
+async def _reals(keys=None):
+    f = {'read.fingerprint': {'$exists': True}}
+    if keys is not None:
+        f['$or'] = [{'set_id': s, 'qid': q} for s, q in keys] or [{'_id': None}]
+    return {(r.get('set_id'), r.get('qid')): r['read'] async for r in S.col('reals').find(f, {'set_id': 1, 'qid': 1, 'read': 1})}
 
 
-async def _high_chance():
+async def _high_chance(ids=None):
     return {i['_id']: {'kind': 'sheet', 'from': 'sheet:High Chance', 'order': 2, 'path': {'chapter': i.get('chapter')}, 'difficulty': i.get('score'),
-                       'level': i.get('level')} async for i in db.tejas_hc_items.find({}, {'chapter': 1, 'score': 1, 'level': 1})}
+                       'level': i.get('level')} async for i in db.tejas_hc_items.find({} if ids is None else {'_id': {'$in': list(ids)}},
+                                                                                    {'chapter': 1, 'score': 1, 'level': 1})}
 
 
-async def _score200():
+async def _score200(pids=None):
     out = {}
-    async for p in db.tejas_choice_papers.find({'test_kind': 'score200', 'user_id': None, 'score200.kind': 'original'},
+    async for p in db.tejas_choice_papers.find({'test_kind': 'score200', 'user_id': None, 'score200.kind': 'original', **({} if pids is None else {'id': {'$in': list(pids)}})},
                                                {'id': 1, 'questions.id': 1, 'questions.source_evidence.score200': 1}):
         for q in p.get('questions') or []:
             d = (q.get('source_evidence') or {}).get('score200') or {}
@@ -81,9 +86,9 @@ def reused_read(read):
 def evidence(c, aits, reals, hc, s200):
     """Everything known about one card, and the PYQ reading of the same question if there is one."""
     ev, pyq = [], None
-    for kind, field in (('owner', 'owner_fields'), ('ai', 'ai_fields')):
+    for kind, field, src in (('owner', 'owner_fields', 'owner'), ('sheet', 'sheet_fields', 'sheet:Card sheet'), ('ai', 'ai_fields', 'ai:Yaad')):
         if isinstance(c.get(field), dict):
-            ev.append({**c[field], 'kind': kind, 'from': 'owner' if kind == 'owner' else 'ai:Yaad', 'order': -1})
+            ev.append({**c[field], 'kind': kind, 'from': src, 'order': -1})
     for loc in c.get('locations') or []:
         key = (loc.get('set_id'), loc.get('question_id'))
         ev += aits.get(key, [])
@@ -101,12 +106,23 @@ def evidence(c, aits, reals, hc, s200):
     return [e for e in ev if e], pyq
 
 
-async def fill(pack_id=PACK):
-    """Brings every card's fields up to date. Writes only what changed; returns {cards, changed, reused}."""
+async def fill(pack_id=PACK, ids=None):
+    """Brings every card's fields up to date (ids: only these cards, e.g. after the owner's edit or sheet). Writes only what changed;
+    returns {cards, changed, reused}."""
     pack = EP.load(pack_id)
-    aits, reals, hc, s200, alias = await _aits(), await _reals(), await _high_chance(), await _score200(), await S.aliases()
+    want = {'gone': {'$ne': True}, **({} if ids is None else {'_id': {'$in': list(ids)}})}
+    proj = {'locations': 1, 'chapter': 1, 'subject': 1, 'read': 1, 'card': 1, 'owner_fields': 1, 'sheet_fields': 1, 'ai_fields': 1}
+    if ids is None:
+        aits, reals, hc, s200 = await _aits(), await _reals(), await _high_chance(), await _score200()
+    else:
+        locs = [x async for c in cards.find(want, {'locations': 1}) for x in c.get('locations') or []]
+        keys = {(x.get('set_id'), x.get('question_id')) for x in locs if x.get('set_id')}
+        aits, reals = await _aits(keys), await _reals(keys)
+        hc = await _high_chance({x.get('question_id') for x in locs if x.get('section') == 'High Chance'})
+        s200 = await _score200({x.get('set_id') for x in locs if x.get('section') in SCORE200})
+    alias = await S.aliases()
     t, ops, got = now(), [], {'cards': 0, 'changed': 0, 'reused': 0}
-    async for c in cards.find({'gone': {'$ne': True}}, {'locations': 1, 'chapter': 1, 'subject': 1, 'read': 1, 'card': 1, 'owner_fields': 1, 'ai_fields': 1}):
+    async for c in cards.find(want, proj):
         ev, pyq = evidence(c, aits, reals, hc, s200)
         f = CF.build(pack, ev, lambda ch, s=c.get('subject'): G.norm(S.family_of(alias, s, ch)))
         got['cards'] += 1
@@ -121,7 +137,8 @@ async def fill(pack_id=PACK):
             ops.append(UpdateOne({'_id': c['_id'], 'gone': {'$ne': True}, 'read.state': state}, {'$set': change}))
     for n in range(0, len(ops), 500):
         await cards.bulk_write(ops[n:n + 500], ordered=False)
-    await db.tejas_yaad_settings.update_one({'_id': 'yaad'}, {'$set': {'filled_at': t, 'filled': got}}, upsert=True)
+    if ids is None:
+        await db.tejas_yaad_settings.update_one({'_id': 'yaad'}, {'$set': {'filled_at': t, 'filled': got}}, upsert=True)
     return got
 
 

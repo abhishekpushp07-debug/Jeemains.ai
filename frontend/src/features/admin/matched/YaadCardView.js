@@ -1,9 +1,11 @@
 // Matched › Yaad › one card: the paper's fixed facts, every field with where it came from, and every place the question sits.
 import React,{useCallback,useEffect,useState} from 'react';
-import {Loader2,X,Check,RotateCcw} from 'lucide-react';
+import {Loader2,X,Check,RotateCcw,Pencil} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post} from '../../../lib/api';
 import {say,MISSING,AI} from './yaadSay';
+import YaadCardEdit from './YaadCardEdit';
+import YaadCardJoin from './YaadCardJoin';
 
 const Row=({k,v,from,id})=><div className="yc-kv" data-testid={'yaad-card-field-'+id}><span className="yc-k">{k}</span><span className="yc-v">{v||<i className="ch-muted">khaali</i>}</span>
  <span className="yc-from">{v?say(from):''}</span></div>;
@@ -34,21 +36,23 @@ function Reading({d,reload,onChanged}){
 }
 
 export default function YaadCardView({id,onClose,onChanged}){
- const [d,setD]=useState(null),[error,setError]=useState('');
+ const [d,setD]=useState(null),[error,setError]=useState(''),[edit,setEdit]=useState(false);
  const load=useCallback(()=>api('/admin/matched/yaad/cards/'+id).then(setD).catch(e=>setError(e.message)),[id]);
- useEffect(()=>{setD(null);setError('');load();},[load]);
+ useEffect(()=>{setD(null);setError('');setEdit(false);load();},[load]);
  if(error)return <div className="yc-view" data-testid="yaad-card-error">{error}</div>;
  if(!d)return <div className="yc-view"><Loader2 size={14} className="spin"/>Card khul raha hai…</div>;
  const c=d.card;
  return <div className="yc-view" data-testid="yaad-card-view">
-  <div className="mt-row"><b data-testid="yaad-card-id">{d.id}</b><button type="button" onClick={onClose} aria-label="Band karo" data-testid="yaad-card-close"><X size={14}/></button></div>
+  <div className="mt-row"><b data-testid="yaad-card-id">{d.id}</b>{!d.gone&&!edit&&<button type="button" onClick={()=>setEdit(true)} data-testid="yaad-card-edit-open"><Pencil size={14}/>Badlo</button>}
+   <button type="button" onClick={onClose} aria-label="Band karo" data-testid="yaad-card-close"><X size={14}/></button></div>
   <p className="ch-muted" data-testid="yaad-card-facts">{d.facts.subject} · {d.facts.type==='integer'?'Numerical':'MCQ'} · Answer {d.facts.answer.join(', ')||'—'}{d.facts.pictures?' · picture wala':''}
    {' · '}{c?(c.state==='full'?'sab khaane bhare':'baaki: '+c.missing.map(m=>MISSING[m]||m).join(', ')):'khaane abhi bane nahi'} · padhai {d.read.state||'—'}{d.read.reused?` (${d.read.reused} se)`:''}</p>
   <p className="yc-text" data-testid="yaad-card-text">{d.text}</p>
   <Reading d={d} reload={load} onChanged={onChanged}/>
   {d.options.some(Boolean)&&<ul className="yc-opts" data-testid="yaad-card-options">{d.options.map((o,i)=><li key={i}><b>{'ABCD'[i]}.</b> {o||'—'}</li>)}</ul>}
-  <Fields c={c} names={d.names}/>
+  {edit?<YaadCardEdit d={d} onCancel={()=>setEdit(false)} onSaved={x=>{setD(x);setEdit(false);onChanged&&onChanged();}}/>:<Fields c={c} names={d.names}/>}
   <h4 className="yc-h">Kahan-kahan hai ({d.locations.length})</h4>
   <ul className="yc-locs" data-testid="yaad-card-locations">{d.locations.map((l,i)=><li key={i}>{l.section} · {l.label}</li>)}</ul>
+  <YaadCardJoin yid={d.id} onChanged={()=>{load();onChanged&&onChanged();}}/>
  </div>;
 }

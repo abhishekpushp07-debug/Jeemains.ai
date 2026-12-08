@@ -51,6 +51,9 @@ async def walk(pw, size):
         starts = []
         page.on('request', lambda r: starts.append(r.url) if r.method == 'POST' and r.url.endswith('/start') else None)
         await page.click(f'[data-testid=series-chip-{day}]')
+        # 9 Dec: a missed day asks first (start pop-up), then runs the same checked start.
+        await page.wait_for_selector('[data-testid=series-start-confirm-yes]', timeout=15000); await page.wait_for_timeout(400)
+        await page.click('[data-testid=series-start-confirm-yes]')
         await page.wait_for_url('**/sets/' + INFO['sets'][day], timeout=20000)
         for _ in range(40):
             if starts: break

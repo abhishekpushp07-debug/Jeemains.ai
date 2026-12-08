@@ -2,6 +2,7 @@ import React from 'react';
 import {Link} from 'react-router-dom';
 import {Flame,Star,Ban,Trophy,LockKeyhole,RotateCw,ArrowUpRight} from 'lucide-react';
 import {TodayMarks} from './TodayMarks';
+import {StreakShare} from './SeriesShare';
 import {shortDate} from './seriesData';
 import {SERIES_PATH} from '../LiveSeriesBanner';
 import {JEE_SERIES_DAYS,JEE_SERIES_START_SHORT} from '../../lib/exams';
@@ -55,5 +56,6 @@ export function JourneyCard({streak,today,error,retry}){
     <p className="sh-journey-note" data-testid="streak-note">{note(streak)}</p>
     <TodayMarks today={today} streak={streak}/>
     <Cups streak={streak} total={total}/>
+    <div className="sh-share-row"><StreakShare streak={streak}/></div>
   </div></section>;
 }

@@ -6,6 +6,7 @@ import { api, put } from '../../lib/api';
 import { usePageTitle } from '../../lib/pageMeta';
 import { ErrorBox } from '../../components/Shared';
 import { Button } from '../../components/ui/button';
+import { OneSolution } from './OneSolution';
 import '../../components/player/solution.css';
 
 const NAMES = { off: 'Off', test: 'Sirf test accounts', all: 'Sab students' };
@@ -51,5 +52,6 @@ export default function AdminSolution() {
       {busy ? <Loader2 className="spin" size={16} /> : <Save size={16} />} Save ({Object.keys(changed).length} badlav)
     </Button>
     <section className="card"><h2>Sabse zyada khule solution</h2><Top top={d.top} /></section>
+    <OneSolution />
   </div>;
 }

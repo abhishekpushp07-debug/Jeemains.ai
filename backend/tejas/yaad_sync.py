@@ -98,9 +98,21 @@ async def aits_reads(merged):
     return out
 
 
+async def joined(merged):
+    """The owner's joins (card_join, "Ek sawaal, do bhasha"): a joined card's places live on the card it joined; it keeps none itself."""
+    async for j in db.tejas_yaad_joins.find({'undone': {'$ne': True}}, {'into': 1}):
+        src, dst = j['_id'], j.get('into')
+        if src in merged and dst and dst != src:
+            mine = merged[dst]['locations'] if dst in merged else []
+            locs = mine + [x for x in merged[src]['locations'] if not any(x['set_id'] == m['set_id'] and x['question_id'] == m['question_id'] for m in mine)]
+            merged[dst] = Y.merge({dst: (merged.get(dst) or merged[src], locs)})[dst]
+            del merged[src]
+    return merged
+
+
 async def sync():
     """Brings every card up to date. Returns the counts per section (cards, read)."""
-    merged, t = await gather(), now()
+    merged, t = await joined(await gather()), now()
     reused = await aits_reads(merged)
     have = {c['_id']: c.get('read', {}).get('state') async for c in cards.find({}, {'read.state': 1})}
     ops = []

@@ -85,7 +85,7 @@ from tejas import (
     account_delete,
 )
 from tejas.db import indexes, client
-from tejas import question_tags, class_levels, rank_details, high_chance, hc_pdf, hc_chapters, hc_sheet, hc_switch, hc_cw, hc_gaps, hc_coverage, hc_mine, hc_label, hc_tagbank, hc_fix, solution_live, bank_api, question_versions, shift_papers, matched_publish
+from tejas import question_tags, class_levels, rank_details, high_chance, hc_pdf, hc_chapters, hc_sheet, hc_switch, hc_cw, hc_gaps, hc_coverage, hc_mine, hc_label, hc_tagbank, hc_fix, solution_live, bank_api, card_api, card_student, one_solution, exam_cards, card_join, question_versions, shift_papers, matched_publish
 from tejas import t200_admin, t200_student
 from tejas import test_pass
 from tejas import app_first
@@ -403,6 +403,11 @@ for module in [
     hc_tagbank,
     solution_live,
     bank_api,
+    card_api,
+    card_student,
+    one_solution,
+    exam_cards,
+    card_join,
     hc_fix,
     question_versions,
     shift_papers,

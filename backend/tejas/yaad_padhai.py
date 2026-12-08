@@ -192,10 +192,12 @@ async def view():
 
 async def start(kind, actor, ids=None):
     """kind: 'sample' (100 mixed), 'full' (every card still to read, after an approved sample), 'retry' (cards put aside: given ones or all),
-    'resume' (the last stopped run, its own cards only)."""
+    'resume' (the last stopped run, its own cards only), 'some' (the given cards still to read, e.g. one upload's, after an approved sample)."""
     v = await view()
     if kind == 'full' and not v['can']['full']:
         raise S.StateError(v['why_not_full'])
+    if kind == 'some' and not (v['sample']['state'] == 'done' and v['sample']['ok'] >= NEED_OK):
+        raise S.StateError(f'Pehle 100 ka namoona padh kar kam se kam {NEED_OK} card "Theek" kijiye; tab upload ke card padhe jayenge.')
     if not (await db.tejas_yaad_settings.find_one({'_id': 'yaad'}, {'filled_at': 1}) or {}).get('filled_at'):
         raise S.StateError('Pehle "Card banao" dabaiye: kaun se khaane khaali hain, woh tabhi pata chalega.')
     token = await S.take(LOCK, LEASE)
@@ -217,7 +219,8 @@ async def start(kind, actor, ids=None):
                 if todo:
                     await cards.update_many({'_id': {'$in': todo}}, {'$unset': {'ai_read': '', 'ai_try': ''}})
             else:
-                todo = await sample_ids() if kind == 'sample' else [c['_id'] async for c in cards.find(TODO, {'_id': 1}).sort([('order', 1), ('_id', 1)])]
+                pick = {**TODO, '_id': {'$in': list(ids or [])}} if kind == 'some' else TODO
+                todo = await sample_ids() if kind == 'sample' else [c['_id'] async for c in cards.find(pick, {'_id': 1}).sort([('order', 1), ('_id', 1)])]
             if not todo:
                 raise S.StateError('Padhne ko koi card nahi.')
             est = estimate(len(todo), await rates(), await YS.a_day())

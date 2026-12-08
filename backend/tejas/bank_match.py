@@ -60,7 +60,8 @@ def exam_of(paper):
 async def pool(subject, paper):
     start = shift_start(paper)
     out = []
-    async for c in cards.find({'subject': subject, 'gone': {'$ne': True}, 'exam': {'$in': [exam_of(paper), None]}},
+    exam = exam_of(paper)   # a card from before exams were written down is JEE Main's; another exam's paper never sees it
+    async for c in cards.find({'subject': subject, 'gone': {'$ne': True}, 'exam': {'$in': [exam, None]} if exam == 'jee-main' else exam},
                               {'words': 1, 'numbers': 1, 'answer': 1, 'read': 1, 'locations': 1, 'text': 1, 'figure.text': 1, 'type': 1}):
         if eligible(c, paper, start):
             out.append(c)

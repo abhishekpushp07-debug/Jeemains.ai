@@ -154,7 +154,9 @@ async def run_job(id, drain=True):
                     f = await get(files, fid)
                     sources[fid] = await run_in_threadpool(get_object, f['path'])
                 from .mock_solutions import for_attempt
-                a['ai_solutions'] = {k: v[1] for k, v in (await for_attempt(a)).items() if v[0] == 'ready'}
+                from .one_solution import on as one_on, own
+                mine = {q['id'] for q in a['questions'] if own(q)} if await one_on() else set()   # "Sirf mera hal dikhao"
+                a['ai_solutions'] = {k: v[1] for k, v in (await for_attempt(a)).items() if v[0] == 'ready' and k not in mine}
                 await jobs.update_one({'id': id, 'lease': lease}, {'$set': {'progress': 35}})
                 pdf = await run_in_threadpool(generate_report, a, lambda fid: sources[fid])
                 await require_lease(j)

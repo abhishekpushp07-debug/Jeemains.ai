@@ -6,11 +6,11 @@ import {toast} from 'sonner';
 import {api,post} from '../../../lib/api';
 
 const STATE={running:'chal rahi hai',done:'poori',stopped:'ruki',paused:'thami (seema / AITS pehle)'};
-const KIND={sample:'100 ka namoona',full:'poora database',retry:'ruke card dobara'};
+const KIND={sample:'100 ka namoona',full:'poora database',retry:'ruke card dobara',some:'ek upload ke card'};
 const money=x=>'$'+Number(x||0).toFixed(2);
 const mins=s=>s<60?`${s} s`:`${Math.floor(s/60)} min ${s%60} s`;
 
-function Ask({label,est,disabled,onYes,id}){
+export function Ask({label,est,disabled,onYes,id}){
  const [sure,setSure]=useState(false);
  if(!sure)return <button type="button" className="ch-btn" disabled={disabled} onClick={()=>setSure(true)} data-testid={id}><Play size={14}/>{label}</button>;
  return <span className="mt-row" data-testid={id+'-confirm'}>~{money(est.cost)} (zyada se zyada {money(est.cap)}) lagega.

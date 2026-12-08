@@ -321,6 +321,10 @@ async def attempt_solutions(id: str, u=Depends(current)):
     if answers_sealed(a, a['_database_now']):
         raise HTTPException(403, 'Solutions remain hidden until the competition ends.')
     rows = await for_attempt(a)
+    from .one_solution import on as one_on, own
+    if await one_on():   # "Sirf mera hal dikhao": a question with its own solution shows only that one (the AI's is kept, not shown)
+        mine = {q['id'] for q in a['questions'] if own(q)}
+        rows = {k: v for k, v in rows.items() if k not in mine}
     items = [AiSolution(question_id=qid, state=state, solution=solution, flag=flag) for qid, (state, solution, flag) in rows.items()]
     return AiSolutionList(items=items, ready=sum(x.state == 'ready' for x in items), total=len(items))
 

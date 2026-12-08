@@ -56,10 +56,11 @@ export function openAnalysis(nav,id){
   nav(detailPath(id),{state:{fromList:true}});
 }
 
-export function goDay(nav,d,select){
+export function goDay(nav,d,select,ask){
   const t=dayTarget(d);
   if(!t)return select(d.day);
   if(t.analysis)return openAnalysis(nav,t.analysis);
+  if(t.start&&ask){select(d.day);return ask(d);}
   nav(t.to,{state:{returnTo:SERIES_PATH,...(t.start?{autoStart:true}:{})}});
 }
 

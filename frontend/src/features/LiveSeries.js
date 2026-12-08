@@ -1,5 +1,5 @@
-import React,{useEffect,useState} from 'react';
-import {Link,useNavigate,useSearchParams} from 'react-router-dom';
+import React,{useEffect,useRef,useState} from 'react';
+import {Link,useLocation,useNavigate,useSearchParams} from 'react-router-dom';
 import {ArrowUpRight,CalendarDays,Radio,Archive,BarChart3,BookOpen,Info} from 'lucide-react';
 import {useAuth} from '../lib/auth';
 import {api} from '../lib/api';
@@ -12,6 +12,7 @@ import {useSeriesHub} from '../components/series/seriesData';
 import {SeriesHeader} from '../components/series/SeriesHeader';
 import {JourneyCard,GuestJourney} from '../components/series/JourneyCard';
 import {HubToday} from '../components/series/HubToday';
+import {StartSheetProvider,useStartSheet} from '../components/series/StartSheet';
 import {JourneyView,ConfidenceView,useLearningMeters} from '../components/results/LearningMeters';
 import {JEE_SERIES_DAYS,JEE_SERIES_DATES,JEE_SERIES_START} from '../lib/exams';
 const dayLabel=day=>new Date(day+'T12:00:00+05:30').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
@@ -21,6 +22,22 @@ const SlotCard=({slot,attempt})=><article className={'series-slot state-'+slot.s
 const SeriesResultList=({history,solutions})=><div className="series-result-list">{history?.items.map(a=><article key={a.id} className="series-result-row" data-testid={'series-result-'+a.id}><div><small>{a.mode==='series_live'?'LIVE ATTEMPT':'ARCHIVE PRACTICE'} · {dayLabel(a.series_date)}</small><h3>{a.title}</h3><p data-testid={'series-score-'+a.id}>{a.summary?`${a.summary.score} / ${a.summary.maximum} marks`:a.resumable?'Attempt in progress':a.status==='expired'?'Time ended · open result to finish grading':'Preparing result'}</p></div><Button asChild variant="outline"><Link data-testid={'series-result-open-'+a.id} to={(a.resumable?'/attempts/':'/results/')+a.id+(!a.resumable&&solutions?'?view=solutions':'')} state={{returnTo:SERIES_PATH+'?tab='+(solutions?'solutions':'results')}}>{a.resumable?'Resume':solutions?'Solutions':'Result & analysis'}<ArrowUpRight size={16}/></Link></Button></article>)}</div>;
 
 export default function LiveSeries(){
+  return <StartSheetProvider><Hub/></StartSheetProvider>;
+}
+
+// From the home card's Start: once the hub knows today's state, offer today's paper in the pop-up (never over an attempt).
+function OfferToday({days,ready}){
+  const loc=useLocation(),nav=useNavigate(),ask=useStartSheet(),done=useRef(false),today=days.find(d=>d.isToday);
+  useEffect(()=>{
+    if(done.current||!loc.state?.startToday||!ready||!days.length)return;
+    done.current=true;
+    nav(loc.pathname+loc.search,{replace:true,state:{...loc.state,startToday:false}});
+    if(today&&!today.live&&!today.openPractice&&today.slot.state!=='archive'&&today.slot.can_start&&today.slot.set_id)ask(today);
+  },[ready,days.length,today,loc,nav,ask]);
+  return null;
+}
+
+function Hub(){
   const {user}=useAuth(),hub=useSeriesHub(),{data,error,reload}=hub.schedule;const [params,setParams]=useSearchParams();const nav=useNavigate();
   const tab=['today','archive','results','analytics','solutions'].includes(params.get('tab'))?params.get('tab'):'today';
   const [open,setOpen]=useState(false),[history,setHistory]=useState(null),[historyError,setHistoryError]=useState(''),[page,setPage]=useState(1),[refresh,setRefresh]=useState(0);
@@ -30,7 +47,7 @@ export default function LiveSeries(){
   },[user?.id,page,refresh,data?.server_now]);
   const meters=useLearningMeters(history?.latest_result_id,'original',!!history?.latest_result_id&&tab==='analytics');
   const personal=['results','analytics','solutions'].includes(tab),today=data?.today_slot;
-  return <div className="container page series-hub sh-hub" data-testid="series-hub"><SeriesHeader eyebrow={`${JEE_SERIES_DAYS} DAYS · FULL SYLLABUS`} title="All India Series" titleTestId="series-hub-title" onBack={()=>nav(user?'/home':'/')} backTestId="series-back-home" right={<button type="button" className="sh-round" data-testid="series-about" aria-label="How the series works" onClick={()=>setOpen(true)}><Info size={21}/></button>}/><div className="sh-brand"><span className="sh-ai" data-testid="series-100ai-ribbon">100% Astra</span><span className="sh-brand-line"><strong data-testid="series-hub-score-tagline">Score 200+</strong> · Created by <b data-testid="series-astra-identity-hub">Astra</b></span></div>{user?<JourneyCard streak={hub.streak} today={hub.days.find(d=>d.isToday)} error={hub.error} retry={hub.retry}/>:<GuestJourney today={hub.days.find(d=>d.isToday)}/>}{tab!=='today'&&<Tabs value={tab} onValueChange={v=>{setParams(v==='today'?{}:{tab:v});setPage(1);}} className="series-tabs"><TabsList aria-label="All India series sections">{[['today','Live & schedule',Radio],['archive','Practice archive',Archive],['results','My results',BarChart3],['analytics','My analytics',BarChart3],['solutions','Solutions',BookOpen]].map(([v,label,Icon])=><TabsTrigger value={v} key={v} data-testid={'series-tab-'+v}><Icon size={16}/>{label}</TabsTrigger>)}</TabsList></Tabs>}<ErrorBox error={error} retry={reload}/>{!data&&!error&&<Loading/>}
+  return <div className="container page series-hub sh-hub" data-testid="series-hub"><OfferToday days={hub.days} ready={!user||!!hub.history||!!hub.error}/><SeriesHeader eyebrow={`${JEE_SERIES_DAYS} DAYS · FULL SYLLABUS`} title="All India Series" titleTestId="series-hub-title" onBack={()=>nav(user?'/home':'/')} backTestId="series-back-home" right={<button type="button" className="sh-round" data-testid="series-about" aria-label="How the series works" onClick={()=>setOpen(true)}><Info size={21}/></button>}/><div className="sh-brand"><span className="sh-ai" data-testid="series-100ai-ribbon">100% Astra</span><span className="sh-brand-line"><strong data-testid="series-hub-score-tagline">Score 200+</strong> · Created by <b data-testid="series-astra-identity-hub">Astra</b></span></div>{user?<JourneyCard streak={hub.streak} today={hub.days.find(d=>d.isToday)} error={hub.error} retry={hub.retry}/>:<GuestJourney today={hub.days.find(d=>d.isToday)}/>}{tab!=='today'&&<Tabs value={tab} onValueChange={v=>{setParams(v==='today'?{}:{tab:v});setPage(1);}} className="series-tabs"><TabsList aria-label="All India series sections">{[['today','Live & schedule',Radio],['archive','Practice archive',Archive],['results','My results',BarChart3],['analytics','My analytics',BarChart3],['solutions','Solutions',BookOpen]].map(([v,label,Icon])=><TabsTrigger value={v} key={v} data-testid={'series-tab-'+v}><Icon size={16}/>{label}</TabsTrigger>)}</TabsList></Tabs>}<ErrorBox error={error} retry={reload}/>{!data&&!error&&<Loading/>}
     {data&&tab==='today'&&<><HubToday data={data} days={hub.days} user={user} history={hub.history} early={<EarlyPapers slots={data.slots} history={history}/>}/><nav className="sh-more" aria-label="More from the series" data-testid="series-more-links">{[['archive','Practice archive',Archive],['analytics','My analytics',BarChart3],['solutions','Solutions',BookOpen]].map(([v,label,Icon])=><Link key={v} to={'?tab='+v} data-testid={'series-tab-'+v}><Icon size={16}/>{label}</Link>)}</nav></>}
     {data&&tab==='archive'&&<><p className="series-timing-note" data-testid="series-archive-note">Previous days appear here from midnight IST. Practice retakes do not change your live attempt or live-series analytics.</p>{data.slots.some(s=>s.state==='archive')?<div className="series-slot-grid">{data.slots.filter(s=>s.state==='archive').reverse().map(s=><SlotCard slot={s} key={s.day}/>)}</div>:<div className="series-empty" data-testid="series-archive-empty"><Archive/><h2>Your archive begins after day one.</h2><p>No past series days yet. The first paper enters the archive the day after {JEE_SERIES_START}.</p></div>}</>}
     {personal&&!user&&<div className="series-empty" data-testid="series-signin-prompt"><h2>Your results belong to your profile.</h2><Button asChild><Link data-testid="series-signin" to={'/login?next='+encodeURIComponent(SERIES_PATH+'?tab='+tab)}>Sign in to continue</Link></Button></div>}

@@ -3,6 +3,7 @@ import {useNavigate} from 'react-router-dom';
 import {ArrowUpRight,BarChart3,Play} from 'lucide-react';
 import {SERIES_PATH} from '../LiveSeriesBanner';
 import {istTime,openAnalysis,shortDate} from './seriesData';
+import {useStartSheet} from './StartSheet';
 
 function action(d){
   const {live,slot,scored,openPractice}=d;
@@ -10,7 +11,7 @@ function action(d){
   if(scored)return {label:'Open analysis',analysis:scored.id,testid:'series-analysis-'+d.day,icon:BarChart3};
   if(openPractice)return {label:'Resume practice',to:'/attempts/'+openPractice.id,testid:'series-practice-resume-'+d.day,icon:Play};
   if(live)return {label:'Open live result',to:'/results/'+live.id,testid:'series-resume-'+d.day,icon:ArrowUpRight};
-  if(slot.can_start&&slot.set_id)return {label:slot.state==='archive'?'Practise this paper':'Start test',to:'/sets/'+slot.set_id,start:slot.state==='archive',testid:'series-start-'+d.day,icon:ArrowUpRight};
+  if(slot.can_start&&slot.set_id)return {label:slot.state==='archive'?'Practise this paper':'Start test',to:'/sets/'+slot.set_id,start:slot.state==='archive',ask:true,testid:'series-start-'+d.day,icon:ArrowUpRight};
   return null;
 }
 
@@ -25,10 +26,10 @@ function dayNote(d){
 }
 
 export function DayAction({d}){
-  const nav=useNavigate(),a=action(d);
+  const nav=useNavigate(),ask=useStartSheet(),a=action(d);
   if(!a)return <p className="sh-day-note" data-testid={'series-day-note-'+d.day}>{dayNote(d)}</p>;
   const Icon=a.icon;
-  return <button type="button" className="sh-pill" data-testid={a.testid} onClick={()=>a.analysis?openAnalysis(nav,a.analysis):nav(a.to,{state:{returnTo:SERIES_PATH,...(a.start?{autoStart:true}:{})}})}>{a.label}<Icon size={16}/></button>;
+  return <button type="button" className="sh-pill" data-testid={a.testid} onClick={()=>a.analysis?openAnalysis(nav,a.analysis):a.ask&&ask?ask(d):nav(a.to,{state:{returnTo:SERIES_PATH,...(a.start?{autoStart:true}:{})}})}>{a.label}<Icon size={16}/></button>;
 }
 
 const Top=({d})=><div className="sh-day-top"><span>DAY {d.day} · {d.label.toUpperCase()}</span><span>{shortDate(d.date).toUpperCase()}</span></div>;
