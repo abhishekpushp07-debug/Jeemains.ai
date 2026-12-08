@@ -64,6 +64,10 @@ class PaperChange(Payload):
     origin: Literal['memory', 'nta'] | None = None
 
 
+class TrialStart(Payload):
+    paper: str = Field(min_length=1, max_length=100)
+
+
 class PairChange(Payload):
     status: Literal['SUGGESTED', 'CONFIRMED', 'REMOVED']
     owner_grade: Literal['A', 'B', 'C1', 'C2', 'D', 'E'] | None = None
@@ -107,10 +111,12 @@ CONTRACTS = {f'matched_api.{name}': (_OWN, tier, mode) for name, tier, mode in (
     ('settings_change', 'control', 'revision_checked_update'), ('ai_run', 'control', 'single_flight_lease'),
     ('paper_retry', 'control', 'idempotent_flag'), ('mock_pairs', 'normal', 'read'), ('count_view', 'normal', 'read'), ('review_list', 'normal', 'read'),
     ('pair_detail', 'normal', 'read'), ('review_decide', 'control', 'revision_checked_upsert_audited'), ('review_pass_above', 'control', 'bulk_open_to_passed_audited'),
-    ('review_hand', 'control', 'upsert_by_pair_audited'), ('rehearsal_view', 'normal', 'read'), ('report_export', 'normal', 'read'))}
+    ('review_hand', 'control', 'upsert_by_pair_audited'), ('rehearsal_view', 'normal', 'read'), ('report_export', 'normal', 'read'),
+    ('trial_view', 'normal', 'read'), ('trial_start', 'control', 'single_flight_lease'))}
 MODELS = {'matched_api.new_file': NewFile, 'matched_api.edit_field': FieldEdit, 'matched_api.issue_change': IssueChange,
           'matched_api.settings_change': SettingsChange, 'matched_api.paper_new': PaperNew, 'matched_api.paper_change': PaperChange,
-          'matched_api.pair_change': PairChange, 'matched_api.review_decide': Decide, 'matched_api.review_pass_above': PassAbove, 'matched_api.review_hand': Hand}
+          'matched_api.pair_change': PairChange, 'matched_api.review_decide': Decide, 'matched_api.review_pass_above': PassAbove, 'matched_api.review_hand': Hand,
+          'matched_api.trial_start': TrialStart}
 LIMITS = {'matched_api.edit_field': 48 * 1024, 'matched_api.issue_change': 8 * 1024, 'matched_api.pair_change': 8 * 1024}
 
 
@@ -406,3 +412,13 @@ async def settings_change(body: SettingsChange, u=Depends(owner)):
 async def ai_run(u=Depends(owner)):
     A.kick()
     return await A.status()
+
+
+@router.get('/trial')
+async def trial_view(u=Depends(owner)):
+    return await A.trial_view()
+
+
+@router.post('/trial')
+async def trial_start(body: TrialStart, u=Depends(owner)):
+    return await guard(A.start_trial(body.paper, u['id']))

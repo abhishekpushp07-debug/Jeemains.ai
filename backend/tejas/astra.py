@@ -69,6 +69,7 @@ class _ObservedChat(LlmChat):
         self.reported_model = getattr(response, 'model', None)
         usage = getattr(response, 'usage', None)
         self.token_usage = usage.model_dump() if hasattr(usage, 'model_dump') else {}
+        self.cost = (getattr(response, '_hidden_params', None) or {}).get('response_cost')
         return response
 
 
@@ -96,10 +97,12 @@ def provider_failure(exc):
         code, message = 'provider_response', 'AI could not return a validated response. No explanation was saved; existing test content is unchanged.'
     diagnostics = [name for name in ('max_tokens', 'max_completion_tokens', 'response_format', 'temperature', 'json_schema', 'unsupportedparams', 'validationerror') if name in text]
     logging.getLogger(__name__).warning('Astra request failed: category=%s status=%s type=%s parameter_markers=%s', code, status, type(exc).__name__, diagnostics)
-    return AstraUnavailable(message)
+    err = AstraUnavailable(message)
+    err.category, err.status = code, status
+    return err
 
 
-def _call(system, text, images, schema, max_tokens, timeout=80, runner=asyncio.run):
+def _call(system, text, images, schema, max_tokens, timeout=80, runner=asyncio.run, costs=None):
     key = os.environ.get('EMERGENT_LLM_KEY', '')
     if not key:
         raise AstraUnavailable('Astra access is not configured. Contact the owner.')
@@ -108,6 +111,8 @@ def _call(system, text, images, schema, max_tokens, timeout=80, runner=asyncio.r
     message = UserMessage(text=text, file_contents=[ImageContent(image_base64=base64.b64encode(x).decode()) for x in images])
     try:
         raw = runner(chat.send_message(message))
+        if costs is not None:
+            costs.append(getattr(chat, 'cost', None))
         if chat.reported_model != MODEL:
             raise AstraUnavailable('The selected Astra model was not confirmed. No substitute answer was accepted.')
         data = json.loads(raw)

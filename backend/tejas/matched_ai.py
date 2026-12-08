@@ -8,6 +8,7 @@ import hashlib
 import json
 import logging
 import os
+import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
@@ -25,8 +26,9 @@ from .db import db, now
 log = logging.getLogger(__name__)
 VERSION = 'matched-v1'
 _POOL = ThreadPoolExecutor(max_workers=2, thread_name_prefix='matched-ai')
-_state = {'running': False}
+_state = {'running': False, 'trial': False, 'streak': 0, 'calls': 0, 'cost': 0.0}
 BAD_REPLY = 'AI could not return a validated response'
+STREAK = 3   # misses in a row with no success between: the AI itself is likely away, so stop instead of failing the whole line
 F3 = ('NUMBERS', 'SYMBOLS', 'GRAPH', 'FIGURE', 'STRUCTURE', 'TABLE', 'TEXT_ONLY')
 F5 = ('VALUE', 'EXPRESSION', 'COUNT', 'IDENTIFY', 'STATEMENTS', 'ORDER', 'MATCH', 'GRAPH')
 F10 = ('STANDARD', 'STATEMENT_PAIR', 'ASSERTION_REASON', 'MULTI_STATEMENT', 'MATCH_LIST', 'SEQUENCE_ORDER', 'GRAPH_FIGURE', 'PASSAGE_DATA')
@@ -103,7 +105,11 @@ class Paused(RuntimeError):
 
 def call_model(system, text, images):
     """One model call (blocking). The model is the website's own confirmed Astra model; tests put a script in its place."""
-    return astra._call(system, text, list(images), None, 6000, 120)
+    costs = []
+    try:
+        return astra._call(system, text, list(images), None, 6000, 120, costs=costs)
+    finally:
+        _state['cost'] += sum(c for c in costs if isinstance(c, (int, float)))
 
 
 SECOND = ('anthropic', 'claude-sonnet-5-5')
@@ -134,6 +140,7 @@ async def _reserve():
 
 async def ask(system, text, images=(), second=False):
     await _reserve()
+    _state['calls'] += 1
     call = partial(call_second, system, text) if second else partial(call_model, system, text, images)
     value, meta = await asyncio.get_running_loop().run_in_executor(_POOL, call)
     if not isinstance(value, dict):
@@ -194,12 +201,13 @@ async def read_aits(card):
     try:
         value, meta = await ask(READ_AITS, text, await _images(q))
         fp = fingerprint(value.get('fingerprint'))
-    except (ValueError, TypeError):
-        return await _aits_failed(card)
+    except (ValueError, TypeError) as e:
+        return await _aits_failed(card, e)
     except astra.AstraUnavailable as e:
         if BAD_REPLY not in str(e):
             raise
-        return await _aits_failed(card)
+        return await _aits_failed(card, e)
+    _state['streak'] = 0
     read = {'state': 'done', 'key': link['read_key'], 'fingerprint': fp, 'words': fp_words(fp), 'visual': value.get('visual') if isinstance(value.get('visual'), dict) else {},
             'key_agrees': value.get('key_agrees') if isinstance(value.get('key_agrees'), bool) else None,
             'problems': [_text(p, 300) for p in (value.get('problems') or [])[:6]], 'at': now(), 'version': VERSION, **meta}
@@ -208,12 +216,30 @@ async def read_aits(card):
         await S._issue(card['_id'], 'ai', 'key', 'AI ka jawab printed key se alag aaya. Key ek baar dekhiye.')
 
 
-async def _aits_failed(card):
+async def _aits_failed(card, e):
     tries = (card.get('read') or {}).get('tries', 0) + 1
-    upd = {'read.tries': tries, 'read.at': now()}
+    upd = {'read.tries': tries, 'read.at': now(), 'read.why': _why(e)}
     if tries >= 2:
         upd.update({'read.failed_key': card['link']['read_key'], 'read.state': 'failed'})
     await S.col('cards').update_one({'_id': card['_id']}, {'$set': upd})
+    log.warning('Matched AITS %s not read (%s), try %s', card['_id'], upd['read.why'], tries)
+    _miss()
+
+
+def _why(e):
+    """A short reason kept on the question (never provider text): the reply's category and HTTP status, or the check that failed."""
+    if isinstance(e, astra.AstraUnavailable):
+        return ':'.join(str(x) for x in ('reply', getattr(e, 'category', None) or 'unknown', getattr(e, 'status', None)) if x)
+    arg = e.args[0] if e.args and isinstance(e.args[0], str) and len(e.args[0]) <= 40 else ''
+    return (type(e).__name__ + (':' + arg if arg else ''))[:80]
+
+
+def _miss():
+    _state['streak'] += 1
+    if _state['streak'] >= STREAK:
+        _state['streak'] = 0
+        raise Paused('AI ke 3 jawab lagatar kaam ke nahi aaye, isliye AI rok diya (paise bachane ke liye). Baaki sawaal line mein hain. '
+                     'Thodi der baad dobara chalaiye; phir bhi ruke to batayiye.')
 
 
 # ---------- real papers ----------
@@ -240,6 +266,7 @@ async def _step(r, to, fields):
     """One finished step of a real question, written only while it still stands where this worker took it. Put aside for its shift
     meanwhile (matched_intake parks it): the step is kept and it stays aside. Changed or gone meanwhile: nothing is written. True when it goes on."""
     fields = {**fields, 'tries': 0, 'updated_at': now()}   # the step went through: the next one has its own two tries
+    _state['streak'] = 0
     done = await S.col('reals').update_one({'_id': r['_id'], 'stage': r['stage']}, {'$set': {**fields, 'stage': to}})
     if not done.matched_count:
         await S.col('reals').update_one({'_id': r['_id'], 'stage': 'parked', 'back': r['stage']}, {'$set': {**fields, 'back': to}})
@@ -256,7 +283,10 @@ async def _read_real(r, alias):
     text = json.dumps({'subject': r['subject'], 'answer_format': 'NUM' if r['format'] == 'numerical' else 'MCQ', 'official_key': q.get('answer'),
                        'question_text': _text(q.get('text'), 6000), 'options': q.get('options') if isinstance(q.get('options'), dict) else None,
                        'families': lines}, ensure_ascii=False)
-    value, meta = await ask(READ_REAL, text, await _images(q))
+    images = await _images(q)
+    if not images and q.get('render_mode') == 'source':
+        raise ValueError('picture')   # its words are only a pointer to the picture: no paid call that cannot read it
+    value, meta = await ask(READ_REAL, text, images)
     fp = fingerprint(value.get('fingerprint'))
     sol = value.get('solution') if isinstance(value.get('solution'), dict) else {}
     read = {'stem': _text(value.get('stem'), 6000), 'options': [_text(o, 800) for o in (value.get('options') or [])[:4]],
@@ -462,13 +492,15 @@ async def _real_next():
     return r, papers.get((r or {}).get('paper'))
 
 
-async def run_real(r, paper, alias, pools):
+async def run_real(r, paper, alias, pools, read_only=False):
     try:
         if r['stage'] == 'queued':
             r['read'] = await _read_real(r, alias)
             if not r['read']:
                 return
             r['stage'] = 'read'
+        if read_only:
+            return
         if r['stage'] == 'read':
             if r['subject'] not in pools:
                 pools[r['subject']] = await cards_of(r['subject'])
@@ -478,17 +510,19 @@ async def run_real(r, paper, alias, pools):
             await _deep(r, paper)
             from . import matched_pairs
             matched_pairs.forget()
-    except (ValueError, KeyError, TypeError):
-        await _real_failed(r)
+    except (ValueError, KeyError, TypeError) as e:
+        await _real_failed(r, e)
     except astra.AstraUnavailable as e:
         if BAD_REPLY not in str(e):
             raise
-        await _real_failed(r)
+        await _real_failed(r, e)
 
 
-async def _real_failed(r):
-    tries = r.get('tries', 0) + 1
-    await S.col('reals').update_one({'_id': r['_id'], 'stage': r['stage']}, {'$set': {'tries': tries, 'updated_at': now(), **({'stage': 'failed', 'failed_stage': r['stage']} if tries >= 2 else {})}})
+async def _real_failed(r, e):
+    tries, why = r.get('tries', 0) + 1, _why(e)
+    await S.col('reals').update_one({'_id': r['_id'], 'stage': r['stage']}, {'$set': {'tries': tries, 'why': why, 'updated_at': now(), **({'stage': 'failed', 'failed_stage': r['stage']} if tries >= 2 else {})}})
+    log.warning('Matched real %s stopped at %s (%s), try %s', r['_id'], r['stage'], why, tries)
+    _miss()
 
 
 # ---------- the worker ----------
@@ -509,6 +543,7 @@ async def drain():
         if not token:
             return
         alias, pools, done, queued = await S.aliases(), {}, 0, False
+        _state['streak'] = 0
         await note('')
         while (await S.settings())['ai_on']:
             r, paper = await _real_next()
@@ -575,3 +610,91 @@ async def reread_real(rid, actor):
     if not r:
         raise LookupError('Sawaal nahi mila.')
     kick()
+
+
+# ---------- the owner's trial: one paper, reads only (no AITS card, no shortlist, no deep check), with its time and money ----------
+
+TODO = {'$or': [{'$eq': ['$stage', 'queued']}, {'$and': [{'$eq': ['$stage', 'failed']}, {'$eq': ['$failed_stage', 'queued']}]}]}
+
+
+async def trial_view():
+    rep = await S.col('settings').find_one({'_id': 'trial'}, {'_id': 0}) or {}
+    lock = await S.col('locks').find_one({'_id': 'ai'}) or {}
+    busy = lock.get('until', 0) > now()
+    if rep.get('state') == 'running' and not busy:
+        rep.update(state='stopped', note=rep.get('note') or 'Server beech mein ruka. Dobara chalaiye: jo padh liye, woh dobara nahi padhe jayenge.')
+    papers = {x['_id']: {k: x[k] for k in ('total', 'read', 'todo')} async for x in S.col('reals').aggregate([{'$group': {
+        '_id': '$paper', 'total': {'$sum': 1}, 'read': {'$sum': {'$cond': [{'$ifNull': ['$read.at', False]}, 1, 0]}}, 'todo': {'$sum': {'$cond': [TODO, 1, 0]}}}}])}
+    return {'report': rep, 'papers': papers, 'busy': busy, 'model': astra.MODEL}
+
+
+async def start_trial(pid, actor):
+    if not await S.col('papers').find_one({'_id': pid}, {'_id': 1}):
+        raise LookupError('Paper nahi mila.')
+    token = await S.take('ai', 180)
+    if not token:
+        raise S.StateError('AI abhi doosra kaam kar raha hai. Thodi der baad dabaiye.')
+    try:
+        await S.col('reals').update_many({'paper': pid, 'stage': 'failed', 'failed_stage': 'queued'},
+                                         {'$set': {'stage': 'queued', 'tries': 0, 'updated_at': now()}, '$unset': {'failed_stage': ''}})
+        todo = await S.col('reals').count_documents({'paper': pid, 'stage': 'queued'})
+        if not todo:
+            raise ValueError('Is paper ke sab sawaal pehle se padhe hue hain. Dobara nahi padhte.')
+        await S.col('settings').replace_one({'_id': 'trial'}, {'paper': pid, 'state': 'running', 'by': actor, 'started_at': now(), 'todo': todo,
+                                                               'read': 0, 'failed': 0, 'calls': 0, 'cost': 0.0, 'seconds': 0, 'note': ''}, upsert=True)
+    except BaseException:
+        await S.release('ai', token)
+        raise
+    S.spawn(_trial(pid, token, todo))
+    return await trial_view()
+
+
+async def _trial(pid, token, todo):
+    t0, calls0, cost0 = time.monotonic(), _state['calls'], _state['cost']
+
+    async def save(**fields):
+        await S.col('settings').update_one({'_id': 'trial'}, {'$set': {**fields, 'seconds': int(time.monotonic() - t0), 'calls': _state['calls'] - calls0,
+                                                                       'cost': round(_state['cost'] - cost0, 4)}})
+    state, say, read, failed = 'done', '', 0, 0
+    _state['streak'] = 0
+    try:
+        alias = await S.aliases()
+        for _ in range(2 * todo + 2):   # each question has two tries at most: never a loop
+            r = await S.col('reals').find_one({'paper': pid, 'stage': 'queued'}, sort=[('number', 1)])
+            if not r:
+                break
+            await run_real(r, None, alias, {}, read_only=True)
+            if r['stage'] == 'read':
+                read += 1
+            elif (await S.col('reals').find_one({'_id': r['_id']}, {'stage': 1}) or {}).get('stage') == 'failed':
+                failed += 1
+            await S.renew('ai', token, 180)
+            await save(read=read, failed=failed)
+    except Paused as e:
+        state, say = 'stopped', str(e)
+    except astra.AstraUnavailable as e:
+        state, say = 'stopped', 'AI ruk gaya: ' + str(e)
+    except Exception:
+        log.exception('matched trial')
+        state, say = 'stopped', 'AI ruk gaya (andar ki gadbad). Dobara chalaiye.'
+    finally:
+        try:
+            await save(read=read, failed=failed, state=state, note=say, finished_at=now(), gate=await _trial_gate(pid))
+        finally:
+            await S.release('ai', token)
+
+
+async def _trial_gate(pid):
+    """Of the paper's read questions: how many pass the Google-pages gate, why the others are held, and why any could not be read."""
+    from .seo_pyq import gate
+    s = await db.tejas_sets.find_one({'id': pid}, {'_id': 0, 'questions': 1}) or {}
+    qs, out = {q.get('id'): q for q in s.get('questions') or []}, {'ready': 0, 'held': {}, 'misses': {}}
+    async for r in S.col('reals').find({'paper': pid, 'read.at': {'$exists': True}}, {'qid': 1, 'read': 1}):
+        ok, why = gate(qs.get(r['qid']) or {}, r['read'])
+        if ok:
+            out['ready'] += 1
+        else:
+            out['held'][why] = out['held'].get(why, 0) + 1
+    async for x in S.col('reals').aggregate([{'$match': {'paper': pid, 'stage': 'failed'}}, {'$group': {'_id': {'$ifNull': ['$why', 'unknown']}, 'n': {'$sum': 1}}}]):
+        out['misses'][str(x['_id']).replace('.', ' ').replace('$', ' ')] = x['n']
+    return out

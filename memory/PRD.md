@@ -743,3 +743,7 @@ a saved picture must never hold a mock; the book waits and retries itself. Old h
 
 
 
+8 Dec (owner, while the app team works: "High Chance Phase 5; Speed Phase 2; Chhote sudhaar…", "Hamari apni hain, dikhate raho",
+"Haan, ek paper padho"; golden rules: small isolated pockets, never disturb what is built): small fixes + Speed Phase 2 + Matched
+one-paper reading trial (Super Admin › Matched › Real papers) with money guards done on preview; High Chance Phase 5 was already built.
+

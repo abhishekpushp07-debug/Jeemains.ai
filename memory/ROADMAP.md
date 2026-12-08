@@ -1,3 +1,12 @@
+## 2026-12-08 (later): owner chose the website pockets while the app team works. DONE on the preview (owner publishes):
+small fixes, Speed Phase 2 (iteration_342 145/145), Matched one-paper trial + money guards. High Chance Phase 5 was already built (4 Dec).
+Owner said: PYQ solution pictures are ours ("Hamari apni hain, dikhate raho") -> keep showing them. Paid one-paper trial APPROVED
+("Haan, ek paper padho"). NEXT: owner publishes -> Super Admin › Matched › Real papers › "Ek paper padho (trial)" -> picks one paper ->
+"Padhna shuru karo" (~30 min, ~$9 est.). Then check the report (deployer read-only) + quality of a sample of reads, and tell the owner.
+Note for him: Matched's main AI switch is On by default (no settings doc on live); "AI chalao" / saving Settings starts the main worker,
+which also reads the 1,782 waiting AITS cards (up to 1500 calls a day). The trial button is separate and never starts it.
+Still open: Mock 5/7 "Dobara koshish karo" + live confirm; Rapid Fire switch Off until the app's LIVE reply.
+
 ## 2026-12-08: owner answers + app's ask. Friends/gangs excluded for guests: ACCEPTED. Open Cups + Store for guests: keep as built, app
 must confirm in writing no real prize / no real money for guests. App's ask DONE on preview: connect over 120/min/network -> 302 back with
 guest=1&state (no code), bad link still 400 (rapid_fire_link_api 50/50, adv 42/42). MESSAGE_FOR_APP.md has an "Update 8 Dec" section.

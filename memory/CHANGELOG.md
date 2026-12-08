@@ -946,3 +946,36 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - "AI-page day IST" was already DONE 4 Dec (hc_ai_read 1D.2); the ROADMAP P2 line was stale.
 - Walk tests/ui_small_fixes_1208.py 16/16 (Chromium; WebKit is no longer installed in the container).
 
+
+## 2026-12-08 — High Chance Phase 5 check (no code)
+- "Mere High Chance mocks" + counts were already built 4 Dec (hc_mine.py, HcMine.js; hc900/PHASE6_SOLUTION.md). Re-run: hc_mine322 32/32,
+  ui_sol328 73/73. The ROADMAP "Phase 5 UI not built" line was stale.
+
+
+## 2026-12-08 — Speed Phase 2: first page asks its data earlier (preview, not published)
+- scripts/early-reads.js: build-time inline <head> script in every prerendered page starts /api/auth/session (every page), /api/guides
+  (/guides) and /api/series/all-india-jee (that page) before the app's JS; only when the build's API origin == the page origin.
+  lib/api.js takes each early answer ONCE (GET, no body, within 15 s of page open); failed/late -> the app asks itself. prerender.js 1 line.
+- Phone slow-4G first visit LCP before -> after (ms): AITS 4052 -> 3308, guides 3676 -> 3108, PYQ hub 4216 -> 3744, login 3184 -> 2972;
+  home and mocks unchanged (already the lightest). Reports /root/p2/sp2_m_before.json, sp2_m_after.json.
+- Proof: early_reads_check 32/32 (before-build 23/23); testing agent iteration_342: 145/145 incl. signed-in reloads, expired access
+  token (server refreshes), sign-out, 2 tabs, owner, dark .ch-btn on 5 owner pages. Its new walks: tests/perf/early_reads_signed_in.py,
+  early_reads_expired.py, chbtn_dark_pages.py, preview_anon_1208.py.
+
+
+## 2026-12-08 — Matched: one-paper AI reading trial + money guards (preview, not published)
+- Live RCA (deployer, read-only): 377 PYQ reals failed on 4 Dec 21:50-21:59 UTC, 2 tries each in ~0.75 s per try (the AI refused fast,
+  not a real read), each burning a daily slot (1500 used); the questions and PDFs are fine (61 read before it). Reason not kept anywhere.
+- Preflight on the PREVIEW (tests/matched_read_preflight.py, writes nothing): 1 real read today works: 20 s, $0.116 (header
+  x-litellm-response-cost), stem/options/answer right, key agrees, checks pass.
+- Guards (tejas/matched_ai.py): 3 useless replies in a row (no success between) -> Paused with a note, the rest stay queued (was: the
+  whole line failed). A source-only PYQ question whose picture cannot come is never sent to the AI ('ValueError:picture'). Every stop
+  keeps a short reason on the record ('why', e.g. reply:provider_response:400) + a log line. astra.py additive only: provider_failure's
+  error carries .category/.status; _call(..., costs=None) reports the reply's cost; other callers unchanged.
+- Trial: Super Admin › Matched › Real papers › "Ek paper padho (trial)" (MatchedTrial.js). GET/POST /api/admin/matched/trial (owner).
+  Reads ONLY that paper's unread questions (queued, or failed before any read -> re-queued); no AITS card, no shortlist, no deep check,
+  never kicks the main worker; same 'ai' lease (409 when busy), same daily allowance. Report in tejas_matched_settings {_id:'trial'}:
+  read / failed / calls / cost $ / seconds / Google-page gate (seo_pyq.gate: ready + held reasons + miss reasons).
+- Proof: matched_trial_iso1208 21/21; ui_matched_trial1208 14/14 (390 + desktop); Matched regressions iso246 84, intake266 53,
+  pairs268 30, machine280 56, students290 42, held301 24 (all pass).
+

@@ -1,0 +1,37 @@
+{
+  "summary": "Independent verification of Pocket A (small fixes) and Pocket B (Speed Phase 2 early reads) on the PRODUCTION builds, frontend only. All 145 checks passed, 0 failures. (1) early_reads_check.py re-run: AFTER build 32/32, BEFORE build (arg 0) 23/23. (2) NEW signed-in walk on the AFTER build through an isolated signin_bridge (8795) with serve_build PERF_API=bridge and PERF_ORIGIN=preview origin: 36/36. Desktop 1920 and Android UA 390 (app-first stubbed to the preview's real Off): student sign-in on /login shows the home greeting; reloads of /home and /profile stay signed in with /api/auth/session asked once and every early read taken; the same greeting after reload; Protected /exams/jee-main opened directly does not redirect; /guides and /series/all-india-jee signed in ask session once and the main read once; with the access_token cookie deleted and refresh_token kept, a reload stays signed in and the access cookie comes back (the server's /auth/session refreshes, no client /auth/refresh); sign-out lands on / (free-landing-page with the Log in link, the owner's 6 Dec rule; the briefing said /login, but that is out of date); reload stays signed out; a Protected page then shows the sign-in box; with 2 tabs, signing out in one and reloading the other shows signed out; owner sign-in on /owner-login goes to /super-admin and a reload keeps it. (3) NEW expired-token check: 10/10. With the access token deleted, opening /guides, /series/all-india-jee, /exams/jee-main or /profile directly (twice each) caused no double refresh and no sign-out, and the refresh chain still worked afterwards. (4) NEW dark .ch-btn check: 42/42 on /super-admin/choice, /super-admin/score-200, /super-admin/high-chance, /super-admin/matched?tab=settings (owner) and /choice (student), at desktop 1920 and 390. In dark mode every filled .ch-btn has white text on the red gradient with contrast >= 4.5 (the worst stop, #E5162A, is about 4.7:1). In light mode every one is still #8A1538. Ghost and other variants are readable. Nothing overflows sideways. No page errors. Screenshots show the Save button and the 'Storage: Emergent' warn pill clearly readable in dark mode. (5) NEW anonymous preview check: 16/16. The dev preview renders /, /login, /guides and /series/all-india-jee at 1920 and 390 with no early script and no app errors. Staff login boxes are 16px on the preview and the production build; the student /login (19px/16px) and /signup PIN boxes (16px) are unchanged.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/perf/early_reads_check.py",
+    "/app/backend/tests/perf/early_reads_signed_in.py",
+    "/app/backend/tests/perf/early_reads_expired.py",
+    "/app/backend/tests/perf/chbtn_dark_pages.py",
+    "/app/backend/tests/perf/preview_anon_1208.py"
+  ],
+  "action_items": [
+    "None blocking. Note: the briefing expected sign-out to land on /login; the app (correctly, per the owner's 6 Dec rule) lands on / (free landing). Keep future briefings in line with that."
+  ],
+  "critical_code_review_comments": [
+    "api.js earlyRead: when the caller's signal is aborted while the early read is still pending, fetchWithSession keeps waiting for the early answer (up to the 15 s mark) before it throws AbortError. This is harmless (auth.js guards with generation/mounted), but a Promise.race with an abort listener would let go sooner. Optional.",
+    "api.js earlyRead: an early /auth/* 401 is not refreshed by the client (same as before; the server's /auth/session already refreshes from the refresh cookie, verified). An early 401 on /guides or /series would go through the normal refresh-and-retry path. No change needed.",
+    "early-reads.js: same-origin gate (a.indexOf(location.origin+'/')===0) is correct; if the live host is reached on a different origin (www vs apex), the script does nothing and the app asks itself, which is the safe fallback. If the live host ever adds a CSP without 'unsafe-inline', the inline script is blocked; that is also a safe fallback, only the speed gain is lost.",
+    "ui_small_fixes_1208.py storage-pill assertions accept 'pill is None', so they can pass without measuring. In this run the warn pill ('Storage: Emergent') was visible on super-admin pages and readable in the dark screenshots."
+  ],
+  "updated_files": [
+    "/app/backend/tests/perf/early_reads_signed_in.py (new)",
+    "/app/backend/tests/perf/early_reads_expired.py (new)",
+    "/app/backend/tests/perf/chbtn_dark_pages.py (new)",
+    "/app/backend/tests/perf/preview_anon_1208.py (new)"
+  ],
+  "success_rate": {"backend": "n/a (frontend only)", "frontend": "100% (145/145: 32+23+36+10+42+16 - early_reads_check before counted separately)"},
+  "seed_data_creation": "None on the preview DB. One signin_bridge in disposable DB tejas_isolated_book170_14ddd7b1 (TEST students + TEST owner) - stopped with SIGINT, log confirms 'dropped'. All serve_build servers (8790/8791) stopped.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "test_credentials": "No permanent credentials used; bridge-generated TEST owner/students only (in /tmp/sp2b/bridge.json, deleted by the bridge on stop). Never signed in on the preview.",
+  "context_for_next_testing_agent": "How to rerun the signed-in walks: (1) cd /app/backend; BRIDGE_OUT=/tmp/sp2b BRIDGE_PORT=8795 setsid nohup bash tests/runners/solo.sh python -u tests/signin_bridge.py 1500 & and wait for READY. (2) PERF_API=http://127.0.0.1:8795 PERF_ORIGIN=https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com python tests/perf/serve_build.py 8791 /root/p2/sp2_after/build &. PERF_ORIGIN is required: without it the bridge answers writes with 403 because the Origin is wrong. Start the bridge BEFORE serve_build, because solo.sh refuses to start while any 'python tests/...' process, serve_build included, is running. (3) PLAYWRIGHT_BROWSERS_PATH=/pw-browsers BRIDGE_OUT=/tmp/sp2b python tests/perf/early_reads_signed_in.py http://127.0.0.1:8791 (36), early_reads_expired.py (10), chbtn_dark_pages.py (42). Use 127.0.0.1, not localhost: the early script only runs when its origin matches the build's REACT_APP_BACKEND_URL. Sign-out lands on '/' (free-landing-page)."
+}

@@ -6,6 +6,7 @@ import {toast} from 'sonner';
 import {api,post,put} from '../../../lib/api';
 import {ErrorBox} from '../../../components/Shared';
 import {AutoRow} from './MatchedAuto';
+import {MatchedTrial} from './MatchedTrial';
 
 const GRADES=['A','B','C1','C2','D','E'];
 const NAME={A:'Same question',B:'Twin',C1:'Mirror',C2:'Close variant',D:'Same concept',E:'Not a match'};
@@ -62,5 +63,6 @@ export default function MatchedPapers({refresh:outer}){
   <h2 className="ch-h2">2025 aur 2026 ke PYQ: hamara database</h2>
   <p className="ch-muted" data-testid="matched-pyq-database">{old.length} PYQ paper (2026: {year('2026')}, 2025: {year('2025')}) hamare database mein hain. 2027 ke memory-based aur NTA papers inse, aur AITS, High Chance, Bloodline, Wing Fire aur Chapter-wise se, milaaye jaate hain. Inhe real paper ki tarah joda nahi jaata.</p>
   {aside>0&&<p className="ch-muted" data-testid="matched-pyq-aside">{still?`${still} purane PYQ abhi real paper ki tarah jude hain; agle upkeep (15 minute ke andar) mein apne-aap side mein chale jayenge.`:`Pehle real paper ki tarah jude ${aside} purane PYQ side mein rakh diye gaye.`} Unke padhe sawaal aur jodiyan save hain; kuch delete nahi hua.</p>}
+  <MatchedTrial items={old}/>
  </div>;
 }
