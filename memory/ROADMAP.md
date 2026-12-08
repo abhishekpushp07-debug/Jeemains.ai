@@ -1,3 +1,20 @@
+## 2026-12-08 (night): NEXT JOB = /app/plan/plan.md "Ek sawaal, ek card: poora database 20 Dec tak padha hua" (116 lines, Hinglish).
+Owner 8 Dec: "Do not ask me anything… I give you full authority… Always work in small and perfect pockets… be very, very sensitive to
+what we have already built." Build Phase 1 in order 1a (cards, no AI, no money) -> 1b (sample 100, then full run to 20 Dec, guards) ->
+1c (own solution only, switch Off), each pocket its own tests + publish. Follow /app/memory/LEAN_CONTEXT.md. Old Rapid Fire plan kept in
+/app/plan/plan_rapid_fire_no_signin.md (unchanged).
+- LIVE inventory 8 Dec (deployer, read-only, run 86107766; report /app/deployer-agent-docs/RCA_86107766-06d1-432d-9e41-fb72e94e1491.MD):
+  On: app_first, seo google_pages + pyq, level homes + tags, question-tags door, AITS analysis chapter names, HC open (3 subjects),
+  Student Choice + misfire, all solution switches. Off / absent: rapid_fire (keep Off), Matched extra_on + second_on (default False),
+  30 PYQ matched_papers on=false (correct: they are the database; matched_intake puts 2025-26 PYQ aside every 15 min), Yaad absent
+  (no tejas_yaad_settings, no tejas_yaad_cards yet; calls_a_day default 600), tejas_ai_settings owner-budget absent (default 300).
+  Counts: AITS cards 3,750 (attached 3,600, held 150; read done 1,547, failed 271, none 1,932; attached never read 1,782). Reals 2,250
+  (read 61, queued 1,812, failed 377). hc_items 877 (P 300 / C 286 / M 291, all tag + level by machine, 0 AI-read). matched_ai_daily used
+  1,500 only on 1 Dec + 4 Dec, nothing since (main worker never kicked after 4 Dec). ai_solutions empty. Trial routes live.
+  Mock 5 / 7 still held (owner has not pressed "Dobara koshish karo").
+- Known gap for 1b: tejas/yaad_read.py has NO 3-in-a-row guard yet (a bad reply fails a card after 1 try for AstraUnavailable); the
+  Matched guard (matched_ai._miss / _why, picture check) is the model to reuse.
+
 ## 2026-12-08 (later): owner chose the website pockets while the app team works. DONE on the preview (owner publishes):
 small fixes, Speed Phase 2 (iteration_342 145/145), Matched one-paper trial + money guards. High Chance Phase 5 was already built (4 Dec).
 Owner said: PYQ solution pictures are ours ("Hamari apni hain, dikhate raho") -> keep showing them. Paid one-paper trial APPROVED
