@@ -22,7 +22,7 @@ def check(name, ok, detail=''):
 t = (BUILD / 'how-we-check.html').read_text()
 check('built /how-we-check: title, H1, canonical', '<title>How We Check JEE Main PYQ Solutions | JEELIVE.AI</title>' in t
       and 'How we check every PYQ solution' in t and '<link rel="canonical" href="https://jeelive.ai/how-we-check"' in t)
-for words in ("The answer shown is the paper&#x27;s answer key", 'prepared with AI from the printed paper', 'at least 30 students',
+for words in ("The answer shown is the paper&#x27;s answer key", 'prepared automatically from the printed paper', 'at least 30 students',
               'papers whose every question is read and tagged', 'mailto:witcircle07@gmail.com', 'not affiliated with NTA'):
     check(f'built /how-we-check says: {words[:50]}', words in t or words.replace('&#x27;', "'") in t or words.replace('&#x27;', '&#39;') in t)
 check('built /how-we-check: no "official key" claim', 'official answer key' not in t.lower() and 'official key' not in t.lower())

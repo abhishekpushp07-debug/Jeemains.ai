@@ -3,7 +3,7 @@ import { Sparkles, Lightbulb, Zap, AlertTriangle, Timer, Target } from 'lucide-r
 import { MathText } from '../QuestionContent';
 
 const Pending = ({ state, number }) => <div className="ai-solution is-pending" data-testid={'ai-solution-pending-' + number}>
-  <Sparkles size={16} /> <span>{state === 'under_review' ? 'The AI solution for this question is being double-checked against the answer key by our team.' : 'No saved AI solution is available for this question. Viewing results does not generate one.'}</span>
+  <Sparkles size={16} /> <span>{state === 'under_review' ? 'The auto-generated solution for this question is being double-checked against the answer key by our team.' : 'No saved auto-generated solution is available for this question. Viewing results does not generate one.'}</span>
 </div>;
 
 export const AiSolution = ({ item, number }) => {
@@ -18,7 +18,7 @@ export const AiSolution = ({ item, number }) => {
   };
   return <section className="ai-solution" data-testid={'ai-solution-' + number}>
     <header className="ai-solution-head">
-      <span className="ai-badge" data-testid={'ai-solution-badge-' + number}><Sparkles size={13} /> AI generated</span>
+      <span className="ai-badge" data-testid={'ai-solution-badge-' + number}><Sparkles size={13} /> Auto-generated</span>
       <h3>Step-by-step solution · 10-mark</h3>
       <span data-testid={'ai-difficulty-' + number} className={'ai-difficulty d-' + s.difficulty.toLowerCase()}>{s.difficulty}</span>
     </header>
@@ -33,7 +33,7 @@ export const AiSolution = ({ item, number }) => {
       {s.common_mistakes.length > 0 && <div className="ai-card mistakes"><AlertTriangle size={15} /><div><strong>Common mistakes</strong><ul>{s.common_mistakes.map((m, i) => <li key={i}><MathText text={m} /></li>)}</ul></div></div>}
       <div className="ai-card time"><Timer size={15} /><div><strong>Time tip</strong><MathText text={s.time_tip} /></div></div>
     </div>
-    <p className="import-fineprint">AI-generated study explanation. AI can make mistakes; the supplied key and your score are never changed by it.</p>
+    <p className="import-fineprint">Auto-generated study explanation. It can make mistakes; the supplied key and your score are never changed by it.</p>
   </section>;
 };
 

@@ -77,7 +77,7 @@ class TestStudentReadOnly:
         assert dt < 2.0
         assert d['total'] == 142 and d['ready'] == 142
         s = d['items'][0]['solution']
-        assert d['items'][0]['label'] == 'AI generated' and len(s['steps']) >= 3
+        assert d['items'][0]['label'] == 'Auto-generated' and len(s['steps']) >= 3
 
     def test_mock10_q105_under_review(self, student):
         a = take(student, M10, 2)

@@ -41,7 +41,7 @@ export function SeriesFeatureCard({series}){
   <div className="sf-top"><span className="sf-chip"><i/>ALL INDIA SERIES</span><span className="sf-days">{JEE_SERIES_DAYS} DAYS</span></div>
   <div className="sf-main"><div><span className={'sf-kicker'+(s.live?' is-live':'')} data-testid="series-feature-status">{s.kicker}</span><h2 data-testid="series-feature-title">{JEE_SERIES_DAYS} daily full mocks</h2></div><Ring done={done} total={JEE_SERIES_DAYS}/></div>
   <div className="sf-stats" data-testid="series-feature-stats"><div><strong>75</strong><span>questions</span></div><div><strong>180</strong><span>minutes</span></div><div><strong>+4 / −1</strong><span>marking</span></div></div>
-  <div className="sf-foot"><span>{JEE_SERIES_DATES_SHORT} · one mock a day</span><span className="sf-ai">100% AI</span></div>
+  <div className="sf-foot"><span>{JEE_SERIES_DATES_SHORT} · one mock a day</span><span className="sf-ai">100% Astra</span></div>
   <Link className="sf-cta" to={s.to} state={s.to.startsWith('/sets/')?{returnTo:SERIES_PATH}:undefined} data-testid="series-feature-cta">{s.label}<s.Icon size={19}/></Link>
   {series.error&&<small className="sf-error" data-testid="series-feature-error">Live status unavailable. Open the series hub to retry.</small>}
  </section>;

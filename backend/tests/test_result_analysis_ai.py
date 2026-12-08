@@ -98,7 +98,7 @@ class TestActiveAndSubmit:
         print('ready', d['ready'], d['total'])
         assert d['total'] == 142 and d['ready'] == 142
         it = d['items'][0]
-        assert it['label'] == 'AI generated' and it['model'] == 'gpt-6-astra'
+        assert it['label'] == 'Auto-generated' and it['model'] == 'gpt-6-astra'
         s = it['solution']
         for k in ('concept', 'given', 'steps', 'final_answer', 'insight', 'shortcut', 'common_mistakes', 'time_tip', 'difficulty'):
             assert k in s
@@ -138,8 +138,8 @@ class TestActiveAndSubmit:
         import fitz
         doc = fitz.open(stream=r.content, filetype='pdf')
         txt = ''.join(p.get_text() for p in doc)
-        print('pages', len(doc), 'ai blocks', txt.count('AI generated step-by-step solution (gpt-6-astra)'))
-        assert 'AI generated step-by-step solution (gpt-6-astra)' in txt
+        print('pages', len(doc), 'ai blocks', txt.count('Auto-generated step-by-step solution'))
+        assert 'Auto-generated step-by-step solution' in txt and 'gpt-6-astra' not in txt
 
 
 class TestPeerAttempt:

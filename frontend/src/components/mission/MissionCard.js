@@ -12,10 +12,10 @@ export const MissionCard = forwardRef(function MissionCard({ helped = 0, name = 
   const n = shortCount(helped);
   return <div ref={ref} className={'ms-card' + (thanks ? ' has-thanks' : '')} data-testid="mission-card">
     <i className="ms-glow" aria-hidden="true" />
-    <div className="ms-ribbon" aria-hidden="true"><span>100% MADE BY AI ASTRA</span></div>
+    <div className="ms-ribbon" aria-hidden="true"><span>100% MADE BY ASTRA</span></div>
     <small className="ms-eyebrow">EK CHHOTI SI BAAT</small>
     <div className="ms-letter"><span className="ms-quote">“</span>
-      <p>Maine ise AI ke saath, apne kharche par, bahut mehnat se banaya hai. Taaki har JEE student <em>100% free</em> mein padh sake.</p></div>
+      <p>Maine ise apne kharche par, bahut mehnat se banaya hai. Taaki har JEE student <em>100% free</em> mein padh sake.</p></div>
     <div className="ms-sign"><i /><div><b>{MAKER}</b><small>Creator, JEELIVE.AI</small></div><span className="ms-seal">AP</span></div>
     {thanks ? <div className="ms-thanks" data-testid="mission-card-thanks"><span className="ms-medal"><b data-testid="mission-card-thanks-count">{n}</b><small>DOST</small></span>
       <div><small>THANK YOU{name ? `, ${name.toUpperCase()}` : ''} 🙏</small><p>Aapne <b>{n} {helped === 1 ? 'dost' : 'logon'}</b> ki free education mein help ki</p></div></div> : null}

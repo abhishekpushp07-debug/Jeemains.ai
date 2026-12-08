@@ -12,7 +12,7 @@ export const SEGMENTS = [
   ['cap', 'Rank + College', 'dream college kitni door?'],
 ];
 export const POINTS = [
-  ['heart', '100% free, hamesha', 'Koi fees nahi, koi paywall nahi. Abhishek Pushp ne ise AI ke saath, apne kharche par, bahut mehnat se banaya hai.'],
+  ['heart', '100% free, hamesha', 'Koi fees nahi, koi paywall nahi. Abhishek Pushp ne ise apne kharche par, bahut mehnat se banaya hai.'],
   ['dna', 'Har sawaal ka DNA = PYQ', 'Saare sawaal deeply PYQ-based hain. Har sawaal ka DNA 4,000+ PYQs analyse karke bana hai, isliye ye kisi bhi institute se better hain.'],
   ['target', 'Target: 200+ marks', 'Hamara target hai ki har session mein 200+ marks ke sawaal bilkul isi Mock aur All India Test Series jaise aayein.'],
   ['zap', 'Rapid Fire', 'Aapke revision ke liye ek highly competitive game. 15 second mein ek concept, doston se seedha muqabla.'],
@@ -21,7 +21,7 @@ export const POINTS = [
 ];
 export const caption = link => [
   '🙏 Please share karo aur free education ko support karo!', '',
-  'JEELIVE.AI: 100% free JEE Main, BITSAT & COMEDK prep. Abhishek Pushp ne ise AI ke saath, apne kharche par banaya hai.', '',
+  'JEELIVE.AI: 100% free JEE Main, BITSAT & COMEDK prep. Abhishek Pushp ne ise apne kharche par banaya hai.', '',
   '🧬 Har sawaal ka DNA 4,000+ PYQs analyse karke bana',
   '🎯 Target: har session 200+ marks ke sawaal isi Mock aur All India Test Series se',
   '⚡ Rapid Fire: revision ka competitive game',

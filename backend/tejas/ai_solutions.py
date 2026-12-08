@@ -13,7 +13,7 @@ class SolutionResponse(BaseModel):
     state:str
     id:str|None=None
     question_id:str
-    source_kind:str='AI-generated supplement'
+    source_kind:str='Auto-generated supplement'
     model:str=MODEL
     answer:str|None=None
     steps:list[dict]=Field(default_factory=list)
@@ -21,7 +21,7 @@ class SolutionResponse(BaseModel):
     verification:str|None=None
     issues:list[str]=Field(default_factory=list)
     checked_at:float|None=None
-    disclosure:str='Two separate Astra passes are checked for agreement and against the supplied key. AI agreement does not guarantee correctness; your sealed score is never changed.'
+    disclosure:str='Two separate Astra passes are checked for agreement and against the supplied key. Agreement does not guarantee correctness; your sealed score is never changed.'
 
 
 def fingerprint(q):
@@ -102,4 +102,4 @@ async def read(id:str,qid:str,u=Depends(current)):
 @router.post('/{id}/solutions/{qid}',response_model=SolutionResponse)
 async def request_solution(id:str,qid:str,bg:BackgroundTasks,u=Depends(current)):
     # Students only read saved explanations; this route never starts solving.
-    raise HTTPException(410,'AI generation is paused. Only previously saved solutions are available.')
+    raise HTTPException(410,'Automatic generation is paused. Only previously saved solutions are available.')

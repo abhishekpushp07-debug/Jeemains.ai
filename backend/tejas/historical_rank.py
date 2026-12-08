@@ -89,7 +89,7 @@ async def historical_rank(id: str, score_version: str = 'original', u=Depends(cu
               'exam': a['exam'], 'score': score, 'maximum': a['summary']['maximum'], 'rank_low': None, 'rank_high': None,
               'reason': 'Direct lookup of the matching published score band; not your official rank.' if rows else reason,
               'reference': reference, 'evidence_type': 'secondary_published_estimate' if dataset else 'guidance_only_no_rank_mapping',
-              'limitation': 'Non-official historical scenario, not a prediction or statistical confidence interval. Shift difficulty, normalization, candidate numbers, best-session rules and tie-breaks can change ranks substantially. Paper difficulty is not calibrated. No AI-generated ranks, marks scaling or invented 2027 data. Platform cohort rank remains separate.'}
+              'limitation': 'Non-official historical scenario, not a prediction or statistical confidence interval. Shift difficulty, normalization, candidate numbers, best-session rules and tie-breaks can change ranks substantially. Paper difficulty is not calibrated. No made-up ranks, marks scaling or invented 2027 data. Platform cohort rank remains separate.'}
     if rows:
         result.update(rank_low=min(r[2] for r in rows), rank_high=max(r[3] for r in rows),
                       score_bands=[{'low': r[0], 'high': r[1]} for r in rows],

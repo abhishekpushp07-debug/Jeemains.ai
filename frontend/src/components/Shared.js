@@ -32,7 +32,7 @@ function AccountSlot({role,onSignOut}){
 }
 export const Logo = ({testId='brand-home',onDark=false}) => {
   const {user}=useAuth();const theme=useTheme();
-  return <Link to={user?'/home':'/'} className="logo simple-brand official-brand" aria-label="JEELIVE.AI home" data-testid={testId}><img className="official-logo" src={onDark||theme==='dark'?'/brand/jeelive-vector.svg':'/brand/jeelive-vector-light.svg'} alt="JEELIVE.AI — Score 200+ with AI" width="1415" height="565" decoding="async" data-testid={testId+'-image'}/></Link>;
+  return <Link to={user?'/home':'/'} className="logo simple-brand official-brand" aria-label="JEELIVE.AI home" data-testid={testId}><img className="official-logo" src={onDark||theme==='dark'?'/brand/jeelive-vector.svg':'/brand/jeelive-vector-light.svg'} alt="JEELIVE.AI — Score 200+" width="1415" height="565" decoding="async" data-testid={testId+'-image'}/></Link>;
 };
 const NAV=[
   ['/home','Home','header-nav-home',p=>p==='/home'||/^\/(exams|series|sets|competitions)/.test(p)],

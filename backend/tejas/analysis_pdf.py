@@ -308,7 +308,7 @@ def render(an, notes=None):
                               'Difficulty: Easy, Medium, Hard, Extremely hard aur Easy ka leak' if an['difficulty'].get('bands') else 'Difficulty: Easy, Moderate, Tough aur Easy ka leak',
                               'Question Journey: raasta, jawab badalna aur streaks', 'Qs by Qs: har sawaal ka poora hisaab'), 1):
         s.para(f'{i}. {line}', 9.5, MUTE)
-    s.para('Yeh report sirf aapke jawab aur time se bani hai. Isme koi andaaza ya AI nahi hai.', 8.5, MUTE)
+    s.para('Yeh report sirf aapke jawab aur time se bani hai. Isme koi andaaza nahi hai.', 8.5, MUTE)
 
     # 1 Overview
     s.new()

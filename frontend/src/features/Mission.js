@@ -29,7 +29,7 @@ export default function Mission() {
         <h2 className="ms-section">Poori baat</h2>
         <ul className="ms-points" data-testid="mission-points">{POINTS.map(([icon, title, body], i) => { const I = ICONS[icon]; return <li key={title} style={{ '--i': i }}>
           <span className="ms-point-icon"><I size={20} /></span><div><b>{title}</b><p>{body}</p></div></li>; })}</ul>
-        <p className="ms-fine" data-testid="mission-disclaimer">200+ marks ek practice target hai, guarantee nahi. “PYQ DNA”, “institute se better” aur “100% made by AI Astra” creator ka design approach aur daava hai, koi independent audit nahi. Supplied solutions hi original source hain. NTA se affiliated nahi.</p>
+        <p className="ms-fine" data-testid="mission-disclaimer">200+ marks ek practice target hai, guarantee nahi. “PYQ DNA”, “institute se better” aur “100% made by Astra” creator ka design approach aur daava hai, koi independent audit nahi. Supplied solutions hi original source hain. NTA se affiliated nahi.</p>
       </div>
     </div>
   </div>;

@@ -13,7 +13,7 @@ export function explain(an) {
     time: 'Paper shuru hone se submit tak ka time. "Sawaalon par" = jitni der koi sawaal screen par khula raha. Tab chhupa ho to nahi ginta, aur ek baar mein zyada se zyada 15 minute.',
     attempted: 'Jin sawaalon ka jawab diya: Sahi + Galat. Dropped ya sabko-bonus wale sawaal isme nahi.',
     ledger: 'Kamaye = sahi jawabon ke marks. Negative mein kate = galat jawabon ki penalty. Reh gaye = galat ya chhode sawaalon ke poore marks jo mil sakte the. Kamaye + reh gaye = paper ke kul marks.',
-    next3: 'Teeno kaam isi attempt ke sawaalon se nikle hain. Jis kaam mein sabse zyada marks daav par hain, woh sabse upar. Koi AI nahi.',
+    next3: 'Teeno kaam isi attempt ke sawaalon se nikle hain. Jis kaam mein sabse zyada marks daav par hain, woh sabse upar. Koi andaza nahi.',
     standing: 'Sab students ke Score 10 barabar hisson mein baante gaye hain. Laal column woh hai jisme aapka Score aata hai.',
     attempt_rate: 'Attempt rate = (Sahi + Galat) ÷ (Sahi + Galat + Chhode) × 100.',
     negative: 'Galat jawabon par kate marks ka jod.',

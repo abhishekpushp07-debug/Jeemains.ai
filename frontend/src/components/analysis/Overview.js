@@ -120,7 +120,7 @@ function Subjects({ an, onDrill }) {
 function NextThree({ an, onDrill, go, X }) {
   const items = an.overview.next3;
   return (
-    <Block id="next3" kicker="SIRF AAPKE DATA SE · KOI AI NAHI" title="Agle mock ke liye 3 kaam" info={X.next3} note="Jahan sabse zyada marks daav par hain, wahi pehle.">
+    <Block id="next3" kicker="SIRF AAPKE DATA SE · KOI ANDAZA NAHI" title="Agle mock ke liye 3 kaam" info={X.next3} note="Jahan sabse zyada marks daav par hain, wahi pehle.">
       {items.length ? <ol className="a2-next">
         {items.map((x, i) => (
           <li key={x.key} data-testid={'a2-next-' + x.key}>

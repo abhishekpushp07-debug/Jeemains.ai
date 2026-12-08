@@ -81,7 +81,7 @@ export function deepInsights(r, c) {
   add('hard', 'Tough questions you cracked', peerOK ? `${hardWin.length}` : null, hardWin.length ? `Q${hardWin.slice(0, 8).map((q) => q.number).join(', Q')} — solved by 35% or fewer students.` : 'No low-solve-rate questions solved yet.', 'good');
   const potential = acc != null ? Math.round(skipped.length * (acc * plus - (1 - acc) * minus)) : null;
   add('potential', 'Unanswered potential', potential != null ? `${potential >= 0 ? '+' : ''}${potential} marks` : null, `If you answered the ${skipped.length} blank questions at your current accuracy.`, potential > 0 ? 'info' : 'warn');
-  add('next', 'Next best step', `${wrong.length + skipped.length} to revise`, ranked.length > 1 ? `Read the AI solutions for your ${ranked[ranked.length - 1].name} mistakes first, then take an untimed retry.` : 'Read the AI solutions for every wrong answer, then take an untimed retry.', 'info');
+  add('next', 'Next best step', `${wrong.length + skipped.length} to revise`, ranked.length > 1 ? `Read the solutions for your ${ranked[ranked.length - 1].name} mistakes first, then take an untimed retry.` : 'Read the solutions for every wrong answer, then take an untimed retry.', 'info');
   // Always-available facts keep the list at 25 when peer or timing data is missing.
   const openingCount=Math.min(10,main.length);
   const fill = [
