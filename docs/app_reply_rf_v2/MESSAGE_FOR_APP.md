@@ -1,4 +1,12 @@
-# Rapid Fire with no sign-in wall — Phase 1 (website → app team), 7 Dec 2026
+# Rapid Fire with no sign-in wall — Phase 1 (website → app team), 7 Dec 2026 (updated 8 Dec)
+
+## Update 8 Dec (after your guest-play report)
+- Done as you asked: more than 120 bounces a minute from one network no longer give an error page. `connect` answers its usual 302 to
+  your return address with `guest=1&state=<yours>` (no code). A bad return address / state / challenge is still 400 (never a redirect).
+- Owner's answers: guests without Friends, gangs, inbox and duel code — yes, accepted. Open Cups and Store for guests — keep as built,
+  on one condition (point 16): please confirm in writing that a guest never wins a real prize in a Cup and never pays real money in the Store.
+- Please also confirm the result-screen invitation uses exactly: "Sign up to put your own name on the leaderboard" (point 17).
+- The website switch stays Off until your LIVE reply for points 1–18.
 
 Hi team. The website (jeelive.ai) half of "Rapid Fire with no sign-in wall" is built. It is switched off in practice: nothing calls it until you
 ship your half, and the website card keeps today's words until the owner flips the Super Admin switch "Rapid Fire: ek hi sign-in" after you say LIVE.
@@ -21,7 +29,8 @@ on an error `data` is null and `error` is `{"code": "http_400", "message": "..."
      - nobody signed in, or a staff/owner login (staff play as guests) → `return_to?guest=1&state=<yours>`
      - `prompt=login` / `prompt=signup` and nobody signed in → the website's normal sign-in / sign-up page; after it, the student comes back through the
        same door and lands on your return address with a code (or `guest=1` if they gave up).
-   - 400 = bad return address / state / challenge. 422 = unknown prompt. 429 = more than 120 bounces a minute from one network (Retry-After: 60).
+   - 400 = bad return address / state / challenge. 422 = unknown prompt. More than 120 bounces a minute from one network: the usual 302
+     back to your return address with `guest=1&state=<yours>` (no code; the student can sign in a minute later).
    - The website sign-in itself is unchanged; the bounce may quietly renew the website's own cookies, exactly as a normal website visit does.
 
 2. Code swap (server to server) — `POST https://jeelive.ai/api/rapid-fire/exchange`

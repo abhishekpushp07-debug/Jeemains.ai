@@ -119,7 +119,10 @@ async def connect(request: Request, return_to: str = Query(), state: str = Query
                   prompt: str = Query('none', pattern='^(none|login|signup)$')):
     if return_to not in RETURNS or not STATE.fullmatch(state) or not CHALLENGE.fullmatch(challenge):   # every bad value, any length: 400
         raise HTTPException(400, 'This Rapid Fire sign-in link is not valid.')
-    await _limit(request, 'connect', 120)
+    try:
+        await _limit(request, 'connect', 120)
+    except HTTPException:   # too many bounces from one network: back as a guest, never an error page (app's ask, 8 Dec)
+        return RedirectResponse(_back(return_to, guest='1', state=state), 302, headers=NO_STORE)
     jar = Response()
     u, sid = await _who(request, jar)
     if u and u.get('access_type') == 'unverified_phone':

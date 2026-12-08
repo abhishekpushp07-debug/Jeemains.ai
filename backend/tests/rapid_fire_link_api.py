@@ -250,9 +250,21 @@ async def main():
           and await H.TDB.tejas_audits.count_documents({'action': 'Rapid Fire one sign-in switch'}) == 1, r.text)
     await own.put('/api/admin/rapid-fire', json={'on': False})
 
-    # too many connects from one address
-    codes = [(await connect(anon, ch)).status_code for _ in range(125)]
-    check('more than 120 connects a minute from one address: 429', codes.count(429) >= 1 and codes[0] == 302, codes[-6:])
+    # too many bounces from one network: back as a guest, never an error page (app's ask, 8 Dec)
+    rs = [await connect(anon, ch) for _ in range(125)]
+    _, _, q = where(rs[-1])
+    check('more than 120 bounces a minute from one network: every answer a 302 to the return address; over the limit guest=1 + state, no code',
+          all(r.status_code == 302 for r in rs) and where(rs[-1])[1] == RET and q.get('guest') == '1' and q.get('state') == 'state-0123456789abcdef' and 'code' not in q,
+          (rs[-1].status_code, q))
+    before = await H.TDB.tejas_rf_codes.count_documents({})
+    cz, _ = await student('+919811100009')
+    check('...(that student is signed in on the website)', (await cz.get('/api/auth/me')).status_code == 200)
+    r = await connect(cz, ch)
+    _, _, q = where(r)
+    check('...a signed-in student over the limit also goes back as a guest: no code made, no sign-in screen', r.status_code == 302
+          and q.get('guest') == '1' and 'code' not in q and await H.TDB.tejas_rf_codes.count_documents({}) == before, (r.status_code, q))
+    r = await connect(anon, ch, state='bad')
+    check('...a bad link over the limit is still 400, never a redirect', r.status_code == 400, r.status_code)
 
 
 async def run():

@@ -1,3 +1,8 @@
+## 2026-12-08: owner answers + app's ask. Friends/gangs excluded for guests: ACCEPTED. Open Cups + Store for guests: keep as built, app
+must confirm in writing no real prize / no real money for guests. App's ask DONE on preview: connect over 120/min/network -> 302 back with
+guest=1&state (no code), bad link still 400 (rapid_fire_link_api 50/50, adv 42/42). MESSAGE_FOR_APP.md has an "Update 8 Dec" section.
+Owner must Save to GitHub + publish so the app team can read the contract.
+
 ## 2026-12-08 (IST night): app team report (owner pasted). Guest play built on the APP PREVIEW only (not published): browser arena
 opens as "Guest N" with no PIN screen; native sign-in screen has a QUIZ button; Guest N permanent/never reused; 60 new guests/network/hour;
 guests excluded from Friends, gangs, inbox, duel code, Dream, Mission, notifications; open Cups + Store allowed (ask: no prizes / no real money
