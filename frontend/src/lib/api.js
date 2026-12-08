@@ -17,10 +17,21 @@ export function refreshSession() {
   if (!refreshing) refreshing = fetch(API + '/auth/refresh', {method:'POST', credentials:'include'}).then(response => { if(response.ok)refreshVersion+=1;return response; }).finally(() => { refreshing = null; });
   return refreshing;
 }
+// Speed plan Phase 2: a read the HTML already started (scripts/early-reads.js), taken once, GET only, within 15 s of the page opening.
+function earlyRead(path, options) {
+  const e = typeof window !== 'undefined' && window.__jlEarly;
+  if (!e || !e[path] || (options.method && options.method !== 'GET') || options.body || performance.now() > 15000) return null;
+  const p = e[path]; delete e[path];
+  const late = new Promise(resolve => setTimeout(resolve, Math.max(0, 15000 - performance.now()), null));  // never waits past 15 s
+  return Promise.race([p.catch(() => null), late]);
+}
 export async function fetchWithSession(path, options = {}, retry = true) {
   const request = path.startsWith('/studio/') && (!options.method || options.method === 'GET') ? fetchStudioRead : fetch;
   const initialRefresh = refreshVersion;
-  let response = await request(API + path, {...options, credentials:'include'});
+  const early = earlyRead(path, options);
+  let response = early && await early;
+  if (response && options.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+  if (!response) response = await request(API + path, {...options, credentials:'include'});
   if (response.status === 401 && retry && !path.startsWith('/auth/')) {
     const refreshed = initialRefresh === refreshVersion ? await refreshSession() : {ok:true};
     if (refreshed.ok) response = await request(API + path, {...options, credentials:'include'});

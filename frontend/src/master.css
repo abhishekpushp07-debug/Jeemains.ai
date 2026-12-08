@@ -34,6 +34,7 @@
 .batch-year{width:72px;min-height:36px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--page);color:var(--ink);font-size:14px}
 .storage-badge small{color:var(--text-muted);font-weight:600}
 .storage-badge.warn{border-color:#e7b453;background:#fff8e8}
+:root.dark .storage-badge.warn{background:rgb(231 180 83 / .14)}  /* dark mode: the cream fill hid the white text (8 Dec 2026) */
 .storage-badge.bad{border-color:#e0646c;background:#fff0f1;color:#a3141d}
 .storage-dot{width:9px;height:9px;border-radius:50%;background:#9aa3ae;flex:none}
 .storage-dot.ok{background:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.16)}

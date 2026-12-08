@@ -6151,6 +6151,11 @@ code {
 .phone-auth-card .field input[inputmode="numeric"] {
   font-size: 16px;
 }
+/* Staff login boxes (email, password) at 16px for the same reason (owner, 8 Dec 2026) */
+.phone-auth-card #login-email-input,
+.phone-auth-card #login-password-input {
+  font-size: 16px;
+}
 .phone-disclosure {
   background: var(--brand-soft);
   border: 1px solid var(--line);

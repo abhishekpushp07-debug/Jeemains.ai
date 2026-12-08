@@ -937,3 +937,12 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
   storage_retry_bridge530, runner /root/p2/r530.sh), all storage/proof/repaint/publishing suites green, source_repaint_full251 10/10
   (Draft to Live 1311 s, unchanged).
 
+
+## 2026-12-08 — small fixes pocket (preview, not published)
+- Staff login (/owner-login) email + password boxes 16px (were 14px: iPhone zoomed on tap). App.css, scoped by id.
+- Shared main button .ch-btn in dark mode: white text sat on --brand-text (light pink in dark, ~1.7:1). Dark only, not exam-light, not
+  ghost / mx-light / ch-shuffle-open: the dark-mode main-button red gradient (#E5162A -> #CC0D20). choice.css. Light unchanged.
+- Found while checking: Super Admin storage pill "waiting" (.storage-badge.warn) unreadable in dark (cream fill, white text). Dark-only fill.
+- "AI-page day IST" was already DONE 4 Dec (hc_ai_read 1D.2); the ROADMAP P2 line was stale.
+- Walk tests/ui_small_fixes_1208.py 16/16 (Chromium; WebKit is no longer installed in the container).
+

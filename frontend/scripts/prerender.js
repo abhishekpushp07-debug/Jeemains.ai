@@ -14,6 +14,7 @@ require('dotenv').config({path: path.join(__dirname, '..', '.env')});
 
 const BUILD = path.join(__dirname, '..', 'build');
 const {withRoutePreload} = require('./route-preload');
+const {withEarlyReads} = require('./early-reads');
 const SEO = require('../src/seo/pages.json');
 const HUBS = require('../src/seo/hubs.json');
 const GUIDE = require('../src/seo/guides.json');
@@ -245,7 +246,7 @@ function sitemap(day, pages) {
 
 async function main() {
   const indexPath = path.join(BUILD, 'index.html');
-  const base = withRoutePreload(fs.readFileSync(indexPath, 'utf8'), BUILD);
+  const base = withEarlyReads(withRoutePreload(fs.readFileSync(indexPath, 'utf8'), BUILD));
   if (!base.includes('<div id="root"></div>') || !/<title>/.test(base)) throw new Error('index.html has no empty #root or <title>');
   const guides = guidePages(await publishedGuides());
   const {papers, subjects} = await publishedPyq(), pyq = pyqPages(papers, subjects);

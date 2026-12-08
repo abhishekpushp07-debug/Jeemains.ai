@@ -108,6 +108,8 @@
 .ch-btn:active:not(:disabled) { transform:scale(.98); }
 .ch-btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
 .ch-btn-lg { width:100%; min-height:52px; font-size:15.5px; }
+/* Dark mode: --brand-text turns light pink (text on dark), so the filled button takes the dark-mode main-button red (owner, 8 Dec 2026) */
+:root.dark:not(.exam-light) .ch-btn:not(.ghost):not(.mx-light):not(.ch-shuffle-open) { background:linear-gradient(180deg,#E5162A,#CC0D20); color:#fff; }
 .ch-dialog { max-width:480px; }
 .ch-form { display:flex; flex-direction:column; gap:12px; }
 .ch-label { font-size:12.5px; font-weight:800; color:var(--text-muted); }
