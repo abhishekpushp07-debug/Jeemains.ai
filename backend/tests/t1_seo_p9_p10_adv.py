@@ -14,7 +14,7 @@ from tejas import seo_students as S  # noqa: E402
 REAL = httpx.AsyncClient
 OUT = []
 DAY = 86400
-PREVIEW = 'https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com'
+PREVIEW = 'https://neet-mock-live--064ec8ar.preview.emergentagent.com'
 
 
 def trap(request):

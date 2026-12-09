@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).parent.parent / 'backend' / '.env')
 
-BASE_URL = "https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com"
+BASE_URL = "https://neet-mock-live--064ec8ar.preview.emergentagent.com"
 ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD')
 

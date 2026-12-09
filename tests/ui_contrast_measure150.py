@@ -1,7 +1,7 @@
 # Iteration 150: robust pixel contrast measurement for Home exam cards (BITSAT/COMEDK/JEE). Read-only route fixtures.
 # Paste body into browser_automation (expects `page`). VIEWPORT set per run via VW/VH.
 import json, base64
-BASE='https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com'
+BASE='https://neet-mock-live--064ec8ar.preview.emergentagent.com'
 writes=[]
 async def handler(route):
     req=route.request; u=req.url.split('?')[0]

@@ -4,7 +4,7 @@ Yeh `memory/APP_ANSWER_FULL_2026-11-30.md` ki jagah leta hai. Website ke code au
 
 ## Pehle yeh baatein
 1. **Naya kaam sirf website PREVIEW par hai.** Live `jeelive.ai` par 28 Nov tak ka kaam hai. Baaki Owner ke "deploy" ke baad.
-2. **Website preview:** `https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com` (saare doors `/api/...`).
+2. **Website preview:** `https://neet-mock-live--064ec8ar.preview.emergentagent.com` (saare doors `/api/...`).
 3. Har jawab `{data, error, meta}` mein, errors bhi. Kisi purane door ka path nahi badla.
 4. Naye doors Owner ke switch se khulte hain; sab switch abhi Off. Off ho to door khaali ya 404 deta hai, yeh galti nahi.
 5. Preview mein abhi: AITS ke 25 mock, Matched mein koi shift published nahi, 2027 Jan Attempt mein koi paper nahi, High chance mein 0 sawaal.

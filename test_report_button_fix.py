@@ -121,7 +121,7 @@ async def setup_failed_report_test():
     print(f"\n=== Setup complete ===")
     print(f"Attempt ID: {attempt_id}")
     print(f"Job ID: {job_id}")
-    print(f"Results URL: https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com/results/{attempt_id}")
+    print(f"Results URL: https://neet-mock-live--064ec8ar.preview.emergentagent.com/results/{attempt_id}")
     
     return attempt_id
 

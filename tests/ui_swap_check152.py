@@ -1,7 +1,7 @@
 # Iteration 152: Home palette swap (JEE Main royal-blue/platinum, All India banner ruby/onyx) computed-style + regression checks.
 # Paste into browser_automation (expects `page`). Read-only route fixtures; all mutations blocked.
 import json
-BASE='https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com'
+BASE='https://neet-mock-live--064ec8ar.preview.emergentagent.com'
 writes=[]
 GUEST={'v':False}
 async def handler(route):

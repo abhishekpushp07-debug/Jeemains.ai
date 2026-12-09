@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 # Load credentials from .env
 load_dotenv(Path(__file__).parent.parent / 'backend' / '.env')
 
-BASE_URL = "https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com"
+BASE_URL = "https://neet-mock-live--064ec8ar.preview.emergentagent.com"
 OWNER_EMAIL = os.environ.get('ADMIN_EMAIL', '')
 OWNER_PASSWORD = os.environ.get('ADMIN_PASSWORD', '')
 

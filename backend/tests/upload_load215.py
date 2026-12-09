@@ -17,7 +17,7 @@ if os.environ.get('BOOK_LANES'):
     book_pdf.LANES = int(os.environ['BOOK_LANES'])
 if os.environ.get('BOOK_PAGES'):
     book_worker.PAGES_PER_STEP = int(os.environ['BOOK_PAGES'])
-ORIGIN = 'https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com'
+ORIGIN = 'https://neet-mock-live--064ec8ar.preview.emergentagent.com'
 T0 = time.time()
 LOG = {'probe': [], 'part1': [], 'part2': []}
 EVENTS = []

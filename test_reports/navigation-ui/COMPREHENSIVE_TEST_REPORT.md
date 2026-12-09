@@ -1,7 +1,7 @@
 # Comprehensive Frontend Navigation & UI Test Report
 
 **Test Date:** 2026-10-17  
-**Base URL:** https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com  
+**Base URL:** https://neet-mock-live--064ec8ar.preview.emergentagent.com  
 **Test Phone:** +12025550341  
 **Test Duration:** ~2 minutes  
 

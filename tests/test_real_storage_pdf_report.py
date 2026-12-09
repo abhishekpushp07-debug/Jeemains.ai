@@ -23,7 +23,7 @@ import fitz
 import openpyxl
 
 # Base URL for testing
-BASE_URL = "https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com"
+BASE_URL = "https://neet-mock-live--064ec8ar.preview.emergentagent.com"
 
 from dotenv import dotenv_values
 _env = dotenv_values("/app/backend/.env")

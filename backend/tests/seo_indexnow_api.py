@@ -44,7 +44,7 @@ async def main():
     check('signed out: 401', (await anon.get('/api/admin/seo/indexnow')).status_code == 401 and (await anon.post('/api/admin/seo/indexnow')).status_code == 401)
     check('reviewer: 403', (await rev.get('/api/admin/seo/indexnow')).status_code == 403 and (await rev.post('/api/admin/seo/indexnow')).status_code == 403)
 
-    os.environ['FRONTEND_URL'] = 'https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com'
+    os.environ['FRONTEND_URL'] = 'https://neet-mock-live--064ec8ar.preview.emergentagent.com'
     WORLD['sitemap'] = sitemap([('https://jeelive.ai/', '2026-12-07')])
     r = (await own.post('/api/admin/seo/indexnow')).json()
     check('preview never sends', r['status'].startswith('Preview') and WORLD['posts'] == [], (r, WORLD['posts']))

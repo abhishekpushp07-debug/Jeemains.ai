@@ -18,7 +18,7 @@ from tejas.scoring import score, canonical
 from tejas_core import build_questions, RULES
 
 # Use HTTPS preview URL
-BASE_URL = os.environ.get('FRONTEND_URL', 'https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com')
+BASE_URL = os.environ.get('FRONTEND_URL', 'https://neet-mock-live--064ec8ar.preview.emergentagent.com')
 
 class TejasPhoneScoringTester:
     def __init__(self):

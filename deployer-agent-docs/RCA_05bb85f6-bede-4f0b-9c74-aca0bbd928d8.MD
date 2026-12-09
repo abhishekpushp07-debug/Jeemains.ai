@@ -29,7 +29,7 @@ Why "preview works but prod doesn't": in preview the runtime container exports `
 There was **no** `"prerender: guides not added (...)"` line — that line only prints on a non-OK HTTP status or a thrown fetch error, so its absence proves the fetch never errored; the code took the empty-`api` early return.
 
 (b) `REACT_APP_BACKEND_URL` during the production frontend build:
-- In `frontend/.env` the committed value is `https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com`. It matches the build's sed rewrite (`s|https://[^/]*preview[^/]*\.emergentagent\.com[a-z]*|${BACKEND_URL}|g`), so in `.env` it becomes `${BACKEND_URL}` = **https://jeelive.ai** (confirmed: the runtime `REACT_APP_BACKEND_URL` secret `matches_expected` for `https://jeelive.ai`).
+- In `frontend/.env` the committed value is `https://neet-mock-live--064ec8ar.preview.emergentagent.com`. It matches the build's sed rewrite (`s|https://[^/]*preview[^/]*\.emergentagent\.com[a-z]*|${BACKEND_URL}|g`), so in `.env` it becomes `${BACKEND_URL}` = **https://jeelive.ai** (confirmed: the runtime `REACT_APP_BACKEND_URL` secret `matches_expected` for `https://jeelive.ai`).
 - BUT prerender.js reads `process.env`, where the variable is **unset** — so the effective value prerender saw was empty.
 
 (c) Build outbound network: The build has outbound internet (yarn install runs over the network). From an identical-network eph sandbox, `GET https://jeelive.ai/api/guides?full=1` and `GET https://campus-search-debug.emergent.host/api/guides?full=1` both return **200 with 50 items, all 50 passing the prerender filter** (`SLUG.test(slug) && h1 && title && Array.isArray(blocks) && blocks.length`). Network and endpoint are fine — but moot, because prerender never issues the fetch.

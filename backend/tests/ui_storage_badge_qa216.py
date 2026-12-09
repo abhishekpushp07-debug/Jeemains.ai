@@ -3,7 +3,7 @@ Run: python tests/ui_storage_badge_qa216.py"""
 import asyncio, json, time
 from playwright.async_api import async_playwright
 
-BASE = 'https://jee-mock-tests-9--2smdd7gg.preview.emergentagent.com'
+BASE = 'https://neet-mock-live--064ec8ar.preview.emergentagent.com'
 API = 'http://127.0.0.1:8770'
 B = json.load(open('/tmp/uibridge/bridge.json'))
 R = []
