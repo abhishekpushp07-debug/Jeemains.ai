@@ -30,7 +30,7 @@ ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 UID = r'^[0-9a-f-]{36}$'
 NO_CHILD = 'This child is not linked to your account.'
 BAD_CODE = 'This parent code is wrong or has expired. Ask the institute for a new one.'
-_MANAGE, _PARENT = 'institute_manager_parent_links', 'parent_own_child_read_only'
+_MANAGE, _PARENT = 'institute_students_desk_parent_links', 'parent_own_child_read_only'
 CONTRACTS = {
     'inst_parents.student_parents': (_MANAGE, 'normal', 'read'),
     'inst_parents.new_code': (_MANAGE, 'control', 'replace_single_active_code'),
@@ -75,7 +75,7 @@ async def _parents_of(iid, sid):
 @router.get('/students/{sid}')
 async def student_parents(iid: str = S.IID, sid: str = SID, u=Depends(S.account)):
     await S.need_part('parents')
-    await S.need(iid, u, S.MANAGE)
+    await S.need(iid, u, S.OFFICE)
     await _student(iid, sid)
     code = await codes.find_one({'institute_id': iid, 'student_id': sid, 'status': 'active', 'expires_at': {'$gt': now()}}, {'_id': 0, 'expires_at': 1})
     parents = await _parents_of(iid, sid)
@@ -85,7 +85,7 @@ async def student_parents(iid: str = S.IID, sid: str = SID, u=Depends(S.account)
 @router.post('/students/{sid}/code')
 async def new_code(iid: str = S.IID, sid: str = SID, u=Depends(S.account)):
     await S.need_part('parents')
-    await S.need(iid, u, S.MANAGE)
+    await S.need(iid, u, S.OFFICE)
     await _student(iid, sid)
     if await links.count_documents({'institute_id': iid, 'student_id': sid, 'status': 'active'}) >= MAX_PARENTS:
         raise HTTPException(409, f'This child already has {MAX_PARENTS} parents linked. Remove one first.')
@@ -104,7 +104,7 @@ async def remove_link(iid: str = S.IID, lid: str = LID, u=Depends(S.account)):
     await S.need_part('parents')
     link = await links.find_one({'id': lid, 'institute_id': iid, 'status': 'active'}, {'_id': 0})
     if not link or link['parent_id'] != u['id']:
-        await S.need(iid, u, S.MANAGE)
+        await S.need(iid, u, S.OFFICE)
         if not link:
             raise HTTPException(404, 'This parent is no longer linked.')
     await links.update_one({'id': lid, 'status': 'active'}, {'$set': {'status': 'removed', 'removed_at': now(), 'removed_by': u['id']}})

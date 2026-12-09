@@ -1,0 +1,46 @@
+{
+  "summary": "Independent review of Phase 2 pockets: Homework uploads (switch 'homework') and Offline/OMR results + Makeup tests (switch 'omr'). Everything ran in disposable tejas_isolated_* DBs, one at a time; nothing was written to the preview DB. Main agent's suites re-run and all passed: offline iso 45/45, homework iso 68/68, offline UI walk 38/38, homework UI walk 30/30. Regression suites all passed: Work p8 76/76, Today p7 73/73, Parents s2 47/47, Fees s2 83/83, Follow-up s2 61/61. My new bridge API suite (ta_ph2_bridge_api.py, 8 accounts: owner, teacher, 2nd teacher of another batch, 3 students in 2 batches, linked parent, outsider) passed 111/114. My new browser walk (ta_ui_ph2_walk.py, 340 px + laptop) passed 19/20. All 4 failures: 2 were mistakes in my own test (see context); 1 is a real minor content-check gap (.webp). My code review found 1 more real bug (subject columns matched by name prefix in the sheet reader) and a few minor ones.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/institutes/{iid}/offline/{tid}/sheet", "issue": "Subject columns are matched with head.startswith(subject_name). If one subject's name is the start of another and the longer one comes first, both subjects read the same column, so marks are saved wrong with no warning. Checked against the app's own template headings: subjects ['Physics Lab','Physics'] both map to column 3 ('physics lab (out of 20)'). Same risk for 'Paper 1'/'Paper 10' or 'Maths Advanced'/'Maths'. Fix: match the exact name before ' (out of', or take the longest/exact match first, and never use one column for two subjects."},
+      {"endpoint": "PUT /api/institutes/{iid}/homework/mine/{hid}/files/{fid}/parts/0", "issue": "The content check for .webp is D.MAGIC['webp'] = (b'RIFF',) only. A WAV/AVI file (RIFF....WAVE) renamed to .webp is accepted as 'ready' (my test: 200). Also check bytes 8:12 == b'WEBP'. (D.MAGIC is in inst_drive.py, so the Drive has the same gap.)"},
+      {"endpoint": "PUT /api/institutes/{iid}/offline/{tid}/marks", "issue": "'makeup': True is only ever $set and never cleared. If a makeup student is later marked absent again (or the mark was a mistake), the flag stays."},
+      {"endpoint": "POST /api/institutes/{iid}/offline/{tid}/sheet", "issue": "Privacy: a teacher's template has no Phone column (correct), but the sheet reader still matches by phone and sends back the matched student's name. A teacher could upload guessed phone numbers and learn which student owns each one. Consider matching by phone only for owners/managers, or not sending names back for phone-only matches to teachers."},
+      {"endpoint": "POST /api/institutes/{iid}/releases/{rid}/makeup/cancel", "issue": "Says 'Makeup cancelled for N' even for students who never had a makeup (no check). There is also no upper limit on how far ahead start_at/due_at can be."},
+      {"endpoint": "GET /api/institutes/{iid}/offline", "issue": "N+1 queries: one enrol.count_documents per test (up to 300). results_of runs one marks query per test. Fine for now, but worth batching."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "homework/hwFiles.js lighter()", "issue": "Every JPG/PNG/WebP is re-encoded to JPEG, not only those over ~2 MB as the brief says. A small transparent PNG drawn on a canvas and saved as JPEG gets a black background (the canvas is never filled white). Fix: only compress when file.size > ~2 MB, and fill the canvas white before drawImage.", "selector": "[data-testid=hw-pick-status]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Offline test > Read a filled sheet dialog at 340 px", "issues": ["The 4th column (status: Ready / Same student twice / No such student...) is cut off at the right edge. It can only be seen by scrolling sideways inside the table, and nothing hints that it is there. This is the most important column. Show the status under the name, or wrap it, on narrow screens."]},
+      {"screen": "Offline add dialog / Makeup dialog / Homework give dialog", "issues": ["These use the browser's own date and datetime-local pickers rather than a shadcn calendar. This matches the existing Work dialogs, so it is only a note."]},
+      {"screen": "Offline detail (laptop) after sheet save", "issues": ["The toast covers the top of the sheet dialog, and an empty white bar shows under it (a second stacked toast). Cosmetic."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/ta_ph2_bridge_api.py", "/app/backend/tests/ta_ui_ph2_walk.py"],
+  "action_items": [
+    "inst_offline.sheet: match subject columns by exact name (before ' (out of') or longest match first, and never map two subjects to one column",
+    "inst_drive.MAGIC['webp']: also require b'WEBP' at bytes 8-12",
+    "hwFiles.lighter: compress only images over ~2 MB, and fill the canvas white before drawing (transparent PNGs)",
+    "offlineDetail sheet preview at 340 px: keep the status column visible (stack it or wrap it)",
+    "Optional: clear the 'makeup' flag when a student is marked absent again; cancel_makeup should say which students had no makeup; limit phone matching in the sheet for teachers"
+  ],
+  "critical_code_review_comments": [
+    "Access rules are solid. The other batch's teacher gets 404 on tests, marks, publish, makeup, homework check and files. Students get 403 on staff views. Other students, the parent and outsiders get 404 on another student's homework file. Students and parents see nothing before publish.",
+    "Makeup goes through W.for_student in the work list, start guard, deadline and answers_open. The student-facing work item does not leak the makeup map of other students.",
+    "A refused (fake-content) first part frees its reserved Drive space at once (checked: space.used unchanged).",
+    "Files are under 700 lines (homework 548, offline 391, makeup 92). Pydantic models are used on all bodies. _id is excluded everywhere."
+  ],
+  "updated_files": ["/app/backend/tests/ta_ph2_bridge_api.py (new)", "/app/backend/tests/ta_ui_ph2_walk.py (new)"],
+  "success_rate": {"backend": "100% of the main agent's suites and regression; my suite 111/114 (1 real minor bug, 2 test-design misses)", "frontend": "100% of the main agent's walks (68/68); my walk 19/20 (1 test-assertion miss; 1 design issue found)"},
+  "seed_data_creation": "None in the preview DB. All data was made by tests/institute_bridge.py with offline_bridge_seed inside its own tejas_isolated_* DB, and that DB was dropped at the end of each run (4 drops confirmed in the bridge logs).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "API: cd /app/backend && bash tests/runners/solo.sh bash /root/ta_run.sh (starts the bridge with BRIDGE_EXTRA=offline_bridge_seed BRIDGE_PHONES=8 on port 8793, runs tests/ta_ph2_bridge_api.py, then stops the bridge). Log: /root/ta_ph2.log. UI: BRIDGE_PHONES=5 BRIDGE_EXTRA=offline_bridge_seed bash tests/runners/institute_ui.sh ta_ui_ph2_walk (log /root/p2/ta_ui_ph2_walk.log, screenshots /tmp/inst_p1_shots/ta348_*). 2 of the failures are mistakes in my test, not app bugs. (a) In the API sheet test, row 6 'repeat' is correct: Neha already took row 5 (bad marks). (b) In the UI walk, the repeat status text is 'Same student twice', not 'repeat'. The real failure is the RIFF/.webp check. After the sheet-prefix fix, add a test with subjects ['Physics Lab','Physics'].",
+  "rca of the issue": "Sheet column bug: inst_offline.py line 274 uses c.startswith(s['name'].lower()) and takes the first heading that matches. The template heading is '<name> (out of N)', so 'physics lab (out of 20)' starts with 'physics'. Mitigation: compare c.split(' (out of')[0].strip() == name, then fall back to startswith only when nothing matches exactly, and give an error if two subjects get the same column."
+}

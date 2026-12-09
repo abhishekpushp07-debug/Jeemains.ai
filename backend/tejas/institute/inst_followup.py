@@ -44,7 +44,8 @@ ACTION = {'call_parent': 'Call the parent', 'talk_student': 'Talk to the student
 STATUS = {'open': 'Opened again', 'done': 'Marked done', 'dismissed': 'Dismissed'}
 PRACTICE_Q, LINES_MAX, HISTORY_MAX, REFRESH_GAP = 10, 12, 60, 600
 DAY = r'^(|\d{4}-\d{2}-\d{2})$'
-_TEACH, _MANAGE = 'institute_staff_teacher_own_followups', 'institute_owner_or_manager_own_institute_only'
+_TEACH, _MANAGE = 'institute_staff_teacher_own_followups_counsellor_all', 'institute_owner_or_manager_own_institute_only'
+WHOLE = ('owner', 'manager', 'counsellor')   # see and act on every follow-up; a teacher sees his own
 CONTRACTS = {
     'inst_followup.queue': (_TEACH, 'normal', 'read'),
     'inst_followup.change': (_TEACH, 'control', 'revision_checked_history_kept'),
@@ -326,12 +327,12 @@ async def cron_followups(request: Request, bg: BackgroundTasks):
 
 async def _staff(iid, u):
     await S.need_part('followup')
-    return await S.need(iid, u, S.STAFF)
+    return await S.need(iid, u, S.STAFF + ('counsellor',))
 
 
 async def _item(iid, rid, u, m):
     it = await items.find_one({'id': rid, 'institute_id': iid}, {'_id': 0})
-    if not it or (m['role'] not in S.MANAGE and it['owner_id'] != u['id']):
+    if not it or (m['role'] not in WHOLE and it['owner_id'] != u['id']):
         raise HTTPException(404, 'This follow-up is not yours.')
     return it
 
@@ -351,14 +352,14 @@ def _view(it, names, batches, today, me, practice):
 async def queue(show: str = Query('open', pattern='^(open|closed)$'), iid: str = S.IID, u=Depends(S.account)):
     _, m = await _staff(iid, u)
     find = {'institute_id': iid, 'status': 'open' if show == 'open' else {'$in': ['done', 'dismissed']}}
-    if m['role'] not in S.MANAGE:
+    if m['role'] not in WHOLE:
         find['owner_id'] = u['id']
     rows = await items.find(find, {'_id': 0, 'refs': 0}).sort('updated_at', -1).to_list(500)
     active = set(await S.members.distinct('user_id', {'institute_id': iid, 'role': 'student', 'status': 'active', 'user_id': {'$in': list({r['student_id'] for r in rows})}}))
     rows = [r for r in rows if r['student_id'] in active]
     ids = {r['student_id'] for r in rows} | {r['owner_id'] for r in rows if r.get('owner_id')} | {h['by'] for r in rows for h in r.get('history') or [] if h.get('by')}
     names, batches = await S.names(ids, iid), await B._batches(iid)
-    today, practice = TT.ist_now().date().isoformat(), (await S.settings())['parts']['bank']
+    today, practice = TT.ist_now().date().isoformat(), (await S.settings())['parts']['bank'] and m['role'] != 'counsellor'
     out = [_view(r, names, batches, today, u['id'], practice) for r in rows]
     out.sort(key=lambda x: (not x['due'], x.get('review_on') or '', -x['updated_at']))
     last = await runs.find_one({'_id': f'{iid}:last'}, {'_id': 0, 'at': 1})
@@ -427,6 +428,8 @@ async def change(body: Change, iid: str = S.IID, rid: str = S.RID, u=Depends(S.a
 async def practice(iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
     inst, m = await _staff(iid, u)
     await S.need_part('bank')
+    if m['role'] == 'counsellor':
+        raise HTTPException(403, 'Extra practice papers are made by teachers and managers.')
     it = await _item(iid, rid, u, m)
     if it['kind'] != 'weak' or not it.get('chapter'):
         raise HTTPException(422, 'Extra practice is made for a weak chapter.')
@@ -465,10 +468,10 @@ async def indexes():
 
 async def _today_hook(iid, u, m):
     """Staff's Today shows how many follow-ups are due for them."""
-    if m['role'] not in S.STAFF or not (await S.settings())['parts']['followup']:
+    if m['role'] not in WHOLE + S.STAFF or not (await S.settings())['parts']['followup']:
         return {}
     find = {'institute_id': iid, 'status': 'open', '$or': [{'review_on': None}, {'review_on': {'$lte': TT.ist_now().date().isoformat()}}]}
-    if m['role'] not in S.MANAGE:
+    if m['role'] not in WHOLE:
         find['owner_id'] = u['id']
     who = await items.distinct('student_id', find)
     active = set(await S.members.distinct('user_id', {'institute_id': iid, 'role': 'student', 'status': 'active', 'user_id': {'$in': who}}))

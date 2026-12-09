@@ -149,9 +149,9 @@ async def listing(iid: str = S.IID, u=Depends(S.account)):
     names = await W._batch_names(iid)
     done = {x['_id']: x['n'] async for x in marks.aggregate([{'$match': {'test_id': {'$in': [t['id'] for t in rows]}}}, {'$group': {'_id': '$test_id', 'n': {'$sum': 1}}}])}
     out = []
+    per = {x['_id']: x['n'] async for x in PE.enrol.aggregate([{'$match': {'institute_id': iid, 'status': 'active'}}, {'$group': {'_id': '$batch_id', 'n': {'$sum': 1}}}])}
     for t in rows:
-        n = await PE.enrol.count_documents({'institute_id': iid, 'batch_id': {'$in': t['batch_ids']}, 'status': 'active'})
-        out.append({**_view(t, names), 'entered': done.get(t['id'], 0), 'students': n, 'mine': t['by'] == u['id']})
+        out.append({**_view(t, names), 'entered': done.get(t['id'], 0), 'students': sum(per.get(b, 0) for b in t['batch_ids']), 'mine': t['by'] == u['id']})
     return {'items': out}
 
 
@@ -251,6 +251,19 @@ def _num(v):
     raise ValueError(v)
 
 
+def _columns(head, subjects):
+    """The sheet column of each subject: its exact heading first ("Physics (out of 100)"), else a heading starting with its name that no
+    longer subject name also starts (so "Physics" never takes "Physics Lab"); one column is never used for two subjects."""
+    names = [s['name'].lower() for s in subjects]
+    base = [c.split(' (out of')[0].strip() for c in head]
+    cols = [next((i for i, b in enumerate(base) if b == n), None) for n in names]
+    for k, n in enumerate(names):
+        if cols[k] is None:
+            cols[k] = next((i for i, c in enumerate(head) if c.startswith(n) and i not in cols and base[i] not in names
+                            and not any(len(o) > len(n) and c.startswith(o) for o in names)), None)
+    return cols
+
+
 @router.post('/{tid}/sheet')
 async def sheet(iid: str = S.IID, tid: str = TID, file: UploadFile = File(...), u=Depends(S.account)):
     """Reads a marks sheet and says, row by row, what it would save. Nothing is saved here."""
@@ -271,7 +284,7 @@ async def sheet(iid: str = S.IID, tid: str = TID, file: UploadFile = File(...), 
     head = [c.lower() for c in grid[at]]
     col = lambda *w: next((i for i, c in enumerate(head) if any(x in c for x in w)), None)  # noqa: E731
     c_id, c_ph, c_nm, c_ab = col('student id'), col('phone', 'mobile'), col('name'), col('absent')
-    subj = [next((i for i, c in enumerate(head) if c.startswith(s['name'].lower())), None) for s in t['subjects']]
+    subj = _columns(head, t['subjects'])
     if len(t['subjects']) == 1 and subj[0] is None:
         subj = [col('total', 'marks', 'score')]
     if None in subj:
@@ -284,7 +297,9 @@ async def sheet(iid: str = S.IID, tid: str = TID, file: UploadFile = File(...), 
     by_name = {}
     for sid, n in names.items():
         by_name.setdefault(n.lower(), []).append(sid)
-    by_phone = {p['phone']: p['id'] async for p in S.profiles.find({'id': {'$in': list(roster)}}, {'_id': 0, 'id': 1, 'phone': 1}) if p.get('phone')}
+    by_phone = {}
+    if m['role'] in S.MANAGE:   # teachers never see phone numbers, so a sheet cannot be used to look them up either
+        by_phone = {p['phone']: p['id'] async for p in S.profiles.find({'id': {'$in': list(roster)}}, {'_id': 0, 'id': 1, 'phone': 1}) if p.get('phone')}
     pick = lambda r, i: r[i] if i is not None and i < len(r) else ''  # noqa: E731
     out, seen = [], set()
     for n, r in enumerate(grid[at + 1:at + 1 + ROWS_MAX], at + 2):   # n = the row number the teacher sees in Excel
@@ -301,7 +316,8 @@ async def sheet(iid: str = S.IID, tid: str = TID, file: UploadFile = File(...), 
         if not sid and not code and row['name'] and len(by_name.get(row['name'].lower(), [])) == 1:
             sid = by_name[row['name'].lower()][0]
         if not sid:
-            out.append({**row, 'status': 'not_found'}); continue
+            hint = {'why': 'Phone numbers are matched for owners and managers only. Use the Student ID from the marks sheet.'} if pick(r, c_ph) and m['role'] not in S.MANAGE else {}
+            out.append({**row, 'status': 'not_found', **hint}); continue
         if sid in seen:
             out.append({**row, 'status': 'repeat'}); continue
         seen.add(sid)
@@ -343,7 +359,9 @@ async def save_marks(body: SaveMarks, iid: str = S.IID, tid: str = TID, u=Depend
         prev = old.get(r.user_id)
         sets = {'test_id': tid, 'institute_id': iid, 'user_id': r.user_id, 'batch_id': roster.get(r.user_id) or prev['batch_id'], 'absent': r.absent,
                 'marks': vals, 'total': None if r.absent else round(sum(vals), 2), 'at': t0, 'by': u['id']}
-        if prev and prev.get('absent') and not r.absent and t.get('published'):
+        if r.absent:
+            sets['makeup'] = False
+        elif prev and prev.get('absent') and t.get('published'):
             sets['makeup'] = True   # absent when results came out, marks given later
         await marks.update_one({'test_id': tid, 'user_id': r.user_id}, {'$set': sets, '$setOnInsert': {'id': uid(), 'created_at': t0}}, upsert=True)
         n += 1

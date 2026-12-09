@@ -84,6 +84,8 @@ async def mine(u=Depends(S.account)):
     for hook in S.ON_MINE:
         await hook(u)
     rows = await S.members.find({'user_id': u['id'], 'status': 'active'}, {'_id': 0, 'institute_id': 1, 'role': 1}).to_list(50)
+    if not (await S.settings())['parts']['roles']:
+        rows = [r for r in rows if r['role'] not in S.OFFICE_ROLES]
     insts = {i['id']: i for i in await S.institutes.find({'id': {'$in': [r['institute_id'] for r in rows]}, 'status': {'$ne': 'deleted'}},
                                                          {'_id': 0}).to_list(50)}
     items = [S.view(insts[r['institute_id']], r) for r in rows if r['institute_id'] in insts]

@@ -10,6 +10,8 @@ import {Button} from '../../../components/ui/button';
 import {ClassCard,dayLabel} from '../timetable/ttParts';
 import {run} from '../people/peopleParts';
 import {FeeSummary} from '../fees/feeParts';
+import {CardButton,PRESETS} from '../reports/reportParts';
+import {istToday} from '../timetable/ttParts';
 import {OfflineResults} from '../offline/OfflinePage';
 import '../../../institute.css';
 
@@ -68,6 +70,8 @@ export default function ParentChild(){
     <Attendance a={d.attendance}/>
     <Results items={d.results}/>
     {d.offline_results&&<section className="inst-card cv-card" data-testid="pc-offline"><h3><ClipboardList size={18}/>Offline tests</h3><OfflineResults items={d.offline_results} testId="pc-offline-list"/></section>}
+    {d.report_card&&<section className="inst-card cv-card" data-testid="pc-report"><h3><FileCheck2 size={18}/>Report card</h3><p className="inst-muted inst-small">This year so far (from April): attendance, tests and homework, as a PDF.</p>
+     <CardButton iid={iid} sid={sid} name={d.child.name} range={PRESETS.year[1](istToday())} label="Download report card" variant="outline" testId="pc-report-card"/></section>}
     <Pending items={d.pending}/>
     <Notices items={d.notices}/>
     {d.fees&&<section className="inst-card cv-card" data-testid="pc-fees"><h3><IndianRupee size={18}/>Fees</h3><FeeSummary iid={iid} f={d.fees} testId="pc-fees-summary"/></section>}

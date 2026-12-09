@@ -18,9 +18,11 @@ function SheetDialog({iid,t,pv,onClose,onSaved}){
  async function save(){setBusy(true);const done=await run(()=>put(`/institutes/${iid}/offline/${t.id}/marks`,{rows:ok.map(r=>({user_id:r.user_id,marks:r.marks||[],absent:r.absent}))}),onSaved);setBusy(false);if(done)onClose();}
  return <Dialog open onOpenChange={o=>{if(!o&&!busy)onClose();}}><DialogContent className="inst-import-dialog" data-testid="of-sheet-dialog">
   <DialogHeader><DialogTitle>Check the sheet</DialogTitle><DialogDescription>{pv.summary.ok} ready ({pv.summary.absent} absent) · {pv.summary.problems} with a problem · {pv.summary.missing} students not in the sheet. Nothing is saved yet.</DialogDescription></DialogHeader>
-  <div className="at-table-wrap of-sheet"><table className="at-table" data-testid="of-sheet-rows"><thead><tr><th>Row</th><th>Student</th><th>Marks</th><th></th></tr></thead>
-   <tbody>{pv.rows.map(r=><tr key={r.row} className={r.status==='ok'?'':'is-bad'} data-testid={'of-sheet-row-'+r.row}><td>{r.row}</td><td>{r.name||'–'}</td>
-    <td>{r.status!=='ok'?'':r.absent?'Absent':r.marks.join(' + ')}</td><td data-testid={'of-sheet-status-'+r.row}>{r.status==='ok'?(r.blank_as_zero?'Blank counted as 0':'Ready'):(r.why||WHY[r.status])}</td></tr>)}</tbody></table></div>
+  <div className="at-table-wrap of-sheet"><table className="at-table" data-testid="of-sheet-rows"><thead><tr><th>Row</th><th>Student</th><th className="of-why">Marks</th><th className="of-why"></th></tr></thead>
+   <tbody>{pv.rows.map(r=>{const why=r.status==='ok'?(r.absent?'Absent':r.blank_as_zero?'Blank counted as 0':'Ready'):(r.why||WHY[r.status]);
+    const mk=r.status!=='ok'||r.absent?'':r.marks.join(' + ');
+    return <tr key={r.row} className={r.status==='ok'?'':'is-bad'} data-testid={'of-sheet-row-'+r.row}><td>{r.row}</td><td>{r.name||'–'}<small className="of-why-sm" data-testid={'of-sheet-status-sm-'+r.row}>{[mk,why].filter(Boolean).join(' · ')}</small></td>
+    <td className="of-why">{mk||'–'}</td><td className="of-why" data-testid={'of-sheet-status-'+r.row}>{why}</td></tr>;})}</tbody></table></div>
   <DialogFooter className="dv-foot"><Button variant="outline" onClick={onClose} disabled={busy} data-testid="of-sheet-cancel">Cancel</Button>
    <Button className="btn btn-primary" onClick={save} disabled={busy||!ok.length} data-testid="of-sheet-save">Save {ok.length} row{ok.length===1?'':'s'}</Button></DialogFooter>
  </DialogContent></Dialog>;

@@ -35,6 +35,7 @@ class Cancel(Payload):
 
 
 MODELS = {'inst_makeup.give_makeup': Makeup, 'inst_makeup.cancel_makeup': Cancel}
+AHEAD = 180 * 86400   # a makeup is within the next 6 months
 LIMITS = {'inst_makeup.give_makeup': 32 * 1024, 'inst_makeup.cancel_makeup': 32 * 1024}
 
 
@@ -64,6 +65,8 @@ async def give_makeup(body: Makeup, iid: str = S.IID, rid: str = S.RID, u=Depend
     r = await _release(iid, rid, u)
     ids = await _unstarted(iid, r, body.student_ids)
     t = await database_now()
+    if (body.start_at if r['kind'] == 'test' else body.due_at or 0) > t + AHEAD:
+        raise HTTPException(422, 'Keep a makeup within the next 6 months.')
     if r['kind'] == 'test':
         if body.start_at is None or body.start_at < max(t - 300, r['last_start_at']):
             raise HTTPException(422, f"Give a start time after the batch's start closed ({W.at_text(r['last_start_at'])} IST) and from now on.")
@@ -86,7 +89,9 @@ async def give_makeup(body: Makeup, iid: str = S.IID, rid: str = S.RID, u=Depend
 @router.post('/cancel')
 async def cancel_makeup(body: Cancel, iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
     r = await _release(iid, rid, u)
-    ids = await _unstarted(iid, r, body.student_ids)
+    ids = [i for i in await _unstarted(iid, r, body.student_ids) if i in (r.get('makeup') or {})]
+    if not ids:
+        raise HTTPException(422, 'None of these students has a makeup.')
     await W.releases.update_one({'id': rid}, {'$unset': {f'makeup.{i}': '' for i in ids}})
     await S.log(iid, u, 'makeup cancelled', f"{r['title']}: {len(ids)} students")
     return {'message': f"Makeup cancelled for {len(ids)} student{'s' if len(ids) != 1 else ''}."}

@@ -429,7 +429,7 @@ async def put_part(n: int, request: Request, iid: str = S.IID, hid: str = HID, f
         raise HTTPException(422, 'This part arrived incomplete. It will be sent again.')
     if hashlib.sha256(data).hexdigest() != sha256:
         raise HTTPException(422, 'This part arrived damaged. It will be sent again.')
-    if n == 0 and not bytes(data).startswith(D.MAGIC[d['ext']]):
+    if n == 0 and not D.real(d['ext'], data):
         if (await files.update_one({'id': fid, 'state': 'uploading'}, {'$set': {'state': 'refused', 'ended_at': now()}})).modified_count:
             await D._release(iid, d['size'])
         raise HTTPException(415, f"This file is not a real {D.KINDS[d['ext']][0]} file inside. Renaming a file does not change what it is.")
@@ -526,6 +526,8 @@ async def _today_hook(iid, u, m):
         todo = [h for h in rows if st.get(h['id']) == 'redo' or (h['id'] not in st and (t <= h['due_at'] or h['late']))]
         nxt = min((h for h in todo if h['due_at'] >= t), key=lambda h: h['due_at'], default=None)
         return {'homework': {'due': len(todo), 'next': {'title': nxt['title'], 'due_at': nxt['due_at']} if nxt else None}}
+    if m['role'] not in S.STAFF:
+        return {}
     find = {'institute_id': iid, 'status': 'active'} if m['role'] in S.MANAGE else {'institute_id': iid, 'status': 'active', 'by': u['id']}
     ids = await homework.distinct('id', find)
     return {'homework': {'to_check': await subs.count_documents({'homework_id': {'$in': ids}, 'status': 'handed'}) if ids else 0}}

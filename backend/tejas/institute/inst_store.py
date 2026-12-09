@@ -21,10 +21,16 @@ DEFAULTS = {'mode': 'off', 'drive_bytes': 2 * GB, 'ai_pages_month': 0, 'students
 LIMIT_KEYS = ('drive_bytes', 'ai_pages_month', 'students_max', 'bank_papers_day')
 # the second stage's parts: each behind its own Super Admin switch, Off until JeeLive's owner turns it On
 PARTS = {'bank': "JeeLive's questions", 'print': 'Printable papers', 'parents': 'Parent access', 'followup': 'Follow-up queue', 'fees': 'Fees and receipts',
-         'homework': 'Homework uploads', 'omr': 'Offline results and makeup tests'}
+         'homework': 'Homework uploads', 'omr': 'Offline results and makeup tests', 'roles': 'More staff roles', 'reports': 'Reports and report cards'}
 PART_OFF = 'This part of Run Your Institute is not open yet.'
-RANK = {'student': 0, 'teacher': 1, 'manager': 2, 'owner': 3}
+RANK = {'student': 0, 'accounts': 1, 'front_desk': 1, 'counsellor': 1, 'teacher': 1, 'manager': 2, 'owner': 3}
 STAFF = ('owner', 'manager', 'teacher')
+# Phase 2 "More staff roles" (switch "roles"): each sees only its own area; while the switch is Off they have no access at all
+OFFICE_ROLES = ('counsellor', 'front_desk', 'accounts')
+OFFICE = ('owner', 'manager', 'counsellor', 'front_desk')   # the students' desk: student list, invites, joins, batches, parent codes
+FEES = ('owner', 'manager', 'accounts')
+STUDENT_LIST = OFFICE + ('accounts',)   # who reads the student list (accounts only to open a student's fees)
+EVERY_STAFF = STAFF + OFFICE_ROLES
 OWNED_MAX = 5
 RESTORE_DAYS = 30
 EXAMS = ('JEE Main', 'JEE Advanced', 'NEET UG', 'BITSAT', 'COMEDK', 'WBJEE', 'MHT CET', 'KCET', 'Boards (11-12)', 'Foundation (6-10)',
@@ -122,6 +128,8 @@ async def need(iid, u, roles=None):
     m = inst and inst.get('status') != 'deleted' and await members.find_one(
         {'institute_id': iid, 'user_id': u['id'], 'status': 'active'}, {'_id': 0})
     if not m:
+        raise HTTPException(404, NOT_FOUND)
+    if m['role'] in OFFICE_ROLES and not (await settings())['parts']['roles']:
         raise HTTPException(404, NOT_FOUND)
     if inst['status'] == 'suspended':
         raise HTTPException(423, PAUSED)

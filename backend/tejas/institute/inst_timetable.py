@@ -476,6 +476,8 @@ async def end_series(iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
 async def week(iid: str = S.IID, start: str = Query(pattern=DAY), batch: Optional[str] = Query(None, pattern=ID),
                teacher: Optional[str] = Query(None, pattern=ID), room: Optional[str] = Query(None, pattern=ID), u=Depends(S.account)):
     _, m = await S.need(iid, u)
+    if m['role'] == 'accounts':
+        raise HTTPException(403, 'Accounts staff see fees only.')
     first = _day(start)
     days = [(first + timedelta(days=i)).isoformat() for i in range(7)]
     find = {'institute_id': iid, 'date': {'$in': days}, 'status': {'$in': ['scheduled', 'cancelled']}}

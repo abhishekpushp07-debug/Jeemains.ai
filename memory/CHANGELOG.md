@@ -1,3 +1,22 @@
+## 2026-12-09 (night): Run Your Institute PHASE 2, pockets 1-2 on the PREVIEW (not published; switches "homework", "omr" default Off)
+- Pocket 1 homework uploads (inst_homework.py; frontend features/institute/homework/*): teacher gives homework to his batch, student
+  sends photos/PDF (content-checked, big photos made lighter, 4 MB sha-256 parts, Drive space), teacher marks with a comment; Today line.
+  Tests: institute_ph2_homework_iso 69/69, ui_institute_ph2_homework 30/30.
+- Pocket 2 offline/OMR results + makeup tests (inst_offline.py, inst_makeup.py; frontend offline/*, work/makeupDialog.js, Makeup
+  button in GivenDetail, parent "Offline tests" card). Excel/CSV marks sheet (Student ID; phone only for owners/managers), preview
+  with Excel row numbers before saving, ranks in institute + batch, publish/hide; makeup = own start (same minutes) or later due
+  time for students who have not started; can be removed. Tests: institute_ph2_offline_iso 51/51, ui_institute_ph2_offline 38/38.
+- Testing agent iteration_348: no critical issues; fixed sheet subject-column prefix bug ("Physics" vs "Physics Lab"), .webp content
+  check (also Drive: RIFF....WEBP), teacher phone lookup via sheet, stale makeup flag, cancel/6-month limits, homework photos only
+  compressed above 2 MB with a white background, 340 px sheet preview. Tester suites ta_ph2_bridge_api 114/114, ta_ui_ph2_walk 20/20.
+  Regressions: Work p8 76, Today p7 73, Parents 47 (all pass). Left: results_of reads one marks list per test (fine at 200 tests).
+- Pocket 3 more staff roles (switch "roles", default Off): counsellor (students' side of People, parent codes, follow-ups for all
+  batches, attendance summaries, timetable), front desk (students' side of People, parent codes, timetable), accounts (Fees, plus a
+  read-only student list to open each student's fees). None see papers, Work, marks entry, Drive, staff, setup changes or settings;
+  switch Off = no access for them (404, hidden from "my institutes"). inst_store OFFICE_ROLES/OFFICE/FEES/STUDENT_LIST; Today
+  OfficeDay. Tests: institute_ph2_roles_iso 43/43, ui_institute_ph2_roles 30/30; all 15 earlier institute suites pass (995 checks).
+
+
 ## 2026-12-09 (evening): Run Your Institute SECOND STAGE complete on the PREVIEW (7 pockets; not published; all switches default Off)
 - Pocket 1 clean-PDF guide + sample. Pocket 2 JeeLive's question bank for coachings (Super Admin switch "bank", 50 papers/day; private
   copies, sources never changed). Pocket 3 Student-Choice-style mixed paper builder (pick/random, own + JeeLive questions). Pocket 4

@@ -46,28 +46,29 @@ function Approval({iid,on,reload}){
   <span><strong>Approve each join</strong><small>{on?'Students who use a code wait until you let them in.':'Students with a code join at once.'}</small></span></label>;
 }
 
-// The People tab (owner and managers): students, staff, and who is waiting.
+// The People tab: owner and managers see students, staff and who is waiting; counsellor and front desk see the students' side only.
 export default function PeoplePage(){
  const {inst}=useInstitute();const {user}=useAuth();const batches=useBatches(inst.id);
+ const manage=['owner','manager'].includes(inst.role),desk=inst.role!=='accounts';
  const [pane,setPane]=useState('students'),[dialog,setDialog]=useState(''),[bump,setBump]=useState(0),[pend,setPend]=useState(null);
- const loadPending=useCallback(()=>api(`/institutes/${inst.id}/people/pending`).then(setPend).catch(()=>{}),[inst.id]);
+ const loadPending=useCallback(()=>desk?api(`/institutes/${inst.id}/people/pending`).then(setPend).catch(()=>{}):Promise.resolve(),[inst.id,desk]);
  useEffect(()=>{loadPending();},[loadPending,bump]);
  if(!batches)return <Loading/>;
  const changed=()=>setBump(v=>v+1);const me={role:inst.role,id:user?.id};
  const waiting=pend?pend.requests.length+pend.invites_total:0;
- const PANES=[['students','Students',GraduationCap],['staff','Staff',UsersRound],['pending',`Waiting${waiting?` (${waiting})`:''}`,Hourglass]];
+ const PANES=[['students','Students',GraduationCap],...(manage?[['staff','Staff',UsersRound]]:[]),...(desk?[['pending',`Waiting${waiting?` (${waiting})`:''}`,Hourglass]]:[])];
  return <div className="inst-setup" data-testid="institute-people">
-  <div className="inst-people-actions">
+  {desk?<div className="inst-people-actions">
    <Button className="btn btn-primary" onClick={()=>setDialog('student')} data-testid="people-add-student"><UserPlus size={16}/>Add student</Button>
    <Button variant="outline" onClick={()=>setDialog('import')} data-testid="people-import"><FileSpreadsheet size={16}/>Excel list</Button>
-   <Button variant="outline" onClick={()=>setDialog('staff')} data-testid="people-add-staff"><UserPlus size={16}/>Add staff</Button>
-  </div>
-  {pend&&<Approval iid={inst.id} on={pend.join_approval} reload={loadPending}/>}
+   {manage&&<Button variant="outline" onClick={()=>setDialog('staff')} data-testid="people-add-staff"><UserPlus size={16}/>Add staff</Button>}
+  </div>:<p className="inst-muted inst-small" data-testid="people-accounts-note">Your students, to open each one's fees. Adding students and batches is done by the front desk or a manager.</p>}
+  {pend&&manage&&<Approval iid={inst.id} on={pend.join_approval} reload={loadPending}/>}
   <div className="inst-subnav" role="tablist" aria-label="People">{PANES.map(([k,label,Icon])=><button key={k} type="button" role="tab" aria-selected={pane===k} className={pane===k?'is-on':''} onClick={()=>setPane(k)} data-testid={'people-pane-'+k}><Icon size={15} aria-hidden="true"/>{label}</button>)}</div>
   {pane==='pending'?(pend?<Pending iid={inst.id} data={pend} reload={()=>{loadPending();changed();}}/>:<Loading/>):<List key={pane} iid={inst.id} kind={pane} batches={batches} me={me} bump={bump}/>}
-  {dialog==='staff'&&<AddStaffDialog iid={inst.id} owner={inst.role==='owner'} onClose={()=>setDialog('')} onSaved={changed}/>}
+  {dialog==='staff'&&<AddStaffDialog iid={inst.id} owner={inst.role==='owner'} more={!!inst.parts?.roles} onClose={()=>setDialog('')} onSaved={changed}/>}
   {dialog==='student'&&<AddStudentDialog iid={inst.id} batches={batches} onClose={()=>setDialog('')} onSaved={changed}/>}
   {dialog==='import'&&<ImportDialog iid={inst.id} batches={batches} onClose={()=>setDialog('')} onSaved={changed}/>}
-  {!batches.length&&<ErrorBox error="Add a course and a batch in Setup first, so students have somewhere to sit."/>}
+  {!batches.length&&desk&&<ErrorBox error="Add a course and a batch in Setup first, so students have somewhere to sit."/>}
  </div>;
 }

@@ -105,6 +105,8 @@ async def main():
     u_fake = await usage(iid)
     check('a picture renamed .pdf is refused at its first part (415)', (await send(s1, mine, 'fake.pdf', pic)).status_code == 415)
     check('...and its reserved space comes straight back', await usage(iid) == u_fake)
+    wav = b'RIFF' + (1000).to_bytes(4, 'little') + b'WAVEfmt ' + os.urandom(1000)
+    check('a WAV sound renamed .webp (RIFF, but not WEBP inside) is refused (415)', (await send(s1, mine, 'voice.webp', wav)).status_code == 415)
     big = b'%PDF-1.4\n' + os.urandom(9 * 2 ** 20)
     r = await send(s1, mine, 'answers.pdf', big, stop_after=0)
     first = body(await s1.post(mine, json={'name': 'answers.pdf', 'size': len(big), 'sha256': hashlib.sha256(big).hexdigest()}))

@@ -40,6 +40,12 @@ KINDS = {'pdf': ('PDF', 'application/pdf'), 'png': ('Picture', 'image/png'), 'jp
          'ppt': ('PowerPoint', 'application/vnd.ms-powerpoint'), 'pptx': ('PowerPoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'),
          'xls': ('Excel', 'application/vnd.ms-excel'), 'xlsx': ('Excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
          'zip': ('ZIP', 'application/zip')}
+def real(ext, data):
+    """The first part's bytes are really this kind of file (a WebP is RIFF....WEBP; a WAV or AVI is RIFF too)."""
+    b = bytes(data[:16])
+    return b.startswith(MAGIC[ext]) and (ext != 'webp' or b[8:12] == b'WEBP')
+
+
 MAGIC = {'pdf': (b'%PDF-',), 'png': (b'\x89PNG\r\n\x1a\n',), 'jpg': (b'\xff\xd8\xff',), 'jpeg': (b'\xff\xd8\xff',), 'webp': (b'RIFF',), 'gif': (b'GIF87a', b'GIF89a'),
          'doc': (b'\xd0\xcf\x11\xe0',), 'ppt': (b'\xd0\xcf\x11\xe0',), 'xls': (b'\xd0\xcf\x11\xe0',),
          'docx': (b'PK\x03\x04',), 'pptx': (b'PK\x03\x04',), 'xlsx': (b'PK\x03\x04',), 'zip': (b'PK\x03\x04', b'PK\x05\x06')}
@@ -333,7 +339,7 @@ async def put_part(n: int, request: Request, iid: str = S.IID, rid: str = S.RID,
         raise HTTPException(422, 'This part arrived incomplete. It will be sent again.')
     if hashlib.sha256(data).hexdigest() != sha256:
         raise HTTPException(422, 'This part arrived damaged. It will be sent again.')
-    if n == 0 and not bytes(data).startswith(MAGIC[d['ext']]):
+    if n == 0 and not real(d['ext'], data):
         raise HTTPException(415, f"This file is not a real {KINDS[d['ext']][0]} file inside. Renaming a file does not change what it is.")
     old = await parts.find_one({'_id': f'{rid}:{n}'}, {'sha': 1, 'data': 1})
     if old and old.get('data') is not None and old.get('sha') != sha256:

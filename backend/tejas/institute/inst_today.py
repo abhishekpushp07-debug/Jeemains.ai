@@ -156,7 +156,7 @@ async def my_attendance(iid: str = S.IID, u=Depends(S.account)):
 
 @router.get('/attendance/batches/{rid}')
 async def batch_attendance(iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
-    _, m = await S.need(iid, u, S.STAFF)
+    _, m = await S.need(iid, u, S.STAFF + ('counsellor',))
     await T._active('batches', iid, rid)
     if m['role'] == 'teacher' and not await T.assignments.find_one({'institute_id': iid, 'batch_id': rid, 'teacher_ids': u['id']}, {'_id': 1}):
         raise HTTPException(403, 'A teacher sees attendance of the batches he teaches.')
@@ -201,6 +201,8 @@ async def today(iid: str = S.IID, day: Optional[str] = Query(None, pattern=TT.DA
         mine = await PE.enrol.distinct('batch_id', {'institute_id': iid, 'user_id': u['id'], 'status': 'active'})
         out['classes'] = await _day_classes(iid, {'batch_id': {'$in': mine}}, d)
         out['attendance'] = (await my_attendance(iid, u))
+    elif role in S.OFFICE_ROLES:
+        out['classes'] = []   # counsellor, front desk, accounts: their Today is notices and their own area's counts
     else:
         find = {} if role in S.MANAGE else {'teacher_id': u['id']}
         out['classes'] = await _day_classes(iid, find, d)

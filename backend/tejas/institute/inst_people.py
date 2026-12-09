@@ -35,22 +35,23 @@ INVITES_MAX = 20000
 IMPORT_ROWS = 5000
 IMPORT_BYTES = 2 * 1024 * 1024
 _MANAGE = 'institute_owner_or_manager_own_institute_only'
+_OFFICE = 'institute_students_desk_owner_manager_counsellor_front_desk'
 CONTRACTS = {
     'inst_people.join': ('any_phone_account_with_a_live_batch_code', 'control', 'idempotent_join_or_request'),
     'inst_people.leave': ('member_leaves_own_membership', 'control', 'idempotent_status_set'),
     'inst_people.me': ('member_reads_own_place_only', 'normal', 'read'),
-    'inst_people.people': (_MANAGE, 'normal', 'read'),
-    'inst_people.pending': (_MANAGE, 'normal', 'read'),
-    'inst_people.add_staff': ('institute_owner_adds_managers_owner_or_manager_adds_teachers', 'control', 'one_pending_invite_per_number'),
-    'inst_people.add_student': (_MANAGE, 'control', 'one_pending_invite_per_number'),
-    'inst_people.cancel_invite': (_MANAGE, 'control', 'soft_cancel_logged'),
-    'inst_people.answer': (_MANAGE, 'control', 'idempotent_answer_once'),
-    'inst_people.change_member': (_MANAGE, 'control', 'idempotent_set_logged'),
-    'inst_people.set_batches': (_MANAGE, 'control', 'history_kept_ended_places'),
+    'inst_people.people': ('institute_office_reads_students_managers_read_staff', 'normal', 'read'),
+    'inst_people.pending': ('institute_office_sees_student_invites_managers_all', 'normal', 'read'),
+    'inst_people.add_staff': ('institute_owner_adds_managers_owner_or_manager_adds_teachers_and_office_roles', 'control', 'one_pending_invite_per_number'),
+    'inst_people.add_student': (_OFFICE, 'control', 'one_pending_invite_per_number'),
+    'inst_people.cancel_invite': ('institute_office_cancels_student_invites_managers_all', 'control', 'soft_cancel_logged'),
+    'inst_people.answer': (_OFFICE, 'control', 'idempotent_answer_once'),
+    'inst_people.change_member': ('institute_office_renames_students_managers_change_staff', 'control', 'idempotent_set_logged'),
+    'inst_people.set_batches': (_OFFICE, 'control', 'history_kept_ended_places'),
     'inst_people.remove': (_MANAGE, 'control', 'soft_remove_history_kept'),
     'inst_people.settings': (_MANAGE, 'control', 'idempotent_set_logged'),
-    'inst_people.import_preview': (_MANAGE, 'control', 'preview_only_nothing_saved'),
-    'inst_people.import_apply': (_MANAGE, 'control', 'apply_once_per_preview'),
+    'inst_people.import_preview': (_OFFICE, 'control', 'preview_only_nothing_saved'),
+    'inst_people.import_apply': (_OFFICE, 'control', 'apply_once_per_preview'),
 }
 Name = Annotated[str, Field(max_length=60)]
 BatchIds = list[Annotated[str, Field(pattern=ID)]]
@@ -62,7 +63,7 @@ class Join(Payload):
 
 class Staff(Payload):
     phone: str = Field(min_length=6, max_length=20)
-    role: Literal['manager', 'teacher']
+    role: Literal['manager', 'teacher', 'counsellor', 'front_desk', 'accounts']
     label: Optional[Name] = None
 
 
@@ -77,7 +78,7 @@ class Answer(Payload):
 
 
 class Change(Payload):
-    role: Optional[Literal['manager', 'teacher']] = None
+    role: Optional[Literal['manager', 'teacher', 'counsellor', 'front_desk', 'accounts']] = None
     label: Optional[Name] = None
 
 
@@ -270,9 +271,9 @@ async def me(iid: str = S.IID, u=Depends(S.account)):
 async def people(iid: str = S.IID, kind: Literal['students', 'staff'] = 'students', q: str = Query('', max_length=60),
                  batch: Optional[str] = Query(None, pattern=ID), status: Literal['active', 'removed'] = 'active',
                  page: int = Query(1, ge=1, le=10000), u=Depends(S.account)):
-    await S.need(iid, u, S.MANAGE)
+    await S.need(iid, u, S.STUDENT_LIST if kind == 'students' else S.MANAGE)
     find = {'institute_id': iid, 'status': 'active' if status == 'active' else {'$in': ['removed', 'left']},
-            'role': 'student' if kind == 'students' else {'$in': list(S.STAFF)}}
+            'role': 'student' if kind == 'students' else {'$in': list(S.EVERY_STAFF)}}
     if batch:
         find['user_id'] = {'$in': await enrol.distinct('user_id', {'institute_id': iid, 'batch_id': batch, 'status': 'active'})}
     if q.strip():
@@ -293,8 +294,9 @@ async def people(iid: str = S.IID, kind: Literal['students', 'staff'] = 'student
 
 @router.get('/pending')
 async def pending(iid: str = S.IID, u=Depends(S.account)):
-    inst, _ = await S.need(iid, u, S.MANAGE)
-    inv = await invites.find({'institute_id': iid, 'status': 'pending'}, {'_id': 0, 'id': 1, 'phone': 1, 'role': 1, 'label': 1, 'batch_ids': 1, 'at': 1}
+    inst, me_ = await S.need(iid, u, S.OFFICE)
+    only = {} if me_['role'] in S.MANAGE else {'role': 'student'}   # the students' desk never sees staff invites (phone numbers of staff)
+    inv = await invites.find({'institute_id': iid, 'status': 'pending', **only}, {'_id': 0, 'id': 1, 'phone': 1, 'role': 1, 'label': 1, 'batch_ids': 1, 'at': 1}
                              ).sort('at', -1).to_list(500)
     req = await asks.find({'institute_id': iid, 'status': 'pending'}, {'_id': 0, 'id': 1, 'user_id': 1, 'batch_id': 1, 'at': 1}).sort('at', 1).to_list(500)
     who = await S.names([r['user_id'] for r in req], iid)
@@ -303,8 +305,8 @@ async def pending(iid: str = S.IID, u=Depends(S.account)):
         i['batches'] = [bn[b]['name'] for b in i.pop('batch_ids', None) or [] if b in bn]
     for r in req:
         r['name'] = who.get(r['user_id'], 'Student'); r['batch'] = bn.get(r['batch_id'], {}).get('name', '')
-    return {'invites': inv, 'requests': req, 'invites_total': await invites.count_documents({'institute_id': iid, 'status': 'pending'}),
-            'join_approval': bool(inst.get('join_approval'))}
+    return {'invites': inv, 'requests': req, 'invites_total': await invites.count_documents({'institute_id': iid, 'status': 'pending', **only}),
+            'join_approval': bool(inst.get('join_approval')), 'can_manage': me_['role'] in S.MANAGE}
 
 
 async def _invite(inst, u, phone_raw, role, label, batch_ids=()):
@@ -329,19 +331,21 @@ async def add_staff(body: Staff, iid: str = S.IID, u=Depends(S.account)):
     inst, m = await S.need(iid, u, S.MANAGE)
     if body.role == 'manager' and m['role'] != 'owner':
         raise HTTPException(403, 'Only the owner adds managers.')
+    if body.role in S.OFFICE_ROLES:
+        await S.need_part('roles')
     return await _invite(inst, u, body.phone, body.role, body.label)
 
 
 @router.post('/students')
 async def add_student(body: Student, iid: str = S.IID, u=Depends(S.account)):
-    inst, _ = await S.need(iid, u, S.MANAGE)
+    inst, _ = await S.need(iid, u, S.OFFICE)
     return await _invite(inst, u, body.phone, 'student', body.label, await _live_batches(iid, body.batch_ids))
 
 
 @router.delete('/invites/{rid}')
 async def cancel_invite(iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
-    await S.need(iid, u, S.MANAGE)
-    done = await invites.find_one_and_update({'id': rid, 'institute_id': iid, 'status': 'pending'},
+    _, me_ = await S.need(iid, u, S.OFFICE)
+    done = await invites.find_one_and_update({'id': rid, 'institute_id': iid, 'status': 'pending', **({} if me_['role'] in S.MANAGE else {'role': 'student'})},
                                              {'$set': {'status': 'cancelled', 'cancelled_at': now(), 'cancelled_by': u['id']}})
     if not done:
         raise HTTPException(404, 'This invite is not waiting any more.')
@@ -351,7 +355,7 @@ async def cancel_invite(iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)
 
 @router.post('/requests/{rid}')
 async def answer(body: Answer, iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
-    inst, _ = await S.need(iid, u, S.MANAGE)
+    inst, _ = await S.need(iid, u, S.OFFICE)
     req = await asks.find_one({'id': rid, 'institute_id': iid, 'status': 'pending'}, {'_id': 0})
     if not req:
         raise HTTPException(404, 'This request is already answered.')
@@ -380,8 +384,10 @@ def _may_touch(me, them):
 
 @router.patch('/members/{rid}')
 async def change_member(body: Change, iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
-    _, me_ = await S.need(iid, u, S.MANAGE)
+    _, me_ = await S.need(iid, u, S.OFFICE)
     them = await _member(iid, rid)
+    if me_['role'] not in S.MANAGE and (body.role is not None or them['role'] != 'student'):
+        raise HTTPException(403, 'Your role can change only the names of students.')
     change = {}
     if body.role is not None:
         if them['role'] == 'student':
@@ -389,6 +395,8 @@ async def change_member(body: Change, iid: str = S.IID, rid: str = S.RID, u=Depe
         _may_touch(me_, them)
         if body.role == 'manager' and me_['role'] != 'owner':
             raise HTTPException(403, 'Only the owner makes managers.')
+        if body.role in S.OFFICE_ROLES:
+            await S.need_part('roles')
         change['role'] = body.role
     if body.label is not None:
         if them['role'] != 'student' and them['user_id'] != u['id']:
@@ -404,7 +412,7 @@ async def change_member(body: Change, iid: str = S.IID, rid: str = S.RID, u=Depe
 
 @router.put('/members/{rid}/batches')
 async def set_batches(body: Batches, iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
-    await S.need(iid, u, S.MANAGE)
+    await S.need(iid, u, S.OFFICE)
     them = await _member(iid, rid)
     if them['role'] != 'student':
         raise HTTPException(422, 'Only students sit in batches.')
@@ -463,7 +471,7 @@ def _rows(raw, name):
 
 @router.post('/import')
 async def import_preview(iid: str = S.IID, file: UploadFile = File(...), batch_id: Optional[str] = Form(None, pattern=ID), u=Depends(S.account)):
-    await S.need(iid, u, S.MANAGE)
+    await S.need(iid, u, S.OFFICE)
     if not (file.filename or '').lower().endswith(('.xlsx', '.csv')):
         raise HTTPException(422, 'Use an Excel (.xlsx) or CSV file.')
     raw = await file.read(IMPORT_BYTES + 1)
@@ -517,7 +525,7 @@ async def import_preview(iid: str = S.IID, file: UploadFile = File(...), batch_i
 
 @router.post('/import/{rid}/apply')
 async def import_apply(iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
-    inst, _ = await S.need(iid, u, S.MANAGE)
+    inst, _ = await S.need(iid, u, S.OFFICE)
     job = await imports.find_one_and_update({'id': rid, 'institute_id': iid, 'by': u['id'], 'applied': False, 'expires_at': {'$gt': now()}},
                                             {'$set': {'applied': True, 'applied_at': now()}})
     if not job:

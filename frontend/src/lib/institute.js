@@ -19,5 +19,5 @@ export function useInstituteState(){
 }
 
 export const logoSrc=path=>path?process.env.REACT_APP_BACKEND_URL+path:null;
-export const ROLE_LABEL={owner:'Owner',manager:'Manager',teacher:'Teacher',student:'Student'};
+export const ROLE_LABEL={owner:'Owner',manager:'Manager',teacher:'Teacher',student:'Student',counsellor:'Counsellor',front_desk:'Front desk',accounts:'Accounts'};
 export const initials=name=>(name||'?').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();

@@ -61,7 +61,8 @@ function LabelDialog({iid,member,onClose,onSaved}){
 // One person in the list. me: the viewer's own role and id; owner and managers are only changed by the owner.
 export function MemberRow({iid,member,me,batches,onChanged,parentsOn,feesOn}){
  const [open,setOpen]=useState('');
- const touchable=member.role!=='owner'&&!(member.role==='manager'&&me.role!=='owner')&&member.user_id!==me.id;
+ const manage=['owner','manager'].includes(me.role),desk=me.role!=='accounts',fees=['owner','manager','accounts'].includes(me.role);
+ const touchable=manage&&member.role!=='owner'&&!(member.role==='manager'&&me.role!=='owner')&&member.user_id!==me.id;
  const removed=member.status!=='active';
  async function role(r){await run(()=>patch(`/institutes/${iid}/people/members/${member.user_id}`,{role:r}),onChanged);}
  return <li className={'inst-person'+(removed?' is-archived':'')} data-testid={'member-'+member.user_id}>
@@ -69,11 +70,11 @@ export function MemberRow({iid,member,me,batches,onChanged,parentsOn,feesOn}){
    <small>{ROLE_LABEL[member.role]}{member.phone_last4?` · ••${member.phone_last4}`:''}{removed?' · removed':''}</small></span>
   {member.role==='student'&&<span className="inst-person-batches">{member.batches.length?member.batches.map(b=><b key={b.id} className="inst-muted-chip">{b.name}</b>):<span className="inst-muted-chip">No batch</span>}</span>}
   {!removed&&<span className="inst-item-actions">
-   {member.role==='student'&&<Button size="sm" variant="ghost" onClick={()=>setOpen('batches')} data-testid={'member-batches-'+member.user_id}><Layers size={15}/>Batches</Button>}
-   {member.role==='student'&&<ParentsButton iid={iid} member={member} on={!!parentsOn}/>}
-   {member.role==='student'&&<FeesButton iid={iid} member={member} on={!!feesOn}/>}
-   {member.role!=='student'&&touchable&&me.role==='owner'&&<Button size="sm" variant="ghost" onClick={()=>role(member.role==='teacher'?'manager':'teacher')} data-testid={'member-role-'+member.user_id}>{member.role==='teacher'?'Make manager':'Make teacher'}</Button>}
-   {(touchable||member.role==='student'||member.user_id===me.id)&&<Button size="icon" variant="ghost" onClick={()=>setOpen('label')} aria-label={'Rename '+member.name} data-testid={'member-label-'+member.user_id}><Pencil size={15}/></Button>}
+   {member.role==='student'&&desk&&<Button size="sm" variant="ghost" onClick={()=>setOpen('batches')} data-testid={'member-batches-'+member.user_id}><Layers size={15}/>Batches</Button>}
+   {member.role==='student'&&desk&&<ParentsButton iid={iid} member={member} on={!!parentsOn}/>}
+   {member.role==='student'&&fees&&<FeesButton iid={iid} member={member} on={!!feesOn}/>}
+   {['teacher','manager'].includes(member.role)&&touchable&&me.role==='owner'&&<Button size="sm" variant="ghost" onClick={()=>role(member.role==='teacher'?'manager':'teacher')} data-testid={'member-role-'+member.user_id}>{member.role==='teacher'?'Make manager':'Make teacher'}</Button>}
+   {(touchable||(member.role==='student'&&desk)||member.user_id===me.id)&&<Button size="icon" variant="ghost" onClick={()=>setOpen('label')} aria-label={'Rename '+member.name} data-testid={'member-label-'+member.user_id}><Pencil size={15}/></Button>}
    {touchable&&<Button size="icon" variant="ghost" onClick={()=>setOpen('remove')} aria-label={'Remove '+member.name} data-testid={'member-remove-'+member.user_id}><UserMinus size={15}/></Button>}
   </span>}
   {open==='batches'&&<BatchesDialog iid={iid} member={member} batches={batches} onClose={()=>setOpen('')} onSaved={onChanged}/>}

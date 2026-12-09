@@ -7,7 +7,9 @@ import {forgetInstituteState} from '../../lib/institute';
 import {ErrorBox,Loading} from '../../components/Shared';
 import {Button} from '../../components/ui/button';
 import {useInstitute} from './instituteContext';
-import {StaffDesk,StudentDay,TeacherDay} from './today/TodayParts';
+import {OfficeDay,StaffDesk,StudentDay,TeacherDay} from './today/TodayParts';
+
+const OFFICE=['counsellor','front_desk','accounts'];
 
 const gb=b=>(b/1024**3).toFixed(b>=1024**3*10?0:1)+' GB';
 const NEXT=[['Add your teachers and students','people',s=>s.students>0&&s.staff>1],['Set up courses, batches, subjects and rooms','setup',s=>s.batches>0],
@@ -68,7 +70,8 @@ export default function InstituteOverview(){
   <ErrorBox error={error} retry={reload}/>
   {!d&&!error&&<Loading/>}
   {d?.setup&&<Steps inst={inst} setup={d.setup}/>}
-  {d&&(d.role==='student'?<StudentDay base={base} d={d}/>:d.role==='teacher'?<TeacherDay iid={inst.id} base={base} d={d} reload={reload}/>:<StaffDesk iid={inst.id} base={base} d={d} reload={reload}/>)}
+  {d&&(d.role==='student'?<StudentDay base={base} d={d}/>:d.role==='teacher'?<TeacherDay iid={inst.id} base={base} d={d} reload={reload}/>
+   :OFFICE.includes(d.role)?<OfficeDay base={base} d={d} parts={inst.parts}/>:<StaffDesk iid={inst.id} base={base} d={d} reload={reload}/>)}
   <Usage inst={inst}/>
   {inst.role==='student'&&<MyBatches iid={inst.id}/>}
   <p className="inst-muted inst-exams" data-testid="institute-overview-exams">Exams: {inst.exams.join(', ')}</p>

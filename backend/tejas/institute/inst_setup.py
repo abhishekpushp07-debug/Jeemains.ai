@@ -124,7 +124,7 @@ def _code():
 
 @router.get('')
 async def setup(iid: str = S.IID, u=Depends(S.account)):
-    _, m = await S.need(iid, u, S.STAFF)
+    _, m = await S.need(iid, u, S.EVERY_STAFF)   # structure only (courses, batches, subjects, rooms); People and Fees pages need the batches
     manage = m['role'] in S.MANAGE
     out = {'can_manage': manage}
     for kind in KINDS:

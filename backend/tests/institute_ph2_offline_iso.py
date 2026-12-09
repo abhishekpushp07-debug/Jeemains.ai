@@ -106,11 +106,23 @@ async def main():
     await a.put(f"{of}/{ot['id']}/marks", json={'rows': [{'user_id': s2_id, 'marks': [50, 50]}]})
     mk = {s['id']: s for s in body(await a.get(f"{of}/{ot['id']}"))['students']}[s2_id]
     check("Aman's makeup marks after publishing: 100, marked makeup, rank 2", mk['total'] == 100.0 and mk['makeup'] is True and mk['rank'] == 2, mk)
+    await a.put(f"{of}/{ot['id']}/marks", json={'rows': [{'user_id': s2_id, 'absent': True}]})
+    check('marked absent again: the makeup flag goes', {s['id']: s for s in body(await a.get(f"{of}/{ot['id']}"))['students']}[s2_id]['makeup'] is False)
+    await a.put(f"{of}/{ot['id']}/marks", json={'rows': [{'user_id': s2_id, 'marks': [50, 50]}]})
     # ---- a one-column OMR export by phone
     one = body(await a.post(of, json={**new, 'title': 'OMR mock', 'subjects': [{'name': 'Total', 'max': 300}]}))['item']
     sh = body(await a.post(f"{of}/{one['id']}/sheet", files={'file': ('omr.csv', f'Roll,Mobile,Score\n1,{s2_ph},212\n2,{s3_ph},AB\n'.encode(), 'text/csv')}))
     check('an OMR export with Mobile and Score columns is read (Score -> Total, AB -> absent)', [(r['status'], r.get('marks'), r.get('absent')) for r in sh['rows']]
           == [('ok', [212.0], False), ('ok', None, True)], sh['rows'])
+    tp = body(await t.post(f"{of}/{one['id']}/sheet", files={'file': ('omr.csv', f'Mobile,Score\n{s2_ph},212\n'.encode(), 'text/csv')}))['rows'][0]
+    check('a teacher cannot match by phone (so cannot look phones up): not found, with the reason', tp['status'] == 'not_found' and 'owners and managers' in tp['why']
+          and 'user_id' not in tp and tp['name'] == '', tp)
+    lab = body(await a.post(of, json={**new, 'title': 'Lab + theory', 'subjects': [{'name': 'Physics Lab', 'max': 20}, {'name': 'Physics', 'max': 100}]}))['item']
+    hd = ['Student ID', 'Name', 'Batch', 'Physics Lab (out of 20)', 'Physics (out of 100)', 'Absent (write A)']
+    lr = body(await a.post(f"{of}/{lab['id']}/sheet", files={'file': ('lab.xlsx', xlsx([hd, [s1_id[:8], '', '', 15, 88, '']]), 'application/octet-stream')}))['rows'][0]
+    check("'Physics Lab' and 'Physics' each read their own column (template headings)", lr.get('marks') == [15.0, 88.0], lr)
+    lr = body(await a.post(f"{of}/{lab['id']}/sheet", files={'file': ('lab.csv', f'Phone,Physics Lab marks,Physics marks\n{s2_ph},12,70\n'.encode(), 'text/csv')}))['rows'][0]
+    check('...and with free headings that only start with the names', lr.get('marks') == [12.0, 70.0], lr)
     # ---- makeup for an online timed test and a DPP
     pid = body(await t.post(pa, json={'title': 'Makeup paper', 'subject': 'Physics'}))['item']['id']
     await t.post(f'{pa}/{pid}/questions', json={**MCQ, 'revision': 1}); await t.post(f'{pa}/{pid}/questions', json={**INT, 'revision': 2})
@@ -138,6 +150,8 @@ async def main():
     r = await t.post(mu, json={'student_ids': [s1_id], 'start_at': now + 3600})
     can = await t.post(mu + '/cancel', json={'student_ids': [s1_id]})
     check('an unused makeup can be cancelled', r.status_code == 200 and can.status_code == 200 and s1_id not in ((await WK.releases.find_one({'id': tst['id']})).get('makeup') or {}))
+    check('cancelling for a student with no makeup is refused (422)', (await t.post(mu + '/cancel', json={'student_ids': [s1_id]})).status_code == 422)
+    check('a makeup more than 6 months ahead is refused (422)', (await t.post(mu, json={'student_ids': [s1_id], 'start_at': now + 200 * 86400})).status_code == 422)
     dpp = body(await t.post(rel, json={'kind': 'dpp', 'title': 'DPP makeup', 'batch_ids': [mb['id']], 'paper_id': pid, 'due_at': now + 3600}))['item']
     await WK.releases.update_one({'id': dpp['id']}, {'$set': {'due_at': now - 60}})
     check('DPP past due: Riya cannot start (409)', (await take(s1, dpp['id'], ['B', '60']))[0].status_code == 409)
@@ -151,7 +165,7 @@ async def main():
     await part(own, 'omr', False)
     check('switch Off: offline results and makeups close (404)', (await a.get(of)).status_code == 404 and (await t.post(mu, json={'student_ids': [s1_id], 'start_at': now})).status_code == 404
           and 'offline_results' not in body(await p1.get(f'/api/institutes/{iid}/parents/children/{s1_id}')))
-    check('the audit keeps offline marks and makeups', await S.logbook.count_documents({'institute_id': iid, 'what': 'offline marks saved'}) == 2
+    check('the audit keeps offline marks and makeups', await S.logbook.count_documents({'institute_id': iid, 'what': 'offline marks saved'}) == 4
           and await S.logbook.count_documents({'institute_id': iid, 'what': 'makeup given'}) == 3)
 
 

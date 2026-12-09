@@ -37,7 +37,7 @@ NEEDS_REF = ('upi', 'cheque', 'transfer')
 GSTIN = r'^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$'
 DAY = r'^\d{4}-\d{2}-\d{2}$'
 MAX_RUPEES, BACKDATE_DAYS, REMIND_GAP = 10_000_000, 60, 20 * 3600
-_MANAGE, _OWN = 'institute_owner_or_manager_fees', 'institute_student_or_linked_parent_own_fees'
+_MANAGE, _OWN = 'institute_owner_manager_or_accounts_fees', 'institute_student_or_linked_parent_own_fees'
 CONTRACTS = {
     'inst_fees.get_settings': (_MANAGE, 'normal', 'read'),
     'inst_fees.put_settings': (_MANAGE, 'control', 'audited'),
@@ -213,7 +213,7 @@ def standing(acc, paid, on=None):
 
 async def _staff(iid, u):
     await S.need_part('fees')
-    return await S.need(iid, u, S.MANAGE)
+    return await S.need(iid, u, S.FEES)
 
 
 async def settings_of(inst):

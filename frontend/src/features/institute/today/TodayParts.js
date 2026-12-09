@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
-import {AlertTriangle,CalendarDays,ClipboardCheck,IndianRupee,Megaphone,NotebookPen,PhoneCall,UserX} from 'lucide-react';
+import {AlertTriangle,CalendarDays,ClipboardCheck,IndianRupee,Megaphone,NotebookPen,PhoneCall,UserX,UsersRound} from 'lucide-react';
 import {Button} from '../../../components/ui/button';
 import {ClassCard,dayLabel} from '../timetable/ttParts';
 import {ClassFileLinks} from '../drive/ClassFiles';
@@ -52,6 +52,22 @@ export function StaffDesk({iid,base,d,reload}){
   <section className="inst-card cv-card"><h3>Today, {dayLabel(d.date)}</h3><Classes items={d.classes} onMark={setSheet} empty="No classes today." testId="td-today"/></section>
   <Notices n={d.notices} base={base}/>
   {sheet&&<AttendanceSheet iid={iid} classId={sheet} onClose={()=>setSheet(null)} onSaved={reload}/>}
+ </div>;
+}
+
+const DESK={counsellor:[['people','Students and parents',UsersRound],['attendance','Attendance',ClipboardCheck]],
+ front_desk:[['people','Students and parents',UsersRound],['timetable','Timetable',CalendarDays]],accounts:[['fees','Fees and dues',IndianRupee,'fees'],['people','Students',UsersRound,'fees']]};
+
+// Counsellor, front desk, accounts: the doors of their own area, then notices.
+export function OfficeDay({base,d,parts}){
+ const doors=DESK[d.role].filter(([,,,part])=>!part||parts?.[part]);
+ return <div className="td-desk" data-testid="td-office">
+  <div className="td-tiles">
+   {d.followups&&<Tile icon={PhoneCall} label="Follow-ups due" value={d.followups.due} tone={d.followups.due?'warn':''} to={base+'/followups'} testId="td-tile-followups"/>}
+   {doors.map(([p,label,I])=><Tile key={p} icon={I} label={label} value="Open" to={base+'/'+p} testId={'td-office-'+p}/>)}
+  </div>
+  {!doors.length&&<p className="inst-muted" data-testid="td-office-closed">Your part of the institute is not open yet.</p>}
+  <Notices n={d.notices} base={base}/>
  </div>;
 }
 

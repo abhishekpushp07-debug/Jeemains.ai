@@ -13,12 +13,12 @@ export const size=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.rou
 const fileUrl=(iid,id)=>`/institutes/${iid}/homework/files/${id}`;
 
 async function lighter(file){
- if(!/^image\/(jpeg|png|webp)$/.test(file.type))return file;
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size<=2*1024*1024)return file;
  try{
   const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
   const k=Math.min(1,2000/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
-  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
   const blob=await new Promise(done=>c.toBlob(done,'image/jpeg',0.82));
   if(!blob||blob.size>=file.size)return file;
   return new File([blob],file.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});
