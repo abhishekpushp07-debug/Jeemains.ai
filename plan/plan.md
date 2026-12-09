@@ -1,171 +1,196 @@
-# Matched engine: paper ka har sawaal ek card, poore database se milan, turant students tak
+# Run Your Institute for free (JeeLive Coaching)
 
-Memory ya asli paper aapke PDF engine se poora process hone ke baad, uske har sawaal ka card banta hai: chapter, level aur 10 tags, jo aapke diye hon ya AI ke bhare. Phir har card poore database ke cards se milaya jaata hai.
-Machine ki jaanch pass hote hi match website aur app par apne-aap dikhte hain, aur aap ek click mein hata sakte hain. Engine exam ke "pack" se chalta hai, taaki NEET Live aur BITSAT bina engine badle jud sakein.
+A free workspace inside JeeLive where any coaching institute runs its teaching week: batches, timetable with flexible scheduling, attendance, a Drive for notes, and DPPs and tests made with JeeLive's own PDF uploader.
+Students join with their normal JeeLive account and a code. Each institute's content and students stay private to that institute. The rest of JeeLive stays exactly as it is today.
 
-## Kiske liye
+## Who it's for
 
-- **Owner (Super Admin):** paper upload karta hai (aaj ke PDF engine se, bina kisi badlav ke), progress aur kharcha dekhta hai, aur galat match ek click mein hatata hai.
-- **Students (website aur app):** dekhte hain ki unki shift ka har sawaal database ke kis sawaal se mila, aur kitna mila.
-- **Aage:** NEET Live aur BITSAT, apne pack aur apne database ke saath.
+- **Institute owners:** small centres of 50 students up to institutes with thousands of students and hundreds of classes a week. They want to run classes, tests and notes in one place without paying.
+- **Managers and coordinators:** they build the timetable and handle the daily changes (a teacher is absent, a room is busy, a class moves).
+- **Teachers:** they see their classes, mark attendance, upload notes, and make DPPs and tests from their own PDFs.
+- **Students:** they see today's classes and changes, download notes, and take DPPs and tests on phone or laptop.
+- **You (Super Admin):** you watch every institute, set each one's Drive space and AI page limit, and can suspend any institute.
 
-## Core features aur experience
+## Core features and experience
 
-### 1. Pakke niyam (har pocket in par khara utarta hai)
-1. **PDF engine ko koi nahi chhoota.** Uski upload, crop, padhai, draft aur live wahi rehti hain. Matched engine paper ko tabhi uthata hai jab PDF engine use poora kar chuka ho, aur sirf padhta hai. Adhoore paper ka card nahi banta.
-2. **Bane hue features nahi badalte.** Har pocket sirf apna naya hissa likhta hai. Koi student screen tabhi badalti hai jab uska naya switch On ho. Switch Off karte hi sab bilkul pehle jaisa ho jaata hai.
-3. **Aapka bhara kabhi nahi chhuta.** Kram hai: aapka edit > aapki sheet > AI. AI sirf khaali khaana bharta hai aur kabhi kuch delete nahi karta.
-4. **Ek baar ka kaam ek hi baar.** Ek card ek baar padha jaata hai, aur ek jodi ek baar jaanchi jaati hai. Ek hi input par grade hamesha wahi aata hai.
-5. **Paisa aapke kaabu mein.**
-   - Kaam shuru hone se pehle andaza dikhta hai.
-   - Har paper ki seema, aur database ki padhai ki roz ki alag seema.
-   - 3 bekaar jawab lagatar aayein to AI ruk jaata hai.
-   - Tasveer na aaye to AI call hi nahi jaati.
-   - Ek master switch se saara AI kaam turant ruk jaata hai.
-6. **Exam ki deewar.** JEE Main ka card kabhi NEET ya BITSAT ke card se nahi milta. Har exam ka apna database hai.
-7. **Students ko sirf sach.**
-   - "Not a match" kabhi nahi dikhta.
-   - Memory paper ka match kabhi "Same question" nahi hota.
-   - "Same chapter" wala kamzor bharav sirf aapki haan se jaata hai.
-   - Database ka sawaal sirf usi student ko khulta hai jo use aaj bhi uske section mein khol sakta hai.
-8. **Kuch bigde to nuksaan nahi.** Koi bhi gadbad ho to naya kuch students tak nahi jata, aur jo pehle se dikh raha hai wahi rehta hai. Wajah screen par dikhti hai.
-9. **Har match ka hisaab.** Har dikhaye gaye match ke saath dono AI ke faisle, niyam ka version aur samay rehta hai. Kisne kab hataya ya wapas laya, ye bhi.
-10. **Ek shift, ek result.** Students ko har shift ka ek hi nateeja dikhta hai: poore database wala.
+### 1. The entry
+- A new **"Run Your Institute"** item in the top bar and a new **"Run Your Institute for free"** section on Home.
+- Visitors and students who aren't in an institute see what it offers and a **Start your institute free** button.
+- Members of an institute see **Open my institute**, and a student sees his institute's today card on Home.
+- One person can belong to several institutes (for example a teacher at two centres). A switcher shows which institute is open.
 
-### 2. Exam pack (engine ke liye exam ki saari baatein)
-- **Pack mein ye hota hai:**
-  - Exam ka naam, subjects aur sections.
-  - Sawaal ke prakaar: MCQ kitne option ka, numerical hai ya nahi.
-  - Chapter list (chapter → topic → subtopic).
-  - 10 tags ke niyam.
-  - Score ke khaane, Difficulty ka formula aur level ki seemaayein.
-  - Grade ki seedhi aur uske ank.
-  - Shift ke naam.
-  - Database ke sections.
-- Engine mein kisi exam ya subject ka naam likha nahi hota. Jo bhi baat exam se judi hai, wo sirf pack se aati hai.
-- **JEE Main pack:** aaj ke Matched ki chapter list, F1-F10 tags, AITS card ke 21 score, aaj ka formula (25, 24, 21, 10, 10, 10), level Easy 37 tak / Medium 50 tak / Hard 59 tak / Extremely hard 60 se upar, aur aaj ka grade niyam.
-- **Saboot ki engine har exam ke liye taiyaar hai:**
-  - Ek naqli "TEST exam" pack (alag subject, sirf 4 option MCQ, alag chapter list) se poora raasta shuru se aakhir tak chalta hai.
-  - Ek jaanch pakadti hai agar engine mein kahin exam ka naam likh diya jaye.
+### 2. Start an institute instantly
+- Any signed-in JeeLive account fills in the institute's name, city, exams taught and logo, and the institute is ready at once. That account becomes its Owner.
+- Every institute has its own space with its name and logo on every page.
 
-### 3. Card (database ka sawaal ho ya paper ka, ek hi format)
-- **Pehchaan:** ek jaisa sawaal database mein kitni bhi jagah ho (AITS, PYQ, High Chance, Chapter-wise, Bloodline, Wing Fire, Mocks), uska card ek hi hota hai, saari jagahon ki list ke saath.
-- **Paper ka card:** paper ke har sawaal ka apna card, jis par likha hota hai: exam, tareekh, shift, aur "Memory" ya "Asli".
-- **Khaane:**
-  - Paper ki pakki baatein: subject, prakaar aur answer key. AI inhe nahi badalta.
-  - Chapter ka raasta.
-  - 10 tags.
-  - Pack ke score. Level hamesha formula se nikalta hai, AI use seedha nahi likhta.
-- Har khaane ke saath uska source dikhta hai: Aap / Sheet / AI.
+### 3. People and roles
+- **Owner:** everything.
+- **Manager:** timetable, people, attendance, notices.
+- **Teacher:** own classes, attendance, Drive, DPPs and tests for own batches.
+- **Student:** own batches only.
+- **Staff** are added by phone number; they sign in with their own JeeLive account.
+- **Students** join with a batch join code. The institute can switch on "approve each join".
+- **Bulk add by Excel:** a phone-number list. Duplicates are found before anything is saved, and the listed students land in the right batch when they sign in.
+- **Changes keep history:** moving a student to another batch keeps his old attendance and results where they happened. Removing someone stops their access at once.
 
-### 4. Database pehle se taiyaar (20 Dec tak)
-- **Bina paisa:** live ke saare sawaalon ke card bante hain. Inme aapki sheets aur pehle ki AI padhai aa jaati hai (AITS ke 1,547, PYQ ke 61).
-- **Khaali khaane AI se, sirf aapke button par:** pehle 100 ka sample, phir poora run 20 Dec tak.
-- 2025-26 ke PYQ sirf tasveer hain. Milaane ke liye AI inhe ek baar padhta hai, chahe tags aap dein.
+### 4. Academic setup
+- Courses (for example "JEE 2027 Two-Year"), batches (for example "Morning A"), subjects, teachers per subject per batch, rooms, academic year and holidays.
 
-### 5. Paper ke card (PDF engine ke baad)
-- Paper aaj ke PDF engine se upload hota hai. Upload par "Memory" ya "Asli", exam, tareekh aur shift chuni jaati hai.
-- PDF engine "poora hua" kehte hi har sawaal ka card turant banta hai.
-- Aapki sheet ho to chapter, level aur tags usi se aate hain. Jo khaali reh jaye, AI sawaal (tasveer samet) padh kar bhar deta hai. Ye padhai apne-aap shuru hoti hai.
-- PDF engine mein baad mein kisi sawaal ko theek kiya (option, key, bonus) to sirf wahi sawaal dobara padha aur jaancha jaata hai. Uske purane match tab tak dikhte rehte hain jab tak naye pass na hon.
+### 5. Timetable
+- Weekly repeating classes and one-off classes.
+- Every save is checked for clashes (same teacher, same batch or same room at the same time). A clash is shown with the fix before anything is saved.
+- When editing, choose **only this class**, **this and future classes**, or **the whole series**. Past classes and their attendance never change.
+- Holidays remove only the classes on those days.
 
-### 6. Milan
-1. **Code se chhantna (bina AI):** har paper card ke liye zyada se zyada 40 database card chune jaate hain: same chapter raasta, milte shabd aur tags.
-2. **Chhoti list (AI):** 5-5 karke, zyada se zyada 15.
-3. **Gehri jaanch:** do alag company ke AI dono sawaal poore padh kar har hisse ka faisla dete hain: concept, diya hua data, kya poocha, raasta, nirnayak kadam, sootra aur dhancha.
-4. **Grade server deta hai, AI nahi:** tay niyam ke ankon se. Dono AI ke grade alag hon to neeche wala lagta hai.
-- **Grade ki seedhi:** Same question → Twin → Mirror → Close variant → Same concept → Same subtopic → Same topic → Same chapter.
-- Tags sirf sahi card dhoondhne ke kaam aate hain. Match ka faisla gehri jaanch karti hai.
+### 6. Flexible scheduling (teachers present or absent)
+- A teacher (or the manager) marks leave for a day, a few days or one class. Every affected class is listed at once.
+- For each affected class, one tap:
+  - **Substitute:** free teachers of the same subject come first, clash-checked.
+  - **Swap:** with another class or teacher.
+  - **Reschedule:** a free-slot finder shows times when batch, teacher and room are all free.
+  - **Cancel** with a reason.
+- A manager's "uncovered classes" list shows every class still without a teacher.
+- Students and teachers see the change on their Today screen with a notice. Every change records who made it and when.
 
-### 7. Students tak apne-aap, aur ek click mein hatao
-- **Apne-aap jaana:** machine ki 5 pakki jaanch hoti hain: sab padhe gaye, sab jaanche gaye, grade sahi, shift se pehle ka database, aur dobara chalane par wahi nateeja. Ye pass hote hi shift ke match website aur app par chale jaate hain.
-- **Pehli baar:** naya switch "Naya Matched students ko" shuru mein Off rehta hai. Aap ek baar On karte hain, uske baad har paper apne-aap jaata hai.
-- **Hatana, teen tarah se:**
-  - Ek match ("Match nahi").
-  - Ek sawaal ke saare match.
-  - Poora paper ("Poora hatao").
-  - Website par badlav turant dikhta hai, aur app par uske agle refresh par.
-  - "Wapas lo" se undo hota hai.
-  - Hataya match kisi baad ke run mein dobara nahi aata, aur uski jagah koi doosra apne-aap nahi aata.
-- **Database ka sawaal hata to:** agar wo apne section mein chhupaya ya hataya gaya, to uske match bhi students se apne-aap hat jaate hain.
-- **Memory se asli:** usi exam, tareekh aur shift ka asli paper students tak jaate hi memory paper ke match chhup jaate hain (delete nahi hote). Asli paper poora hataya jaye to memory wale wapas dikhne lagte hain.
+### 7. Today screens
+- **Staff:** today's classes, absent teachers, uncovered classes, attendance not yet marked, tests running now.
+- **Teacher (My classes):** today's and the week's classes, with attendance and the class's notes.
+- **Student:** today's classes (with any change marked), new notes, DPPs due, tests, results and notices.
 
-### 8. Students ko kya dikhta hai
-- Aaj ka Matched page, website aur app dono par: shift ki headline, section ke hisaab se ginti (jaise AITS 18, PYQ 6, High Chance 9), aur har sawaal ke sabse kareeb match (4 tak), grade ke saath.
-- Label: "Memory paper se (students ki yaad se)" ya "Asli paper se".
-- Public visitors ke liye kuch naya nahi. Private AITS bank kabhi public nahi hota.
+### 8. Attendance
+- Per class, one tap: present, absent, late or excused, with "all present" as the start and undo before saving.
+- Cancelled classes never count. Each student has an attendance % per batch and subject, and sees his own.
+- A teacher can note the topic taught and attach files to the class.
+
+### 9. Drive
+- Each institute has a Drive with folders, built on JeeLive's big-file uploader: large files in parts, resume after a network drop.
+- Files allowed: PDF notes, images, Word, PowerPoint, Excel and ZIP. Videos are not allowed yet.
+- A file or folder is shared with one or more batches. Students open it and download it. A file can be set to "view only".
+- 2 GB per institute to start. You can raise any institute's space. A meter shows space used.
+- Deleted files go to a bin that can restore them for 30 days.
+
+### 10. DPPs and tests, with JeeLive's PDF uploader
+- The same uploader and cutter JeeLive uses. A teacher uploads the question PDF with its answer key (and solutions if there are any).
+- **Free machine cutting** is always available. **AI reading** works within the monthly page limit you set.
+- Every question is checked and can be fixed before release. A teacher can also write questions by hand.
+- **Ways to release to a batch:**
+  - **Notes:** download only.
+  - **Worksheet:** a PDF to print, which students can mark done.
+  - **DPP:** auto-graded practice with a due date, untimed unless the teacher sets a time.
+  - **Timed test:** start time, last start, duration and the server's clock, with autosave, sealed answers and a receipt. The same player JeeLive students already use.
+- **Results:** score, batch rank and institute rank (inside the institute only), and the same analysis JeeLive gives. Solutions show at the time the teacher picks.
+- **Staff results:** for each batch, question by question, who didn't attempt, and an Excel export.
+
+### 11. Notices
+- In-app notices to the whole institute, a batch or the teachers.
+- Timetable changes send their own notice automatically.
+
+### 12. Super Admin: a new "Institutes" tab
+- Every institute with its students, staff, classes this week, Drive space used and AI pages used.
+- Set the default Drive space and AI page limit, and change them per institute.
+- Suspend or restore an institute.
+- The switch that shows "Run Your Institute" in the top bar and on Home.
+
+### 13. Privacy and separation
+- An institute's files, papers, students and results are private to that institute.
+- They never appear on public pages, in search, in JeeLive's own banks or Matched, or in another institute, and are never used to train AI.
+- Institute tests never mix with JeeLive's All India ranks, leaderboards or Dream College meter.
 
 ## User flow
 
-1. **Ek baar, database:** Super Admin › Matched › Yaad mein "Card banao" (bina paisa), phir "100 ka sample padho", phir "Poora padho (20 Dec tak)".
-2. **Exam ki shaam:** 25 Jan Shift 1 ka memory paper PDF engine se upload kariye ("Memory" chun kar). Sheet ho to saath mein daaliye.
-3. PDF engine apna kaam karta hai, bilkul aaj jaisa. "Poora hua" hote hi Matched ki paper screen par dikhta hai: card bane, AI padh raha hai, milan chal raha hai, andaza aur ab tak ka $.
-4. Jaanch pass hote hi match website aur app par chale jaate hain, aur screen par "Students tak gaya" aata hai.
-5. List dekhiye. Galat lage to "Match nahi", "Is sawaal ke sab hatao" ya "Poora hatao" dabaiye. Galti ho jaye to "Wapas lo".
-6. Asli paper aane par use upload kariye ("Asli" chun kar). Wahi sab hota hai, aur students tak jaate hi memory wale match chhup jaate hain.
+**The owner starts:**
+1. Run Your Institute.
+2. Start free: name, city, exams, logo.
+3. Add courses and batches, subjects, teachers by phone number, rooms and holidays.
+4. Build the weekly timetable (clash-checked).
+5. Share the batch join codes, or upload the students' Excel.
+
+**A normal day:**
+1. The manager opens Today. A teacher is absent, so 3 classes are uncovered.
+2. Substitute for two of them (the free same-subject teachers are shown) and reschedule one into a free slot.
+3. The batches see the change on their Today.
+4. Teachers mark attendance in class and attach the day's notes from Drive.
+
+**A DPP or test:**
+1. The teacher uploads the PDF and key; it is cut by machine or read by AI within the limit.
+2. The teacher checks the questions and chooses DPP or timed test, the batch, the times and when solutions show.
+3. Students take it on phone or laptop.
+4. Results, ranks and analysis appear; staff see the batch view and export it.
+
+**The student:**
+1. Signs in to JeeLive as usual and enters the join code; the institute appears.
+2. Sees Today (classes and changes), downloads notes, does DPPs and tests, and sees results and attendance.
+3. All of normal JeeLive stays available to him as before.
 
 ## UI/UX feel
 
-- Super Admin ka aaj ka look aur Hinglish.
-- Har paper ki ek screen: bade number (sawaal, padhe, mile, students tak, $, seema), aur har sawaal ki line uske match aur ek-click hatao ke saath. Har ruka kaam apni wajah ke saath dikhta hai.
-- Paisa lagne se pehle andaza hamesha screen par.
-- Students ke liye aaj ka Matched page. Usme sirf label aur section-wise ginti judti hai.
+- **The same look as JeeLive:** same type, buttons, cards and calm spacing. The institute's own name and logo sit at the top of its space.
+- **Staff screens are a work desk:** clear lists, one obvious next action, nothing hidden behind many taps. The day's problems (uncovered classes, unmarked attendance) are always on top.
+- **Phone first for students and teachers:** everything works on a 340 px phone; attendance and Today are one-hand screens.
+- **Lightning fast:**
+  - The institute section loads only when someone opens it, so JeeLive's existing pages stay as light and fast as today.
+  - Lists open instantly and long ones load page by page.
+  - Files upload in the background with a progress bar.
+- **Simple English labels** with clear confirmations before anything destructive.
 
 ## Implementation phases
 
-**Phase 1 (MVP, abhi banega): JEE Main, PDF engine ke baad se students tak.** Aath chhote pocket, isi kram mein. Har pocket akela publish ho sakta hai aur kisi doosre ko nahi chhoota. Har pocket ke baad PDF engine ki aur saari purani jaanchen dobara chalti hain.
+### Phase 1: the core teaching week (MVP, built now)
+Built in small, separate pockets, each finished and tested before the next. Each pocket can be changed without touching the others or JeeLive's existing features.
+1. The entry (top bar and Home section, behind your switch), instant institute start, the switcher, Super Admin's Institutes tab with limits and suspend.
+2. People and roles: staff by phone, students by join code (optional approval), Excel bulk add, moving and removing with history kept.
+3. Academic setup: courses, batches, subjects, teacher assignments, rooms, holidays.
+4. Timetable with clash checks and the three edit choices.
+5. Flexible scheduling: leave, affected classes, substitute finder, swap, reschedule with the free-slot finder, cancel, the uncovered-classes list, automatic notices.
+6. Today screens for staff, teachers and students; attendance with topic and class files.
+7. Drive: folders, big-file uploads, sharing with batches, download or view only, the space meter, the 30-day bin.
+8. DPPs and tests with JeeLive's PDF uploader (machine cutting, AI within the limit, by-hand questions), the four release types, results, institute ranks, analysis, solution timing, staff results and export.
+9. In-app notices.
 
-1. **Exam pack (bina screen, bina paisa).** JEE Main pack aur naqli TEST pack.
-   - Pass tab: JEE pack se nikla level aur grade aaj ke nateeje se har namoone par bilkul same ho, TEST pack se poora raasta chal jaye, aur engine mein kahin exam ka naam na ho.
-2. **Database ke card (bina AI, bina paisa).** Saare sections se card, sheets aur pehle ki padhai ke saath. Ginti wali screen.
-   - Pass tab: har section ki ginti source se mile, dobara chalane par wahi nateeja aaye, ek jaisa sawaal ek card ho, aur koi source record na badle.
-3. **Card dekhna (owner).** Card kholna: khaane, source aur jagahein.
-   - Pass tab: 340 px phone, 390 px phone aur laptop par saaf dikhe.
-4. **Database bharna (AI, aapke button par).** 100 ka sample, phir poora run, saari suraksha ke saath. Yaad ke reader mein bhi suraksha lagti hai.
-   - Pass tab: har suraksha naqli AI se saabit ho, aur live par 100 ke sample ka kharcha aur quality aapke saamne ho.
-5. **Paper ke card (PDF engine ke baad).** Memory/Asli, exam, tareekh, shift. Sheet ya AI se khaane.
-   - Pass tab: PDF engine ka ek bhi hissa na badle aur uski saari jaanch hari rahein, card sirf poore process hue paper ka bane, aur baad ka sudhaar sirf us sawaal ko dobara chalaye.
-6. **Milan (sirf owner ko dikhta hai).** Code se chhantna, chhoti list, do-AI gehri jaanch, server ka grade, aur paper screen.
-   - Pass tab: ek input par hamesha ek grade aaye, memory kabhi "Same question" na bane, doosre exam ka card kabhi na aaye, aur ek jodi ek baar jaanchi jaye.
-7. **Students tak apne-aap, aur hatao.** 5 jaanch ke baad apne-aap jaana. Match / sawaal / paper hatao, undo, memory se asli, aur database ka sawaal hate to match bhi hate.
-   - Pass tab: switch Off par students ko bilkul pehle jaisa dikhe, hataya match website se turant hate aur kabhi wapas na aaye, aur undo poora wapas laaye.
-8. **Student page aur app sandesh.** Label, section-wise ginti, access ka niyam, aur app team ke liye sandesh aur namoona.
-   - Pass tab: 340 px, 390 px aur laptop par saaf dikhe, aur "AI" shabd na dikhe.
+### Phase 2: follow-up, families and fees
+- **Parent access:** a verified, revocable link to one child, showing attendance, results and notices.
+- **Follow-up queue:** missed classes, missed DPPs, weak chapters and sudden drops, each with an owner, a next action and a review date.
+- **Fees:** fee plans, instalments, offline receipts (cash, UPI reference), a dues list, reversals with a reason.
+- **Homework uploads:** students upload a photo or PDF; the teacher marks it.
+- **Offline (OMR) test results** by Excel, and makeup tests.
+- **More roles:** counsellor, front desk, accounts.
+- **Reports and report cards (PDF):** attendance, marks, DPP completion, fees.
+- **More:** the institute's public page with an admission enquiry form, the teacher workload and substitution report, and calendar export.
 
-**Phase 2: card har jagah.**
-- Har section ke upload par fixed Excel sheet (sawaal ka pata pehle se bhara), aur sheet se khaane bharna.
-- Kisi bhi card ka koi bhi khaana owner edit kar sake. Saare cards ka Excel export.
-- "Ek hi hal dikhe" (switch shuru mein Off).
-- AI ke bhare level aur tags students tak ek naye switch se (shuru mein Off).
-
-**Phase 3: NEET Live aur BITSAT.**
-- NEET aur BITSAT ke pack: subjects (NEET: Physics, Chemistry, Botany, Zoology; BITSAT mein English aur Logical Reasoning bhi), chapter list, sawaal ke prakaar, level ke niyam aur apna database.
-- NEET Live ki website aur app par yahi engine, pack badal kar.
-- Do bhasha wale paper: ek sawaal ka ek card, dono bhasha ke saath.
+### Phase 3: networks, messages, app and video
+- **Multi-branch and franchise:** head office shares courses and papers with branches; group reports.
+- **SMS, WhatsApp and email** through paid providers, with opt-in rules.
+- **Online fee collection** into the institute's own payment account.
+- **Android app access** for institutes, together with the app team.
+- **Video, step by step:**
+  1. **Class links:** a Zoom or Google Meet link on each class, using the institute's own account. Easy, almost no cost.
+  2. **Recorded lectures** through a managed video service. Real per-minute costs: for example Cloudflare Stream, about $1 per 1,000 minutes watched and $5 a month per 1,000 minutes stored.
+  3. **Live interactive classes inside JeeLive** through a managed live-video service. For example 100ms, about $0.004 per student per minute, so 100 students for 2 hours is about $48 for one class. LiveKit costs about the same.
+  - Never self-hosted.
+- **Opt-in sharing of question banks between institutes.**
 
 ## Assumptions
 
-- **Haan, sab PDF engine ke baad.** PDF engine (upload, crop, padhai, draft, live) mein koi badlav nahi. Matched engine sirf uska poora kiya hua paper padhta hai.
-- Ye plan pichle "Ek sawaal, ek card" plan ki jagah leta hai. Uska database wala hissa pocket 2-4 ban gaya hai, aur uska "ek hi hal" Phase 2 mein gaya hai.
-- **Jo bana hai wahi aage badhta hai.** Card aaj ka Yaad card hai, naye khaanon ke saath. Milan aaj ka poore-database wala milan (Yaad + bank) hai. Koi doosra milan system nahi banta.
-- Purana AITS-only milan code mein waisa hi rehta hai. 2027 ke papers ke liye students ko poore database wala nateeja dikhta hai, aur usme AITS ki ginti alag se aati hai.
-- **Paper ke card database se alag rehte hain,** taaki paper apne aap se na mile. Asli paper students tak jaane ke baad database mein judta hai (jaise April 2027 ke liye). Memory paper ke card kabhi database mein nahi judte.
-- **Ek shift ka ek memory paper.** Usi shift ka naya memory upload purane ki jagah leta hai. Purana chhupta hai, delete nahi hota.
-- **Milan ke niyam aaj wale:**
-  - Rule v1 ke ank: 20, 20, 15, 20, 15, 5, 5.
-  - Students tak "Same topic" ya usse upar ke match, jab tak sabse kareeb wala hi usse neeche na ho.
-  - Har shift ke 38-51 match, jo aap Yaad ki limits mein set karte hain.
-  - Is plan ki line "10 mein se 7-8 tags" wali purani baat ko badalti hai: tags sirf dhoondhne ke liye hain, faisla gehri jaanch ka hai.
-- **Model:**
-  - Sawaal padhna: gpt-6-astra (tasveer padh sakta hai).
-  - Chhoti list aur pehli jaanch: Claude Opus 5.5.
-  - Doosri jaanch: gpt-6-astra.
-  - Sab Universal key par, koi nayi key nahi.
-- **Ek AI ruk jaye to:** paper intezaar karta hai aur ek AI ke bharose students tak nahi jata. Screen par button "Sirf ek AI se bhejo" milta hai, jo sirf aapke dabane par chalta hai.
-- **Koi sawaal atak jaye** (tasveer nahi, AI ruka): paper students tak nahi jata, wajah dikhti hai. Button "Ruke sawaal chhod kar bhejo" milta hai.
-- **Kharcha aur samay andaza hai, naapa nahi gaya:** ek paper sawaal par lagbhag $0.3-0.6, yani 75 sawaal par lagbhag $25-45, aur lagbhag ek ghanta. Har paper ki seema shuru mein andaze ka 1.5 guna rehti hai, aur aap ise badal sakte hain.
-- Exam ke paper ka kaam database ki padhai se pehle hota hai, aur dono ki seema alag hai.
-- App aaj jahan se Matched padhta hai, wahi jagah rehti hai. Isliye hatana app par uske agle refresh par dikhta hai.
-- Memory aur asli ka jod exam + tareekh + shift se hota hai.
-- **Live ke aaj ke switch waise hi rehte hain:** Rapid Fire Off, 2025-26 ke 30 PYQ "real paper" Off, aur Matched ke "extra" aur "doosra checker" Off. Naye kaam ke saare switch shuru mein Off rehte hain.
-- Live par kuch tabhi jata hai jab aap publish karte hain.
+- **The switch:** the whole section sits behind one Super Admin switch, Off until you turn it On. While it is Off, JeeLive looks and works exactly as today.
+- **Starting an institute:**
+  - Starting is instant for any signed-in JeeLive account (your choice).
+  - Your controls are suspending an institute and its Drive and AI limits; there is no other limit on how many institutes start.
+  - There is no student-count limit by default, but you can set one per institute.
+- **Accounts:** students and staff use their normal JeeLive phone + PIN account (your choice). Students join by a batch code; "approve each join" is Off by default and the institute can turn it On.
+- **Free:** institutes pay nothing; no billing or plans in Phase 1.
+- **Drive:**
+  - 2 GB per institute by default; you can raise it per institute (your choice). Storage and download costs come from JeeLive's storage account.
+  - Up to 100 MB per file. Allowed file types are PDF, images, Word, PowerPoint, Excel and ZIP; video files wait for Phase 3.
+  - Files can be downloaded unless the teacher marks them view only. No name watermark on downloads in Phase 1.
+- **AI reading:**
+  - It is paid from your AI balance, within a monthly page limit you set (your choice).
+  - The default limit is 0 pages, so nothing is spent until you set a default or a per-institute limit.
+  - Machine cutting is always free.
+- **Question types:** institute tests use the question types JeeLive's player already supports (single-correct MCQ and numerical). Multiple-correct and paragraph questions come later. The marking scheme (for example +4 / -1 / 0) is chosen per test.
+- **Ranks:** only inside an institute (batch and institute). Institute tests stay inside the institute section and do not count in JeeLive's leaderboards, Dream College meter, Misfire or Matched.
+- **Leaving:** when a student leaves or is removed, the institute keeps his records and he loses access to that institute's section. His normal JeeLive stays.
+- **Deleting an institute:** the Owner can delete it with a 30-day restore window; you can restore it in that time.
+- **Notices:** in-app only in Phase 1. No SMS, WhatsApp or email.
+- **Time and language:** all times in IST. Screens in simple English.
+- **Platforms:** website first, working on phones from 340 px up to laptops. The Android app comes in Phase 3 with the app team.
+- **What waits:** live and recorded classes wait for Phase 3, as you asked.
