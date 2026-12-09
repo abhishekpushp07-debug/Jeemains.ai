@@ -66,7 +66,8 @@ Appendix A1 lists every file holding a JEE word.
 | 2027 Jan Attempt | `attempt_papers.py`, `shift_papers.py` | "NEET 2027 paper" (one paper) |
 | Rapid Fire (app arena, PCM) | `rapid_fire_link.py` (website half) | Rapid Fire for PCB, if the app team builds it. Keep Off |
 | JEE Guides | `guides.py` | **NEET Guides** |
-| Rank & college predictor | app server via `app_connect.py` | NEET rank (marks → AIR) and college tools on NeetLive's app server (09_APP_AND_SYNC.md) |
+| Rank & college predictor | app server via `app_connect.py` | NEET rank (marks → AIR) and college tools on NeetLive's app server (09_APP_AND_SYNC.md); the allow-lists `RANK_GET`, `RANK_POST`, `RANK_PDF`, `RANK_X` rewritten from the app agent's answer (11_APP_AGENT_ASK.md D3) |
+| Dream College meter's full mocks | `dreams.py`: `FULL = {'jee': 300, 'bitsat': 390, 'comedk': 180}`, `FULL_QUESTIONS = {'jee': 75, ...}`, `exam_of()` reads "jee" / "bitsat" / "comedk" from the exam name | `FULL = {'neet': 720}`, `FULL_QUESTIONS = {'neet': 180}`, `exam_of()` returns `'neet'` for "NEET UG". A full mock = at least 162 questions and a maximum of at least 360 |
 
 ## 6. Words on screens
 

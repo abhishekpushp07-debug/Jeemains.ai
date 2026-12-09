@@ -1,6 +1,7 @@
-"""NeetLive guide: one branded HTML + PDF book from README.md and chapters 01-10 (9 Dec 2026).
+"""NeetLive guide: one branded HTML + PDF book from README.md and chapters 01-11 (9 Dec 2026).
 Run from /app:  PLAYWRIGHT_BROWSERS_PATH=/pw-browsers python3 docs/neetlive/tools/make_book.py
-Writes docs/neetlive/NeetLive_Build_Guide.html and docs/neetlive/NeetLive_Build_Guide.pdf. Reads only the guide's own files."""
+Writes docs/neetlive/NeetLive_Build_Guide.html / .pdf, and the app agent's message alone as NeetLive_App_Agent_Ask.pdf.
+Reads only the guide's own files."""
 import asyncio
 import re
 from datetime import date
@@ -11,9 +12,13 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTERS = ['README.md', '01_RESULT.md', '02_MACHINE_MAP.md', '03_SUPER_ADMIN.md', '04_STUDENT_SIDE.md',
-            '05_JEE_TO_NEET.md', '06_BRAND.md', '07_GATES.md', '08_SAFETY.md', '09_APP_AND_SYNC.md', '10_KEEPING_IN_STEP.md']
+            '05_JEE_TO_NEET.md', '06_BRAND.md', '07_GATES.md', '08_SAFETY.md', '09_APP_AND_SYNC.md', '10_KEEPING_IN_STEP.md',
+            '11_APP_AGENT_ASK.md']
 HTML = ROOT / 'NeetLive_Build_Guide.html'
 PDF = ROOT / 'NeetLive_Build_Guide.pdf'
+ASK = '11_APP_AGENT_ASK.md'
+ASK_HTML = ROOT / 'tools' / '_ask.html'
+ASK_PDF = ROOT / 'NeetLive_App_Agent_Ask.pdf'
 
 CSS = """
 @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
@@ -113,21 +118,30 @@ def build():
     html = f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>NeetLive.ai build guide</title>' \
            f'<style>{CSS}</style></head><body>{cover}{contents}{"".join(parts)}</body></html>'
     HTML.write_text(html, encoding='utf-8')
+    body, _ = to_html(ASK)
+    head = '<div style="background:#0B122B;border-radius:4mm;padding:6mm 8mm;margin-bottom:6mm">' \
+           '<img src="../brand/logo_wide_transparent.png" alt="Neetlive.ai" style="width:60mm;border:0;margin:0"></div>'
+    body = body.replace('src="brand/', 'src="../brand/')
+    ASK_HTML.write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>NeetLive: for the JeeLive app agent</title>'
+                        f'<style>{CSS}</style></head><body>{head}{body}</body></html>',
+                        encoding='utf-8')
 
 
 async def pdf():
     async with async_playwright() as pw:
         browser = await pw.chromium.launch()
         page = await browser.new_page()
-        await page.goto(HTML.as_uri(), wait_until='load')
-        await page.wait_for_timeout(800)
-        await page.pdf(path=str(PDF), format='A4', print_background=True, display_header_footer=True,
-                       header_template='<div></div>', footer_template=FOOTER,
-                       margin={'top': '16mm', 'bottom': '18mm', 'left': '15mm', 'right': '15mm'})
+        for src, out in ((HTML, PDF), (ASK_HTML, ASK_PDF)):
+            await page.goto(src.as_uri(), wait_until='load')
+            await page.wait_for_timeout(800)
+            await page.pdf(path=str(out), format='A4', print_background=True, display_header_footer=True,
+                           header_template='<div></div>', footer_template=FOOTER,
+                           margin={'top': '16mm', 'bottom': '18mm', 'left': '15mm', 'right': '15mm'})
         await browser.close()
+    ASK_HTML.unlink()
 
 
 if __name__ == '__main__':
     build()
     asyncio.run(pdf())
-    print(f'book: {HTML.name}, {PDF.name} ({PDF.stat().st_size // 1024} KB)')
+    print(f'book: {HTML.name}, {PDF.name} ({PDF.stat().st_size // 1024} KB), {ASK_PDF.name} ({ASK_PDF.stat().st_size // 1024} KB)')

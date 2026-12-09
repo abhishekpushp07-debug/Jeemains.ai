@@ -1,3 +1,8 @@
+## 2026-12-09 (13:30 IST): NeetLive app side
+- Owner pastes docs/neetlive/11_APP_AGENT_ASK.md (or NeetLive_App_Agent_Ask.pdf) into the JeeLive app agent's chat when it is free; its reply
+  (Part F shape) goes to the NeetLive website agent before gate G9. The NeetLive website work does not wait for it.
+
+
 ## 2026-12-09 (later): NeetLive guide done (/app/docs/neetlive). Open for the owner:
 - Save to GitHub so the new NeetLive agent gets the repo with docs/neetlive; give it the first message in docs/neetlive/README.md.
 - OWNER DECIDES items in the guide: NeetLive domain, Play Store app, Score 200's NEET name, chapter minutes, series dates, strapline, SVG logo.

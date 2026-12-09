@@ -49,6 +49,7 @@ It never reads or writes anything of JeeLive's. JeeLive is live with students in
 | 8 | [08_SAFETY.md](08_SAFETY.md) | Golden rules, separation from JeeLive, keys, tests, deploy rules |
 | 9 | [09_APP_AND_SYNC.md](09_APP_AND_SYNC.md) | The Android app side: what the website gives it and what the app team must make |
 | 10 | [10_KEEPING_IN_STEP.md](10_KEEPING_IN_STEP.md) | Two sites, one machine: how a fix in one reaches the other |
+| 11 | [11_APP_AGENT_ASK.md](11_APP_AGENT_ASK.md) | The message for the JeeLive app agent: everything NeetLive needs from the app side, with a done check for each |
 | A | [appendix/](appendix/) | Generated maps: every JEE word by file (A1), every module (A2), every route (A3), every collection (A4), every screen file (A5), every test (A6) |
 
 `appendix/` is made by `tools/make_inventory.py`. Run it in the NeetLive copy after every gate:

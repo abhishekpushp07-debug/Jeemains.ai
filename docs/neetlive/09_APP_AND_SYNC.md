@@ -2,7 +2,7 @@
 
 JeeLive is not only a website. It is one of four parts that work together:
 1. **The website** (this repository): the content, the papers, the attempts, the scores, the analysis, Super Admin.
-2. **The Android app** (the app team's own code, Expo): the same students, the same papers, the same API. It does not keep its own copy of academics.
+2. **The Android app** (the app team's own code, Expo): the same students, the same papers, the same API. It does not keep its own copy of academics. It reaches the website through the app server's proxy (`/api/jl/<path>` of the app server → `https://jeelive.ai/api/<path>`), which keeps each device's website cookies on the app server, never on the phone. The app's extras (Rapid Fire profile, coins, diamonds, friends, Dream, Mission) hang on the website's own `user.id`, read from `GET /api/auth/me`.
 3. **The app server** (the app team's server, `jeelive-mobile.emergent.host`): Rank and college tools, Dream college, Mission counts, the Rapid Fire arena.
 4. **The owner's outside tools:** the CEO dashboard and the JLive Command event collector.
 
@@ -35,7 +35,9 @@ NeetLive needs all four, each its own. This page says what each part does today,
 - **Signed-in routes check the website's own session first.** A signed-out student gets the website's normal 401.
 - **An app-server refusal becomes a 503 "try again"** and never signs the student out of the website.
 - **`GET /api/dream` first sends the student's released full mocks** from the website, so the meter counts them too.
-- Configuration: `JEELIVE_APP_API` (address), `APP_SERVER_KEY` (the key, sent as a header), `JEELIVE_SITE_URL`, `JEELIVE_SHARE_LINK_BASE`.
+- **How a website session reaches the app server:** the website sends the student's `access_token` cookie to the app server's `POST /rf/access` and gets back a short token (`{token, expires_at}`), kept in memory for up to 50,000 students and asked again once on a 401. Mission and Dream then call `/rf/mission/me`, `/rf/dream`, `/rf/dream/dreams`, `/rf/dream/mocks`, `/rf/dream/cheered` with that token.
+- **Calls from the app server to the website** carry `APP_SERVER_KEY` in `X-JL-Relay` (the app side's name; the website also accepts `X-JeeLive-App-Key`) and the student's own address in `X-JeeLive-Student-IP`, so the website's limits count the student, not the app server (`phone.py`, `app_server`).
+- Configuration: `JEELIVE_APP_API` (address), `APP_SERVER_KEY` (the shared key), `JEELIVE_SITE_URL`, `JEELIVE_SHARE_LINK_BASE`.
 
 **NeetLive must have:**
 - **A NeetLive app server** (the app team's) with:
@@ -54,7 +56,7 @@ NeetLive needs all four, each its own. This page says what each part does today,
   - `GET /api/rapid-fire/connect`: Rapid Fire sends the student here; he comes back to Rapid Fire's one registered return address with a **one-time code** (if signed in) or `guest=1`.
   - `POST /api/rapid-fire/exchange`: Rapid Fire's server swaps the code (with its **PKCE** verifier) once for a link id and the student.
   - `POST /api/rapid-fire/check`: Rapid Fire's server asks which link ids are still signed in.
-- Codes are one-use and live **60 seconds**. Return addresses are allow-listed (`RAPID_FIRE_RETURN_URLS`). No session and nothing personal ever goes in a link; pages send no referrer. The app's server calls carry the header `x-jeelive-app-key`.
+- Codes are one-use and live **60 seconds**. Return addresses are allow-listed (`RAPID_FIRE_RETURN_URLS`). No session and nothing personal ever goes in a link; pages send no referrer. The app's server calls carry `APP_SERVER_KEY` in the header `X-JL-Relay`.
 - The contract the app team has: `docs/app_reply_rf_v2/MESSAGE_FOR_APP.md`.
 - **The owner switch "Rapid Fire: ek hi sign-in" is Off** until the app team says their half is live and it has passed on real phones.
 
@@ -74,6 +76,8 @@ NeetLive needs all four, each its own. This page says what each part does today,
 ---
 
 ## 5. What to hand the app team (at G9)
+
+The message that asks the JeeLive app agent for everything NeetLive needs from the app side, item by item with a done check for each, is **11_APP_AGENT_ASK.md**. The owner pastes it into the app agent's chat; the answers come back to the NeetLive website agent. At G9 the NeetLive website agent also hands over:
 
 1. NeetLive's API address and the date it goes live.
 2. The NeetLive copy of `APP_INTEGRATION.md` (sign-in, papers, attempts, answers, results, analysis, series, pictures, glimpse), with NEET's facts.

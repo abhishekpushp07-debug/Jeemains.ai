@@ -1,3 +1,12 @@
+## 2026-12-09 (13:30 IST): NeetLive message for the JeeLive app agent (docs only; no app code changed)
+- /app/docs/neetlive/11_APP_AGENT_ASK.md (+ NeetLive_App_Agent_Ask.pdf, 11 pages, rendered and checked): Part A context, B NEET facts,
+  C the website doors JeeLive -> NeetLive (unchanged / exam-specific, answer changes, rules kept, what is Off at first), D1-D12 asks with a
+  done check each (app guide, own app server, exact rank paths, /rf/access sign-in check, NEET rank + college data, Dream exam "neet" max 720,
+  Mission share base, Rapid Fire decision, Android package/Play/assetlinks, shared key names, TEST phones, dates), E never, F reply shape, G 12 questions.
+- Fixed in the guide: app-server key header is X-JL-Relay (website also accepts X-JeeLive-App-Key) + X-JeeLive-Student-IP; proxy and /rf/access
+  explained in 09; dreams.py FULL/FULL_QUESTIONS/exam_of row added to 05; README lists 11; make_book.py builds the book (110 pages) + the message PDF.
+
+
 ## 2026-12-09 (later): NeetLive.ai build guide (docs only; no app code changed, nothing deployed)
 - /app/docs/neetlive/: README (start here, the gates at a glance, the first message for the new agent), 01_RESULT (definition of done),
   02_MACHINE_MAP, 03_SUPER_ADMIN (27 screens with pictures + 35-line parity table), 04_STUDENT_SIDE (pictures, 25-line checklist),
