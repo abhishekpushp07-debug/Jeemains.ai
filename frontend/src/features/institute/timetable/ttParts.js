@@ -54,15 +54,17 @@ const WHAT={teacher:'Teacher',batch:'Batch',room:'Room'};
 export function ClashPanel({info,setup,onFix}){
  if(!info)return null;
  const name=(list,id)=>(list||[]).find(i=>i.id===id)?.name||'';
- const fixes=info.fixes||{};
+ const fixes=info.fixes||{},kinds=new Set(info.clashes.flatMap(c=>c.what));
+ const rooms=kinds.has('batch')?[]:(kinds.has('room')?fixes.rooms||[]:[]),teachers=kinds.has('batch')?[]:(kinds.has('teacher')?fixes.teachers||[]:[]);
  return <div className="tt-clash" role="alert" data-testid="tt-clash">
   <strong data-testid="tt-clash-message">{info.message}</strong>
   <ul>{info.clashes.slice(0,6).map((c,i)=><li key={i} data-testid={'tt-clash-'+i}>
    {dayLabel(c.date)}, {span(c.start,c.end)}: {c.what.map(w=>WHAT[w]).join(', ')} already busy with {name(setup.subjects,c.with.subject_id)} · {name(setup.batches,c.with.batch_id)} ({span(c.with.start,c.with.end)})</li>)}
    {info.clash_count>6&&<li>and {info.clash_count-6} more</li>}</ul>
-  {(fixes.rooms?.length>0||fixes.teachers?.length>0)&&<div className="tt-fixes"><span>Free at these times:</span>
-   {fixes.rooms?.slice(0,4).map(r=><button type="button" key={r.id} className="inst-chip is-button" onClick={()=>onFix({room_id:r.id})} data-testid={'tt-fix-room-'+r.id}>Use {r.name}</button>)}
-   {fixes.teachers?.slice(0,4).map(t=><button type="button" key={t.id} className="inst-chip is-button" onClick={()=>onFix({teacher_id:t.id})} data-testid={'tt-fix-teacher-'+t.id}>{t.name}{t.teaches_subject?' (teaches this)':''}</button>)}
+  {kinds.has('batch')&&<p className="inst-muted inst-small" data-testid="tt-clash-batch">The batch itself has a class then, so pick another time.</p>}
+  {(rooms.length>0||teachers.length>0)&&<div className="tt-fixes"><span>Free at all these times:</span>
+   {rooms.slice(0,4).map(r=><button type="button" key={r.id} className="inst-chip is-button" onClick={()=>onFix({room_id:r.id})} data-testid={'tt-fix-room-'+r.id}>Use {r.name}</button>)}
+   {teachers.slice(0,4).map(t=><button type="button" key={t.id} className="inst-chip is-button" onClick={()=>onFix({teacher_id:t.id})} data-testid={'tt-fix-teacher-'+t.id}>Give to {t.name}{t.teaches_subject?' (teaches this)':''}</button>)}
   </div>}
  </div>;
 }

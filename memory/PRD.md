@@ -833,4 +833,18 @@ refused before a call -> page given back; failed after a call -> stays counted; 
 AI-read questions are whole pictures (no cut) and always marked "Read by AI ... check" until the teacher saves them. Out of pages:
 409 before reading, or the rest of the pages noted as not read. Tests: institute_p8b_iso.py 50/50 (fake AI, never a paid call);
 ui_institute_p8b.py 25/25 (Super Admin sets 2 pages in the limits dialog; teacher panel shows "2 of 2 left"; 340 px and 390 px).
+2026-12-09 Phase 1 independent test (testing agent, iteration_346, disposable bridge only): ~115 checks, no app failures. Fixed from its
+findings: leave no longer marks a class uncovered when its attendance is already saved (single-class leave 409); PDF reads: one active
+read per institute is a unique index (simultaneous clicks cannot both start), a read waiting for the server's one PDF lane keeps a
+heartbeat (never shown "stopped" while waiting), a given-back AI page returns to the month it was taken from (never below 0), the
+60-page cap counts question + key + solutions together; clash panel offers only fixes that can work (no teacher/room chips when the
+batch itself is busy: "pick another time"), label "Free at all these times", teacher chips "Give to ..."; Add class hint that invited
+teachers show after they sign in; institute results hide Rapid Fire, the official-keys note and the Dream College/personal-best banner,
+eyebrow "Institute test · SUBMITTED"; institute tabs wrap on laptops; extra bottom room for the QUIZ button on phones.
+Kept as is (decisions): numerical answers are whole numbers (JEE Main; decimals for Advanced later); native date/time pickers; the
+"My Tests" nav highlight on an institute result (nav is path-based). Not tested: WebKit/real iPhone, a real (paid) AI read.
+PHASE 1 COMPLETE (2026-12-09): all nine plan items built; backend suites p1 88, p2 66, p3 71, p4 54, p5 63, p6 41, p7 73, p8 76, p8b 51;
+walks p1 45, p2 23, p3 32, p4 25, p5 23, p6 24, p7 34, p8 45, p8b 25; independent test iteration_346. Not published to jeelive.ai.
+Next: Phase 2 (parent access, follow-up queue, offline fees and receipts, homework uploads, OMR results, more roles, reports) once the
+owner confirms its choices.
 

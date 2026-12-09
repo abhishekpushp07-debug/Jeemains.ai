@@ -136,6 +136,8 @@ async def student_work(page):
     body = ' '.join((await page.locator('body').inner_text()).split())
     say('DPP: full result at once, 16 / 16', 'Your score 16 / 16' in body, body[:300])
     say('result links back to the institute', 'Back to your institute work' in await page.get_by_test_id('results-home').inner_text())
+    say('institute result: no Rapid Fire link, no official-keys note, says SUBMITTED', await page.get_by_test_id('results-rapid-fire').count() == 0
+        and await page.get_by_test_id('results-answer-keys-only-disclosure').count() == 0 and 'SUBMITTED' in body)
     await page.get_by_test_id('result-view-rank').click(); await page.get_by_test_id('result-institute-rank').wait_for(timeout=15000)
     await page.wait_for_function("() => !/Loading/.test(document.querySelector('[data-testid=result-institute-rank-text]').innerText)", timeout=15000)
     say('Rank view: inside the institute, 1 of 1', '1 of 1 in the institute' in await page.get_by_test_id('result-institute-rank-text').inner_text(),

@@ -57,15 +57,17 @@ async def main():
     check('a picture is not a PDF (422)', (await t.post(f'{pa}/{pid}/pdf', json={'question_file': f_png})).status_code == 422)
     check('same file for questions and key (422)', (await t.post(f'{pa}/{pid}/pdf', json={'question_file': f_full, 'key_file': f_full})).status_code == 422)
     check('unknown file (404)', (await t.post(f'{pa}/{pid}/pdf', json={'question_file': str(uuid.uuid4())})).status_code == 404)
-    await TD.tejas_inst_pdf_reads.insert_one({'id': str(uuid.uuid4()), 'institute_id': iid, 'paper_id': pid, 'state': 'reading', 'files': [],
+    await TD.tejas_inst_pdf_reads.insert_one({'id': str(uuid.uuid4()), 'institute_id': iid, 'paper_id': pid, 'state': 'reading', 'files': [], 'active': True,
                                               'created_at': time.time(), 'updated_at': time.time()})
-    check('one PDF at a time per institute (409)', (await t.post(f'{pa}/{pid}/pdf', json={'question_file': f_full})).status_code == 409)
+    reqs = [t.post(f'{pa}/{pid}/pdf', json={'question_file': f_full}) for _ in range(3)]
+    check('one PDF at a time per institute: three clicks at once all refused (409)', [x.status_code for x in await asyncio.gather(*reqs)] == [409, 409, 409])
     await TD.tejas_inst_pdf_reads.update_many({'paper_id': pid}, {'$set': {'updated_at': time.time() - PD.STALE - 5, 'created_at': time.time() - PD.STALE - 5}})
     check('a read that stopped shows as stopped', body(await t.get(f'{pa}/{pid}/pdf'))['item']['state'] == 'stopped')
     # ---- key inside the PDF
     r, last = await read(t, pa, pid, question_file=f_full, subject='Physics')
     it = last['item']
     check('PDF read: 4 questions, none to fix, 2 pages', r.status_code == 200 and it['state'] == 'done' and it['added'] == 4 and it['flagged'] == 0 and it['pages'] == 2, (r.text[:200], it))
+    check('the stopped read was freed, the finished read is no longer active', await TD.tejas_inst_pdf_reads.count_documents({'institute_id': iid, 'active': True}) == 0)
     qs = body(await t.get(f'{pa}/{pid}'))
     q = qs['questions']
     check('types MCQ x3 then number', [v['type'] for v in q] == ['mcq', 'mcq', 'mcq', 'integer'], [v['type'] for v in q])

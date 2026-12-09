@@ -115,6 +115,17 @@ async def main():
     ot = body(await a.get(f'/api/institutes/{iid}/today'))
     check('staff Today: teacher away today listed, setup counts', [w['id'] for w in ot['away']] == [t2_id] and ot['setup']['batches'] == 2
           and ot['setup']['students'] == 4 and 'uncovered' in ot, ot)
+    taken, free = await put_class(-1, 600), await put_class(-1, 720)   # tomorrow; attendance saved early on the first
+    await TD.attendance.insert_one({'class_id': taken['id'], 'user_id': s1_id, 'status': 'present', 'at': taken['date'], 'by': t_id, 'institute_id': iid,
+                                    'batch_id': taken['batch_id'], 'subject_id': taken['subject_id'], 'date': taken['date']})
+    r = await t.post(f'/api/institutes/{iid}/cover/leaves', json={'class_id': taken['id']})
+    check('leave for a class with attendance saved: refused (409)', r.status_code == 409 and 'already saved' in r.text, r.text[:200])
+    r = await t.post(f'/api/institutes/{iid}/cover/leaves', json={'from_date': (today + timedelta(days=1)).isoformat()})
+    check('day leave: the class with attendance stays, only the other needs cover', r.status_code == 200
+          and taken['id'] not in [c['id'] for c in body(r)['affected']] and free['id'] in [c['id'] for c in body(r)['affected']]
+          and not (await TT.classes.find_one({'id': taken['id']})).get('uncovered'),
+          ([(c['id'][:6], c['start']) for c in body(r)['affected']], taken['id'][:6], free['id'][:6]))
+
     await a.post(f'/api/institutes/{iid}/notices', json={'audience': 'all', 'title': 'Holiday on Friday'})
     check('student Today: 1 new notice', body(await s1.get(f'/api/institutes/{iid}/today'))['notices']['unread'] >= 1)
     await s1.get(f'/api/institutes/{iid}/notices')

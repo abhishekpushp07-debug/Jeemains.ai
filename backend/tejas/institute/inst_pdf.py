@@ -13,6 +13,7 @@ from typing import Literal, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path
 from pydantic import Field
+from pymongo.errors import DuplicateKeyError
 from starlette.concurrency import run_in_threadpool
 
 import tejas_storage as store
@@ -88,16 +89,18 @@ def _ai(inst, s):
 
 
 async def _take_page(iid, limit):
-    """One AI page, atomically, only while this month's count is under the limit."""
-    key = f'usage.ai_pages.{_month()}'
+    """One AI page, atomically, only while this month's count is under the limit. Returns the month it was taken from ('' if none)."""
+    month = _month()
+    key = f'usage.ai_pages.{month}'
     if limit <= 0:
-        return False
+        return ''
     r = await S.institutes.update_one({'id': iid, '$or': [{key: {'$lt': limit}}, {key: {'$exists': False}}]}, {'$inc': {key: 1}})
-    return r.modified_count == 1
+    return month if r.modified_count == 1 else ''
 
 
-async def _give_back(iid):
-    await S.institutes.update_one({'id': iid}, {'$inc': {f'usage.ai_pages.{_month()}': -1}})
+async def _give_back(iid, month):
+    key = f'usage.ai_pages.{month}'
+    await S.institutes.update_one({'id': iid, key: {'$gt': 0}}, {'$inc': {key: -1}})
 
 
 async def _set(rid, **v):
@@ -138,12 +141,15 @@ async def read_pdf(body: ReadPdf, bg: BackgroundTasks, iid: str = S.IID, rid: st
             raise HTTPException(409, f'Your institute has no AI pages left this month ({used} of {limit} used). Turn AI reading off, '
                                      'use a typed PDF, or ask JeeLive to raise the limit.' if limit else
                                 'Your institute has no AI pages this month. Turn AI reading off, use a typed PDF, or ask JeeLive to set a limit.')
-    busy = await reads.find_one({'institute_id': iid, 'state': {'$in': ['queued', 'reading']}, 'updated_at': {'$gt': now() - STALE}}, {'_id': 0, 'paper_id': 1})
-    if busy:
-        raise HTTPException(409, 'A PDF is being read for ' + ('this paper' if busy['paper_id'] == rid else 'another paper of your institute') + '. Try again when it finishes.')
+    await reads.update_many({'institute_id': iid, 'active': True, 'updated_at': {'$lte': now() - STALE}},   # stopped by a restart: free again
+                            {'$unset': {'active': ''}, '$set': {'state': 'stopped', 'message': 'Reading stopped (the server restarted). Read it again.'}})
     doc = {'id': uid(), 'institute_id': iid, 'paper_id': rid, 'by': u['id'], 'files': chosen, 'subject': S.text(body.subject), 'state': 'queued',
-           'use_ai': body.use_ai, 'ai_pages': 0, 'message': 'Waiting to be read.', 'created_at': now(), 'updated_at': now()}
-    await reads.insert_one(dict(doc))
+           'active': True, 'use_ai': body.use_ai, 'ai_pages': 0, 'message': 'Waiting to be read.', 'created_at': now(), 'updated_at': now()}
+    try:
+        await reads.insert_one(dict(doc))   # one active read per institute (unique index): two clicks at once cannot both start
+    except DuplicateKeyError:
+        busy = await reads.find_one({'institute_id': iid, 'active': True}, {'_id': 0, 'paper_id': 1}) or {}
+        raise HTTPException(409, 'A PDF is being read for ' + ('this paper' if busy.get('paper_id') == rid else 'another paper of your institute') + '. Try again when it finishes.')
     await S.log(iid, u, 'PDF read started', p['title'])
     bg.add_task(process, doc['id'])
     return {'item': _view(doc), 'message': 'Reading the PDF. Questions join the paper in a minute or two.'}
@@ -165,7 +171,8 @@ async def _worker(src, items, size=10):
 
 async def _ai_page(r, src, number, ctx, limit):
     """One scanned page read by AI (JeeLive's book page reader). (PageMap or None, why not)."""
-    if not await _take_page(r['institute_id'], limit):
+    month = await _take_page(r['institute_id'], limit)
+    if not month:
         return None, 'no AI pages left this month'
     try:
         shown = await run_in_threadpool(inspect, src, 'page', number)
@@ -174,7 +181,7 @@ async def _ai_page(r, src, number, ctx, limit):
         mapped = PageMap.model_validate(value)
     except Exception as exc:  # noqa: BLE001
         if not getattr(exc, 'category', None):   # refused before any paid call: the page is given back
-            await _give_back(r['institute_id'])
+            await _give_back(r['institute_id'], month)
         return None, (str(exc)[:200] if isinstance(exc, (ValueError, astra.AstraUnavailable)) else 'AI reading stopped')
     await reads.update_one({'id': r['id']}, {'$inc': {'ai_pages': 1}})
     for x in mapped.regions:
@@ -194,8 +201,9 @@ async def _read(r):
         src = await run_in_threadpool(remember, raw, digest(raw))
         sources[f['id']] = (src, digest(raw))
         n = (await run_in_threadpool(inspect, src))['pages']
-        if n > MAX_PAGES:
-            raise ValueError(f'"{f["name"]}" has {n} pages. Use a PDF of up to {MAX_PAGES} pages for one paper.')
+        if pages + n > MAX_PAGES:
+            raise ValueError(f'These PDFs have {pages + n} pages together. Use up to {MAX_PAGES} pages for one paper.' if pages else
+                             f'"{f["name"]}" has {n} pages. Use a PDF of up to {MAX_PAGES} pages for one paper.')
         if f['role'] != 'question':
             ctx = {k: v for k, v in ctx.items() if k not in ('open_q', 'open_s', 'last')}
             ctx.update(role=f['role'], plan=f['role'] == 'key')
@@ -382,38 +390,55 @@ async def _scanned_why(r, unread):
     return start + 'Your institute has no AI pages this month, so use a typed PDF, write the questions by hand, or ask JeeLive to set an AI page limit.'
 
 
-async def process(read_id):
-    async with ONE_AT_A_TIME:
-        r = await reads.find_one({'id': read_id}, {'_id': 0})
+async def _turn(read_id):
+    """Wait for the server's one PDF lane, telling the teacher (and keeping the read fresh, so it never looks stopped while it waits)."""
+    while True:
         try:
-            await _set(read_id, state='reading', message='Reading the pages with JeeLive\'s PDF machine.')
-            found, sources, notes, pages, scanned, unread, by_ai = await _read(r)
-            qs, keys, sols, orphans = _group(found, r['subject'])
-            if not qs:
-                why = 'No numbered questions were found. Number them like "1." or "Q1." and try again.'
-                if unread >= max(1, pages // 2):
-                    why = await _scanned_why(r, unread)
-                await _set(read_id, state='failed', message=why, pages=pages, scanned=scanned, notes=notes, added=0, flagged=0)
-                return
-            await _set(read_id, message=f'{len(qs)} questions found. Cutting their pictures.', pages=pages)
-            built = []
-            for k, entries in qs.items():
-                q = _question(entries, keys.get(k, []), sols.get(k, []), r['subject'], by_ai)
-                built.append((q, entries, sols.get(k, [])))
-            await _pictures(r, sources, built, by_ai)
-            if orphans:
-                notes.insert(0, 'Keys or solutions with no matching question: ' + ', '.join(f'Q{n}' for n in orphans[:20]))
-            new = [q for q, _, _ in built]
-            await _add(r, new)
-            flagged = sum(1 for q in new if q['flag'])
-            await _set(read_id, state='done', pages=pages, scanned=scanned, notes=notes[:30], added=len(new), flagged=flagged,
-                       message=f'{len(new)} questions added from the PDF.' + (f' {flagged} marked to fix.' if flagged else ' All of them look complete; check each picture once.')
-                       + (f' {unread} scanned pages were not read.' if unread else ''))
-        except Exception as exc:  # noqa: BLE001
-            import logging
-            logging.getLogger(__name__).exception('Institute PDF read failed (%s)', read_id)
-            msg = str(exc)[:300] if isinstance(exc, (ValueError, HTTPException)) else 'Reading stopped. The PDF is safe in your Drive; try again.'
-            await _set(read_id, state='failed', message=getattr(exc, 'detail', None) or msg)
+            await asyncio.wait_for(ONE_AT_A_TIME.acquire(), timeout=60)
+            return
+        except asyncio.TimeoutError:
+            await _set(read_id, message='Waiting for another PDF on JeeLive to finish reading.')
+
+
+async def process(read_id):
+    await _turn(read_id)
+    try:
+        await _process(read_id)
+    except Exception as exc:  # noqa: BLE001
+        import logging
+        logging.getLogger(__name__).exception('Institute PDF read failed (%s)', read_id)
+        msg = str(exc)[:300] if isinstance(exc, (ValueError, HTTPException)) else 'Reading stopped. The PDF is safe in your Drive; try again.'
+        await _set(read_id, state='failed', message=getattr(exc, 'detail', None) or msg)
+    finally:
+        ONE_AT_A_TIME.release()
+        await reads.update_one({'id': read_id}, {'$unset': {'active': ''}})
+
+
+async def _process(read_id):
+    r = await reads.find_one({'id': read_id}, {'_id': 0})
+    await _set(read_id, state='reading', message='Reading the pages with JeeLive\'s PDF machine.')
+    found, sources, notes, pages, scanned, unread, by_ai = await _read(r)
+    qs, keys, sols, orphans = _group(found, r['subject'])
+    if not qs:
+        why = 'No numbered questions were found. Number them like "1." or "Q1." and try again.'
+        if unread >= max(1, pages // 2):
+            why = await _scanned_why(r, unread)
+        await _set(read_id, state='failed', message=why, pages=pages, scanned=scanned, notes=notes, added=0, flagged=0)
+        return
+    await _set(read_id, message=f'{len(qs)} questions found. Cutting their pictures.', pages=pages)
+    built = []
+    for k, entries in qs.items():
+        q = _question(entries, keys.get(k, []), sols.get(k, []), r['subject'], by_ai)
+        built.append((q, entries, sols.get(k, [])))
+    await _pictures(r, sources, built, by_ai)
+    if orphans:
+        notes.insert(0, 'Keys or solutions with no matching question: ' + ', '.join(f'Q{n}' for n in orphans[:20]))
+    new = [q for q, _, _ in built]
+    await _add(r, new)
+    flagged = sum(1 for q in new if q['flag'])
+    await _set(read_id, state='done', pages=pages, scanned=scanned, notes=notes[:30], added=len(new), flagged=flagged,
+               message=f'{len(new)} questions added from the PDF.' + (f' {flagged} marked to fix.' if flagged else ' All of them look complete; check each picture once.')
+               + (f' {unread} scanned pages were not read.' if unread else ''))
 
 
 # ------------------------------------------------------------------ the teacher checks a PDF question
@@ -456,3 +481,4 @@ async def indexes():
     await i.create_index('id', unique=True)
     await i.create_index([('institute_id', 1), ('paper_id', 1), ('created_at', -1)])
     await i.create_index([('institute_id', 1), ('state', 1)])
+    await i.create_index('institute_id', name='one_active_read', unique=True, partialFilterExpression={'active': True})

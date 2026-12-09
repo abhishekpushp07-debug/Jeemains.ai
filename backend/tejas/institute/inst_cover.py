@@ -18,6 +18,7 @@ from . import inst_timetable as TT
 
 router = APIRouter(prefix='/api/institutes/{iid}/cover', tags=['Run Your Institute'])
 leaves = db.tejas_inst_leaves
+attendance = db.tejas_inst_attendance   # read only here (inst_today owns it): a class with attendance saved is part of the record
 ID, DAY, HM = TT.ID, TT.DAY, TT.HM
 DAY_START, DAY_END, STEP = 7 * 60, 21 * 60, 30
 LEAVE_DAYS = 60
@@ -146,7 +147,10 @@ async def add_leave(body: Leave, iid: str = S.IID, u=Depends(S.account)):
         first, last = f.isoformat(), lst.isoformat()
         rows, holidays = await _window(iid, first, last)
         affected = sorted((r for r in rows if r['teacher_id'] == t and not TT.begun(r)), key=lambda r: (r['date'], r['start']))
-    affected = [c for c in affected if not c.get('uncovered')]
+    taken = set(await attendance.distinct('class_id', {'class_id': {'$in': [c['id'] for c in affected]}})) if affected else set()
+    if body.class_id and taken:
+        raise HTTPException(409, 'Attendance for this class is already saved, so it stays as it was.')
+    affected = [c for c in affected if not c.get('uncovered') and c['id'] not in taken]
     reason = S.text(body.reason)
     lid = uid()
     await leaves.insert_one({'id': lid, 'institute_id': iid, 'teacher_id': t, 'from_date': first, 'to_date': last, 'class_id': body.class_id,

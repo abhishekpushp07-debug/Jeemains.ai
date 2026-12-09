@@ -61,6 +61,7 @@ export function AddClassDialog({iid,setup,day,onClose,onSaved}){
     <Pick label="Teacher" value={f.teacher_id} onChange={v=>set({teacher_id:v})} items={teacherItems(setup,f.batch_id,f.subject_id)} testId="tt-add-teacher"/>
     <Pick label="Room" value={f.room_id} onChange={v=>set({room_id:v})} items={live(setup.rooms)} none="No room" testId="tt-add-room"/>
    </div>
+   <p className="inst-muted inst-small" data-testid="tt-add-teacher-hint">Teachers you invited show here once they sign in to JeeLive with that phone number.</p>
    <Times f={f} set={set} idp="tt-add"/>
    <Repeat f={f} set={set}/>
    <ClashPanel info={clash} setup={setup} onFix={set}/>

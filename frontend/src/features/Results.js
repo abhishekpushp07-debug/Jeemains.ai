@@ -233,11 +233,11 @@ function ResultsView() {
         <ArrowLeft size={14} /> {r.institute_id?'Back to your institute work':r.test_pass?'Back to Aage ke AITS':r.series_id?(location.state?.returnTo?.includes('/analysis')?'Back to analysis':'Back to All India series'):location.state?.returnTo?.startsWith('/profile')?'Back to My Tests':`Back to ${r.exam} ${location.state?.returnTo?.includes('/results')?'results':'tests & results'}`}
       </Link>
       <PageTitle
-        eyebrow={`${r.exam} · ${r.mode === "preview" ? "UNAPPROVED PRIVATE PREVIEW" : r.mode === 'series_live' ? 'ALL INDIA SERIES · LIVE ATTEMPT' : r.mode === 'series_practice' ? 'ALL INDIA SERIES · ARCHIVE PRACTICE' : "COMPLETED PRACTICE"}`}
+        eyebrow={`${r.exam} · ${r.institute_id ? 'SUBMITTED' : r.mode === "preview" ? "UNAPPROVED PRIVATE PREVIEW" : r.mode === 'series_live' ? 'ALL INDIA SERIES · LIVE ATTEMPT' : r.mode === 'series_practice' ? 'ALL INDIA SERIES · ARCHIVE PRACTICE' : "COMPLETED PRACTICE"}`}
         title={r.title}
         description="Your score, analysis and saved explanations—in one place."
       />
-      <ResultSparkle id={id} enabled={scoreVersion === 'original' && r.mode !== 'preview' && !!s} />
+      <ResultSparkle id={id} enabled={scoreVersion === 'original' && r.mode !== 'preview' && !!s && !r.institute_id} />
       {r.mode === "preview" && (
         <div className="notice amber">
           Private content preview—not an approved academic result.
@@ -303,8 +303,8 @@ function ResultsView() {
         </section>
       )}
       {r.misfire&&<div className="result-misfire-card" data-testid="result-misfire-card"><Crosshair size={22}/><div><strong>Samajh gaya: <b data-testid="result-misfire-understood">{r.misfire.understood}</b> / <span data-testid="result-misfire-total">{r.misfire.total}</span></strong><p>Is mock ke sahi sawaal Misfire mein "Samajh gaya" mein chale gaye. Galat ya chhode sawaal waise hi khule hain.</p></div><Link className="btn btn-secondary" to="/misfire" data-testid="result-misfire-open">Misfire kholo</Link></div>}
-      <div className="results-review-shortcuts" data-testid="results-review-shortcuts"><p data-testid="results-attempt-immutable-notice"><ShieldCheck size={16}/> Your submitted answers are sealed. Review notes won’t change your score.</p>{IN_BROWSER&&<a className="btn btn-secondary" href={ARENA} aria-label="Revise in Rapid Fire: play in your browser" data-testid="results-rapid-fire"><Zap size={16}/>Revise in Rapid Fire</a>}</div>
-      {r.questions.every(q=>q.solution_kind==='answer_key_only')&&<p className="results-key-notice" data-testid="results-answer-keys-only-disclosure">The source supplies official keys, not worked solutions. Saved owner or auto-generated explanations appear in Solutions where available.</p>}
+      <div className="results-review-shortcuts" data-testid="results-review-shortcuts"><p data-testid="results-attempt-immutable-notice"><ShieldCheck size={16}/> Your submitted answers are sealed. Review notes won’t change your score.</p>{IN_BROWSER&&!r.institute_id&&<a className="btn btn-secondary" href={ARENA} aria-label="Revise in Rapid Fire: play in your browser" data-testid="results-rapid-fire"><Zap size={16}/>Revise in Rapid Fire</a>}</div>
+      {!r.institute_id&&r.questions.every(q=>q.solution_kind==='answer_key_only')&&<p className="results-key-notice" data-testid="results-answer-keys-only-disclosure">The source supplies official keys, not worked solutions. Saved owner or auto-generated explanations appear in Solutions where available.</p>}
       {(view !== 'analysis' || !analysis.data || due) && <div className="results-summary" data-testid="results-summary-tiles">
         <div className="score-card feature-dark">
           <span>Your score</span>
