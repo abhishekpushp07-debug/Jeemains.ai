@@ -16,16 +16,18 @@ const BUILD = path.join(__dirname, '..', 'build');
 const {withRoutePreload} = require('./route-preload');
 const {withEarlyReads} = require('./early-reads');
 const SEO = require('../src/seo/pages.json');
+const {SITE_ORIGIN} = require('../src/seo/origin');
 const HUBS = require('../src/seo/hubs.json');
 const GUIDE = require('../src/seo/guides.json');
 const PYQM = require('../src/seo/pyqMarkup');
 const PRIVATE = ['login', 'signup', 'forgot-pin', 'owner-login', 'super-admin', 'studio'];  // never in search (5 Dec: Google had listed them)
 const {site} = SEO;
-const PLAY = HUBS.play + '&utm_source=website&utm_medium=badge';
+const PLAY_STORE = process.env.REACT_APP_PLAY_STORE_URL || '';  // Phase 6: build configuration, empty = no app links
+const PLAY = PLAY_STORE ? PLAY_STORE + '&utm_source=website&utm_medium=badge' : '';
 const BTN = 'jeelive-button inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors h-9 px-4 py-2';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const abs = p => site.origin + (p === '/' ? '/' : p);
+const abs = p => SITE_ORIGIN + (p === '/' ? '/' : p);
 const ext = h => /^https?:/.test(h);
 const a = (to, text, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${esc(to)}"${ext(to) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${text}</a>`;
 const ld = (obj, p) => `<script type="application/ld+json" data-seo-path="${esc(p.path)}">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
@@ -33,10 +35,10 @@ const ld = (obj, p) => `<script type="application/ld+json" data-seo-path="${esc(
 function structured(p) {
   const out = [];
   if (p.path === '/') {
-    out.push({'@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: abs('/'), logo: site.origin + site.logo, sameAs: [HUBS.play]});
+    out.push({'@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: abs('/'), logo: SITE_ORIGIN + site.logo, ...(PLAY_STORE ? {sameAs: [PLAY_STORE]} : {})});
     out.push({'@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: abs('/'), inLanguage: 'en-IN'});
-    out.push({'@context': 'https://schema.org', '@type': 'MobileApplication', name: site.name, operatingSystem: 'ANDROID',
-      applicationCategory: 'EducationalApplication', url: HUBS.play, offers: {'@type': 'Offer', price: '0', priceCurrency: 'INR'}});
+    if (PLAY_STORE) out.push({'@context': 'https://schema.org', '@type': 'MobileApplication', name: site.name, operatingSystem: 'ANDROID',
+      applicationCategory: 'EducationalApplication', url: PLAY_STORE, offers: {'@type': 'Offer', price: '0', priceCurrency: 'INR'}});
   }
   if (p.crumbs && p.crumbs.length > 1) {
     out.push({'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: p.crumbs.map(([name, to], i) => ({
@@ -55,14 +57,14 @@ function structured(p) {
   if (p.contact) {   // the Contact page (6 Dec): who runs the site and how to reach them
     const c = p.contact;
     out.push({'@context': 'https://schema.org', '@type': 'ContactPage', name: p.title, url: abs(p.path)});
-    out.push({'@context': 'https://schema.org', '@type': 'Organization', name: site.name, legalName: c.company, url: abs('/'), logo: site.origin + site.logo,
+    out.push({'@context': 'https://schema.org', '@type': 'Organization', name: site.name, legalName: c.company, url: abs('/'), logo: SITE_ORIGIN + site.logo,
       email: c.email, contactPoint: {'@type': 'ContactPoint', email: c.email, contactType: 'customer support'}});
   }
   if (p.article) {
     const t = s => new Date(s * 1000).toISOString();
     out.push({'@context': 'https://schema.org', '@type': 'Article', headline: p.h1, description: p.description, inLanguage: 'en-IN',
-      mainEntityOfPage: abs(p.path), image: site.origin + site.image, author: {'@type': 'Organization', name: site.name, url: abs('/')},
-      publisher: {'@type': 'Organization', name: site.name, logo: {'@type': 'ImageObject', url: site.origin + site.logo}},
+      mainEntityOfPage: abs(p.path), image: SITE_ORIGIN + site.image, author: {'@type': 'Organization', name: site.name, url: abs('/')},
+      publisher: {'@type': 'Organization', name: site.name, logo: {'@type': 'ImageObject', url: SITE_ORIGIN + site.logo}},
       ...(p.article.published_at ? {datePublished: t(p.article.published_at)} : {}), ...(p.article.updated_at ? {dateModified: t(p.article.updated_at)} : {})});
   }
   if (p.ld) p.ld.forEach(o => out.push(o));   // PYQ pages: Quiz / ItemList (src/seo/pyqMarkup.js)
@@ -77,7 +79,7 @@ function head(p) {
     `<meta property="og:description" content="${esc(p.description)}"/>`,
     `<meta property="og:type" content="${p.article ? 'article' : 'website'}"/>`,
     `<meta property="og:url" content="${esc(url)}"/>`,
-    `<meta property="og:image" content="${esc(site.origin + site.image)}"/>`,
+    `<meta property="og:image" content="${esc(SITE_ORIGIN + site.image)}"/>`,
     `<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>`,
     `<meta property="og:image:alt" content="${esc(site.imageAlt)}"/>`,
     `<meta property="og:site_name" content="${esc(site.name)}"/>`,
@@ -85,7 +87,7 @@ function head(p) {
     `<meta name="twitter:card" content="summary_large_image"/>`,
     `<meta name="twitter:title" content="${esc(p.title)}"/>`,
     `<meta name="twitter:description" content="${esc(p.description)}"/>`,
-    `<meta name="twitter:image" content="${esc(site.origin + site.image)}"/>`,
+    `<meta name="twitter:image" content="${esc(SITE_ORIGIN + site.image)}"/>`,
     structured(p),
     p.katex ? '<link rel="stylesheet" href="/katex/katex.min.css"/>' : '',
   ].join('');
@@ -95,7 +97,7 @@ const crumbs = p => (p.crumbs && p.crumbs.length > 1
   ? `<nav class="seo-crumbs" aria-label="Breadcrumb"><ol>${p.crumbs.map(([n, to], i) => `<li>${i < p.crumbs.length - 1 ? a(to, esc(n)) : `<span aria-current="page">${esc(n)}</span>`}</li>`).join('')}</ol></nav>`
   : '');
 const hubs = p => `<ul class="seo-hubs">${HUBS.hubs.filter(([, to]) => to !== p.path).map(([n, to]) => `<li>${a(to, esc(n))}</li>`).join('')}</ul>`;
-const badge = `<a class="play-badge" href="${esc(PLAY)}" target="_blank" rel="noopener noreferrer"><img src="/brand/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" decoding="async"/></a>`;
+const badge = !PLAY ? '' : `<a class="play-badge" href="${esc(PLAY)}" target="_blank" rel="noopener noreferrer"><img src="/brand/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" decoding="async"/></a>`;
 
 // the same markup as src/features/SeoPage.js
 function shell(p) {
@@ -130,7 +132,7 @@ function plain(p) {
   const h = [crumbs(p), `<h1>${esc(p.h1)}</h1>`];
   (p.intro || []).forEach(t => h.push(`<p>${esc(t)}</p>`));
   (p.sections || []).forEach(s => h.push(`<section><h2>${esc(s.h2)}</h2><ul>${(s.items || []).map(it => `<li>${it.href ? a(it.href, esc(it.text)) : esc(it.text)}</li>`).join('')}</ul></section>`));
-  h.push(`<nav aria-label="Free practice">${hubs(p)}</nav><p>${a(PLAY, 'Get it on Google Play')}</p>`);
+  h.push(`<nav aria-label="Free practice">${hubs(p)}</nav>${PLAY ? `<p>${a(PLAY, 'Get it on Google Play')}</p>` : ''}`);
   return `<div class="seo-static" data-seo-static="${esc(p.path)}">${h.join('')}</div>`;
 }
 
@@ -264,6 +266,8 @@ async function main() {
     n += 1;
   }
   fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), sitemap(new Date().toISOString().slice(0, 10), pages));
+  // robots.txt names this build's own sitemaps (public/robots.txt has no host: the address comes from REACT_APP_BACKEND_URL)
+  if (SITE_ORIGIN) fs.writeFileSync(path.join(BUILD, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_ORIGIN}/sitemap.xml\nSitemap: ${SITE_ORIGIN}/api/guides/sitemap.xml\n`);
   // sign-in and owner screens: the plain app shell with noindex in the HTML itself (robots.txt lets crawlers in to read it)
   const shell = base.replace('</head>', () => '<meta name="robots" content="noindex, nofollow"/></head>');
   for (const p of PRIVATE) {

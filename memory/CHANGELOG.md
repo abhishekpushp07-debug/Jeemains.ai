@@ -1,3 +1,24 @@
+# NeetLive.ai change log (this project). Taken from JeeLive up to 2026-12-09 (commit 7788ed84).
+Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (content, brand, config, pod). Entries below the NeetLive blocks are JeeLive history.
+
+## 2026-12-09 NeetLive Phase 3 (G0 part 3): isolated suite baseline II, engines. No app code changed
+- LOCAL test tooling: run_suites.py idle cap (no output for 180 s → kill; iter136-style hangs cost 3 min, not 15), dead-DB kinds for pure scripts; a6_index phase/engine columns; build_ledger judged not-run rows. (MACHINE candidate: the idle cap.)
+- LOCAL memory: suite_ledger.csv now 596 A6 rows + 18 legacy (A6: PASS 167, FAIL 63 = 32 stale/harness + 29 need content + 2 environment, SKIP 353, OBSOLETE 13; 0 proven defects); NEEDS_CONTENT.md (37 suites → NeetLive phase); FIX_LIST sandbox-bypass leads L1–L5 (Score 200 + Matched open owner PDFs with fitz in the API process; MACHINE: same code in JeeLive).
+- Suite side effects reverted: 34 docs/app_reply_v7/samples/*.json restored from git (copies /root/p2/evidence_p3/).
+
+## 2026-12-09 NeetLive Phase 2 (G0 part 2): isolated suite baseline I, exam core. No app code changed
+- LOCAL test tooling: scripts/neetlive/a6_index.py (A6 → exam-core scope, rule in code), run_suites.py (one suite at a time through /root/p2/solo.sh, real-DB count guard, AI key stubbed, log tails in memory/neetlive/logs/), build_ledger.py, fail_digest.py. (MACHINE candidate: the driver + ledger would help JeeLive's regression too.)
+- LOCAL memory: neetlive/suite_ledger.csv (140 rows: PASS 43, FAIL 23, SKIP 61, OBSOLETE 13), FIX_LIST.md (0 defects; iter134 reclassed stale after iteration_347; C1–C3), PENDING_OWNER X1 resolved (the cron host is this project), needs-content list.
+- Found: pytest.ini's `-n 2` makes suites with a fixed DB name collide (iter144 10/81 → 81/81 with -n0). MACHINE note for JeeLive: run pytest suites with -n0 (its own runners already do).
+
+## 2026-12-09 NeetLive Phase 1 (G0 part 1): boot + safety baseline. No change under backend/tejas, backend/server.py, frontend/src
+- LOCAL pod: backend requirements installed (PyMuPDF 1.27.1 …; emergentintegrations 0.2.2 + litellm 1.80.0 already present, their pinned URL wheel makes `pip install -r` fail with ResolutionImpossible, so the rest was installed without those 2 lines); 45 system_deps installed (libreoffice, tesseract, potrace …); frontend node_modules verified (yarn up-to-date).
+- LOCAL backend/.env (preview): JEELIVE_APP_API, RAPID_FIRE_RETURN_URLS, JEELIVE_SITE_URL values emptied (names kept); WEBHOOK_CRON_SECRET rotated to a new random value (ruling R1; the platform-rendered crons post it to a foreign preview host). Proof: cron 401 without/old, 200 new.
+- LOCAL frontend/public/index.html: removed the JLive Command SDK line (ruling R2): `<script>!function(w,d){…s.src="https://tribeapp.pro/api/sdk/v1/jl.js"…}(window,document);jl.init("pk_fNOw…",{endpoint:"https://tribeapp.pro"});</script>`. It sent every NeetLive page view to JeeLive's collector. Phase 6/7 brings it back only from configuration with NeetLive's own key (empty = no SDK). track.js/auth.js guard `window.jl &&`, so nothing breaks. Proof: walk 0 tribeapp requests, no new console errors.
+- LOCAL test tooling: scripts/neetlive/solo.sh (installed at /root/p2/solo.sh), one suite at a time, a second start waits for the lock. (MACHINE candidate: JeeLive's lock refuses instead of waiting.)
+- LOCAL memory: NEETLIVE_GATES.md (G0 entry), neetlive/{P01_READING,DECISIONS,PENDING_OWNER}.md, neetlive/g0_shots/, test_credentials.md.
+
+
 ## 2026-12-09 (later): NeetLive.ai build guide (docs only; no app code changed, nothing deployed)
 - /app/docs/neetlive/: README (start here, the gates at a glance, the first message for the new agent), 01_RESULT (definition of done),
   02_MACHINE_MAP, 03_SUPER_ADMIN (27 screens with pictures + 35-line parity table), 04_STUDENT_SIDE (pictures, 25-line checklist),
@@ -1024,3 +1045,41 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - One owner screen listing every removed match, whole question and whole paper with "Wapas lo"; read-only GET
   /api/admin/matched/bank-removed. Tests: bank_removed_iso1208 12/12, ui_bank_removed1208 20/20, regressions green.
 
+
+## 2026-12-09 — NeetLive Phase 4 (G0 closed)
+- Test tools only (scripts/neetlive): run_suites.py runner kind; bridge_run.sh, before_pictures.py, speed_api.py, speed_page.py. No application code changed.
+- Memory: before_pictures/ (166 + index.csv + a11y_baseline.csv), SPEED_BASELINE.md, FIX_LIST leads C1–C5/L1–L5, ledger 258 rows updated, G0 Phase 4 block.
+- Environment: Playwright WebKit + Chromium reinstalled in /pw-browsers.
+
+## 2026-12-09 — NeetLive Phase 5 (configuration map, G1 part 1)
+- MACHINE `backend/tejas/required_config.py` (new) + `backend/server.py` (2 lines after load_dotenv): a required setting (MONGO_URL, DB_NAME, JWT_SECRET, WEBHOOK_CRON_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, FRONTEND_URL) missing or empty → one line "START REFUSED: required setting X is missing or empty", exit 1. Test: test_p5_config_failclosed_isolated.py::test_required_* (red 8/8 before, green after).
+- MACHINE `backend/tejas/app_connect.py` `_call`: empty JEELIVE_APP_API → 503 with the existing BUSY text, no request. Test: ::test_app_server_off (red 5/5, green).
+- MACHINE `backend/tejas/rapid_fire_link.py` `_push`: empty JEELIVE_APP_API → return, no request. Test: ::test_rapid_fire_signout_push_off (red, green).
+- MACHINE `frontend/src/components/mission/missionApi.js` `linkOf`: share-text fallback `https://jeelive.ai` → this site's own origin. Test: missionApi.test.js (red, green).
+- MACHINE `backend/tools/set_owner_password.py`: load_dotenv without override (platform values win). Test: ::test_no_dotenv_override (red, green).
+- LOCAL preview: JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD new values (one .env line each, never printed); the preview owner record moved to the new email + new password hash, its 11 open sessions revoked; test_credentials.md updated.
+- Memory: CONFIG_MAP.md (53 names), PENDING_OWNER live-slot names, FIX_LIST C4 → Phase 24/49. Tools: scripts/neetlive/config_scan.py, config_map.py, secret_count.py.
+
+## 2026-12-09 — NeetLive Phase 6 (addresses in code, G1 part 2)
+- MACHINE `backend/tejas/site.py` (new): own origin/host from FRONTEND_URL.
+- MACHINE `backend/tejas/jl_track.py`: collector `tribeapp.pro` constant → `JLIVE_COLLECTOR_URL` (empty = no events). Test: test_p6::test_collector_off_even_with_key (red→green); jl_track242 / jl_adv_t1_243 set the collector in test env.
+- MACHINE `backend/tejas/seo_indexnow.py`: fixed `jeelive.ai` site + "any *.emergent.host is live" → `INDEXNOW_SITE_URL` (empty = off; sends only when FRONTEND_URL is that site). KEY left for Phase 9. Test: test_p6::test_indexnow_* (red→green); seo_indexnow_api adapted.
+- MACHINE `backend/tejas/guides.py`: sitemap origin `jeelive.ai` → site.origin(). Test: test_p6::test_guides_links_use_own_host; guides_iso adapted.
+- MACHINE `backend/tejas/test_pass.py`, `analysis_pdf.py`: host in the test-pass message and the share image → site.host(). Test: ledger scan (test_p6::test_ledger_no_open_rows).
+- MACHINE `backend/tools/own_host.py` (new) + guard in `load_live.py`, `live_owner.py`, `build_pin_app_handoff.py`: refuse any target but this site's own host / localhost, one line, nothing sent. Test: test_p6::test_live_tools_refuse_foreign_host ×3 + allows own host (red: module missing).
+- MACHINE frontend `src/seo/origin.js` (new) used by `seo/Head.js`, `seo/pyqMarkup.js`, `scripts/prerender.js`; `seo/pages.json` origin key removed; prerender writes build/robots.txt with own sitemaps; `public/robots.txt` Sitemap lines removed. Test: origin.test.js (red→green), build scan.
+- MACHINE frontend `src/lib/appLinks.js` (new): Play Store / Rapid Fire arena from REACT_APP_PLAY_STORE_URL / REACT_APP_RAPID_FIRE_ARENA_URL (empty in frontend/.env): rapidFire.js marks inert, no preconnect; RapidFireCard + Results button hidden; App-first off; BottomTabs glimpse off. Test: rapidFire.test.js (red→green).
+- MACHINE frontend `missionApi.js` SITE and `AdminStudents.js` test-pass chip host → window.location.host.
+- MACHINE `frontend/craco.config.js`: dev server answers 404 for /downloads/*.
+- LOCAL `frontend/public/index.html`: JeeLive Google Search Console verification tag removed (NeetLive's comes from the owner).
+- LOCAL `frontend/public/downloads/` (JeeLive app packets) moved to `docs/jeelive_archive/downloads/` (not served).
+- Tools/memory: scripts/neetlive/host_ledger.py, bundle_scan.py; HOST_LEDGER.csv; CONFIG_MAP 57 names.
+- (Phase 6 fix after iteration_351) MACHINE `src/seo/hubs.json` play key removed; `components/PlayBadge.js` + `scripts/prerender.js` use REACT_APP_PLAY_STORE_URL (empty → no badge, no Organization.sameAs, no MobileApplication); `components/AppFirst.js` guards window.location.replace / link capture when PLAY_STORE is empty. Test: rapidFire.test.js second case (red with the old hubs/PlayBadge, green now).
+- (Phase 6 fix) LOCAL `frontend/public/.well-known/assetlinks.json` (JeeLive Android package + fingerprint) moved to docs/jeelive_archive/well-known/. host_ledger/bundle_scan also look for `jeelivemobile`.
+
+## 2026-12-09 — NeetLive Phase 7 (outside connections answer "not available", G1 part 3)
+- MACHINE `backend/tejas/app_connect.py` `_call`: total wait capped at OUTSIDE_SECONDS = 1.5 s (asyncio.wait_for) → 503 try-again (existing Hinglish BUSY text); explicit longer timeouts (PDF download, 30 s) unchanged. Test: test_p7::test_black_hole_app_server_503_within_2s (red: 15 061 ms worst → green 1 543 ms).
+- MACHINE `backend/tejas/rapid_fire_link.py`: `_DoorRoute` — /rapid-fire/connect, /exchange, /check answer 503 "Rapid Fire is not available right now." while RAPID_FIRE_RETURN_URLS or JEELIVE_APP_API is empty (before any body check). Test: test_p7::test_rapid_fire_doors_not_available (red 400/403 → green); test_p5 rapid case now expects 503; rapid_fire_link_api adapted to the configured case (50/0).
+- MACHINE frontend `src/lib/rapidFire.js` RAPID_ON (address set for this device); `components/BottomTabs.js` RapidFireMark → null while Off (bottom QUIZ orb + header mark hidden); `components/home/HomeParts.js` "rapid fire" item hidden. Test: rapidFire.test.js third case (red with the old BottomTabs, green).
+- Memory: SWITCH_LEDGER.md (scripts/neetlive/switch_ledger.py), PAID_AI_AUDIT.md; tests test_p7_outside_isolated.py, test_p7_journey_isolated.py; walk scripts/neetlive/p7_walk.py.
+- (Phase 7 fix after iteration_353) MACHINE `components/BottomTabs.js`: 4 equal columns while RAPID_ON is false (no empty 5th slot; inline style, CSS untouched). MACHINE `components/mission/missionApi.js`: Mission SEGMENTS / POINTS / share text drop the Rapid Fire tile while Off. Test: rapidFire.test.js fourth case (red with the tile, green).

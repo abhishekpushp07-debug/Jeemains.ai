@@ -1,0 +1,132 @@
+{
+ "backend/test_actual_75_questions.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "needs JeeLive source PDFs in /app/sources (not in this project; NeetLive never copies JeeLive content): \"Source PDFs not found\""
+ },
+ "backend/test_core.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "0/7: FileNotFoundError /app/sources/questions.pdf (JeeLive source PDF, not in this project)"
+ },
+ "backend/tests/library_aits_iso180.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "124/125: date-bound fixture expects 2026-12-09 to be a future series day; on 9 Dec it has opened, and fill only takes days with now < opens_at (tejas/live_series.py:427) -> got 12-10, 12-12"
+ },
+ "backend/tests/prof_save176.py": {
+  "status": "PASS",
+  "class": "none",
+  "reason": "profiler run (no checks by design): exit 0, cpu_ms_per_save 3.14"
+ },
+ "backend/tests/bench_scale176.py": {
+  "status": "PASS",
+  "class": "none",
+  "reason": "benchmark (no checks by design): exit 0, start_ok 1000, resume_same_attempt 200, answers_mismatch_attempts 0, db_dropped true"
+ },
+ "backend/tests/question_names256.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "FileNotFoundError /root/pdfengine/aits/a.pdf: JeeLive's AITS book PDF kept outside the repo on JeeLive's pod; not in this project (never copied)"
+ },
+ "backend/tests/question_names_edge258.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "same as question_names256: /root/pdfengine/aits/a.pdf (JeeLive AITS PDF) not in this project"
+ },
+ "backend/tests/test_iter116_jee_attempt_flow_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "0/7: needs a running bridge on 127.0.0.1:8765 (ConnectionRefused; no runner script starts it); Phase 4 walk harness"
+ },
+ "backend/tests/test_iter118_auth_cors_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "71/75 (-n0): stale expectations: staff message now Hinglish \"Staff email ya password galat hai\" (test wants \"incorrect\"), phone signup now needs confirm_pin (request_contracts.py:140 -> 422); 1 check (reviewer 403) unproven -> FIX_LIST C2"
+ },
+ "backend/tests/test_iter119_denied_headers.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "17/18 (-n0): phone sign-up body lacks confirm_pin -> 422 contract (request_contracts.py:140-148)"
+ },
+ "backend/tests/test_iter134_canonical_faults_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "16/24 (-n0, same in -n2): 7 of 8 failures are XPASS(strict): xfail(strict=True) 'FAULT: ...' markers (tests:166-172) now pass because those faults (app-clock premature seal x5, render_crop SHA, limiter DuplicateKey) were fixed -> stale markers; 8th: len(PackEntry) at :283, PackEntry has .count not __len__ (tejas/papers.py:25-27) = stale API"
+ },
+ "backend/tests/test_iter135_canonical_regression_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "25/28 (-n0): JeeLive record hc900/PHASE10_OLD_SUITES.md: phone payload changed (422); login race answers 503 + Retry-After (JeeLive P2 finding -> FIX_LIST C1)"
+ },
+ "backend/tests/test_iter135_hardening_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "18/22 (-n0): JeeLive record PHASE10_OLD_SUITES.md: status header has more fields (additive), assets test patches old tejas_core.crop_png, drain claims 18 not 16, fixture exam not shown -> 404"
+ },
+ "backend/tests/test_iter136_db_clock_release_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "14/23 + process never exits (timeout 900 s, both -n2 and -n0): JeeLive record PHASE10_OLD_SUITES.md: live score now shown at once (embargo tests stale), fixture exam not shown -> 404; hang after last test = harness"
+ },
+ "backend/tests/test_iter137_db_window_matrix_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "6/28 (-n0): JeeLive record PHASE10_OLD_SUITES.md: fixture exam is not \"shown\" -> 404 \"This exam is not available\" on exam navigation"
+ },
+ "backend/tests/test_iter141_preflight_api_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "2/13 (-n0): preflight source-proof was removed on purpose in commit e2d3c32d (16 Nov 2026); preflight is a connection check now (tejas/attempts.py:207-238)"
+ },
+ "backend/tests/test_iter154_pin_auth_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "16/27 (-n0): sign-in now counts wrong PINs only, 10 per number / 15 min (tejas/phone.py:146-151); sign-up needs confirm_pin; tests expect 5-try 429 and count-before-verify"
+ },
+ "backend/tests/test_iter155_pin_retest_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "9/12 (-n0): expects 429 at the 6th wrong PIN; limit is 10 now (phone.py:150, message \"N tries left\")"
+ },
+ "backend/tests/test_iter156_pin_hour_budget_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "3/15 (-n0): hour budget + count-before-verify design replaced by wrong-PIN-only counting (phone.py:146-151); \"fail closed on increment\" no longer applies to a correct PIN"
+ },
+ "backend/tests/test_iter161_owner_pin_reset_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "9/11 (-n0): profile shape gained fields; wrong-PIN lockout limit 10 (phone.py:150) not the old one"
+ },
+ "backend/tests/test_iter177_t1_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "43/44: preflight no longer checks source refs (removed in commit e2d3c32d, 16 Nov); bad file_id passes preflight by design"
+ },
+ "backend/tests/test_start_window177_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "2 checks then AttributeError: tejas.live_window.score_sealed no longer exists (live score shown at once, JeeLive record PHASE10_OLD_SUITES.md line 34)"
+ },
+ "backend/tests/bench_iter163_perf_baseline.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "1/3 (-n0): API answers are wrapped in the {data,error,meta} envelope now (KeyError papers / None.get)"
+ },
+ "backend/tests/test_iter145_load.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "3/5 (-n0): \"cold proof once per paper\" measures the preflight source proof removed in e2d3c32d; grade-durability count expectation of that era"
+ },
+ "backend/tests/test_iter144_student_reset.py": {
+  "status": "PASS",
+  "class": "none",
+  "reason": "81/81 in the serial run (-n0, as JeeLive's runners). First run with pytest.ini -n 2: 10/81, both workers share the fixed DB tejas_isolated_reset144 (\"Database changed during backup\") = environment, fixed by -n0"
+ },
+ "backend/tests/test_iter139_pyq_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "11/12 (-n0): expired-attempt result read expects a summary at once; results of an expired attempt are graded in the background now (submit answers 202 + Location until grading is ready, tejas/attempts.py:622-624) -> summary None at tests/test_iter139_pyq_isolated.py:364 (inferred; FIX_LIST C3)"
+ }
+}

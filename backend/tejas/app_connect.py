@@ -6,6 +6,7 @@ All college data and every Rank answer, Mission count and Dream list live on the
   an app-server refusal becomes a 503 "try again" and never signs the student out of the website;
 - GET /api/dream first sends the student's released full mocks from this website, so the meter measures them too.
 """
+import asyncio
 import hashlib
 import os
 import re
@@ -48,6 +49,7 @@ _static: dict = {}
 _grants: OrderedDict = OrderedDict()
 _sent_mocks: OrderedDict = OrderedDict()
 MOCK_RECHECK, MOCK_RESEND = 30, 600
+OUTSIDE_SECONDS = 1.5  # NeetLive Phase 7: a relay waits at most this long in total (reply ≤ 2 s), then answers 503 try-again
 
 
 class PassThrough(BaseModel):
@@ -74,10 +76,12 @@ async def _call(method: str, path: str, *, content: Optional[bytes] = None, json
     headers = {"Content-Type": "application/json"} if content is not None else {}
     if token:
         headers["Authorization"] = f"Bearer {token}"
+    if not APP_API:  # no app server configured: "not available", never a request
+        raise HTTPException(503, busy, headers={"Retry-After": "5", **NO_STORE})
     try:
-        res = await http().request(method, APP_API + path, content=content, json=json, headers=headers,
-                                   **({"timeout": timeout} if timeout else {}))
-    except httpx.HTTPError as exc:
+        res = await asyncio.wait_for(http().request(method, APP_API + path, content=content, json=json, headers=headers,
+                                                    **({"timeout": timeout} if timeout else {})), timeout or OUTSIDE_SECONDS)
+    except (httpx.HTTPError, asyncio.TimeoutError) as exc:
         raise HTTPException(503, busy, headers={"Retry-After": "5", **NO_STORE}) from exc
     if res.status_code >= 500:
         raise HTTPException(503, busy, headers={"Retry-After": res.headers.get("retry-after", "5"), **NO_STORE})

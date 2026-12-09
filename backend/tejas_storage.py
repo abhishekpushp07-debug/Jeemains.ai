@@ -154,13 +154,20 @@ def init_storage(force=False):
 _quick = threading.local()
 
 
+STORAGE_ROOT = os.environ.get('STORAGE_ROOT', '').strip().strip('/')  # this site's own root in Emergent storage (NeetLive: neetlive); unset = none
+
+
+def _rooted(path):
+    return path if not STORAGE_ROOT or path.startswith(STORAGE_ROOT + '/') else f'{STORAGE_ROOT}/{path}'
+
+
 def request(method, path, data=None, content_type=None):
     """Emergent storage. A hiccup (5xx) is retried with growing waits instead of failing on the first try."""
     tries = 2 if getattr(_quick, 'on', False) else 4   # the health check gives up quickly
     for attempt in range(tries):
         last = attempt == tries - 1
         try:
-            r = _session().request(method, URL + "/objects/" + path, headers={"X-Storage-Key": init_storage(), "Content-Type": content_type or "application/octet-stream"},
+            r = _session().request(method, URL + "/objects/" + _rooted(path), headers={"X-Storage-Key": init_storage(), "Content-Type": content_type or "application/octet-stream"},
                                    data=data, timeout=120)
         except (requests.RequestException, StorageError):
             if last:

@@ -4,7 +4,7 @@
 const katex = require('katex');
 const CONTACT = ((require('./pages.json').pages || []).find(x => x.path === '/contact') || {}).contact || {};
 
-const ORIGIN = 'https://jeelive.ai';
+const {SITE_ORIGIN: ORIGIN} = require('./origin');
 // groups: 1 year or paper, 3 /q<n>; 4 subject, 5 chapter (pocket 7: /jee-main/pyq/physics, /jee-main/pyq/physics/<chapter>)
 const PYQ = /^\/jee-main\/pyq\/(?:(20\d\d|20\d\d-(jan|apr)-\d{2}-shift-[12])(\/q\d{1,2})?|(physics|chemistry|mathematics)(?:\/([a-z0-9-]{1,80}))?)$/;
 const SUBJECTS = ['Physics', 'Chemistry', 'Mathematics'];
@@ -200,7 +200,7 @@ function printOf(p) {
     + (q.solution.steps.length ? `<ol class="pp-steps">${q.solution.steps.map(x => `<li>${x.title ? `<b>${esc(x.title)}.</b> ` : ''}${math(x.work)}</li>`).join('')}</ol>`
       : (q.solution.own ? `<div>${math(q.solution.own)}</div>` : '') + (q.pictures.s ? `<img src="${picture(p, q.n, 's')}" alt="${esc(`Solution of question ${q.n}`)}"/>` : '')) + '</section>').join('');
   return `<header class="pp-head"><h1>${esc(`${p.name}: questions, answers and solutions`)}</h1>`
-    + `<p>${esc(`${p.questions.length} of the paper's ${p.total} questions · jeelive.ai${paperPath(p)}`)}</p></header>${items}`;
+    + `<p>${esc(`${p.questions.length} of the paper's ${p.total} questions · ${ORIGIN.replace(/^https?:\/\//, '')}${paperPath(p)}`)}</p></header>${items}`;
 }
 
 module.exports = {ORIGIN, PYQ, pagesOf, subjectPagesOf, printOf, math, plain};

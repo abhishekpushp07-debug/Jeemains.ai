@@ -1,0 +1,23 @@
+{
+  "summary": "Phase 7 RETEST after iteration_353: every requested item PASSES. (1) JRN-73 bottom bar: TEST student 6000000921 signed in (POST /api/auth/phone 200, /api/auth/me 200). At 340 the computed grid is '85px 85px 85px 85px' with tabs home 0/85, rank 85/85, my-tests 170/85, mission 255/85 (left/width), ending at 340 = nav width, so there is no gap. At 390 the grid is '97.5px x4' with tabs at 0, 97.5, 195 and 292.5, each 97.5 wide, ending at 390. At 768 the bottom bar is display:none by design (the CSS shows it only at max-width 767px), and the header nav shows Home/Rank/My Tests/Mission instead. (2) Rapid Fire/QUIZ entries: 0 elements matching [data-testid*=rapid], [data-testid*=quiz], .rapid-fire-mark, .rf-card, .quiz-orb or .bottom-tab-rapid, and 0 text hits for 'Rapid Fire', 'QUIZ' or 'competitive game'. This held on /, /home, /series/all-india-jee, /profile (My Tests) and /mission at both 390 and 1440, and on the signed-out landing page at 390. (3) /mission at 390 and 1440: the card has 3 tiles (PYQ DNA, Target 200+, Rank + College) and the points list has 5 items (free, DNA, Target, Rank+College, Aage aur bhi), with no Rapid Fire. The real share caption was captured by stubbing navigator.share when mission-share-top was clicked, so nothing was sent. It has 7 lines and no Rapid Fire line: DNA, Target, Rank+College, then the link to the preview origin. (4) Regression: jest 3 suites / 6 tests passed. test_p7_outside_isolated.py 7 passed in 15.95 s via solo.sh. (5) Desktop 1440 header compared with before_pictures/home__1440__light.jpg: the logo, Home/Rank/My Tests/Mission positions, theme toggle and profile button are in the same places, and the rest of the Home page is the same. The only difference is that the QUIZ orb is gone, so the nav pill now ends at about x=645 instead of about x=702. The greeting text changes with the time of day and the user's name.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/mission card (390 and 1440)", "issues": ["With the Rapid Fire tile removed, the 2-column tile grid has 3 tiles, so 'Rank + College' sits alone on row 2 with an empty cell beside it. This is cosmetic and optional: span it across both columns or centre it."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_p7_outside_isolated.py", "/app/test_reports/pytest/p7_outside_354.xml", "/app/frontend/src/lib/rapidFire.test.js"],
+  "action_items": ["Optional: lay out the 3 remaining Mission card tiles evenly while Rapid Fire is Off"],
+  "critical_code_review_comments": [
+    "BottomTabs uses an inline gridTemplateColumns override when !RAPID_ON, while app-theme.css still hard-codes repeat(5,...). This works, but moving the column count into the CSS (a modifier class) would be cleaner.",
+    "The Mission caption and card still say 'JEELIVE.AI ... JEE Main, BITSAT & COMEDK' and 'har JEE student'. These are the brand words accepted under G2 and are out of scope here; noted for the later brand phase."
+  ],
+  "updated_files": ["/app/test_reports/iteration_354.json"],
+  "success_rate": {"backend": "100% (7/7 p7 isolated)", "frontend": "100% (all retest items + jest 6/6)"},
+  "seed_data_creation": "None. Used the existing TEST student 6000000921. No records created, no share sent (navigator.share stubbed), no JeeLive host contacted, no secrets printed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "JRN-73 is now fixed. The bottom bar shows 4 columns at <=767px. At 768 and above the bottom bar is hidden by design and the header nav is used. Mission SEGMENTS/POINTS are filtered by shown() and the caption Rapid Fire line depends on RAPID_ON. The rank PDF 30 s relay is the documented exception from iteration_353."
+}

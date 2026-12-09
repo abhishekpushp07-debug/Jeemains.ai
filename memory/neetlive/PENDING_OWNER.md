@@ -1,0 +1,56 @@
+# NeetLive.ai: waiting for the owner (or the platform)
+
+None of these stop work. Safe default in brackets until decided.
+
+## Owner decides
+| # | Item | Why it's needed | Safe default now |
+|---|---|---|---|
+| P1 | Domain + DNS (neetlive.ai) | FRONTEND_URL, CORS_ORIGINS, share links, sitemap, Search Console | preview URL |
+| P2 | Play Store package name + listing | App-first, Rapid Fire links, app connection | App-first Off |
+| P3 | All India NEET Test Series dates | G6 series schedule | none scheduled |
+| P4 | Tagline under the logo | G2 brand | none |
+| P5 | SVG logo | G2 brand (PNG uploads exist) | PNG logo |
+| P6 | Score 650 series names | G7 | working names |
+| P7 | Own Supabase / Upstash / CDN / scaled MongoDB accounts | G11 storage + cache + scale | Emergent storage, MongoDB-fallback cache, no CDN (measured Phase 1) |
+| P8 | Live-slot secret values re-entered for NeetLive (JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, WEBHOOK_CRON_SECRET, FRONTEND_URL; live slots still hold the copied values) | production must not run on JeeLive's values | no deploy until done |
+| P9 | Contact email | footer, privacy, support | none shown |
+| P10 | NEET rank / college data (from the app team) | G9 Rank, Dream, Mission | blank app address → 503 "try again" (measured Phase 1) |
+| P11 | The owner's NEET content files | G4 upload | empty Library |
+
+## Platform items (orchestrator asks Emergent support)
+| # | Item | Found | Status |
+|---|---|---|---|
+| X1 | Webhook crons post to `https://2801d880-dd4f-47b1-b3f1-aa522becb9c4.preview.emergentagent.com/api/cron/{maintenance,indexnow}` | RESOLVED 9 Dec (Phase 2, measured): that host is this project's own alias. Scheduled runs at 08:30 / 08:45 / 09:00 / 09:15 / 09:30 UTC (`tejas-maintenance-…`) and 09:07 (indexnow) land in this project's `tejas_cron_receipts`, accepted with the rotated secret that exists only in this pod's .env; webhook-cron.log http=502 → 200. The early 502s were from before 08:25, while this backend was down on the missing fitz module | closed, no JeeLive cord |
+
+## Needs content
+Full list (37 suites, content kind → NeetLive phase): memory/neetlive/NEEDS_CONTENT.md (Phase 3). Each comes back when the owner uploads NEET content of that kind (P11) or Phase 4 gives it a synthetic fixture.
+
+## Parked for later phases (recorded, not changed in Phase 1)
+- Phase 5 (G1): rotate JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD (preview values copied from JeeLive); code addresses `tribeapp.pro` (backend `tejas/jl_track.py:9` COLLECTOR, off while JLIVE_TRACKING_SECRET_KEY is empty), `jeelive.ai`, `jeelive-mobile.emergent.host`.
+- Phase 6: `frontend/public/robots.txt` lines 3-4 (`Sitemap: https://jeelive.ai/...`), IndexNow key file `frontend/public/a32d1aaef965f4a45233cd0c11928cf1.txt`, `frontend/public/downloads/**` (JeeLive app-team packs, 40+ files with jeelive words/links; static, fire no request), JLive Command SDK back only from config with NeetLive's own key.
+- Phase 6 / 11 (index.html, recorded not changed): `<meta name="google-site-verification" content="7tcj…">` (JeeLive's Search Console tag, line 6), icons `brand/jeelive-crimson-icon.png` (lines 11-12), description "JEELIVE.AI: 100% free student practice for JEE Main, BITSAT and COMEDK…" (line 13), `<title>JEELIVE.AI — 100% Free Exam Practice</title>` (line 27).
+- Every screen still says Jeelive.ai / JEE (G2 brand, G3 exam) — expected at G0.
+
+## Phase 4 (no question to the owner; recorded)
+- Platform note: Playwright browsers live in /pw-browsers (outside /app,/root) and can vanish on pod restart; reinstall with `PLAYWRIGHT_BROWSERS_PATH=/pw-browsers python3 -m playwright install webkit chromium` before walks.
+- Lead C4 (iPad option tap in ios_journeys walk): root cause not yet proven → player phase re-walk on NEET screens. /rank back/Home-link walk checks = stale walk (harness).
+- 161 JeeLive one-off walks have no runner; they come back only when a NEET phase rewrites that screen's walk.
+
+## Phase 5 — live-slot names the owner must enter for NeetLive (names only, never values; platform secret screen)
+- Required at live (server refuses to start without them): `JWT_SECRET` (new random, never JeeLive's), `ADMIN_EMAIL`, `ADMIN_PASSWORD` (owner's NeetLive staff login, 20+ mixed characters), `WEBHOOK_CRON_SECRET` (new random), `FRONTEND_URL` (owner's NeetLive domain, OWNER DECIDES the domain).
+- Platform-set at live: `MONGO_URL`, `DB_NAME`, `REACT_APP_BACKEND_URL`, `CORS_ORIGINS` (NeetLive domain + preview), `EMERGENT_LLM_KEY`, `INTEGRATION_PROXY_URL`.
+- Optional (empty = feature off, "not available"): `JEELIVE_APP_API` + `APP_SERVER_KEY` (NeetLive app server), `JEELIVE_SITE_URL`, `JEELIVE_SHARE_LINK_BASE`, `RAPID_FIRE_RETURN_URLS`, `SUPABASE_URL` / `SUPABASE_SECRET_KEY` / `SUPABASE_BUCKET`, `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`, `MEDIA_CDN_URL`, `JLIVE_TRACKING_SECRET_KEY`, `CEO_DASHBOARD_KEY`, `WEBSITE_CEO_TOKEN`, `CEO_EXCLUDE_PHONES`.
+- Any live value copied from JeeLive must be replaced, not kept (same list).
+- Note: scheduled cron runs in /var/log/webhook-cron.log now answer 200 (12:07); the Phase 1 wrong-host item stays open until the platform confirms the host.
+
+## Phase 6 (recorded, no question)
+- New live-slot names (empty = off): `JLIVE_COLLECTOR_URL`, `INDEXNOW_SITE_URL` (NeetLive's domain, with Phase 9's own IndexNow key), frontend build `REACT_APP_PLAY_STORE_URL`, `REACT_APP_RAPID_FIRE_ARENA_URL` (NeetLive's app / arena, if any).
+- ~~Rapid Fire marks visible but inert~~ CLOSED (root ruling, Phase 7 decision 1): every QUIZ / Rapid Fire entry is hidden while Rapid Fire is Off or its address is empty (Phase 7).
+- NeetLive Google Search Console verification tag: owner provides at launch (JeeLive's removed).
+- /downloads/* answers 404 on the preview dev server; on the production host the SPA shell may answer instead (packet files are gone either way) — re-check after the first NeetLive deploy.
+- Old secrets folder /root/p2/old_secrets: delete in Phase 10's record pocket (root ruling).
+- Phase 6 fix: the 'Get it on Google Play' badge (landing, footer, SEO pages) is hidden while REACT_APP_PLAY_STORE_URL is empty; NeetLive's own Android package + assetlinks.json come with a NeetLive app (if any).
+
+## Phase 7 (recorded, no question)
+- IndexNow key file `frontend/public/a32d1aaef965f4a45233cd0c11928cf1.txt` (JeeLive's key-verification file) still served, by root ruling (Phase 9 replaces it); IndexNow itself sends nothing while INDEXNOW_SITE_URL is empty.
+- Rank / Dream / Mission with the app server Off: Rank tools and Dream show their calm empty state, Mission works without counts; no crash, no blank (preview walk 340/390/1440). A NeetLive app server (if any) is the owner's choice.

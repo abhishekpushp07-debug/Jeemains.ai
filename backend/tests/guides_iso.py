@@ -105,7 +105,8 @@ async def main():
     r = await anon.get('/api/guides?full=true'); d = data(r)
     check('full list carries blocks + practice for the build', d['items'][0]['blocks'] == g['blocks'] and d['items'][0]['practice'] == g['practice'], d)
     r = await anon.get('/api/guides/sitemap.xml')
-    check('sitemap lists /guides and the guide', f'https://jeelive.ai/guides/{SA}</loc>' in r.text and 'https://jeelive.ai/guides</loc>' in r.text and '<lastmod>' in r.text, r.text)
+    OWN_T = __import__('tejas.site', fromlist=['origin']).origin()  # NeetLive Phase 6: own host from FRONTEND_URL
+    check('sitemap lists /guides and the guide', f'{OWN_T}/guides/{SA}</loc>' in r.text and f'{OWN_T}/guides</loc>' in r.text and '<lastmod>' in r.text, r.text)
 
     r = await own.post('/api/admin/guides', json={'text': B, 'publish': True}); d = data(r)
     check('publish-on-save', r.status_code == 200 and d['slug'] == SB and d['status'] == 'published', r.text)

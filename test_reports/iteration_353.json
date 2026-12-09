@@ -1,0 +1,37 @@
+{
+  "summary": "NeetLive Phase 7 (G1 part 3) check. 9 of 10 journeys PASS. JRN-73 FAILS on one part: the bottom bar keeps an empty 5th slot. Results by journey: JRN-70/71/74/77/78/80 test_p7_outside_isolated 7 passed. WORST_MS was rank/meta 1543, rank/estimate 1507, dream 1504, dream/mocks 1508, dream/cheered 1508, mission/me 1504, all at or under 2000. The black-hole test is a real TCP listener on 127.0.0.1. It accepts connections, keeps the sockets open and never sends a byte. Ten concurrent calls per relay all got 503. /api/auth/me stayed 200 afterwards and in the empty-address test, so nobody was signed out. JRN-81 test_p7_journey_isolated: 3 passed. JRN-72 PASS: TEST student 6000000xxx (signed in via POST /api/auth/phone) loaded /rank, the rank-tool-college and rank-tool-dream tools (/rank?tool=college and ?tool=dream) and /mission at 340, 390 and 1440. Each showed a calm, populated page with no crash or blank screen. All console errors were 'Failed to load resource 503', and /api/auth/me stayed 200 at the end. JRN-73 PARTIAL FAIL: 0 Rapid Fire/QUIZ entries anywhere. Checked bottom-tab-rapid-fire/quiz-orb, header-rapid-fire/header-quiz-orb, home-for-you-rapid-fire, home/landing rapid-fire cards, .rapid-fire-mark/.rf-card/.quiz-orb on landing, /home, /series/all-india-jee, /my-tests (which goes to /profile) and /mission at 390 and 1440. The bottom bar does show 4 tabs (home 0-78, rank 78-156, my-tests 156-234, mission 234-312), but the grid still has 5 columns (78px x5), so a 78px empty gap sits on the right at 390. 'Revise in Rapid Fire' was checked in code only: Results.js:305 needs IN_BROWSER&&ARENA, and ARENA is empty (length 0). The TEST student has 0 attempts, so the results page was not rendered. JRN-74 PASS on the public preview URL: connect, exchange and check all return 503 'Rapid Fire is not available right now.' JRN-75 PASS: with an Android UA on /, the page stays on /, with no popup, 0 glimpse elements and 0 play.google links. JRN-76 PASS: /api/ceo/v1/summary and /api/ceo/signups return 503 both with and without a made-up bearer, and no phone-like number is in the body. JRN-79 PASS: SWITCH_LEDGER has 23 switch routes, default Off, and every current value read is false. Spot-checked app_first.py:56, rapid_fire_link.py:266, seo_pyq.py:354 and one_solution.py:91; each points at the decorator line of the named handler. JRN-80 PASS: PAID_AI_AUDIT rows 1 (ai_solutions.py:102/105 gives 410, plus require_solving_enabled), 3 (manual_solutions.py:139, Depends(owner)) and 7 (bank_api.py:181/204, owner + yaad_read.gate:64) are correct. Student POST /api/attempts/x/solutions/y gives 410 on the preview. Regression PASS: jest 3 suites / 5 tests; test_p5_config_failclosed 25 passed; test_p6_hosts 11 passed when run alone (running it in the same pytest process as p5 gives event-loop errors, which is a harness limit, not an app bug); owner openapi 480 paths / 522 ops. Preview network hosts during the walk were the preview host, posthog, cloudflareinsights and assets.emergent.sh only, with 0 jeelive or tribeapp hosts. The only 'jeelive' hits are the same-origin asset /brand/jeelive-vector-light.svg. No secrets were printed, no switch was changed, and no JeeLive host was contacted.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/rank/{pdf path} (app_connect.py:121)", "issue": "This call passes timeout=30.0, so wait_for uses 30 s instead of OUTSIDE_SECONDS. Against a never-answering app server the rank PDF relay would hang about 30 s, not ≤2 s. It is not in the test's RELAYS list. Today it answers 503 at once only because APP_API is empty."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BottomTabs (mobile bottom bar)", "issue": "With Rapid Fire Off, RapidFireMark returns null, so only 4 tabs render. app-theme.css:73 still sets grid-template-columns:repeat(5,minmax(0,1fr)), which leaves an empty 78px column on the right at 390 (tabs end at x=312 of 390). This fails the JRN-73 'bottom bar shows 4 tabs without a gap' check.", "selector": "[data-testid=bottom-tabs]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/mission", "issues": ["The creator card still shows a 'Rapid Fire — revision ka competitive game' feature tile. It is plain text, not a link, so it is not an entry point, but it advertises a feature that is Off. Product call (REQ-81 scope)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_p7_outside_isolated.py", "/app/backend/tests/test_p7_journey_isolated.py", "/app/backend/tests/test_p7_preview_public.py", "/app/test_reports/pytest/p7_preview.xml"],
+  "action_items": [
+    "Fix the bottom bar gap: when RAPID_ON is false, use 4 columns. For example, add `.bottom-tabs:not(:has(.bottom-tab-rapid)){grid-template-columns:repeat(4,minmax(0,1fr))}`, or set the column count inline from RAPID_ON in BottomTabs.js. Then recheck at 340, 390 and 768.",
+    "Optional: cap the rank PDF relay (app_connect.py:121, timeout=30.0) or document it as an exception to REQ-80's ≤2 s rule.",
+    "Optional: decide whether the Mission 'Rapid Fire' feature tile should hide while RAPID_ON is false.",
+    "Minor: there are 93 tejas_isolated DBs now vs the 92 in the brief. All 93 are in the kept_test_dbs lists, so none is unknown. Re-count."
+  ],
+  "critical_code_review_comments": [
+    "app-theme.css:73 hard-codes 5 columns while BottomTabs can render 4.",
+    "app_connect._call: `timeout or OUTSIDE_SECONDS` lets a caller widen the total wait past the 2 s budget (rank PDF at 30 s).",
+    "rapidFire.js still has the OFF link props (aria-disabled) for rapidLink(). They are dead while RAPID_ON hides every caller. Harmless.",
+    "test_p7_outside black_hole(): the listener and its accepted sockets are never closed (daemon thread). That is fine for a single run but leaks file descriptors if reused."
+  ],
+  "updated_files": ["/app/backend/tests/test_p7_preview_public.py (new, test-only)", "/app/test_reports/iteration_353.json"],
+  "success_rate": {"backend": "100% (7+3+13+25+11 tests)", "frontend": "90% (JRN-73 bottom-bar gap)"},
+  "seed_data_creation": "None. Used the existing TEST student 6000000921. The isolated suites created and dropped their own DBs.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run p5 and p6 in separate pytest processes, because sharing one process clashes event loops. The preview public checks are in test_p7_preview_public.py (`-o addopts= -n0 -p no:asyncio`). When filtering the network log for jeelive, filter by hostname, because the same-origin /brand/jeelive-vector-light.svg matches by path. The TEST student 6000000921 has no attempts, so the results page 'Revise in Rapid Fire' check still needs a student with a submitted attempt."
+}

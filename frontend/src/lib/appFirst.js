@@ -3,6 +3,7 @@
 import {useEffect,useState} from 'react';
 import {api} from './api';
 import {useAuth} from './auth';
+import {PLAY_STORE} from './appLinks';
 
 const ua=typeof navigator==='undefined'?'':navigator.userAgent||'';
 // a search engine's crawler (Googlebot's phone crawler says "Android" too) always sees the normal site, never the App-first glimpse
@@ -10,7 +11,7 @@ export const BOT=/bot|crawl|spider|slurp|lighthouse|chrome-lighthouse|google-ins
 export const ANDROID=!BOT&&/Android/i.test(ua);
 export const APPLE=!BOT&&(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&typeof navigator!=='undefined'&&navigator.maxTouchPoints>1));
 
-let on=ANDROID||APPLE?null:false;
+let on=(ANDROID||APPLE)&&PLAY_STORE?null:false;  // no Play Store address configured: App-first stays off
 const subs=new Set();
 if(on===null)api('/app-first').then(d=>!!d.on,()=>false).then(v=>{on=v;subs.forEach(f=>f(v));});
 

@@ -23,7 +23,8 @@ from urllib.parse import urlencode
 import httpx
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.routing import APIRoute
 from pydantic import Field
 
 from .auth import owner
@@ -31,7 +32,25 @@ from .db import audit, db, now
 from .rate_limits import increment
 from .request_contracts import Payload
 
-router = APIRouter(prefix='/api', tags=['Rapid Fire sign-in'])
+DOORS = {'/api/rapid-fire/connect', '/api/rapid-fire/exchange', '/api/rapid-fire/check'}
+
+
+class _DoorRoute(APIRoute):
+    """NeetLive Phase 7: with no Rapid Fire return address or no app server, the three doors answer "not available"
+    before reading anything (no body check, no request)."""
+    def get_route_handler(self):
+        handler = super().get_route_handler()
+        if self.path not in DOORS:
+            return handler
+
+        async def gated(request):
+            if not RETURNS or not APP_API:
+                return JSONResponse({'detail': NOT_AVAILABLE}, status_code=503, headers={'Retry-After': '3600', **NO_STORE})
+            return await handler(request)
+        return gated
+
+
+router = APIRouter(prefix='/api', tags=['Rapid Fire sign-in'], route_class=_DoorRoute)
 flags, codes, links = db.tejas_site_flags, db.tejas_rf_codes, db.tejas_rf_links
 APP_API = os.environ['JEELIVE_APP_API'].rstrip('/')
 RETURNS = frozenset(u.strip() for u in os.environ['RAPID_FIRE_RETURN_URLS'].split(',') if u.strip())
@@ -108,6 +127,9 @@ def _server_only(request):
     from .phone import app_server
     if not app_server(request)[0]:
         raise HTTPException(403, SERVER_ONLY, headers=NO_STORE)
+
+
+NOT_AVAILABLE = 'Rapid Fire is not available right now.'
 
 
 def _back(return_to, **params):
@@ -200,6 +222,8 @@ async def check(body: Check, request: Request, response: Response):
 
 
 async def _push(hashes, reason):
+    if not APP_API:  # no app server configured: nothing to tell, no request
+        return
     for wait in PUSH_WAITS:
         await asyncio.sleep(wait)
         try:

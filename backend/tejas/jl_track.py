@@ -6,7 +6,9 @@ from datetime import datetime, timezone
 import httpx
 from .db import db
 
-COLLECTOR = 'https://tribeapp.pro/api/collect/v1'
+def collector():
+    """The owner's event collector (JLIVE_COLLECTOR_URL); empty = no events."""
+    return os.environ.get('JLIVE_COLLECTOR_URL', '').strip().rstrip('/')
 _tasks = set()
 
 
@@ -40,13 +42,13 @@ def track_server(name, uid, props=None, key=None):
 
 async def post(path, body, secret, timeout=2):
     async with httpx.AsyncClient(timeout=timeout) as c:
-        return await c.post(COLLECTOR + path, json=body, headers={'Authorization': f'Bearer {secret}'})
+        return await c.post(collector() + path, json=body, headers={'Authorization': f'Bearer {secret}'})
 
 
 async def _send(name, uid, props, eid):
     try:
         secret = os.environ.get('JLIVE_TRACKING_SECRET_KEY')
-        if not secret or not uid:
+        if not secret or not uid or not collector():
             return
         p = await db.tejas_phone_profiles.find_one({'id': uid}, {'_id': 0, 'id': 1, 'analytics_opt_out': 1})
         if not p or p.get('analytics_opt_out'):

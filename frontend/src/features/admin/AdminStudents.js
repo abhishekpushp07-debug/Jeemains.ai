@@ -73,7 +73,7 @@ function StudentRow({student,onChanged}){
   <div className="student-row-main"><strong className="tabular-nums" data-testid={'student-phone-'+student.id}>{student.phone}</strong>
    {student.blocked&&<em className="admin-chip tone-attention" data-testid={'student-blocked-'+student.id}><i aria-hidden="true"/>Band hai</em>}
    {student.test_account&&<em className="admin-chip" data-testid={'student-test-'+student.id}><i aria-hidden="true"/>Test account</em>}
-   {student.test_account&&student.test_pass&&<em className="admin-chip" data-testid={'student-pass-'+student.id}><i aria-hidden="true"/>Aage ke AITS · jeelive.ai/test-pass</em>}
+   {student.test_account&&student.test_pass&&<em className="admin-chip" data-testid={'student-pass-'+student.id}><i aria-hidden="true"/>Aage ke AITS · {window.location.host}/test-pass</em>}
    {student.review_account&&<em className="admin-chip" data-testid={'student-review-'+student.id}><i aria-hidden="true"/>Store review · delete se nahi mitega</em>}
    {student.deleted_at&&<em className="admin-chip tone-attention" data-testid={'student-deleted-'+student.id}><i aria-hidden="true"/>{student.purged?'Delete ho gaya · number aur naam hat gaye':'Delete maanga · '+day(student.purge_after)+' tak hatega'}</em>}
    {student.display_name&&<small data-testid={'student-name-'+student.id}>Leaderboard naam: <b>{student.display_name}</b></small>}

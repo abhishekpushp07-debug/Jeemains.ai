@@ -54,9 +54,11 @@ async def main():
         os.environ['FRONTEND_URL'] = odd
         check(f'fail closed: {odd or "no FRONTEND_URL"} never sends', X.live() is False)
     os.environ['FRONTEND_URL'] = 'https://jee-mock-tests-9.emergent.host'
+    os.environ['INDEXNOW_SITE_URL'] = 'https://jee-mock-tests-9.emergent.host'  # NeetLive Phase 6: the live site is configuration
     check('the emergent.host deploy address counts as live', X.live() is True)
 
     os.environ['FRONTEND_URL'] = 'https://jeelive.ai'
+    os.environ['INDEXNOW_SITE_URL'] = 'https://jeelive.ai'
     rows = [('https://jeelive.ai/', '2026-12-07'), ('https://jeelive.ai/jee-main/pyq/2025-jan-22-shift-1/q1', '2026-12-07'),
             ('https://jeelive.ai/guides/a&amp;b', '2026-12-01'), ('https://evil.example/x', '2026-12-07')]
     WORLD['sitemap'] = sitemap(rows)

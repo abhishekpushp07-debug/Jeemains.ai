@@ -5,13 +5,16 @@ import {useEffect,useState} from 'react';
 import {ANDROID,APPLE} from './appFirst';
 import {api} from './api';
 
-export const PLAY_STORE='https://play.google.com/store/apps/details?id=com.emergent.jeelivemobile.kt2g15';
-export const ARENA='https://jeelive-mobile.emergent.host/api/arena';
+import {ARENA,PLAY_STORE} from './appLinks';
+export {ARENA,PLAY_STORE};
 export const IN_BROWSER=!ANDROID;
 
 const BROWSER={href:ARENA,'aria-label':'Rapid Fire: play in your browser'};
 const PLAY={href:PLAY_STORE,target:'_blank',rel:'noopener noreferrer','aria-label':'Rapid Fire: JEELIVE.AI app on Google Play'};
-export const rapidLink=()=>IN_BROWSER?BROWSER:PLAY;
+// Phase 7: every QUIZ / Rapid Fire entry is hidden while this device's Rapid Fire address is empty (Rapid Fire Off)
+export const RAPID_ON=!!(IN_BROWSER?ARENA:PLAY_STORE);
+const OFF={'aria-disabled':'true','aria-label':'Rapid Fire'};  // no address configured: the mark stays, it opens nothing
+export const rapidLink=()=>IN_BROWSER?(ARENA?BROWSER:OFF):(PLAY_STORE?PLAY:OFF);
 export const rapidTitle=()=>IN_BROWSER?'Rapid Fire · play in your browser':'Rapid Fire · app on Google Play';
 
 // One sign-in (owner's plan, 7 Dec 2026): the owner's switch, asked once per page load and only where a Rapid Fire card is drawn.
@@ -36,16 +39,16 @@ export const HEADER_MID=!(ANDROID&&/Mobile/i.test(ua));
 export const HEADER_ORB=!ANDROID&&!APPLE;
 
 // Warm-up (owner, 6 Dec 2026): signed-in, not Android. Opens the connection to the app's server only (DNS + TLS): no request, no card, no data.
-const ORIGIN=new URL(ARENA).origin;
+const ORIGIN=ARENA?new URL(ARENA).origin:'';
 let on=false,hooked=false,last=0,links=[];
 function connect(){
   const now=Date.now();if(!on||now-last<8000)return;last=now;
   links.forEach(l=>l.remove());
   links=['dns-prefetch','preconnect'].map(rel=>{const l=document.createElement('link');l.rel=rel;l.href=ORIGIN;l.setAttribute('data-rapid-warm','');document.head.appendChild(l);return l;});
 }
-const intent=e=>{if(e.target?.closest?.(`a[href^="${ORIGIN}"]`))connect();};
+const intent=e=>{if(ORIGIN&&e.target?.closest?.(`a[href^="${ORIGIN}"]`))connect();};
 export function warmArena(signedIn){
-  const was=on;on=IN_BROWSER&&signedIn;
+  const was=on;on=IN_BROWSER&&signedIn&&!!ORIGIN;
   if(!on){links.forEach(l=>l.remove());links=[];return;}
   if(was||typeof document==='undefined')return;
   last=0;const later=()=>setTimeout(connect,1500);

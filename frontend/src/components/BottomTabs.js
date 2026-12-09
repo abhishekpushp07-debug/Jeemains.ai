@@ -1,7 +1,7 @@
 import React from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {House,ChartNoAxesColumn,ClipboardList,Compass} from 'lucide-react';
-import {PLAY_STORE,rapidLink,rapidTitle} from '../lib/rapidFire';
+import {PLAY_STORE,RAPID_ON,rapidLink,rapidTitle} from '../lib/rapidFire';
 
 export {PLAY_STORE};
 
@@ -13,14 +13,14 @@ const TABS=[
  {id:'mission',to:'/mission',label:'Mission',Icon:Compass,match:p=>p.startsWith('/mission')},
 ];
 
-export const RapidFireMark=({className='',testId,label='Rapid Fire',orb=false,orbId='bottom-tab-quiz-orb'})=><a {...rapidLink()} title={rapidTitle()} className={'rapid-fire-mark '+className} data-testid={testId}>{orb?<i className="quiz-orb" aria-hidden="true" data-testid={orbId}><img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/></i>:<img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/>}<span>{label}</span></a>;
+export const RapidFireMark=({className='',testId,label='Rapid Fire',orb=false,orbId='bottom-tab-quiz-orb'})=>!RAPID_ON?null:<a {...rapidLink()} title={rapidTitle()} className={'rapid-fire-mark '+className} data-testid={testId}>{orb?<i className="quiz-orb" aria-hidden="true" data-testid={orbId}><img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/></i>:<img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/>}<span>{label}</span></a>;
 
 export const BottomTabs=({glimpse=false})=>{
  const {pathname}=useLocation();
- return <nav className="bottom-tabs" aria-label="Main" data-testid="bottom-tabs">{TABS.map(t=>{
+ return <nav className="bottom-tabs" aria-label="Main" data-testid="bottom-tabs" style={RAPID_ON?undefined:{gridTemplateColumns:'repeat(4,minmax(0,1fr))'}}>{TABS.map(t=>{
   if(!t)return <RapidFireMark key="rapid" className="bottom-tab bottom-tab-rapid" testId="bottom-tab-rapid-fire" label="Quiz" orb/>;
   const on=t.match(pathname);
-  if(glimpse&&(t.id==='my-tests'||t.id==='mission'))return <a key={t.id} href={PLAY_STORE} target="_blank" rel="noopener noreferrer" className="bottom-tab" data-testid={'bottom-tab-'+t.id}><t.Icon size={23} strokeWidth={1.7}/><span>{t.label}</span></a>;
+  if(glimpse&&PLAY_STORE&&(t.id==='my-tests'||t.id==='mission'))return <a key={t.id} href={PLAY_STORE} target="_blank" rel="noopener noreferrer" className="bottom-tab" data-testid={'bottom-tab-'+t.id}><t.Icon size={23} strokeWidth={1.7}/><span>{t.label}</span></a>;
   return <Link key={t.id} to={t.to} className={'bottom-tab'+(on?' is-active':'')} aria-current={on?'page':undefined} data-testid={'bottom-tab-'+t.id}><t.Icon size={23} strokeWidth={on?2.3:1.7}/><span>{t.label}</span></Link>;
  })}</nav>;
 };

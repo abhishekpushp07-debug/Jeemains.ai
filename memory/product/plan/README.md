@@ -12,7 +12,7 @@ This plan is the map. Before each phase starts, the orchestrator writes `../phas
 | G05.md | G5 Student core | 43–54 |
 | G06_G07.md | G6 All India NEET Test Series · G7 Practice engines | 55–74 |
 | G08_G09_G10.md | G8 Matched · G9 Rank + app · G10 Search | 75–90 |
-| G11_G12.md | G11 Ready for 1,000,000 · G12 Launch | 91–100 |
+| G11_G12.md | G11 Ready for 10,000,000 · G12 Launch | 91–100 |
 
 ## The pocket contract (every pocket, every phase)
 1. **Small:** one change with one proof. If it needs two proofs, it is two pockets.

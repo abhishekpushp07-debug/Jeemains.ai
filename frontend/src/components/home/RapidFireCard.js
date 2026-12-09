@@ -12,7 +12,7 @@ const TODAY='Rapid Fire khelo — apne JEELIVE.AI mobile number aur PIN se sign 
 export function RapidFireCard({testId='home-rapid-fire-card'}){
  const one=useRapidOneSignIn();
  const {user}=useAuth();
- if(!IN_BROWSER)return null;
+ if(!IN_BROWSER||!ARENA)return null;
  const line=one!==true?TODAY:user?'Rapid Fire khelo':'Rapid Fire khelo, no sign-up needed';
  return <a href={ARENA} className="rf-card" aria-label="Rapid Fire: play now in your browser" data-testid={testId}>
   <span className="rf-gem" aria-hidden="true"><img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/></span>

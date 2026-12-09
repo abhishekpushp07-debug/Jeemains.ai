@@ -1,0 +1,25 @@
+{
+  "summary": "Retest of the NeetLive Phase 6 (G1 part 2) fixes after iteration_351. Every requested check PASSED. (1) `rg jeelivemobile` in frontend/src, public and scripts finds only the test string in src/lib/rapidFire.test.js:16. hubs.json has no 'play' key. PlayBadge returns null when PLAY_BADGE_URL is empty, and the build compiles it to `return null`. prerender.js only adds sameAs, MobileApplication and the badge when PLAY_STORE is set. REACT_APP_PLAY_STORE_URL is empty (length 0). (2) `GENERATE_SOURCEMAP=false yarn build` exited 0. bundle_scan over 274 files found 0 host hits (the pattern includes jeelivemobile) and 445 G2 brand words. `grep -rl jeelivemobile build` found none. index.html has no MobileApplication, sameAs, play-badge or play.google. Its canonical and og:url point to the preview host. The remaining 'play-badge' hits in the build are only the CSS class and testId props of the null component. Build deleted. (3) Preview /.well-known/assetlinks.json now returns the page's HTML (200 text/html) with 0 'jeelivemobile'. The archived copy is at docs/jeelive_archive/well-known/assetlinks.json and frontend/public/.well-known no longer exists. (4) Preview landing at 390 and 1440 plus the footer: 0 play-badge, seo-play-badge, footer-play-badge, landing-play-badge or .play-badge elements, 0 play.google.com or jeelivemobile links, 0 MobileApplication or sameAs in the JSON-LD. The 390 view looks the same as before_pictures/landing__390__light.jpg. 75 testids now vs 77 recorded before, which matches the 2 badges removed. (5) AppFirst.js: ToPlay calls replace only when PLAY_STORE is set (line 65), and the Apple click capture returns early when PLAY_STORE is empty (line 93). rapidFire.rapidLink falls back to OFF when the address is empty. (6) host_ledger.py: 379 rows, 132 files, open 0. build_pin_app_handoff.py lines 13, 71 and 73 are class 'tool' (guarded). (7) Regression: jest 3 suites / 4 tests passed. test_p6_hosts_isolated.py passed 11 of 11 via solo.sh (run with pytest; running it with plain python prints no result). /api/health returns 200. Owner login returns 200 with an httpOnly cookie, and owner /api/openapi.json gives 480 paths / 522 ops. No secrets were printed and no JeeLive host was contacted.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_p6_hosts_isolated.py", "/app/frontend/src/lib/rapidFire.test.js"],
+  "action_items": [
+    "Optional: HOST_LEDGER now has 379 rows; NEETLIVE_GATES says 378. Re-measure and update the gate line.",
+    "Optional (code review): if the Android app-first glimpse is on while PLAY_STORE is empty, AppFirst play() still calls window.open('') on blocked clicks and submits, opening a blank tab. ToPlay also renders an empty page instead of a redirect. Make glimpse depend on PLAY_STORE, or skip play() when it is empty."
+  ],
+  "critical_code_review_comments": [
+    "AppFirst.js:25 play() has no PLAY_STORE guard: window.open('', '_blank') opens a blank tab if glimpse is active with no Play address.",
+    "AppFirst.js:32 verdict(): with PLAY_STORE empty, href.startsWith('') is always true, so every outside link counts as 'free' while glimpse is on. That is harmless now, but it is an accidental behaviour change.",
+    "The landing [data-testid=landing-play] wrapper still renders empty (0 px tall). No visual effect."
+  ],
+  "updated_files": ["/app/test_reports/iteration_352.json"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None by this agent. test_p6 used its own isolated DB (in-process).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run test_p6_hosts_isolated.py with `bash /root/p2/solo.sh python -m pytest -q -p no:cacheprovider tests/test_p6_hosts_isolated.py -o addopts=` (plain python gives no result). Owner openapi needs the access_token cookie from POST /api/auth/login with the credentials in test_credentials.md. jeelivemobile still appears in plan/, docs/app_reply_v3, memory and backend/tests ui_rapid_* (docs and tests only, not served)."
+}

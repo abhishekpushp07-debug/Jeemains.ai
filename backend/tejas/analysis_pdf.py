@@ -4,6 +4,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 import fitz
 
+from . import site
+
 IST = ZoneInfo('Asia/Kolkata')
 INK, MUTE, RED, GREEN, AMBER, BLUE, LINE, SOFT, WHITE = ((0.07, 0.07, 0.1), (0.42, 0.42, 0.48), (0.85, 0.07, 0.13), (0.1, 0.58, 0.36), (0.82, 0.55, 0.1),
                                                          (0.16, 0.38, 0.82), (0.86, 0.86, 0.9), (0.95, 0.95, 0.97), (1, 1, 1))
@@ -573,7 +575,7 @@ def share_png(an):
             if part:
                 d.rounded_rectangle((x, y + 80, x + max(12, (w - 24) * part), y + 92), 6, fill='#E11D48')
     d.text((72, 1160), f"{when(an):%d %b %Y}", font=font(28, False), fill='#B0B0BF')
-    d.text((72, 1215), 'Free mock tests + poora analysis: jeelive.ai', font=font(30), fill='#F8FAFC')
+    d.text((72, 1215), f'Free mock tests + poora analysis: {site.host()}', font=font(30), fill='#F8FAFC')
     out = io.BytesIO()
     img.save(out, 'PNG', optimize=True)
     return out.getvalue()

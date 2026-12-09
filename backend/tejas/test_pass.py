@@ -6,6 +6,7 @@ import hashlib
 from fastapi import APIRouter, Depends, HTTPException, Path, Response
 from pymongo.errors import DuplicateKeyError
 
+from . import site
 from .auth import current, owner
 from .canonical import database_now
 from .db import attempts, audit, db, now, sets
@@ -140,7 +141,7 @@ async def _mark(id, on, u):
 async def mark(id: str, response: Response, u=Depends(owner)):
     response.headers['Cache-Control'] = 'private, no-store'
     await _mark(id, True, u)
-    return {'ok': True, 'test_pass': True, 'message': 'Aage ke AITS laga. Yeh account jeelive.ai/test-pass par aane wale din ki private copy de sakta hai; asli paper aur schedule nahi badlega.'}
+    return {'ok': True, 'test_pass': True, 'message': f'Aage ke AITS laga. Yeh account {site.host()}/test-pass par aane wale din ki private copy de sakta hai; asli paper aur schedule nahi badlega.'}
 
 
 @router.delete('/admin/students/{id}/test-pass')

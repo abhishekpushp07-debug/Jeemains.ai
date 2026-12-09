@@ -1,0 +1,32 @@
+{
+  "summary": "NeetLive Phase 5 (G1 part 1, configuration map) checked independently on the preview. Every journey passed: JRN-48..59 and the route contract. No secret value was printed; secret checks were run in scripts that print only counts and booleans. No app code or .env was changed.",
+  "journey_results": {
+    "JRN-48": "PASS. A fresh config_scan.py run found 53 names (jeelive_defaults [] and with_url_defaults []). CONFIG_MAP.md has 53 rows, 53 of them unique: 0 missing, 0 extra, 0 duplicated, 0 rows with an empty cell. No value from backend/.env (JWT_SECRET, ADMIN_PASSWORD, WEBHOOK_CRON_SECRET, MONGO_URL, ADMIN_EMAIL) appears in CONFIG_MAP, PENDING_OWNER, NEETLIVE_GATES or CHANGELOG (all False).",
+    "JRN-49": "PASS. The staff login from test_credentials.md logs in (200) with an httpOnly and Secure cookie, and the role is owner. The UI owner-login opens /super-admin. The old email and old password (read from /root/p2/old_secrets) are refused with 401, no access_token cookie is set, and /auth/me returns 401. Only 1 wrong attempt was used. The owner hash is $2b$ and 0 user records still have the old email. seed_owner inserts only when the owner is missing.",
+    "JRN-50/52/53/55/REQ-64": "PASS. test_p5_config_failclosed_isolated.py gave 25 passed (0 skipped) in 6.45 s through solo.sh. Review: the tests are meaningful. The token re-signed with the old secret gets 401 while the original token gets 200. Each of the 7 required names set empty runs as a real subprocess and gives a non-zero exit with exactly 1 line naming it. Optional settings are asserted empty before the 503/400/off checks. A recorder on httpx and socket counts outbound requests, with 0 at the end. The override=True scan covers all of backend.",
+    "JRN-51": "PASS. TEST student 60000***** signed up through the API (200, role student) and signed in again through the API (/auth/me has the same id). Through the UI: /login, then /home, and after a reload still /home. The owner marked it as a test account (200, test_account true).",
+    "JRN-54": "PASS. rg plus a scan of environ, getenv, process.env and budget lines: 0 JeeLive or tribeapp hosts used as a configuration default. Hardcoded JeeLive addresses remain and are Phase 6 scope: seo_indexnow SITE, guides ORIGIN, jl_track COLLECTOR, rapidFire ARENA, pyqMarkup ORIGIN, seo pages.json origin, missionApi SITE='jeelive.ai', plus user-facing copy that mentions jeelive.ai. git status shows exactly the 5 MACHINE changes plus 2 new files; each is listed in the CHANGELOG Phase 5 entry with its test.",
+    "JRN-56": "PASS. Cron call with the real secret: 200. Wrong secret: 401. The last 5 runs in /var/log/webhook-cron.log are http=200.",
+    "JRN-57": "PASS. secret_count.py scanned 4803 files: 0 hits for all three secrets. test_credentials.md has ADMIN_PASSWORD=1, as designated.",
+    "JRN-58": "PASS. PENDING_OWNER.md has a section 'Phase 5 — live-slot names' listing JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, WEBHOOK_CRON_SECRET, FRONTEND_URL and CORS_ORIGINS, with 0 values.",
+    "JRN-59": "PASS. UI walk: landing, then /login, Home, reload, /owner-login and /super-admin. Hosts seen: preview, posthog, assets.emergent.sh, cloudflareinsights. jeelive/tribeapp hosts: 0. 1 console error: the by-design 503 because the app server is off. Jest missionApi.test.js: 1/1 passed. Speed run 2 p95 vs the baseline, recomputed from the raw files: start -0.6%, save -0.9%, submit -7.0%, result +4.4%, health -15.4%. Catalogue was +6.6% (6.1 to 6.5 ms), which the GATES block does not mention.",
+    "Route contract": "PASS. Owner GET /api/openapi.json returns 480 paths and 522 operations. Signed out it returns 401. /api/health returns 200. The backend start log since the last restart has only INFO lines plus the expected 'Wildcard CORS_ORIGINS ignored' line, 0 errors. Older 'No module named fitz' tracebacks at the top of backend.err.log come from early pod boot, and fitz imports fine now. CORS reflects only the preview origin (evil.example and jeelive.ai are not allowed)."
+  },
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [{"screen": "all", "issues": ["Brand is still Jeelive.ai (logo and title 'JEELIVE.AI'). Expected: rebrand is a later phase."]}]},
+  "test_report_links": ["/app/backend/tests/test_p5_config_failclosed_isolated.py", "/app/backend/tests/test_p5_preview_journeys.py", "/app/test_reports/pytest/p5_preview_journeys.xml"],
+  "action_items": [
+    "Minor (docs): the speed line in the NEETLIVE_GATES G1 Phase 5 block leaves out catalogue p95, which was +6.6% in run 2 (6.1 to 6.5 ms, from p5_speed_api2.out vs speed_api_p4.json). Add it so the +5% claim covers all 6 APIs.",
+    "Info: the old (JeeLive-era) staff email still appears once each in memory/CHANGELOG.md, PRD.md and HISTORY.md. These are historical entries; the email is no longer a working login. No password or JWT value appears anywhere."
+  ],
+  "critical_code_review_comments": [
+    "required_config.refuse_start_if_missing() uses os._exit(1) at import time. That is fine for the server, but any tool or test that imports server without the env set exits hard without a traceback (intended).",
+    "app_connect: SHARE_LINK_BASE becomes '/j' (site-relative) when both JEELIVE_SHARE_LINK_BASE and JEELIVE_APP_API are empty. That is acceptable, since test_share_link_and_site_off asserts there is no absolute redirect."
+  ],
+  "updated_files": ["/app/backend/tests/test_p5_preview_journeys.py (new, test-only)"],
+  "success_rate": {"backend": "100% (25/25 isolated + 8/8 preview journeys)", "frontend": "100% (walk + jest 1/1)"},
+  "seed_data_creation": "Created 2 TEST students (phones 60000*****) on the preview: c5dc0ff3-2741-45ff-a53c-98cc35dd900a, and 08ac7552-6cd3-4340-8226-c0cb5da47480 (from a first run whose test assertion failed on the response envelope). Both are marked as test accounts through the owner API. Isolated DBs: 91 present, all listed in kept_test_dbs.txt (0 unlisted, 1 listed one absent). One cron run_id TEST_p5_tester.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Responses use a {data,error,meta} envelope. test_p5_preview_journeys.py creates a new TEST student on each run and uses 1 old-login wrong attempt (keep runs few because of the 10-try lockout). Credentials are read from files and never printed."
+}

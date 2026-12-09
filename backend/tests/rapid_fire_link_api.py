@@ -18,6 +18,8 @@ PIN, PIN2 = '4826', '7391'
 PUSHES, WORLD = [], {'answer': 200}
 KEY = os.environ['APP_SERVER_KEY'] = 'TEST_' + secrets.token_urlsafe(24)   # this test process only
 KEYED = []
+# NeetLive Phase 7: the doors answer "not available" while Rapid Fire's addresses are empty; this test plays the configured case
+R.RETURNS = frozenset({RET}); R.APP_API = R.APP_API or 'https://app.test.example'
 
 
 def fake(request):

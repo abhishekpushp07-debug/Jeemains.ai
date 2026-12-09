@@ -1,12 +1,15 @@
 """Owner actions on the live site for QA runs: count or remove test accounts, run the data check. Credentials come from the environment and are never printed.
 Usage: python tools/live_owner.py BASE count|remove|integrity [PREFIX CREATED_AFTER]
 """
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent))
+from own_host import refuse_unless_own
 import asyncio, json, os, sys
 import aiohttp
 from dotenv import load_dotenv
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '.env'))
 BASE, ACTION = sys.argv[1].rstrip('/'), sys.argv[2]
+refuse_unless_own(BASE)
 H = {'Content-Type': 'application/json', 'Origin': BASE, 'User-Agent': 'Mozilla/5.0 (JEELIVE owner QA)'}
 
 

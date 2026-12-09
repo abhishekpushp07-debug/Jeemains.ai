@@ -2,6 +2,8 @@ from dotenv import load_dotenv
 from pathlib import Path
 
 load_dotenv(Path(__file__).parent / ".env")
+from tejas.required_config import refuse_start_if_missing
+refuse_start_if_missing()
 import os, uuid, time
 import tejas.reports  # noqa: F401  fail fast on report syntax errors (it is otherwise imported lazily)
 from contextlib import asynccontextmanager

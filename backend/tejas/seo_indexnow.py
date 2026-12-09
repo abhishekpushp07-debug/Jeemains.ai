@@ -17,7 +17,6 @@ from .db import audit, db, now
 
 router = APIRouter(prefix='/api', tags=['SEO IndexNow'])
 KEY = 'a32d1aaef965f4a45233cd0c11928cf1'
-SITE, HOST = 'https://jeelive.ai', 'jeelive.ai'
 ENDPOINT = 'https://api.indexnow.org/IndexNow'
 LOC = re.compile(r'<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]*)</lastmod>)?')
 CONTRACTS = {'seo_indexnow.cron_indexnow': ('cron_secret_dependency', 'batch', 'indexnow_new_addresses_once'),
@@ -26,10 +25,16 @@ CONTRACTS = {'seo_indexnow.cron_indexnow': ('cron_secret_dependency', 'batch', '
 flags = db.tejas_site_flags
 
 
+def site():
+    """The address IndexNow is told about (INDEXNOW_SITE_URL); empty = IndexNow off."""
+    return os.environ.get('INDEXNOW_SITE_URL', '').strip().rstrip('/')
+
+
 def live():
-    """Fail closed: only the live site's own address (jeelive.ai or its emergent.host deploy) sends; preview and anything else never."""
+    """Fail closed: sends only when INDEXNOW_SITE_URL is set and this server is that site (FRONTEND_URL); preview and anything else never."""
+    want = (urlsplit(site()).hostname or '').lower()
     host = (urlsplit(os.environ.get('FRONTEND_URL', '')).hostname or '').lower()
-    return host in (HOST, 'www.' + HOST) or host.endswith('.emergent.host')
+    return bool(want) and host in (want, 'www.' + want)
 
 
 async def _note(status, **more):
@@ -41,6 +46,8 @@ async def send(by='cron'):
     """Tell IndexNow the live sitemap's new or changed addresses; remember them only once IndexNow accepted them."""
     if not live():
         return {'status': 'Preview: kuch nahi bheja (sirf live site bhejti hai).', 'last_sent': 0}
+    SITE = site()
+    HOST = urlsplit(SITE).hostname
     try:
         async with httpx.AsyncClient(timeout=30, follow_redirects=False) as c:
             r = await c.get(SITE + '/sitemap.xml')

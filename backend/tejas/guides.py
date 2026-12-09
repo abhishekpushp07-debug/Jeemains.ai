@@ -17,6 +17,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, File, HTTPException, Path, Response, UploadFile
 from pydantic import Field
 
+from . import site
 from .auth import owner
 from .db import audit, db, now
 from .request_contracts import Payload
@@ -25,7 +26,6 @@ router = APIRouter(prefix='/api', tags=['Guides'])
 guides = db.tejas_guides
 SLUG_RE = r'^[a-z0-9][a-z0-9-]{2,79}$'
 SLUG = Path(pattern=SLUG_RE)
-ORIGIN = 'https://jeelive.ai'
 _READ = ('public_published_guides_only', 'normal', 'read')
 _OWN = ('owner_only_guides', 'control', 'idempotent_set_audited')
 CONTRACTS = {'guides.public_list': _READ, 'guides.public_sitemap': _READ, 'guides.public_one': _READ,
@@ -210,6 +210,7 @@ async def public_sitemap():
     def day(t):
         return time.strftime('%Y-%m-%d', time.gmtime(t or 0))
     rows = await cached(('rows',), live_list)
+    ORIGIN = site.origin()
     urls = ([f'<url><loc>{ORIGIN}/guides</loc><lastmod>{day(max(r.get("updated_at") or 0 for r in rows))}</lastmod></url>'] if rows else []) + [
         f'<url><loc>{ORIGIN}/guides/{r["slug"]}</loc><lastmod>{day(r.get("updated_at"))}</lastmod></url>' for r in rows]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(urls) + '</urlset>\n'

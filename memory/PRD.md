@@ -1,3 +1,19 @@
+# NEETLIVE.AI — this project (copied from JeeLive.ai; JeeLive history below is reference only)
+## NeetLive status — 2026-12-09, Phase 1 done (G0 part 1 of 4: boot + safety baseline)
+- Runs the unchanged JeeLive code on its own empty DB (test_database: 0 real students, 0 attempts); backend boots in ~3 s, 522 routes all under contract; frontend RUNNING.
+- Cords cut so far: JEELIVE_APP_API / JEELIVE_SITE_URL / RAPID_FIRE_RETURN_URLS empty (Rank/Dream/Mission answer 503 "try again", student stays signed in); WEBHOOK_CRON_SECRET rotated; JLive Command SDK removed from public/index.html. Browser walk: 0 requests to any JeeLive host.
+- Storage = Emergent (no Supabase); shared cache = MongoDB fallback (no Upstash); events off (no JLIVE_TRACKING_SECRET_KEY).
+- Proofs: memory/NEETLIVE_GATES.md (G0). Decisions: memory/neetlive/DECISIONS.md. Waiting items: memory/neetlive/PENDING_OWNER.md. Logins: memory/test_credentials.md. Tests: one at a time via /root/p2/solo.sh (source scripts/neetlive/solo.sh).
+- Next: Phase 2+ (product/plan/G00_G01.md): A6 suite runs (rest of G0), then G1 cut every cord (JWT/ADMIN rotation, code addresses, robots/IndexNow/Search Console, cron host).
+- Phase 2 done 9 Dec (exam-core suite baseline): ledger memory/neetlive/suite_ledger.csv (140 rows: 43 PASS, 23 FAIL = 19 stale tests, 4 need content; 61 SKIP walks/bridges/helpers, 13 OBSOLETE legacy); 0 proven code defects (memory/neetlive/FIX_LIST.md); real DB untouched; cron host proven to be this project.
+- Phase 4 done 9 Dec (G0 CLOSED): walk harness works (WebKit+Chromium reinstalled in /pw-browsers); 258 waiting walk/bridge rows: 99 run once via 63 runners (59 PASS, 38 FAIL classified: 14 environment, 14 stale, 8 need content, 2 lead C4), 161 re-classed (no runner). Before-pictures 166 in memory/neetlive/before_pictures (+index.csv, a11y_baseline.csv). Preview speed baseline memory/neetlive/SPEED_BASELINE.md. Leads: L1–L5 plan → Phase 39, C1 → Phase 43, C2/C3 stale tests. 0 app code changed. Next: Phase 5 (G1).
+- Phase 5 done 9 Dec (G1 part 1, configuration map): CONFIG_MAP.md (53 names); preview JWT_SECRET + staff login rotated (old ones refused); required settings refuse start with one line; app-server/Rapid-Fire/share fallbacks fail closed (5 small MACHINE changes, red→green tests); speed within +5 % (run 2). Next: Phase 6 (addresses in code).
+- Phase 6 done 9 Dec (G1 part 2, addresses in code): HOST_LEDGER 368 rows, 0 open; collector/IndexNow/Rapid Fire/Play Store → configuration (empty = off); SEO canonical/og/robots/sitemap → own host; JeeLive packets archived (/downloads 404); live tools guarded; build has 0 JeeLive addresses; speed faster than baseline. Next: Phase 7.
+- Phase 7 done 9 Dec (G1 part 3): relays 503 try-again within 1.5 s even against a silent upstream; Rapid Fire doors 503 not available; every QUIZ/Rapid Fire entry hidden while Off; SWITCH_LEDGER.md + PAID_AI_AUDIT.md; all-outside-empty journey suite 3/3; speed within baseline. Next: Phase 8.
+
+- Phase 3 done 9 Dec (engines): ledger covers all 596 A6 suites (PASS 167, FAIL 63: 32 stale, 29 need content, 2 environment; SKIP 353 = walks/bridges for Phase 4 + helpers; OBSOLETE 13); 0 proven defects; NEEDS_CONTENT.md; sandbox-bypass leads L1–L5 in FIX_LIST.
+
+
 ## OWNER'S 5 GOLDEN RULES (given 26 Nov 2026, 23:45 IST; they stand above every plan below)
 1. Keep what is built, and its data, safe. Nothing old is broken while building or fixing something new.
 2. Always small parts, phase by phase. The earlier part is built and checked properly before the next one starts.

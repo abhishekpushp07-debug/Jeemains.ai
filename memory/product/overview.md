@@ -3,7 +3,7 @@
 Source of truth for the machine: `/app/docs/neetlive/` (README, 01–10, appendix A1–A6, brand/, screens/). This file records what the owner confirmed and the 100-phase plan built from that guide. Where this file and the guide differ, this file wins (it holds the owner's later answers).
 
 ## Core Value
-NeetLive.ai is JeeLive.ai for NEET UG: the same proven machine (Super Admin, PDF Engine, player, frozen scoring, analysis, All India series, practice engines, Matched), carrying NEET content the owner uploads himself, in the NeetLive brand (baby pink + royal blue main, orange + royal red accents). It is built to serve a live All India mock to **1,000,000 students at the same time**, and makes a capacity claim only on measured evidence. It never touches JeeLive.
+NeetLive.ai is JeeLive.ai for NEET UG: the same proven machine (Super Admin, PDF Engine, player, frozen scoring, analysis, All India series, practice engines, Matched), carrying NEET content the owner uploads himself, in the NeetLive brand (baby pink + royal blue main, orange + royal red accents). It is built to serve a live All India mock to **10,000,000 students at the same time**, and makes a capacity claim only on measured evidence. It never touches JeeLive.
 
 ## Personas & Roles
 | Persona | Who | Can |
@@ -26,6 +26,10 @@ Plus the guide's golden rules (08_SAFETY.md §1): never touch JeeLive; owner dec
 | Content | **Owner uploads it himself in Super Admin** when the upload phase is ready (PDFs, answer keys, tags Excel) |
 | High Chance mock size | **Up to 180 questions, 45 per subject** |
 | App name | **neetlive.ai** |
+| Capacity target (owner, 9 Dec, later) | **10,000,000 students giving a test at the same time**, efficiently. Design target for every phase; only measured numbers are claimed |
+| How to work (owner, 9 Dec, later) | **Do not ask the owner. Take every decision. Never stop.** A blocked pocket → next pocket; a blocked phase → next phase. Plan approved: "start." |
+| App, Rank, Rapid Fire (owner, 9 Dec, later) | The NeetLive app is built later by the owner's app agent. The website builds **its whole side of the pipeline** (relays, contract, Rank / Dream / Mission / Rapid Fire doors, proven end to end against a fake app server in TEST mode); only the real app-server address, a new shared key (owner enters it in the secure secret screen) and the NEET rank / Rapid Fire data come later. App work should start after Phase 54 (G5 closed); both sides join at G9. |
+| GitHub (owner, 9 Dec, later) | Save NeetLive to the owner's branch **`neat`** in `Jeemains.ai` (owner's choice; keeps JeeLive's code next to ours for keeping in step). Never to `main`, never "Force push", never merge `neat` ↔ `main` on GitHub. If the dialog says the branch moved ahead → "Save to a new branch" (`neetlive`). Save between phases, not mid-phase; the orchestrator gives the owner step-by-step instructions each time. |
 | Pending (owner decides later; safe defaults until then) | domain + DNS, Play Store package/listing, series dates, tagline under the logo (default: none), SVG logo, Score 650 series names, own Supabase / Upstash / CDN / scaled MongoDB accounts, live-slot secret values, NEET rank/college data from the app team |
 
 Pending items live in `/app/memory/neetlive/PENDING_OWNER.md`. None of them may stop work.
@@ -68,7 +72,7 @@ Pending items live in `/app/memory/neetlive/PENDING_OWNER.md`. None of them may 
 | F-31 | Search: public NEET PYQ pages (switch Off until owner checks), sitemap, robots (blocks Super Admin + API), titles, structured data, IndexNow with NeetLive's own key | Student (visitor) | 87, 89–90 |
 | F-32 | Guides: owner uploads .md/.txt/.docx or paste; published ones are public "NEET Guides" pages + no-JS HTML | Owner, Student | 73, 88 |
 | F-33 | Ops: Final check (NEET steps, read-only), storage badge, machine status, integrity (counts only), CEO dashboard API with own key | Owner | 98 |
-| F-34 | Capacity for 1,000,000 concurrent students in a live mock, and the lightest, fastest pages: measured speed baseline guarded in every phase, immutable cacheable paper packs, CDN-ready signed pictures (WebP, ETag/304), small route-split bundles, stateless servers, coalesced idempotent answer saves, queued grading, public-only cache with MongoDB fallback; measured rehearsal, no unmeasured claim | Student | 4, 39, 91–97 |
+| F-34 | Capacity for 10,000,000 concurrent students in a live mock, and the lightest, fastest pages: measured speed baseline guarded in every phase, immutable cacheable paper packs, CDN-ready signed pictures (WebP, ETag/304), small route-split bundles, stateless servers, coalesced idempotent answer saves, queued grading, public-only cache with MongoDB fallback; measured rehearsal, no unmeasured claim | Student | 4, 39, 91–97 |
 | F-35 | Launch: owner reads Final check and writes `deploy`; read-only production check; JeeLive checked unchanged | Owner | 99–100 |
 | F-36 | Parity proof: Super Admin 35-line table and student 25-line checklist ticked with NeetLive pictures beside JeeLive's; not one screen, control or state less | Owner | 4, 20, 54, 74, 82, 98 |
 
@@ -81,7 +85,8 @@ Pending items live in `/app/memory/neetlive/PENDING_OWNER.md`. None of them may 
 Each phase has exactly **26 pockets (A–Z)**, listed in `/app/memory/product/plan/`. A pocket is one small, isolated change with its own proof; it never edits a file another open pocket is editing. A phase closes when all 26 pockets are proven (or a pocket is parked as owner-pending with its reason) and the phase's gate record is written in `memory/NEETLIVE_GATES.md`. Gate numbers are the guide's (07_GATES.md).
 
 **G0 · The copy boots**
-- Phase 1 → Boot and safety baseline: the unchanged copy runs on its own empty DB, outward JeeLive addresses blanked in preview config, health/contracts/openapi, landing + Super Admin open, gate memory, test lock, inventory baseline → F-1, F-2, F-37, F-38. Docs: [phase1/requirement.md](phase1/requirement.md), [phase1/journeys.md](phase1/journeys.md)
+- Phase 1 → Boot and safety baseline: the unchanged copy runs on its own empty DB, outward JeeLive addresses blanked in preview config, health/contracts/openapi, landing + Super Admin open, gate memory, test lock, inventory baseline → F-1, F-2, F-37, F-38. Docs: [phase1/requirement.md](phase1/requirement.md), [phase1/journeys.md](phase1/journeys.md). **Closed 9 Dec 2026** (tester iteration_346 100 %; extra safety pre-cuts B2 cron secret, B3 JLive SDK line).
+- Phase 2 → Docs: [phase2/requirement.md](phase2/requirement.md), [phase2/journeys.md](phase2/journeys.md)
 - Phase 2 → Isolated suite baseline I (exam core: auth, phone, attempts, answers, scoring, ledger, corrections, contracts, packs, media, analysis) → F-2
 - Phase 3 → Isolated suite baseline II (PDF engine, series, choice, High Chance, t200, solution, levels, Matched, Yaad, bank) with a "needs content" list → F-2
 - Phase 4 → Browser-walk harness in this pod + "before" pictures of every guide screen at 340/390/laptop + measured speed baseline (the guard every later phase's pocket Y checks); G0 closed → F-2, F-34, F-36
@@ -192,8 +197,8 @@ Each phase has exactly **26 pockets (A–Z)**, listed in `/app/memory/product/pl
 - Phase 89 → Sitemap, robots, titles, structured data, IndexNow key → F-31
 - Phase 90 → Proof: 10 sample pages; owner checks; G10 closed → F-31
 
-**G11 · Ready for 1,000,000**
-- Phase 91 → Capacity model for 1,000,000 concurrent (measured per-request costs, arithmetic, bottleneck ledger, decisions) → F-34
+**G11 · Ready for 10,000,000**
+- Phase 91 → Capacity model for 10,000,000 concurrent (measured per-request costs, arithmetic, bottleneck ledger, decisions) → F-34
 - Phase 92 → Page weight and first-load speed (code splitting, fonts, images, caching, budgets) → F-34
 - Phase 93 → Paper delivery at scale (immutable packs, CDN-ready pictures, ≤ 2 DB reads per start) → F-34
 - Phase 94 → Answer saves at scale (coalesced, idempotent, budgets, zero loss under chaos) → F-34
@@ -234,7 +239,7 @@ Each phase has exactly **26 pockets (A–Z)**, listed in `/app/memory/product/pl
 - Student switches start Off; the agent never turns one On.
 - No paid AI without the owner's press; tests never spend money.
 - No real phone numbers in tests; TEST_ records removed after.
-- 1,000,000 concurrent is a design target; only measured numbers are reported.
+- 10,000,000 concurrent is a design target; only measured numbers are reported.
 
 ## Seed Data
 - Real content: none. The owner uploads all NEET content through Super Admin.

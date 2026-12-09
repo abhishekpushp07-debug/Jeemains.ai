@@ -127,6 +127,14 @@ webpackConfig.devServer = (devServerConfig) => {
     };
   }
 
+  // NeetLive Phase 6: the JeeLive app packets moved to docs/jeelive_archive/; their old addresses answer 404, not the app shell
+  const beforeGone = devServerConfig.setupMiddlewares;
+  devServerConfig.setupMiddlewares = (middlewares, devServer) => {
+    if (beforeGone) middlewares = beforeGone(middlewares, devServer);
+    middlewares.unshift({name: 'gone-downloads', path: '/downloads', middleware: (req, res) => { res.statusCode = 404; res.end('Not found'); }});
+    return middlewares;
+  };
+
   return devServerConfig;
 };
 

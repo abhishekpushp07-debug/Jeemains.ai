@@ -1,0 +1,33 @@
+{
+  "summary": "NeetLive Phase 2 (isolated suite baseline I) verification by file reading, read-only DB counts, git diff and one browser walk. No test suites were run, no students were created, no switches were changed, no app code was edited. JRN-18..28 all PASS. Two notes on the paperwork: (1) the FIX_LIST D1 lead misreads the iter134 log: 7 of its 8 failures are XPASS(strict), so those are stale fault-markers, not app defects; (2) the G0 totals line (1,905 passed / 111 failed) does not match the ledger sum (1,910 / 112).",
+  "jrn_results": {
+    "JRN-18": "PASS: 140 in-scope a6_index rows = 140 phase2 ledger rows. 0 duplicates, 0 missing, 0 extra, 0 empty columns. PASS 43 / FAIL 23 / SKIP 61 / OBSOLETE 13.",
+    "JRN-19": "PASS: 23 FAIL rows: harness 18, needs content 4, defect 1. Every one has a reason and a log path that exists. All 140 log paths exist and pass/fail are whole numbers.",
+    "JRN-20": "PASS: FIX_LIST D1 lists test_iter134_canonical_faults_isolated.py with file:line (test:172-196, :283, papers.py:25-27) and a lead. Git shows no app code changed. See the D1 note in critical_code_review_comments.",
+    "JRN-21": "PASS: tejas_phone_profiles 2 (both test_account=true), tejas_attempts 0. Start file says sessions 12. Builder said 13 after its walk, and I measured 13 before my walk. After my owner sign-in it was 14 (+1, mine, expected).",
+    "JRN-22": "PASS: git diff --name-only -- backend/tejas backend/server.py frontend/src is empty. The only change in the working tree is frontend/public/index.html with 1 line removed: the tribeapp SDK script. This is the documented Phase 1 change (B3, ruling R2).",
+    "JRN-23": "PASS: 6 tejas_isolated_* databases are left and all 6 are listed in /root/p2/kept_test_dbs.txt. The list has no extra entries, and it is identical to the copy in memory/neetlive.",
+    "JRN-24": "PASS: 88 BEGIN/END windows across both lock logs (each pair matched), 0 overlaps within or across the logs. phase2 ran 08:46:51-09:33:18 and phase2y 09:35:00-09:35:36.",
+    "JRN-25": "PASS: phase2y_results.jsonl has 3 rows: iter113 36/0, integrity176 32/0, t1_c11_adversarial_iso292 45/0. These match the ledger exactly.",
+    "JRN-26": "PASS: 0 jeelive/tribeapp URLs and 0 AI-call patterns in the logs. Only 2 lines mention jeelive, both assertion text (x-jeelive-student-ip header; 'link not on jeelive.ai is refused').",
+    "JRN-27": "PASS: 'G0 · Phase 2 block' is present with totals and one proof line for each pocket A..Z (26 lines).",
+    "JRN-28": "PASS: landing at 390 and 1920 shows header 'Log in' and 'Start free'. GET /api/health returns 200. Staff sign-in at /owner-login opens /super-admin with the tab row (Library, Students, Team, ... Guides) and 'Storage: Emergent'. 0 requests to jeelive.ai, jeelive-mobile.emergent.host or tribeapp.pro; 0 console errors."
+  },
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [{"screen": "Landing / Super Admin", "issues": ["Brand still shows 'Jeelive.ai' and the JEE Main copy. Expected for Phase 2 (no app code changes); noted for the later rebrand phase."]}]},
+  "test_report_links": [],
+  "action_items": [
+    "FIX_LIST D1: correct the lead. The log (logs/phase2/test_iter134_canonical_faults_isolated__n0.log) shows 7 of the 8 failures are [XPASS(strict)]: 5 clock-ahead seal checks, the render_crop sha check and the limiter phone check. These tests are marked xfail(strict=True) 'FAULT: ...', so they now fail because the app behaves correctly (the faults were fixed). They are stale markers, not app defects. The only other failure is test_unpack_cold_concurrency_baseline (len(PackEntry), stale API). D1 can likely be reclassed to harness/stale, and the 'proven code defects' line can say so.",
+    "NEETLIVE_GATES G0 Phase 2 totals: '1,905 passed, 111 failed' does not match the suite_ledger.csv sum (1,910 / 112). Either explain that the totals count something different (85 runs vs ledger rows) or fix the numbers."
+  ],
+  "critical_code_review_comments": [
+    "iter134 xfail(strict) fault-marker tests pass at test_iter134_canonical_faults_isolated.py:166-172. This is evidence the app-clock premature-seal fault is gone, not a defect lead.",
+    "Session count: 12 (start), 13 (builder walk), 14 (this tester's owner sign-in at about 09:39)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (JRN-18..27 file/DB checks)", "frontend": "100% (JRN-28 walk)"},
+  "seed_data_creation": "None. One owner sign-in added 1 tejas_sessions row (13 -> 14).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Phase 2 was verified read-only. Helper scripts are in /tmp (verify_p2.py, lockcheck.py, dbcheck.py); they are not in the repo. The kept_test_dbs.txt format is '<db> <suite> <ts> [note]', so parse it by the first token. tejas_sessions is 14 after this iteration."
+}

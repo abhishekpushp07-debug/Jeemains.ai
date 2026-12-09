@@ -10,6 +10,7 @@ from misfire_iso240 import reseed  # noqa: E402
 from tejas import jl_track, me_prefs  # noqa: E402
 
 os.environ['JLIVE_TRACKING_SECRET_KEY'] = 'TEST_sk_' + uuid.uuid4().hex
+os.environ['JLIVE_COLLECTOR_URL'] = 'https://collector.test.example/api/collect/v1'  # NeetLive Phase 6: collector is configuration
 os.environ['CEO_DASHBOARD_KEY'] = 'TEST' + uuid.uuid4().hex
 os.environ['CEO_EXCLUDE_PHONES'] = ''
 SENT, MODE = [], {'events': 'ok', 'referral': 'ok', 'delay': 0}

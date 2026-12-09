@@ -1,0 +1,31 @@
+{
+  "summary": "NeetLive Phase 3 (isolated suite baseline II) checked by reading files, read-only DB counts, git and one browser walk. I ran no test suites, created no students, changed no switches and edited no app code. JRN-29..38 all PASS. The G0 Phase 3 totals match the ledger exactly: PASS 167, FAIL 63 (harness 32, needs content 29, environment 2), SKIP 353, OBSOLETE 13, checks 6337/298. One small wording mismatch: the G0 Safety line says '63 test DBs left', but 64 exist. All 64 are listed in kept_test_dbs.txt.",
+  "jrn_results": {
+    "JRN-29": "PASS: A6_TESTS.md has 596 suites (unique), the same as the 596 .py files on disk in backend/tests. The ledger has 614 rows = 596 A6 + 18 root legacy rows (phase2). 0 duplicates, 0 A6 suites missing, 0 empty cells. a6_index.csv phases match the ledger on all 614 rows.",
+    "JRN-30": "PASS: 42 phase3 FAIL rows: needs content 27, harness 13, environment 2. Every one has a reason and an existing log. All 614 log paths exist and every pass/fail value is a whole number. Note: 18 FAIL rows have fail=0 (the suite crashed before its first check, e.g. a FileNotFoundError on a JeeLive PDF, or a 422 on the upload contract). Each has a reason that explains it.",
+    "JRN-31": "PASS: 37 ledger rows have class 'needs content' (31 FAIL + 6 SKIP; 33 phase3 + 4 phase2; 29 A6 FAIL + 6 SKIP + 2 legacy). All 37 are in NEEDS_CONTENT.md with a content kind and a NeetLive phase.",
+    "JRN-32": "PASS: FIX_LIST has no Phase 3 defect rows (the table is empty). I checked every cited line in the code: t200_store.py:114 _check fitz.open(stream=raw), :259 render_many fitz.open, :351 page_png fitz.open; t200_read.py:293 read_pdf fitz.open; t200_machine.py:80 fitz.open(path) on a temp file; matched_store.py:195 fitz.open(stream=raw). read_pdf, machine_cuts and render_many are called through run_in_threadpool (t200_store.py:172/176/300), so they run inside the API process. The leads are accurate.",
+    "JRN-33": "PASS: 0 AI-call patterns in /root/p2/logs/phase3 and phase3y. jeelive/tribeapp appears on 3 lines in 2 logs, all test strings: seo_indexnow_api ('https://jeelive.ai.evil.com never sends', 'only jeelive.ai addresses') and no_ai_word_check ('JEELIVE.AI is not a hit'). phase3_outbound.txt has 3 hosts and none is a JeeLive host. By DNS, 104.18.11.243 is this preview, 34.110.232.196 is integrations.emergentagent.com, and 104.18.0.42 is e1_monitor.",
+    "JRN-34": "PASS: git diff --name-only -- backend/tejas backend/server.py frontend/src is empty. git status of test_reports and docs shows no tracked file modified; the only entries are untracked iteration_346/347.json.",
+    "JRN-35": "PASS: tejas_phone_profiles 2 (both test_account=true) and tejas_attempts 0. There are 64 tejas_isolated_* DBs, and all 64 are listed by first token in /root/p2/kept_test_dbs.txt. The list has 0 extra entries and is identical to the memory/neetlive copy.",
+    "JRN-36": "PASS: phase3y_results.jsonl has 3 rows: book_publishing_rules_iso170 41/0, series_board_iso272 22/0, matched_pairs_iso268 30/0. These equal the ledger, and the re-runs report 0 jeelive hits, 0 AI calls and no real DB change. The lock logs hold 176 windows (173 + 3), every BEGIN/END pair matches, and there are 0 overlaps. phase3 ran 09:43:08-10:14:23 and phase3y 10:15:30-10:18:04.",
+    "JRN-37": "PASS: 'G0 · Phase 3 block' is present. Its totals match my ledger sums exactly: over all 596 A6 rows, PASS 167 / FAIL 63 (32/29/2) / SKIP 353 / OBSOLETE 13 / checks 6337/298; Phase 3 alone, 474 rows, PASS 125 / FAIL 42 (27/13/2) / SKIP 294 / OBSOLETE 13 / checks 4432/194. The SKIP breakdown 173+80+73+18+9 = 353. Proof lines A..Z are all present (26).",
+    "JRN-38": "PASS: the landing page at 390 and 1920 shows 'Log in' and 'Start free'. GET /api/health returns 200. Staff sign-in at /owner-login opens /super-admin with 11 tabs (Library ... Guides) and 'Storage: Emergent'. The walk made 182 requests, 0 of them to jeelive.ai, jeelive-mobile.emergent.host or tribeapp.pro, and had 0 console errors."
+  },
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [{"screen": "Landing / Super Admin", "issues": ["Brand still shows 'Jeelive.ai' and JEE Main copy, and /api/health says service 'jeemains.ai'. This is expected while app code changes are not allowed; it is for the rebrand phase."]}]},
+  "test_report_links": [],
+  "action_items": [
+    "NEETLIVE_GATES G0 Phase 3 Safety line: change 'Test DBs: 63 left' to 64. 64 tejas_isolated_* DBs exist: 6 from Phase 2, 57 from Phase 3, and 1 more (tejas_isolated_book170_839b1e7f) kept by the phase3y re-run of series_board_iso272, which kept_test_dbs.txt line 64 already lists. Or say that 63 was counted before phase3y."
+  ],
+  "critical_code_review_comments": [
+    "L1-L5 confirmed: Score 200 read/cut/render (via run_in_threadpool) and the Matched page count call fitz.open on owner-uploaded bytes inside the API process, outside tejas/sandbox.py. Phase 4 should send these through the sealed worker.",
+    "Session count: start 14 (p3_start_counts), 15 before my walk (the builder's Y walk), 16 after my owner sign-in (+1, mine)."
+  ],
+  "updated_files": ["/app/test_reports/iteration_348.json"],
+  "success_rate": {"backend": "100% (JRN-29..37 file/DB/git checks)", "frontend": "100% (JRN-38 walk)"},
+  "seed_data_creation": "None. One owner sign-in added 1 tejas_sessions row (15 -> 16).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Helper scripts are in /tmp (verify_p3.py, lockcheck3.py, dbcheck3.py); they are not in the repo. Parse kept_test_dbs.txt by its first token. tejas_sessions is 16 after this iteration. The ledger has 614 rows: 596 A6 + 18 root legacy."
+}

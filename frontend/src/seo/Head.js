@@ -1,6 +1,7 @@
 // SEO (seo2.pdf phase 1): the page's head tags in the browser, from the same list the build writes into each page's HTML.
 // A path in the list is indexable; every other screen (signed-in, attempt, result, review, admin, unknown) says noindex.
 // The list is loaded on its own (not in the first bundle); the page's own HTML already carries the right tags at first load.
+import {SITE_ORIGIN} from './origin';
 import {useEffect, useState} from 'react';
 import {useLocation} from 'react-router-dom';
 
@@ -21,7 +22,7 @@ const PYQ_PAGES = /^\/jee-main\/pyq\/./;   // features/PyqPublic.js sets their t
 /** A /guides page's head: indexable only when `index` (a published article or the list); otherwise noindex and no canonical. */
 export function guideHead({title, description, path, index, type = 'article'}) {
   load().then(({site}) => {
-    const url = index ? site.origin + path : null;
+    const url = index ? SITE_ORIGIN + path : null;
     document.head.querySelectorAll('script[data-seo-path]').forEach(s => { if (s.dataset.seoPath !== path) s.remove(); });
     document.title = title || site.title;
     meta('name', 'description', description || site.description);
@@ -31,7 +32,7 @@ export function guideHead({title, description, path, index, type = 'article'}) {
     meta('property', 'og:description', index ? description : null);
     meta('property', 'og:url', url);
     meta('property', 'og:type', index ? type : null);
-    meta('property', 'og:image', index ? site.origin + site.image : null);
+    meta('property', 'og:image', index ? SITE_ORIGIN + site.image : null);
     meta('property', 'og:image:alt', index ? site.imageAlt : null);
     meta('name', 'twitter:card', index ? 'summary_large_image' : null);
     meta('name', 'twitter:title', index ? title : null);
@@ -55,7 +56,7 @@ function canonical(href) {
 
 function apply({site, pages}, path) {
   if (GUIDES.test(path) || PYQ_PAGES.test(path)) return;   // /guides and PYQ pages set their own tags (features/Guides.js, features/PyqPublic.js)
-  const p = pages.find(x => x.path === path), url = p ? site.origin + (path === '/' ? '/' : path) : null;
+  const p = pages.find(x => x.path === path), url = p ? SITE_ORIGIN + (path === '/' ? '/' : path) : null;
   document.head.querySelectorAll('script[data-seo-path]').forEach(s => { if (s.dataset.seoPath !== path) s.remove(); });
   if (p) document.title = p.title;
   else if (!/Super Admin/.test(document.title)) document.title = site.title;
@@ -66,7 +67,7 @@ function apply({site, pages}, path) {
   meta('property', 'og:description', p ? p.description : null);
   meta('property', 'og:url', url);
   meta('property', 'og:type', p ? 'website' : null);
-  meta('property', 'og:image', p ? site.origin + site.image : null);
+  meta('property', 'og:image', p ? SITE_ORIGIN + site.image : null);
   meta('property', 'og:image:alt', p ? site.imageAlt : null);
   meta('name', 'twitter:card', p ? 'summary_large_image' : null);
   meta('name', 'twitter:title', p ? p.title : null);

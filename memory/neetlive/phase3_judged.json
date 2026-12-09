@@ -1,0 +1,332 @@
+{
+ "backend/tests/book_capture_iso169.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "upload contract now needs the exam + mock type (\"Choose the exam and mock type this upload belongs to.\" 422); fixture uploads without them (stale)"
+ },
+ "backend/tests/book_capture_iso170.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "same as book_capture_iso169: upload now needs exam + mock type (422)"
+ },
+ "backend/tests/book_publishing_rules_iso169.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "0/4: upload now needs exam + mock type (422), fixture is from before that rule"
+ },
+ "backend/tests/book_publishing_iso169.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "0/1: harness passes bytes where the current helper wants a path (TypeError str/PathLike); iteration-169 harness superseded by iso170 (inferred)"
+ },
+ "backend/tests/cut_probe208.py": {
+  "status": "SKIP",
+  "class": "harness",
+  "reason": "developer probe: needs 5 command-line arguments (a real PDF + pages); IndexError on sys.argv; not a suite"
+ },
+ "backend/tests/aits_real247.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "owner's AITS mock book PDF passed as an argument (JeeLive content, not in this project); IndexError on sys.argv"
+ },
+ "backend/tests/guides_iso.py": {
+  "status": "PASS",
+  "class": "none",
+  "reason": "49 checks passed (TOTAL PASS 49 FAIL 0)"
+ },
+ "backend/tests/hc_machine308.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "its own docstring: SUPERSEDED 1 Dec (High Chance joins only its own PDFs, see hc_upload311); \"expected to fail now\""
+ },
+ "backend/tests/hc_where317.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "24/25; the one failure is \"real chapter PDF present\": /root/pdfengine/chemistry_chapterwise.pdf (JeeLive chapter-wise book)"
+ },
+ "backend/tests/hc_upload311.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "27/28; the one failure is \"real chapter PDF present\": /root/pdfengine/chemistry_chapterwise.pdf (JeeLive chapter-wise book)"
+ },
+ "backend/tests/master_jee_series_iso181.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "13/17: date-bound: expects 9 Dec to be a free future day; on 9 Dec it has opened, so fill starts at 10 Dec (tejas/live_series.py:427)"
+ },
+ "backend/tests/matched_iso246.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "14/15; needs /root/matched/{pack.zip, admin_bank.xlsx, tag_cards.xlsx} (JeeLive Matched pack + workbooks)"
+ },
+ "backend/tests/maths_bookmarks_iso190.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/tmp/maths.pdf (JeeLive maths chapter-wise book) missing"
+ },
+ "backend/tests/namuna_tags305.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/p2/namuna305/raw + real_card.json (JeeLive sample cards) missing"
+ },
+ "backend/tests/organic_pdf3_adv_t1_278.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/pdfengine/chemistry_chapterwise.pdf (JeeLive chapter-wise chemistry book) missing"
+ },
+ "backend/tests/organic_pdf_iso278.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/pdfengine/chemistry_chapterwise.pdf missing"
+ },
+ "backend/tests/question_records_iso254.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/pdfengine/aits/a.pdf (JeeLive AITS book) missing"
+ },
+ "backend/tests/rapid_fire_link_adv.py": {
+  "status": "FAIL",
+  "class": "environment",
+  "reason": "2/4: RAPID_FIRE_RETURN_URLS is empty in NeetLive on purpose (Phase 1 pocket B); tejas/rapid_fire_link.py:37 builds the allowed list from it, so the suite's JeeLive return URL is refused (422)"
+ },
+ "backend/tests/rapid_fire_link_api.py": {
+  "status": "FAIL",
+  "class": "environment",
+  "reason": "7/12: same cause: RAPID_FIRE_RETURN_URLS empty (tejas/rapid_fire_link.py:37); the suite pins https://jeelive-mobile\u2026/arena/website-signin (line 16) -> no code issued"
+ },
+ "backend/tests/seo_pyq_api.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "0/2: copies two real PYQ papers from the preview DB (read only); NeetLive DB has none yet"
+ },
+ "backend/tests/series_dates_iso187.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "43/47: date-bound migration fixture (series now 9 Dec\u201327 Jan, 50 days; fixture dates from before)"
+ },
+ "backend/tests/source_hidden248.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/pdfengine/chemistry_chapterwise.pdf missing"
+ },
+ "backend/tests/source_repaint250.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/pdfengine/chemistry_chapterwise.pdf missing"
+ },
+ "backend/tests/source_repaint_full251.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/pdfengine/chemistry_chapterwise.pdf missing"
+ },
+ "backend/tests/step_guard233.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "31/33: timing-bound control: the \"no sign of life\" batch is read fast enough in this pod that the watchdog never fires (both E checks) (inferred)"
+ },
+ "backend/tests/t200_all312.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "10/11; needs /root/p2/t200src/Bloodline_Question_Bank.pdf (JeeLive Score 200 book)"
+ },
+ "backend/tests/t200_all312_qa.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "3/4; needs /root/p2/t200src/Bloodline_Question_Bank.pdf"
+ },
+ "backend/tests/t200_dna307.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/p2/t200src/Bloodline_Question_Bank.pdf missing"
+ },
+ "backend/tests/t200_fill1e.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/p2/t200src/Bloodline_Question_Bank.pdf missing"
+ },
+ "backend/tests/t200_iso306.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "2/3; needs /root/p2/t200src/Wing_Fire_Question_Bank.pdf (JeeLive Score 200 book)"
+ },
+ "backend/tests/t200_tags310.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/p2/t200src/Bloodline_Question_Bank.pdf missing"
+ },
+ "backend/tests/t200_wf_iso306.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/p2/t200src/Wing_Fire_Question_Bank.pdf missing"
+ },
+ "backend/tests/test_iter105_live_series_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "42/53: series rules moved: 50 days from 9 Dec to 27 Jan (was 62 from 1 Dec), date window 422 \"Choose a date from 9 December 2026 to 27 January 2027\", duplicate day 422 not 409"
+ },
+ "backend/tests/test_iter106_private_import_series_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "4/18: same series-window change (422 date window, 50 days), later steps cascade (StopIteration / None)"
+ },
+ "backend/tests/test_iter109_series_streak_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "2/15: streak fixtures assume 62 days from 1 Dec; series is 50 days from 9 Dec"
+ },
+ "backend/tests/test_iter121_jee_transfer_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "33 errors at setup: tejas.jee_transfer.storage_request no longer exists (one-off JEE transfer tool changed after iteration 121)"
+ },
+ "backend/tests/test_iter122_jee_transfer_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "39 errors at setup: tejas.jee_transfer.storage_request no longer exists"
+ },
+ "backend/tests/test_iter123_jee_lock_guard_isolated.py": {
+  "status": "FAIL",
+  "class": "harness",
+  "reason": "43 errors at setup: tejas.jee_transfer.storage_request no longer exists"
+ },
+ "backend/tests/test_pass309.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/pdfengine/aits/a.pdf (JeeLive AITS book) missing"
+ },
+ "backend/tests/test_pass_marks310.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/pdfengine/aits/a.pdf missing"
+ },
+ "backend/tests/test_pass_t1_309.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/pdfengine/aits/a.pdf missing"
+ },
+ "backend/tests/bits_real_iso303.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "1/2; needs /root/p2/bits/bits.pdf (\"1 to 20 bits mocks.pdf\", JeeLive BITSAT book)"
+ },
+ "backend/tests/book_speed211.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "needs /root/pdfengine/chemistry_chapterwise.pdf and its scan results (JeeLive book)"
+ },
+ "backend/tests/hc_label_real324.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/hc/physics.pdf (JeeLive owner's High Chance Physics PDF) missing"
+ },
+ "backend/tests/upload_load215.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "/root/pdfengine/chemistry_chapterwise.pdf missing"
+ },
+ "backend/tests/matched_read_preflight.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "paid preflight (owner-approved real AI reading on JeeLive, 8 Dec): never run here (no spend)"
+ },
+ "backend/tests/picture_proof_real239.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "runs on the REAL Supabase preview bucket (JeeLive storage): never run"
+ },
+ "backend/tests/preview_upload211.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "operational one-off: uploads the owner's file to JeeLive's preview: never run"
+ },
+ "backend/tests/iter118_realdb_snapshot.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "reads JeeLive customer DB counts (read-only snapshot tool): never run"
+ },
+ "backend/tests/pause_baseline_check.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "compares JeeLive live preservation hashes (test_reports baselines): never run"
+ },
+ "backend/tests/compare_perf163.py": {
+  "status": "SKIP",
+  "class": "harness",
+  "reason": "compares two perf result files of JeeLive iterations 163; not a suite"
+ },
+ "backend/tests/jee_chapter_source_audit.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "audits JeeLive's real JEE chapter sources (real DB/storage); never run"
+ },
+ "backend/tests/cut_scan209.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "developer scan over a real chapter-wise book given as argument (reads it with fitz in-process); no book in this project"
+ },
+ "backend/tests/repro_book_rebuild.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "rebuilds over a real mock-book PDF given as SRC (JeeLive book); not run"
+ },
+ "backend/tests/png_small218.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "shrinks PNGs of real PDF pages under /root (JeeLive book); not run"
+ },
+ "backend/tests/speed_same211.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "reads /root/pdfengine real book pages; not run"
+ },
+ "backend/tests/question_records_build253.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "builds records at full size from the real AITS book; not run"
+ },
+ "backend/tests/question_link_unit252.py": {
+  "status": "SKIP",
+  "class": "harness",
+  "reason": "not isolated (no tejas_isolated_* DB); not run to keep DB_NAME untouched"
+ },
+ "backend/tests/test_iter116_jee_chapters_readonly.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "READ-ONLY verification of JeeLive's published JEE chapters on its real DB: never run"
+ },
+ "backend/tests/storage_badge_real236.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "runs against JeeLive's REAL storage (Supabase preview bucket / the preview's real storage): never run in NeetLive"
+ },
+ "backend/tests/storage_delete_real234.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "runs against JeeLive's REAL storage (Supabase preview bucket / the preview's real storage): never run in NeetLive"
+ },
+ "backend/tests/storage_real229.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "runs against JeeLive's REAL storage (Supabase preview bucket / the preview's real storage): never run in NeetLive"
+ },
+ "backend/tests/storage_stuck_real231.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "runs against JeeLive's REAL storage (Supabase preview bucket / the preview's real storage): never run in NeetLive"
+ },
+ "backend/tests/storage_real_qa216.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "runs against JeeLive's REAL storage (Supabase preview bucket / the preview's real storage): never run in NeetLive"
+ },
+ "backend/tests/pyq_pictures_real263.py": {
+  "status": "OBSOLETE",
+  "class": "harness",
+  "reason": "runs against JeeLive's REAL storage (Supabase preview bucket / the preview's real storage): never run in NeetLive"
+ },
+ "backend/tests/bitsat_key_audit213.py": {
+  "status": "FAIL",
+  "class": "needs content",
+  "reason": "audits harness answers against the printed key pages of a real BITSAT book passed as arguments (JeeLive book)"
+ }
+}

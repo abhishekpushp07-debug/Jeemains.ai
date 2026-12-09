@@ -40,7 +40,8 @@ async def close():
 
 def _namespace():
     from .db import db
-    return 'jl:' + hashlib.sha256((os.environ.get('MONGO_URL', '') + '|' + db.name).encode()).hexdigest()[:12] + ':'
+    # CACHE_PREFIX names this site's cache space (NeetLive: nl); unset = JeeLive's own 'jl'
+    return (os.environ.get('CACHE_PREFIX', '').strip() or 'jl') + ':' + hashlib.sha256((os.environ.get('MONGO_URL', '') + '|' + db.name).encode()).hexdigest()[:12] + ':'
 
 
 def _throwaway():

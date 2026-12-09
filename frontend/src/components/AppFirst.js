@@ -22,7 +22,7 @@ const HOME_OPEN='[data-testid="exam-home-exam-card-grid"] a';
 const HOME_SERIES='[data-testid="series-feature-card"],[data-testid="home-series-view-all"]';
 const HOME_CARD='[class*="card"],[class*="for-you"],[class*="fy-item"],[class*="home-dream"]';
 const WIDGET='[role="tab"],[role="tablist"],[role="radiogroup"],[role="radio"],[role="listbox"],[role="menu"],[role="slider"]';
-const play=()=>window.open(PLAY_STORE,'_blank','noopener,noreferrer');
+const play=()=>PLAY_STORE&&window.open(PLAY_STORE,'_blank','noopener,noreferrer');
 
 /** 'free' = as today, 'series' = open the series page, 'play' = Google Play instead. */
 function verdict(target,path){
@@ -62,7 +62,7 @@ function useGuard(active,path){
 }
 
 function ToPlay(){
- useEffect(()=>{window.location.replace(PLAY_STORE);},[]);
+ useEffect(()=>{PLAY_STORE&&window.location.replace(PLAY_STORE);},[]);
  return <div className="container page" data-testid="glimpse-to-play"/>;
 }
 
@@ -90,7 +90,7 @@ export function AppleRapidCard(){
  const on=useAppFirstOn();const [open,setOpen]=useState(false);
  useEffect(()=>{
   if(!APPLE||on!==true)return undefined;
-  const f=e=>{const a=e.target?.closest?.('a[href]');if(!a||!a.href.startsWith(PLAY_STORE))return;e.preventDefault();e.stopPropagation();setOpen(true);};
+  const f=e=>{const a=e.target?.closest?.('a[href]');if(!PLAY_STORE||!a||!a.href.startsWith(PLAY_STORE))return;e.preventDefault();e.stopPropagation();setOpen(true);};
   document.addEventListener('click',f,true);
   return()=>document.removeEventListener('click',f,true);
  },[on]);

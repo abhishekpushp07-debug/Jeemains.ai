@@ -1,3 +1,5 @@
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent))
+from own_host import refuse_unless_own
 import hashlib
 import json
 import shutil
@@ -9,6 +11,7 @@ from playwright.sync_api import sync_playwright
 OLD = Path('/app/frontend/public/downloads/app-integration')
 NEW = Path('/app/frontend/public/downloads/app-pin-integration')
 BASE = 'https://jeelive.ai'
+refuse_unless_own(BASE)  # JeeLive's app packet builder: never runs for another site
 
 
 def main():

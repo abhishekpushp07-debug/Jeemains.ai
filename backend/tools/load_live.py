@@ -6,11 +6,14 @@ LOAD_MEDIA=1 (pictures through the public CDN links of /assets/links, fetched wi
 LOAD_PIDS=backend:PID,mongo:PID (CPU-seconds each process used per stage, same machine only).
 Every save carries the time record like the real player (2 on-screen stretches + the answer change); about 1 visit per 2 saves.
 """
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent))
+from own_host import refuse_unless_own
 import asyncio, json, os, random, sys, time, uuid
 from collections import Counter, defaultdict
 import aiohttp
 
 BASE, PREFIX, SET_ID = sys.argv[1].rstrip('/'), sys.argv[2], sys.argv[3]
+refuse_unless_own(BASE)
 STAGES = [int(x) for x in sys.argv[4].split(',')]
 SAVE_EVERY, WRITE_SECONDS, PIN = int(os.environ.get('LOAD_SAVE_EVERY', 30)), int(os.environ.get('LOAD_WRITE_SECONDS', 150)), '4826'
 SIGNIN_ONLY, PACKS, RAMP = os.environ.get('LOAD_SIGNIN_ONLY') == '1', int(os.environ.get('LOAD_PACKS', 1)), float(os.environ.get('LOAD_RAMP', 0))

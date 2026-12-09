@@ -1,0 +1,49 @@
+{
+  "summary": "Phase 6 (G1 part 2, addresses in code) independent check. Every requested journey PASSED, with measured evidence below. One gap the host scan cannot see: JeeLive's Android app id (com.emergent.jeelivemobile.kt2g15) is still hardcoded in the Play badge / SEO JSON-LD (src/seo/hubs.json) and in the served /.well-known/assetlinks.json. It is not on the host list, so the ledger and bundle_scan do not catch it.",
+  "journeys": {
+    "JRN-60": "PASS: host_ledger.py gives 368 rows / 129 files, 'open 0' (comment 15, brand word 116, test fixture 219, tool 16, live code 1 + public file 1 = the Phase 9 IndexNow key). Independent rg over backend/, frontend/src|public|scripts, scripts/, tests/ found 307 file:line hits in 128 files. All 307 are in the ledger (0 missing). The ledger has 3 extra rows: the IndexNow key x2 and host_ledger.py:54. I re-read every brand-word/comment row: 4 rows classed 'comment' hold a full https://jeelive.ai URL. Of these, build_pin_app_handoff.py:71/73 is README text the tool would write, not a comment. It is still harmless because that tool refuses to start (own_host guard) before it writes anything.",
+    "JRN-61/62": "PASS: yarn build exit 0 (prerender 15 pages + sitemap). In build/index.html, canonical, og:url, og:image and twitter:image all use the preview host. google-site-verification appears 0 times. build/robots.txt has 2 Sitemap lines, both on the preview host. build/sitemap.xml has 15 URLs, all on the preview host. Preview /robots.txt = 'User-agent: * / Allow: /' (no host). build/ deleted afterwards.",
+    "JRN-66": "PASS: bundle_scan gives 275 files, host hits 0, 446 brand words in 67 files. Independent rg: the only lowercase jeelive.ai left are the allow-listed brand sentences ('made on jeelive.ai', 'abhi jeelive.ai se jud'). 0 jeelive-mobile/tribeapp/jeelive-jeelive-ai.",
+    "JRN-64": "PASS: preview /downloads/app-integration/README.md returns 404 (craco gone-downloads middleware). frontend/public/downloads is gone. The files are in docs/jeelive_archive/downloads/ (app-integration, app-pin-integration, app-update-2026-11-18/19, strategy PDF).",
+    "JRN-65/76": "PASS: test_p6_hosts_isolated.py 11 passed in 7.35s (solo.sh). Review: the recorder patches httpx.AsyncClient.send, which is what jl_track and seo_indexnow use. The tool guard (own_host.refuse_unless_own) runs at module import, before any network call, and exits with os._exit(2) and one REFUSED line. The journey replay is 19 student GETs + 7 owner GETs via ASGITransport, and the test asserts OUT == [].",
+    "adapted_suites": "PASS: guides_iso 49/0, jl_track242 48/0, jl_adv_t1_243 52/0, seo_indexnow_api 29/0, test_p5_config_failclosed_isolated 25 passed.",
+    "frontend_jest": "PASS: 3 suites / 3 tests passed (origin, rapidFire, missionApi).",
+    "JRN-63/67": "PASS: TEST student 60000***** (PIN 4821) signup 200, /api/auth/me 200. Walked landing → /home → /series/all-india-jee → /my-tests (redirects to /profile, as before) → /rank → /mission. Then owner /owner-login → /super-admin. Hosts seen: preview, posthog, assets.emergent.sh, cloudflareinsights. 0 requests to a jeelive/tribeapp host; collector scripts 0. Mission card footer shows 'Please share karo · neet-mock-live--064ec8ar.preview.emergentagent.com'. Console errors: student walk 7, all 503 (app server off by design); owner walk 0. The student (cd7f4c23…) was marked a test account via POST /api/admin/students/{id}/test-account (200).",
+    "JRN-68": "PASS: Home at 1440 matches before_pictures/home__1440__light.jpg; only the greeting differs (afternoon, learner vs morning, test). /super-admin matches sa_01_master__1440__light.jpg (same tabs, Storage: Emergent, App-first/Rapid Fire toggles Off). 76 testids. The QUIZ orb is visible and brand words are unchanged.",
+    "route_contract": "PASS: signed-out openapi 401. Owner openapi 200 with 480 paths / 522 ops. /api/health 200. Owner login cookie is httpOnly."
+  },
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "memory/neetlive/HOST_LEDGER.csv", "issue": "build_pin_app_handoff.py:71,73 are classed 'comment' but are README text the tool writes (https://jeelive.ai/api as canonical API). Harmless only because the tool is guarded, so the class should be 'tool'."},
+      {"endpoint": "backend.err.log", "issue": "Historical NameError: name 'site' is not defined, logged during an earlier hot reload (an import added mid-edit). The current process (pid 135944) started clean, and there are no errors during this run."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Play Store address (decision K: Play Store = build configuration, empty = off)", "issue": "src/seo/hubs.json 'play' still points to JeeLive's Android app (play.google.com/...id=com.emergent.jeelivemobile.kt2g15). PlayBadge.js (Landing/Shared footer/SeoPage 'seo-play-badge') and prerender.js (badge, Organization.sameAs, MobileApplication.url) use it directly and bypass REACT_APP_PLAY_STORE_URL. The production build contains it in index.html, contact.html and main.js. Students can see and click it.", "affected_selectors": ["play-badge", "seo-play-badge"]},
+      {"flow": "/.well-known/assetlinks.json", "issue": "Served 200 on preview with JeeLive's package com.emergent.jeelivemobile.kt2g15 + its signing fingerprint. This lets JeeLive's Android app claim this site's links. It is a JeeLive address in a public file, and the ledger misses it because the host regex does not match it.", "affected_selectors": []}
+    ],
+    "design_issues": []
+  },
+  "critical_code_review_comments": [
+    "host_ledger.py and bundle_scan.py only look for 4 host patterns. A JeeLive app id (jeelivemobile) or Play Store URL slips through. Add 'jeelivemobile' to both patterns so REQ-70/75 cover app addresses.",
+    "AppFirst.js ToPlay does window.location.replace(PLAY_STORE). With PLAY_STORE empty and App-first On, an Android signed-out deep link reloads the same page in a loop. AppleRapidCard also checks a.href.startsWith('') and so swallows every link click on iPhone when On. Both are latent because App-first is Off on preview (GET /api/app-first on:false) and I did not reproduce them. Guard both with `if(!PLAY_STORE)`.",
+    "bundle_scan subtracts BRAND matches from HOST matches by count. A real URL written as 'https://Jeelive.ai/...' would be counted as a brand word. Low risk; consider excluding matches preceded by '//' or '@'."
+  ],
+  "action_items": [
+    "Move the Play Store link in src/seo/hubs.json / PlayBadge.js / prerender.js onto REACT_APP_PLAY_STORE_URL (empty = hide badge, omit sameAs/MobileApplication), per decision K.",
+    "Decide on frontend/public/.well-known/assetlinks.json (JeeLive package): archive it to docs/jeelive_archive or make it build-configured. Add it to HOST_LEDGER.",
+    "Add 'jeelivemobile' to the host_ledger/bundle_scan patterns and re-run.",
+    "Reclass HOST_LEDGER rows build_pin_app_handoff.py:71,73 as 'tool'.",
+    "Guard AppFirst ToPlay / AppleRapidCard for empty PLAY_STORE."
+  ],
+  "test_report_links": ["/app/backend/tests/test_p6_hosts_isolated.py", "/app/backend/tests/test_p5_config_failclosed_isolated.py", "/tmp/p6_owner_check.py"],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (11 + 25 pytest, 178 suite checks)", "frontend": "100% of requested journeys; 2 address gaps outside the host regex"},
+  "seed_data_creation": "1 TEST student (phone 60000*****, id cd7f4c23-0c7e-4642-a27f-25a4122742c9) via the preview UI walk, marked test_account by the owner. Isolated DBs: 93, all listed in kept_test_dbs.txt, 0 unlisted. frontend/build deleted. No app code or .env modified.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Phase 6 journeys all pass. Open items are the Play Store/assetlinks JeeLive app id (com.emergent.jeelivemobile.kt2g15), which the host scans do not see. Recheck after the fix: build + grep 'jeelivemobile' in the build, curl /.well-known/assetlinks.json, and check that PlayBadge is hidden when REACT_APP_PLAY_STORE_URL is empty."
+}
