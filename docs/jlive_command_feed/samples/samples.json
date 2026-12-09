@@ -1,0 +1,4785 @@
+{
+ "GET /api/admin/ceo-feed -> 401": {
+  "body": {
+   "data": null,
+   "error": {
+    "code": "http_401",
+    "message": "Sign in again with your current credentials. Saved work is retained."
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "0910d098-d3ec-492e-9fbd-54b741b7ba59"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/admin/ceo-feed"
+  },
+  "status": 401
+ },
+ "GET /api/ceo/v1/aits/runs -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": "2026-12-09",
+    "data": {
+     "days": [
+      {
+       "closes_at_ist": "2026-12-09T23:59:00+05:30",
+       "closes_at_utc": "2026-12-09T18:29:00Z",
+       "date": "2026-12-09",
+       "day": 1,
+       "future": false,
+       "last_start_at_ist": "2026-12-09T20:59:00+05:30",
+       "last_start_at_utc": "2026-12-09T15:29:00Z",
+       "new_starts_open": false,
+       "opens_at_ist": "2026-12-09T00:01:00+05:30",
+       "opens_at_utc": "2026-12-08T18:31:00Z",
+       "paper": null,
+       "state": "paper_not_ready"
+      },
+      {
+       "closes_at_ist": "2026-12-10T02:45:03+05:30",
+       "closes_at_utc": "2026-12-09T21:15:03Z",
+       "date": "2026-12-10",
+       "day": 2,
+       "future": false,
+       "last_start_at_ist": "2026-12-10T00:45:03+05:30",
+       "last_start_at_utc": "2026-12-09T19:15:03Z",
+       "new_starts_open": false,
+       "opens_at_ist": "2026-12-09T23:45:03+05:30",
+       "opens_at_utc": "2026-12-09T18:15:03Z",
+       "paper": {
+        "published": true,
+        "revision": 3,
+        "set_id": "TEST-aits-e9e7b462",
+        "title": "TEST_AITS Day",
+        "version": 1
+       },
+       "state": "closed"
+      }
+     ],
+     "first_date": "2026-12-09",
+     "last_date": "2027-01-27",
+     "series_id": "all-india-jee-2026-27",
+     "timezone": "Asia/Kolkata",
+     "title": "All India JEE Mains Test Series",
+     "today": "2026-12-10"
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "885bfa98-e689-41a5-98a0-7b57ea6c67b1"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/aits/runs"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/aits/runs/{date}/participants -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": "2026-12-09",
+    "data": {
+     "date": "2026-12-10",
+     "items": [
+      {
+       "attempt_id": "TEST-att-cc0505c12a",
+       "attempted": 50,
+       "correct": 36,
+       "left": 25,
+       "maximum": 300,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "aits",
+        "kind_label": "AITS (All India series)",
+        "live_day": true,
+        "series_date": "2026-12-10",
+        "set_id": "TEST-aits-e9e7b462",
+        "title": "TEST_AITS Day"
+       },
+       "rank": {
+        "ranked_total": 5,
+        "state": "provisional",
+        "value": 3
+       },
+       "report_state": "not_prepared",
+       "score": 130,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T18:45:04Z",
+       "status": "graded",
+       "student": {
+        "id": "a7b0bdc1-4a1d-477f-ba01-89b40ec5c008",
+        "name": "Asha Verma",
+        "name_provided": true,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 16,
+         "correct": 12,
+         "left": 9,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 4
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T20:15:04Z",
+       "wrong": 14
+      },
+      {
+       "attempt_id": "TEST-att-1883e78907",
+       "attempted": 50,
+       "correct": 36,
+       "left": 25,
+       "maximum": 300,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "aits",
+        "kind_label": "AITS (All India series)",
+        "live_day": true,
+        "series_date": "2026-12-10",
+        "set_id": "TEST-aits-e9e7b462",
+        "title": "TEST_AITS Day"
+       },
+       "rank": {
+        "ranked_total": 5,
+        "state": "provisional",
+        "value": 3
+       },
+       "report_state": "not_prepared",
+       "score": 130,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T18:45:05Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 16,
+         "correct": 12,
+         "left": 9,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 4
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T20:15:05Z",
+       "wrong": 14
+      }
+     ],
+     "page": 1,
+     "page_size": 100,
+     "pages": 1,
+     "sort": "rank",
+     "status": "all",
+     "total": 4
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "c99d94da-5063-4fc3-b4de-faedc8d5412a"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/aits/runs/{date}/participants"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/aits/runs/{date}/participants/search?q=asha -> 405": {
+  "body": {
+   "detail": "Method Not Allowed"
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/aits/runs/{date}/participants/search?q=asha"
+  },
+  "status": 405
+ },
+ "GET /api/ceo/v1/aits/runs/{date}/participants?sort=name -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": "2026-12-09",
+    "data": {
+     "date": "2026-12-10",
+     "items": [
+      {
+       "attempt_id": "TEST-att-cc0505c12a",
+       "attempted": 50,
+       "correct": 36,
+       "left": 25,
+       "maximum": 300,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "aits",
+        "kind_label": "AITS (All India series)",
+        "live_day": true,
+        "series_date": "2026-12-10",
+        "set_id": "TEST-aits-e9e7b462",
+        "title": "TEST_AITS Day"
+       },
+       "rank": {
+        "ranked_total": 5,
+        "state": "provisional",
+        "value": 3
+       },
+       "report_state": "not_prepared",
+       "score": 130,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T18:45:04Z",
+       "status": "graded",
+       "student": {
+        "id": "a7b0bdc1-4a1d-477f-ba01-89b40ec5c008",
+        "name": "Asha Verma",
+        "name_provided": true,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 16,
+         "correct": 12,
+         "left": 9,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 4
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T20:15:04Z",
+       "wrong": 14
+      },
+      {
+       "attempt_id": "TEST-att-1883e78907",
+       "attempted": 50,
+       "correct": 36,
+       "left": 25,
+       "maximum": 300,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "aits",
+        "kind_label": "AITS (All India series)",
+        "live_day": true,
+        "series_date": "2026-12-10",
+        "set_id": "TEST-aits-e9e7b462",
+        "title": "TEST_AITS Day"
+       },
+       "rank": {
+        "ranked_total": 5,
+        "state": "provisional",
+        "value": 3
+       },
+       "report_state": "not_prepared",
+       "score": 130,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T18:45:05Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 16,
+         "correct": 12,
+         "left": 9,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 4
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T20:15:05Z",
+       "wrong": 14
+      }
+     ],
+     "page": 1,
+     "page_size": 100,
+     "pages": 1,
+     "sort": "name",
+     "status": "all",
+     "total": 4
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "ae1232e8-57ee-418c-bef7-0b48a43b9d30"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/aits/runs/{date}/participants?sort=name"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/aits/runs/{date}/participants?status=in_progress -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": "2026-12-09",
+    "data": {
+     "date": "2026-12-10",
+     "items": [
+      {
+       "attempt_id": "TEST-att-3355ddd8fd",
+       "attempted": null,
+       "correct": null,
+       "left": null,
+       "maximum": null,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "aits",
+        "kind_label": "AITS (All India series)",
+        "live_day": true,
+        "series_date": "2026-12-10",
+        "set_id": "TEST-aits-e9e7b462",
+        "title": "TEST_AITS Day"
+       },
+       "rank": {
+        "ranked_total": 5,
+        "reason": "Ranked once the attempt is submitted and graded.",
+        "state": "not_ranked",
+        "value": null
+       },
+       "report_state": "not_released",
+       "score": null,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T18:45:07Z",
+       "status": "in_progress",
+       "student": {
+        "id": "79f15209-0f4d-426d-b69e-77cf6e772499",
+        "name": "Zoya Khan",
+        "name_provided": true,
+        "phone": "9000000000"
+       },
+       "subjects": [],
+       "submit_source": "unknown",
+       "submitted_at_utc": null,
+       "wrong": null
+      }
+     ],
+     "page": 1,
+     "page_size": 100,
+     "pages": 1,
+     "sort": "rank",
+     "status": "in_progress",
+     "total": 1
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "92f0ccb5-2553-4d1a-8ab7-cb20d67d45e3"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/aits/runs/{date}/participants?status=in_progress"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/aits/runs/{date}/summary -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": "2026-12-09",
+    "data": {
+     "absent": null,
+     "absent_reason": "The series has no list of who was expected, so nobody is counted as absent.",
+     "closes_at_ist": "2026-12-10T02:45:03+05:30",
+     "closes_at_utc": "2026-12-09T21:15:03Z",
+     "counting_rule": "Real students on the live day's paper only. Practice after the day, retakes, staff, test accounts, TEST_ names, CEO_EXCLUDE_PHONES, owner previews and coaching tests stay out.",
+     "date": "2026-12-10",
+     "day": 2,
+     "evidence": "live",
+     "future": false,
+     "grading": {
+      "failed": 0,
+      "pending": 0,
+      "ready": 3
+     },
+     "in_progress": 1,
+     "last_start_at_ist": "2026-12-10T00:45:03+05:30",
+     "last_start_at_utc": "2026-12-09T19:15:03Z",
+     "new_starts_open": false,
+     "opens_at_ist": "2026-12-09T23:45:03+05:30",
+     "opens_at_utc": "2026-12-09T18:15:03Z",
+     "paper": {
+      "published": true,
+      "revision": 3,
+      "set_id": "TEST-aits-e9e7b462",
+      "title": "TEST_AITS Day",
+      "version": 1
+     },
+     "rank_state": "provisional",
+     "ranked": 5,
+     "started": 4,
+     "state": "closed",
+     "submitted": 3
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "019bc2aa-390b-402b-ae1a-ba6d4e1b718d"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/aits/runs/{date}/summary"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/aits/runs/{date}/summary -> 404": {
+  "body": {
+   "data": null,
+   "error": {
+    "code": "http_404",
+    "message": "This date is not a day of the All India series."
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "406460df-f1d8-4260-90c3-5ca72835524c"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/aits/runs/{date}/summary"
+  },
+  "status": 404
+ },
+ "GET /api/ceo/v1/attempts/{attempt_id} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+     "attempted": 24,
+     "correct": 17,
+     "grading_versions": [
+      {
+       "label": "Original grade",
+       "version": "original"
+      }
+     ],
+     "left": 6,
+     "maximum": 120,
+     "minutes_allowed": 60,
+     "official": {
+      "accuracy": 70.8,
+      "attempt_rate": 80.0,
+      "attempted": 24,
+      "bonus": 0,
+      "correct": 17,
+      "dropped": 0,
+      "eligible_count": 30,
+      "incorrect": 7,
+      "maximum": 120,
+      "penalties": 7,
+      "percentage": 50.83,
+      "score": 61,
+      "skipped": 6,
+      "total_seconds": 3000
+     },
+     "official_source": "frozen grading ledger",
+     "paper": {
+      "exam": "JEE Main",
+      "kind": "mock",
+      "kind_label": "Full mocks",
+      "live_day": false,
+      "series_date": null,
+      "set_id": "TEST_S173_AN195_f040fb",
+      "title": "TEST_JEE Main Full Mock 7"
+     },
+     "part": "summary",
+     "rank": {
+      "ranked_total": null,
+      "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+      "state": "no_rank",
+      "value": null
+     },
+     "report_state": "not_prepared",
+     "score": 61,
+     "start_source": "web",
+     "started_at_utc": "2026-12-09T21:25:03Z",
+     "status": "graded",
+     "student": {
+      "id": "a060d012-9c0a-4101-9a91-9d13af9779c1",
+      "name": "Name not provided",
+      "name_provided": false,
+      "phone": "9000000000"
+     },
+     "subjects": [
+      {
+       "attempted": 7,
+       "correct": 3,
+       "left": 3,
+       "name": "Physics",
+       "score": 8,
+       "wrong": 4
+      },
+      {
+       "attempted": 9,
+       "correct": 8,
+       "left": 1,
+       "name": "Chemistry",
+       "score": 31,
+       "wrong": 1
+      }
+     ],
+     "submit_source": "web",
+     "submitted_at_utc": "2026-12-09T22:15:03Z",
+     "version": "original",
+     "wrong": 7
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "6fdd73b8-65a8-4f95-ae4b-79c3c241beb9"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/attempts/{attempt_id}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/attempts/{attempt_id} -> 404": {
+  "body": {
+   "data": null,
+   "error": {
+    "code": "http_404",
+    "message": "This attempt is not in the feed."
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "0663c2b8-4498-4307-a780-aafc1ab38d83"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/attempts/{attempt_id}"
+  },
+  "status": 404
+ },
+ "GET /api/ceo/v1/attempts/{attempt_id}/report-content -> 200": {
+  "body": {
+   "binary": "application/pdf",
+   "bytes": 216379,
+   "headers": {
+    "cache-control": "private, no-store",
+    "content-disposition": "attachment; filename=\"JEELIVE_TEST_JEE_Main_Full_Mock_7_2026-12-10.pdf\"",
+    "x-contract-version": "jeelive.ceo.execution.v1",
+    "x-report-sha256": "9e69b7e3de5f4fce9e8f2db614d998ca7e10960e8e845020d9ba9f8bf8df55f6",
+    "x-report-version": "original"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/attempts/{attempt_id}/report-content"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/attempts/{attempt_id}/report-content -> 409": {
+  "body": {
+   "data": null,
+   "error": {
+    "code": "http_409",
+    "message": "The report is not released."
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "007cfdcb-4051-41d5-acd0-a696603464fe"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/attempts/{attempt_id}/report-content"
+  },
+  "status": 409
+ },
+ "GET /api/ceo/v1/attempts/{attempt_id}/report-state -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+     "history": [],
+     "media_type": "application/pdf",
+     "report": "analysis_pdf",
+     "state": "not_prepared",
+     "version": "original"
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "ced74409-0dc4-4669-b1ec-7093e6b72747"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/attempts/{attempt_id}/report-state"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/attempts/{attempt_id}/report-state?version=nope -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+     "history": [],
+     "media_type": "application/pdf",
+     "report": "analysis_pdf",
+     "state": "not_available",
+     "version": "nope"
+    },
+    "data_as_of_utc": "2026-12-09T22:15:06Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:06Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "c9159a48-2770-4d3a-84ad-d1329b5a9d59"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/attempts/{attempt_id}/report-state?version=nope"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/attempts/{attempt_id}?part=analysis -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "analysis": {
+      "analysis_version": 4,
+      "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+      "class": {
+       "min_finishers": 10,
+       "state": "preparing"
+      },
+      "compare": null,
+      "copy": {
+       "level_sources": {
+        "early": "shuruaati result se",
+        "none": "abhi Not rated",
+        "paper": "paper ke tag se",
+        "students": "students ke result se"
+       },
+       "levels": {
+        "easy": "Easy",
+        "moderate": "Moderate",
+        "tough": "Tough",
+        "unrated": "Not rated"
+       },
+       "tags": {
+        "concept_gap": [
+         "Concept gap",
+         "Poora time diya, phir bhi galat. Concept dobara dekho."
+        ],
+        "confused": [
+         "Confused",
+         "Time lagaya, lekin jawab nahi diya."
+        ],
+        "costly_overtime": [
+         "Mehnga overtime",
+         "Bahut zyada time laga aur jawab bhi galat."
+        ],
+        "no_score": [
+         "Score se bahar",
+         "Dropped ya sabko bonus mila: tag nahi lagta."
+        ],
+        "not_seen": [
+         "Dekha hi nahi",
+         "Yeh sawaal khula hi nahi."
+        ],
+        "perfect": [
+         "Perfect",
+         "Sahi jawab, sahi time mein."
+        ],
+        "slow_correct": [
+         "Slow-correct",
+         "Jawab sahi, lekin Par time se zyada laga."
+        ],
+        "smart_skip": [
+         "Smart skip",
+         "Dekha aur jaldi chhod diya. Time bacha."
+        ],
+        "wasted": [
+         "Careless galti",
+         "Bahut jaldi mein galat. Ek baar dobara padhte to bach jaata."
+        ]
+       },
+       "time_label": "Time = sawaal screen par kitni der khula raha (time on screen)."
+      },
+      "difficulty": {
+       "all": {
+        "easy": {
+         "accuracy": 50.0,
+         "attempted": 4,
+         "correct": 2,
+         "count": 5,
+         "incorrect": 2,
+         "skipped": 1
+        },
+        "moderate": {
+         "accuracy": 50.0,
+         "attempted": 4,
+         "correct": 2,
+         "count": 5,
+         "incorrect": 2,
+         "skipped": 1
+        },
+        "tough": {
+         "accuracy": 75.0,
+         "attempted": 4,
+         "correct": 3,
+         "count": 5,
+         "incorrect": 1,
+         "skipped": 1
+        },
+        "unrated": {
+         "accuracy": 83.3,
+         "attempted": 12,
+         "correct": 10,
+         "count": 15,
+         "incorrect": 2,
+         "skipped": 3
+        }
+       },
+       "by_subject": [
+        {
+         "levels": {
+          "easy": {
+           "correct": 1,
+           "count": 3,
+           "incorrect": 1,
+           "skipped": 1
+          },
+          "moderate": {
+           "correct": 1,
+           "count": 4,
+           "incorrect": 2,
+           "skipped": 1
+          },
+          "tough": {
+           "correct": 1,
+           "count": 3,
+           "incorrect": 1,
+           "skipped": 1
+          },
+          "unrated": {
+           "correct": 0,
+           "count": 0,
+           "incorrect": 0,
+           "skipped": 0
+          }
+         },
+         "name": "Physics"
+        },
+        {
+         "levels": {
+          "easy": {
+           "correct": 1,
+           "count": 2,
+           "incorrect": 1,
+           "skipped": 0
+          },
+          "moderate": {
+           "correct": 1,
+           "count": 1,
+           "incorrect": 0,
+           "skipped": 0
+          },
+          "tough": {
+           "correct": 2,
+           "count": 2,
+           "incorrect": 0,
+           "skipped": 0
+          },
+          "unrated": {
+           "correct": 4,
+           "count": 5,
+           "incorrect": 0,
+           "skipped": 1
+          }
+         },
+         "name": "Chemistry"
+        }
+       ],
+       "class_n": 0,
+       "leak": {
+        "marks": 14,
+        "skipped": [
+         "a79df7ff-0f7d-4b7f-9989-ae04c6adad77"
+        ],
+        "wrong": [
+         "4f1bef43-2c37-453f-a4a8-67352599e083",
+         "a5024005-3cf1-4820-b1de-645a7a0c5655"
+        ]
+       },
+       "sources": {
+        "none": 15,
+        "paper": 15
+       },
+       "tough_solved": [
+        "ae05b99e-7f2a-4b06-a3bb-6e729180e660",
+        "7fdba0da-0f49-4ab3-ac59-c4dac3b41e29"
+       ],
+       "unlock": {
+        "have": 0,
+        "need": 10,
+        "unrated": 15
+       }
+      },
+      "exam": "JEE Main",
+      "habits": {
+       "changes": {
+        "groups": {
+         "r2s": [],
+         "r2w": [
+          "a5024005-3cf1-4820-b1de-645a7a0c5655"
+         ],
+         "w2r": [
+          "7fdba0da-0f49-4ab3-ac59-c4dac3b41e29"
+         ],
+         "w2s": [],
+         "w2w": []
+        },
+        "marks": 0,
+        "total": 2
+       },
+       "last": null,
+       "streaks": {
+        "correct": 11,
+        "incorrect": 3
+       }
+      },
+      "journey": {
+       "available": true,
+       "block": 900,
+       "first_block": {
+        "answered": 6,
+        "correct": 3,
+        "incorrect": 3,
+        "minutes": 15
+       },
+       "order": [
+        "Physics",
+        "Chemistry"
+       ],
+       "summary": {
+        "revisits": 3,
+        "thrice": 0,
+        "total": 30,
+        "visited": 27
+       },
+       "visits": [
+        {
+         "a": 5,
+         "d": 60,
+         "n": 1,
+         "q": "cebd50ad-e4ec-4b79-ad40-b8a5ac187bf1",
+         "set": "B",
+         "v": 1
+        },
+        {
+         "a": 66,
+         "d": 200,
+         "n": 2,
+         "q": "ae05b99e-7f2a-4b06-a3bb-6e729180e660",
+         "set": "C",
+         "v": 1
+        }
+       ]
+      },
+      "mode": "practice",
+      "overview": {
+       "accuracy": 70.8,
+       "attempted": 24,
+       "correct": 17,
+       "distribution": null,
+       "incorrect": 7,
+       "ledger": {
+        "earned": 68,
+        "left_skipped": 24,
+        "left_wrong": 28,
+        "maximum": 120,
+        "negative": 7,
+        "net": 61,
+        "no_negative": 68
+       },
+       "maximum": 120,
+       "next3": [
+        {
+         "detail": "Physics mein 4 galat, Accuracy 42.9%. Yeh sahi hote to +20 marks.",
+         "key": "subject",
+         "marks": 20,
+         "questions": [
+          "4f1bef43-2c37-453f-a4a8-67352599e083",
+          "47110e1a-b9a1-4b9e-9fd1-4c79b774a152"
+         ],
+         "section": "performance",
+         "title": "Physics ko mazboot karo"
+        },
+        {
+         "detail": "2 Easy galat aur 1 Easy chhoote. Yahan se 14 marks bach sakte the.",
+         "key": "leak",
+         "marks": 14,
+         "questions": [
+          "4f1bef43-2c37-453f-a4a8-67352599e083",
+          "a5024005-3cf1-4820-b1de-645a7a0c5655"
+         ],
+         "section": "difficulty",
+         "title": "Easy sawaal pakke karo"
+        }
+       ],
+       "percentage": 50.83,
+       "score": 61,
+       "skipped": 6,
+       "subjects": [
+        {
+         "accuracy": 42.9,
+         "attempted": 7,
+         "correct": 3,
+         "count": 10,
+         "incorrect": 4,
+         "maximum": 40,
+         "name": "Physics",
+         "score": 8,
+         "skipped": 3,
+         "time": 900
+        },
+        {
+         "accuracy": 88.9,
+         "attempted": 9,
+         "correct": 8,
+         "count": 10,
+         "incorrect": 1,
+         "maximum": 40,
+         "name": "Chemistry",
+         "score": 31,
+         "skipped": 1,
+         "time": 710
+        }
+       ],
+       "time_on_screen": 2495,
+       "time_used": 3000,
+       "verdict": {
+        "section": "potential",
+        "text": "Accuracy 70.8% theek rahi, 7 galat jawab se 7 marks kate aur 28 marks reh gaye.",
+        "tone": "warn"
+       }
+      },
+      "paper": {
+       "block": 900,
+       "count": 30,
+       "duration": 3600,
+       "marks": {
+        "correct": 4,
+        "wrong": -1
+       },
+       "minutes": 60,
+       "not_opened_bonus": 0
+      },
+      "performance": {
+       "has_chapters": true,
+       "sections": null,
+       "subjects": [
+        {
+         "accuracy": 42.9,
+         "attempt_rate": 70.0,
+         "attempted": 7,
+         "chapters": [
+          {
+           "accuracy": 50.0,
+           "attempt_rate": 100.0,
+           "attempted": 4,
+           "correct": 2,
+           "count": 4,
+           "incorrect": 2,
+           "label": "steady",
+           "lost": 10,
+           "maximum": 16,
+           "name": "Kinematics",
+           "negative": 2,
+           "score": 6,
+           "skipped": 0
+          },
+          {
+           "accuracy": 50.0,
+           "attempt_rate": 66.7,
+           "attempted": 2,
+           "correct": 1,
+           "count": 3,
+           "incorrect": 1,
+           "label": "steady",
+           "lost": 9,
+           "maximum": 12,
+           "name": "Electrostatics",
+           "negative": 1,
+           "score": 3,
+           "skipped": 1
+          }
+         ],
+         "correct": 3,
+         "count": 10,
+         "incorrect": 4,
+         "maximum": 40,
+         "name": "Physics",
+         "negative": 4,
+         "not_seen": 1,
+         "score": 8,
+         "skipped": 3,
+         "time": 900,
+         "types": {
+          "integer": {
+           "accuracy": 50.0,
+           "attempt_rate": 100.0,
+           "attempted": 2,
+           "correct": 1,
+           "count": 2,
+           "incorrect": 1,
+           "maximum": 8,
+           "negative": 1,
+           "score": 3,
+           "skipped": 0
+          },
+          "mcq": {
+           "accuracy": 40.0,
+           "attempt_rate": 62.5,
+           "attempted": 5,
+           "correct": 2,
+           "count": 8,
+           "incorrect": 3,
+           "maximum": 32,
+           "negative": 3,
+           "score": 5,
+           "skipped": 3
+          }
+         }
+        },
+        {
+         "accuracy": 88.9,
+         "attempt_rate": 90.0,
+         "attempted": 9,
+         "chapters": [
+          {
+           "accuracy": 75.0,
+           "attempt_rate": 100.0,
+           "attempted": 4,
+           "correct": 3,
+           "count": 4,
+           "incorrect": 1,
+           "label": "strong",
+           "lost": 5,
+           "maximum": 16,
+           "name": "Mole Concept",
+           "negative": 1,
+           "score": 11,
+           "skipped": 0
+          },
+          {
+           "accuracy": 100.0,
+           "attempt_rate": 100.0,
+           "attempted": 3,
+           "correct": 3,
+           "count": 3,
+           "incorrect": 0,
+           "label": "strong",
+           "lost": 0,
+           "maximum": 12,
+           "name": "Chemical Bonding",
+           "negative": 0,
+           "score": 12,
+           "skipped": 0
+          }
+         ],
+         "correct": 8,
+         "count": 10,
+         "incorrect": 1,
+         "maximum": 40,
+         "name": "Chemistry",
+         "negative": 1,
+         "not_seen": 1,
+         "score": 31,
+         "skipped": 1,
+         "time": 710,
+         "types": {
+          "integer": {
+           "accuracy": 100.0,
+           "attempt_rate": 50.0,
+           "attempted": 1,
+           "correct": 1,
+           "count": 2,
+           "incorrect": 0,
+           "maximum": 8,
+           "negative": 0,
+           "score": 4,
+           "skipped": 1
+          },
+          "mcq": {
+           "accuracy": 87.5,
+           "attempt_rate": 100.0,
+           "attempted": 8,
+           "correct": 7,
+           "count": 8,
+           "incorrect": 1,
+           "maximum": 32,
+           "negative": 1,
+           "score": 27,
+           "skipped": 0
+          }
+         }
+        }
+       ],
+       "weak": [
+        {
+         "lost": 13,
+         "name": "Laws of Motion",
+         "questions": [
+          "d692d233-9fe3-479e-a62b-61d9f3dc517d",
+          "a79df7ff-0f7d-4b7f-9989-ae04c6adad77"
+         ],
+         "skipped": 2,
+         "subject": "Physics",
+         "wrong": 1
+        },
+        {
+         "lost": 10,
+         "name": "Kinematics",
+         "questions": [
+          "4f1bef43-2c37-453f-a4a8-67352599e083",
+          "47110e1a-b9a1-4b9e-9fd1-4c79b774a152"
+         ],
+         "skipped": 0,
+         "subject": "Physics",
+         "wrong": 2
+        }
+       ]
+      },
+      "potential": {
+       "at": [
+        {
+         "key": "current",
+         "score": 61
+        },
+        {
+         "key": "realistic",
+         "score": 76.3
+        }
+       ],
+       "available": true,
+       "current": 61,
+       "guess": {
+        "break_even": 20,
+        "neg": -1,
+        "pos": 4
+       },
+       "maximum": 81.6,
+       "no_negative": 68,
+       "paper_maximum": 120,
+       "realistic": 76.3,
+       "steps": [
+        {
+         "key": "careless",
+         "marks": 10,
+         "questions": [
+          "4f1bef43-2c37-453f-a4a8-67352599e083",
+          "015b670d-c052-49b3-83de-120d5480e1aa"
+         ]
+        },
+        {
+         "key": "guard",
+         "marks": 0,
+         "questions": []
+        }
+       ]
+      },
+      "quality": {
+       "available": true,
+       "by_subject": [
+        {
+         "counts": {
+          "concept_gap": 1,
+          "confused": 1,
+          "costly_overtime": 1,
+          "no_score": 0,
+          "not_seen": 1,
+          "perfect": 2,
+          "slow_correct": 1,
+          "smart_skip": 1,
+          "wasted": 2
+         },
+         "name": "Physics"
+        },
+        {
+         "counts": {
+          "concept_gap": 1,
+          "confused": 0,
+          "costly_overtime": 0,
+          "no_score": 0,
+          "not_seen": 1,
+          "perfect": 8,
+          "slow_correct": 0,
+          "smart_skip": 0,
+          "wasted": 0
+         },
+         "name": "Chemistry"
+        }
+       ],
+       "counts": {
+        "concept_gap": 3,
+        "confused": 1,
+        "costly_overtime": 2,
+        "no_score": 0,
+        "not_seen": 3,
+        "perfect": 16,
+        "slow_correct": 1,
+        "smart_skip": 2,
+        "wasted": 2
+       },
+       "headline": {
+        "concept_gap": 3,
+        "confused": 1,
+        "overtime": 3,
+        "perfect": 16,
+        "wasted": 2
+       },
+       "lucky": [],
+       "painful": [
+        "a1d94946-7ebf-4830-b127-c12e46f4a641",
+        "d692d233-9fe3-479e-a62b-61d9f3dc517d"
+       ],
+       "par_from": {
+        "standard": 30
+       }
+      },
+      "questions": [
+       {
+        "answer": "B",
+        "at": 64,
+        "changed": null,
+        "class": null,
+        "difficulty": "moderate",
+        "difficulty_source": "paper",
+        "id": "cebd50ad-e4ec-4b79-ad40-b8a5ac187bf1",
+        "look": 1,
+        "marked": false,
+        "marks": 4,
+        "neg": -1,
+        "number": 1,
+        "outcome": "correct",
+        "par": 96.6,
+        "par_n": 0,
+        "par_source": "standard",
+        "pos": 4,
+        "response": "B",
+        "seen": true,
+        "subject": "Physics",
+        "tag": "perfect",
+        "time": 60,
+        "topic": "Kinematics",
+        "type": "mcq",
+        "visits": 1
+       },
+       {
+        "answer": "C",
+        "at": 265,
+        "changed": null,
+        "class": null,
+        "difficulty": "tough",
+        "difficulty_source": "paper",
+        "id": "ae05b99e-7f2a-4b06-a3bb-6e729180e660",
+        "look": 1,
+        "marked": false,
+        "marks": 4,
+        "neg": -1,
+        "number": 2,
+        "outcome": "correct",
+        "par": 96.6,
+        "par_n": 0,
+        "par_source": "standard",
+        "pos": 4,
+        "response": "C",
+        "seen": true,
+        "subject": "Physics",
+        "tag": "slow_correct",
+        "time": 200,
+        "topic": "Kinematics",
+        "type": "mcq",
+        "visits": 1
+       }
+      ],
+      "rules": {
+       "compare": {
+        "min_finishers": 10
+       },
+       "difficulty": {
+        "early_attempted": 10,
+        "easy": 65,
+        "min_attempted": 50,
+        "tough": 35
+       },
+       "extra": {
+        "last_min": 5,
+        "last_share": 0.2,
+        "lucky_x": 0.25
+       },
+       "par": {
+        "ceiling_x_average": 2,
+        "floor": 30,
+        "min_solvers": 30,
+        "share_of_duration": 0.9,
+        "type_factor": {
+         "integer": 1.35,
+         "mcq": 0.85
+        }
+       },
+       "potential": {
+        "guard_solved_below": 25
+       },
+       "quality": {
+        "confused_x": 0.5,
+        "gap_x": 1.5,
+        "perfect_x": 1.25,
+        "wasted_x": 0.5
+       }
+      },
+      "rules_version": 2,
+      "score_version": "original",
+      "set_id": "TEST_S173_AN195_f040fb",
+      "student": {
+       "name": ""
+      },
+      "submitted_at": 1796854503.844,
+      "time": {
+       "available": true,
+       "blocks": [
+        {
+         "answered": 6,
+         "correct": 3,
+         "from": 0,
+         "incorrect": 3,
+         "time": 900,
+         "to": 900
+        },
+        {
+         "answered": 12,
+         "correct": 10,
+         "from": 900,
+         "incorrect": 2,
+         "time": 880,
+         "to": 1800
+        }
+       ],
+       "by_outcome": {
+        "correct": 1510,
+        "incorrect": 840,
+        "unanswered": 145
+       },
+       "by_subject": [
+        {
+         "accuracy": 42.9,
+         "attempted": 7,
+         "count": 10,
+         "name": "Physics",
+         "time": 900
+        },
+        {
+         "accuracy": 88.9,
+         "attempted": 9,
+         "count": 10,
+         "name": "Chemistry",
+         "time": 710
+        }
+       ],
+       "elapsed": 3000,
+       "first_look": {
+        "first": {
+         "accuracy": 69.6,
+         "correct": 16,
+         "count": 23,
+         "questions": [
+          "cebd50ad-e4ec-4b79-ad40-b8a5ac187bf1",
+          "ae05b99e-7f2a-4b06-a3bb-6e729180e660"
+         ],
+         "time": 2270
+        },
+        "return": {
+         "accuracy": 100.0,
+         "correct": 1,
+         "count": 1,
+         "questions": [
+          "a842e850-daee-49e0-897c-ef2aeef97920"
+         ],
+         "time": 80
+        }
+       },
+       "off_screen": 505,
+       "on_screen": 2495,
+       "pace": [
+        0,
+        1
+       ],
+       "pace_split": {
+        "correct": [
+         0,
+         1
+        ],
+        "incorrect": [
+         0,
+         0
+        ]
+       },
+       "share": [
+        {
+         "maximum": 40,
+         "name": "Physics",
+         "score": 8,
+         "time_pct": 36.1,
+         "weight_pct": 33.3
+        },
+        {
+         "maximum": 40,
+         "name": "Chemistry",
+         "score": 31,
+         "time_pct": 28.5,
+         "weight_pct": 33.3
+        }
+       ],
+       "slowest": [
+        "a1d94946-7ebf-4830-b127-c12e46f4a641",
+        "d692d233-9fe3-479e-a62b-61d9f3dc517d"
+       ]
+      },
+      "time_data": true,
+      "title": "TEST_JEE Main Full Mock 7",
+      "you": {
+       "accuracy": 70.8,
+       "attempted": 24,
+       "correct": 17,
+       "difficulty": {
+        "easy": {
+         "accuracy": 50.0,
+         "attempted": 4,
+         "correct": 2,
+         "count": 5,
+         "incorrect": 2,
+         "skipped": 1
+        },
+        "moderate": {
+         "accuracy": 50.0,
+         "attempted": 4,
+         "correct": 2,
+         "count": 5,
+         "incorrect": 2,
+         "skipped": 1
+        },
+        "tough": {
+         "accuracy": 75.0,
+         "attempted": 4,
+         "correct": 3,
+         "count": 5,
+         "incorrect": 1,
+         "skipped": 1
+        },
+        "unrated": {
+         "accuracy": 83.3,
+         "attempted": 12,
+         "correct": 10,
+         "count": 15,
+         "incorrect": 2,
+         "skipped": 3
+        }
+       },
+       "incorrect": 7,
+       "journey": {
+        "revisits": 3,
+        "visited": 27
+       },
+       "maximum": 120,
+       "n": 1,
+       "on_screen": 2495,
+       "pace": [
+        0,
+        1
+       ],
+       "score": 61,
+       "skipped": 6,
+       "subjects": [
+        {
+         "accuracy": 42.9,
+         "attempted": 7,
+         "correct": 3,
+         "count": 10,
+         "incorrect": 4,
+         "maximum": 40,
+         "name": "Physics",
+         "score": 8,
+         "skipped": 3,
+         "time": 900
+        },
+        {
+         "accuracy": 88.9,
+         "attempted": 9,
+         "correct": 8,
+         "count": 10,
+         "incorrect": 1,
+         "maximum": 40,
+         "name": "Chemistry",
+         "score": 31,
+         "skipped": 1,
+         "time": 710
+        }
+       ],
+       "tags": {
+        "concept_gap": 3,
+        "confused": 1,
+        "costly_overtime": 2,
+        "no_score": 0,
+        "not_seen": 3,
+        "perfect": 16,
+        "slow_correct": 1,
+        "smart_skip": 2,
+        "wasted": 2
+       },
+       "time": 3000,
+       "time_by_outcome": {
+        "correct": 1510,
+        "incorrect": 840,
+        "unanswered": 145
+       }
+      }
+     },
+     "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+     "part": "analysis",
+     "state": "ready",
+     "version": "original"
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "04dc24a3-51b6-4636-b206-ce2bfa4bc11e"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/attempts/{attempt_id}?part=analysis"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/attempts/{attempt_id}?part=chapters -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+     "chapters": [
+      {
+       "accuracy": 50.0,
+       "attempted": 4,
+       "correct": 2,
+       "left": 0,
+       "name": "Kinematics",
+       "questions": 4,
+       "score": 6,
+       "wrong": 2
+      },
+      {
+       "accuracy": 0.0,
+       "attempted": 1,
+       "correct": 0,
+       "left": 2,
+       "name": "Laws of Motion",
+       "questions": 3,
+       "score": -1,
+       "wrong": 1
+      }
+     ],
+     "part": "chapters",
+     "state": "ready",
+     "subjects": [
+      {
+       "accuracy": 42.9,
+       "attempted": 7,
+       "correct": 3,
+       "left": 3,
+       "name": "Physics",
+       "questions": 10,
+       "score": 8,
+       "wrong": 4
+      },
+      {
+       "accuracy": 88.9,
+       "attempted": 9,
+       "correct": 8,
+       "left": 1,
+       "name": "Chemistry",
+       "questions": 10,
+       "score": 31,
+       "wrong": 1
+      }
+     ],
+     "version": "original"
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "026929db-3b16-483d-8cb4-627988b91227"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/attempts/{attempt_id}?part=chapters"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/attempts/{attempt_id}?part=review -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+     "part": "review",
+     "questions": [
+      {
+       "accepted_answers": [
+        "B"
+       ],
+       "chapter": "Kinematics",
+       "has_pictures": false,
+       "id": "cebd50ad-e4ec-4b79-ad40-b8a5ac187bf1",
+       "marked_for_review": false,
+       "marks": 4,
+       "number": 1,
+       "options": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "d"
+       },
+       "outcome": "correct",
+       "response": "B",
+       "section": "A",
+       "solution": "TEST solution 1",
+       "subject": "Physics",
+       "text": "TEST Physics question 1",
+       "type": "mcq"
+      },
+      {
+       "accepted_answers": [
+        "C"
+       ],
+       "chapter": "Kinematics",
+       "has_pictures": false,
+       "id": "ae05b99e-7f2a-4b06-a3bb-6e729180e660",
+       "marked_for_review": false,
+       "marks": 4,
+       "number": 2,
+       "options": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "d"
+       },
+       "outcome": "correct",
+       "response": "C",
+       "section": "A",
+       "solution": "TEST solution 2",
+       "subject": "Physics",
+       "text": "TEST Physics question 2",
+       "type": "mcq"
+      }
+     ],
+     "state": "ready",
+     "version": "original"
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "646482da-b0f5-4d5c-b757-f3016d1ad488"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/attempts/{attempt_id}?part=review"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/contacts -> 200": {
+  "body": {
+   "data": {
+    "items": [
+     {
+      "already_student": false,
+      "joined_after_share": false,
+      "name": "TEST Friend",
+      "phone": "9000000000",
+      "shared_at": "2026-12-10T03:45:07+05:30",
+      "shared_by": {
+       "id": "a060d012-9c0a-4101-9a91-9d13af9779c1",
+       "name": "Learner",
+       "phone": "9000000000"
+      },
+      "student_id": null
+     }
+    ],
+    "page": 1,
+    "pages": 1,
+    "total": 1
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "32689f13-e2ab-4360-a358-dc6242709b29"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/contacts"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/feed/health -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "page_size": 100,
+     "parts": {
+      "aits": {
+       "coverage_start": "2026-12-09",
+       "state": "live"
+      },
+      "attempt_source": {
+       "coverage_start": "2026-12-09T22:15:02Z",
+       "note": "Attempts before this date show \"unknown\".",
+       "state": "partial"
+      },
+      "attempts": {
+       "coverage_start": null,
+       "state": "live"
+      },
+      "finished_papers": {
+       "coverage_start": null,
+       "state": "live"
+      },
+      "registrations": {
+       "coverage_start": "2026-12-09T22:15:02Z",
+       "state": "live"
+      },
+      "reports": {
+       "note": "The student's own Analysis PDF, made through the student's path.",
+       "state": "live"
+      },
+      "signup_source": {
+       "coverage_start": "2026-12-09T22:15:02Z",
+       "note": "Earlier signups show \"unknown\"; web or Android is recorded only where the website can be sure.",
+       "state": "partial"
+      }
+     },
+     "switch": "on"
+    },
+    "data_as_of_utc": "2026-12-09T22:15:03Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:03Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "8143c1b6-4af4-43e1-b471-a7683fce8898"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/feed/health"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/feed/health -> 401": {
+  "body": {
+   "data": null,
+   "error": {
+    "code": "http_401",
+    "message": "CEO key galat hai."
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "ccb948da-dfd7-48fc-ad7f-40314129fc7c"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/feed/health"
+  },
+  "status": 401
+ },
+ "GET /api/ceo/v1/feed/health -> 503": {
+  "body": {
+   "data": null,
+   "error": {
+    "code": "http_503",
+    "message": "The JLive Command feed is switched off in Super Admin \u203a Dashboard access."
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "7a59c8d4-3163-472a-ba11-e95049a4c6e1"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/feed/health"
+  },
+  "status": 503
+ },
+ "GET /api/ceo/v1/mocks/kinds -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "all": "all",
+     "kinds": [
+      {
+       "kind": "aits",
+       "label": "AITS (All India series)"
+      },
+      {
+       "kind": "mock",
+       "label": "Full mocks"
+      }
+     ],
+     "left_out": [
+      "Run Your Institute (coaching) tests",
+      "owner previews"
+     ]
+    },
+    "data_as_of_utc": "2026-12-09T22:15:08Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:08Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "1e858909-c5b9-4c09-b110-0ea074dba34b"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/kinds"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+       "attempted": 24,
+       "correct": 17,
+       "left": 6,
+       "maximum": 120,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "mock",
+        "kind_label": "Full mocks",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST_S173_AN195_f040fb",
+        "title": "TEST_JEE Main Full Mock 7"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "ready",
+       "score": 61,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T21:25:03Z",
+       "status": "graded",
+       "student": {
+        "id": "a060d012-9c0a-4101-9a91-9d13af9779c1",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 7,
+         "correct": 3,
+         "left": 3,
+         "name": "Physics",
+         "score": 8,
+         "wrong": 4
+        },
+        {
+         "attempted": 9,
+         "correct": 8,
+         "left": 1,
+         "name": "Chemistry",
+         "score": 31,
+         "wrong": 1
+        }
+       ],
+       "submit_source": "web",
+       "submitted_at_utc": "2026-12-09T22:15:03Z",
+       "wrong": 7
+      },
+      {
+       "attempt_id": "1881e87a-5a9b-4799-a8a5-86ec219e9097",
+       "attempted": 24,
+       "correct": 24,
+       "left": 6,
+       "maximum": 120,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "mock",
+        "kind_label": "Full mocks",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST_S173_AN195_f040fb",
+        "title": "TEST_JEE Main Full Mock 7"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 96,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T21:25:03Z",
+       "status": "graded",
+       "student": {
+        "id": "dce1219e-6ceb-4ec1-a56a-33cbbd495f83",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 8,
+         "correct": 8,
+         "left": 2,
+         "name": "Physics",
+         "score": 32,
+         "wrong": 0
+        },
+        {
+         "attempted": 6,
+         "correct": 6,
+         "left": 4,
+         "name": "Chemistry",
+         "score": 24,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "web",
+       "submitted_at_utc": "2026-12-09T22:15:03Z",
+       "wrong": 0
+      }
+     ],
+     "kinds": [
+      "all"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 1,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1014
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "660ba761-3288-4e82-abfa-6e54a31d2e4f"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=aits -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.1934705,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-att-3355ddd8fd",
+       "attempted": 25,
+       "correct": 25,
+       "left": 50,
+       "maximum": 300,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "aits",
+        "kind_label": "AITS (All India series)",
+        "live_day": true,
+        "series_date": "2026-12-10",
+        "set_id": "TEST-aits-e9e7b462",
+        "title": "TEST_AITS Day"
+       },
+       "rank": {
+        "ranked_total": 6,
+        "state": "final",
+        "value": 6
+       },
+       "report_state": "not_prepared",
+       "score": 100,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T18:45:07Z",
+       "status": "graded",
+       "student": {
+        "id": "79f15209-0f4d-426d-b69e-77cf6e772499",
+        "name": "Zoya Khan",
+        "name_provided": true,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 8,
+         "correct": 8,
+         "left": 17,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T20:18:23Z",
+       "wrong": 0
+      },
+      {
+       "attempt_id": "TEST-att-b5af5b8c34",
+       "attempted": 25,
+       "correct": 25,
+       "left": 50,
+       "maximum": 300,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "aits",
+        "kind_label": "AITS (All India series)",
+        "live_day": false,
+        "series_date": "2026-12-10",
+        "set_id": "TEST-aits-e9e7b462",
+        "title": "TEST_AITS Day"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 100,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T18:45:12Z",
+       "status": "graded",
+       "student": {
+        "id": "935c78ad-7f6e-4425-b0a1-7cf79cf04471",
+        "name": "Rohit Sen",
+        "name_provided": true,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 8,
+         "correct": 8,
+         "left": 17,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T20:15:12Z",
+       "wrong": 0
+      }
+     ],
+     "kinds": [
+      "aits"
+     ],
+     "limit": 1000,
+     "list_size": 6,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 1,
+     "page_size": 100,
+     "pages": 1,
+     "to": null,
+     "total": 6
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "e3c32733-a080-481a-9bc2-07b7a622fcb4"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=aits"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=1&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-ch-1000",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:10:45Z",
+       "wrong": 2
+      },
+      {
+       "attempt_id": "TEST-ch-0999",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:10:45Z",
+       "wrong": 2
+      }
+     ],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 1,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "f176e109-77d5-4744-9215-13aa166e6fa9"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=1&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=10&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-ch-0100",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:08:37Z",
+       "wrong": 2
+      },
+      {
+       "attempt_id": "TEST-ch-0099",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:08:37Z",
+       "wrong": 2
+      }
+     ],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 10,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "40227c6c-9f17-4fe8-a3a0-5ad44ceeb759"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=10&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=11&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 11,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "f8227d06-0c8c-4762-96da-42ff7a3f4057"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=11&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=2&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-ch-0900",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:10:31Z",
+       "wrong": 2
+      },
+      {
+       "attempt_id": "TEST-ch-0899",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:10:31Z",
+       "wrong": 2
+      }
+     ],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 2,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "d4de9ab8-474d-464e-bd52-dfc5027feb66"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=2&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=3&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-ch-0800",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:10:17Z",
+       "wrong": 2
+      },
+      {
+       "attempt_id": "TEST-ch-0799",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:10:17Z",
+       "wrong": 2
+      }
+     ],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 3,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "ec5f6c32-bb88-4502-8742-7547956d5569"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=3&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=4&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-ch-0700",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:10:03Z",
+       "wrong": 2
+      },
+      {
+       "attempt_id": "TEST-ch-0699",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:10:02Z",
+       "wrong": 2
+      }
+     ],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 4,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "1b01709d-c678-4367-94a5-f910f37c37c9"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=4&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=5&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-ch-0600",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:09:48Z",
+       "wrong": 2
+      },
+      {
+       "attempt_id": "TEST-ch-0599",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:09:48Z",
+       "wrong": 2
+      }
+     ],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 5,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "2822117c-06fa-4182-8c2f-6f9aa70d49b4"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=5&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=6&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-ch-0500",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:09:34Z",
+       "wrong": 2
+      },
+      {
+       "attempt_id": "TEST-ch-0499",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:09:34Z",
+       "wrong": 2
+      }
+     ],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 6,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "813b6287-1f51-4d4e-955e-4e84490b179b"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=6&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=7&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-ch-0400",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:09:20Z",
+       "wrong": 2
+      },
+      {
+       "attempt_id": "TEST-ch-0399",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:09:20Z",
+       "wrong": 2
+      }
+     ],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 7,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "22045338-1d6f-4655-bea1-50a9e5ab6b3c"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=7&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=8&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-ch-0300",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:09:05Z",
+       "wrong": 2
+      },
+      {
+       "attempt_id": "TEST-ch-0299",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:09:05Z",
+       "wrong": 2
+      }
+     ],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 8,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "cf8d40e9-4b0d-47b8-8e9f-c704dfc627f0"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=8&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=chapter&page=9&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2816749,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "TEST-ch-0200",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:08:51Z",
+       "wrong": 2
+      },
+      {
+       "attempt_id": "TEST-ch-0199",
+       "attempted": 5,
+       "correct": 3,
+       "left": 70,
+       "maximum": 300,
+       "paper": {
+        "exam": null,
+        "kind": "chapter",
+        "kind_label": "Chapter quizzes",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST-chapter",
+        "title": "TEST_Chapter"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 10,
+       "start_source": "unknown",
+       "started_at_utc": "2026-12-09T20:51:43Z",
+       "status": "graded",
+       "student": {
+        "id": "52163525-a6d3-4426-98ae-7aa1195c50b0",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 1,
+         "correct": 1,
+         "left": 24,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 0
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T21:08:51Z",
+       "wrong": 2
+      }
+     ],
+     "kinds": [
+      "chapter"
+     ],
+     "limit": 1000,
+     "list_size": 1000,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 9,
+     "page_size": 100,
+     "pages": 10,
+     "to": null,
+     "total": 1001
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "7eb4885a-38f9-4f54-99b6-86873984f86e"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=chapter&page=9&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=foo -> 422": {
+  "body": {
+   "data": null,
+   "error": {
+    "code": "http_422",
+    "message": "Unknown paper kind: foo. Use GET /api/ceo/v1/mocks/kinds."
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "a66d790f-9b3a-49f4-b4f3-492feac302ed"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=foo"
+  },
+  "status": 422
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=mock -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.1306205,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+       "attempted": 24,
+       "correct": 17,
+       "left": 6,
+       "maximum": 120,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "mock",
+        "kind_label": "Full mocks",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST_S173_AN195_f040fb",
+        "title": "TEST_JEE Main Full Mock 7"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "ready",
+       "score": 61,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T21:25:03Z",
+       "status": "graded",
+       "student": {
+        "id": "a060d012-9c0a-4101-9a91-9d13af9779c1",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 7,
+         "correct": 3,
+         "left": 3,
+         "name": "Physics",
+         "score": 8,
+         "wrong": 4
+        },
+        {
+         "attempted": 9,
+         "correct": 8,
+         "left": 1,
+         "name": "Chemistry",
+         "score": 31,
+         "wrong": 1
+        }
+       ],
+       "submit_source": "web",
+       "submitted_at_utc": "2026-12-09T22:15:03Z",
+       "wrong": 7
+      },
+      {
+       "attempt_id": "1881e87a-5a9b-4799-a8a5-86ec219e9097",
+       "attempted": 24,
+       "correct": 24,
+       "left": 6,
+       "maximum": 120,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "mock",
+        "kind_label": "Full mocks",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST_S173_AN195_f040fb",
+        "title": "TEST_JEE Main Full Mock 7"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 96,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T21:25:03Z",
+       "status": "graded",
+       "student": {
+        "id": "dce1219e-6ceb-4ec1-a56a-33cbbd495f83",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 8,
+         "correct": 8,
+         "left": 2,
+         "name": "Physics",
+         "score": 32,
+         "wrong": 0
+        },
+        {
+         "attempted": 6,
+         "correct": 6,
+         "left": 4,
+         "name": "Chemistry",
+         "score": 24,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "web",
+       "submitted_at_utc": "2026-12-09T22:15:03Z",
+       "wrong": 0
+      }
+     ],
+     "kinds": [
+      "mock"
+     ],
+     "limit": 1000,
+     "list_size": 7,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 1,
+     "page_size": 100,
+     "pages": 1,
+     "to": null,
+     "total": 7
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "d00b6ce9-4b7a-4fb7-bb8c-84ddd24a16a2"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=mock"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=mock&as_of={as_of} -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.1306205,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+       "attempted": 24,
+       "correct": 17,
+       "left": 6,
+       "maximum": 120,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "mock",
+        "kind_label": "Full mocks",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST_S173_AN195_f040fb",
+        "title": "TEST_JEE Main Full Mock 7"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "ready",
+       "score": 61,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T21:25:03Z",
+       "status": "graded",
+       "student": {
+        "id": "a060d012-9c0a-4101-9a91-9d13af9779c1",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 7,
+         "correct": 3,
+         "left": 3,
+         "name": "Physics",
+         "score": 8,
+         "wrong": 4
+        },
+        {
+         "attempted": 9,
+         "correct": 8,
+         "left": 1,
+         "name": "Chemistry",
+         "score": 31,
+         "wrong": 1
+        }
+       ],
+       "submit_source": "web",
+       "submitted_at_utc": "2026-12-09T22:15:03Z",
+       "wrong": 7
+      },
+      {
+       "attempt_id": "1881e87a-5a9b-4799-a8a5-86ec219e9097",
+       "attempted": 24,
+       "correct": 24,
+       "left": 6,
+       "maximum": 120,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "mock",
+        "kind_label": "Full mocks",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST_S173_AN195_f040fb",
+        "title": "TEST_JEE Main Full Mock 7"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 96,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T21:25:03Z",
+       "status": "graded",
+       "student": {
+        "id": "dce1219e-6ceb-4ec1-a56a-33cbbd495f83",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 8,
+         "correct": 8,
+         "left": 2,
+         "name": "Physics",
+         "score": 32,
+         "wrong": 0
+        },
+        {
+         "attempted": 6,
+         "correct": 6,
+         "left": 4,
+         "name": "Chemistry",
+         "score": 24,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "web",
+       "submitted_at_utc": "2026-12-09T22:15:03Z",
+       "wrong": 0
+      }
+     ],
+     "kinds": [
+      "mock"
+     ],
+     "limit": 1000,
+     "list_size": 7,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 1,
+     "page_size": 100,
+     "pages": 1,
+     "to": null,
+     "total": 7
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "0d4dc6df-b27b-4f82-80e4-cec8c32e138b"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=mock&as_of={as_of}"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?kinds=mock,aits -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "as_of": 1796854507.2056623,
+     "as_of_utc": "2026-12-09T22:15:07Z",
+     "from": null,
+     "items": [
+      {
+       "attempt_id": "9b5cbda3-f943-4ff2-b231-16743b04b6e7",
+       "attempted": 24,
+       "correct": 17,
+       "left": 6,
+       "maximum": 120,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "mock",
+        "kind_label": "Full mocks",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST_S173_AN195_f040fb",
+        "title": "TEST_JEE Main Full Mock 7"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "ready",
+       "score": 61,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T21:25:03Z",
+       "status": "graded",
+       "student": {
+        "id": "a060d012-9c0a-4101-9a91-9d13af9779c1",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 7,
+         "correct": 3,
+         "left": 3,
+         "name": "Physics",
+         "score": 8,
+         "wrong": 4
+        },
+        {
+         "attempted": 9,
+         "correct": 8,
+         "left": 1,
+         "name": "Chemistry",
+         "score": 31,
+         "wrong": 1
+        }
+       ],
+       "submit_source": "web",
+       "submitted_at_utc": "2026-12-09T22:15:03Z",
+       "wrong": 7
+      },
+      {
+       "attempt_id": "1881e87a-5a9b-4799-a8a5-86ec219e9097",
+       "attempted": 24,
+       "correct": 24,
+       "left": 6,
+       "maximum": 120,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "mock",
+        "kind_label": "Full mocks",
+        "live_day": false,
+        "series_date": null,
+        "set_id": "TEST_S173_AN195_f040fb",
+        "title": "TEST_JEE Main Full Mock 7"
+       },
+       "rank": {
+        "ranked_total": null,
+        "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+        "state": "no_rank",
+        "value": null
+       },
+       "report_state": "not_prepared",
+       "score": 96,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T21:25:03Z",
+       "status": "graded",
+       "student": {
+        "id": "dce1219e-6ceb-4ec1-a56a-33cbbd495f83",
+        "name": "Name not provided",
+        "name_provided": false,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 8,
+         "correct": 8,
+         "left": 2,
+         "name": "Physics",
+         "score": 32,
+         "wrong": 0
+        },
+        {
+         "attempted": 6,
+         "correct": 6,
+         "left": 4,
+         "name": "Chemistry",
+         "score": 24,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "web",
+       "submitted_at_utc": "2026-12-09T22:15:03Z",
+       "wrong": 0
+      }
+     ],
+     "kinds": [
+      "aits",
+      "mock"
+     ],
+     "limit": 1000,
+     "list_size": 13,
+     "order": "newest finish first; equal finish times by attempt id (descending)",
+     "page": 1,
+     "page_size": 100,
+     "pages": 1,
+     "to": null,
+     "total": 13
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "677d708a-a180-491a-840d-734ebe25f803"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?kinds=mock,aits"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/mocks/recent?limit=10001 -> 422": {
+  "body": {
+   "data": null,
+   "error": {
+    "code": "validation_error",
+    "message": "Input should be less than or equal to 10000"
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "d4ed86e3-74ff-4b29-86fb-e103255e52b6"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?limit=10001"
+  },
+  "status": 422
+ },
+ "GET /api/ceo/v1/mocks/recent?limit=999 -> 422": {
+  "body": {
+   "data": null,
+   "error": {
+    "code": "validation_error",
+    "message": "Input should be greater than or equal to 1000"
+   },
+   "meta": {
+    "api_version": "1",
+    "request_id": "205c941a-39b8-4dfa-8ce5-ca7caa623093"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/mocks/recent?limit=999"
+  },
+  "status": 422
+ },
+ "GET /api/ceo/v1/practice -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "all_match": true,
+     "examples": [
+      {
+       "example": "marks",
+       "expected": {
+        "attempted": 50,
+        "correct": 36,
+        "left": 25,
+        "maximum": 300,
+        "score": 130,
+        "wrong": 14
+       },
+       "matches": true,
+       "website_row": {
+        "attempt_id": "practice-attempt-130",
+        "attempted": 50,
+        "correct": 36,
+        "left": 25,
+        "maximum": 300,
+        "paper": {
+         "exam": "JEE Main",
+         "kind": "mock",
+         "kind_label": "Full mocks",
+         "live_day": false,
+         "series_date": null,
+         "set_id": "practice-paper",
+         "title": "Practice paper"
+        },
+        "rank": {
+         "ranked_total": null,
+         "reason": "Only All India (AITS) live papers carry a rank in this feed.",
+         "state": "no_rank",
+         "value": null
+        },
+        "report_state": "not_prepared",
+        "score": 130,
+        "start_source": "unknown",
+        "started_at_utc": "2026-01-01T00:00:00Z",
+        "status": "graded",
+        "student": {
+         "id": "practice-student",
+         "name": "Practice Student",
+         "name_provided": true,
+         "phone": "9000000000"
+        },
+        "subjects": [
+         {
+          "attempted": 25,
+          "correct": 25,
+          "left": 0,
+          "name": "Physics",
+          "score": 100,
+          "wrong": 0
+         },
+         {
+          "attempted": 25,
+          "correct": 11,
+          "left": 0,
+          "name": "Chemistry",
+          "score": 30,
+          "wrong": 14
+         }
+        ],
+        "submit_source": "unknown",
+        "submitted_at_utc": "2026-01-01T03:00:00Z",
+        "wrong": 14
+       }
+      },
+      {
+       "example": "ties",
+       "matches": true,
+       "ranked_total": 3,
+       "ranks": {
+        "Student A": 1,
+        "Student B": 1,
+        "Student C": 3
+       },
+       "scores": {
+        "Student A": 130,
+        "Student B": 130,
+        "Student C": 125
+       },
+       "search_rank_2_finds": []
+      }
+     ]
+    },
+    "data_as_of_utc": "2026-12-09T22:15:03Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:03Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "7d4a82f2-1cf5-426d-8e5a-cc91b1665339"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/practice"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/registrations -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "items": [
+      {
+       "account_state": "active",
+       "contacts_note": "Up to 20 newest here; GET /api/ceo/v1/students/{id} lists all.",
+       "contacts_shared": {
+        "items": [],
+        "total": 0
+       },
+       "id": "91b6efa1-ed5f-4c03-a731-e39fd7f98d7d",
+       "joined_at_ist": "2026-12-10T03:45:06+05:30",
+       "joined_at_utc": "2026-12-09T22:15:06Z",
+       "name": "Name not provided",
+       "name_provided": false,
+       "phone": "9000000000",
+       "signup_device": null,
+       "signup_source": "unknown"
+      },
+      {
+       "account_state": "active",
+       "contacts_note": "Up to 20 newest here; GET /api/ceo/v1/students/{id} lists all.",
+       "contacts_shared": {
+        "items": [],
+        "total": 0
+       },
+       "id": "5cd63fcd-ae9e-4bb8-b6e3-6e53951ce345",
+       "joined_at_ist": "2026-12-10T03:45:06+05:30",
+       "joined_at_utc": "2026-12-09T22:15:06Z",
+       "name": "Name not provided",
+       "name_provided": false,
+       "phone": "9000000000",
+       "signup_device": null,
+       "signup_source": "android"
+      }
+     ],
+     "page": 1,
+     "page_size": 100,
+     "pages": 1,
+     "sort": "new",
+     "total": 12
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "da9a317b-1d2f-4ec6-bd98-7ac431243b98"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/registrations"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/registrations/daily -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "from": "2026-11-11",
+     "rows": [
+      {
+       "android": 0,
+       "date": "2026-11-11",
+       "signups": 0,
+       "unknown": 0,
+       "web": 0
+      },
+      {
+       "android": 0,
+       "date": "2026-11-12",
+       "signups": 0,
+       "unknown": 0,
+       "web": 0
+      }
+     ],
+     "timezone": "Asia/Kolkata",
+     "to": "2026-12-10"
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "5083be70-fcce-48cb-91f7-52a6207c5ea6"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/registrations/daily"
+  },
+  "status": 200
+ },
+ "GET /api/ceo/v1/summary -> 200": {
+  "body": {
+   "data": {
+    "active_on_site": {
+     "last_30_days": 4,
+     "last_7_days": 4,
+     "today": 4
+    },
+    "active_test_takers": {
+     "last_30_days": 4,
+     "last_7_days": 4,
+     "today": 4
+    },
+    "ai_calls_today_utc": 0,
+    "aits_today": {
+     "date": "2026-12-10",
+     "day": 2,
+     "live_completed": 0,
+     "live_started": 0
+    },
+    "attempts_today": {
+     "completed": 4,
+     "started": 4
+    },
+    "contacts": {
+     "students_who_shared": 0,
+     "today": 0,
+     "total": 0
+    },
+    "generated_at": "2026-12-10T03:45:03+05:30",
+    "signed_in": {
+     "last_30_days": 4,
+     "last_7_days": 4,
+     "today": 4
+    },
+    "signups": {
+     "last_30_days": 4,
+     "last_7_days": 4,
+     "today": 4
+    },
+    "students": {
+     "blocked": 0,
+     "by_signup_channel": {
+      "app": 0,
+      "other": 0,
+      "web": 4
+     },
+     "total": 4
+    },
+    "timezone": "Asia/Kolkata",
+    "today": "2026-12-10"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "cde94ac8-407d-4b68-bac9-fcd71959343f"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/api/ceo/v1/summary"
+  },
+  "status": 200
+ },
+ "POST /api/ceo/v1/aits/runs/{date}/participants/search -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": "2026-12-09",
+    "data": {
+     "date": "2026-12-10",
+     "items": [
+      {
+       "attempt_id": "TEST-att-cc0505c12a",
+       "attempted": 50,
+       "correct": 36,
+       "left": 25,
+       "maximum": 300,
+       "paper": {
+        "exam": "JEE Main",
+        "kind": "aits",
+        "kind_label": "AITS (All India series)",
+        "live_day": true,
+        "series_date": "2026-12-10",
+        "set_id": "TEST-aits-e9e7b462",
+        "title": "TEST_AITS Day"
+       },
+       "rank": {
+        "ranked_total": 5,
+        "state": "provisional",
+        "value": 3
+       },
+       "report_state": "not_prepared",
+       "score": 130,
+       "start_source": "web",
+       "started_at_utc": "2026-12-09T18:45:04Z",
+       "status": "graded",
+       "student": {
+        "id": "a7b0bdc1-4a1d-477f-ba01-89b40ec5c008",
+        "name": "Asha Verma",
+        "name_provided": true,
+        "phone": "9000000000"
+       },
+       "subjects": [
+        {
+         "attempted": 16,
+         "correct": 12,
+         "left": 9,
+         "name": "Physics",
+         "score": 40,
+         "wrong": 4
+        },
+        {
+         "attempted": 0,
+         "correct": 0,
+         "left": 25,
+         "name": "Chemistry",
+         "score": 0,
+         "wrong": 0
+        }
+       ],
+       "submit_source": "unknown",
+       "submitted_at_utc": "2026-12-09T20:15:04Z",
+       "wrong": 14
+      }
+     ],
+     "note": null,
+     "page": 1,
+     "page_size": 100,
+     "pages": 1,
+     "searched_by": "name_or_phone",
+     "total": 1
+    },
+    "data_as_of_utc": "2026-12-09T22:15:04Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:04Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "7c57dad4-77a1-4cc1-abcb-f03e3523e25b"
+   }
+  },
+  "request": {
+   "body": {
+    "q": "asha"
+   },
+   "method": "POST",
+   "path": "/api/ceo/v1/aits/runs/{date}/participants/search"
+  },
+  "status": 200
+ },
+ "POST /api/ceo/v1/attempts/{attempt_id}/report-prepare -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "attempt_id": "e324ceae-23df-46ec-a628-ee8c75b55a96",
+     "queued": true,
+     "state": "being_prepared",
+     "version": "original"
+    },
+    "data_as_of_utc": "2026-12-09T22:15:06Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:06Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "67520bb9-99dd-4864-9a22-1a94d8018383"
+   }
+  },
+  "request": {
+   "body": null,
+   "method": "POST",
+   "path": "/api/ceo/v1/attempts/{attempt_id}/report-prepare"
+  },
+  "status": 200
+ },
+ "POST /api/ceo/v1/registrations/search -> 200": {
+  "body": {
+   "data": {
+    "contract_version": "jeelive.ceo.execution.v1",
+    "coverage_start": null,
+    "data": {
+     "items": [
+      {
+       "account_state": "active",
+       "contacts_note": "Up to 20 newest here; GET /api/ceo/v1/students/{id} lists all.",
+       "contacts_shared": {
+        "items": [],
+        "total": 0
+       },
+       "id": "935c78ad-7f6e-4425-b0a1-7cf79cf04471",
+       "joined_at_ist": "2026-12-10T03:45:04+05:30",
+       "joined_at_utc": "2026-12-09T22:15:04Z",
+       "name": "Rohit Sen",
+       "name_provided": true,
+       "phone": "9000000000",
+       "signup_device": "desktop",
+       "signup_source": "web"
+      }
+     ],
+     "page": 1,
+     "page_size": 100,
+     "pages": 1,
+     "searched_by": "name_or_phone",
+     "total": 1
+    },
+    "data_as_of_utc": "2026-12-09T22:15:07Z",
+    "evidence_state": "live",
+    "generated_at_utc": "2026-12-09T22:15:07Z",
+    "source": "jeelive_website"
+   },
+   "error": null,
+   "meta": {
+    "api_version": "1",
+    "request_id": "80e62b44-9025-437c-90f6-eb59d558e623"
+   }
+  },
+  "request": {
+   "body": {
+    "q": "9000000000"
+   },
+   "method": "POST",
+   "path": "/api/ceo/v1/registrations/search"
+  },
+  "status": 200
+ }
+}

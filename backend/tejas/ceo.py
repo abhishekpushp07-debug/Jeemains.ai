@@ -434,7 +434,7 @@ async def student(id: str, _=Depends(ceo_key)):
     live = {a['series_date'] for a in tests if a.get('mode') == 'series_live' and a.get('status') == 'completed' and not a.get('parent_attempt')
             and a.get('submitted_at') and day_of(a['submitted_at']).isoformat() == a.get('series_date')}
     current, best = streaks(live, day_of(now()))
-    friends = await contacts.find({'user_id': id}, {'_id': 0, 'name': 1, 'phone': 1, 'at': 1}).sort('at', -1).limit(500).to_list(500)
+    friends = await contacts.find({'user_id': id, 'removed_at': None}, {'_id': 0, 'name': 1, 'phone': 1, 'at': 1}).sort('at', -1).limit(500).to_list(500)
     used = await events.aggregate([{'$match': {'user_id': id, 'at': {'$gte': now() - 90 * DAY}}}, {'$group': {'_id': {'name': '$name', 'page': '$props.page', 'tool': '$props.tool'}, 'n': {'$sum': 1}}},
                                    {'$sort': {'n': -1}}, {'$limit': 50}]).to_list(50)
     done = [a for a in tests if a.get('status') == 'completed']
@@ -453,7 +453,7 @@ async def student(id: str, _=Depends(ceo_key)):
 @router.get('/contacts')
 async def contact_list(page: int = Query(1, ge=1, le=100000), q: str = Query('', max_length=40), _=Depends(ceo_key)):
     out = await left_out()
-    match = {'user_id': {'$nin': out['all']}}
+    match = {'user_id': {'$nin': out['all']}, 'removed_at': None}
     digits = re.sub(r'\D', '', q)
     if digits:
         match['phone'] = {'$regex': re.escape(digits)}

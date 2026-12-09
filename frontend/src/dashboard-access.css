@@ -1,0 +1,30 @@
+.da-card { display:grid; gap:10px; padding:18px 20px; border-radius:18px; border:1px solid var(--line); background:var(--surface-card); min-width:0; }
+.da-card h2 { display:flex; align-items:center; gap:8px; margin:0; font-size:17px; font-weight:800; letter-spacing:-.005em; word-spacing:normal; }
+.da-card p { margin:0; font-size:14px; }
+.da-muted { color:var(--text-muted); font-size:13px; }
+.da-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.da-pill { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; font-weight:800; font-size:13px; background:var(--surface-muted, #f1f1f1); color:var(--text-muted); }
+.da-pill.is-on { background:#e7f6ec; color:#17733b; }
+.da-btn { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:8px 16px; border-radius:999px; border:1px solid var(--line); background:transparent; font-weight:700; font-size:14px; cursor:pointer; transition:background-color .15s, transform .15s; justify-self:start; }
+.da-btn:hover:not(:disabled) { transform:translateY(-1px); }
+.da-btn:disabled { opacity:.5; cursor:not-allowed; }
+.da-btn.is-danger { background:#c62828; border-color:#c62828; color:#fff; }
+.da-btn.is-go { background:#17733b; border-color:#17733b; color:#fff; }
+.da-btn.is-quiet { border-color:transparent; color:var(--text-muted); padding-left:0; }
+.da-ask { display:grid; gap:8px; padding:12px 14px; border-radius:14px; border:1px solid #f0b4b4; background:#fdf2f2; }
+.da-ask span { font-size:13px; color:var(--text-muted); }
+.da-facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin:4px 0 0; }
+.da-facts div { padding:10px 12px; border-radius:12px; border:1px solid var(--line); min-width:0; }
+.da-facts dt { font-size:12px; color:var(--text-muted); }
+.da-facts dd { margin:2px 0 0; font-weight:800; overflow-wrap:anywhere; }
+.da-log { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.da-log li { display:grid; grid-template-columns:150px minmax(0, 1fr) auto; gap:4px 12px; align-items:center; padding:8px 10px; border-radius:10px; border:1px solid var(--line); font-size:13px; }
+.da-log li.is-refused { border-color:#f0b4b4; background:#fdf2f2; }
+.da-log time { color:var(--text-muted); }
+.da-log code { overflow-wrap:anywhere; font-size:12px; }
+.da-log b { font-size:12px; white-space:nowrap; }
+@media (max-width: 640px) {
+  .da-card { padding:14px; }
+  .da-log li { grid-template-columns:minmax(0, 1fr) auto; }
+  .da-log code { grid-column:1 / -1; }
+}

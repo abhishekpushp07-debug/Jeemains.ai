@@ -324,6 +324,8 @@ async def report_pdf(id: str, bg: BackgroundTasks, score_version: str = Query('o
     analysis, _, key = await load(a, u, bg, score_version)
     notes = await notes_for(a, u)
     pdf = await stored(key, 'pdf', lambda: render(analysis, notes))
+    from .ceo_report import remember
+    bg.add_task(remember, a['id'], score_version, pdf, 'student')   # JLive Command: the fingerprint of the file the student got
     return Response(pdf, media_type='application/pdf', headers={'Content-Disposition': f'attachment; filename="{file_name(analysis)}.pdf"', 'Cache-Control': 'private, no-store'})
 
 

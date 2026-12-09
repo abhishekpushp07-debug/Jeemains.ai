@@ -44,11 +44,13 @@ class PhoneProfile(BaseDocument):
 
 
 def signup_origin(request, source):
-    """web = a browser on the website (it sends Sec-Fetch / Origin); app = the JEELIVE app's server; other = anything else."""
+    """web = a browser on the website (it sends Sec-Fetch / Origin); app = the JEELIVE app (its server's secret, or the app's own HTTP
+    client); other = anything else, shown as "unknown"."""
     h = request.headers
     ua = (h.get('user-agent') or '').lower()
-    web = bool(h.get('sec-fetch-site') or h.get('origin'))
-    channel = 'web' if web else 'app' if any(w in ua for w in ('httpx', 'okhttp', 'expo')) else 'other'
+    trusted = app_server(request)[0]
+    web = not trusted and bool(h.get('sec-fetch-site') or h.get('origin'))
+    channel = 'app' if trusted else 'web' if web else 'app' if any(w in ua for w in ('httpx', 'okhttp', 'expo', 'dalvik')) else 'other'
     device = ('android' if 'android' in ua else 'ios' if ('iphone' in ua or 'ipad' in ua) else 'desktop') if web else channel
     out = {'signup_channel': channel, 'signup_device': device}
     if source:
@@ -89,6 +91,13 @@ def _cloudflare(ip):
 
 
 APP_KEY_HEADER, APP_RELAY_HEADER, APP_STUDENT_IP = 'x-jeelive-app-key', 'x-jl-relay', 'x-jeelive-student-ip'
+
+
+def request_origin(request):
+    """'android' when the app's server sent it (its secret), 'web' when a browser did (Sec-Fetch / Origin), else None: never guessed."""
+    if app_server(request)[0]:
+        return 'android'
+    return 'web' if request.headers.get('sec-fetch-site') or request.headers.get('origin') else None
 
 
 def app_server(request):

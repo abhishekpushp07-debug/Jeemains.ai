@@ -94,6 +94,7 @@ from tejas import seo_pyq
 from tejas import seo_indexnow
 from tejas import seo_students
 from tejas import rapid_fire_link
+from tejas import ceo_feed, ceo_aits, ceo_attempt, ceo_report, ceo_people, ceo_papers, ceo_practice
 from tejas import institute
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
@@ -427,6 +428,8 @@ for module in [
     app.include_router(module.router)
 for router in institute.routers:
     app.include_router(router)
+for router in (*ceo_feed.ROUTERS, ceo_aits.router, ceo_attempt.router, ceo_report.router, ceo_people.router, ceo_papers.router, ceo_practice.router):
+    app.include_router(router)   # JLive Command feed (jeelive.ceo.execution.v1)
 
 from tejas.route_contracts import install_contracts
 install_contracts(app)

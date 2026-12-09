@@ -255,7 +255,7 @@ async def with_solution(a, u, view):
 
 
 @router.post("/sets/{id}/start")
-async def start(id: str, data: Start, u=Depends(current)):
+async def start(id: str, data: Start, request: Request, u=Depends(current)):
     existing = await attempts.find_one(   # user_id inside each branch: each uses its own index instead of reading all of this student's attempts
         {"$or": [{"user_id": u["id"], "start_key": data.start_key}, {"user_id": u["id"], "start_request_keys": data.start_key}]}, {"_id": 0, "command_receipts": 0, "response_schema": 0}
     )
@@ -341,6 +341,9 @@ async def start(id: str, data: Start, u=Depends(current)):
         "deadline": 0,
         "parent_attempt": None,
     }
+    from .phone import request_origin
+    if request_origin(request):
+        a['start_source'] = request_origin(request)   # JLive Command: web or android, only when certain
     if not preview and s.get('series_id'):
         guard_start(s, a['started_at'], early=u['role'] == 'owner')
         if series_mode(s, a['started_at']) != mode:
@@ -372,6 +375,9 @@ async def start(id: str, data: Start, u=Depends(current)):
         await insert_attempt(a, entry.pack_id, entry.response_schema)
         from .jl_track import track_server
         track_server('attempt_started', u['id'], {'set_id': a.get('set_id'), 'exam': a.get('exam'), 'mode': a.get('mode')}, key=a['id'])
+        if a.get('start_source'):
+            from .ceo_feed import mark_coverage
+            await mark_coverage('attempt_source_from', started_at)
     except DuplicateKeyError:
         inserted = False
         a = await attempts.find_one({'id': competition_id}, {'_id': 0}) if competition_id else None
@@ -597,7 +603,7 @@ class SubmitBody(BaseModel):
 
 
 @router.post("/attempts/{id}/submit", response_model=SubmissionReceipt)
-async def submit(id: str, bg: BackgroundTasks, response: Response, data: SubmitBody | None = None, u=Depends(current)):
+async def submit(id: str, bg: BackgroundTasks, response: Response, request: Request, data: SubmitBody | None = None, u=Depends(current)):
     h = await clocked_one(attempts, {"id": id, "user_id": u["id"]}, {"_id": 0, "status": 1, "deadline": 1, "live_solution.past_deadlines": 1})
     if h and h["status"] == "active" and h.get("deadline") and h["deadline"] - h["_database_now"] > 1:
         t0 = h["_database_now"]
@@ -624,6 +630,12 @@ async def submit(id: str, bg: BackgroundTasks, response: Response, data: SubmitB
     if a.get("status") == "completed":
         from .jl_track import track_server
         track_server('attempt_submitted', u['id'], {'set_id': a.get('set_id'), 'exam': a.get('exam'), 'mode': a.get('mode')}, key=id)
+        from .phone import request_origin
+        if request_origin(request):
+            try:   # JLive Command: where it was submitted, first submit only; the submit never waits on it failing
+                await attempts.update_one({'id': id, 'submit_source': {'$exists': False}}, {'$set': {'submit_source': request_origin(request)}})
+            except Exception:
+                pass
     # Dispatch is best effort; the seal/outbox survives a failure here.
     try:
         await ensure_grade(a, bg)

@@ -231,6 +231,12 @@ async def indexes():
     await db.tejas_invite_contacts.create_index([('user_id', 1), ('phone', 1)], unique=True)
     await db.tejas_invite_contacts.create_index([('at', -1)])
     await db.tejas_invite_contacts.create_index('phone')
+    # JLive Command feed: one AITS day's live attempts, the access log (kept 180 days), report fingerprints and prepare jobs.
+    await attempts.create_index([('series_id', 1), ('series_date', 1), ('mode', 1), ('started_at', -1)], name='ceo_feed_day')
+    await db.tejas_ceo_feed_log.create_index([('at', -1)])
+    await db.tejas_ceo_feed_log.create_index('expires_at', expireAfterSeconds=0)
+    await db.tejas_report_files.create_index([('attempt_id', 1), ('version', 1), ('first_at', -1)])
+
     await db.tejas_rf_codes.create_index('expires_at', expireAfterSeconds=0)   # Rapid Fire one-time codes: 60 s
     await db.tejas_rf_links.create_index('sid')
     await db.tejas_rf_links.create_index('user_id')

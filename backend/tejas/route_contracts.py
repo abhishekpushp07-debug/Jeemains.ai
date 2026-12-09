@@ -358,6 +358,10 @@ def install_contracts(app):
     from .shift_papers import CONTRACTS as SHIFT
     from .matched_publish import CONTRACTS as PUBLISH, MODELS as PUBLISH_MODELS
     from .ceo_signups import CONTRACTS as SIGNUPS
+    from . import ceo_feed, ceo_aits, ceo_attempt, ceo_report, ceo_people, ceo_papers, ceo_practice
+    for m in (ceo_feed, ceo_aits, ceo_attempt, ceo_report, ceo_people, ceo_papers, ceo_practice):
+        SPEC.update(m.CONTRACTS)
+        MODELS.update(getattr(m, 'MODELS', {}))
     from .final_check import CONTRACTS as FINAL
     from .book_replace import CONTRACTS as REPLACE, MODELS as REPLACE_MODELS
     from .t200_admin import CONTRACTS as T200A, MODELS as T200A_MODELS
