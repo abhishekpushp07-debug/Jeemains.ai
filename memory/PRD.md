@@ -856,3 +856,13 @@ reminders. Each behind its own Super Admin switch, default Off. Teachers never s
 STATUS: all 7 DONE on the preview (details CHANGELOG.md 2026-12-09 evening; independent test iteration_347). Not published.
 
 
+
+## JLive Command data feed, Phase 1 (owner approved 9 Dec 2026; website side only)
+The website is the trusted, owner-only, read-only source for the separate JLive Command dashboard (server to server). Students see no
+change. Owner's words: "You are my CTO. You have to take all the decisions... Always work in small and perfect pockets... Be very, very
+sensitive to what we have already built." Pockets: rules; dashboard access + log; AITS days/summaries/uncapped learners 100/page with
+private search; exact attempt details; the student's exact Analysis PDF (same bytes, versioned, fingerprinted); registrations with the
+student's phone and the contacts the student chose to share, daily counts, trustworthy signup source; finished papers (kinds before
+the newest 1,000-10,000, frozen paging); start/submit source; practice + health + handoff pack. No deploy until the owner writes
+"deploy", never during a live AITS window. STATUS: built and tested on the preview (CHANGELOG 2026-12-09 late night). Not published.
+

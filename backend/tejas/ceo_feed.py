@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pymongo import ReturnDocument
 from .auth import owner
-from .ceo import ceo_key, cached, left_out
+from .ceo import _wrong, ceo_key, cached, client_ip, left_out
 from .db import attempts, audit, db, now
 from .live_window import answers_sealed
 from .request_contracts import Payload
@@ -72,7 +72,7 @@ async def feed(request: Request, response: Response):
     try:
         await ceo_key(request, response)
     except HTTPException as e:
-        if e.status_code != 429:
+        if e.status_code != 429 or (_wrong.get(client_ip(request)) or (0, 0))[1] == 21:   # a lock-out: one row per address per 10 min
             await _log(request, False, e.status_code)
         raise
     if not (await settings()).get('on', True):

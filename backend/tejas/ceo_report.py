@@ -12,6 +12,8 @@ from . import ceo_feed as F
 router = APIRouter(prefix='/api/ceo/v1/attempts', tags=['JLive Command feed (read-only)'])
 files = db.tejas_report_files
 SLOTS = asyncio.Semaphore(2)   # at most two PDFs made at once for the dashboard: live exams and students come first
+QUEUE = 20   # at most 20 reports waiting or being made for the dashboard; more answers 429
+_waiting = {'n': 0}
 STALE = 600
 
 
@@ -41,17 +43,17 @@ async def remember(attempt_id, version, pdf, who):
         sha, t = hashlib.sha256(pdf).hexdigest(), now()
         key = f'{attempt_id}:{version}:{sha}'
         await files.update_one({'_id': key}, {'$setOnInsert': {'attempt_id': attempt_id, 'version': version, 'sha256': sha, 'bytes': len(pdf), 'first_at': t},
-                                              '$set': {'last_at': t, 'current': True}, '$inc': {'served.' + who: 1}}, upsert=True)
-        await files.update_many({'attempt_id': attempt_id, 'version': version, '_id': {'$ne': key}, 'current': True}, {'$set': {'current': False, 'replaced_at': t}})
+                                              '$set': {'last_at': t}, '$inc': {'served.' + who: 1}}, upsert=True)
         return sha
     except Exception:
         logging.getLogger(__name__).warning('Report fingerprint not kept; the file itself was served.')
         return hashlib.sha256(pdf).hexdigest()
 
 
-def fingerprint(f):
+def fingerprint(f, newest):
+    """current = the file handed out last (worked out on reading, so two files made at once can never both be current)."""
     return {'sha256': f['sha256'], 'bytes': f['bytes'], 'first_at_utc': F.utc(f['first_at']), 'last_at_utc': F.utc(f.get('last_at')),
-            'current': f.get('current', False), 'served_to_student': f.get('served', {}).get('student', 0), 'served_to_dashboard': f.get('served', {}).get('dashboard', 0)}
+            'current': f.get('last_at') == newest, 'served_to_student': f.get('served', {}).get('student', 0), 'served_to_dashboard': f.get('served', {}).get('dashboard', 0)}
 
 
 @router.get('/{id}/report-state')
@@ -59,7 +61,9 @@ async def report_state(id: str, version: str = Query('original', pattern=VERSION
     a, p = await feed_attempt(id)
     out = {'attempt_id': id, 'version': version, 'report': 'analysis_pdf', 'media_type': 'application/pdf'}
     st = await gate(a, version)
-    history = [fingerprint(f) for f in await files.find({'attempt_id': id, 'version': version}, {'_id': 0}).sort('first_at', -1).limit(20).to_list(20)]
+    kept = await files.find({'attempt_id': id, 'version': version}, {'_id': 0}).sort('first_at', -1).limit(20).to_list(20)
+    newest = max((f.get('last_at') or 0 for f in kept), default=None)
+    history = [fingerprint(f, newest) for f in kept]
     if st:
         return F.envelope({**out, 'state': st, 'history': history})
     hit = await F.analysis_cache.find_one({'_id': f'{id}:{version}', 'user_id': p['id'], 'pdf': {'$exists': True}}, {'_id': 0, 'pdf': 1})
@@ -92,6 +96,8 @@ async def report_prepare(id: str, bg: BackgroundTasks, version: str = Query('ori
     if st:
         return F.envelope({'attempt_id': id, 'version': version, 'state': st})
     jid, t = f'{id}:{version}', now()
+    if await F.jobs.count_documents({'state': 'preparing', 'at': {'$gt': t - STALE}, '_id': {'$ne': jid}}, limit=QUEUE) >= QUEUE:
+        raise HTTPException(429, f'{QUEUE} reports are already being prepared. Try again in a minute.')
     try:
         await F.jobs.update_one({'_id': jid, '$or': [{'state': {'$ne': 'preparing'}}, {'at': {'$lt': t - STALE}}]},
                                 {'$set': {'state': 'preparing', 'at': t, 'attempt_id': id, 'version': version}, '$unset': {'error': ''}}, upsert=True)
@@ -107,8 +113,14 @@ async def report_content(id: str, bg: BackgroundTasks, version: str = Query('ori
     st = await gate(a, version)
     if st:
         raise HTTPException(409, f'The report is {st.replace("_", " ")}.')
-    async with SLOTS:
-        pdf, name = await make(a, p, version, bg)
+    if _waiting['n'] >= QUEUE:
+        raise HTTPException(429, f'{QUEUE} reports are already being made. Try again in a minute.')
+    _waiting['n'] += 1
+    try:
+        async with SLOTS:
+            pdf, name = await make(a, p, version, bg)
+    finally:
+        _waiting['n'] -= 1
     sha = await remember(id, version, pdf, 'dashboard')
     return Response(pdf, media_type='application/pdf', headers={'Content-Disposition': f'attachment; filename="{name}"', 'Cache-Control': 'private, no-store',
                                                                  'X-Report-SHA256': sha, 'X-Report-Version': version, 'X-Contract-Version': F.CONTRACT})

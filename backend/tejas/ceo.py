@@ -24,16 +24,19 @@ async def ceo_key(request: Request, response: Response):
     want = os.environ.get('CEO_DASHBOARD_KEY', '')
     if len(want) < 24:
         raise HTTPException(503, 'CEO dashboard ki key abhi set nahi hai. Secrets mein CEO_DASHBOARD_KEY (kam se kam 24 akshar) daalo.')
+    if hmac.compare_digest(request.headers.get('x-ceo-key', '').encode(), want.encode()):
+        return   # the right key is never locked out, even from an address that sent wrong ones
     ip, slot = client_ip(request), int(time.time() // 600)
-    tries = _wrong.get(ip) if ip else None
-    if tries and tries[0] == slot and tries[1] >= 20:
-        raise HTTPException(429, 'Bahut baar galat key aayi. 10 minute baad dobara try karo.')
-    if not hmac.compare_digest(request.headers.get('x-ceo-key', '').encode(), want.encode()):
-        if ip:  # an unknown caller IP is never locked out, so one bad client cannot block the real dashboard
-            _wrong[ip] = (slot, (tries[1] if tries and tries[0] == slot else 0) + 1)
-        if len(_wrong) > 10000:
-            _wrong.clear()
+    if not ip:  # an unknown caller IP is never locked out, so one bad client cannot block the real dashboard
         raise HTTPException(401, 'CEO key galat hai.')
+    tries = _wrong.get(ip)
+    n = (tries[1] if tries and tries[0] == slot else 0) + 1
+    if len(_wrong) > 10000:
+        _wrong.clear()
+    _wrong[ip] = (slot, n)
+    if n > 20:
+        raise HTTPException(429, 'Bahut baar galat key aayi. 10 minute baad dobara try karo.')
+    raise HTTPException(401, 'CEO key galat hai.')
 
 
 def day_of(ts):

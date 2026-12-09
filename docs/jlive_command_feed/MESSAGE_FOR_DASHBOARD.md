@@ -7,7 +7,8 @@ a picker, it sends what the student picks to the same place (see the app note), 
 now also carry each student's shared numbers (`contacts_shared`).
 
 **2. Signup channel "other".** Fixed on the server: a signup from the app's server (its `APP_SERVER_KEY` in `X-JL-Relay`) or from the
-app's own HTTP client is recorded as `app`, shown as `android` in the new feed. This starts with the next publish. The 148 older
+phone's own Android HTTP client is recorded as `app`, shown as `android` in the new feed. A server call without the key, or with a wrong
+one, stays `unknown`, so the app's server must send its key. This starts with the next publish. The 148 older
 "other" accounts stay as they are (`unknown`): nothing is guessed.
 
 **3. The new routes.** `contract_version: jeelive.ceo.execution.v1`, same `X-CEO-Key`. Exact list, rules and meanings: `CONTRACT.md`.

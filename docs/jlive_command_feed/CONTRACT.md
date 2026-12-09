@@ -11,7 +11,8 @@
 ```
 - `evidence_state`: `live` (complete now), `partial` (some of it is still being worked out, for example grading catching up),
   `stale` (not used by the website today), `unavailable` (nothing to show yet, for example a future day).
-- Errors (`data` is null, `error.message` says why): 401 wrong or missing key · 429 more than 20 wrong keys from one address in 10 minutes ·
+- Errors (`data` is null, `error.message` says why): 401 wrong or missing key · 429 more than 20 wrong keys from one address in 10 minutes
+  (the right key always works), or too many reports at once ·
   503 the feed is switched off in Super Admin, or the key is not set · 404 not in the feed · 405 wrong method ·
   409 the report is not released yet · 422 bad input.
 - Times: `*_utc` are UTC (`Z`), `*_ist` are India time (`+05:30`). Every date filter is an India-time day, midnight to midnight.
@@ -59,9 +60,11 @@ Searches go in the body so a phone or a name never sits in a web address or a lo
 - The day's All India rank is exactly the rank the student sees: graded live attempts of that paper, the owner's test accounts left out,
   rank = 1 + how many scored more. Equal scores share a rank and the next is skipped: 130, 130, 125 → 1, 1, 3. A search for rank 2 finds no one.
 - Because the rank is the student's own, it counts everyone the student's rank counts (an owner's early attempt or a `TEST_` name too),
-  while the learner list leaves those people out. `ranked` in the day summary is that same count.
-- `rank.state`: `provisional` until the day is settled, then `final` once the day has closed and no live attempt is still open or
-  waiting for its grade. `not_ranked` for an attempt not yet graded. Other papers: `no_rank` with a `reason`.
+  while the learner list leaves those people out. `ranked` in the day summary is that same count, so it can be larger than the listed
+  learners, and a list can start at rank 2 when the rank-1 attempt belongs to someone the list leaves out.
+- `rank.state`: `provisional` until the day is settled, then `final` once the day has closed and no live attempt is still open,
+  waiting for its grade or failed grading (a failed one can still be graded again and move ranks). The day summary's `rank_note`
+  says what it is waiting for. `not_ranked` for an attempt not yet graded. Other papers: `no_rank` with a `reason`.
 - An overall series standing is not in Phase 1.
 
 ## 6. The student's exact Analysis PDF
@@ -71,9 +74,10 @@ Searches go in the body so a phone or a name never sits in a web address or a lo
   `not_prepared` (graded, no file yet: ask with report-prepare), `ready`, `failed` (try report-prepare again), `not_available`
   (the paper was removed, or that grading version does not exist).
 - `report-content` answers the PDF with headers `X-Report-SHA256`, `X-Report-Version`, `X-Contract-Version` and the student's own file
-  name in `Content-Disposition`. It is made on the spot if no file is kept (at most two at once, so live exams come first).
+  name in `Content-Disposition`. It is made on the spot if no file is kept (at most two at once, so live exams come first). At most 20
+  reports wait or get made for the dashboard at a time, and report-prepare queues at most 20: beyond that, 429 (try again in a minute).
 - Versions: `original` or a re-grade id listed in `grading_versions` (attempt summary). A change of grade or notes makes a new file;
-  `history` in report-state keeps every file's fingerprint (`current: true` for the newest, older ones `current: false`), with how
+  `history` in report-state keeps every file's fingerprint (`current: true` for the one handed out last, older ones `current: false`), with how
   often it went to the student and to the dashboard. The bytes of an old file are not kept.
 - The kept file lives as long as the student's analysis copy (14 days after it was last made); after that it is made again from the same
   grading record, with the same look and file name (its fingerprint may differ). The Solutions PDF is a different report and never
@@ -89,10 +93,13 @@ Searches go in the body so a phone or a name never sits in a web address or a lo
 
 ## 8. Registrations
 - One account is one signup, whatever later logs in. Row: `id`, `name`, `name_provided`, `phone`, `joined_at_utc`, `joined_at_ist`,
-  `signup_source`, `signup_device` (for web: android, ios or desktop browser), `account_state` (`active`, `blocked`, `deleting`),
-  `contacts_shared {total, items}` (the newest 20 numbers the student chose to share; `GET /students/{id}` lists all).
-- `signup_source`: `web` (a browser on the website), `android` (the app's server with its secret, or the app's own HTTP client),
-  `unknown` (anything else, and older accounts). Never guessed.
+  `signup_source`, `signup_device` (for web: android, ios or desktop browser), `account_state` (`active`, `blocked`, `deleting`,
+  `deleted`: phone null, name "Account deleted"),
+  `contacts_shared {total, items}` (the newest 20 numbers the student chose to share, none once the student asks to delete the account;
+  `GET /students/{id}` lists all).
+- Registration search: a phone (7 or more digits) or a name part; blank answers 422. (Rank search, `3`, `#3`, `rank 3`, is for AITS learners.)
+- `signup_source`: `web` (a browser on the website), `android` (the app's server with its secret, or the phone's own Android/Expo HTTP
+  client; a wrong app secret is never android), `unknown` (anything else, and older accounts). Never guessed.
 
 ## 9. Sources and coverage
 | Part | Coverage start |

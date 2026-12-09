@@ -1,0 +1,50 @@
+{
+  "summary": "Independent review + test of the JLive Command feed (jeelive.ceo.execution.v1), all in isolated tejas_isolated_* DBs (none left behind; preview DB and public URL never written/called). Re-ran main suites: ceo_feed_iso.py 69/69, ui_dash_access1210 28/28 (340 px + laptop, screenshots look clean), analysis_iso195 62/62, attempt_iso264 45/45. New adversarial suite tests/ceo_feed_adv_t1.py: 44/47 PASS. Key check (unset/short -> 503, prefix/suffix/case variants -> 401), wrong-key burst 20x401 then 429 per address, no-store + no-referrer, owner-only switch (reviewer staff/student refused, extra/wrong-typed body 422), switch Off -> every new route 503 (12 routes) while old /summary /daily /students /contacts stay 200, back On 200, strict bodies (extra fields 422), GET search 405, page/limit/as_of bounds 422, tie ranks (rank 2 finds both 130s, skipped rank -> nobody + note), CEO_EXCLUDE_PHONES excluded in participants/registrations/search/papers/detail, grading_failed filter, report 409 before release with nothing queued, access log never holds phone/name/term/key all PASS. 3 FAILS: forged relay key recorded as android at signup, 'rank 100'-style searches fall to name search, spaces-only search lists everyone. Further code-review findings below.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/auth/phone/signup (backend/tejas/phone.py:52-53 signup_origin)", "issue": "A wrong/forged X-JL-Relay (or X-JeeLive-App-Key) is not trusted, but the code then falls back to the User-Agent list ('httpx','okhttp','expo','dalvik'), so a forged relay key from any python-httpx/okhttp client is stored signup_channel='app' and the feed reports signup_source='android' (reproduced: forged key + default httpx UA -> 'app'; forged key + okhttp -> 'app'). Brief says a forged/wrong relay key must NOT be recorded as android. Fix: if a relay/app-key header is present but invalid -> 'other'; drop 'httpx' from the UA list (the server relay must be identified only by its key). The UA fallback predates this change, but 'dalvik' was added now.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/ceo/v1/aits/runs/{date}/participants/search (backend/tejas/ceo_aits.py:142)", "issue": "Rank detection uses len(q.strip().lstrip('#')) < 7, which counts the 'rank ' prefix: 'rank 12'..'rank 999999' (any 2+ digit rank written with the word 'rank') goes to name search and finds nobody (reproduced 'rank 100' -> searched_by name_or_phone). Fix: test len(str(n)) / the digit count instead."},
+      {"endpoint": "POST .../participants/search and POST /api/ceo/v1/registrations/search (ceo_aits.py:117 Search model, :132 who())", "issue": "q='   ' passes min_length=1; ' '.join(q.split()) = '' so the regex matches every profile: participants search returned all 5 rows; registrations search would return up to 5,000 accounts. Fix: strip before validation (422 on blank)."},
+      {"endpoint": "GET /api/ceo/v1/aits/runs/{date}/summary + row ranks (backend/tejas/ceo_feed.py:167-169 settled)", "issue": "Any live attempt with grading_status 'failed' counts as unsettled forever, so a closed day with one failed grading never turns 'final' (reproduced: closed day, grading pending 0, failed 1 -> rank_state 'provisional'). Decide: treat failed as terminal (final + note) or return an explicit 'blocked_by_failed_grading' state."},
+      {"endpoint": "ceo_key (backend/tejas/ceo.py:29-30)", "issue": "Lock-out is checked before the key: after 20 wrong keys from an address, the RIGHT key from that address also gets 429 for up to 10 min (reproduced). Anyone sharing the dashboard server's egress address can lock the real dashboard out. Fix: compare the key first and only throttle wrong keys (keep the cost of compare_digest)."},
+      {"endpoint": "feed() (backend/tejas/ceo_feed.py:75) + ceo.py:32", "issue": "429 refusals are never logged, so Super Admin refused_24h undercounts a brute force (only 20 per 10 min appear). Callers whose address cannot be resolved (client_ip None) are never throttled and every 401 inserts a log row, which can push real calls out of the newest-100 view. Consider logging 429 as one counter row per address/slot."},
+      {"endpoint": "GET /api/ceo/v1/registrations (backend/tejas/ceo_people.py:18 state_of, :21-25 shared)", "issue": "Accounts in deletion grace (deleted_at set) still show their shared contacts' names and phones; purged accounts are labelled 'deleting' (not 'deleted') and show phone 'deleted:<id>' as the registered phone. Brief: deleted-account contacts left out. Fix: omit contacts for deleted_at accounts and add state 'deleted' when purged_at."},
+      {"endpoint": "GET /api/ceo/v1/mocks/recent (backend/tejas/ceo_papers.py:52)", "issue": "Count cache key includes t = now() (float) when as_of is absent, so every page-1 call adds a new entry to the shared 200-entry ceo._cache and evicts other entries (left_out, rank tables, day summaries). Cache only when as_of is given, or round t."},
+      {"endpoint": "report-prepare / report-content (backend/tejas/ceo_report.py:14, :88-101, :110)", "issue": "SLOTS=Semaphore(2) bounds concurrency only; the queue is unbounded: report-prepare accepts any number of distinct attempts (one BackgroundTask each) and report-content requests wait indefinitely. 'Small prepare queue' is not enforced: cap 'preparing' jobs (e.g. 20) and answer busy/429 beyond it."},
+      {"endpoint": "remember() (backend/tejas/ceo_report.py:43-45)", "issue": "current flag set in two non-atomic writes; two different files fingerprinted concurrently can leave 0 or 2 rows current:true. Low risk."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/ceo_feed_adv_t1.py", "/app/backend/tests/ceo_feed_iso.py", "/app/backend/tests/ui_dash_access1210.py"],
+  "action_items": [
+    "phone.py:52-53: never record 'app' when a relay/app-key header is present but wrong; remove 'httpx' from the UA heuristic; add a regression check (forged key + default httpx UA -> unknown)",
+    "ceo_aits.py:142: fix rank detection for 'rank NN' (use digit count)",
+    "ceo_aits.py Search: reject blank/whitespace q with 422 (affects both participant and registration search)",
+    "ceo_feed.py settled(): decide how grading_status 'failed' affects 'final' and document it in CONTRACT.md",
+    "ceo.py ceo_key: check the key before the per-address lock so the right key is never 429",
+    "ceo_people.py: leave out contacts of accounts with deleted_at; label purged accounts 'deleted'",
+    "Optional: log 429s, cap the report prepare queue, fix the mocks/recent cache key, atomic current flag in remember()"
+  ],
+  "critical_code_review_comments": [
+    "Ranks (rank_table, ceo_feed.py:151-160) intentionally match the student's series_rank (only owner test accounts hidden), so staff / TEST_ / CEO_EXCLUDE_PHONES students still occupy ranks: the dashboard list can show rank 2 with no visible rank 1 and ranked_total > listed participants (reproduced). Say so explicitly in CONTRACT.md.",
+    "ceo_aits.base() (ceo_aits.py:48-49) and rank_table do not apply F.SCOPE (test_pass/preview/institute); safe today only because AITS live rows never carry those flags - add SCOPE defensively.",
+    "ceo_attempt.py:79 part=review recomputes per-question outcome/marks with score_attempt(g) instead of reading the frozen ledger per question; summary/official are from the ledger, so the two could diverge if the scorer changes.",
+    "ceo_feed.py:47 switch state cached 10 s per process; fine with the single preview worker, but with several workers/pods 'Off' takes up to 10 s.",
+    "ceo.py:437 and :456: the old /api/ceo/v1/students/{id} and /contacts routes now drop removed contacts - an intended but real change to old routes (brief said old routes unchanged).",
+    "ceo_practice.py:43 newest_1000 example re-implements the order in Python rather than exercising the real Mongo query of /mocks/recent; the real path is covered only by the isolated suite."
+  ],
+  "updated_files": ["/app/backend/tests/ceo_feed_adv_t1.py (new, test-only)"],
+  "success_rate": {"backend": "94% (44/47 adversarial; 69/69 + 62/62 + 45/45 existing)", "frontend": "100% (28/28 browser walk)"},
+  "test_credentials": "None created. All suites make their own TEST owner/students in isolated tejas_isolated_* DBs (verified none left behind).",
+  "seed_data_creation": "None in any shared DB.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && bash /root/p2/solo.sh timeout 280 python -u tests/ceo_feed_adv_t1.py (about 1 min; prints INFO lines for lock-out, failed-grading final state, excluded rank, okhttp forged key). Expected after fixes: 47/47. Its 'reviewer' staff role is the non-owner staff check. Do not call the public preview URL feed routes: refused calls write log rows into the preview DB.",
+  "rca of the issue": "Forged relay as android: signup_origin computes trusted=False for a wrong key and then still runs the pre-existing UA heuristic, where 'httpx' (the generic Python client the relay itself uses) and 'okhttp' are trivially spoofable. Rank search: the < 7 length guard meant to tell ranks from phone numbers measures the whole string including 'rank '. Blank search: Pydantic min_length counts spaces; who() collapses to an empty regex."
+}

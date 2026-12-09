@@ -100,7 +100,8 @@ async def both_ways():
     b_app = app(); r2 = await login(b_app, pb, '7391')
     check('B an account made on the website signs in to the app: the very same id', r.status_code == 200 and bool(bid) and bid != aid and r2.status_code == 200 and J(r2).get('id') == bid, (r.status_code, r2.status_code, bid, J(r2).get('id')))
     rows = {p['id']: p async for p in DB.tejas_phone_profiles.find({'id': {'$in': [aid, bid]}})}
-    check('B the list remembers where each was made (app / web); both are in the ONE student list', len(rows) == 2 and rows[aid].get('signup_channel') == 'app' and rows[bid].get('signup_channel') == 'web'
+    # 10 Dec 2026 (JLive Command feed): the app's server is "app" only with its secret (APP_SERVER_KEY); this keyless generic client is "other"
+    check('B the list remembers where each was made (keyless app server = other / web); both are in the ONE student list', len(rows) == 2 and rows[aid].get('signup_channel') == 'other' and rows[bid].get('signup_channel') == 'web'
           and await DB.tejas_phone_profiles.count_documents({}) == 2, {k: v.get('signup_channel') for k, v in rows.items()})
     return pa, pb, aid, bid, a_app, a_web, b_app, b_web
 

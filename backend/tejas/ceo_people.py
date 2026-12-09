@@ -15,7 +15,7 @@ SHOWN = 20
 
 
 def state_of(p):
-    return 'deleting' if p.get('deleted_at') else 'blocked' if p.get('blocked_at') else 'active'
+    return 'deleted' if p.get('purged_at') else 'deleting' if p.get('deleted_at') else 'blocked' if p.get('blocked_at') else 'active'
 
 
 async def shared(ids):
@@ -27,16 +27,19 @@ async def shared(ids):
 
 
 def reg_row(p, c):
-    return {**F.student(p), 'joined_at_utc': F.utc(p.get('created_at')), 'joined_at_ist': ist(p.get('created_at')),
+    gone = state_of(p) in ('deleted', 'deleting')   # the student asked to delete the account: their friends' numbers stay out
+    who = F.student(p)
+    return {**who, **({'phone': None, 'name': 'Account deleted', 'name_provided': False} if state_of(p) == 'deleted' else {}),
+            'joined_at_utc': F.utc(p.get('created_at')), 'joined_at_ist': ist(p.get('created_at')),
             'signup_source': F.signup_source(p), 'signup_device': p.get('signup_device') if F.signup_source(p) == 'web' else None,
-            'account_state': state_of(p), 'contacts_shared': c or {'total': 0, 'items': []},
+            'account_state': state_of(p), 'contacts_shared': {'total': 0, 'items': []} if gone or not c else c,
             'contacts_note': f'Up to {SHOWN} newest here; GET /api/ceo/v1/students/{{id}} lists all.'}
 
 
 async def page_of(match, page, order):
     total = await F.profiles.count_documents(match)
     rows = await F.profiles.find(match, F.PROFILE).sort(order).skip((page - 1) * F.PAGE).limit(F.PAGE).to_list(F.PAGE)
-    c = await shared([p['id'] for p in rows]) if rows else {}
+    c = await shared([p['id'] for p in rows if not p.get('deleted_at')]) if rows else {}
     return {'total': total, 'page': page, 'pages': max(1, -(-total // F.PAGE)), 'page_size': F.PAGE, 'items': [reg_row(p, c.get(p['id'])) for p in rows]}
 
 

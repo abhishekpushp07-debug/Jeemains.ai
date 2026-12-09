@@ -44,13 +44,15 @@ class PhoneProfile(BaseDocument):
 
 
 def signup_origin(request, source):
-    """web = a browser on the website (it sends Sec-Fetch / Origin); app = the JEELIVE app (its server's secret, or the app's own HTTP
-    client); other = anything else, shown as "unknown"."""
+    """web = a browser on the website (it sends Sec-Fetch / Origin); app = the JEELIVE app (its server's secret, or the phone's own
+    Android/Expo HTTP client); other = anything else, shown as "unknown". A wrong app secret is never app (nor web)."""
     h = request.headers
     ua = (h.get('user-agent') or '').lower()
     trusted = app_server(request)[0]
-    web = not trusted and bool(h.get('sec-fetch-site') or h.get('origin'))
-    channel = 'app' if trusted else 'web' if web else 'app' if any(w in ua for w in ('httpx', 'okhttp', 'expo', 'dalvik')) else 'other'
+    claimed = bool(h.get(APP_RELAY_HEADER) or h.get(APP_KEY_HEADER))
+    web = not claimed and bool(h.get('sec-fetch-site') or h.get('origin'))
+    channel = ('app' if trusted else 'other' if claimed else 'web' if web
+               else 'app' if any(w in ua for w in ('okhttp', 'expo', 'dalvik')) else 'other')
     device = ('android' if 'android' in ua else 'ios' if ('iphone' in ua or 'ipad' in ua) else 'desktop') if web else channel
     out = {'signup_channel': channel, 'signup_device': device}
     if source:

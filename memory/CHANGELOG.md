@@ -1,3 +1,23 @@
+## 2026-12-09 (late night, 10 Dec IST): JLive Command feed PHASE 1 (website side) on the PREVIEW (not published)
+- Contract jeelive.ceo.execution.v1 under /api/ceo/v1, same X-CEO-Key = CEO_DASHBOARD_KEY as the old CEO routes (the dashboard
+  team's own ask, so no second key). New modules tejas/ceo_feed.py (key + access log + owner switch /api/admin/ceo-feed + health),
+  ceo_aits.py (runs, day summary, participants 100/page, POST search by name/phone/rank), ceo_attempt.py (summary/chapters/review/
+  analysis per part, official numbers from the frozen ledger), ceo_report.py (report-state/prepare/content: the student's own kept
+  Analysis PDF, sha-256 fingerprints in tejas_report_files, current = handed out last; queue max 20, 2 made at once), ceo_people.py
+  (registrations, POST search, daily India-time counts, contacts the student chose; deleting/deleted accounts show none),
+  ceo_papers.py (kinds before the newest-N cap 1,000-10,000, as_of freeze, ties by id), ceo_practice.py (/practice all_match).
+- Recording: signup_origin (phone.py) app only with APP_SERVER_KEY or a phone's okhttp/expo/dalvik client; a wrong app key = other;
+  generic httpx no longer app. Start/submit source on attempts. Old /contacts and /students/{id} leave out removed contacts.
+- ceo_key: the right key is never locked out; wrong keys 20 per 10 min per address then 429 (one log row per lock-out).
+- Super Admin › Dashboard access (features/admin/DashboardAccess.js, dashboard-access.css): switch (asks first), key set/not set,
+  last used, calls/refused 24 h, newest 100 log rows (address/time/answer only, 180 days).
+- Handoff pack docs/jlive_command_feed/ (README, CONTRACT, MESSAGE_FOR_DASHBOARD, MESSAGE_FOR_APP, samples/samples.json from the
+  isolated run with masked phones, JLive_Command_Feed_Handoff.pdf 7 pages, tools/make_pack.py).
+- Tests: ceo_feed_iso 69/69, ceo_feed_adv_t1 47/47 (independent iteration_351, all its findings fixed), ui_dash_access1210 28/28
+  (340 px + laptop), regressions one_account259 39/39 (check B changed to the new key-only rule), analysis_iso195 62/62,
+  attempt_iso264 45/45, jl_adv_t1_243 passed.
+
+
 ## 2026-12-09 (night): Run Your Institute PHASE 2, pockets 1-6 on the PREVIEW (not published; switches "homework", "omr", "roles", "reports", "public", "workload" default Off)
 - Pocket 1 homework uploads (inst_homework.py; frontend features/institute/homework/*): teacher gives homework to his batch, student
   sends photos/PDF (content-checked, big photos made lighter, 4 MB sha-256 parts, Drive space), teacher marks with a comment; Today line.

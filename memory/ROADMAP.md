@@ -1,3 +1,12 @@
+## 2026-12-09 (late night): JLive Command feed Phase 1 built on the PREVIEW (record: CHANGELOG top). Open:
+- Owner writes "deploy" (never during a live AITS window); then the dashboard checks /feed/health and /practice (all_match true),
+  compares one day's numbers and a few PDF sha-256s, and only then turns its new screens on. Rollback: Super Admin › Dashboard access › Switch off.
+- The app's server must send APP_SERVER_KEY in X-JL-Relay on signup/start/submit, or those stay "unknown" (MESSAGE_FOR_APP.md).
+- Phase 2 (needs the dashboard + app teams): joint PDF fingerprint check, numbers matched against the website's pages, a safe
+  correction flow for grades and ranks. Phase 3: instant updates, ready-made summaries for 1 lakh students, class comparisons, NeetLive.
+- Not website scope: app Rapid Fire summary (/api/ceo/v2/rapid-fire/summary) is the app team's.
+
+
 ## 2026-12-09 (night): Run Your Institute Phase 2 pockets 1-6 built on the PREVIEW (record: CHANGELOG top). Open:
 - Owner publishes, then turns the six switches On in Super Admin one by one (homework, omr, roles, reports, public, workload).
 - Pocket 7 (multiple-correct / paragraph / decimal) waits until JeeLive's own player and scoring support those types.

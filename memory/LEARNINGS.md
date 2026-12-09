@@ -74,3 +74,11 @@ After creating `features/institute/public/`, webpack compiled the first version 
   "mobile only" rule = +91[6-9]\d{9} and type not plain FIXED_LINE. Never ask a carrier lookup for this.
 - multi_search_replace: a no-op first edit (old == new) fails the whole batch. Twice now; never include an unchanged edit.
 
+
+## 2026-12-09: JLive Command feed
+- The isolated harness (book_publishing_iso170) already unwraps the site's {data, meta}: r.json() gives the route's own body.
+- Synthetic attempt docs need a unique start_key (unique index per user). Live AITS retakes are mode series_practice, not series_live.
+- A UI walk check right after the sign-in redirect can run before the Super Admin menu loads: check after the page's own card appears.
+- Sample dumps: mask phones only inside quoted strings ("+91..."), never bare 10-digit numbers (epoch seconds match too).
+- Server-to-server proof is the secret, never the user agent: a present-but-wrong app key must count as unknown.
+

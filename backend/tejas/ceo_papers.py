@@ -49,7 +49,8 @@ async def recent(kinds: str = Query('all', max_length=200, pattern=r'^[a-z_]+(,[
     if frm or to:
         a, b = span(frm, to, days=30, cap=4000)
         match['submitted_at'] = {'$gte': start_of(a), '$lt': start_of(b) + DAY}
-    total = await cached(f"feed_papers:{','.join(picked)}:{t}:{frm}:{to}", lambda: attempts.count_documents(match), 60)
+    count = lambda: attempts.count_documents(match)  # noqa: E731
+    total = await (cached(f"feed_papers:{','.join(picked)}:{t}:{frm}:{to}", count, 60) if as_of else count())   # only a frozen as_of is cached
     size = min(total, limit)
     pages, skip = max(1, -(-size // F.PAGE)), (page - 1) * F.PAGE
     found = await attempts.find(match, F.ROW).sort(ORDER).skip(skip).limit(min(F.PAGE, size - skip)).to_list(F.PAGE) if skip < size else []

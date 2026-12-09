@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timedelta
 from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
-from pydantic import Field
+from pydantic import Field, field_validator
 from .ceo import DATE, cached, day_of
 from .db import attempts, db, now
 from .live_series import FIRST, IST, SERIES_ID, TOTAL, phase, set_window, window
@@ -46,7 +46,7 @@ def the_day(d):
 
 
 def base(d, out):
-    return {'series_id': SERIES_ID, 'series_date': d, 'mode': 'series_live', 'parent_attempt': None, 'user_id': {'$nin': out}}
+    return {**F.SCOPE, 'series_id': SERIES_ID, 'series_date': d, 'mode': 'series_live', 'parent_attempt': None, 'user_id': {'$nin': out}}
 
 
 @router.get('/runs')
@@ -80,6 +80,9 @@ async def _summary(d):
     return {**view, 'evidence': evidence, 'started': started, 'submitted': submitted, 'in_progress': started - submitted,
             'grading': {'pending': pending, 'failed': failed, 'ready': ready}, 'ranked': ranked,
             'rank_state': 'final' if final and ranked else 'provisional' if ranked else 'not_ranked',
+            'rank_note': None if final or not ranked else
+            (f'{failed} live attempt(s) failed grading; the ranks become final once they are graded again.' if failed
+             else 'Ranks become final once the day has closed and every live attempt is graded.'),
             'absent': None, 'absent_reason': 'The series has no list of who was expected, so nobody is counted as absent.',
             'counting_rule': 'Real students on the live day\'s paper only. Practice after the day, retakes, staff, test accounts, TEST_ names, '
                              'CEO_EXCLUDE_PHONES, owner previews and coaching tests stay out.'}
@@ -117,6 +120,14 @@ class Search(Payload):
     q: str = Field(min_length=1, max_length=60)
     page: int = Field(1, ge=1, le=1000)
 
+    @field_validator('q')
+    @classmethod
+    def not_blank(cls, v):
+        v = ' '.join(v.split())
+        if not v:
+            raise ValueError('Type a name, a phone number or a rank.')
+        return v
+
 
 def rank_wanted(q):
     m = re.fullmatch(r'(?:#|rank\s*)?(\d{1,6})', q.strip().lower())
@@ -139,7 +150,7 @@ async def search(data: Search, date: str = Path(pattern=DATE), _=Depends(F.feed)
     d = the_day(date)
     match = base(d, await F.outside())
     n, by, note = rank_wanted(data.q), 'name_or_phone', None
-    if n is not None and len(data.q.strip().lstrip('#')) < 7:
+    if n is not None and len(re.sub(r'\D', '', data.q)) < 7:
         by = 'rank'
         s = await paper_of(d)
         table, _ = await F.rank_table(s['id']) if s else ({}, 0)
