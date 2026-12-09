@@ -15,6 +15,7 @@ import push_devices
 import rf_guest
 import rf_website
 import student_numbers
+import contacts
 from card_bank import sync_cards
 from daily import ensure_indexes as daily_indexes
 from database import ROOT_DIR, take_turn
@@ -104,6 +105,7 @@ async def setup_database(db, cups):
     await account_deletion.ensure_indexes(db)
     await owner_panel.ensure_indexes(db)
     await student_numbers.ensure_indexes(db)
+    await contacts.ensure_indexes(db)
     await push_devices.ensure_indexes(db)
     await rf_guest.ensure_indexes(db)
     await rf_website.ensure_indexes(db)

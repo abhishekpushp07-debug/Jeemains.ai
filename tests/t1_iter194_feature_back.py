@@ -38,7 +38,7 @@ async def main():
             back_url = page.url.replace(BASE, "")
             reopened = await page.locator(tid("story-viewer")).count() > 0
             check(f"{sid}: '{words}' -> {url}; Back -> {back_url}, story not reopened", closed and url not in ("", "/") and not reopened, (closed, reopened))
-            if reopened: await page.click(tid("story-close")); await asyncio.sleep(0.5)
+            if reopened: await page.click(tid("story-close")); await page.wait_for_selector(tid("story-close"), state="detached", timeout=15000); await asyncio.sleep(0.5)  # history back lands first
             if await page.locator(tid("home-stories")).count() == 0:
                 await page.goto(BASE); await page.wait_for_selector(tid("home-stories"), timeout=90000); await asyncio.sleep(2)
         check("no page errors", not errs, errs[:3]); check("no non-GET /api/jl", not blocked, blocked[:4])

@@ -85,6 +85,8 @@ async def main():
         async def home():
             if await page.locator(tid("story-close")).count():
                 await page.click(tid("story-close"))
+                # Close is a history back: let it land first (a goto during it is aborted or undone; 9 Dec gate).
+                await page.wait_for_selector(tid("story-close"), state="detached", timeout=15000)
             await page.goto(BASE)
             await page.wait_for_selector(tid("home-stories"), timeout=90000)
             await asyncio.sleep(2.5)

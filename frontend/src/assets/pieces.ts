@@ -24,6 +24,19 @@ const OPTION_FRAME = PAPER_FRAME + 2 * FRAME.gap + FRAME.chip + FRAME.tick; // .
 const LARGEST = 1.5; // a short question on a wide screen is never blown up past 1.5x its printed size
 const PRINTED = 1; // on a phone a wide question has to shrink to fit; its options still come at the printed size
 
+/** Options two to a row during a test (the owner, 9 Dec 2026), only when every option keeps the size `option` it has
+ *  in the one-column list: "beside" = letter, picture and tick in a row in half the width; "stack" = the letter and
+ *  the tick above a picture that takes the half; null = one under another as before (options typed as maths too, whose
+ *  width is not known before they are drawn). */
+export function optionGrid(pieces: Piece[], typed: Record<string, string> | null | undefined, keys: string[], width: number, option: number): "beside" | "stack" | null {
+  if (keys.length < 2 || keys.some(k => typed?.[k])) return null;
+  const widest = Math.max(...keys.map(k => pieces.find(p => p.part === k)?.w ?? Infinity));
+  const cell = (width - FRAME.gap) / 2;
+  if (widest * option <= cell - OPTION_FRAME) return "beside";
+  if (widest * option <= cell - PAPER_FRAME) return "stack";
+  return null;
+}
+
 /** Scale of the question pictures and of the option pictures in a column `width` wide.
  *  Without zoom everything fits: the question its paper, every option its card. Zoom enlarges both alike;
  *  a picture that no longer fits scrolls sideways inside its paper.

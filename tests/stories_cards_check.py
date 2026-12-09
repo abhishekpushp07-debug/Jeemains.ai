@@ -70,12 +70,20 @@ async def main():
 
         async def home():
             await page.goto(BASE)
-            await page.wait_for_selector(tid("home-stories"), timeout=90000)
+            try:
+                await page.wait_for_selector(tid("home-stories"), timeout=90000)
+            except Exception:
+                # What the page showed instead (the 9 Dec gate: Home never came back at 340 once).
+                await page.screenshot(path=f"{OUT}/home_stuck_{W}.jpeg", quality=40)
+                print("home stuck at", page.url, (await page.locator("#root").inner_text())[:300].replace("\n", " | "))
+                raise
             await asyncio.sleep(2.5)
 
         async def close():
             if await page.locator(tid("story-close")).count():
                 await page.click(tid("story-close"))
+                # Close is a history back: let it land first (a goto during it is aborted or undone; 9 Dec gate).
+                await page.wait_for_selector(tid("story-close"), state="detached", timeout=15000)
 
         async def walk(sid):
             """Opens the story and reads every slide: [(label, top button words)]."""

@@ -1925,3 +1925,41 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - NOTE (8 Dec): while testing the story tap route, one anonymous count doc '<day>:pyq:card' (n=1) was written in the PREVIEW db by a refusal test before the card-id rule was tightened. Not deleted (rule); preview only.
 - Stories Phase 2 taps (8 Dec): app src/stories/taps.ts countTap (open once per story shown, main, second=Rank button, card+id) -> POST /api/app/stories/tap (stories.py Tap, story_taps docs '<IST day>:<story>:<button>[:<card>]' {n}, max 60/min per client_ip, nothing about who). Not sent with analytics off (jl_optout read each tap + jlTracker.trackingOff()). Owner: GET /api/owner/stories/taps (14 days) + owner page table + per-card taps line. CEO: GET /api/ceo/stories/daily. Note: jlTracker does not init under webdriver (_layout.tsx), so taps read jl_optout themselves. Tests: backend/tests/test_stories_taps.py, tests/stories_taps_check.py.
 - Website Update 8 Dec (their MESSAGE_FOR_APP.md, main): >120 bounces/min now 302 guest=1; owner accepts guests without friends/gangs/inbox/duel code; Cups+Store open for guests on condition (point 16) -> app confirmed in writing (docs/app_reply_rf_v2/MESSAGE_FOR_WEBSITE.md 'Reply to your Update 8 Dec'): cup prizes = game coins/diamonds/badge only (cups.py), Store = earned coins only (shop.py), no payment code in the app; point 17 exact words in src/rapid/GuestDoor.tsx (browser -> connect prompt=signup). Switch stays Off until LIVE for 1-18.
+- Pocket 5 gate (8 Dec, after env restart): 113 suites; fails only (a) stories_soon2_check lacked a fake answer for the owner page's new GET stories/taps (test fixed), (b) dream backfill page.goto timeout + rf website 390 '__d is not defined': Expo was restarted from outside at 16:41:19 mid-gate (supervisord.log). Reruns alone: 9/9, 89/89, 89/89, 23/23.
+- Pocket 6 (8 Dec) Rapid Fire Phase 3 — guests/players for the owner: backend/rf_numbers.py. Owner page GET /api/owner/rapid
+  (owner sign-in, 14 IST days) + data /api/owner/rapid/data; CEO GET /api/ceo/rapid/guests (?from&to, default 30 days,
+  include_test=1). Totals: guests ever, seen 1/7/30 d, guests who played; per day: new guests, guests played, guest
+  matches, students played (TEST names out). Counts only. Tests: backend/tests/test_rf_numbers.py (7), tests/rf_numbers_owner_ui.py (16 at 390/340).
+- Pocket 6 gate (8 Dec): 116 suites, 0 FAIL, ALL DONE.
+- Pocket 7 (8 Dec) Contacts A1 — server: backend/contacts.py, /api/rf/contacts (GET state ?platform, POST consent/batch/friend/stop),
+  students only (rf_access _STUDENTS_ONLY). Indian mobiles only, sealed AES-GCM (own key from CEO_API_TOKEN), hash = social.phone_hash
+  for matching rf_profiles; 500/batch, 5,000/day; stop + account deletion wipe number/name/hash (rows kept). Switch app_switches.CONTACTS
+  {"android","ios": "everyone"} (also in /api/app/switches). Consent version c1. Tests backend/tests/test_contacts.py (11).
+- PAUSED 9 Dec (owner's 4 priorities first: AITS tall red card, sign-in quiz glass card, "Previous question" label, question fits without scroll).
+  Resume point: Contacts A1 is live in preview (server only; no screen uses it); its full gate was running (55 suites, 0 FAIL when paused).
+  A2 (backend/contacts_ceo.py + test), A3 (frontend/src/contacts/* + tests/contacts_card_check.py, needs `yarn expo install expo-contacts`
+  + app.json READ_CONTACTS / NSContactsUsageDescription), A4 (.lean/staging/a4_privacy.py, STORE_AND_POLICY.md) are staged in
+  /app/.lean/staging, NOT in the app. Phase 2 website request written: docs/app_request_native_signin/MESSAGE_FOR_WEBSITE.md.
+- 9 Dec: Contacts A1 gate stopped at 55+ suites, 0 FAIL, to work on the owner's 4 priorities; the next full gate covers A1.
+
+## 9 Dec 2026: owner's 4 priorities (each its own pocket and full gate)
+- A. AITS tall red card (Android): root cause in `src/analysis/Shine.tsx` — the turning square and glint were sized from
+  `onLayout` and, on Android, fed that size back, so "Analysis dekho" and the Today card kept growing. Both layers now sit
+  in an `absoluteFill` layer whose size only its edges decide (looks identical; covers all 29 Shine users).
+  Check: `tests/aits_button_check.py` (code layer + steady heights on /live and /series-analysis, QA learner, read only).
+  Needs the owner's phone to confirm on Android (web never showed the growth).
+- B. Test players' key beside the star reads "Previous" (owner's pick), arrow above the name so the tags keep one line;
+  screen readers hear "Previous question". `PrevButton` in `src/components/design.tsx`, used by `app/attempt/[id].tsx`
+  and `src/misfire/mock/Player.tsx`. testIDs unchanged.
+- C. Question fit (owner: no forced fit): `optionGrid` in `src/assets/pieces.ts` + `src/components/Pieces.tsx` — during a
+  test, options that keep their size in half the width go two to a row (A B / C D); nothing is drawn smaller; long
+  options stay one column; review screens unchanged. Mock 1: fits without scrolling 64→68/75 at 390x844, 15→31 at 340x720.
+  Check: `tests/player_fit_check.py` (real Mock 1 of the QA learner shown open in the browser only; record/check/gate).
+- D. Sign-in Quiz as one frosted glass card (`src/components/auth/QuizDoor.tsx`, theme keys `custom_quiz*`); words,
+  testIDs, diamond and tap unchanged (+ `entry-quiz-card`). Form moves down 48px (390) / 56px (340).
+  Check: `tests/quiz_glass_check.py`.
+- Gates: B 117/117 clean; C 117 with one test race (stories close = history back, then an immediate goto) fixed in 5
+  stories tests and rerun clean; D gate (123 suites, adds the 9 Dec checks) started 02:50.
+- RF art diagnosis: `/api/brand/*` all 503 because the files are 404 in this environment's storage; the app never calls
+  them (logo in code, RF art bundled in assets/arena), so nothing visible is broken and no new art was made.
+

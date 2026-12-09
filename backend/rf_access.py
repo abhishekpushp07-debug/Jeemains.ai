@@ -157,7 +157,7 @@ def make_access_router(db, client):
 STUDENTS_ONLY = 'Friends, gangs aur apna naam sign in karke milte hain.'
 _STUDENTS_ONLY = ('/api/rf/friends', '/api/rf/blocks', '/api/rf/feed', '/api/rf/badla', '/api/rf/challenges', '/api/rf/inbox', '/api/rf/notices',
                   '/api/rf/gangs', '/api/rf/league/friends', '/api/rf/league/gangwar', '/api/rf/profile/name', '/api/rf/name', '/api/rf/push',
-                  '/api/rf/dream', '/api/rf/mission', '/api/rf/duels/join')
+                  '/api/rf/dream', '/api/rf/mission', '/api/rf/duels/join', '/api/rf/contacts')
 
 
 def students_only(path: str) -> bool:

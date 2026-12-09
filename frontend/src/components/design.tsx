@@ -72,6 +72,16 @@ export function RoundButton({ icon, onPress, testID, label, color, active, style
   </Press>;
 }
 
+/** The test players' key beside the star (the owner, 9 Dec 2026): the round key's look with its name, "Previous",
+ *  under the arrow, so the key stays narrow and the question's tags beside it keep their one line at every width.
+ *  Screen readers still hear "Previous question". */
+export function PrevButton({ onPress, testID, faded }: { onPress: () => void; testID?: string; faded?: boolean }) {
+  return <Press testID={testID} onPress={onPress} accessibilityRole="button" accessibilityLabel="Previous question" style={[styles.prev, faded && styles.faded]}>
+    <Glyph name="chevron-left" size={15} color={colors.custom_softText} stroke={2} />
+    <T testID={testID ? `${testID}-label` : undefined} w="bold" size={10} color={colors.custom_softText} numberOfLines={1} style={styles.prevText}>Previous</T>
+  </Press>;
+}
+
 /** `ink` = the label's colour where the dot's own colour would not read (a label on a soft coloured card). */
 export function StatusLine({ color, ink, label, testID }: { color: string; ink?: string; label: string; testID?: string }) {
   return <View testID={testID} style={styles.statusLine}>
@@ -174,6 +184,9 @@ const styles = StyleSheet.create({
   pill: { borderRadius: radius.pill, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 20 },
   header: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, paddingBottom: space.md },
   round: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.custom_card, borderWidth: 1, borderColor: colors.custom_cardLineStrong, alignItems: "center", justifyContent: "center" },
+  prev: { height: 44, minWidth: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", paddingHorizontal: 6, backgroundColor: colors.custom_card, borderWidth: 1, borderColor: colors.custom_cardLineStrong },
+  prevText: { lineHeight: 12, marginTop: 1 },
+  faded: { opacity: 0.4 },
   statusLine: { flexDirection: "row", alignItems: "center", gap: 6, flexShrink: 1 },
   dot: { width: 7, height: 7, borderRadius: 4 },
   group: { backgroundColor: colors.custom_card, borderRadius: 22, borderWidth: 1, borderColor: colors.custom_cardLine, overflow: "hidden" },

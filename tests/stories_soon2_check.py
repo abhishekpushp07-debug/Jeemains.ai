@@ -232,6 +232,8 @@ async def main():
                 await route.fulfill(status=200, json=owner_body())
             elif r.url.endswith("/owner/stories/data") and r.method == "GET":
                 await route.fulfill(status=200, json=owner_body())
+            elif r.url.endswith("/owner/stories/taps") and r.method == "GET":  # the page's taps table (read only)
+                await route.fulfill(status=200, json={"from": "2026-11-25", "to": "2026-12-08", "stories": [], "days": [], "cards": {}})
             else:
                 blocked.append(f"owner {r.method} {r.url[-40:]}"); await route.fulfill(status=418, body="{}")
         await page.route("**/api/owner/stories/**", owner)

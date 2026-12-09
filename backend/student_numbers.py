@@ -5,7 +5,7 @@ through the proxy (jl_proxy.py), and every app open, when Rapid Fire's pass is m
 (rf_access.py; the browser copy of Rapid Fire too). The row: website account id, mobile number, the name the student
 chose, exam, when the app first saw them, and whether (and when) the account was made through the app. Students who
 signed up before this existed join the next time they open the app. Friends join only when they use JEELIVE themselves:
-nothing is ever read from anybody's contacts.
+nothing here comes from anybody's contacts (what a student shares through "Dost dhundo" is kept apart, in contacts.py).
 
 - The number always comes from the website's own answer (its `phone`), never from what a phone says. It is NOT OTP
   verified: the website signs in with mobile number + PIN only.

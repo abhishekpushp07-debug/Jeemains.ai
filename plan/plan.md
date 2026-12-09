@@ -46,6 +46,18 @@ Ye guide batati hai ki is round mein kya ban chuka hai, kya bacha hai, kis kram 
    - Friends, gangs, inbox aur duel code guest ke liye band.
    - Website switch Off rahega jab tak app 1–18 ke liye LIVE na kahe.
 
+### 9 Dec: owner ki 4 jaldi wali baatein (Contacts beech mein surakshit roka gaya)
+- **Contacts kahan ruka (dobara shuru karne ke liye):**
+  - Backend me jud chuka: `backend/contacts.py` (+ `backend/tests/test_contacts.py`, 11 pass), aur `server.py`, `db_setup.py`, `app_switches.py`, `account_deletion.py`, `student_numbers.py`, `rf_access.py` me chhote jod.
+  - Abhi staging me (app me nahi): `.lean/staging/fe/*` (Dost dhundo card, contacts.ts, device.ts), `contacts_ceo.py` + test, `a4_privacy.py` (privacy page, version 2026-12-08; asli `content.json` abhi purana 2026-11-30), `STORE_AND_POLICY.md`.
+  - Contacts-backend ke saath pehla gate 64 suite par `net::ERR_ABORTED` (Metro reload) se ruka tha; wo suite akele 9/9. Naya gate 9 Dec ko chala (neeche).
+- **1. AITS ka lamba bar:** jad mil gayi. `Shine` ka ghoomta square aur glint button ke naap (`onLayout`) se bante the; Android par wo naap ko aur badhate the, isliye "Analysis dekho" button aur Today card bina rukay lambe hote gaye (web par nahi hota). Theek: dono parten ek `absoluteFill` dibbe me, jiska naap sirf kinaron se tay hota hai. Dikhne me koi badlaav nahi. Asli phone par jaanch owner karega.
+- **2. Quiz card (sign-in):** frosted glass card (safed rim, upar halki chamak, naram parchhai); andar wahi kaala dock + diamond + QUIZ aur teal tab. Patch: `.lean/staging/pD_quiz_glass.py`.
+- **3. Star ke bagal wala button:** "Previous" likha (owner ka chunaav), screen reader ke liye "Previous question". Dono players (AITS/papers aur misfire mock). Patch: `.lean/staging/pB_previous.py`.
+- **4. Question fit:** owner: "jabardasti fit kroge toh ganda lagega". Isliye kuch chhota nahi hota; jo options aadhi chaudai me apne naap par aa jaate hain wo 2-2 ki qatar me (A B / C D). Lambe vaakya wale options pehle jaise ek ke neeche ek. Mock 1 par: 390x844 par 49 → 53 sawaal bina scroll, 360x780 par 36 → 47. Review screens nahi badle. Patch: `.lean/staging/pC_grid.py`.
+- Har pocket alag lagta hai, apni jaanch (`tests/player_fit_check.py`, `tests/quiz_glass_check.py`) ke saath, phir poora gate.
+
+
 ### Is round mein banna baaki (Phase 1)
 1. **Rapid Fire guest/player ginti (owner ke liye):**
    - Kul guest bane, aur pichhle 1, 7 aur 30 din mein aaye guest.
@@ -62,6 +74,7 @@ Ye guide batati hai ki is round mein kya ban chuka hai, kya bacha hai, kis kram 
    - **Shabd:** app ka privacy page, website ki policy ke liye text, Play Data Safety aur App Store privacy ke jawab.
    - **Build:** Expo Go mein jaanch ho sakti hai, lekin store ke liye naya build chahiye (contacts ki ijaazat aur iPhone ka text).
 3. **Rapid Fire ki 4 tasveerein (spark, friends, trophy, coins) aur branding:**
+   - **9 Dec jaanch (nateeja):** `/api/brand/*` ke saare 14 raaste (logo, 4 cards, `rapid/spark|friends|trophy|coins`, 5 launch icons) 503 dete hain, kyunki unki files storage mein ab 404 hain (is environment ke storage me nahi). Par app inme se kisi raaste ko nahi bulata: logo app ke code me hai (`src/assets/brandLogo.ts`), Rapid Fire ki tasveerein app ke andar hain (`assets/arena/ic_bolt|ic_friends|ic_trophy|ic_coin` waghaira, `src/rapid/Art.tsx`), launch icons `assets/images/jeelive-*.png`. App me koi tasveer toota nahi dikhta, isliye nayi tasveerein nahi banayi gayi (owner ki shart thi "problem ho toh"). Raaste aur unke record jaise the waise rakhe.
    - Pehle dekha jaayega ki ye aur logo/card/launch tasveerein kahan dikhni chahiye. Inke raaste preview aur live dono par abhi 503 dete hain.
    - Kahin kami ya toota hissa dikhe (owner ka faisla: "problem ho toh naya bana lo"), to 4 nayi tasveerein banengi: aaj ke Rapid Fire jaisi, paardarshi peeche, purani jitni halki.
    - Purani tasveeron ke record rakhe rahenge. Purana naap-check naye naap par sudhrega, hataya nahi jaayega.

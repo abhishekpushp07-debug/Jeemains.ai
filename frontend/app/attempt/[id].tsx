@@ -18,7 +18,7 @@ import { GetReady } from "@/src/components/player/GetReady";
 import { usePaperPack } from "@/src/assets/paperPack";
 import { MathText } from "@/src/components/MathText";
 import { ErrorBox, Icon, Notice, Press, Skeleton, T, tap } from "@/src/components/ui";
-import { DSheet, Pill, RoundButton } from "@/src/components/design";
+import { DSheet, Pill, PrevButton, RoundButton } from "@/src/components/design";
 import { colors, fonts, radius, space } from "@/src/theme";
 import { fmtClock } from "@/src/navigation";
 import { lockResult } from "@/src/mission/gate";
@@ -272,7 +272,7 @@ export default function Player() {
               {marking ? <View testID="player-marking" style={styles.tag}><T w="heavy" size={10} color={colors.muted}>{marking}</T></View> : null}
             </View>
           </View>
-          <RoundButton testID="player-prev-button" icon="chevron-left" label="Previous question" onPress={() => go(-1)} style={idx <= 0 ? { opacity: 0.4 } : undefined} />
+          <PrevButton testID="player-prev-button" onPress={() => go(-1)} faded={idx <= 0} />
           <RoundButton testID="player-star-button" icon={cur.marked ? "star" : "star-outline"} color={cur.marked ? colors.custom_qMarkedInk : colors.custom_gold} label={cur.marked ? "Unmark review" : "Mark for review"} active={!!cur.marked} onPress={() => { if (!disabled) A.edit(q.id, { marked: !cur.marked }); }} />
           <RoundButton testID="player-zoom-button" icon={largest ? "magnify-minus-outline" : "magnify-plus-outline"} label={`Text size ${Math.round(scale * 100)}%`} onPress={nextZoom} />
         </View>

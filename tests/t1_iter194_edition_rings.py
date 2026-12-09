@@ -41,7 +41,7 @@ async def main():
         async def view(sid):
             await page.locator(tid(f"story-ring-{sid}")).scroll_into_view_if_needed()
             await page.click(tid(f"story-ring-{sid}")); await page.wait_for_selector(tid(f"story-page-{sid}")); await asyncio.sleep(1.5)
-            await page.click(tid("story-close")); await asyncio.sleep(1)
+            await page.click(tid("story-close")); await page.wait_for_selector(tid("story-close"), state="detached", timeout=15000); await asyncio.sleep(1)  # history back lands before any reload
         # Edition E+1 (fresh for sure): all nine new
         S["shift"] += EDITION_S * 1000; await reload()
         f0 = await fresh(); check("new edition: all nine rings fresh", sorted(f0) == sorted(IDS), f0)

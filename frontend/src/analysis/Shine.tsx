@@ -95,11 +95,15 @@ export function Shine({ children, radius, ring, tones, backdrop, edge = shineCol
   const path = still || !box.w || !glint ? null : corner ? cornerPath(box.w - ring * 2, box.h - ring * 2, band, part) : { ...glintPath(box.w, box.h, band, part), box: { width: band } };
   return <View style={fill ? styles.outerFill : styles.outer}>
     <View onLayout={onLayout} style={[styles.ring, { borderRadius: radius, padding: ring }]}>
-      {/* A square as wide as the face's diagonal turns behind it, so the five colours keep running round all four sides. */}
-      {!ring ? null : box.w ? <Animated.View pointerEvents="none" style={[{ position: "absolute", width: d, height: d, left: (box.w - d) / 2, top: (box.h - d) / 2 },
-        still || calm ? null : { animationName: SPIN, animationDuration: TURN, animationDelay: delay, animationIterationCount: "infinite", animationTimingFunction: "linear" }]}>
-        <LinearGradient colors={edge} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      </Animated.View> : <LinearGradient pointerEvents="none" colors={edge} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />}
+      {/* A square as wide as the face's diagonal turns behind it, so the five colours keep running round all four sides.
+          It is sized from the measured box, so it sits in a layer pinned to the four sides: on Android a layer sized from
+          onLayout could otherwise make its button taller, which re-measures bigger, without end (AITS, 9 Dec 2026). */}
+      {!ring ? null : box.w ? <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <Animated.View style={[{ position: "absolute", width: d, height: d, left: (box.w - d) / 2, top: (box.h - d) / 2 },
+          still || calm ? null : { animationName: SPIN, animationDuration: TURN, animationDelay: delay, animationIterationCount: "infinite", animationTimingFunction: "linear" }]}>
+          <LinearGradient colors={edge} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+        </Animated.View>
+      </View> : <LinearGradient pointerEvents="none" colors={edge} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />}
       <View style={[styles.face, { borderRadius: Math.max(0, radius - ring) }, face]}>
         {tones ? <LinearGradient pointerEvents="none" colors={tones} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} /> : backdrop}
         {/* Neighbours start a little apart, so the change travels along a row of pills like a slow wave. */}
@@ -108,10 +112,13 @@ export function Shine({ children, radius, ring, tones, backdrop, edge = shineCol
           <LinearGradient colors={turned} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         </Animated.View>}
         {gloss ? <LinearGradient pointerEvents="none" colors={[gloss, colors.custom_clear]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.gloss} /> : null}
-        {path && glint ? <Animated.View pointerEvents="none" style={[corner ? styles.cornerGlint : styles.glint, path.box, path.hidden,
-          { animationName: path.frames, animationDuration: CYCLE, animationDelay: delay, animationIterationCount: "infinite", animationTimingFunction: "ease-in-out" }]}>
-          <LinearGradient colors={[colors.custom_clear, glint, colors.custom_clear]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
-        </Animated.View> : null}
+        {/* The glint is sized from the measured box too: the same pinned layer keeps it out of the face's own size. */}
+        {path && glint ? <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+          <Animated.View style={[corner ? styles.cornerGlint : styles.glint, path.box, path.hidden,
+            { animationName: path.frames, animationDuration: CYCLE, animationDelay: delay, animationIterationCount: "infinite", animationTimingFunction: "ease-in-out" }]}>
+            <LinearGradient colors={[colors.custom_clear, glint, colors.custom_clear]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
+          </Animated.View>
+        </View> : null}
         {children}
       </View>
       {dots && ring && box.w ? <DotRim w={box.w} h={box.h} radius={radius} ring={ring} color={dots} /> : null}

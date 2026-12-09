@@ -74,6 +74,10 @@ run "arena guard desktop (iteration 193 note)" python3 tests/t1_arena_devices_ch
 run "backend rf guests (Rapid Fire bina sign-in P1)" python3 -m pytest -q backend/tests/test_rf_guest.py
 run "backend rf guests live (iteration 195)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_rf_guest_e2e_t1.py"
 run "backend rf website (silent login, website contract v2)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_rf_website.py"
+run "backend rf numbers (Rapid Fire Phase 3: guests and players)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_rf_numbers.py"
+run "backend contacts A1 (Dost dhundo: yes, batch, friends, stop)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_contacts.py"
+run "rf numbers owner page 390 (Rapid Fire Phase 3)" python3 tests/rf_numbers_owner_ui.py 390
+run "rf numbers owner page 340 (Rapid Fire Phase 3)" python3 tests/rf_numbers_owner_ui.py 340
 for W in 390 340; do
   run "rf website $W (silent login: one bounce, website sign-out -> guest in 30 s)" python3 tests/rf_website_check.py $W
 done
@@ -102,6 +106,12 @@ run "t1_stories_iter192 390 (stories, independent)" python3 tests/t1_stories_ite
 run "t1_stories_iter192 340 (stories, independent)" python3 tests/t1_stories_iter192.py 340 all
 run "t1_my_tests_saved_kind" python3 tests/t1_my_tests_saved_kind_check.py
 run "matched_bank_look 390+340" python3 tests/matched_bank_look_check.py
+run "aits analysis button 390 (9 Dec: steady, Shine layer)" python3 tests/aits_button_check.py 390 844
+run "aits analysis button 340 (9 Dec)" python3 tests/aits_button_check.py 340 720
+run "player fit 390 (9 Dec: Previous, options two a row)" python3 tests/player_fit_check.py gate 390 844
+run "player fit 340 (9 Dec)" python3 tests/player_fit_check.py gate 340 720
+run "quiz glass card 390 (9 Dec: sign-in Quiz)" python3 tests/quiz_glass_check.py gate 390 844
+run "quiz glass card 340 (9 Dec)" python3 tests/quiz_glass_check.py gate 340 667
 for W in 390 340; do
   run "matched_v7 $W (pockets 1-${POCKET:-3})" python3 tests/matched_v7_check.py $W ${POCKET:-3}
   run "my_tests_counts $W" python3 tests/my_tests_counts_check.py $W

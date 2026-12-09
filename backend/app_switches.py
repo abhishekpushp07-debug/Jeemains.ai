@@ -50,6 +50,12 @@ KEEP_BACKGROUND = 1
 # that store yet (the iPhone app is not in the App Store yet: put its https address here when it is; no new build).
 STORES = {"android": "https://play.google.com/store/apps/details?id=com.emergent.jeelivemobile.kt2g15", "ios": ""}
 
+# "Dost dhundo" on the Mission tab (contacts.py), per phone: "everyone" · "test" (TEST students only) · "off". Off hides
+# the card for students who never said yes; those who did still see their friends and "Contacts band karo", and nothing
+# new is sent. Owner, 8 Dec 2026: on for everyone on both phones; if Apple or Google Play object, set that phone to "off"
+# (no new build needed).
+CONTACTS = {"android": "everyone", "ios": "everyone"}
+
 router = APIRouter()
 
 
@@ -58,5 +64,6 @@ async def switches():
     # "classes": the number of the Class 11 / Class 12 chapter list (class_levels.py). An app that carries an older list
     # asks for the new one (GET /api/app/classes); an app that carries this one asks for nothing.
     # "tags": whether a phone asks for a paper's question tags at all (question_tags.TAGS; the preview is always on).
+    # "contacts": the "Dost dhundo" switch per phone (CONTACTS above); the phone's card follows GET /api/rf/contacts.
     return {"pictures": PICTURES_STEP, "matched": await matched.card_on(db, MATCHED_CARD), "classes": class_levels.VERSION, "keep": KEEP_RESULTS,
-            "background": KEEP_BACKGROUND, "stores": STORES, "tags": question_tags.on()}
+            "background": KEEP_BACKGROUND, "stores": STORES, "tags": question_tags.on(), "contacts": CONTACTS}

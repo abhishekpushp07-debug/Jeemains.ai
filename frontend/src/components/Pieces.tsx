@@ -3,7 +3,7 @@ import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
 import { assetDataUri } from "@/src/api/client";
 import { imagePaths } from "@/src/assets/paperAssets";
-import { FRAME, PIECE_ZOOM, pieceLayout, piecesOf } from "@/src/assets/pieces";
+import { FRAME, PIECE_ZOOM, optionGrid, pieceLayout, piecesOf } from "@/src/assets/pieces";
 import { setPieceZoom, usePieceZoom } from "@/src/assets/pieceZoom";
 import { colors, space } from "@/src/theme";
 import { useImageRetry, useImageValue } from "./AssetImage";
@@ -69,6 +69,15 @@ export function PieceQuestion({ id, q, width, version = "original", testPrefix =
   const column = measured || width;
   const scale = useMemo(() => pieceLayout(pieces, q.typed_options, column, zoom), [pieces, q.typed_options, column, zoom]);
   const paths = useMemo(() => imagePaths(id, q, "piece", version), [id, q, version]);
+  const keys = Object.keys(q.options || {});
+  // During a test, options that keep their size in half the width go two to a row; review screens keep one column.
+  const grid = review ? null : optionGrid(pieces, q.typed_options, keys, column, scale.option);
+  const stacked = grid ? grid === "stack" : scale.stack;
+  const arrange = (cards: React.ReactNode[]) => !grid ? cards : Array.from({ length: Math.ceil(cards.length / 2) }, (_, r) => (
+    <View key={r} testID={`${testPrefix}-option-row-${r}`} style={styles.row}>
+      {cards.slice(r * 2, r * 2 + 2)}{r * 2 + 1 >= cards.length ? <View style={styles.cell} /> : null}
+    </View>
+  ));
   const labels: Record<string, string> = q.source_option_labels || {}, typed: Record<string, string> = q.typed_options || {};
   const firstStem = pieces.findIndex(p => p.part === "q");
   const draw = (i: number, label: string) => {
@@ -86,10 +95,10 @@ export function PieceQuestion({ id, q, width, version = "original", testPrefix =
       {q.type === "integer" ? null : <>
         {review ? null : <T w="heavy" size={10} color={colors.custom_eyebrow} style={styles.eyebrow}>SELECT ONE ANSWER</T>}
         <View testID={`${testPrefix}-piece-options`} style={[styles.options, review && styles.optionsReview]}>
-          {Object.keys(q.options || {}).map(key => {
+          {arrange(keys.map(key => {
             const i = pieces.findIndex(p => p.part === key), label = labels[key] || key;
             const paper = (
-              <View testID={`${testPrefix}-option-paper-${key}`} style={[styles.paper, scale.stack ? styles.paperStack : styles.paperBeside]}>
+              <View testID={`${testPrefix}-option-paper-${key}`} style={[styles.paper, stacked ? styles.paperStack : styles.paperBeside]}>
                 {typed[key] ? <View pointerEvents="none" style={styles.typed}><MathText testID={`${testPrefix}-option-math-${key}`} size={Math.round(15 * zoom)} text={typed[key]} backgroundColor={WHITE} /></View>
                   : i >= 0 ? <ScrollView horizontal showsHorizontalScrollIndicator={zoom > 1} style={styles.typed}>{draw(i, `Option ${label}`)}</ScrollView>
                     : <T testID={`${testPrefix}-option-math-${key}`} size={Math.round(15 * zoom)} color={colors.custom_softText}>Option {label}</T>}
@@ -123,11 +132,11 @@ export function PieceQuestion({ id, q, width, version = "original", testPrefix =
             const tick = <View style={[styles.tick, on && styles.fill]}>{on ? <Icon name="check" size={15} color={colors.onSuccess} /> : null}</View>;
             return (
               <Press key={key} testID={`${testPrefix}-option-${key}`} disabled={disabled} onPress={() => onPick?.(key)} scaleTo={0.985}
-                accessibilityLabel={`Option ${label}${on ? ", selected" : ""}`} accessibilityState={{ selected: on }} style={[styles.card, scale.stack && styles.cardStack, on && styles.cardOn]}>
-                {scale.stack ? <><View style={styles.head}>{chip}{tick}</View>{paper}</> : <>{chip}{paper}{tick}</>}
+                accessibilityLabel={`Option ${label}${on ? ", selected" : ""}`} accessibilityState={{ selected: on }} style={[styles.card, stacked && styles.cardStack, grid && styles.cell, on && styles.cardOn]}>
+                {stacked ? <><View style={styles.head}>{chip}{tick}</View>{paper}</> : <>{chip}{paper}{tick}</>}
               </Press>
             );
-          })}
+          }))}
         </View>
       </>}
     </View>
@@ -143,6 +152,8 @@ const styles = StyleSheet.create({
   eyebrow: { letterSpacing: 1.8 },
   options: { gap: 10 },
   optionsReview: { gap: 18, marginTop: 6 },
+  row: { flexDirection: "row", gap: FRAME.gap }, // two options a row: both cards as tall as the taller one
+  cell: { flex: 1, minWidth: 0 },
   card: { flexDirection: "row", alignItems: "center", gap: FRAME.gap, minHeight: 64, padding: FRAME.cardPad, borderRadius: 16, borderWidth: FRAME.cardLine, borderColor: colors.custom_cardLine, backgroundColor: colors.custom_card },
   cardOn: { borderColor: colors.custom_pickLine, backgroundColor: colors.custom_pickWash, shadowColor: colors.custom_pick, shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
   cardRight: { borderColor: colors.success, backgroundColor: colors.custom_successSoft },

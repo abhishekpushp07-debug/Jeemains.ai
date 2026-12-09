@@ -198,6 +198,10 @@ const dark = {
   // Ink-black dock, promo and chip tints shared by both palettes.
   custom_dock: "#0B0B0D", custom_dockInk: "#FFFFFF", custom_dockMuted: "#7C7C85", custom_dockOrb: "#141417", custom_dockOrbLine: "#2C2C32",
   custom_chipFrom: "#FFFFFF", custom_chipTo: "#F3F3F6",
+  // Sign-in Quiz glass card (9 Dec 2026, after the LiquidGlass look): frosted base, the soft light on its upper half,
+  // the white rim, the wide soft shadow, and the thick glass rim round the ink-black dock.
+  custom_quizGlassFrom: "#1E1F25", custom_quizGlassTo: "#131418", custom_quizGloss: "rgba(255,255,255,0.08)", custom_quizRim: "rgba(255,255,255,0.16)",
+  custom_quizShadow: "rgba(0,0,0,0.45)", custom_quizHalo: "rgba(255,255,255,0.07)", custom_quizHaloLine: "rgba(255,255,255,0.10)",
   // All India card: onyx → deep ruby with a soft red glow and a hairline sheen.
   custom_seriesFrom: "#0B0B0D", custom_seriesMid: "#17090D", custom_seriesTo: "#3A0912", custom_seriesGlow: "#E11D2E",
   custom_seriesSheen: "rgba(255,255,255,0.24)", custom_clear: "rgba(255,255,255,0)",
@@ -370,6 +374,8 @@ const light: ThemeColors = {
 
   custom_card: "#FFFFFF", custom_cardRaised: "#F6F6F8", custom_cardLine: "#ECECF0", custom_cardLineStrong: "#DEDEE4",
   custom_bar: "#F6F6F8", custom_barLine: "#ECECF0",
+  custom_quizGlassFrom: "#FFFFFF", custom_quizGlassTo: "#ECEEF3", custom_quizGloss: "rgba(255,255,255,0.85)", custom_quizRim: "#FFFFFF",
+  custom_quizShadow: "rgba(16,24,40,0.10)", custom_quizHalo: "rgba(255,255,255,0.78)", custom_quizHaloLine: "rgba(16,24,40,0.06)",
   custom_eyebrow: "#74747E", custom_dim: "#A6A6AE", custom_softText: "#3C3C44", custom_pastelInk: "#111114",
   custom_selectedOption: "#FFF4F5",
   custom_pick: "#16A34A", custom_pickLine: "#4ADE80", custom_pickWash: "#F2FBF5", custom_pickInk: "#15803D",

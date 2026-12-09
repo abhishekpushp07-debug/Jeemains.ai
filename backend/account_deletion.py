@@ -42,6 +42,7 @@ from legal_pages import CONTENT
 from rf_access import forget_grants, verified_grant
 from jl_track import track_server
 from student_numbers import erase as erase_number
+from contacts import erase as erase_contacts
 from push_devices import turn_off_account as notifications_off
 
 logger = logging.getLogger("account_deletion")
@@ -283,6 +284,7 @@ async def erase_companion(db, uid: str) -> dict:
             ("trusted_sessions", db.rf_trust, {"uid": uid})):
         done[key] = (await collection.delete_many(query)).deleted_count
     done["mobile_number"] = await erase_number(db, uid)  # wiped from its row, the row itself stays (student_numbers.py)
+    done["contacts"] = await erase_contacts(db, uid, "deleted")  # numbers, names and check values wiped; rows stay (contacts.py)
     done["notification_phones"] = await notifications_off(db, uid)  # switched off, rows stay without the account (push_devices.py)
     forget_grants(uid)
     return done

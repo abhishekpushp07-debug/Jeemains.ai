@@ -1,0 +1,129 @@
+{
+  "app_name": "JEELIVE.AI",
+  "personality": "4 Tactile / Playful with 6 Glass / Luxe mechanics",
+  "personality_one_liner": "A suspended, tactile frosted glass card with thick pillowy rims, top gloss, and deep dimensional shadows, built purely with gradients and layers (no native blur).",
+  "color": {
+    "surface": "#FFFFFF",
+    "onSurface": "#0B0B0D",
+    "surfaceSecondary": "#F5F5F7",
+    "onSurfaceSecondary": "#1A1A1D",
+    "surfaceTertiary": "#EAEAEF",
+    "onSurfaceTertiary": "#2C2C30",
+    "surfaceInverse": "#0B0B0D",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#00A896",
+    "brandPrimary": "#00A896",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#FF9F1C",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#E0F7F4",
+    "onBrandTertiary": "#007A6C",
+    "success": "#2DCA73",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FFB800",
+    "onWarning": "#FFFFFF",
+    "error": "#FF4B4B",
+    "onError": "#FFFFFF",
+    "info": "#007AFF",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E5EA",
+    "borderStrong": "#C7C7CC",
+    "divider": "#E5E5EA",
+    "muted": "#8E8E93",
+    "onBrand": "#FFFFFF",
+    "glass_bg_start": "rgba(255, 255, 255, 0.85)",
+    "glass_bg_end": "rgba(255, 255, 255, 0.4)",
+    "glass_gloss_start": "rgba(255, 255, 255, 0.8)",
+    "glass_gloss_end": "rgba(255, 255, 255, 0.0)",
+    "glass_border": "rgba(255, 255, 255, 1)",
+    "glass_shadow": "rgba(0, 0, 0, 0.06)",
+    "glass_halo": "rgba(255, 255, 255, 0.6)",
+    "glass_bg_start_dark": "rgba(40, 40, 45, 0.7)",
+    "glass_bg_end_dark": "rgba(20, 20, 25, 0.4)",
+    "glass_gloss_start_dark": "rgba(255, 255, 255, 0.08)",
+    "glass_gloss_end_dark": "rgba(255, 255, 255, 0.0)",
+    "glass_border_dark": "rgba(255, 255, 255, 0.15)",
+    "glass_shadow_dark": "rgba(0, 0, 0, 0.4)",
+    "glass_halo_dark": "rgba(255, 255, 255, 0.08)"
+  },
+  "typography": {
+    "displayFontFamily": "System",
+    "textFontFamily": "System",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous inner padding to create the 'airy, tactile' LiquidGlass feel. Elements must never touch the glass edges.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "3",
+  "navigation": "stack_only",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": "true",
+    "do's": [
+      "Simulate glass using layered LinearGradients instead of expo-blur",
+      "Add a solid top-gloss gradient to create surface reflection",
+      "Use hairline white rims (borderWidth: 1.5) to catch virtual light"
+    ],
+    "dont's": [
+      "Do not use expo-blur or any heavy blur libraries per problem constraints"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-linear-gradient",
+      "android": "expo-linear-gradient",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Sign-In Quiz Door",
+      "purpose": "A highly tactile, standalone 'LiquidGlass' entry card floating on the sign-in screen.",
+      "states": {
+        "loading": "Shows existing testID='entry-quiz-busy' spinner below the card.",
+        "empty": "N/A",
+        "error": "Shows existing testID='entry-quiz-error' below the card."
+      },
+      "layout": "AnimatedPressable root -> Shadow container -> Inner Glass Backing (overflow hidden) -> Gloss Gradient overlay + Content layer. The content stacks vertically: A thick-rimmed 'dock halo' containing the black RapidGem tile, followed by the 3D raised Teal tab."
+    }
+  ],
+  "images": {},
+  "instructions_to_main_agent": [
+    "CRITICAL: Do NOT redesign the rest of the sign-in screen. Only modify the QuizDoor component.",
+    "CRITICAL: Preserve ALL existing testIDs, texts, font sizes, and specific arena/fx color bindings verbatim.",
+    "COMPONENT STRUCTURE:",
+    "1. Wrapper: <AnimatedPressable testID='entry-quiz'> scaling to 0.96. Apply shadow here (iOS: shadowColor: theme.glass_shadow, shadowOffset: {width:0, height:16}, shadowOpacity: 1, shadowRadius: 32. Android: elevation: 8). Max width 400, width '100%', alignSelf 'center'.",
+    "2. Glass Base: Inside the wrapper, a View with borderRadius 32, borderWidth 1.5, borderColor theme.glass_border, overflow 'hidden', position 'relative'.",
+    "3. Gradients: Layer 1 is absolutefill LinearGradient (bg_start to bg_end). Layer 2 is absolute top half LinearGradient (gloss_start to gloss_end) for the 'LiquidGlass' reflection.",
+    "4. Content Stack: padding 24 (or 16 if width < 360), alignItems 'center', gap 20.",
+    "5. The 'Thick Soft White Glass Rim': Wrap the black dock tile in a View (`dockHalo`) with padding 8, borderRadius 28, backgroundColor theme.glass_halo.",
+    "6. The Dock (`entry-quiz-dock`): backgroundColor colors.custom_dock (#0B0B0D), borderRadius 20, paddingHorizontal 24, paddingVertical 16, alignItems 'center', gap 4. Keep the Gem (testID='entry-quiz-gem') and glowing QUIZ text (testID='entry-quiz-label') exactly as they are.",
+    "7. The Teal Tab (`entry-quiz-tab`): Keep arena.teal bg, 1.5 border arena.tealOutline, 4 borderBottom arena.tealDeep. Give it borderRadius 20, padding 16, width '100%', alignItems 'center', gap 6.",
+    "DARK MODE HANDLING: You must add the 7 new glass theme keys to the theme.ts file (glass_bg_start, glass_bg_end, glass_gloss_start, glass_gloss_end, glass_border, glass_shadow, glass_halo) for both light and dark palettes as specified in the color block above.",
+    "WEB SUPPORT: Add Web specific boxShadow to the AnimatedPressable wrapper for the soft wide LiquidGlass shadow."
+  ]
+}
