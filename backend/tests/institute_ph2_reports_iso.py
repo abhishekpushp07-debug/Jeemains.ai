@@ -163,6 +163,20 @@ async def main():
     check("the teacher cannot open Kabir's card (Evening) (404)", (await t.get(f"{rp}/students/{s3_id}/card?start={day(-29)}&end={day(0)}")).status_code == 404)
     check('the counsellor can, without fees', (await co.get(card)).status_code == 200 and 'Fees' not in text((await co.get(card)).content)[1])
     check('reading reports, Excel and cards wrote nothing to the logbook', await S.logbook.count_documents({'institute_id': iid}) == logs)
+    # ---- a student in two batches: the card's scope
+    await a.put(f'{pe}/members/{s1_id}/batches', json={'batch_ids': [mb['id'], eb['id']]})
+    await mark(iid, s1_id, eb['id'], phy['id'], 'absent', 5, day(-1))
+    ocard = text((await a.get(card)).content)[1]
+    check("the owner's card covers both her batches (5 more absences from Evening)", 'Absent 6' in ocard and 'Evening' in ocard, ocard[:400])
+    tcard = text((await t.get(card)).content)[1]
+    check("the Morning teacher's copy covers only Morning", 'Absent 1' in tcard and 'Evening' not in tcard, tcard[:400])
+    rcard = text((await a.get(card + f"&batch={mb['id']}")).content)[1]
+    check('a card opened from the Morning report row (?batch=) matches that row', 'Absent 1' in rcard and 'Evening' not in rcard)
+    check('?batch= of a batch she is not in is refused (404)', (await a.get(card + f"&batch={nb['id']}")).status_code == 404
+          and (await t.get(card + f"&batch={eb['id']}")).status_code == 404)
+    fut = await a.get(f"{rp}/batches/{mb['id']}?start={day(1)}&end={day(2)}")
+    check('a period starting after today says so (422)', fut.status_code == 422 and 'after today' in fut.text, fut.text[:200])
+    await a.put(f'{pe}/members/{s1_id}/batches', json={'batch_ids': [mb['id']]})
     await part(own, 'parents', True)
     code = body(await a.post(f'/api/institutes/{iid}/parents/students/{s1_id}/code'))['code']
     await p1.post('/api/institutes/parents/claim', json={'code': code})
@@ -181,7 +195,7 @@ async def main():
     await part(own, 'reports', False)
     check('switch Off: reports, cards and the parent button go (404)', (await a.get(mrep)).status_code == 404 and (await s1.get(card)).status_code == 404
           and 'report_card' not in body(await p1.get(f'/api/institutes/{iid}/parents/children/{s1_id}')))
-    check('the records the reports read are untouched', await TD.attendance.count_documents({'institute_id': iid}) == 19 and sub.status_code in (200, 202))
+    check('the records the reports read are untouched', await TD.attendance.count_documents({'institute_id': iid}) == 24 and sub.status_code in (200, 202))
 
 
 async def run():

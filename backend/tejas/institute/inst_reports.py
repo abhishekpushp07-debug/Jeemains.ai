@@ -37,9 +37,13 @@ CARDS_MAX = 150     # report cards in one batch PDF
 NOT_OPEN = 'This report card is not open to you.'
 
 
-def period(start, end):
-    """(start, end, first second, last second) in India time; the end is never after today."""
-    a, b = TT._day(start, 'The start date'), min(TT._day(end, 'The end date'), TT.ist_now().date())
+def period(start, end, future=False):
+    """(start, end, first second, last second) in India time; the end is never after today unless future (the workload report)."""
+    a, b = TT._day(start, 'The start date'), TT._day(end, 'The end date')
+    today = TT.ist_now().date()
+    if a > today and not future:
+        raise HTTPException(422, 'The start date is after today.')
+    b = b if future else min(b, today)
     if a > b:
         raise HTTPException(422, 'The start date is after the end date.')
     if (b - a).days > SPAN:
@@ -83,7 +87,8 @@ async def _work(iid, places, t0, t1, out, detail):
                                  {'_id': 0, 'questions': 0}).to_list(3000)
     tries = {(a['institute_release_id'], a['user_id']): a for a in await attempts.find(
         {'institute_release_id': {'$in': [r['id'] for r in rels]}, 'user_id': {'$in': sids}, 'mode': {'$ne': 'preview'}},
-        {'_id': 0, 'id': 1, 'institute_release_id': 1, 'user_id': 1, 'status': 1, 'summary': 1, 'grading_status': 1, 'submitted_at': 1, 'deadline': 1}).to_list(100000)}
+        {'_id': 0, 'id': 1, 'institute_release_id': 1, 'user_id': 1, 'status': 1, 'summary': 1, 'grading_status': 1, 'submitted_at': 1, 'deadline': 1}
+    ).sort('submitted_at', 1).to_list(100000)}   # if ever two, the latest submitted counts
     graded_of = {}
     for sid in sids:
         w, pcts = out[sid]['work'], []
@@ -215,7 +220,8 @@ async def _roster(iid, bid):
 
 
 async def _card_reader(iid, sid, u):
-    """(institute, fees shown) for the owner, managers, the counsellor, a teacher of the student's batch, the student, or a linked parent."""
+    """(institute, fees shown, batches the reader is limited to or None) for the owner, managers, the counsellor, a teacher of the
+    student's batch (only the batches he teaches), the student, or a linked parent."""
     await S.need_part('reports')
     inst = await S.institutes.find_one({'id': iid}, {'_id': 0})
     child = inst and inst.get('status') != 'deleted' and await S.members.find_one({'institute_id': iid, 'user_id': sid, 'role': 'student', 'status': 'active'}, {'_id': 1})
@@ -226,13 +232,15 @@ async def _card_reader(iid, sid, u):
     role = m and m['role']
     if role in S.OFFICE_ROLES and not s['parts']['roles']:
         role = None
+    limit = None
     if role in S.MANAGE or (role == 'student' and sid == u['id']):
         ok, fees = True, s['parts']['fees']
     elif role == 'counsellor':
         ok, fees = True, False
     elif role == 'teacher':
         mine = set(await PE.enrol.distinct('batch_id', {'institute_id': iid, 'user_id': sid, 'status': 'active'}))
-        ok, fees = bool(mine & await W._taught(iid, u)), False
+        limit = mine & await W._taught(iid, u)
+        ok, fees = bool(limit), False
     else:
         ok = s['parts']['parents'] and bool(await PR.links.find_one({'institute_id': iid, 'student_id': sid, 'parent_id': u['id'], 'status': 'active'}, {'_id': 1}))
         fees = s['parts']['fees']
@@ -240,7 +248,7 @@ async def _card_reader(iid, sid, u):
         raise HTTPException(404, NOT_OPEN)
     if inst['status'] == 'suspended':
         raise HTTPException(423, S.PAUSED)
-    return inst, fees
+    return inst, fees, limit
 
 
 # ------------------------------------------------------------------ routes
@@ -309,10 +317,7 @@ async def _cards(inst, iid, places, names, a, z, t0, t1, fees):
     from . import inst_reports_pdf as RP
     data = await gather(iid, places, a, z, t0, t1, fees, detail=True)
     bn = await W._batch_names(iid)
-    mine = {}
-    async for e in PE.enrol.find({'institute_id': iid, 'user_id': {'$in': list(places)}, 'status': 'active'}, {'_id': 0, 'user_id': 1, 'batch_id': 1}):
-        mine.setdefault(e['user_id'], []).append(bn.get(e['batch_id'], 'Batch'))
-    cards = [{'name': names.get(s, 'Student'), 'code': s[:8], 'batches': sorted(mine.get(s, [])), **data[s]} for s in places]
+    cards = [{'name': names.get(s, 'Student'), 'code': s[:8], 'batches': sorted(bn.get(b, 'Batch') for b in places[s]), **data[s]} for s in places]
     return await RP.render(inst, cards, a, z, fees)
 
 
@@ -330,12 +335,19 @@ async def batch_cards(iid: str = S.IID, bid: str = BID, start: str = Query(patte
 
 
 @router.get('/students/{sid}/card')
-async def student_card(iid: str = S.IID, sid: str = Path(pattern=ID), start: str = Query(pattern=TT.DAY), end: str = Query(pattern=TT.DAY), u=Depends(S.account)):
-    inst, fees = await _card_reader(iid, sid, u)
+async def student_card(iid: str = S.IID, sid: str = Path(pattern=ID), start: str = Query(pattern=TT.DAY), end: str = Query(pattern=TT.DAY),
+                       batch: str | None = Query(None, pattern=ID), u=Depends(S.account)):
+    """All the student's batches; a teacher's copy covers only the batches he teaches; ?batch= narrows it to one (as on a batch report)."""
+    inst, fees, limit = await _card_reader(iid, sid, u)
     a, z, t0, t1 = period(start, end)
     names = await S.names([sid], iid)
-    places = {sid: await PE.enrol.distinct('batch_id', {'institute_id': iid, 'user_id': sid, 'status': 'active'})}
-    raw = await _cards(inst, iid, places, names, a, z, t0, t1, fees)
+    mine = await PE.enrol.distinct('batch_id', {'institute_id': iid, 'user_id': sid, 'status': 'active'})
+    mine = [b for b in mine if limit is None or b in limit]
+    if batch:
+        if batch not in mine:
+            raise HTTPException(404, NOT_OPEN)
+        mine = [batch]
+    raw = await _cards(inst, iid, {sid: mine}, names, a, z, t0, t1, fees)
     return _file(raw, f"{names.get(sid, 'Student')} report card {a} to {z}", 'pdf')
 
 

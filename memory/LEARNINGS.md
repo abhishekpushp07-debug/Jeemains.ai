@@ -56,3 +56,15 @@
   databases whose name starts with tejas_isolated_ (never DB_NAME / test_database), only when no test or bridge is running; files go at
   the next checkpoint (~1 min). Never run several isolated suites at once (also gives "database_busy").
 
+
+## FastAPI: never share one Query()/Path() object between two parameters (2026-12-10)
+`Day = Query(pattern=...)` used as default for both `start` and `end` made FastAPI read one value into both (a one-day period, all
+report numbers zero); a module-level `BID = Path(...)` reused for `sid` left `sid` "Field required". Give every parameter its own
+`Query(...)` / `Path(...)` call. A shared S.IID works only because it is always the same name (`iid`).
+
+
+## Dev server can miss edits in a NEW folder (2026-12-10)
+After creating `features/institute/public/`, webpack compiled the first version but ignored later edits to files in that folder
+("Compiled successfully" kept printing for other files); localhost:3000 served the stale chunk. Check with
+`curl -s localhost:3000/static/js/<chunk>.chunk.js | grep -c '<new string>'`; fix with `sudo supervisorctl restart frontend`.
+

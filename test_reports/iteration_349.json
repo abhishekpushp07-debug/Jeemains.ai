@@ -1,0 +1,59 @@
+{
+  "summary": "Independent review of Phase 2 pocket 3 (More staff roles) and pocket 4 (Reports and report cards). Everything ran in disposable tejas_isolated_* DBs (harness or institute_bridge); nothing touched the customer DB, no switches were toggled on the real DB, and every run's DB was dropped. Backend: E1's suites institute_ph2_roles_iso 43/43 and institute_ph2_reports_iso 52/52. My new adversarial suite tests/ta_ph2_roles_reports_api.py: 42/45 (3 real findings below). Regression ta_ph2_bridge_api.py (pockets 1-2): 114/114. Frontend (real Chromium through the bridge): E1's ui_institute_ph2_reports 25/25 and ui_institute_ph2_roles 30/30 (the first roles run hit a 30 s goto timeout on /login, which looked like a one-off network problem; it passed on rerun). My walks: ta_ui_ph2_reports_walk 30/30 (fees column shows '–', then the balance, then 'Paid'; all period chips; own dates with start after end shows a clear error; empty batch shows rp-empty and disables All cards; student chips and card download; student and parent cannot fetch others' cards; at 340 px the page has no sideways scroll and the table scrolls inside its wrapper). ta_ui_ph2_office_walk 16/16 (counsellor tabs, all batches, no fees column, row card download, fees API 403; front desk tabs, td-office doors, /reports not shown, report 403 and card 404, People desk rows; Android width). Main problems: (1) the receipt PDF ignores the 'roles' switch for accounts staff; (2) a single student's report card always uses all of the student's batches, so a teacher of only one batch sees the other batches' data, and the row 'Report card' button in a batch report gives different numbers from the table row and from 'All report cards'.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/institutes/{iid}/fees/receipts/{rid}/pdf (backend/tejas/institute/inst_fees_pdf.py receipt_pdf)", "issue": "With Super Admin part 'roles' Off, an existing 'accounts' member still downloads receipt PDFs (got 200, expected 404). receipt_pdf reads the membership directly (`m['role'] in S.FEES`) and never applies the rule in S.need (office roles count as outsiders while 'roles' is Off). Every other fee route correctly returns 404 (fees/dues 404 verified). Fix: when m['role'] is in S.OFFICE_ROLES and parts['roles'] is Off, treat m as None. inst_reports._card_reader already does this.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/institutes/{iid}/reports/students/{sid}/card (inst_reports.student_card)", "issue": "places = ALL of the student's active batches, whoever is reading. Reproduced: Riya is in Morning (3 present) and Evening (5 absent); the Morning-only teacher's copy of her card shows 'Present 3 · Absent 5 (classes marked: 8)'. So a teacher sees attendance, DPPs, offline tests and homework of batches he does not teach, while batch reports block exactly that (403). Decide: either limit the card to the reader's taught batches for teachers, or document that a teacher of any one batch sees the whole card."},
+      {"endpoint": "GET .../reports/students/{sid}/card vs GET .../reports/batches/{bid}/cards", "issue": "Inconsistent numbers for the same student and period. The batch report row and 'All report cards' (places={sid:[bid]}) show Morning only (Present 3, Absent 0, 100%). The row button rp-card-<sid> on that same report calls students/{sid}/card, which uses all batches (Present 3, Absent 5, 37.5%). A user who downloads the card from a row gets numbers that do not match the row."},
+      {"endpoint": "GET .../reports/batches/{bid}?start=<tomorrow>&end=<tomorrow>", "issue": "A future-only period returns 422 'The start date is after the end date.', because end is clipped to today. The status is correct but the message is confusing; say something like 'The start date is after today.'"},
+      {"endpoint": "inst_reports._work", "issue": "tries are keyed by (release_id, user_id). If a student ever has more than one non-preview attempt for a release (for example a makeup), the attempt that counts is whichever one comes last from the query, not a chosen one (for example the latest submitted or best graded). Not reproduced; code-review note."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Reports row card button", "issue": "rp-card-<sid> downloads the all-batches card, so its numbers differ from the batch row it sits on (see the backend minor item).", "affected_selectors": ["[data-testid^='rp-card-']"]}
+    ],
+    "design_issues": [
+      {"screen": "Reports > Dates (rp-period-from / rp-period-to)", "issues": ["Uses the browser's native <input type=date> instead of the shadcn calendar. Headless Chromium shows mm/dd/yyyy, not the Indian dd/mm/yyyy.", "On a laptop the date inputs and the Show button float in the middle of the filters row instead of lining up with the batch select or chips."]},
+      {"screen": "Reports (useBatches)", "issues": ["If /setup fails, the catch sets an empty list and the page says 'Add a batch in Setup first.' (or 'You do not teach a batch yet.') instead of showing an error with retry.", "Archived batches cannot be picked, although the backend serves their reports."]},
+      {"screen": "People (owner)", "issues": ["There is no button to change an office-role member's role (for example counsellor to front desk); only Make manager / Make teacher for teachers and managers. The API supports it."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/ta_ph2_roles_reports_api.py",
+    "/app/backend/tests/ta_ui_ph2_reports_walk.py",
+    "/app/backend/tests/ta_ui_ph2_office_walk.py",
+    "/app/backend/tests/ta_rr_bridge_seed.py",
+    "/app/backend/tests/institute_ph2_roles_iso.py",
+    "/app/backend/tests/institute_ph2_reports_iso.py",
+    "/app/backend/tests/ui_institute_ph2_reports.py",
+    "/app/backend/tests/ui_institute_ph2_roles.py",
+    "/app/backend/tests/ta_ph2_bridge_api.py"
+  ],
+  "action_items": [
+    "inst_fees_pdf.receipt_pdf: apply the 'roles' switch to office roles (accounts gets 404 while roles is Off), the same way as S.need and inst_reports._card_reader.",
+    "Decide the scope of a single report card. Either (a) for teachers, limit places to the batches they teach, and when the card is opened from a batch report row pass that batch (for example an optional ?batch=<bid>) so it matches the row and 'All report cards'; or (b) document the all-batches behaviour and make the row button say so.",
+    "Optional: clearer 422 message for a future-only period; date pickers; useBatches error state; a role change button for office roles; archived batches in the Reports select."
+  ],
+  "critical_code_review_comments": [
+    "Role checks elsewhere (setup EVERY_STAFF, people STUDENT_LIST/OFFICE/MANAGE, timetable week refuses accounts, followups STAFF+counsellor, fees S.FEES, work/papers STAFF, offline/homework need roles) behaved as specified in every check I ran.",
+    "receipt_pdf is the only route I found that reads the membership role without going through S.need. Grep for `members.find_one(... u['id']` before adding more routes that do this.",
+    "Reports writes nothing: logbook count unchanged after report/Excel/cards/card reads by owner, manager, teacher and counsellor; attendance count unchanged.",
+    "_card_reader correctly drops office roles while 'roles' is Off and gives 423 only after the reader is confirmed (an outsider of a paused institute gets 404)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/ta_ph2_roles_reports_api.py (new)",
+    "/app/backend/tests/ta_ui_ph2_reports_walk.py (new)",
+    "/app/backend/tests/ta_ui_ph2_office_walk.py (new)",
+    "/app/backend/tests/ta_rr_bridge_seed.py (new, test-only bridge seed: reports seed + roles/followup On + counsellor and front desk)"
+  ],
+  "success_rate": {"backend": "98% (251/254 across E1 suites, my suite and regression; 3 real findings)", "frontend": "100% (101/101 walk checks; design notes only)"},
+  "seed_data_creation": "Only inside disposable tejas_isolated_* DBs (harness or institute_bridge), all dropped at the end of each run. No customer data was read or changed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run one at a time. API: cd /app/backend && bash tests/runners/solo.sh python -u tests/ta_ph2_roles_reports_api.py (45 checks; 3 fail until the receipt/roles fix and the card-scope decision; the two card checks are tagged [design]/[consistency] and can be relaxed if E1 keeps the all-batches card on purpose). UI: export MONGO_URL from backend/.env, then BRIDGE_PHONES=5 BRIDGE_EXTRA=reports_bridge_seed bash tests/runners/institute_ui.sh ta_ui_ph2_reports_walk (30), and BRIDGE_PHONES=7 BRIDGE_EXTRA=ta_rr_bridge_seed bash tests/runners/institute_ui.sh ta_ui_ph2_office_walk (16). Screenshots are in /tmp/inst_p1_shots/ta349_*.jpg and logs in /root/p2/<walk>.log. Not covered: online 'test' kind with makeups in reports, the 150-card limit, accounts Excel/cards UI.",
+  "rca of the issue": "Receipt PDF: receipt_pdf in inst_fees_pdf.py does its own membership lookup so that students and linked parents can also download, and it skips the office-role switch check that S.need does. Repro: roles On, owner invites accounts, accounts records a payment, roles Off, then accounts GETs /fees/receipts/{rid}/pdf and gets 200. Card scope: student_card builds places from every active enrolment of the student and has no reader-specific or batch filter, while batch_cards passes {sid:[bid]}."
+}

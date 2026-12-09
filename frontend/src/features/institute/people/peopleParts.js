@@ -7,6 +7,8 @@ import {Button} from '../../../components/ui/button';
 import {Input} from '../../../components/ui/input';
 import {Checkbox} from '../../../components/ui/checkbox';
 import {Dialog,DialogContent,DialogDescription,DialogFooter,DialogHeader,DialogTitle} from '../../../components/ui/dialog';
+import {DropdownMenu,DropdownMenuContent,DropdownMenuItem,DropdownMenuTrigger} from '../../../components/ui/dropdown-menu';
+import {useInstitute} from '../instituteContext';
 import {ParentsButton} from './parentDialog';
 import {FeesButton} from './feesButton';
 
@@ -58,6 +60,15 @@ function LabelDialog({iid,member,onClose,onSaved}){
  </DialogContent></Dialog>;
 }
 
+// Change a staff member's role: teacher, manager (only the owner makes managers) or, with "More staff roles" On, an office role.
+function RoleMenu({member,me,onPick}){
+ const rolesOn=!!useInstitute()?.inst?.parts?.roles;
+ const opts=['teacher','manager','counsellor','front_desk','accounts'].filter(k=>k!==member.role&&(k==='teacher'||(k==='manager'?me.role==='owner':rolesOn)));
+ if(!opts.length)return null;
+ return <DropdownMenu><DropdownMenuTrigger asChild><Button size="sm" variant="ghost" data-testid={'member-role-'+member.user_id}>Change role</Button></DropdownMenuTrigger>
+  <DropdownMenuContent align="end">{opts.map(k=><DropdownMenuItem key={k} onSelect={()=>onPick(k)} data-testid={`member-role-${k}-${member.user_id}`}>Make {ROLE_LABEL[k].toLowerCase()}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>;
+}
+
 // One person in the list. me: the viewer's own role and id; owner and managers are only changed by the owner.
 export function MemberRow({iid,member,me,batches,onChanged,parentsOn,feesOn}){
  const [open,setOpen]=useState('');
@@ -73,7 +84,7 @@ export function MemberRow({iid,member,me,batches,onChanged,parentsOn,feesOn}){
    {member.role==='student'&&desk&&<Button size="sm" variant="ghost" onClick={()=>setOpen('batches')} data-testid={'member-batches-'+member.user_id}><Layers size={15}/>Batches</Button>}
    {member.role==='student'&&desk&&<ParentsButton iid={iid} member={member} on={!!parentsOn}/>}
    {member.role==='student'&&fees&&<FeesButton iid={iid} member={member} on={!!feesOn}/>}
-   {['teacher','manager'].includes(member.role)&&touchable&&me.role==='owner'&&<Button size="sm" variant="ghost" onClick={()=>role(member.role==='teacher'?'manager':'teacher')} data-testid={'member-role-'+member.user_id}>{member.role==='teacher'?'Make manager':'Make teacher'}</Button>}
+   {member.role!=='student'&&touchable&&<RoleMenu member={member} me={me} onPick={role}/>}
    {(touchable||(member.role==='student'&&desk)||member.user_id===me.id)&&<Button size="icon" variant="ghost" onClick={()=>setOpen('label')} aria-label={'Rename '+member.name} data-testid={'member-label-'+member.user_id}><Pencil size={15}/></Button>}
    {touchable&&<Button size="icon" variant="ghost" onClick={()=>setOpen('remove')} aria-label={'Remove '+member.name} data-testid={'member-remove-'+member.user_id}><UserMinus size={15}/></Button>}
   </span>}

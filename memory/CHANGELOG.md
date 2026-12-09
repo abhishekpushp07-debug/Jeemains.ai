@@ -15,6 +15,34 @@
   read-only student list to open each student's fees). None see papers, Work, marks entry, Drive, staff, setup changes or settings;
   switch Off = no access for them (404, hidden from "my institutes"). inst_store OFFICE_ROLES/OFFICE/FEES/STUDENT_LIST; Today
   OfficeDay. Tests: institute_ph2_roles_iso 43/43, ui_institute_ph2_roles 30/30; all 15 earlier institute suites pass (995 checks).
+- Pocket 4 reports and report cards (switch "reports", default Off; inst_reports.py + inst_reports_pdf.py; frontend reports/*,
+  parent "Report card" card). Read-only. Batch report per student: attendance (that batch, period), DPPs/tests done/missed + average
+  (makeups honoured, still-open not counted), published offline tests average, homework (if On), fees balance (owner/manager only);
+  Excel; all cards of a batch in one PDF (max 150); one card PDF. Readers: owner/manager, counsellor (no fees), a teacher for the
+  batches he teaches (his card copy covers only those), the student, a linked parent. Row card sends ?batch= so it matches the row.
+  Periods: presets or own dates, end clipped to today, max 400 days. Tests: institute_ph2_reports_iso 57/57, ui_institute_ph2_reports 25/25.
+- Testing agent iteration_349 (pockets 3+4): fixed receipt PDF ignoring the roles switch for accounts, card scope for teachers and
+  ?batch=, "start date is after today" message, latest attempt counts, Reports batch list error state + archived batches, and a
+  "Change role" menu for staff (teacher/manager/office roles). Tester suites ta_ph2_roles_reports_api 45/45, ta_ui_ph2_reports_walk
+  30/30, ta_ui_ph2_office_walk 16/16; ui_institute_ph2_roles 33/33; fees 83/83.
+- Pocket 5 public page and admission enquiries (switch "public", default Off; inst_public.py; frontend public/*, route
+  /coaching/:slug without login, Enquiries tab, Today "New enquiries" tile). Owner/manager write the page (address, about,
+  highlights, chosen courses, contact they type); published + Run Your Institute open to all + institute active, else 404.
+  Enquiry form: name, mobile (+91), class, course, message; hidden bot field; limits 6/hour per visitor address, 2/day per phone,
+  300/day per institute (counters in tejas_phone_limits, TTL). Desk (owner, manager, counsellor, front desk): status New/Called/
+  Visited/Joined/Closed, note, call-again date, revision-checked; teachers/accounts 403. Tests: institute_ph2_public_iso 59/59,
+  ui_institute_ph2_public 26/26 (visitor, owner editor, counsellor desk, teacher, 340 px, Android).
+- Pocket 6 teacher workload + calendar export (switch "workload", default Off; inst_workload.py, inst_calendar.py; frontend
+  workload/*, Workload tab, Calendar button on Timetable). Workload per teacher and period (future dates allowed): held classes,
+  hours by subject/batch, ahead, took for others, covered by others, leave days, cancelled, left uncovered, attendance not marked;
+  holiday-hidden classes left out; owner/manager all + Excel, a teacher only himself. Calendar: .ics download (signed in) or a
+  private subscribe link /api/calendar/<secret>.ics (only its sha-256 kept; new link stops the old; Stop; dies with membership,
+  institute, switch or roles switch); scope My classes (student: batches; staff: classes taught) or All classes (owner, manager,
+  counsellor, front desk); -14..+90 days, UTC times, holidays all-day, cancelled marked. Tests: institute_ph2_workload_iso 38/38,
+  ui_institute_ph2_workload 22/22. reports.period(future=True) for workload (reports unchanged, 57/57).
+
+
+
 
 
 ## 2026-12-09 (evening): Run Your Institute SECOND STAGE complete on the PREVIEW (7 pockets; not published; all switches default Off)

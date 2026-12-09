@@ -1,6 +1,6 @@
 // The institute's tabs. Each pocket adds its own line here; a tab shows only to the roles listed (and, with `part`, only while that Super Admin switch is On). Pages load only when opened.
 import {lazy} from 'react';
-import {LayoutDashboard,Settings,Layers,UsersRound,CalendarDays,CalendarOff,Megaphone,ClipboardCheck,HardDrive,ListChecks,FileQuestion,PhoneCall,IndianRupee,NotebookPen,ClipboardList,BarChart3} from 'lucide-react';
+import {LayoutDashboard,Settings,Layers,UsersRound,CalendarDays,CalendarOff,Megaphone,ClipboardCheck,HardDrive,ListChecks,FileQuestion,PhoneCall,IndianRupee,NotebookPen,ClipboardList,BarChart3,Inbox,Gauge} from 'lucide-react';
 import InstituteOverview from './InstituteOverview';
 
 const InstituteSettings=lazy(()=>import('./InstituteSettings'));
@@ -18,6 +18,8 @@ const FeesPage=lazy(()=>import('./fees/FeesPage'));
 const HomeworkPage=lazy(()=>import('./homework/HomeworkPage'));
 const OfflinePage=lazy(()=>import('./offline/OfflinePage'));
 const ReportsPage=lazy(()=>import('./reports/ReportsPage'));
+const EnquiriesPage=lazy(()=>import('./public/EnquiriesPage'));
+const WorkloadPage=lazy(()=>import('./workload/WorkloadPage'));
 
 export const TABS=[
  {path:'',label:'Today',icon:LayoutDashboard,roles:['owner','manager','teacher','student','counsellor','front_desk','accounts'],Page:InstituteOverview},
@@ -26,6 +28,8 @@ export const TABS=[
  {path:'homework',label:'Homework',icon:NotebookPen,roles:['owner','manager','teacher','student'],part:'homework',Page:HomeworkPage},
  {path:'offline',label:'Offline tests',icon:ClipboardList,roles:['owner','manager','teacher','student'],part:'omr',Page:OfflinePage},
  {path:'reports',label:'Reports',icon:BarChart3,roles:['owner','manager','teacher','counsellor','student'],part:'reports',Page:ReportsPage},
+ {path:'enquiries',label:'Enquiries',icon:Inbox,roles:['owner','manager','counsellor','front_desk'],part:'public',Page:EnquiriesPage},
+ {path:'workload',label:'Workload',icon:Gauge,roles:['owner','manager','teacher'],part:'workload',Page:WorkloadPage},
  {path:'cover',label:'Leave & cover',icon:CalendarOff,roles:['owner','manager','teacher'],Page:CoverPage},
  {path:'notices',label:'Notices',icon:Megaphone,roles:['owner','manager','teacher','student','counsellor','front_desk','accounts'],Page:NoticesPage},
  {path:'attendance',label:'Attendance',icon:ClipboardCheck,roles:['owner','manager','teacher','counsellor'],Page:AttendancePage},

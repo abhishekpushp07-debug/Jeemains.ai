@@ -38,6 +38,19 @@ async def owner_adds(page):
     await page.get_by_test_id('add-staff-dialog').wait_for(state='hidden', timeout=10000)
     await page.get_by_test_id('people-pane-staff').click(); await page.get_by_test_id('people-total-staff').wait_for(timeout=10000)
     say('the staff list shows the Counsellor and Accounts roles', 'Counsellor' in await words(page, 'people-staff') and 'Accounts' in await words(page, 'people-staff'))
+    row = page.locator('[data-testid^="member-"]', has_text='TEST Neha Counsellor').first
+    uid = (await row.get_attribute('data-testid'))[len('member-'):]
+    await page.get_by_test_id('member-role-' + uid).click(); await page.get_by_test_id(f'member-role-front_desk-{uid}').wait_for(timeout=5000)
+    items = [await i.get_attribute('data-testid') for i in await page.locator('[role="menuitem"]').all()]
+    say('Change role: teacher, manager, front desk, accounts (not his own role)', sorted(items) == sorted(f'member-role-{k}-{uid}' for k in ('teacher', 'manager', 'front_desk', 'accounts')), items)
+    await page.get_by_test_id(f'member-role-front_desk-{uid}').click()
+    await page.wait_for_function(f"document.querySelector('[data-testid=\"member-{uid}\"]')?.innerText.includes('Front desk')", timeout=10000)
+    say('the counsellor becomes Front desk', 'Front desk' in await words(page, 'member-' + uid))
+    await page.wait_for_timeout(800)
+    await page.get_by_test_id('member-role-' + uid).click(); await page.get_by_test_id(f'member-role-counsellor-{uid}').wait_for(timeout=8000)
+    await page.get_by_test_id(f'member-role-counsellor-{uid}').click()
+    await page.wait_for_function(f"document.querySelector('[data-testid=\"member-{uid}\"]')?.innerText.includes('Counsellor')", timeout=10000)
+    say('...and back to Counsellor', 'Counsellor' in await words(page, 'member-' + uid))
     K.no_errors(page, 'owner adds')
 
 

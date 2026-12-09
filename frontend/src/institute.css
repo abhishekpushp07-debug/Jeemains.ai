@@ -651,7 +651,7 @@ span.dv-name { cursor: default; }
 /* Phase 2 pocket 4: reports and report cards */
 .rp-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
 .rp-filters .inst-select { min-width: 200px; }
-.rp-period { display: grid; gap: 8px; min-width: 0; }
+.rp-period { display: grid; gap: 8px; min-width: 0; justify-items: start; }
 .rp-period .inst-subnav { flex-wrap: wrap; }
 .rp-dates { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .rp-dates input { width: 160px; }
@@ -660,3 +660,71 @@ span.dv-name { cursor: default; }
 .rp-table td small { font-size: 12px; }
 #rp-mine-period, [data-testid="rp-mine"] .rp-period { margin: 4px 0 12px; }
 @media (max-width: 560px) { .rp-filters .inst-select { width: 100%; } .rp-dates input { flex: 1 1 130px; width: auto; } }
+/* Phase 2 pocket 5: the public page, its editor and the enquiries desk */
+.pc-page { max-width: 1120px; margin: 0 auto; padding: 40px 20px 72px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+.pc-main { display: grid; gap: 28px; min-width: 0; }
+.pc-hero { display: flex; gap: 18px; align-items: center; }
+.pc-hero h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); line-height: 1.1; color: var(--ink); }
+.pc-hero p { margin: 6px 0 0; }
+.pc-logo { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface-card); }
+.pc-initials { display: grid; place-items: center; font-weight: 800; font-size: 24px; color: var(--brand-text); background: var(--brand-soft); }
+.pc-jump { display: none; }
+.pc-sec h2 { margin: 0 0 10px; font-size: 18px; color: var(--ink); }
+.pc-about { margin: 0; white-space: pre-line; line-height: 1.65; color: var(--ink); max-width: 68ch; }
+.pc-points { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.pc-points li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); line-height: 1.45; }
+.pc-points svg, .pc-contact svg { flex: 0 0 auto; margin-top: 3px; color: var(--blue); }
+.pc-courses { display: flex; flex-wrap: wrap; gap: 8px; }
+.pc-courses span { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-card); font-weight: 600; color: var(--ink); }
+.pc-contact { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.pc-contact li { display: flex; gap: 10px; color: var(--ink); overflow-wrap: anywhere; }
+.pc-contact a { color: var(--ink); font-weight: 600; }
+.pc-side { position: sticky; top: 96px; }
+.pc-form { display: grid; gap: 14px; padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface-card); box-shadow: 0 18px 40px -28px rgba(0,0,0,.35); }
+.pc-form h2 { margin: 0; font-size: 20px; color: var(--ink); }
+.pc-form p { margin: 0; }
+.pc-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+.pc-send { width: 100%; }
+.pc-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.pc-done { justify-items: center; text-align: center; padding: 32px 22px; }
+.pc-done svg { color: #1a7f37; }
+.pc-foot { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 900px) {
+  .pc-page { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 24px; }
+  .pc-side { position: static; }
+  .pc-jump { display: inline-flex; justify-content: center; }
+}
+@media (max-width: 420px) { .pc-page { padding: 18px 14px 96px; } .pc-logo { width: 56px; height: 56px; border-radius: 14px; } .pc-form { padding: 16px; } }
+.pe-page { display: grid; gap: 16px; max-width: 760px; }
+.pe-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.pe-publish { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.pe-slug { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pe-slug input { flex: 1 1 180px; }
+.pe-slug span { font-size: 14px; overflow-wrap: anywhere; }
+.pe-lines { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pe-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pe-open { display: inline-flex; gap: 6px; align-items: center; }
+@media (max-width: 640px) { .pe-lines, .pe-grid { grid-template-columns: minmax(0, 1fr); } }
+.en-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; min-width: 0; }
+.en-desk { min-width: 0; }
+.en-item { display: grid; gap: 8px; padding: 16px; min-width: 0; }
+.en-head > div { min-width: 0; overflow-wrap: anywhere; }
+.en-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.en-status { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-text); white-space: nowrap; }
+.en-status.is-joined { background: #e6f4ea; color: #1a7f37; }
+.en-status.is-closed { background: var(--surface-card); color: var(--text-muted); border: 1px solid var(--line); }
+.en-phone { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; color: var(--ink); width: fit-content; }
+.en-msg { margin: 0; white-space: pre-line; color: var(--ink); }
+.en-item p { margin: 0; }
+.en-edit { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) 170px auto; align-items: center; }
+@media (max-width: 560px) { .en-edit { grid-template-columns: minmax(0, 1fr) auto; } .en-edit input:first-child { grid-column: 1 / -1; } }
+
+/* Phase 2 pocket 6: teacher workload, calendar export */
+.wl-table td, .wl-table th { text-align: center; }
+.wl-table td:first-child, .wl-table th:first-child { text-align: left; }
+.wl-name { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.wl-table tr.wl-more td { white-space: normal; text-align: left; background: var(--surface-2, rgba(0,0,0,.03)); }
+.cal-link { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.cal-link p { grid-column: 1 / -1; margin: 0; }
+[data-testid="cal-dialog"] { display: grid; gap: 12px; }
+

@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
-import {AlertTriangle,CalendarDays,ClipboardCheck,IndianRupee,Megaphone,NotebookPen,PhoneCall,UserX,UsersRound} from 'lucide-react';
+import {AlertTriangle,CalendarDays,ClipboardCheck,Inbox,IndianRupee,Megaphone,NotebookPen,PhoneCall,UserX,UsersRound} from 'lucide-react';
 import {Button} from '../../../components/ui/button';
 import {ClassCard,dayLabel} from '../timetable/ttParts';
 import {ClassFileLinks} from '../drive/ClassFiles';
@@ -47,6 +47,7 @@ export function StaffDesk({iid,base,d,reload}){
    <Tile icon={ClipboardCheck} label="Attendance not marked" value={d.unmarked.length} tone={d.unmarked.length?'warn':''} testId="td-tile-unmarked"/>
    {d.followups&&<Tile icon={PhoneCall} label="Follow-ups due" value={d.followups.due} tone={d.followups.due?'warn':''} to={base+'/followups'} testId="td-tile-followups"/>}
    {d.homework&&<Tile icon={NotebookPen} label="Homework to check" value={d.homework.to_check} tone={d.homework.to_check?'warn':''} to={base+'/homework'} testId="td-tile-homework"/>}
+   <EnquiryTile d={d} base={base}/>
   </div>
   {d.unmarked.length>0&&<section className="inst-card cv-card"><h3>Attendance not marked yet</h3><Classes items={d.unmarked.map(c=>({...c,can_mark:true}))} onMark={setSheet} testId="td-unmarked"/></section>}
   <section className="inst-card cv-card"><h3>Today, {dayLabel(d.date)}</h3><Classes items={d.classes} onMark={setSheet} empty="No classes today." testId="td-today"/></section>
@@ -58,12 +59,19 @@ export function StaffDesk({iid,base,d,reload}){
 const DESK={counsellor:[['people','Students and parents',UsersRound],['attendance','Attendance',ClipboardCheck]],
  front_desk:[['people','Students and parents',UsersRound],['timetable','Timetable',CalendarDays]],accounts:[['fees','Fees and dues',IndianRupee,'fees'],['people','Students',UsersRound,'fees']]};
 
+function EnquiryTile({d,base}){
+ if(!d.enquiries)return null;
+ const {new:n,due}=d.enquiries;
+ return <Tile icon={Inbox} label="New enquiries" value={due?`${n} · ${due} to call`:n} tone={n||due?'warn':''} to={base+'/enquiries'} testId="td-tile-enquiries"/>;
+}
+
 // Counsellor, front desk, accounts: the doors of their own area, then notices.
 export function OfficeDay({base,d,parts}){
  const doors=DESK[d.role].filter(([,,,part])=>!part||parts?.[part]);
  return <div className="td-desk" data-testid="td-office">
   <div className="td-tiles">
    {d.followups&&<Tile icon={PhoneCall} label="Follow-ups due" value={d.followups.due} tone={d.followups.due?'warn':''} to={base+'/followups'} testId="td-tile-followups"/>}
+   <EnquiryTile d={d} base={base}/>
    {doors.map(([p,label,I])=><Tile key={p} icon={I} label={label} value="Open" to={base+'/'+p} testId={'td-office-'+p}/>)}
   </div>
   {!doors.length&&<p className="inst-muted" data-testid="td-office-closed">Your part of the institute is not open yet.</p>}

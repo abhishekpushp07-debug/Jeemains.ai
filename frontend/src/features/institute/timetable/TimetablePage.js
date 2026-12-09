@@ -8,6 +8,7 @@ import {useInstitute} from '../instituteContext';
 import {ClassCard,Pick,addDays,dayLabel,istToday,live,mondayOf} from './ttParts';
 import {AddClassDialog} from './AddClassDialog';
 import {ClassDialog} from './ClassDialog';
+import {CalendarButton} from '../workload/CalendarButton';
 
 function useWeek(iid,start,filter){
  const [data,setData]=useState(null),[error,setError]=useState('');
@@ -72,6 +73,7 @@ export default function TimetablePage(){
  return <div className="tt-page" data-testid="timetable-page">
   <div className="tt-top">
    <WeekBar start={start} setStart={setStart} today={today}/>
+   {inst.parts?.workload&&<CalendarButton inst={inst}/>}
    {manage&&<Button className="btn btn-primary" onClick={()=>setAdding(today)} data-testid="tt-add-open"><CalendarPlus size={16}/>Add class</Button>}
   </div>
   {staff&&setup&&<Filters setup={setup} filter={filter} setFilter={setFilter} role={inst.role} uid={user?.id}/>}

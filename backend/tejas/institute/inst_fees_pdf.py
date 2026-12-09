@@ -105,6 +105,8 @@ async def receipt_pdf(iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
     if not r:
         raise HTTPException(404, NOT_YOURS)
     m = await S.members.find_one({'institute_id': iid, 'user_id': u['id'], 'status': 'active'}, {'_id': 0, 'role': 1})
+    if m and m['role'] in S.OFFICE_ROLES and not (await S.settings())['parts']['roles']:
+        m = None   # office roles count as outsiders while "More staff roles" is Off, as in S.need
     child = await S.members.find_one({'institute_id': iid, 'user_id': r['student_id'], 'role': 'student', 'status': 'active'}, {'_id': 1})
     ok = bool(m and m['role'] in S.FEES) or bool(m and m['role'] == 'student' and r['student_id'] == u['id'])
     if not ok and child and (await S.settings())['parts']['parents']:
