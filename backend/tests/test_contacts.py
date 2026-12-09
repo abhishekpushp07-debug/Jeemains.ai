@@ -129,6 +129,21 @@ def test_day_limit(app):
     assert send(client, me, [{"number": "9876500003"}]).json() == {"kept": 0, "skipped": 1, "left_today": 0}
 
 
+def test_day_limit_holds_for_two_sends_at_once(app):
+    from concurrent.futures import ThreadPoolExecutor
+    client, sync = app
+    me = student()
+    yes(client, me)
+    day = datetime.now(contacts.IST).strftime("%Y-%m-%d")
+    sync.app_contact_days.insert_one({"_id": f"{me['X-RF-User']}:{day}", "uid": me["X-RF-User"], "day": day, "n": contacts.DAY_MOST - 3})
+    parts = [[{"number": f"98765100{i}{j}"} for j in range(3)] for i in range(2)]
+    with ThreadPoolExecutor(2) as pool:
+        got = [r.json() for r in pool.map(lambda part: send(client, me, part), parts)]
+    assert sum(g["kept"] for g in got) == 3 and all(g["left_today"] >= 0 for g in got)
+    assert sync.app_contact_days.find_one({"_id": f"{me['X-RF-User']}:{day}"})["n"] == contacts.DAY_MOST
+    assert sync.app_contacts.count_documents({"uid": me["X-RF-User"]}) == 3
+
+
 def test_friends_found_added_and_blocked(app):
     client, sync = app
     me, run = student(), uuid.uuid4().hex[:8].upper()

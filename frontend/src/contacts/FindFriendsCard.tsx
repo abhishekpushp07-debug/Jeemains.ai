@@ -5,7 +5,7 @@
 // with a progress bar, and the card lists the friends already on JEELIVE (Add friend / Challenge), an invite the
 // student sends themselves, and "Contacts band karo". Hidden for guests, on the web, and when the owner's switch is off.
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AppState, Linking, Platform, Share, StyleSheet, View } from "react-native";
+import { AppState, Linking, Platform, Share, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { Press, T } from "@/src/components/ui";
 import { DCard, DSheet, IconCircle, Pill } from "@/src/components/design";
@@ -24,6 +24,7 @@ export function FindFriendsCard() {
   const { user } = useAuth();
   const uid = studentId(user?.id);
   const router = useRouter();
+  const narrow = useWindowDimensions().width < 360; // the friend's second line drops "Rapid Fire:" so the name shows
   const [st, setSt] = useState<ContactsState | null>(null);
   const [sheet, setSheet] = useState(false);
   const [access, setAccess] = useState<AccessState | null>(null);
@@ -172,7 +173,7 @@ export function FindFriendsCard() {
       {shown.map((f, i) => <View key={f.pid} testID={`contacts-friend-${f.pid}`} style={[styles.row, i > 0 && styles.rowLine]}>
         <View style={{ flex: 1, gap: 1 }}>
           <T w="bold" size={15} numberOfLines={1}>{f.saved_as || f.name}</T>
-          <T size={12} color={colors.muted} numberOfLines={1}>{`Rapid Fire: ${f.name} · Level ${f.level}${f.online ? " · Online" : ""}`}</T>
+          <T size={12} color={colors.muted} numberOfLines={1}>{`${narrow ? "" : "Rapid Fire: "}${f.name} · Level ${f.level}${f.online ? " · Online" : ""}`}</T>
         </View>
         {f.friend
           ? <Pill testID={`contacts-challenge-${f.pid}`} size="sm" kind="outline" label="Challenge" icon="sword-cross" onPress={() => router.push(go.challenge({ pid: f.pid }))} />

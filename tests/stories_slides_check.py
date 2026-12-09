@@ -136,7 +136,16 @@ async def main():
 
         # The next edition: the server's clock 12 hours on; Home reads it again.
         server["shift"] += EDITION_S * 1000
-        await page.goto(BASE)
+        # A story's close can still be running: wait only for the new page to begin (once more if the first is cut
+        # short); Home showing its Stories row below is the real check.
+        for attempt in (1, 2):
+            try:
+                await page.goto(BASE, wait_until="commit", timeout=45000)
+                break
+            except Exception:
+                if attempt == 2:
+                    raise
+                await asyncio.sleep(2)
         await page.wait_for_selector(tid("home-stories"), timeout=90000)
         await asyncio.sleep(3)
         nb = await edition_round(page, "E+1")

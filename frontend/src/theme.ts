@@ -198,6 +198,11 @@ const dark = {
   // Ink-black dock, promo and chip tints shared by both palettes.
   custom_dock: "#0B0B0D", custom_dockInk: "#FFFFFF", custom_dockMuted: "#7C7C85", custom_dockOrb: "#141417", custom_dockOrbLine: "#2C2C32",
   custom_chipFrom: "#FFFFFF", custom_chipTo: "#F3F3F6",
+  // Home's 2x2 cards as frosted glass (owner, 9 Dec 2026): a near-white pane, a high gloss, a hairline rose rim, a soft
+  // rose shadow, and a barely-there baby-pink haze forming in the top-left corner like fog.
+  custom_glassTileFrom: "#FFFFFF", custom_glassTileTo: "#F6F4F9", custom_glassTileGloss: "rgba(255,255,255,0.9)", custom_glassTileClear: "rgba(255,255,255,0)",
+  custom_glassTileHaze: "rgba(255,186,206,0.34)", custom_glassTileHazeSoft: "rgba(255,214,226,0.12)", custom_glassTileHazeClear: "rgba(255,214,226,0)",
+  custom_glassTileRim: "rgba(214,170,190,0.38)", custom_glassTileShadow: "rgba(150,60,100,0.5)",
   // Sign-in Quiz glass card (9 Dec 2026, after the LiquidGlass look): frosted base, the soft light on its upper half,
   // the white rim, the wide soft shadow, and the thick glass rim round the ink-black dock.
   custom_quizGlassFrom: "rgba(30,31,37,0.55)", custom_quizGlassTo: "rgba(19,20,24,0.35)", custom_quizGloss: "rgba(255,255,255,0.08)", custom_quizRim: "rgba(255,255,255,0.16)",

@@ -140,7 +140,7 @@ async def main():
         check("names tidied", {"number": "9876543210", "name": "Rahul School"} in sent)
         check("only number and name are sent", all(set(c) == {"number", "name"} for c in sent))
         card = await page.locator(tid("contacts-card")).inner_text()
-        check("friends listed by the saved name, Rapid Fire name beside", "Rahul School" in card and "Rapid Fire: Rahul R · Level 3 · Online" in card and "Priya" in card, card[:300])
+        check("friends listed by the saved name, Rapid Fire name beside", "Rahul School" in card and (("Rapid Fire: " if W >= 360 else "") + "Rahul R · Level 3 · Online") in card and "Priya" in card, card[:300])
         check("Add friend for a new one, Challenge for a friend", await page.locator(tid("contacts-add-P0000000A")).is_visible() and await page.locator(tid("contacts-challenge-P0000000B")).is_visible())
         await page.click(tid("contacts-add-P0000000A"))
         ok = await wait(lambda: page.locator(tid("contacts-challenge-P0000000A")).count())

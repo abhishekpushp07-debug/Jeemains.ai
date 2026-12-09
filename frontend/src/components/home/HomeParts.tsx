@@ -10,16 +10,19 @@ import { fmtClock } from "@/src/navigation";
 /** CRED-style 2×2 grid: soft hairline tiles, icon in a circle, caps label, value with chevron. `chip`: a small caps word
  *  over the name ("JEE MAIN"); `ribbon`: a red band across the top right corner ("COMING SOON"); `ribbonTone: "pink"`:
  *  that band in baby pink with blood-red words (JEE Main's "HIGH CHANCE" boxes). `onPress` in place of
- *  opening `to`; `wrap`: the value may take two lines. (`prefix` / `testID`: the JEE Main page's own boxes.) */
+ *  opening `to`; `wrap`: the value may take two lines. (`prefix` / `testID`: the JEE Main page's own boxes.)
+ *  `glass` (Home only): each tile a frosted glass card with a faint baby-pink haze in its top-left corner; nothing else changes. */
 export type GridItem = { id: string; icon: IconName; label: string; value: string; badge?: string; chip?: string; ribbon?: string; ribbonTone?: "pink"; to: string; onPress?: () => void; wrap?: boolean };
-export function ExamGrid({ items, prefix = "home-tile", testID = "home-exam-grid" }: { items: GridItem[]; prefix?: string; testID?: string }) {
+export function ExamGrid({ items, prefix = "home-tile", testID = "home-exam-grid", glass = false }: { items: GridItem[]; prefix?: string; testID?: string; glass?: boolean }) {
   const router = useRouter();
   const narrow = useWindowDimensions().width < 360;
   const rows = Array.from({ length: Math.ceil(items.length / 2) }, (_, r) => items.slice(r * 2, r * 2 + 2));
   return <View testID={testID} style={styles.grid}>
     {rows.map((row, r) => <View key={r} style={styles.gridRow}>
-      {row.map(it => <Press key={it.id} testID={`${prefix}-${it.id}`} onPress={() => (it.onPress ? it.onPress() : router.push(it.to as any))} accessibilityLabel={[it.chip, it.label, it.value, it.ribbon].filter(Boolean).join(". ")} scaleTo={0.97} style={styles.tilePress}>
-        <LinearGradient colors={[colors.custom_chipFrom, colors.custom_chipTo]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[styles.tile, narrow && styles.tileNarrow, !!it.ribbon && styles.clip]}>
+      {row.map(it => <Press key={it.id} testID={`${prefix}-${it.id}`} onPress={() => (it.onPress ? it.onPress() : router.push(it.to as any))} accessibilityLabel={[it.chip, it.label, it.value, it.ribbon].filter(Boolean).join(". ")} scaleTo={0.97} style={[styles.tilePress, glass && styles.glassPress]}>
+        <LinearGradient colors={glass ? [colors.custom_glassTileFrom, colors.custom_glassTileTo] : [colors.custom_chipFrom, colors.custom_chipTo]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }}
+          style={[styles.tile, narrow && styles.tileNarrow, (!!it.ribbon || glass) && styles.clip, glass && styles.glassTile]}>
+          {glass ? <GlassLayers testID={`${prefix}-${it.id}-glass`} /> : null}
           <View style={styles.tileTop}>
             <View style={[styles.tileIcon, narrow && styles.tileIconNarrow]}><Glyph name={it.icon} size={narrow ? 22 : 26} color={colors.onSurface} stroke={1.4} /></View>
             {it.badge ? <LinearGradient testID={`${prefix}-${it.id}-badge`} colors={[colors.custom_chipFrom, colors.custom_successSoft]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={styles.badge}>
@@ -47,6 +50,16 @@ export function ExamGrid({ items, prefix = "home-tile", testID = "home-exam-grid
       </Press>)}
     </View>)}
   </View>;
+}
+
+/** The glass on a Home tile, behind its content: the baby-pink haze forming in the top-left corner, then the gloss on the
+ *  upper part of the pane. Both are see-through and never take a touch. */
+function GlassLayers({ testID }: { testID: string }) {
+  return <>
+    <LinearGradient testID={testID} pointerEvents="none" colors={[colors.custom_glassTileHaze, colors.custom_glassTileHazeSoft, colors.custom_glassTileHazeClear]}
+      locations={[0, 0.35, 0.62]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+    <LinearGradient pointerEvents="none" colors={[colors.custom_glassTileGloss, colors.custom_glassTileClear]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.glassGloss} />
+  </>;
 }
 
 /** "For you" row: soft grey circles with hairline icons and an optional black caps badge. */
@@ -104,6 +117,12 @@ const styles = StyleSheet.create({
   tilePress: { flex: 1, minWidth: 0 },
   tile: { height: 168, borderRadius: 24, borderWidth: 1, borderColor: colors.custom_cardLineStrong, padding: space.lg, paddingBottom: 16 },
   tileNarrow: { height: 150, padding: 14 },
+  // The shadow sits on the press (the tile clips its haze, which would clip a shadow on iOS); its white face lets
+  // Android draw the elevation.
+  glassPress: { borderRadius: 24, backgroundColor: colors.custom_glassTileFrom, shadowColor: colors.custom_glassTileShadow, shadowOpacity: 0.22,
+    shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
+  glassTile: { borderColor: colors.custom_glassTileRim },
+  glassGloss: { position: "absolute", top: 0, left: 0, right: 0, height: "46%" },
   tileTop: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: 4 },
   tileIcon: { width: 50, height: 50, borderRadius: 25, backgroundColor: colors.custom_card, borderWidth: 1, borderColor: colors.custom_cardLine, alignItems: "center", justifyContent: "center" },
   tileIconNarrow: { width: 42, height: 42, borderRadius: 21 },

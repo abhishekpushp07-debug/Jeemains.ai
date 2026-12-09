@@ -33,7 +33,7 @@ async def numbers(db, days: list[str], who: dict, top: int) -> dict:
         return {r["_id"]: r["n"] async for r in await collection.aggregate([{"$match": {**match, ts: {"$gte": start, "$lt": end}}}, *group], allowDiskUse=True)}
 
     said = await per_day(db.app_contact_consent, {"action": "yes", "uid": who}, "ts")
-    stops = await per_day(db.app_contact_consent, {"action": "stop", "uid": who}, "ts")
+    stops = await per_day(db.app_contact_consent, {"action": {"$in": ["stop", "deleted"]}, "uid": who}, "ts")  # account deletion stops too
     added = await per_day(db.app_contacts, {"uid": who}, "first_ts")
     senders = await per_day(db.app_contacts, {"uid": who}, "last_ts", "uid")
     latest = [r async for r in await db.app_contact_consent.aggregate([
@@ -45,7 +45,7 @@ async def numbers(db, days: list[str], who: dict, top: int) -> dict:
         {"$match": kept}, {"$group": {"_id": "$hash"}},
         {"$lookup": {"from": "rf_profiles", "localField": "_id", "foreignField": "phone_hash", "as": "p", "pipeline": [{"$project": {"_id": 1}}, {"$limit": 1}]}},
         {"$match": {"p.0": {"$exists": True}}}, {"$count": "n"}], allowDiskUse=True)]
-    totals = {"students_yes": standing.get("yes", 0), "students_stopped": standing.get("stop", 0),
+    totals = {"students_yes": standing.get("yes", 0), "students_stopped": standing.get("stop", 0) + standing.get("deleted", 0),
               "contacts_kept": await db.app_contacts.count_documents(kept), "numbers": distinct[0]["n"] if distinct else 0,
               "numbers_on_jeelive": on_jeelive[0]["n"] if on_jeelive else 0}
     most = [r async for r in await db.app_contacts.aggregate([

@@ -120,6 +120,9 @@ run "glass+pairs paper 340 (iteration 196)" python3 tests/t1_iter196_glass_check
 run "contacts card 390 (Contacts A3)" python3 tests/contacts_card_check.py 390
 run "contacts card 340 (Contacts A3)" python3 tests/contacts_card_check.py 340
 run "contacts extra (iteration 197)" python3 tests/t1_contacts_extra_check.py
+run "home glass 390 (9 Dec)" python3 tests/home_glass_check.py 390 844
+run "home glass 340 (9 Dec)" python3 tests/home_glass_check.py 340 720
+run "home glass 884 (9 Dec: foldable)" python3 tests/home_glass_check.py 884 1000
 for W in 390 340; do
   run "matched_v7 $W (pockets 1-${POCKET:-3})" python3 tests/matched_v7_check.py $W ${POCKET:-3}
   run "my_tests_counts $W" python3 tests/my_tests_counts_check.py $W

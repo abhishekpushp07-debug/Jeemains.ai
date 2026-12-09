@@ -1976,3 +1976,6 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 ## Owner-only next
 - Publish + new store build (Contacts needs a native build; not testable in Expo Go web preview beyond the fake harness).
 - Check AITS button on Android phone after publish; add Contacts policy text (.lean/staging/STORE_AND_POLICY.md) to website; fill Play Data Safety / App Store privacy from that file.
+- Home 2x2 grid (Home only, `ExamGrid glass`): frosted glass tiles, faint baby-pink haze top-left, gloss, rose hairline rim, soft shadow; sizes/text/taps unchanged (tests/home_glass_check.py 390/340/884).
+- Contacts leftovers: daily 5,000 cap reserved atomically (find_one_and_update + give-back); CEO "stopped" includes account deletions; friend second line drops "Rapid Fire:" below 360 wide.
+- Test race fix: stories_slides_check goto after a story round waits for commit (+1 retry); Home's Stories row is the real check.

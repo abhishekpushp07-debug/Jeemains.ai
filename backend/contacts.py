@@ -34,7 +34,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from fastapi import APIRouter, Header, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
-from pymongo import UpdateOne
+from pymongo import ReturnDocument, UpdateOne
 from pymongo.errors import BulkWriteError
 
 import app_switches
@@ -198,7 +198,19 @@ def make_router(db, rf_user):
             number = indian_mobile(c.number)
             if number and number not in good:
                 good[number] = re.sub(r"\s+", " ", c.name).strip()[:60]
-        take = list(good.items())[:left]
+        if not good:
+            return JSONResponse({"kept": 0, "skipped": len(data.contacts), "left_today": left}, headers=NO_STORE)
+        # The day's count is reserved in one step before anything is written, so two sends at the same moment can never
+        # pass 5,000 together; what this send cannot use is given back at once.
+        want = len(good)
+        days_id = {"_id": f"{uid}:{day}"}
+        after = await db.app_contact_days.find_one_and_update(days_id, {"$inc": {"n": want}, "$setOnInsert": {"uid": uid, "day": day}},
+                                                              upsert=True, return_document=ReturnDocument.AFTER)
+        before = after["n"] - want
+        allowed = max(0, min(want, DAY_MOST - before))
+        if allowed < want:
+            await db.app_contact_days.update_one(days_id, {"$inc": {"n": allowed - want}})
+        take = list(good.items())[:allowed]
         now = time.time()
         ops = []
         for number, name in take:
@@ -209,9 +221,9 @@ def make_router(db, rf_user):
                 await db.app_contacts.bulk_write(ops, ordered=False)
             except BulkWriteError as e:  # two sends at once with the same number: that row is kept by the other one
                 if any(w.get("code") != 11000 for w in e.details.get("writeErrors", [])) or e.details.get("writeConcernErrors"):
+                    await db.app_contact_days.update_one(days_id, {"$inc": {"n": -len(ops)}})
                     raise
-            await db.app_contact_days.update_one({"_id": f"{uid}:{day}"}, {"$inc": {"n": len(ops)}, "$setOnInsert": {"uid": uid, "day": day}}, upsert=True)
-        return JSONResponse({"kept": len(ops), "skipped": len(data.contacts) - len(ops), "left_today": left - len(ops)}, headers=NO_STORE)
+        return JSONResponse({"kept": len(ops), "skipped": len(data.contacts) - len(ops), "left_today": max(0, DAY_MOST - before - len(ops))}, headers=NO_STORE)
 
     @r.post("/friend")
     async def friend(data: Pid, x_rf_user: Optional[str] = Header(None)):

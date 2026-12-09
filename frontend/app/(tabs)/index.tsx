@@ -159,7 +159,7 @@ export default function Home() {
 
       <View style={{ gap: space.md }}>
         <SectionLabel title="Practice" testID="home-exams-label" />
-        <ExamGrid items={exams} />
+        <ExamGrid items={exams} glass />
         <HomeMisfire />
       </View>
 
