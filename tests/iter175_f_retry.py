@@ -1,7 +1,7 @@
 import asyncio, os, re, sys
 from playwright.async_api import async_playwright
 
-BASE = os.environ.get("EXPO_PUBLIC_BACKEND_URL", "https://revise-offline--6pwtbzuy.preview.emergentagent.com")
+BASE = os.environ.get("EXPO_PUBLIC_BACKEND_URL", "https://jeelive-dev--6bk47955.preview.emergentagent.com")
 sys.path.insert(0, "/app/tests")
 import shine_helpers
 shine_helpers.PHONE, shine_helpers.PIN = "9000004281", "4281"

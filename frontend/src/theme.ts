@@ -200,8 +200,9 @@ const dark = {
   custom_chipFrom: "#FFFFFF", custom_chipTo: "#F3F3F6",
   // Sign-in Quiz glass card (9 Dec 2026, after the LiquidGlass look): frosted base, the soft light on its upper half,
   // the white rim, the wide soft shadow, and the thick glass rim round the ink-black dock.
-  custom_quizGlassFrom: "#1E1F25", custom_quizGlassTo: "#131418", custom_quizGloss: "rgba(255,255,255,0.08)", custom_quizRim: "rgba(255,255,255,0.16)",
+  custom_quizGlassFrom: "rgba(30,31,37,0.55)", custom_quizGlassTo: "rgba(19,20,24,0.35)", custom_quizGloss: "rgba(255,255,255,0.08)", custom_quizRim: "rgba(255,255,255,0.16)",
   custom_quizShadow: "rgba(0,0,0,0.45)", custom_quizHalo: "rgba(255,255,255,0.07)", custom_quizHaloLine: "rgba(255,255,255,0.10)",
+  custom_quizBase: "#131418", custom_quizBackFrom: "#2A1218", custom_quizBackTo: "#121A36", custom_quizOrbRuby: "rgba(230,40,70,0.35)", custom_quizOrbRoyal: "rgba(60,100,255,0.32)", custom_quizOrbTeal: "rgba(20,184,166,0.26)",
   // All India card: onyx → deep ruby with a soft red glow and a hairline sheen.
   custom_seriesFrom: "#0B0B0D", custom_seriesMid: "#17090D", custom_seriesTo: "#3A0912", custom_seriesGlow: "#E11D2E",
   custom_seriesSheen: "rgba(255,255,255,0.24)", custom_clear: "rgba(255,255,255,0)",
@@ -215,6 +216,9 @@ const dark = {
   // that is over is parrot green with black words (7 : 1 or more), whether or not its paper was taken.
   custom_chipBlood: "#C1121F", custom_chipBloodDeep: "#8A0B15", custom_chipBloodInk: "#FFFFFF", custom_chipBloodSoft: "#FFE9EC",
   custom_chipBloodGloss: "rgba(255,255,255,0.26)", custom_chipBloodGlint: "rgba(255,255,255,0.58)",
+  // The AITS "Analysis" button as ruby glass (9 Dec 2026): see-through ruby, a bright white rim and a high gloss.
+  custom_glassRuby: "rgba(213,24,44,0.86)", custom_glassRubyDeep: "rgba(120,8,22,0.92)", custom_glassRubyGloss: "rgba(255,255,255,0.42)",
+  custom_glassRubyRim: "rgba(255,255,255,0.92)", custom_glassRubyRose: "rgba(255,190,200,0.9)",
   // Home's Misfire card is that blood red with white words: a deeper rim carries its row of lights, and its name is in
   // glossy yellow (deep yellow letters, their upper half paler, a dark shade under them).
   custom_misfireRim: "#5C060D", custom_glossYellow: "#FFC61A", custom_glossYellowHi: "#FFF3A6", custom_glossYellowShade: "rgba(45,3,7,0.6)",
@@ -374,8 +378,11 @@ const light: ThemeColors = {
 
   custom_card: "#FFFFFF", custom_cardRaised: "#F6F6F8", custom_cardLine: "#ECECF0", custom_cardLineStrong: "#DEDEE4",
   custom_bar: "#F6F6F8", custom_barLine: "#ECECF0",
-  custom_quizGlassFrom: "#FFFFFF", custom_quizGlassTo: "#ECEEF3", custom_quizGloss: "rgba(255,255,255,0.85)", custom_quizRim: "#FFFFFF",
-  custom_quizShadow: "rgba(16,24,40,0.10)", custom_quizHalo: "rgba(255,255,255,0.78)", custom_quizHaloLine: "rgba(16,24,40,0.06)",
+  custom_quizGlassFrom: "rgba(255,255,255,0.50)", custom_quizGlassTo: "rgba(255,255,255,0.16)", custom_quizGloss: "rgba(255,255,255,0.70)", custom_quizRim: "#FFFFFF",
+  custom_quizShadow: "rgba(120,20,50,0.16)", custom_quizHalo: "rgba(255,255,255,0.78)", custom_quizHaloLine: "rgba(16,24,40,0.06)",
+  // The Quiz card's glass (9 Dec 2026): a soft rose-to-royal backdrop with three colour orbs (ruby, royal, teal) seen through
+  // a frosted white pane, so the glass reads as glass on the white screen.
+  custom_quizBase: "#F3E6EE", custom_quizBackFrom: "#FFCCD8", custom_quizBackTo: "#C9D6FF", custom_quizOrbRuby: "rgba(225,29,72,0.42)", custom_quizOrbRoyal: "rgba(47,86,224,0.40)", custom_quizOrbTeal: "rgba(20,184,166,0.34)",
   custom_eyebrow: "#74747E", custom_dim: "#A6A6AE", custom_softText: "#3C3C44", custom_pastelInk: "#111114",
   custom_selectedOption: "#FFF4F5",
   custom_pick: "#16A34A", custom_pickLine: "#4ADE80", custom_pickWash: "#F2FBF5", custom_pickInk: "#15803D",
@@ -462,8 +469,6 @@ export const tabEdges = {
 export const seriesEdge = ["#FF2D4A", "#FFC857", "#FF7A93", "#FF2D4A"] as const;
 // The three colours that run round the streak flame and frame the Streak share picture: amber, flame, cream.
 export const fireEdge = ["#FFC233", "#FF5A1F", "#FFF1D6", "#FFC233"] as const;
-// Five colours that run round the blood-red "Analysis" button on the series day cards: ruby, gold, white, rose, flame.
-export const bloodEdge = ["#FF2D4A", "#FFC857", "#FFFFFF", "#FF7A93", "#FF8A3D"] as const;
 // Five colours that run round Misfire's sky-blue "Naya mock banao": aqua, teal, white, light peach, gold.
 export const mockEdge = ["#5CE1E6", "#0FA3A3", "#FFFFFF", "#FFD3B6", "#FFC857"] as const;
 // Four colours that run round JEE Main's baby-pink "High chance questions": rose, blood red, white, light gold.

@@ -5,7 +5,7 @@ import uuid
 import requests
 import pytest
 
-BASE = os.environ.get("EXPO_PUBLIC_BACKEND_URL", "https://revise-offline--6pwtbzuy.preview.emergentagent.com").rstrip("/")
+BASE = os.environ.get("EXPO_PUBLIC_BACKEND_URL", "https://jeelive-dev--6bk47955.preview.emergentagent.com").rstrip("/")
 
 
 class TestLegalBrand:

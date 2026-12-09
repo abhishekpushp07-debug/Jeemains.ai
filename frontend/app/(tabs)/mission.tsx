@@ -15,6 +15,7 @@ import { POINTS } from "@/src/mission/copy";
 import { ShareButton, useMissionShare } from "@/src/mission/ShareButton";
 import { ImpactPanel } from "@/src/mission/ImpactPanel";
 import { useMissionStats } from "@/src/mission/stats";
+import { FindFriendsCard } from "@/src/contacts/FindFriendsCard";
 
 export default function Mission() {
   const insets = useSafeAreaInsets();
@@ -44,6 +45,9 @@ export default function Mission() {
       </Press>
       {note ? <T testID="mission-share-note" w="semibold" size={12.5} color={colors.custom_softText} style={{ textAlign: "center" }}>{note}</T> : null}
     </View>
+
+    {/* Friends already on JEELIVE from the phone's contacts (Android and iPhone; hidden for guests, on the web and when the owner's switch is off). */}
+    <FindFriendsCard />
 
     <View style={{ gap: space.sm, marginTop: space.sm }}>
       <SectionLabel title="Poori baat" />

@@ -62,7 +62,7 @@ def test_iter50_legal_privacy_html_headers_and_content(api_client: requests.Sess
     # The preview's edge adds its own <script> to HTML it relays; our page itself must have none, so read it directly.
     html = requests.get("http://127.0.0.1:8001/api/legal/privacy", timeout=20).text
     assert "Abhishek@billpe.com" in html
-    assert html.count("data-testid=\"public-privacy-heading-") == 8
+    assert html.count("data-testid=\"public-privacy-heading-") == 9  # 8 Dec 2026: + Contacts ("Dost dhundo")
     assert "<script" not in html.lower()
     assert "<form" not in html.lower()
 
@@ -82,9 +82,9 @@ def test_iter50_legal_information_json_shape(api_client: requests.Session):
     response = api_client.get(f"{BASE_URL}/api/legal/information", timeout=20)
     assert response.status_code == 200
     payload = response.json()
-    assert payload.get("version") == "2026-11-30"  # 30 Nov 2026: the mobile number the app's server keeps (student_numbers.py)
+    assert payload.get("version") == "2026-12-08"  # 8 Dec 2026: Contacts ("Dost dhundo") section added (contacts.py)
     assert payload.get("supportEmail") == "Abhishek@billpe.com"
-    assert isinstance(payload.get("sections"), list) and len(payload["sections"]) == 8
+    assert isinstance(payload.get("sections"), list) and len(payload["sections"]) == 9
     deletion = payload.get("deletion") or {}
     assert deletion.get("enabled") is True
     assert deletion.get("mode") == "pin_confirmed_request"

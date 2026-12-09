@@ -36,10 +36,15 @@ export function QuizDoor() {
   return <View style={styles.wrap}>
     <Press testID="entry-quiz" onPress={play} disabled={busy} accessibilityRole="button" scaleTo={0.96} style={[styles.press, !ready && !wanted && styles.waiting]}
       accessibilityLabel="Quiz. Challenge yourself in a pen-down fight of Physics, Chemistry and Mathematics concepts. No pen, only brain. Bina sign-in ke khelo.">
-      {/* One frosted glass card (the owner, 9 Dec 2026, after the LiquidGlass look): a white rim, a soft light on its upper
+      {/* One frosted glass card (the owner, 9 Dec 2026, after the LiquidGlass look): colour behind a frosted pane, a white rim, a soft light on its upper
           half and a wide soft shadow under it. The shadow is on the key itself, whose base is solid (no dark patch through
           the glass on Android); the glass layers are drawn on top and never take a tap. */}
       <View testID="entry-quiz-card" style={styles.glass}>
+        {/* What the glass is seen against: the brand's rose-to-royal wash and three soft colour orbs. */}
+        <LinearGradient pointerEvents="none" colors={[colors.custom_quizBackFrom, colors.custom_quizBackTo]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+        <View pointerEvents="none" style={[styles.orb, styles.orbRuby]} />
+        <View pointerEvents="none" style={[styles.orb, styles.orbRoyal]} />
+        <View pointerEvents="none" style={[styles.orb, styles.orbTeal]} />
         <LinearGradient pointerEvents="none" colors={[colors.custom_quizGlassFrom, colors.custom_quizGlassTo]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
         <LinearGradient pointerEvents="none" colors={[colors.custom_quizGloss, colors.custom_clear]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.gloss} />
         <View style={[styles.content, narrow && styles.contentNarrow]}>
@@ -67,11 +72,15 @@ export function QuizDoor() {
 const GLASS_RADIUS = 32;
 const styles = StyleSheet.create({
   wrap: { gap: space.sm },
-  press: { borderRadius: GLASS_RADIUS, backgroundColor: colors.custom_quizGlassTo, shadowColor: colors.custom_quizShadow, shadowOpacity: 1,
+  press: { borderRadius: GLASS_RADIUS, backgroundColor: colors.custom_quizBase, shadowColor: colors.custom_quizShadow, shadowOpacity: 1,
     shadowRadius: 24, shadowOffset: { width: 0, height: 12 }, elevation: 6 },
   waiting: { opacity: 0.55 }, // the session check is still running: a tap now plays the moment it ends
   glass: { borderRadius: GLASS_RADIUS, borderWidth: 1.5, borderColor: colors.custom_quizRim, overflow: "hidden" },
   gloss: { position: "absolute", top: 0, left: 0, right: 0, height: "55%" },
+  orb: { position: "absolute", width: 180, height: 180, borderRadius: 90 },
+  orbRuby: { top: -70, left: -50, backgroundColor: colors.custom_quizOrbRuby },
+  orbRoyal: { bottom: -80, right: -50, backgroundColor: colors.custom_quizOrbRoyal },
+  orbTeal: { top: 30, right: -90, width: 150, height: 150, borderRadius: 75, backgroundColor: colors.custom_quizOrbTeal },
   content: { alignItems: "center", gap: space.md, padding: space.lg + 2 },
   contentNarrow: { padding: space.md + 2 },
   halo: { padding: 6, borderRadius: radius.lg + 6, borderWidth: 1, borderColor: colors.custom_quizHaloLine, backgroundColor: colors.custom_quizHalo },

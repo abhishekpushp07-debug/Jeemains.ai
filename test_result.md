@@ -1578,3 +1578,23 @@ iteration167_shift_tile:
 - Arena suites moved from the arena PIN form to the website sign-in: rf_guest_arena_check, t1_arena_gate_check, arena_direct_play_check, t1_arena_devices_check, shine_helpers.sign_in (arena), offline_rapid_check (arena entry). Gate (tests/regress_all.sh) now also runs the backend website test and rf_website_check 390/340/1280.
 - Not covered: the live return address (only after Publish), real Safari/iPhone, the website's 429 page (asked of the website).
 - 8 Dec, after the independent QA (iteration 195) fixes: full gate tests/regress_all.sh 103 suites, every one exit 0, 0 FAIL lines (390 and 340; plus the website suites at 1280). Includes backend test_rf_website 11/11, test_rf_website_edges_public 29/29, rf_website_check 23/23 x3 widths, t1_rf_website_edges_ui parts, all earlier suites.
+
+## 9 Dec 2026 (fork) — owner's phone screenshots: four small pockets
+fork_env_fix: "Fresh fork: Metro cache held the OLD preview URL (revise-offline--...), so every browser login failed with CORS. Moved frontend/.metro-cache to /tmp (not deleted) and restarted expo. No app code involved."
+pockets_9dec_b:
+  - task: "AITS Analysis button as small ruby glass pill"
+    file: "frontend/src/components/series/AnalysisButton.tsx, frontend/src/theme.ts"
+    change: "Translucent ruby tones, white/rose rim (ring 1.5), high white gloss, radius 22; maxHeight 52 (60 for Today card) as last guard against the Android growth (root cause fix in src/analysis/Shine.tsx already present). Unused bloodEdge removed."
+    needs_retesting: true
+  - task: "Sign-in Quiz glass card visible as glass"
+    file: "frontend/src/components/auth/QuizDoor.tsx, theme.ts"
+    change: "Rose->royal backdrop + ruby/royal/teal orbs behind a frosted translucent white pane, white rim, gloss, shadow. Dock, diamond, QUIZ, teal tab unchanged."
+    needs_retesting: true
+  - task: "Get Ready Solution card colours"
+    file: "frontend/src/solution/SolutionChoice.tsx"
+    change: "Owner: card teal (as before), the choice row royal blue, the switch track baby pink, knob white."
+    needs_retesting: true
+  - task: "Typed options two to a row in the test player"
+    file: "frontend/app/attempt/[id].tsx"
+    change: "Typed (non-piece, non-integer, non-tile) options: if every option text <= 24 chars, options wrap two per row (width (column-10)/2), testID player-option-list. Cut-piece questions already had A B / C D (src/components/Pieces.tsx)."
+    needs_retesting: true

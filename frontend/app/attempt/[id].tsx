@@ -37,6 +37,9 @@ const ZOOM = [1, 1.2, 1.4];
 const has = (v: any) => String(v?.value ?? "").trim() !== "";
 // Tablets: a centred reading column; wide screens (landscape tablets) add an always-open palette panel.
 const TABLET = 600, WIDE = 900, COLUMN = 760, SIDE = 360;
+// An option shares its row with the next one only if it is short (<= 24 characters as typed) and its longest word (maths
+// commands and braces left out) is <= 9 letters, so even at 340 wide no word spills out of a half-width card.
+const fitsHalf = (t: string) => t.length <= 24 && Math.max(...t.replace(/\\[a-zA-Z]+|[{}^_$]/g, " ").split(/\s+/).map(w => w.length)) <= 9;
 
 /** Where Leave / Back go when the paper was opened straight (a link, a web reload, a notification) and there is no
  *  screen behind it: a Score 200 paper to its track (the website names them s200-bl-…, s200w-wf-…), an "Aage ke AITS"
@@ -203,6 +206,11 @@ export default function Player() {
   const sourceHint = Object.keys(typed).length ? "Read the options in the picture above. Options the picture does not show are typed below."
     : `Read options ${labelOf(optionKeys[0] || "A")}–${labelOf(optionKeys[optionKeys.length - 1] || "D")} in the picture above, then tap the matching ${labels ? "number" : "letter"}.`;
 
+  // Typed options (no cut pieces): when every option is short (a number, a fraction, a word or two), they go two to a
+  // row during the test (A B / C D), so the question and all four options fit on the screen (owner, 9 Dec 2026).
+  const optionEntries = Object.entries(q.options || {});
+  const optionText = (k: string, label: any) => source ? typed[k] || `Option ${labelOf(k)} (as shown above)` : String(label).startsWith("See original") ? `Option ${k} (see image)` : String(label);
+  const typedPairs = !pieces && q.type !== "integer" && !optionTiles && optionEntries.length >= 2 && optionEntries.every(([k, label]) => fitsHalf(optionText(k, label)));
   const exitSheet = (
     <DSheet visible={sheet === "exit"} onClose={() => setSheet(null)} testID="player-exit-sheet" title="Leave this attempt?">
       <T size={13} color={colors.muted}>Nothing is submitted. {a.deadline ? "The timer keeps running while you’re away. " : ""}Resume this exact attempt anytime from My Tests.{counts.pending ? " Pending drafts stay on this phone." : ""}</T>
@@ -311,18 +319,18 @@ export default function Player() {
             })}
           </View>
         ) : (
-          <View style={{ gap: 10 }}>
-            {Object.entries(q.options || {}).map(([k, label]) => {
+          <View testID="player-option-list" style={[{ gap: 10 }, typedPairs && styles.optionPairs]}>
+            {optionEntries.map(([k, label]) => {
               const sel = cur.value === k;
-              const text = source ? typed[k] || `Option ${labelOf(k)} (as shown above)` : String(label).startsWith("See original") ? `Option ${k} (see image)` : String(label);
+              const text = optionText(k, label);
               return (
                 <Press key={k} testID={`player-option-${k}`} disabled={answerOff} onPress={() => pick(k)} accessibilityLabel={`Option ${labelOf(k)}${sel ? ", selected" : ""}`} accessibilityState={{ selected: sel }} scaleTo={0.985}
-                  style={[styles.option, sel && styles.optionOn]}>
+                  style={[styles.option, typedPairs && { width: (column - 10) / 2, gap: 10, paddingHorizontal: space.md }, sel && styles.optionOn, sel && typedPairs && { paddingHorizontal: space.md - 0.5 }]}>
                   <View style={[styles.letter, sel && styles.letterOn]}>
                     <T w="heavy" size={13} color={sel ? colors.onSuccess : colors.custom_softText}>{labelOf(k)}</T>
                   </View>
                   {source && typed[k] ? <View style={{ flex: 1 }}><MathText testID={`player-option-math-${k}`} size={Math.round(15 * scale)} text={typed[k]} /></View>
-                    : <T size={Math.round(15 * scale)} w={sel ? "heavy" : "medium"} style={{ flex: 1 }} color={sel ? colors.onSurface : colors.custom_softText}>{text}</T>}
+                    : <T size={Math.round(15 * scale)} w={sel ? "heavy" : "medium"} style={{ flex: 1, minWidth: 0 }} color={sel ? colors.onSurface : colors.custom_softText}>{text}</T>}
                   {sel ? <View style={styles.check}><Icon name="check" size={14} color={colors.onSuccess} /></View> : null}
                 </Press>
               );
@@ -474,6 +482,7 @@ const styles = StyleSheet.create({
   tag: { height: 22, paddingHorizontal: 10, borderRadius: 11, backgroundColor: colors.custom_cardRaised, borderWidth: 1, borderColor: colors.custom_cardLineStrong, justifyContent: "center" },
   question: { backgroundColor: colors.custom_card, borderRadius: 20, borderWidth: 1, borderColor: colors.custom_cardLine, padding: 18, gap: space.md },
   numeric: { height: 64, borderRadius: 16, borderWidth: 1.5, borderColor: colors.custom_cardLineStrong, backgroundColor: colors.custom_card, paddingHorizontal: space.lg, fontFamily: fonts.heavy, fontSize: 24, color: colors.onSurface },
+  optionPairs: { flexDirection: "row", flexWrap: "wrap" },
   option: { flexDirection: "row", alignItems: "center", gap: 14, minHeight: 60, paddingHorizontal: space.lg, paddingVertical: space.md, borderRadius: 16, borderWidth: 1.5, borderColor: colors.custom_cardLine, backgroundColor: colors.custom_card },
   // The student's choice: green, as the palette's "Answered" (no right/wrong is shown during a test).
   optionOn: { borderWidth: 2, borderColor: colors.custom_pickLine, backgroundColor: colors.custom_pickWash, paddingHorizontal: space.lg - 0.5 },

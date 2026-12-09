@@ -1,0 +1,42 @@
+{
+  "summary": "Contacts 'Dost dhundo' tested end to end. Backend: the existing contacts and CEO pytest suites pass 14/14. A new test file runs against the public URL: 8/8 pass using TEST A 9000004281 only. It covers doors closed with no pass and for guests, the state shape, validation (version 409, platform 422, empty batch or more than 500 = 422, bad pid 422), no batch without a yes (409), and the yes followed by a batch. The batch kept 2 of 5: TEST B's number given as '+91 90000 04282' plus '0' duplicate, a US number and an 1800 number were sent, only the 2 Indian mobiles were kept, and the saved name was tidied to 'TEST B'. TEST B was then found as a friend (pid P556E54B4) with no number in the answer. Stop wiped 2 and the state is back to empty. CEO door: 401/403 without a token or with a wrong one; with the CEO token the totals, rows (30 days), top and version c1 are correct, and top=201 gives 422. Privacy: the HTML and /api/legal/information both carry the contacts section, 9 sections and version 2026-12-08. Frontend: contacts_card_check.py passes 29/29 at both 390 and 340. A new t1_contacts_extra_check.py passes 16/16: the sheet's buttons can be reached at 340x720; after a yes with permission blocked the card shows 'Settings kholo'; 7 friends show as 5 plus 'Sab 7 dikhao'; long names do not overflow; all buttons are at least 44x44; 'Rehne do' sends nothing; a failed batch shows the error note; on web without the fake harness there is no card and no call; a guest sees no card. The account-deletion code (account_deletion.py:287) calls contacts.erase(db, uid, 'deleted'), which wipes number, name, hash and kid and keeps the rows. No deprecated Expo packages (expo-av, expo-barcode-scanner, expo-background-fetch) are used, and android.permission.WRITE_CONTACTS is blocked.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/rf/contacts/batch", "issue": "The daily cap is checked by reading the count and adding to it later, which is not atomic. Two batches sent at the same moment can both pass the check and go a little over 5,000 in a day. Also, every number upserted counts toward the cap, including ones already kept. That is harmless now because the client sends only changed contacts."},
+      {"endpoint": "GET /api/rf/contacts", "issue": "friends_found loads at most DAY_MOST*4 = 20,000 kept rows, but there is no cap on the total kept (5,000 a day with no end). A student with more than 20,000 kept contacts will silently miss some friends. Every GET (each time the Mission tab gets focus) also rebuilds the friends list, which can be heavy."},
+      {"endpoint": "GET /api/ceo/contacts", "issue": "Per-day 'stops' and totals 'students_stopped' count only action 'stop'. Erasures from account deletion (action 'deleted') appear in no column."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Second device after stop", "issue": "The fingerprints of what was sent are kept per device (jl_contacts_sent_<uid>). If the student stops on device B and says yes again on device A, A still holds its old fingerprints and sends nothing, so the server keeps 0 contacts and finds no friends. Suggestion: when the server answers kept==0 (or consent==null) on the state GET, clear the local sent set.", "affected_testIDs": ["contacts-yes", "contacts-card"]},
+      {"flow": "Return from phone Settings", "issue": "useFocusEffect re-reads the permission only when the tab gets focus, not when the app comes back to the foreground (there is no AppState listener). After 'Settings kholo' and granting the permission, the card keeps showing 'Settings kholo' and the weekly send does not start until the student switches tabs.", "affected_testIDs": ["contacts-access", "contacts-settings"]}
+    ],
+    "design_issues": [
+      {"screen": "Mission > Dost dhundo friends list at 340 px", "issues": ["The Add friend and Challenge pills take about half of each row. The saved name is cut to about 12 characters and the 'Rapid Fire: name · Level n' line loses the level. Consider a smaller pill or an icon-only Challenge at narrow widths."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_contacts_live_public.py", "/app/backend/tests/test_contacts.py", "/app/backend/tests/test_contacts_ceo.py", "/app/tests/contacts_card_check.py", "/app/tests/t1_contacts_extra_check.py", "/app/test_reports/pytest/contacts_live_public.xml"],
+  "action_items": [
+    "Optional: make the daily cap atomic, e.g. reserve the count with find_one_and_update $inc before writing and give back what was not used.",
+    "Optional: on the client, clear jl_contacts_sent_<uid> when the server says consent==null or kept==0, so a yes after a stop on another device sends everything again.",
+    "Optional: add an AppState 'active' listener in FindFriendsCard so the permission is checked again after returning from the phone's Settings.",
+    "Optional: count action 'deleted' in the CEO contacts stops/totals, or show it in its own column.",
+    "Optional: tighten friend-row pills at widths of 340 px or less."
+  ],
+  "critical_code_review_comments": [
+    "The AES key for contacts is derived from CEO_API_TOKEN. Rotating the CEO token makes every sealed number and name unreadable: opened() returns None, so saved_as and the CEO 'top' numbers become null. Friends are still found because the hash uses social's separate key. Document this or use a separate secret.",
+    "The ask counter jl_contacts_asks is shared by all accounts on the device and is never reset, even by stop.",
+    "contacts.erase is called in account deletion after rf_profiles is deleted. It wipes number, name, hash and kid, writes a 'deleted' consent row, and deletes no records. That matches the spec."
+  ],
+  "updated_files": ["/app/backend/tests/test_contacts_live_public.py (new)", "/app/tests/t1_contacts_extra_check.py (new)"],
+  "success_rate": {"backend": "100% (22/22)", "frontend": "100% (74/74)"},
+  "seed_data_creation": "TEST A (9000004281) only: consent rows plus 2 contact rows (TEST B's number and 9876500099), run twice. Both runs ended with stop, so the rows are wiped and kept, and the state is consent=null, kept=0. The day counter app_contact_days for TEST A was incremented by 4. Nothing was deleted. No friendship was created.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Live API contacts test: backend/tests/test_contacts_live_public.py. It signs in through /api/jl/auth/phone plus /api/rf/access with an X-JL-Sid and ends with stop. Use -n0 to see prints. The ingress adds 'no-store, no-cache, must-revalidate', so check that cache-control contains 'no-store' rather than testing for equality. UI extra suite: tests/t1_contacts_extra_check.py (reuses the harness/Server from contacts_card_check.py).",
+  "rca_of_issue": ""
+}

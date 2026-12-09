@@ -51,6 +51,7 @@ import sprints
 import stories
 import rf_numbers
 import contacts
+import contacts_ceo
 from arena_web import router as arena_web_router
 from branding import router as branding_router
 from cors_config import allowed_origins
@@ -147,6 +148,7 @@ api.include_router(question_tags.make_router(db, jl_proxy.client))
 api.include_router(push_devices.make_router(db))  # notifications: the phones that turned them on (Phase 2)
 api.include_router(stories.make_router(db))  # Home's Stories row: /api/app/stories + the owner's /api/owner/stories
 api.include_router(rf_numbers.make_router(db))  # Rapid Fire guests and players: owner page /api/owner/rapid + CEO /api/ceo/rapid/guests
+api.include_router(contacts_ceo.make_router(db))  # "Dost dhundo" for the CEO dashboard: GET /api/ceo/contacts (CEO bearer token)
 api.include_router(push_panel.make_router(db))  # notifications: the owner's page /api/owner/notify
 api.include_router(preview_shots.make_router())  # the owner's preview only: screenshots for the website (/api/preview/shots)
 app.include_router(api)

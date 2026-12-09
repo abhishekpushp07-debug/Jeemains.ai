@@ -1,7 +1,7 @@
 import asyncio, os, re, sys
 from playwright.async_api import async_playwright
 
-BASE = os.environ.get("EXPO_PUBLIC_BACKEND_URL", "https://revise-offline--6pwtbzuy.preview.emergentagent.com")
+BASE = os.environ.get("EXPO_PUBLIC_BACKEND_URL", "https://jeelive-dev--6bk47955.preview.emergentagent.com")
 ATTEMPT = "ae9dad9f-db19-4d00-b0c2-8910c7dab382"
 
 sys.path.insert(0, "/app/tests")

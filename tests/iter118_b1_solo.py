@@ -5,7 +5,7 @@ import asyncio, json, os, re, time
 from playwright.async_api import async_playwright
 
 STORAGE = "/tmp/iter116_storage_state.json"
-BASE = "https://revise-offline--6pwtbzuy.preview.emergentagent.com"
+BASE = "https://jeelive-dev--6bk47955.preview.emergentagent.com"
 ART = "/app/test_reports/artifacts_iter118"
 os.makedirs(ART, exist_ok=True)
 
