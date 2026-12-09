@@ -58,7 +58,7 @@ const more = (subject, p, q) => `<section class="seo-section seo-more card"><h2>
 // pocket 8: under every solution, an email with the page filled in (the Contact page's address) and the page on how solutions are checked
 const report = (name, path) => '<p class="pyq-report">' + (CONTACT.email ? `<a href="mailto:${esc(CONTACT.email)}?subject=${encodeURIComponent(`Mistake: ${name}`)}&amp;body=${encodeURIComponent(`Page: ${ORIGIN}${path}\n\nWhat looks wrong:\n`)}" data-testid="pyq-report-mistake">Report a mistake</a> · ` : '')
   + '<a href="/how-we-check" data-testid="pyq-how-we-check">How we check solutions</a></p>';
-const org = {'@type': 'Organization', name: 'JEELIVE.AI', url: ORIGIN + '/'};
+const org = {'@type': 'Organization', name: 'NeetLive.ai', url: ORIGIN + '/'};
 
 function questionPage(p, q, prev, next) {
   const name = `${p.name}, Question ${q.n}`;
@@ -97,7 +97,7 @@ function questionPage(p, q, prev, next) {
     acceptedAnswer: correct.length === 1 ? correct[0] : correct,
     ...(q.type === 'mcq' ? {suggestedAnswer: q.options.map((o, i) => ({'@type': 'Answer', position: i + 1, text: plain(o)})).filter((_, i) => !q.answer.includes(LETTERS[i]))} : {})};
   return {path: qPath(p, q.n), kind: 'question', crumbs, inner,
-    title: `JEE Main ${p.date} Shift ${p.shift} Q${q.n} ${q.subject} Solution | JEELIVE.AI`,
+    title: `JEE Main ${p.date} Shift ${p.shift} Q${q.n} ${q.subject} Solution | NeetLive.ai`,
     description: cut(`${q.subject}: ${text}`, 120) + ' Answer and step-by-step solution, free.',
     ld: [{'@context': 'https://schema.org/', '@type': 'Quiz', name: `${name} (${q.subject})`, about: {'@type': 'Thing', name: q.chapter || q.subject},
       educationalAlignment: [{'@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: q.subject}], educationalLevel: 'JEE Main',
@@ -115,7 +115,7 @@ function paperPage(p) {
     + `<p>${esc(`${p.questions.length} of the paper's ${p.total} questions are here with their full text, the answer key and a step-by-step solution. More appear as each one is checked.`)}</p>`
     + `<div class="seo-cta">${a('/exams/jee-main/pyq', 'Sit this paper as a timed test', 'jeelive-button btn btn-primary')}`
     + `<a class="gd-go" href="/login?next=${encodeURIComponent(paperPath(p))}" data-pyq-pdf="1" data-testid="pyq-pdf">Save as PDF (free sign-in)</a></div></header>` + lists + key + more(null, null);
-  return {path: paperPath(p), kind: 'paper', crumbs, inner, title: `JEE Main ${p.date} Shift ${p.shift} Paper with Solutions | JEELIVE.AI`,
+  return {path: paperPath(p), kind: 'paper', crumbs, inner, title: `JEE Main ${p.date} Shift ${p.shift} Paper with Solutions | NeetLive.ai`,
     description: `JEE Main ${p.date} Shift ${p.shift}: ${p.questions.length} questions with the answer key and step-by-step solutions, free.`,
     ld: [{'@context': 'https://schema.org', '@type': 'ItemList', name: `${p.name} questions`, itemListElement: p.questions.map((q, i) => ({'@type': 'ListItem', position: i + 1, url: ORIGIN + qPath(p, q.n), name: `Question ${q.n} (${q.subject})`}))}]};
 }
@@ -125,7 +125,7 @@ function yearPage(year, papers) {
   const inner = crumbsOf(crumbs) + `<header class="seo-hero"><span class="eyebrow">JEE MAIN · PREVIOUS YEAR PAPERS</span><h1>${esc(`JEE Main ${year} PYQ papers, shift-wise, with solutions`)}</h1>`
     + `<p>${esc(`Every JEE Main ${year} shift on JEELIVE.AI with its questions, answer keys and step-by-step solutions.`)}</p></header>`
     + `<section class="seo-section card"><h2>${esc(`JEE Main ${year} papers (${papers.length})`)}</h2><ul class="seo-list">${papers.map(p => `<li>${a(paperPath(p), esc(p.name))}<em> — ${p.ready} questions with solutions</em></li>`).join('')}</ul></section>` + more(null, null);
-  return {path: yearPath(year), kind: 'year', crumbs, inner, title: `JEE Main ${year} PYQ Papers with Solutions, Shift-wise | JEELIVE.AI`,
+  return {path: yearPath(year), kind: 'year', crumbs, inner, title: `JEE Main ${year} PYQ Papers with Solutions, Shift-wise | NeetLive.ai`,
     description: `All JEE Main ${year} shifts: questions with the answer key and step-by-step solutions, free on JEELIVE.AI.`,
     ld: [{'@context': 'https://schema.org', '@type': 'ItemList', name: `JEE Main ${year} papers`, itemListElement: papers.map((p, i) => ({'@type': 'ListItem', position: i + 1, url: ORIGIN + paperPath(p), name: p.name}))}]};
 }
@@ -156,7 +156,7 @@ function subjectPage(s) {
   const inner = crumbsOf(crumbs) + `<header class="seo-hero"><span class="eyebrow">${esc(`JEE MAIN PYQ · ${s.subject.toUpperCase()} · CHAPTER-WISE`)}</span><h1>${esc(`JEE Main ${s.subject} PYQ, chapter-wise, with solutions`)}</h1>`
     + `<p>${esc(`${live.length} ${s.subject} ${live.length === 1 ? 'chapter' : 'chapters'} with JEE Main previous year questions, each with the answer key and a step-by-step solution. Free, no sign-in.`)}</p>`
     + `<div class="seo-cta">${a(`/jee-main/chapter-wise/${s.slug}`, esc(`${s.subject} chapter-wise tests`), 'jeelive-button btn btn-primary')}</div></header>` + table + more(s.subject, null);
-  return {path: subjectPath(s.slug), kind: 'subject', crumbs, inner, title: `JEE Main ${s.subject} PYQ Chapter-wise with Solutions | JEELIVE.AI`,
+  return {path: subjectPath(s.slug), kind: 'subject', crumbs, inner, title: `JEE Main ${s.subject} PYQ Chapter-wise with Solutions | NeetLive.ai`,
     description: cut(`JEE Main ${s.subject} previous year questions, chapter-wise: ${live.map(c => c.name).join(', ')}. Answer key and step-by-step solutions, free.`, 155),
     ld: [{'@context': 'https://schema.org', '@type': 'ItemList', name: `JEE Main ${s.subject} PYQ chapters`, itemListElement: live.map((c, i) => ({'@type': 'ListItem', position: i + 1, url: ORIGIN + chapterPath(s.slug, c.slug), name: c.name}))}]};
 }
@@ -176,7 +176,7 @@ function chapterPage(s, c) {
     + `<div class="seo-cta">${a(`/jee-main/chapter-wise/${s.slug}`, esc(`${s.subject} chapter-wise tests`), 'jeelive-button btn btn-primary')}</div></header>` + list + weight
     + (others.length ? `<section class="seo-section card"><h2>${esc(`More ${s.subject} chapters`)}</h2><ul class="seo-hubs">${others.map(x => `<li>${a(chapterPath(s.slug, x.slug), esc(x.name))}</li>`).join('')}</ul></section>` : '')
     + more(s.subject, null);
-  return {path: chapterPath(s.slug, c.slug), kind: 'chapter', crumbs, inner, title: `${c.name} JEE Main PYQ with Solutions (${s.subject}) | JEELIVE.AI`,
+  return {path: chapterPath(s.slug, c.slug), kind: 'chapter', crumbs, inner, title: `${c.name} JEE Main PYQ with Solutions (${s.subject}) | NeetLive.ai`,
     description: cut(`${c.name} (${s.subject}): ${c.questions.length} JEE Main previous year questions with the answer key and step-by-step solutions, free.`, 155),
     ld: [{'@context': 'https://schema.org', '@type': 'ItemList', name: `${c.name} JEE Main PYQ`, itemListElement: c.questions.map((q, i) => ({'@type': 'ListItem', position: i + 1, url: ORIGIN + `/jee-main/pyq/${q.paper}/q${q.n}`, name: `${q.date} Shift ${q.shift}, Question ${q.n}`}))}]};
 }

@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from .auth import owner
 from .db import attempts, now
 from . import levels as LV, matched_publish as MP, test_accounts
+from .machine import cron_runs
 
 router = APIRouter(prefix='/api/admin/final-check', tags=['Final check (read only)'])
 CONTRACTS = {'final_check.final_check': ('owner_only_read_only_checklist_no_secret_values', 'normal', 'read')}
@@ -21,6 +22,13 @@ def file_line(f):
     return (f.get('filename') or 'file') if f else 'nahi lagi'
 
 
+def cron_line(c):
+    ran = 'abhi tak nahi chali' if c['minutes_ago'] is None else f"{c['minutes_ago']} min pehle chali"
+    fail = f" · aakhri baar fail {int((now() - c['failed_at']) // 60)} min pehle ({c['error']})" if c['failed'] else ''
+    ix = c['indexnow']
+    return f"Jaanch: {ran}{fail} · IndexNow: {ix['status']}" + (f" ({ix['minutes_ago']} min pehle)" if ix['minutes_ago'] is not None else '')
+
+
 @router.get('')
 async def final_check(u=Depends(owner)):
     lv, students = await LV.view(), await MP.owner_view(u)
@@ -33,6 +41,7 @@ async def final_check(u=Depends(owner)):
     live = sum(1 for s in students['shifts'] if s['published'])
     mocks = sum(1 for m in students['mocks'] if m.get('published'))
     keys = [(label, len(os.environ.get(k, '')) >= 24) for k, label in SECRETS]
+    cron = await cron_runs(now())
 
     def switch(key):
         h = homes.get(key) or {}
@@ -56,6 +65,7 @@ async def final_check(u=Depends(owner)):
              f"2027 Jan Attempt: {shift.get('papers', 0)} Live paper · bina level sheet {shift.get('no_sheet', 0)} · level switch {'On' if shift.get('on') else 'Off'}", '/super-admin/levels'),
         step('matched', 'Matched › Students tak: jaanch ki mez → "Publish" → shift ka paper → mock', live > 0,
              f"Students tak {live} shift · {mocks} mock · Home card {students['card']}", '/super-admin/matched?tab=students'),
+        step('cron', 'Scheduled jaanch (har 15 min) aur IndexNow (har ghante): aakhri baar', cron['last_run'] and not cron['late'] and not cron['failed'], cron_line(cron)),
         step('secrets', 'Gupt pehchaan (Secrets mein, live par dono taraf)', all(ok for _, ok in keys), ' · '.join(f"{label}: {'set' if ok else 'nahi'}" for label, ok in keys)),
         step('deploy', '"deploy"', False, 'Deploy sirf aapke "deploy" likhne par. Usse pehle Emergent support ki likhit pushti: deploy ke baad live usi database se juda rahe jisse aaj juda hai.',
              state='wait'),

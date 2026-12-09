@@ -1,0 +1,25 @@
+{
+  "summary": "Phase 11 (G2 part 1: logo, icons, titles): JRN-112..121 all PASS on fresh independent runs. JRN-112/113/114 + Q-28: a new p11_boxes bridge walk (/root/p2/p11_t.json, 32 views) compared with p11_before.json shows 0 px header change on all 32 views. The logo box changed only at 340 px signed out (landing + owner-login, light + dark): 96 -> 120 wide (x/y/h the same). There is no sideways scroll anywhere. The logo is /brand/neetlive-logo-wide-light.webp on light and -dark.webp on dark, with alt 'NeetLive.ai', on every view including TEST-student Home and Super Admin. One view differed: super_admin 1440 light first-content height 1809 -> 1880 and testids 72 -> 73. This is the known late-card flip (before.json already shows 72/73 and 1809/1880-type swings across views); the header is 0 px. My own preview Playwright check (tests/t1_p11_checks.py) covered landing 340/390/1440 light/dark at DPR 1 and 2: all PASS. It used object-fit: contain with natural size 480x136. The theme toggle flips light.webp -> dark.webp. /owner-login, then a real staff sign-in, then /super-admin shows the same logo, title 'Master · Super Admin · NeetLive.ai' and 0 service-worker registrations. JRN-115/116: preview root HTML has title 'NeetLive.ai — Free NEET UG mock tests', the NEET description, theme-color #0B122B, og:title, og:site_name, og:image and twitter:image = /brand/neetlive-social-1200x630.png, icon links .ico 48 + png 16/32/48, apple-touch 180 and the manifest link. /manifest.json gives NeetLive.ai / NeetLive / #0B122B, and the icons 192, 512 and maskable 512 all return 200 image/png. Social png 200 (133 KB). JRN-117: rg over src, scripts, public/index.html and backend/tejas finds 0 hits. A fresh `yarn build` (15 prerender pages) has 0 hits in all of build/. There is no service-worker.js and no serviceWorker string in build. The build index has 1 of each og tag (og:url appears twice only in grep counts of two different files: index + about, each has 1), og:image absolute on the own origin, and 0 data-static-og left. JRN-118: footer-copyright reads '© 2026 NeetLive.ai' (390 light and dark). COPY_LEDGER.csv has 123 rows plus a header, with Phase 31 rows such as AppleRapidDialog and the ReportActions filename. JRN-119: Sheet.new() page has 1 image; the PDF header render shows the NeetLive logo + '| ANALYSIS REPORT'; share_png shows the NeetLive logo on the dark card. Suites: analysis_iso195 62/62 and attempt_pdf_iso265 21/0. JRN-120/121: testid counts are equal to before on 31/32 views, and the one difference is the known Super Admin 72/73 flip. Header shots at DPR 1 and 2 (/root/p2/p11_t1_shots) are crisp. First-load brand bytes at 390 light are 17.5 KB (17912 B, only the light webp). Regression: guides_iso 49/0; guides_g1 runner 42 PASS lines, 0 FAIL (its TOTAL line prints 40, a counter quirk of the script, not a failure); frontend jest 6/6 (3 suites); owner openapi 480 paths / 522 ops (signed-out 401); health 200. Auth/CORS: login httpOnly cookie, exact-origin ACAO + credentials, no ACAO for a foreign origin.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Header logo / PDF / share card", "issues": ["Logo artwork wordmark reads 'Neetlive.ai' (lowercase l) while alt/title/footer use 'NeetLive.ai' — owner asset decision, not a code bug"]},
+      {"screen": "Share picture (share_png)", "issues": ["Bottom 'Free mock tests + poora analysis: <host>' line is clipped at the right edge with the long preview host name (would fit a short production domain; likely pre-existing, outside Phase 11 scope)"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/t1_p11_checks.py", "/root/p2/p11_t.json", "/root/p2/p11_t1_shots"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "guides_g1 UI walk (tests/ui_guides_g1.py) prints 42 PASS lines but TOTAL PASS 40 — counter misses the 2 'no horizontal overflow' checks; cosmetic test-script issue",
+    "share_png footer text has no width fit/ellipsis for long hosts (consider shrinking font or truncating) — Phase 12+ candidate",
+    "Expected leftovers confirmed: nav 'JEE Main 2027' and in-page JEE / JEELIVE.AI sentences (Phase 31), jeelive-theme localStorage key, theme.js runtime theme-color (Phase 12)"
+  ],
+  "updated_files": ["/app/backend/tests/t1_p11_checks.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None in real DB. Bridge/isolated suites used disposable DBs (dropped by themselves). Ran one real staff sign-in (no wrong attempts) and logged out.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Phase 11 verified by iteration_358. p11_boxes walk via solo.sh+bridge_run.sh takes ~150 s; compare /root/p2/p11_t.json vs p11_before.json (boxes dict keyed view names). tests/t1_p11_checks.py does the preview checks and owner openapi count without printing secrets and without wrong-password attempts. A fresh yarn build was run at ~16:15 UTC (build/ updated)."
+}

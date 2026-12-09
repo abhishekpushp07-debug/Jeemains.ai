@@ -16,6 +16,7 @@ const BUILD = path.join(__dirname, '..', 'build');
 const {withRoutePreload} = require('./route-preload');
 const {withEarlyReads} = require('./early-reads');
 const SEO = require('../src/seo/pages.json');
+const BRAND = require('../src/brand.json');
 const {SITE_ORIGIN} = require('../src/seo/origin');
 const HUBS = require('../src/seo/hubs.json');
 const GUIDE = require('../src/seo/guides.json');
@@ -122,7 +123,7 @@ function shell(p) {
   }
   if (p.faqs && p.faqs.length) h.push(`<section class="seo-section card"><h2>Frequently asked questions</h2>${p.faqs.map(([q, ans]) => `<div class="seo-faq"><h3>${esc(q)}</h3><p>${esc(ans)}</p></div>`).join('')}</section>`);
   h.push(`<section class="seo-section seo-more card"><h2>More free practice</h2>${hubs(p)}${badge}</section>`);
-  const logo = `<a class="logo simple-brand official-brand" href="/" aria-label="JEELIVE.AI home"><img class="official-logo seo-logo-l" src="/brand/jeelive-vector-light.svg" alt="JEELIVE.AI — Score 200+" width="1415" height="565"/><img class="official-logo seo-logo-d" src="/brand/jeelive-vector.svg" alt="" width="1415" height="565"/></a>`;
+  const logo = `<a class="logo simple-brand official-brand" href="/" aria-label="${esc(BRAND.name)} home"><img class="official-logo seo-logo-l" src="${BRAND.logoLight}" alt="${esc(BRAND.name)}" width="${BRAND.logoWidth}" height="${BRAND.logoHeight}"/><img class="official-logo seo-logo-d" src="${BRAND.logoDark}" alt="" width="${BRAND.logoWidth}" height="${BRAND.logoHeight}"/></a>`;
   return `<div id="seo-shell" data-seo-static="${esc(p.path)}"><header class="site-header simple-header"><div class="container header-inner">${logo}</div></header>`
     + `<main><div class="container page seo-page${p.class ? ' ' + esc(p.class) : ''}">${h.join('')}</div></main></div>`;
 }
@@ -153,7 +154,7 @@ const go = (l, i) => a(l.href, esc(l.text), 'gd-go' + (i ? '' : ' is-main'));
 const moreFree = `<section class="seo-section seo-more card"><h2>More free practice</h2><ul class="seo-hubs"><li>${a('/guides', 'All JEE Guides')}</li>`
   + `${PRACTICE.map(l => `<li>${a(l.href, esc(l.text))}</li>`).join('')}</ul>${badge}</section>`;
 const page = (path, body, cls = 'gd-page') => `<div id="seo-shell" data-seo-static="${esc(path)}"><header class="site-header simple-header"><div class="container header-inner">`
-  + `<a class="logo simple-brand official-brand" href="/" aria-label="JEELIVE.AI home"><img class="official-logo seo-logo-l" src="/brand/jeelive-vector-light.svg" alt="JEELIVE.AI — Score 200+" width="1415" height="565"/><img class="official-logo seo-logo-d" src="/brand/jeelive-vector.svg" alt="" width="1415" height="565"/></a>`
+  + `<a class="logo simple-brand official-brand" href="/" aria-label="${esc(BRAND.name)} home"><img class="official-logo seo-logo-l" src="${BRAND.logoLight}" alt="${esc(BRAND.name)}" width="${BRAND.logoWidth}" height="${BRAND.logoHeight}"/><img class="official-logo seo-logo-d" src="${BRAND.logoDark}" alt="" width="${BRAND.logoWidth}" height="${BRAND.logoHeight}"/></a>`
   + `</div></header><main><div class="container page seo-page ${cls}">${body}</div></main></div>`;
 
 function guideShell(p) {
@@ -233,7 +234,7 @@ function guidePages(items) {
 
 // replacements are passed as functions: an article text with "$&" or "$'" must not be read as a String.replace pattern
 function render(base, p, known) {
-  let html = base.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(p.title)}</title>`);
+  let html = base.replace(/\s*<meta [^>]*data-static-og[^>]*>/g, '').replace(/<title>[^<]*<\/title>/, () => `<title>${esc(p.title)}</title>`);  // the page's own og / twitter tags replace index.html's
   html = html.replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(p.description)}"/>`);
   html = html.replace('</head>', () => head(p) + (p.path === '/' ? guard(known) : '') + '</head>');
   if (p.render) return html.replace('<div id="root"></div>', () => `${p.render(p)}<div id="root"></div>`);

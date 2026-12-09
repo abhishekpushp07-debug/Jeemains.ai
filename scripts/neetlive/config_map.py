@@ -43,6 +43,8 @@ M = {
     'REACT_APP_PLAY_STORE_URL': ('Google Play app link (Phase 6, was JeeLive\'s app in code)', E, 'frontend/.env empty → App-first off, Play links inert'),
     'REACT_APP_RAPID_FIRE_ARENA_URL': ('Rapid Fire browser arena (Phase 6, was jeelive-mobile in code)', E, 'frontend/.env empty → Rapid Fire card hidden, marks inert, no preconnect'),
     'CACHE_PREFIX': ('names this site\'s shared-cache space (Phase 8)', N, 'backend/.env = nl; unset = JeeLive\'s jl'),
+    'INDEXNOW_KEY': ('NeetLive\'s own IndexNow key, public by design; its file is frontend/public/<key>.txt (Phase 9)', N, 'backend/.env = 32 hex from token_hex(16); empty → IndexNow sends nothing'),
+    'STORAGE_HEALTH_PATH': ('the Emergent storage health-check object (Phase 9)', N, 'backend/.env = neetlive/health/check.bin; unset = the same'),
     'STORAGE_ROOT': ('this site\'s own root folder in Emergent storage (Phase 8)', N, 'backend/.env = neetlive; unset = no root (JeeLive)'),
     'TEJAS_INLINE_JOBS': ('run jobs inside the API process', P, "as JeeLive (code default 'true')"),
     'TEJAS_OFFICE_RUNTIME_DIR': ('PDF/Office worker runtime dir', P, 'as JeeLive (code default path)'),

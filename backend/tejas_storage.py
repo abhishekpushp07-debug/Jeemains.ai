@@ -157,6 +157,9 @@ _quick = threading.local()
 STORAGE_ROOT = os.environ.get('STORAGE_ROOT', '').strip().strip('/')  # this site's own root in Emergent storage (NeetLive: neetlive); unset = none
 
 
+HEALTH_PATH = os.environ.get('STORAGE_HEALTH_PATH', '').strip() or 'neetlive/health/check.bin'  # the Emergent health check object
+
+
 def _rooted(path):
     return path if not STORAGE_ROOT or path.startswith(STORAGE_ROOT + '/') else f'{STORAGE_ROOT}/{path}'
 
@@ -757,8 +760,8 @@ def probe():
     t = time.time()
     _quick.on = True
     try:
-        request('PUT', 'jeelive/health/check.bin', payload, 'application/octet-stream'); w = time.time()
-        got = request('GET', 'jeelive/health/check.bin').content
+        request('PUT', HEALTH_PATH, payload, 'application/octet-stream'); w = time.time()
+        got = request('GET', HEALTH_PATH).content
         out['emergent'] = {'ok': got == payload, 'write_ms': round((w - t) * 1000), 'read_ms': round((time.time() - w) * 1000), 'error': '' if got == payload else 'Read back different bytes.'}
     except Exception as exc:  # noqa: BLE001
         out['emergent'] = {'ok': False, 'error': str(exc)[:240], 'took_ms': round((time.time() - t) * 1000)}

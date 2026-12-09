@@ -1,0 +1,40 @@
+{
+  "summary": "NeetLive Phase 13 (dark tokens + featured cards) independent check. JRN-129..135 all PASS. tokens_dark.py: diffs [] / bad 0; tokens.py (light): bad 0. I checked by hand every dark value in 06 §3 against app-theme.css :root.dark:not(.exam-light) and index.css :root.dark, recomputed 10 contrasts myself (they match TOKENS.md to 0.01), and checked the dark button gradient and glow. On the preview the theme toggle, theme-color, saved choice, reload and /owner-login all work. Featured card computed backgrounds are navy with the blue and pink glows in dark and keep the Phase 12 red-black in light. Bridge walk: 50 views match on header and logo boxes and testids, except a live-data change on super_admin and one below-the-fold Home 390 dark change (+36 px). The changed frontend files are only the 4 allowed ones. Jest 6/6. The pictures index has 25 dark views, each with a before picture.",
+  "jrn_results": {
+    "JRN-129": "PASS - tokens_dark.py 'diffs [] / index diffs [] / names lost [] / light changed [] / contrast below [] / bad 0'; tokens.py 'bad 0'. Hand check: --background 227 59% 11% (#0B122B), --card 227 51% 15% (#121A38), --card-alt/--surface-alt #1A2550, --ink/--text #E8EAF2 (228 28% 93%), --text-muted #A9B1C9 (225 23% 73%), --brand-text #F8C8DC, --ui-blue/--focus-ring #9DB4FF, --danger #FF7A85, --ui-green #34D399, --warning #FA771E; .dark .btn-primary linear-gradient(180deg,#2F5FE6,#1F48C9), border #1F48C9, glow 0 10px 22px -12px rgb(35 80 217/.55). On the preview the button computes to linear-gradient(rgb(47,95,230),rgb(31,72,201)) with an rgba(35,80,217,0.55) glow. index.css :root.dark matches the same HSL values.",
+    "JRN-130": "PASS - preview, signed out: the starting state is light with #FFFFFF. Clicking theme-toggle gives html.dark, meta #0B122B, localStorage jeelive-theme=dark and body rgb(11,18,43). After a reload, and on /owner-login, it is still dark. Toggling back on /owner-login gives light with #FFFFFF, and that persists after a reload.",
+    "JRN-131/132/133": "PASS - preview landing at 390: the dark .feature-dark.series-feature background is radial rgba(35,80,217,.45) at 100% 0% + radial rgba(248,200,220,.22) at 0% 100% + navy rgb(11,18,43), with the edge running #9DB4FF to #2350D9. In light it is the red-black rgba(226,20,42,.5) Phase 12 look. Bridge walk (/root/p2/p13_t.json vs p13_after.json): 22 featured cards read, and their background strings are identical to before in all views, light and dark (Home, result a2-feature, landing). In dark they start with the royal-blue .45 glow; in light they keep the red .5 glow. theme_color is #0B122B in all dark views and #FFFFFF in all light views. No view scrolls sideways. Pictures reviewed (home 390 dark/light, result 390 dark): navy cards with the blue glow; the expected FIX_LIST reds are still present.",
+    "JRN-134": "PASS - the TOKENS.md dark contrast table has 43 rows, all 'ok'. Lowest body pair: --warning on --card-alt 5.42 (need 4.5); muted-2 5.81 (need 3).",
+    "JRN-135": "PASS - frontend/src files newer than iteration_360: only app-theme.css, index.css, glow.css and lib/theme.js (same mtime 17:00). The public/brand files dated 16:53 are the logged Phase 11.1 follow-ups. The gate's Phase 13 block lists these files and the speed medians (all ≤ +2%). Frontend jest 6/6.",
+    "Pictures index": "PASS - phase13/index.csv has 25 rows, all dark, and all 25 after files and all 25 before files exist. Views: home, landing, owner_login, result, section_list, series_hub, super_admin."
+  },
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "index.html pre-JS script", "issues": ["Before JS runs, the inline script in public/index.html still paints dark visitors with the JeeLive ground #08080A, so there is a brief near-black flash before theme.js sets #0B122B. index.html was not an allowed file, but this item is not on FIX_LIST (the Phase 12 gate said 'for Phase 13'). Add it to FIX_LIST or allow index.html."]}
+    ]
+  },
+  "minor_observations": [
+    "Bridge walk, home__390__dark__x1: the first-content box is 36 px taller than in p13_after.json (1725 vs 1689). Testids are equal (52), the first screen is identical in the picture, and home 390 light did not change. The difference is below the fold, likely live/greeting content; colour tokens cannot change box sizes (inferred, not proven).",
+    "super_admin views: testids 72 vs 73 and height differences in both directions, from live machine data, as allowed in the brief.",
+    "The gate's JRN-134 line says the lowest pair is '--text-muted on --card-alt 6.6 : 1', but the table shows 6.89, and the lowest body pair is --warning on --card-alt at 5.42. A wording slip in the doc only.",
+    "p11_boxes.py stores featured-card backgrounds cut to 140 chars, so the pink 0.22 bottom-left glow is not in the JSON. I checked it on the preview with the full computed string instead."
+  ],
+  "test_report_links": ["/root/p2/p13_t.json", "/root/p2/p13_t/"],
+  "action_items": [
+    "Add the public/index.html inline pre-JS dark ground #08080A (should be #0B122B) to FIX_LIST, or fix it if index.html is allowed",
+    "Optional: correct the JRN-134 'lowest pair' wording in NEETLIVE_GATES.md"
+  ],
+  "critical_code_review_comments": [
+    "theme.js applyTheme always removes exam-light and sets inline html background from BROWSER_BAR, so it is the single source and is fine.",
+    "The .dark .feature-dark override only redefines --feature-bg and a few text tokens. Its inner --a-* analysis colours stay pink-red, which is already on FIX_LIST."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a", "frontend": "100%"},
+  "seed_data_creation": "None in the app DB. The bridge used a disposable DB (tejas_isolated_book170_7ed60648), which was dropped at the end. The preview test only set and removed localStorage.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Phase 13 verified. The baseline for the next phase is /root/p2/p13_t.json (or p13_after.json) plus the jpgs in /root/p2/p13_t. Known variances: Home greeting/below-fold content and super_admin live data. FIX_LIST Phase 13 lines list the hard-coded reds still present in dark."
+}

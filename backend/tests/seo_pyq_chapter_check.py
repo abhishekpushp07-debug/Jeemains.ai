@@ -59,7 +59,7 @@ check('built chapter page: H1, its 4 questions linked, the year row 2026 1 paper
       and all(f'href="/jee-main/pyq/2025-jan-22-shift-1/q{n}"' in cp for n in (1, 2, 3, 21)) and '<td>2026</td><td>1</td><td>5</td><td>5.0</td>' in cp
       and '20% of the Mathematics questions in these papers.' in cp)
 check('built chapter page: canonical, title and ItemList', f'<link rel="canonical" href="https://jeelive.ai{CH}"' in cp
-      and '<title>TEST Chapter A JEE Main PYQ with Solutions (Mathematics) | JEELIVE.AI</title>' in cp and '"@type":"ItemList"' in cp.replace(' ', ''))
+      and '<title>TEST Chapter A JEE Main PYQ with Solutions (Mathematics) | NeetLive.ai</title>' in cp and '"@type":"ItemList"' in cp.replace(' ', ''))
 check('no physics / chemistry / Chapter B pages built', not (BUILD / 'jee-main/pyq/physics.html').exists() and not (BUILD / 'jee-main/pyq/mathematics/test-chapter-b.html').exists())
 q1, q4 = page('/jee-main/pyq/2025-jan-22-shift-1/q1'), page('/jee-main/pyq/2025-jan-22-shift-1/q4')
 check('q1 links its chapter page (meta + Keep practising) and the subject page', q1.count(f'href="{CH}"') == 2 and f'href="{SUBJ}"' in q1)

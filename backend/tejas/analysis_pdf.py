@@ -1,10 +1,14 @@
 """Analysis report (A4 PDF) and the share image, drawn only from the analysis JSON: no question text, no phone number."""
-import html, io, re, textwrap
+import html, io, os, re, textwrap
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import fitz
 
 from . import site
+
+BRAND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'brand')
+REPORT_LOGO = os.path.join(BRAND_DIR, 'neetlive-logo-report.png')  # A4 report header, on white
+SHARE_LOGO = os.path.join(BRAND_DIR, 'neetlive-logo-share-dark.png')  # share picture, on the dark card
 
 IST = ZoneInfo('Asia/Kolkata')
 INK, MUTE, RED, GREEN, AMBER, BLUE, LINE, SOFT, WHITE = ((0.07, 0.07, 0.1), (0.42, 0.42, 0.48), (0.85, 0.07, 0.13), (0.1, 0.58, 0.36), (0.82, 0.55, 0.1),
@@ -70,7 +74,8 @@ class Sheet:
     def new(self):
         self.page = self.doc.new_page(width=595, height=842)
         self.box(0, 0, 595, 6, RED)
-        self.text((40, 30), 'JEELIVE.AI  |  ANALYSIS REPORT', 8, RED, True)
+        self.page.insert_image(fitz.Rect(40, 18, 82, 30), filename=REPORT_LOGO, keep_proportion=True)
+        self.text((88, 30), '|  ANALYSIS REPORT', 8, RED, True)
         self.text((40, 44), self.title[:95], 9, MUTE)
         self.y = 66
 
@@ -536,7 +541,9 @@ def share_png(an):
         line = Image.frombytes('RGBa', (pix.width, pix.height), pix.samples).convert('RGBA')
         img.paste(line, (int(xy[0]), int(xy[1])), line)
 
-    d.text((72, 80), 'JEELIVE.AI', font=font(44), fill='#FF6974')
+    logo = Image.open(SHARE_LOGO).convert('RGBA')
+    logo = logo.resize((round(logo.width * 56 / logo.height), 56), Image.LANCZOS)
+    img.paste(logo, (72, 78), logo)
     put((72, 150), ' · '.join(x for x in ((an.get('exam') or '').upper(), name) if x), 26, False, '#B0B0BF')
     y = 215
     for line in textwrap.wrap(plain(an.get('title') or 'Mock'), 30)[:3]:

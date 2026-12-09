@@ -54,3 +54,26 @@ Full list (37 suites, content kind → NeetLive phase): memory/neetlive/NEEDS_CO
 ## Phase 7 (recorded, no question)
 - IndexNow key file `frontend/public/a32d1aaef965f4a45233cd0c11928cf1.txt` (JeeLive's key-verification file) still served, by root ruling (Phase 9 replaces it); IndexNow itself sends nothing while INDEXNOW_SITE_URL is empty.
 - Rank / Dream / Mission with the app server Off: Rank tools and Dream show their calm empty state, Mission works without counts; no crash, no blank (preview walk 340/390/1440). A NeetLive app server (if any) is the owner's choice.
+
+## Phase 8 (recorded, no question)
+- Live-slot names: `CACHE_PREFIX` (nl), `STORAGE_ROOT` (neetlive); if NeetLive ever uses Supabase: `SUPABASE_BUCKET` is required and must be NeetLive's own.
+
+## Phase 9 (recorded, no question)
+- X · Live IndexNow: `INDEXNOW_SITE_URL` = the owner's own NeetLive domain (live slot) and `INDEXNOW_KEY` (live slot, same 32-hex value as preview or a new one with its file). Until both are set live, IndexNow sends nothing.
+- The production static host must also answer 404 for JeeLive's old key path (`/a32d1aaef965f4a45233cd0c11928cf1.txt`); the file is no longer in the build, so it can only appear as the app shell. Check after the first deploy.
+
+## Phase 10 · G1 closed — what only the owner can do on the live site (recorded, no question)
+- V · Live-slot values (Secrets screen, never in chat): JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, WEBHOOK_CRON_SECRET (new NeetLive values), CACHE_PREFIX=nl, STORAGE_ROOT=neetlive, INDEXNOW_KEY (the preview value or a new one with its file).
+- V · The NeetLive domain: FRONTEND_URL / CORS for live, then INDEXNOW_SITE_URL = that domain.
+- After the first deploy: check that /a32d1aaef965f4a45233cd0c11928cf1.txt and /downloads/… answer 404 on the live host (absent from the build, measured Phase 10).
+- Old preview secrets: deleted 9 Dec 2026 15:07 UTC; old values cannot be re-tested any more (by design).
+
+## Phase 11 (recorded, no question)
+- SVG logo: when the owner's vector arrives, add it to frontend/public/brand/ and change logoLight / logoDark in frontend/src/brand.json (one place).
+- Strapline under the logo: none for now.
+- Wording: title "NeetLive.ai — Free NEET UG mock tests" and the meta description are the plan's words; the owner may change them (pages.json site + home, public/index.html).
+- The logo artwork's wordmark reads 'Neetlive.ai' (small l), while the name in text is 'NeetLive.ai' (decision: app name neetlive.ai). Owner's asset; the vector / SVG version can settle the letter case.
+
+## Phase 11.1 (closed / recorded)
+- Closed: strapline = "Crack NEET with Live Power" (owner, 9 Dec); SVG logo = traced from the owner's master picture (his hand-written SVGs did not match it; comparison in docs/neetlive/brand/owner_2026-12-09/final/compare/).
+- Phase 84 (app team): convert docs/neetlive/brand/owner_2026-12-09/final/neetlive-mark.svg / neetlive-logo-wide.svg to an Android Vector Drawable (res/drawable/neetlive_logo.xml), not PNG (owner's instruction).

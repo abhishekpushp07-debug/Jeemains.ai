@@ -225,7 +225,7 @@ def test_cron_auth_before_parse_actual_app(monkeypatch):
     sec = 'TEST-cron137-' + uuid.uuid4().hex
     monkeypatch.setenv('WEBHOOK_CRON_SECRET', sec)
     ran = []
-    monkeypatch.setattr(JB, 'maintenance', lambda: ran.append(1) or asyncio.sleep(0))
+    monkeypatch.setattr(JB, 'maintenance', lambda *a: ran.append(1) or asyncio.sleep(0))
     A = {'authorization': 'Bearer ' + sec}
     async def go():
         before = await TDB.tejas_cron_runs.count_documents({}) if 'tejas_cron_runs' in await TDB.list_collection_names() else 0

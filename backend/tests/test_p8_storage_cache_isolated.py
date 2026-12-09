@@ -32,9 +32,11 @@ def test_preview_prefix_is_nl():
     assert dotenv_values(BACKEND / '.env').get('CACHE_PREFIX') == 'nl'
 
 
-def test_redis_black_hole_falls_back_fast():
+def test_redis_black_hole_falls_back_fast(monkeypatch):
     s = socket.socket(); s.bind(('127.0.0.1', 0)); s.listen(50)
     threading.Thread(target=lambda: [s.accept() for _ in iter(int, 1)], daemon=True).start()
+
+    monkeypatch.setattr(shared_cache, '_throwaway', lambda: False)
 
     async def go():
         shared_cache._redis.update(http=httpx.AsyncClient(), url=f'http://127.0.0.1:{s.getsockname()[1]}', paused_until=0.0)
@@ -53,7 +55,7 @@ def _start(**env):
     return p.returncode, [l for l in (p.stdout + p.stderr).splitlines() if l.strip() and 'Wildcard CORS' not in l]
 
 
-@pytest.mark.parametrize('bucket', ['', 'jeelive-jeelive-ai', 'jeelive-jeelive-emergent-host'])
+@pytest.mark.parametrize('bucket', ['', 'jeelive-jeelive-ai', 'jeelive-jeelive-emergent-host', 'jeelive-app-jeelive-ai', 'jeelive', 'jeelive-ai'])
 def test_supabase_needs_its_own_bucket(bucket):
     code, lines = _start(SUPABASE_URL='https://p8.supabase.test', SUPABASE_SECRET_KEY='k' * 40, SUPABASE_BUCKET=bucket)
     assert code != 0 and len(lines) == 1 and 'SUPABASE_BUCKET' in lines[0], lines[-3:]
@@ -86,3 +88,60 @@ def test_storage_root_once(monkeypatch):
     monkeypatch.setattr(store, 'STORAGE_ROOT', '')
     store.request('GET', 'jeelive/books/b1/x.png')
     assert seen[-1] == ('GET', 'jeelive/books/b1/x.png')   # JeeLive (no root) unchanged
+
+
+class FakeRedis:
+    """One shared Redis for two sites (JRN-87): a dict behind _command."""
+    def __init__(self): self.d, self.sets = {}, []
+    async def __call__(self, args):
+        if args[0] == 'SET':
+            self.sets.append(args[1]); self.d[args[1]] = args[2]; return 'OK'
+        return self.d.get(args[1])
+
+
+def _fresh():
+    shared_cache._mem.clear(); shared_cache._flight.clear()
+
+
+def test_keys_written_start_with_nl_and_two_dbs_never_meet(monkeypatch):
+    fake = FakeRedis()
+    monkeypatch.setattr(shared_cache, '_command', fake)
+    monkeypatch.setattr(shared_cache, '_throwaway', lambda: False)
+    monkeypatch.setenv('CACHE_PREFIX', 'nl')
+    loop = asyncio.new_event_loop()
+
+    async def read_as(db, value):
+        import tejas.db as D
+        monkeypatch.setattr(D, 'db', type('OneDb', (), {'name': db})()); _fresh()   # the space hashes MONGO_URL | db.name
+        out = await shared_cache.read('aits:series-sets', 60, lambda: asyncio.sleep(0, result=value))
+        await asyncio.sleep(0.05)
+        return out
+    a = loop.run_until_complete(read_as('tejas_isolated_p8_a', ['A']))
+    b = loop.run_until_complete(read_as('tejas_isolated_p8_b', ['B']))
+    a2 = loop.run_until_complete(read_as('tejas_isolated_p8_a', ['A-reloaded']))
+    print('SET_KEYS', [k.split(':')[0] + ':…:' + k.split(':', 2)[2] for k in fake.sets])
+    assert fake.sets and all(k.startswith('nl:') for k in fake.sets)
+    assert a == ['A'] and b == ['B'] and a2 == ['A']   # B never saw A's copy; A got its own copy back from the shared Redis
+    assert len({k.split(':')[1] for k in fake.sets}) == 2
+
+
+def test_public_reads_answer_with_redis_black_hole_p95(monkeypatch):
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); s.listen(50)
+    threading.Thread(target=lambda: [s.accept() for _ in iter(int, 1)], daemon=True).start()
+
+    monkeypatch.setattr(shared_cache, '_throwaway', lambda: False)
+
+    async def go():
+        shared_cache._redis.update(http=httpx.AsyncClient(), url=f'http://127.0.0.1:{s.getsockname()[1]}', paused_until=0.0)
+        added = []
+        for i in range(20):
+            _fresh(); t = time.monotonic()
+            v = await shared_cache.read(f'aits:series-sets-{i}', 60, lambda: asyncio.sleep(0, result=['public']))
+            added.append((time.monotonic() - t) * 1000)
+            assert v == ['public']
+        await shared_cache.close()
+        return sorted(added)
+    ms = asyncio.new_event_loop().run_until_complete(go())
+    p95 = ms[int(len(ms) * 0.95) - 1]
+    print('REDIS_BLACKHOLE_ADDED_MS p95', round(p95, 1), 'max', round(ms[-1], 1))
+    assert p95 <= 300

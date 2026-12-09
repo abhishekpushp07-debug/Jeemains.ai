@@ -174,9 +174,9 @@ async def main():
         from tejas import picture_proof as PP
         pyq_set = {'id': 'pyq_x', 'test_kind': 'pyq', 'master_pyq': False, 'questions': [{'id': 'q', 'number': 1,
                                                                                            'q_refs': [{'file_id': 'any', 'page': 1, 'rect': [0, 0, 1, 1], 'prerendered': True}], 's_refs': []}]}
-        n_calls = len(sb.calls); em_before = {k for k in H.STORE if not k.startswith('jeelive/health/')}
+        n_calls = len(sb.calls); em_before = {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))}
         r1 = await PP.prove(pyq_set); r2 = await PP.prove(pyq_set, full=True)
-        em_after = {k for k in H.STORE if not k.startswith('jeelive/health/')}
+        em_after = {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))}
         check('E5a. prove() on locked PYQ returns None and makes zero storage calls',
               r1 is None and r2 is None and len(sb.calls) == n_calls and em_after == em_before, (r1, r2, len(sb.calls) - n_calls))
 
@@ -205,12 +205,12 @@ async def main():
               all(c in (401, 403) for c in codes.values()), codes)
 
         # ---------- E7. A proof failure never rests Supabase, never writes to Emergent (beyond health).
-        emergent_before = {k for k in H.STORE if not k.startswith('jeelive/health/')}
+        emergent_before = {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))}
         bid7, m7, _ = await book(own, sec, 'noe7')
         sb.vanish = [f'/books/{bid7}/crops/']  # force proof failure
         await live(own, m7)
         mk7 = await BM.find_one({'_id': m7})
-        emergent_after = {k for k in H.STORE if not k.startswith('jeelive/health/')}
+        emergent_after = {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))}
         new_keys = emergent_after - emergent_before
         check('E7. after proof failure: Supabase not rested, 0 strikes, no new Emergent keys',
               is_draft(mk7) and S.supabase_on() and S.STATE['strikes'] == 0 and not new_keys,

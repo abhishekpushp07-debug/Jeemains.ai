@@ -9,6 +9,9 @@ import book_publishing_iso170 as B  # noqa: E402  (imports the harness first: is
 from book_publishing_iso170 import H, check, client, mkstaff  # noqa: E402
 import httpx  # noqa: E402
 from tejas import seo_indexnow as X  # noqa: E402
+from dotenv import dotenv_values  # noqa: E402
+KEY = os.environ.get('INDEXNOW_KEY') or dotenv_values('/app/backend/.env')['INDEXNOW_KEY']  # NeetLive Phase 9: the key is configuration
+os.environ['INDEXNOW_KEY'] = KEY
 
 REAL = httpx.AsyncClient
 WORLD = {'sitemap': '', 'sitemap_status': 200, 'answer': 202, 'posts': [], 'down': False}
@@ -39,8 +42,8 @@ async def main():
     own, _ = await mkstaff('owner', 'idx')
     rev, _ = await mkstaff('reviewer', 'idx')
     anon = client()
-    key_file = Path('/app/frontend/public') / f'{X.KEY}.txt'
-    check('the key is 32 hex and its file holds exactly the key', re.fullmatch(r'[0-9a-f]{32}', X.KEY) and key_file.read_text() == X.KEY)
+    key_file = Path('/app/frontend/public') / f'{KEY}.txt'
+    check('the key is 32 hex and its file holds exactly the key', re.fullmatch(r'[0-9a-f]{32}', KEY) and key_file.read_text() == KEY)
     check('signed out: 401', (await anon.get('/api/admin/seo/indexnow')).status_code == 401 and (await anon.post('/api/admin/seo/indexnow')).status_code == 401)
     check('reviewer: 403', (await rev.get('/api/admin/seo/indexnow')).status_code == 403 and (await rev.post('/api/admin/seo/indexnow')).status_code == 403)
 
@@ -64,8 +67,8 @@ async def main():
     WORLD['sitemap'] = sitemap(rows)
     r = (await own.post('/api/admin/seo/indexnow')).json()
     p = WORLD['posts'][-1] if WORLD['posts'] else {}
-    check('live: one POST with host, key, keyLocation', len(WORLD['posts']) == 1 and p.get('host') == 'jeelive.ai' and p.get('key') == X.KEY
-          and p.get('keyLocation') == f'https://jeelive.ai/{X.KEY}.txt', p)
+    check('live: one POST with host, key, keyLocation', len(WORLD['posts']) == 1 and p.get('host') == 'jeelive.ai' and p.get('key') == KEY
+          and p.get('keyLocation') == f'https://jeelive.ai/{KEY}.txt', p)
     check('live: only jeelive.ai addresses, &amp; unescaped', sorted(p.get('urlList', [])) == sorted(['https://jeelive.ai/', 'https://jeelive.ai/jee-main/pyq/2025-jan-22-shift-1/q1',
           'https://jeelive.ai/guides/a&b']), p.get('urlList'))
     check('live: reply says sent 3', r['last_sent'] == 3 and r['status'].startswith('Theek'), r)

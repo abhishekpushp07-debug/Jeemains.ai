@@ -1,0 +1,41 @@
+{
+  "summary": "Phase 8 (G1 part 4: storage and cache separation): every requested journey PASSES. JRN-82: storage_map.py regenerated STORAGE_MAP.md and printed 'calls other 68 / write 21 / read 31, modules 26, bypass 3, check 0', with 0 CHECK rows in the file. An independent rg outside tejas_storage.py found no raw Emergent or Supabase object URLs. Every open(...,'wb') / write_bytes outside tests and tools goes to a tempfile dir or to the tempdir caches (book_store, book_replace). services/downloader.py writes to the dest_path it is given, but nothing imports it. JRN-83: put_object('jeelive/health/TEST_p8_*.bin') then get_object on the preview gave root_is_neetlive, ref_starts_neetlive, no_double_root and sha_equal, all True. JRN-84..87: test_p8_storage_cache_isolated 10 passed in 2.84 s via solo.sh. Redis fallback took 152 ms, then 0 ms. SET keys were 'nl:…:aits:series-sets' with 2 distinct DB hashes. Black-hole p95 was 0.1 ms, max 151.8. Bucket rules: '' and jeelive-jeelive-* refused, neetlive-preview starts. CACHE_PREFIX is 'jl' when unset and 'nl' in preview .env, and STORAGE_ROOT=neetlive. CACHE_AUDIT: a code scan of every 'public' Cache-Control found 10 header lines on 9 routes: app_connect x2 (one route), attempt_papers, choice, guides, high_chance, matched_publish, media x2, seo_pyq. This matches the audit table; all carry public, signed-token or app-server rank data. The only shared_cache.read key is 'aits:series-sets' (live_series.py:111): non-studio reads only, with allowed_emails/allowed_phones/questions projected out. JRN-88: pictures_iso220 66/0. JRN-89: upload_delete234 31/0. JRN-90: owner login via /owner-login lands on /super-admin, and [data-testid=storage-badge] reads 'Storage: Emergent'. Regression via solo.sh -n0: p5_config_failclosed 25 passed, p6_hosts 11, p7_outside 7, p7_journey 3. New test_p8_preview_api.py 4 passed: /api/health 200, openapi signed-out 401, owner openapi 480 paths / 522 ops, access_token cookie HttpOnly. Preview network log over /owner-login, /super-admin, /, /series/all-india-jee and /mission had 0 requests to jeelive or tribeapp hosts. Hosts seen: the preview origin, assets.emergent.sh, cloudflareinsights and posthog. The only 'jeelive' URL matches were the same-origin /brand/jeelive-vector-light.svg x4. Isolated DBs: 95 tejas_isolated_* exist and all are listed in kept_test_dbs.txt. That file has 96 entries, not the 93 the briefing expected, and it was last written 13:54, before this run. My suites dropped their own DBs.",
+  "journey_results": {
+    "JRN-82": "PASS (check 0; no bypassing writes)",
+    "JRN-83": "PASS (4/4 booleans True)",
+    "JRN-84..87 + Q-24 + bucket rules": "PASS (10 passed)",
+    "CACHE_AUDIT": "PASS (9 public routes / 10 header lines match; 1 shared key, public)",
+    "JRN-88": "PASS 66/0",
+    "JRN-89": "PASS 31/0",
+    "JRN-90": "PASS 'Storage: Emergent'",
+    "Regression": "PASS 25/11/7/3; openapi 480/522; health 200; 0 jeelive/tribeapp host requests"
+  },
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "tejas/required_config.py bucket_problem", "issue": "Only names starting with 'jeelive-jeelive' are refused. A bucket made from another JeeLive host would pass, for example app.jeelive.ai -> 'jeelive-app-jeelive-ai', or a bare 'jeelive' / 'jeelive-ai'. This meets REQ-94 as written for the known hosts, but a stricter rule would be: refuse any name starting with 'jeelive' unless it is the site's own derived bucket."},
+      {"endpoint": "POST /api/auth/login", "issue": "Staff lockout is after 10 wrong passwords per email (STAFF_WRONG_LIMIT=10, 15 min), not the 5 in the playbook. 7 wrong tries on a TEST email all returned 401. Existing design, informational."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [{"screen": "Header / brand (all pages)", "issues": ["The logo is still JeeLive: /brand/jeelive-vector*.svg with alt 'JEELIVE.AI — Score 200+'. The BLOCKED message in auth.py also says JEELIVE.AI. This belongs to a later rebrand phase, not Phase 8."]}]
+  },
+  "test_report_links": ["/app/backend/tests/test_p8_storage_cache_isolated.py", "/app/backend/tests/test_p8_preview_api.py", "/app/test_reports/pytest/p8_preview_api.xml"],
+  "action_items": [
+    "Optional: widen bucket_problem to refuse any bucket starting with 'jeelive' other than the site's own derived name.",
+    "Optional: in test_p8 test_public_reads_answer_with_redis_black_hole_p95, shared_cache._throwaway is replaced on the module without monkeypatch, so the change leaks to later tests in the same process. Use monkeypatch."
+  ],
+  "critical_code_review_comments": [
+    "The black-hole p95 test mostly measures the paused state: only the first of the 20 reads pays the 150 ms, so p95 is ~0. It proves the pause works, not per-request bounded latency. That is acceptable because the 150 ms wait_for bound is tested separately.",
+    "The schedule_data cache stores every series set row, published and unpublished, with questions and allowed_* projected out, and filters per request. It is server-side only, so there is no public leak, but the cached value is broader than what is shown.",
+    "tejas_storage has no delete. The TEST blob from JRN-83 (neetlive/jeelive/health/TEST_p8_<hex>.bin, ~31 bytes) stays in the preview Emergent storage."
+  ],
+  "updated_files": ["/app/backend/tests/test_p8_preview_api.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None in Mongo. One ~31-byte TEST blob in preview Emergent storage (no delete API). The tejas_login_limits counter for TEST_p8_lock@example.com expires in 15 min.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Phase 8 verified. Local Playwright works with PLAYWRIGHT_BROWSERS_PATH=/pw-browsers, so scripts can read credentials from .env without exposing them. kept_test_dbs.txt is whitespace-separated (db name first) and had 96 entries at 13:54. The STORAGE_MAP generator prints 'bypass 3' (allowed listed bypasses) and check 0."
+}

@@ -1,205 +1,4 @@
 {
-  "series_lb_7200": {
-    "series_embargoed": [
-      "completed",
-      {
-        "score": 3,
-        "score_exact": "3",
-        "maximum": 16,
-        "maximum_exact": "16",
-        "percentage": 18.75,
-        "correct": 1,
-        "incorrect": 1,
-        "skipped": 2,
-        "dropped": 0,
-        "bonus": 0,
-        "attempted": 2,
-        "eligible_count": 4,
-        "attempt_rate": 50.0,
-        "accuracy": 50.0,
-        "penalties": 1,
-        "total_seconds": 0,
-        "subjects": {
-          "Physics": {
-            "count": 4,
-            "correct": 1,
-            "attempted": 2,
-            "score": 3,
-            "score_exact": "3"
-          }
-        },
-        "topics": {
-          "Unlabelled": {
-            "count": 4,
-            "correct": 1,
-            "attempted": 2,
-            "score": 3,
-            "score_exact": "3"
-          }
-        }
-      }
-    ],
-    "series_released": [
-      "completed",
-      3
-    ],
-    "leaderboard": {
-      "false": [
-        200,
-        "embargoed",
-        "live"
-      ],
-      "true": [
-        200,
-        "ready",
-        "ended"
-      ]
-    }
-  },
-  "series_lb_-7200": {
-    "series_embargoed": [
-      "completed",
-      {
-        "score": 3,
-        "score_exact": "3",
-        "maximum": 16,
-        "maximum_exact": "16",
-        "percentage": 18.75,
-        "correct": 1,
-        "incorrect": 1,
-        "skipped": 2,
-        "dropped": 0,
-        "bonus": 0,
-        "attempted": 2,
-        "eligible_count": 4,
-        "attempt_rate": 50.0,
-        "accuracy": 50.0,
-        "penalties": 1,
-        "total_seconds": 0,
-        "subjects": {
-          "Physics": {
-            "count": 4,
-            "correct": 1,
-            "attempted": 2,
-            "score": 3,
-            "score_exact": "3"
-          }
-        },
-        "topics": {
-          "Unlabelled": {
-            "count": 4,
-            "correct": 1,
-            "attempted": 2,
-            "score": 3,
-            "score_exact": "3"
-          }
-        }
-      }
-    ],
-    "series_released": [
-      "completed",
-      3
-    ],
-    "leaderboard": {
-      "false": [
-        200,
-        "embargoed",
-        "live"
-      ],
-      "true": [
-        200,
-        "ready",
-        "ended"
-      ]
-    }
-  },
-  "import_window_preflight_7200": [
-    404,
-    "{\"data\":null,\"error\":{\"code\":\"http_404\",\"message\":\"This set is not available.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"2af150f0-94a2-4ea9-9b05-a493008b2337\"}}"
-  ],
-  "import_window_text_7200": "{\"data\":null,\"error\":{\"code\":\"http_404\",\"message\":\"This set is not available to start.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"c1ec53c6-d693-44c4-9636-f96759dbdad5\"}}",
-  "import_window_7200": {
-    "status": 404,
-    "question_text_exposed": false
-  },
-  "import_window_preflight_-7200": [
-    404,
-    "{\"data\":null,\"error\":{\"code\":\"http_404\",\"message\":\"This set is not available.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"9f7a5bcf-22f2-4bec-ab08-457ec089730d\"}}"
-  ],
-  "import_window_text_-7200": "{\"data\":null,\"error\":{\"code\":\"http_404\",\"message\":\"This set is not available to start.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"6871b65d-9429-4b41-8db6-6b3f89a40ee6\"}}",
-  "import_window_-7200": {
-    "status": 404,
-    "question_text_exposed": false
-  },
-  "import_window_preflight_0": [
-    404,
-    "{\"data\":null,\"error\":{\"code\":\"http_404\",\"message\":\"This set is not available.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"8a8c5251-51ac-4a5f-9966-267da41371cc\"}}"
-  ],
-  "import_window_text_0": "{\"data\":null,\"error\":{\"code\":\"http_404\",\"message\":\"This set is not available to start.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"ad4a0ac4-9e65-4a92-a60a-1228a487eab3\"}}",
-  "import_window_0": {
-    "status": 404,
-    "question_text_exposed": false
-  },
-  "literal_message": {
-    "status": "done",
-    "message": "$danger"
-  },
-  "fifo": {
-    "indexes": [
-      "_id_",
-      "id_1",
-      "job_lane_fifo",
-      "kind_1_status_1_next_run_at_1_created_at_1",
-      "set_id_1_created_at_-1",
-      "status_1_lease_until_1"
-    ],
-    "drain_actual": [
-      [
-        "LIMIT",
-        null
-      ],
-      [
-        "PROJECTION_SIMPLE",
-        null
-      ],
-      [
-        "FETCH",
-        null
-      ],
-      [
-        "IXSCAN",
-        "job_lane_fifo"
-      ]
-    ],
-    "maintenance_recovery": [
-      [
-        "LIMIT",
-        null
-      ],
-      [
-        "PROJECTION_SIMPLE",
-        null
-      ],
-      [
-        "FETCH",
-        null
-      ],
-      [
-        "SORT_MERGE",
-        null
-      ],
-      [
-        "IXSCAN",
-        "job_lane_fifo"
-      ]
-    ],
-    "first_created_at": 6708
-  },
-  "outbox": {
-    "calls": 3,
-    "new_included": true,
-    "failed_included": 0
-  },
   "cron": {
     "malformed_event": [
       400,
@@ -207,7 +6,7 @@
     ],
     "missing_id_both": [
       400,
-      "{\"data\":null,\"error\":{\"code\":\"http_400\",\"message\":\"Invalid schedule envelope\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"2"
+      "{\"data\":null,\"error\":{\"code\":\"http_400\",\"message\":\"Invalid schedule envelope\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"9"
     ],
     "non_object": [
       400,
@@ -215,48 +14,24 @@
     ],
     "malformed_noauth": [
       401,
-      "{\"data\":null,\"error\":{\"code\":\"http_401\",\"message\":\"Unauthorized\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"24f9ce7f-1490-"
+      "{\"data\":null,\"error\":{\"code\":\"http_401\",\"message\":\"Unauthorized\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"30fb191d-f786-"
     ],
     "valid_noauth": [
       401,
-      "{\"data\":null,\"error\":{\"code\":\"http_401\",\"message\":\"Unauthorized\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"f58bf495-5c4c-"
+      "{\"data\":null,\"error\":{\"code\":\"http_401\",\"message\":\"Unauthorized\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"59860f8c-0755-"
     ],
     "header_only": [
       200,
-      "{\"data\":{\"accepted\":true},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"9ac35c81-b010-4e94-8b99-4d95733d83ea\"}}"
+      "{\"data\":{\"accepted\":true},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"91516d5f-b986-4d5a-a910-545c359642a7\"}}"
     ],
     "header_dup": [
       200,
-      "{\"data\":{\"accepted\":true,\"duplicate\":true},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"6604c9a3-cc53-4abe-85e3-"
+      "{\"data\":{\"accepted\":true,\"duplicate\":true},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"d4dade2b-ca8c-42f3-ab1a-"
     ],
     "extra_field": [
       200,
-      "{\"data\":{\"accepted\":true},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"026e4bd0-339a-4f01-8f62-88a06ce52f27\"}}"
+      "{\"data\":{\"accepted\":true},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"c34577d1-cab5-45ff-ad5d-ab35b9ea3d85\"}}"
     ],
     "ran": 2
-  },
-  "assets136": {
-    "orig_own_q": 503,
-    "corrected_alt_q": 503,
-    "corrected_orig_q_not_in_alt": 404,
-    "foreign_sv": 404,
-    "missing_sv": 404,
-    "other_user_orig": 404,
-    "legacy_own": 503,
-    "legacy_foreign_user": 404,
-    "legacy_foreign_qid": 404,
-    "legacy_solution_active": 403,
-    "orig_pack_unchanged": true
-  },
-  "commitment": {
-    "pack_id": 503,
-    "sealed_seq": 503,
-    "profile": 503,
-    "answers": 503,
-    "rules": 503
-  },
-  "marking": {
-    "jee": 3,
-    "bitsat": 2
   }
 }

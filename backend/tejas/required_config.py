@@ -18,7 +18,7 @@ def bucket_problem(env=os.environ):
     if not b:
         return 'required setting SUPABASE_BUCKET is missing or empty (Supabase is set)'
     own = (urlsplit(env.get('FRONTEND_URL') or '').hostname or '').removeprefix('www.')
-    if b.startswith('jeelive-jeelive') and b != 'jeelive-' + own.replace('.', '-'):  # only JeeLive's own site may use its bucket
+    if b.startswith('jeelive') and b != 'jeelive-' + own.replace('.', '-'):  # only a site's own derived name may start with jeelive
         return 'SUPABASE_BUCKET names a JeeLive bucket; set this site\'s own bucket'
     return None
 

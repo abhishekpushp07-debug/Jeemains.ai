@@ -53,7 +53,7 @@ class FakeSupabase:
 
 
 def emergent_keys():
-    return {k for k in H.STORE if not k.startswith('jeelive/health/')}
+    return {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))}
 
 
 async def kicks_done():

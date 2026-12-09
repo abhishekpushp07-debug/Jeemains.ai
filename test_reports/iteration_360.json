@@ -1,0 +1,24 @@
+{
+  "summary": "Phase 11.1 (owner logo files) verified. JRN-121a PASS: logo_compare scores are owner_neetlive-icon.svg 0.197, owner_neetlive-logo.svg 0.198 (the owner SVGs do not match: different hexagon gaps and pulse, arrow sticks out), final/neetlive-mark.svg 0.967 and final/neetlive-icon.svg 0.958. By eye, compare/final-mark_vs_master.png matches the master: top-right gap with the arrow passing through, gap on the left side, the same pulse peaks, the arrow head, orange hexagon and dark-red pulse. The master_vs_final stacked and wide images match too. JRN-121b PASS: in the bridge run (p11_boxes) landing, owner_login, home and super_admin at 340/390/1440, light and dark, DPR 1 and 2, all use logo src /brand/neetlive-logo-wide.svg (natural size 300x89). Header and logo boxes are the same as p12_after.json in all 66 views both runs share. Only the super_admin body height and testid count differ by ±1 (live data, not the header). section_list was left out because it only runs when P11_SECTION is set. GET over the preview URL with gzip: 200, image/svg+xml, content-encoding gzip, 6178 bytes transferred (limit 20 KB). There is no <text> element in the public SVG or any final/*.svg. Browser screenshots at 390 and 1440, light and real dark (theme-toggle), show the logo sharp with alt 'NeetLive.ai'. JRN-121c PASS: favicon.ico (16/32/48), icon-16/32/48, apple-touch 180, manifest icons 192/512/maskable-512 and the og/twitter image /brand/neetlive-social-1200x630.png all return 200 and show the new mark. The social card is the stacked logo with 'Crack NEET with Live Power'. yarn build exit 0 (15 prerendered pages). build/about/index.html has 2× src=/brand/neetlive-logo-wide.svg. The build has 0 references to jeelive-* brand files and 0 to neetlive-logo-wide-light/dark.webp. JRN-121d PASS: the folder has 6 pictures (MASTER.webp + WA0458..0462), 3 owner SVGs, and final/ with 6 SVGs, trace/ (4) and compare/ (5). PDF/share: Sheet.new() gives 1 image, and the report and share-dark PNGs show the new mark and wordmark. analysis_iso195 62/62 via solo.sh. Frontend jest 6/6 (3 suites).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Static assets", "issues": [
+        "GET /favicon.ico (root) returns the SPA index.html (text/html 200), not an icon. index.html links /brand/neetlive-favicon.ico, so browsers are fine, but some crawlers and RSS readers ask for /favicon.ico directly. Optional: put a copy at public/favicon.ico.",
+        "neetlive-icon-180.png (apple-touch) has transparent rounded corners (alpha 0 at 0,0). iOS fills transparent pixels with black and adds its own mask. Usually it is better to ship a full square with no transparency. Low priority.",
+        "The old files (jeelive-*.png/svg/webp, og-jeelive-1200x630.png, neetlive-logo-wide-light/dark.webp) are still in public/brand and get copied into build/brand. Nothing references them (0 refs), so this is just dead weight. Optional clean-up."
+      ]}
+    ]
+  },
+  "test_report_links": ["/root/p2/p111_t.json", "/tmp/bridge111.log", "/tmp/build111.log"],
+  "action_items": [],
+  "critical_code_review_comments": ["No blocking issues. Optional: add a root public/favicon.ico, make the 180 apple-touch icon opaque, remove the unreferenced old brand files from public/brand."],
+  "updated_files": ["/app/test_reports/iteration_360.json"],
+  "success_rate": {"backend": "100% (PDF 1 image, analysis_iso195 62/62)", "frontend": "100% (JRN-121a/b/c/d all PASS, jest 6/6)"},
+  "seed_data_creation": "None. The bridge and iso195 suites used isolated temporary DBs, and they were dropped.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Phase 11.1 is verified. New baseline for boxes: /root/p2/p111_t.json (logo_src is the wide SVG everywhere, logo_natural is [300,89]). Run analysis_iso195.py as a script (python3 tests/analysis_iso195.py via solo.sh). pytest collects 0 tests from it. 'Neetlive.ai' in the artwork is the owner's choice. The written name stays NeetLive.ai. 'JEE Main 2027' nav text and red buttons are expected until Phases 13-18."
+}

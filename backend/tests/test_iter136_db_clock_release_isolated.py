@@ -312,7 +312,7 @@ def test_cron_envelope_header_only_and_malformed(monkeypatch):
     monkeypatch.setenv('WEBHOOK_CRON_SECRET', 'TEST-cron-' + uuid.uuid4().hex)
     sec = __import__('os').environ['WEBHOOK_CRON_SECRET']
     ran = []
-    monkeypatch.setattr(JB, 'maintenance', lambda: ran.append(1) or asyncio.sleep(0))
+    monkeypatch.setattr(JB, 'maintenance', lambda *a: ran.append(1) or asyncio.sleep(0))
     A = {'authorization': 'Bearer ' + sec}
     async def go():
         wid = 'TEST_wh_' + uuid.uuid4().hex

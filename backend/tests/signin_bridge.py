@@ -12,6 +12,16 @@ import bcrypt  # noqa: E402
 import uvicorn  # noqa: E402
 
 OUT = os.environ['BRIDGE_OUT']
+if os.environ.get('BRIDGE_NET_LOG'):  # NeetLive Phase 10: backend outbound recorder (every name looked up / address connected, this process)
+    import socket
+    _gai, _conn, _log = socket.getaddrinfo, socket.socket.connect, open(os.environ['BRIDGE_NET_LOG'], 'a', buffering=1)
+
+    def _rec_gai(host, *a, **k):
+        _log.write(f'dns {host}\n'); return _gai(host, *a, **k)
+
+    def _rec_conn(self, addr):
+        _log.write(f'connect {addr}\n'); return _conn(self, addr)
+    socket.getaddrinfo, socket.socket.connect = _rec_gai, _rec_conn
 PORT = int(os.environ['BRIDGE_PORT'])
 PIN = '8261'
 

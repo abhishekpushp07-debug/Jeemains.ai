@@ -20,12 +20,27 @@ def book_row(b, t):
                 'stuck': bool(w.get('stuck')), 'mock': w.get('mock', ''), 'more': max(0, len(w.get('mocks') or {}) - 1), 'what': w.get('what', '')} if w else {})}
 
 
+async def cron_runs(t):
+    """Last run of each cron: maintenance (time, failed or not) and IndexNow (time, what it said)."""
+    m = await db.tejas_operations.find_one({'id': 'maintenance'}, {'_id': 0, 'last_run': 1, 'last_ok': 1, 'last_failed': 1, 'last_error': 1}) or {}
+    ix = await db.tejas_cron_receipts.find_one({'_id': {'$regex': '^indexnow:'}, 'done_at': {'$exists': True}}, {'_id': 0, 'done_at': 1, 'status': 1, 'result': 1},
+                                               sort=[('done_at', -1)]) or {}
+    ix['at'] = ix.get('done_at')
+    last = m.get('last_run') or 0
+    failed = bool(m.get('last_failed'))  # cleared by the next run that finishes
+    return {'configured': bool(os.environ.get('WEBHOOK_CRON_SECRET')), 'last_run': last, 'minutes_ago': int((t - last) // 60) if last else None,
+            'late': not last or t - last > CRON_LATE_SECONDS, 'failed': failed, 'error': m.get('last_error', '') if failed else '',
+            'failed_at': m.get('last_failed') if failed else None,
+            'indexnow': {'at': ix['at'], 'minutes_ago': int((t - ix['at']) // 60) if ix['at'] else None, 'result': ix.get('result', ''),
+                         'status': ix.get('status') or 'Abhi tak nahi chala.'}}
+
+
 @router.get('/status')
 async def status(response: Response, u=Depends(owner)):
     response.headers['Cache-Control'] = 'private, no-store'
     t = now()
     store = await storage_health.health(fresh=False, u=u)
-    last = (await db.tejas_operations.find_one({'id': 'maintenance'}, {'_id': 0, 'last_run': 1}) or {}).get('last_run') or 0
+    cron = await cron_runs(t)
     open_books = {'removed': False, 'archived': {'$ne': True}}
     held = [book_row(b, t) async for b in db.tejas_books.find({**open_books, 'paused': {'$ne': True}, 'payload.storage_wait': {'$exists': True},
                                                                        'payload.storage_wait.retrying': {'$ne': True}}, FIELDS).limit(40)]
@@ -46,10 +61,8 @@ async def status(response: Response, u=Depends(owner)):
     from .book_delete import pending
     deletes = await pending()   # uploads deleted for good whose clean-up is still open
     disk = shutil.disk_usage(tempfile.gettempdir())
-    cron = {'configured': bool(os.environ.get('WEBHOOK_CRON_SECRET')), 'last_run': last, 'minutes_ago': int((t - last) // 60) if last else None,
-            'late': not last or t - last > CRON_LATE_SECONDS}
     failed_total = sum(failed_jobs.values())
-    attention = bool(stuck or stuck_files or hung or failed_books or failed_total or cron['late'] or waiting or store['mode'] in ('down', 'waiting') or store['backup']['alert'] or deletes['late'])
+    attention = bool(stuck or stuck_files or hung or failed_books or failed_total or cron['late'] or cron['failed'] or waiting or store['mode'] in ('down', 'waiting') or store['backup']['alert'] or deletes['late'])
     return {'attention': attention, 'storage_mode': store['mode'], 'cron': cron, 'failed_jobs': failed_jobs, 'failed_total': failed_total,
             'storage_waiting': waiting, 'storage_waiting_jobs': waiting_jobs, 'storage_stuck': stuck_files,
             'hung_books': hung, 'step_hangs': {'day': day_hangs, 'last': last_hang}, 'delete_pending': deletes, 'storage_errors': await storage_health.errors(),

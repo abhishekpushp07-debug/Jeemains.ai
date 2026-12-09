@@ -15,7 +15,7 @@ const shell = path => document.querySelector(`#seo-shell[data-seo-static="${path
 let tried = null;   // {path, given}: a try made on the built page stays when the app draws its copy
 
 function Missing({path}) {
-  useEffect(() => { guideHead({title: 'Page not found | JEELIVE.AI', path, index: false}); }, [path]);
+  useEffect(() => { guideHead({title: 'Page not found | NeetLive.ai', path, index: false}); }, [path]);
   return <div className="container page seo-page" data-testid="pyq-missing"><header className="seo-hero"><h1>This page is not here</h1>
     <p>It may not be ready yet. Every JEE Main previous year paper is on the PYQ page.</p>
     <div className="seo-cta"><Link className="gd-go is-main" to="/jee-main/pyq" data-testid="pyq-missing-all">JEE Main PYQ papers</Link></div></header></div>;

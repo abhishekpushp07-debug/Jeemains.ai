@@ -1,0 +1,39 @@
+{
+  "summary": "Phase 15 RETEST (student shell sheets -> tokens), frontend only, no app code edited. Most of it passes: all 5 iteration_363 follow-ups are fixed, check left 0, tokens x3 bad 0, my own 90-view walk matches the evidence, JRN-143 first paint passes, gate block present. ONE NEW MINOR DEFECT in JRN-147 (the one allowed layout change): in the 3-tile Mission share-card row, the bold label 'Rank + College' runs past the third tile's border at every width.",
+  "verified": {
+    "fix1_mission_ink": "PASS. A signed-in probe (bridge, TEST student) reads the .ms-chips small text as rgb(238,243,255) (--blue-50) on the blue card in light and dark at 390/1440 (iteration_363 read rgb(28,63,183)). Labels are #FFF and 'Creator, JEELIVE.AI' is readable in the pictures. mission.css:18 has --m-ink: var(--blue-50) and --m-blue-to: var(--brand-active).",
+    "fix2_series_hub_today": "PASS. .sh-caps/.sh-day-top use var(--brand-active). 'DAY 2 · AWAITING PAPER' and '10 DEC' are dark royal blue on the pale blue card, readable in dark and light at 390/1440 (pictures from my walk and from the evidence walk).",
+    "fix3_gd_draft": "PASS in code. guides.css:14 uses --chip-draft border/text and --chip-draft-soft wash; app-theme defines light #5B6478/#F1F2F5 and dark #A9B1C9/#1A2550, so no red. Not visible live (no guides published).",
+    "fix4_kept_reasons": "PASS. COLOUR_KEPT_P15.csv rows for App.css :root 146-153, :root.dark 6378+ and vibrant-ui.css:173 (--success/--review families) say 'set later in the cascade in both themes, so this value is never shown'. The cascade claim holds: app-theme.css is imported after vibrant-ui.css with equal specificity (:root.light 0,2,0 beats :root 0,1,0; :root.dark:not(.exam-light) 0,3,0 ties and wins by order).",
+    "fix5_masks": "PASS. mask-image #000 rows are kept as 'mask alpha, not a colour' (App.css:639, app-theme.css:145, rank.css:55); 3 #000 mask literals are still in the CSS.",
+    "colour_apply_check": "PASS. 866 kept with reason, left 0. tokens.py / tokens_dark.py / tokens_new.py: bad 0, contrast below [].",
+    "layout_compare": "PASS. Evidence walk before2 vs after: only home 390 light and exams_hub 390 light differ (1689 <-> 1725, the known timing flip) plus super_admin 340 light (live data, 72/73 testids). My own walk /root/p2/p15_t2.json vs before2: exams_hub 390 light flip + super_admin only. vs after: home 390 light flip only. In all three: contrast 891 checked, 0 below, 0 white-on-orange; theme-color #FFFFFF x45 / #0B122B x45; dark html rgb(11,18,43).",
+    "pictures": "Read by eye: mission, series_hub, home, guides, pyq, exams_hub, section_list and rank, light and dark (390/1440). Header is navy in dark and the active nav pill is royal blue with white text (probe: nav rgb(35,80,217), header navy at 0.92 alpha). No unreadable text on the gradient cards except the overflow below.",
+    "JRN-143": "PASS. Live public URL with localStorage dark and all JS/CSS bundles aborted: html class 'dark', inline background and computed background rgb(11,18,43), meta theme-color #0B122B.",
+    "gate_record": "PASS. The NEETLIVE_GATES.md Phase 15 block has the speed medians of 3 (all below SPEED_BASELINE) and CSS gzip 172,432 vs 174,672 B (-1.3%). Not re-measured by me."
+  },
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Mission share card, 3-tile row (JRN-147)", "issue": "The label 'Rank + College' in the third tile runs past the tile's border. Measured text right edge vs tile outer edge: 390 → 357.8 vs 350.2 (7.6 px past the border, 17.6 px past the padding); 1440 → 562.8 vs 555.2; 340 → 308.3 vs 304.5. 'Target 200+' also passes its padding by about 2.6 px (still inside the border). You can see it in mission__1440__light/dark and the 390 pictures. RCA: `.ms-chips b` has white-space:nowrap + overflow:hidden + text-overflow:ellipsis, but its parent span (the flex item beside the svg) has no min-width:0. The span therefore takes the label's full width, the ellipsis never triggers, and the text spills out. The 2x2 layout had room, so this is new with the 3-column grid (98.9 px tiles). iteration_363's probe said overflowX false because it measured the display:contents wrappers (w=0).", "selector": ".ms-chips div > span / .ms-chips b", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Series hub streak card (light + dark)", "issues": ["Low contrast on the silver 'TODAY'S MARKS' tile: the small pale-pink caps label and the white 'Aaj ka paper abhi aa raha hai' sit on a light grey/silver glass gradient. It is the same in the before pictures, so this is not a Phase 15 regression; it is a candidate for Phase 19 polish."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/p15_ovf_probe.py", "/app/backend/tests/p15_probe.py", "/root/p2/p15_t2.json", "/root/p2/p15_ovf.json", "/root/p2/p15_probe.json"],
+  "action_items": [
+    "Fix the Mission 3-tile overflow in a CSS-only pocket (no testid or text change). Option (a): add `.ms-chips div > span { min-width: 0; }` so the ellipsis works (gives 'Rank + Coll…'). Option (b), likely better: in the 3-column case only, let the label wrap with `.ms-chips:not(:has(> div:nth-child(4))) b { white-space: normal; }`. Then re-measure with backend/tests/p15_ovf_probe.py (text right edge must be <= the tile's padding edge at 340/390/1440) and compare the mission pictures."
+  ],
+  "critical_code_review_comments": [
+    "p15_post.py uses regex subs keyed to exact old strings. A sub that no longer matches fails silently, so it should assert the match count (it reproduces from the originals today).",
+    "The 'kept' reasons for layer slots depend on import order (app-theme after vibrant-ui). If App.js import order changes, the JeeLive values (#56D99A, #D9B1E9) would show again; worth a check in colour_apply.py."
+  ],
+  "updated_files": ["/app/backend/tests/p15_ovf_probe.py (new, test-only)", "/root/p2/p15_probe.json (probe re-run output)"],
+  "success_rate": {"backend": "n/a", "frontend": "92% (11/12 checks pass; 1 minor layout overflow in JRN-147)"},
+  "seed_data_creation": "None. Bridge walks use an isolated TEST DB (tejas_isolated_book170_*), which bridge_run.sh dropped after each run.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run probes with `cd /app/backend && bash /root/p2/solo.sh bash /app/scripts/neetlive/bridge_run.sh backend/tests/<probe>.py`. The path is relative to /app; 'tests/x.py' fails. Public URL host is neet-mock-live--064ec8ar (double dash). /mission needs sign-in (it redirects to /login). Mission tiles are display:contents wrappers, so measure the inner flex div. My walk is at /root/p2/p15_t2(.json)."
+}

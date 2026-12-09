@@ -41,7 +41,7 @@ const More = () => <section className="seo-section seo-more card" data-testid="g
     {PRACTICE.map(l => <li key={l.href}><Link to={l.href}>{l.text}</Link></li>)}</ul><PlayBadge testId="guide-play-badge"/></section>;
 
 function Missing({path}) {
-  useEffect(() => { guideHead({title: 'Guide not found | JEELIVE.AI', path, index: false}); }, [path]);
+  useEffect(() => { guideHead({title: 'Guide not found | NeetLive.ai', path, index: false}); }, [path]);
   return <div className="container page seo-page" data-testid="guide-missing"><Crumbs crumbs={[['Home', '/'], ['JEE Guides', '/guides'], ['Not found', null]]}/>
     <header className="seo-hero"><h1>This guide is not here</h1><p>It may have moved. All published guides are on the guides page.</p>
       <div className="seo-cta"><Link className="gd-go is-main" to="/guides" data-testid="guide-missing-all">All JEE Guides<ArrowUpRight size={16}/></Link></div></header></div>;

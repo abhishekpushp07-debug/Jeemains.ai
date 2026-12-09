@@ -95,7 +95,7 @@ async def main():
         own, _ = await mkstaff('owner', 'p2')
         slug = J(await own.post('/api/admin/catalog/exams', json={'name': 'SKX', 'short': 'SK', 'subjects': ['Physics'], 'color': 'rose'})).get('slug')
         sec = J(await own.post(f'/api/admin/catalog/exams/{slug}/sections', json={'name': 'Mock Tests', 'description': '', 'layout': 'list', 'kind': 'mocks'})).get('id')
-        emergent = {k for k in H.STORE if not k.startswith('jeelive/health/')}
+        emergent = {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))}
 
         # ---- P. One picture of one mock is returned by Supabase while the mock goes Live.
         a = (await upload(own, cut_pdf('PICA', long=True), 'TEST_picture_stuck', section_id=sec))['id']; await finish(own, a)
@@ -249,7 +249,7 @@ async def main():
         r = await chapter_upload(own, 'bitsat:chapters')
         check('H. Supabase away: the old words stay', r.status_code == 503 and 'Supabase abhi file nahi le raha' in r.text and not S.supabase_on(), (r.status_code, r.text[:300]))
         sb.down = False; S.STATE.update(down_until=0.0, strikes=0)
-        check('nothing at all went to Emergent storage', {k for k in H.STORE if not k.startswith('jeelive/health/')} == emergent)
+        check('nothing at all went to Emergent storage', {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))} == emergent)
 
         # ---- M. Old Emergent files copied into Supabase: a returned file is listed, the others are copied.
         old = {'ok.png': os.urandom(40_000), 'b_returned.png': os.urandom(41_000), 'c.pdf': cut_pdf('MV231'), 'big_returned.pdf': os.urandom(7 * 1024 * 1024 + 5)}

@@ -59,6 +59,8 @@ def test_owner_me_role(owner):
 
 
 def test_old_login_refused_no_session():
+    if not Path('/root/p2/old_secrets').exists():
+        pytest.skip('old secrets deleted in Phase 10 (last refusal measured then)')
     em = Path('/root/p2/old_secrets/admin_email_old').read_text().strip()
     pw = Path('/root/p2/old_secrets/admin_password_old').read_text().strip()
     s = requests.Session(); s.headers.update(ORIGIN)

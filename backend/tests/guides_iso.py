@@ -92,7 +92,7 @@ async def main():
     check('javascript: link becomes plain text', not any('javascript' in (x.get('href') or '') for x in s) and any(x == {'t': 's', 'v': 'x'} for x in s), s)
     check('<script> stays text, never markup', any('<script>alert(1)</script>' in x['v'] and x['t'] == 's' for x in s), s)
     check('practice keeps only the safe link', g['practice'] == [{'text': 'Free JEE Main mock tests', 'href': '/jee-main/free-mock-tests'}], g['practice'])
-    check('meta: description, title, kicker', g['description'] == 'TEST guide one description.' and g['title'].endswith('| JEELIVE.AI')
+    check('meta: description, title, kicker', g['description'] == 'TEST guide one description.' and g['title'].endswith('| NeetLive.ai')
           and g['kicker'] == 'JEE GUIDES' and g['h1'] == 'TEST Where your mock score leaks', g)
     kinds = [b['t'] for b in g['blocks']]
     check('blocks: p, h2, ul(2), ol(2), p', kinds == ['p', 'h2', 'ul', 'ol', 'p'] and len(g['blocks'][2]['items']) == 2 and len(g['blocks'][3]['items']) == 2, kinds)

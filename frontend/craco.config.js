@@ -132,6 +132,8 @@ webpackConfig.devServer = (devServerConfig) => {
   devServerConfig.setupMiddlewares = (middlewares, devServer) => {
     if (beforeGone) middlewares = beforeGone(middlewares, devServer);
     middlewares.unshift({name: 'gone-downloads', path: '/downloads', middleware: (req, res) => { res.statusCode = 404; res.end('Not found'); }});
+    // NeetLive Phase 9: JeeLive's IndexNow key file moved to docs/jeelive_archive/; its address answers 404
+    middlewares.unshift({name: 'gone-jeelive-indexnow-key', path: '/a32d1aaef965f4a45233cd0c11928cf1.txt', middleware: (req, res) => { res.statusCode = 404; res.end('Not found'); }});
     return middlewares;
   };
 

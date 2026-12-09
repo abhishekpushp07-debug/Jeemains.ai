@@ -1,5 +1,5 @@
 """TEST-ONLY iteration 293 (Phase 3, charan 12, pocket 1): Super Admin "Final check" (GET /api/admin/final-check). Owner only, read only,
-13 steps in the owner's order, never a secret value, numbers taken from the same places as the Matched and Level aur Tags pages.
+14 steps in the owner's order (NeetLive Phase 9 added the cron step), never a secret value, numbers taken from the same places as the Matched and Level aur Tags pages.
 Throw-away isolated DB (dropped at the end); storage mocked; no AI call. Run: cd /app/backend && bash tests/runners/solo.sh python -u tests/final_check_iso293.py
 """
 import asyncio
@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from choice_iso229 import H, T, RESULTS, check, client, staff, student  # noqa: E402
 from tejas import structure, test_accounts  # noqa: E402
 
-KEYS = ['excel', 'levels', 'gap', 'jod', 'names', 'switch_chapters', 'switch_aits', 'test_account', 'test_paper', 'shift', 'matched', 'secrets', 'deploy']
+KEYS = ['excel', 'levels', 'gap', 'jod', 'names', 'switch_chapters', 'switch_aits', 'test_account', 'test_paper', 'shift', 'matched', 'cron', 'secrets', 'deploy']
 PATH = '/api/admin/final-check'
 
 
@@ -36,7 +36,7 @@ async def main():
     d = r.json()
     after = await counts()
     by = {s['key']: s for s in d.get('steps', [])}
-    check('F2 200: the 13 steps in the owner\'s order', r.status_code == 200 and [s['key'] for s in d['steps']] == KEYS, [s.get('key') for s in d.get('steps', [])])
+    check('F2 200: the 14 steps in the owner\'s order', r.status_code == 200 and [s['key'] for s in d['steps']] == KEYS, [s.get('key') for s in d.get('steps', [])])
     check('F3 every step: title, state, line', all(s['title'] and s['state'] in ('done', 'todo', 'info', 'wait') and s['line'] for s in d['steps']), d['steps'][:2])
     check('F4 read only: no collection grows or shrinks on a read', before == after, {k: (before.get(k), after.get(k)) for k in set(before) | set(after) if before.get(k) != after.get(k)})
     check('F5 a secret is never shown, only set / nahi', secret not in r.text and 'CEO signups export: set' in by['secrets']['line']

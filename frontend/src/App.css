@@ -137,33 +137,20 @@
 
 :root {
   --page: #F8FAFC;
-  --surface-alt: #FBF7F5;
   --surface-card: #FFFFFF;
   --card-alt: #FCFCFD;
-  --ink: #0B1F2A;
   --text-muted: #4B6476;
   --text-muted-2: #6B8192;
   --line: #D7DEE7;
-  --blue: #5C0025;
-  --brand-hover: #4A001E;
-  --brand-active: #3B0018;
-  --brand-soft: #F6E9EE;
-  --brand-line: #EBCFD9;
   --on-brand: #FFFFFF;
-  --focus-ring: #8B1D3D;
   --success: #0284C7;
   --success-soft: #F0F9FF;
   --success-line: #BAE6FD;
-  --warning: #905515;
   --warning-soft: #FFF7E9;
-  --warning-line: #F3E5C6;
-  --danger: #B42332;
-  --danger-soft: #FFF1F2;
-  --danger-line: #F0D7DD;
+  --warning-line: var(--warning-soft);
   --review: #6B1B3A;
   --review-soft: #F4EFF2;
   --review-line: #D9B8C6;
-  --hero-dark: #1A0B12;
   --navy: var(--ink);
   --brand-text: var(--blue);
   --green: var(--success);
@@ -172,7 +159,6 @@
   --brand-blue: var(--blue);
   --brand-navy: var(--navy);
   --page-bg: var(--page);
-  --shadow-tint: rgb(92 0 37 / 0.05);
 }
 
 * {
@@ -1741,7 +1727,7 @@ code {
 .get-ready-bar i { display: block; height: 100%; border-radius: inherit; background: var(--brand-text); transition: width 0.3s ease; }
 .get-ready-begin { min-height: 54px; font-size: 1.05rem; }
 .get-ready-note { text-align: center; color: var(--text-muted); }
-.get-ready-error { margin: 0; color: #d6334a; font-size: 14px; }
+.get-ready-error { margin: 0; color: var(--danger); font-size: 14px; }
 @keyframes get-ready-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 640px) {
   .get-ready-card { padding: 20px 16px; border-radius: 18px; gap: 16px; }
@@ -6384,34 +6370,19 @@ code {
 @media(max-width:640px){.player-savebar{top:72px}.number-grid button{min-height:44px}.navigator-content{max-height:58dvh;overflow-y:auto}.menu-button{min-width:44px;min-height:44px}}
 
 :root.dark {
-  --page: #0E0A0C;
-  --surface-alt: #141013;
-  --surface-card: #151114;
-  --card-alt: #1B1519;
   --ink: #F6F7F9;
   --text-muted: #C7CDD6;
   --text-muted-2: #9AA6B2;
   --line: #2A2227;
-  --blue: #5C0025;
-  --brand-hover: #6A0A2F;
-  --brand-active: #4A001E;
-  --brand-soft: rgba(92,0,37,0.22);
-  --brand-line: rgba(235,207,217,0.22);
   --on-brand: #FFFFFF;
-  --focus-ring: #D9B8C6;
   --success: #38BDF8;
   --success-soft: rgba(56,189,248,0.12);
   --success-line: rgba(56,189,248,0.3);
-  --warning: #E0A24A;
-  --warning-soft: rgba(224,162,74,0.16);
-  --warning-line: rgba(224,162,74,0.28);
-  --danger: #E05A6A;
-  --danger-soft: rgba(224,90,106,0.16);
-  --danger-line: rgba(224,90,106,0.28);
+  --warning-soft: color-mix(in srgb,var(--ui-amber) 16%,transparent);
+  --warning-line: color-mix(in srgb,var(--ui-amber) 28%,transparent);
   --review: #E2B6C6;
   --review-soft: rgba(217,184,198,0.14);
   --review-line: rgba(217,184,198,0.26);
-  --hero-dark: #0B0709;
   --navy: var(--ink);
   --brand-text: var(--review);
 }

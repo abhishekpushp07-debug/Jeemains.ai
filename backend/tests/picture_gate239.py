@@ -97,7 +97,7 @@ async def main():
         own, _ = await mkstaff('owner', 'pg')
         slug = J(await own.post('/api/admin/catalog/exams', json={'name': 'PGX', 'short': 'PG', 'subjects': ['Physics'], 'color': 'rose'})).get('slug')
         sec = J(await own.post(f'/api/admin/catalog/exams/{slug}/sections', json={'name': 'Mock Tests', 'description': '', 'layout': 'list', 'kind': 'mocks'})).get('id')
-        emergent = {k for k in H.STORE if not k.startswith('jeelive/health/')}
+        emergent = {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))}
 
         # ---- A. A healthy mock.
         a, ma, _ = await book(own, sec, 'gate_clean'); n = len(sb.calls)
@@ -242,7 +242,7 @@ async def main():
         w = bk['payload'].get('storage_wait') or {}
         check('G. pictures split between the stores: the mock is NOT Live and says so; nothing was sent again', is_draft(mk) and w.get('stuck') and w.get('what') == 'proof'
               and w.get('reason') == f'Pictures do storage me bati hain ({len(recs) - 2} Supabase me, 2 Emergent me)' and not posts(n, h) and not await DB.tejas_sets.count_documents({'book_import_id': h}), (mk['state'], w, posts(n, h)))
-        check('nothing went to Emergent storage (besides the two pictures this test put there)', {k for k in H.STORE if not k.startswith('jeelive/health/')} == emergent | moved)
+        check('nothing went to Emergent storage (besides the two pictures this test put there)', {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))} == emergent | moved)
 
         # ---- H. Supabase is not set up at all: every file lives in Emergent, which has no list, so each picture is read back.
         url, real, seen, lose = os.environ.pop('SUPABASE_URL'), S.request, [], []

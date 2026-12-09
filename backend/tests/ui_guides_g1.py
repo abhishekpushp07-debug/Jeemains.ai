@@ -31,7 +31,7 @@ async def anon_walk(pw, size):
         say(f'{size}: /guides lists the 2 published guides (not the draft)', cards == 2 and await S('guide-card-test-draft-guide').count() == 0, cards)
         say(f'{size}: /guides H1 + title', (await S('guides-h1').inner_text()).strip() == 'JEE Guides' and 'JEE Guides' in await page.title(), await page.title())
         canon = await page.evaluate("document.querySelector('link[rel=canonical]')?.href")
-        say(f'{size}: /guides canonical', canon == 'https://jeelive.ai/guides', canon)
+        say(f'{size}: /guides canonical', canon == BASE.rstrip('/') + '/guides', canon)
         await page.screenshot(path=f'{SS}/{size}_index.jpg', quality=45, type='jpeg', full_page=True)
         await S('guide-card-test-mock-score-leak').locator('a').first.click() if await S('guide-card-test-mock-score-leak').locator('a').count() else await S('guide-card-test-mock-score-leak').click()
         await S('guide-article').wait_for(timeout=20000); await page.wait_for_timeout(800)
@@ -42,7 +42,7 @@ async def anon_walk(pw, size):
             and body['pyq'] == 1 and body['scripts'] == 0 and body['text'], body)
         meta = await page.evaluate("({t:document.title,d:document.querySelector('meta[name=description]')?.content,c:document.querySelector('link[rel=canonical]')?.href,r:document.querySelector('meta[name=robots]')?.content||''})")
         say(f'{size}: article title, description, canonical, indexable', meta['t'].startswith('TEST Where your mock score leaks') and meta['d'].startswith('First paragraph')
-            and meta['c'] == 'https://jeelive.ai/guides/test-mock-score-leak' and 'noindex' not in meta['r'], meta)
+            and meta['c'] == BASE.rstrip('/') + '/guides/test-mock-score-leak' and 'noindex' not in meta['r'], meta)
         prac = await S('guide-practice').locator('a').evaluate_all('els => els.map(e => e.getAttribute("href"))')
         say(f'{size}: practice links back to the free mocks', '/jee-main/free-mock-tests' in prac, prac)
         more = await S('guide-more').locator('a').evaluate_all('els => els.map(e => e.getAttribute("href"))') if await S('guide-more').count() else []

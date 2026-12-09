@@ -76,12 +76,14 @@ export function MachinePanel({data,onReload}){
  const c=data.cron,books=[...data.stuck.map(b=>[b,true]),...data.failed_books.map(b=>[b,false])],returned=data.storage_stuck||[];
  const hung=data.hung_books||[],hangs=data.step_hangs||{day:0},lastHang=hangs.last;
  const errs=data.storage_errors||[],errDay=errs.length>0&&Date.now()/1000-errs[0].at<86400;
- const cron=!c.configured?'set nahi hai':c.minutes_ago==null?'abhi tak nahi chali':`${c.minutes_ago} min pehle chali`;
+ const cron=(!c.configured?'set nahi hai':c.minutes_ago==null?'abhi tak nahi chali':`${c.minutes_ago} min pehle chali`)+(c.failed?` · aakhri baar fail ${ago(c.failed_at)} (${c.error})`:'');
+ const ix=c.indexnow||{};
  const kinds=Object.entries(data.failed_jobs||{}).map(([k,n])=>`${KIND[k]||k} ${n}`).join(' · ');
  const alert=data.attention||lowDisk(data);
  return <section className="machine-panel" data-testid="machine-panel">
   <h3 className={alert?'is-alert':''} data-testid="machine-title">{alert?'Machine: dhyan dijiye':'Machine: sab theek hai'}</h3>
-  <Line ok={!c.late} label="Scheduled jaanch" value={cron} testId="machine-cron"/>
+  <Line ok={!c.late&&!c.failed} label="Scheduled jaanch" value={cron} testId="machine-cron"/>
+  <Line ok={!/mana|nahi mila|network/i.test(ix.status||'')} label="IndexNow" value={`${ix.status||'Abhi tak nahi chala.'}${ix.minutes_ago!=null?` · ${ix.minutes_ago} min pehle`:''}`} testId="machine-cron-indexnow"/>
   <Line ok={!data.failed_total} label="Fail kaam (24 ghante)" value={data.failed_total?`${data.failed_total} · ${kinds}`:'0'} testId="machine-failed-jobs"/>
   <Line ok={!(data.storage_waiting||[]).length&&!data.storage_waiting_jobs} label="Supabase ka intezaar" value={`${(data.storage_waiting||[]).length} PDF · ${data.storage_waiting_jobs||0} kaam`} testId="machine-storage-waiting"/>
   <Line ok={!returned.length} label="Supabase mein atki file" value={String(returned.length)} testId="machine-storage-stuck"/>

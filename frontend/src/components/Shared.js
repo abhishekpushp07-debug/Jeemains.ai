@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Skeleton } from './ui/skeleton';
+import BRAND from '../brand.json';
 const AccountMenu = lazy(() => import('./AccountMenu'));
 // The same button stands in while the menu's code arrives; a tap meanwhile opens the menu as soon as it is there.
 function AccountSlot({role,onSignOut}){
@@ -32,7 +33,7 @@ function AccountSlot({role,onSignOut}){
 }
 export const Logo = ({testId='brand-home',onDark=false}) => {
   const {user}=useAuth();const theme=useTheme();
-  return <Link to={user?'/home':'/'} className="logo simple-brand official-brand" aria-label="JEELIVE.AI home" data-testid={testId}><img className="official-logo" src={onDark||theme==='dark'?'/brand/jeelive-vector.svg':'/brand/jeelive-vector-light.svg'} alt="JEELIVE.AI — Score 200+" width="1415" height="565" decoding="async" data-testid={testId+'-image'}/></Link>;
+  return <Link to={user?'/home':'/'} className="logo simple-brand official-brand" aria-label={BRAND.name+' home'} data-testid={testId}><img className="official-logo" src={onDark||theme==='dark'?BRAND.logoDark:BRAND.logoLight} alt={BRAND.name} width={BRAND.logoWidth} height={BRAND.logoHeight} decoding="async" data-testid={testId+'-image'}/></Link>;
 };
 const NAV=[
   ['/home','Home','header-nav-home',p=>p==='/home'||/^\/(exams|series|sets|competitions)/.test(p)],
@@ -53,7 +54,7 @@ export function Header() {
 }
 export const Footer = () => {
  const {user}=useAuth();
- return <footer className={'simple-footer '+(!user?'simple-footer-public':'')} data-testid="site-footer"><div className="container">{!user&&<div className="simple-footer-top"><Logo testId="footer-brand-home"/><p data-testid="footer-free-description">Big ambitions. Zero fees.<br/>100% free for all students.</p><Button asChild variant="ghost"><Link to="/owner-login" data-testid="footer-studio">Content Studio<ArrowUpRight size={15}/></Link></Button></div>}{!user&&<nav aria-label="Free practice" data-testid="footer-hubs"><ul className="footer-hubs">{HUBS.hubs.map(([n,to])=><li key={to}><Link to={to} data-testid={'footer-hub-'+to.replace(/[^a-z0-9]+/g,'-').replace(/^-/,'')}>{n}</Link></li>)}</ul><PlayBadge testId="footer-play-badge"/></nav>}<div className="simple-footer-bottom"><span data-testid="footer-copyright">© {new Date().getFullYear()} JEELIVE.AI</span><nav aria-label="Legal information"><Link to="/guides" data-testid="footer-guides">JEE Guides</Link><Link to="/contact" data-testid="footer-contact">Contact us</Link><Link to="/privacy" data-testid="footer-privacy">Privacy</Link><Link to="/accessibility" data-testid="footer-accessibility">Accessibility</Link></nav></div>{!user&&<p className="simple-footer-disclosure" data-testid="footer-independent-notice">Independent practice. Not affiliated with NTA, BITS Pilani or COMEDK. Preparation targets are not prediction guarantees.</p>}</div></footer>;
+ return <footer className={'simple-footer '+(!user?'simple-footer-public':'')} data-testid="site-footer"><div className="container">{!user&&<div className="simple-footer-top"><Logo testId="footer-brand-home"/><p data-testid="footer-free-description">Big ambitions. Zero fees.<br/>100% free for all students.</p><Button asChild variant="ghost"><Link to="/owner-login" data-testid="footer-studio">Content Studio<ArrowUpRight size={15}/></Link></Button></div>}{!user&&<nav aria-label="Free practice" data-testid="footer-hubs"><ul className="footer-hubs">{HUBS.hubs.map(([n,to])=><li key={to}><Link to={to} data-testid={'footer-hub-'+to.replace(/[^a-z0-9]+/g,'-').replace(/^-/,'')}>{n}</Link></li>)}</ul><PlayBadge testId="footer-play-badge"/></nav>}<div className="simple-footer-bottom"><span data-testid="footer-copyright">© {new Date().getFullYear()} {BRAND.name}</span><nav aria-label="Legal information"><Link to="/guides" data-testid="footer-guides">JEE Guides</Link><Link to="/contact" data-testid="footer-contact">Contact us</Link><Link to="/privacy" data-testid="footer-privacy">Privacy</Link><Link to="/accessibility" data-testid="footer-accessibility">Accessibility</Link></nav></div>{!user&&<p className="simple-footer-disclosure" data-testid="footer-independent-notice">Independent practice. Not affiliated with NTA, BITS Pilani or COMEDK. Preparation targets are not prediction guarantees.</p>}</div></footer>;
 };
 export const Loading = ({ text = "Loading your workspace…" }) => (
   <div className="loading" role="status" data-testid="workspace-loading">

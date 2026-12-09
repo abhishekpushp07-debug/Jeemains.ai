@@ -1083,3 +1083,59 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - MACHINE frontend `src/lib/rapidFire.js` RAPID_ON (address set for this device); `components/BottomTabs.js` RapidFireMark → null while Off (bottom QUIZ orb + header mark hidden); `components/home/HomeParts.js` "rapid fire" item hidden. Test: rapidFire.test.js third case (red with the old BottomTabs, green).
 - Memory: SWITCH_LEDGER.md (scripts/neetlive/switch_ledger.py), PAID_AI_AUDIT.md; tests test_p7_outside_isolated.py, test_p7_journey_isolated.py; walk scripts/neetlive/p7_walk.py.
 - (Phase 7 fix after iteration_353) MACHINE `components/BottomTabs.js`: 4 equal columns while RAPID_ON is false (no empty 5th slot; inline style, CSS untouched). MACHINE `components/mission/missionApi.js`: Mission SEGMENTS / POINTS / share text drop the Rapid Fire tile while Off. Test: rapidFire.test.js fourth case (red with the tile, green).
+
+## 2026-12-09 — NeetLive Phase 8 (storage and cache separation, G1 part 4)
+- MACHINE `backend/tejas/shared_cache.py` `_namespace`: prefix from CACHE_PREFIX (unset = JeeLive's `jl`). LOCAL `backend/.env` CACHE_PREFIX=nl. Test: test_p8::test_cache_prefix_names_the_space / test_preview_prefix_is_nl (red → green).
+- MACHINE `backend/tejas_storage.py`: STORAGE_ROOT roots every Emergent object path once (`_rooted`, refs read back without a double root; unset = no root, JeeLive unchanged). LOCAL `backend/.env` STORAGE_ROOT=neetlive. Test: test_p8::test_storage_root_once (red → green); real TEST object on the preview's own Emergent storage: ref under neetlive/, sha256 match.
+- MACHINE `backend/tejas/required_config.py` `bucket_problem`: Supabase set → SUPABASE_BUCKET required; a jeelive-jeelive* bucket refused unless this site is JeeLive itself (derived from FRONTEND_URL, no host literal). Test: test_p8::test_supabase_needs_its_own_bucket ×3 + own bucket starts (red → green).
+- Tools/memory: scripts/neetlive/storage_map.py → STORAGE_MAP.md (120 store calls in 26 modules, 21 writes, 0 bypass); CACHE_AUDIT.md; CONFIG_MAP 59 names.
+- MACHINE `required_config.py` `bucket_problem` widened after iteration_355: any bucket starting with `jeelive` is refused unless it is this site's own derived name (jeelive-app-jeelive-ai, jeelive, jeelive-ai added to test_p8; red 3 failed → green 13/13). Test fix: `_throwaway` patched via monkeypatch (no leak between tests).
+
+## 2026-12-09 — NeetLive Phase 9 (crons and IndexNow, G1 part 5)
+- MACHINE `backend/tejas/jobs.py`: `maintenance(rid)` writes its receipt result ran / skipped (single-flight lock held) / failed; a failed run sets `tejas_operations{id: maintenance}.last_failed / last_error` (class name only), cleared by the next finished run. Cron passes the run id. Test: test_p9 five-at-once + failed-run (red → green).
+- MACHINE `backend/tejas/machine.py` `cron_runs` (Machine status `cron.failed / error / indexnow`), `final_check.py` new step `cron` (14 steps), `frontend MachinePanel.js`: "Scheduled jaanch" shows "aakhri baar fail (…)", new line `machine-cron-indexnow`.
+- MACHINE `backend/tejas/seo_indexnow.py`: key from configuration INDEXNOW_KEY (empty → nothing sent); preview logs "IndexNow skipped"; cron receipt keeps skipped / sent / failed. LOCAL backend/.env INDEXNOW_KEY (token_hex(16)), STORAGE_HEALTH_PATH.
+- Key files: JeeLive's `frontend/public/a32d1….txt` → `docs/jeelive_archive/`; dev server answers 404 there (craco `gone-jeelive-indexnow-key`); new `frontend/public/<INDEXNOW_KEY>.txt`.
+- MACHINE `backend/tejas_storage.py`: HEALTH_PATH (STORAGE_HEALTH_PATH, default `neetlive/health/check.bin`).
+- `.emergent/crons.yml`: descriptions say NeetLive (endpoints unchanged). Memory: CRON_SCHEDULE.md, CONFIG_MAP 61 names, HOST_LEDGER 379 rows / 0 open.
+- Tests updated to the new contracts: final_check_iso293 (14 steps), seo_indexnow_api (key from config), iter135/136/137 maintenance stubs take the run id, 5 storage suites accept the neetlive/health path.
+- After iteration_356: maintenance cron refuses a run id starting 'indexnow:' (400; receipt spaces cannot collide); Machine and Final check show when the failed run happened ('aakhri baar fail N min pehle (Error)'); seo_indexnow docstring names its own sitemap. test_p9 11/0, final_check_iso293 15/0, seo_indexnow_api 29/0.
+
+## 2026-12-09 — NeetLive Phase 10 (proof of the cut, G1 closed)
+- No application code changed (MACHINE 0). LOCAL: /root/p2/old_secrets deleted (shred -u) after the last refusal checks.
+- Test tools: scripts/neetlive/p10_walk.py (network-logged student 390 + Super Admin 1440 + Matched walk on a bridge, crons), p10_old_secrets.py, p10_reproof.py; tests/signin_bridge.py optional backend outbound recorder (BRIDGE_NET_LOG); host_ledger.py: old IndexNow key rows harmless, p10_walk listed as tool; test_p5_preview_journeys old-login check skips once the old secrets are gone.
+- Records: NEETLIVE_GATES.md G1 closed (07 template), G1_OWNER_SUMMARY.md, PENDING_OWNER live items, HOST_LEDGER 381 / 0 open, SWITCH_LEDGER re-read.
+
+## 2026-12-09 — NeetLive Phase 11 (logo, icons, titles, G2 part 1)
+- LOCAL brand files: docs/neetlive/brand/* copied to frontend/public/brand/ as neetlive-* (logo wide transparent / navy / full navy, mark, app icon, colour board, favicon.ico, icons 16/32/48/180/192/512/maskable-512, social 1200×630); web logos neetlive-logo-wide-light.webp / -dark.webp (480×136, 17.5 KB; dark = the navy version with its navy keyed out, cropped), neetlive-mark-96.png; backend/assets/brand/neetlive-logo-report.png + neetlive-logo-share-dark.png. JeeLive's brand files stay in place, referenced nowhere.
+- MACHINE frontend/src/brand.json: the one place naming the brand files and name (Logo component + prerender read it; the SVG swap is one line).
+- LOCAL components/Shared.js Logo (src / alt / aria-label from brand.json) and footer "© year NeetLive.ai"; CSS: logo box never under 120 px wide (340 px public header 96→120, player 100/108→120), heights unchanged.
+- LOCAL public/index.html: title "NeetLive.ai — Free NEET UG mock tests", NeetLive description, theme-color #0B122B, favicon .ico/16/32/48, apple-touch 180, manifest link, og:title/description/site_name/image + twitter:card/image (data-static-og; prerender drops them for each page's own tags). New public/manifest.json (no service worker).
+- LOCAL SEO: pages.json site name/title/description/image/logo and the home page title/description; "| JEELIVE.AI" title suffixes → "| NeetLive.ai" (pages.json 16, guides.json 1, pyqMarkup.js 5, Super Admin / not-found titles); Organization name NeetLive.ai. backend/tejas/guides.py new guide titles end "| NeetLive.ai".
+- LOCAL backend/tejas/analysis_pdf.py: A4 report header logo image + "| ANALYSIS REPORT"; share picture logo image.
+- Tools: scripts/neetlive/p11_boxes.py (boxes / testids / logo / first-load brand KB on a bridge), copy_ledger.py → memory/neetlive/COPY_LEDGER.csv (123 rows for Phase 31). Tests updated: ui_guides_g1 canonical = own origin, guides_iso / test_guides_parse_t1 / seo_trust_check / seo_pyq_chapter_check title suffix.
+
+## 2026-12-09 — NeetLive Phase 12 (light tokens, G2 part 2)
+- LOCAL frontend/src/app-theme.css `:root.light`: token values per docs/neetlive/06_BRAND.md §3, one group per pocket (C primary/ring, D accent, E destructive/danger*, F blue/brand-text/hover/active, G brand-soft/line, H focus-ring/on-brand, I hero-dark, J surface-alt/line, K ink/text/text-muted, L warning*, M ui-*, N learn-*, O shadow-tint); `.exam-color-neet-ug{--exam-colour:#2350D9}` added. Names, success*, review*, fonts, radius, spacing, type, z, motion unchanged.
+- LOCAL frontend/src/index.css `:root`: --primary 226 73% 32%, --ring 225 72% 49%, --accent 335 80% 94%, --secondary 338 100% 98%, --destructive 357 81% 38%.
+- MACHINE frontend/src/lib/theme.js: BROWSER_BAR {light #FFFFFF, dark #08080A} is the one source of the page ground / browser-bar colour (dark value for Phase 13).
+- Tools: scripts/neetlive/tokens.py (snapshot + check vs 06 §3 + contrast → memory/neetlive/TOKENS.md); p11_boxes.py P11_FULL / P11_SECTION options. Pictures: memory/neetlive/after_pictures/phase12/ (38 first-screen jpgs).
+
+## 2026-12-09 — NeetLive Phase 11.1 (owner's logo, addendum to Phase 11)
+- docs/neetlive/brand/owner_2026-12-09/: the owner's 6 pictures (WA0329_MASTER.webp = the master) + his 3 SVGs verbatim (owner_neetlive-icon.svg, owner_neetlive-logo.svg, owner_neetlive-horizontal.svg); final/: shipped vectors (neetlive-mark.svg, -logo-wide.svg, -logo-stacked(-navy, -strapline-navy).svg, -icon.svg), trace/ layers, compare/ sheets.
+- The owner's SVGs do not match the master (mark score 0.20 of 1.00) → traced from the 2000 px master with potrace (orange hexagon + red pulse + wordmark as separate layers, gradients rebuilt from colours measured on the master; strapline set in DejaVu Sans and outlined): mark score 0.967, stacked 0.960, icon 0.958 (scripts/neetlive/logo_compare.py).
+- LOCAL frontend/public/brand: neetlive-logo-wide.svg (header, transparent, light + dark; 6.2 KB gzip), neetlive-mark.svg; icons 16/32/48/180/192/512 + maskable 512, favicon.ico, app icon, mark PNGs, full-navy PNG, wide transparent PNG and the social card 1200×630 (stacked logo + "Crack NEET with Live Power") re-rendered from the vector; backend/assets/brand report + share logos re-rendered. brand.json: logoLight = logoDark = /brand/neetlive-logo-wide.svg, 432×128.
+- Tool: scripts/neetlive/logo_build.py (all files from the traced vector), logo_compare.py.
+
+## 2026-12-09 — NeetLive Phase 13 (dark tokens and featured cards)
+- LOCAL app-theme.css: `:root.dark:not(.exam-light)` holds the 06 §3 dark values (navy #0B122B ground, card #121A38, raised #1A2550, body #E8EAF2, muted #A9B1C9, brand text Baby Pink 200, links #9DB4FF, danger #FF7A85, correct #34D399 on ui / learn green, orange #FA771E, primary Royal Blue 600); dark selection / scrollbar; `.dark .feature-dark` navy with a royal-blue glow top right and a baby-pink glow bottom left; dark primary button #2F5FE6 → #1F48C9 with the blue glow. index.css dark base to the same HSL; glow.css series-hero edge in dark; theme.js dark browser bar #0B122B. Light unchanged.
+- Tools: scripts/neetlive/tokens_dark.py; TOKENS.md dark section.
+
+## 2026-12-09 — NeetLive Phase 14 (the red-meaning map)
+- LOCAL frontend/src/app-theme.css: additive "NeetLive meaning tokens" block (32 names, light + dark): pink ink, medal gold, the four subject colours, state chips, toggle-on, player states, result states. Not used by any component yet.
+- memory/neetlive/COLOUR_MAP.csv (3,296 colour literals classed by meaning with target token and phase), COLOUR_WORKLISTS.md (Phases 15–18 per file), COLOUR_SAMPLE.md, colour_review.csv (manual review), TOKENS_NEW.md. Tools: scripts/neetlive/colour_map.py, tokens_new.py.
+
+## 2026-12-09 — NeetLive Phase 15 (student shell sheets → tokens)
+- LOCAL 17 student shell sheets + public/index.html: 1,047 colour literals replaced by NeetLive tokens or removed as dead JeeLive token-layer values; 862 kept with a reason (COLOUR_KEPT_P15.csv). Dark header navy, active nav / tab / chip pills royal blue, dark first paint navy, Mission 3 tiles in one even row.
+- app-theme.css meaning block: + --pink-200 / 100 / 50, --blue-50 / 100, --danger-solid, --danger-on-dark, --blue-on-dark, --on-light.
+- Tools: scripts/neetlive/colour_apply.py, p15_post.py, p15_compare.py; p11_boxes.py P15=1 (more views + contrast walk).

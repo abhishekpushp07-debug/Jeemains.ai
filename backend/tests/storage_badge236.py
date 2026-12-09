@@ -105,8 +105,8 @@ async def main():
         check('A. two checks: both stores write and read back, with times', all(x['supabase']['ok'] and x['emergent']['ok'] and 'write_ms' in x['supabase'] and 'read_ms' in x['emergent'] for x in (a1, a2)), (a1, a2))
         check('A. every Supabase check uses a NEW file name (never the old fixed health/check.bin)', len(names) == 2 and names[0] != names[1] and all(S._CHECK.match(n) for n in names), names)
         check('A. the check file is removed after each check: nothing is left in Supabase', health_files(sb) == [] and deletes(sb) == 2, (health_files(sb), deletes(sb)))
-        check('A. Emergent keeps ONE check file name (a file cannot be removed there)', sorted(k for k in H.STORE if k.startswith('jeelive/health/')) == ['jeelive/health/check.bin'], sorted(H.STORE)[:5])
-        emergent = {k for k in H.STORE if not k.startswith('jeelive/health/')}
+        check('A. Emergent keeps ONE check file name (a file cannot be removed there)', sorted(k for k in H.STORE if k.startswith(('jeelive/health/', 'neetlive/health/'))) == [S.HEALTH_PATH], sorted(H.STORE)[:5])
+        emergent = {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))}
         sb.stale = True
         S.sb_put('health/TEST_same_name.bin', b'first', 'application/octet-stream'); S.sb_put('health/TEST_same_name.bin', b'second', 'application/octet-stream')
         got = S.sb_get(b, 'health/TEST_same_name.bin')
@@ -370,7 +370,7 @@ async def main():
               and two['storage_wait'] > first, (first, {k: two.get(k) for k in ('status', 'storage_wait_since', 'storage_waits')}))
         sb.down = False; cancel_kicks(); await IMP.process_import(iid); three = await DB.tejas_imports.find_one({'id': iid})
         check('F. ...and forgets it once it is through', three['status'] != 'queued' and 'storage_wait_since' not in three, (three['status'], three.get('storage_wait_since')))
-        check('nothing at all went to Emergent storage', {k for k in H.STORE if not k.startswith('jeelive/health/')} == emergent, {k for k in H.STORE if not k.startswith('jeelive/health/')} - emergent)
+        check('nothing at all went to Emergent storage', {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))} == emergent, {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))} - emergent)
     finally:
         S.request, SH.SLOW_MS, SH._mem['loop'] = real_request, slow_ms, None
         cancel_kicks()

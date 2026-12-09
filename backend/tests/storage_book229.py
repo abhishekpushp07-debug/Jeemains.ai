@@ -89,7 +89,7 @@ async def main():
         own, owner_id = await mkstaff('owner', 'p1')
         slug = J(await own.post('/api/admin/catalog/exams', json={'name': 'PKX', 'short': 'PK', 'subjects': ['Physics'], 'color': 'rose'})).get('slug')
         sec = J(await own.post(f'/api/admin/catalog/exams/{slug}/sections', json={'name': 'Mock Tests', 'description': '', 'layout': 'list', 'kind': 'mocks'})).get('id')
-        emergent = {k for k in H.STORE if not k.startswith('jeelive/health/')}
+        emergent = {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))}
 
         # ---- A. The live fault, exactly: the same PDF is already in Supabase at that path (saved earlier, its record deleted),
         # the book has waited for hours at 0 % on a dead half upload and its job has waited 85 times.
@@ -179,7 +179,7 @@ async def main():
               and 'storage_wait' not in bk['payload'] and 'transfer' not in bk['payload'], (r.status_code, r.text[:160], bk['state'], bk['payload'].get('storage_wait')))
         up = await listed(own, sec, bid)
         check('D. the list no longer calls it stuck', up.get('state') != 'stuck' and not up.get('storage_wait'), up)
-        check('nothing at all went to Emergent storage', {k for k in H.STORE if not k.startswith('jeelive/health/')} == emergent)
+        check('nothing at all went to Emergent storage', {k for k in H.STORE if not k.startswith(('jeelive/health/', 'neetlive/health/'))} == emergent)
     finally:
         cancel_kicks()
         assert H.TEST_DB.startswith('tejas_isolated_') and H.TEST_DB != H.REAL_DB

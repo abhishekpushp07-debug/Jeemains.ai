@@ -452,7 +452,7 @@ def test_cron_auth_malformed_duplicate(monkeypatch):
     monkeypatch.setenv('WEBHOOK_CRON_SECRET', 'TEST-cron-' + uuid.uuid4().hex)
     sec = __import__('os').environ['WEBHOOK_CRON_SECRET']
     ran = []
-    monkeypatch.setattr(JB, 'maintenance', lambda: ran.append(1) or asyncio.sleep(0))
+    monkeypatch.setattr(JB, 'maintenance', lambda *a: ran.append(1) or asyncio.sleep(0))
     async def go():
         async with client() as c:
             u = await c.post('/api/cron/maintenance', json={'event': 'schedule.triggered', 'run_id': 'r1'})

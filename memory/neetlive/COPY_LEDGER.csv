@@ -1,0 +1,124 @@
+file,line,kind,text,phase
+frontend/src/components/AppleRapidDialog.js,8,title,"<AlertDialogTitle data-testid=""apple-rapid-title"">JEELIVE.AI app abhi sirf Android par hai.</AlertDialogTitle>",31
+frontend/src/components/analysis/ReportActions.js,16,title,"return `JEELIVE_${(an.title || 'Mock').replace(/[^A-Za-z0-9]+/g, '_').repla",31
+frontend/src/components/analysis/ReportActions.js,35,title,"itle, text: `Mera Score ${o.score}/${o.maximum} · JEELIVE.AI` });",31
+frontend/src/components/choice/ChooseQuestions.js,2,comment,"// A tap ticks one; ""Paper banao"" asks jeelive.ai to make the paper, and its page opens.",31
+frontend/src/components/choice/RandomDialog.js,1,comment,"ndom mock: only the number of questions is asked. jeelive.ai draws them, equal over the subjects.",31
+frontend/src/components/choice/ShuffleCounts.js,2,comment,"// subject). jeelive.ai draws them at random from those chapters, new questions fir",31
+frontend/src/components/highchance/HcParts.js,27,words,atus===404||e.status===405?'High chance mock abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapki gint,31
+frontend/src/components/highchance/cw/CwReview.js,1,comment,"apter-wise: the review box before a mock is made. jeelive.ai says chapter by chapter how many, how many new and how",31
+frontend/src/components/home/RapidFireCard.js,10,words,const TODAY='Rapid Fire khelo — apne JEELIVE.AI mobile number aur PIN se sign in karo.';,31
+frontend/src/components/mission/ContactInvite.js,44,words,"onsent"">Aap jo dost chunoge, unka naam aur number JEELIVE ke paas save hoga taaki team dekh sake kise invite kiya gay",31
+frontend/src/components/mission/MissionCard.js,19,words,"""ms-sign""><i /><div><b>{MAKER}</b><small>Creator, JEELIVE.AI</small></div><span className=""ms-seal"">AP</span></div>",31
+frontend/src/components/mission/MissionCard.js,57,words,"d=""mission-impact-how"">Jab koi dost aapke link se JEELIVE.AI kholta hai, wo yahan gina jaata hai. Har dost sirf ek baar.",31
+frontend/src/components/mission/MissionCard.js,101,words,"file.current = blob ? new File([blob], 'JEELIVE-Mission.png', { type: 'image/png' }) : null;",31
+frontend/src/components/mission/MissionPopup.js,19,words,<DialogDescription>JEELIVE.AI sab students ke liye free hai. Aapka ek share kisi aur stud,31
+frontend/src/components/mission/missionApi.js,26,words,"'JEELIVE.AI: 100% free JEE Main, BITSAT & COMEDK prep. Abhishek Pushp n",31
+frontend/src/components/rank/BitsatPanel.js,37,words,"const share = res ? ['🎓 Mera JEELIVE.AI BITSAT Predictor · 2026', `${res.score} / ${res.max} score",31
+frontend/src/components/rank/BitsatPanel.js,63,words,"><PdfButton path=""/bitsat"" body={query} filename=""JEELIVE-BITSAT.pdf"" testId=""bt-pdf"" /><WaButton text={share} testId",31
+frontend/src/components/rank/CollegePredictor.js,79,words,"const share = r ? ['🎓 Mera JEELIVE.AI College Predictor · JEE Main 2026', r.summary, `Rank (CRL):",31
+frontend/src/components/rank/CollegePredictor.js,120,words,"ath=""/jee"" body={{ ...query, segment }} filename=""JEELIVE-JEE-colleges.pdf"" testId=""cp-pdf"" /><WaButton text={share}",31
+frontend/src/components/rank/ComedkPanel.js,49,words,"const share = r ? ['🎓 Mera JEELIVE.AI College Predictor · COMEDK 2026', r.summary, `Expected rank",31
+frontend/src/components/rank/ComedkPanel.js,75,words,"ath=""/comedk"" body={{ ...query, area }} filename=""JEELIVE-COMEDK-colleges.pdf"" testId=""ck-pdf"" /><WaButton text={shar",31
+frontend/src/components/rank/Compare.js,109,words,"saved"" body={savedPdfBody(list, pick)} filename={`JEELIVE-saved-colleges-${list.length}.pdf`} label=""Saari list ka PD",31
+frontend/src/components/rank/CutoffList.js,17,title,"const drawn = JSON.stringify(query), caption = `JEELIVE.AI · ${data.title} · ${you ? 'Eligible list' : 'Cut off list'}",31
+frontend/src/components/rank/CutoffList.js,55,title,"<PdfButton path=""/cutoff"" body={query} filename={`JEELIVE-cutoff-${data.title}.pdf`} label=""PDF WhatsApp"" caption={ca",31
+frontend/src/components/rank/CutoffList.js,56,title,"<PdfButton path=""/cutoff"" body={query} filename={`JEELIVE-cutoff-${data.title}.pdf`} label={you ? 'Eligible list ki P",31
+frontend/src/components/rank/DreamMeter.js,140,words,"const file = blob ? new File([blob], 'JEELIVE-Dream-Unlocked.png', { type: 'image/png' }) : null;",31
+frontend/src/components/rank/RankPredictor.js,73,words,"const text = ['🎯 Mera JEELIVE.AI Rank Predictor · JEE Main 2026', r.summary, `Rank (CRL): ${",31
+frontend/src/components/rank/RankPredictor.js,96,words,"const text = ['🎯 Mera JEELIVE.AI Rank Predictor · COMEDK 2026', data.summary, `Expected rank",31
+frontend/src/components/rank/RankUi.js,84,words,"p""><span className=""rk-card-brand""><DiamondMark />JEELIVE.AI</span><span className=""rk-card-badge"">{badge}</span></div>",31
+frontend/src/components/rank/TargetMarks.js,79,words,"y={{ inst: college.inst, ...profile }} filename={`JEELIVE-target-${t.data.college.short}.pdf`} testId=""tm-jee-pdf"" />",31
+frontend/src/components/rank/TargetMarks.js,123,words,"/comedk"" body={{ code: college.code }} filename={`JEELIVE-target-${t.data.college.short}.pdf`} testId=""tm-ck-pdf"" /><",31
+frontend/src/components/rank/TargetMarks.js,154,words,"ath=""/target/bitsat"" body={{ campus }} filename={`JEELIVE-target-BITSAT-${campus}.pdf`} testId=""tm-bt-pdf"" /></div>",31
+frontend/src/components/rank/rankApi.js,1,comment,"very number, tag and sentence comes live from the JEELIVE.AI app server (through our /api/rank connector).",31
+frontend/src/components/rank/xApi.js,1,comment,"E Advanced and WBJEE: every number comes from the JEELIVE.AI app server (/api/rank/x/{adv|wb}/..., through our connector",31
+frontend/src/components/series/SeriesShare.js,10,words,"i aao, dekhte hain kiski lambi chalti hai.','','🔥 JEELIVE.AI All India Test Series',",31
+frontend/src/components/series/SeriesShare.js,13,words,"! Tum bhi aao, saath mein race karte hain.','',`🏆 JEELIVE.AI All India Test Series · ${days} din`,",31
+frontend/src/features/DeleteAccount.js,14,words,"der><span className=""eyebrow""><Trash2 size={15}/> JEELIVE.AI ACCOUNT</span><h1>Account delete karna</h1><p>Website ya ap",31
+frontend/src/features/DeleteAccount.js,16,words,"fter"">30 din ke andar account wapas laane ke liye JEELIVE.AI se sampark kijiye. 30 din baad wahi number naya account ban",31
+frontend/src/features/Info.js,11,words,"eyebrow=""THE JEELIVE.AI STANDARD""",31
+frontend/src/features/Info.js,27,words,"JEELIVE.AI supports keyboard navigation, visible focus, labelled input",31
+frontend/src/features/Mission.js,17,words,"<header className=""ms-page-head""><small>JEELIVE.AI · OUR MISSION</small><h1>Ek share, kisi ki free taiyari</h1",31
+frontend/src/features/Rank.js,74,words,"all className=""rk-kicker""><i aria-hidden=""true"" />JEELIVE.AI · RANK</small>",31
+frontend/src/features/RapidFireContinue.js,1,comment,"// Rapid Fire ""Sign in on JEELIVE.AI"" return trip (owner's plan, 7 Dec 2026): after the website'",31
+frontend/src/features/score200/Score200Series.js,47,words,><p>The forge is hot. The mocks are being made on jeelive.ai; each one opens here by itself the day it is published.</p>,31
+frontend/src/lib/appLinks.js,1,comment,"guration; empty = that door is off, never a fixed JeeLive address.",31
+frontend/src/lib/rapidFire.js,13,words,"l:'noopener noreferrer','aria-label':'Rapid Fire: JEELIVE.AI app on Google Play'};",31
+frontend/src/seo/guides.json,4,words,"xam strategy, each with links to free practice on JEELIVE.AI."",",31
+frontend/src/seo/guides.json,5,words,"""kicker"": ""JEELIVE.AI · JEE GUIDES"",",31
+frontend/src/seo/hubs.json,10,words,"[""About JEELIVE.AI"", ""/about""]",31
+frontend/src/seo/pages.json,19,words,"""JEELIVE.AI is a 100% free practice platform for JEE Main and BITSAT st",31
+frontend/src/seo/pages.json,45,words,"""The All India JEE Main Test Series on JEELIVE.AI gives you 50 full-length mock tests for JEE Main 2027, comp",31
+frontend/src/seo/pages.json,57,words,": ""Works on a phone, tablet or laptop, and in the JEELIVE.AI Android app""}",31
+frontend/src/seo/pages.json,80,words,"browser on a phone, tablet or laptop, and in the JEELIVE.AI Android app.""]",31
+frontend/src/seo/pages.json,92,words,w you exactly how JEE Main asks its questions. On JEELIVE.AI you can sit 30 JEE Main papers from the 2025 and 2026 sessi,31
+frontend/src/seo/pages.json,93,words,"The sample questions on this page are written by JEELIVE.AI in the JEE Main style.""",31
+frontend/src/seo/pages.json,129,words,"one Physics chapter at a time until it is strong. JEELIVE.AI has 30 JEE Main Physics chapter tests with 1,250 questions",31
+frontend/src/seo/pages.json,156,words,"e Chemistry chapter at a time until it is strong. JEELIVE.AI has 24 JEE Main Chemistry chapter tests with 1,250 question",31
+frontend/src/seo/pages.json,183,words,"Mathematics chapter at a time until it is strong. JEELIVE.AI has 27 JEE Main Mathematics chapter tests with 1,250 questi",31
+frontend/src/seo/pages.json,205,words,"""description"": ""Free BITSAT 2027 practice on JEELIVE.AI: the exam pattern, marking, how to plan your attempt and th",31
+frontend/src/seo/pages.json,210,words,: speed and accuracy matter as much as knowledge. JEELIVE.AI gives you free BITSAT practice with instant results and sol,31
+frontend/src/seo/pages.json,240,words,"[""Is BITSAT practice on JEELIVE.AI free?"", ""Yes. Every BITSAT test, its result and its solutio",31
+frontend/src/seo/pages.json,255,words,page brings all of your free JEE Main practice on JEELIVE.AI together: the 50-day All India mock series that runs from 9,31
+frontend/src/seo/pages.json,289,words,"[""How can I practise for free?"", ""JEELIVE.AI has 50 free All India mocks from 9 December 2026 to 27 Janu",31
+frontend/src/seo/pages.json,296,words,"""description"": ""JEELIVE.AI is a free practice platform for JEE Main and BITSAT: full m",31
+frontend/src/seo/pages.json,298,words,"""h1"": ""About JEELIVE.AI"",",31
+frontend/src/seo/pages.json,301,words,"""JEELIVE.AI is a free practice platform for students preparing for JEE",31
+frontend/src/seo/pages.json,320,words,"{""h2"": ""Independent practice"", ""p"": [""JEELIVE.AI is an independent practice platform. It is not affiliated w",31
+frontend/src/seo/pages.json,328,words,"questions, answers and step-by-step solutions on JEELIVE.AI come from, what is checked before a question goes public, a",31
+frontend/src/seo/pages.json,333,words,"""Every JEE Main previous year question on JEELIVE.AI comes with its answer and a step-by-step solution. This pag",31
+frontend/src/seo/pages.json,346,words,"nt numbers on a page"", ""p"": [""A line such as \""On JEELIVE, 42% of 57 students got this right\"" counts only each stude",31
+frontend/src/seo/pages.json,349,words,"{""h2"": ""Who runs JEELIVE.AI"", ""p"": [""JEELIVE.AI is run by KKT 07 Tech Private Limited.",31
+frontend/src/seo/pages.json,382,words,"""description"": ""How JEELIVE.AI handles mobile-number sign-in, saved practice and content p",31
+frontend/src/seo/pages.json,392,words,"""description"": ""How JEELIVE.AI supports keyboard use, visible focus, labelled controls, re",31
+frontend/src/seo/pages.json,402,words,"""description"": ""Contact JEELIVE.AI: Abhishek Pushp, owner, KKT 07 Tech Private Limited. Email",31
+frontend/src/seo/pages.json,404,words,"""h1"": ""Contact JEELIVE.AI"",",31
+frontend/src/seo/pages.json,406,words,"st, your result, your account or anything else on JEELIVE.AI? Email us.""],",31
+frontend/src/seo/pages.json,407,words,"ct"": {""person"": ""Abhishek Pushp"", ""role"": ""Owner, JEELIVE.AI"", ""company"": ""KKT 07 Tech Private Limited"", ""email"": ""witci",31
+frontend/src/seo/pages.json,409,words,"er"", ""items"": [{""text"": ""Abhishek Pushp, owner of JEELIVE.AI""}]},",31
+frontend/src/seo/pyqMarkup.js,72,comment,"// pocket 6b: real JEELIVE students' first attempts, only from 30 students up (the API",31
+frontend/src/seo/pyqMarkup.js,73,words,"`<p class=""pyq-stats"" data-testid=""pyq-stats"">On JEELIVE, <b>${Math.round(Number(q.students.right))}%</b> of ${Math.",31
+frontend/src/seo/pyqMarkup.js,126,words,"+ `<p>${esc(`Every JEE Main ${year} shift on JEELIVE.AI with its questions, answer keys and step-by-step solutions.",31
+frontend/src/seo/pyqMarkup.js,129,words,"he answer key and step-by-step solutions, free on JEELIVE.AI.`,",31
+backend/tejas/analysis_pdf.py,54,title,return f'JEELIVE_{title}_{when(an):%Y-%m-%d}',31
+backend/tejas/analysis_pdf.py,275,title,"(an.get('title') or 'Mock', f""{an.get('exam') or 'JEELIVE.AI'} | {when(an):%d %b %Y}"" + (f' | {name}' if name else ''))",31
+backend/tejas/app_connect.py,1,comment,"""""""Website <-> JEELIVE.AI app server connector (Rank + Mission + Dream college), from",31
+backend/tejas/app_connect.py,26,words,"APP_API = os.environ[""JEELIVE_APP_API""].rstrip(""/"")",31
+backend/tejas/app_connect.py,27,words,"SHARE_LINK_BASE = (os.environ.get(""JEELIVE_SHARE_LINK_BASE"") or f""{APP_API}/j"").rstrip(""/"")",31
+backend/tejas/app_connect.py,28,words,"SITE = os.environ[""JEELIVE_SITE_URL""]",31
+backend/tejas/app_connect.py,46,words,"router = APIRouter(prefix=""/api"", tags=[""JEELIVE app server""])",31
+backend/tejas/app_connect.py,124,words,"get(""content-disposition"", 'attachment; filename=""JEELIVE-Rank.pdf""')",31
+backend/tejas/auth.py,13,words,"Yeh account band kar diya gaya hai. Madad ke liye JEELIVE.AI se sampark kijiye.""",31
+backend/tejas/auth.py,14,words,"ho chuka hai. 30 din ke andar wapas laane ke liye JEELIVE.AI se sampark kijiye.""",31
+backend/tejas/book_delete.py,103,words,return store.sb_empty(f'jeelive/books/{id}/'),31
+backend/tejas/book_publish.py,300,words,"path=await run_in_threadpool(put_object,f'jeelive/books/{book.id}/crops/{fid}.png',png,'image/png')",31
+backend/tejas/book_replace.py,235,words,"ath = await run_in_threadpool(store.put_object, f'jeelive/books/{book.id}/crops/{fid}.png', png, 'image/png')",31
+backend/tejas/book_replace.py,359,words,"ref = await run_in_threadpool(store.put_object, f'jeelive/books/{id}/replace-sources/{sid}.pdf', path.read_bytes(), '",31
+backend/tejas/book_worker.py,157,words,"ource_path']=await run_in_threadpool(put_object,f'jeelive/books/{book.id}/original.pdf',raw,'application/pdf',p.get('",31
+backend/tejas/choice.py,484,words,"uestions on the most repeated concepts, chosen by jeelive.ai.',",31
+backend/tejas/choice.py,485,words,"India questions that came in JEE Main, chosen by jeelive.ai.',",31
+backend/tejas/choice.py,486,words,'score200': 'Score 200: jeelive.ai Bloodline / Wing Fire mocks.'},31
+backend/tejas/hc_whole.py,42,words,"path = await run_in_threadpool(put_object, f'jeelive/books/{book.id}/hc/{fid}.png', png, 'image/png')",31
+backend/tejas/library.py,349,words,"z.writestr('README.txt', 'jeelive.ai Library export.\n\ntests/: every question, option, key, sol",31
+backend/tejas/me_prefs.py,12,words,"-Za-z0-9]{4,16}$'), re.compile(r'^https://(www\.)?jeelive\.ai/\?ref=[A-Za-z0-9]{4,16}$')",31
+backend/tejas/names.py,14,words,"rami', 'kamina', 'sex', 'porn', 'nude', 'admin', 'jeelive', 'official', 'owner', 'support')",31
+backend/tejas/phone.py,47,comment,"website (it sends Sec-Fetch / Origin); app = the JEELIVE app's server; other = anything else.""""""",31
+backend/tejas/phone.py,96,words,h sides) in X-JL-Relay (the app side's name) or X-JeeLive-App-Key. The student's address:,31
+backend/tejas/phone.py,97,words,"X-JeeLive-Student-IP, else the first X-Forwarded-For entry the app's",31
+backend/tejas/rapid_fire_link.py,2,words,so it cannot see the jeelive.ai sign-in; these doors let it follow that sign-in without a s,31
+backend/tejas/rapid_fire_link.py,10,words,"t once and Rapid Fire's server hears of it (POST {JEELIVE_APP_API}/rf/website-signout, a hint it confirms with check)",31
+backend/tejas/rapid_fire_link.py,55,words,APP_API = os.environ['JEELIVE_APP_API'].rstrip('/'),31
+backend/tejas/reports.py,49,words,self.header = 'JEELIVE.AI / RESULTS & ANSWER KEYS' if answer_key_only else 'JEELIVE.A,31
+backend/tejas/reports.py,178,words,".\n{review_notice}\nDownloaded copies are outside jeelive.ai access controls.\nAttribution: {a.get('attribution','Owner-",31
+backend/tejas/required_config.py,14,comment,"ase on (URL set) needs its own SUPABASE_BUCKET; a JeeLive bucket is refused unless this site is JeeLive itself.""""""",31
+backend/tejas/required_config.py,21,words,"if b.startswith('jeelive') and b != 'jeelive-' + own.replace('.', '-'):  # only a si",31
+backend/tejas/required_config.py,22,words,return 'SUPABASE_BUCKET names a JeeLive bucket; set this site\'s own bucket',31
+backend/tejas/shared_cache.py,43,comment,s this site's cache space (NeetLive: nl); unset = JeeLive's own 'jl',31
+backend/tejas/source_repaint.py,110,words,"folder, old = f""jeelive/books/{row['book_import_id']}/crops/"", row['path']",31
+backend/tejas/storage_health.py,22,words,BOOK = re.compile(r'(?:^|/)jeelive/books/([0-9a-f-]{36})/(.+)$'),31
+backend/tejas/storage_health.py,24,words,"('jeelive/written/', 'Likhe hue sawaal ki picture'), ('jeemains/smart",31
+backend/tejas/t200_papers.py,35,words,"return str(uuid.uuid5(uuid.NAMESPACE_URL, f'jeelive:score200:{series}:{qid}'))",31
+backend/tejas/t200_store.py,104,words,"path = await run_in_threadpool(put_object, f""jeelive/score200/{f['series']}/source/{f['sha256']}{ROLES[f['role']",31
+backend/tejas/t200_store.py,288,words,"path = await run_in_threadpool(put_object, f'jeelive/score200/{series}/crops/{sha[:12]}/{fid}.png', png, 'image/",31
+backend/tejas/written.py,378,words,"path = await run_in_threadpool(put_object, f'jeelive/written/{id}/{fid}.png', png, 'image/png')",31

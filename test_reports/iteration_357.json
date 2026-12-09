@@ -1,0 +1,33 @@
+{
+  "summary": "Phase 10 (G1 proof of the cut): all JRN-102..111 PASS on fresh, independent runs. JRN-102: host_ledger.py gives 381 rows / 134 files, OPEN 0 (232 test fixture, 116 brand word, 23 tool, 10 comment). A spot-check of 8 random rows plus a URL-context scan of all 116 brand-word rows found 0 suspect rows. backend/.env, frontend/.env and crons.yml have 0 JeeLive values. JRN-103: a fresh `yarn build` (15:24 UTC) gave 370 files. There is no a32d1….txt, no downloads/ and no .well-known. The NeetLive key file is present and its content equals INDEXNOW_KEY. There are 0 JeeLive addresses in served files: all 445 served hits are brand names (441 JEELIVE.AI, 2 Jeelive.ai, 2 lowercase brand sentences in chunks 910 and 781). JRN-104/105/106: an independent walk with BRIDGE_NET_LOG=/root/p2/p10_net_t.log covered 53 screens and 2172 requests. Hosts: preview 2019, assets.emergent.sh 51, cloudflareinsights 51, posthog-assets 51; JeeLive 0. It showed 11 Super Admin tabs + 12 Matched. Console had 10 × 503 (try-again by design) plus the baseline errors (404 picture on result / analysis / test_pass ×2, Yaad <option> warning). Cron maintenance 200 → receipt 'ran'; indexnow 200 → 'skipped'. The backend recorder logged only 13 × dns localhost + 13 × connect 127.0.0.1:27017. My own preview browser check (390 px / and /login; 1440 px /owner-login form → /super-admin, topbar shown) made 141 requests: preview 114, posthog 21, emergent assets 3, cloudflare 3. JeeLive 0, console errors 0. JRN-107/109: p10_reproof: picture under neetlive/ True, sha256 equal True, supabase False. Relays rank/meta, estimate, dream, dream/mocks, cheered and mission all gave 503 in 65–73 ms; auth/me still 200. Rapid Fire connect/exchange/check 503, state one_sign_in=false. CEO summary/daily/funnel/retention 503. IndexNow cron 200, receipt skipped. All 6 readable switches read live with the owner session are false (app-first, card-ai-students, yaad, one-solution, rapid-fire one_sign_in, seo google_pages/pyq). tejas_site_flags holds only 'indexnow'. JRN-108: /root/p2/old_secrets does not exist. Current email + a non-current password → 401 with no session cookie (1 attempt only, to avoid the lockout). JRN-110: the G1 closed block follows the 07_GATES template (heading 'G1. Cut every cord (closed 9 Dec 2026 …)', Changed / Proof / Owner / Left open). G1_OWNER_SUMMARY.md is 15 lines in plain words. JRN-111: landing median 1175 ms vs 1361 baseline (−13.7%). API p50 vs baseline: health 1.0/1.1, catalogue 5.2/5.5, start 15.1/15.2, save 10.4/10.2 (+2.0%), submit 12.2/12.5, result 12.9/13.0, so all within +3%. API p95: start 17.9 vs 16.9 (+5.9%), submit 16.2 vs 14.3 (+13.3%), catalogue 6.3 vs 6.1 (+3.3%), save 11.0 vs 11.2, result 13.5 = 13.5. Regression: health 200; openapi 401 signed out and 480 paths / 522 ops as owner. Isolated DBs: 101, unlisted 0. Auth playbook: bcrypt $2b$, httpOnly cookie, CORS gives an exact origin with credentials and no ACAO for a foreign origin.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "scripts/neetlive/p10_reproof.py (test tool)", "issue": "Each run writes a TEST picture object (neetlive/tests/TEST_p10_*.bin) to the preview's own store and creates one TEST student (marked Test account), and never deletes the object. Harmless but accumulates. I ran it once, so one more object and one more TEST student now exist."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Super Admin top bar (1440)", "issues": ["The 'Storage…' tab label is cut off with an ellipsis (cosmetic, pre-existing)"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/t1_p10_checks.py", "/app/backend/tests/t1_p10_preview_net.py", "/app/backend/tests/t1_p10_switches.py", "/root/p2/p10_walk.json", "/root/p2/p10_net_t.log", "/root/p2/speed_api.json"],
+  "action_items": [
+    "Optional: correct the NEETLIVE_GATES G1 D line. It says the lowercase 'jeelive.ai' brand sentences are in '2 source maps and 1 chunk', but the fresh build has them in 2 served JS chunks (910: Score200 'The mocks are being made on jeelive.ai', 781: HcParts 'High chance mock abhi jeelive.ai se jud raha hai') plus source maps. Both are brand words, not requests.",
+    "Optional: make p10_reproof.py delete its TEST picture object after the sha check.",
+    "Carry to deploy (already in PENDING_OWNER): the prerendered HTML / schema.org JSON in the build has the preview URL baked in as 'url', so the live build must use the owner's domain."
+  ],
+  "critical_code_review_comments": [
+    "The BRIDGE_NET_LOG recorder patches socket.getaddrinfo / socket.socket.connect in the bridge process only. It would not see child processes or C-extension sockets. That is enough for this backend (asyncio and httpx go through these calls) but is a stated limit of the proof.",
+    "The NEETLIVE_GATES G1 block adds a 'G1 verdict:' line after 'Left open', and 'Owner: not asked' does not carry the owner's words (standing rule). Both are small template deviations, not failures."
+  ],
+  "updated_files": ["/app/backend/tests/t1_p10_checks.py", "/app/backend/tests/t1_p10_preview_net.py", "/app/backend/tests/t1_p10_switches.py", "/app/frontend/build (fresh yarn build, as permitted)"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Created by my runs: 1 TEST student (p10_reproof, marked Test account, 200), 1 TEST picture object under neetlive/tests/ (not deleted), 1 IndexNow cron receipt indexnow:p10-ix-* (skipped), and 2 bridge DBs (walk + speed) that were dropped. No app code, .env or seed data was changed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Phase 10 is verified by iteration_357. Long runs go through /root/p2/solo.sh (bridge_run.sh); a walk takes about 130 s and speed_api about 60 s. Never print .env values: the t1_p10_* scripts read them internally. Use at most 1 wrong-password attempt on the real staff email (10-try lock). Isolated DB count is 101, all listed in kept_test_dbs.txt (102 lines).",
+  "rca of the issue": "No defects found in application code."
+}

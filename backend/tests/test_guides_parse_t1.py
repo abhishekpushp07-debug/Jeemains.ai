@@ -21,7 +21,7 @@ GOOD = "slug: test-unit-guide\n# TEST Unit H1\nFirst para with **bold** and [pyq
 def test_parse_basic():
     meta, blocks = parse(GOOD)
     assert meta['slug'] == 'test-unit-guide' and meta['h1'] == 'TEST Unit H1'
-    assert meta['title'].endswith('| JEELIVE.AI')
+    assert meta['title'].endswith('| NeetLive.ai')
     assert [b['t'] for b in blocks] == ['p', 'h2', 'ul', 'ol']
     assert {'t': 'a', 'v': 'pyq', 'href': '/jee-main/pyq'} in blocks[0]['x']
 

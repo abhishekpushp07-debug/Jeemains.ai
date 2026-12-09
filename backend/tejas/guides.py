@@ -142,8 +142,8 @@ def parse(text):
     first = next(plain(b['x']) for b in blocks if b['t'] == 'p')
     desc = meta.get('description') or (first if len(first) <= 155 else first[:152].rsplit(' ', 1)[0] + '…')
     title = meta.get('title') or h1
-    if 'JEELIVE' not in title.upper():
-        title += ' | JEELIVE.AI'
+    if 'NEETLIVE' not in title.upper():
+        title += ' | NeetLive.ai'
     links = []
     for v in practice:
         text_, _, href = v.partition('|')

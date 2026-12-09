@@ -1,0 +1,867 @@
+file,line,selector_or_component,property,literal,class,keep_reason
+frontend/src/App.css,139,:root,--page,#F8FAFC,neutral,white: 06 §5 keep
+frontend/src/App.css,140,:root,--surface-card,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/App.css,141,:root,--card-alt,#FCFCFD,neutral,white: 06 §5 keep
+frontend/src/App.css,142,:root,--text-muted,#4B6476,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/App.css,143,:root,--text-muted-2,#6B8192,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/App.css,144,:root,--line,#D7DEE7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/App.css,145,:root,--on-brand,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/App.css,146,:root,--success,#0284C7,correct,"JeeLive token-layer slot --success (JeeLive value #0284C7): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,147,:root,--success-soft,#F0F9FF,correct,"JeeLive token-layer slot --success-soft (JeeLive value #F0F9FF): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,148,:root,--success-line,#BAE6FD,correct,"JeeLive token-layer slot --success-line (JeeLive value #BAE6FD): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,149,:root,--warning-soft,#FFF7E9,live-now,JeeLive base slot: overridden in light (app-theme :root.light) and dark (vibrant-ui dark layer); the value is never shown
+frontend/src/App.css,151,:root,--review,#6B1B3A,review,"JeeLive token-layer slot --review (JeeLive value #6B1B3A): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,152,:root,--review-soft,#F4EFF2,review,"JeeLive token-layer slot --review-soft (JeeLive value #F4EFF2): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,153,:root,--review-line,#D9B8C6,review,"JeeLive token-layer slot --review-line (JeeLive value #D9B8C6): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,639,.illustration-grid,mask-image,#000,dark-stage,"mask alpha (only the transparency is used), not a colour"
+frontend/src/App.css,1707,.get-ready-card,box-shadow,"rgba(0, 0, 0, 0.18)",dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/App.css,1725,.get-ready-load.is-done .get-ready-load-row span,color,#1f9d6b,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/App.css,6373,:root.dark,--ink,#F6F7F9,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/App.css,6374,:root.dark,--text-muted,#C7CDD6,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/App.css,6375,:root.dark,--text-muted-2,#9AA6B2,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/App.css,6376,:root.dark,--line,#2A2227,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/App.css,6377,:root.dark,--on-brand,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/App.css,6378,:root.dark,--success,#38BDF8,correct,"JeeLive token-layer slot --success (JeeLive value #38BDF8): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,6379,:root.dark,--success-soft,"rgba(56,189,248,0.12)",correct,"JeeLive token-layer slot --success-soft (JeeLive value rgba(56,189,248,0.12)): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,6380,:root.dark,--success-line,"rgba(56,189,248,0.3)",correct,"JeeLive token-layer slot --success-line (JeeLive value rgba(56,189,248,0.3)): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,6383,:root.dark,--review,#E2B6C6,review,"JeeLive token-layer slot --review (JeeLive value #E2B6C6): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,6384,:root.dark,--review-soft,"rgba(217,184,198,0.14)",review,"JeeLive token-layer slot --review-soft (JeeLive value rgba(217,184,198,0.14)): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/App.css,6385,:root.dark,--review-line,"rgba(217,184,198,0.26)",review,"JeeLive token-layer slot --review-line (JeeLive value rgba(217,184,198,0.26)): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/app-theme.css,17,.exam-color-neet-ug,--exam-colour,#2350D9,brand-action,the NEET exam colour is the exact 06 §3 literal (checked by tokens.py)
+frontend/src/app-theme.css,18,:root.light,scrollbar-color,#CFCFD7,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/app-theme.css,34,.dark ::selection,color,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,60,.feature-dark,--ink,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,60,.feature-dark,--navy,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,60,.feature-dark,--text,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,60,.feature-dark,--text-muted,#D2C3C8,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/app-theme.css,60,.feature-dark,--text-muted-2,#AE9CA3,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/app-theme.css,60,.feature-dark,--line,rgb(255 255 255 / .11),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,61,.feature-dark,--surface-card,rgb(255 255 255 / .05),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,61,.feature-dark,--surface-alt,rgb(255 255 255 / .04),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,61,.feature-dark,--card-alt,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,62,.feature-dark,--brand-soft,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,62,.feature-dark,--brand-line,rgb(255 255 255 / .16),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,63,.feature-dark,--success,#6EE7B0,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,63,.feature-dark,--success-soft,rgb(110 231 176 / .1),correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,63,.feature-dark,--success-line,rgb(110 231 176 / .32),correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,64,.feature-dark,--review,#D9B8FF,review,review violet: kept (06 §3)
+frontend/src/app-theme.css,64,.feature-dark,--review-soft,rgb(217 184 255 / .1),review,review violet: kept (06 §3)
+frontend/src/app-theme.css,64,.feature-dark,--review-line,rgb(217 184 255 / .3),review,review violet: kept (06 §3)
+frontend/src/app-theme.css,65,.feature-dark,--a-good,#34D399,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,65,.feature-dark,--a-mute,#A9B2C3,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/app-theme.css,66,.feature-dark,--a-track,rgb(255 255 255 / .12),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,66,.feature-dark,--a-hover,rgb(255 255 255 / .06),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,66,.feature-dark,--a-surface,rgb(255 255 255 / .05),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,66,.feature-dark,--a-alt,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,68,.feature-dark,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,69,.feature-dark,border,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,70,.feature-dark,box-shadow,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,70,.feature-dark,box-shadow,rgb(0 0 0 / .4),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,72,.feature-dark::before,background,rgb(255 255 255 / .05),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,72,.feature-dark::before,background,rgb(255 255 255 / .05),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,74,.feature-dark::after,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,74,.feature-dark::after,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,74,.feature-dark::after,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,81,".feature-dark a:focus-visible,.feature-dark button:focus-visible",outline-color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,85,.dark .feature-dark,--text-muted,#C3C9DC,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/app-theme.css,85,.dark .feature-dark,--text-muted-2,#A9B1C9,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/app-theme.css,86,.dark .feature-dark,box-shadow,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,86,.dark .feature-dark,box-shadow,rgb(0 0 0 / .4),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,88,":is(.a2-block,.score-card,.get-ready-card,.player-header).feature-dark,.results-page .score-card.feature-dark",border-color,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,88,":is(.a2-block,.score-card,.get-ready-card,.player-header).feature-dark,.results-page .score-card.feature-dark",color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,92,.light .simple-header,background,rgb(255 255 255 / .84),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,100,.header-nav .header-rapid,color,#4867E8,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,101,.dark .header-nav .header-rapid,color,#8FA6FF,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,102,.header-rapid img,filter,rgb(37 99 235 / .4),brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,116,.bottom-tabs,border-top,rgb(255 255 255 / .06),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,116,.bottom-tabs,box-shadow,rgb(0 0 0 / .16),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,121,.bottom-tab,color,#86868F,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/app-theme.css,124,.bottom-tab.is-active,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,126,.bottom-tab-rapid,color,#F5A524,live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,127,.bottom-tab-rapid span,color,#F7A928,live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,127,.bottom-tab-rapid span,text-shadow,rgb(255 196 92 / .9),live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,127,.bottom-tab-rapid span,text-shadow,rgb(255 122 0 / .6),live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,129,.bottom-tab-rapid .quiz-orb,background,#173A9E,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,129,.bottom-tab-rapid .quiz-orb,background,#0C1E5E,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,129,.bottom-tab-rapid .quiz-orb,background,#06102F,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,129,.bottom-tab-rapid .quiz-orb,border,#4F74FF,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,130,.bottom-tab-rapid .quiz-orb,box-shadow,rgb(46 91 255 / .22),brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,130,.bottom-tab-rapid .quiz-orb,box-shadow,rgb(46 91 255 / .7),brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,130,.bottom-tab-rapid .quiz-orb,box-shadow,rgb(0 0 0 / .35),dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,130,.bottom-tab-rapid .quiz-orb,box-shadow,rgb(79 116 255 / .55),brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,131,.bottom-tab-rapid .quiz-orb img,filter,rgb(150 185 255 / .85),brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,145,.chip-row,-webkit-mask-image,#000,dark-stage,"mask alpha (only the transparency is used), not a colour"
+frontend/src/app-theme.css,145,.chip-row,mask-image,#000,dark-stage,"mask alpha (only the transparency is used), not a colour"
+frontend/src/app-theme.css,177,".light .btn-primary,.light .jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary)",box-shadow,rgb(255 255 255 / .22),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,181,".dark .btn-primary,.dark .jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary)",color,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,181,".dark .btn-primary,.dark .jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary)",box-shadow,rgb(255 255 255 / .18),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,182,".dark .btn-primary:hover,.dark .jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary):hover",color,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,193,".light :is(.exam-choice-card,.test-library-card,.exam-history-row,.auth-card,.set-card,.exam-library-row,.chart-card,.pyq-paper-card,.import-card)",box-shadow,rgb(17 10 12 / .04),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,194,".light :is(.exam-choice-card,.test-library-card,.pyq-paper-card)",background,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,194,".light :is(.exam-choice-card,.test-library-card,.pyq-paper-card)",background,#F8F8FA,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,195,".light .exam-choice-card:hover,.light .pyq-paper-card:hover",background,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,195,".light .exam-choice-card:hover,.light .pyq-paper-card:hover",background,#F8F8FA,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,209,.sf-chip,border,rgb(255 255 255 / .12),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,209,.sf-chip,background,rgb(255 255 255 / .04),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,209,.sf-chip,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,213,.sf-kicker,color,#7EE0B5,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,215,.series-feature h2,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,218,.sf-ring .track,stroke,rgb(255 255 255 / .1),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,221,.sf-ring strong,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,223,.sf-stats,border,rgb(255 255 255 / .09),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,223,.sf-stats,background,rgb(255 255 255 / .065),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,223,.sf-stats,background,rgb(255 255 255 / .02),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,225,.sf-stats div+div,border-left,rgb(255 255 255 / .1),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,226,.sf-stats strong,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,227,.sf-stats span,color,#D9CBD0,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/app-theme.css,228,.sf-foot,border-top,rgb(255 255 255 / .09),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,229,.sf-ai,border,rgb(255 255 255 / .22),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,229,.sf-ai,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,230,.sf-cta,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,230,.sf-cta,box-shadow,rgb(255 255 255 / .26),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,231,.sf-cta:hover,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,237,.light .practice-card,background,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,237,.light .practice-card,background,#F5F5F7,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,237,.light .practice-card,box-shadow,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,237,.light .practice-card,box-shadow,rgb(17 10 12 / .04),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,239,.pc-icon,box-shadow,rgb(0 0 0 / .2),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,240,.dark .pc-icon,background,rgb(255 255 255 / .05),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,243,.pc-ribbon,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,243,.pc-ribbon,box-shadow,rgb(255 255 255 / .35),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,244,.pc-ribbon::after,background,rgb(255 255 255 / .55),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,265,.rank-tool,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,265,.rank-tool,border,rgb(255 255 255 / .06),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,265,.rank-tool,box-shadow,rgb(255 255 255 / .09),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,266,.rank-tool.tone-violet,--t1,#2E1065,review,review violet: kept (06 §3)
+frontend/src/app-theme.css,266,.rank-tool.tone-violet,--t2,#7C3AED,review,review violet: kept (06 §3)
+frontend/src/app-theme.css,267,.rank-tool.tone-red,box-shadow,rgb(255 255 255 / .2),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,268,.rank-tool-icon,background,rgb(255 255 255 / .08),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,268,.rank-tool-icon,border,rgb(255 255 255 / .16),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,270,.rank-tool small,color,rgb(255 255 255 / .76),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,271,.rank-tool b,background,rgb(255 255 255 / .13),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,273,.soon-card h2,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,274,.soon-card p,color,#D9CBD0,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/app-theme.css,277,.mission-icon,background,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,277,.mission-icon,border,rgb(255 255 255 / .14),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,296,.light .library-tabs.library-tabs [role='tab'].jeelive-tab:not([data-state='active']):hover:not(:disabled),background,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,309,.light .test-library-card,box-shadow,rgb(17 10 12 / .04),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,313,.light .library-empty .jeelive-button[data-ui-variant='default'],color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,313,.light .library-empty .jeelive-button[data-ui-variant='default'],box-shadow,rgb(0 0 0 / .6),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,316,.player-header.feature-dark,border-bottom,rgb(255 255 255 / .06),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,318,.player-header.feature-dark .player-title strong,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,319,".player-header.feature-dark .player-title span,.player-header.feature-dark .player-light-label",color,#CDBFC4,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/app-theme.css,320,.player-header.feature-dark .player-timer,background,rgb(255 255 255 / .08),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,320,.player-header.feature-dark .player-timer,border,rgb(255 255 255 / .16),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,320,.player-header.feature-dark .player-timer,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,324,.light .player-layout,background,#F4F4F6,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,325,".light .player-savebar,.light .question-navigator,.light .navigator-heading",background,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,326,.light .number-grid button,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,326,.light .number-grid button,border-color,#D9D9E1,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/app-theme.css,326,.light .number-grid button,color,#3A3A44,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/app-theme.css,328,.light .number-grid button.answered,background,#0E9F57,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,328,.light .number-grid button.answered,border-color,#0E9F57,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,328,.light .number-grid button.answered,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,329,.light .number-grid button.marked,background,#6B2BC9,review,review violet: kept (06 §3)
+frontend/src/app-theme.css,329,.light .number-grid button.marked,border-color,#6B2BC9,review,review violet: kept (06 §3)
+frontend/src/app-theme.css,329,.light .number-grid button.marked,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,330,.light .number-grid button.marked.answered,background,#6B2BC9,review,review violet: kept (06 §3)
+frontend/src/app-theme.css,330,.light .number-grid button.marked.answered,border-color,#6B2BC9,review,review violet: kept (06 §3)
+frontend/src/app-theme.css,330,.light .number-grid button.marked.answered,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,330,.light .number-grid button.marked.answered,box-shadow,#34D399,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,333,.light .nav-legend i,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,333,.light .nav-legend i,border-color,#D9D9E1,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/app-theme.css,335,.light .nav-legend i.legend-answered,background,#0E9F57,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,335,.light .nav-legend i.legend-answered,border-color,#0E9F57,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,336,.light .nav-legend i.legend-marked,background,#6B2BC9,review,review violet: kept (06 §3)
+frontend/src/app-theme.css,336,.light .nav-legend i.legend-marked,border-color,#6B2BC9,review,review violet: kept (06 §3)
+frontend/src/app-theme.css,337,.light .nav-legend i.legend-both,background,#6B2BC9,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/app-theme.css,337,.light .nav-legend i.legend-both,border-color,#6B2BC9,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/app-theme.css,338,.light .player-question-area .question-card,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,338,.light .player-question-area .question-card,box-shadow,rgb(17 10 12 / .04),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,338,.light .player-question-area .question-card,box-shadow,rgb(17 10 12 / .25),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,343,.light .results-page .result-stat,background,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,343,.light .results-page .result-stat,background,#F8F8FA,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,344,.light .results-page .result-stat:nth-child(2),background,#F3FBF6,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,344,.light .results-page .result-stat:nth-child(2),background,#EAF7EF,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,345,.light .results-page .result-stat:nth-child(3),background,#FFF6F7,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,347,.light .results-page .result-destinations,background,rgb(255 255 255 / .9),neutral,white: 06 §5 keep
+frontend/src/app-theme.css,347,.light .results-page .result-destinations,box-shadow,rgb(17 10 12 / .3),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,348,.light .a2-block,box-shadow,rgb(17 10 12 / .04),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,348,.light .a2-block,box-shadow,rgb(17 10 12 / .22),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/app-theme.css,352,.light .solution-number,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,352,.light .solution-number,color,#3A3A44,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/app-theme.css,355,.light .focused-solution-card,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,359,.light .q-heat-cell,background,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/app-theme.css,361,.light .tone-emerald,--segment,#0E9F57,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,361,.light .tone-emerald,--segment-soft,#EAF7EF,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,361,.light .tone-emerald,--segment-ink,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/app-theme.css,363,.light .bitsat-branches,--branch-accent,#9C0A19,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,363,.light .bitsat-branches,--branch-ink,#3A2A30,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/app-theme.css,363,.light .bitsat-branches,--branch-soft,#FCEFF1,warmth-grouping,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/celebrate.css,6,.cb-banner,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/celebrate.css,9,.cb-banner::after,background,rgb(255 255 255 / .28),neutral,white: 06 §5 keep
+frontend/src/celebrate.css,10,.cb-banner.is-dream,background,#7B2CBF,review,review violet: kept (06 §3)
+frontend/src/celebrate.css,13,.cb-banner b,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/celebrate.css,14,.cb-banner small,color,rgb(255 255 255 / .92),neutral,white: 06 §5 keep
+frontend/src/celebrate.css,15,.cb-banner button,background,rgb(255 255 255 / .16),neutral,white: 06 §5 keep
+frontend/src/celebrate.css,15,.cb-banner button,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/celebrate.css,16,.cb-dreams,border,#E6E6EB,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/celebrate.css,16,.cb-dreams,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/celebrate.css,17,.cb-dreams,--rk-card,#FFF,neutral,white: 06 §5 keep
+frontend/src/celebrate.css,17,.cb-dreams,--rk-alt,#F5F5F7,neutral,white: 06 §5 keep
+frontend/src/celebrate.css,17,.cb-dreams,--rk-line,#E6E6EB,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/celebrate.css,17,.cb-dreams,--rk-muted,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/celebrate.css,18,.cb-dreams header small,color,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/celebrate.css,19,.cb-dreams p,color,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/celebrate.css,21,.home-dream-cta,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/celebrate.css,22,.home-dream-cta,background,rgb(217 184 255 / .35),review,review violet: kept (06 §3)
+frontend/src/celebrate.css,22,.home-dream-cta,background,#2E0B57,review,review violet: kept (06 §3)
+frontend/src/celebrate.css,22,.home-dream-cta,background,#7B2CBF,review,review violet: kept (06 §3)
+frontend/src/celebrate.css,22,.home-dream-cta,box-shadow,#2E0B57,review,review violet: kept (06 §3)
+frontend/src/celebrate.css,25,.home-dream-cta b,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/celebrate.css,26,.home-dream-cta small,color,rgb(255 255 255 / .86),neutral,white: 06 §5 keep
+frontend/src/dream.css,2,.dm,border,#A855F7,review,review violet: kept (06 §3)
+frontend/src/dream.css,2,.dm,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,2,.dm,box-shadow,rgb(168 85 247 / .75),review,review violet: kept (06 §3)
+frontend/src/dream.css,4,.dm button:focus-visible,outline,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,5,.dm-head,background,#B43CFF,review,review violet: kept (06 §3)
+frontend/src/dream.css,5,.dm-head,background,#6A16E8,review,review violet: kept (06 §3)
+frontend/src/dream.css,6,.dm-shine,background,"rgba(255,255,255,.55)",neutral,white: 06 §5 keep
+frontend/src/dream.css,7,.dm-target,background,"rgba(255,255,255,.2)",neutral,white: 06 §5 keep
+frontend/src/dream.css,7,.dm-target,border,"rgba(255,255,255,.3)",neutral,white: 06 §5 keep
+frontend/src/dream.css,9,.dm-head small,color,#F3E8FF,review,review violet: kept (06 §3)
+frontend/src/dream.css,10,.dm-head h3,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,11,.dm-head > b,color,#F3E8FF,review,review violet: kept (06 §3)
+frontend/src/dream.css,14,.dm-mock,border,"rgba(255,255,255,.12)",neutral,white: 06 §5 keep
+frontend/src/dream.css,14,.dm-mock,background,"rgba(255,255,255,.06)",neutral,white: 06 §5 keep
+frontend/src/dream.css,16,".dm-mock small, .dm-eyebrow",color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,18,.dm-score b,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,19,.dm-of,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,21,.dm-mock-title,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,22,.dm-delta,border,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,22,.dm-delta,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,24,.dm-delta small,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,25,.dm-soft,color,#CBD5E1,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/dream.css,26,.dm-chart,border,"rgba(255,255,255,.12)",neutral,white: 06 §5 keep
+frontend/src/dream.css,26,.dm-chart,background,"rgba(255,255,255,.06)",neutral,white: 06 §5 keep
+frontend/src/dream.css,28,.dm-stat,border,"rgba(255,255,255,.12)",neutral,white: 06 §5 keep
+frontend/src/dream.css,29,.dm-stat small,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,30,.dm-stat b,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,31,.dm-stat b.muted,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,32,.dm-stat i,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,33,.dm-tip,border,#A855F7,review,review violet: kept (06 §3)
+frontend/src/dream.css,35,.dm-tip-score b,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,37,.dm-tip-title,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/dream.css,37,.dm-tip-text small,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,38,.dm-here,color,#F3E8FF,review,review violet: kept (06 §3)
+frontend/src/dream.css,41,.dm-plot .grid,stroke,"rgba(255,255,255,.08)",neutral,white: 06 §5 keep
+frontend/src/dream.css,42,.dm-plot .tick,fill,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,43,.dm-plot .cursor,stroke,#F3E8FF,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/dream.css,44,.dm-plot .glow,stroke,#A855F7,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/dream.css,45,.dm-plot .line,stroke,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,46,.dm-plot .dot,fill,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,46,.dm-plot .dot.on,fill,#A855F7,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/dream.css,46,.dm-plot .dot.on,stroke,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,50,.dm-zone:focus-visible,background,"rgba(255,255,255,.08)",neutral,white: 06 §5 keep
+frontend/src/dream.css,50,.dm-zone:focus-visible,outline,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,52,.dm-empty p,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/dream.css,53,.dm-cta,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,56,.dm-row,border,"rgba(255,255,255,.24)",neutral,white: 06 §5 keep
+frontend/src/dream.css,58,.dm-row.tone-1,--ink,#9CF2E3,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/dream.css,58,.dm-row.tone-1,--gem,#9CF2E3,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/dream.css,59,.dm-row.is-done,border-color,#B5F23D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/dream.css,62,.dm-num,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,63,.dm-row.is-done .dm-num,background,#B5F23D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/dream.css,63,.dm-row.is-done .dm-num,border-color,#B5F23D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/dream.css,65,.dm-row-text b,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,67,.dm-right strong,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,70,.dm-right.is-done span,color,#B5F23D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/dream.css,71,.dm-right.is-done em,color,#B5F23D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/dream.css,73,.dm-remove:hover,background,"rgba(255,255,255,.1)",neutral,white: 06 §5 keep
+frontend/src/dream.css,76,.dm-row.is-done .dm-track i,background,#B5F23D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/dream.css,79,.dm-eta,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,79,.dm-row.is-done .dm-eta,color,#B5F23D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/dream.css,80,.dm-share,background,#1FA855,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/dream.css,80,.dm-share,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,82,.dm-more,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/dream.css,83,.dm-foot,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,86,.dm-card-mock,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/dream.css,87,.rk-card-foot b.dm-card-name,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/exam-light.css,7,:root.exam-light,--page,#F8FAFC,neutral,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-light.css,7,:root.exam-light,--surface-page,#F8FAFC,neutral,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-light.css,7,:root.exam-light,--surface-card,#FFFFFF,neutral,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-light.css,7,:root.exam-light,--card-alt,#FCFCFD,neutral,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-light.css,7,:root.exam-light,--text-muted,#4B6476,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/exam-light.css,7,:root.exam-light,--text-muted-2,#607586,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/exam-light.css,8,:root.exam-light,--success,#0284C7,correct,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-light.css,8,:root.exam-light,--success-soft,#F0F9FF,correct,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-light.css,8,:root.exam-light,--success-line,#BAE6FD,correct,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-light.css,8,:root.exam-light,--warning-soft,#FFF7E9,live-now,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-light.css,9,:root.exam-light,--review,#6B1B3A,review,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-light.css,9,:root.exam-light,--review-soft,#F4EFF2,review,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-light.css,9,:root.exam-light,--review-line,#D9B8C6,review,exam-light layer: never applied (lib/theme.js removes .exam-light on every theme change)
+frontend/src/exam-refinement.css,112,.piece-paper,background,#fff,neutral,white: 06 §5 keep
+frontend/src/exam-refinement.css,115,.piece-wait,background,#f0f0f3,neutral,white: 06 §5 keep
+frontend/src/exam-refinement.css,115,.piece-wait,background,#fafafb,neutral,white: 06 §5 keep
+frontend/src/exam-refinement.css,115,.piece-wait,background,#f0f0f3,neutral,white: 06 §5 keep
+frontend/src/exam-refinement.css,117,.piece-retry,background,#fff5f6,neutral,white: 06 §5 keep
+frontend/src/exam-refinement.css,125,.piece-options.is-answer .piece-option:hover,box-shadow,rgb(0 0 0 / .45),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/exam-refinement.css,136,.piece-options .piece-option.is-correct,border-color,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/exam-refinement.css,137,.piece-options .piece-option.is-correct .piece-chip,background,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/exam-refinement.css,137,.piece-options .piece-option.is-correct .piece-chip,border-color,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/exam-refinement.css,137,.piece-options .piece-option.is-correct .piece-chip,color,#fff,neutral,white: 06 §5 keep
+frontend/src/exam-refinement.css,139,.piece-options .piece-option.is-wrong .piece-chip,color,#fff,neutral,white: 06 §5 keep
+frontend/src/exam-refinement.css,140,.piece-mark,color,#fff,neutral,white: 06 §5 keep
+frontend/src/glow.css,5,.d6-edge,background,"rgba(255,255,255,.18)",neutral,white: 06 §5 keep
+frontend/src/glow.css,7,.d6-ray,background,#fff,neutral,white: 06 §5 keep
+frontend/src/glow.css,7,.d6-ray,background,#fff,neutral,white: 06 §5 keep
+frontend/src/glow.css,10,.d6-face::after,background,"rgba(255,255,255,.07)",neutral,white: 06 §5 keep
+frontend/src/glow.css,10,.d6-face::after,background,"rgba(255,255,255,.2)",neutral,white: 06 §5 keep
+frontend/src/glow.css,10,.d6-face::after,background,"rgba(255,255,255,.07)",neutral,white: 06 §5 keep
+frontend/src/glow.css,26,body:has(.xb-bitsat),background,#020c1a,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/glow.css,27,body:has(.xb-hub),background,#010717,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/guides.css,17,.gd-go.is-main,color,#fff,neutral,white: 06 §5 keep
+frontend/src/guides.css,18,.dark .gd-go.is-main,background,#fff,neutral,white: 06 §5 keep
+frontend/src/guides.css,18,.dark .gd-go.is-main,border-color,#fff,neutral,white: 06 §5 keep
+frontend/src/guides.css,21,.gd-card,background,#fff,neutral,white: 06 §5 keep
+frontend/src/jee-hub.css,3,.jh-hub,--jh-tile,#FBFBFC,neutral,white: 06 §5 keep
+frontend/src/jee-hub.css,3,.jh-hub,--jh-tile,#F1F1F4,neutral,white: 06 §5 keep
+frontend/src/jee-hub.css,3,.jh-hub,--jh-line,#E3E3E8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/jee-hub.css,3,.jh-hub,--jh-sub,#5C5F66,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/jee-hub.css,5,.dark .jh-hub,--jh-line,#2A2D35,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/jee-hub.css,5,.dark .jh-hub,--jh-sub,#A9ADB6,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/jee-hub.css,16,.jh-hc::after,background,"rgba(255,255,255,.55)",neutral,white: 06 §5 keep
+frontend/src/jee-hub.css,18,.jh-hc-ico,background,"rgba(255,255,255,.75)",neutral,white: 06 §5 keep
+frontend/src/jee-hub.css,23,.jh-hc-go,color,#fff,neutral,white: 06 §5 keep
+frontend/src/jee-hub.css,24,.jh-hc-soon,background,"rgba(255,255,255,.7)",neutral,white: 06 §5 keep
+frontend/src/live-series.css,10,.astra-on-banner strong,color,#fff,neutral,white: 06 §5 keep
+frontend/src/live-series.css,14,.series-100ai-badge,color,#fff,neutral,white: 06 §5 keep
+frontend/src/live-series.css,14,.series-100ai-badge,box-shadow,#00000024,dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/live-series.css,15,.series-score-aim,background,#FFF5F3,neutral,white: 06 §5 keep
+frontend/src/live-series.css,15,.series-score-aim,box-shadow,#fff,neutral,white: 06 §5 keep
+frontend/src/live-series.css,20,.series-score-tagline,background,#FFF5F3,neutral,white: 06 §5 keep
+frontend/src/live-series.css,20,.series-score-tagline,box-shadow,#fff,neutral,white: 06 §5 keep
+frontend/src/live-series.css,22,.flagship-banner p.flagship-pyq-headline,color,#fff,neutral,white: 06 §5 keep
+frontend/src/live-series.css,39,.flagship-banner,color,#fff,neutral,white: 06 §5 keep
+frontend/src/live-series.css,39,.flagship-banner,box-shadow,#00143C45,dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/live-series.css,40,.flagship-banner:before,background,#FFFFFF20,neutral,white: 06 §5 keep
+frontend/src/live-series.css,46,.series-live-badge,background,#fff,neutral,white: 06 §5 keep
+frontend/src/live-series.css,57,.flagship-banner .series-actions>a,color,#fff,neutral,white: 06 §5 keep
+frontend/src/live-series.css,58,.flagship-primary,background,#fff,neutral,white: 06 §5 keep
+frontend/src/live-series.css,60,.flagship-counter,border-left,#ffffff33,neutral,white: 06 §5 keep
+frontend/src/live-series.css,62,.flagship-counter>strong,color,#fff,neutral,white: 06 §5 keep
+frontend/src/mission.css,2,.ms-contacts,border,#E6E6EB,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/mission.css,2,.ms-contacts,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,4,.ms-contacts-pick,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,4,.ms-contacts-pick,box-shadow,rgb(255 255 255 / .25),neutral,white: 06 §5 keep
+frontend/src/mission.css,7,.ms-contacts-pick small,color,rgb(255 255 255 / .85),neutral,white: 06 §5 keep
+frontend/src/mission.css,8,".ms-contacts-consent, .ms-contacts-note",color,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/mission.css,11,.ms-contacts-list li,background,#F4F4F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/mission.css,12,.ms-contacts-list small,color,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/mission.css,13,.ms-contacts-wa,background,#128C4A,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/mission.css,13,.ms-contacts-wa,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,14,.ms-contacts-del,color,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/mission.css,19,".ms-page, .ms-gate, .ms-pop",--m-glass,rgb(255 255 255 / .09),neutral,white: 06 §5 keep
+frontend/src/mission.css,19,".ms-page, .ms-gate, .ms-pop",--m-line,rgb(255 255 255 / .18),neutral,white: 06 §5 keep
+frontend/src/mission.css,28,.ms-card-wrap,box-shadow,rgb(7 18 65 / .65),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/mission.css,29,.ms-card,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,40,.ms-letter p,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,42,".ms-card .ms-chips b, .ms-card .ms-thanks p",color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,71,.ms-cta,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,76,.ms-cta b,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,76,.ms-cta small,color,rgb(255 255 255 / .92),neutral,white: 06 §5 keep
+frontend/src/mission.css,78,.ms-more.light,color,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/mission.css,81,.ms-note.light,color,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/mission.css,91,.ms-impact,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,93,.ms-impact.is-loading,background,#F5F7FD,neutral,white: 06 §5 keep
+frontend/src/mission.css,99,.ms-impact-row p,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,111,.ms-section,color,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/mission.css,112,.ms-points,border,#E6E6EB,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/mission.css,112,.ms-points,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,114,.ms-points li + li,border-top,#E6E6EB,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/mission.css,117,.ms-points p,color,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/mission.css,121,.ms-gate,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,124,.ms-back,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,129,.ms-gate-head h1,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/mission.css,135,.ms-gate .ms-card-wrap,box-shadow,rgb(0 0 0 / .6),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/mission.css,136,.ms-thanks-btn,background,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/mission.css,136,.ms-thanks-btn,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/pyq.css,3,.pyq-years,border,#35323E,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/pyq.css,6,.pyq-year-count,color,#C5C5D0,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/pyq.css,7,.pyq-year-count span,color,#777584,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/pyq.css,12,.pyq-page .pyq-paper-card,box-shadow,rgb(255 255 255 / .035),neutral,white: 06 §5 keep
+frontend/src/pyq.css,12,.pyq-page .pyq-paper-card,box-shadow,rgb(0 0 0 / .12),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/pyq.css,16,.pyq-page .pyq-tone-2,--pyq-line,#503A68,review,review violet: kept (06 §3)
+frontend/src/pyq.css,16,.pyq-page .pyq-tone-2,--pyq-accent,#D7B9F2,review,review violet: kept (06 §3)
+frontend/src/pyq.css,17,.pyq-page .pyq-tone-3,--pyq-line,#315B4C,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/pyq.css,17,.pyq-page .pyq-tone-3,--pyq-accent,#9BDBC3,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/pyq.css,18,.pyq-page .pyq-paper-card:hover,box-shadow,rgb(255 255 255 / .05),neutral,white: 06 §5 keep
+frontend/src/pyq.css,18,.pyq-page .pyq-paper-card:hover,box-shadow,rgb(0 0 0 / .25),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/pyq.css,21,.pyq-page .pyq-status-badge,color,#C6C7D3,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/pyq.css,21,.pyq-page .pyq-status-badge,border-color,#44434E,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/pyq.css,23,.pyq-page .pyq-paper-card[data-state=completed] .pyq-status-badge,color,#ADE5C9,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/pyq.css,23,.pyq-page .pyq-paper-card[data-state=completed] .pyq-status-badge,border-color,#366D52,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/pyq.css,26,.pyq-page .pyq-paper-card h2,color,#F8FAFC,neutral,white: 06 §5 keep
+frontend/src/pyq.css,28,.pyq-page .pyq-paper-card p,color,#C5C6D3,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/pyq.css,30,.pyq-page .pyq-paper-meta span,color,#E0E1EA,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/pyq.css,34,.pyq-page .pyq-paper-actions a[data-ui-variant=outline],color,#EDF0F8,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/pyq.css,35,.pyq-page .pyq-paper-actions a[data-ui-variant=outline]:hover,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/pyq.css,35,.pyq-page .pyq-paper-actions a[data-ui-variant=outline]:hover,background,#24242E,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,3,".rk-page, .rk-sheet",--acc-on,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,4,".rk-page, .rk-sheet",--rk-card,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,4,".rk-page, .rk-sheet",--rk-alt,#F5F5F7,neutral,white: 06 §5 keep
+frontend/src/rank.css,4,".rk-page, .rk-sheet",--rk-line,#E6E6EB,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,5,".rk-page, .rk-sheet",--rk-muted,#5E5E69,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,7,".rk-page, .rk-sheet",--rk-safe,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,7,".rk-page, .rk-sheet",--rk-safe-soft,#EAF7EF,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,9,".dark .rk-page, .dark .rk-sheet",--acc-soft,rgb(255 255 255 / .06),neutral,white: 06 §5 keep
+frontend/src/rank.css,9,".dark .rk-page, .dark .rk-sheet",--acc-line,rgb(255 255 255 / .16),neutral,white: 06 §5 keep
+frontend/src/rank.css,9,".dark .rk-page, .dark .rk-sheet",--rk-safe-soft,rgb(110 231 176 / .1),correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,9,".dark .rk-page, .dark .rk-sheet",--rk-safe,#6EE7B0,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,13,.rk-page .acc-pct,--acc,#2DE1C2,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,13,.rk-page .acc-pct,--acc-soft,#E7FBF7,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,13,.rk-page .acc-pct,--acc-line,#5FDCC6,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,14,.rk-page .acc-target,--acc-ink,#4A7300,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,14,.rk-page .acc-target,--acc-soft,#F4FDE4,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,14,.rk-page .acc-target,--acc-line,#A6DE3B,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,15,.rk-page .acc-college,--acc-on,#FFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,17,.rk-page .acc-dream,--acc,#7B2CBF,review,review violet: kept (06 §3)
+frontend/src/rank.css,17,.rk-page .acc-dream,--acc-on,#FFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,17,.rk-page .acc-dream,--acc-ink,#6421A3,review,review violet: kept (06 §3)
+frontend/src/rank.css,17,.rk-page .acc-dream,--acc-soft,#F4EEFE,review,review violet: kept (06 §3)
+frontend/src/rank.css,17,.rk-page .acc-dream,--acc-line,#B983FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,18,.dark .rk-page .rk-stage,--acc-soft,rgb(255 255 255 / .06),neutral,white: 06 §5 keep
+frontend/src/rank.css,20,.dark .rk-page .acc-dream,--acc-ink,#C9A2FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,28,.rk-free,background,#EAF7EF,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,28,.rk-free,color,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,29,.dark .rk-free,background,rgb(110 231 176 / .12),correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,29,.dark .rk-free,color,#6EE7B0,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,36,.jewel-maroon,--ink,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,37,.jewel-indigo,--ink,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,37,.jewel-indigo,--form,#2DE1C2,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,38,.jewel-teal,--ink,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,38,.jewel-teal,--soft,#DFFBF6,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,38,.jewel-teal,--e3,#D5FFF7,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,39,.jewel-blood,--ink,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,41,.jewel-champ,--gloss,"rgba(255,255,255,.5)",neutral,white: 06 §5 keep
+frontend/src/rank.css,41,.jewel-champ,--glint,"rgba(255,255,255,.9)",neutral,white: 06 §5 keep
+frontend/src/rank.css,42,.jewel-violet,--from,#8E3BD9,review,review violet: kept (06 §3)
+frontend/src/rank.css,42,.jewel-violet,--to,#58169A,review,review violet: kept (06 §3)
+frontend/src/rank.css,42,.jewel-violet,--chip,#6C22B5,review,review violet: kept (06 §3)
+frontend/src/rank.css,42,.jewel-violet,--line,#D2A8FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,42,.jewel-violet,--ink,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,42,.jewel-violet,--soft,#F0E2FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,42,.jewel-violet,--e1,#C9A0FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,42,.jewel-violet,--form,#B983FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,44,.rk-tile,box-shadow,rgb(0 0 0 / .7),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/rank.css,50,.rk-tile-face,background,"rgba(255,255,255,.22)",neutral,white: 06 §5 keep
+frontend/src/rank.css,52,.rk-tile-face::after,background,"rgba(255,255,255,.5)",neutral,white: 06 §5 keep
+frontend/src/rank.css,55,.rk-tile-edge,-webkit-mask,#000,dark-stage,"mask alpha (only the transparency is used), not a colour"
+frontend/src/rank.css,55,.rk-tile-edge,-webkit-mask,#000,dark-stage,"mask alpha (only the transparency is used), not a colour"
+frontend/src/rank.css,56,.rk-tile.is-on,--e2,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,61,.rk-tile-icon em,background,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,73,.rk-stage,box-shadow,rgb(17 10 12 / .04),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/rank.css,73,.rk-stage,box-shadow,rgb(17 10 12 / .28),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/rank.css,101,.rk-chip.tone-lvl-easy.is-on,background,#EAF7EF,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,101,.rk-chip.tone-lvl-easy.is-on,border-color,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,101,.rk-chip.tone-lvl-easy.is-on,color,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,116,.rk-field input::placeholder,color,#A0A0AA,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,128,.rk-wa,background,#128C4A,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,128,.rk-wa,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,141,.acc-college .rk-summary,background,#B43CFF,review,review violet: kept (06 §3)
+frontend/src/rank.css,141,.acc-college .rk-summary,background,#6A16E8,review,review violet: kept (06 §3)
+frontend/src/rank.css,141,.acc-college .rk-summary,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,141,.acc-college .rk-summary,box-shadow,rgb(168 85 247 / .75),review,review violet: kept (06 §3)
+frontend/src/rank.css,142,.acc-college .rk-summary-icon,background,"rgba(255,255,255,.2)",neutral,white: 06 §5 keep
+frontend/src/rank.css,142,.acc-college .rk-summary-icon,border-color,#F3E8FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,142,.acc-college .rk-summary-icon,color,#F3E8FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,143,.acc-college .rk-summary-text b,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,144,.acc-college .rk-summary-text small,color,#F3E8FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,145,.acc-college .rk-summary-edit,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,146,.acc-college .rk-summary-shine,background,"rgba(255,255,255,.55)",neutral,white: 06 §5 keep
+frontend/src/rank.css,149,.rk-error button,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,176,.dark .tag-safe,background,#0E3A2D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,180,.dark .kind-NIT,color,#F9A8C0,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/rank.css,183,.lvl-easy,background,#EAF7EF,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,183,.lvl-easy,color,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,187,.rk-card,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,188,.rk-card,background,#1F1F23,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,188,.rk-card,border,"rgba(255,255,255,.09)",neutral,white: 06 §5 keep
+frontend/src/rank.css,188,.rk-card,box-shadow,rgb(0 0 0 / .5),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/rank.css,190,.rk-card-sheen,background,"rgba(255,255,255,.05)",neutral,white: 06 §5 keep
+frontend/src/rank.css,191,.rk-card-edge,background,"rgba(226,232,240,.38)",brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,191,.rk-card-edge,background,"rgba(248,250,252,.92)",neutral,white: 06 §5 keep
+frontend/src/rank.css,191,.rk-card-edge,background,"rgba(226,232,240,.38)",brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,193,.rk-card-brand,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,195,.rk-eyebrow,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,198,.rk-big,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,198,.rk-big,text-shadow,"rgba(255,255,255,.26)",neutral,white: 06 §5 keep
+frontend/src/rank.css,207,.rk-small small,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,208,.rk-small b,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,209,.dark .rk-card,border-color,"rgba(255,255,255,.16)",neutral,white: 06 §5 keep
+frontend/src/rank.css,209,.dark .rk-card,box-shadow,"rgba(255,255,255,.04)",neutral,white: 06 §5 keep
+frontend/src/rank.css,209,.dark .rk-card,box-shadow,rgb(0 0 0 / .8),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/rank.css,210,.rk-card-foot,border-top,"rgba(148,163,184,.2)",neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,211,.rk-card-foot b,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,213,.rk-card-caps,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,214,.rk-card-note,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,217,.rk-serial b,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,217,.rk-serial b,text-shadow,"rgba(255,255,255,.26)",neutral,white: 06 §5 keep
+frontend/src/rank.css,218,.rk-serial i,color,#94A3B8,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,246,.rk-seg.is-on b,background,rgb(255 255 255 / .22),neutral,white: 06 §5 keep
+frontend/src/rank.css,265,.edge-safe,background,#15A06B,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,270,.rk-college.wash-2,background,"rgba(160,172,190,.16)",neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,279,.rk-medal.m2,background,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,279,.rk-medal.m2,background,#CDD5E2,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,279,.rk-medal.m2,background,#7C879B,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,279,.rk-medal.m2,border-color,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,279,.rk-medal.m2,box-shadow,"rgba(205,213,226,.55)",brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,280,.rk-medal.m2::after,border-color,"rgba(124,135,155,.55)",neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,283,.rk-medal.m4,color,#EEF2F7,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,283,.rk-medal.m4,border,"rgba(148,163,184,.55)",neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,284,.rk-medal.m4::after,border-color,"rgba(148,163,184,.3)",neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,296,.rk-stats b.tone-good,color,#15803D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,297,.dark .rk-stats b.tone-good,color,#6EE7B7,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,309,".rk-act.dream:hover, .rk-act.dream.is-on",border-color,#7B2CBF,review,review violet: kept (06 §3)
+frontend/src/rank.css,309,".rk-act.dream:hover, .rk-act.dream.is-on",background,#F4EEFE,review,review violet: kept (06 §3)
+frontend/src/rank.css,309,".rk-act.dream:hover, .rk-act.dream.is-on",color,#6421A3,review,review violet: kept (06 §3)
+frontend/src/rank.css,310,".dark .rk-act.cmp.is-on, .dark .rk-act.dream.is-on, .dark .rk-act:hover",background,rgb(255 255 255 / .08),neutral,white: 06 §5 keep
+frontend/src/rank.css,310,".dark .rk-act.cmp.is-on, .dark .rk-act.dream.is-on, .dark .rk-act:hover",color,#FFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,312,.rk-act-msg.dream,color,#6421A3,review,review violet: kept (06 §3)
+frontend/src/rank.css,336,.rk-search-list,box-shadow,rgb(17 10 12 / .35),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/rank.css,385,.rk-rung-track .fill.past,background,#B9A7AC,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,416,.rk-dream-track .range,background,rgb(123 44 191 / .16),review,review violet: kept (06 §3)
+frontend/src/rank.css,417,.rk-dream-track .fill,background,#7B2CBF,review,review violet: kept (06 §3)
+frontend/src/rank.css,423,.rk-trend .line,stroke,#7B2CBF,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/rank.css,424,.rk-trend .dot,stroke,#7B2CBF,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/rank.css,468,".rk-night .rk-page, .rk-sheet.rk-night",--acc-soft,rgb(255 255 255 / .06),neutral,white: 06 §5 keep
+frontend/src/rank.css,468,".rk-night .rk-page, .rk-sheet.rk-night",--acc-line,rgb(255 255 255 / .16),neutral,white: 06 §5 keep
+frontend/src/rank.css,468,".rk-night .rk-page, .rk-sheet.rk-night",--rk-safe-soft,rgb(110 231 176 / .1),correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,468,".rk-night .rk-page, .rk-sheet.rk-night",--rk-safe,#6EE7B0,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,470,.rk-night .rk-page .rk-stage,--acc-soft,rgb(255 255 255 / .06),neutral,white: 06 §5 keep
+frontend/src/rank.css,472,.rk-night .rk-page .acc-dream,--acc-ink,#C9A2FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,473,.rk-night .rk-free,background,rgb(110 231 176 / .12),correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,473,.rk-night .rk-free,color,#6EE7B0,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,474,.rk-night .tag-safe,background,#0E3A2D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,478,.rk-night .kind-NIT,color,#F9A8C0,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/rank.css,479,.rk-night .rk-card,border-color,"rgba(255,255,255,.16)",neutral,white: 06 §5 keep
+frontend/src/rank.css,479,.rk-night .rk-card,box-shadow,"rgba(255,255,255,.04)",neutral,white: 06 §5 keep
+frontend/src/rank.css,479,.rk-night .rk-card,box-shadow,rgb(0 0 0 / .8),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/rank.css,482,.rk-night .rk-stats b.tone-good,color,#6EE7B7,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,483,".rk-night .rk-act.cmp.is-on, .rk-night .rk-act.dream.is-on, .rk-night .rk-act:hover",background,rgb(255 255 255 / .08),neutral,white: 06 §5 keep
+frontend/src/rank.css,483,".rk-night .rk-act.cmp.is-on, .rk-night .rk-act.dream.is-on, .rk-night .rk-act:hover",color,#FFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,488,.rk-screen,color,#E6E8EE,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,488,.rk-screen,box-shadow,#000,dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/rank.css,489,".rk-night .rk-page, .rk-sheet.rk-night",--rk-line,#30303E,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,489,".rk-night .rk-page, .rk-sheet.rk-night",--rk-text,#E6E8EE,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,489,".rk-night .rk-page, .rk-sheet.rk-night",--rk-muted,#8F92A3,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,489,".rk-night .rk-page, .rk-sheet.rk-night",--text-muted-2,#6E6E7A,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/rank.css,491,.rk-sheet.rk-night,color,#E6E8EE,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,491,.rk-sheet.rk-night,border-color,#30303E,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,492,.rk-night .rk-stage,border-color,#23232E,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,495,.rk-night .rk-chip.tone-lvl-easy.is-on,background,#0E3A2D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,496,.rk-night .lvl-tough,color,#FCA5A5,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/rank.css,496,.rk-night .lvl-easy,background,#0E3A2D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,499,.rk-night .rk-page .acc-rank,--acc-on,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,500,.rk-night .rk-page .acc-cutoff,--acc,#2DE1C2,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,500,.rk-night .rk-page .acc-cutoff,--acc-ink,#2DE1C2,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,500,.rk-night .rk-page .acc-cutoff,--acc-soft,"rgba(45,225,194,.12)",correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,500,.rk-night .rk-page .acc-cutoff,--acc-line,"rgba(45,225,194,.62)",correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,502,.rk-night .rk-page .acc-college,--acc-on,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,504,.rk-night .rk-page .acc-dream,--acc,#7B2CBF,review,review violet: kept (06 §3)
+frontend/src/rank.css,504,.rk-night .rk-page .acc-dream,--acc-on,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,504,.rk-night .rk-page .acc-dream,--acc-ink,#B983FF,review,review violet: kept (06 §3)
+frontend/src/rank.css,504,.rk-night .rk-page .acc-dream,--acc-soft,"rgba(123,44,191,.18)",review,review violet: kept (06 §3)
+frontend/src/rank.css,504,.rk-night .rk-page .acc-dream,--acc-line,"rgba(185,131,255,.65)",review,review violet: kept (06 §3)
+frontend/src/rank.css,511,.rk-profile-rim,background,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,511,.rk-profile-rim,background,#B45CFF,review,review violet: kept (06 §3)
+frontend/src/rank.css,512,.rk-profile-rim,-webkit-mask,#000,dark-stage,"mask alpha (only the transparency is used), not a colour"
+frontend/src/rank.css,512,.rk-profile-rim,-webkit-mask,#000,dark-stage,"mask alpha (only the transparency is used), not a colour"
+frontend/src/rank.css,514,.rk-profile-glint,background,"rgba(255,255,255,.7)",neutral,white: 06 §5 keep
+frontend/src/rank.css,515,.rk-profile-icon,background,"rgba(255,255,255,.92)",neutral,white: 06 §5 keep
+frontend/src/rank.css,518,.rk-profile-text small,color,#5B3A46,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,520,.rk-profile-edit,color,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/rank.css,535,.rk-cut-row header span,color,#C3C6D0,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,537,.rk-cut-n,color,#6E6E7A,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,539,.rk-round,border,#23232E,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,540,.rk-round small,color,#9095AB,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,541,.rk-round b,color,#E6E8EE,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/rank.css,542,.rk-round.is-past b,color,#C3C6D0,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,543,.rk-round.is-in,background,#0E3A2D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,545,.rk-cut-final,color,#C3C6D0,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/rank.css,549,.rk-cut-trend.t-tough,color,#FCA5A5,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/rank.css,549,.rk-cut-trend.t-easy,color,#6EE7B7,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/rank.css,555,.rk-x-cell.is-in,border-color,#34D399,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,555,.rk-x-cell.is-in,background,"rgba(52,211,153,.12)",correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/rank.css,559,.rk-x-row.tag-safe,border-left-color,#34D399,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/seo.css,40,.pyq-figure img,background,#fff,neutral,white: 06 §5 keep
+frontend/src/seo.css,97,body.pyq-printing #pyq-print,background,#fff,neutral,white: 06 §5 keep
+frontend/src/seo.css,101,.pyq-print .pp-q,border-bottom,#bbb,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,19,.sh-glow-pink,--g4,#B983FF,review,review violet: kept (06 §3)
+frontend/src/series-app.css,20,.sh-glow-sky,--g3,#B983FF,review,review violet: kept (06 §3)
+frontend/src/series-app.css,24,".sh-journey-body::after,.sh-red-body::after",background,rgb(255 255 255 / 0),neutral,white: 06 §5 keep
+frontend/src/series-app.css,24,".sh-journey-body::after,.sh-red-body::after",background,rgb(255 255 255 / .8),neutral,white: 06 §5 keep
+frontend/src/series-app.css,24,".sh-journey-body::after,.sh-red-body::after",background,rgb(255 255 255 / 0),neutral,white: 06 §5 keep
+frontend/src/series-app.css,30,.sh-ring-track,stroke,rgb(255 255 255 / .75),neutral,white: 06 §5 keep
+frontend/src/series-app.css,33,.sh-ring small,color,#6E4A58,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,41,.sh-fact small,color,#7A5563,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,42,.sh-journey-note,color,#6E4A58,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,50,.sh-red-body,color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,51,.sh-red-body::before,background,rgb(255 255 255 / .3),neutral,white: 06 §5 keep
+frontend/src/series-app.css,51,.sh-red-body::before,background,rgb(255 255 255 / .04),neutral,white: 06 §5 keep
+frontend/src/series-app.css,67,.sh-cups-line,background,rgb(255 255 255 / .75),neutral,white: 06 §5 keep
+frontend/src/series-app.css,68,.sh-cups-fill,background,#B983FF,review,review violet: kept (06 §3)
+frontend/src/series-app.css,70,.sh-cup b,background,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,70,.sh-cup b,color,#9C7A86,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,71,.sh-cup.on b,color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,72,.sh-cup small,color,#6E4A58,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,94,.sh-pill,color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,99,":is(.sh-chip,.sh-cell,.sh-daycard,.sh-result,.sh-legend i).tone-done",background,#DDF5C8,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/series-app.css,99,":is(.sh-chip,.sh-cell,.sh-daycard,.sh-result,.sh-legend i).tone-done",background,#A6E08C,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/series-app.css,101,":is(.sh-chip,.sh-cell,.sh-result,.sh-legend i).tone-upcoming",color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,106,.sh-cell.tone-done,background,#8BE07D,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/series-app.css,106,.sh-cell.tone-done,background,#4CB848,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/series-app.css,112,.sh-chip.on,border-color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,112,.sh-chip.on,box-shadow,#16161D,dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/series-app.css,112,.sh-chip.on,box-shadow,rgb(0 0 0 / .45),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/series-app.css,116,.sh-chip em,background,rgb(255 255 255 / .85),neutral,white: 06 §5 keep
+frontend/src/series-app.css,116,.sh-chip em,color,#1B5E20,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/series-app.css,127,.sh-daycard.tone-upcoming .sh-pill,color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,136,.sh-trend-point .is-best,fill,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,141,.sh-empty>span,background,#F4F4F6,neutral,white: 06 §5 keep
+frontend/src/series-app.css,155,.sh-cell,box-shadow,rgb(255 255 255 / .28),neutral,white: 06 §5 keep
+frontend/src/series-app.css,155,.sh-cell,box-shadow,rgb(0 0 0 / .18),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/series-app.css,155,.sh-cell,box-shadow,rgb(0 0 0 / .12),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/series-app.css,156,".sh-cell.tone-upcoming b,.sh-chip.tone-upcoming :is(small,strong)",color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,175,.sh-stats>div,background,#F6F6F8,neutral,white: 06 §5 keep
+frontend/src/series-app.css,219,.si-dir,background,#F4F4F6,neutral,white: 06 §5 keep
+frontend/src/series-app.css,220,.si-dir.is-up,background,#E8F7E4,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/series-app.css,220,.si-dir.is-up,color,#1B5E20,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/series-app.css,228,.si-row,background,#F6F6F8,neutral,white: 06 §5 keep
+frontend/src/series-app.css,240,.si-weak li,background,#F6F6F8,neutral,white: 06 §5 keep
+frontend/src/series-app.css,255,.sh-tabs,background,#F4F4F6,neutral,white: 06 §5 keep
+frontend/src/series-app.css,257,.sh-tabs button.on,color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,268,.fc-open,border,#E4E4E7,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,268,.fc-open,background,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,275,.fc-close,border,#E4E4E7,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,278,.fc td.fc-win b,color,#0E7A3E,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/series-app.css,285,".light .sh-hub :is(.sh-trend,.sh-card.sh-empty)",background,#B983FF,data-chart,data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)
+frontend/src/series-app.css,286,.light .sh-hub .sh-map,background,#FFF4F6,neutral,white: 06 §5 keep
+frontend/src/series-app.css,286,.light .sh-hub .sh-map,background,#B983FF,review,review violet: kept (06 §3)
+frontend/src/series-app.css,287,".light .sh-hub :is(.sh-trend,.sh-card.sh-empty,.sh-map)::after",background,rgb(255 255 255 / .7),neutral,white: 06 §5 keep
+frontend/src/series-app.css,290,.sh-start,background,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,290,.sh-start,background,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,290,.sh-start,background,#B983FF,review,review violet: kept (06 §3)
+frontend/src/series-app.css,293,.sh-start-paper,color,#5B5B66,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,294,.sh-start-facts,border,#E4E4E7,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,296,.sh-start-fact.is-next,border-left,#E4E4E7,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,299,.sh-start-facts small,color,#5B5B66,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,300,.sh-start-notes,color,#5B5B66,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,306,.sh-start-no,border,#E4E4E7,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-app.css,331,.sh-trend-point.is-rank .is-best,fill,#fff,neutral,white: 06 §5 keep
+frontend/src/series-app.css,338,.sh-share,background,#fff,neutral,white: 06 §5 keep
+frontend/src/series-streak.css,1,.streak-journey,color,#f8fafc,neutral,white: 06 §5 keep
+frontend/src/series-streak.css,1,.streak-journey,box-shadow,#0B1B3C18,dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/series-streak.css,4,.streak-heading h2,color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-streak.css,14,.streak-stats strong,color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-streak.css,37,.streak-cup-art svg,filter,#0003,dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/series-streak.css,42,.tier-silver,--cup-color,#c4d3e2,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/series-streak.css,50,.streak-cups-heading h3,color,#f8fafc,neutral,white: 06 §5 keep
+frontend/src/series-streak.css,62,.streak-day-legend i.missed,background,#886b72,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-streak.css,64,.streak-day.missed,background,#3c343b,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/series-streak.css,67,.streak-mini,border,#ffffff3b,neutral,white: 06 §5 keep
+frontend/src/series-streak.css,67,.streak-mini strong,color,#fff,neutral,white: 06 §5 keep
+frontend/src/series-streak.css,71,.streak-confetti i:nth-child(3n+1),background,#E2E8F0,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/vibrant-ui.css,2,":root, :root.exam-light",--ui-green,#087B68,correct,"JeeLive token-layer slot --ui-green (JeeLive value #087B68): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/vibrant-ui.css,6,:root.dark:not(.exam-light),--text-muted,#B7C4DD,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/vibrant-ui.css,6,:root.dark:not(.exam-light),--text-muted-2,#94A5C3,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/vibrant-ui.css,7,:root.dark:not(.exam-light),--ui-shadow,rgb(0 0 0 / .16),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,11,.logo.official-brand,background,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,28,.student-pass,box-shadow,#ffffff66,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,34,".btn-primary,.jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary)",color,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,34,".btn-primary,.jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary)",box-shadow,#ffffff38,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,35,".btn-primary:hover,.jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary):hover",box-shadow,#ffffff38,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,54,"stinations a[aria-current='page'],.filter-tabs button.active,.studio-tabs button.active,.segmented button.active,.ai-review-filters button[aria-selected='true']",color,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,54,"stinations a[aria-current='page'],.filter-tabs button.active,.studio-tabs button.active,.segmented button.active,.ai-review-filters button[aria-selected='true']",box-shadow,#ffffff50,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,56,"udio-tabs button:not(.active),.dark:not(.exam-light) .segmented button:not(.active),.dark:not(.exam-light) .ai-review-filters button:not([aria-selected='true'])",color,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,59,".library-tabs .jeelive-tab>span,.subject-tab-count",background,#ffffffbc,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,60,.dark:not(.exam-light) .library-tabs .jeelive-tab:not([data-state='active'])>span,background,#ffffff16,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,65,".filter-tabs button[data-testid='results-filter-dropped'],.filter-tabs button[data-testid='results-filter-bonus']",--tab-accent,#53627D,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,71,.exam-choice-icon,color,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,71,.exam-choice-icon,box-shadow,#ffffff55,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,74,.dark:not(.exam-light) .exam-choice-cta,color,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,80,.results-page .score-card,box-shadow,#ffffff30,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,83,.results-page .result-stat:nth-child(3),background,#FFF5F5,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,105,.solution-number,background,#F0F3F8,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/vibrant-ui.css,105,.solution-number,color,#4F5F78,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,105,.solution-number,border,#D2DCEB,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/vibrant-ui.css,107,.solution-number.outcome-correct,color,#076653,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/vibrant-ui.css,107,.solution-number.outcome-correct,background,#EDF9F4,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/vibrant-ui.css,107,.solution-number.outcome-correct,border-color,#A8DBCA,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/vibrant-ui.css,110,.solution-number[aria-current='true'],color,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,110,.solution-number[aria-current='true'],box-shadow,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,111,.solution-legend,color,#53627D,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,120,.focused-solution-card,background,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,122,.grade-history .score-version-button[aria-pressed='true']:disabled,color,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,122,.grade-history .score-version-button[aria-pressed='true']:disabled,box-shadow,#ffffff40,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,127,.focused-solution-card .matched-solution,border,#BDDFD2,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/vibrant-ui.css,127,.focused-solution-card .matched-solution,background,#F7FCFA,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,128,.focused-solution-card .solution-title,color,#075F50,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/vibrant-ui.css,130,.focused-solution-card .solution-title .badge,background,#E9F6EF,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/vibrant-ui.css,130,.focused-solution-card .solution-title .badge,color,#075F50,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/vibrant-ui.css,130,.focused-solution-card .solution-title .badge,border-color,#BDDFD2,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/vibrant-ui.css,131,".focused-solution-card .source-image img,.focused-solution-card .source-canvas-frame",background,#fff,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,172,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--ink,#F8FAFC,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,172,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--text,#F8FAFC,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,172,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--text-muted,#B0B0BF,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/vibrant-ui.css,172,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--text-muted-2,#9292A5,neutral,"muted-text slot of a dark card: a neutral grey-blue (navy family), kept as the value"
+frontend/src/vibrant-ui.css,172,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--on-brand,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,172,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--shadow-tint,rgb(0 0 0 / .28),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,173,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--success,#56D99A,correct,"JeeLive token-layer slot --success (JeeLive value #56D99A): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/vibrant-ui.css,173,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--success-soft,#10231C,correct,"JeeLive token-layer slot --success-soft (JeeLive value #10231C): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/vibrant-ui.css,173,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--success-line,#22533E,correct,"JeeLive token-layer slot --success-line (JeeLive value #22533E): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/vibrant-ui.css,173,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--review,#D9B1E9,review,"JeeLive token-layer slot --review (JeeLive value #D9B1E9): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/vibrant-ui.css,173,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--review-soft,#241C2D,review,"JeeLive token-layer slot --review-soft (JeeLive value #241C2D): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/vibrant-ui.css,173,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--review-line,#574267,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,173,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--ui-green,#D91222,correct,"JeeLive token-layer slot --ui-green (JeeLive value #D91222): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/vibrant-ui.css,173,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--ui-shadow,rgb(0 0 0 / .2),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,173,":root, :root.dark, :root.dark:not(.exam-light), :root.exam-light",--learn-green,#56D99A,correct,"JeeLive token-layer slot --learn-green (JeeLive value #56D99A): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
+frontend/src/vibrant-ui.css,177,::selection,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,187,".btn-primary,.jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary)",color,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,187,".btn-primary,.jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary)",box-shadow,rgb(255 255 255 / .12),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,188,".btn-primary:hover,.jeelive-button[data-ui-variant='default']:not(.image-button):not(.text-button):not(.text-link):not(.flagship-primary):hover",color,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,192,"eelive-tabs [role='tab'].jeelive-tab:hover:not(:disabled),.exam-destinations a:hover,.filter-tabs button:hover,.studio-tabs button:hover,.segmented button:hover",color,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,193,"udio-tabs button.active,.studio-tabs button.active:hover,.segmented button.active,.segmented button.active:hover,.ai-review-filters button[aria-selected='true']",color,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,193,"udio-tabs button.active,.studio-tabs button.active:hover,.segmented button.active,.segmented button.active:hover,.ai-review-filters button[aria-selected='true']",box-shadow,rgb(255 255 255 / .1),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,194,".library-tabs .jeelive-tab>span,.subject-tab-count",background,rgb(255 255 255 / .12),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,199,.student-pass,box-shadow,rgb(255 255 255 / .1),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,199,.student-pass,box-shadow,rgb(0 0 0 / .25),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,201,".bold-exam-card,.bold-exam-card.exam-tone-jee-main,.bold-exam-card.exam-tone-bitsat,.bold-exam-card.exam-tone-comedk",--exam-colour,#14141C,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,201,".bold-exam-card,.bold-exam-card.exam-tone-jee-main,.bold-exam-card.exam-tone-bitsat,.bold-exam-card.exam-tone-comedk",--exam-accent,#FF7883,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,201,".bold-exam-card,.bold-exam-card.exam-tone-jee-main,.bold-exam-card.exam-tone-bitsat,.bold-exam-card.exam-tone-comedk",--exam-muted,#B8B8C7,neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,201,".bold-exam-card,.bold-exam-card.exam-tone-jee-main,.bold-exam-card.exam-tone-bitsat,.bold-exam-card.exam-tone-comedk",--exam-line,#57232D,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,201,".bold-exam-card,.bold-exam-card.exam-tone-jee-main,.bold-exam-card.exam-tone-bitsat,.bold-exam-card.exam-tone-comedk",--exam-button,#D91222,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,201,".bold-exam-card,.bold-exam-card.exam-tone-jee-main,.bold-exam-card.exam-tone-bitsat,.bold-exam-card.exam-tone-comedk",--exam-button-ink,#FFF,neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,201,".bold-exam-card,.bold-exam-card.exam-tone-jee-main,.bold-exam-card.exam-tone-bitsat,.bold-exam-card.exam-tone-comedk",color,#F8FAFC,neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,201,".bold-exam-card,.bold-exam-card.exam-tone-jee-main,.bold-exam-card.exam-tone-bitsat,.bold-exam-card.exam-tone-comedk",background,#14141C,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,201,".bold-exam-card,.bold-exam-card.exam-tone-jee-main,.bold-exam-card.exam-tone-bitsat,.bold-exam-card.exam-tone-comedk",box-shadow,rgb(255 255 255 / .04),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,201,".bold-exam-card,.bold-exam-card.exam-tone-jee-main,.bold-exam-card.exam-tone-bitsat,.bold-exam-card.exam-tone-comedk",box-shadow,rgb(0 0 0 / .18),dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,205,".bold-exam-card .exam-primary:hover,.bold-exam-card.exam-tone-bitsat .exam-primary:hover",color,#FFF,neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,208,.polished-home .bold-exam-card,--exam-surface,#18357A,brand-action,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,209,.polished-home .bold-exam-card,--exam-polish,rgb(255 255 255 / .16),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,209,.polished-home .bold-exam-card,--exam-polish,rgb(226 232 240 / .035),brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/vibrant-ui.css,209,.polished-home .bold-exam-card,--exam-polish,rgb(191 219 254 / .055),brand-action,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,209,.polished-home .bold-exam-card,--exam-polish,rgb(255 255 255 / .12),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,210,.polished-home .bold-exam-card,--exam-accent,#E0E7F1,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/vibrant-ui.css,210,.polished-home .bold-exam-card,--exam-muted,#D7E2F3,brand-action,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,210,.polished-home .bold-exam-card,--exam-line,#8498C0,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/vibrant-ui.css,210,.polished-home .bold-exam-card,--exam-button,#FBFCFF,neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,210,.polished-home .bold-exam-card,--exam-button,#CAD5E5,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
+frontend/src/vibrant-ui.css,210,.polished-home .bold-exam-card,--exam-button-ink,#122952,brand-action,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,212,.polished-home .bold-exam-card,box-shadow,rgb(255 255 255 / .4),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,212,.polished-home .bold-exam-card,box-shadow,rgb(0 0 0 / .65),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,212,.polished-home .bold-exam-card,box-shadow,rgb(0 0 0 / .45),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,214,".polished-home .bold-exam-card.exam-tone-jee-main h2,.polished-home .bold-exam-card.exam-tone-jee-main h2 a",color,#F4F7FD,brand-action,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,216,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-surface,#FFC15B,live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,216,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-surface,#EF9B25,live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,216,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-surface,#D88015,live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,217,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-polish,"rgba(255,244,210,.3)",live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,217,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-polish,"rgba(255,255,255,.2)",neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,217,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-polish,"rgba(173,87,7,.08)",live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,218,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-accent,#482C08,live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,218,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-muted,#281806,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,218,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-line,#BA7825,live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,218,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-button,#291A0A,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,218,.polished-home .bold-exam-card.exam-tone-bitsat,--exam-button-ink,#FFF5DE,live-now,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,219,.polished-home .bold-exam-card.exam-tone-bitsat,color,#281806,neutral,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,221,".polished-home .bold-exam-card.exam-tone-bitsat h2,.polished-home .bold-exam-card.exam-tone-bitsat h2 a",color,#281806,neutral,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,222,.polished-home .bold-exam-card.exam-tone-bitsat nav a:hover,color,#1F1203,neutral,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,223,.polished-home .bold-exam-card.exam-tone-bitsat a:focus-visible,outline-color,#281806,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,225,.polished-home .bold-exam-card.exam-tone-comedk,--exam-surface,#04181A,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,225,.polished-home .bold-exam-card.exam-tone-comedk,--exam-surface,#0A2025,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,225,.polished-home .bold-exam-card.exam-tone-comedk,--exam-surface,#063A3E,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,226,.polished-home .bold-exam-card.exam-tone-comedk,--exam-polish,"rgba(20,184,166,.26)",brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,226,.polished-home .bold-exam-card.exam-tone-comedk,--exam-polish,"rgba(204,251,241,.22)",correct,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,226,.polished-home .bold-exam-card.exam-tone-comedk,--exam-polish,"rgba(13,148,136,.18)",brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,227,.polished-home .bold-exam-card.exam-tone-comedk,--exam-accent,#A7F3E8,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,227,.polished-home .bold-exam-card.exam-tone-comedk,--exam-muted,#DDF5F1,correct,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,227,.polished-home .bold-exam-card.exam-tone-comedk,--exam-line,#378C89,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,227,.polished-home .bold-exam-card.exam-tone-comedk,--exam-button,#DFF9F3,correct,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,227,.polished-home .bold-exam-card.exam-tone-comedk,--exam-button,#9CDCD5,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,227,.polished-home .bold-exam-card.exam-tone-comedk,--exam-button-ink,#063733,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,229,".polished-home .bold-exam-card:hover,.polished-home .bold-exam-card:focus-within",box-shadow,rgb(255 255 255 / .5),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,229,".polished-home .bold-exam-card:hover,.polished-home .bold-exam-card:focus-within",box-shadow,rgb(0 0 0 / .5),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,232,.polished-home .bold-exam-card .bold-exam-top>svg,background,rgb(255 255 255 / .09),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,232,.polished-home .bold-exam-card .bold-exam-top>svg,box-shadow,rgb(255 255 255 / .24),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,232,.polished-home .bold-exam-card .bold-exam-top>svg,box-shadow,rgb(0 0 0 / .16),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,233,.polished-home .bold-exam-card:before,background,rgb(255 255 255 / .04),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,233,.polished-home .bold-exam-card:before,background,rgb(255 255 255 / .13),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,233,.polished-home .bold-exam-card:before,background,rgb(255 255 255 / .04),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,234,.polished-home .bold-exam-card:after,border,rgb(255 255 255 / .055),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,234,.polished-home .bold-exam-card:after,box-shadow,rgb(255 255 255 / .035),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,236,.polished-home .bold-exam-card .exam-primary,background,rgb(255 255 255 / .1),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,236,.polished-home .bold-exam-card .exam-primary,box-shadow,rgb(255 255 255 / .32),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,236,.polished-home .bold-exam-card .exam-primary,box-shadow,rgb(0 0 0 / .22),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,236,.polished-home .bold-exam-card .exam-primary,box-shadow,rgb(0 0 0 / .2),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,237,.polished-home .bold-exam-card .exam-primary:hover,background,rgb(255 255 255 / .2),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,237,.polished-home .bold-exam-card .exam-primary:hover,background,rgb(255 255 255 / .07),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,237,.polished-home .bold-exam-card .exam-primary:hover,box-shadow,rgb(255 255 255 / .45),neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,237,.polished-home .bold-exam-card .exam-primary:hover,box-shadow,rgb(0 0 0 / .25),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,238,.polished-home .bold-exam-card nav a:hover,color,#FFF,neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,239,.polished-home .bold-exam-card a:focus-visible,outline-color,#FFF,neutral,"exam card silver-blue values on its own navy surface (already navy family), kept as the value"
+frontend/src/vibrant-ui.css,241,.flagship-banner,box-shadow,rgb(255 255 255 / .06),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,241,.flagship-banner,box-shadow,rgb(0 0 0 / .24),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,243,".flagship-banner .series-kicker,.astra-on-banner,.flagship-counter,.flagship-counter>small,.flagship-banner p,.series-banner-facts",color,#C9B8BD,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,247,.flagship-primary,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,248,.flagship-primary:hover,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,250,.series-live-badge.is-live,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,253,.polished-home .flagship-banner,background,"rgba(255,255,255,.2)",neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,254,.polished-home .flagship-banner,box-shadow,rgb(255 255 255 / .5),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,254,.polished-home .flagship-banner,box-shadow,rgb(0 0 0 / .6),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,254,.polished-home .flagship-banner,box-shadow,rgb(0 0 0 / .35),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,256,.polished-home .flagship-banner:before,background,rgb(255 255 255 / .13),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,258,".polished-home .flagship-banner h2,.polished-home .flagship-banner h2 span",text-shadow,rgb(255 255 255 / .15),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,258,".polished-home .flagship-banner h2,.polished-home .flagship-banner h2 span",text-shadow,rgb(0 0 0 / .23),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,259,"e .flagship-banner .astra-on-banner,.polished-home .flagship-banner .series-banner-facts,.polished-home .flagship-counter,.polished-home .flagship-counter>small",color,#DED0D5,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,261,.polished-home .flagship-banner .series-score-aim,background,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,261,.polished-home .flagship-banner .series-score-aim,box-shadow,rgb(255 255 255 / .15),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,262,.polished-home .flagship-banner .series-score-tagline,color,#FFF7F8,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,263,.polished-home .flagship-banner .series-score-aim p.flagship-pyq-headline,color,#DED0D5,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,264,.polished-home .flagship-banner .series-100ai-badge,border-color,#FFF7F8,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,264,.polished-home .flagship-banner .series-100ai-badge,background,#FFF7F8,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,264,.polished-home .flagship-banner .series-100ai-badge,box-shadow,rgb(0 0 0 / .25),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,265,.polished-home .flagship-banner .flagship-primary,background,rgb(255 255 255 / .1),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,265,.polished-home .flagship-banner .flagship-primary,color,#FFF7F8,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,265,.polished-home .flagship-banner .flagship-primary,box-shadow,rgb(255 255 255 / .32),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,265,.polished-home .flagship-banner .flagship-primary,box-shadow,rgb(0 0 0 / .26),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,266,.polished-home .flagship-banner .flagship-primary:hover,background,rgb(255 255 255 / .2),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,266,.polished-home .flagship-banner .flagship-primary:hover,background,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,266,.polished-home .flagship-banner .flagship-primary:hover,color,#FFF7F8,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,266,.polished-home .flagship-banner .flagship-primary:hover,box-shadow,rgb(255 255 255 / .45),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,266,.polished-home .flagship-banner .flagship-primary:hover,box-shadow,rgb(0 0 0 / .3),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,268,.polished-home .flagship-banner .series-live-badge.is-live,color,#FFF7F8,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,270,.polished-home .flagship-counter>strong,color,#FFF7F8,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,270,.polished-home .flagship-counter>strong,text-shadow,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,270,.polished-home .flagship-counter>strong,text-shadow,rgb(0 0 0 / .3),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,271,.polished-home .flagship-banner .streak-mini,color,#FFF7F8,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,271,.polished-home .flagship-banner .streak-mini,box-shadow,rgb(255 255 255 / .09),neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,273,.polished-home .flagship-banner .streak-mini small,color,#DED0D5,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,277,".polished-home .flagship-banner a:focus-visible,.polished-home .flagship-banner button:focus-visible",outline-color,#FFF7F8,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,293,.tier-diamond,--cup-color,#E0DCE9,review,review violet: kept (06 §3)
+frontend/src/vibrant-ui.css,295,.tone-emerald,--segment,#56D99A,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/vibrant-ui.css,295,.tone-emerald,--segment-ink,#56D99A,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/vibrant-ui.css,301,.results-page .result-destinations,box-shadow,rgb(0 0 0 / .2),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/vibrant-ui.css,303,.solution-number,border-color,#373747,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,303,.solution-number,color,#C1C1D0,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,307,.solution-number[aria-current='true'],color,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,322,.q-heat-cell,color,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,329,.bitsat-branches,--branch-accent,#FF7883,brand-action,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,329,.bitsat-branches,--branch-ink,#E4D1D6,warmth-grouping,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,329,.bitsat-branches,--branch-soft,#24131B,dark-stage,BITSAT / COMEDK / Rapid Fire selector: never rendered for NEET (Phase 15 decision: skip)
+frontend/src/vibrant-ui.css,335,".source-image img,.crop-image-wrap img,.source-canvas-frame",background,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,336,.image-button,background,#FFF,neutral,white: 06 §5 keep
+frontend/src/vibrant-ui.css,336,.image-button,color,#25252D,neutral,neutral grey: 06 §5 keep (slate / greys)
+frontend/src/vibrant-ui.css,350,".filter-tabs button:not(.active):hover,.dark:not(.exam-light) .studio-tabs button:not(.active):hover,.dark:not(.exam-light) .segmented button:not(.active):hover",color,#FFF,neutral,white: 06 §5 keep
+frontend/public/index.html,2,(module),background,#FFFFFF,neutral,"LOCAL literal: the pre-script first paint runs before any stylesheet, so no token exists yet (Phase 15 decision; dark = navy #0B122B)"
+frontend/public/index.html,6,(module),name,#0B122B,dark-stage,"LOCAL literal: the pre-script first paint runs before any stylesheet, so no token exists yet (Phase 15 decision; dark = navy #0B122B)"
+frontend/public/index.html,7,(module) .dark,background,#0B122B,dark-stage,"LOCAL literal: the pre-script first paint runs before any stylesheet, so no token exists yet (Phase 15 decision; dark = navy #0B122B)"

@@ -5,7 +5,7 @@ export function usePageTitle(title){
  useEffect(()=>{
   if(!title)return undefined;
   const before=document.title;
-  document.title=`${title} · Super Admin · JEELIVE.AI`;
+  document.title=`${title} · Super Admin · NeetLive.ai`;
   return()=>{document.title=before;};
  },[title]);
 }

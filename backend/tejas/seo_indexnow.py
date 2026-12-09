@@ -1,7 +1,8 @@
-"""SEO Phase 1 · pocket 9 (7 Dec 2026): IndexNow. Once an hour (.emergent/crons.yml 'seo-indexnow') the live server reads the live
-https://jeelive.ai/sitemap.xml and tells IndexNow (Bing and the other IndexNow engines) only the addresses that are new or changed since
+"""SEO Phase 1 · pocket 9 (7 Dec 2026): IndexNow. Once an hour (.emergent/crons.yml 'seo-indexnow') the live server reads its own
+sitemap (INDEXNOW_SITE_URL + /sitemap.xml) and tells IndexNow (Bing and the other IndexNow engines) only the addresses that are new or changed since
 its last send, so a publish reaches them within the hour. The preview never sends. Google does not use IndexNow; it reads the sitemap.
-The key file is frontend/public/<KEY>.txt. Writes only tejas_site_flags 'indexnow' (what was sent, when, the answer)."""
+The key is configuration INDEXNOW_KEY (public by design); its file is frontend/public/<INDEXNOW_KEY>.txt. Writes only tejas_site_flags 'indexnow' (what was sent, when, the answer)."""
+import logging
 import os
 import re
 import secrets
@@ -16,7 +17,6 @@ from .auth import owner
 from .db import audit, db, now
 
 router = APIRouter(prefix='/api', tags=['SEO IndexNow'])
-KEY = 'a32d1aaef965f4a45233cd0c11928cf1'
 ENDPOINT = 'https://api.indexnow.org/IndexNow'
 LOC = re.compile(r'<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]*)</lastmod>)?')
 CONTRACTS = {'seo_indexnow.cron_indexnow': ('cron_secret_dependency', 'batch', 'indexnow_new_addresses_once'),
@@ -44,8 +44,10 @@ async def _note(status, **more):
 
 async def send(by='cron'):
     """Tell IndexNow the live sitemap's new or changed addresses; remember them only once IndexNow accepted them."""
-    if not live():
-        return {'status': 'Preview: kuch nahi bheja (sirf live site bhejti hai).', 'last_sent': 0}
+    KEY = os.environ.get('INDEXNOW_KEY', '').strip()
+    if not live() or not KEY:
+        logging.getLogger(__name__).warning('IndexNow skipped: preview, INDEXNOW_SITE_URL or INDEXNOW_KEY not set; nothing sent.')
+        return {'status': 'Preview: kuch nahi bheja (sirf live site bhejti hai).', 'last_sent': 0, 'skipped': True}
     SITE = site()
     HOST = urlsplit(SITE).hostname
     try:
@@ -85,8 +87,15 @@ async def cron_indexnow(request: Request, bg: BackgroundTasks):
         await db.tejas_cron_receipts.insert_one({'_id': 'indexnow:' + rid, 'at': now()})
     except DuplicateKeyError:
         return {'accepted': True, 'duplicate': True}
-    bg.add_task(send)
+    bg.add_task(cron_send, rid)
     return {'accepted': True}
+
+
+async def cron_send(rid):
+    """The cron's send; its receipt keeps what came of it (skipped / sent / failed) for the Machine screen and Final check."""
+    r = await send()
+    result = 'skipped' if r.get('skipped') else 'sent' if r['status'].startswith('Theek') else 'failed'
+    await db.tejas_cron_receipts.update_one({'_id': 'indexnow:' + rid}, {'$set': {'result': result, 'status': r['status'], 'done_at': now()}})
 
 
 @router.get('/admin/seo/indexnow')

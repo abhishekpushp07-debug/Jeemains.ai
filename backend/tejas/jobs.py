@@ -394,7 +394,12 @@ async def drain_grades(stop):
     return done
 
 
-async def maintenance():
+async def _receipt(rid, result):
+    if rid:  # the run's own receipt says what came of it (never a secret)
+        await db.tejas_cron_receipts.update_one({'_id': rid}, {'$set': {'result': result, 'done_at': now()}})
+
+
+async def maintenance(rid=None):
     import time
     from .attempts import finalize, ensure_grade
     from .content import archive_publication
@@ -402,12 +407,19 @@ async def maintenance():
     try:
         await db.tejas_operations.update_one({'_id': 'maintenance-lock', 'until': {'$lt': t}}, {'$set': {'until': t + 840}}, upsert=True)
     except DuplicateKeyError:
-        return  # the previous run is still working through a backlog
+        return await _receipt(rid, 'skipped')  # the previous run is still working through a backlog
     stop = time.monotonic() + 780
     try:
         await maintain(stop, finalize, ensure_grade, archive_publication)
         from .account_delete import purge_due
         await purge_due()   # accounts whose 30 days after a delete request are over
+    except Exception as exc:  # noqa: BLE001  a failed run is shown on the Machine screen and Final check, then the next run tries
+        logging.getLogger(__name__).warning('Maintenance run failed (%s); the next run tries.', type(exc).__name__, exc_info=True)
+        await db.tejas_operations.update_one({'id': 'maintenance'}, {'$set': {'last_failed': now(), 'last_error': type(exc).__name__}}, upsert=True)
+        await _receipt(rid, 'failed')
+    else:
+        await db.tejas_operations.update_one({'id': 'maintenance'}, {'$set': {'last_ok': now()}, '$unset': {'last_failed': '', 'last_error': ''}}, upsert=True)
+        await _receipt(rid, 'ran')
     finally:
         await db.tejas_operations.update_one({'_id': 'maintenance-lock'}, {'$set': {'until': 0}})
 
@@ -516,13 +528,13 @@ async def cron(request: Request, bg: BackgroundTasks):
         if not isinstance(body, dict):
             raise ValueError()
         rid = request.headers.get('x-webhook-id') or body.get('run_id')
-        if body.get('event') != 'schedule.triggered' or not isinstance(rid, str) or not 1 <= len(rid) <= 200:
-            raise ValueError()
+        if body.get('event') != 'schedule.triggered' or not isinstance(rid, str) or not 1 <= len(rid) <= 200 or rid.startswith('indexnow:'):
+            raise ValueError()  # 'indexnow:' ids belong to the IndexNow cron's receipts
     except Exception:
         raise HTTPException(400, 'Invalid schedule envelope')
     try:
         await db.tejas_cron_receipts.insert_one({'_id': rid, 'at': now()})
     except DuplicateKeyError:
         return {'accepted': True, 'duplicate': True}
-    bg.add_task(maintenance)
+    bg.add_task(maintenance, rid)
     return {'accepted': True}

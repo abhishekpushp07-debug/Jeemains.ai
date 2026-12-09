@@ -1,0 +1,39 @@
+{
+  "summary": "NeetLive Phase 12 (G2 part 2, light tokens) independent check. JRN-122/123/125/124/126/127/128 all PASS. tokens.py exit 0 (0 diffs, names 0/0, kept groups 0, .exam-color-neet-ug present). I checked every light row of 06 §3 by hand against the git diff: all match. I recomputed 6 contrast pairs and they match TOKENS.md. Only app-theme.css, index.css and theme.js changed after Phase 11. Bridge p11_boxes run: 38 views, no sideways scroll. Preview tokens live (--blue #2350D9). theme-color #FFFFFF light / #08080A dark. Speed median-of-3 p95 is 6-20% faster than baseline. Jest 6/6.",
+  "journeys": {
+    "JRN-122": "PASS - `python3 scripts/neetlive/tokens.py` exit 0: diffs [], names removed/added app ([],[]) index ([],[]), other changed [], kept-group changed [], exam class True, contrast below [], bad 0. Hand check of the diff against 06 §3: all 31 app-theme light tokens and 5 index.css tokens equal (e.g. --primary 225 72% 49%, --blue #2350D9, --brand-active #16318C, --line #EEE4EA, --warning #C2410C, --ui-amber #FA771E, --shadow-tint rgb(11 18 43 / .06), index --primary 226 73% 32%, --secondary 338 100% 98%). .exam-color-neet-ug{--exam-colour:#2350D9} present.",
+    "JRN-123": "PASS - diff shows --success*, --review*, --radius, fonts (Figtree/Roboto Mono), --ui-radius and --ui-shadow unchanged. tokens.py kept-group changed [].",
+    "JRN-124": "PASS (with a memory gap) - only frontend/src/app-theme.css, index.css and lib/theme.js have mtimes after the Phase 11 ledger (16:13). The other files in git diff HEAD are from Phases 9/11 (logo 120 px, MachinePanel, SEO). The theme.js diff is only BROWSER_BAR={light:'#FFFFFF',dark:'#08080A'} plus applyTheme reading it. No backend change. Gap: memory/CHANGELOG.md has NO Phase 12 entry yet, and NEETLIVE_GATES.md has no 'G2 — Phase 12' block yet.",
+    "JRN-125": "PASS - TOKENS.md lists all pairs. Recomputed: #5B6478/#FCE4EE 4.94, #2350D9/#FFFFFF 6.52, #C2410C/#FFF1E8 4.69, #1C3FB7/#FCE4EE 7.15, #B0121B/#FFF0F1 6.44 (all equal to TOKENS.md). Only --warning on --brand-soft is 4.31:1. TOKENS.md flags it as 'use bold / large or a white chip' (it is not a body pair).",
+    "JRN-126": "PASS - bridge run P11_SECTION=1 gave /root/p2/p12_t.json with 38 views. Against p12_after.json: header/first/logo/testids/logo_src equal ±2 px on 37/38. The one difference is super_admin 340 light (first height 3202→3057, testids 73→72), the known late-card flip, and 390 shows the same value. Against p11_after.json: the same single flip, plus 6 section_list views that are new in Phase 12. sideways False on all. Live preview landing at 390 and 1440 light: computed --blue #2350D9, --brand-soft #FCE4EE, --surface-alt #FFF4F8, --focus-ring #2350D9, --primary 225 72% 49%, body colour rgb(17,24,39), scrollWidth = clientWidth, 75 testids. 38 pictures in after_pictures/phase12 (landing 10, owner_login 10, home 6, section_list 6, super_admin 6). Links, kicker text and +4/-1 are royal blue; badges and nav pill grounds are baby pink. Primary buttons and the series card are still red (hard-coded CSS, expected until Phases 13-18).",
+    "JRN-127": "PASS - preview runtime: meta[name=theme-color] (1 tag) = '#FFFFFF' in light at 390 and 1440. After the theme toggle: html 'dark', meta '#08080A', root background rgb(8,8,10). Toggling back gives '#FFFFFF'.",
+    "JRN-128": "PASS - 3 bridge runs of speed_api.py, p95 median vs SPEED_BASELINE: health 1.1 vs 1.3 (-15%), catalogue 4.9 vs 6.1 (-20%), start 15.8 vs 16.9 (-7%), save 9.8 vs 11.2 (-12%), submit 12.2 vs 14.3 (-15%), result 12.7 vs 13.5 (-6%). All codes 200/202 as designed. Frontend CI=true yarn test: 3 suites, 6/6 passed."
+  },
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "all light screens (expected, hard-coded CSS)", "issues": [
+        "Primary buttons (.btn-primary) are still a red gradient linear-gradient(#E5162A,#CC0D20). The keyboard focus glow on public-header-start-free-button is rgba(217,15,35,.75), i.e. hard-coded red.",
+        "The active nav pill (Home) and the active section tab (Mock Tests) are navy/black, not royal blue. JRN-126's wording 'active nav in royal blue' is therefore not met yet; this is hard-coded and belongs to Phases 13-18.",
+        "`.light ::selection{background:#FCDDE2;color:#0B0B0F}` and scrollbar-color #CFCFD7 are JeeLive literals, not tokens. Phase 12 scope, so it was left alone."
+      ]}
+    ]
+  },
+  "test_report_links": ["/root/p2/p12_t.json", "/tmp/p12_speed_1.json", "/tmp/p12_speed_2.json", "/tmp/p12_speed_3.json", "/tmp/p12_cmp.py", "/tmp/p12_contrast.py"],
+  "action_items": [
+    "Add the Phase 12 entry to memory/CHANGELOG.md (MACHINE/LOCAL marks; the files are app-theme.css, index.css, theme.js BROWSER_BAR, tools/tokens.py) and the 'G2 — Phase 12' block to NEETLIVE_GATES.md. Neither exists yet.",
+    "Optional: JRN-126 says the pictures are 'indexed beside the before-pictures', but after_pictures/ holds only phase12/ and there is no index file or before set next to it. Add an index or a link to the before pictures."
+  ],
+  "critical_code_review_comments": [
+    "theme.js BROWSER_BAR is a clean single source and applyTheme reads it for both root background and meta theme-color. index.html's static theme-color #0B122B is replaced at runtime by #FFFFFF in light (intended per GATES note).",
+    "--learn-amber #9A5A06 and --learn-red #C2102C keep JeeLive values. 06 §3 does not list them, so this is consistent with the spec, but they now differ from --warning #C2410C and --danger #B0121B. Consider aligning them in a later phase."
+  ],
+  "updated_files": ["/app/test_reports/iteration_359.json"],
+  "success_rate": {"backend": "n/a (speed only: 6/6 within budget)", "frontend": "100% (7/7 journeys)"},
+  "seed_data_creation": "None on the preview DB. The bridge runs used disposable isolated DBs (tejas_isolated_book170_*), which were dropped by bridge_run.sh. No staff login was used on the preview.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Phase 12 verified. Red primary buttons, the red series card, red focus glow and the navy active pill are hard-coded CSS (Phases 13-18). Dark theme is still JeeLive (Phase 13). The Super Admin 340/390 first-content height and 72/73 testids flip with late cards. p12_t.json is my bridge output for comparison."
+}

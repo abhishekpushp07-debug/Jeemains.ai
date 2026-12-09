@@ -11,7 +11,7 @@ TEXT = {'.py', '.js', '.jsx', '.ts', '.tsx', '.json', '.html', '.txt', '.md', '.
 SKIP = ('node_modules', '__pycache__', '/build/', '.pytest_cache')
 # Harmless by reason (file-level): the ledger tools themselves name the hosts they look for.
 SELF = {'scripts/neetlive/host_ledger.py', 'scripts/neetlive/config_scan.py', 'scripts/neetlive/run_suites.py', 'scripts/neetlive/before_pictures.py',
-        'scripts/neetlive/p5_walk.py', 'scripts/neetlive/bundle_scan.py', 'scripts/neetlive/config_map.py'}
+        'scripts/neetlive/p5_walk.py', 'scripts/neetlive/bundle_scan.py', 'scripts/neetlive/config_map.py', 'scripts/neetlive/p10_walk.py'}
 
 
 # Lowercase host inside a sentence a student/owner reads, naming the brand, not sending anyone anywhere (G2 brand / G3 words).
@@ -52,7 +52,7 @@ def classify(rel, line, is_comment, m, n=0):
             return 'test fixture', 'harmless: hostile input string in a test'
         return 'test fixture', 'harmless: JeeLive-era test string (not served, not run against JeeLive; tests that cover a module changed in G1 are adapted)'
     if h.lower() == 'a32d1aaef965f4a45233cd0c11928cf1':
-        return 'live code' if not rel.startswith('frontend/public') else 'public file', 'Phase 9: IndexNow key (left on purpose, sends nothing while INDEXNOW_SITE_URL is empty)'
+        return 'live code' if not rel.startswith('frontend/public') else 'public file', 'harmless since Phase 9: JeeLive\'s old IndexNow key, named only to answer 404 for it (file archived; NeetLive key is INDEXNOW_KEY)'
     if rel.startswith('backend/tools/') and 'refuse_unless_own' in (R / rel).read_text(errors='ignore'):
         return 'tool', 'harmless: live tool guarded (tools/own_host.py refuses any target but this site\'s own host)'
     if is_comment:
