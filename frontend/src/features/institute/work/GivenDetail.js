@@ -1,11 +1,13 @@
 import React,{useCallback,useEffect,useState} from 'react';
-import {ArrowLeft,Download,Eye,Undo2} from 'lucide-react';
+import {ArrowLeft,CalendarClock,Download,Eye,Undo2} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,downloadFile,post} from '../../../lib/api';
 import {ErrorBox,Loading} from '../../../components/Shared';
 import {Confirm} from '../../../components/SharedHeavy';
 import {Button} from '../../../components/ui/button';
 import {run} from '../people/peopleParts';
+import {useInstitute} from '../instituteContext';
+import {MakeupDialog} from './makeupDialog';
 import {KindTag,PAPER,STATUS,istAt,opensText,whenText} from './workParts';
 
 function Students({rows,paper}){
@@ -14,7 +16,7 @@ function Students({rows,paper}){
   {paper&&<th>Rank</th>}<th>Name</th><th>Batch</th>{rows[0].status&&<th>Status</th>}{paper&&<><th>Score</th><th>Right</th><th>Wrong</th><th>Left</th><th>Submitted</th></>}</tr></thead>
   <tbody>{rows.map(s=><tr key={s.id} data-testid={'wk-student-'+s.id}>
    {paper&&<td>{s.rank?<>{s.rank}{s.batch_rank!==s.rank&&<small className="inst-muted"> ({s.batch_rank} in batch)</small>}</>:'–'}</td>}
-   <td>{s.name}{!s.in_batch&&<small className="inst-muted"> (moved)</small>}</td><td>{s.batch}</td>
+   <td>{s.name}{!s.in_batch&&<small className="inst-muted"> (moved)</small>}{s.makeup&&<small className="wk-state is-open" data-testid={'wk-student-makeup-'+s.id}> makeup {istAt(s.makeup.start_at||s.makeup.due_at)}</small>}</td><td>{s.batch}</td>
    {s.status&&<td data-testid={'wk-student-status-'+s.id}>{STATUS[s.status]}{s.late?' · late':''}</td>}
    {paper&&<><td data-testid={'wk-student-score-'+s.id}>{s.score!=null?`${s.score} / ${s.maximum}`:'–'}</td><td>{s.correct??'–'}</td><td>{s.incorrect??'–'}</td><td>{s.skipped??'–'}</td><td>{istAt(s.submitted_at)||'–'}</td></>}
   </tr>)}</tbody></table></div>;
@@ -27,7 +29,8 @@ function Questions({qs}){
 }
 
 export function GivenDetail({iid,id,onBack}){
- const [d,setD]=useState(null),[error,setError]=useState(''),[ask,setAsk]=useState(''),[busy,setBusy]=useState(false);
+ const [d,setD]=useState(null),[error,setError]=useState(''),[ask,setAsk]=useState(''),[busy,setBusy]=useState(false),[mk,setMk]=useState(false);
+ const {inst}=useInstitute();
  const load=useCallback(()=>api(`/institutes/${iid}/releases/${id}`).then(v=>{setD(v);setError('');}).catch(e=>setError(e.message)),[iid,id]);
  useEffect(()=>{load();},[load]);
  if(!d)return <div className="wk-page"><Button variant="ghost" onClick={onBack} data-testid="wk-back"><ArrowLeft size={16}/>All work</Button><ErrorBox error={error} retry={load}/>{!error&&<Loading/>}</div>;
@@ -44,10 +47,12 @@ export function GivenDetail({iid,id,onBack}){
    <Button variant="outline" onClick={save} data-testid="wk-export"><Download size={15}/>Excel</Button>
    {canShow&&<Button variant="outline" onClick={()=>setAsk('show')} data-testid="wk-solutions-now"><Eye size={15}/>Show solutions now</Button>}
    {d.can_change&&<Button variant="ghost" onClick={()=>setAsk('back')} data-testid="wk-take-back"><Undo2 size={15}/>Take back</Button>}
+   {paper&&d.can_change&&inst.parts?.omr&&<Button variant="outline" onClick={()=>setMk(true)} data-testid="wk-makeup"><CalendarClock size={15}/>Makeup</Button>}
   </div>
   {d.stats&&<div className="wk-stats" data-testid="wk-stats"><span><b>{d.stats.submitted}</b> submitted</span><span><b>{d.stats.average??'–'}</b> average</span><span><b>{d.stats.top??'–'}</b> top</span></div>}
   <h3 className="dv-h">Students</h3><Students rows={d.students} paper={paper}/>
   {d.questions&&<><h3 className="dv-h">Question by question</h3><Questions qs={d.questions}/></>}
+  {mk&&<MakeupDialog iid={iid} r={r} students={d.students} onClose={()=>setMk(false)} onSaved={load}/>}
   <Confirm open={!!ask} onClose={()=>setAsk('')} busy={busy} onConfirm={act} title={ask==='back'?`Take back "${r.title}"?`:'Show answers and ranks now?'} button={ask==='back'?'Take back':'Show now'}>
    {ask==='back'?(paper?'Students no longer see it. Once anyone has started, it stays with their results.':'Students no longer see it under Work.'):'Every student of these batches sees answers, solutions and ranks from now on.'}
   </Confirm>

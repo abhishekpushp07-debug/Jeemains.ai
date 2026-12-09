@@ -20,7 +20,8 @@ GB = 1024 ** 3
 DEFAULTS = {'mode': 'off', 'drive_bytes': 2 * GB, 'ai_pages_month': 0, 'students_max': None, 'bank_papers_day': 50}
 LIMIT_KEYS = ('drive_bytes', 'ai_pages_month', 'students_max', 'bank_papers_day')
 # the second stage's parts: each behind its own Super Admin switch, Off until JeeLive's owner turns it On
-PARTS = {'bank': "JeeLive's questions", 'print': 'Printable papers', 'parents': 'Parent access', 'followup': 'Follow-up queue', 'fees': 'Fees and receipts'}
+PARTS = {'bank': "JeeLive's questions", 'print': 'Printable papers', 'parents': 'Parent access', 'followup': 'Follow-up queue', 'fees': 'Fees and receipts',
+         'homework': 'Homework uploads', 'omr': 'Offline results and makeup tests'}
 PART_OFF = 'This part of Run Your Institute is not open yet.'
 RANK = {'student': 0, 'teacher': 1, 'manager': 2, 'owner': 3}
 STAFF = ('owner', 'manager', 'teacher')

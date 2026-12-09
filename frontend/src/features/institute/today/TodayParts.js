@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
-import {AlertTriangle,CalendarDays,ClipboardCheck,IndianRupee,Megaphone,PhoneCall,UserX} from 'lucide-react';
+import {AlertTriangle,CalendarDays,ClipboardCheck,IndianRupee,Megaphone,NotebookPen,PhoneCall,UserX} from 'lucide-react';
 import {Button} from '../../../components/ui/button';
 import {ClassCard,dayLabel} from '../timetable/ttParts';
 import {ClassFileLinks} from '../drive/ClassFiles';
@@ -46,6 +46,7 @@ export function StaffDesk({iid,base,d,reload}){
    <Tile icon={UserX} label="Teachers away today" value={d.away.length?d.away.map(a=>a.name).join(', '):'None'} testId="td-tile-away"/>
    <Tile icon={ClipboardCheck} label="Attendance not marked" value={d.unmarked.length} tone={d.unmarked.length?'warn':''} testId="td-tile-unmarked"/>
    {d.followups&&<Tile icon={PhoneCall} label="Follow-ups due" value={d.followups.due} tone={d.followups.due?'warn':''} to={base+'/followups'} testId="td-tile-followups"/>}
+   {d.homework&&<Tile icon={NotebookPen} label="Homework to check" value={d.homework.to_check} tone={d.homework.to_check?'warn':''} to={base+'/homework'} testId="td-tile-homework"/>}
   </div>
   {d.unmarked.length>0&&<section className="inst-card cv-card"><h3>Attendance not marked yet</h3><Classes items={d.unmarked.map(c=>({...c,can_mark:true}))} onMark={setSheet} testId="td-unmarked"/></section>}
   <section className="inst-card cv-card"><h3>Today, {dayLabel(d.date)}</h3><Classes items={d.classes} onMark={setSheet} empty="No classes today." testId="td-today"/></section>
@@ -59,6 +60,7 @@ export function TeacherDay({iid,base,d,reload}){
  const ahead=d.week.filter(w=>w.classes.length);
  return <div className="td-desk" data-testid="td-teacher">
   {d.followups?.due>0&&<Link to={base+'/followups'} className="inst-card td-fu-link" data-testid="td-followups"><PhoneCall size={18} aria-hidden="true"/><strong data-testid="td-followups-value">{d.followups.due} follow-up{d.followups.due===1?'':'s'}</strong><span>to do</span></Link>}
+  {d.homework?.to_check>0&&<Link to={base+'/homework'} className="inst-card td-fu-link" data-testid="td-homework"><NotebookPen size={18} aria-hidden="true"/><strong data-testid="td-homework-value">{d.homework.to_check} homework</strong><span>to check</span></Link>}
   {d.unmarked.length>0&&<section className="inst-card cv-card"><h3>Attendance not marked yet</h3><Classes items={d.unmarked.map(c=>({...c,can_mark:true}))} onMark={setSheet} testId="td-unmarked"/></section>}
   <section className="inst-card cv-card"><h3>My classes today, {dayLabel(d.date)}</h3><Classes items={d.classes} onMark={setSheet} empty="No classes for you today." testId="td-today"/></section>
   <section className="inst-card cv-card" data-testid="td-week"><h3>This week</h3>
@@ -95,6 +97,8 @@ export function StudentDay({base,d}){
    <Link to={base+'/timetable'} className="inst-step-open" data-testid="td-open-week">See the week</Link></section>
   <Notices n={d.notices} base={base}/>
   {d.fees&&<FeeLine f={d.fees} base={base}/>}
+  {d.homework?.due>0&&<Link to={base+'/homework'} className="inst-card td-fu-link" data-testid="td-homework"><NotebookPen size={18} aria-hidden="true"/><strong data-testid="td-homework-value">{d.homework.due} homework to hand in</strong>
+   <span>{d.homework.next?`Next: ${d.homework.next.title}, due ${AT(d.homework.next.due_at)}`:'Late hand-ins are still open'}</span></Link>}
   <MyAttendance a={d.attendance}/>
   {d.parents?.length>0&&<p className="inst-muted inst-small" data-testid="td-parents">Parents who can see your classes, attendance and results: {d.parents.join(', ')}. Ask your institute to remove a link.</p>}
  </div>;

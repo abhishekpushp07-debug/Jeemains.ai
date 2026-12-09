@@ -611,3 +611,37 @@ span.dv-name { cursor: default; }
 .td-fee.is-overdue strong { color: var(--danger); }
 @media (max-width: 480px) { .fe-row3 { grid-template-columns: 1fr 1fr; } .fe-inst li { grid-template-columns: 1fr auto; } .fe-inst .fe-state { grid-column: 2; justify-self: end; } }
 
+/* Phase 2 pocket 1: homework */
+.hw-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.hw-file { position: relative; display: grid; gap: 6px; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-card); animation: inst-rise .25s ease both; }
+.hw-thumb { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 0; border-radius: 8px; background: var(--surface-alt); color: var(--text-muted); cursor: zoom-in; transition: transform .15s ease; }
+.hw-thumb:hover { transform: scale(1.02); }
+.hw-thumb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.hw-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.hw-file-name { display: grid; gap: 1px; min-width: 0; font-size: 12.5px; overflow-wrap: anywhere; }
+.hw-file-name small { color: var(--text-muted); font-size: 11.5px; }
+.hw-file-x { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 999px; background: var(--surface-card); }
+.hw-picker { display: grid; gap: 6px; justify-items: start; }
+.hw-late-row { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.hw-attach { justify-self: start; }
+.hw-h { margin: 4px 0 0; font-size: 14px; font-weight: 700; }
+.hw-result { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: var(--surface-alt); }
+.hw-result strong { font-size: 20px; }
+.hw-check-form { display: grid; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.hw-earlier summary { cursor: pointer; color: var(--text-muted); font-size: 13px; }
+.hw-earlier-one { display: grid; gap: 6px; margin-top: 8px; }
+.hw-check-box .hw-files { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+@media (max-width: 480px) { .hw-files { grid-template-columns: 1fr 1fr; } }
+
+/* Phase 2 pocket 2: offline tests and makeups */
+.of-label { font-size: 14px; font-weight: 600; }
+.of-sub-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 40px; gap: 8px; align-items: center; }
+.of-table td { vertical-align: middle; }
+.of-mark { width: 74px; min-width: 64px; height: 36px; padding: 4px 8px; }
+.of-savebar { position: sticky; bottom: 12px; z-index: 5; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-card); box-shadow: 0 8px 24px rgba(0, 0, 0, .08); animation: inst-rise .2s ease both; }
+.of-savebar span { margin-right: auto; color: var(--text-muted); font-size: 13px; }
+.of-sheet { max-height: 50vh; }
+.of-sheet tr.is-bad td { color: var(--danger); }
+.mk-list { display: grid; gap: 6px; max-height: 40vh; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.mk-list small { margin-left: 6px; }
+

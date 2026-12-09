@@ -2,7 +2,7 @@
 import {post,fetchWithSession} from '../../../lib/api';
 
 const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
-const sha=async data=>hex(await crypto.subtle.digest('SHA-256',data));
+export const sha=async data=>hex(await crypto.subtle.digest('SHA-256',data));
 const wait=ms=>new Promise(done=>setTimeout(done,ms));
 export const FILE_MAX=100*1024*1024;
 export const ACCEPT='.pdf,.png,.jpg,.jpeg,.webp,.gif,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip';
@@ -17,7 +17,7 @@ export function refuse(file){
  return '';
 }
 
-async function sendPart(base,i,chunk){
+export async function sendPart(base,i,chunk){
  const h=await sha(await chunk.arrayBuffer());
  let r=null;
  for(let t=1;t<=5;t++){

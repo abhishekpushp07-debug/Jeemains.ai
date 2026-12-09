@@ -1,6 +1,6 @@
 import React,{useCallback,useEffect,useState} from 'react';
 import {Link,useNavigate,useParams} from 'react-router-dom';
-import {ArrowLeft,CalendarDays,ClipboardCheck,FileCheck2,IndianRupee,ListTodo,Megaphone,UserMinus} from 'lucide-react';
+import {ArrowLeft,CalendarDays,ClipboardCheck,ClipboardList,FileCheck2,IndianRupee,ListTodo,Megaphone,UserMinus} from 'lucide-react';
 import {api,post} from '../../../lib/api';
 import {logoSrc,initials} from '../../../lib/institute';
 import {usePageTitle} from '../../../lib/pageMeta';
@@ -10,6 +10,7 @@ import {Button} from '../../../components/ui/button';
 import {ClassCard,dayLabel} from '../timetable/ttParts';
 import {run} from '../people/peopleParts';
 import {FeeSummary} from '../fees/feeParts';
+import {OfflineResults} from '../offline/OfflinePage';
 import '../../../institute.css';
 
 const AT=s=>new Date(s*1000).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
@@ -66,6 +67,7 @@ export default function ParentChild(){
      {d.today.classes.length?<div className="td-student-classes">{d.today.classes.map(c=><div key={c.id} className="td-student-class"><ClassCard c={c}/></div>)}</div>:<p className="inst-muted" data-testid="pc-today-none">No classes today.</p>}</section>
     <Attendance a={d.attendance}/>
     <Results items={d.results}/>
+    {d.offline_results&&<section className="inst-card cv-card" data-testid="pc-offline"><h3><ClipboardList size={18}/>Offline tests</h3><OfflineResults items={d.offline_results} testId="pc-offline-list"/></section>}
     <Pending items={d.pending}/>
     <Notices items={d.notices}/>
     {d.fees&&<section className="inst-card cv-card" data-testid="pc-fees"><h3><IndianRupee size={18}/>Fees</h3><FeeSummary iid={iid} f={d.fees} testId="pc-fees-summary"/></section>}

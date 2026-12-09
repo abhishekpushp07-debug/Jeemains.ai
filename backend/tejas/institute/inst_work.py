@@ -84,6 +84,12 @@ def at_text(t):
     return f"{d.day} {d:%b}, {d.hour % 12 or 12}:{d:%M} {'am' if d.hour < 12 else 'pm'}"
 
 
+def for_student(r, user_id):
+    """The release as one student sees it: a makeup window (or later due time) given to him alone replaces the batch's."""
+    mk = (r.get('makeup') or {}).get(user_id)
+    return {**r, **{k: mk[k] for k in ('start_at', 'last_start_at', 'end_at', 'due_at') if k in mk}} if mk else r
+
+
 def opens(r):
     """When answers, solutions and ranks open for this release (0: as soon as each student submits)."""
     if r.get('released_at'):
@@ -240,10 +246,13 @@ async def _table(iid, r):
         a, bid = mine.get(user_id), (mine.get(user_id) or {}).get('institute_batch_id') or roster.get(user_id)
         row = {'id': user_id, 'name': people.get(user_id, 'Student'), 'batch': names_b.get(bid, ''), 'in_batch': user_id in roster}
         if r['kind'] in PAPER_KINDS:
+            mine_r = for_student(r, user_id)
+            if mine_r is not r:
+                row['makeup'] = {k: mine_r.get(k) for k in ('start_at', 'end_at', 'due_at')}
             row['status'] = 'not_started' if not a else 'in_progress' if a['status'] == 'active' else 'submitted' if _graded(a) else 'grading'
             if a and a['status'] == 'completed':
                 row['submitted_at'] = a.get('submitted_at')
-                row['late'] = r['kind'] == 'dpp' and (a.get('submitted_at') or 0) > r['due_at']
+                row['late'] = r['kind'] == 'dpp' and (a.get('submitted_at') or 0) > mine_r['due_at']
             if a and _graded(a):
                 s = a['summary']
                 row.update(score=s['score'], maximum=s['maximum'], correct=s.get('correct'), incorrect=s.get('incorrect'), skipped=s.get('skipped'),
@@ -401,7 +410,7 @@ async def my_work(iid: str = S.IID, u=Depends(S.account)):
         {'_id': 0, 'id': 1, 'institute_release_id': 1, 'status': 1, 'summary': 1, 'grading_status': 1, 'submitted_at': 1, 'deadline': 1}).to_list(300)}
     ticks = set(await marks.distinct('release_id', {'user_id': u['id'], 'release_id': {'$in': ids}, 'done': True}))
     t = await database_now()
-    items = [_mine(r, tries.get(r['id']), t, r['id'] in ticks) for r in rows]
+    items = [_mine(for_student(r, u['id']), tries.get(r['id']), t, r['id'] in ticks) for r in rows]
     items.sort(key=lambda x: (ORDER.get(x.get('state'), 3), -(x['created_at'] or 0)))
     return {'items': items, 'server_now': t}
 
@@ -416,7 +425,7 @@ async def my_one(iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
     a = await attempts.find_one({'user_id': u['id'], 'institute_release_id': rid},
                                 {'_id': 0, 'id': 1, 'status': 1, 'summary': 1, 'grading_status': 1, 'submitted_at': 1, 'deadline': 1, 'institute_batch_id': 1})
     ticked = r['kind'] == 'worksheet' and bool(await marks.find_one({'release_id': rid, 'user_id': u['id'], 'done': True}, {'_id': 1}))
-    out = _mine(r, a, t, ticked)
+    out = _mine(for_student(r, u['id']), a, t, ticked)
     if r['kind'] in PAPER_KINDS and a and _graded(a) and out['answers_open']:
         graded = [x for x in await _attempts_of(r) if _graded(x)]
         rk = ranks_of(graded).get(a['id'])
@@ -509,6 +518,7 @@ async def start_parts(id, u):
     if not r:
         return None, None
     inst, batch_id = await _student(r, u)
+    r = for_student(r, u['id'])
     t = await database_now()
     if await attempts.find_one({'user_id': u['id'], 'institute_release_id': id, 'status': 'completed'}, {'_id': 1}):
         raise HTTPException(409, 'You have done this already. Open your result in your institute.')
@@ -523,6 +533,7 @@ async def paper_page(id, u):
     if not r:
         return None
     inst, batch_id = await _student(r, u)
+    r = for_student(r, u['id'])
     blank = dict.fromkeys(('full_length', 'mock_number', 'series_id', 'series_date', 'series_window', 'pyq_year', 'chapter_book_id', 'chapter_number',
                            'chapter_subject', 'solution_kind', 'live_enabled', 'catalog_section_id', 'catalog_path'))
     h = _header(r, inst, batch_id)
@@ -536,6 +547,7 @@ async def preflight(id, u, data):
     if not r:
         return None
     await _student(r, u)
+    r = for_student(r, u['id'])
     t = await database_now()
     if not await attempts.find_one({'user_id': u['id'], 'institute_release_id': id, 'status': 'active'}, {'_id': 1}):
         _guard(r, t)

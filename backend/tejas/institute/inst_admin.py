@@ -44,7 +44,7 @@ class Limits(Payload):
 
 
 class PartChange(Payload):
-    part: Literal['bank', 'print', 'parents', 'followup', 'fees']
+    part: str = Field(pattern=r'^[a-z_]{2,20}$')   # one of S.PARTS (checked below), so a new part never changes this file
     on: bool
 
 
@@ -87,6 +87,8 @@ async def save_settings(body: Settings, u=Depends(owner)):
 
 @router.put('/parts')
 async def set_part(body: PartChange, u=Depends(owner)):
+    if body.part not in S.PARTS:
+        raise HTTPException(422, 'There is no such part.')
     await S.flags.update_one({'_id': S.FLAG}, {'$set': {f'parts.{body.part}': body.on, 'by': u['id'], 'at': now()}}, upsert=True)
     S.forget()
     await audit(u['id'], 'Institutes part switch', 'institutes', f'{body.part}={body.on}')
