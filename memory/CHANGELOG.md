@@ -1,4 +1,4 @@
-## 2026-12-09 (night): Run Your Institute PHASE 2, pockets 1-2 on the PREVIEW (not published; switches "homework", "omr" default Off)
+## 2026-12-09 (night): Run Your Institute PHASE 2, pockets 1-6 on the PREVIEW (not published; switches "homework", "omr", "roles", "reports", "public", "workload" default Off)
 - Pocket 1 homework uploads (inst_homework.py; frontend features/institute/homework/*): teacher gives homework to his batch, student
   sends photos/PDF (content-checked, big photos made lighter, 4 MB sha-256 parts, Drive space), teacher marks with a comment; Today line.
   Tests: institute_ph2_homework_iso 69/69, ui_institute_ph2_homework 30/30.
@@ -40,6 +40,13 @@
   institute, switch or roles switch); scope My classes (student: batches; staff: classes taught) or All classes (owner, manager,
   counsellor, front desk); -14..+90 days, UTC times, holidays all-day, cancelled marked. Tests: institute_ph2_workload_iso 38/38,
   ui_institute_ph2_workload 22/22. reports.period(future=True) for workload (reports unchanged, 57/57).
+- Testing agent iteration_350 (pockets 5+6): no critical issues. Fixed: enquiry phone must be +91 6-9xxxxxxxxx and not a plain
+  landline (India shares some landline/mobile ranges, e.g. 0744 240 5555, which can't be refused without a carrier lookup); feed
+  follows the same "open to this person" rule as the section (test mode = test accounts only); feed answers HEAD; public page h2
+  spacing; calendar dialog text follows the scope, counsellor/front desk start on All classes, Copy waits for the clipboard.
+  ta_ph2_p56_adv_iso 59/59, ta_ui_ph2_p56_walk 6/6, public 59/59, workload 38/38 + 22/22; p4 54, p5 63, roles 43, parents 47.
+- Pocket 7 (more question types: multiple-correct, paragraph, decimal) NOT built: plan says "when JeeLive's player supports
+  them", and the player/scoring knows only single-correct MCQ and integer (command_contracts.py only names the others).
 
 
 

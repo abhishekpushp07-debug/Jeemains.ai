@@ -669,7 +669,7 @@ span.dv-name { cursor: default; }
 .pc-logo { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface-card); }
 .pc-initials { display: grid; place-items: center; font-weight: 800; font-size: 24px; color: var(--brand-text); background: var(--brand-soft); }
 .pc-jump { display: none; }
-.pc-sec h2 { margin: 0 0 10px; font-size: 18px; color: var(--ink); }
+.pc-sec h2 { margin: 0 0 10px; font-size: 18px; color: var(--ink); letter-spacing: -.005em; word-spacing: normal; }
 .pc-about { margin: 0; white-space: pre-line; line-height: 1.65; color: var(--ink); max-width: 68ch; }
 .pc-points { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .pc-points li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); line-height: 1.45; }
@@ -681,7 +681,7 @@ span.dv-name { cursor: default; }
 .pc-contact a { color: var(--ink); font-weight: 600; }
 .pc-side { position: sticky; top: 96px; }
 .pc-form { display: grid; gap: 14px; padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface-card); box-shadow: 0 18px 40px -28px rgba(0,0,0,.35); }
-.pc-form h2 { margin: 0; font-size: 20px; color: var(--ink); }
+.pc-form h2 { margin: 0; font-size: 20px; color: var(--ink); letter-spacing: -.005em; word-spacing: normal; }
 .pc-form p { margin: 0; }
 .pc-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
 .pc-send { width: 100%; }

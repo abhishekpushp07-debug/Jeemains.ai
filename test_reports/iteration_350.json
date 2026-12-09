@@ -1,0 +1,39 @@
+{
+  "summary": "Independent review of Phase 2 pocket 5 (public coaching page + admission enquiries) and pocket 6 (teacher workload + calendar export). Every test ran in disposable tejas_isolated_* DBs or through the bridge. The customer DB was not touched. Existing suites, re-run one at a time: institute_ph2_workload_iso 38/38, institute_ph2_public_iso 59/59, browser ui_institute_ph2_workload 22/22, ui_institute_ph2_public 26/26. Light regression: institute_ph2_roles_iso 43/43, institute_ph2_reports_iso 57/57. New adversarial API suite tests/ta_ph2_p56_adv_iso.py: 55/58. New browser walk tests/ta_ui_ph2_p56_walk.py: 6/6. These work: tenant isolation (owner B gets 404 on A's enquiries both ways), role gates (teacher, student and accounts get 403; front desk is shut out when 'roles' is Off), the per-IP limit (6 per hour, then 429, and an extra typed X-Forwarded-For hop does not get round it), the honeypot (nothing stored), a changed address 404s at the old one, a paused institute 404s, no staff phone or ids on the public page, and workload numbers (held/ahead today, substitutes, leave clipped to the period with overlaps merged, withdrawn and per-class leave left out, one-off and edited series classes on a holiday still counted, plain series classes on a holiday hidden, B's classes not counted, month preset including future days, span over 400 days gives 422). Calendar: window of 14 days back to 90 days ahead holds at both ends, no cross-institute leak, Hindi names folded to 75 octets or less with CRLF, only the hash is stored, a manager moved to teacher loses his 'all' link, pause gives 404 and un-pause brings it back, mode off gives 404. Three findings, see below.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/public/coaching/{slug}/enquiries", "issue": "The spec asks for an Indian mobile, but normalize_phone() accepts any number that phonenumbers calls valid. Accepted: US '+1 415 555 2671' (200), Indian landline '0744 240 5555' (200) and junk like '12345 67890' (200, seen as a FIXED_LINE). '11111 11111' is refused correctly. Fix: in send_enquiry, require region IN and number_type MOBILE or FIXED_LINE_OR_MOBILE (10 digits starting 6-9), otherwise 422."},
+      {"endpoint": "GET /api/calendar/{token}.ics", "issue": "feed() checks s['mode'] != 'off'. In mode 'test', a link made by a non-test account keeps working (200), but the rest of the section (S.account/open_for) and the public page (mode == 'all') are closed to that person. Fix: in feed(), when mode is 'test', also require the link owner's user_id to be in test_accounts.ids(). Or match the public page and require mode == 'all'."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Public coaching page /coaching/<slug> (all widths, worst at 340 px)", "issues": ["The section headings .pc-sec h2 and .pc-form h2 inherit letter-spacing -1.8px at 18-20px with word-spacing 0, so the words run together ('Aboutus', 'Whystudentschooseus'). Measured with getComputedStyle. Fix: add letter-spacing:-.005em; word-spacing:normal, the same fix .inst-block h2 already has in institute.css."]},
+      {"screen": "Enquiries desk (call-again date) and Workload 'Dates' preset", "issues": ["Both use the browser's own <input type=date>. It shows mm/dd/yyyy in en-US Chromium, which is not India format, and it is not the shadcn calendar."]},
+      {"screen": "Calendar dialog (owner/manager/counsellor/front desk)", "issues": ["The description always says 'The classes you teach.', even when 'All classes' is chosen.", "Counsellor and front desk start on 'My classes', which is always empty for them because they teach nothing. Default them to 'All classes'.", "The Copy button shows 'Link copied.' without awaiting navigator.clipboard.writeText, so it shows success even when the clipboard is blocked."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/ta_ph2_p56_adv_iso.py", "/app/backend/tests/ta_ui_ph2_p56_walk.py", "/app/backend/tests/institute_ph2_public_iso.py", "/app/backend/tests/institute_ph2_workload_iso.py", "/app/backend/tests/ui_institute_ph2_public.py", "/app/backend/tests/ui_institute_ph2_workload.py"],
+  "action_items": [
+    "Enquiry phone: accept only Indian mobiles (number_type MOBILE or FIXED_LINE_OR_MOBILE, region IN), otherwise 422.",
+    "Calendar feed: in 'test' mode, stop links whose owner is not a test account (or require mode == 'all', like the public page).",
+    "CSS: .pc-sec h2, .pc-form h2 { letter-spacing:-.005em; word-spacing:normal; } so the public page headings read correctly.",
+    "Optional UX: Calendar dialog description should follow the chosen scope; default office roles to 'All classes'; await the clipboard before the toast; think about the shadcn date picker or a dd/mm format for the date inputs."
+  ],
+  "critical_code_review_comments": [
+    "inst_public.send_enquiry: the honeypot returns before the rate limits. That is fine because nothing is stored, but bots get no limit on how often they can probe.",
+    "inst_public._live needs mode == 'all', while inst_calendar.feed needs mode != 'off'. The section gates should be the same everywhere.",
+    "inst_workload: took_for_others/covered_by_others also count future substitute classes, not only held ones. That is acceptable, but the column header does not say so.",
+    "inst_calendar has no HEAD handler. HEAD gives a non-5xx (checked). Some calendar clients probe with HEAD, so think about adding methods=['GET','HEAD']."
+  ],
+  "updated_files": ["/app/backend/tests/ta_ph2_p56_adv_iso.py", "/app/backend/tests/ta_ui_ph2_p56_walk.py"],
+  "success_rate": {"backend": "97% (255/258 incl. existing suites; 3 minor findings)", "frontend": "100% (54/54 walk checks); 1 design issue + minor UX"},
+  "seed_data_creation": "None in the customer DB. Every suite made TEST_ users and records in its own tejas_isolated_* DB and dropped it at the end (bridge logs show 'dropped').",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run suites one at a time: cd /app/backend && bash /root/p2/solo.sh python -u tests/ta_ph2_p56_adv_iso.py. Expected 58/58 once the phone and test-mode feed fixes land; the 3 failing checks name those exact cases. Browser: export MONGO_URL from .env, then BRIDGE_PHONES=4 BRIDGE_EXTRA=public_bridge_seed bash tests/runners/institute_ui.sh ta_ui_ph2_p56_walk. It prints an INFO line with the computed h2 letter-spacing; expect about -0.09px instead of -1.8px after the CSS fix. Screenshots are in /tmp/inst_p1_shots/.",
+  "rca of the issue": "Phone: normalize_phone() (tejas/phone.py) is the shared sign-up validator. It checks phonenumbers.is_valid_number only, which also passes Indian fixed lines and foreign numbers. The enquiry form reuses it without a mobile-type check. Feed: feed() has no request user, so it cannot call S.account/open_for, and it was written as mode != 'off', which leaves out the 'test' mode allow-list."
+}

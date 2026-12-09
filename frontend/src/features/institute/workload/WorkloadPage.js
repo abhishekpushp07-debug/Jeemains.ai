@@ -43,7 +43,7 @@ export default function WorkloadPage(){
   <div className="dv-top"><h2 className="dv-h">{manage?'Teacher workload':'My workload'}</h2>
    {manage&&<Button variant="outline" disabled={!d||busy} onClick={excel} data-testid="wl-excel"><FileSpreadsheet size={15}/>{busy?'Making…':'Excel'}</Button>}</div>
   <Period value={range} onChange={setRange} initial="month" presets={SPANS} future testId="wl-period"/>
-  <p className="inst-muted inst-small dv-rules">Held classes and hours count classes whose time is over; Ahead counts the rest of the period. Classes hidden by a holiday are left out. Tap a name for hours by subject and batch.</p>
+  <p className="inst-muted inst-small dv-rules">Held classes and hours count classes whose time is over; Ahead counts the rest of the period. Classes hidden by a holiday are left out. Substitute columns count every cover in the period. Tap a name for hours by subject and batch.</p>
   <ErrorBox error={error} retry={load}/>{!d&&!error&&<Loading/>}
   {d&&(d.rows.length?<Table d={d}/>:<p className="inst-muted dv-empty" data-testid="wl-empty">No teachers yet.</p>)}
  </div>;

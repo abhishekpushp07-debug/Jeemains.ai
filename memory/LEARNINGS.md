@@ -68,3 +68,9 @@ After creating `features/institute/public/`, webpack compiled the first version 
 ("Compiled successfully" kept printing for other files); localhost:3000 served the stale chunk. Check with
 `curl -s localhost:3000/static/js/<chunk>.chunk.js | grep -c '<new string>'`; fix with `sudo supervisorctl restart frontend`.
 
+- Playwright get_by_text is a case-insensitive substring match: 'Stopped.' matched an older toast "...has stopped.". Wait for the
+  element/state change instead, or use exact=True.
+- India phones: libphonenumber returns FIXED_LINE_OR_MOBILE for some landlines (0744 240 5555) and real mobiles (89xxx) alike; a
+  "mobile only" rule = +91[6-9]\d{9} and type not plain FIXED_LINE. Never ask a carrier lookup for this.
+- multi_search_replace: a no-op first edit (old == new) fails the whole batch. Twice now; never include an unchanged edit.
+

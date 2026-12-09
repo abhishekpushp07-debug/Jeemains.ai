@@ -1,3 +1,10 @@
+## 2026-12-09 (night): Run Your Institute Phase 2 pockets 1-6 built on the PREVIEW (record: CHANGELOG top). Open:
+- Owner publishes, then turns the six switches On in Super Admin one by one (homework, omr, roles, reports, public, workload).
+- Pocket 7 (multiple-correct / paragraph / decimal) waits until JeeLive's own player and scoring support those types.
+- Phase 3 (networks, messages, app, video) needs outside messaging/app/video: only when the owner says so.
+
+
+
 ## 2026-12-09 (13:30 IST): NeetLive app side
 - Owner pastes docs/neetlive/11_APP_AGENT_ASK.md (or NeetLive_App_Agent_Ask.pdf) into the JeeLive app agent's chat when it is free; its reply
   (Part F shape) goes to the NeetLive website agent before gate G9. The NeetLive website work does not wait for it.

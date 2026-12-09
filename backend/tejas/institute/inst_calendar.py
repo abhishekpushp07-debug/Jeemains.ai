@@ -152,11 +152,12 @@ async def calendar_file(iid: str = S.IID, scope: Scope = Query('mine'), u=Depend
     return _ics(await build(inst, m, u['id'], scope), f"{inst['name']} classes")
 
 
-@router.get('/api/calendar/{token}.ics')
+@router.api_route('/api/calendar/{token}.ics', methods=['GET', 'HEAD'])
 async def feed(token: str = Path(pattern=TOKEN)):
     """The subscribe link: works only while the link, the membership, the institute and the switch are all still on."""
     s = await S.settings()
-    f = s['mode'] != 'off' and s['parts']['workload'] and await feeds.find_one({'token_hash': _hash(token), 'status': 'active'}, {'_id': 0})
+    f = s['parts']['workload'] and await feeds.find_one({'token_hash': _hash(token), 'status': 'active'}, {'_id': 0})
+    f = f and await S.open_for({'id': f['user_id']}) and f
     inst = f and await S.institutes.find_one({'id': f['institute_id'], 'status': 'active'}, {'_id': 0})
     m = inst and await S.members.find_one({'institute_id': f['institute_id'], 'user_id': f['user_id'], 'status': 'active'}, {'_id': 0})
     if not m or m['role'] not in ROLES or (m['role'] in S.OFFICE_ROLES and not s['parts']['roles']) or (f['scope'] == 'all' and m['role'] not in S.OFFICE):

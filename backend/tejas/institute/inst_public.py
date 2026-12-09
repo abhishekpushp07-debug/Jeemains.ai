@@ -8,6 +8,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Annotated, Literal, Optional
 
+import phonenumbers
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from pydantic import Field
 from pymongo import ReturnDocument
@@ -26,6 +27,7 @@ router = APIRouter(tags=['Run Your Institute'])
 pages = db.tejas_inst_pages
 enquiries = db.tejas_inst_enquiries
 counters = db.tejas_phone_limits   # short-lived counters that expire by themselves (TTL on expires_at)
+MOBILE = (phonenumbers.PhoneNumberType.MOBILE, phonenumbers.PhoneNumberType.FIXED_LINE_OR_MOBILE)
 
 ID = r'^[0-9a-f-]{36}$'
 SLUG = r'^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$'
@@ -179,6 +181,8 @@ async def send_enquiry(body: Enquiry, request: Request, slug: str = Path(pattern
     if body.website.strip():
         return thanks   # a bot: nothing is kept
     name, phone = S.text(body.name), normalize_phone(body.phone)
+    if not re.fullmatch(r'\+91[6-9]\d{9}', phone) or phonenumbers.number_type(phonenumbers.parse(phone)) not in MOBILE:
+        raise HTTPException(422, 'Enter a 10-digit Indian mobile number.')
     if len(name) < 2:
         raise HTTPException(422, 'Write the student\'s name.')
     course = None

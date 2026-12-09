@@ -6,6 +6,9 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
+## Status — 2026-12-09 (night): Run Your Institute plan.md Phase 2 pockets 1-6 built + tested on the PREVIEW (homework uploads, offline/OMR results + makeup tests, counsellor/front desk/accounts roles, reports + report cards PDF, public coaching page + admission enquiries, teacher workload + calendar export). Each has its own Super Admin switch, default Off. Testing agent iterations 348, 349, 350: no critical issues, all findings fixed. Pocket 7 (more question types) waits for JeeLive's player. NOT deployed. Record: CHANGELOG top.
+
+
 ## Status — 2026-12-09 (later): NeetLive.ai build guide written (owner: "same machine for NeetLive ... not a bit less in any of the feature or look", "baby pink and royal blue as main 2 colours, with orange and royal red as needed", "they get your GitHub ... make a proper map, proper understanding, proper gates, and what the resultant should be"). No app code changed, nothing deployed. Guide: /app/docs/neetlive/ (README + chapters 01-10, appendix A1-A6, 55 screens, brand kit, NeetLive_Build_Guide.pdf 98 pages). NeetLive itself is NOT built: it is a separate project for a new agent, gate by gate (07_GATES.md). Later the same day: 11_APP_AGENT_ASK.md (+ NeetLive_App_Agent_Ask.pdf), the message the owner gives the JeeLive app agent listing everything NeetLive needs from the app side.
 
 
