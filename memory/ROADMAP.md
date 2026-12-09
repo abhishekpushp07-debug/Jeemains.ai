@@ -626,3 +626,12 @@ Not the storage plan's Packet G (owner-controlled Emergent → Supabase move). T
 
 - Owner decisions: real High Chance mocks, AI Solution sample, live test-pass entry; 100k load test needs hosting + written approval.
 
+
+
+## Next (2026-12-09) — Run Your Institute after the second stage
+- Second stage (7 pockets) DONE on the PREVIEW, independently tested (iteration_347). Not published; the five Super Admin switches
+  (bank, print, parents, followup, fees) stay Off until the owner turns them on after publishing.
+- P1: owner publishes when ready, then turns switches on one by one in Super Admin › Institutes.
+- P1: check the bank picker with real published AITS / High Chance / chapter tests (the preview catalog was empty; tested on fixtures).
+- P2 (later stage, from the plan): homework uploads, OMR results, more staff roles, reports; fee receipt numbering reset check at April.
+- Kept as decisions: native date pickers; whole-number numerical answers (JEE Main); in-app reminders only (no SMS/WhatsApp).

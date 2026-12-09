@@ -51,10 +51,12 @@ export function BookPanel({iid,onOpen,tick,onChanged}){
   <div className="fe-book-head"><Input type="month" value={month} onChange={e=>e.target.value&&setMonth(e.target.value)} aria-label="Month" data-testid="fee-book-month"/></div>
   {!d?<Loading/>:<>
    <p className="fe-totals"><span>Today<strong className="fe-big" data-testid="fee-book-today">{rs(d.totals.today)}</strong></span><span>This month<strong className="fe-big" data-testid="fee-book-month-total">{rs(d.totals.month)}</strong></span>
-    {d.totals.gst>0&&<span>GST in it<strong>{rs(d.totals.gst)}</strong></span>}</p>
+    {d.totals.gst>0&&<span>GST in it<strong className="fe-big" data-testid="fee-book-gst">{rs(d.totals.gst)}</strong></span>}</p>
    <p className="inst-muted inst-small" data-testid="fee-book-ways">{Object.entries(d.totals.by_way).filter(([,v])=>v).map(([k,v])=>`${{cash:'Cash',upi:'UPI',cheque:'Cheque',transfer:'Bank transfer',card:'Card machine'}[k]} ${rs(v)}`).join(' · ')||'No money recorded this month.'}{d.totals.reversed?` · ${d.totals.reversed} reversed`:''}</p>
    {d.items.length?<ul className="fe-receipts" data-testid="fee-book-list">{d.items.map(r=><ReceiptRow key={r.id} iid={iid} r={r} showStudent onStudent={onOpen} onReverse={setRev}/>)}</ul>
-    :<p className="inst-card inst-muted fe-none" data-testid="fee-book-none">No receipts in this month.</p>}</>}
+    :<p className="inst-card inst-muted fe-none" data-testid="fee-book-none">No receipts in this month.</p>}
+   {d.reversed_later?.length>0&&<><h4>Reversed this month (receipts of earlier months)</h4><p className="inst-muted inst-small">They were counted in their own month; that month's totals no longer include them.</p>
+    <ul className="fe-receipts" data-testid="fee-book-reversed-later">{d.reversed_later.map(r=><ReceiptRow key={r.id} iid={iid} r={r} showStudent onStudent={onOpen}/>)}</ul></>}</>}
   {rev&&<ReverseDialog iid={iid} r={rev} onClose={()=>setRev(null)} onDone={()=>{load();onChanged?.();}}/>}
  </div>;
 }

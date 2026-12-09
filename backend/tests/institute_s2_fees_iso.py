@@ -72,6 +72,8 @@ async def main():
            {'label': 'Term 2', 'due_on': day(60), 'amount': 20000}]
     check('two instalments with one name are refused (422)', (await a.post(fe + '/plans', json={'name': 'Bad', 'scope': 'batch', 'scope_id': mb['id'],
           'instalments': [ins[0], ins[0]]})).status_code == 422)
+    check('an instalment named only with spaces is refused (422)', (await a.post(fe + '/plans', json={'name': 'Bad', 'scope': 'batch', 'scope_id': mb['id'],
+          'instalments': [{**ins[0], 'label': '   '}]})).status_code == 422)
     check('a plan for a batch of another institute is refused (404)', (await a.post(fe + '/plans', json={'name': 'Bad', 'scope': 'batch', 'scope_id': str(uuid.uuid4()),
           'instalments': ins})).status_code == 404)
     r = await a.post(fe + '/plans', json={'name': 'JEE 2027 Morning', 'scope': 'batch', 'scope_id': mb['id'], 'instalments': ins})
@@ -140,10 +142,11 @@ async def main():
           and ac['next']['label'] == 'Term 2' and ac['next']['left'] == 1120000, (ac['balance'], ac['next']))
     # ---- the counter book
     b = body(await a.get(fe + '/book'))
-    check('counter book: 4 receipts this month, the reversed one counted apart', len(b['items']) == 4 and b['totals']['reversed'] == 1
-          and b['totals']['month'] == 1200000 + 1180000 + 1000000 and b['totals']['today'] == b['totals']['month'], b['totals'])
-    check('book totals by way: cash 12,000, cheque 11,800, transfer 10,000, UPI 0 (reversed)', b['totals']['by_way'] == {'cash': 1200000, 'upi': 0, 'cheque': 1180000,
-          'transfer': 1000000, 'card': 0}, b['totals']['by_way'])
+    check('counter book: 4 receipts this month, the reversed one counted apart; totals are the money collected (GST on top included)', len(b['items']) == 4
+          and b['totals']['reversed'] == 1 and b['totals']['month'] == 1200000 + 1180000 + 1180000 and b['totals']['today'] == b['totals']['month']
+          and b['totals']['gst'] == 360000, b['totals'])
+    check('book totals by way: cash 12,000, cheque 11,800, transfer 11,800 (10,000 + GST), UPI 0 (reversed)', b['totals']['by_way'] == {'cash': 1200000, 'upi': 0,
+          'cheque': 1180000, 'transfer': 1180000, 'card': 0}, b['totals']['by_way'])
     check('the book names the student and who took the money', b['items'][-1]['student']['name'] == 'TEST Riya Sharma' and b['items'][-1]['by'] == 'TEST Ravi Desk', b['items'][-1])
     # ---- dues, overdue first, reminders
     await a.post(f'{fe}/students/{s2_id}/accounts', json={'plan_id': plan['id']})
@@ -211,10 +214,29 @@ async def main():
     await own.post(f'/api/admin/institutes/{iid}/suspend', json={'reason': 'TEST pause'})
     check('institute paused by JeeLive: fees answer "paused" (423)', (await a.get(fe + '/dues')).status_code == 423 and (await s1.get(url)).status_code == 423)
     await own.post(f'/api/admin/institutes/{iid}/unsuspend')
+    # ---- a late reversal, a reason of spaces, a double tap
+    acc2 = body(await a.get(f'{fe}/students/{s2_id}'))['accounts'][0]
+    p2url = f"{fe}/accounts/{acc2['id']}/payments"
+    rl = body(await a.post(p2url, json=pay(2000, on=day(-40), rev=acc2['revision'])))['receipt']
+    check('a payment dated 40 days back is fine', rl['paid_on'] == day(-40))
+    check('a reversal reason of only spaces is refused (422)', (await a.post(f"{fe}/receipts/{rl['id']}/reverse", json={'reason': '     '})).status_code == 422)
+    before = body(await a.get(fe + '/book'))['totals']['month']
+    await a.post(f"{fe}/receipts/{rl['id']}/reverse", json={'reason': 'Cheque bounced'})
+    bm, bo = body(await a.get(fe + '/book')), body(await a.get(fe + '/book?month=' + day(-40)[:7]))
+    check("this month's book lists the earlier receipt reversed today, without counting it", [x['id'] for x in bm['reversed_later']] == [rl['id']]
+          and bm['totals']['month'] == before and rl['id'] not in [x['id'] for x in bm['items']])
+    check("its own month's book shows it reversed and no longer counts it", [x['status'] for x in bo['items'] if x['id'] == rl['id']] == ['reversed']
+          and bo['totals']['month'] == 0, bo['totals'])
+    acc2 = body(await a.get(f'{fe}/students/{s2_id}'))['accounts'][0]
+    rid2 = uuid.uuid4().hex
+    x1, x2 = await asyncio.gather(*[a.post(p2url, json=pay(500, rev=acc2['revision'], rid=rid2)) for _ in range(2)])
+    check('two taps of the same payment at once: both get the same receipt, only one is made', x1.status_code == x2.status_code == 200
+          and body(x1)['receipt']['id'] == body(x2)['receipt']['id'] and await FE.receipts.count_documents({'institute_id': iid, 'request_id': rid2}) == 1,
+          (x1.status_code, x2.status_code))
     # ---- kept records, numbers, words
-    check('nothing is deleted: 5 receipts kept, numbers 0001-0005 in order, none reused', sorted([r['seq'] async for r in FE.receipts.find({'institute_id': iid})]) == [1, 2, 3, 4, 5])
-    check('the audit keeps money in and reversals', await S.logbook.count_documents({'institute_id': iid, 'what': 'Fee received'}) == 5
-          and await S.logbook.count_documents({'institute_id': iid, 'what': 'Receipt reversed'}) == 1)
+    check('nothing is deleted: 7 receipts kept, numbers 0001-0007 in order, none reused', sorted([r['seq'] async for r in FE.receipts.find({'institute_id': iid})]) == list(range(1, 8)))
+    check('the audit keeps money in and reversals', await S.logbook.count_documents({'institute_id': iid, 'what': 'Fee received'}) == 7
+          and await S.logbook.count_documents({'institute_id': iid, 'what': 'Receipt reversed'}) == 2)
     check('financial year: 31 Mar 2027 is 2026-27; 1 Apr 2027 is 2027-28', FE.fy_of(date(2027, 3, 31)) == '2026-27' and FE.fy_of(date(2027, 4, 1)) == '2027-28')
     check('amounts in words, the Indian way', FP.words(12345678900) == 'Rupees Twelve Crore Thirty Four Lakh Fifty Six Thousand Seven Hundred Eighty Nine Only'
           and FP.words(100050) == 'Rupees One Thousand and Fifty Paise Only', FP.words(12345678900))

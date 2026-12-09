@@ -9,6 +9,7 @@ import analysis_fixture195 as F  # noqa: E402
 from book_publishing_iso170 import H, client  # noqa: E402
 import bcrypt  # noqa: E402
 import uvicorn  # noqa: E402
+from tejas import institute  # noqa: E402
 from tejas.institute import inst_store as S  # noqa: E402
 
 OUT = os.environ['BRIDGE_OUT']
@@ -22,7 +23,7 @@ async def main():
         assert not H.leftover_real_handles(), H.leftover_real_handles()  # refuse to serve if any handle still points at the real database
         os.makedirs(OUT, exist_ok=True)
         await F.build(others=1)
-        await S.indexes()
+        await institute.indexes()   # every institute index, as server start-up builds them
         await S.flags.update_one({'_id': S.FLAG}, {'$set': {'mode': 'all'}}, upsert=True)
         extra = __import__(os.environ['BRIDGE_EXTRA']) if os.environ.get('BRIDGE_EXTRA') else None
         if extra:   # a walk's own extra fixtures, in this same disposable DB

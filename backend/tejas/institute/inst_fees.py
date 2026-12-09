@@ -6,6 +6,7 @@ each coaching and Indian financial year (April to March), e.g. KOTA/2026-27/0001
 receipt is reversed with a reason: it stays visible as reversed and its number is never reused. Money is paid against the oldest
 instalment first. The dues list shows who owes what, overdue first; "Remind" leaves an in-app reminder for the student and linked
 parents. Owners and managers handle fees; teachers never see them; a student or parent sees only their own. Amounts are kept in paise."""
+import asyncio
 import re
 from datetime import date, datetime, timedelta
 from typing import Literal, Optional
@@ -156,6 +157,19 @@ def today():
     return TT.ist_now().date()
 
 
+def month_bounds(m):
+    """Start and end (epoch seconds, IST) of a YYYY-MM month."""
+    y, mo = int(m[:4]), int(m[5:])
+    a = datetime(y, mo, 1, tzinfo=TT.IST)
+    b = datetime(y + mo // 12, mo % 12 + 1, 1, tzinfo=TT.IST)
+    return a.timestamp(), b.timestamp()
+
+
+def collected(r):
+    """Money actually taken for a receipt: with GST on top that is fee + GST."""
+    return (r.get('gst') or {}).get('total', r['amount'])
+
+
 def gst_parts(amount, g):
     """GST on a fee payment of `amount` paise: inclusive (the tax is inside) or exclusive (added on top). CGST and SGST are half each."""
     rate = g['rate']
@@ -224,7 +238,7 @@ async def _paid(account_ids):
 def _receipt_view(r, names=None):
     out = {k: r.get(k) for k in ('id', 'number', 'amount', 'way', 'reference', 'paid_on', 'note', 'status', 'created_at', 'towards', 'gst', 'plan_name')}
     out['way_name'] = WAYS[r['way']]
-    out['collected'] = (r.get('gst') or {}).get('total', r['amount'])
+    out['collected'] = collected(r)
     if r['status'] == 'reversed':
         out['reversed'] = {'at': r['reversed']['at'], 'reason': r['reversed']['reason'], 'by': (names or {}).get(r['reversed']['by'], 'Staff')}
     if names is not None:
@@ -275,7 +289,10 @@ def _instalments(rows):
     out = []
     for r in rows:
         TT._day(r.due_on, 'An instalment date')
-        out.append({'id': uid(), 'label': S.text(r.label), 'due_on': r.due_on, 'amount': paise(r.amount)})
+        label = S.text(r.label)
+        if not label:
+            raise HTTPException(422, 'Give each instalment a name.')
+        out.append({'id': uid(), 'label': label, 'due_on': r.due_on, 'amount': paise(r.amount)})
     if len({r['label'].lower() for r in out}) != len(out):
         raise HTTPException(422, 'Give each instalment its own name.')
     return out
@@ -302,8 +319,10 @@ async def list_plans(iid: str = S.IID, u=Depends(S.account)):
 async def new_plan(body: NewPlan, iid: str = S.IID, u=Depends(S.account)):
     await _staff(iid, u)
     await T._active('courses' if body.scope == 'course' else 'batches', iid, body.scope_id)
-    if await plans.count_documents({'institute_id': iid}) >= 300:
-        raise HTTPException(409, 'Your institute has 300 fee plans. Archive old ones first.')
+    if len(S.text(body.name)) < 2:
+        raise HTTPException(422, 'Give the plan a name.')
+    if await plans.count_documents({'institute_id': iid, 'status': 'active'}) >= 300:
+        raise HTTPException(409, 'Your institute has 300 active fee plans. Archive old ones first.')
     ins = _instalments(body.instalments)
     p = {'id': uid(), 'institute_id': iid, 'name': S.text(body.name), 'scope': body.scope, 'scope_id': body.scope_id, 'instalments': ins,
          'total': sum(i['amount'] for i in ins), 'status': 'active', 'revision': 1, 'created_at': now(), 'by': u['id']}
@@ -320,6 +339,8 @@ async def change_plan(body: PlanChange, iid: str = S.IID, rid: str = S.RID, u=De
         raise HTTPException(404, 'This fee plan is not in your institute.')
     sets = {}
     if body.name is not None:
+        if len(S.text(body.name)) < 2:
+            raise HTTPException(422, 'Give the plan a name.')
         sets['name'] = S.text(body.name)
     if body.instalments is not None:
         sets['instalments'] = _instalments(body.instalments); sets['total'] = sum(i['amount'] for i in sets['instalments'])
@@ -341,7 +362,7 @@ def _discount(d, total):
         return None
     if paise(d.amount) > total:
         raise HTTPException(422, f'The {d.kind} cannot be more than the plan total, {rs(total)}.')
-    if len(d.reason.strip()) < 3:
+    if len(S.text(d.reason)) < 3:
         raise HTTPException(422, f'Write the reason for the {d.kind}.')
     return {'amount': paise(d.amount), 'kind': d.kind, 'reason': S.text(d.reason)}
 
@@ -368,6 +389,8 @@ async def add_account(body: NewAccount, iid: str = S.IID, rid: str = S.RID, u=De
     if not p:
         raise HTTPException(404, 'Choose an active fee plan of your institute.')
     disc = _discount(body.discount, p['total'])
+    if await accounts.find_one({'institute_id': iid, 'student_id': rid, 'plan_id': p['id'], 'status': 'active'}, {'_id': 1}):
+        raise HTTPException(409, 'This student is already on this plan.')
     a = {'id': uid(), 'institute_id': iid, 'student_id': rid, 'plan_id': p['id'], 'plan_name': p['name'], 'total': p['total'],
          'instalments': p['instalments'], 'discount': disc, 'status': 'active', 'revision': 1, 'created_at': now(), 'by': u['id'],
          'history': [{'at': now(), 'by': u['id'], 'what': f"Plan added: {p['name']}" + (f" with {disc['kind']} {rs(disc['amount'])} ({disc['reason']})" if disc else '')}]}
@@ -436,6 +459,11 @@ async def pay(body: Pay, iid: str = S.IID, rid: str = S.RID, u=Depends(S.account
         raise HTTPException(422, f"That is more than the {rs(before['balance'])} still due on this plan.")
     locked = await accounts.update_one({'id': rid, 'revision': body.revision, 'status': 'active'}, {'$inc': {'revision': 1}})
     if not locked.modified_count:
+        for _ in range(6):   # the same tap a moment ago on another screen: give back that receipt instead of an error
+            old = await receipts.find_one({'institute_id': iid, 'request_id': body.request_id}, {'_id': 0})
+            if old:
+                return {'receipt': _receipt_view(old), 'message': f"Already saved as receipt {old['number']}."}
+            await asyncio.sleep(0.25)
         raise HTTPException(409, 'This fee record changed a moment ago (maybe another payment). Reload and check before saving again.')
     fs = await settings_of(inst)
     fy = fy_of(on)
@@ -462,14 +490,17 @@ async def pay(body: Pay, iid: str = S.IID, rid: str = S.RID, u=Depends(S.account
 @router.post('/receipts/{rid}/reverse')
 async def reverse(body: Reverse, iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
     await _staff(iid, u)
+    why = S.text(body.reason)
+    if len(why) < 3:
+        raise HTTPException(422, 'Write the reason for reversing this receipt.')
     t = now()
     r = await receipts.find_one_and_update({'id': rid, 'institute_id': iid, 'status': 'valid'},
-                                           {'$set': {'status': 'reversed', 'reversed': {'at': t, 'by': u['id'], 'reason': S.text(body.reason)}}},
+                                           {'$set': {'status': 'reversed', 'reversed': {'at': t, 'by': u['id'], 'reason': why}}},
                                            projection={'_id': 0}, return_document=ReturnDocument.AFTER)
     if not r:
         raise HTTPException(404, 'This receipt is not here or is already reversed.')
     await accounts.update_one({'id': r['account_id']}, {'$inc': {'revision': 1}})
-    await S.log(iid, u, 'Receipt reversed', f"{r['number']}: {S.text(body.reason)}")
+    await S.log(iid, u, 'Receipt reversed', f"{r['number']}: {why}")
     return {'message': f"Receipt {r['number']} reversed. It stays in the book as reversed; its number is not used again."}
 
 
@@ -516,12 +547,14 @@ async def book(month: Optional[str] = Query(None, pattern=r'^\d{4}-\d{2}$'), iid
     await _staff(iid, u)
     m = month or today().isoformat()[:7]
     rows = await receipts.find({'institute_id': iid, 'paid_on': {'$regex': '^' + m}}, {'_id': 0}).sort([('paid_on', -1), ('created_at', -1)]).to_list(5000)
-    names = await S.names({r['student_id'] for r in rows} | {r['by'] for r in rows} | {r['reversed']['by'] for r in rows if r.get('reversed')}, iid)
+    a, b = month_bounds(m)   # receipts of earlier months reversed in this month are shown too (not counted again)
+    late = await receipts.find({'institute_id': iid, 'status': 'reversed', 'reversed.at': {'$gte': a, '$lt': b}, 'paid_on': {'$lt': m}}, {'_id': 0}).sort('reversed.at', -1).to_list(500)
+    names = await S.names({r['student_id'] for r in rows + late} | {r['by'] for r in rows + late} | {r['reversed']['by'] for r in rows + late if r.get('reversed')}, iid)
     valid = [r for r in rows if r['status'] == 'valid']
     d = today().isoformat()
-    return {'month': m, 'items': [_receipt_view(r, names) for r in rows],
-            'totals': {'month': sum(r['amount'] for r in valid), 'today': sum(r['amount'] for r in valid if r['paid_on'] == d),
-                       'by_way': {w: sum(r['amount'] for r in valid if r['way'] == w) for w in WAYS}, 'reversed': sum(1 for r in rows if r['status'] == 'reversed'),
+    return {'month': m, 'items': [_receipt_view(r, names) for r in rows], 'reversed_later': [_receipt_view(r, names) for r in late],
+            'totals': {'month': sum(collected(r) for r in valid), 'today': sum(collected(r) for r in valid if r['paid_on'] == d),
+                       'by_way': {w: sum(collected(r) for r in valid if r['way'] == w) for w in WAYS}, 'reversed': sum(1 for r in rows if r['status'] == 'reversed'),
                        'gst': sum((r.get('gst') or {}).get('tax', 0) for r in valid)}}
 
 

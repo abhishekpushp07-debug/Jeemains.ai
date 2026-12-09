@@ -11,6 +11,7 @@ import {Instalments,ReceiptRow,ReverseDialog,rs} from './feeParts';
 
 const newId=()=>(window.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(16).slice(2));
 const REF={upi:'UPI reference',cheque:'Cheque number and bank',transfer:'Transfer reference',card:'Card slip number (optional)'};
+const back60=d=>new Date(Date.parse(d+'T00:00:00Z')-60*864e5).toISOString().slice(0,10);
 
 function PayForm({iid,a,ways,today,onSaved}){
  const [f,setF]=useState({amount:a.next?String(a.next.left/100):'',way:'cash',reference:'',paid_on:today,note:''}),[rid,setRid]=useState(newId),[busy,setBusy]=useState(false);
@@ -18,17 +19,17 @@ function PayForm({iid,a,ways,today,onSaved}){
  async function save(e){e.preventDefault();setBusy(true);
   const ok=await run(()=>post(`/institutes/${iid}/fees/accounts/${a.id}/payments`,{...f,amount:Number(f.amount),reference:f.reference.trim(),note:f.note.trim(),request_id:rid,revision:a.revision}),onSaved);
   setBusy(false);if(ok)setRid(newId());}
- const due=a.instalments.filter(i=>i.left>0);
- return <form className="fe-pay" onSubmit={save} data-testid={'fee-pay-'+a.id}>
+ const due=a.instalments.filter(i=>i.left>0),k=a.id;
+ return <form className="fe-pay" onSubmit={save} data-testid={'fee-pay-'+k}>
   <div className="fe-quick">{due.slice(0,4).map(i=><button type="button" key={i.id} onClick={()=>set({amount:String(i.left/100)})} data-testid={'fee-pay-fill-'+i.id}>{i.label} · {rs(i.left)}</button>)}</div>
   <div className="fe-pay-grid">
-   <div className="inst-field"><Label htmlFor={'fee-amt-'+a.id}>Amount (₹)</Label><Input id={'fee-amt-'+a.id} inputMode="decimal" value={f.amount} onChange={e=>set({amount:e.target.value.replace(/[^0-9.]/g,'')})} data-testid="fee-pay-amount"/></div>
-   <div className="inst-field"><Label htmlFor={'fee-on-'+a.id}>Paid on</Label><Input id={'fee-on-'+a.id} type="date" value={f.paid_on} max={today} onChange={e=>set({paid_on:e.target.value})} data-testid="fee-pay-date"/></div>
+   <div className="inst-field"><Label htmlFor={'fee-amt-'+k}>Amount (₹)</Label><Input id={'fee-amt-'+k} inputMode="decimal" value={f.amount} onChange={e=>set({amount:e.target.value.replace(/[^0-9.]/g,'')})} data-testid={'fee-pay-amount-'+k}/></div>
+   <div className="inst-field"><Label htmlFor={'fee-on-'+k}>Paid on</Label><Input id={'fee-on-'+k} type="date" value={f.paid_on} min={back60(today)} max={today} onChange={e=>set({paid_on:e.target.value})} data-testid={'fee-pay-date-'+k}/></div>
   </div>
-  <div className="inst-subnav fe-ways" role="group" aria-label="Paid by">{Object.entries(ways).map(([k,l])=><button type="button" key={k} className={f.way===k?'is-on':''} aria-pressed={f.way===k} onClick={()=>set({way:k})} data-testid={'fee-pay-way-'+k}>{l}</button>)}</div>
-  {f.way!=='cash'&&<div className="inst-field"><Label htmlFor={'fee-ref-'+a.id}>{REF[f.way]}</Label><Input id={'fee-ref-'+a.id} maxLength={60} value={f.reference} onChange={e=>set({reference:e.target.value})} data-testid="fee-pay-reference"/></div>}
-  <div className="inst-field"><Label htmlFor={'fee-note-'+a.id}>Note (optional)</Label><Input id={'fee-note-'+a.id} maxLength={200} value={f.note} onChange={e=>set({note:e.target.value})} data-testid="fee-pay-note"/></div>
-  <Button type="submit" className="btn btn-primary" disabled={busy||!(Number(f.amount)>0)} data-testid="fee-pay-save">Save and make receipt</Button>
+  <div className="inst-subnav fe-ways" role="group" aria-label="Paid by">{Object.entries(ways).map(([w,l])=><button type="button" key={w} className={f.way===w?'is-on':''} aria-pressed={f.way===w} onClick={()=>set({way:w})} data-testid={`fee-pay-way-${w}-${k}`}>{l}</button>)}</div>
+  {f.way!=='cash'&&<div className="inst-field"><Label htmlFor={'fee-ref-'+k}>{REF[f.way]}</Label><Input id={'fee-ref-'+k} maxLength={60} value={f.reference} onChange={e=>set({reference:e.target.value})} data-testid={'fee-pay-reference-'+k}/></div>}
+  <div className="inst-field"><Label htmlFor={'fee-note-'+k}>Note (optional)</Label><Input id={'fee-note-'+k} maxLength={200} value={f.note} onChange={e=>set({note:e.target.value})} data-testid={'fee-pay-note-'+k}/></div>
+  <Button type="submit" className="btn btn-primary" disabled={busy||!(Number(f.amount)>0)} data-testid={'fee-pay-save-'+k}>Save and make receipt</Button>
  </form>;
 }
 
@@ -38,10 +39,10 @@ function DiscountForm({iid,a,onSaved}){
  if(!open)return <Button size="sm" variant="ghost" onClick={()=>setOpen(true)} data-testid={'fee-discount-open-'+a.id}>{a.discount?'Change '+a.discount.kind:'Add discount or scholarship'}</Button>;
  const save=()=>run(()=>post(`/institutes/${iid}/fees/accounts/${a.id}/discount`,{amount:Number(f.amount||0),kind:f.kind,reason:f.reason.trim(),revision:a.revision}),()=>{setOpen(false);onSaved();});
  return <div className="fe-discount" data-testid={'fee-discount-'+a.id}>
-  <div className="inst-subnav" role="group" aria-label="Kind">{['discount','scholarship'].map(k=><button type="button" key={k} className={f.kind===k?'is-on':''} aria-pressed={f.kind===k} onClick={()=>set({kind:k})} data-testid={'fee-discount-kind-'+k}>{k==='discount'?'Discount':'Scholarship'}</button>)}</div>
-  <div className="fe-pay-grid"><Input inputMode="decimal" placeholder="Amount ₹ (0 to remove)" value={f.amount} onChange={e=>set({amount:e.target.value.replace(/[^0-9.]/g,'')})} data-testid="fee-discount-amount"/>
-   <Input placeholder="Reason" maxLength={200} value={f.reason} onChange={e=>set({reason:e.target.value})} data-testid="fee-discount-reason"/></div>
-  <div className="inst-people-actions"><Button size="sm" className="btn btn-primary" onClick={save} data-testid="fee-discount-save">Save</Button><Button size="sm" variant="ghost" onClick={()=>setOpen(false)} data-testid="fee-discount-cancel">Cancel</Button></div>
+  <div className="inst-subnav" role="group" aria-label="Kind">{['discount','scholarship'].map(k=><button type="button" key={k} className={f.kind===k?'is-on':''} aria-pressed={f.kind===k} onClick={()=>set({kind:k})} data-testid={`fee-discount-kind-${k}-${a.id}`}>{k==='discount'?'Discount':'Scholarship'}</button>)}</div>
+  <div className="fe-pay-grid"><Input inputMode="decimal" placeholder="Amount ₹ (0 to remove)" value={f.amount} onChange={e=>set({amount:e.target.value.replace(/[^0-9.]/g,'')})} data-testid={'fee-discount-amount-'+a.id}/>
+   <Input placeholder="Reason" maxLength={200} value={f.reason} onChange={e=>set({reason:e.target.value})} data-testid={'fee-discount-reason-'+a.id}/></div>
+  <div className="inst-people-actions"><Button size="sm" className="btn btn-primary" onClick={save} data-testid={'fee-discount-save-'+a.id}>Save</Button><Button size="sm" variant="ghost" onClick={()=>setOpen(false)} data-testid={'fee-discount-cancel-'+a.id}>Cancel</Button></div>
  </div>;
 }
 

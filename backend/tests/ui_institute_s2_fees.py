@@ -33,8 +33,8 @@ async def open_student(page):
 
 
 async def pay(page, amount, way, ref):
-    await page.get_by_test_id('fee-pay-amount').fill(amount); await page.get_by_test_id('fee-pay-way-' + way).click()
-    await page.get_by_test_id('fee-pay-reference').fill(ref); await page.get_by_test_id('fee-pay-save').click()
+    await page.locator('[data-testid^="fee-pay-amount-"]').first.fill(amount); await page.locator(f'[data-testid^="fee-pay-way-{way}-"]').first.click()
+    await page.locator('[data-testid^="fee-pay-reference-"]').first.fill(ref); await page.locator('[data-testid^="fee-pay-save-"]').first.click()
 
 
 async def owner_desk(page):
@@ -45,9 +45,9 @@ async def owner_desk(page):
     await shot(page, 's2fee_01_dues')
     await open_student(page)
     say("the student's fees: Admission overdue, the form offers its Rs. 10,000", 'Overdue' in await words(page, 'fee-student-dialog')
-        and await page.get_by_test_id('fee-pay-amount').input_value() == '10000')
-    await page.get_by_test_id('fee-pay-amount').fill('12000'); await page.get_by_test_id('fee-pay-way-upi').click()
-    say('UPI asks for its reference: Save does nothing useful without it', await page.get_by_test_id('fee-pay-reference').count() == 1)
+        and await page.locator('[data-testid^="fee-pay-amount-"]').first.input_value() == '10000')
+    await page.locator('[data-testid^="fee-pay-amount-"]').first.fill('12000'); await page.locator('[data-testid^="fee-pay-way-upi-"]').first.click()
+    say('UPI asks for its reference', await page.locator('[data-testid^="fee-pay-reference-"]').count() == 1)
     await pay(page, '12000', 'upi', 'UPI 412345678901'); await toast(page, '/0001 saved')
     await page.locator(NUM).first.wait_for(timeout=15000)
     say('after Rs. 12,000: Rs. 38,000 still to pay, nothing overdue, receipt KOTA/…/0001 listed', await words(page, 'fee-student-balance') == '₹38,000'

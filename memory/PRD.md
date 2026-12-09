@@ -847,4 +847,9 @@ PHASE 1 COMPLETE (2026-12-09): all nine plan items built; backend suites p1 88, 
 walks p1 45, p2 23, p3 32, p4 25, p5 23, p6 24, p7 34, p8 45, p8b 25; independent test iteration_346. Not published to jeelive.ai.
 Next: Phase 2 (parent access, follow-up queue, offline fees and receipts, homework uploads, OMR results, more roles, reports) once the
 owner confirms its choices.
+2026-12-09 SECOND STAGE (owner-approved, 7 pockets): clean-PDF guide, coaching access to JeeLive's question bank, mixed paper builder,
+printable papers/keys/solutions, parent access, nightly follow-ups + extra practice, offline fees/receipts/dues/reversals/in-app
+reminders. Each behind its own Super Admin switch, default Off. Teachers never see fees; students/parents see only their own.
+STATUS: all 7 DONE on the preview (details CHANGELOG.md 2026-12-09 evening; independent test iteration_347). Not published.
+
 

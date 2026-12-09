@@ -1,3 +1,27 @@
+## 2026-12-09 (evening): Run Your Institute SECOND STAGE complete on the PREVIEW (7 pockets; not published; all switches default Off)
+- Pocket 1 clean-PDF guide + sample. Pocket 2 JeeLive's question bank for coachings (Super Admin switch "bank", 50 papers/day; private
+  copies, sources never changed). Pocket 3 Student-Choice-style mixed paper builder (pick/random, own + JeeLive questions). Pocket 4
+  printable question paper / answer key / solutions (A4, switch "print"). Tests: institute_s2_bank_iso 99/99, ui_institute_s2_bank 42/42.
+- Pocket 5 parent access (inst_parents.py; one-use 7-day codes, max 2 parents per child, own child only; switch "parents").
+  Tests: institute_s2_parents_iso 47/47, ui_institute_s2_parents 19/19 (laptop, 340 px, Android).
+- Pocket 6 follow-up queue (inst_followup.py; two absences in a row, <75% attendance over 30 days, missed work, falling scores, weak
+  chapters; next action / review date / done with note; extra practice paper; cron "inst-followups" 22:00 IST in .emergent/crons.yml,
+  WEBHOOK_CRON_SECRET; switch "followup"). Tests: institute_s2_followup_iso 61/61, ui_institute_s2_followup 23/23.
+- Pocket 7 offline fees and receipts (inst_fees.py, inst_fees_pdf.py; frontend features/institute/fees/*, people/feesButton.js, Today
+  fee line, parent Fees card; switch "fees"). Plans with instalments (batch or course), student copies with discount/scholarship + reason,
+  payments cash/UPI/cheque/transfer/card (reference needed for UPI/cheque/transfer, date today..60 days back), oldest instalment first,
+  receipts PREFIX/2026-27/0001 per institute per Indian financial year, same request = same receipt (also two taps at once), reversal with
+  a reason (kept, number never reused; earlier-month reversals listed in this month's book), optional GST (inclusive or on top, CGST/SGST),
+  counter book totals = money collected, dues overdue first, in-app reminders (once per 20 h; no SMS/WhatsApp, no online payment).
+  Owners/managers only; teachers 403 and no Fees tab/button; receipt PDF only for staff, the student, a linked parent (others 404).
+  A4 receipt PDF rendered and checked (fonts subset, 65 KB). Tests: institute_s2_fees_iso 83/83, ui_institute_s2_fees 41/41.
+- Independent test iteration_347 (bridges only): fixed its findings (book totals with GST on top, spaces-only reversal reason, double-tap
+  409, same-plan check in code, trimmed labels/names, 300 ACTIVE plans cap, unique per-plan test ids, pay date min 60 days back);
+  its own fees suite re-run 130/130. Regressions after: parents 47, follow-ups 61, p7 73, p5 63. tests/institute_bridge.py now builds every
+  institute index. Not tested: populated real-source bank (preview catalog empty), a real paid AI read, WebKit/real iPhone.
+
+
+
 ## 2026-12-09 (13:30 IST): NeetLive message for the JeeLive app agent (docs only; no app code changed)
 - /app/docs/neetlive/11_APP_AGENT_ASK.md (+ NeetLive_App_Agent_Ask.pdf, 11 pages, rendered and checked): Part A context, B NEET facts,
   C the website doors JeeLive -> NeetLive (unchanged / exam-specific, answer changes, rules kept, what is Off at first), D1-D12 asks with a
