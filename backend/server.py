@@ -94,6 +94,7 @@ from tejas import seo_pyq
 from tejas import seo_indexnow
 from tejas import seo_students
 from tejas import rapid_fire_link
+from tejas import institute
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
 
@@ -101,6 +102,7 @@ from tejas_storage import StorageError, StorageWaiting
 @asynccontextmanager
 async def lifespan(app):
     await indexes()
+    await institute.indexes()
     from tejas import shared_cache
     await shared_cache.start()   # optional Upstash Redis for public data; absent or failing -> MongoDB, never an error
     await auth.seed_owner()
@@ -423,6 +425,8 @@ for module in [
     rapid_fire_link,
 ]:
     app.include_router(module.router)
+for router in institute.routers:
+    app.include_router(router)
 
 from tejas.route_contracts import install_contracts
 install_contracts(app)

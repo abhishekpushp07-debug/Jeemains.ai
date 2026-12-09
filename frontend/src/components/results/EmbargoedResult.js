@@ -30,17 +30,17 @@ export function DeletedResult({ pending }) {
 }
 
 export function EmbargoedResult({ pending, onRefresh }) {
-  const open = pending.score_released, score = pending.summary;
+  const open = pending.score_released, score = pending.summary, inst = pending.institute_id, byTeacher = pending.release_at >= 4102444800;
   return <div className="container page" data-testid="results-embargoed">
     <PageTitle eyebrow="SUBMISSION RECEIVED" title={score ? 'Your score is ready.' : open ? 'Calculating your score…' : 'Your answers are sealed.'} description={pending.title} />
     {score && <LiveScore s={score} />}
     <section className={'import-card' + (score ? ' mt-6' : '')}>
-      <h2>A fair window for everyone.</h2>
-      <p className="import-muted" data-testid="results-release-time">{open ? 'Answers, solutions and ranks' : 'Your results and solutions'} unlock at {ist(pending.release_at)}, {open ? 'when every student’s time is up.' : 'after the competition closes.'}</p>
+      <h2>{inst ? 'Answers open together for your batch.' : 'A fair window for everyone.'}</h2>
+      <p className="import-muted" data-testid="results-release-time">{inst ? (byTeacher ? 'Answers, solutions and ranks open when your teacher shows them.' : `Answers, solutions and ranks open at ${ist(pending.release_at)}.`) : <>{open ? 'Answers, solutions and ranks' : 'Your results and solutions'} unlock at {ist(pending.release_at)}, {open ? 'when every student’s time is up.' : 'after the competition closes.'}</>}</p>
       <p className="import-fineprint mt-4 [overflow-wrap:anywhere]" data-testid="results-embargo-receipt">Submission receipt: {pending.receipt}</p>
       <div className="flex flex-wrap gap-3 mt-6">
         <Button data-testid="results-release-refresh" onClick={onRefresh}>Check results</Button>
-        <Button asChild variant="outline"><Link data-testid="results-competition-hub" to={pending.series_id ? seriesPath(pending.series_id)+(pending.series_id===JEE_SERIES?'?tab=results':'') : '/competitions'}>{pending.series_id ? 'All India series hub' : 'Competition hub'}</Link></Button>
+        {inst ? <Button asChild variant="outline"><Link data-testid="results-institute-work" to={'/institute/' + inst + '/work'}>Back to your institute work</Link></Button> : <Button asChild variant="outline"><Link data-testid="results-competition-hub" to={pending.series_id ? seriesPath(pending.series_id)+(pending.series_id===JEE_SERIES?'?tab=results':'') : '/competitions'}>{pending.series_id ? 'All India series hub' : 'Competition hub'}</Link></Button>}
       </div>
     </section>
   </div>;

@@ -53,6 +53,7 @@ WHY = {   # why a paper offers no Solution: the reason code in the attempt's sol
     'exam': 'Solution sirf JEE Main ke papers mein hai.',
     'aits': 'AITS mein Solution nahi milta.',
     'test_copy': 'AITS ki TEST copy mein Solution nahi milta.',
+    'institute': 'Institute papers have no Solution button. Your teacher shows solutions after the paper.',
     'live': 'Live exam mein Solution nahi milta.',
     'bonus': 'Bonus wale paper mein Solution nahi milta.',
     'no_time': 'Is paper ka apna samay 5 ghante ya zyada hai, isliye solution ka samay nahi bachta.',
@@ -72,6 +73,8 @@ def kind_of(a):
         return None, 'exam'
     if a.get('test_pass'):
         return None, 'test_copy'
+    if a.get('institute_id'):
+        return None, 'institute'
     if a.get('series_id'):
         return None, 'aits'
     if a.get('mode') == 'series_live' or a.get('competition_end'):

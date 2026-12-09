@@ -9,6 +9,9 @@ import book_publishing_iso170 as T  # noqa: E402  (imports harness first)
 from book_publishing_iso170 import H, mkstaff, client, build_pdf, q3, upload, complete, drain, check, RESULTS  # noqa: E402
 from structure_iso173 import mkset, start  # noqa: E402
 from tejas import structure, library, live_series  # noqa: E402
+from datetime import datetime, timedelta, timezone  # noqa: E402
+_T0 = datetime.now(timezone(timedelta(hours=5, minutes=30))).date() + timedelta(days=2)   # series days that have not opened yet
+D9, D10, D11, D13, D20 = ((_T0 + timedelta(days=n)).isoformat() for n in (0, 1, 2, 4, 11))
 
 SETS = H.TDB.tejas_sets
 BM = H.TDB.tejas_book_mocks
@@ -298,7 +301,7 @@ async def aits_tests(own, stu):
     check('AITS small book listed in books', any(b['id'] == bad['id'] for b in d.get('books', [])), d.get('books'))
     if row.get('state') == 'ready':
         check('non-conforming ready mock shows rule problem', bool(row.get('problem')), row)
-        r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': bm['id'], 'date': '2026-12-13', 'expected_revision': 0, 'kind': 'book_mock'})
+        r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': bm['id'], 'date': D13, 'expected_revision': 0, 'kind': 'book_mock'})
         check('assign non-conforming mock refused 409 with reason', r.status_code == 409 and ('180' in r.text or '75' in r.text), (r.status_code, r.text[:200]))
     v = env(await own.get(f"/api/admin/books/{bad['id']}"))
     r = await own.post(f"/api/admin/books/{bad['id']}/control", json={'revision': v.get('revision', 0), 'action': 'publish_ready'})
@@ -337,36 +340,36 @@ async def aits_tests(own, stu):
     if not ready:
         await H.TDB.tejas_book_mocks.update_many({'book_id': good['id']}, {'$set': {}}); return
     # existing paper on a day for replace tests
-    pid = await mkset('APAPER', exam='JEE Main', series_id=live_series.SERIES_ID, series_date='2026-12-11', test_kind='mock', series_import=True)
-    r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': ready[0]['id'], 'date': '2026-12-11', 'expected_revision': 0, 'kind': 'book_mock'})
+    pid = await mkset('APAPER', exam='JEE Main', series_id=live_series.SERIES_ID, series_date=D11, test_kind='mock', series_import=True)
+    r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': ready[0]['id'], 'date': D11, 'expected_revision': 0, 'kind': 'book_mock'})
     check('assign to day with paper refused 409', r.status_code == 409, (r.status_code, r.text[:150]))
     r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': ready[0]['id'], 'date': '2026-11-01', 'expected_revision': 0, 'kind': 'book_mock'})
     check('assign outside series range 422', r.status_code == 422, r.status_code)
-    r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': ready[0]['id'], 'date': '2026-12-11', 'expected_revision': 0, 'kind': 'book_mock', 'replace': True}); await drain()
+    r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': ready[0]['id'], 'date': D11, 'expected_revision': 0, 'kind': 'book_mock', 'replace': True}); await drain()
     check('assign with replace 200', r.status_code == 200, r.text[:200])
     p = await SETS.find_one({'id': pid}); check('replaced old paper unassigned not deleted', p and not p.get('series_date'), p and p.get('series_date'))
     m = await BM.find_one({'_id': ready[0]['id']}); s = await SETS.find_one({'id': m.get('set_id')}) if m.get('set_id') else None
     print('assigned mock', m.get('state'), m.get('series_date'), m.get('set_id'))
-    check('worker built series set for day with start_at = day 00:01 IST', s and s.get('series_date') == '2026-12-11' and s.get('start_at') == live_series.window('2026-12-11')['opens_at'], s and (s.get('series_date'), s.get('start_at')))
+    check('worker built series set for day with start_at = day 00:01 IST', s and s.get('series_date') == D11 and s.get('start_at') == live_series.window(D11)['opens_at'], s and (s.get('series_date'), s.get('start_at')))
     if s:
-        sd = env(await stu.get('/api/series/all-india-jee')); sl = next(x for x in sd['slots'] if x['date'] == '2026-12-11')
+        sd = env(await stu.get('/api/series/all-india-jee')); sl = next(x for x in sd['slots'] if x['date'] == D11)
         check('student cannot see/open the paper before its day', sl['set_id'] is None and not sl['can_start'], sl)
         r = await start(stu, s['id']); check('student start before day refused', r.status_code in (403, 404, 409), r.status_code)
         ids, _ = await nav_ids(stu, 'jee-main', 'mocks'); check('series paper not in jee mocks list', s['id'] not in ids)
     # fill
-    r = await own.post('/api/studio/all-india-jee/fill', json={'book_id': good['id'], 'start_date': '2026-12-09', 'replace': False}); await drain()
+    r = await own.post('/api/studio/all-india-jee/fill', json={'book_id': good['id'], 'start_date': D9, 'replace': False}); await drain()
     f = env(r); print('fill', r.status_code, f)
-    check('fill assigns 2 remaining in order to 12-09, 12-10', r.status_code == 200 and [x['date'] for x in f.get('assigned', [])] == ['2026-12-09', '2026-12-10'], f)
-    r = await own.post('/api/studio/all-india-jee/fill', json={'book_id': good['id'], 'start_date': '2026-12-09', 'replace': False})
+    check('fill assigns 2 remaining in order to 12-09, 12-10', r.status_code == 200 and [x['date'] for x in f.get('assigned', [])] == [D9, D10], f)
+    r = await own.post('/api/studio/all-india-jee/fill', json={'book_id': good['id'], 'start_date': D9, 'replace': False})
     check('second fill 409 every mock has a day', r.status_code == 409, (r.status_code, r.text[:150]))
-    r = await own.post('/api/studio/all-india-jee/fill', json={'book_id': 'nope', 'start_date': '2026-12-09'}); check('fill non-AITS book 409', r.status_code == 409, r.status_code)
+    r = await own.post('/api/studio/all-india-jee/fill', json={'book_id': 'nope', 'start_date': D9}); check('fill non-AITS book 409', r.status_code == 409, r.status_code)
     # fill skipping taken day
-    o = await mkset('ATAKEN', exam='JEE Main', series_id=live_series.SERIES_ID, series_date='2026-12-10', test_kind='mock', series_import=True)
+    o = await mkset('ATAKEN', exam='JEE Main', series_id=live_series.SERIES_ID, series_date=D10, test_kind='mock', series_import=True)
     # opened day guard (patch clock)
     orig = live_series.now
-    live_series.now = lambda: live_series.window('2026-12-09')['opens_at'] + 60
+    live_series.now = lambda: live_series.window(D9)['opens_at'] + 60
     r = await own.delete(f"/api/studio/all-india-jee/{(await BM.find_one({'_id': ready[0]['id']}))['set_id'] or 'x'}")
-    r2 = await own.post('/api/studio/all-india-jee/assign', json={'set_id': o, 'date': '2026-12-09', 'expected_revision': 1, 'kind': 'paper', 'replace': True})
+    r2 = await own.post('/api/studio/all-india-jee/assign', json={'set_id': o, 'date': D9, 'expected_revision': 1, 'kind': 'paper', 'replace': True})
     live_series.now = orig
     check('opened day: assign/replace refused 409', r2.status_code == 409, (r2.status_code, r2.text[:150]))
     # clear all
@@ -381,10 +384,10 @@ async def aits_tests(own, stu):
             print('BUILT SET', {k: bs.get(k) for k in ('status', 'audience', 'qa_only', 'competition', 'series_import', 'series_date', 'exam', 'live_enabled')}, 'valid', live_series.valid_paper(bs), bs['rules'].get('minutes'), bs['rules'].get('bonus_rule'), {q.get('disposition') for q in bs['questions']}, {(q.get('subject'), q.get('type')) for q in bs['questions']})
     print('after clear book mocks', [(m['label'], m['state'], m['set_id'], m['series_date']) for m in rows])
     # fill again skipping taken 12-10 when starting there
-    o2 = await mkset('ATAKEN2', exam='JEE Main', series_id=live_series.SERIES_ID, series_date='2026-12-10', test_kind='mock', series_import=True)
-    r = await own.post('/api/studio/all-india-jee/fill', json={'book_id': good['id'], 'start_date': '2026-12-10', 'replace': False}); await drain()
+    o2 = await mkset('ATAKEN2', exam='JEE Main', series_id=live_series.SERIES_ID, series_date=D10, test_kind='mock', series_import=True)
+    r = await own.post('/api/studio/all-india-jee/fill', json={'book_id': good['id'], 'start_date': D10, 'replace': False}); await drain()
     f = env(r); print('refill', r.status_code, r.text[:400])
-    check('refill skips taken 12-10', r.status_code == 200 and '2026-12-10' not in [x['date'] for x in f.get('assigned', [])] and len(f.get('assigned', [])) >= 1, f)
+    check('refill skips taken 12-10', r.status_code == 200 and D10 not in [x['date'] for x in f.get('assigned', [])] and len(f.get('assigned', [])) >= 1, f)
     # unassign one pending book mock
     pend = [m for m in env(await own.get('/api/studio/all-india-jee')).get('book_mocks', []) if m['pending']]
     if pend:
@@ -392,10 +395,10 @@ async def aits_tests(own, stu):
     r = await own.delete('/api/studio/all-india-jee/book-mocks/nope'); check('delete unknown pending book-mock 409', r.status_code == 409, r.status_code)
     r = await own.post('/api/studio/all-india-jee/clear', json={'book_id': ''})
     # replace:true must not unassign the old paper when the new assignment is refused
-    x = await mkset('AKEEP', exam='JEE Main', series_id=live_series.SERIES_ID, series_date='2026-12-20', test_kind='mock', series_import=True, live_enabled=True)
-    r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': bm['id'], 'date': '2026-12-20', 'expected_revision': 0, 'kind': 'book_mock', 'replace': True})
+    x = await mkset('AKEEP', exam='JEE Main', series_id=live_series.SERIES_ID, series_date=D20, test_kind='mock', series_import=True, live_enabled=True)
+    r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': bm['id'], 'date': D20, 'expected_revision': 0, 'kind': 'book_mock', 'replace': True})
     xd = await SETS.find_one({'id': x})
-    check('refused replace (non-conforming mock) keeps old paper on its day', r.status_code == 409 and xd.get('series_date') == '2026-12-20', (r.status_code, r.text[:120], xd.get('series_date'), xd.get('status')))
+    check('refused replace (non-conforming mock) keeps old paper on its day', r.status_code == 409 and xd.get('series_date') == D20, (r.status_code, r.text[:120], xd.get('series_date'), xd.get('status')))
 
 
 async def main():

@@ -59,6 +59,8 @@ async def my_reports(id: str, u=Depends(current)):
 @router.post('/attempts/{id}/questions/{qid}/report-wrong', response_model=Receipt)
 async def report_wrong(id: str, qid: str, data: QuestionReportPayload, u=Depends(current)):
     a = await owned(id, u)
+    if a.get('institute_id'):
+        raise HTTPException(403, 'Tell your teacher about this question. Institute papers are checked by your institute, not JeeLive.')
     q = next((q for q in a['questions'] if q['id'] == qid), None)
     if not q or (q.get('bonus') and not a.get('bonus_unlocked_at')):
         raise HTTPException(404, 'Question not available in this attempt.')

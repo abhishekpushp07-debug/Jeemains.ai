@@ -759,3 +759,78 @@ one-paper reading trial (Super Admin › Matched › Real papers) with money gua
 8 Dec (owner's plan "Students aur public pages par 'AI' nahi, 'JEE experts'"): "AI" removed from every student / public screen and the
 server texts students see; machine-written text is labelled "Auto-generated" (not "JEE experts"); brand, logo, Super Admin unchanged.
 
+
+9 Dec (owner's plan "Run Your Institute for free (JeeLive Coaching)", plan/plan.md, Phase 1 "built now", "small and perfect pockets…
+always follow the diamond rules"): code in backend/tejas/institute/ (one module per pocket, own tejas_inst_* collections, own switch
+tejas_site_flags._id='institutes' mode off|test|all, default Off) + frontend/src/features/institute/ (lazy) + Super Admin › Institutes.
+Pocket 1 (entry, start, switcher, profile/logo, delete+restore 30 d, Super Admin switch/limits/pause) DONE on preview: isolated backend
+tests/institute_p1_iso.py 88/88, browser walk tests/runners/institute_ui.sh ui_institute_p1 45/45 (laptop, 340, 390). Order chosen next:
+pocket "Academic setup" (batches needed by join codes) then "People", then timetable, scheduling, Today+attendance, Drive, DPP/tests, notices.
+Pocket 2 "Academic setup" (courses/batches with 7-letter join codes, subjects+teachers, rooms, year, holidays) DONE: 66/66 + walk 23/23.
+Pocket 3 "People" (inst_people.py: staff/students by phone = invite claimed at sign-in, code join with optional approval, roles with
+owner protection, batches, remove keeps history, Excel/CSV preview+apply) DONE: 71/71 + walk 32/32.
+Pocket 4 "Timetable" (inst_timetable.py: weekly series materialised as dated classes in tejas_inst_classes, one-off classes, clash check
+teacher/batch/room under a per-institute lock tejas_inst_locks, 409 timetable_clash with free rooms/teachers, edit one/future/series,
+begun classes never change, cancel+reason/restore, end series, holidays hide weekly classes at read time, change log tejas_inst_changes)
+DONE: tests/institute_p4_iso.py 54/54 + walk ui_institute_p4 25/25 (laptop, 340, 390).
+Pocket 5 "Leave & cover" (inst_cover.py: leave for days or one class -> classes marked uncovered; substitutes (free, same subject
+first, not on leave), swap time (same batch) / swap teacher (same subject), free-slot finder 07:00-21:00 every 30 min, reschedule,
+withdraw; a series change now leaves classes handled one by one as they are) + "Notices" (inst_notices.py: in-app only; manual to
+all/batches/teachers, teacher only own batches; auto notices on every timetable change) DONE: institute_p5_iso.py 63/63 + walk 23/23.
+Next: pocket 6 Today screens + attendance (topic; class files come with Drive).
+Pocket 6 "Today + attendance" (inst_today.py: tejas_inst_attendance one record per student per class; class teacher marks from 15 min
+before start to end of next day, owner/manager any begun class within 30 days; cancelled/holiday never count; % = (P+L)/(P+L+A);
+/today by role: staff desk tiles+unmarked+away, teacher day+week, student day+notices+own %; Attendance tab per batch) DONE:
+institute_p6_iso.py 39/39 + walk ui_institute_p6 24/24. Overview tab is now "Today" (getting-started steps until set up).
+Next: pocket 7 Drive (chunked, resume, 2 GB/100 MB, no video, share with batches, view-only, 30-day bin), then class files.
+2026-12-09 pocket 7 DONE: Drive. Backend tejas/institute/inst_drive.py (folders 8 deep, 2000/folder; 4 MB parts with sha-256, resume on the
+same file; magic-byte check per type; videos refused; quota reserved atomically at start, released on cancel/abandon(24 h)/purge;
+share with batches (folder shares all inside, students see shares at top), view-only = inline + no download button (said honestly);
+bin 30 days, folder bins its contents as a group, restore puts it at the top if its folder is gone; after 30 days status purged and
+space freed — the stored copy is NOT erased (no storage delete for Drive); class files PUT /drive/classes/{id}/files (≤10, shares
+with the class batch, class.files snapshot shown in views). Teachers change only own items, share only with batches they teach.
+Also raised request budgets: attendance sheet 96 KB (was 4 KB: ~70+ students would have failed), notice 16 KB (Hindi).
+Frontend features/institute/drive/{upload,driveParts,driveDialogs,DriveItem,DrivePage,ClassFiles}.js; Drive tab for all roles;
+class files in the attendance sheet, links under student Today classes, "n files" flag on class cards.
+Tests: institute_p7_iso.py 73/73; ui_institute_p7.py 34/34 (laptop, 340, 390; network drop on a part then Try again resumes).
+Walk note: Chromium never gives a file slice's bytes to a route; the walk re-sends parts from its own copy by sha-256.
+Next: pocket 8 DPPs and tests.
+2026-12-09 pocket 8a DONE: papers + giving work. inst_papers.py (tejas_inst_papers: private drafts, MCQ single-correct (4 options) and
+whole-number answers, pictures as rendered_png file records, Master's own paste parser (no AI), revision-checked edits, teacher changes
+own papers, managers all; cannot be given while any question is flagged). inst_work.py (tejas_inst_releases: Notes / Worksheet from a
+Drive file (shared with the batches), DPP (due time, optional time limit) and Timed test (start, start window, duration, server clock);
+a frozen copy of the paper per release; answers/solutions/ranks open after submit / due / close / at a time / by hand ("Show solutions
+now", only after a test closes); ranks inside the institute only (institute + batch); staff table, question by question, Excel; take
+back before any attempt). Played by JeeLive's own player: attempts.py start/page/preflight hooks; attempts carry institute_id and are
+kept out of history, My Tests, Dream College, cohorts, navigation, Misfire, retry, the in-paper Solution button and "report wrong"
+(403 "Tell your teacher"). Results: back link to institute Work, Rank view = institute rank (never the All India estimate), sealed page
+says when answers open. Frontend: Work tab (all roles; staff give + results, students start/continue/result, worksheet done, notes open),
+Papers tab (staff; reuses components/master/QuestionForm with configurable endpoints). Fix found by tests: FastAPI binds a shared Path()
+object to one parameter name, so two ids in one path need separate Path objects.
+Tests: institute_p8_iso.py 76/76; ui_institute_p8.py 44/44 (laptop, 340, 390). Regression after the attempts.py change: attempt_iso264
+45/45, choice_iso229 91/91, t200_iso306 55/55, one_solution_iso1209 31/31, solution_reread_iso300 20/20; library_aits_iso180 124/125
+(its one failure is date-bound: the test hard-codes start day 2026-12-09, which is today).
+Next: pocket 8b questions from a PDF with JeeLive's existing uploader/cutter (question PDF + answer key + optional solutions).
+2026-12-09 pocket 8b DONE: questions from a PDF. inst_pdf.py (tejas_inst_pdf_reads): the teacher picks a typed PDF from the Drive (key at
+its end, or separate key / solutions PDFs) and JeeLive's own machine reads it free (sealed book_pdf worker for text, book_reader for
+questions/options/keys, book_cuts for question + option pieces); pictures saved as rendered_png files of that paper only (no JeeLive
+book, page, import or set records). Questions are render_mode "source" (played exactly like book mocks: cut pieces, option pictures).
+One PDF at a time per institute and one worker batch at a time on the server (live tests keep their CPU); a read idle 10 min shows
+"stopped" and can be started again. Marked to fix (paper cannot be given): no key, keys disagree, key not a printed option, more than
+4 options, non-whole-number key, duplicate number, may continue on another page, answer printed inside. POST .../questions/{qid}/fix
+(type, answer, subject; revision-checked) marks it checked. Scanned PDFs fail honestly ("AI reading of scanned pages is not on for
+institutes yet"); AI page limit stays 0 and no AI is used. Frontend papers/pdfParts.js ("From a PDF" in the paper editor; PDF question
+view with picture, cut note, answer chips / number box). Tests: institute_p8b_iso.py 36/36 (real worker, separate key PDF, missing key,
+scanned, privacy, student plays the cut pictures to 16/16); ui_institute_p8b.py 22/22 (laptop, 340, 390); institute_p8_iso 76/76 again.
+library_aits_iso180 now 125/125: its series days are relative to today (IST + 2 days) instead of fixed December dates.
+Not yet: AI reading of scanned pages within the monthly AI page limit (Super Admin sets it; default 0).
+Next: pocket 9 usage and limits on the Super Admin side (storage used, students vs limit, AI pages), then the Phase 1 end checks.
+2026-12-09 pocket 8c DONE: AI reading of scanned pages within the limit. Read request use_ai (teacher's switch "Read scanned pages with
+AI", shown only while the institute has AI pages left this IST month). Only pages with no text go to AI, through JeeLive's existing book
+page reader call (astra.ask + PageMap, same owner daily AI budget); one page = one AI page, taken atomically from
+institutes.usage.ai_pages.{YYYY-MM} (the counter Super Admin's list already shows) and never above the limit (default 0 = never);
+refused before a call -> page given back; failed after a call -> stays counted; first failure stops AI for the rest of that PDF.
+AI-read questions are whole pictures (no cut) and always marked "Read by AI ... check" until the teacher saves them. Out of pages:
+409 before reading, or the rest of the pages noted as not read. Tests: institute_p8b_iso.py 50/50 (fake AI, never a paid call);
+ui_institute_p8b.py 25/25 (Super Admin sets 2 pages in the limits dialog; teacher panel shows "2 of 2 left"; 340 px and 390 px).
+

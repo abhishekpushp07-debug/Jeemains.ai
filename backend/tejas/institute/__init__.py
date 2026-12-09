@@ -1,0 +1,21 @@
+"""Run Your Institute (JeeLive Coaching): a free workspace for coaching institutes, in small separate pockets.
+Each pocket is one module here; this file only lists them, so adding a pocket never touches another one or JeeLive's own modules."""
+from . import inst_admin, inst_core, inst_cover, inst_drive, inst_notices, inst_papers, inst_pdf, inst_people, inst_setup, inst_timetable, inst_today, inst_work
+from . import inst_store
+
+MODULES = (inst_core, inst_admin, inst_setup, inst_people, inst_timetable, inst_cover, inst_notices, inst_today, inst_drive, inst_papers, inst_pdf, inst_work)
+routers = [m.router for m in MODULES] + [inst_core.media, inst_people.entry]
+CONTRACTS = {k: v for m in MODULES for k, v in m.CONTRACTS.items()}
+MODELS = {k: v for m in MODULES for k, v in m.MODELS.items()}
+UPLOADS = ('inst_core.upload_logo', 'inst_people.import_preview', 'inst_drive.put_part', 'inst_papers.upload_photo')
+LIMITS = {k: v for m in MODULES for k, v in getattr(m, 'LIMITS', {}).items()}
+
+
+async def indexes():
+    await inst_store.indexes()
+    for m in MODULES:
+        if hasattr(m, 'indexes'):
+            await m.indexes()
+
+
+__all__ = ['CONTRACTS', 'LIMITS', 'MODELS', 'UPLOADS', 'indexes', 'routers']

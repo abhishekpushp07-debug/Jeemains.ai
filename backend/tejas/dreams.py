@@ -25,7 +25,7 @@ def is_full(exam, a):
     s = a.get('summary') or {}
     # A chapter test, a Student Choice paper, a Misfire Mock and a High chance mock never count as a full mock (owner's rule, app book Part 1.9).
     # A Matched paper counts when it is as long as the full paper (owner, 30 Nov); it still never gets a Rank.
-    return bool(exam) and a.get('test_kind') not in ('chapter', 'choice', 'misfire', 'high_chance', 'score200') and (s.get('maximum') or 0) >= FULL[exam] / 2 and (a.get('count') or 0) >= FULL_QUESTIONS[exam] * 0.9
+    return bool(exam) and a.get('test_kind') not in ('chapter', 'choice', 'misfire', 'high_chance', 'score200', 'institute') and (s.get('maximum') or 0) >= FULL[exam] / 2 and (a.get('count') or 0) >= FULL_QUESTIONS[exam] * 0.9
 
 
 def scaled(exam, raw, top):
@@ -34,7 +34,8 @@ def scaled(exam, raw, top):
 
 async def released_attempts(uid, extra=None, limit=200):
     t = await database_now()
-    query = {'user_id': uid, 'status': 'completed', 'summary': {'$ne': None}, 'mode': {'$ne': 'preview'}, 'test_pass': {'$ne': True}, **(extra or {})}
+    query = {'user_id': uid, 'status': 'completed', 'summary': {'$ne': None}, 'mode': {'$ne': 'preview'}, 'test_pass': {'$ne': True},
+             'institute_id': {'$exists': False}, **(extra or {})}
     rows = await attempts.find(query, FIELDS).sort([('submitted_at', -1)]).limit(limit).to_list(limit)
     return [a for a in rows if not answers_sealed(a, t) and (a.get('summary') or {}).get('maximum')]
 

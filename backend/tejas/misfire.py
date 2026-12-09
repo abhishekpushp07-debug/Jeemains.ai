@@ -59,7 +59,7 @@ async def sync(u):
     from .attempts import owned, delivered
     from .canonical import database_now
     recent = await attempts.find({'user_id': u['id'], 'status': 'completed', 'mode': {'$nin': ['preview', 'retry']}, 'set_deleted': {'$ne': True}, 'test_pass': {'$ne': True},
-                                  'test_kind': {'$ne': 'misfire'}},  # a Misfire Mock never adds to the list or the chapter report
+                                  'test_kind': {'$ne': 'misfire'}, 'institute_id': {'$exists': False}},  # a Misfire Mock never adds to the list or the chapter report
                                  {'_id': 0, 'id': 1, 'series_id': 1, 'competition_end': 1, 'grading_status': 1}).sort('submitted_at', -1).limit(300).to_list(300)
     ids = [r['id'] for r in recent]
     done = {r['_id'] for r in await synced.find({'_id': {'$in': ids}}, {'_id': 1}).to_list(len(ids))}

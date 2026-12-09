@@ -155,6 +155,7 @@ def attempt_view(a, public=None):
         "test_kind",
         "bonus_unlocked_at",
         "series_id", "series_date", "ready_until",
+        "institute_id", "institute_release_id",
     ]
     return {
         **{k: a.get(k) for k in fields},
@@ -183,6 +184,10 @@ async def my_set(id: str, u=Depends(current)):
     from .structure import hidden_from, path_for, visibility
     await visibility()
     if not await sets.find_one({'id': id}, {'_id': 1}):
+        from .institute.inst_work import paper_page as institute_page
+        page = await institute_page(id, u)
+        if page:
+            return page
         from .choice import paper_page
         return await paper_page(id, u)
     s = await get(sets, id)
@@ -208,6 +213,10 @@ async def preflight_checks(id, data, u):
     from .papers import HEADER, paper
     s = await sets.find_one({'id': id}, HEADER)
     if not s:
+        from .institute.inst_work import preflight as institute_preflight
+        done = await institute_preflight(id, u, data)
+        if done:
+            return done
         from .choice import preflight_paper
         return await preflight_paper(id, u, data)
     preview = data.get("preview") and u["role"] in ["owner", "reviewer"]
@@ -260,6 +269,9 @@ async def start(id: str, data: Start, u=Depends(current)):
     if not s:
         from .choice import start_parts
         s, chosen = await start_parts(id, u)
+    if not s:
+        from .institute.inst_work import start_parts as institute_parts
+        s, chosen = await institute_parts(id, u)
     if not s:
         raise HTTPException(404, 'This set is not available.')
     started_at = s.pop('_database_now')
@@ -343,6 +355,8 @@ async def start(id: str, data: Start, u=Depends(current)):
     if s.get('competition') and not preview:
         a['competition_end'] = s['end_at']
         a['competition_ranked'] = u.get('role') == 'student' and u.get('access_type') == 'unverified_phone'
+    if s.get('institute_attempt') and not preview:
+        a.update(s['institute_attempt'])  # Run Your Institute: its kind, institute, release, batch and when answers open
     seconds = a["rules"]["minutes"] * 60
     if data.get_ready:
         # 60 seconds to read the rules while the paper loads; the clock starts after it (or at Begin now).
@@ -383,7 +397,7 @@ async def start(id: str, data: Start, u=Depends(current)):
 @router.get("/attempts")
 async def history(page: int = 1, u=Depends(current)):
     fields = {k: 1 for k in ("id", "set_id", "title", "exam", "mode", "version", "rules", "started_at", "deadline", "status", "submitted_at", "receipt", "reason", "summary", "profile", "count", "grading_status", "competition_end", "series_id")}
-    data = await attempts.find({"user_id": u["id"], 'test_pass': {'$ne': True}}, {"_id": 0, **fields, '_database_now': EPOCH_NOW}).sort("started_at", -1).skip((max(1, min(page, 10000)) - 1) * 20).limit(20).to_list(20)
+    data = await attempts.find({"user_id": u["id"], 'test_pass': {'$ne': True}, 'institute_id': {'$exists': False}}, {"_id": 0, **fields, '_database_now': EPOCH_NOW}).sort("started_at", -1).skip((max(1, min(page, 10000)) - 1) * 20).limit(20).to_list(20)
     for a in data:
         t = a.pop('_database_now')
         if a["status"] == "active" and a["deadline"] and t >= a["deadline"]:
@@ -640,7 +654,8 @@ async def results(id: str, bg: BackgroundTasks, score_version: str = "original",
                 'summary': a.get('summary'), 'server_now': t}
     if a['status'] == 'completed' and answers_sealed(a, t):
         # Live exam: score now; answers, solutions and ranks wait until every live student's time is up.
-        sealed = {'id': id, 'title': a['title'], 'status': 'embargoed', 'release_at': a['competition_end'], 'receipt': a.get('receipt'), 'server_now': t, 'series_id': a.get('series_id')}
+        sealed = {'id': id, 'title': a['title'], 'status': 'embargoed', 'release_at': a['competition_end'], 'receipt': a.get('receipt'), 'server_now': t, 'series_id': a.get('series_id'),
+                  'institute_id': a.get('institute_id')}
         if a.get('summary') and a.get('grading_status') == 'ready':
             sealed.update(summary=a['summary'], score_released=True)
         else:
@@ -780,6 +795,8 @@ async def retry(id: str, data: dict, u=Depends(current)):
     from .corrections import with_grade
 
     a = await expire(await owned(id, u))
+    if a.get('institute_id'):
+        raise HTTPException(409, 'Institute papers have no retry. Ask your teacher for practice.')
     if answers_sealed(a, a.get('_database_now', now())):
         raise HTTPException(403, 'Revision attempts unlock when the competition window closes.')
     if a["status"] == "completed" and not a.get("ledger"):

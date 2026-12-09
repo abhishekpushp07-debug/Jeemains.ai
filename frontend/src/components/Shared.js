@@ -18,6 +18,7 @@ import '../rapidfire.css';
 import { useGlimpse } from '../lib/appFirst';
 import { leaving, stay } from '../lib/signOutHome';
 import { PlayBadge } from './PlayBadge';
+import { InstituteTopLink } from './institute/InstituteTopLink';
 import HUBS from '../seo/hubs.json';
 import { toast } from "sonner";
 import { Button } from './ui/button';
@@ -42,14 +43,14 @@ const NAV=[
 ];
 const HeaderNav=()=>{
   const {pathname}=useLocation();
-  return <nav className="header-nav" aria-label="Main" data-testid="header-nav">{NAV.map(([to,label,id,match])=><Link key={to} to={to} className={match(pathname)?'is-active':''} aria-current={match(pathname)?'page':undefined} data-testid={id}>{label}</Link>)}{HEADER_ORB?<RapidFireMark className="header-rapid header-rapid-orb" testId="header-rapid-fire" label="Quiz" orb orbId="header-quiz-orb"/>:<RapidFireMark className={'header-rapid'+(HEADER_MID?' header-rapid-mid':'')} testId="header-rapid-fire"/>}</nav>;
+  return <nav className="header-nav" aria-label="Main" data-testid="header-nav">{NAV.map(([to,label,id,match])=><Link key={to} to={to} className={match(pathname)?'is-active':''} aria-current={match(pathname)?'page':undefined} data-testid={id}>{label}</Link>)}<InstituteTopLink/>{HEADER_ORB?<RapidFireMark className="header-rapid header-rapid-orb" testId="header-rapid-fire" label="Quiz" orb orbId="header-quiz-orb"/>:<RapidFireMark className={'header-rapid'+(HEADER_MID?' header-rapid-mid':'')} testId="header-rapid-fire"/>}</nav>;
 };
 export function Header() {
   const {user,logout}=useAuth();const nav=useNavigate();const loc=useLocation();const glimpse=useGlimpse();
   useEffect(()=>{warmArena(!!user);},[user]);
   useEffect(()=>{if(user||loc.pathname==='/')stay();},[user,loc.pathname]);
   async function signOut(){leaving(loc.pathname+loc.search);try{if(await logout())nav('/');else stay();}catch(e){stay();toast.error(e.message)}}
-  return <header className="site-header simple-header" data-testid="simple-header"><div className="container header-inner"><Logo testId={user?'app-header-logo':'public-header-logo'}/>{(user||glimpse)&&<HeaderNav/>}{!user&&!glimpse&&<nav className="header-hubs" aria-label="Free practice" data-testid="header-hubs">{HUBS.hubs.slice(0,3).concat([['Chapter-wise','/jee-main/chapter-wise/physics'],['BITSAT','/bitsat/free-mock-tests']]).map(([n,to])=><Link key={to} to={to} data-testid={'header-hub-'+to.replace(/[^a-z0-9]+/g,'-').replace(/^-/,'')}>{n.replace('Free JEE Main mock tests','Free mocks').replace('JEE Main PYQ','PYQ')}</Link>)}</nav>}<div className="header-actions simple-header-actions">{!user&&!glimpse&&<span className="header-free-label" data-testid="header-free-label">100% free</span>}<ThemeToggle/>{user?<AccountSlot role={user.role} onSignOut={signOut}/>:glimpse?<Button asChild variant="outline" className="account-trigger"><Link to="/login" aria-label="Sign in" data-testid="glimpse-header-profile"><UserRound size={20}/></Link></Button>:<><Button asChild variant="ghost" className="public-login-link"><Link to="/login" data-testid="public-header-login-link">Log in</Link></Button><Button asChild className="btn btn-primary"><Link to="/login" data-testid="public-header-start-free-button">Start free<ArrowUpRight size={16}/></Link></Button></>}</div></div></header>;
+  return <header className="site-header simple-header" data-testid="simple-header"><div className="container header-inner"><Logo testId={user?'app-header-logo':'public-header-logo'}/>{(user||glimpse)&&<HeaderNav/>}{!user&&!glimpse&&<nav className="header-hubs" aria-label="Free practice" data-testid="header-hubs">{HUBS.hubs.slice(0,3).concat([['Chapter-wise','/jee-main/chapter-wise/physics'],['BITSAT','/bitsat/free-mock-tests']]).map(([n,to])=><Link key={to} to={to} data-testid={'header-hub-'+to.replace(/[^a-z0-9]+/g,'-').replace(/^-/,'')}>{n.replace('Free JEE Main mock tests','Free mocks').replace('JEE Main PYQ','PYQ')}</Link>)}<InstituteTopLink testId="header-hub-institute"/></nav>}<div className="header-actions simple-header-actions">{!user&&!glimpse&&<span className="header-free-label" data-testid="header-free-label">100% free</span>}<ThemeToggle/>{user?<AccountSlot role={user.role} onSignOut={signOut}/>:glimpse?<Button asChild variant="outline" className="account-trigger"><Link to="/login" aria-label="Sign in" data-testid="glimpse-header-profile"><UserRound size={20}/></Link></Button>:<><Button asChild variant="ghost" className="public-login-link"><Link to="/login" data-testid="public-header-login-link">Log in</Link></Button><Button asChild className="btn btn-primary"><Link to="/login" data-testid="public-header-start-free-button">Start free<ArrowUpRight size={16}/></Link></Button></>}</div></div></header>;
 }
 export const Footer = () => {
  const {user}=useAuth();

@@ -40,3 +40,12 @@
 - Heavy scratch reads (3,800-page reader_base runs) slow the owner's live preview book steps; their 900 s job lease then lapses ("Worker lease lost") and the next run carries on. Keep such reads to one at a time.
 - Reader changes are checked page by page: /root/p2/reader_base.py <pdf> <out.json> then /root/p2/reader_diff.py <before> <after>. Baselines: base_aits.json (old reader, AITS revised PDF must stay "changed 0"), base_bits.json / new2_bits.json.
 
+- 9 Dec (Run Your Institute): the isolation harness (tests/iso_harness_book170.py) only rebinds module attributes that ARE a Motor
+  db/collection. A collection kept inside a dict/list (e.g. COLL = {...}) keeps pointing at the real DB and test writes leak there.
+  Keep every collection as its own module name; tests must `assert not H.leftover_real_handles()` before any write (fatal, not a check).
+- Chromium does not hand a file part's bytes to a Playwright route (post_data_buffer is ~200 bytes), so a bridge walk must re-send
+  the picked file itself (see tests/ui_institute_p1.py open_dev). WebKit is not installed in this pod; use Chromium at 340/390.
+
+- FastAPI: one shared Path(...) object (S.RID) used under two different parameter names makes the second route demand a field that
+  does not exist ("Field required"). Always name the path parameter `rid` when using S.RID (`/{rid}`), never another name.
+

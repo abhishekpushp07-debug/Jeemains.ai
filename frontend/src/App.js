@@ -84,6 +84,9 @@ const PyqPublic = lazy(() => import("./features/PyqPublic"));
 const DeleteAccount = lazy(() => import("./features/DeleteAccount"));
 const SectionPreview = lazy(() => import('./features/SectionPreview'));
 const SeriesPage = lazy(() => import('./features/SeriesPage'));
+const InstituteLanding = lazy(() => import('./features/institute/InstituteLanding'));
+const InstituteStart = lazy(() => import('./features/institute/InstituteStart'));
+const InstituteSpace = lazy(() => import('./features/institute/InstituteSpace'));
 function Protected({ children, staff = false }) {
   const { user, checking } = useAuth();
   const loc = useLocation();
@@ -212,6 +215,9 @@ function Shell() {
             <Route path="/book-series/:id" element={<Protected><BookSeries /></Protected>} />
             <Route path="/super-admin/*" element={<Protected staff><AdminWorkspace /></Protected>} />
             <Route path="/profile" element={<Protected><Profile /></Protected>} />
+            <Route path="/institute" element={<InstituteLanding />} />
+            <Route path="/institute/start" element={<Protected><InstituteStart /></Protected>} />
+            <Route path="/institute/:iid/*" element={<Protected><InstituteSpace /></Protected>} />
             <Route path="/rank" element={<Rank />} />
             <Route path="/mission" element={<Protected><Mission /></Protected>} />
             <Route path="/misfire" element={<Protected><Misfire /></Protected>} />
