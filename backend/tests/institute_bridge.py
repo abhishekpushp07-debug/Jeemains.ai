@@ -24,20 +24,24 @@ async def main():
         await F.build(others=1)
         await S.indexes()
         await S.flags.update_one({'_id': S.FLAG}, {'$set': {'mode': 'all'}}, upsert=True)
-        phones = []
-        for n in range(3):
+        extra = __import__(os.environ['BRIDGE_EXTRA']) if os.environ.get('BRIDGE_EXTRA') else None
+        if extra:   # a walk's own extra fixtures, in this same disposable DB
+            await extra.seed(F, H)
+        phones, clients = [], []
+        for n in range(int(os.environ.get('BRIDGE_PHONES', '3'))):
             phone = '95' + str(uuid.uuid4().int)[:8]
             c = client()
             r = await c.post('/api/auth/phone/signup', json={'phone': phone, 'pin': PIN, 'confirm_pin': PIN})
             assert r.status_code == 200, r.text
             await c.put('/api/profile/display-name', json={'name': 'TEST Coach ' + str(n + 1)})
-            phones.append(phone)
+            phones.append(phone); clients.append(c)
+        more = await extra.after(clients, phones, F, H) if extra and hasattr(extra, 'after') else {}   # fixtures that need the signed-in accounts
         email = f'qa-inst-owner-{uuid.uuid4().hex[:6]}@example.com'
         pw = 'QaInst!' + uuid.uuid4().hex[:10]
         await H.TDB.tejas_users.insert_one({'id': str(uuid.uuid4()), 'name': 'TEST Owner', 'email': email, 'role': 'owner', 'credential_generation': 0,
                                            'password_hash': bcrypt.hashpw(pw.encode(), bcrypt.gensalt(4)).decode(), 'created_at': time.time()})
         with open(path, 'w') as fh:
-            json.dump({'phones': phones, 'pin': PIN, 'owner': {'email': email, 'password': pw}}, fh)
+            json.dump({'phones': phones, 'pin': PIN, 'owner': {'email': email, 'password': pw}, **more}, fh)
         os.chmod(path, 0o600)
         print('READY', H.TEST_DB, flush=True)
         server = uvicorn.Server(uvicorn.Config(H.app, host='127.0.0.1', port=PORT, log_level='warning', lifespan='off'))

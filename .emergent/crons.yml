@@ -6,6 +6,14 @@ crons:
     method: POST
     # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
     enabled: true
+  - name: inst-followups
+    description: "Builds each coaching's follow-up queue (absences, missed work, score drops, weak chapters) at 10 pm IST"
+    cron: "0 22 * * *"
+    timezone: "Asia/Kolkata"
+    endpoint: "{{BASE_URL}}/api/cron/followups"
+    method: POST
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    enabled: true
   - name: seo-indexnow
     description: "Tells Bing (IndexNow) about new or changed jeelive.ai pages once an hour; preview never sends"
     cron: "7 * * * *"

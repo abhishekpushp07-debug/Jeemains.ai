@@ -87,6 +87,7 @@ const SeriesPage = lazy(() => import('./features/SeriesPage'));
 const InstituteLanding = lazy(() => import('./features/institute/InstituteLanding'));
 const InstituteStart = lazy(() => import('./features/institute/InstituteStart'));
 const InstituteSpace = lazy(() => import('./features/institute/InstituteSpace'));
+const ParentChild = lazy(() => import('./features/institute/parents/ParentChild'));
 function Protected({ children, staff = false }) {
   const { user, checking } = useAuth();
   const loc = useLocation();
@@ -217,6 +218,7 @@ function Shell() {
             <Route path="/profile" element={<Protected><Profile /></Protected>} />
             <Route path="/institute" element={<InstituteLanding />} />
             <Route path="/institute/start" element={<Protected><InstituteStart /></Protected>} />
+            <Route path="/institute/parents/:iid/:sid" element={<Protected><ParentChild /></Protected>} />
             <Route path="/institute/:iid/*" element={<Protected><InstituteSpace /></Protected>} />
             <Route path="/rank" element={<Rank />} />
             <Route path="/mission" element={<Protected><Mission /></Protected>} />

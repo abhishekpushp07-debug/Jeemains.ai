@@ -16,7 +16,7 @@ MAX_JSON_BYTES = 1024 * 1024  # Compatibility fallback for standalone middleware
 MAX_DEPTH = 40
 MAX_NODES = 50000
 READ_SECONDS = 10
-CRON_KEYS = ('jobs.cron', 'seo_indexnow.cron_indexnow')  # secret checked before the body, like maintenance
+CRON_KEYS = ('jobs.cron', 'seo_indexnow.cron_indexnow', 'inst_followup.cron_followups')  # secret checked before the body, like maintenance
 
 
 def unique_object(pairs):

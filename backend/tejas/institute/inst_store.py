@@ -17,8 +17,11 @@ profiles = db.tejas_phone_profiles
 flags = db.tejas_site_flags
 FLAG = 'institutes'
 GB = 1024 ** 3
-DEFAULTS = {'mode': 'off', 'drive_bytes': 2 * GB, 'ai_pages_month': 0, 'students_max': None}
-LIMIT_KEYS = ('drive_bytes', 'ai_pages_month', 'students_max')
+DEFAULTS = {'mode': 'off', 'drive_bytes': 2 * GB, 'ai_pages_month': 0, 'students_max': None, 'bank_papers_day': 50}
+LIMIT_KEYS = ('drive_bytes', 'ai_pages_month', 'students_max', 'bank_papers_day')
+# the second stage's parts: each behind its own Super Admin switch, Off until JeeLive's owner turns it On
+PARTS = {'bank': "JeeLive's questions", 'print': 'Printable papers', 'parents': 'Parent access', 'followup': 'Follow-up queue', 'fees': 'Fees and receipts'}
+PART_OFF = 'This part of Run Your Institute is not open yet.'
 RANK = {'student': 0, 'teacher': 1, 'manager': 2, 'owner': 3}
 STAFF = ('owner', 'manager', 'teacher')
 OWNED_MAX = 5
@@ -41,8 +44,14 @@ async def settings(fresh=False):
         return _settings['v']
     d = await flags.find_one({'_id': FLAG}, {'_id': 0}) or {}
     v = {**DEFAULTS, **{k: d[k] for k in DEFAULTS if k in d}}
+    v['parts'] = {k: (d.get('parts') or {}).get(k) is True for k in PARTS}
     _settings.update(at=time.monotonic(), v=v)
     return v
+
+
+async def need_part(name):
+    if not (await settings())['parts'][name]:
+        raise HTTPException(404, PART_OFF)
 
 
 def forget():

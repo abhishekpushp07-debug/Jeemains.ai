@@ -452,8 +452,8 @@ async def fix_question(body: Fix, iid: str = S.IID, rid: str = S.RID, qid: str =
     q = next((x for x in qs if x['id'] == qid), None)
     if not q:
         raise HTTPException(404, 'This question is no longer in the paper. Reload.')
-    if q.get('render_mode') != 'source':
-        raise HTTPException(422, 'Change a written question in its form.')
+    if q.get('render_mode') != 'source' or q.get('jeelive'):
+        raise HTTPException(422, PA.LOCKED if q.get('jeelive') else 'Change a written question in its form.')
     labels = list(q.get('options') or {}) or list(q.get('pdf_labels') or [])
     kind = body.type or q['type']
     answer = (body.answer if body.answer is not None else q['answer']).strip()

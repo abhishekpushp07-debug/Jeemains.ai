@@ -23,6 +23,7 @@ CONTRACTS = {
     'inst_admin.suspend': (_OWN, 'control', 'idempotent_set_audited'),
     'inst_admin.unsuspend': (_OWN, 'control', 'idempotent_unset_audited'),
     'inst_admin.restore': (_OWN, 'control', 'idempotent_restore_audited'),
+    'inst_admin.set_part': (_OWN, 'control', 'idempotent_set_audited'),
 }
 PAGE = 25
 
@@ -38,14 +39,20 @@ class Limits(Payload):
     drive_gb: Optional[float] = Field(default=None, ge=0.1, le=10000)
     ai_pages_month: Optional[int] = Field(default=None, ge=0, le=1_000_000)
     students_max: Optional[int] = Field(default=None, ge=1, le=1_000_000)
-    use_default: list[Literal['drive_bytes', 'ai_pages_month', 'students_max']] = Field(default_factory=list, max_length=3)
+    bank_papers_day: Optional[int] = Field(default=None, ge=0, le=10_000)
+    use_default: list[Literal['drive_bytes', 'ai_pages_month', 'students_max', 'bank_papers_day']] = Field(default_factory=list, max_length=4)
+
+
+class PartChange(Payload):
+    part: Literal['bank', 'print', 'parents', 'followup', 'fees']
+    on: bool
 
 
 class Reason(Payload):
     reason: str = Field(min_length=3, max_length=300)
 
 
-MODELS = {'inst_admin.save_settings': Settings, 'inst_admin.set_limits': Limits, 'inst_admin.suspend': Reason}
+MODELS = {'inst_admin.save_settings': Settings, 'inst_admin.set_limits': Limits, 'inst_admin.suspend': Reason, 'inst_admin.set_part': PartChange}
 
 
 def _month():
@@ -53,7 +60,8 @@ def _month():
 
 
 def _public(s):
-    return {'mode': s['mode'], 'drive_gb': round(s['drive_bytes'] / S.GB, 2), 'ai_pages_month': s['ai_pages_month'], 'students_max': s['students_max']}
+    return {'mode': s['mode'], 'drive_gb': round(s['drive_bytes'] / S.GB, 2), 'ai_pages_month': s['ai_pages_month'], 'students_max': s['students_max'],
+            'bank_papers_day': s['bank_papers_day'], 'parts': s['parts'], 'part_names': S.PARTS}
 
 
 @router.get('/overview')
@@ -75,6 +83,14 @@ async def save_settings(body: Settings, u=Depends(owner)):
     said = {'off': 'Run Your Institute is Off. JeeLive looks exactly as before.', 'test': 'Run Your Institute is open for test accounts only.',
             'all': 'Run Your Institute is open for everyone.'}[body.mode]
     return {'settings': _public(await S.settings(fresh=True)), 'message': said}
+
+
+@router.put('/parts')
+async def set_part(body: PartChange, u=Depends(owner)):
+    await S.flags.update_one({'_id': S.FLAG}, {'$set': {f'parts.{body.part}': body.on, 'by': u['id'], 'at': now()}}, upsert=True)
+    S.forget()
+    await audit(u['id'], 'Institutes part switch', 'institutes', f'{body.part}={body.on}')
+    return {'settings': _public(await S.settings(fresh=True)), 'message': f"{S.PARTS[body.part]} is {'On' if body.on else 'Off'} for institutes."}
 
 
 async def _owners(ids):
@@ -118,7 +134,7 @@ async def _inst(iid):
 async def set_limits(body: Limits, iid: str = S.IID, u=Depends(owner)):
     inst = await _inst(iid)
     given = {'drive_bytes': int(body.drive_gb * S.GB) if body.drive_gb is not None else None, 'ai_pages_month': body.ai_pages_month,
-             'students_max': body.students_max}
+             'students_max': body.students_max, 'bank_papers_day': body.bank_papers_day}
     sets = {f'limits.{k}': v for k, v in given.items() if v is not None and k not in body.use_default}
     unsets = {f'limits.{k}': '' for k in body.use_default}
     if not sets and not unsets:

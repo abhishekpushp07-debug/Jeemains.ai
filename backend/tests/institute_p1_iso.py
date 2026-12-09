@@ -75,7 +75,7 @@ async def main():
     check('admin overview: reviewer 403', (await rev.get('/api/admin/institutes/overview')).status_code == 403)
     check('admin settings: student 403', (await a.put('/api/admin/institutes/settings', json={'mode': 'all', 'drive_gb': 2.0, 'ai_pages_month': 0})).status_code == 403)
     r = await own.get('/api/admin/institutes/overview'); o = body(r)
-    check('owner overview defaults Off / 2 GB / 0 AI / no student limit', r.status_code == 200 and o['settings'] == {'mode': 'off', 'drive_gb': 2.0, 'ai_pages_month': 0, 'students_max': None}, r.text)
+    check('owner overview defaults Off / 2 GB / 0 AI / no student limit', r.status_code == 200 and o['settings'] == {'mode': 'off', 'drive_gb': 2.0, 'ai_pages_month': 0, 'students_max': None, 'bank_papers_day': 50, 'parts': {k: False for k in S.PARTS}, 'part_names': S.PARTS}, r.text)
     r = await own.put('/api/admin/institutes/settings', json={'mode': 'everyone', 'drive_gb': 2.0, 'ai_pages_month': 0})
     check('bad mode refused', r.status_code == 422, r.status_code)
     r = await own.put('/api/admin/institutes/settings', json={'mode': 'all', 'drive_gb': 0, 'ai_pages_month': 0})
@@ -110,7 +110,7 @@ async def main():
     m = body(await a.get('/api/institutes/mine'))
     check('mine lists it as Owner', [(i['id'], i['role']) for i in m['items']] == [(iid, 'owner')] and m['can_start'], m)
     r = await a.get('/api/institutes/' + iid); one = body(r)
-    check('owner sees limits 2 GB / 0 AI and usage 0', one['limits'] == {'drive_bytes': 2 * S.GB, 'ai_pages_month': 0, 'students_max': None}
+    check('owner sees limits 2 GB / 0 AI and usage 0', one['limits'] == {'drive_bytes': 2 * S.GB, 'ai_pages_month': 0, 'students_max': None, 'bank_papers_day': 50}
           and one['usage'] == {'drive_bytes': 0, 'ai_pages_month': 0} and one['counts'] == {'staff': 1, 'students': 0}, one)
     # ---- another account never reaches it
     check('other account: one 404', (await b.get('/api/institutes/' + iid)).status_code == 404)
@@ -162,10 +162,10 @@ async def main():
     r = await own.put(f'/api/admin/institutes/{iid}/limits', json={'drive_gb': 5.0, 'ai_pages_month': 40, 'students_max': 300})
     check('per-institute limits saved', r.status_code == 200, r.text)
     one = body(await a.get('/api/institutes/' + iid))
-    check('owner sees own limits', one['limits'] == {'drive_bytes': 5 * S.GB, 'ai_pages_month': 40, 'students_max': 300}, one['limits'])
+    check('owner sees own limits', one['limits'] == {'drive_bytes': 5 * S.GB, 'ai_pages_month': 40, 'students_max': 300, 'bank_papers_day': 50}, one['limits'])
     r = await own.put(f'/api/admin/institutes/{iid}/limits', json={'use_default': ['drive_bytes', 'ai_pages_month', 'students_max']})
     one = body(await a.get('/api/institutes/' + iid))
-    check('back to defaults', r.status_code == 200 and one['limits'] == {'drive_bytes': 2 * S.GB, 'ai_pages_month': 0, 'students_max': None}, (r.text, one['limits']))
+    check('back to defaults', r.status_code == 200 and one['limits'] == {'drive_bytes': 2 * S.GB, 'ai_pages_month': 0, 'students_max': None, 'bank_papers_day': 50}, (r.text, one['limits']))
     check('limits: student 403', (await a.put(f'/api/admin/institutes/{iid}/limits', json={'drive_gb': 50.0})).status_code == 403)
     check('pause needs a reason', (await own.post(f'/api/admin/institutes/{iid}/suspend', json={'reason': 'x'})).status_code == 422)
     r = await own.post(f'/api/admin/institutes/{iid}/suspend', json={'reason': 'Checking a complaint'}); check('pause', r.status_code == 200, r.text)

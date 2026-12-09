@@ -11,6 +11,24 @@ import {Box,FileChoice} from '../work/giveFields';
 
 const BUSY=['queued','reading'];
 
+function PdfGuide(){
+ return <details className="pp-guide" data-testid="pp-pdf-guide"><summary data-testid="pp-pdf-guide-open">How to make a PDF the machine reads well</summary>
+  <div className="pp-guide-body">
+   <ul data-testid="pp-pdf-guide-rules">
+    <li>Put each subject's name as a heading: Physics, Chemistry, Maths.</li>
+    <li>Number every question "1." or "Q1."</li>
+    <li>Start each option on its own line, as (A) to (D).</li>
+    <li>End with the heading "Answer Key", then lines like "1. B" or "Q4. 60".</li>
+    <li>Make the PDF from Word or Google Docs (Download as PDF). Scanned photos have no text, so the free machine cannot read them.</li>
+   </ul>
+   <div className="pp-guide-pics">
+    <figure><img src="/downloads/institute-sample-dpp-page1.png" alt="Sample question page: subject headings, numbered questions and options (A) to (D), each on its own line" loading="lazy" data-testid="pp-pdf-guide-page1"/><figcaption>Questions</figcaption></figure>
+    <figure><img src="/downloads/institute-sample-dpp-page2.png" alt="Sample answer key page: the heading Answer Key, then one line per question" loading="lazy" data-testid="pp-pdf-guide-page2"/><figcaption>Answer Key</figcaption></figure>
+   </div>
+   <a className="btn btn-secondary" href="/downloads/institute-sample-dpp.pdf" download="JeeLive sample DPP.pdf" data-testid="pp-pdf-sample">Download the sample PDF</a>
+  </div></details>;
+}
+
 function ReadStatus({item}){
  if(!item)return null;
  const busy=BUSY.includes(item.state);
@@ -32,6 +50,7 @@ export function PdfPanel({iid,base,subjects,onDone}){
  return <section className="admin-panel" data-testid="pp-pdf">
   <h2>Questions from a PDF</h2>
   <p className="master-hint">JeeLive's own PDF machine reads a typed PDF for free: it finds each numbered question, its options and its key, and cuts the question and every option into pictures, exactly as JeeLive's papers show them. Upload the PDF to your Drive first. Check every question before giving the paper.</p>
+  <PdfGuide/>
   <ReadStatus item={last?.item}/>
   {!reading&&<>
    <FileChoice iid={iid} value={q} onChange={setQ} label="The question PDF" hint="Its answer key can be at the end of the same PDF." testId="pp-pdf-q"/>

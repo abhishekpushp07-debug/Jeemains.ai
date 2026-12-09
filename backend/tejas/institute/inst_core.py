@@ -116,7 +116,7 @@ async def start(body: Start, u=Depends(S.account)):
 @router.get('/{iid}')
 async def one(iid: str = S.IID, u=Depends(S.account)):
     inst, m = await S.need(iid, u)
-    out = {**S.view(inst, m), 'counts': inst.get('counts') or {}}
+    out = {**S.view(inst, m), 'counts': inst.get('counts') or {}, 'parts': (await S.settings())['parts']}
     if m['role'] in ('owner', 'manager'):
         lim = S.effective_limits(inst, await S.settings())
         month = time.strftime('%Y-%m', time.gmtime(now() + 19800))

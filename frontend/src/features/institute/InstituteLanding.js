@@ -9,6 +9,7 @@ import {usePageTitle} from '../../lib/pageMeta';
 import {Button} from '../../components/ui/button';
 import {Input} from '../../components/ui/input';
 import {Loading,ErrorBox} from '../../components/Shared';
+import {ParentBox} from './parents/parentParts';
 import '../../institute.css';
 
 function JoinBox({onJoined}){
@@ -75,6 +76,7 @@ export default function InstituteLanding(){
   <ErrorBox error={error} retry={()=>setReload(v=>v+1)}/>
   {phone&&<JoinBox onJoined={()=>setReload(v=>v+1)}/>}
   {has?<section className="inst-block"><h2>Your institutes</h2><MyInstitutes mine={mine} onRestored={()=>setReload(v=>v+1)}/></section>:null}
+  {phone&&<ParentBox/>}
   {user&&!phone&&<p className="inst-note" data-testid="institute-staff-note">Run Your Institute works with a JeeLive phone account. Staff logins use Super Admin.</p>}
   <section className="inst-block"><h2>What you get</h2><Offer/></section>
  </div>;

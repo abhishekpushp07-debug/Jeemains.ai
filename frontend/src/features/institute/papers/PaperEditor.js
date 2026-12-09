@@ -11,6 +11,10 @@ import {run} from '../people/peopleParts';
 import {GiveDialog} from '../work/GiveDialog';
 import {Pick} from '../timetable/ttParts';
 import {PdfPanel,PdfQuestion} from './pdfParts';
+import {BankPanel,BankToggle,JeeliveQuestion} from './bankParts';
+import {PlanStrip} from './buildParts';
+import {PrintMenu} from './printParts';
+import {useInstitute} from '../instituteContext';
 
 function PastePanel({base,revision,subjects,onDone}){
  const [text,setText]=useState(''),[busy,setBusy]=useState(false),[subject,setSubject]=useState(subjects[0]||'');
@@ -34,7 +38,7 @@ function List({data,pick,setPick}){
 }
 
 export function PaperEditor({iid,role,pid,onBack}){
- const base=`/institutes/${iid}/papers/${pid}`;
+ const base=`/institutes/${iid}/papers/${pid}`,parts=useInstitute()?.inst?.parts||{},bankOn=!!parts.bank;
  const [data,setData]=useState(null),[error,setError]=useState(''),[pick,setPick]=useState('new'),[mode,setMode]=useState('one'),[subjects,setSubjects]=useState([]),[open,setOpen]=useState('');
  const load=useCallback(()=>api(base).then(d=>{setData(d);setError('');}).catch(e=>setError(e.message)),[base]);
  useEffect(()=>{load();},[load]);
@@ -48,22 +52,27 @@ export function PaperEditor({iid,role,pid,onBack}){
  return <div className="wk-page pp-editor" data-testid="pp-editor">
   <div className="dv-top"><Button variant="ghost" className="wk-back" onClick={onBack} data-testid="pp-back"><ArrowLeft size={16}/>All papers</Button>
    <div className="dv-tools">
+    {edit&&<BankToggle on={bankOn} open={mode==='bank'} toggle={()=>setMode(v=>v==='bank'?'one':'bank')}/>}
     {edit&&<Button variant="outline" onClick={()=>setMode(v=>v==='pdf'?'one':'pdf')} data-testid="pp-pdf-toggle"><FileUp size={15}/>{mode==='pdf'?'One question at a time':'From a PDF'}</Button>}
     {edit&&<Button variant="outline" onClick={()=>setMode(v=>v==='paste'?'one':'paste')} data-testid="pp-paste-toggle"><ClipboardPaste size={15}/>{mode==='paste'?'One question at a time':'Paste whole paper'}</Button>}
+    {data.questions.length>0&&<PrintMenu on={!!parts.print} base={base} title={data.title}/>}
     <Button className="btn btn-primary" disabled={!!data.problems.length} onClick={()=>setOpen('give')} data-testid="pp-give"><Send size={15}/>Give to batches</Button>
     {edit&&<Button variant="ghost" onClick={()=>setOpen('remove')} aria-label="Remove paper" data-testid="pp-remove"><Trash2 size={15}/></Button>}</div></div>
   <div className="wk-head"><h2 data-testid="pp-title">{data.title}</h2>
    <p className="wk-sub">{data.questions.length} question{data.questions.length===1?'':'s'} · {data.mine?'By you':'By '+data.by.name}{data.released?` · given ${data.released} time${data.released===1?'':'s'}`:''}</p>
    {data.problems.length>0&&<p className="admin-note warn" data-testid="pp-problems">{data.problems[0]}</p>}
+   <PlanStrip key={data.revision} plan={data.plan} base={base} revision={data.revision} edit={edit} onDone={load}/>
    {!edit&&<p className="inst-muted inst-small" data-testid="pp-readonly">Only {data.by.name} or a manager changes this paper. You can still give it to your batches.</p>}
    <p className="inst-muted inst-small">Changes here never touch work already given: each DPP or test keeps the copy it was given with.</p></div>
-  {mode==='pdf'&&edit?<PdfPanel key={subjects.length} iid={iid} base={base} subjects={subjects} onDone={done=>{if(done?.state==='done'){toast.success(done.message);setMode('one');}load();}}/>
+  {mode==='bank'&&edit&&bankOn?<BankPanel iid={iid} base={base} revision={data.revision} onDone={()=>{setMode('one');load();}}/>
+  :mode==='pdf'&&edit?<PdfPanel key={subjects.length} iid={iid} base={base} subjects={subjects} onDone={done=>{if(done?.state==='done'){toast.success(done.message);setMode('one');}load();}}/>
   :mode==='paste'&&edit?<PastePanel key={subjects.length} base={base} revision={data.revision} subjects={subjects} onDone={()=>{setMode('one');load();}}/>:<div className="master-write">
    <List data={data} pick={pick} setPick={setPick}/>
    <div className="pp-form">
     {q&&edit&&<div className="wk-actions" data-testid="pp-question-tools"><Button size="sm" variant="outline" disabled={q.number===1} onClick={()=>move(q.number-1)} data-testid="pp-move-up"><ArrowUp size={14}/>Earlier</Button>
      <Button size="sm" variant="outline" disabled={q.number===data.questions.length} onClick={()=>move(q.number+1)} data-testid="pp-move-down"><ArrowDown size={14}/>Later</Button></div>}
-    {q?.pdf?<PdfQuestion key={q.id+':'+data.revision} base={base} q={q} subjects={subjects} revision={data.revision} edit={edit} onRemove={remove} onSaved={()=>{next();load();}}/>
+    {q?.jeelive?<JeeliveQuestion key={q.id} base={base} q={q} edit={edit} onRemove={remove}/>
+    :q?.pdf?<PdfQuestion key={q.id+':'+data.revision} base={base} q={q} subjects={subjects} revision={data.revision} edit={edit} onRemove={remove} onSaved={()=>{next();load();}}/>
     :(edit||q)&&<QuestionForm key={pick+':'+data.revision+':'+subjects.length} mock={{id:pid,test_kind:'chapter',chapter_subject:subjects[0]||''}} question={q} subjects={subjects} disabled={!edit}
      onDelete={edit?remove:null} photoBase={base+'/photos'} send={body=>post(base+'/questions',{...body,revision:data.revision})} onSaved={()=>{next();load();}}/>}
     {!edit&&!q&&<p className="inst-muted" data-testid="pp-pick-hint">Pick a question to read it.</p>}

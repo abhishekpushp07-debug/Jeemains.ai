@@ -20,6 +20,8 @@ function useBatches(iid){
 }
 
 function List({iid,kind,batches,me,bump}){
+ const parentsOn=!!useInstitute()?.inst?.parts?.parents;
+ const feesOn=!!useInstitute()?.inst?.parts?.fees;
  const [q,setQ]=useState(''),[batch,setBatch]=useState('all'),[status,setStatus]=useState('active'),[page,setPage]=useState(1);
  const query=useMemo(()=>({kind,q,status,page:String(page),...(batch!=='all'?{batch}:{})}),[kind,q,status,page,batch]);
  const {data,error,reload}=usePeople(iid,query);
@@ -32,7 +34,7 @@ function List({iid,kind,batches,me,bump}){
   <ErrorBox error={error} retry={reload}/>
   {!data?<Loading/>:<>
    <p className="inst-muted" data-testid={'people-total-'+kind}>{data.total} {kind==='students'?(data.total===1?'student':'students'):'staff'}</p>
-   <ul className="inst-items">{data.items.map(m=><MemberRow key={m.user_id} iid={iid} member={m} me={me} batches={batches} onChanged={reload}/>)}</ul>
+   <ul className="inst-items">{data.items.map(m=><MemberRow key={m.user_id} iid={iid} member={m} me={me} batches={batches} onChanged={reload} parentsOn={parentsOn} feesOn={feesOn}/>)}</ul>
    {!data.items.length&&<p className="inst-empty" data-testid={'people-empty-'+kind}>{q?'Nobody matches.':kind==='students'?'No students yet. Share a batch join code, or add them by number or Excel.':'Only you so far.'}</p>}
    {data.pages>1&&<div className="flex items-center justify-between gap-3"><Button variant="outline" disabled={page===1} onClick={()=>setPage(p=>p-1)} data-testid="people-prev">Previous</Button><span>{page} / {data.pages}</span><Button variant="outline" disabled={page>=data.pages} onClick={()=>setPage(p=>p+1)} data-testid="people-next">Next</Button></div>}
   </>}

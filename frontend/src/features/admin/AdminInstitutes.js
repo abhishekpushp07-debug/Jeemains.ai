@@ -5,6 +5,7 @@ import {api,post,put} from '../../lib/api';
 import {Button} from '../../components/ui/button';
 import {Input} from '../../components/ui/input';
 import {Label} from '../../components/ui/label';
+import {Switch} from '../../components/ui/switch';
 import {Dialog,DialogContent,DialogDescription,DialogFooter,DialogHeader,DialogTitle} from '../../components/ui/dialog';
 import {ErrorBox,Loading} from '../../components/Shared';
 import {AdminCrumbs,AdminHeading,StatusChip} from '../../components/admin/AdminShared';
@@ -30,19 +31,32 @@ function SettingsPanel({value,onSaved}){
  </div>;
 }
 
+function PartsPanel({value,onSaved}){
+ const [busy,setBusy]=useState('');
+ async function flip(part,on){setBusy(part);try{const r=await put('/admin/institutes/parts',{part,on});forgetInstituteState();toast.success(r.message);onSaved();}catch(e){toast.error(e.message);}finally{setBusy('');}}
+ return <div className="admin-panel" data-testid="institutes-parts">
+  <h2>New parts</h2>
+  <p className="master-hint">Each part stays Off until you turn it On. Off hides it from every institute; nothing they made is lost.</p>
+  <div className="inst-parts">{Object.entries(value.part_names).map(([k,label])=><label key={k} className="inst-switch-row" data-testid={'institutes-part-'+k}>
+   <Switch checked={!!value.parts[k]} disabled={busy===k} onCheckedChange={on=>flip(k,on)} aria-label={label} data-testid={'institutes-part-switch-'+k}/>
+   <span><strong>{label}</strong><small data-testid={'institutes-part-state-'+k}>{value.parts[k]?'On':'Off'}</small></span></label>)}</div>
+ </div>;
+}
+
 function LimitsDialog({inst,onClose,onSaved}){
  const own=inst.own_limits;
- const [f,setF]=useState({drive_gb:own.drive_bytes!=null?(own.drive_bytes/1024**3).toFixed(1):'',ai_pages_month:own.ai_pages_month??'',students_max:own.students_max??''}),[busy,setBusy]=useState(false);
+ const [f,setF]=useState({drive_gb:own.drive_bytes!=null?(own.drive_bytes/1024**3).toFixed(1):'',ai_pages_month:own.ai_pages_month??'',students_max:own.students_max??'',bank_papers_day:own.bank_papers_day??''}),[busy,setBusy]=useState(false);
  const set=(k,v)=>setF(x=>({...x,[k]:v}));
  async function save(){
-  const use_default=[['drive_gb','drive_bytes'],['ai_pages_month','ai_pages_month'],['students_max','students_max']].filter(([k])=>f[k]==='').map(([,key])=>key);
-  setBusy(true);try{const r=await put('/admin/institutes/'+inst.id+'/limits',{drive_gb:num(f.drive_gb),ai_pages_month:num(f.ai_pages_month),students_max:num(f.students_max),use_default});toast.success(r.message);onSaved();onClose();}catch(e){toast.error(e.message);}finally{setBusy(false);}
+  const use_default=[['drive_gb','drive_bytes'],['ai_pages_month','ai_pages_month'],['students_max','students_max'],['bank_papers_day','bank_papers_day']].filter(([k])=>f[k]==='').map(([,key])=>key);
+  setBusy(true);try{const r=await put('/admin/institutes/'+inst.id+'/limits',{drive_gb:num(f.drive_gb),ai_pages_month:num(f.ai_pages_month),students_max:num(f.students_max),bank_papers_day:num(f.bank_papers_day),use_default});toast.success(r.message);onSaved();onClose();}catch(e){toast.error(e.message);}finally{setBusy(false);}
  }
  return <Dialog open onOpenChange={v=>{if(!v&&!busy)onClose();}}><DialogContent data-testid="institute-limits-dialog">
   <DialogHeader><DialogTitle>Limits for {inst.name}</DialogTitle><DialogDescription>Leave a box empty to use the default.</DialogDescription></DialogHeader>
   <div className="inst-field"><Label htmlFor="lim-drive">Drive space (GB)</Label><Input id="lim-drive" type="number" min="0.1" step="0.1" value={f.drive_gb} onChange={e=>set('drive_gb',e.target.value)} data-testid="institute-limit-drive"/></div>
   <div className="inst-field"><Label htmlFor="lim-ai">AI pages each month</Label><Input id="lim-ai" type="number" min="0" value={f.ai_pages_month} onChange={e=>set('ai_pages_month',e.target.value)} data-testid="institute-limit-ai"/></div>
   <div className="inst-field"><Label htmlFor="lim-students">Students</Label><Input id="lim-students" type="number" min="1" value={f.students_max} onChange={e=>set('students_max',e.target.value)} data-testid="institute-limit-students"/></div>
+  <div className="inst-field"><Label htmlFor="lim-bank">Papers with JeeLive's questions a day</Label><Input id="lim-bank" type="number" min="0" placeholder={'Default '+inst.limits.bank_papers_day} value={f.bank_papers_day} onChange={e=>set('bank_papers_day',e.target.value)} data-testid="institute-limit-bank"/></div>
   <DialogFooter><Button variant="outline" onClick={onClose} disabled={busy} data-testid="institute-limits-cancel">Cancel</Button><Button className="btn btn-primary" onClick={save} disabled={busy} data-testid="institute-limits-save">Save limits</Button></DialogFooter>
  </DialogContent></Dialog>;
 }
@@ -87,6 +101,7 @@ export default function AdminInstitutes(){
   <AdminHeading testId="admin-institutes-title" title="Institutes" text="Run Your Institute for free: the switch, the default limits, and every institute with its usage. Institutes' papers, files and students' answers are never shown here." action={tot&&<span className="badge" data-testid="institutes-total"><Building2 size={15}/>{tot.institutes} institutes</span>}/>
   <ErrorBox error={error} retry={refresh}/>
   {!over?<Loading/>:<SettingsPanel key={JSON.stringify(over.settings)} value={over.settings} onSaved={refresh}/>}
+  {over&&<PartsPanel value={over.settings} onSaved={refresh}/>}
   {tot&&<div className="inst-admin-totals" data-testid="institutes-totals"><span><b>{tot.active}</b> active</span><span><b>{tot.suspended}</b> paused</span><span><b>{tot.deleted}</b> deleted</span><span><b>{tot.students}</b> students</span><span><b>{tot.staff}</b> staff</span></div>}
   <div className="inst-admin-filters"><label className="student-search"><Search size={18} aria-hidden="true"/><Input type="search" placeholder="Search by name or city" maxLength={60} value={q} onChange={e=>{setQ(e.target.value);setPage(1);}} data-testid="institutes-search"/></label>
    <div className="inst-admin-status">{['all','active','suspended','deleted'].map(s=><Button key={s} size="sm" variant={status===s?'default':'outline'} onClick={()=>{setStatus(s);setPage(1);}} data-testid={'institutes-filter-'+s}>{s==='suspended'?'paused':s}</Button>)}</div></div>

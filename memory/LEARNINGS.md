@@ -49,3 +49,10 @@
 - FastAPI: one shared Path(...) object (S.RID) used under two different parameter names makes the second route demand a field that
   does not exist ("Field required"). Always name the path parameter `rid` when using S.RID (`/{rid}`), never another name.
 
+
+- (9 Dec 2026) MongoDB in the preview crashed ("Too many open files" -> WiredTiger panic, fassert 50853) because 889 leftover
+  tejas_isolated_* test databases (~51,000 data files) had piled up from runs cut off before their own drop ran (timeouts, kills,
+  "left in place" suites). mongod's soft open-file limit here is 1024. Check: `ls /data/db | wc -l` (healthy ~500-600). Sweep only
+  databases whose name starts with tejas_isolated_ (never DB_NAME / test_database), only when no test or bridge is running; files go at
+  the next checkpoint (~1 min). Never run several isolated suites at once (also gives "database_busy").
+

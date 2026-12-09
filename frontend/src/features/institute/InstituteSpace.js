@@ -43,7 +43,7 @@ export default function InstituteSpace(){
  if(s&&!s.open)return <Navigate to="/home" replace/>;
  if(error&&[403,404,423].includes(error.status))return <Problem error={error}/>;
  if(!inst)return error?<div className="container page"><ErrorBox error={error.message} retry={load}/></div>:<Loading/>;
- const tabs=TABS.filter(t=>t.roles.includes(inst.role));
+ const tabs=TABS.filter(t=>t.roles.includes(inst.role)&&(!t.part||inst.parts?.[t.part]));
  return <InstituteContext.Provider value={{inst,reload:load}}>
   <div className="container page inst-space" data-testid="institute-space">
    <SpaceHeader inst={inst}/>

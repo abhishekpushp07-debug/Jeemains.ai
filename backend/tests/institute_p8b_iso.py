@@ -168,6 +168,15 @@ async def main():
     astra.ask = real_ask
     r = await t.post(f"{pa}/{p6}/questions/{q6[0]['id']}/fix", json={'answer': 'A', 'revision': d6['revision']})
     check('teacher checks an AI question: mark cleared', r.status_code == 200 and not body(await t.get(f'{pa}/{p6}'))['questions'][0].get('flag'), r.text[:200])
+    # ---- the sample PDF the guide offers teachers reads perfectly
+    f_sample = await upload(t, dv, 'sample-dpp.pdf', (Path('/app/frontend/public/downloads/institute-sample-dpp.pdf')).read_bytes())
+    p9 = await paper(t, pa, 'Sample DPP')
+    r, last = await read(t, pa, p9, question_file=f_sample)
+    q9 = body(await t.get(f'{pa}/{p9}'))['questions']
+    check('guide sample PDF: 5 questions, nothing to fix', last['item']['state'] == 'done' and last['item']['added'] == 5 and last['item']['flagged'] == 0, last['item'])
+    check('guide sample: subjects and keys right', [(v['subject'], v['type'], v['answer']) for v in q9] == [
+        ('Physics', 'mcq', 'B'), ('Physics', 'mcq', 'B'), ('Physics', 'integer', '10'), ('Chemistry', 'mcq', 'B'), ('Chemistry', 'integer', '6')],
+        [(v['subject'], v['type'], v['answer']) for v in q9])
     # ---- given and played
     r = await t.post(rel, json={'kind': 'dpp', 'title': 'DPP 2', 'batch_ids': [mb['id']], 'paper_id': pid, 'due_at': due})
     check('PDF paper given as a DPP', r.status_code == 200, r.text[:200])

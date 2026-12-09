@@ -1,196 +1,191 @@
-# Run Your Institute for free (JeeLive Coaching)
+# Run Your Institute, next stage: JeeLive's question bank for coaching, parents and fees
 
-A free workspace inside JeeLive where any coaching institute runs its teaching week: batches, timetable with flexible scheduling, attendance, a Drive for notes, and DPPs and tests made with JeeLive's own PDF uploader.
-Students join with their normal JeeLive account and a code. Each institute's content and students stay private to that institute. The rest of JeeLive stays exactly as it is today.
+Coaching institutes on JeeLive can now build papers from JeeLive's own questions as freely as from their own, and print them.
+Parents get a safe view of their own child, staff get a follow-up queue, and fees are recorded with proper receipts.
 
 ## Who it's for
 
-- **Institute owners:** small centres of 50 students up to institutes with thousands of students and hundreds of classes a week. They want to run classes, tests and notes in one place without paying.
-- **Managers and coordinators:** they build the timetable and handle the daily changes (a teacher is absent, a room is busy, a class moves).
-- **Teachers:** they see their classes, mark attendance, upload notes, and make DPPs and tests from their own PDFs.
-- **Students:** they see today's classes and changes, download notes, and take DPPs and tests on phone or laptop.
-- **You (Super Admin):** you watch every institute, set each one's Drive space and AI page limit, and can suspend any institute.
+- **Coaching owners and managers:** run fees, see every follow-up, and decide which JeeLive questions their teachers use.
+- **Teachers:** build DPPs and tests in minutes from JeeLive's questions, their own questions, or both, and print them.
+- **Students:** get the papers in JeeLive's player, the same way as now.
+- **Parents (new):** see their own child's attendance, results, notices and fees, and nothing else.
+- **JeeLive's owner (Super Admin):** turns each new part on or off and sets the limits.
 
 ## Core features and experience
 
-### 1. The entry
-- A new **"Run Your Institute"** item in the top bar and a new **"Run Your Institute for free"** section on Home.
-- Visitors and students who aren't in an institute see what it offers and a **Start your institute free** button.
-- Members of an institute see **Open my institute**, and a student sees his institute's today card on Home.
-- One person can belong to several institutes (for example a teacher at two centres). A switcher shows which institute is open.
+### 1. JeeLive's questions for coaching
+- **Every published JeeLive question source is open to the coaching:**
+  - AITS: High Chance, chapter-wise and mix papers
+  - Inkfire
+  - Bloodline
+  - JeeLive's chapter tests
+- **Solutions come along.** Each question brings its solution where JeeLive has one (official worked solution or a saved explanation). Students see it under the coaching's own solution timing.
+- **Easy finding:** browse by source, subject and chapter. Filter by:
+  - question type (single-correct or numerical)
+  - level, where JeeLive has tagged it (easy, moderate, tough)
+  - "not yet given to this batch"
+- **Already-used marker:** a question the coaching has already given to a batch carries a small mark, so the same question is not repeated by accident.
+- **Live All India papers stay protected.** Questions from an All India paper that is scheduled or running stay hidden until that paper's day has passed. Draft, archived and under-review questions never show.
 
-### 2. Start an institute instantly
-- Any signed-in JeeLive account fills in the institute's name, city, exams taught and logo, and the institute is ready at once. That account becomes its Owner.
-- Every institute has its own space with its name and logo on every page.
+### 2. The paper builder (works like Student Choice, for the coaching)
+- **Four ways to fill a paper, freely mixed in one paper:**
+  1. **Pick:** choose questions one by one from any JeeLive source.
+  2. **Random:** "give me 10 Physics, 10 Chemistry, 10 Maths" from the chosen sources.
+  3. **By chapters:** pick chapters and how many questions; chapters marked "more" get a larger share.
+  4. **Own questions:** written by hand, pasted, or read from a PDF (as now).
+- **Live summary:** the paper always shows its count per subject, total marks and time.
+- **Rules belong to the coaching:**
+  - marks per question type (for example +4 / −1 for single-correct, +4 / 0 for numerical)
+  - time set by hand, or worked out per question per subject (default Physics 2.4, Chemistry 1.6, Maths 3.2 minutes)
+  - question order (Physics, Chemistry, Maths by default; drag to change)
+  - title, batch, due time or start window, as now
+- **Questions stay as they are.** JeeLive's questions keep their text, pictures and keys. A wrong one is reported to JeeLive from the paper, and JeeLive fixes it at the source.
+- **Papers stay private.** A coaching's papers, attempts and results stay inside the coaching. Using JeeLive questions never changes their public numbers, ranks or Dream College counts.
 
-### 3. People and roles
-- **Owner:** everything.
-- **Manager:** timetable, people, attendance, notices.
-- **Teacher:** own classes, attendance, Drive, DPPs and tests for own batches.
-- **Student:** own batches only.
-- **Staff** are added by phone number; they sign in with their own JeeLive account.
-- **Students** join with a batch join code. The institute can switch on "approve each join".
-- **Bulk add by Excel:** a phone-number list. Duplicates are found before anything is saved, and the listed students land in the right batch when they sign in.
-- **Changes keep history:** moving a student to another batch keeps his old attendance and results where they happened. Removing someone stops their access at once.
+### 3. Printable papers
+- Any paper (JeeLive questions, own questions, or a mix) can be downloaded as a print-ready PDF:
+  - **Question paper:** the coaching's logo and name at the top, sections by subject, numbered questions, a small "Questions from JeeLive.ai" line in the footer.
+  - **Answer key:** staff only.
+  - **Solutions:** staff only, where solutions exist.
+- Sized for A4, readable on black-and-white printers.
 
-### 4. Academic setup
-- Courses (for example "JEE 2027 Two-Year"), batches (for example "Morning A"), subjects, teachers per subject per batch, rooms, academic year and holidays.
+### 4. A clean-PDF guide for teachers
+- Inside "From a PDF", a short guide with a picture example:
+  - number questions "1." or "Q1."
+  - put options as (A) to (D), each starting on its own line
+  - head the key "Answer Key", with lines like "1. B" or "Q4. 60"
+  - put the subject name as a heading
+- A ready sample PDF to download and copy.
+- After each read, the "What the machine noticed" list points to the exact page and question to fix.
 
-### 5. Timetable
-- Weekly repeating classes and one-off classes.
-- Every save is checked for clashes (same teacher, same batch or same room at the same time). A clash is shown with the fix before anything is saved.
-- When editing, choose **only this class**, **this and future classes**, or **the whole series**. Past classes and their attendance never change.
-- Holidays remove only the classes on those days.
+### 5. Parent access
+- **Signing in:** a parent signs in with their own normal JeeLive phone + PIN.
+- **Linking:**
+  - The coaching makes a one-time link code for a child, valid 7 days.
+  - The parent types it once and the child appears.
+  - Up to 2 parents per child.
+- **What a parent sees, read only:**
+  - the child's Today
+  - attendance
+  - DPP and test results, under the same release rules as the child
+  - notices for the child's batch
+  - fees and receipts
+- **What a parent never sees:** other students' names or marks. Rank lists show only the child's own rank.
+- **Ending a link:** the coaching, or the parent, can remove a link at any time. The child sees who is linked.
 
-### 6. Flexible scheduling (teachers present or absent)
-- A teacher (or the manager) marks leave for a day, a few days or one class. Every affected class is listed at once.
-- For each affected class, one tap:
-  - **Substitute:** free teachers of the same subject come first, clash-checked.
-  - **Swap:** with another class or teacher.
-  - **Reschedule:** a free-slot finder shows times when batch, teacher and room are all free.
-  - **Cancel** with a reason.
-- A manager's "uncovered classes" list shows every class still without a teacher.
-- Students and teachers see the change on their Today screen with a notice. Every change records who made it and when.
+### 6. The follow-up queue
+- **Built for staff every night (India time) from what the coaching already records:**
+  - **Missed classes:** absent twice in a row, or attendance below 75% in the last 30 days.
+  - **Missed work:** a DPP not done by its due time, or a test not taken.
+  - **Sudden drop:** a test score far below the student's own recent average.
+  - **Weak chapter:** low accuracy in one chapter across the coaching's tests.
+- **Each item has:**
+  - an owner: the batch's teacher for that subject, or a manager
+  - a next action: call the parent, talk to the student, extra practice, or other with a note
+  - a review date
+- **One tap, extra practice:** makes a short practice paper from JeeLive's questions on that weak chapter, ready to give.
+- **Who sees what:** items move from open to done or dismissed, with a note, and history is kept. Teachers see their own items; owners and managers see all.
 
-### 7. Today screens
-- **Staff:** today's classes, absent teachers, uncovered classes, attendance not yet marked, tests running now.
-- **Teacher (My classes):** today's and the week's classes, with attendance and the class's notes.
-- **Student:** today's classes (with any change marked), new notes, DPPs due, tests, results and notices.
-
-### 8. Attendance
-- Per class, one tap: present, absent, late or excused, with "all present" as the start and undo before saving.
-- Cancelled classes never count. Each student has an attendance % per batch and subject, and sees his own.
-- A teacher can note the topic taught and attach files to the class.
-
-### 9. Drive
-- Each institute has a Drive with folders, built on JeeLive's big-file uploader: large files in parts, resume after a network drop.
-- Files allowed: PDF notes, images, Word, PowerPoint, Excel and ZIP. Videos are not allowed yet.
-- A file or folder is shared with one or more batches. Students open it and download it. A file can be set to "view only".
-- 2 GB per institute to start. You can raise any institute's space. A meter shows space used.
-- Deleted files go to a bin that can restore them for 30 days.
-
-### 10. DPPs and tests, with JeeLive's PDF uploader
-- The same uploader and cutter JeeLive uses. A teacher uploads the question PDF with its answer key (and solutions if there are any).
-- **Free machine cutting** is always available. **AI reading** works within the monthly page limit you set.
-- Every question is checked and can be fixed before release. A teacher can also write questions by hand.
-- **Ways to release to a batch:**
-  - **Notes:** download only.
-  - **Worksheet:** a PDF to print, which students can mark done.
-  - **DPP:** auto-graded practice with a due date, untimed unless the teacher sets a time.
-  - **Timed test:** start time, last start, duration and the server's clock, with autosave, sealed answers and a receipt. The same player JeeLive students already use.
-- **Results:** score, batch rank and institute rank (inside the institute only), and the same analysis JeeLive gives. Solutions show at the time the teacher picks.
-- **Staff results:** for each batch, question by question, who didn't attempt, and an Excel export.
-
-### 11. Notices
-- In-app notices to the whole institute, a batch or the teachers.
-- Timetable changes send their own notice automatically.
-
-### 12. Super Admin: a new "Institutes" tab
-- Every institute with its students, staff, classes this week, Drive space used and AI pages used.
-- Set the default Drive space and AI page limit, and change them per institute.
-- Suspend or restore an institute.
-- The switch that shows "Run Your Institute" in the top bar and on Home.
-
-### 13. Privacy and separation
-- An institute's files, papers, students and results are private to that institute.
-- They never appear on public pages, in search, in JeeLive's own banks or Matched, or in another institute, and are never used to train AI.
-- Institute tests never mix with JeeLive's All India ranks, leaderboards or Dream College meter.
+### 7. Fees and receipts (recorded at the counter, no online payment)
+- **Fee plans:** per course or batch, with a total and instalments with due dates. A student's plan can carry a discount or scholarship, with a reason.
+- **Recording a payment:**
+  - ways: cash, UPI (with its reference), cheque, bank transfer, card machine
+  - a partial payment is fine
+- **Receipts:**
+  - numbered in order for each coaching and financial year (April to March), for example KOTA/2026-27/0001
+  - a printable receipt PDF for staff, the student and linked parents
+- **GST, each coaching chooses:**
+  - plain receipts by default
+  - or GST receipts with its GSTIN, rate, and price including or excluding tax
+  - the coaching is responsible for its tax figures
+- **Mistakes:** a mistaken receipt is reversed with a reason. It stays visible as reversed and its number is never reused.
+- **Dues:** a dues list shows who owes what, with overdue first. "Remind" sends an in-app notice to the student and linked parents.
+- **Who sees fees:** owners and managers. Teachers never see fees. A student or parent sees only their own.
 
 ## User flow
 
-**The owner starts:**
-1. Run Your Institute.
-2. Start free: name, city, exams, logo.
-3. Add courses and batches, subjects, teachers by phone number, rooms and holidays.
-4. Build the weekly timetable (clash-checked).
-5. Share the batch join codes, or upload the students' Excel.
+**A teacher building a test from JeeLive's questions:**
+1. Papers, then New paper.
+2. Choose "From JeeLive": pick a source (say AITS High Chance), then subjects and chapters.
+3. Pick questions, or ask for "random 10 each", or use chapters with weightage. Add own questions if wanted.
+4. Set marks and time, check the live summary, then Give to batches or Download PDF.
+5. Students take it in JeeLive's player. Results, ranks and solutions follow the coaching's rules.
 
-**A normal day:**
-1. The manager opens Today. A teacher is absent, so 3 classes are uncovered.
-2. Substitute for two of them (the free same-subject teachers are shown) and reschedule one into a free slot.
-3. The batches see the change on their Today.
-4. Teachers mark attendance in class and attach the day's notes from Drive.
+**An owner recording a fee:**
+1. People, then the student, then Fees.
+2. Pick the instalment, enter the amount and the way paid, then Save.
+3. The receipt is ready to print. Student and parents see it at once.
 
-**A DPP or test:**
-1. The teacher uploads the PDF and key; it is cut by machine or read by AI within the limit.
-2. The teacher checks the questions and chooses DPP or timed test, the batch, the times and when solutions show.
-3. Students take it on phone or laptop.
-4. Results, ranks and analysis appear; staff see the batch view and export it.
+**A parent:**
+1. Gets the link code from the coaching.
+2. Signs in to JeeLive with their own phone + PIN, opens Run Your Institute, and enters the code.
+3. Sees the child's day, attendance, results, notices and fees.
 
-**The student:**
-1. Signs in to JeeLive as usual and enters the join code; the institute appears.
-2. Sees Today (classes and changes), downloads notes, does DPPs and tests, and sees results and attendance.
-3. All of normal JeeLive stays available to him as before.
+**A teacher on the follow-up queue:**
+1. Today shows "5 follow-ups".
+2. Opens one, for example "Riya: 2 DPPs missed", and calls the parent.
+3. Marks it done with a note, or sets a review date.
 
 ## UI/UX feel
 
-- **The same look as JeeLive:** same type, buttons, cards and calm spacing. The institute's own name and logo sit at the top of its space.
-- **Staff screens are a work desk:** clear lists, one obvious next action, nothing hidden behind many taps. The day's problems (uncovered classes, unmarked attendance) are always on top.
-- **Phone first for students and teachers:** everything works on a 340 px phone; attendance and Today are one-hand screens.
-- **Lightning fast:**
-  - The institute section loads only when someone opens it, so JeeLive's existing pages stay as light and fast as today.
-  - Lists open instantly and long ones load page by page.
-  - Files upload in the background with a progress bar.
-- **Simple English labels** with clear confirmations before anything destructive.
+- **The same JeeLive look:** same type, buttons, cards and calm spacing.
+- **Builder on a laptop:** two panes. Sources and chapters on the left; the growing paper on the right, with its live count, marks and time.
+- **Builder on a phone:** steps, with a sticky bar at the bottom ("12 chosen · 36 min · Review").
+- **Question cards:** show the question picture as students see it, with small labels for source, chapter, level and "used".
+- **Fees:** screens read like a counter book, with big amounts, the way paid and the receipt number. Reversed receipts are clearly struck through.
+- **Parents:** one simple page per child.
+- **Everywhere:** from 340 px phones to laptops, India time, simple English, and confirmations before anything that cannot be undone.
+- **Speed:** each new part loads only when opened, so JeeLive's existing pages stay as light and fast as today.
 
 ## Implementation phases
 
-### Phase 1: the core teaching week (MVP, built now)
-Built in small, separate pockets, each finished and tested before the next. Each pocket can be changed without touching the others or JeeLive's existing features.
-1. The entry (top bar and Home section, behind your switch), instant institute start, the switcher, Super Admin's Institutes tab with limits and suspend.
-2. People and roles: staff by phone, students by join code (optional approval), Excel bulk add, moving and removing with history kept.
-3. Academic setup: courses, batches, subjects, teacher assignments, rooms, holidays.
-4. Timetable with clash checks and the three edit choices.
-5. Flexible scheduling: leave, affected classes, substitute finder, swap, reschedule with the free-slot finder, cancel, the uncovered-classes list, automatic notices.
-6. Today screens for staff, teachers and students; attendance with topic and class files.
-7. Drive: folders, big-file uploads, sharing with batches, download or view only, the space meter, the 30-day bin.
-8. DPPs and tests with JeeLive's PDF uploader (machine cutting, AI within the limit, by-hand questions), the four release types, results, institute ranks, analysis, solution timing, staff results and export.
-9. In-app notices.
+### Phase 1: question bank, printing, parents, follow-up and fees (built now)
+Built in small, separate pockets. Each pocket is finished and tested before the next, and none disturbs the others or what is already built.
+1. The clean-PDF guide and sample PDF in "From a PDF".
+2. JeeLive's questions for coaching: Super Admin switches, browsing by source, subject and chapter, the filters, the used marker, and protection for live All India papers.
+3. The paper builder: Pick, Random and By chapters with weightage, mixed with own questions; marks, time and order rules.
+4. Printable PDFs: question paper, answer key and solutions.
+5. Parent access: link codes, the parent's page, removing links.
+6. The follow-up queue, with one-tap extra practice.
+7. Fees: plans, instalments, offline payments, numbered receipts with optional GST, reversals, the dues list and in-app reminders.
 
-### Phase 2: follow-up, families and fees
-- **Parent access:** a verified, revocable link to one child, showing attendance, results and notices.
-- **Follow-up queue:** missed classes, missed DPPs, weak chapters and sudden drops, each with an owner, a next action and a review date.
-- **Fees:** fee plans, instalments, offline receipts (cash, UPI reference), a dues list, reversals with a reason.
+### Phase 2: more of the coaching's week
 - **Homework uploads:** students upload a photo or PDF; the teacher marks it.
 - **Offline (OMR) test results** by Excel, and makeup tests.
-- **More roles:** counsellor, front desk, accounts.
-- **Reports and report cards (PDF):** attendance, marks, DPP completion, fees.
-- **More:** the institute's public page with an admission enquiry form, the teacher workload and substitution report, and calendar export.
+- **More roles:** counsellor, front desk and accounts (fees only).
+- **Reports and report cards (PDF):** attendance, marks, DPP completion and fees.
+- **The coaching's public page,** with an admission enquiry form.
+- **More:** the teacher workload and substitution report, and calendar export.
+- **More question types:** multiple-correct, paragraph and decimal numerical answers, when JeeLive's player supports them.
 
 ### Phase 3: networks, messages, app and video
-- **Multi-branch and franchise:** head office shares courses and papers with branches; group reports.
-- **SMS, WhatsApp and email** through paid providers, with opt-in rules.
-- **Online fee collection** into the institute's own payment account.
-- **Android app access** for institutes, together with the app team.
-- **Video, step by step:**
-  1. **Class links:** a Zoom or Google Meet link on each class, using the institute's own account. Easy, almost no cost.
-  2. **Recorded lectures** through a managed video service. Real per-minute costs: for example Cloudflare Stream, about $1 per 1,000 minutes watched and $5 a month per 1,000 minutes stored.
-  3. **Live interactive classes inside JeeLive** through a managed live-video service. For example 100ms, about $0.004 per student per minute, so 100 students for 2 hours is about $48 for one class. LiveKit costs about the same.
-  - Never self-hosted.
-- **Opt-in sharing of question banks between institutes.**
+- **Multi-branch and franchise:** head office shares papers with branches; group reports.
+- **Messages:** SMS, WhatsApp and email reminders through paid providers, with opt-in rules.
+- **Online fee collection** into the coaching's own payment account.
+- **Android app access** for coaching, parents and fees, together with the app team.
+- **Video:** class links, recorded lectures and live classes, step by step, never self-hosted.
+- **Opt-in sharing** of question banks between coaching institutes.
 
 ## Assumptions
 
-- **The switch:** the whole section sits behind one Super Admin switch, Off until you turn it On. While it is Off, JeeLive looks and works exactly as today.
-- **Starting an institute:**
-  - Starting is instant for any signed-in JeeLive account (your choice).
-  - Your controls are suspending an institute and its Drive and AI limits; there is no other limit on how many institutes start.
-  - There is no student-count limit by default, but you can set one per institute.
-- **Accounts:** students and staff use their normal JeeLive phone + PIN account (your choice). Students join by a batch code; "approve each join" is Off by default and the institute can turn it On.
-- **Free:** institutes pay nothing; no billing or plans in Phase 1.
-- **Drive:**
-  - 2 GB per institute by default; you can raise it per institute (your choice). Storage and download costs come from JeeLive's storage account.
-  - Up to 100 MB per file. Allowed file types are PDF, images, Word, PowerPoint, Excel and ZIP; video files wait for Phase 3.
-  - Files can be downloaded unless the teacher marks them view only. No name watermark on downloads in Phase 1.
-- **AI reading:**
-  - It is paid from your AI balance, within a monthly page limit you set (your choice).
-  - The default limit is 0 pages, so nothing is spent until you set a default or a per-institute limit.
-  - Machine cutting is always free.
-- **Question types:** institute tests use the question types JeeLive's player already supports (single-correct MCQ and numerical). Multiple-correct and paragraph questions come later. The marking scheme (for example +4 / -1 / 0) is chosen per test.
-- **Ranks:** only inside an institute (batch and institute). Institute tests stay inside the institute section and do not count in JeeLive's leaderboards, Dream College meter, Misfire or Matched.
-- **Leaving:** when a student leaves or is removed, the institute keeps his records and he loses access to that institute's section. His normal JeeLive stays.
-- **Deleting an institute:** the Owner can delete it with a 30-day restore window; you can restore it in that time.
-- **Notices:** in-app only in Phase 1. No SMS, WhatsApp or email.
-- **Time and language:** all times in IST. Screens in simple English.
-- **Platforms:** website first, working on phones from 340 px up to laptops. The Android app comes in Phase 3 with the app team.
-- **What waits:** live and recorded classes wait for Phase 3, as you asked.
+- **Switches:** each new part sits behind its own Super Admin switch, Off until turned On. While Off, JeeLive and the coaching section work exactly as today.
+- **Free:** JeeLive's questions and printing are free for coaching. To stop bulk copying, each coaching can make up to 50 papers with JeeLive questions a day; Super Admin can change that per coaching.
+- **Which questions:** everything JeeLive has published in the sources above, with its solutions where they exist. The rules about upcoming All India papers, drafts and under-review questions are as described in feature 1.
+- **No editing:** coaching cannot change JeeLive's question text, pictures or keys. Marks per question are theirs to set.
+- **Printing:** printed PDFs carry the coaching's name and logo and a small JeeLive line. Answer key and solution PDFs are for staff only.
+- **Privacy:**
+  - Coaching papers, attempts, follow-ups, parents and fees never appear in public JeeLive, in other coaching institutes, or in global ranks, My Tests, Dream College, Misfire or Matched.
+  - Institute tests do not change JeeLive's public question numbers.
+- **Parents:** they use their own JeeLive phone + PIN account (your choice). Link codes are one-time and last 7 days. Up to 2 parents per child. Parents only read; they cannot change anything.
+- **Follow-up thresholds:** two absences in a row, below 75% attendance in 30 days, work missed by its due time, a clear drop below the student's recent average, and low chapter accuracy. These are the starting values; each coaching can change them later.
+- **Fees:**
+  - in rupees, recorded offline only
+  - receipt numbers follow the Indian financial year
+  - GST is optional per coaching (your choice)
+  - no online payment until Phase 3
+  - reminders are in-app only
+- **Roles:** owners and managers handle fees; teachers never see fees; students and parents see only their own records.
+- **Time and language:** India time, simple English, website first, from 340 px phones up.
+- **Already built and unchanged:**
+  - everything from the first coaching stage (timetable, attendance, Drive, papers, the PDF reader, AI reading within the limit, DPPs, tests, results, notices)
+  - all of JeeLive's student features

@@ -6,6 +6,7 @@ that was given. Teachers change their own papers; owner and managers change ever
 JeeLive file record (kind rendered_png), so the player shows them exactly as it shows Master's written questions."""
 import hashlib
 import io
+import math
 from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, File, HTTPException, Path, Response, UploadFile
@@ -24,6 +25,8 @@ papers = db.tejas_inst_papers
 ID = r'^[0-9a-f-]{36}$'
 QID = Path(pattern=ID)  # FastAPI binds a Path object to one name; use only for `qid`
 MAX_Q = 200
+MINUTES = {'Physics': 2.4, 'Chemistry': 1.6, 'Mathematics': 3.2, 'Maths': 3.2}   # a question's suggested time; other subjects 2.4
+LOCKED = "JeeLive's questions cannot be changed here. If one is wrong, report it to JeeLive from the paper."
 PHOTO_MAX = 6 * 1024 * 1024
 _STAFF = 'institute_staff_teacher_own_papers'
 CONTRACTS = {
@@ -100,11 +103,30 @@ def _summary(p, names, me):
             'by': {'id': p['by'], 'name': names.get(p['by'], 'Staff')}, 'mine': p['by'] == me, 'released': p.get('released', 0), **_counts(p['questions'])}
 
 
+def _jeelive_view(q):
+    from ..choice import listed
+    j, shown = q['jeelive'], listed(q) or ('', [])
+    return {'source': j['source'], 'unit': j.get('unit', ''), 'level': j.get('level'), 'number': j.get('number'), 'pictures': len(shown[1]), 'words': shown[0]}
+
+
 def _question_view(q):
+    if q.get('jeelive'):
+        return {**{k: q.get(k) for k in ('id', 'number', 'subject', 'chapter', 'type', 'answer')}, 'text': '', 'solution': '', 'flag': '',
+                'options': {}, 'input': None, 'images': [], 'pdf': False, 'pictures': [], 'solution_pictures': [], 'cut': 0,
+                'labels': list(q.get('options') or {}), 'jeelive': _jeelive_view(q)}
     return {**{k: q.get(k) for k in ('id', 'number', 'subject', 'chapter', 'type', 'text', 'options', 'answer', 'solution', 'flag')},
             'input': q.get('input'), 'images': [r['file_id'] for k in ('q_refs', 's_refs') for r in q.get(k, [])],
             'pdf': bool(q.get('pdf')), 'pictures': [r['file_id'] for r in q.get('q_refs', [])], 'solution_pictures': [r['file_id'] for r in q.get('s_refs', [])],
             'labels': list(q.get('options') or {}) or list(q.get('pdf_labels') or []), 'cut': len(q.get('c_refs', []))}
+
+
+def plan(qs):
+    """The paper at a glance for the builder: questions per subject (own and JeeLive's) and the suggested time."""
+    by = {}
+    for q in qs:
+        b = by.setdefault(q.get('subject') or 'Other', {'subject': q.get('subject') or 'Other', 'count': 0, 'mcq': 0, 'integer': 0, 'jeelive': 0})
+        b['count'] += 1; b['integer' if q.get('type') == 'integer' else 'mcq'] += 1; b['jeelive'] += bool(q.get('jeelive'))
+    return {'subjects': list(by.values()), 'minutes': math.ceil(round(sum(MINUTES.get(s, 2.4) * b['count'] for s, b in by.items()), 6)), 'per_question': MINUTES}
 
 
 def problems(p):
@@ -175,6 +197,7 @@ async def read_paper(iid: str = S.IID, rid: str = S.RID, u=Depends(S.account)):
     p = await _paper(iid, rid)
     names = await S.names({p['by']}, iid)
     return {**_summary(p, names, u['id']), 'questions': [_question_view(q) for q in p['questions']], 'problems': problems(p),
+            'plan': plan(p['questions']) if (await S.settings())['parts']['bank'] else None,
             'can_change': m['role'] in S.MANAGE or p['by'] == u['id']}
 
 
@@ -204,6 +227,8 @@ async def save_question(body: Question, iid: str = S.IID, rid: str = S.RID, u=De
         at = next((i for i, q in enumerate(qs) if q['id'] == body.id), None)
         if at is None:
             raise HTTPException(404, 'This question is no longer in the paper. Reload.')
+        if qs[at].get('jeelive'):
+            raise HTTPException(422, LOCKED)
         qs[at] = await _built(w, at + 1, body.id)
         note = f'Question {at + 1} saved.'
     else:

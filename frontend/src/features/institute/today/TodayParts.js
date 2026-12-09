@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
-import {AlertTriangle,CalendarDays,ClipboardCheck,Megaphone,UserX} from 'lucide-react';
+import {AlertTriangle,CalendarDays,ClipboardCheck,IndianRupee,Megaphone,PhoneCall,UserX} from 'lucide-react';
 import {Button} from '../../../components/ui/button';
 import {ClassCard,dayLabel} from '../timetable/ttParts';
 import {ClassFileLinks} from '../drive/ClassFiles';
@@ -45,6 +45,7 @@ export function StaffDesk({iid,base,d,reload}){
    <Tile icon={AlertTriangle} label="Without a teacher" value={d.uncovered_ahead} tone={d.uncovered_ahead?'bad':''} to={base+'/cover'} testId="td-tile-uncovered"/>
    <Tile icon={UserX} label="Teachers away today" value={d.away.length?d.away.map(a=>a.name).join(', '):'None'} testId="td-tile-away"/>
    <Tile icon={ClipboardCheck} label="Attendance not marked" value={d.unmarked.length} tone={d.unmarked.length?'warn':''} testId="td-tile-unmarked"/>
+   {d.followups&&<Tile icon={PhoneCall} label="Follow-ups due" value={d.followups.due} tone={d.followups.due?'warn':''} to={base+'/followups'} testId="td-tile-followups"/>}
   </div>
   {d.unmarked.length>0&&<section className="inst-card cv-card"><h3>Attendance not marked yet</h3><Classes items={d.unmarked.map(c=>({...c,can_mark:true}))} onMark={setSheet} testId="td-unmarked"/></section>}
   <section className="inst-card cv-card"><h3>Today, {dayLabel(d.date)}</h3><Classes items={d.classes} onMark={setSheet} empty="No classes today." testId="td-today"/></section>
@@ -57,6 +58,7 @@ export function TeacherDay({iid,base,d,reload}){
  const [sheet,setSheet]=useState(null);
  const ahead=d.week.filter(w=>w.classes.length);
  return <div className="td-desk" data-testid="td-teacher">
+  {d.followups?.due>0&&<Link to={base+'/followups'} className="inst-card td-fu-link" data-testid="td-followups"><PhoneCall size={18} aria-hidden="true"/><strong data-testid="td-followups-value">{d.followups.due} follow-up{d.followups.due===1?'':'s'}</strong><span>to do</span></Link>}
   {d.unmarked.length>0&&<section className="inst-card cv-card"><h3>Attendance not marked yet</h3><Classes items={d.unmarked.map(c=>({...c,can_mark:true}))} onMark={setSheet} testId="td-unmarked"/></section>}
   <section className="inst-card cv-card"><h3>My classes today, {dayLabel(d.date)}</h3><Classes items={d.classes} onMark={setSheet} empty="No classes for you today." testId="td-today"/></section>
   <section className="inst-card cv-card" data-testid="td-week"><h3>This week</h3>
@@ -76,6 +78,15 @@ function MyAttendance({a}){
  </section>;
 }
 
+const RS=p=>'₹'+(p/100).toLocaleString('en-IN',{maximumFractionDigits:2});
+
+function FeeLine({f,base}){
+ const next=f.next&&new Date(f.next.due_on+'T00:00:00+05:30').toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'});
+ return <Link to={base+'/fees'} className={'inst-card td-fee'+(f.overdue?' is-overdue':'')} data-testid="td-fees">
+  <IndianRupee size={18} aria-hidden="true"/><span><strong data-testid="td-fees-balance">{f.balance?RS(f.balance)+' fees still to pay':'Fees all paid'}</strong>
+   <small>{f.overdue?RS(f.overdue)+' overdue':next?`Next: ${RS(f.next.left)} by ${next}`:''}{f.reminder?' · '+f.reminder.text:''}</small></span></Link>;
+}
+
 export function StudentDay({base,d}){
  return <div className="td-desk" data-testid="td-student">
   <section className="inst-card cv-card"><h3>Today, {dayLabel(d.date)}</h3>
@@ -83,6 +94,8 @@ export function StudentDay({base,d}){
     :<p className="inst-muted" data-testid="td-today-none">No classes today.</p>}
    <Link to={base+'/timetable'} className="inst-step-open" data-testid="td-open-week">See the week</Link></section>
   <Notices n={d.notices} base={base}/>
+  {d.fees&&<FeeLine f={d.fees} base={base}/>}
   <MyAttendance a={d.attendance}/>
+  {d.parents?.length>0&&<p className="inst-muted inst-small" data-testid="td-parents">Parents who can see your classes, attendance and results: {d.parents.join(', ')}. Ask your institute to remove a link.</p>}
  </div>;
 }

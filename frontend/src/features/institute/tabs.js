@@ -1,6 +1,6 @@
-// The institute's tabs. Each pocket adds its own line here; a tab shows only to the roles listed. Pages load only when opened.
+// The institute's tabs. Each pocket adds its own line here; a tab shows only to the roles listed (and, with `part`, only while that Super Admin switch is On). Pages load only when opened.
 import {lazy} from 'react';
-import {LayoutDashboard,Settings,Layers,UsersRound,CalendarDays,CalendarOff,Megaphone,ClipboardCheck,HardDrive,ListChecks,FileQuestion} from 'lucide-react';
+import {LayoutDashboard,Settings,Layers,UsersRound,CalendarDays,CalendarOff,Megaphone,ClipboardCheck,HardDrive,ListChecks,FileQuestion,PhoneCall,IndianRupee} from 'lucide-react';
 import InstituteOverview from './InstituteOverview';
 
 const InstituteSettings=lazy(()=>import('./InstituteSettings'));
@@ -13,6 +13,8 @@ const AttendancePage=lazy(()=>import('./today/AttendancePage'));
 const DrivePage=lazy(()=>import('./drive/DrivePage'));
 const WorkPage=lazy(()=>import('./work/WorkPage'));
 const PapersPage=lazy(()=>import('./papers/PapersPage'));
+const FollowupPage=lazy(()=>import('./followups/FollowupPage'));
+const FeesPage=lazy(()=>import('./fees/FeesPage'));
 
 export const TABS=[
  {path:'',label:'Today',icon:LayoutDashboard,roles:['owner','manager','teacher','student'],Page:InstituteOverview},
@@ -23,6 +25,8 @@ export const TABS=[
  {path:'attendance',label:'Attendance',icon:ClipboardCheck,roles:['owner','manager','teacher'],Page:AttendancePage},
  {path:'drive',label:'Drive',icon:HardDrive,roles:['owner','manager','teacher','student'],Page:DrivePage},
  {path:'papers',label:'Papers',icon:FileQuestion,roles:['owner','manager','teacher'],Page:PapersPage},
+ {path:'followups',label:'Follow-ups',icon:PhoneCall,roles:['owner','manager','teacher'],part:'followup',Page:FollowupPage},
+ {path:'fees',label:'Fees',icon:IndianRupee,roles:['owner','manager','student'],part:'fees',Page:FeesPage},
  {path:'people',label:'People',icon:UsersRound,roles:['owner','manager'],Page:PeoplePage},
  {path:'setup',label:'Setup',icon:Layers,roles:['owner','manager','teacher'],Page:SetupPage},
  {path:'settings',label:'Settings',icon:Settings,roles:['owner'],Page:InstituteSettings},

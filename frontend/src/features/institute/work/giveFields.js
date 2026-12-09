@@ -35,9 +35,10 @@ export function PaperChoice({iid,value,onChange}){
 
 const num=(set,k)=>e=>set({[k]:e.target.value});
 
-export function PaperFields({f,set}){
+export function PaperFields({f,set,plan,count}){
  const dpp=f.kind==='dpp';
  return <>
+  {plan&&<p className="inst-muted inst-small" data-testid="wk-suggested">Suggested time for these {count} questions: {plan.minutes} minutes.{Number(f.minutes)!==plan.minutes&&<> <button type="button" className="inst-link" onClick={()=>set({minutes:plan.minutes})} data-testid="wk-use-suggested">Use {plan.minutes}</button></>}</p>}
   {dpp?<div className="wk-grid">
     <Box label="Due (IST)" id="wk-due"><Input id="wk-due" type="datetime-local" value={f.due} onChange={num(set,'due')} data-testid="wk-due"/></Box>
     <Box label="Time limit (minutes)" id="wk-min" hint="0 means no time limit."><Input id="wk-min" type="number" min="0" max="600" value={f.minutes} onChange={num(set,'minutes')} data-testid="wk-minutes"/></Box></div>
@@ -48,6 +49,7 @@ export function PaperFields({f,set}){
   <div className="wk-grid">
    <Box label="Marks for correct" id="wk-c"><Input id="wk-c" type="number" min="0.5" max="100" step="0.5" value={f.correct} onChange={num(set,'correct')} data-testid="wk-correct"/></Box>
    <Box label="Marks for wrong" id="wk-w"><Input id="wk-w" type="number" min="-100" max="0" step="0.5" value={f.wrong} onChange={num(set,'wrong')} data-testid="wk-wrong"/></Box></div>
+  {plan&&<p className="inst-muted inst-small" data-testid="wk-full-marks">Full marks: {count} × {Number(f.correct)||0} = {Math.round(count*(Number(f.correct)||0)*100)/100}</p>}
   <Box label="Answers and solutions show"><Select value={f.solutions} onValueChange={v=>set({solutions:v})}>
    <SelectTrigger className="inst-select" aria-label="Answers and solutions show" data-testid="wk-solutions"><SelectValue/></SelectTrigger>
    <SelectContent>{SOLUTIONS[f.kind].map(([k,l])=><SelectItem key={k} value={k} data-testid={'wk-solutions-'+k}>{l}</SelectItem>)}</SelectContent></Select></Box>
