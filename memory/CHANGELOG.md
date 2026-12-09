@@ -1,3 +1,14 @@
+## 2026-12-09 (later): NeetLive.ai build guide (docs only; no app code changed, nothing deployed)
+- /app/docs/neetlive/: README (start here, the gates at a glance, the first message for the new agent), 01_RESULT (definition of done),
+  02_MACHINE_MAP, 03_SUPER_ADMIN (27 screens with pictures + 35-line parity table), 04_STUDENT_SIDE (pictures, 25-line checklist),
+  05_JEE_TO_NEET (NEET UG 2026 bulletin facts; dropped = bonus_all, multiple correct = multiple_accepted), 06_BRAND (owner's logo,
+  baby pink / royal blue / orange / royal red, token-by-token replacements with contrast ratios), 07_GATES (G0-G12, proof per gate),
+  08_SAFETY (config names and NeetLive values, no secret values), 09_APP_AND_SYNC, 10_KEEPING_IN_STEP (machine vs content, MACHINE/LOCAL log).
+- Generated: appendix A1-A6 (tools/make_inventory.py), brand kit (tools/make_brand.py), NeetLive_Build_Guide.pdf / .html (tools/make_book.py, 98 pages, checked page by page).
+- Pictures: tests/ui_neet_guide_shots1209.py through tests/runners/signin_ui.sh (disposable DB, preview content copied read-only, TEST owner +
+  students, DB dropped after; TEST phone numbers blurred). Owner's 3 logo uploads made public (URLs in 06_BRAND.md).
+
+
 ## 2026-12-09: AITS hub start + Matched Phase 2 and Phase 3 on the PREVIEW (owner publishes; not during a live AITS window)
 - AITS: homepage card "Start" -> inner hub; hub "Start" -> StartSheet pop-up -> the existing checked start (components/series/StartSheet.js).
   RankTrend.js (one /my-days request), SeriesShare.js (rank + streak message with the student's own Mission link). Walk 67/67, hub 24/24.

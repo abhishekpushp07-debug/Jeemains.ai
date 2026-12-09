@@ -1,3 +1,9 @@
+## 2026-12-09 (later): NeetLive guide done (/app/docs/neetlive). Open for the owner:
+- Save to GitHub so the new NeetLive agent gets the repo with docs/neetlive; give it the first message in docs/neetlive/README.md.
+- OWNER DECIDES items in the guide: NeetLive domain, Play Store app, Score 200's NEET name, chapter minutes, series dates, strapline, SVG logo.
+- JeeLive items unchanged below (read-only production check after publishing, paid 100-card sample, Mock 5/7 pictures, Rapid Fire real-device check).
+
+
 ## 2026-12-09: plan.md Phases 1-3 built on the PREVIEW. Open:
 - Publish after the day's AITS window (not during a live mock); then a read-only production check.
 - NEET UG / BITSAT readers (AI) are not built: their cards stay "waiting"; preview BITSAT tests are all in the Library (0 cards there).

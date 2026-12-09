@@ -1,0 +1,2936 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>NeetLive.ai build guide</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+:root { --royal:#2350D9; --royal7:#1C3FB7; --royal8:#16318C; --pink2:#F8C8DC; --pink1:#FCE4EE; --pink0:#FFF4F8;
+        --pinkink:#A3164F; --orange:#FA771E; --orange7:#C2410C; --red:#85070B; --navy:#0B122B; --ink:#111827; --muted:#5B6478; --line:#EEE4EA; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Figtree', 'DejaVu Sans', Arial, sans-serif; color: var(--ink); font-size: 10.4pt; line-height: 1.5; margin: 0; }
+.cover { height: 263mm; background: var(--navy); color: #fff; border-radius: 6mm; padding: 22mm 18mm; display: flex; flex-direction: column;
+         justify-content: space-between; position: relative; overflow: hidden; page-break-after: always; }
+.cover::before { content: ''; position: absolute; right: -40mm; top: -40mm; width: 140mm; height: 140mm; border-radius: 50%;
+                 background: radial-gradient(circle, rgb(35 80 217 / .55), transparent 65%); }
+.cover::after { content: ''; position: absolute; left: -40mm; bottom: -50mm; width: 150mm; height: 150mm; border-radius: 50%;
+                background: radial-gradient(circle, rgb(248 200 220 / .30), transparent 65%); }
+.cover > * { position: relative; z-index: 1; }
+.cover img { width: 110mm; border: 0; border-radius: 0; margin: 0; }
+.cover .eyebrow { color: var(--pink2); letter-spacing: .25em; font-size: 9pt; text-transform: uppercase; font-weight: 700; }
+.cover h1 { font-size: 34pt; line-height: 1.05; margin: 6mm 0 4mm; color: #fff; border: 0; padding: 0; }
+.cover .sub { font-size: 13pt; color: #E8EAF2; max-width: 150mm; }
+.cover .chips span { display: inline-block; margin: 0 2mm 2mm 0; padding: 1.6mm 4mm; border-radius: 99px; font-size: 9pt; font-weight: 700; }
+.cover .c1 { background: var(--pink2); color: var(--navy); } .cover .c2 { background: var(--royal); color: #fff; }
+.cover .c3 { background: var(--orange); color: var(--navy); } .cover .c4 { background: var(--red); color: #fff; }
+.cover .meta { color: #A9B1C9; font-size: 9.5pt; }
+.toc { page-break-after: always; }
+.toc h1 { margin-top: 0; }
+.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: c; }
+.toc li { padding: 3.2mm 4mm; border-bottom: 1px solid var(--line); display: flex; gap: 5mm; align-items: baseline; }
+.toc li:nth-child(odd) { background: var(--pink0); }
+.toc .n { color: var(--royal); font-weight: 800; min-width: 10mm; }
+.toc a { color: var(--ink); text-decoration: none; font-weight: 600; }
+section.chapter { page-break-before: always; }
+section.chapter:first-of-type { page-break-before: auto; }
+h1 { font-size: 21pt; color: var(--royal8); margin: 0 0 4mm; padding-bottom: 2.5mm; border-bottom: 2.2mm solid var(--pink2); line-height: 1.15; }
+h2 { font-size: 14.5pt; color: var(--royal7); margin: 8mm 0 2.5mm; padding-left: 3mm; border-left: 1.6mm solid var(--pink2); page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: var(--ink); margin: 5mm 0 2mm; page-break-after: avoid; }
+h3 + p, h2 + p { page-break-before: avoid; }
+p { margin: 1.6mm 0 2.4mm; }
+a { color: var(--royal7); }
+strong { color: #0B1430; }
+ul, ol { margin: 1mm 0 2.5mm; padding-left: 6mm; }
+li { margin: .6mm 0; }
+hr { border: 0; border-top: 1px dashed var(--line); margin: 6mm 0; }
+blockquote { margin: 3mm 0; padding: 3mm 5mm; background: var(--pink0); border-left: 1.4mm solid var(--orange); border-radius: 0 3mm 3mm 0; color: #273049; }
+code { font-family: 'Roboto Mono', 'DejaVu Sans Mono', monospace; font-size: 8.6pt; background: var(--pink0); color: var(--pinkink);
+       padding: .2mm 1.2mm; border-radius: 1.2mm; word-break: break-word; }
+pre { background: var(--navy); color: #E8EAF2; padding: 4mm; border-radius: 3mm; font-size: 8.2pt; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; color: inherit; padding: 0; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 2.5mm 0 4mm; font-size: 8.7pt; border: 1px solid var(--line);
+        border-radius: 2.5mm; overflow: hidden; }
+thead th { background: var(--pink1); color: var(--royal8); text-align: left; font-weight: 800; }
+th, td { padding: 1.8mm 2.4mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr { page-break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #FFFBFD; }
+img { max-width: 100%; max-height: 228mm; display: block; margin: 2.5mm auto 4mm; border: 1px solid var(--line); border-radius: 2.5mm;
+      page-break-inside: avoid; }
+td img { margin: 0 auto; max-height: 90mm; }
+.footnote { color: var(--muted); font-size: 8.5pt; }
+</style></head><body><div class="cover">
+  <div><img src="brand/logo_wide_transparent.png" alt="Neetlive.ai"></div>
+  <div><div class="eyebrow">The build guide</div>
+    <h1>NeetLive.ai, built from the JeeLive.ai machine</h1>
+    <div class="sub">The map, the understanding, the gates and the result. Same machine, NEET content, a new brand.
+      The code is the JeeLive GitHub repository; this guide tells the new agent what it is for and how to prove each step.</div></div>
+  <div><div class="chips"><span class="c1">Baby pink</span><span class="c2">Royal blue</span><span class="c3">Orange</span><span class="c4">Royal red</span></div>
+    <div class="meta">Written 9 Dec 2026 by the agent that built JeeLive · pictures from a disposable copy of the JeeLive preview, no real student shown</div></div>
+</div><div class="toc"><h1>Contents</h1><ol><li><span class="n">Start</span><a href="#ch-readme">NeetLive.ai: the build guide</a></li><li><span class="n">01</span><a href="#ch-01_result">The result: what NeetLive must be when it is done</a></li><li><span class="n">02</span><a href="#ch-02_machine_map">The machine map: how JeeLive works</a></li><li><span class="n">03</span><a href="#ch-03_super_admin">Super Admin: every screen, what it does, and the NeetLive parity check</a></li><li><span class="n">04</span><a href="#ch-04_student_side">The student side: website and phone, screen by screen</a></li><li><span class="n">05</span><a href="#ch-05_jee_to_neet">From JEE to NEET: every fact the machine holds, and its NEET answer</a></li><li><span class="n">06</span><a href="#ch-06_brand">NeetLive brand: logo, colours, and how they replace JeeLive's red</a></li><li><span class="n">07</span><a href="#ch-07_gates">The gates: the build order, and what proves each step</a></li><li><span class="n">08</span><a href="#ch-08_safety">Safety: the rules that keep JeeLive alive, and how NeetLive keeps them</a></li><li><span class="n">09</span><a href="#ch-09_app_and_sync">The app, the app server, and every outside connection</a></li><li><span class="n">10</span><a href="#ch-10_keeping_in_step">Two sites, one machine: keeping JeeLive and NeetLive in step</a></li></ol><p class="footnote">The appendix (A1 to A6: every JEE word by file, every module, route, collection, screen file and test) is in <code>docs/neetlive/appendix/</code> in the repository; it is generated by <code>tools/make_inventory.py</code> and re-run in the NeetLive copy after every gate.</p></div><section class="chapter" id="ch-readme"><h1>NeetLive.ai: the build guide</h1>
+<p><strong>Start here.</strong> This folder is the whole handover for building <strong>NeetLive.ai</strong>: the JeeLive.ai machine, copied in full and changed only where NEET differs. The code is the JeeLive GitHub repository. This guide doesn't repeat the code. It gives you:
+- a map of the machine,
+- what each part is for,
+- what must change for NEET (and what must not),
+- the gates you pass one at a time,
+- what the finished NeetLive must be.</p>
+<p>Written 9 Dec 2026 by the agent that built JeeLive, for the agent that builds NeetLive and for the owner.</p>
+<hr />
+<h2>The owner's words (the brief)</h2>
+<blockquote>
+<p>"I want the same machine for NeetLive also, but obviously not replacing JeeLive. Same infrastructure, 100% same, everything same, all the mechanisms same. Just the content will be different. Super admin will upload it from the start. ... the colour will be different."</p>
+<p>"make sure the super admin is as powerful as yours not a bit less in any of the feature or look."</p>
+<p>"theme should be baby pink and royal blue as main 2 colours. With orange and royal red as needed."</p>
+<p>"just make a proper map, make a proper understanding, make the proper gates, and make what the resultant should be."</p>
+</blockquote>
+<h2>The one decision behind everything</h2>
+<p><strong>NeetLive is a separate project, built from a full copy of the JeeLive code.</strong></p>
+<p>It has its own:
+- database,
+- domain,
+- keys,
+- picture storage,
+- publish button,
+- Android app connection.</p>
+<p>It never reads or writes anything of JeeLive's. JeeLive is live with students in the middle of its All India Test Series, so nothing done for NeetLive may touch it.</p>
+<h2>Reading order</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#ch-01_result">01_RESULT.md</a></td>
+<td>What NeetLive must be when it is done (the definition of done)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#ch-02_machine_map">02_MACHINE_MAP.md</a></td>
+<td>How the JeeLive machine works, part by part, flow by flow</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#ch-03_super_admin">03_SUPER_ADMIN.md</a></td>
+<td>Every Super Admin screen, with its picture and its parity check</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#ch-04_student_side">04_STUDENT_SIDE.md</a></td>
+<td>Every student screen, with its picture and what NEET changes</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#ch-05_jee_to_neet">05_JEE_TO_NEET.md</a></td>
+<td>Every JEE fact the machine holds and its NEET answer</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#ch-06_brand">06_BRAND.md</a></td>
+<td>Logo, colours (baby pink, royal blue, orange, royal red), tokens, contrast proofs</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#ch-07_gates">07_GATES.md</a></td>
+<td>The build, as 13 gates. Each has an entry rule, the work, the proof and the owner's check</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#ch-08_safety">08_SAFETY.md</a></td>
+<td>Golden rules, separation from JeeLive, keys, tests, deploy rules</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="#ch-09_app_and_sync">09_APP_AND_SYNC.md</a></td>
+<td>The Android app side: what the website gives it and what the app team must make</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#ch-10_keeping_in_step">10_KEEPING_IN_STEP.md</a></td>
+<td>Two sites, one machine: how a fix in one reaches the other</td>
+</tr>
+<tr>
+<td>A</td>
+<td><a href="appendix/">appendix/</a></td>
+<td>Generated maps: every JEE word by file (A1), every module (A2), every route (A3), every collection (A4), every screen file (A5), every test (A6)</td>
+</tr>
+</tbody>
+</table>
+<p><code>appendix/</code> is made by <code>tools/make_inventory.py</code>. Run it in the NeetLive copy after every gate:</p>
+<pre><code>python3 docs/neetlive/tools/make_inventory.py
+</code></pre>
+<p>A1 shrinks as the JEE words are replaced. A row still there after its gate is unfinished work.</p>
+<p><code>screens/</code> holds pictures of the JeeLive screens as they are today. They were taken from a disposable copy of the preview's content, so no real student is in any picture. <code>brand/</code> holds the NeetLive logo files and the colour board.</p>
+<p><strong>The whole guide as one book:</strong> <code>NeetLive_Build_Guide.pdf</code> (A4, in the NeetLive colours, for reading on a phone or sharing) and <code>NeetLive_Build_Guide.html</code>. Both are made from these Markdown files by <code>tools/make_book.py</code>; the Markdown files are the source, so edit them and re-run it.</p>
+<h2>The gates at a glance (full detail in 07_GATES.md)</h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Name</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G0</td>
+<td>The copy boots</td>
+<td>NeetLive project runs the unchanged JeeLive code on an empty database of its own; the test suites pass</td>
+</tr>
+<tr>
+<td>G1</td>
+<td>Cut every cord</td>
+<td>No key, address, bucket, cache prefix, cron or link of JeeLive is left; proven by a search and by a run</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Brand</td>
+<td>Logo + baby pink / royal blue (orange, royal red accents) everywhere, light and dark, 340 / 390 / laptop; owner approves</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>The exam</td>
+<td>NEET UG is the exam: subjects, 180 MCQ, 180 min, +4 / -1, sections; JEE, BITSAT, COMEDK gone from every student path</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Content in</td>
+<td>Super Admin uploads the first NEET PDF; it is cut, checked, previewed and goes Live; pictures proven</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>Student core</td>
+<td>Sign-up, Home, exam hub, a full 180-question paper, result, analysis, PDF report, My Tests, Profile</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>AITS for NEET</td>
+<td>"All India NEET Test Series": daily paper, live window, leaderboard, streak, share, rank journey</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>Practice engines</td>
+<td>Chapter-wise, Student Choice, Misfire + Misfire Mock, High Chance, Score 200 (NEET name), Solution button, Level aur Tags</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Matched for NEET</td>
+<td>Packs, Yaad cards, reading (owner pays), matching of the real NEET paper, publication, Off by default</td>
+</tr>
+<tr>
+<td>G9</td>
+<td>Rank + app</td>
+<td>NEET rank and college data on the app server; the website's app connection with NeetLive's own key</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>Search</td>
+<td>NEET PYQ pages, Guides, sitemap, IndexNow, Search Console, robots; no JEE words left</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>Ready for 1 lakh</td>
+<td>Capacity check, cache, storage, crons, integrity, Final check screen all green</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>Launch</td>
+<td>Owner writes <code>deploy</code>; read-only production check; JeeLive untouched (checked)</td>
+</tr>
+</tbody>
+</table>
+<h2>The first message to give the new agent</h2>
+<blockquote>
+<p>Read <code>docs/neetlive/README.md</code> and every file it lists, in order, before you plan or code. You are building NeetLive.ai from this exact copy of JeeLive.ai. Same machine, NEET content, new brand. Work gate by gate (07_GATES.md). Never start a gate before the last one is proven. Never touch JeeLive: no JeeLive key, database, bucket or address may be used. Keep every owner switch Off where JeeLive keeps it Off. Keep the Super Admin as powerful as JeeLive's. Not one screen, control or state less (03_SUPER_ADMIN.md). Show me the screens at each gate that says "owner checks".</p>
+</blockquote>
+<h2>What this guide deliberately leaves out</h2>
+<ul>
+<li><strong>Code:</strong> the repository is the code. When a page here names a module, open it; its own first lines explain it, and A2 lists them all.</li>
+<li><strong>Facts only the owner can give:</strong></li>
+<li>the NeetLive domain and its DNS,</li>
+<li>the Play Store app,</li>
+<li>the owner's NEET content (PDFs, answer keys, tags workbooks),</li>
+<li>prices or plans,</li>
+<li>the names the owner wants for NEET products (the NEET name for "Score 200").</li>
+</ul>
+<p>Each place that needs one is marked <strong>OWNER DECIDES</strong>.
+- <strong>NEET facts that change by year:</strong> paper pattern, syllabus, cut-offs. Each is marked <strong>CHECK THE YEAR'S BULLETIN</strong>, with what the NEET UG 2026 bulletin says today.</p></section><section class="chapter" id="ch-01_result"><h1>01. The result: what NeetLive must be when it is done</h1>
+<p>NeetLive.ai is <strong>JeeLive.ai for NEET UG</strong>. A student preparing for NEET gets everything a JeeLive student gets. The owner gets everything the JeeLive owner gets. The only differences:
+- <strong>Content:</strong> NEET papers, NEET chapters, NEET rules. The owner uploads all of it through Super Admin, from an empty start.
+- <strong>Brand:</strong> the NeetLive logo, with baby pink and royal blue as the main colours, and orange and royal red as accents.</p>
+<p>"Done" means every line of this page is true. Each line can be checked, and 07_GATES.md says how.</p>
+<h2>1. The owner's side (Super Admin): not a bit less than JeeLive</h2>
+<p>Every screen of JeeLive's Super Admin exists in NeetLive. Each has the same controls, states, switches, safety holds and look (in the NeetLive colours). Screens and their pictures are in 03_SUPER_ADMIN.md. The full list:</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Screen</th>
+<th>Must do in NeetLive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Master</td>
+<td>Super Admin home</td>
+<td>Exam cards, "Aaj" strip (mocks to fix, ready for Live, student reports), owner switches (App-first, Rapid Fire sign-in, Google PYQ pages, ...), storage badge</td>
+</tr>
+<tr>
+<td>Master</td>
+<td>Exam › mock type › mock</td>
+<td>Exam › type › mock lists with the five states (Draft, Live, Scheduled, Off, Library); write a mock by hand; fix list; student reports</td>
+</tr>
+<tr>
+<td>PDF Engine</td>
+<td>Upload, pages, cuts, Picture badlo</td>
+<td>Upload a book PDF in 6 MB parts. It is read page by page, cut into question and option pictures without AI, checked, kept as a Draft, previewed like a student, then published. Picture proof runs before Live</td>
+</tr>
+<tr>
+<td>PDF Engine</td>
+<td>Chapter-wise PDFs</td>
+<td>Split a PDF into chapters, rename, pick subjects, mark starts</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>Library</td>
+<td>Tests taken away from students, every old score kept, restorable, downloadable</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Students</td>
+<td>Student list, test accounts ("Test account", "Aage ke AITS"), resets, QA cleanup, "Search se students"</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Team</td>
+<td>Staff roles and access</td>
+</tr>
+<tr>
+<td>Practice</td>
+<td>Student Choice</td>
+<td>The student makes his own paper; random, weightage and Misfire modes; owner switches</td>
+</tr>
+<tr>
+<td>Practice</td>
+<td>High Chance</td>
+<td>The owner's ~300 most-repeated-concept questions per subject: upload, "Machine se kaato", "Poori PDF, AI se", tags sheet, Tag Bank, chapter gaps, chapter-wise switch (Off / test account / all), "Theek karo"</td>
+</tr>
+<tr>
+<td>Practice</td>
+<td>Solution button</td>
+<td>Solution during a paper: rules, which papers, the owner's controls; "Sirf mera hal dikhao" (Off at first)</td>
+</tr>
+<tr>
+<td>Practice</td>
+<td>Score 200 (NEET name: OWNER DECIDES)</td>
+<td>The owner's series question banks (JeeLive: Bloodline, Wing Fire): upload, DNA join, crop, original mocks, the student's own weightage paper</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>Matched</td>
+<td>Upload, 50 Mocks, Jaanch, Cards, Real papers, Students tak, Yaad, Poora database, January din (NEET: the real paper day), Exams, Issues, Settings. Paid reading only when the owner presses; publication Off by default</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>Level aur Tags</td>
+<td>Where a question's level comes from, class 11 / 12 per chapter, the owner's switches</td>
+</tr>
+<tr>
+<td>Ops</td>
+<td>Final check</td>
+<td>The owner's steps before <code>deploy</code>, each with what the server holds now (reads only)</td>
+</tr>
+<tr>
+<td>Ops</td>
+<td>Storage, machine, integrity</td>
+<td>Storage health and badge, stuck uploads, failed work, integrity checks (counts only)</td>
+</tr>
+<tr>
+<td>Content</td>
+<td>Guides</td>
+<td>Upload articles (.md / .txt / .docx or pasted); published ones are public pages</td>
+</tr>
+<tr>
+<td>Ops</td>
+<td>CEO dashboard API</td>
+<td>Read-only numbers for the owner's separate dashboard (its own key)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parity rule:</strong> if a JeeLive Super Admin screen has a button, a filter, a state, a count, an undo, a warning or a switch, NeetLive has it too. If it doesn't fit NEET (for example JEE's numerical answer box), it is kept and hidden, never deleted, because the machine is shared.</p>
+<h2>2. The student's side</h2>
+<p>Screens and pictures are in 04_STUDENT_SIDE.md.</p>
+<ul>
+<li><strong>Way in:</strong> landing page (signed out), phone + PIN sign-up and sign-in, sign-in pop-up, forgot PIN, delete account, privacy, contact, accessibility.</li>
+<li><strong>Home:</strong> greeting, the All India NEET series card ("Start" opens the series page; the mock starts from a pop-up there), practice cards, Rapid Fire button (when the app side is live).</li>
+<li><strong>Exam hub (NEET UG only):</strong> Mock tests, Chapter-wise tests, PYQ papers, All India series, the year's real paper (JeeLive's "2027 Jan Attempt"; NEET: "NEET 2027 paper"), High Chance, Score 200 (NEET name), Student Choice, Matched (when the owner publishes).</li>
+<li><strong>Taking a paper:</strong> instructions, get-ready countdown, the player:</li>
+<li>180 questions in four subject parts,</li>
+<li>free navigation, mark for review,</li>
+<li>autosave that survives a lost connection,</li>
+<li>timer,</li>
+<li>confidence estimate,</li>
+<li>review and submit.</li>
+<li><strong>After a paper:</strong></li>
+<li>result, with a score ledger that can never be changed and score corrections as new versions,</li>
+<li>solutions: the owner's own solution first,</li>
+<li>analysis by subject and chapter, accuracy and time, class average and topper, weak spots,</li>
+<li>the A4 PDF report and share picture,</li>
+<li>Misfire (every wrong or skipped question) and the Misfire Mock,</li>
+<li>Compare with a friend, question reports.</li>
+<li><strong>All India series:</strong> day map, today's paper, the day window (open to 23:59; the last start leaves the full 180 minutes; every starter keeps the full time), marks, streak, whole-series leaderboard, rank journey, insights, display name, rank and streak share with the student's own link.</li>
+<li><strong>Also:</strong></li>
+<li>My Tests (saved papers, history, kinds) and Saved drafts,</li>
+<li>Mission (invite friends, the student's own link),</li>
+<li>Rank (NEET rank and college tools, from the app server),</li>
+<li>Profile (preferences, marketing consent, "Meri details"),</li>
+<li>Competitions, Book series, Test pass, Guides.</li>
+<li><strong>Search:</strong> public NEET PYQ pages (question, options, key, the owner's solution where "Sirf mera hal" is On), Guides pages, sitemap, IndexNow once an hour.</li>
+<li><strong>Devices:</strong> works at 340 px, 390 px, tablet and laptop; light and dark; Android App-first switch (Off until the owner turns it On).</li>
+</ul>
+<h2>3. What must stay exactly as JeeLive does it</h2>
+<p>These are the machine. They are not content, so they don't change:
+- <strong>Scoring:</strong> one exact score ledger per attempt, frozen at submit. Corrections are new versions, never edits. Unknown marking policies fail closed.
+- <strong>Answers:</strong> saved atomically with a receipt, in sequence, and they survive reloads and a lost network.
+- <strong>Pictures:</strong>
+  - proven in storage before a paper goes Live,
+  - sent as signed, cache-friendly parts,
+  - WebP copies for the app,
+  - ETag / 304 answers.
+- <strong>Request safety:</strong>
+  - every API route has a contract (<code>route_contracts.py</code>: who may call it, its tier, its body limit),
+  - JSON size limits,
+  - rate limits on sign-in and phone.
+- <strong>Jobs:</strong> durable jobs and the 15-minute maintenance cron. Expired attempts are finished. Stuck PDF steps are let go and retried.
+- <strong>PDF reading:</strong> untrusted PDFs are read only inside the sealed worker sandbox.
+- <strong>AI spending:</strong> every paid AI action waits for the owner's press. Student-side automatic AI solving stays paused, as in JeeLive (the endpoint answers 410).
+- <strong>Switches:</strong> every student-exposure switch that is Off in JeeLive starts Off in NeetLive.
+- <strong>Speed:</strong> a short-lived cache for public data only, never personal data, with MongoDB as the fallback when Redis is slow.</p>
+<h2>4. What NeetLive must never do</h2>
+<ul>
+<li>Read or write JeeLive's database, storage bucket, Redis keys, app server or domain.</li>
+<li>Show the words JEE, JeeLive, IIT, JoSAA, BITSAT, COMEDK, Mathematics, "numerical" or "shift" to a NEET student. Appendix A1 lists every place they live today.</li>
+<li>Copy any JeeLive student, attempt, score, audit or phone number. NeetLive starts with no students.</li>
+<li>Spend money on AI without the owner pressing for it.</li>
+<li>Deploy without the owner writing <code>deploy</code>.</li>
+</ul>
+<h2>5. How the owner will know it is done</h2>
+<ol>
+<li>Every gate in 07_GATES.md is closed, each with its proof written in the NeetLive project's memory.</li>
+<li>Appendix A1, re-generated in the NeetLive copy, shows no JEE word on any student path. Anything left is in a JeeLive-only module, listed and explained.</li>
+<li>The parity table at the end of 03_SUPER_ADMIN.md is ticked line by line, with a NeetLive screenshot beside each JeeLive one.</li>
+<li>A real NEET paper, uploaded by the owner through Super Admin, has been taken end to end by a test student at 390 px and laptop: result, analysis, PDF report and leaderboard.</li>
+<li>JeeLive was checked after NeetLive's launch and is unchanged.</li>
+</ol></section><section class="chapter" id="ch-02_machine_map"><h1>02. The machine map: how JeeLive works</h1>
+<p>Read this once end to end. After that, use it as the index: every part names the modules that hold it. Each module's own first lines explain it; appendix A2 lists all 215 backend modules, A5 every screen file.</p>
+<h2>1. The shape</h2>
+<pre><code> Students (browser, 340 px to desktop)        Owner and staff (Super Admin, /super-admin)
+          |                                                |
+          v                                                v
+ React app (frontend/, CRA + CRACO, port 3000) --- every call to /api/... ---+
+                                                                             v
+                     FastAPI (backend/server.py + backend/tejas/*.py, port 8001)
+                     | route contracts | JSON limits | rate limits | sessions |
+          +----------+-----------+------------+-------------+--------------+
+          v          v           v            v             v              v
+       MongoDB    Supabase     Upstash      Emergent      App server     Crons
+       (all data) (pictures,   Redis        LLM key       (Rank, Dream,  (.emergent/
+                  PDFs, files) (public      (AI, only on  Mission counts,crons.yml)
+                               cache)       owner press)  Rapid Fire)
+</code></pre>
+<ul>
+<li><strong>One backend, one frontend, one database.</strong> Everything an exam needs is data in MongoDB. The exam's subjects, sections, marking, series dates, the mock lists and the switches are all records, not code.</li>
+<li><strong>One rule: everything under <code>/api</code>.</strong> The ingress sends <code>/api/...</code> to port 8001 and everything else to the React app.</li>
+<li><strong>Configuration only from the environment</strong> (<code>backend/.env</code>, <code>frontend/.env</code>, the platform's secrets). The names are in 08_SAFETY.md.</li>
+</ul>
+<h2>2. The ten subsystems</h2>
+<h3>2.1 Identity and access</h3>
+<ul>
+<li><strong>Students:</strong> phone number + 4-digit PIN. Phone-only sessions, PIN reset, delete account (Play Store rule), display name (never the phone).</li>
+<li>Modules: <code>phone.py</code>, <code>auth.py</code>, <code>account_delete.py</code>, <code>names.py</code>, <code>me_prefs.py</code>, <code>rank_details.py</code>.</li>
+<li><strong>Staff:</strong> email + password at <code>/owner-login</code>, with roles (owner, team).</li>
+<li>Modules: <code>auth.py</code>, <code>staff_credentials.py</code>, <code>students.py</code>, <code>test_accounts.py</code>, <code>qa_cleanup.py</code>.</li>
+<li><strong>Every route</strong> has a contract row in <code>route_contracts.py</code> (who may call it, its tier, its body limit, its idempotency); <code>request_contracts.py</code> holds the allow-listed JSON models. <strong>The server refuses to start if a route has no contract.</strong> This is a gate you will meet on every new route.</li>
+</ul>
+<h3>2.2 The exam structure ("Master")</h3>
+<ul>
+<li><code>structure.py</code>: exam › section › test placement.</li>
+<li><code>BUILTIN</code> seeds the built-in exams (today JEE Main, BITSAT, COMEDK) with their subjects and section kinds (<code>pyq</code>, <code>mocks</code>, <code>chapters</code>, <code>aits</code>).</li>
+<li><code>EXAM_RULES</code> holds minutes and marking per exam (<code>'JEE Main': (180, 4, -1)</code>).</li>
+<li><strong>This is the first place NEET UG is born</strong> (05_JEE_TO_NEET.md §1).</li>
+<li><code>master.py</code>: exam › mock type › mock, with five states (Draft, Live, Scheduled, Off, Library).</li>
+<li><code>written.py</code>: a mock written by hand, one question at a time or a pasted paper split into questions.</li>
+<li><code>library.py</code>: tests taken away from students, every old score kept.</li>
+<li><code>live_window.py</code>: a live exam's starts stay open 15 minutes; every starter keeps the full time.</li>
+<li>Screens: <code>features/admin/master/*</code>, <code>features/admin/AdminLibrary.js</code>.</li>
+</ul>
+<h3>2.3 Content in: PDF Engine 2.0 (the owner uploads everything)</h3>
+<ol>
+<li>The owner uploads a PDF (book of mocks, chapter-wise book, PYQ, High Chance list, Score 200 bank) in 6 MB sha-checked parts.</li>
+<li>The original is kept privately in Supabase.</li>
+<li><code>book_reader.py</code> / <code>chapter_reader.py</code> find questions, using only where text sits on the page.</li>
+<li><code>book_cutter.py</code> cuts each into five pictures: question, A, B, C, D. <strong>No AI and no guessing:</strong> a cut that fails a check is held with its reason.</li>
+<li>The cut becomes a <strong>Draft</strong> mock. <code>draft_preview.py</code> lets the owner take it like a student.</li>
+<li>Publishing (<code>book_publish.py</code>) builds the paper.</li>
+<li><code>picture_proof.py</code> / <code>picture_hold.py</code> prove every picture exists in storage before students can see it.
+- <strong>Fixing:</strong> "Picture badlo" (<code>book_replace.py</code>) replaces one picture by a crop of a new upload; "Fix" lists (<code>features/admin/master/FixList.js</code>).
+- <strong>Security:</strong> PDFs are opened only inside the sealed worker (<code>sandbox.py</code>, <code>pdf_organiser_worker.py</code>, <code>smart_pdf_worker.py</code>). The worker has no network, no files and no secrets.
+- <strong>Delete for good:</strong> <code>book_delete.py</code> removes an upload that never reached students, including its folder in Supabase.
+- <strong>Guards:</strong> stuck steps are let go (<code>step_guard.py</code>); jobs are durable (<code>jobs.py</code>); the 15-minute cron repairs gaps.</li>
+</ol>
+<h3>2.4 Taking a paper (the exam core)</h3>
+<ul>
+<li><strong>Start:</strong> <code>attempts.py</code>. Live window checked, the paper frozen for this attempt (<code>packs.py</code>: immutable private packs; students only get delivered-question allow-lists).</li>
+<li><strong>Answers:</strong> <code>answers.py</code>. Atomic save with a durable receipt and an attempt sequence; survives reloads and lost networks.</li>
+<li><strong>Time record:</strong> <code>timeline.py</code>. On-screen stretches, answer changes, mark toggles.</li>
+<li><strong>Submit and score:</strong> <code>scoring.py</code>. One exact ledger, frozen. Corrections are new versions (<code>corrections.py</code>). Unknown policies fail closed.</li>
+<li><strong>Pictures:</strong> <code>media.py</code>. Signed, cache-friendly parts, so a CDN serves the exam-start rush. <code>pictures.py</code> adds ETag / 304 / WebP for the app.</li>
+<li><strong>Screens:</strong> <code>features/SetDetail.js</code> (instructions, start), <code>features/Player.js</code> (the player), <code>features/Results.js</code>.</li>
+</ul>
+<h3>2.5 After a paper: results, solutions, analysis</h3>
+<ul>
+<li><strong>Analysis:</strong> <code>analysis_build.py</code> / <code>analysis.py</code>. Pure: the same inputs always give the same analysis; no database, clock or AI inside.</li>
+<li><code>analysis_rules.py</code>: one rulebook for website, app and PDF.</li>
+<li><code>analysis_api.py</code>: one request opens the whole analysis.</li>
+<li><code>class_stats.py</code> (built in a background job): topper, top 10 %, average.</li>
+<li><code>cohorts.py</code>: anonymous peer statistics.</li>
+<li><strong>Report:</strong> <code>analysis_pdf.py</code>, the A4 PDF report and the share image (no question text, no phone).</li>
+<li><strong>Solutions:</strong> <code>mock_solutions.py</code> (saved solutions), <code>manual_solutions.py</code> (the owner's own), <code>one_solution.py</code> ("Sirf mera hal dikhao", Off at first), <code>ai_solutions.py</code> (versioned, never replace the ledger).</li>
+<li>Student automatic AI solving is <strong>paused</strong> (the endpoint answers 410).</li>
+<li><strong>Revision:</strong> <code>misfire.py</code> / <code>misfire_mock.py</code> (every wrong or skipped question; a private timed paper of them).</li>
+<li><strong>Social:</strong> <code>question_reports.py</code> (a student reports a question), <code>reviews.py</code>, <code>Compare.js</code>.</li>
+<li><strong>Real-exam rank context:</strong> <code>historical_rank.py</code> never invents a rank without real mappings.</li>
+</ul>
+<h3>2.6 The All India Test Series (AITS)</h3>
+<ul>
+<li><code>series_admin.py</code>: a series for <strong>any exam</strong>: one paper a day on its own dates and times. Today <code>all-india-jee-2026-27</code>, 50 days from 2026-12-09, open 00:01 to 23:59 IST, last start 20:59.</li>
+<li><code>live_series.py</code>: the student side.</li>
+<li><code>series_board.py</code>: the whole-series leaderboard.</li>
+<li><code>series_streak.py</code>: the streak, <code>/my-days</code> and compare.</li>
+<li><code>series_insights.py</code>: subject trend, accuracy and time, class average and topper per day.</li>
+<li><code>test_pass.py</code>: test accounts take an upcoming day early as a private TEST copy.</li>
+<li><strong>Screens:</strong></li>
+<li><code>features/SeriesPage.js</code> (the hub),</li>
+<li><code>components/series/*</code>: StartSheet (start pop-up), RankTrend, SeriesShare, DayCards, JourneyCard, DayStrip, HubToday, TodayMarks, ScoreTrend, SeriesBoard, SeriesHeader,</li>
+<li><code>features/SeriesAnalysis.js</code>.</li>
+<li><strong>The path <code>/series/all-india-jee</code> is a constant</strong> (<code>SERIES_PATH</code>). NEET gets its own (05 §4).</li>
+</ul>
+<h3>2.7 Practice engines</h3>
+<ul>
+<li><strong>Student Choice:</strong> <code>choice.py</code>, <code>choice_shuffle.py</code>. The student builds a paper from live chapter-wise questions; modes: chapters, random ("Random sawaal"), weightage, Misfire.</li>
+<li><strong>High Chance:</strong> <code>high_chance.py</code> + <code>hc_*.py</code> (16 modules). The owner's ~300 most-repeated-concept questions per subject:</li>
+<li>upload, label reading ("Machine se kaato", free) or AI page reading ("Poori PDF, AI se", paid on press),</li>
+<li>tags sheet, Tag Bank, chapter cleaning, chapter gaps against the official syllabus (<code>hc_syllabus.py</code>),</li>
+<li>chapter-wise switch with three states (Off / test account / all), coverage for the student.</li>
+<li><strong>Score 200</strong> (JeeLive's series banks Bloodline and Wing Fire): <code>t200_*.py</code> (9 modules).</li>
+<li>Bank upload, DNA join by Question ID, double cutting (<code>t200_machine.py</code> checks the reader), original mocks,</li>
+<li>the student's own weightage paper (<code>t200_engine.py</code>, hard rules never relaxed).</li>
+<li><strong>Solution button during a paper:</strong> <code>solution_rules.py</code> (rules only), <code>solution_live.py</code> (doors). JEE Main only today, never AITS.</li>
+<li><strong>Level aur Tags:</strong> <code>levels.py</code>, <code>class_levels.py</code>, <code>question_tags.py</code>. Where a question's level comes from, class 11 / 12 per chapter.</li>
+<li><strong>Chapter time:</strong> <code>chapter_time.py</code>, the minutes per question by subject (JEE: Physics 2.4, Chemistry 1.6, Maths 3.2).</li>
+<li><strong>One question, one record:</strong> <code>question_records.py</code>, <code>question_link.py</code>, <code>question_versions.py</code>, <code>duplicates.py</code>. Where a question was printed, and the locks that prove two copies are one question.</li>
+</ul>
+<h3>2.8 Matched (the engine that matches real exam questions to the database)</h3>
+<p><strong>Purpose:</strong> after a real exam paper, show students which questions they had already practised on the site.</p>
+<ul>
+<li><strong>Old engine (AITS only):</strong> <code>matched_*.py</code>. The owner's tag workbooks, one card per AITS question, real papers in (<code>matched_intake.py</code>), AI reads each question once (<code>matched_ai.py</code>), pairs graded by the server, never by the AI (<code>matched_grade.py</code>), review table (<code>matched_review.py</code>), publish per shift (<code>matched_publish.py</code>).</li>
+<li><strong>New engine (whole database):</strong></li>
+<li><code>exam_pack.py</code> + <code>exam_packs/&lt;exam&gt;.json</code> hold every exam fact the engine needs. <strong><code>neet-ug.json</code> already exists</strong>: Physics, Chemistry, Botany, Zoology; MCQ; 82 NCERT chapters.</li>
+<li>Yaad cards: <code>yaad_*.py</code>, <code>card_*.py</code>. One card per question, across all sections.</li>
+<li>Owner edits (<code>yaad_edit.py</code>), the card Excel (<code>yaad_sheet.py</code>), paid reading only on press (<code>yaad_padhai.py</code>; a 100-card sample first).</li>
+<li>Matching (<code>bank_routes.py</code>, <code>bank_match.py</code>, <code>bank_pick.py</code>) and publication (<code>bank_api.py</code>, <code>bank_view.py</code>, <code>bank_removed.py</code>).</li>
+<li>Other exams' own database (<code>exam_cards.py</code>), "Ek sawaal, do bhasha" joins (<code>card_join.py</code>).</li>
+<li><strong>Defaults:</strong> Matched publication is Off by default. Student exposure needs the owner's switch.</li>
+<li>The full record is in the JeeLive memory: <code>memory/hc900/MATCHED_ENGINE.md</code>.</li>
+</ul>
+<h3>2.9 Growth and the outside world</h3>
+<ul>
+<li><strong>Mission (invite friends):</strong> <code>contacts.py</code>, <code>features/Mission.js</code>. The student's own link is <code>useShareLink</code>.</li>
+<li><strong>Rank, Dream College, Mission counts:</strong> on the <strong>app server</strong>. <code>app_connect.py</code> with <code>JEELIVE_APP_API</code> + <code>APP_SERVER_KEY</code>; <code>dreams.py</code>.</li>
+<li><strong>Rapid Fire:</strong> hosted by the app (<code>rapid_fire_link.py</code>: PKCE, one-use 60-second codes, allow-listed callbacks). Switch Off until the app side is live.</li>
+<li><strong>App-first on Android:</strong> <code>app_first.py</code>. Owner switch, Off.</li>
+<li><strong>Search:</strong></li>
+<li><code>seo_pyq.py</code> (public PYQ pages),</li>
+<li><code>seo_indexnow.py</code> (hourly cron),</li>
+<li><code>guides.py</code> (Guides),</li>
+<li><code>seo_students.py</code> ("Search se students"),</li>
+<li><code>frontend/src/seo/*</code> (pages), <code>frontend/public</code> (robots, static meta).</li>
+<li><strong>Owner's numbers:</strong> <code>ceo.py</code> / <code>ceo_signups.py</code> (CEO dashboard, key <code>CEO_DASHBOARD_KEY</code>), <code>jl_track.py</code> (JLive Command events, <code>JLIVE_TRACKING_SECRET_KEY</code>), <code>activity.py</code> (small usage log).</li>
+</ul>
+<h3>2.10 Operations</h3>
+<ul>
+<li><strong>Storage:</strong> <code>storage_health.py</code> (one record every server shares), <code>storage_move.py</code> (Emergent → Supabase, hash-checked), the storage badge in Super Admin.</li>
+<li><strong>Machine status:</strong> <code>machine.py</code>. Integrity checks: <code>integrity.py</code> (counts only, safe repairs).</li>
+<li><strong>Final check:</strong> <code>final_check.py</code>, the owner's steps before <code>deploy</code>.</li>
+<li><strong>Crons</strong> (<code>.emergent/crons.yml</code>):</li>
+<li><code>tejas-maintenance</code> every 15 minutes (finish expired attempts, recover PDF jobs),</li>
+<li><code>seo-indexnow</code> hourly (live only).</li>
+<li>Both check <code>WEBHOOK_CRON_SECRET</code>.</li>
+<li><strong>Cache:</strong> <code>shared_cache.py</code> (public data only, Upstash Redis, falls back to MongoDB when Redis times out), <code>cache.py</code>, <code>papers.py</code> (per-process paper cache keyed by revision).</li>
+<li><strong>Budgets:</strong> <code>runtime.py</code>, <code>http_limits.py</code>, <code>rate_limits.py</code>, <code>capacity.py</code> (arithmetic, not measured capacity).</li>
+</ul>
+<h2>3. The four flows to understand before changing anything</h2>
+<ol>
+<li><strong>Owner uploads → students see a paper.</strong>
+   - Studio / Super Admin upload (parts) → private original → job → sealed reading → cuts → Draft → preview → publish → picture proof → Live or Scheduled.
+   - Where it lives: <code>book_*.py</code>, <code>master.py</code>, <code>picture_*.py</code>.</li>
+<li><strong>Student takes a paper → result.</strong>
+   - Instructions → start (live window, pack frozen) → player (atomic saves, time record) → submit → frozen ledger → grading job → result → analysis job → analysis / PDF.
+   - Where it lives: <code>attempts.py</code>, <code>answers.py</code>, <code>scoring.py</code>, <code>jobs.py</code>, <code>analysis_*.py</code>.</li>
+<li><strong>A series day.</strong>
+   - Series config → the day's paper (Live within its window) → starts close 15 minutes after opening → results open at once for live attempts → rank joins at 23:59 IST → leaderboard, streak, insights.
+   - Where it lives: <code>series_*.py</code>, <code>live_series.py</code>.</li>
+<li><strong>Matched after a real exam.</strong>
+   - Real paper in → per question: code routes list ≤ 40 database cards → AI shortlist ≤ 15 → two independent AI checks → the server grades → owner review → publish (Off by default).
+   - Where it lives: <code>bank_*.py</code>, <code>matched_*.py</code>.</li>
+</ol>
+<h2>4. Where the look lives</h2>
+<ul>
+<li><strong>Tokens:</strong></li>
+<li><code>frontend/src/app-theme.css</code> (light: <code>:root.light</code>; dark: <code>html.dark</code>; featured dark cards: <code>.feature-dark</code>),</li>
+<li><code>frontend/src/index.css</code> (base shadcn HSL tokens, fonts Figtree / Roboto Mono, spacing, radius).</li>
+<li><strong>Screen sheets:</strong> 44 more CSS files, one per area (<code>jee-hub.css</code>, <code>live-series.css</code>, <code>series-app.css</code>, <code>result-look.css</code>, <code>matched.css</code>, <code>master.css</code>, ...). Many hold hard-coded hex colours. 06_BRAND.md §5 tells how to move them all to tokens.</li>
+<li><strong>Components:</strong> shadcn/ui in <code>frontend/src/components/ui/</code>; icons from <code>lucide-react</code>; toasts from <code>sonner</code>.</li>
+<li><strong>Every interactive element has a <code>data-testid</code>.</strong> The browser walks depend on them; keep them when you restyle.</li>
+</ul>
+<h2>5. How JeeLive proves things (copy the habit)</h2>
+<ul>
+<li><strong>Isolated suites:</strong></li>
+<li><code>backend/tests/*_iso*.py</code> build their own <code>tejas_isolated_*</code> database and never touch real data.</li>
+<li>They run <strong>one at a time</strong> through a lock (<code>/root/p2/solo.sh</code> in JeeLive's machine; recreate it in NeetLive, see 08_SAFETY.md §4).</li>
+<li><strong>Browser walks:</strong></li>
+<li><code>backend/tests/ui_*.py</code> with <code>tests/runners/signin_ui.sh</code> start a disposable bridge server (<code>tests/signin_bridge.py</code>) with a TEST owner and TEST students,</li>
+<li>they route the preview frontend's <code>/api</code> to it, at 340 / 390 / laptop.</li>
+<li><strong>Contract check:</strong> a route without a contract stops the server at start.</li>
+<li><strong>Final check screen:</strong> the owner's last look before <code>deploy</code>.</li>
+<li>Appendix A6 lists every suite with its first line.</li>
+</ul></section><section class="chapter" id="ch-03_super_admin"><h1>03. Super Admin: every screen, what it does, and the NeetLive parity check</h1>
+<p><strong>The owner's rule:</strong> NeetLive's Super Admin is "as powerful as yours, not a bit less in any of the feature or look". This page is the list that makes it checkable. For every screen: the JeeLive picture, what the screen is for, what is on it, and what changes for NEET. The table at the end is ticked at G7 and G8, with a NeetLive picture beside each JeeLive one.</p>
+<p><strong>About the pictures:</strong>
+- They are JeeLive's <strong>preview</strong>, taken on 9 Dec 2026 from a disposable copy of the preview's content, signed in as a TEST owner. No real student is in any picture; phone numbers of the TEST accounts are blurred.
+- <strong>Switch states in the pictures are the preview's state, not a recommendation.</strong> NeetLive starts with every student-exposure switch Off.
+- Counts (222 tests, 3,750 cards...) are the preview's content. NeetLive starts at zero.
+- Pictures are 1440 px wide; long screens are cut at 3,000 px.</p>
+<p><strong>How Super Admin is reached:</strong> staff sign in at <code>/owner-login</code> (email + password); the owner's home is <code>/super-admin</code>. The top block (Super Admin · Master) and its tab row are on every Super Admin screen. Reviewers (Team) see only the Review screens.</p>
+<hr />
+<h2>1. Master (the home of Super Admin)</h2>
+<p><img alt="Super Admin home" src="screens/sa01_home.jpg" /></p>
+<p><code>/super-admin</code> · <code>features/admin/master/MasterHome.js</code></p>
+<p><strong>What it is:</strong> the owner's home. From here every other screen opens.</p>
+<p><strong>On it:</strong>
+- <strong>The tab row:</strong> Library, Students, Team, Student Choice, High chance, Solution button, Matched, Score 200, Level aur Tags, Final check, Guides, and the <strong>Storage badge</strong> (which store pictures go to, with a red dot when something needs a look).
+- <strong>"Aaj" strip:</strong> "20 mock fix karne hain" (mocks that need fixing), "24 Live ke liye taiyaar" (ready to go Live), "0 student report".
+- <strong>Owner switches, each with its own explanation in the owner's Hinglish:</strong>
+  - "Android par App-first" (Off),
+  - "Rapid Fire: ek hi sign-in" (Off until the app team says their half is live),
+  - "Google pages: JEE Main PYQ" with two switches ("Google pages", "PYQ pages"), the count of questions ready, the "Roke gaye sawaal" list, the IndexNow status and an "Abhi bhejo" button,
+  - "Search se students" (new students from Google / Bing in 7 / 30 / 90 days, counts only, never a name or number).
+- <strong>Exam cards</strong> (further down): one card per exam (<code>master-exam-&lt;slug&gt;</code>), and the unplaced content.</p>
+<p><strong>NEET changes:</strong> one exam card, NEET UG. "Google pages: NEET UG PYQ". Everything else the same.</p>
+<hr />
+<h2>2. Exam › mock types</h2>
+<p><img alt="An exam's mock types" src="screens/sa02_exam.jpg" /></p>
+<p><code>/super-admin/exam/&lt;slug&gt;</code> · <code>MasterExam.js</code></p>
+<p><strong>What it is:</strong> the exam's sections (mock types) in the order students see them.</p>
+<p><strong>On it:</strong> the exam's subjects; "Student ki tarah dekho" (see it as a student); "Mock type jodo" (add a type); for each type: its kind, number of mocks, how many Live, minutes, marking; move up / down, settings, hide, "Kholo". A type shows to students only when it has at least one Live mock. "Results" (always shown to students).</p>
+<p>JeeLive's types: PYQ Papers, Mock Tests, Chapter-wise Tests, All India Test Series, 2027 Jan Attempt.</p>
+<p><strong>NEET changes:</strong> NEET UG's subjects (Physics · Chemistry · Botany · Zoology); types PYQ Papers, Mock Tests, Chapter-wise Tests, All India NEET Test Series, NEET 2027 paper. Minutes and marking from <code>EXAM_RULES</code> (180 min, +4 / -1).</p>
+<hr />
+<h2>3. Exam › type › mocks</h2>
+<p><img alt="A mock type's mocks" src="screens/sa03_exam_type.jpg" /></p>
+<p><code>MasterType.js</code></p>
+<p><strong>What it is:</strong> every mock of one type, with its state.</p>
+<p><strong>On it:</strong> "Upload PDF", "Write" (a mock by hand, <code>WriteEditor.js</code>), "Phone preview link"; the path students see ("Website aur App: Home › JEE Main › PYQ Papers"); "Sab chuno" (select all) for bulk actions; for each mock: number, title, year, questions, minutes, its kind (Verified PYQ), warnings (for example "75 sawaal is section mein pehle se hain", a duplicate warning), the Live switch, the <strong>status</strong> menu (Draft, Live, Scheduled, Off, Library) and the eye (preview).</p>
+<p><strong>NEET changes:</strong> titles like "NEET UG PYQ · 2025"; 180 questions per paper; the duplicate warnings work the same.</p>
+<hr />
+<h2>4. Library</h2>
+<p><img alt="Library" src="screens/sa04_library.jpg" /></p>
+<p><code>/super-admin/library</code> · <code>AdminLibrary.js</code>, <code>library.py</code></p>
+<p><strong>What it is:</strong> the recycle bin for tests. Students see nothing here; their old scores stay; one click puts a test back where it was.</p>
+<p><strong>On it:</strong> counts (tests in the Library, student attempts kept, uploads never Live); "Library kaise kaam karti hai" (how it works, in the owner's words), "Fresh start" notes with links; filters by exam and type; search; per group: ZIP download, "Restore all", "Delete all" (only for what never reached students); "Sab ZIP mein download karo".</p>
+<p><strong>NEET changes:</strong> NEET UG only. The same rules.</p>
+<hr />
+<h2>5. Students</h2>
+<p><img alt="Students" src="screens/sa05_students.jpg" /></p>
+<p><code>/super-admin/students</code> · <code>AdminStudents.js</code></p>
+<p><strong>What it is:</strong> registered students' mobile numbers, seen only by the owner. PIN reset, removing a name from leaderboards, closing or opening an account.</p>
+<p><strong>On it:</strong> search by mobile number; per student: "Test account lagao" (a test account is left out of other students' leaderboards, the series rank and the CEO's counts; it still sees itself), "Store review account" (for the Play Store reviewers), "PIN reset", "Naam hatao" (where a display name exists), "Band karo" (close). "Wapas lao" brings back a deleted account inside 30 days.</p>
+<p><strong>NEET changes:</strong> none.</p>
+<hr />
+<h2>6. Team</h2>
+<p><img alt="Team" src="screens/sa06_team.jpg" /></p>
+<p><code>/super-admin/team</code> · <code>AdminTeam.js</code></p>
+<p><strong>What it is:</strong> staff access. A reviewer sees only Review: held mocks, question reports, solution checks. Upload, Live, exams, students and team stay with the owner.</p>
+<p><strong>On it:</strong> reviewers list; "Review access do" (give review access by staff email).</p>
+<p><strong>NEET changes:</strong> none.</p>
+<hr />
+<h2>7. Student Choice</h2>
+<p><img alt="Student Choice" src="screens/sa07_choice.jpg" /></p>
+<p><code>/super-admin/choice</code> · <code>AdminChoice.js</code>, <code>choice.py</code></p>
+<p><strong>What it is:</strong> students build their own paper from the Live chapter-wise questions. With both main switches Off, the website and app work exactly as before.</p>
+<p><strong>On it:</strong> today's and all-time counts (papers, makers, students, chosen questions, random mocks, random questions, started); the switches "Sawaal khud chunna", "Random mock", "Random sawaal (chune chapters se)", "Chapter weightage (Zyada ×2)", "Chapter ki pakki ginti"; limits ("Most questions in a paper", "Top per subject", papers a day: no limit); minutes a question per subject; the sum line ("25 + 25 + 25 = 180 min ..."); Save with its revision; <strong>Misfire Mock</strong> settings below.</p>
+<p><strong>NEET changes:</strong> 4 subjects; most questions in a paper 180; minutes per subject (OWNER DECIDES, 05 §2); the sum line with 4 subjects.</p>
+<hr />
+<h2>8. High chance</h2>
+<p><img alt="High chance" src="screens/sa08_high_chance.jpg" /></p>
+<p><code>/super-admin/high-chance</code> · <code>AdminHighChance.js</code>, <code>high_chance.py</code>, <code>hc_*.py</code></p>
+<p><strong>What it is:</strong> per subject about 300 questions of the most-repeated concepts; a High Chance mock is up to 75 questions and 180 minutes, +4 / -1 / 0; no rank, leaderboard or Dream College meter.</p>
+<p><strong>On it:</strong> counts (today's mocks, all mocks, makers); per subject "khula" switches (Off at start; once open, the box shows on website and app within 2 to 4 minutes; all open = the big button); Save with revision; <strong>Chapter-wise</strong> switch (Off / Sirf test account / Sab students); "AI se PDF padhna" with its daily page limit; per-subject tabs with the list; <strong>"Poori PDF upload"</strong> (up to 100 MB) with two ways: <strong>"Machine se kaato"</strong> (free, instant, by the PHY-001 labels) and <strong>"AI se padho"</strong> (paid, from the AI balance); tags sheet, Tag Bank, chapter gaps, "Theek karo", Refresh.</p>
+<p><strong>NEET changes:</strong> 4 subjects (Physics, Chemistry, Botany, Zoology khula); a NEET High Chance mock size (OWNER DECIDES: JEE's 75 of 75; NEET's natural size is 180, or a shorter practice paper); labels like BOT-001 / ZOO-001 for the machine cut; syllabus gaps against the NMC NEET syllabus.</p>
+<hr />
+<h2>9. Solution button (during a paper)</h2>
+<p><img alt="Solution button" src="screens/sa09_solution.jpg" /></p>
+<p><code>/super-admin/solution</code> · <code>AdminSolution.js</code>, <code>solution_rules.py</code>, <code>solution_live.py</code>, <code>OneSolution.js</code></p>
+<p><strong>What it is:</strong> opening a solution during a paper locks that question's answer, stops the paper's clock, gives 10 minutes per question, and the total time is capped at 5 hours minus the paper time. Never in AITS, live exams or competition papers.</p>
+<p><strong>On it:</strong> counts (today, total); per paper kind Off / Sirf test accounts / Sab students: Chapter-wise tests, Owner ke mocks, PYQ aur 2027 Jan Attempt, Student Choice aur High Chance, Bloodline aur Wing Fire (Score 200), Misfire Mock, Matched papers, Galtiyan dobara, Baaki practice tests; "Save (N badlav)"; "Sabse zyada khule solution"; <strong>"Sirf mera hal dikhao"</strong> (where a question has the owner's own solution, students see only that one; Off at first).</p>
+<p><strong>NEET changes:</strong> "PYQ aur NEET 2027 paper"; Score 200's NEET name. Same rules.</p>
+<hr />
+<h2>10. Score 200</h2>
+<p><img alt="Score 200" src="screens/sa10_score200.jpg" /></p>
+<p><code>/super-admin/score-200</code> · <code>features/admin/score200/*</code>, <code>t200_*.py</code></p>
+<p><strong>What it is:</strong> the owner's series banks. Each series: 1,800 questions, 24 original mocks (75 questions, 180 minutes, +4 / -1 / 0, numerical with minus and 0 too), original mock and the fresh (weightage) paper. No rank and no Dream Meter yet.</p>
+<p><strong>On it:</strong> the two series tabs ("Bloodline · Push to 160", "Wing Fire · Fly to 200"); counts (bank version, Live mocks, crop pass, fresh papers, pictures); switches "Series students ko dikhe" and "Fresh paper (weightage) chalu" (Off); three tabs: <strong>PDF aur Dry run</strong> (bank PDF + DNA Excel, "Dry run chalao"), <strong>Mocks aur Crop</strong>, <strong>Recipe aur Samples</strong>.</p>
+<p><strong>NEET changes:</strong> the product's NEET name and the series' names (OWNER DECIDES); NEET bank sizes and mock size (180 questions); MCQ only.</p>
+<hr />
+<h2>11. Level aur Tags</h2>
+<p><img alt="Level aur Tags" src="screens/sa11_levels.jpg" /></p>
+<p><code>/super-admin/levels</code> · <code>features/admin/levels/*</code>, <code>levels.py</code>, <code>class_levels.py</code></p>
+<p><strong>What it is:</strong> every question's level comes from its "home". With a section's switch On, the analysis of that section shows the level from the question's card: Easy, Medium, Hard, Extremely hard. Score, rank, papers and attempts never change; Off brings back the old analysis.</p>
+<p><strong>On it:</strong> the four level bands with counts (Easy 0 to 37, Medium 38 to 50, Hard 51 to 59, Extremely hard 60 to 100); when the Excel was applied (Source A and Source B); the join ("Jod") and its "Aap dekhiye" list; "Chapter ke naam" switch; per section: AITS, Chapter-wise, High chance, Student Choice / Misfire Mock (no switch: follows its source), 2027 Jan Attempt, each with its source and its On / Off and who changed it last; class 11 / 12 per chapter (<code>ClassLevels.js</code>).</p>
+<p><strong>NEET changes:</strong> sections renamed; NEET chapters' class 11 / 12; level bands from <code>neet-ug.json</code> (copied from JEE until NEET data exists).</p>
+<hr />
+<h2>12. Final check</h2>
+<p><img alt="Final check" src="screens/sa12_final_check.jpg" /></p>
+<p><code>/super-admin/final-check</code> · <code>FinalCheck.js</code>, <code>final_check.py</code></p>
+<p><strong>What it is:</strong> the owner's steps before <code>deploy</code>, in order. The page only reads: nothing changes, no AI runs, no secret shows.</p>
+<p><strong>On it:</strong> "N / 10 ho gaye", "Dobara dekho"; each step with its state (Ho gaya, Dekhiye, Baaki), what the server holds now, and "Kholo" to its screen. JeeLive's steps: the Matched upload; the 4-level counts; "Level A vs B" issues; the AITS join; chapter names in AITS analysis; Level aur Tags switches; the TEST account; a TEST paper start to end (the app's part); the steps after each real JEE Main shift; publishing to students.</p>
+<p><strong>NEET changes:</strong> the same steps with NEET names; "after the real NEET paper" instead of "after each shift".</p>
+<hr />
+<h2>13. Guides</h2>
+<p><img alt="Guides" src="screens/sa13_guides.jpg" /></p>
+<p><code>/super-admin/guides</code> · <code>AdminGuides.js</code>, <code>guides.py</code></p>
+<p><strong>What it is:</strong> the owner's articles. Published ones show on the website at <code>/guides</code>; on the next deploy they also go into the no-JavaScript HTML pages and <code>sitemap.xml</code>.</p>
+<p><strong>On it:</strong> published and draft counts; "Articles daalo" (files .md / .txt / .docx, many at once, or paste); "Save karte hi publish karo".</p>
+<p><strong>NEET changes:</strong> "NEET Guides".</p>
+<hr />
+<h2>14. Student reports</h2>
+<p><img alt="Student reports" src="screens/sa14_reports.jpg" /></p>
+<p><code>/super-admin/reports</code> · <code>ReportsPage.js</code>, <code>question_reports.py</code></p>
+<p><strong>What it is:</strong> questions students marked as wrong. Scores change only when the owner corrects a key (a separate, authorised action; a report never changes a key or a mark).</p>
+<p><strong>On it:</strong> "Content health · report priorities"; tabs Open, Reviewing, Reviewed, All; reports grouped by paper version and source; how they're counted (distinct profiles first, repeats across retakes count once).</p>
+<p><strong>NEET changes:</strong> none.</p>
+<hr />
+<h2>15. Fix karne wale mock</h2>
+<p><img alt="Mocks to fix" src="screens/sa15_fix.jpg" /></p>
+<p><code>/super-admin/fix</code> · <code>FixList.js</code>, <code>FixMock.js</code></p>
+<p><strong>What it is:</strong> mocks where some answers must be matched by eye against the source picture. No AI.</p>
+<p><strong>On it:</strong> tabs "Fix karna hai" and "Live ke liye taiyaar"; for each mock: exam › type, what needs checking ("8+ check karne hain"), the first problem ("Page 5: Q1: crop boundary crosses text or a diagram; adjust the hissa") and "Fix".</p>
+<p><strong>NEET changes:</strong> none (the problems are about cuts, not the exam).</p>
+<hr />
+<h2>16. Matched (the engine), twelve tabs</h2>
+<p><code>/super-admin/matched?tab=&lt;tab&gt;</code> · <code>features/admin/matched/*</code>, <code>matched_*.py</code>, <code>bank_*.py</code>, <code>yaad_*.py</code>, <code>exam_cards.py</code>, <code>card_join.py</code>. The full record of how it works: JeeLive's <code>memory/hc900/MATCHED_ENGINE.md</code>.</p>
+<p>The top of the Matched screen (above the tabs) shows the summary: the cards' four levels and the state of each step.</p>
+<h3>Upload</h3>
+<p><img alt="Matched › Upload" src="screens/sm01_matched_upload.jpg" /></p>
+<p>Source A workbook (tags), Source B workbook (tag cards), Engine Pack (.zip), Question Atlas PDF, Tag Cards PDF, each with its limit, the file kept ("Rakhi gayi") and "Nayi file"; <strong>"Dry runs aur imports"</strong>: each source's dry run (ready, waiting for paper, review, rejected; new, changed, same) and "Lagao" to apply.</p>
+<h3>50 Mocks</h3>
+<p><img alt="Matched › 50 Mocks" src="screens/sm02_matched_mocks.jpg" /></p>
+<p>The bar (default 60 %): each mock needs its aim of pairs (45, at least 40); fewer lowers only that mock's bar by 10 (50, 40, 30, 20 %), never below 20; no pair's % ever changes. Each mock's card: pairs of 75, its state, its bar, the AI checks. "Excel report".</p>
+<h3>Jaanch (check)</h3>
+<p><img alt="Matched › Jaanch" src="screens/sm03_matched_review.jpg" /></p>
+<p>Every pair, highest % first; filters (mocks, shifts, subjects, % from-to, pairs, "Bina jodi wale real sawaal"); "60% se upar sab pass"; a removed ("Hatao") pair is never counted; "Khud jodo" (join by hand by AITS id; AI checks it once).</p>
+<h3>Cards</h3>
+<p><img alt="Matched › Cards" src="screens/sm04_matched_cards.jpg" /></p>
+<p>Every card: AITS id, subject, chapter · topic, difficulty, level, website state, AI state; filters and search; "Do Excel, alag chapter" (where the two workbooks disagree); "Sheet (CSV) utaaro".</p>
+<h3>Real papers</h3>
+<p><img alt="Matched › Real papers" src="screens/sm05_matched_papers.jpg" /></p>
+<p>The real papers of the year's attempt (arrive by themselves when a Master paper is made Live, Scheduled or Off); "2025 aur 2026 ke PYQ: hamara database"; <strong>"Ek paper padho (trial)"</strong>: AI reads one paper (question, options, solution, chapter), with its price shown first (about $0.12 and 20 seconds a question; about $9 and 30 minutes for 75); it stops itself after 3 bad answers in a row.</p>
+<h3>Students tak (to students)</h3>
+<p><img alt="Matched › Students tak" src="screens/sm06_matched_students.jpg" /></p>
+<p>Students see only what the owner publishes here: passed pairs, above the bar, and only AITS days whose result is out. "Wapas lo" hides; nothing is deleted. "Home ka card" (auto); shifts; <strong>Matched mock</strong> ("Mock banao": up to 75 questions, 25 a subject, each question once).</p>
+<h3>Yaad (the whole database's cards)</h3>
+<p><img alt="Matched › Yaad" src="screens/sm07_matched_yaad.jpg" /></p>
+<p>"Padhai chalao" (paid reading), "Taaza karo"; per section (AITS, PYQ, High Chance, Chapter-wise, Bloodline, Wing Fire, Mocks) cards read; today's AI calls; per shift min / max matches (38, 51) and Yaad's daily AI calls (600); <strong>"Card ke khaane"</strong> (the pack, <code>Card banao (bina paisa)</code>: fills cards with no AI), the table of empty fields per section, where tags / level / chapter come from; <strong>"Database ki padhai · paisa lagta hai, sirf aapke kehne par"</strong>: the reader model and price per card, the daily limit, <strong>"100 ka namoona padho"</strong> (the sample first). Below: the card list, edit and undo, the Excel round-trip, "Ek sawaal, do bhasha" joins.</p>
+<h3>Poora database (whole database)</h3>
+<p><img alt="Matched › Poora database" src="screens/sm08_matched_bank.jpg" /></p>
+<p>"Naya Matched students ko: Off / On karo": with Off nothing new reaches students by itself; the owner can still publish each shift. "Hataye hue dekho": every removed match and paper with its undo.</p>
+<h3>January din (the real paper's day)</h3>
+<p><img alt="Matched › January din" src="screens/sm09_matched_january.jpg" /></p>
+<p>Before the session: three things (Yaad fully read, Yaad running, PYQs in the database); then the four steps of each shift's day (upload the real paper, matching runs itself, five checks in Jaanch, publish in Students tak), each with "Kholo"; the real paper's live counts. It only reads; no AI and no switch runs from here.</p>
+<h3>Exams</h3>
+<p><img alt="Matched › Exams" src="screens/sm10_matched_exams.jpg" /></p>
+<p>Each exam's own pack and own database ("an exam's question never meets another exam's"): subjects, question kinds, shifts, sections, level bands, card fields (10 tags, 21 scores), chapters; its own cards, the website's tests counted; "Card banao" (no AI, no money). <strong>NEET UG is already here:</strong> pack v1, Physics · Chemistry · Botany · Zoology, MCQ, single shift, 82 chapters (Physics 29, Chemistry 21, Botany 17, Zoology 15). Its reading is paused until the owner starts it.</p>
+<h3>Issues</h3>
+<p><img alt="Matched › Issues" src="screens/sm11_matched_issues.jpg" /></p>
+<p>Every open issue (for example "Printed book mein do options aadhe kate hain"), its kind and state, a note, and "Sahi hai", "Vivaad", "Theek ho gaya".</p>
+<h3>Settings</h3>
+<p><img alt="Matched › Settings" src="screens/sm12_matched_settings.jpg" /></p>
+<p>"Har mock mein kitne match": Bar (%), Aim per mock, minimum, Matched's own daily AI calls (separate from students' AI); switches "AI apne aap padhe", "Kam wale mock ki extra jaanch" (paid), "Doosra AI checker (Claude)" (paid; two companies' models must agree, or it goes to Issues); the AI's state and "AI chalao".</p>
+<p><strong>NEET changes for Matched:</strong>
+- "January din" → the NEET paper's day (one paper, no shifts).
+- 50 Mocks → the NEET series' mocks; per-mock aim with 180 questions (OWNER DECIDES the aim: JEE's 45 of 75 is 60 %; the same 60 % of 180 is 108).
+- Students tak: Matched mock up to 180 questions, 45 a subject.
+- Real papers: the NEET paper (memory-based first, NTA's later) instead of shift papers.
+- The packs: NEET UG becomes the main exam; JEE Main and BITSAT are not seeded.</p>
+<hr />
+<h2>17. Screens not pictured here (open them in the code)</h2>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Where</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF Engine upload, pages and cuts</td>
+<td>Master › type › "Upload PDF"; <code>features/StudioImport.js</code>, <code>features/ChapterBookStudio.js</code>, <code>features/BookPublishing.js</code>, <code>components/studio/*</code>, <code>book_*.py</code></td>
+<td>Upload in 6 MB parts; each page; each cut with its reason; "Picture badlo"</td>
+</tr>
+<tr>
+<td>Chapter split</td>
+<td><code>master/ChapterSplit.js</code></td>
+<td>Split a chapter-wise PDF into chapters, rename, subjects, starts</td>
+</tr>
+<tr>
+<td>Write a mock</td>
+<td><code>master/WriteEditor.js</code>, <code>written.py</code></td>
+<td>Questions one by one or a pasted paper split into questions</td>
+</tr>
+<tr>
+<td>Draft preview</td>
+<td><code>draft_preview.py</code></td>
+<td>Take a Draft like a student</td>
+</tr>
+<tr>
+<td>Series admin</td>
+<td>Master › exam › All India Test Series; <code>series_admin.py</code></td>
+<td>Days, dates, open and last start times, the Home banner</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>the badge; <code>storage_health.py</code>, <code>storage_move.py</code></td>
+<td>Where pictures go, stuck moves, the move to Supabase</td>
+</tr>
+<tr>
+<td>Machine and integrity</td>
+<td><code>machine.py</code>, <code>integrity.py</code></td>
+<td>Failed work, stuck uploads, counts-only checks and safe repairs</td>
+</tr>
+<tr>
+<td>Removed matches</td>
+<td>Matched › Poora database › "Hataye hue dekho"; <code>BankRemoved.js</code></td>
+<td>Every removed match and paper, with undo</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>18. The parity table (tick at G7 and G8)</h2>
+<p>Each line: the NeetLive screen exists, has every control in this page, shows the same states, its switches start where JeeLive's start, its test passes, and a NeetLive picture is beside JeeLive's.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Screen</th>
+<th>Exists</th>
+<th>Controls</th>
+<th>States</th>
+<th>Switches start Off</th>
+<th>Test</th>
+<th>Picture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Master home</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Exam › mock types</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Exam › type › mocks</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Library</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Students</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Team</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Student Choice</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>8</td>
+<td>High chance</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Solution button</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Score 200 (NEET name)</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Level aur Tags</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Final check</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Guides</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Student reports</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Fix karne wale mock</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Matched › Upload</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Matched › 50 Mocks</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Matched › Jaanch</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Matched › Cards</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Matched › Real papers</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Matched › Students tak</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Matched › Yaad</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Matched › Poora database</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Matched › January din (NEET day)</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Matched › Exams</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Matched › Issues</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Matched › Settings</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>28</td>
+<td>PDF Engine upload, pages, cuts</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Chapter split</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Write a mock</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Draft preview</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Series admin</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Storage badge and moves</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Machine and integrity</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Removed matches</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>n/a</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table></section><section class="chapter" id="ch-04_student_side"><h1>04. The student side: website and phone, screen by screen</h1>
+<p>Students reach NeetLive on the website (340 px phones to laptops) and in the Android app. The app shows the same papers, attempts and results through the same API (09). This page shows each JeeLive student screen and what changes for NEET.</p>
+<p><strong>About the pictures:</strong> JeeLive's preview on 9 Dec 2026, a disposable copy of the preview's content, signed in as a TEST student (the greeting says "test"). Laptop pictures are 1440 × 900; phone pictures are 390 × 844. Some sections are empty because the TEST student has no history.</p>
+<hr />
+<h2>1. On the phone (390 px)</h2>
+<table>
+<thead>
+<tr>
+<th>Landing</th>
+<th>Home</th>
+<th>All India series</th>
+<th>Exam hub</th>
+<th>Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="screens/ph01_landing.jpg" /></td>
+<td><img alt="" src="screens/ph02_home.jpg" /></td>
+<td><img alt="" src="screens/ph03_aits_hub.jpg" /></td>
+<td><img alt="" src="screens/ph04_exam_hub.jpg" /></td>
+<td><img alt="" src="screens/ph05_rank.jpg" /></td>
+</tr>
+</tbody>
+</table>
+<p>Most students are on phones. <strong>Every gate's walk is at 340 px and 390 px first</strong>, then laptop. Nothing may scroll sideways, every tap target is at least 44 px (<code>--touch-target</code>), and the sticky header never covers content.</p>
+<hr />
+<h2>2. The way in</h2>
+<h3>Landing (signed out)</h3>
+<p><img alt="Landing" src="screens/st01_landing.jpg" /></p>
+<p><code>/</code> · <code>features/Landing.js</code>, <code>features/SeoPage.js</code>, <code>seo/*</code></p>
+<p>The header (logo, Log in, Start free); the series hero ("All India Series · Live now · Day 1 · 50 daily full mocks", the day count, questions, minutes, marking, "Start today's mock"); "Free JEE Main mock tests. Your next big step." and the sections below.</p>
+<p><strong>NEET:</strong> "All India NEET Test Series", "180 questions · 180 minutes · +4 / -1", "Free NEET mock tests." The copy is the owner's (OWNER DECIDES the words; the layout stays).</p>
+<h3>Sign-up, sign-in, PIN</h3>
+<p>Phone + 4-digit PIN (<code>features/Auth.js</code>, <code>components/ChangePin.js</code>, <code>phone.py</code>); the sign-in pop-up when a signed-out visitor presses Start (<code>components/home/SignInPop.js</code>); forgot PIN; delete account (<code>features/DeleteAccount.js</code>). No email, no OTP. <strong>NEET:</strong> unchanged.</p>
+<h3>Guides (public)</h3>
+<p><img alt="Guides" src="screens/st08_guides.jpg" /></p>
+<p><code>/guides</code> · the owner's articles, also served as no-JavaScript HTML for search engines. <strong>NEET:</strong> "NEET Guides".</p>
+<hr />
+<h2>3. Home</h2>
+<p><img alt="Home" src="screens/st10_home.jpg" /></p>
+<p><code>/home</code> · <code>features/Home.js</code>, <code>components/home/*</code></p>
+<p>"good morning, test." and "one focused step today."; <strong>All India Series</strong> card (live day, 50 daily full mocks, 75 questions, 180 minutes, +4 / -1, "9 Dec – 27 Jan · one mock a day", "100% Astra", "Start today's mock"); then practice cards (High Chance, Score 200, Student Choice, Matched when published, Rapid Fire when its switch is On).</p>
+<p><strong>Start on Home opens the series page first</strong> (<code>/series/all-india-jee</code>), and the mock starts from the pop-up there (changed 9 Dec 2026, app and website the same).</p>
+<p><strong>NEET:</strong> the NEET series card (180 questions); the NEET products' names.</p>
+<hr />
+<h2>4. The exam hub and its sections</h2>
+<h3>Exam hub</h3>
+<p><img alt="Exam hub" src="screens/st03_exam_hub.jpg" /></p>
+<p><code>/exams/jee-main</code> · <code>features/JeeMainHub.js</code>, <code>features/ExamHub.js</code>, <code>features/ExamSection.js</code>, <code>jee-hub.css</code></p>
+<p>The exam's page: the High chance banner ("questions based on highly repetitive concepts"), the sections (Mock Tests, Chapter-wise, PYQ Papers, All India series, the year's real paper), Score 200, Student Choice.</p>
+<p><strong>NEET:</strong> <code>/exams/neet-ug</code>. There is only one exam, so <code>/exams</code> (the exam list) goes straight to NEET UG.</p>
+<h3>Mock Tests</h3>
+<p><img alt="Mock Tests" src="screens/st04_mocks.jpg" /></p>
+<p>The type's mocks, filters, each mock's card with its state (new, started, done) and score.</p>
+<h3>Chapter-wise</h3>
+<p><img alt="Chapter-wise" src="screens/st05_chapters.jpg" /></p>
+<p>"Choose a subject", then the chapters, then the chapter's tests. <strong>NEET:</strong> 4 subjects, NEET chapters, the NEET minutes per question.</p>
+<h3>PYQ Papers</h3>
+<p><img alt="PYQ Papers" src="screens/st06_pyq.jpg" /></p>
+<p>"Real papers. Your next attempt." Year filters; each paper (JEE: date and shift). <strong>NEET:</strong> one paper a year: "NEET UG 2025", "NEET UG 2024", ...</p>
+<h3>The year's real paper</h3>
+<p><img alt="2027 Jan Attempt" src="screens/st23_jan_2027.jpg" /></p>
+<p><code>/exams/jee-main/jan-2027</code> · "2027 JEE Main · Jan Attempt": the real papers shift by shift as they arrive. <strong>NEET:</strong> "NEET 2027 paper", one paper after the exam day.</p>
+<hr />
+<h2>5. Taking a paper</h2>
+<h3>Instructions</h3>
+<p><img alt="Instructions" src="screens/st30_test_instructions.jpg" /></p>
+<p><code>/sets/&lt;id&gt;</code> · <code>features/SetDetail.js</code></p>
+<p>Breadcrumb back; the paper's kind ("JEE Main · Independent practice"); title; "Save for later"; questions, minutes, maximum marks; marking (+4 correct, -1 incorrect, 0 unanswered); "How it works" (press Start test; read 6 quick rules for 60 seconds while the whole paper loads; press Begin now, or wait: the clock starts only then); <strong>Start test</strong> (<code>set-preflight-start-button</code>).</p>
+<h3>Get ready</h3>
+<p><img alt="Get ready" src="screens/st31_get_ready.jpg" /></p>
+<p>The countdown screen (<code>get-ready-screen</code>): the rules, the paper loading with its percent (<code>get-ready-load-percent</code>), "Begin now" (<code>get-ready-begin</code>). The clock starts only when the student begins.</p>
+<h3>The player</h3>
+<p><img alt="The player" src="screens/st32_player.jpg" /></p>
+<p><code>features/Player.js</code></p>
+<ul>
+<li>Top bar: the paper's name, "Original source pages", the timer.</li>
+<li>"Leave test", "All responses saved", "3 / 30 saved answers".</li>
+<li>Question palette with the legend: Not visited, Visited · blank, Answered, For review, Answered + review, Pending save; <strong>Review &amp; submit</strong>.</li>
+<li>The question and its four options (pictures from the PDF cut, or text), "Clear response", "Report as wrong", "Add confidence (optional)", Previous / Next.</li>
+<li>Keyboard: arrows move, A to D answer, M marks for review.</li>
+<li>"Free navigation · original order preserved · skipped questions receive 0 marks."</li>
+</ul>
+<p><strong>NEET:</strong> 180 questions in four subject parts (the palette grouped by subject, so a phone scrolls one part at a time); every question MCQ, so the numerical answer box never shows. <strong>Prove on 340 px</strong> that the 180-question palette fits and stays usable.</p>
+<h3>Result</h3>
+<p><img alt="Result" src="screens/st33_results.jpg" /></p>
+<p><code>features/Results.js</code></p>
+<p>Back; "JEE Main · Completed practice"; title; <strong>"Your submitted answers are sealed. Review notes won't change your score."</strong>; "Revise in Rapid Fire"; the score card (score / maximum, the percent, "not a percentile", the marking line); Correct, Incorrect, Skipped with their notes; tabs <strong>Analysis, Progress, Confidence, Rank, Solutions</strong>; "Aapka Analysis taiyaar hai" with "Analysis dekho"; the <strong>submission receipt</strong> (id, time, "Submitted by you", content version). Grading can be pending for a moment (<code>results-grading-pending</code>).</p>
+<p><img alt="Result, full page" src="screens/st34_results_full.jpg" /></p>
+<p><strong>NEET:</strong> score out of 720; the subject split in four; Rank tab = NEET rank tools when the app server has them.</p>
+<h3>Analysis, solutions, report</h3>
+<ul>
+<li>Analysis by subject and chapter, accuracy and time, class average and topper, weak spots, the three next steps (<code>analysis_*.py</code>, <code>components/analysis/*</code>).</li>
+<li>Solutions: the owner's own solution first ("Sirf mera hal dikhao"), then saved ones.</li>
+<li>The A4 PDF report and the share picture (<code>analysis_pdf.py</code>).</li>
+<li>Misfire (every wrong or skipped question) and the Misfire Mock; Compare with a friend.</li>
+</ul>
+<hr />
+<h2>6. The All India series</h2>
+<h3>Series hub</h3>
+<p><img alt="Series hub" src="screens/st11_aits_hub.jpg" /></p>
+<p><code>/series/all-india-jee</code> · <code>features/SeriesPage.js</code>, <code>components/series/*</code></p>
+<p>"50 days · full syllabus"; "All India Series"; "100% Astra · Score 200+ · Created by Astra"; the streak card (days done of 50, current streak, best, skipped, milestones 7d, 15d, 30d, 45d, 50d), <strong>Today's marks: Start</strong> and <strong>Analysis</strong>; "Today": "Live 12:01 AM – 11:59 PM IST", "Aaj ka paper ready hai"; the day cards (Day 1 · Live today · Mock 1 · 75 Q · 180 min · +4 / -1); the start pop-up (StartSheet); the leaderboard, rank journey, insights, share.</p>
+<h3>Series analysis</h3>
+<p><img alt="Series analysis" src="screens/st12_aits_analysis.jpg" /></p>
+<p><code>/series/all-india-jee/analysis</code>: subject trends, accuracy and time across days, class average and topper per day (empty here: the TEST student has no attempt).</p>
+<p><strong>NEET:</strong> <code>/series/all-india-neet</code>; "All India NEET Test Series"; 180 Q; the owner's days and dates.</p>
+<hr />
+<h2>7. Practice products</h2>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Picture</th>
+<th>What</th>
+<th>NEET</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High Chance</td>
+<td><img alt="" src="screens/st14_high_chance.jpg" /></td>
+<td>the subject boxes that the owner opened; build a mock; coverage</td>
+<td>4 subjects</td>
+</tr>
+<tr>
+<td>Score 200</td>
+<td><img alt="" src="screens/st15_score200.jpg" /></td>
+<td>the series (Bloodline, Wing Fire), their mocks, the fresh paper</td>
+<td>NEET product name (OWNER DECIDES)</td>
+</tr>
+<tr>
+<td>Matched</td>
+<td><img alt="" src="screens/st16_matched.jpg" /></td>
+<td>which real-paper questions the student had practised</td>
+<td>the NEET paper</td>
+</tr>
+<tr>
+<td>Student Choice</td>
+<td><img alt="" src="screens/st20_choice.jpg" /></td>
+<td>"Apna paper, apni marzi": choose chapters and questions; result, analysis and solutions like any paper</td>
+<td>4 subjects, up to 180 questions</td>
+</tr>
+<tr>
+<td>Competitions</td>
+<td><img alt="" src="screens/st22_competitions.jpg" /></td>
+<td>"One paper. A shared challenge."</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Rank, Mission, My Tests</h2>
+<h3>Rank</h3>
+<p><img alt="Rank" src="screens/st13_rank.jpg" /></p>
+<p><code>/rank</code> · from the app server (09 §2). JeeLive: "Rank &amp; college predictor" (JoSAA, CSAB, JAC Delhi, BITSAT, COMEDK, JEE Advanced, WBJEE, 2026 cut-offs); "Add details"; Rank predictor, Cut off, Target marks, College predictor, College compare, Dream college, JEE Adv · WBJEE.</p>
+<p><strong>NEET:</strong> "NEET rank &amp; college predictor": marks → All India Rank; MCC (All India Quota) and state counselling; MBBS, BDS, AYUSH; Dream college. Built by the app team from official data only.</p>
+<h3>Mission</h3>
+<p><img alt="Mission" src="screens/st17_mission.jpg" /></p>
+<p><code>/mission</code> · "Ek share, kisi ki free taiyari": the owner's story card, "Please share karo" (WhatsApp, other apps), "Poori baat" (100% free, PYQ DNA, target, Rapid Fire, Rank + College predictor, more coming). The share link is the student's own.</p>
+<p><strong>NEET:</strong> the owner's NEET story and points (OWNER DECIDES the words).</p>
+<h3>My Tests</h3>
+<p><img alt="My Tests" src="screens/st18_my_tests.jpg" /></p>
+<p><code>/my-tests</code>: saved papers, history, filters by kind, Saved drafts.</p>
+<hr />
+<h2>9. The student-side checklist (tick at G5 to G7)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Screen</th>
+<th>340 px</th>
+<th>390 px</th>
+<th>Laptop</th>
+<th>Dark</th>
+<th>No JEE word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Landing</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sign-up / sign-in / PIN / delete</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Home</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>4</td>
+<td>NEET UG hub</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Mock Tests</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Chapter-wise</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>7</td>
+<td>PYQ Papers</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>8</td>
+<td>NEET 2027 paper</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Instructions, get ready</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Player (180 questions)</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Result</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Analysis, solutions, PDF, share</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Misfire, Misfire Mock, Compare</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Series hub, start pop-up, leaderboard</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Series analysis</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>16</td>
+<td>High Chance</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Score 200 (NEET name)</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Matched</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Student Choice</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Competitions</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Rank</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Mission</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>23</td>
+<td>My Tests, Saved drafts</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Profile</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Guides, Contact, Privacy, Accessibility</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table></section><section class="chapter" id="ch-05_jee_to_neet"><h1>05. From JEE to NEET: every fact the machine holds, and its NEET answer</h1>
+<p>The machine is exam-generic in most places. The exam's facts live in data: the exam catalogue, section records, series records, exam packs. Some JEE facts are still written in code. This page lists both, and gives the NEET answer for each.</p>
+<p>Marks used below:
+- <strong>CHECK THE YEAR'S BULLETIN:</strong> true for NEET UG 2026 (NTA information bulletin, Feb 2026). Check against the bulletin of the year you build for.
+- <strong>OWNER DECIDES:</strong> a product choice. The proposed default is given, and the owner confirms it.</p>
+<p>Appendix A1 lists every file holding a JEE word.</p>
+<h2>1. The exam itself</h2>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>JeeLive (JEE Main)</th>
+<th>NeetLive (NEET UG)</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name, slug, short</td>
+<td>JEE Main, <code>jee-main</code>, JEE</td>
+<td><strong>NEET UG, <code>neet-ug</code>, NEET</strong></td>
+<td><code>structure.py</code> <code>BUILTIN</code>; <code>tejas_catalog_exams</code></td>
+</tr>
+<tr>
+<td>Subjects</td>
+<td>Physics, Chemistry, Mathematics</td>
+<td><strong>Physics, Chemistry, Botany, Zoology</strong>. Biology = Botany + Zoology, shown as a total where a student expects "Biology"</td>
+<td><code>BUILTIN</code>, <code>exam_packs/neet-ug.json</code></td>
+</tr>
+<tr>
+<td>Paper</td>
+<td>75 questions (25 a subject: 20 MCQ + 5 numerical)</td>
+<td><strong>180 questions, all compulsory: Physics 45, Chemistry 45, Botany 45, Zoology 45</strong> (CHECK THE YEAR'S BULLETIN; 2026: 180 questions, 720 marks)</td>
+<td>mock records; <code>structure.py</code></td>
+</tr>
+<tr>
+<td>Time</td>
+<td>180 minutes</td>
+<td><strong>180 minutes</strong> (2026: 2:00 to 5:00 PM; CHECK THE YEAR'S BULLETIN)</td>
+<td><code>EXAM_RULES</code></td>
+</tr>
+<tr>
+<td>Marking</td>
+<td>+4 / -1 / 0</td>
+<td><strong>+4 / -1 / 0</strong></td>
+<td><code>EXAM_RULES = {'JEE Main': (180, 4, -1)}</code> → add <code>'NEET UG': (180, 4, -1)</code></td>
+</tr>
+<tr>
+<td>Question types</td>
+<td>MCQ (4 options, single correct) + numerical (integer answer)</td>
+<td><strong>MCQ only</strong> (4 options, single correct). The numerical path stays in code but never shows</td>
+<td>player, <code>scoring.py</code>, analysis; A1 "numerical"</td>
+</tr>
+<tr>
+<td>Dropped question</td>
+<td>Owner sets disposition</td>
+<td>NTA 2026: a dropped question gives <strong>+4 to every candidate who appeared</strong>. That is the existing disposition <strong><code>bonus_all</code></strong>. Do not use <code>dropped</code>: in this code it removes the question from the maximum</td>
+<td><code>scoring.py</code> dispositions</td>
+</tr>
+<tr>
+<td>More than one correct option</td>
+<td><code>multiple_accepted</code></td>
+<td><strong>+4 to anyone who marked any correct option</strong> = <code>multiple_accepted</code> with <code>accepted_answers</code>. If all four are correct, the 2026 rule gives +4 to all who attempted it: also <code>multiple_accepted</code> with all four keys</td>
+<td><code>scoring.py</code></td>
+</tr>
+<tr>
+<td>Shifts</td>
+<td>Many shifts a session (CBT)</td>
+<td><strong>One paper, one day, pen and paper (OMR).</strong> No shifts, no normalisation</td>
+<td>A1 "shift"; Matched; attempt papers</td>
+</tr>
+<tr>
+<td>Score shown</td>
+<td>Marks and NTA percentile per shift</td>
+<td><strong>Marks out of 720 and All India Rank.</strong> Percentile only as NTA prints it in results (qualifying percentile: 50th for General, CHECK THE YEAR'S BULLETIN)</td>
+<td>Rank, analysis copy; A1 "percentile"</td>
+</tr>
+<tr>
+<td>Admissions words</td>
+<td>IIT, NIT, IIIT, JoSAA</td>
+<td><strong>MBBS, BDS, AYUSH; MCC (All India Quota) and state counselling</strong></td>
+<td>Rank / Dream college (app server), copy</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Sections of the exam hub</h2>
+<table>
+<thead>
+<tr>
+<th>JeeLive section (<code>tejas_catalog_sections</code>)</th>
+<th>NeetLive</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jee-main:pyq</code> PYQ Papers ("Choose an exam date and shift")</td>
+<td><code>neet-ug:pyq</code> PYQ Papers, <strong>one paper a year</strong>. Description: "Choose a year. Start the full paper or revisit your results."</td>
+<td>The section description says "shift": change the default in <code>SECTION_DEFAULTS</code></td>
+</tr>
+<tr>
+<td><code>jee-main:mocks</code> Mock Tests</td>
+<td><code>neet-ug:mocks</code> Mock Tests</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>jee-main:chapters</code> Chapter-wise Tests</td>
+<td><code>neet-ug:chapters</code></td>
+<td><code>chapter_time.py</code>: JEE minutes per question (Physics 2.4, Chemistry 1.6, Maths 3.2). NEET pace is 1 minute a question across the paper. <strong>OWNER DECIDES</strong> per-subject minutes; proposal: Physics 1.4, Chemistry 1.0, Botany 0.8, Zoology 0.8</td>
+</tr>
+<tr>
+<td><code>jee-main:aits</code> All India Test Series</td>
+<td><code>neet-ug:aits</code> "All India NEET Test Series"</td>
+<td>§4</td>
+</tr>
+<tr>
+<td><code>jee-main:jan-2027</code> "2027 Jan Attempt" (real papers shift by shift, <code>attempt_papers.py</code>, <code>shift_papers.py</code>)</td>
+<td><strong><code>neet-ug:neet-2027</code>, "NEET 2027 paper"</strong>: the real paper, one, after the exam day (May, CHECK THE YEAR'S BULLETIN)</td>
+<td>One paper instead of many. The machine handles one paper as a list of one. Matched works on it the same way</td>
+</tr>
+<tr>
+<td>BITSAT, COMEDK exams and hubs (<code>BitsatHub.js</code>, <code>bitsat_branches.py</code>, <code>mock_books.py</code>, <code>mock_parser.py</code>)</td>
+<td><strong>Not on NeetLive.</strong> Remove them from <code>BUILTIN</code>, so they are never seeded, and from every student path. Keep the code until NeetLive is stable</td>
+<td>Don't delete files in the first gates: the machine is shared with JeeLive (10_KEEPING_IN_STEP.md)</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Chapters (the syllabus)</h2>
+<ul>
+<li>NEET's chapter list is in <code>backend/tejas/exam_packs/neet-ug.json</code>: 82 NCERT Class 11 and 12 chapters as families with topics.</li>
+<li>Physics 29, Chemistry 21, Botany 17, Zoology 15. That count includes Experimental Skills and Principles Related to Practical Chemistry, which the NMC syllabus lists.</li>
+<li>Removed from NCERT, and so not in the list: Transport in Plants, Mineral Nutrition, Digestion and Absorption.</li>
+<li><strong>CHECK THE YEAR'S BULLETIN:</strong> NEET follows the NMC syllabus of the year.</li>
+<li><strong>Class 11 / 12 per chapter:</strong> JeeLive keeps it in <code>chapter_name.CLASS</code> (the app's list) and lets the owner change it in Level aur Tags. Give NEET's chapters their class there.</li>
+<li><strong>High Chance chapter gaps</strong> (<code>hc_syllabus.py</code>) hold the official JEE Main 2026 syllabus units. Replace them with the NMC NEET UG syllabus units. Keep the rule that a copy of the source PDF is stored with the code's memory.</li>
+<li><strong>Chapter names in analysis</strong> (<code>chapter_name.py</code>): JEE rules for chapter numbers. Same rule for NEET; check the names the owner's PDFs print.</li>
+</ul>
+<h2>4. The All India series</h2>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>JeeLive</th>
+<th>NeetLive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Series id</td>
+<td><code>all-india-jee-2026-27</code></td>
+<td><strong><code>all-india-neet-2026-27</code></strong> (or the season the owner opens)</td>
+</tr>
+<tr>
+<td>Path</td>
+<td><code>/series/all-india-jee</code> (constant <code>SERIES_PATH</code>), API <code>/api/series/all-india-jee/*</code></td>
+<td><strong><code>/series/all-india-neet</code></strong>, API <code>/api/series/all-india-neet/*</code>. Change every constant and route; A1 "all-india-jee" lists 19 files</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>"All India JEE Mains Test Series"</td>
+<td><strong>"All India NEET Test Series"</strong></td>
+</tr>
+<tr>
+<td>Days, dates, window</td>
+<td>50 days from 2026-12-09, 00:01 to 23:59 IST, last start 20:59</td>
+<td><strong>OWNER DECIDES</strong> (record in <code>tejas_series</code>; Super Admin sets it)</td>
+</tr>
+<tr>
+<td>Paper</td>
+<td>75 questions, 180 minutes</td>
+<td><strong>180 questions, 180 minutes</strong></td>
+</tr>
+<tr>
+<td>Home banner</td>
+<td>"only JEE Main has the Home banner" (<code>series_admin.py</code>)</td>
+<td><strong>NEET UG has the Home banner</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>5. Products with JEE names</h2>
+<table>
+<thead>
+<tr>
+<th>JeeLive product</th>
+<th>Mechanism (keep 100 %)</th>
+<th>NeetLive name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High Chance 900 ("~300 questions a subject", the Super Admin's own words)</td>
+<td><code>high_chance.py</code>, <code>hc_*.py</code></td>
+<td><strong>High Chance</strong> (OWNER DECIDES the number: 4 subjects instead of 3)</td>
+</tr>
+<tr>
+<td>Score 200 (Bloodline, Wing Fire series banks)</td>
+<td><code>t200_*.py</code></td>
+<td><strong>OWNER DECIDES</strong> (a NEET target such as "Score 650"). The bank DNA formats (Wing Fire text, Bloodline workbook) are the owner's own; NEET banks come in the same formats</td>
+</tr>
+<tr>
+<td>Matched (AITS ↔ JEE Main real paper)</td>
+<td><code>bank_*.py</code>, <code>matched_*.py</code>, <code>exam_pack.py</code></td>
+<td><strong>Matched</strong>: AITS / database ↔ the real NEET paper. One paper a year: "January din" becomes the NEET paper day</td>
+</tr>
+<tr>
+<td>2027 Jan Attempt</td>
+<td><code>attempt_papers.py</code>, <code>shift_papers.py</code></td>
+<td>"NEET 2027 paper" (one paper)</td>
+</tr>
+<tr>
+<td>Rapid Fire (app arena, PCM)</td>
+<td><code>rapid_fire_link.py</code> (website half)</td>
+<td>Rapid Fire for PCB, if the app team builds it. Keep Off</td>
+</tr>
+<tr>
+<td>JEE Guides</td>
+<td><code>guides.py</code></td>
+<td><strong>NEET Guides</strong></td>
+</tr>
+<tr>
+<td>Rank &amp; college predictor</td>
+<td>app server via <code>app_connect.py</code></td>
+<td>NEET rank (marks → AIR) and college tools on NeetLive's app server (09_APP_AND_SYNC.md)</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Words on screens</h2>
+<p>All student-facing copy is checked by a search. Appendix A1 gives every file and count:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Count today</th>
+<th>NeetLive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JeeLive / JEELIVE / jeelive</td>
+<td>113 files</td>
+<td>NeetLive / NEETLIVE / neetlive.ai</td>
+</tr>
+<tr>
+<td>JEE</td>
+<td>201 files</td>
+<td>NEET (UG)</td>
+</tr>
+<tr>
+<td>jee-main</td>
+<td>95 files</td>
+<td>neet-ug</td>
+</tr>
+<tr>
+<td>Mathematics / Maths</td>
+<td>184 files</td>
+<td>Botany / Zoology (Biology)</td>
+</tr>
+<tr>
+<td>numerical / integer</td>
+<td>141 files</td>
+<td>none on screens</td>
+</tr>
+<tr>
+<td>percentile</td>
+<td>48 files</td>
+<td>rank and marks</td>
+</tr>
+<tr>
+<td>NTA / shift</td>
+<td>97 files</td>
+<td>keep NTA; no shift</td>
+</tr>
+<tr>
+<td>IIT / NIT / JoSAA</td>
+<td>11 files</td>
+<td>MBBS / MCC</td>
+</tr>
+<tr>
+<td>BITSAT</td>
+<td>106 files</td>
+<td>removed from paths</td>
+</tr>
+</tbody>
+</table>
+<p>Rules for this search:
+- A count includes code, comments and data. Read each line; replace words on screens and in data, not variable names that are pure logic.
+- <strong>The Hinglish voice of the owner's screens stays</strong> ("Aaj", "Lagao", "Theek karo"). It is the owner's language, not JEE's.</p>
+<h2>7. Things that look JEE-only but are not (keep them)</h2>
+<ul>
+<li><strong>The four-part Matched grades</strong> (Same question, Twin, Mirror, Close variant ...): exam-generic.</li>
+<li><strong>The F1-F10 tags, the 21 score fields and the level bands:</strong> generic, already in <code>neet-ug.json</code>.</li>
+<li>They are copied from JEE Main because there is no NEET data to tune them yet.</li>
+<li><strong>After the first NEET season, the owner may tune the bands</strong> (they live in the pack, not in code).</li>
+<li><strong>The 15-minute live start window, the frozen ledger, picture proof, the contracts, the jobs:</strong> pure machine.</li>
+<li><strong>The owner's Hinglish labels in Super Admin:</strong> keep word for word. The owner works in them.</li>
+</ul></section><section class="chapter" id="ch-06_brand"><h1>06. NeetLive brand: logo, colours, and how they replace JeeLive's red</h1>
+<p><strong>The owner's brief:</strong>
+- Baby pink and royal blue are the two main colours.
+- Orange and royal red are used where needed.
+- The logo is the one the owner sent (the orange-red hexagon with the rising pulse, "Neetlive.ai").</p>
+<p><strong>The look itself stays JeeLive's:</strong> same layouts, same spacing, same type, same shapes, same motion. Only the colours and the logo change. The Super Admin must not look a bit less than JeeLive's (owner's words).</p>
+<p><img alt="NeetLive colour board" src="brand/colour_board.png" /></p>
+<hr />
+<h2>1. The logo</h2>
+<p>The owner sent three pictures on 9 Dec 2026. They are public at:
+- Full logo (square, mark above the name): https://customer-assets-lxgj4vgw.emergentagent.net/job_jee-mock-tests-9--2smdd7gg/artifacts/ac780f4d57ba044c_IMG-20261209-WA9678.webp
+- Wide logo (mark beside the name): https://customer-assets-lxgj4vgw.emergentagent.net/job_jee-mock-tests-9--2smdd7gg/artifacts/0c92aa6a553b8365_IMG-20261209-WA6496.webp
+- App icon (mark on a rounded navy square): https://customer-assets-lxgj4vgw.emergentagent.net/job_jee-mock-tests-9--2smdd7gg/artifacts/78651c6233c53d88_IMG-20261209-WA3566.jpg</p>
+<p>All three are drawn on navy <code>#0B122B</code>. The mark runs from orange <code>#FA8616</code> (top) to <code>#F04E12</code> (bottom); the pulse is royal red <code>#85070B</code>; the name is orange <code>#FA771E</code>.</p>
+<h3>Files made from them (<code>brand/</code>, by <code>tools/make_brand.py</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>logo_wide_transparent.png</code></td>
+<td>Header on light pages (white or baby pink). The navy ground is removed</td>
+</tr>
+<tr>
+<td><code>logo_wide_on_navy.png</code></td>
+<td>Header on dark pages, dark hero bands</td>
+</tr>
+<tr>
+<td><code>logo_full_on_navy.png</code></td>
+<td>Splash, about page, print</td>
+</tr>
+<tr>
+<td><code>mark_transparent.png</code></td>
+<td>The mark alone: loaders, empty states, small badges</td>
+</tr>
+<tr>
+<td><code>app_icon_rounded.png</code></td>
+<td>Store listing, "Add to home screen" pictures</td>
+</tr>
+<tr>
+<td><code>favicon.ico</code>, <code>icon_16.png</code>, <code>icon_32.png</code>, <code>icon_48.png</code></td>
+<td>Browser tab</td>
+</tr>
+<tr>
+<td><code>icon_180.png</code></td>
+<td>Apple touch icon</td>
+</tr>
+<tr>
+<td><code>icon_192.png</code>, <code>icon_512.png</code>, <code>icon_maskable_512.png</code></td>
+<td>A web app manifest, if NeetLive adds one (JeeLive has none today)</td>
+</tr>
+<tr>
+<td><code>social_card_1200x630.png</code></td>
+<td>Open Graph and WhatsApp share picture for public pages</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where JeeLive keeps its own brand files</strong> (replace each, keep the idea): <code>frontend/public/brand/</code> holds <code>jeelive-crimson-icon.png</code> (favicon and apple-touch icon in <code>public/index.html</code>), <code>jeelive-logo.webp</code>, <code>jeelive-vector.svg</code> and <code>jeelive-vector-light.svg</code> (header), <code>og-jeelive-1200x630.png</code> (share picture), <code>google-play-badge.png</code>, <code>rapid-fire.png</code> / <code>.webp</code>. The <code>&lt;title&gt;</code> in <code>public/index.html</code> is "JEELIVE.AI — 100% Free Exam Practice"; the SEO pages set their own titles in <code>frontend/src/seo/</code>. Search the code for each file name before renaming it.</p>
+<p><img alt="The transparent logo on white and on baby pink" src="brand/logo_wide_transparent.png" /></p>
+<h3>Logo rules</h3>
+<ul>
+<li><strong>Never recolour the mark or the name.</strong> They stay orange and royal red on every ground. They are the brand; the pink and blue are the room around them.</li>
+<li><strong>Clear space:</strong> at least the height of the "N" on every side.</li>
+<li><strong>Smallest size:</strong> wide logo 120 px wide; mark 24 px. Below that use the favicon.</li>
+<li><strong>On a baby pink or white header</strong> use <code>logo_wide_transparent.png</code>. <strong>On navy</strong> use the navy versions.</li>
+<li><strong>Never put the logo on royal blue.</strong> Orange on blue vibrates and reads poorly. Put a navy or white band behind it.</li>
+<li>JeeLive's header shows a strapline under the name ("SCORE 200+ WITH AI"). NeetLive's strapline: <strong>OWNER DECIDES</strong>. Until then, none.</li>
+<li><strong>OWNER DECIDES:</strong> a vector (SVG) logo from the designer. The PNGs here are cut from the pictures sent and have a faint dark edge when greatly enlarged. Replace them when the SVG arrives; the file names stay.</li>
+</ul>
+<hr />
+<h2>2. The palette</h2>
+<p>Contrast is the WCAG ratio. 4.5 : 1 is the minimum for body text, 3 : 1 for large text and icons.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Hex</th>
+<th>Role</th>
+<th>Text rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Royal Blue 600</strong></td>
+<td><code>#2350D9</code></td>
+<td>Primary buttons, active tab, selected state, focus ring, links</td>
+<td>White on it 6.5 : 1. Fine as text on white</td>
+</tr>
+<tr>
+<td>Royal Blue 700</td>
+<td><code>#1C3FB7</code></td>
+<td>Hover, link text, heading accents</td>
+<td>8.6 : 1 on white; 5.4 : 1 on Baby Pink 100</td>
+</tr>
+<tr>
+<td>Royal Blue 800</td>
+<td><code>#16318C</code></td>
+<td>Pressed, dark accents</td>
+<td>11.3 : 1 on white</td>
+</tr>
+<tr>
+<td><strong>Baby Pink 200</strong></td>
+<td><code>#F8C8DC</code></td>
+<td>Brand bands, badges, selected chips, the "soft" button</td>
+<td>Never text. Navy or ink on it (12.1 : 1)</td>
+</tr>
+<tr>
+<td>Baby Pink 100</td>
+<td><code>#FCE4EE</code></td>
+<td>Soft cards, brand-soft surfaces, highlighted rows</td>
+<td>Ink 14.8 : 1, muted 4.9 : 1 on it</td>
+</tr>
+<tr>
+<td>Baby Pink 50</td>
+<td><code>#FFF4F8</code></td>
+<td>Page tint behind cards (where JeeLive uses its grey alt surface)</td>
+<td>Muted text 5.5 : 1 on it</td>
+</tr>
+<tr>
+<td>Pink Ink 700</td>
+<td><code>#A3164F</code></td>
+<td>The only pink that may be text (labels, eyebrows)</td>
+<td>7.5 : 1 on white</td>
+</tr>
+<tr>
+<td><strong>Orange 500</strong> (logo)</td>
+<td><code>#FA771E</code></td>
+<td>LIVE NOW, streak flame, highlights, the "today" marker</td>
+<td><strong>Dark text only</strong> (navy 6.8 : 1). White on orange fails (2.7 : 1)</td>
+</tr>
+<tr>
+<td>Orange 700</td>
+<td><code>#C2410C</code></td>
+<td>Orange text, warnings</td>
+<td>5.2 : 1 on white</td>
+</tr>
+<tr>
+<td><strong>Royal Red 900</strong> (logo)</td>
+<td><code>#85070B</code></td>
+<td>Wrong answers, danger, destructive confirmations</td>
+<td>White on it 10.3 : 1</td>
+</tr>
+<tr>
+<td>Royal Red 600</td>
+<td><code>#B0121B</code></td>
+<td>Danger buttons, "Delete"</td>
+<td>White on it 7.1 : 1</td>
+</tr>
+<tr>
+<td>Navy (logo ground)</td>
+<td><code>#0B122B</code></td>
+<td>Dark mode ground, featured dark cards, hero bands</td>
+<td>White 18.5 : 1, pink 12.6 : 1, orange 6.8 : 1 on it</td>
+</tr>
+<tr>
+<td>Success</td>
+<td><code>#0E7C45</code></td>
+<td>Correct answers (kept from JeeLive: students read green as right)</td>
+<td>5.3 : 1 on white</td>
+</tr>
+<tr>
+<td>Ink</td>
+<td><code>#111827</code></td>
+<td>Body text</td>
+<td>17.7 : 1 on white</td>
+</tr>
+<tr>
+<td>Muted</td>
+<td><code>#5B6478</code></td>
+<td>Secondary text</td>
+<td>5.9 : 1 on white</td>
+</tr>
+</tbody>
+</table>
+<h3>What each colour means (so the screens stay readable)</h3>
+<ul>
+<li><strong>Royal blue = do something.</strong> Every primary action, every active tab, every link, the focus ring.</li>
+<li><strong>Baby pink = warmth and grouping.</strong> Surfaces, bands, chips, selected-but-not-acting. Pink is never text, except Pink Ink 700.</li>
+<li><strong>Orange = now.</strong> Live, today, streak, a fresh number. Sparingly: one orange thing per screen area.</li>
+<li><strong>Royal red = wrong or dangerous.</strong> Wrong answers, failed checks, destructive buttons. Never decoration.</li>
+<li><strong>Green = right.</strong> Correct answers and "Ho gaya" states, as in JeeLive.</li>
+<li><strong>Navy = the stage.</strong> Dark mode and JeeLive's featured dark cards (the series hero, the score card).</li>
+</ul>
+<p>JeeLive's red today plays three roles at once (brand, action and danger). In NeetLive they split: <strong>brand and action become royal blue, danger stays royal red.</strong> This is the most important colour decision. It means every JeeLive red must be looked at once and given one of the two meanings (§5).</p>
+<hr />
+<h2>3. The tokens: exact replacements</h2>
+<h3><code>frontend/src/app-theme.css</code>, light (<code>:root.light</code> / <code>:root</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>JeeLive</th>
+<th>NeetLive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--primary</code> (HSL)</td>
+<td><code>355 87% 45%</code></td>
+<td><code>225 72% 49%</code> (Royal Blue 600)</td>
+</tr>
+<tr>
+<td><code>--ring</code></td>
+<td><code>355 87% 45%</code></td>
+<td><code>225 72% 49%</code></td>
+</tr>
+<tr>
+<td><code>--accent</code></td>
+<td><code>352 70% 97%</code></td>
+<td><code>335 80% 94%</code> (Baby Pink 100)</td>
+</tr>
+<tr>
+<td><code>--destructive</code></td>
+<td><code>352 85% 42%</code></td>
+<td><code>357 81% 38%</code> (Royal Red 600)</td>
+</tr>
+<tr>
+<td><code>--blue</code> (the brand colour, despite its name)</td>
+<td><code>#D90F23</code></td>
+<td><code>#2350D9</code></td>
+</tr>
+<tr>
+<td><code>--brand-text</code></td>
+<td><code>#8A1538</code></td>
+<td><code>#1C3FB7</code></td>
+</tr>
+<tr>
+<td><code>--brand-hover</code></td>
+<td><code>#BD0C1E</code></td>
+<td><code>#1C3FB7</code></td>
+</tr>
+<tr>
+<td><code>--brand-active</code></td>
+<td><code>#9C0A19</code></td>
+<td><code>#16318C</code></td>
+</tr>
+<tr>
+<td><code>--brand-soft</code></td>
+<td><code>#FCEFF1</code></td>
+<td><code>#FCE4EE</code> (Baby Pink 100)</td>
+</tr>
+<tr>
+<td><code>--brand-line</code></td>
+<td><code>#F1CDD4</code></td>
+<td><code>#F3C4D8</code></td>
+</tr>
+<tr>
+<td><code>--focus-ring</code></td>
+<td><code>#D90F23</code></td>
+<td><code>#2350D9</code></td>
+</tr>
+<tr>
+<td><code>--on-brand</code></td>
+<td><code>#FFFFFF</code></td>
+<td><code>#FFFFFF</code></td>
+</tr>
+<tr>
+<td><code>--hero-dark</code></td>
+<td><code>#120709</code></td>
+<td><code>#0B122B</code> (Navy)</td>
+</tr>
+<tr>
+<td><code>--surface-alt</code></td>
+<td><code>#F5F5F7</code></td>
+<td><code>#FFF4F8</code> (Baby Pink 50)</td>
+</tr>
+<tr>
+<td><code>--line</code></td>
+<td><code>#E6E6EB</code></td>
+<td><code>#EEE4EA</code> (a pink-grey line)</td>
+</tr>
+<tr>
+<td><code>--ink</code>, <code>--text</code></td>
+<td><code>#0B0B0F</code></td>
+<td><code>#111827</code></td>
+</tr>
+<tr>
+<td><code>--text-muted</code></td>
+<td><code>#5E5E69</code></td>
+<td><code>#5B6478</code></td>
+</tr>
+<tr>
+<td><code>--danger</code></td>
+<td><code>#C2102C</code></td>
+<td><code>#B0121B</code></td>
+</tr>
+<tr>
+<td><code>--danger-soft</code></td>
+<td><code>#FFF0F2</code></td>
+<td><code>#FFF0F1</code></td>
+</tr>
+<tr>
+<td><code>--danger-line</code></td>
+<td><code>#F4C5CE</code></td>
+<td><code>#F2C4C7</code></td>
+</tr>
+<tr>
+<td><code>--warning</code></td>
+<td><code>#9A5A06</code></td>
+<td><code>#C2410C</code> (Orange 700)</td>
+</tr>
+<tr>
+<td><code>--warning-soft</code></td>
+<td><code>#FFF5E3</code></td>
+<td><code>#FFF1E8</code></td>
+</tr>
+<tr>
+<td><code>--success*</code></td>
+<td>green</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td><code>--review*</code></td>
+<td>violet <code>#6B2BC9</code> ("marked for review" in the player)</td>
+<td><strong>keep violet</strong>. It is a state students know from NTA's own screen</td>
+</tr>
+<tr>
+<td><code>--ui-blue</code>, <code>--ui-red</code>, <code>--ui-cyan</code>, <code>--ui-green</code>, <code>--ui-amber</code></td>
+<td>all <code>#D90F23</code> today</td>
+<td><code>--ui-blue #2350D9</code>, <code>--ui-red #B0121B</code>, <code>--ui-cyan #2350D9</code>, <code>--ui-green #0E7C45</code>, <code>--ui-amber #FA771E</code></td>
+</tr>
+<tr>
+<td><code>--learn-maroon</code>, <code>--learn-blue</code></td>
+<td><code>#8A1538</code></td>
+<td><code>#1C3FB7</code></td>
+</tr>
+<tr>
+<td><code>--shadow-tint</code></td>
+<td>warm black</td>
+<td><code>rgb(11 18 43 / .06)</code> (navy)</td>
+</tr>
+</tbody>
+</table>
+<h3><code>frontend/src/index.css</code> (the shadcn base)</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>JeeLive</th>
+<th>NeetLive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--primary</code></td>
+<td><code>338 100% 18%</code> (maroon)</td>
+<td><code>226 73% 32%</code> (Royal Blue 800)</td>
+</tr>
+<tr>
+<td><code>--ring</code></td>
+<td><code>345 65% 33%</code></td>
+<td><code>225 72% 49%</code></td>
+</tr>
+<tr>
+<td><code>--accent</code></td>
+<td><code>340 25% 95%</code></td>
+<td><code>335 80% 94%</code></td>
+</tr>
+<tr>
+<td><code>--secondary</code></td>
+<td><code>204 100% 97%</code></td>
+<td><code>338 100% 98%</code> (Baby Pink 50)</td>
+</tr>
+<tr>
+<td><code>--destructive</code></td>
+<td><code>354 68% 42%</code></td>
+<td><code>357 81% 38%</code></td>
+</tr>
+<tr>
+<td>Fonts</td>
+<td>Figtree, Roboto Mono</td>
+<td><strong>unchanged</strong> (same look)</td>
+</tr>
+<tr>
+<td>Radius, spacing, type scale, z-index, motion</td>
+<td>as is</td>
+<td><strong>unchanged</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Dark mode (<code>html.dark</code> / <code>:root.dark</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>NeetLive dark</th>
+<th>Contrast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page ground</td>
+<td>Navy <code>#0B122B</code> (<code>227 59% 11%</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Card</td>
+<td><code>#121A38</code> (<code>227 51% 15%</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Raised card, hover</td>
+<td><code>#1A2550</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Body text</td>
+<td><code>#E8EAF2</code></td>
+<td>15.4 : 1 on navy</td>
+</tr>
+<tr>
+<td>Muted text</td>
+<td><code>#A9B1C9</code></td>
+<td>8.6 : 1 on navy, 8.0 : 1 on card</td>
+</tr>
+<tr>
+<td>Brand text, active tab text</td>
+<td>Baby Pink 200 <code>#F8C8DC</code></td>
+<td>12.6 : 1</td>
+</tr>
+<tr>
+<td>Links</td>
+<td><code>#9DB4FF</code> (light royal blue)</td>
+<td>9.2 : 1</td>
+</tr>
+<tr>
+<td>Primary button</td>
+<td>Royal Blue 600 with white text (the button carries its own contrast)</td>
+<td>6.5 : 1 inside</td>
+</tr>
+<tr>
+<td>Wrong / danger text</td>
+<td><code>#FF7A85</code></td>
+<td>7.4 : 1</td>
+</tr>
+<tr>
+<td>Correct</td>
+<td><code>#34D399</code></td>
+<td>9.6 : 1</td>
+</tr>
+<tr>
+<td>Orange (live, streak)</td>
+<td><code>#FA771E</code> as text or fill with navy text</td>
+<td>6.3 : 1 on card</td>
+</tr>
+</tbody>
+</table>
+<p>JeeLive's dark primary button is a red gradient (<code>.dark .btn-primary</code>, <code>linear-gradient(180deg,#E5162A,#CC0D20)</code>). NeetLive: <code>linear-gradient(180deg,#2F5FE6,#1F48C9)</code>, border <code>#1F48C9</code>, the same inset light and a navy-blue glow <code>0 10px 22px -12px rgb(35 80 217 / .55)</code>.</p>
+<h3>Featured dark cards (<code>.feature-dark</code>, the series hero, the score card)</h3>
+<p>JeeLive draws them dark red-black with a red glow (see the student pictures in 04). NeetLive:
+- ground Navy <code>#0B122B</code>,
+- a royal blue glow from the top right (<code>radial-gradient</code> at <code>rgb(35 80 217 / .45)</code>),
+- a baby pink glow from the bottom left (<code>rgb(248 200 220 / .22)</code>),
+- orange only for the one "live" or "today" mark.</p>
+<h3>Exam colour</h3>
+<p><code>master.css</code>: <code>.exam-color-jee-main{--exam-colour:#2F5BD3}</code> and the BITSAT and COMEDK ones. NeetLive: <code>.exam-color-neet-ug{--exam-colour:#2350D9}</code>. Remove the BITSAT and COMEDK classes from use (they never render once those exams are not seeded).</p>
+<hr />
+<h2>4. Applying it to the JeeLive screens</h2>
+<p>What changes on the screens in 03 and 04:
+- <strong>Header:</strong> NeetLive logo; nav pill and its active item in royal blue (JeeLive: black active pill). The QUIZ / Rapid Fire button: orange ring instead of blue.
+- <strong>Super Admin:</strong> the tab row's active tab in royal blue; "Lagao", "Save", "Upload PDF" in royal blue; "Delete all" and "Delete for good" in royal red; state chips: Live green, Draft grey, Scheduled royal blue, Off muted, Library pink.
+- <strong>Toggles:</strong> On = royal blue (JeeLive: red). Off = grey, unchanged.
+- <strong>Student Home and series:</strong> the series hero becomes the navy featured card; "Start" in royal blue; the streak, "LIVE NOW" and the "today" day in orange.
+- <strong>Player:</strong> answered = green, not answered = royal red, marked for review = violet, the current question = royal blue ring. These are NTA-like colours students know; keep their meaning.
+- <strong>Result:</strong> score card navy; Correct green, Incorrect royal red, Skipped orange tint (Baby Pink 100 is not used here: skipped must not look like "brand").
+- <strong>Charts:</strong> subject colours (4 subjects now): Physics royal blue <code>#2350D9</code>, Chemistry orange <code>#FA771E</code>, Botany green <code>#0E7C45</code>, Zoology pink ink <code>#A3164F</code>. Each is used with its label; colour is never the only signal.</p>
+<hr />
+<h2>5. The hard-coded colours (the real work of this gate)</h2>
+<p>The tokens alone change about half of what a student sees. The rest is hex written straight into the 43 CSS files and a few components. The commonest today:</p>
+<table>
+<thead>
+<tr>
+<th>Hex (count in CSS)</th>
+<th>What it is</th>
+<th>NeetLive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#FFFFFF</code> (99)</td>
+<td>white</td>
+<td>keep</td>
+</tr>
+<tr>
+<td><code>#0B0B0F</code> (39)</td>
+<td>near-black ink</td>
+<td><code>#111827</code></td>
+</tr>
+<tr>
+<td><code>#5C0025</code> (27)</td>
+<td>deep maroon (headings, dark cards)</td>
+<td><code>#16318C</code> (text) or Navy <code>#0B122B</code> (grounds)</td>
+</tr>
+<tr>
+<td><code>#D91222</code> (19), <code>#D90F23</code> (17), <code>#C2102C</code> (16), <code>#C1121F</code> (11), <code>#D10F2A</code> (10), <code>#D3263F</code> (10)</td>
+<td>JeeLive red</td>
+<td>decide per use: <strong>brand or action → <code>#2350D9</code></strong>; <strong>danger or wrong → <code>#B0121B</code></strong></td>
+</tr>
+<tr>
+<td><code>#8A1538</code> (14)</td>
+<td>maroon text</td>
+<td><code>#1C3FB7</code></td>
+</tr>
+<tr>
+<td><code>#FBBF24</code> (17), <code>#FCD34D</code> (10)</td>
+<td>amber</td>
+<td><code>#FA771E</code> (orange family) where it marks "live" or "today"; keep amber where it is a medal (gold)</td>
+</tr>
+<tr>
+<td><code>#94A3B8</code> (17)</td>
+<td>slate</td>
+<td>keep</td>
+</tr>
+<tr>
+<td><code>#B5F23D</code> (16), <code>#7CF2FF</code> (13), <code>#6EE7B7</code> (13)</td>
+<td>neon accents on dark cards</td>
+<td>keep only where they are data (charts); else Baby Pink 200</td>
+</tr>
+<tr>
+<td><code>#141414</code>, <code>#14141C</code></td>
+<td>dark grounds</td>
+<td>Navy family</td>
+</tr>
+<tr>
+<td><code>#2459D8</code> (12), <code>#0284C7</code> (12)</td>
+<td>blues</td>
+<td><code>#2350D9</code></td>
+</tr>
+<tr>
+<td><code>#6B2BC9</code> (10)</td>
+<td>review violet</td>
+<td>keep</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The method:</strong>
+1. In the NeetLive copy, list every hex in <code>frontend/src/**/*.css</code> and <code>*.js</code> (one command; A1 and A5 point at the files).
+2. Give every red one of the two meanings. Write the map (hex → token) in the project's memory, so the next screen uses the same answer.
+3. Replace the hex with the token (<code>var(--blue)</code>, <code>var(--danger)</code>, ...). Don't replace it with another hex: the tokens are what keep JeeLive and NeetLive one machine (10_KEEPING_IN_STEP.md).
+4. Re-take every picture in <code>screens/</code> at the same size (the walk script is <code>backend/tests/ui_neet_guide_shots1209.py</code> in JeeLive; copy it) and put them beside the JeeLive ones.</p>
+<hr />
+<h2>6. Proof for gate G2</h2>
+<ol>
+<li>A search shows no JeeLive red (<code>#D90F23</code>, <code>#D91222</code>, <code>#C2102C</code>, <code>#C1121F</code>, <code>#D10F2A</code>, <code>#D3263F</code>, <code>#5C0025</code>, <code>#8A1538</code>) on any NeetLive screen file, except where the project memory records why.</li>
+<li>Pictures of every screen in 03 and 04, NeetLive beside JeeLive, at <strong>340 px, 390 px and laptop</strong>, in <strong>light and dark</strong>.</li>
+<li>A contrast check (the browser walk measures text colour against its ground) shows nothing under 4.5 : 1 for body text.</li>
+<li>The favicon, the apple-touch icon, the share picture and the <code>&lt;title&gt;</code> / meta tags all say NeetLive.</li>
+<li>The header logo is crisp at 1x and 2x, on light and dark.</li>
+<li><strong>The owner looks at the colour board and the pictures and says yes.</strong></li>
+</ol></section><section class="chapter" id="ch-07_gates"><h1>07. The gates: the build order, and what proves each step</h1>
+<p><strong>The rule:</strong> a gate opens only when the gate before it is closed. A gate is closed only by its proof, written in the NeetLive project's memory (<code>memory/NEETLIVE_GATES.md</code>, one entry per gate, in the template at the end). "It looks fine" is not a proof.</p>
+<p><strong>Why gates:</strong> JeeLive was built over months, piece by piece, with each piece proven before the next. A copy that is changed everywhere at once can't be proven anywhere. Change one layer, prove it, then the next. The order below puts the cut from JeeLive first (so nothing can leak), the look second (so every later picture is a NeetLive picture), the exam third (so every later test is a NEET test), then content, then students, then the engines.</p>
+<p>Each gate has:
+- <strong>Why:</strong> what it protects.
+- <strong>Do:</strong> the work.
+- <strong>Never:</strong> what must not happen in it.
+- <strong>Proof:</strong> what must be shown, by test, search or picture.
+- <strong>Owner checks:</strong> what the owner looks at before the gate closes (where it says so).</p>
+<hr />
+<h2>G0. The copy boots</h2>
+<p><strong>Why:</strong> before changing anything, prove the copy is whole. A copy that fails before any change can't be blamed on the change.</p>
+<p><strong>Do:</strong>
+1. Create the NeetLive project from the JeeLive GitHub repository (the owner gives access). <strong>The exact steps for bringing a repository into a new Emergent project are a platform question: ask Emergent support, don't guess.</strong>
+2. The new project gets its <strong>own empty MongoDB</strong> (its own <code>MONGO_URL</code> and <code>DB_NAME</code>, set by the platform). Never JeeLive's.
+3. Start it unchanged. The server seeds the built-in exams (still JEE Main, BITSAT, COMEDK at this point) and the default switches.
+4. Run the test suites (appendix A6) one at a time.</p>
+<p><strong>Never:</strong> point anything at JeeLive's database, storage or address "to see real data". Never import JeeLive's students, attempts or audits.</p>
+<p><strong>Proof:</strong>
+- The server starts. Every route has its contract (the server refuses to start otherwise).
+- The suites listed in A6 pass, except those that need content; their failures are listed with the reason "no content yet".
+- An empty Super Admin opens; the student landing page opens.
+- <code>GET /api/health</code> answers.</p>
+<p><strong>Exit:</strong> the gate record lists every suite run and its result.</p>
+<hr />
+<h2>G1. Cut every cord</h2>
+<p><strong>Why:</strong> the copy still carries JeeLive's addresses, names and keys in configuration and in code. One left behind could send a NEET student's event to JeeLive's collector, a share link to JeeLive's app, or a picture to JeeLive's bucket.</p>
+<p><strong>Do:</strong>
+1. Give NeetLive its own value for every configuration name in 08_SAFETY.md §2. Keys are entered by the owner in the platform's secret screen; <strong>the agent never asks for a key in chat.</strong>
+2. Search the code for every JeeLive address and name written into it, and move each to configuration or replace it:
+   - <code>jeelive.ai</code>, <code>jeelive-mobile.emergent.host</code>, <code>jeelive-jeelive-ai</code> (the storage bucket), <code>tribeapp.pro</code> (the event collector, written into <code>jl_track.py</code>),
+   - the share-link base, the Rapid Fire return addresses, the IndexNow key file in <code>frontend/public/</code> (<code>a32d1aaef965f4a45233cd0c11928cf1.txt</code>: NeetLive gets its own key),
+   - the Redis key prefix (if two projects ever share one Upstash database, their keys must not collide; better: NeetLive's own Upstash database).
+3. The crons (<code>.emergent/crons.yml</code>) call NeetLive's own address with NeetLive's own <code>WEBHOOK_CRON_SECRET</code>.
+4. Every outside connection that NeetLive does not have yet (app server, Rapid Fire, event collector, CEO dashboard) is <strong>Off or empty</strong>, and the code answers "not available" rather than calling JeeLive's.</p>
+<p><strong>Never:</strong> copy a JeeLive key value into NeetLive "for now".</p>
+<p><strong>Proof:</strong>
+- A search of the NeetLive code and configuration for <code>jeelive</code>, <code>JEELIVE</code>, <code>tribeapp</code>, <code>jeelive-jeelive-ai</code> and the old IndexNow key shows only lines explained in the gate record (for example code comments that will go in G3).
+- A browser walk of the student and owner screens, with the network recorded, shows <strong>no request to any JeeLive address</strong>.
+- Upload one test picture: it lands in NeetLive's bucket (checked in the storage screen).</p>
+<hr />
+<h2>G2. Brand</h2>
+<p><strong>Why:</strong> every picture taken from now on is a NeetLive picture, and the owner approves the look once, early, not after every screen is built.</p>
+<p><strong>Do:</strong> everything in 06_BRAND.md: logo files, tokens (light and dark), the hard-coded colours, featured dark cards, header, favicon, share picture, page titles.</p>
+<p><strong>Never:</strong> change a layout, spacing, font or component while recolouring. The look of JeeLive stays; only colour and logo change. Never remove a <code>data-testid</code>.</p>
+<p><strong>Proof:</strong> 06_BRAND.md §6, all six items.</p>
+<p><strong>Owner checks:</strong> the colour board and the NeetLive pictures of the screens in 03 and 04, beside the JeeLive ones.</p>
+<hr />
+<h2>G3. The exam</h2>
+<p><strong>Why:</strong> from here on, every test is a NEET test. JEE, BITSAT and COMEDK must disappear from every place a student can reach.</p>
+<p><strong>Do:</strong> 05_JEE_TO_NEET.md, all of §1 to §6:
+1. <code>structure.py</code>: <code>BUILTIN</code> seeds only <strong>NEET UG</strong> (<code>neet-ug</code>, Physics, Chemistry, Botany, Zoology, sections <code>pyq</code>, <code>mocks</code>, <code>chapters</code>, <code>aits</code>, and the year's real paper); <code>EXAM_RULES</code> gets <code>'NEET UG': (180, 4, -1)</code>; the section defaults lose "shift".
+2. The player, scoring, results and analysis handle <strong>4 subjects and 180 questions</strong>. Check every place that assumes 3 subjects or 75 questions (A1 "Mathematics", "Maths", "75"). The numerical answer path stays in code but no NEET paper has it.
+3. Dropped and multiple-correct questions use <code>bonus_all</code> and <code>multiple_accepted</code> (05 §1).
+4. The series path and id become <code>all-india-neet</code> (05 §4).
+5. Chapter lists: <code>exam_packs/neet-ug.json</code> (82 chapters), class 11 / 12 per chapter, High Chance syllabus units, chapter minutes (OWNER DECIDES).
+6. Every student-facing word (05 §6).</p>
+<p><strong>Never:</strong> delete the JEE code paths in this gate. Hide them (not seeded, not routed for students). Deletion comes after NeetLive is stable, and only if the owner agrees (10_KEEPING_IN_STEP.md).</p>
+<p><strong>Proof:</strong>
+- <code>tools/make_inventory.py</code> re-run: A1 shows no JEE word on a student path; every row left is listed in the gate record with its reason.
+- An isolated test: a 180-question, 4-subject paper scores exactly (+4 / -1 / 0; a <code>bonus_all</code> question gives +4 to every attempt; a <code>multiple_accepted</code> question accepts each listed key). The maximum is 720.
+- A browser walk at 390 px: no JEE, BITSAT, COMEDK, Maths, numerical, shift or JoSAA word on any student screen.</p>
+<hr />
+<h2>G4. Content in</h2>
+<p><strong>Why:</strong> NeetLive starts empty. The owner's whole content life runs through Super Admin, and the first real NEET PDF must travel the whole road before students depend on it.</p>
+<p><strong>Do:</strong>
+1. The owner (or the agent with the owner's file) uploads the first NEET PDF in Super Admin › NEET UG › Mock Tests › <strong>Upload PDF</strong>.
+2. It is read in the sealed worker, cut into question and option pictures (no AI), checked; anything held shows its reason in "Fix karna hai".
+3. The owner previews it as a student ("Phone preview link", "Student ki tarah dekho").
+4. Publish. Picture proof runs. It goes Live (or Scheduled).
+5. Repeat for each content kind the owner has: a chapter-wise PDF (split into chapters), a PYQ paper with its answer key, a High Chance list, a Score-200 bank (if the owner has one).</p>
+<p><strong>Never:</strong> paste questions into the database by script "to save time". Content enters only through the owner's screens, so the owner's tools are proven.</p>
+<p><strong>Proof:</strong>
+- The upload's record shows every page read, every cut made or held with its reason.
+- Picture proof: every picture the paper names exists in NeetLive's storage.
+- The paper opens for a test student at 390 px and laptop, every picture loads.</p>
+<p><strong>Owner checks:</strong> the first NEET paper in the student view.</p>
+<hr />
+<h2>G5. Student core</h2>
+<p><strong>Why:</strong> this is what a NEET student does on day one.</p>
+<p><strong>Do and prove, as a TEST student, at 340 px, 390 px and laptop, light and dark:</strong>
+1. Sign up with phone + PIN; sign out; sign in; forgot PIN; delete account (the Play Store rule).
+2. Home; the NEET UG hub; Mock Tests; Chapter-wise; PYQ Papers.
+3. Take a full 180-question paper: instructions, get-ready, every subject part, free moves, mark for review, autosave (close the tab and come back: answers kept), timer, review, submit.
+4. Result: score out of 720, correct / incorrect / skipped, the sealed-answers line, the submission receipt.
+5. Solutions, analysis by subject and chapter, class average, the A4 PDF report, the share picture (no phone, no name unless the student chose a display name).
+6. Misfire and the Misfire Mock; My Tests; Saved drafts; Profile.</p>
+<p><strong>Never:</strong> test with a real phone number. Test accounts only, and remove them at the end.</p>
+<p><strong>Proof:</strong> a browser walk script (copy JeeLive's <code>ui_*.py</code> walks) passes at the three sizes, with pictures of each step in the gate record; the isolated scoring and analysis suites pass with NEET numbers.</p>
+<hr />
+<h2>G6. The All India NEET Test Series</h2>
+<p><strong>Why:</strong> the series is the heart of the daily habit and of the leaderboard.</p>
+<p><strong>Do:</strong>
+1. The owner sets the series in Super Admin (Master › NEET UG › All India Test Series): days, dates, open and close times, last start (OWNER DECIDES).
+2. Papers uploaded for each day (G4 road).
+3. Home: "Start" opens <code>/series/all-india-neet</code>; the mock starts from the pop-up there (as JeeLive's does since 9 Dec).
+4. Day window: opens at the owner's open time (JeeLive 00:01 IST) and closes at 23:59; the last start is the close minus the paper's minutes (20:59 for 180 minutes; <code>series_admin.py</code> refuses a last start that would run past 23:59). The rule underneath is <code>live_window.py</code>: starts stay open at least 15 minutes and every starter keeps the full time. Keep it exactly.
+5. Day results, rank join at the day's close, the whole-series leaderboard, streak, <code>/my-days</code>, insights, rank journey, display name, the rank and streak share with the student's own Mission link.
+6. Test pass: a test account takes an upcoming day early as a private TEST copy.</p>
+<p><strong>Proof:</strong> an isolated series suite (copy JeeLive's series tests) with a 3-day TEST series: starts inside and outside the window, ranks, streak, leaderboard ties; a browser walk of the hub and the start pop-up at the three sizes.</p>
+<p><strong>Owner checks:</strong> the series hub with a TEST day.</p>
+<hr />
+<h2>G7. The practice engines</h2>
+<p><strong>Why:</strong> these are what make NeetLive more than a mock site. Each one is a JeeLive Super Admin screen with its switches.</p>
+<p><strong>Do and prove, one engine at a time, each with its owner switch starting where JeeLive's starts:</strong>
+- <strong>Chapter-wise</strong> (three states: Off / test account / all).
+- <strong>Student Choice</strong>: own paper, Random mock, Random sawaal, chapter weightage, chapter counts, Misfire Mock limits; NEET's 4 subjects and the chapter minutes.
+- <strong>High Chance</strong>: per-subject "khula" switches (4 subjects), upload, "Machine se kaato", "AI se padho" (paid, owner presses), tags sheet, Tag Bank, gaps against the NEET syllabus, "Theek karo".
+- <strong>Score 200</strong> under its NEET name (OWNER DECIDES): bank PDF and DNA Excel, dry run, crop pass, original mocks, fresh weightage paper.
+- <strong>Solution button</strong>: per paper kind Off / test accounts / everyone; never in the series, live exams or competitions; "Sirf mera hal dikhao".
+- <strong>Level aur Tags</strong>: sources, the four levels, class 11 / 12, the switches per section.</p>
+<p><strong>Never:</strong> turn a student switch On as part of building it. The owner turns them On.</p>
+<p><strong>Proof:</strong> each engine's isolated suite (A6 names them: <code>choice_*</code>, <code>hc_*</code>, <code>t200_*</code>, <code>solution_*</code>, <code>levels_*</code>) passes with NEET subjects; a picture of each Super Admin screen beside JeeLive's (03).</p>
+<hr />
+<h2>G8. Matched for NEET</h2>
+<p><strong>Why:</strong> Matched is the proof to students that NeetLive's questions come in the real exam. It is also the place where money is spent on AI, so it is built most carefully.</p>
+<p><strong>Do:</strong>
+1. The NEET pack (<code>exam_packs/neet-ug.json</code>) is the exam's single source of facts: subjects, MCQ, 82 chapters, tags, score fields, level bands.
+2. Yaad cards: one per question across every section; "Card banao (bina paisa)" fills them without AI; the owner's Excel round-trip; the joins.
+3. Paid reading: <strong>only on the owner's press</strong>, a 100-card sample first, its cost shown before and counted after, a daily limit, a stop after 3 unusable answers in a row.
+4. After the real NEET paper (once a year): the real paper in, the shortlist (code, then AI), two independent AI checks, the server's grade, the owner's review, publication. Off by default.
+5. "January din" becomes the NEET paper day; shift-based screens show one paper.</p>
+<p><strong>Never:</strong> run paid reading without the owner's press and budget; publish Matched to students without the owner's switch; mix NEET cards with JEE cards (each exam has its own database, as <code>exam_cards.py</code> already does).</p>
+<p><strong>Proof:</strong> the Matched isolated suites (A6: <code>matched_*</code>, <code>bank_*</code>, <code>yaad_*</code>, <code>exam_cards_*</code>) pass with NEET data; a 10-question TEST paper runs end to end with the AI stubbed (as JeeLive's tests do); the owner's 100-card sample is reviewed by the owner before any full reading.</p>
+<p><strong>Owner checks:</strong> the sample's cost and quality, before the full reading.</p>
+<hr />
+<h2>G9. Rank and the app</h2>
+<p><strong>Why:</strong> the rank and college tools and the Mission counts live on the app server, not on the website. NeetLive needs its own.</p>
+<p><strong>Do:</strong> 09_APP_AND_SYNC.md: NeetLive's app server address and key, the NEET rank data (marks → All India Rank, from NTA's published results) and college data (MCC and state counselling), Dream college, Mission counts; the Android app's own build pointed at NeetLive's API; Rapid Fire only if the app team builds it for PCB.</p>
+<p><strong>Never:</strong> point NeetLive's website at JeeLive's app server.</p>
+<p><strong>Proof:</strong> with the app server's TEST mode, Rank, Dream and Mission answer for a TEST student; with it switched off, the website shows "try again" and never signs the student out. App-side acceptance is done by the app team on two real phones.</p>
+<hr />
+<h2>G10. Search</h2>
+<p><strong>Why:</strong> students find NeetLive through Google. Search pages are public, so they must be right before they are seen.</p>
+<p><strong>Do:</strong> NEET PYQ pages (question, options, key, the owner's solution where "Sirf mera hal" is On), NEET Guides, the sitemap, robots, IndexNow with NeetLive's own key file, page titles and descriptions, structured data. Search Console for the NeetLive domain (the owner's Google account).</p>
+<p><strong>Never:</strong> turn the Google pages switch On before the owner checks a sample of pages. Never publish a page with a JEE word.</p>
+<p><strong>Proof:</strong> the sitemap lists only NeetLive pages; a sample of 10 PYQ pages has correct keys and no JEE word; IndexNow answers 200 for the NeetLive host; robots allows the public pages and blocks Super Admin and the API.</p>
+<p><strong>Owner checks:</strong> 10 public pages.</p>
+<hr />
+<h2>G11. Ready for the crowd</h2>
+<p><strong>Why:</strong> NEET UG has more than 20 lakh candidates a year (NTA's results of each year give the count); a popular NEET site can get a big rush at the series' opening minute.</p>
+<p><strong>Do:</strong> run JeeLive's capacity arithmetic and read its operations record (<code>docs/CAPACITY_AND_OPERATIONS.md</code>) with NEET's numbers (180 questions = bigger papers, more pictures per start); check the picture CDN, Redis fallback, the 15-minute cron, integrity checks; the Final check screen.</p>
+<p><strong>Proof:</strong> a load rehearsal in preview against a TEST series day (number of simulated students agreed with the owner), with start, save and submit times measured (p95), no lost answer; integrity shows 0 problems; Final check all done.</p>
+<p><strong>Note:</strong> JeeLive itself has not measured save / submit p95 under a real rush yet. Do not claim a capacity number that was not measured.</p>
+<hr />
+<h2>G12. Launch</h2>
+<p><strong>Do:</strong>
+1. The owner reads the Final check and writes <code>deploy</code>. The owner publishes; the agent never publishes on its own.
+2. After publication: a read-only check of production (the platform's deployer agent for anything the preview can't see): pages open, a TEST student can sign in and start and submit a paper, pictures load, the crons run, the network shows no JeeLive address.
+3. Check JeeLive is unchanged (its home page, its series, one TEST attempt).</p>
+<p><strong>Never:</strong> test in production with real students' data or real phone numbers; never deploy during a live series window without the owner's say.</p>
+<p><strong>Proof:</strong> the production check's results in the gate record, with the time of each.</p>
+<hr />
+<h2>The gate record (template)</h2>
+<p>Copy this into <code>memory/NEETLIVE_GATES.md</code> for every gate:</p>
+<pre><code>## G&lt;n&gt;. &lt;name&gt;  (closed &lt;date&gt;)
+Changed: &lt;files or areas, one line each&gt;
+Proof:
+- &lt;test or walk name&gt;: &lt;result, with counts&gt;
+- &lt;search&gt;: &lt;what was searched, what was left, why&gt;
+- &lt;pictures&gt;: &lt;where they are&gt;
+Owner: &lt;what the owner saw, and the owner's answer, in the owner's words&gt;
+Left open: &lt;anything known and not done, with the reason&gt;
+</code></pre>
+<p>A gate with something in "Left open" is closed only if the owner agrees in writing.</p></section><section class="chapter" id="ch-08_safety"><h1>08. Safety: the rules that keep JeeLive alive, and how NeetLive keeps them</h1>
+<p>JeeLive runs a live All India series with real students every day. These rules are why it hasn't lost an answer, leaked a phone number or spent money nobody approved. NeetLive inherits every one.</p>
+<h2>1. The golden rules</h2>
+<ol>
+<li><strong>NeetLive never touches JeeLive.</strong> Not its database, bucket, Redis, app server, domain, keys or students. Not even to read. Not "just once to copy content": the owner uploads NeetLive's content through Super Admin (G4).</li>
+<li><strong>The owner decides money and exposure.</strong>
+   - Every paid AI action waits for the owner's press, shows its cost first, and has a daily limit.
+   - Every switch that shows something new to students starts <strong>Off</strong>, and only the owner turns it On.</li>
+<li><strong>Nothing a student did is ever changed.</strong> Submitted answers are sealed. A score correction is a new version beside the old one, never an edit. Unknown marking policies fail closed (no score rather than a wrong one).</li>
+<li><strong>No student's phone number is ever shown</strong> to another student, on a leaderboard, in a share picture, in a report or in a log. Names show only as the student's chosen display name.</li>
+<li><strong>Deletion is the last resort.</strong>
+   - Soft delete (the Library) is the normal path; students' old scores stay.
+   - A hard delete only by the owner's explicit action, narrowly filtered (one upload, one record), never a whole collection, never a database drop from app code.</li>
+<li><strong>The owner writes <code>deploy</code>.</strong> The agent prepares, tests and reports; the owner publishes.</li>
+<li><strong>Preview is not production.</strong> The preview database is the agent's workspace; production is NeetLive's live site. Anything about the live site that the preview can't show goes to the platform's deployer agent for a read-only look, never to guesswork.</li>
+</ol>
+<h2>2. Configuration: every name, and NeetLive's value</h2>
+<p>Keep the <strong>names</strong> exactly as JeeLive has them (they are part of the machine, and keeping them lets fixes move between the two projects, see 10). Give every one a <strong>NeetLive value</strong>. Secret values are entered by the owner in the platform's secret screen; the agent never asks for one in chat, never prints one, never writes one into code or into this guide.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it is</th>
+<th>NeetLive value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MONGO_URL</code>, <code>DB_NAME</code></td>
+<td>the database</td>
+<td>set by the platform for the NeetLive project; never changed by hand</td>
+</tr>
+<tr>
+<td><code>REACT_APP_BACKEND_URL</code></td>
+<td>the address the website calls</td>
+<td>set by the platform</td>
+</tr>
+<tr>
+<td><code>INTEGRATION_PROXY_URL</code>, <code>EMERGENT_LLM_KEY</code></td>
+<td>the Emergent AI gateway and key</td>
+<td>platform-managed for the NeetLive project; spending comes from the owner's Universal Key balance</td>
+</tr>
+<tr>
+<td><code>CORS_ORIGINS</code></td>
+<td>addresses allowed to call the API</td>
+<td>NeetLive's domain and its preview</td>
+</tr>
+<tr>
+<td><code>FRONTEND_URL</code></td>
+<td>the site's own address, used in links</td>
+<td><code>https://neetlive.ai</code> (OWNER DECIDES the domain)</td>
+</tr>
+<tr>
+<td><code>JWT_SECRET</code></td>
+<td>signs sessions</td>
+<td>a new random value, never JeeLive's</td>
+</tr>
+<tr>
+<td><code>ADMIN_EMAIL</code>, <code>ADMIN_PASSWORD</code></td>
+<td>the first staff login</td>
+<td>the owner's NeetLive staff login (new values)</td>
+</tr>
+<tr>
+<td><code>WEBHOOK_CRON_SECRET</code></td>
+<td>protects the cron calls</td>
+<td>new random value</td>
+</tr>
+<tr>
+<td><code>MEDIA_CDN_URL</code></td>
+<td>the picture CDN in front of <code>/api/media</code></td>
+<td>NeetLive's CDN, or empty until one exists (pictures are then served by the API)</td>
+</tr>
+<tr>
+<td><code>SUPABASE_URL</code>, <code>SUPABASE_SECRET_KEY</code>, <code>SUPABASE_BUCKET</code></td>
+<td>picture and PDF storage</td>
+<td>NeetLive's own Supabase project and bucket (JeeLive's is <code>jeelive-jeelive-ai</code>)</td>
+</tr>
+<tr>
+<td><code>UPSTASH_REDIS_REST_URL</code>, <code>UPSTASH_REDIS_REST_TOKEN</code></td>
+<td>the shared public-data cache</td>
+<td>NeetLive's own Upstash database</td>
+</tr>
+<tr>
+<td><code>JEELIVE_APP_API</code>, <code>APP_SERVER_KEY</code></td>
+<td>the app server (Rank, Dream college, Mission counts)</td>
+<td>NeetLive's app server address and its key (09)</td>
+</tr>
+<tr>
+<td><code>JEELIVE_SITE_URL</code>, <code>JEELIVE_SHARE_LINK_BASE</code></td>
+<td>the site and share-link addresses the app server uses</td>
+<td>NeetLive's</td>
+</tr>
+<tr>
+<td><code>RAPID_FIRE_RETURN_URLS</code></td>
+<td>allow-listed return addresses after Rapid Fire</td>
+<td>NeetLive's, or empty while Rapid Fire is Off</td>
+</tr>
+<tr>
+<td><code>JLIVE_TRACKING_SECRET_KEY</code></td>
+<td>the key for the owner's event collector (JLive Command)</td>
+<td>NeetLive's own key, or empty (events then stay off)</td>
+</tr>
+<tr>
+<td><code>CEO_DASHBOARD_KEY</code>, <code>WEBSITE_CEO_TOKEN</code>, <code>CEO_EXCLUDE_PHONES</code></td>
+<td>the owner's separate CEO dashboard</td>
+<td>NeetLive's own keys; the exclude list starts empty</td>
+</tr>
+<tr>
+<td><code>PICTURE_PILOT_PHONES</code></td>
+<td>narrows the app's lighter picture answers (ETag / 304 / WebP) to some phones</td>
+<td>empty: every student gets them, as in JeeLive</td>
+</tr>
+<tr>
+<td><code>TEJAS_OFFICE_RUNTIME_DIR</code>, <code>TEJAS_INLINE_JOBS</code></td>
+<td>runtime settings for the PDF worker and jobs</td>
+<td>as JeeLive</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Addresses written in code</strong> (not configuration) that G1 must move or replace: <code>tribeapp.pro</code> (the event collector in <code>jl_track.py</code>), <code>jeelive.ai</code>, <code>jeelive-mobile.emergent.host</code>, the IndexNow key file in <code>frontend/public/</code>. The G1 search finds the rest.</p>
+<p><strong>Rules for configuration:</strong>
+- No default values in code for addresses or keys: a missing one must stop the server, not quietly use JeeLive's.
+- The platform's values win over <code>.env</code> (never load <code>.env</code> with override).
+- Never write a comment into a <code>.env</code> file, and never rewrite a whole <code>.env</code> file: change one line at a time.</p>
+<h2>3. Students' data</h2>
+<ul>
+<li><strong>Phone + PIN</strong> is the student's login. The PIN is hashed; sign-in and phone routes are rate-limited.</li>
+<li><strong>Display names</strong> are chosen by the student; the phone never appears on any public or shared surface.</li>
+<li><strong>Usage analytics</strong> only for students who haven't turned it off (Profile); events carry no phone, name, PIN or token.</li>
+<li><strong>Delete account</strong> is real (the Play Store's and App Store's rule, <code>account_delete.py</code>): the student asks for it himself, with his PIN again, never during a timed test. At once he is signed out everywhere and his name leaves every leaderboard. Within 30 days his phone, name, PIN, "Meri details" and the Mission numbers he chose are removed; the owner can bring the account back inside those 30 days. His marks stay, without a name, in class figures and ranks.</li>
+<li><strong>Test accounts</strong> ("Test account" in Super Admin › Students) are left out of leaderboards, ranks and the CEO's counts.</li>
+<li><strong>Reports and share pictures</strong> carry no question text where a paper is still live, no phone, no attempt id.</li>
+</ul>
+<h2>4. Testing without hurting anyone</h2>
+<ul>
+<li><strong>Isolated suites</strong> build their own database named <code>tejas_isolated_*</code> and drop only that database at the end. Never point a test at the real database; never change <code>MONGO_URL</code> or <code>DB_NAME</code> for a test.</li>
+<li><strong>One suite at a time.</strong> JeeLive's machine runs them through a lock (<code>/root/p2/solo.sh</code>), because two suites at once can starve each other and fail for no real reason. Recreate the lock in NeetLive's machine before running suites.</li>
+<li><strong>Browser walks</strong> use the disposable bridge server (<code>tests/signin_bridge.py</code>, started by <code>tests/runners/signin_ui.sh</code>): its own database, a TEST owner and TEST students, AI blocked. They route only the preview frontend's <code>/api</code> to the bridge.</li>
+<li><strong>Test records</strong> are named <code>TEST_...</code>, use made-up phone numbers, never message a real person, never take a real payment. Remove them when the test ends.</li>
+<li><strong>AI in tests</strong> is stubbed. A test never spends money.</li>
+<li><strong>The pictures in this guide</strong> were made the same way: the preview's content was copied read-only into a disposable database, the walk ran, the database was dropped.</li>
+</ul>
+<h2>5. Deploying</h2>
+<ol>
+<li>The owner reads Super Admin › <strong>Final check</strong> (it only reads; it changes nothing).</li>
+<li>The owner writes <code>deploy</code> and presses publish.</li>
+<li>Never deploy, restart or migrate during a live series window unless the owner says so in writing.</li>
+<li>After publishing: a read-only check of the live site (pages, a TEST sign-in and paper, pictures, crons). Anything the preview can't show (live secrets, pods, routing, the live database) goes to the platform's deployer agent.</li>
+<li>A production problem is never "fixed" by guessing from the preview. Find the cause first.</li>
+</ol>
+<h2>6. Paid AI</h2>
+<ul>
+<li><strong>Who pays:</strong> the owner's Emergent Universal Key balance. If it runs low, the owner tops it up (Profile › Manage plan › Universal Key › Add balance, or auto top-up).</li>
+<li><strong>Which models:</strong> the ones JeeLive's code names (for example <code>gpt-6-astra</code> and Claude Opus 5.5 in Matched). Use the models the code names; do not swap models without the owner.</li>
+<li><strong>The habit:</strong> an estimate before, a sample first (100 cards in Matched), the owner's review of the sample, then the full run with a daily limit and a stop after 3 unusable answers in a row; the real cost counted after.</li>
+<li><strong>Student-side automatic AI solving</strong> is paused in JeeLive (the endpoint answers 410). Keep it paused in NeetLive.</li>
+</ul>
+<h2>7. What to do when unsure</h2>
+<ul>
+<li>A platform question (how to copy a repository into a project, deployment options, the secret screen): ask Emergent support.</li>
+<li>A NEET fact: the NTA information bulletin of the year.</li>
+<li>A product choice marked OWNER DECIDES: ask the owner, with a proposed default.</li>
+<li>Everything else: the JeeLive code and its memory (<code>memory/</code>, <code>docs/</code>) already hold the answer more often than not. Read before you build.</li>
+</ul></section><section class="chapter" id="ch-09_app_and_sync"><h1>09. The app, the app server, and every outside connection</h1>
+<p>JeeLive is not only a website. It is one of four parts that work together:
+1. <strong>The website</strong> (this repository): the content, the papers, the attempts, the scores, the analysis, Super Admin.
+2. <strong>The Android app</strong> (the app team's own code, Expo): the same students, the same papers, the same API. It does not keep its own copy of academics.
+3. <strong>The app server</strong> (the app team's server, <code>jeelive-mobile.emergent.host</code>): Rank and college tools, Dream college, Mission counts, the Rapid Fire arena.
+4. <strong>The owner's outside tools:</strong> the CEO dashboard and the JLive Command event collector.</p>
+<p>NeetLive needs all four, each its own. This page says what each part does today, what the website gives it, and what NeetLive must have.</p>
+<hr />
+<h2>1. The website and the Android app: one API, one student</h2>
+<p><strong>How JeeLive does it</strong> (<code>docs/APP_INTEGRATION.md</code> is the full contract the app team works from):
+- The app calls <strong>the same production API</strong> as the website (<code>https://jeelive.ai/api</code>) and the same database. No second database, no copy of the papers.
+- <strong>A student is one server id</strong> (<code>user.id</code>), whatever device or cookie. Sign-up and sign-in with phone + PIN: <code>POST /auth/phone/signup</code> (<code>phone</code>, <code>pin</code>, <code>confirm_pin</code>), <code>POST /auth/phone</code> (<code>phone</code>, <code>pin</code>).
+- <strong>Papers, attempts, answers, results</strong> come from the same routes the website uses (appendix A3 lists every route with its module).
+- <strong>Pictures for the app</strong> are lighter (<code>pictures.py</code>): "has it changed?" answers (ETag, 304, 206), an asset revision and a lossless WebP copy. On for every student.
+- <strong>App-first on Android</strong> (<code>app_first.py</code>): one owner switch, Off. When On, a signed-out Android visitor sees a "glimpse" of Home (names, dates and counts only: no question, answer, student or attempt) and a Play Store button. iPhone and iPad keep the website.
+- <strong>The app team's replies</strong> are kept in <code>docs/app_reply_*</code> (<code>MESSAGE_FOR_APP.md</code> in each). Read the latest ones before writing anything to the app team.</p>
+<p><strong>NeetLive must have:</strong>
+- <strong>Its own Android app</strong> (OWNER DECIDES: a new Play Store listing and package name; the app team builds it from their JeeLive app). It calls <strong>NeetLive's API</strong> (<code>https://neetlive.ai/api</code>, or the owner's domain), never JeeLive's.
+- A NeetLive copy of <code>APP_INTEGRATION.md</code>, rewritten with NeetLive's addresses and NEET's facts (4 subjects, 180 questions, no numerical answers, no shifts), handed to the app team at G9.
+- App-first <strong>Off</strong> until the NeetLive app is in the Play Store and the owner turns it On.</p>
+<hr />
+<h2>2. The app server: Rank, Dream college, Mission</h2>
+<p><strong>How JeeLive does it</strong> (<code>app_connect.py</code>):
+- All college data and every Rank answer, Mission count and Dream list live <strong>on the app server</strong>. The website only forwards, on a fixed allow-list of paths, the status and the JSON word for word.
+- The website's own routes: <code>/api/rank/{path}</code> (GET and POST, allow-listed: today JEE Main, JEE Advanced, WBJEE, BITSAT and COMEDK tools), <code>/api/mission/me</code>, <code>/api/dream</code>, <code>/api/dream/mocks</code>, <code>/api/dream/cheered</code>, and <code>/api/j/{code}</code> (a share link that redirects).
+- <strong>Signed-in routes check the website's own session first.</strong> A signed-out student gets the website's normal 401.
+- <strong>An app-server refusal becomes a 503 "try again"</strong> and never signs the student out of the website.
+- <strong><code>GET /api/dream</code> first sends the student's released full mocks</strong> from the website, so the meter counts them too.
+- Configuration: <code>JEELIVE_APP_API</code> (address), <code>APP_SERVER_KEY</code> (the key, sent as a header), <code>JEELIVE_SITE_URL</code>, <code>JEELIVE_SHARE_LINK_BASE</code>.</p>
+<p><strong>NeetLive must have:</strong>
+- <strong>A NeetLive app server</strong> (the app team's) with:
+  - <strong>NEET rank tools:</strong> marks → All India Rank, built from NTA's published NEET UG results of past years (never invented; JeeLive's <code>historical_rank.py</code> rule: no rank without a real mapping);
+  - <strong>college tools:</strong> MBBS, BDS and AYUSH seats; MCC (All India Quota) and state counselling cut-offs, from the official counselling results;
+  - <strong>Dream college</strong> (the meter) and <strong>Mission counts</strong> (invite friends).
+- The website's allow-list (<code>RANK_GET</code>, <code>RANK_POST</code>, <code>RANK_X</code> in <code>app_connect.py</code>) <strong>rewritten for NEET's tools</strong> (the JEE, BITSAT, COMEDK, JEE Advanced and WBJEE paths removed). The names come from the app team's NeetLive hand-off; don't guess them.
+- Until the NeetLive app server exists, <code>/api/rank</code>, <code>/api/dream</code> and <code>/api/mission/me</code> answer 503 "try again" (they do already if the address doesn't answer), and the Rank screen shows that kindly. Never point them at JeeLive's server.</p>
+<hr />
+<h2>3. Rapid Fire</h2>
+<p><strong>How JeeLive does it</strong> (<code>rapid_fire_link.py</code>, the website's half; the arena itself is on the app's own address <code>https://jeelive-mobile.emergent.host/api/arena</code>):
+- Rapid Fire can't see the website's sign-in, so the website offers three doors:
+  - <code>GET /api/rapid-fire/connect</code>: Rapid Fire sends the student here; he comes back to Rapid Fire's one registered return address with a <strong>one-time code</strong> (if signed in) or <code>guest=1</code>.
+  - <code>POST /api/rapid-fire/exchange</code>: Rapid Fire's server swaps the code (with its <strong>PKCE</strong> verifier) once for a link id and the student.
+  - <code>POST /api/rapid-fire/check</code>: Rapid Fire's server asks which link ids are still signed in.
+- Codes are one-use and live <strong>60 seconds</strong>. Return addresses are allow-listed (<code>RAPID_FIRE_RETURN_URLS</code>). No session and nothing personal ever goes in a link; pages send no referrer. The app's server calls carry the header <code>x-jeelive-app-key</code>.
+- The contract the app team has: <code>docs/app_reply_rf_v2/MESSAGE_FOR_APP.md</code>.
+- <strong>The owner switch "Rapid Fire: ek hi sign-in" is Off</strong> until the app team says their half is live and it has passed on real phones.</p>
+<p><strong>NeetLive:</strong> Rapid Fire for Physics, Chemistry, Botany, Zoology only if the app team builds a NEET arena (OWNER DECIDES). Until then the switch stays Off and the Rapid Fire button is hidden. When it comes: NeetLive's own return addresses, its own app key, the same doors.</p>
+<hr />
+<h2>4. The owner's outside tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>JeeLive</th>
+<th>NeetLive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CEO dashboard</strong> (<code>ceo.py</code>, <code>ceo_signups.py</code>)</td>
+<td>read-only numbers for the owner's separate dashboard; key <code>CEO_DASHBOARD_KEY</code> / <code>WEBSITE_CEO_TOKEN</code>; test accounts and <code>CEO_EXCLUDE_PHONES</code> left out</td>
+<td>its own keys; the dashboard shows NeetLive as a separate site (OWNER DECIDES whether one dashboard shows both)</td>
+</tr>
+<tr>
+<td><strong>JLive Command events</strong> (<code>jl_track.py</code>)</td>
+<td>facts the website is sure of (sent only after its own database write succeeded), fire-and-forget, 2-second timeout, never delays a reply; only for students who haven't turned analytics off; no phone, name, PIN or token. The collector address is written in the code (<code>tribeapp.pro</code>)</td>
+<td>its own key; move the collector address to configuration (G1); empty key = no events</td>
+</tr>
+<tr>
+<td><strong>IndexNow</strong> (<code>seo_indexnow.py</code>, hourly cron)</td>
+<td>tells Bing about new public pages; its key file is in <code>frontend/public/</code></td>
+<td>NeetLive's own key file; live site only</td>
+</tr>
+<tr>
+<td><strong>Search Console</strong></td>
+<td>the owner's Google account, the sitemap</td>
+<td>the NeetLive domain added by the owner</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. What to hand the app team (at G9)</h2>
+<ol>
+<li>NeetLive's API address and the date it goes live.</li>
+<li>The NeetLive copy of <code>APP_INTEGRATION.md</code> (sign-in, papers, attempts, answers, results, analysis, series, pictures, glimpse), with NEET's facts.</li>
+<li>The list of app-server paths the website will forward (to be agreed with them, not guessed).</li>
+<li>The Rapid Fire doors (only if they build a NEET arena) and NeetLive's return addresses.</li>
+<li>Their acceptance test: a TEST student signs up in the app, takes a NEET paper, sees the same result on the website, and back, <strong>on two real phones</strong>, before any switch goes On.</li>
+</ol></section><section class="chapter" id="ch-10_keeping_in_step"><h1>10. Two sites, one machine: keeping JeeLive and NeetLive in step</h1>
+<p>After the copy, there are two projects. Each will get fixes and new features. Left alone, they drift apart: a fix made in one is missing in the other, and in a year they are two different machines that both have to be understood. This page keeps them one machine.</p>
+<h2>1. Machine and content: the line between them</h2>
+<table>
+<thead>
+<tr>
+<th>Machine (the same in both)</th>
+<th>Content and brand (different in each)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scoring, ledger, corrections</td>
+<td>The exam's facts (<code>BUILTIN</code>, <code>EXAM_RULES</code>, section records)</td>
+</tr>
+<tr>
+<td>Answers, autosave, receipts, the player's behaviour</td>
+<td>The exam pack (<code>exam_packs/&lt;exam&gt;.json</code>)</td>
+</tr>
+<tr>
+<td>PDF Engine, cutting, picture proof, storage</td>
+<td>The papers, chapters, solutions, banks (uploaded by the owner)</td>
+</tr>
+<tr>
+<td>Jobs, crons, cache, budgets, contracts</td>
+<td>The series' dates, titles, paths</td>
+</tr>
+<tr>
+<td>Analysis rules and builder</td>
+<td>Words on screens (exam names, subject names, product names)</td>
+</tr>
+<tr>
+<td>Matched engine, Yaad cards, grades</td>
+<td>Colour tokens and the logo</td>
+</tr>
+<tr>
+<td>Super Admin screens and switches</td>
+<td>Configuration values (addresses, keys)</td>
+</tr>
+<tr>
+<td>Security: sessions, rate limits, sandbox</td>
+<td>The app server's rank and college data</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The rule:</strong> machine changes are written so they work for any exam. Content lives in data, configuration or tokens. Then a machine fix can move between the projects unchanged.</p>
+<h2>2. How to write code that stays portable</h2>
+<ul>
+<li><strong>No exam name in machine code.</strong> Use the exam record (<code>exam</code>, <code>slug</code>, <code>subjects</code>) or the pack. When a JEE fact is found written into machine code, move it into the exam record or pack in the project where it was found, and record it so the other project does the same.</li>
+<li><strong>No colour in screen files.</strong> Tokens only (06_BRAND.md §5).</li>
+<li><strong>No address in code.</strong> Configuration only, with the same names in both projects (08_SAFETY.md §2).</li>
+<li><strong>Keep file names, route paths and test ids the same</strong> where the meaning is the same. A route that only differs by exam (<code>/series/all-india-jee</code> and <code>/series/all-india-neet</code>) is a constant in one place.</li>
+<li><strong>Hide, don't delete.</strong> A JEE-only feature in NeetLive (the numerical answer box, BITSAT's hub) is not seeded and not routed, but its code stays, so a machine fix to the same file still applies cleanly. Delete only when the owner agrees, after NeetLive is stable.</li>
+</ul>
+<h2>3. Moving a fix from one project to the other</h2>
+<ol>
+<li><strong>Every machine change is written down</strong> in the project's change log (<code>memory/CHANGELOG.md</code>): the date, the files, what changed, why, and the test that proves it. Mark it <strong>MACHINE</strong> (should go to the other project) or <strong>LOCAL</strong> (content, brand, or this exam only).</li>
+<li><strong>The other project's agent reads the MACHINE entries</strong> it hasn't taken yet (keep a line "Taken from JeeLive up to <date>" in NeetLive's memory, and the reverse in JeeLive's).</li>
+<li>It applies each one by reading the change, not by copying files blindly (the files may differ in content lines), and runs the same test.</li>
+<li>If a fix can't apply cleanly, that's a sign machine code has drifted. Fix the drift first (move the difference into data or tokens), then apply.</li>
+</ol>
+<p>The repository can help: both projects can be in GitHub, and a machine change can be compared file by file. <strong>The platform's own GitHub and copying features are a platform question: ask Emergent support for the current way.</strong></p>
+<h2>4. What should never be shared</h2>
+<ul>
+<li>The database, the storage bucket, the Redis database, the app server, the keys, the domain.</li>
+<li>Students and their data: a NEET student and a JEE student are different accounts, even with the same phone. If the owner later wants one login for both, that is a new project of its own (a shared sign-in service), not a shortcut through either database.</li>
+<li>Test records: each project's tests clean their own.</li>
+</ul>
+<h2>5. A yearly check</h2>
+<p>Once a year (after the NEET exam, when the bulletin of the next year is out):
+- Re-run <code>tools/make_inventory.py</code> in both projects. In NeetLive, A1 should show no new JEE words on student paths. In JeeLive, it is the map of JEE facts.
+- Compare the two projects' MACHINE logs: anything taken by one and not the other is listed and decided.
+- Check the NEET facts in 05 against the new bulletin (pattern, marking, syllabus, dates) and update the exam record and pack.</p></section></body></html>
