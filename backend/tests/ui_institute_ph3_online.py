@@ -142,6 +142,7 @@ async def student(page, ctx, l1, l2):
     await page.get_by_test_id('oc-continue-' + l1).click(); await page.get_by_test_id('fake-yt').wait_for(timeout=15000)
     say('...and it starts again at 5:00', await page.evaluate('window.__ytOpts.playerVars.start') == 300)
     await page.evaluate('window.__yt.t=600;window.__yt.fire(0)'); await page.get_by_test_id('ol-upnext').wait_for(timeout=10000)
+    await page.wait_for_function("() => (document.querySelector('[data-testid=ol-player-watched]')?.textContent || '').includes('Watched (undo)')", timeout=10000)
     say('the end counts it watched by itself and offers part 2', 'Watched (undo)' in await words(page, 'ol-player-watched') and 'Rotation, part 2' in await words(page, 'ol-upnext'))
     await page.get_by_test_id('ol-upnext-now').click(); await page.get_by_test_id('ol-frame').wait_for(timeout=10000)
     src = await page.get_by_test_id('ol-frame').get_attribute('src')

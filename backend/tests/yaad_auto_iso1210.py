@@ -75,8 +75,10 @@ SUBS = ('Physics', 'Chemistry', 'Mathematics')
 
 
 async def seed():
+    await T.tejas_matched_reference.update_one({'_id': 'current'}, {'$set': {'aliases': [[f'{s}|test ai chapter', CH] for s in SUBS]}}, upsert=True)
     await T.tejas_sets.insert_many([
         tset('TEST_P1', 'pyq', [q(f'TEST_P1-q{i}', i, SUBS[i % 3], CH) for i in range(1, 15)]),
+        tset('TEST_P0', 'pyq', [q(f'TEST_P0-q{i}', i, SUBS[i % 3], 'Previous-year paper') for i in range(1, 4)]),
         tset('TEST_C1', 'chapter', [q(f'TEST_C1-q{i}', i, SUBS[i % 3], CH) for i in range(1, 15)]),
         tset('TEST_M1', 'mock', [q(f'TEST_M1-q{i}', i, SUBS[i % 3]) for i in range(1, 15)])])
     await T.tejas_hc_settings.update_one({'_id': 'jee-main'}, {'$set': {'open': {'Physics': True, 'Chemistry': False, 'Mathematics': False}}}, upsert=True)
@@ -139,6 +141,9 @@ async def main():
           and names['chapter']['n'] > 0 and names['chapter']['value'] == 100 and names['stuck']['value'] == 0, j)
     check('the level check compared real sheet levels (High Chance cards in the sample, one step apart)', names['level']['n'] >= 1
           and names['level']['ok'], names['level'])
+    ids = (await T.tejas_yaad_runs.find_one({'kind': 'sample'}))['ids']
+    real = await T.tejas_yaad_cards.count_documents({'_id': {'$in': ids}, 'chapter': CH, 'sections': {'$in': ['PYQ', 'Chapter-wise']}})
+    check('a label that is no chapter ("Previous-year paper") is never compared', names['chapter']['n'] == real, (names['chapter'], real))
     full = v['run'] or {}
     check('passed: the full run started by itself, paced, 1.2x, every card still to read; "Poora" never needed 10 "Theek"',
           st.get('stage') == 'full' and st.get('passed') is True and full.get('kind') == 'full' and full.get('pace') is True and full.get('cap_x') == 1.2
@@ -153,8 +158,8 @@ async def main():
     r = await own.get('/api/admin/matched/yaad/padhai')
     a = r.json().get('auto') or {}
     check('status card (owner only, inside the reading\'s view): stage, the five checks, cards, money, nothing left',
-          r.status_code == 200 and a.get('stage') == 'done' and len(a.get('checks') or []) == 5 and a['cards'] == {'total': 50, 'full': 50, 'left': 0, 'stuck': 0}
-          and a['spent'] == 5.0 and a['finish'] is None and a['cap_x'] == 1.2 and a['students_on'] is True and a['preview'] is False, a)
+          r.status_code == 200 and a.get('stage') == 'done' and len(a.get('checks') or []) == 5 and a['cards'] == {'total': 53, 'full': 53, 'left': 0, 'stuck': 0}
+          and a['spent'] == 5.3 and a['finish'] is None and a['cap_x'] == 1.2 and a['students_on'] is True and a['preview'] is False, a)
     check('status card: a student gets 403', (await riya.get('/api/admin/matched/yaad/padhai')).status_code == 403)
     v, st = await tick()
     check('the owner\'s later Off stays Off', (await T.tejas_site_flags.find_one({'_id': 'card_ai_students'}))['on'] is False)

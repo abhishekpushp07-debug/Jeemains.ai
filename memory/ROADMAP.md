@@ -1,3 +1,13 @@
+## 2026-12-10 (evening): plan.md Phase 1 (six pockets) built on the PREVIEW (record: CHANGELOG end). Open:
+- Owner writes "deploy" (never during a live AITS window). On the first live start: Run Your Institute for everyone with every part,
+  "Naya Matched students ko" and "Sirf mera hal dikhao" go On once; within 15 minutes the no-hands reading builds cards (free) and
+  reads the 100-card sample, then the whole database at the 20 Dec pace. Watch Super Admin › Matched › Yaad (status card).
+- Keep the Universal Key topped up (Profile › Manage plan › Universal Key; auto top-up). A balance stop carries on by itself hourly.
+- Phase 2 / 3 of plan.md stay for later (BITSAT then NEET readers, multi-branch, question sharing, Vimeo progress, new question types,
+  JLive Command Phase 2, messaging, online fees, Android, NeetLive). Optional: the day's share counts UTC days like the daily limit.
+
+
+
 ## 2026-12-10 (later): Run Your Institute Phase 3 pocket 2 "Lecture courses" built on the PREVIEW (record: CHANGELOG end). Open:
 - Owner writes "deploy"; then Super Admin › Institutes switch "video" (one switch for online classes + courses) to test accounts, then all.
 - Next video pockets, one at a time: a parent nudge for lectures not opened; a teacher's "who has not watched this chapter" list;

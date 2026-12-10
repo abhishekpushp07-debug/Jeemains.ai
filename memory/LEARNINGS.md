@@ -91,3 +91,8 @@ After creating `features/institute/public/`, webpack compiled the first version 
 - One video (same YouTube id) cannot be two lectures for the same batch (409): walks that keep a YouTube Live as a lecture need another id for later lectures.
 - YouTube's IFrame API replaces the element it is given: give it a child div made in JS, never a React-owned node.
 
+- Site questions carry their chapter as `topic` (yaad_sync projects questions.topic); a fixture with `chapter` gives cards no chapter.
+- The no-hands reading (yaad_auto) knows the preview by MONGO_URL's host (localhost = preview: ONE sample only, never the whole run).
+- A backend hot reload kills a running reading (MongoClient closed); the next 15-minute upkeep carries it on. Batch backend edits.
+- An automatic resume keeps the run's money stop (cap0); only the owner's own "Aage chalao" sets a new one.
+

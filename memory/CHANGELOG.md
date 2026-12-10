@@ -1162,3 +1162,40 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
   ui_institute_ph3_online 54/54 (stubs: Meet, YouTube iframe_api, Vimeo, thumbnails, oEmbed). Testing agent iteration 353: 2 ordering
   edge bugs + 2 low UI items, all fixed and re-run.
 
+
+
+
+## 2026-12-10 (evening): plan.md Phase 1, six pockets, on the PREVIEW (not deployed)
+1. No-hands reading: backend tejas/yaad_auto.py (state doc tejas_yaad_settings 'auto'), run beside the 15-minute upkeep (jobs.py).
+   Free "Card banao" first, then a 100-card mixed sample by Yaad's own reader, then the machine's five checks: >= 98% of read cards
+   full; Chapter-wise/PYQ chapter >= 90%; sheet level within one step >= 80% (fewer than 10 to compare = "kam data", passes);
+   at most 5 of 100 stuck; key and subject never written by the reader. Fail: one more sample of new cards with the CARE prompt;
+   fail again: stage "failed", reason shown, nothing more. Pass: the whole database, paced to 20 Dec (each day's share of what is
+   left, inside Yaad's daily limit), new questions read by themselves, stuck cards back in line once a night after 3 AM IST (at most
+   three nights). Every reading pauses while >= 20 students are mid-attempt on today's AITS paper (the AITS start window is open all
+   day, so a literal "whole window" pause would read nothing). The preview (local MongoDB) reads ONE sample only.
+   yaad_padhai.py: Stop codes + run "why" (owner, cap, streak, balance, provider, error, paused), per-run cap_x / pace / care /
+   cap0, aits_writing(), share_today(), _may_read(). The owner's buttons and his manual sample + 10 "Theek" path work as before.
+2. Money: the estimate comes from the sample's measured price; an auto run stops at 1.2x (cap0 kept on every automatic resume; the
+   owner's own "Aage chalao" sets a new one). Owner "Roko" and money stops are never undone by themselves; balance stops carry on
+   hourly; provider / 3-useless-replies / internal stops after an hour, at most six a day.
+3. tejas/switches_once.py (server start, tejas_migrations 'switches-on-2026-12'): Run Your Institute mode all + every part On,
+   "Naya Matched students ko" On, "Sirf mera hal dikhao" On, audited, once; limits untouched; later Offs stay Off. "AI wale level aur
+   tags students ko" goes On once by yaad_auto when the whole database is read after a passed check.
+4. Yaad status card: GET /api/admin/matched/yaad/padhai now carries `auto` (stage, note, line, five checks, cards total/full/left/
+   stuck, money so far, the rest's estimate and cap, today's share, finish day, AITS writing). Frontend features/admin/matched/
+   YaadAuto.js inside YaadPadhai.js (.ya-* in matched.css). Real preview sample started by itself at 15:54 UTC (4,125 cards built):
+   100/100 read, 0 stuck, $10.86 (~$0.109 a card), ~25 min. It first failed "chapter 0/49": every PYQ card's website chapter is the
+   label "Previous-year paper", not a chapter. judge() now compares only website chapters Matched knows (aliases / family names);
+   re-judged the same sample (no new call): PASS (full 100%, stuck 0, chapter and level "kam data": the preview's sample had only
+   Mocks and PYQ). Preview stage "preview": no full run there. Chapter / level checks get real data from the live site's sample.
+5. Chapter Watch List: tejas/institute/inst_watch.py, GET /online/course/chapter/students (staff; teacher = his taught batches,
+   manager = all; least watched first; ?only=incomplete), POST /online/course/chapter/remind (in-app notice kind "reminder" to the
+   students behind, each once per chapter per IST day, atomic; undone if the notice cannot be written). Frontend lectures/olWatch.js
+   under the staff chapter view; Notices shows a "Lectures" flag.
+6. Parent page: this week's lectures (watched of given, not-opened by name, up to 20) via inst_online._week; student Today:
+   "N lectures not opened this week" (week_lectures). lectures/olToday.js ChildLectures, ParentChild.js uses it.
+- Tests: yaad_auto_iso1210 33/33, yaad_auto_adv_t1 17/17, yaad_padhai_iso1208 31/31, switches_once_iso1210 11/11,
+  institute_ph3_watch_iso 24/24, institute_ph3_watch_adv_t1 14/14, online_iso 87/87, courses 50/50, courses_adv 33/33,
+  ui_institute_ph3_online 63/63, ui_yaad_auto1210 24/24. Testing agent iteration 354: 1 high (preview + owner-approved sample could
+  start the full run) + minors; fixed and re-run.

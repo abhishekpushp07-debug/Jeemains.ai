@@ -872,3 +872,16 @@ student's phone and the contacts the student chose to share, daily counts, trust
 the newest 1,000-10,000, frozen paging); start/submit source; practice + health + handoff pack. No deploy until the owner writes
 "deploy", never during a live AITS window. STATUS: built and tested on the preview (CHANGELOG 2026-12-09 late night). Not published.
 
+
+## plan.md Phase 1: the database read by itself + coaching additions (owner approved 10 Dec 2026)
+Owner's finalized plan (/app/plan/plan.md), Phase 1, six isolated pockets, each tested on its own: after deployment the card reading
+runs by itself (100 mixed cards, the machine's five checks in place of the owner's 10-20 "Theek", one careful retry, then the whole
+database toward 20 Dec; AITS students first; nightly retry of stuck cards; new questions by themselves); money from the sample's
+real price, stop at 20% over, daily limit kept, a balance stop carries on when balance returns; the switches On once at deployment
+(Run Your Institute and all its parts, "Naya Matched students ko", "Sirf mera hal dikhao"; "AI wale level aur tags students ko"
+only after the whole reading), a later Off stays Off; a Yaad status card and one real paid sample on the preview first; Chapter Watch
+List with "Yaad dilao" (in-app, once a chapter a day); parents see the child's unopened lectures of the last 7 days, the student's
+Today the week's count. Limits stay 2 GB Drive, 0 AI pages/month, 50 papers/day. Owner's standing words: "You are my CTO. You have
+to take all the decisions... Always work in small and perfect pockets... Be very, very sensitive to what we have already built."
+Deploy only when the owner writes "deploy", never during a live AITS window. STATUS: built and tested on the preview (CHANGELOG end).
+

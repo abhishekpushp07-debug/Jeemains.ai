@@ -66,6 +66,7 @@ async def judge(rid):
     r = await YP.runs.find_one({'_id': rid}, {'ids': 1}) or {}
     ids = r.get('ids') or []
     pack, alias = EP.load(YF.PACK), await S.aliases()
+    known = set(alias) | {f"{k.split('|', 1)[0]}|{G.norm(v)}" for k, v in alias.items()}   # chapters Matched knows (a label like "Previous-year paper" is not one)
     keys = list(pack.level_keys)
     n = {'done': 0, 'full': 0, 'stuck': 0, 'ch': 0, 'ch_ok': 0, 'lv': 0, 'lv_ok': 0}
     async for c in YP.cards.find({'_id': {'$in': ids}}, {'ai_read': 1, 'card': 1, 'ai_fields': 1, 'chapter': 1, 'subject': 1, 'sections': 1}):
@@ -78,7 +79,7 @@ async def judge(rid):
         n['full'] += (c.get('card') or {}).get('state') == 'full'
         ai = c.get('ai_fields') or {}
         mine = (ai.get('path') or {}).get('chapter')
-        if mine and c.get('chapter') and KNOWN_CHAPTER & set(c.get('sections') or []):
+        if mine and c.get('chapter') and KNOWN_CHAPTER & set(c.get('sections') or []) and f"{c.get('subject')}|{G.norm(c['chapter'])}" in known:
             n['ch'] += 1
             n['ch_ok'] += G.norm(S.family_of(alias, c.get('subject'), mine)) == G.norm(S.family_of(alias, c.get('subject'), c['chapter']))
         sheet = _sheet_level(c.get('card') or {}, pack)
@@ -167,11 +168,15 @@ async def _step():
     if last.get('state') in ('paused', 'running'):
         return                                          # yaad_padhai.resume carries it on (daily limit, pace, AITS, a restart)
     if stage == 'start':
+        owner_ok = v['sample']['state'] == 'done' and v['sample']['ok'] >= YP.NEED_OK   # the owner approved a sample by hand before
+        if owner_ok and not st.get('passed'):
+            await _put(passed=True, judged={'by': 'owner'}, line='Aapke "Theek" se namoona pass.')
+            st = await state()
         if not v['todo']:
             return await _finish(st)
-        if v['sample']['state'] == 'done' and v['sample']['ok'] >= YP.NEED_OK:   # the owner approved a sample by hand before
-            await _put(stage='full', passed=True, judged={'by': 'owner'}, line='Aapke "Theek" se namoona pass.')
-            return await _step()
+        if owner_ok:
+            await _put(stage='full' if FULL['on'] else 'preview', note='' if FULL['on'] else 'Preview: poora run sirf live site par.')
+            return await _step() if FULL['on'] else None
         return await _sample(1, care=False)
     if stage == 'sample':
         if (await YP.runs.find_one({'_id': st.get('run')}, {'state': 1}) or {}).get('state') != 'done':
@@ -187,6 +192,8 @@ async def _step():
             return await _sample(2, care=True)
         return await _put(stage='failed' if FULL['on'] else 'preview', passed=False, judged=res, line=res['line'],
                           note='Sample do baar fail: poora run shuru nahi hua. Wajah upar ki jaanch mein.' if FULL['on'] else 'Preview: sample fail.')
+    if not FULL['on']:
+        return await _put(stage='preview', note='Preview: poora run sirf live site par.')   # never the whole paid run on the preview
     await _night(st)
     left = await YP.cards.count_documents(YP.TODO)
     if left:

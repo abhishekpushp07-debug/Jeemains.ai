@@ -256,7 +256,9 @@ async def start(kind, actor, ids=None, auto=None):
             rid, todo = last['_id'], last['ids']
             left = await cards.count_documents({'_id': {'$in': todo}, 'ai_read': {'$exists': False}, 'card.state': {'$ne': 'full'}})
             cap = round(float(last.get('cost') or 0) + estimate(left, await rates(), await YS.a_day(), last.get('cap_x') or CAP)['cap'], 2)
-            await runs.update_one({'_id': rid}, {'$set': {'state': 'running', 'note': '', 'why': '', 'resumed_at': now(), 'stop': False, 'estimate.cap': cap}})
+            if last.get('auto') and last.get('cap0') and actor == 'auto':
+                cap = last['cap0']   # carrying on by itself keeps the money stop where it was; the owner's own "Aage chalao" sets a new one
+            await runs.update_one({'_id': rid}, {'$set': {'state': 'running', 'note': '', 'why': '', 'resumed_at': now(), 'stop': False, 'estimate.cap': cap, 'cap0': cap}})
         else:
             if kind == 'retry':
                 f = {'gone': {'$ne': True}, 'ai_read.state': {'$in': ['failed', 'held']}, **({'_id': {'$in': ids}} if ids else {})}
@@ -274,7 +276,7 @@ async def start(kind, actor, ids=None, auto=None):
             await db.tejas_yaad_settings.update_one({'_id': 'yaad'}, {'$set': {'reader': 'db'}})   # from now on only this reader reads cards
             await runs.insert_one({'_id': rid, 'kind': kind, 'ids': todo, 'state': 'running', 'by': actor, 'started_at': now(), 'cards': len(todo),
                                    'read': 0, 'held': 0, 'failed': 0, 'calls': 0, 'cost': 0.0, 'seconds': 0, 'note': '', 'estimate': est, 'stop': False,
-                                   'cap_x': a.get('cap_x') or CAP, 'pace': bool(a.get('pace')), 'care': bool(a.get('care')), 'auto': bool(auto)})
+                                   'cap_x': a.get('cap_x') or CAP, 'pace': bool(a.get('pace')), 'care': bool(a.get('care')), 'auto': bool(auto), 'cap0': est['cap']})
     except BaseException:
         await S.release(LOCK, token)
         raise

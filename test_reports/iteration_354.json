@@ -1,0 +1,43 @@
+{
+  "summary": "Phase 1 (yaad_auto no-hands reading, switches once, Yaad status card, Chapter Watch List/Remind, parent week). I re-ran every suite one at a time with solo.sh on disposable tejas_isolated_* DBs: yaad_auto_iso1210 33/33, yaad_padhai_iso1208 31/31, switches_once_iso1210 11/11, institute_ph3_watch_iso 24/24, institute_ph3_online_iso 87/87, institute_ph3_courses_iso 50/50, institute_ph3_courses_adv_t1 33/33. Browser: ui_yaad_auto1210 24/24; ui_institute_ph3_online 62/63 on the first run (flaky: 'the end counts it watched by itself and offers part 2'), 63/63 on the retry. New T1 adversarial suites: yaad_auto_adv_t1 16/17 (1 real bug), institute_ph3_watch_adv_t1 14/14. I did not touch the preview DB, did not stop the running preview sample, made no paid AI calls and did not call cron.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "tejas/yaad_auto.py _step(), stage 'start', lines 172-174", "issue": "On the PREVIEW, if the owner already approved a 100-card sample by hand (>= NEED_OK 'Theek'), the autopilot sets stage='full' and starts the full paid run without checking FULL['on']. YP.start('full') allows it because v['can']['full'] is true. Reproduced in yaad_auto_adv_t1 test A: with FULL['on']=False, one full run started and read 38 cards. This breaks the rule that the preview reads ONE sample only and never runs the full reading. The preview is safe right now only because its auto doc is already at stage 'sample', which judges into 'preview'. A fresh or reset preview, or any local DB with an approved hand sample, would start the full paid run.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "tejas/yaad_padhai.py start('resume')", "issue": "Each resume recalculates estimate.cap as cost so far + 1.2 x the estimate for the cards left. Automatic resumes (balance every hour, provider/streak up to 6 a day) therefore move the money stop each time instead of keeping it at 1.2x the first estimate. If the real price drifts above the estimate, total spend can go past 1.2x the original estimate. In my test the price did not drift (cap 7.2 -> 7.07), so this is a code-review finding, not a reproduced failure."},
+      {"endpoint": "tejas/yaad_auto.py _step stage 'start' with nothing left to read", "issue": "If every card was already read by hand runs, _finish() is called while 'passed' is not set, so 'AI wale level aur tags students ko' never turns On by itself. This may be intended."},
+      {"endpoint": "tejas/yaad_auto.py judge()", "issue": "Check 5 ('Answer key aur subject nahi badle') is hard-coded to ok=True and compares nothing. The guarantee comes only from read_one never writing those fields."},
+      {"endpoint": "tejas/yaad_padhai.py share_today()", "issue": "The day's share uses UTC days (like the daily limit), but the brief asks for India-time boundaries. Between 00:00 and 05:30 IST the share still belongs to the previous day."},
+      {"endpoint": "inst_watch.remind", "issue": "Students are marked as reminded (addToSet) before the notice is inserted. If the insert fails, they cannot be reminded again until the next day. Low risk."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "ui_institute_ph3_online lecture end -> watched + offer part 2", "issue": "Flaky: failed once in 2 runs (50% in this sample). Probably timing of the player's end event.", "affected_selectors": []}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/yaad_auto_adv_t1.py", "/app/backend/tests/institute_ph3_watch_adv_t1.py", "/root/p2/ui_yaad_auto1210.log", "/root/p2/ui_institute_ph3_online.log"],
+  "action_items": [
+    "HIGH: in yaad_auto._step, stage 'start', check FULL['on'] before the owner-approved-sample shortcut. On the preview set stage 'preview' and never call _step/_start('full'). Also consider making YP.start('full') refuse auto runs when FULL is off. Re-run tests/yaad_auto_adv_t1.py (test A).",
+    "Decide whether an automatic resume may raise the money stop. If not, keep the original estimate.cap, or keep the resume cap at no more than the first 1.2x estimate.",
+    "Optional: share_today should use India-time days, or the brief should say UTC.",
+    "Optional: stabilise the UI walk step 'the end counts it watched by itself and offers part 2'."
+  ],
+  "critical_code_review_comments": [
+    "No hard deletes or drops in yaad_auto/yaad_padhai/switches_once/inst_watch/inst_online app code (grep clean).",
+    "switches_once.apply_once is fenced by tejas_migrations _id 'switches-on-2026-12' state 'done' and called once from the server lifespan. A later Off stays Off (suite passes).",
+    "_again never undoes stopped_by or why in ('owner', 'cap'). Verified: Roko during the auto sample keeps it stopped, with no new sample and no full run.",
+    "The status card sits inside GET /api/admin/matched/yaad/padhai. Students get 403 (suite).",
+    "inst_watch: a teacher's reach is batches & _taught. Teachers cannot add lectures to batches they do not teach (403). Office roles counsellor/front_desk/accounts and students get 403. Five concurrent reminds give one 200, four 409 and one notice. Spelling variants of a chapter name ('  ROTATIONAL   motion ') map to one chapter. Notices are visible only to the reminded students, the author teacher and the manager."
+  ],
+  "updated_files": ["/app/backend/tests/yaad_auto_adv_t1.py (new)", "/app/backend/tests/institute_ph3_watch_adv_t1.py (new)"],
+  "success_rate": {"backend": "99% (all main-agent suites pass; 1 of 31 new adversarial checks fails on a real bug)", "frontend": "100% (yaad 24/24; online 63/63 on retry, 1 flaky step)"},
+  "seed_data_creation": "None in the preview DB. All suites used disposable tejas_isolated_* DBs that were dropped at the end.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run ONE at a time: `cd /app/backend && bash tests/runners/solo.sh python -u tests/yaad_auto_adv_t1.py` (17; test A is the preview full-run bug) and `bash tests/runners/solo.sh python -u tests/institute_ph3_watch_adv_t1.py` (14). The watch adversarial suite turns on all institute parts first; office roles cannot be added otherwise (404). The preview has a real paid sample running (tejas_yaad_settings 'auto' stage 'sample'): do not touch it.",
+  "rca of the issue": "yaad_auto._step at stage 'start': `if v['sample']['state']=='done' and v['sample']['ok']>=YP.NEED_OK: _put(stage='full', ...); return await _step()`. This skips the `nxt = 'full' if FULL['on'] else 'preview'` gate used in the 'sample' branch. Reproduce: FULL['on']=False, YP.start('sample','owner'), mark 10 sample cards review.ok=True, then YA.tick(). A kind='full' run starts. Fix: gate on FULL['on'] (stage='preview' when off)."
+}

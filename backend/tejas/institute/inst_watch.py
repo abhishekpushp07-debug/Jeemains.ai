@@ -121,10 +121,14 @@ async def remind(body: Remind, iid: str = S.IID, u=Depends(S.account)):
     if not sent:
         raise HTTPException(409, 'They were all reminded about this chapter today. You can remind them again tomorrow.')
     who = (await S.names([u['id']], iid)).get(u['id'], 'Your teacher')
-    await NO.notices.insert_one({'id': uid(), 'institute_id': iid, 'kind': 'reminder', 'audience': 'batches', 'batch_ids': [], 'user_ids': sent,
-                                 'title': f'Reminder: finish "{name}"'[:100],
-                                 'body': f'{who} reminded you that some lectures of "{name}" are still not watched. Open Lectures to continue where you stopped.',
-                                 'at': now(), 'by': u['id'], 'status': 'active'})
+    try:
+        await NO.notices.insert_one({'id': uid(), 'institute_id': iid, 'kind': 'reminder', 'audience': 'batches', 'batch_ids': [], 'user_ids': sent,
+                                     'title': f'Reminder: finish "{name}"'[:100],
+                                     'body': f'{who} reminded you that some lectures of "{name}" are still not watched. Open Lectures to continue where you stopped.',
+                                     'at': now(), 'by': u['id'], 'status': 'active'})
+    except Exception:
+        await reminds.update_one(k, {'$pull': {'student_ids': {'$in': sent}}})   # not sent: they can be reminded again today
+        raise
     await reminds.update_one(k, {'$push': {'sent': {'by': u['id'], 'at': now(), 'n': len(sent)}}})
     await S.log(iid, u, 'lecture reminder', f'{name}: {len(sent)} students')
     return {'sent': len(sent), 'message': f"Reminder sent to {len(sent)} student{'' if len(sent) == 1 else 's'}."}
