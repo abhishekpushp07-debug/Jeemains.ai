@@ -115,7 +115,7 @@ def _is(host, domain):
 
 def _split(raw, say):
     text = (raw or '').strip()
-    if re.search(r'[\s<>"\'\\`]', text):
+    if re.search(r'[\s<>"\'\\`\x00-\x1f\x7f]', text):
         raise HTTPException(422, 'Paste the link alone, without spaces or other text.')
     if not re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*://', text):
         text = 'https://' + text
@@ -124,7 +124,8 @@ def _split(raw, say):
         host, port = (p.hostname or '').lower().rstrip('.'), p.port
     except ValueError:
         raise HTTPException(422, 'This is not a web link. ' + say) from None
-    if p.scheme.lower() not in ('http', 'https') or '@' in p.netloc or port is not None or not host:
+    if (p.scheme.lower() not in ('http', 'https') or '@' in p.netloc or port is not None or not re.fullmatch(r'[a-z0-9.-]+', host)
+            or '//' in p.path or re.search(r'(^|/)\.{1,2}(/|$)', p.path)):
         raise HTTPException(422, 'This is not a web link. ' + say)
     return p, host
 
@@ -133,11 +134,23 @@ def _clean_url(p, host):
     return f'https://{host}{p.path or "/"}' + (f'?{p.query}' if p.query else '') + (f'#{p.fragment}' if p.fragment else '')
 
 
+YT_LIVE = re.compile(r'^/(?:live/[A-Za-z0-9_-]{11}|@[A-Za-z0-9_.-]{3,100}/live|channel/[A-Za-z0-9_-]{10,40}/live)/?$')
+
+
 def live_link(raw):
+    """A meeting or live-stream address on a known service: never a bare home page; YouTube only as a video or a channel's live page."""
     p, host = _split(raw, LIVE_SAY)
+    path = p.path or '/'
     for domain, label in LIVE:
-        if _is(host, domain):
-            return {'url': _clean_url(p, host), 'label': label}
+        if not _is(host, domain):
+            continue
+        if label == 'YouTube Live':
+            vid = path.strip('/') if host == 'youtu.be' else ((parse_qs(p.query).get('v') or [''])[0] if path.rstrip('/') == '/watch' else None)
+            if not ((vid is not None and YT_ID.match(vid)) or (host != 'youtu.be' and YT_LIVE.match(path))):
+                raise HTTPException(422, "Use the live video's own YouTube link (youtube.com/live/..., a watch link or youtu.be/...).")
+        elif len(path.strip('/')) < 3:
+            raise HTTPException(422, f'This is the {label} home page. Paste the link of the meeting itself.')
+        return {'url': _clean_url(p, host), 'label': label}
     raise HTTPException(422, LIVE_SAY)
 
 
@@ -223,8 +236,9 @@ async def _chains(iid, sids):
     return out
 
 
-async def links_for(iid, rows):
-    """{class_id: link} in effect: the class's own link, else "no link for this class", else its weekly class's link."""
+async def links_for(iid, rows, offs=None):
+    """{class_id: link} in effect: the class's own link, else "no link for this class", else its weekly class's link.
+    offs (a set), when given, collects the classes switched to "no link for this class"."""
     chain = await _chains(iid, {r['series_id'] for r in rows if r.get('series_id')})
     targets = ['class:' + r['id'] for r in rows] + ['series:' + s for p in chain.values() for s in p]
     found = {x['target']: x async for x in links.find({'institute_id': iid, 'target': {'$in': targets}, 'status': {'$in': ['active', 'off']}}, {'_id': 0})}
@@ -234,6 +248,8 @@ async def links_for(iid, rows):
         if own:
             if own['status'] == 'active':
                 out[r['id']] = {**own, 'scope': 'one'}
+            elif offs is not None:
+                offs.add(r['id'])
             continue
         for s in chain.get(r.get('series_id'), []):
             x = found.get('series:' + s)
@@ -287,11 +303,13 @@ async def class_list(iid: str = S.IID, day: Optional[str] = Query(None, pattern=
     holidays = await TT.holiday_days(iid, first, last)
     rows = [r for r in rows if not TT.hidden_by_holiday(r, holidays)]
     shown = await TT.views(iid, rows, holidays)
-    got = await links_for(iid, rows)
+    offs = set()
+    got = await links_for(iid, rows, offs)
     recs = await _recordings(iid, [r['id'] for r in rows], mine)
     joined = {}
     if not student and rows:
-        async for g in joins.aggregate([{'$match': {'institute_id': iid, 'class_id': {'$in': [r['id'] for r in rows]}}},
+        roster = await PE.enrol.distinct('user_id', {'institute_id': iid, 'batch_id': {'$in': list({r['batch_id'] for r in rows})}, 'status': 'active'})
+        async for g in joins.aggregate([{'$match': {'institute_id': iid, 'class_id': {'$in': [r['id'] for r in rows]}, 'user_id': {'$in': roster}}},
                                         {'$group': {'_id': '$class_id', 'n': {'$sum': 1}}}]):
             joined[g['_id']] = g['n']
     items = []
@@ -300,7 +318,7 @@ async def class_list(iid: str = S.IID, day: Optional[str] = Query(None, pattern=
         item = {**v, 'link': _link_out(got[r['id']], r, student) if r['id'] in got else None, 'recordings': recs.get(r['id'], []),
                 'over': t > _window(r)[1]}
         if not student:
-            item.update(can_link=_teaches(r, u, m), joined=joined.get(r['id'], 0))
+            item.update(can_link=_teaches(r, u, m), joined=joined.get(r['id'], 0), link_off=r['id'] in offs)
         items.append(item)
     return {'from': first, 'to': last, 'today': today, 'role': role, 'server_now': now(), 'items': items}
 
@@ -358,12 +376,16 @@ async def remove_link(body: RemoveLink, iid: str = S.IID, cid: str = CID, u=Depe
         await links.update_many({'institute_id': iid, 'target': {'$in': ['series:' + s for s in chain]}, 'status': 'active'}, {'$set': gone})
         await S.log(iid, u, 'class link removed', 'series:' + c['series_id'])
         return {'message': 'The weekly link is removed. Classes with their own link keep it.'}
-    if (await links_for(iid, [c])).get(cid, {}).get('scope') == 'series':
+    now_link = (await links_for(iid, [c])).get(cid)
+    if not now_link:
+        raise HTTPException(404, 'This class has no online link to remove.')
+    if now_link['scope'] == 'series':
         await _put_link(iid, 'class:' + cid, {'status': 'off', 'url': None, 'label': None, 'by': u['id'], 'at': t})
         msg = 'This class has no online link now. The other classes keep the weekly link.'
     else:
         await links.update_one({'institute_id': iid, 'target': 'class:' + cid, 'status': 'active'}, {'$set': gone})
-        msg = 'The link is removed from this class.'
+        msg = ("This class's own link is removed. It now uses the weekly link." if (await links_for(iid, [c])).get(cid)
+               else 'The link is removed from this class.')
     await S.log(iid, u, 'class link removed', 'class:' + cid)
     return {'message': msg}
 
@@ -399,10 +421,12 @@ async def joined(iid: str = S.IID, cid: str = CID, u=Depends(S.account)):
     if not _teaches(c, u, m):
         raise HTTPException(403, "Only the class's teacher or a manager sees who joined.")
     roster = await PE.enrol.distinct('user_id', {'institute_id': iid, 'batch_id': c['batch_id'], 'status': 'active'})
-    came = {j['user_id']: j async for j in joins.find({'class_id': cid}, {'_id': 0, 'user_id': 1, 'first_at': 1, 'times': 1})}
-    who = await S.names(set(roster[:ROSTER_MAX]) | set(came), iid)
+    came = {j['user_id']: j async for j in joins.find({'institute_id': iid, 'class_id': cid, 'user_id': {'$in': roster}},
+                                                      {'_id': 0, 'user_id': 1, 'first_at': 1, 'times': 1})}
+    shown = roster[:ROSTER_MAX]
+    who = await S.names(set(shown), iid)
     rows = [{'id': s, 'name': who.get(s, 'Student'), 'joined_at': (came.get(s) or {}).get('first_at'), 'times': (came.get(s) or {}).get('times', 0)}
-            for s in set(roster[:ROSTER_MAX]) | set(came)]
+            for s in shown]
     rows.sort(key=lambda x: (x['joined_at'] is None, x['joined_at'] or 0, x['name'].lower()))
     return {'items': rows, 'joined': len(came), 'students': len(roster)}
 
@@ -513,10 +537,11 @@ async def _lecture_doc(iid, lid, u, m):
     return r
 
 
-async def _batches_ok(iid, ids, u, m):
+async def _batches_ok(iid, ids, u, m, free=()):
+    """free: a class's own batch, which that class's teacher (a substitute too) may give its recording to."""
     if await T.batches.count_documents({'institute_id': iid, 'id': {'$in': ids}, 'status': 'active'}) != len(ids):
         raise HTTPException(404, 'One of these batches is not in your institute.')
-    if m['role'] == 'teacher' and set(ids) - await W._taught(iid, u):
+    if m['role'] == 'teacher' and set(ids) - set(free) - await W._taught(iid, u):
         raise HTTPException(403, 'A teacher adds lectures only for the batches he teaches.')
 
 
@@ -543,13 +568,15 @@ async def add_lecture(body: NewLecture, iid: str = S.IID, u=Depends(S.account)):
         c = await _class(iid, body.class_id)
         if not _teaches(c, u, m):
             raise HTTPException(403, "Only the class's teacher or a manager adds its recording.")
+        if c['status'] != 'scheduled':
+            raise HTTPException(409, 'This class was cancelled.')
         if not TT.begun(c):
             raise HTTPException(409, 'Add the recording once the class has begun.')
         ids = list(dict.fromkeys([c['batch_id'], *ids]))
     if not ids:
         raise HTTPException(422, 'Pick at least one batch.')
-    await _batches_ok(iid, ids, u, m)
-    subject = body.subject_id or (c['subject_id'] if c else None)
+    await _batches_ok(iid, ids, u, m, free=(c['batch_id'],) if c else ())
+    subject = c['subject_id'] if c else body.subject_id
     await _subject_ok(iid, subject)
     await _not_twice(iid, v['url'], ids)
     if await lectures.count_documents({'institute_id': iid, 'status': 'active'}, limit=LECTURES_MAX) >= LECTURES_MAX:
@@ -602,11 +629,11 @@ async def edit_lecture(body: EditLecture, iid: str = S.IID, lid: str = LID, u=De
             c = await TT.classes.find_one({'id': r['class_id'], 'institute_id': iid}, {'_id': 0, 'batch_id': 1})
             if c and c['batch_id'] not in ids:
                 raise HTTPException(422, 'A class recording always stays with that class\'s batch.')
-        await _batches_ok(iid, ids, u, m)
+        await _batches_ok(iid, ids, u, m, free=(c['batch_id'],) if r.get('class_id') and c else ())
         change['batch_ids'] = ids
-    if body.no_subject:
+    if not r.get('class_id') and body.no_subject:
         change['subject_id'] = None
-    elif body.subject_id is not None:
+    elif not r.get('class_id') and body.subject_id is not None:
         await _subject_ok(iid, body.subject_id)
         change['subject_id'] = body.subject_id
     if body.title is not None:
@@ -676,7 +703,7 @@ async def _today_hook(iid, u, m):
     live = [{'class_id': r['id'], **_link_out(got[r['id']], r, True)} for r in rows if r['id'] in got]
     ids = await lectures.distinct('id', {'institute_id': iid, 'status': 'active', 'batch_ids': {'$in': mine}, 'created_at': {'$gte': now() - 7 * 86400}})
     seen = await views.count_documents({'lecture_id': {'$in': ids}, 'user_id': u['id']}) if ids else 0
-    return {'online': {'live': [x for x in live if not x['over']], 'new_lectures': len(ids) - seen}}
+    return {'online': {'live': [x for x in live if not x['over']], 'new_lectures': len(ids) - seen, 'server_now': now()}}
 
 
 async def _child_hook(iid, sid):

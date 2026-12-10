@@ -1131,3 +1131,18 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - One owner screen listing every removed match, whole question and whole paper with "Wapas lo"; read-only GET
   /api/admin/matched/bank-removed. Tests: bank_removed_iso1208 12/12, ui_bank_removed1208 20/20, regressions green.
 
+
+
+## 2026-12-10: Run Your Institute Phase 3 pocket 1 "Online classes" on the PREVIEW (not deployed)
+- Backend tejas/institute/inst_online.py (switch "video", default Off; own collections tejas_inst_class_links, tejas_inst_class_joins,
+  tejas_inst_lectures, tejas_inst_lecture_views; soft removal only). Class link for one class or the whole weekly class (with
+  "no link for this class"), checked against Meet/Zoom/Teams/Jitsi/Webex/YouTube Live (https only, no home pages, odd hosts,
+  control characters or dot paths). Students get the link only from /join, 15 minutes before to the end; who joined counts the
+  current batch only. Recorded lectures by link (YouTube no-cookie, Vimeo, Drive preview players; Zoom opens outside), batches,
+  subject, chapter, search, 30 per page; class recordings keep the class's batch and subject; a substitute teacher may add his.
+  Opened / watched per student; Today (Join + new lectures), Timetable and parent page (watched in 30 days) hooks.
+- Frontend features/institute/lectures/ (OnlinePage, olLive, olLectures, olDialogs, olJoin, olToday) + institute-online.css;
+  "Online classes" tab. Join uses the server's clock.
+- Tests: institute_ph3_online_iso 87/87; ui_institute_ph3_online 35/35 (BRIDGE_EXTRA=online_bridge_seed BRIDGE_PHONES=3);
+  homework/parents/roles/today suites 213/213; testing agent iteration 352 (no critical; 1 medium + lows, all fixed and re-tested).
+

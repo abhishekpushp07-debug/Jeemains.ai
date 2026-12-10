@@ -6,6 +6,9 @@
 5. Best effort in every piece: think deeply, no hurry, quality first. Work that is unfinished or unchecked is never called done.
 - Standing rules that stay with them: deploy only when the owner writes exactly `deploy`; frontend/src/features/LiveSeries.js is never changed; no Rapid Fire code change until the owner says so; no test writes to the owner's real account; isolated test suites run one at a time.
 
+## Status — 2026-12-10: Run Your Institute Phase 3 pocket 1 "Online classes" built + tested on the PREVIEW (owner: "resume the coaching section ... You are my CTO ... always work in small and perfect pockets"). Class links (Meet, Zoom, Teams, Jitsi, Webex, YouTube Live) per class or for the whole weekly class, Join from 15 minutes before to the end, who joined; recorded lectures by link (YouTube, Vimeo, Drive, Zoom) with an in-page player, watched / not opened per student; Today, Timetable and parent page lines. Nothing self-hosted, no outside account. Super Admin switch "video", default Off. Tests: institute_ph3_online_iso 87/87, ui_institute_ph3_online 35/35 (laptop, 340 px, Android), touched suites 213/213; testing agent iteration 352 findings all fixed. Phase 2 + JLive feed went live on jeelive.ai on 2026-12-09; this pocket is NOT deployed.
+
+
 ## Status — 2026-12-09 (night): Run Your Institute plan.md Phase 2 pockets 1-6 built + tested on the PREVIEW (homework uploads, offline/OMR results + makeup tests, counsellor/front desk/accounts roles, reports + report cards PDF, public coaching page + admission enquiries, teacher workload + calendar export). Each has its own Super Admin switch, default Off. Testing agent iterations 348, 349, 350: no critical issues, all findings fixed. Pocket 7 (more question types) waits for JeeLive's player. NOT deployed. Record: CHANGELOG top.
 
 

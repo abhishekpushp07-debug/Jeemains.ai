@@ -1,0 +1,71 @@
+{
+  "summary": "Independent review + adversarial testing of Run Your Institute Phase 3 pocket 1 (Online classes, switch 'video'). All runs used disposable tejas_isolated_* DBs (no preview DB, no real accounts, nothing deployed). Main agent suites re-run: institute_ph3_online_iso 78/78, ui_institute_ph3_online 35/35 (laptop, 340 px, Android). Regressions re-run one at a time: institute_s2_parents_iso 47/47, institute_p4_iso 54/54. New T1 backend suite institute_ph3_online_adv_t1.py: 44/45 (1 real defect). New T1 browser walk ui_institute_ph3_online_t1.py: 30/31 (1 timing-only failure). The core security holds: only https, an allowlist of hosts incl. subdomains, look-alike/user@/port/backslash/NFKC-trick/javascript:/data:/file:/vbscript: links refused, the player address is rebuilt from the id, students' lists and Today never carry the url (checked deep), the Join window is enforced on the server (14 min before = open, 16 min = 409, after the end = 409, cancelled = 409), teacher joins are not recorded, office roles get 403 everywhere, another institute's owner gets 404 through both iids, removal is soft, models are strict (extra fields, wrong types, 21 batches, a 61-char q, page 501 all give 422), regex escaped, a parent_id cycle is harmless, inheritance works across 2 parent hops with the nearest series winning, and 'Remove for every class' clears the whole chain. Problems found: 1 medium, several minor.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/institutes/{iid}/online/lectures (class_id)", "issue": "A recording can be added for a CANCELLED class. inst_online.py:542-547 uses _class() (line 191 allows status 'cancelled') and only checks TT.begun(c). It returned 200. Fix: after line 543 add `if c['status'] != 'scheduled': raise HTTPException(409, 'This class was cancelled.')`."},
+      {"endpoint": "live_link/_split", "issue": "inst_online.py:124-127: the host is not limited to [a-z0-9.-], so 'https://evil.com%2f.zoom.us/x' is accepted and saved (a browser percent-decodes the host and rejects it, so Join opens a broken URL; not a redirect). Fix: refuse when host does not fully match ^[a-z0-9.-]+$."},
+      {"endpoint": "live_link/_split", "issue": "inst_online.py:118: NUL (\\x00) and DEL (\\x7f) are not refused and are kept in the saved url ('https://zoom.us/j/1\\x00x'). Add [\\x00-\\x1f\\x7f] to the refused set."},
+      {"endpoint": "live_link (YouTube Live)", "issue": "inst_online.py:104-105,138-140: any youtube.com path is accepted as a live link, e.g. 'https://www.youtube.com/redirect?q=https://evil.com' (YouTube shows a warning page and then sends the student to the outside site). A bare homepage 'https://meet.google.com' is also accepted. Allow YouTube only on /live/, /watch or youtu.be/<id>, and require a non-empty path for every host."},
+      {"endpoint": "recording (Zoom)", "issue": "inst_online.py:175-176: path.startswith('/rec/') accepts 'https://zoom.us/rec/../j/123', which a browser turns into a live meeting link (/j/123). Refuse '..' and '//' segments."},
+      {"endpoint": "POST classes/{cid}/link/remove scope 'one'", "issue": "inst_online.py:364-366: when a class has its own link AND its weekly class has one, removing 'one' removes the class's own link and the class goes back to the weekly link, but the message says 'The link is removed from this class.' (verified: link after = Zoom, scope series). Change the message, or offer 'No link for this class'."},
+      {"endpoint": "POST /lectures with class_id + subject_id", "issue": "inst_online.py:552: body.subject_id overrides the class's subject (returned Chemistry for a Physics class). The brief says 'batch and subject come from the class'. Ignore body.subject_id when class_id is given, or confirm this is intended."},
+      {"endpoint": "POST /lectures (substitute teacher)", "issue": "A teacher who takes one class as a substitute can set that class's link (passes _teaches at line 328) but gets 403 on 'Add recording' for the same class. _batches_ok at lines 519-520 needs a batch assignment. The UI still shows 'Add recording' to him (olLive.js:77, can_link). Either let the class's own teacher add its recording to c.batch_id, or hide the button."},
+      {"endpoint": "GET classes/{cid}/joined", "issue": "inst_online.py:401-407: 'joined' counts every join row, including students who have since left the batch, while 'students' counts only the current roster. After the joiner left, the result was {'joined': 1, 'students': 1}, but the one student still enrolled never joined. Count joins only from the roster, or show the leavers separately."},
+      {"endpoint": "GET lectures/{lid}", "issue": "inst_online.py:579-582: the roster is cut to 2000 rows from an unordered set before sorting, so above 2000 the cut is random, and opened/watched are counted on the cut list while students=len(all). Edge case only."},
+      {"endpoint": "joins/views queries", "issue": "institute_id is missing from the joins/views filters at lines 390, 402, 447, 491, 573, 576, 652, 660, 678 and 687. The keys are server-made UUIDs, so there is no exposure today, but this breaks the 'institute_id on every query' rule. Add institute_id for defence in depth."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "LectureForm (edit)", "issue": "olDialogs.js:93: payload() always sends batch_ids when editing, even if they did not change. A teacher who has been taken off one of the lecture's batches then gets 403 ('only the batches he teaches') even on a title-only edit. Send batch_ids only when they changed.", "selector": "[data-testid=ol-form-save]", "priority": "MEDIUM"},
+      {"component": "JoinButton", "issue": "olJoin.js:32 uses the device clock (Date.now) to show Join / 'Join opens'. On a phone whose clock is wrong the button shows at the wrong time (the server still refuses and a toast shows). Offset by data.server_now, which the list already returns.", "selector": "[data-testid^=ol-join-]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Recordings search right after editing a lecture", "issue": "Typing in search right after closing the LectureDetail that follows an Edit/Save was lost: the input value came back empty and no list call was made. This failed the same way in 3 of 3 runs, but only when typing happens right after the close (a human is slower). It does not happen after a plain open/close: the search text is kept. Likely the Dialog swap LectureDetail->LectureForm->LectureDetail plus focus return. Low priority.", "affected_selectors": ["[data-testid=ol-search]", "[data-testid=ol-detail-close]"]}
+    ],
+    "design_issues": [
+      {"screen": "Online classes > Live classes day heading", "issues": ["The 'Today' chip next to 'Thu, 10 Dec' is still taller than the heading and its text sits at the top of a rounded box instead of in the middle (desktop and 340 px). Align it with align-items:center and a smaller line-height."]},
+      {"screen": "Live classes (staff) after 'No link for this class'", "issues": ["A class with the 'off' override looks the same as a class that never had a link ('No online link'). Show 'No link for this class (weekly link off)' so the teacher knows why."]},
+      {"screen": "LinkDialog at 340 px", "issues": ["The placeholder 'https://meet.google.com/abc-def…' is dark enough to look like a filled value. Use a lighter placeholder or an 'e.g.' prefix."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/institute_ph3_online_adv_t1.py",
+    "/app/backend/tests/ui_institute_ph3_online_t1.py",
+    "/root/p2/ui_institute_ph3_online_t1.log",
+    "/root/p2/ui_institute_ph3_online.log"
+  ],
+  "action_items": [
+    "inst_online.py:543: refuse a recording for a cancelled class (409)",
+    "inst_online.py:118-127: refuse control chars (\\x00-\\x1f, \\x7f) and any host not matching ^[a-z0-9.-]+$",
+    "inst_online.py:104-140: limit YouTube Live to /live/, /watch or youtu.be/<id> (blocks youtube.com/redirect), and require a meeting path",
+    "inst_online.py:175: refuse '..' in Zoom /rec/ paths",
+    "inst_online.py:364-366: correct the remove-'one' message when the class falls back to the weekly link",
+    "inst_online.py:552: decide whether body.subject_id may override the class's subject for class recordings",
+    "Substitute teacher: let him add the recording of his class, or hide 'Add recording' (olLive.js:77 vs inst_online.py:519)",
+    "inst_online.py:402-407: count 'joined' only from the current roster",
+    "olDialogs.js:93: send batch_ids on edit only when they changed",
+    "Optional: add institute_id to the joins/views filters; offset JoinButton by server_now; 'Today' chip alignment"
+  ],
+  "critical_code_review_comments": [
+    "Secure overall: the allowlist + rebuilding from the id is sound; urlsplit's NFKC netloc check catches fullwidth @ and /; backslash and quotes are refused before parsing.",
+    "_class() returns cancelled classes for every caller; add_lecture is the one place that forgets to check the status.",
+    "When the weekly link is set again, only the clicked class's 'off' override is cleared (lines 338-340); 'off' overrides on other classes stay. Fine if intended, but say so in the UI.",
+    "remove_link scope 'one' with no link at all still returns 200 with a success message (no-op).",
+    "inst_online.py is 707 lines, just over the 700 guideline; the lecture half could be split into inst_lectures.py."
+  ],
+  "updated_files": [
+    "/app/backend/tests/institute_ph3_online_adv_t1.py (new)",
+    "/app/backend/tests/ui_institute_ph3_online_t1.py (new)",
+    "/app/memory/test_credentials.md (prepended a run note for the new suites)"
+  ],
+  "success_rate": {"backend": "97.8% (44/45 T1 adversarial; 78/78 main; 101/101 regressions re-run)", "frontend": "96.8% (30/31 T1 walk; 35/35 main walk)"},
+  "flaky_tests": ["ui_institute_ph3_online_t1 teacher deep link ?view=recordings&lecture=<id>: ol-detail did not appear within 25 s in 1 of 5 runs (not reproduced afterwards)"],
+  "seed_data_creation": "Only in disposable tejas_isolated_* DBs (dropped at the end of each run, confirmed by 'dropped' lines in the runner log). No preview DB or owner data touched.",
+  "test_credentials": "No permanent credentials; every suite makes its own TEST users.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run the suites ONE at a time and only between IST 00:30 and 21:30. The backend adversarial suite tests/institute_ph3_online_adv_t1.py covers link parsing, the chain/override, Join edges, tenant isolation, strict models, duplicates, the limit (patches OL.LECTURES_MAX), stats when a student leaves, and the Today/parent counters. Its PROBE lines print report-only findings. The browser walk tests/ui_institute_ph3_online_t1.py covers the LinkDialog remove choices, the one-off dialog, the recording chip opening the detail, LectureDetail edit and inline remove, search and Player undo. The expected failures until the main agent fixes them: 'T1 a recording of a CANCELLED class is refused' and 'T1 search by chapter finds it' (timing). Parent page UI line (pc-lectures) was NOT walked in the browser; only the backend hook was checked. Video switch Off hiding the tab was not walked in the browser (backend 404 is covered by the main suite).",
+  "rca of the issue": "Cancelled-class recording: _class() (line 190) deliberately includes 'cancelled' so link removal works on cancelled classes. add_lecture reuses it without the `c['status'] != 'scheduled'` check that set_link has at line 330. Repro: a cancelled class that has begun -> POST /lectures {class_id} -> 200."
+}

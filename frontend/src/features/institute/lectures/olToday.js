@@ -1,12 +1,13 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
 import {MonitorPlay} from 'lucide-react';
-import {JoinButton} from './olJoin';
+import {JoinButton,syncClock} from './olJoin';
 import '../../../institute-online.css';
 
 // A student's Today: Join next to today's online classes, and recorded lectures from the last 7 days not yet opened.
 export function OnlineFor({iid,c,online}){
  const j=online?.live?.find(x=>x.class_id===c.id);
+ syncClock(online?.server_now);
  return j?<div className="ol-today-join"><JoinButton iid={iid} cid={c.id} link={j} testId={'td-join-'+c.id}/></div>:null;
 }
 

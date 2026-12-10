@@ -82,3 +82,7 @@ After creating `features/institute/public/`, webpack compiled the first version 
 - Sample dumps: mask phones only inside quoted strings ("+91..."), never bare 10-digit numbers (epoch seconds match too).
 - Server-to-server proof is the secret, never the user agent: a present-but-wrong app key must count as unknown.
 
+- tests/runners/institute_ui.sh takes ONLY the walk name; the seed goes in BRIDGE_EXTRA and the phone count in BRIDGE_PHONES. Check the walk log's time is fresh.
+- A 422 "does not match this operation's contract" in a permission test usually means the test body breaks a field limit (title min 2), not a wrong permission.
+- Meeting links need a real meeting path: bare home pages and YouTube /redirect pages pass a host-only check.
+

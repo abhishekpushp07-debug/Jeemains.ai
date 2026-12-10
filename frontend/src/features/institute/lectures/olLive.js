@@ -9,7 +9,7 @@ import {Dialog,DialogContent,DialogDescription,DialogFooter,DialogHeader,DialogT
 import {run} from '../people/peopleParts';
 import {Box} from '../work/giveFields';
 import {ClassCard,addDays,dayLabel,istToday,span} from '../timetable/ttParts';
-import {JoinButton,clock} from './olJoin';
+import {JoinButton,clock,syncClock} from './olJoin';
 import {LectureForm} from './olDialogs';
 
 const SCOPES=[['one','Only this class'],['series','Every class of this weekly class']];
@@ -42,7 +42,7 @@ function LinkDialog({iid,c,onClose,onSaved}){
   <DialogHeader><DialogTitle>{l?'Change the online link':'Add an online link'}</DialogTitle>
    <DialogDescription>{c.subject.name} · {c.batch.name}, {dayLabel(c.date)}, {span(c.start,c.end)}</DialogDescription></DialogHeader>
   <Box label="Class link" id="ol-url" hint="Google Meet, Zoom, Microsoft Teams, Jitsi, Webex or YouTube Live. Students see Join from 15 minutes before the class.">
-   <Input id="ol-url" value={url} maxLength={500} inputMode="url" autoComplete="off" placeholder="https://meet.google.com/abc-defg-hij" onChange={e=>setUrl(e.target.value)} data-testid="ol-url"/></Box>
+   <Input id="ol-url" value={url} maxLength={500} inputMode="url" autoComplete="off" placeholder="e.g. https://meet.google.com/abc-defg-hij" onChange={e=>setUrl(e.target.value)} data-testid="ol-url"/></Box>
   {c.series_id&&<div className="tt-scopes" role="radiogroup" aria-label="Which classes">{SCOPES.map(([k,t])=><label key={k} className={'tt-scope'+(scope===k?' is-on':'')}>
    <input type="radio" name="ol-scope" value={k} checked={scope===k} onChange={()=>setScope(k)} data-testid={'ol-scope-'+k}/>{t}</label>)}</div>}
   {removing&&<Removing l={l} busy={busy} onRemove={remove} onBack={()=>setRemoving(false)}/>}
@@ -70,7 +70,7 @@ function JoinedDialog({iid,c,onClose}){
 function StaffSide({c,onEdit,onWho,onRec}){
  const l=c.link;
  return <>{l?<span className="ol-chip" data-testid={'ol-link-'+c.id}><Video size={13} aria-hidden="true"/>{l.label}{l.scope==='series'?' · weekly':''}</span>
-  :<span className="inst-muted inst-small" data-testid={'ol-nolink-'+c.id}>No online link</span>}
+  :<span className="inst-muted inst-small" data-testid={'ol-nolink-'+c.id}>{c.link_off?'No link for this class (weekly link off)':'No online link'}</span>}
   {l&&<a href={l.url} target="_blank" rel="noopener noreferrer" className="ol-url" data-testid={'ol-open-'+c.id}><ExternalLink size={13}/>Open link</a>}
   {c.can_link&&!c.over&&<Button size="sm" variant="outline" onClick={()=>onEdit(c)} data-testid={'ol-edit-'+c.id}><Link2 size={14}/>{l?'Change link':'Add link'}</Button>}
   {c.can_link&&l&&c.begun&&<Button size="sm" variant="ghost" onClick={()=>onWho(c)} data-testid={'ol-joined-open-'+c.id}><UsersRound size={14}/>{c.joined} joined</Button>}
@@ -97,7 +97,7 @@ export function LiveClasses({inst}){
  const today=istToday();
  const [day,setDay]=useState(today),[data,setData]=useState(null),[error,setError]=useState('');
  const [edit,setEdit]=useState(null),[who,setWho]=useState(null),[rec,setRec]=useState(null);
- const load=useCallback(()=>api(`/institutes/${inst.id}/online/classes?day=${day}`).then(v=>{setData(v);setError('');}).catch(e=>setError(e.message)),[inst.id,day]);
+ const load=useCallback(()=>api(`/institutes/${inst.id}/online/classes?day=${day}`).then(v=>{syncClock(v.server_now);setData(v);setError('');}).catch(e=>setError(e.message)),[inst.id,day]);
  useEffect(()=>{load();},[load]);
  const staff=inst.role!=='student';
  return <>

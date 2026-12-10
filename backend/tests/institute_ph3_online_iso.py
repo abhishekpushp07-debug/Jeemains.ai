@@ -1,7 +1,7 @@
 """TEST-ONLY: Run Your Institute Phase 3 pocket 1 (online classes: class links, Join, recorded lectures) in a disposable DB, storage in memory.
 Run: cd /app/backend && python tests/institute_ph3_online_iso.py   (MONGO_URL/DB_NAME untouched; only this run's test DB is dropped at the end)."""
 import asyncio, sys, uuid
-from datetime import date, timedelta
+from datetime import timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -71,7 +71,8 @@ async def main():
     c_later = cls(iid, mb['id'], chem['id'], t_id, today, m + 60, m + 120)
     c_eve = cls(iid, eb['id'], phy['id'], t2_id, today, m - 5, m + 55)
     c_off = cls(iid, mb['id'], phy['id'], t_id, today, m + 10, m + 40, status='cancelled')
-    await TT.classes.insert_many([dict(c) for c in (c_now, c_tom, c_done, c_later, c_eve, c_off)])
+    c_sub = cls(iid, mb['id'], phy['id'], t2_id, today, m - 5, m + 55)  # Mehta Sir's batch, taken today by the other teacher as a substitute
+    await TT.classes.insert_many([dict(c) for c in (c_now, c_tom, c_done, c_later, c_eve, c_off, c_sub)])
     link = lambda c: f"{ol}/classes/{c['id']}/link"  # noqa: E731
     # ---- the switch
     check('video Off: online classes refused (404)', (await t.get(ol + '/classes')).status_code == 404 and (await s1.get(ol + '/lectures')).status_code == 404)
@@ -81,8 +82,8 @@ async def main():
     # ---- link checks (pure)
     check('a Meet link without https:// is accepted and saved with https', parse_ok(OL.live_link, 'meet.google.com/abc-defg-hij') == {'url': 'https://meet.google.com/abc-defg-hij', 'label': 'Google Meet'})
     check('an http Zoom link is saved as https', parse_ok(OL.live_link, 'http://us02web.zoom.us/j/8123456789?pwd=abc')['url'] == 'https://us02web.zoom.us/j/8123456789?pwd=abc')
-    bad = ['https://evil.com/x', 'javascript:alert(1)', 'https://meet.google.com.evil.com/x', 'https://user@meet.google.com/x', 'https://meet.google.com:8443/x',
-           'ftp://meet.google.com/x', 'https://meet.google.com/x "onmouseover=1', 'data:text/html,hi']
+    bad = ['https://evil.com/x', 'javascript:alert(1)', 'https://meet.google.com.evil.com/x', 'https://user@meet.google.com/xyz-abcd-efg', 'https://meet.google.com:8443/x',
+           'ftp://meet.google.com/xyz-abcd-efg', 'https://meet.google.com/x "onmouseover=1', 'data:text/html,hi']
     check('unknown sites, scripts, look-alike hosts, user@, ports, other schemes and quotes are refused (422 each)', all(parse_ok(OL.live_link, b) == 422 for b in bad),
           [(b, parse_ok(OL.live_link, b)) for b in bad])
     rec = {k: parse_ok(OL.recording, v) for k, v in {'short': f'https://youtu.be/{YT}?t=30', 'watch': f'https://www.youtube.com/watch?v={YT}&list=x',
@@ -95,18 +96,27 @@ async def main():
           rec['vimeo']['embed'] == 'https://player.vimeo.com/video/123456789?h=abcdef1234' and rec['drive']['embed'].endswith('/preview') and rec['zoom']['embed'] is None, rec)
     check('a YouTube channel page, a Drive folder and an unknown site are refused (422)',
           [parse_ok(OL.recording, v) for v in ('https://www.youtube.com/@physicswallah', 'https://drive.google.com/drive/folders/abc', 'https://example.com/v.mp4')] == [422, 422, 422])
+    worse = ['https://meet.google.com', 'https://zoom.us/', 'https://www.youtube.com/redirect?q=https://evil.com', 'https://www.youtube.com/@physicswallah',
+             'https://www.youtube.com/watch?v=short', 'https://a_b.meet.google.com/abc-defg-hij', 'https://meet.google.com/abc\x00def', 'https://zoom.us/j/../../evil',
+             'https://meet.google.com//evil.com']
+    check('home pages, YouTube redirects and channel pages, odd hosts, control characters and dot paths are refused (422 each)',
+          all(parse_ok(OL.live_link, b) == 422 for b in worse), [(b, parse_ok(OL.live_link, b)) for b in worse])
+    check('YouTube Live as a live video, a watch link, youtu.be or a channel\'s live page is accepted',
+          all(isinstance(parse_ok(OL.live_link, v), dict) for v in (f'https://www.youtube.com/live/{YT}', f'https://youtube.com/watch?v={YT}', f'https://youtu.be/{YT}',
+                                                                   'https://www.youtube.com/@physicswallah/live')))
+    check('a Zoom recording with a dot path is refused (422)', parse_ok(OL.recording, 'https://zoom.us/rec/share/../../x') == 422)
     # ---- who may set a link
     r = await t.put(link(c_now), json={'url': 'meet.google.com/abc-defg-hij', 'scope': 'series'})
     check('the teacher sets one Meet link for his whole weekly class', r.status_code == 200 and body(r)['link']['label'] == 'Google Meet', r.text[:200])
-    check('another teacher cannot set it (403)', (await t2.put(link(c_now), json={'url': 'https://meet.google.com/x', 'scope': 'one'})).status_code == 403)
-    check('a student cannot set it (403)', (await s1.put(link(c_now), json={'url': 'https://meet.google.com/x'})).status_code == 403)
-    check('an outsider is told nothing (404)', (await x.put(link(c_now), json={'url': 'https://meet.google.com/x'})).status_code == 404)
+    check('another teacher cannot set it (403)', (await t2.put(link(c_now), json={'url': 'https://meet.google.com/xyz-abcd-efg', 'scope': 'one'})).status_code == 403)
+    check('a student cannot set it (403)', (await s1.put(link(c_now), json={'url': 'https://meet.google.com/xyz-abcd-efg'})).status_code == 403)
+    check('an outsider is told nothing (404)', (await x.put(link(c_now), json={'url': 'https://meet.google.com/xyz-abcd-efg'})).status_code == 404)
     check('a counsellor has no online classes (403)', (await cs.get(ol + '/classes')).status_code == 403)
-    check('a weekly link on a one-off class is refused (422)', (await t.put(link(c_later), json={'url': 'https://meet.google.com/x', 'scope': 'series'})).status_code == 422)
-    check('a link on a class that is over is refused (409)', (await t.put(link(c_done), json={'url': 'https://meet.google.com/x', 'scope': 'one'})).status_code == 409)
-    check('a link on a cancelled class is refused (409)', (await t.put(link(c_off), json={'url': 'https://meet.google.com/x'})).status_code == 409)
+    check('a weekly link on a one-off class is refused (422)', (await t.put(link(c_later), json={'url': 'https://meet.google.com/xyz-abcd-efg', 'scope': 'series'})).status_code == 422)
+    check('a link on a class that is over is refused (409)', (await t.put(link(c_done), json={'url': 'https://meet.google.com/xyz-abcd-efg', 'scope': 'one'})).status_code == 409)
+    check('a link on a cancelled class is refused (409)', (await t.put(link(c_off), json={'url': 'https://meet.google.com/xyz-abcd-efg'})).status_code == 409)
     check('an unsafe link is refused through the route too (422)', (await t.put(link(c_later), json={'url': 'javascript:alert(1)'})).status_code == 422)
-    check('extra fields are refused (422)', (await t.put(link(c_later), json={'url': 'https://meet.google.com/x', 'by': 'me'})).status_code == 422)
+    check('extra fields are refused (422)', (await t.put(link(c_later), json={'url': 'https://meet.google.com/xyz-abcd-efg', 'by': 'me'})).status_code == 422)
     r = await mg.put(link(c_eve), json={'url': 'https://teams.microsoft.com/l/meetup-join/abc'})
     check('a manager sets a Teams link on any class', r.status_code == 200)
     # ---- what students see
@@ -126,11 +136,13 @@ async def main():
     check('Kabir (Evening) cannot join a Morning class (404)', (await s3.post(f"{ol}/classes/{c_now['id']}/join")).status_code == 404)
     r = await s3.post(f"{ol}/classes/{c_eve['id']}/join")
     check('Kabir joins his Evening class on Teams', r.status_code == 200 and 'teams.microsoft.com' in body(r)['url'])
+    await OL.joins.insert_one({'class_id': c_now['id'], 'user_id': 'TEST-left-the-batch', 'institute_id': iid, 'batch_id': mb['id'], 'first_at': now(), 'last_at': now(), 'times': 1})
     tv = {c['id']: c for c in body(await t.get(ol + '/classes'))['items']}
     check("the teacher's list carries the link, 1 joined, and only his classes", tv[c_now['id']]['link']['url'].startswith('https://meet.google.com')
           and tv[c_now['id']]['joined'] == 1 and c_eve['id'] not in tv and tv[c_now['id']]['can_link'] is True, tv.get(c_now['id']))
     w = body(await t.get(f"{ol}/classes/{c_now['id']}/joined"))
-    check('who joined: Riya joined, Aman not', w['joined'] == 1 and w['students'] == 2 and [i['name'] for i in w['items'] if i['joined_at']] == ['TEST Riya Sharma'], w)
+    check('who joined: Riya joined, Aman not (a student who left the batch is not counted)', w['joined'] == 1 and w['students'] == 2
+          and [i['name'] for i in w['items'] if i['joined_at']] == ['TEST Riya Sharma'] and len(w['items']) == 2, w)
     check('another teacher cannot see who joined (403)', (await t2.get(f"{ol}/classes/{c_now['id']}/joined")).status_code == 403)
     # ---- one class without the weekly link, and the weekly link after "this and later"
     r = await t.post(link(c_now) + '/remove', json={'scope': 'one'})
@@ -150,6 +162,17 @@ async def main():
     sv = {c['id']: c for c in body(await s1.get(ol + '/classes'))['items']}
     check('"Remove for every class" takes it off all of them', r.status_code == 200 and sv[c_tom['id']]['link'] is None and sv[c_now['id']]['link'] is None)
     await t.put(link(c_now), json={'url': 'https://meet.google.com/abc-defg-hij', 'scope': 'series'})
+    await t.put(link(c_now), json={'url': 'https://meet.google.com/own-link-abc', 'scope': 'one'})
+    r = await t.post(link(c_now) + '/remove', json={'scope': 'one'})
+    sv = {c['id']: c for c in body(await s1.get(ol + '/classes'))['items']}
+    check("removing a class's own link says it now uses the weekly link (and it does)", r.status_code == 200 and 'weekly link' in body(r)['message']
+          and sv[c_now['id']]['link']['scope'] == 'series', (r.text[:200], sv[c_now['id']]['link']))
+    await t.post(link(c_now) + '/remove', json={'scope': 'one'})
+    tv = {c['id']: c for c in body(await t.get(ol + '/classes'))['items']}
+    check('the teacher sees "weekly link off" for that class', tv[c_now['id']]['link'] is None and tv[c_now['id']]['link_off'] is True and tv[c_tom['id']]['link_off'] is False)
+    r = await t.post(link(c_now) + '/remove', json={'scope': 'one'})
+    check('removing when there is no link says so (404)', r.status_code == 404 and 'no online link' in r.text, r.text[:200])
+    await t.put(link(c_now), json={'url': 'https://meet.google.com/abc-defg-hij', 'scope': 'series'})
     # ---- recorded lectures
     lb = ol + '/lectures'
     g = {'title': 'Rotational motion, part 1', 'url': f'https://youtu.be/{YT}', 'batch_ids': [mb['id']], 'subject_id': phy['id'], 'chapter': 'Rotation', 'note': 'Watch before Friday'}
@@ -164,13 +187,18 @@ async def main():
     r = await mg.post(lb, json={'title': 'Evening optics', 'url': 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view', 'batch_ids': [eb['id']]})
     l2 = body(r)['item']
     check('a manager adds a Drive lecture for Evening', r.status_code == 200 and l2['video']['embed'].endswith('/preview'))
-    r = await t.post(lb, json={'title': 'Today\'s class recording', 'url': 'https://zoom.us/rec/share/abcDEF123', 'class_id': c_now['id']})
+    r = await t.post(lb, json={'title': 'Today\'s class recording', 'url': 'https://zoom.us/rec/share/abcDEF123', 'class_id': c_now['id'], 'subject_id': chem['id']})
     l3 = body(r)['item']
-    check('the recording of the class goes to its batch and subject by itself', r.status_code == 200 and l3['batch_ids'] == [mb['id']] and l3['subject']['id'] == phy['id']
+    check("the recording of the class goes to its batch and the class's subject (another subject sent is ignored)", r.status_code == 200 and l3['batch_ids'] == [mb['id']] and l3['subject']['id'] == phy['id']
           and l3['class']['id'] == c_now['id'], r.text[:300])
     check("a recording of tomorrow's class is refused (409)", (await t.post(lb, json={'title': 'Early', 'url': 'https://vimeo.com/123456780', 'class_id': c_tom['id']})).status_code == 409)
     r = await t2.post(lb, json={'title': 'Not my class', 'url': 'https://vimeo.com/123456781', 'class_id': c_now['id']})
     check("another teacher cannot add a recording of this class (403)", r.status_code == 403, (r.status_code, r.text[:200]))
+    r = await t.post(lb, json={'title': 'Cancelled one', 'url': 'https://vimeo.com/123456782', 'class_id': c_off['id']})
+    check('a recording of a cancelled class is refused (409)', r.status_code == 409 and 'cancelled' in r.text, r.text[:200])
+    r = await t2.post(lb, json={'title': 'Substitute class', 'url': 'https://vimeo.com/123456783', 'class_id': c_sub['id']})
+    check("the substitute teacher adds the recording of the class he took (its batch only)", r.status_code == 200 and body(r)['item']['batch_ids'] == [mb['id']], r.text[:200])
+    check('...and removes it again', (await t2.post(f"{lb}/{body(r)['item']['id']}/remove")).status_code == 200)
     m1 = body(await s1.get(lb))
     check('Riya sees the two Morning lectures, newest first, both New', [i['id'] for i in m1['items']] == [l3['id'], l1['id']]
           and all(i['mine'] == {'opened_at': None, 'watched_at': None} for i in m1['items']) and 'stats' not in m1['items'][0], m1['items'])
@@ -225,7 +253,7 @@ async def main():
     check('the log keeps link and lecture changes', await S.logbook.count_documents({'institute_id': iid, 'what': {'$in': ['class link set', 'lecture added', 'lecture removed']}}) >= 6)
     await part(own, 'video', False)
     check('switched Off: refused again (404) and Today has no line', (await s1.get(lb)).status_code == 404 and 'online' not in body(await s1.get(f'/api/institutes/{iid}/today')))
-    check('...nothing is deleted while Off', await OL.lectures.count_documents({'institute_id': iid}) == 35 and await OL.links.count_documents({'institute_id': iid}) >= 3)
+    check('...nothing is deleted while Off', await OL.lectures.count_documents({'institute_id': iid}) == 36 and await OL.links.count_documents({'institute_id': iid}) >= 3)
 
 
 async def run():

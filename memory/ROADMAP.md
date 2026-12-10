@@ -1,3 +1,9 @@
+## 2026-12-10: Run Your Institute Phase 3 pocket 1 "Online classes" built on the PREVIEW (record: CHANGELOG end). Open:
+- Owner writes "deploy" (not during a live AITS window), then turns Super Admin › Institutes switch "video" to test accounts, then all.
+- Next video steps, each its own pocket: class attendance from joins (opt-in), lecture playlists by chapter, a parent nudge for
+  lectures not opened. Uploading video files stays out (2 GB Drive limit; links only).
+
+
 ## 2026-12-09 (late night): JLive Command feed Phase 1 built on the PREVIEW (record: CHANGELOG top). Open:
 - Owner writes "deploy" (never during a live AITS window); then the dashboard checks /feed/health and /practice (all_match true),
   compares one day's numbers and a few PDF sha-256s, and only then turns its new screens on. Rollback: Super Admin › Dashboard access › Switch off.
@@ -10,7 +16,8 @@
 ## 2026-12-09 (night): Run Your Institute Phase 2 pockets 1-6 built on the PREVIEW (record: CHANGELOG top). Open:
 - Owner publishes, then turns the six switches On in Super Admin one by one (homework, omr, roles, reports, public, workload).
 - Pocket 7 (multiple-correct / paragraph / decimal) waits until JeeLive's own player and scoring support those types.
-- Phase 3 (networks, messages, app, video) needs outside messaging/app/video: only when the owner says so.
+- Phase 3: video pocket 1 (online classes + recorded lectures, links only) is DONE on the preview (2026-12-10 block above).
+  Networks, messages, the app and payments still need outside services: only when the owner says so.
 
 
 

@@ -89,9 +89,10 @@ function start(item,cls){
 
 function payload(f,item,cls){
  const b={title:f.title.trim(),chapter:f.chapter.trim(),note:f.note.trim()};
+ const same=(a,z)=>a.length===z.length&&a.every(x=>z.includes(x));
  if(!item||f.url.trim()!==item.video.url)b.url=f.url.trim();
- if(!cls)b.batch_ids=f.batch_ids;
- if(f.subject!=='none')b.subject_id=f.subject;else if(item)b.no_subject=true;
+ if(!cls&&!(item&&same(f.batch_ids,item.batch_ids)))b.batch_ids=f.batch_ids;
+ if(!cls&&!item?.class){if(f.subject!=='none')b.subject_id=f.subject;else if(item)b.no_subject=true;}
  if(cls)b.class_id=cls.id;
  return b;
 }
@@ -112,11 +113,12 @@ export function LectureForm({iid,role,subjects,item,cls,onClose,onSaved}){
   <DialogHeader><DialogTitle>{item?'Edit lecture':cls?'Add the recording':'Add a recorded lecture'}</DialogTitle>
    <DialogDescription>{cls?`${cls.subject.name} · ${cls.batch.name}, ${dayLabel(cls.date)}, ${span(cls.start,cls.end)}`:'A YouTube, Vimeo, Google Drive or Zoom recording link. Students watch it here.'}</DialogDescription></DialogHeader>
   <Box label="Video link" id="ol-video" hint="YouTube (unlisted is fine), Vimeo, Google Drive (shared as Anyone with the link) or a Zoom recording.">
-   <Input id="ol-video" value={f.url} maxLength={500} inputMode="url" autoComplete="off" placeholder="https://youtu.be/…" onChange={e=>set({url:e.target.value})} data-testid="ol-form-url"/></Box>
+   <Input id="ol-video" value={f.url} maxLength={500} inputMode="url" autoComplete="off" placeholder="e.g. https://youtu.be/…" onChange={e=>set({url:e.target.value})} data-testid="ol-form-url"/></Box>
   <Box label="Title" id="ol-title"><Input id="ol-title" value={f.title} maxLength={120} onChange={e=>set({title:e.target.value})} placeholder="e.g. Rotational motion, part 2" data-testid="ol-form-title"/></Box>
   {!cls&&<Box label="Batches">{batches?<BatchPicks batches={batches} value={f.batch_ids} onChange={v=>set({batch_ids:v})} testId="ol-form-batch"/>:<Loading/>}</Box>}
   <div className="wk-grid">
-   <Pick label="Subject" value={f.subject} onChange={v=>set({subject:v})} items={subjects.map(s=>({id:s.id,label:s.name}))} none="No subject" testId="ol-form-subject"/>
+   {cls||item?.class?<Box label="Subject" id="ol-subject-fixed"><Input id="ol-subject-fixed" value={(cls||item.class).subject?.name||subjects.find(s=>s.id===f.subject)?.name||'No subject'} disabled data-testid="ol-form-subject-fixed"/></Box>
+   :<Pick label="Subject" value={f.subject} onChange={v=>set({subject:v})} items={subjects.map(s=>({id:s.id,label:s.name}))} none="No subject" testId="ol-form-subject"/>}
    <Box label="Chapter (optional)" id="ol-chapter"><Input id="ol-chapter" value={f.chapter} maxLength={80} onChange={e=>set({chapter:e.target.value})} data-testid="ol-form-chapter"/></Box>
   </div>
   <Box label="Note for students (optional)" id="ol-note"><Textarea id="ol-note" rows={2} maxLength={500} value={f.note} onChange={e=>set({note:e.target.value})} data-testid="ol-form-note"/></Box>
