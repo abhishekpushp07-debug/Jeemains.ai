@@ -12,16 +12,21 @@ import {AdminCrumbs,AdminHeading,StatusChip} from '../../components/admin/AdminS
 import {forgetInstituteState} from '../../lib/institute';
 import '../../institute.css';
 
-const MODES=[['off','Off','Nobody sees it. JeeLive looks exactly as today.'],['test','Test accounts','Only JeeLive test accounts can open it.'],['all','Everyone','The top bar item and the Home section show for everyone.']];
+const MODES=[['off','Off','Nobody sees it. JeeLive looks exactly as today.'],['test','Test accounts','Only JeeLive test accounts can open it.'],
+ ['chosen','Chosen numbers','Only the phone numbers below see the top bar item and can open it.'],['all','Everyone','The top bar item and the Home section show for everyone.']];
+const phonesOf=t=>[...new Set((t.match(/[0-9]+/g)||[]).map(x=>x.slice(-10)))];
 const gb=b=>(b/1024**3).toFixed(1)+' GB';
 const num=v=>v===''||v===null||v===undefined?null:Number(v);
 
 function SettingsPanel({value,onSaved}){
- const [f,setF]=useState({...value,students_max:value.students_max??''}),[busy,setBusy]=useState(false);
+ const [f,setF]=useState({...value,students_max:value.students_max??'',phones:(value.phones||[]).join(', ')}),[busy,setBusy]=useState(false);
  const set=(k,v)=>setF(x=>({...x,[k]:v}));
- async function save(){setBusy(true);try{const r=await put('/admin/institutes/settings',{mode:f.mode,drive_gb:Number(f.drive_gb),ai_pages_month:Number(f.ai_pages_month),students_max:num(f.students_max)});forgetInstituteState();toast.success(r.message);onSaved();}catch(e){toast.error(e.message);}finally{setBusy(false);}}
+ async function save(){setBusy(true);try{const r=await put('/admin/institutes/settings',{mode:f.mode,drive_gb:Number(f.drive_gb),ai_pages_month:Number(f.ai_pages_month),students_max:num(f.students_max),phones:phonesOf(f.phones)});forgetInstituteState();toast.success(r.message);onSaved();}catch(e){toast.error(e.message);}finally{setBusy(false);}}
  return <div className="admin-panel inst-admin-settings" data-testid="institutes-settings">
   <div className="inst-mode" role="radiogroup" aria-label="Run Your Institute switch">{MODES.map(([k,label,text])=><button key={k} type="button" role="radio" aria-checked={f.mode===k} className={'inst-mode-option'+(f.mode===k?' is-on':'')} onClick={()=>set('mode',k)} data-testid={'institutes-mode-'+k}><strong>{label}</strong><small>{text}</small></button>)}</div>
+  {f.mode==='chosen'&&<div className="inst-field"><Label htmlFor="def-phones">Phone numbers that can see it (10 digits, comma between)</Label>
+   <Input id="def-phones" inputMode="numeric" value={f.phones} onChange={e=>set('phones',e.target.value)} placeholder="7004186276" data-testid="institutes-phones"/>
+   <small>Everyone else: no top bar item, no Home section, and every institute page answers “Not found”. Nothing is deleted.</small></div>}
   <div className="inst-admin-grid">
    <div className="inst-field"><Label htmlFor="def-drive">Drive space per institute (GB)</Label><Input id="def-drive" type="number" min="0.1" step="0.1" value={f.drive_gb} onChange={e=>set('drive_gb',e.target.value)} data-testid="institutes-default-drive"/></div>
    <div className="inst-field"><Label htmlFor="def-ai">AI pages per institute each month</Label><Input id="def-ai" type="number" min="0" step="1" value={f.ai_pages_month} onChange={e=>set('ai_pages_month',e.target.value)} data-testid="institutes-default-ai"/><small>0 = no AI spend. Machine cutting is always free.</small></div>

@@ -889,3 +889,7 @@ Owner, 10 Dec night: "Ek \"Padhai band\" switch jo hamesha dikhe, chahe padhai c
 par apne aap kuch shuru na ho. - banao. Also ye har type ke paas bi button banao ki ye pdho ya ya na pdho. Toggle." Built: the switch
 starts Band; nothing is read without the owner's On (CHANGELOG end).
 
+Owner, 11 Dec 2026: "remove the jeelive.the coaching institute option from the frontend of the student. Only one account should be
+able to access it, and that is 7004186276 ... build an option where I can just put it live for all ... It will be there in super admin
+as it is." Built: Super Admin mode "Chosen numbers" (CHANGELOG end).
+

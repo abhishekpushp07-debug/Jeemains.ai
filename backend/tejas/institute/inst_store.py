@@ -17,7 +17,7 @@ profiles = db.tejas_phone_profiles
 flags = db.tejas_site_flags
 FLAG = 'institutes'
 GB = 1024 ** 3
-DEFAULTS = {'mode': 'off', 'drive_bytes': 2 * GB, 'ai_pages_month': 0, 'students_max': None, 'bank_papers_day': 50}
+DEFAULTS = {'mode': 'off', 'drive_bytes': 2 * GB, 'ai_pages_month': 0, 'students_max': None, 'bank_papers_day': 50, 'phones': []}
 LIMIT_KEYS = ('drive_bytes', 'ai_pages_month', 'students_max', 'bank_papers_day')
 # the second stage's parts: each behind its own Super Admin switch, Off until JeeLive's owner turns it On
 PARTS = {'bank': "JeeLive's questions", 'print': 'Printable papers', 'parents': 'Parent access', 'followup': 'Follow-up queue', 'fees': 'Fees and receipts',
@@ -67,10 +67,15 @@ def forget():
 
 
 async def open_for(u):
-    mode = (await settings())['mode']
-    if mode == 'all':
+    """Who sees Run Your Institute: everyone ('all'), the chosen phone numbers only ('chosen'), JeeLive test accounts ('test'), nobody ('off')."""
+    s = await settings()
+    if s['mode'] == 'all':
         return True
-    return mode == 'test' and bool(u) and u.get('id') in await test_accounts.ids()
+    if not u:
+        return False
+    if s['mode'] == 'chosen':
+        return (u.get('phone') or '')[-10:] in s['phones']
+    return s['mode'] == 'test' and u.get('id') in await test_accounts.ids()
 
 
 async def account(u=Depends(current)):

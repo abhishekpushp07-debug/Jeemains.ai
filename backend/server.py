@@ -132,8 +132,9 @@ async def lifespan(app):
         import logging
         logging.getLogger('tejas').warning('class recount for test accounts not done this start')
     try:
-        from tejas.switches_once import apply_once as switches_on_once
+        from tejas.switches_once import apply_once as switches_on_once, chosen_once
         await switches_on_once()   # the owner's deployment switches On once; a later Off stays Off
+        await chosen_once()        # then Run Your Institute for the owner's number only, once
     except Exception:  # noqa: BLE001  never stops the server from starting; tried again at the next start
         import logging
         logging.getLogger('tejas').warning('deployment switches not turned On this start')

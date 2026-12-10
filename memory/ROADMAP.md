@@ -1,3 +1,8 @@
+## 2026-12-11 (India): Run Your Institute hidden from students except 7004186276 (record: CHANGELOG end). Open:
+- Owner deploys it. To open it for all later: Super Admin › Institutes › "Everyone" › Save. Institute work itself is paused by the owner.
+
+
+
 ## 2026-12-10 (night): "Padhai" master switch + per-type read toggles built on the PREVIEW (record: CHANGELOG end). Open:
 - Owner deploys it (the live site still runs the reading without this switch). Live starts Band: nothing read until he turns it On.
 - Until then the live brake is Yaad's "AI calls a day" = 1. Optional: "read only today's AITS paper" mode (owner asked about cost).

@@ -75,7 +75,7 @@ async def main():
     check('admin overview: reviewer 403', (await rev.get('/api/admin/institutes/overview')).status_code == 403)
     check('admin settings: student 403', (await a.put('/api/admin/institutes/settings', json={'mode': 'all', 'drive_gb': 2.0, 'ai_pages_month': 0})).status_code == 403)
     r = await own.get('/api/admin/institutes/overview'); o = body(r)
-    check('owner overview defaults Off / 2 GB / 0 AI / no student limit', r.status_code == 200 and o['settings'] == {'mode': 'off', 'drive_gb': 2.0, 'ai_pages_month': 0, 'students_max': None, 'bank_papers_day': 50, 'parts': {k: False for k in S.PARTS}, 'part_names': S.PARTS}, r.text)
+    check('owner overview defaults Off / 2 GB / 0 AI / no student limit', r.status_code == 200 and o['settings'] == {'mode': 'off', 'drive_gb': 2.0, 'ai_pages_month': 0, 'students_max': None, 'bank_papers_day': 50, 'parts': {k: False for k in S.PARTS}, 'part_names': S.PARTS, 'phones': []}, r.text)
     r = await own.put('/api/admin/institutes/settings', json={'mode': 'everyone', 'drive_gb': 2.0, 'ai_pages_month': 0})
     check('bad mode refused', r.status_code == 422, r.status_code)
     r = await own.put('/api/admin/institutes/settings', json={'mode': 'all', 'drive_gb': 0, 'ai_pages_month': 0})

@@ -3,10 +3,10 @@ AI page limit and student cap, every institute with its usage, a limit per insti
 Reads institutes' counts and usage; never reads an institute's papers, files or students' answers."""
 import re
 import time
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import Field
+from pydantic import Field, StringConstraints
 
 from ..auth import owner
 from ..db import audit, db, now
@@ -29,10 +29,11 @@ PAGE = 25
 
 
 class Settings(Payload):
-    mode: Literal['off', 'test', 'all']
+    mode: Literal['off', 'test', 'chosen', 'all']
     drive_gb: float = Field(ge=0.1, le=10000)
     ai_pages_month: int = Field(ge=0, le=1_000_000)
     students_max: Optional[int] = Field(default=None, ge=1, le=1_000_000)
+    phones: Optional[list[Annotated[str, StringConstraints(pattern=r'^[6-9][0-9]{9}$')]]] = Field(default=None, max_length=20)   # None: keep the list
 
 
 class Limits(Payload):
@@ -61,7 +62,7 @@ def _month():
 
 def _public(s):
     return {'mode': s['mode'], 'drive_gb': round(s['drive_bytes'] / S.GB, 2), 'ai_pages_month': s['ai_pages_month'], 'students_max': s['students_max'],
-            'bank_papers_day': s['bank_papers_day'], 'parts': s['parts'], 'part_names': S.PARTS}
+            'bank_papers_day': s['bank_papers_day'], 'parts': s['parts'], 'part_names': S.PARTS, 'phones': s['phones']}
 
 
 @router.get('/overview')
@@ -77,11 +78,16 @@ async def overview(u=Depends(owner)):
 @router.put('/settings')
 async def save_settings(body: Settings, u=Depends(owner)):
     change = {'mode': body.mode, 'drive_bytes': int(body.drive_gb * S.GB), 'ai_pages_month': body.ai_pages_month, 'students_max': body.students_max}
+    if body.phones is not None:
+        change['phones'] = sorted(set(body.phones))
+    if body.mode == 'chosen' and not change.get('phones', (await S.settings(fresh=True))['phones']):
+        raise HTTPException(422, 'Add at least one phone number for "Chosen numbers".')
     await S.flags.update_one({'_id': S.FLAG}, {'$set': {**change, 'by': u['id'], 'at': now()}}, upsert=True)
     S.forget()
-    await audit(u['id'], 'Institutes settings', 'institutes', f"mode={body.mode} drive_gb={body.drive_gb} ai={body.ai_pages_month} students={body.students_max}")
+    await audit(u['id'], 'Institutes settings', 'institutes', f"mode={body.mode} drive_gb={body.drive_gb} ai={body.ai_pages_month} students={body.students_max}"
+                + (f" phones={len(change['phones'])}" if 'phones' in change else ''))
     said = {'off': 'Run Your Institute is Off. JeeLive looks exactly as before.', 'test': 'Run Your Institute is open for test accounts only.',
-            'all': 'Run Your Institute is open for everyone.'}[body.mode]
+            'chosen': 'Run Your Institute is open only for the chosen phone numbers.', 'all': 'Run Your Institute is open for everyone.'}[body.mode]
     return {'settings': _public(await S.settings(fresh=True)), 'message': said}
 
 

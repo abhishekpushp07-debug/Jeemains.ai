@@ -1217,3 +1217,16 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
   confirm, toggles), YaadPadhai.js (buttons off while Band), YaadAuto.js ("band hai"), matched.css .ya-master / .ya-types.
 - Tests: yaad_control_iso1210 19/19, yaad_control_adv_t1 21/21, yaad_auto_iso1210 34/34, yaad_auto_adv_t1 17/17,
   yaad_padhai_iso1208 31/31, ui_yaad_auto1210 34/34 (340 px, Android, laptop).
+
+
+## 2026-12-10 UTC (11 Dec India): Run Your Institute hidden from students; only the owner's number 7004186276 sees it
+- Owner: "remove the jeelive coaching institute option from the frontend of the student. Only one account should be able to access
+  it, and that is 7004186276 ... build an option where I can just put it live for all." Super Admin unchanged otherwise.
+- New mode "chosen" (Super Admin › Institutes: Off / Test accounts / Chosen numbers / Everyone) with a phone list (10 digits, up to
+  20). inst_store.open_for: 'chosen' = the account's last 10 phone digits in the list. Everyone else: no top bar item, no Home
+  section, every /api/institutes/* answers 404 (the frontend is driven by /api/institutes/state). Public pages need 'all' (hidden).
+  Saving other settings without `phones` keeps the list; "chosen" with no number 422. Test accounts were NOT used (they are hidden
+  from ranks and stats). Nothing deleted: institutes, members, parts and Super Admin's list stay.
+- switches_once.chosen_once() at server start, once (tejas_migrations 'institutes-chosen-2026-12'): mode chosen, phones
+  [7004186276]; the owner's later "Everyone" stays. Tests: institute_chosen_iso1211 18/18, institute_p1_iso 88/88 (expects `phones`),
+  switches_once_iso1210 11/11, ui_institute_chosen1211 17/17 (340 px Super Admin, laptop chosen student, 340 + Android other student).
