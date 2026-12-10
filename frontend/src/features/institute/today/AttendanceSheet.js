@@ -25,7 +25,8 @@ export function AttendanceSheet({iid,classId,onClose,onSaved,prefill,hint}){
  const [data,setData]=useState(null),[error,setError]=useState(''),[marks,setMarks]=useState({}),[start,setStart]=useState({}),[topic,setTopic]=useState(''),[busy,setBusy]=useState(false);
  const pre=useRef(prefill);
  useEffect(()=>{api(`/institutes/${iid}/attendance/classes/${classId}`).then(v=>{
-  const m=Object.fromEntries(v.students.map(s=>[s.id,s.mark||pre.current?.[s.id]||'present']));setData(v);setMarks(m);setStart(m);setTopic(v.topic||'');}).catch(e=>setError(e.message));},[iid,classId]);
+  const m=Object.fromEntries(v.students.map(s=>[s.id,s.mark||pre.current?.[s.id]||'present']));setData(v);setMarks(m);
+  setStart(Object.fromEntries(v.students.map(s=>[s.id,s.mark||'present'])));setTopic(v.topic||'');}).catch(e=>setError(e.message));},[iid,classId]);
  const count=useMemo(()=>Object.fromEntries(MARKS.map(([k])=>[k,Object.values(marks).filter(v=>v===k).length])),[marks]);
  const changed=JSON.stringify(marks)!==JSON.stringify(start)||topic!==(data?.topic||'');
  const set=(id,k)=>setMarks(o=>({...o,[id]:k}));

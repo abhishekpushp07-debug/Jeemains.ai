@@ -1146,3 +1146,19 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Tests: institute_ph3_online_iso 87/87; ui_institute_ph3_online 35/35 (BRIDGE_EXTRA=online_bridge_seed BRIDGE_PHONES=3);
   homework/parents/roles/today suites 213/213; testing agent iteration 352 (no critical; 1 medium + lows, all fixed and re-tested).
 
+
+
+## 2026-12-10 (later): Run Your Institute Phase 3 pocket 2 "Lecture courses" on the PREVIEW (not deployed; production has pocket 1 only)
+- Backend tejas/institute/inst_courses.py (same switch "video"): GET /online/course (subjects, chosen subject's chapters, Continue
+  watching), GET /online/course/chapter (ordered playlist), POST /online/lectures/{lid}/move, POST /online/lectures/{lid}/progress
+  (90% = watched, never unset), GET /online/video-info (YouTube/Vimeo oEmbed title, private-video warning, memory cache). Chapters
+  group by case/space-insensitive chapter text; "Other lectures" = no or removed subject; order = pos (teacher) then added time; a
+  lecture edited into another chapter goes to its end (inst_online.MOVED hook). inst_online: YouTube Live links carry inline +
+  join embed (no-cookie); student lecture read has at/length; LIVE_SAY lists Meet, YouTube Live, Teams, Zoom.
+- Frontend lectures/: olCourses (home), olChapter, olPlayer (YouTube IFrame API via olYT, playlist, Up next), LectureForm checks the
+  link as typed + chapter suggestions; olLive: New Meet / YouTube Live / Teams / Zoom shortcuts, link type shown, weekly default,
+  "Keep the live as a lecture", "Mark attendance from Join" -> AttendanceSheet prefill (saved marks win). Tab renamed "Lectures".
+- Tests: institute_ph3_courses_iso 50/50, institute_ph3_courses_adv_t1 33/33 (testing agent), online_iso 87/87, online_adv 45/45,
+  ui_institute_ph3_online 54/54 (stubs: Meet, YouTube iframe_api, Vimeo, thumbnails, oEmbed). Testing agent iteration 353: 2 ordering
+  edge bugs + 2 low UI items, all fixed and re-run.
+

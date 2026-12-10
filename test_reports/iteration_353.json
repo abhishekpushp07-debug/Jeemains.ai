@@ -1,0 +1,43 @@
+{
+  "summary": "Phase 3 pocket 2 (lecture courses, resume/progress, move order, video-info, YouTube Live inline, attendance-from-Join) reviewed. Re-ran the main agent's suites one at a time in disposable tejas_isolated_* DBs (run at 19:40-19:50 IST): institute_ph3_courses_iso 50/50, institute_ph3_online_iso 87/87, bridge browser walk ui_institute_ph3_online 54/54 (desktop, 340 px, android 390; no page errors, no sideways scroll). Wrote a new adversarial suite tests/institute_ph3_courses_adv_t1.py: 31/33 pass. The 2 failures are real ordering bugs in edge cases (details below). Permissions held in every case I tried: a co-teacher who did not add the lecture gets 403 on move; another institute's student or owner gets 403/404 on course, progress, move and video-info; a student who left the batch gets 404 on progress; float/negative/string progress gets 422; 12 parallel first pings give 12x200 and exactly 1 view row; un-marking puts the lecture back in Continue; Continue is capped at 4; an empty-batch chapter has watched_pct None; a look-alike host is refused with 422; the 81-character chapter limit is enforced. The old tests/institute_ph3_online_adv_t1.py now shows 43/45. Its 2 failures are stale test data, not regressions: 'https://meet.google.com/b' is now correctly refused as a home page (path shorter than 3), so Join returns 404 with no link. On the preview, the frontend loads and the new routes answer 401 when not signed in. I did not switch 'video' on and wrote no data to the preview DB.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PATCH /api/institutes/{iid}/online/lectures/{lid} (chapter or subject change)", "issue": "The lecture keeps its old 'pos' when it moves to another chapter or subject, so it lands in a random place in the new chapter instead of the end. Repro: in Alpha (A1, A2, A3), move A3 up, which gives A1=0, A3=1, A2=2. Edit A2's chapter to Beta (B1, B2, never moved). The Beta order is then A2, B1, B2 (expected B1, B2, A2), because a lecture with a pos sorts before ones without. Fix: $unset pos (or set it past the new group's last pos) when the chapter key or subject_id changes."},
+      {"endpoint": "POST /api/institutes/{iid}/online/lectures/{lid}/move (Other lectures with mixed subjects)", "issue": "The 'Other lectures' group in the course and chapter views (subject='none') is every lecture whose subject_id is not an active subject: null plus removed subjects. move() builds its group with {'subject_id': r.get('subject_id')}, which only matches that exact id. Repro: O1 (subject Chemistry, which is then removed) and O2 (no subject) both show under none/'' as O1, O2. Moving O2 up returns 409 'already first in its chapter'. Fix: when r.subject_id is not an active subject, build the group with {'subject_id': {'$nin': active_ids}}, like _rows does."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Player playlist (olPlayer.usePlaylist)", "issue": "The playlist asks for subject=r.subject.id. _names returns removed subjects as well, so a lecture whose subject was removed asks /course/chapter with the removed id. That returns only that subject's lectures, not the whole 'Other lectures' chapter the student opened it from, so Previous/Next and 'Lecture x of y' are incomplete. Fix in either place: the server can send subject_id='none' in _lecture for subjects that are not active, or the client can pass the subject it came from (URL param).", "selector": "[data-testid=ol-player-list]", "priority": "LOW"},
+      {"component": "AttendanceSheet with prefill", "issue": "The Save button is disabled when data.saved && !changed. The prefilled marks are also written into 'start', so if attendance was already saved and only new or unmarked students get prefilled marks, the teacher cannot save in one tap. This is a rare edge case: in the normal flow (not saved yet) Save works.", "selector": "[data-testid=att-save]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Chapter view header (desktop)", "issues": ["The chapter title (oc-chapter-name) is a light font weight. It reads weaker than the bold lecture titles under it; a 600 weight would match the cards."]},
+      {"screen": "Chapter view rows at 340 px", "issues": ["The meta line 'YouTube · Teacher · 10 Dec 2026' wraps over 2-3 lines next to the thumbnail. A smaller thumbnail or hiding the date under 360 px would keep rows compact."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/institute_ph3_courses_adv_t1.py", "/app/backend/tests/institute_ph3_courses_iso.py", "/app/backend/tests/institute_ph3_online_iso.py", "/app/backend/tests/ui_institute_ph3_online.py", "/root/p2/ui_institute_ph3_online.log"],
+  "action_items": [
+    "inst_online.edit_lecture: when the chapter key or subject_id changes, $unset 'pos' (or set it to the new group's max+1) so the lecture goes to the end of its new chapter.",
+    "inst_courses.move: when the lecture's subject is not an active subject, build the group with subject_id $nin active ids, the same 'none' definition that course()/chapter() use.",
+    "Player playlist: use 'none' for a removed subject (server _lecture or client), so the playlist equals the chapter the student opened.",
+    "Optional: let AttendanceSheet Save stay enabled when prefill changed any mark (compare against the saved marks, not the prefilled start).",
+    "Update stale test data in tests/institute_ph3_online_adv_t1.py lines 168-178: use a Meet link with a 3+ character path, e.g. https://meet.google.com/bbb-cccc-ddd."
+  ],
+  "critical_code_review_comments": [
+    "Security is fine: video-info is staff-only, calls only fixed oEmbed hosts and accepts only URLs normalised by recording(), so there is no SSRF. Progress is limited to the student's own visible lectures. Move needs visibility plus being the adder or a manager. 'mine' in course() is built only from visible ids, so by_id[...] cannot KeyError.",
+    "Progress cost per ping is about 5 DB round trips (membership, my_batches, lecture find, upsert, conditional watched update, find_one). With the 60 s client throttle this is fine for many students. If needed later, the final find_one can be dropped by using find_one_and_update with return_document=AFTER. The server has no throttle of its own; it relies on the contract rate limit.",
+    "The video-info cache is FIFO, not LRU: a cache hit does not move_to_end. Minor.",
+    "The progress endpoint also accepts Vimeo/Drive lectures, which have no player events. It does no harm.",
+    "course() for staff loads up to LECTURES_MAX=5000 lecture rows, and _watched runs views $in over every student of the chosen subject's batches. Acceptable now; it needs an index on views (lecture_id, user_id), which looks present (DuplicateKeyError handling)."
+  ],
+  "updated_files": ["/app/backend/tests/institute_ph3_courses_adv_t1.py (new)"],
+  "success_rate": {"backend": "168/170 (98.8%): courses_iso 50/50, online_iso 87/87, new adv 31/33", "frontend": "54/54 bridge walk (100%)"},
+  "seed_data_creation": "None in the preview DB. All data was in disposable tejas_isolated_* DBs, which were dropped by the suites.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run (between 00:30 and 21:30 IST, one at a time): cd /app/backend && timeout 285 bash /root/p2/solo.sh python -u tests/institute_ph3_courses_adv_t1.py. The 2 checks marked EDGE should pass after the fixes. Walk: export MONGO_URL/DB_NAME from .env, BRIDGE_EXTRA=online_bridge_seed BRIDGE_PHONES=3 bash /root/p2/solo.sh bash tests/runners/institute_ui.sh ui_institute_ph3_online (log /root/p2/ui_institute_ph3_online.log, shots /tmp/inst_p1_shots/ph3ol_*). Never turn 'video' on in the preview DB.",
+  "rca of the issue": "Both ordering bugs come from 'pos' (the teaching place). (1) edit_lecture changes chapter/subject but leaves pos, and order() puts placed lectures before unplaced ones. (2) move() defines the subject group by exact subject_id, while course()/chapter() define 'none' as 'not an active subject'."
+}

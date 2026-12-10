@@ -165,7 +165,7 @@ async def main():
     check('T1 a parent_id cycle does not hang or 500', r.status_code == 200)
     await TT.series.update_one({'id': sA}, {'$unset': {'parent_id': 1}})
     # ---- join window edges
-    await t.put(L(c_b), json={'url': 'https://meet.google.com/b'}); await t.put(L(c_16), json={'url': 'https://meet.google.com/16'})
+    await t.put(L(c_b), json={'url': 'https://meet.google.com/bbb-cccc-ddd'}); await t.put(L(c_16), json={'url': 'https://meet.google.com/sixteen-min'})
     r14, r16 = await s1.post(J(c_b)), await s1.post(J(c_16))
     check('T1 Join open at 14 min before start (200), closed at 16 min (409)', r14.status_code == 200 and r16.status_code == 409, (r14.status_code, r16.status_code))
     await TT.classes.update_one({'id': c_end['id']}, {'$set': {'end': m + 30}})

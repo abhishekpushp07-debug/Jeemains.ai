@@ -1,3 +1,9 @@
+## 2026-12-10 (later): Run Your Institute Phase 3 pocket 2 "Lecture courses" built on the PREVIEW (record: CHANGELOG end). Open:
+- Owner writes "deploy"; then Super Admin › Institutes switch "video" (one switch for online classes + courses) to test accounts, then all.
+- Next video pockets, one at a time: a parent nudge for lectures not opened; a teacher's "who has not watched this chapter" list;
+  Vimeo player progress (its player API) like YouTube. Video files are never uploaded to JeeLive (links only).
+
+
 ## 2026-12-10: Run Your Institute Phase 3 pocket 1 "Online classes" built on the PREVIEW (record: CHANGELOG end). Open:
 - Owner writes "deploy" (not during a live AITS window), then turns Super Admin › Institutes switch "video" to test accounts, then all.
 - Next video steps, each its own pocket: class attendance from joins (opt-in), lecture playlists by chapter, a parent nudge for

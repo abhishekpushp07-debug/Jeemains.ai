@@ -14,7 +14,7 @@ function Row({x,n,first,last,staff,busy,onOpen,onMove}){
    <span className="oc-lec-n" aria-hidden="true">{!staff&&m.watched_at?<CheckCircle2 size={16}/>:n+1}</span>
    <span className="oc-lec-thumb"><Thumb v={x.video}/>{!staff&&!m.watched_at&&m.at>=30&&m.length?<Bar n={m.at} of={m.length}/>:null}</span>
    <span className="oc-lec-body"><strong data-testid={'oc-lecture-title-'+x.id}>{x.title}</strong>
-    <small className="inst-muted">{x.video.label} · {x.by.name} · {dateOf(x.created_at)}</small>
+    <small className="inst-muted oc-lec-meta">{x.video.label} · {x.by.name} · {dateOf(x.created_at)}</small>
     {staff?<small data-testid={'oc-lecture-stat-'+x.id}><b>{x.stats.watched}/{x.stats.students}</b> watched</small>:<Mine r={x}/>}</span></button>
   {staff&&x.can_edit&&<span className="oc-move">
    <Button size="icon" variant="ghost" disabled={busy||first} onClick={()=>onMove(x.id,'up')} aria-label={'Move "'+x.title+'" up'} data-testid={'oc-move-up-'+x.id}><ArrowUp size={16}/></Button>

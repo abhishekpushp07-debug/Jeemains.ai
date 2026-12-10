@@ -157,6 +157,8 @@ async def chapter(iid: str = S.IID, subject: str = Query(..., pattern=SUBJ), cha
     _, m = await OL._on(iid, u)
     subs = await _subjects(iid)
     known = {s['id'] for s in subs}
+    if subject not in known:
+        subject = 'none'   # a removed subject's lectures live under "Other lectures", so its playlist is that whole chapter
     rows = sorted((r for r in await _rows(iid, u, m, known, subject) if key(r.get('chapter')) == key(chapter)), key=order)
     if not rows:
         raise HTTPException(404, 'This chapter has no lectures for you.')
@@ -184,8 +186,7 @@ async def move(body: Move, iid: str = S.IID, lid: str = OL.LID, u=Depends(S.acco
     r = await OL._lecture_doc(iid, lid, u, m)
     OL._editor(r, u, m)
     fields = {'_id': 0, 'id': 1, 'chapter': 1, 'pos': 1, 'created_at': 1, 'batch_ids': 1, 'by': 1}
-    group = sorted((x for x in await OL.lectures.find({'institute_id': iid, 'status': 'active', 'subject_id': r.get('subject_id')}, fields).to_list(OL.LECTURES_MAX)
-                    if key(x.get('chapter')) == key(r.get('chapter'))), key=order)
+    group = await _group(iid, r, fields)
     taught = await OL.W._taught(iid, u) if m['role'] == 'teacher' else set()
     seen = [x['id'] for x in group if OL._may_see(x, u, m, taught)]
     i = seen.index(lid)
@@ -196,11 +197,32 @@ async def move(body: Move, iid: str = S.IID, lid: str = OL.LID, u=Depends(S.acco
     at = ids.index(seen[j])
     ids.insert(at if body.dir == 'up' else at + 1, lid)
     was = {x['id']: x.get('pos') for x in group}
+    await _place(iid, ids, was)
+    await S.log(iid, u, 'lecture moved', f"{r['title']} {body.dir}")
+    return {'message': 'Order saved.', 'place': j + 1}
+
+
+async def _group(iid, r, fields):
+    """The lecture's chapter in teaching order, for every batch: same subject ("Other lectures" as course() groups it) and chapter."""
+    known = [s['id'] for s in await _subjects(iid)]
+    same = {'subject_id': r['subject_id']} if r.get('subject_id') in known else {'subject_id': {'$nin': known}}
+    rows = await OL.lectures.find({'institute_id': iid, 'status': 'active', **same}, fields).to_list(OL.LECTURES_MAX)
+    return sorted((x for x in rows if key(x.get('chapter')) == key(r.get('chapter'))), key=order)
+
+
+async def _place(iid, ids, was):
     ops = [UpdateOne({'id': x, 'institute_id': iid, 'status': 'active'}, {'$set': {'pos': n}}) for n, x in enumerate(ids) if was.get(x) != n]
     if ops:
         await OL.lectures.bulk_write(ops, ordered=False)
-    await S.log(iid, u, 'lecture moved', f"{r['title']} {body.dir}")
-    return {'message': 'Order saved.', 'place': j + 1}
+
+
+async def _to_end(iid, r):
+    """A lecture that changed chapter or subject goes to the end of its new chapter."""
+    group = await _group(iid, r, {'_id': 0, 'id': 1, 'chapter': 1, 'pos': 1, 'created_at': 1})
+    await _place(iid, [x['id'] for x in group if x['id'] != r['id']] + [r['id']], {x['id']: x.get('pos') for x in group})
+
+
+OL.MOVED.append(_to_end)
 
 
 @router.post('/lectures/{lid}/progress')
@@ -240,6 +262,8 @@ async def video_info(iid: str = S.IID, url: str = Query(..., min_length=6, max_l
     if v['kind'] not in OEMBED:
         return out
     hit = _info.get(v['url'])
+    if hit is not None:
+        _info.move_to_end(v['url'])
     if hit is None or hit[0] < time.time():
         try:
             code, data = await fetch_oembed(v['kind'], v['url'])

@@ -86,3 +86,8 @@ After creating `features/institute/public/`, webpack compiled the first version 
 - A 422 "does not match this operation's contract" in a permission test usually means the test body breaks a field limit (title min 2), not a wrong permission.
 - Meeting links need a real meeting path: bare home pages and YouTube /redirect pages pass a host-only check.
 
+- Never import one isolated suite from another: each ends with asyncio.run(run()) and would run (and drop its DB) on import. Copy the small helpers.
+- multi_search_replace rolls back the whole batch on a no-op edit (old == new). Leave unchanged lines out.
+- One video (same YouTube id) cannot be two lectures for the same batch (409): walks that keep a YouTube Live as a lecture need another id for later lectures.
+- YouTube's IFrame API replaces the element it is given: give it a child div made in JS, never a React-owned node.
+

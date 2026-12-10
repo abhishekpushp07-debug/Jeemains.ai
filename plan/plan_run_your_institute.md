@@ -165,6 +165,8 @@ Built in small, separate pockets. Each pocket is finished and tested before the 
 - **Android app access** for coaching, parents and fees, together with the app team.
 - **Video:** class links, recorded lectures and live classes, step by step, never self-hosted.
   (2026-12-10: pocket 1 built on the preview: class links + Join, recorded lectures by link, watched per student; switch "video".)
+  (2026-12-10 later: pocket 2 built on the preview: chapter courses, YouTube resume/auto-watched/up next, Meet-first live links,
+  YouTube Live inside JeeLive, attendance from Join.)
 - **Opt-in sharing** of question banks between coaching institutes.
 
 ## Assumptions

@@ -59,6 +59,7 @@ CONTRACTS = {
 }
 Bid = Annotated[str, Field(pattern=ID)]
 CID, LID = FPath(pattern=ID), FPath(pattern=ID)   # one per parameter name (FastAPI ties a shared Path() to its first name)
+MOVED = []   # later pockets: async (iid, lecture) after a lecture changes chapter or subject
 
 
 class SetLink(Payload):
@@ -659,8 +660,13 @@ async def edit_lecture(body: EditLecture, iid: str = S.IID, lid: str = LID, u=De
     if 'video' in change or 'batch_ids' in change:
         await _not_twice(iid, change.get('video', r['video'])['url'], change.get('batch_ids', r['batch_ids']), skip=lid)
     new = {**r, **change}
+    placed_elsewhere = ('chapter' in change and change['chapter'].lower() != S.text(r.get('chapter')).lower()) or ('subject_id' in change and change['subject_id'] != r.get('subject_id'))
     change.update(search=_search(new['title'], new.get('chapter') or ''), updated_at=now(), updated_by=u['id'])
-    await lectures.update_one({'id': lid, 'institute_id': iid, 'status': 'active'}, {'$set': change})
+    update = {'$set': change, **({'$unset': {'pos': ''}} if placed_elsewhere else {})}
+    await lectures.update_one({'id': lid, 'institute_id': iid, 'status': 'active'}, update)
+    if placed_elsewhere:
+        for hook in MOVED:   # the courses pocket puts it at the end of its new chapter
+            await hook(iid, {**new, **change})
     await S.log(iid, u, 'lecture changed', f"{new['title']}: {', '.join(sorted(k for k in change if k not in ('search', 'updated_at', 'updated_by')))}")
     return {'item': _lecture({**new, **change}, await _names(iid, [new])), 'message': 'Lecture saved.'}
 
