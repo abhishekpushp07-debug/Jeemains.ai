@@ -103,7 +103,7 @@ LIMITS = {'inst_online.add_lecture': 4 * 1024, 'inst_online.edit_lecture': 4 * 1
 
 LIVE = (('meet.google.com', 'Google Meet'), ('zoom.us', 'Zoom'), ('teams.microsoft.com', 'Microsoft Teams'), ('teams.live.com', 'Microsoft Teams'),
         ('meet.jit.si', 'Jitsi Meet'), ('webex.com', 'Webex'), ('youtube.com', 'YouTube Live'), ('youtu.be', 'YouTube Live'))
-LIVE_SAY = 'Use a Google Meet, Zoom, Microsoft Teams, Jitsi, Webex or YouTube Live link.'
+LIVE_SAY = 'Use a Google Meet, YouTube Live, Microsoft Teams or Zoom link (Jitsi and Webex work too).'
 REC_SAY = 'Use a YouTube, Vimeo, Google Drive or Zoom recording link.'
 YT_ID = re.compile(r'^[A-Za-z0-9_-]{11}$')
 DRIVE_ID = re.compile(r'^[A-Za-z0-9_-]{20,80}$')
@@ -273,10 +273,20 @@ def _link_out(x, c, student):
     opens, closes = _window(c)
     t = TT.ist_now()
     out = {'label': x['label'], 'scope': x['scope'], 'opens_at': int(opens.timestamp()), 'closes_at': int(closes.timestamp()),
-           'open': opens <= t <= closes, 'over': t > closes}
+           'open': opens <= t <= closes, 'over': t > closes, 'inline': bool(live_embed(x))}
     if not student:
         out['url'] = x['url']
     return out
+
+
+def live_embed(x):
+    """A YouTube Live link with its video in it plays inside JeeLive (built from the video's id); every other live link opens its own app."""
+    if x['label'] != 'YouTube Live':
+        return None
+    try:
+        return recording(x['url'])['embed'] + '&autoplay=1'
+    except HTTPException:
+        return None
 
 
 # ------------------------------------------------------------------ live classes
@@ -411,7 +421,7 @@ async def join(iid: str = S.IID, cid: str = CID, u=Depends(S.account)):
     if m['role'] == 'student':
         await joins.update_one({'class_id': cid, 'user_id': u['id']}, {'$setOnInsert': {'institute_id': iid, 'batch_id': c['batch_id'], 'first_at': now()},
                                                                     '$set': {'last_at': now()}, '$inc': {'times': 1}}, upsert=True)
-    return {'url': x['url'], 'label': x['label']}
+    return {'url': x['url'], 'label': x['label'], 'embed': live_embed(x)}
 
 
 @router.get('/classes/{cid}/joined')
@@ -598,7 +608,7 @@ async def lecture_one(iid: str = S.IID, lid: str = LID, u=Depends(S.account)):
     item = _lecture(r, await _names(iid, [r]))
     if m['role'] == 'student':
         v = await views.find_one({'lecture_id': lid, 'user_id': u['id']}, {'_id': 0}) or {}
-        return {'item': {**item, 'mine': {'opened_at': v.get('first_at'), 'watched_at': v.get('watched_at')}}}
+        return {'item': {**item, 'mine': {'opened_at': v.get('first_at'), 'watched_at': v.get('watched_at'), 'at': v.get('at'), 'length': v.get('length')}}}
     students = await _students_of(iid, r['batch_ids'])
     seen = {v['user_id']: v async for v in views.find({'lecture_id': lid, 'user_id': {'$in': list(students)}}, {'_id': 0})}
     who = await S.names(students, iid)
