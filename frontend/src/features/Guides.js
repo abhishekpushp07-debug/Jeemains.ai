@@ -1,4 +1,4 @@
-// JEE Guides (owner, 5 Dec): /guides and /guides/:slug for everyone, signed out too. The owner uploads the articles in
+// NEET Guides (was JEE Guides, owner 5 Dec): /guides and /guides/:slug for everyone, signed out too. The owner uploads the articles in
 // Super Admin › Guides; a draft opens here only for the owner (marked, noindex). scripts/prerender.js writes the same markup as
 // static HTML for every article published when the site was built; this page then takes over without a flash.
 import React, {useEffect, useLayoutEffect, useState} from 'react';
@@ -13,7 +13,7 @@ import {PlayBadge} from '../components/PlayBadge';
 import {Loading} from '../components/Shared';
 
 const SLUG = /^[a-z0-9][a-z0-9-]{2,79}$/;
-const PRACTICE = [{text: 'Free JEE Main mock tests', href: '/jee-main/free-mock-tests'}, {text: 'JEE Main PYQ papers with solutions', href: '/jee-main/pyq'}];
+const PRACTICE = [{text: 'Free NEET UG mock tests', href: '/neet-ug/free-mock-tests'}, {text: 'NEET UG previous year papers', href: '/neet-ug/pyq'}];
 export const readTime = w => `${Math.max(1, Math.round((w || 0) / 200))} min read`;
 const day = t => (t ? new Date(t * 1000).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) : '');
 const shell = () => document.getElementById('seo-shell');
@@ -37,14 +37,14 @@ function Practice({links}) {
 }
 
 const More = () => <section className="seo-section seo-more card" data-testid="guide-more-practice"><h2>More free practice</h2>
-  <ul className="seo-hubs"><li><Link to="/guides" data-testid="guide-all-guides">All JEE Guides</Link></li>
+  <ul className="seo-hubs"><li><Link to="/guides" data-testid="guide-all-guides">All NEET Guides</Link></li>
     {PRACTICE.map(l => <li key={l.href}><Link to={l.href}>{l.text}</Link></li>)}</ul><PlayBadge testId="guide-play-badge"/></section>;
 
 function Missing({path}) {
   useEffect(() => { guideHead({title: 'Guide not found | NeetLive.ai', path, index: false}); }, [path]);
-  return <div className="container page seo-page" data-testid="guide-missing"><Crumbs crumbs={[['Home', '/'], ['JEE Guides', '/guides'], ['Not found', null]]}/>
+  return <div className="container page seo-page" data-testid="guide-missing"><Crumbs crumbs={[['Home', '/'], ['NEET Guides', '/guides'], ['Not found', null]]}/>
     <header className="seo-hero"><h1>This guide is not here</h1><p>It may have moved. All published guides are on the guides page.</p>
-      <div className="seo-cta"><Link className="gd-go is-main" to="/guides" data-testid="guide-missing-all">All JEE Guides<ArrowUpRight size={16}/></Link></div></header></div>;
+      <div className="seo-cta"><Link className="gd-go is-main" to="/guides" data-testid="guide-missing-all">All NEET Guides<ArrowUpRight size={16}/></Link></div></header></div>;
 }
 
 export function GuideIndex() {
@@ -56,7 +56,7 @@ export function GuideIndex() {
   if (!d && !failed) return <Loading text="Loading…"/>;
   const items = d ? d.items : [];
   return <div className="container page seo-page gd-page" data-testid="guides-index">
-    <Crumbs crumbs={[['Home', '/'], ['JEE Guides', null]]}/>
+    <Crumbs crumbs={[['Home', '/'], ['NEET Guides', null]]}/>
     <header className="seo-hero"><span className="eyebrow">{G.kicker}</span><h1 data-testid="guides-h1">{G.h1}</h1><p>{G.intro}</p></header>
     {items.length ? <ul className="gd-list" data-testid="guides-list">{items.map(g => <li key={g.slug}><Link to={'/guides/' + g.slug} className="gd-card" data-testid={'guide-card-' + g.slug}>
       <span className="gd-kicker">{g.kicker}</span><strong>{g.h1}</strong><span className="gd-desc">{g.description}</span>
@@ -88,13 +88,13 @@ export function GuideArticle() {
   if (state === 'failed') return <div className="container page seo-page" data-testid="guide-failed"><p>This guide could not load just now. Please try again.</p></div>;
   if (!d) return <Loading text="Loading…"/>;
   return <div className="container page seo-page gd-page" data-testid="guide-article">
-    <Crumbs crumbs={[['Home', '/'], ['JEE Guides', '/guides'], [d.h1, null]]}/>
+    <Crumbs crumbs={[['Home', '/'], ['NEET Guides', '/guides'], [d.h1, null]]}/>
     {state === 'draft' && <p className="gd-draft" role="status" data-testid="guide-draft-banner">Draft preview: only you can see this. Publish it in Super Admin › Guides.</p>}
     <header className="seo-hero"><span className="eyebrow">{d.kicker}</span><h1 data-testid="guide-h1">{d.h1}</h1>
       <p className="gd-meta"><Clock3 size={14}/>{readTime(d.words)}{d.updated_at ? ` · Updated ${day(d.updated_at)}` : ''}</p></header>
     <article className="gd-body" data-testid="guide-body">{d.blocks.map((b, i) => <Block key={i} b={b}/>)}</article>
     <Practice links={d.practice}/>
-    {d.more && d.more.length > 0 && <section className="seo-section card" data-testid="guide-more"><h2>More JEE Guides</h2>
+    {d.more && d.more.length > 0 && <section className="seo-section card" data-testid="guide-more"><h2>More NEET Guides</h2>
       <ul className="seo-list">{d.more.map(m => <li key={m.slug}><Link to={'/guides/' + m.slug}>{m.h1}</Link></li>)}</ul></section>}
     <More/>
   </div>;

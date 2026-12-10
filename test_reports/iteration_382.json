@@ -1,0 +1,35 @@
+{
+  "summary": "Phase 27 (NEET syllabus pack + Level aur Tags for NEET, JRN-223..230) tested. Isolated suites were run one at a time with solo.sh. syllabus_iso27 passed 25/25. The p27_walk bridge run (my own run) matches the agent's results. Owner Level aur Tags: login 200, no coming soon or 404, the syllabus card shows P29 (11:14/12:15), C21 (10/11), B17 (10/7) and Z15 (9/6), the class select changes 11 to 12, and there is no sideways scroll. Student pages at 390/1440 in light and dark show no 'shift' text and four subject cards. A new public-URL pytest suite passed 13/13 (read-only on real data): levels/neet-ug 200 with 82 chapters and pack v1; jee-main and jee-main/classes give 404 (GET and PUT); signed-out and student requests give 401/403; class PUT with 13 gives 422 and an unknown id gives 404; choice/home has syllabus 82 and no 'shift'; HC Botany has 17 starting with The Living World, with no removed chapters; Matched shows 29/21/17/15; openapi has 485 paths / 527 operations and needs a login. The pack sha256 b04269358c43ce55 matches SYLLABUS_SOURCE.md. My own Playwright check on the real preview: Level aur Tags syllabus card OK. There are no live chapter tests in the preview, so the empty state 'Abhi koi Live chapter-wise test nahi hai.' shows; class persistence was proved in the isolated suite and the bridge. Regression suites pass: exam_neet_iso21 34/34, choice_iso229 91/91, hc_fix328 15/15, levels_iso271 63/63. I found 2 minor issues in Excel chapter matching (subject case/'Biology' and an empty 'Closest:'). No critical issues.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/master/written/{id}/excel (written.py:600-605 → syllabus.resolve)", "issue": "The Excel subject cell is passed raw to SY.resolve (excel_organiser_worker.py:116 does not canonicalise it). Two cases are wrongly held: a row with subject 'physics' (lowercase) or ' Physics', and the common NEET spelling 'Biology'. Even a valid chapter is held, e.g. 'Kinetic Theory of Gases'+'physics' → None and 'Ecosystem'+'Biology' → held. The book path canonicalises the subject with resolve_subject, so the two paths do not agree."},
+      {"endpoint": "tejas/syllabus.py suggest()/held_reason()", "issue": "If the subject is not one of the four (e.g. 'Biology' or 'physics'), the pool is empty and `or pool[:k]` is also empty, so the reason reads \"…for Biology. Closest: .\" with no names. Suggested fix: fall back to all subjects, or say the subject is unknown."},
+      {"endpoint": "tejas/syllabus.py held_reason (no subject)", "issue": "Biomolecules with no subject is held with \"Chapter 'Biomolecules' is not in the NEET UG syllabus. Closest: Biomolecules, …\". This is misleading: the chapter is in the syllabus, and the real problem is that the subject is ambiguous. Suggested message: 'Biomolecules is in Chemistry and Zoology – set the subject.'"}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "All student pages at 1440", "issues": ["The footer 'JEE Guides' and the JEE card on / and /tests are still there. These are accepted deferrals (Phase 31 / Phase 30), not new findings."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_p27_syllabus_public.py", "/app/backend/tests/syllabus_iso27.py", "/app/test_reports/pytest/p27_public.xml", "/app/scripts/neetlive/p27_walk.py"],
+  "action_items": [
+    "Canonicalise the Excel row subject (case and whitespace; map or explain 'Biology') before SY.resolve in written.py excel import, the same way book_publish resolve_subject does",
+    "suggest(): when the subject pool is empty, fall back to all chapters (or give an unknown-subject reason) so 'Closest:' is never empty",
+    "held_reason(): when the name resolves in more than one subject and no subject is given, say the subject is ambiguous instead of 'not in the syllabus'"
+  ],
+  "critical_code_review_comments": [
+    "class_levels.py still declares /jee-main/classes GET/PUT routes. They are shadowed by /{slug}/classes, which is declared first, so jee-main gives 404 (verified). The route order is fragile: if the order changes, the NEET data would be exposed under the jee-main path.",
+    "syllabus.chapters()/pack() use lru_cache keyed on slug=None. A pack file edit needs a restart (fine, because a pack is versioned rather than edited in place).",
+    "CLASSES is positional (by list index). If the pack's chapter order changes, the classes silently shift. Consider a check that len(CLASSES[subject]) == number of families."
+  ],
+  "updated_files": ["/app/backend/tests/test_p27_syllabus_public.py"],
+  "success_rate": {"backend": "100% (25/25 iso27, 13/13 public, regressions 203/203)", "frontend": "100% (walk + own Playwright)"},
+  "seed_data_creation": "None in the real DB. Isolated DBs only. I dropped the 2 kept DBs (hc_fix328 tejas_isolated_book170_b1686fd7 and levels_iso271 tejas_isolated_book170_512fcf5a). 0 tejas_isolated_* DBs are left.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Responses use the envelope {data,error,meta}; see the J() helper in test_p27_syllabus_public.py. The pytest.ini uses xdist, so run with the plain `python -m pytest file`. hc_fix328 and levels_iso271 deliberately keep their isolated DB (see /root/p2/kept_test_dbs.txt); drop it afterwards. The real preview has 0 live chapter-wise tests, so the class select can only be exercised via the bridge (neet_bridge_run.sh p27_walk.py). The walk output goes to stdout only."
+}

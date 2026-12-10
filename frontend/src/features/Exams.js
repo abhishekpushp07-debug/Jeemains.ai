@@ -4,7 +4,7 @@ import {ArrowUpRight,Clock3,FileCheck2} from 'lucide-react';
 import {SavePaperButton} from '../components/SavePaperButton';
 import {Badge} from '../components/Shared';
 import {Button} from '../components/ui/button';
-import {examByName} from '../lib/exams';
+import {examByName,HOME_EXAM} from '../lib/exams';
 
 export const SetCard=({s})=>{
  const location=useLocation();
@@ -33,4 +33,4 @@ export const SetRow=({s})=>{
 };
 
 // Preserve old links without maintaining a second, confusing navigation system.
-export default function Exams(){const [params]=useSearchParams();const exam=examByName(params.get('exam'));return <Navigate to={exam?'/exams/'+exam.slug:'/home'} replace/>}
+export default function Exams(){const [params]=useSearchParams();const exam=examByName(params.get('exam'));return <Navigate to={'/exams/'+(exam?exam.slug:HOME_EXAM)} replace/>}

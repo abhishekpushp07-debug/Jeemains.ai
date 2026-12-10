@@ -11,12 +11,13 @@ import {HcRemoveButton,HcRemoved} from './HcRemove';
 import {HcChapters,HcSheetDownload} from './HcChapters';
 import {HcGaps} from './HcGaps';
 import {HcTagBank} from './HcTagBank';
+import {HOME_EXAM} from '../../lib/exams';
 
 const STATUS={queued:'Line mein',organising:'Padh rahe hain',interrupted:'Ruk gaya: Retry',ready:'Taiyaar',blocked:'Galtiyan hain',failed:'Nahi bana'};
 
 function Uploads({d,subject,uploads,onPage}){
  const [busy,setBusy]=useState('');
- async function add(id){setBusy(id);try{const r=await post(`/admin/high-chance/jee-main/${subject}/add`,{import_id:id,expected_revision:d.revision});toast.success(r.message);onPage(r);}catch(e){toast.error(e.message,{duration:10000});}finally{setBusy('');}}
+ async function add(id){setBusy(id);try{const r=await post(`/admin/high-chance/${HOME_EXAM}/${subject}/add`,{import_id:id,expected_revision:d.revision});toast.success(r.message);onPage(r);}catch(e){toast.error(e.message,{duration:10000});}finally{setBusy('');}}
  if(!uploads.length)return null;
  return <><h3 className="ch-h2">Purane uploads</h3><ul className="hc-admin-uploads" data-testid="hc-admin-uploads">{uploads.map(x=><li key={x.id} data-testid={'hc-admin-upload-'+x.id}>
   <span><b>{x.title}</b> · <span data-testid={'hc-admin-upload-status-'+x.id}>{STATUS[x.status]||x.status}</span> · {x.count} sawaal{x.issues?` · ${x.issues} galti`:''}{x.added?` · ${x.added} list mein`:''}</span>
@@ -31,7 +32,7 @@ const LV={easy:'Easy',medium:'Medium',hard:'Hard',extremely_hard:'Extremely hard
 function TagsSheet({d,subject,onPage}){
  const ref=useRef(null),[busy,setBusy]=useState(false),[dry,setDry]=useState(null);
  async function send(f,apply){if(!f)return;setBusy(true);const form=new FormData();form.append('file',f);
-  try{const r=await api(`/admin/high-chance/jee-main/${subject}/tags?revision=${d.revision}${apply?'':'&dry=true'}`,{method:'POST',body:form});
+  try{const r=await api(`/admin/high-chance/${HOME_EXAM}/${subject}/tags?revision=${d.revision}${apply?'':'&dry=true'}`,{method:'POST',body:form});
    if(apply){toast.success(r.message);setDry(null);onPage(r);}else setDry({file:f,r});}
   catch(e){toast.error(e.message,{duration:15000});setDry(null);}finally{setBusy(false);if(ref.current)ref.current.value='';}}
  return <div data-testid="hc-admin-tags"><div className="hc-admin-files"><label>Tags sheet (.xlsx): id (ya number), chapter, tag, score 0–100<input ref={ref} type="file" accept=".xlsx" disabled={busy} onChange={e=>send(e.target.files?.[0],false)} data-testid="hc-admin-tags-file"/></label>
@@ -61,8 +62,8 @@ export function SubjectPanel({d,s,onPage,reload}){
  const [busy,setBusy]=useState(false);
  const active=s.items.filter(x=>!x.removed);
  async function run(job){setBusy(true);try{onPage(await job());}catch(e){toast.error(e.message,{duration:10000});reload();}finally{setBusy(false);}}
- const move=(id,by)=>run(()=>{const ids=active.map(x=>x.id),i=ids.indexOf(id);[ids[i],ids[i+by]]=[ids[i+by],ids[i]];return put(`/admin/high-chance/jee-main/${s.name}/order`,{ids,expected_revision:d.revision});});
- const flip=it=>run(()=>post(`/admin/high-chance/jee-main/items/${it.id}/remove`,{removed:!it.removed,expected_revision:d.revision}));
+ const move=(id,by)=>run(()=>{const ids=active.map(x=>x.id),i=ids.indexOf(id);[ids[i],ids[i+by]]=[ids[i+by],ids[i]];return put(`/admin/high-chance/${HOME_EXAM}/${s.name}/order`,{ids,expected_revision:d.revision});});
+ const flip=it=>run(()=>post(`/admin/high-chance/${HOME_EXAM}/items/${it.id}/remove`,{removed:!it.removed,expected_revision:d.revision}));
  return <section className="ch-card" data-testid={'hc-admin-subject-'+s.name.toLowerCase()}>
   <h2 className="ch-h2">{s.short} · {active.length} sawaal list mein</h2>
   <div className="ch-sh-head"><h3 className="ch-h2">Poori PDF upload</h3><button type="button" className="ch-btn ghost" onClick={reload} data-testid="hc-admin-refresh"><RefreshCw size={15}/>Refresh</button></div>

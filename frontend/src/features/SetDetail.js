@@ -1,4 +1,4 @@
-import { examPath, safeExamReturn, seriesPath, JEE_SERIES } from '../lib/exams';
+import { examPath, safeExamReturn, seriesPath, JEE_SERIES, SERIES } from '../lib/exams';
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, useParams, useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock3, ShieldCheck, Loader2, FileQuestion, Flag, PlayCircle, BookOpenCheck, Rocket } from 'lucide-react';
@@ -9,6 +9,7 @@ import { PageTitle, Loading, ErrorBox } from '../components/Shared';
 import { Button } from '../components/ui/button';
 import { SavePaperButton } from '../components/SavePaperButton';
 import { Card } from '../components/ui/card';
+import {PROFILE} from '../lib/examProfile';
 
 const STEPS = [
   [PlayCircle, 'Press Start test.'],
@@ -19,7 +20,7 @@ const STEPS = [
 function SeriesNote({ s }) {
   if (!s.series_id) return null;
   return <div className="series-preflight-note" data-testid="series-preflight-rules">
-    <strong>{s.series_id === JEE_SERIES ? 'All India JEE Mains' : 'All India series'} · {s.series_date} (IST)</strong>
+    <strong>{s.series_id === JEE_SERIES ? SERIES.short : 'All India series'} · {s.series_date} (IST)</strong>
     <p>{s.series_id === JEE_SERIES ? 'Live starts 12:01 AM–8:59 PM. ' : ''}One live attempt today; resuming keeps your deadline. Score and solutions open right after you submit. Your All India rank joins when the day closes at 11:59 PM.</p>
   </div>;
 }
@@ -41,6 +42,7 @@ function Facts({ s }) {
       <div><Clock3 size={18} /><strong data-testid="set-duration">{minutes ? (minutes < 1 ? minutes * 60 : minutes) : 'No limit'}</strong><span>{minutes ? (minutes < 1 ? 'Seconds' : 'Minutes') : 'Untimed practice'}</span></div>
       <div><Flag size={18} /><strong data-testid="set-maximum-marks">{s.maximum ?? count * s.rules.correct}</strong><span>Maximum marks</span></div>
     </div>
+    <p className="set-paper-line" data-testid="set-paper-line">{count} questions{minutes >= 1 ? ` · ${minutes} minutes` : ''} · maximum {s.maximum ?? count * s.rules.correct}</p>
     <div className="marks-rule" data-testid="set-marking-rule"><span>+{s.rules.correct} correct</span><span>{s.rules.wrong} incorrect</span><span>0 unanswered</span></div>
   </>;
 }
@@ -97,7 +99,7 @@ export default function SetDetail() {
   return (
     <div className="container page set-detail set-simple" data-testid="set-detail-page">
       <Link className="breadcrumb" data-testid="set-back" to={preview ? previewBack || '/studio/' + id : returnTo}><ArrowLeft size={15} /> {preview ? (previewBack ? 'Back to Master' : 'Back to Content Studio') : tp ? 'Back to Aage ke AITS' : choice ? 'Back to Student Choice' : misfire ? 'Back to Misfire' : high ? 'Back to High chance' : s.series_id ? 'Back to All India series' : 'Back to '+s.exam+' tests'}</Link>
-      <PageTitle eyebrow={preview ? 'PRIVATE REVIEW · NOT APPROVED CONTENT' : choice ? `${s.exam.toUpperCase()} · STUDENT CHOICE` : misfire ? `${s.exam.toUpperCase()} · MISFIRE MOCK` : high ? `${s.exam.toUpperCase()} · HIGH CHANCE MOCK` : matched ? `${s.exam.toUpperCase()} · MATCHED PAPER` : s.series_id ? `${s.exam.toUpperCase()} · ALL INDIA TEST SERIES` : `${s.exam.toUpperCase()} · INDEPENDENT PRACTICE`} title={s.title} description={s.test_kind === 'pyq' ? 'A complete dated JEE Main paper. Original supplied solutions unlock after you submit.' : s.test_kind === 'shift' ? 'A real JEE Main 2027 January paper, shift by shift. Solutions unlock after you submit.' : choice ? 'Aapka apna paper: JEE Main ke chapter-wise sawaal. Result, analysis aur solutions har paper ki tarah milenge. Is test par Rank nahi banta.' : misfire ? 'Aapke apne khule Misfire sawaal, waise hi jaise paper mein dekhe the. Result, analysis aur solutions har paper ki tarah milenge. Is test par Rank nahi banta.' : high ? 'Sabse zyada repeat hone wale concepts ke JEE Main sawaal, aapka apna mock. Result, analysis aur solutions har paper ki tarah milenge. Is test par Rank nahi banta.' : matched ? 'Hamare All India Test Series ke woh sawaal jo JEE Main 2027 mein aaye. Solutions mein har sawaal ke neeche JEE ka asli sawaal bhi dikhta hai. Is test par Rank nahi banta.' : s.source} action={!preview&&user&&!own?<SavePaperButton setId={id}/>:null} />
+      <PageTitle eyebrow={preview ? 'PRIVATE REVIEW · NOT APPROVED CONTENT' : choice ? `${s.exam.toUpperCase()} · STUDENT CHOICE` : misfire ? `${s.exam.toUpperCase()} · MISFIRE MOCK` : high ? `${s.exam.toUpperCase()} · HIGH CHANCE MOCK` : matched ? `${s.exam.toUpperCase()} · MATCHED PAPER` : s.series_id ? `${s.exam.toUpperCase()} · ALL INDIA TEST SERIES` : `${s.exam.toUpperCase()} · INDEPENDENT PRACTICE`} title={s.title} description={s.test_kind === 'pyq' ? `A complete dated ${PROFILE.key} paper. Original supplied solutions unlock after you submit.` : s.test_kind === 'shift' ? 'A real JEE Main 2027 January paper, shift by shift. Solutions unlock after you submit.' : choice ? `Aapka apna paper: ${PROFILE.key} ke chapter-wise sawaal. Result, analysis aur solutions har paper ki tarah milenge. Is test par Rank nahi banta.` : misfire ? 'Aapke apne khule Misfire sawaal, waise hi jaise paper mein dekhe the. Result, analysis aur solutions har paper ki tarah milenge. Is test par Rank nahi banta.' : high ? `Sabse zyada repeat hone wale concepts ke ${PROFILE.key} sawaal, aapka apna mock. Result, analysis aur solutions har paper ki tarah milenge. Is test par Rank nahi banta.` : matched ? `Hamare All India Test Series ke woh sawaal jo ${PROFILE.key === 'JEE Main' ? 'JEE Main 2027' : PROFILE.key} mein aaye. Solutions mein har sawaal ke neeche ${PROFILE.key === 'JEE Main' ? 'JEE' : PROFILE.key} ka asli sawaal bhi dikhta hai. Is test par Rank nahi banta.` : s.source} action={!preview&&user&&!own?<SavePaperButton setId={id}/>:null} />
       {preview && <div className="notice amber" data-testid="private-preview-notice">Private draft preview. Questions and solutions still require review. Starting does not approve or publish this paper.</div>}
       <SeriesNote s={s} />
       <MisfireNote s={s} />

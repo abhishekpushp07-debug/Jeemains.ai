@@ -1,4 +1,4 @@
-"""JEE Main chapter-wise tests: time by the ratio, Physics 2.4, Chemistry 1.6, Maths 3.2 minutes a question, the sum rounded up,
+"""Chapter-wise tests of the home exam: time by the profile ratio a question (JeeLive: Physics 2.4, Chemistry 1.6, Mathematics 3.2; NEET UG 1.4 / 1.0 / 0.8 / 0.8), the sum rounded up,
 180 at most (owner 28 Nov, app list A4). Applied once per database to the tests already there (each marked `minutes_rule`, its
 old time kept in `minutes_before_rule`); chapter books read after this make their tests by the ratio. Tests made later by other
 paths keep the time they were made with. A running attempt keeps its own clock; competition tests keep their published window."""
@@ -9,14 +9,16 @@ from .db import db, sets
 from .structure import CHAPTER_FILTER
 
 RULE, CAP, DONE = 'ratio-v1', 180, 'chapter-time-ratio-v1'
-CHAPTERS = {'exam': 'JEE Main', 'competition': {'$ne': True}, **CHAPTER_FILTER}
+from .exam_profile import key as _key
+CHAPTERS = {'exam': _key(), 'competition': {'$ne': True}, **CHAPTER_FILTER}   # the home exam's chapter tests (JeeLive: JEE Main)
 log = logging.getLogger('tejas')
 
 
-def chapter_minutes(subject, count):
-    if subject not in MINUTES or count < 1:
+def chapter_minutes(subject, count, per=None):
+    per = per or MINUTES   # the owner's rates (choice.rates()) when the caller has them, else the profile
+    if subject not in per or count < 1:
         return None
-    return min(CAP, minutes_for({subject: count}, MINUTES))
+    return min(CAP, minutes_for({subject: count}, per))
 
 
 def subject_of(s):

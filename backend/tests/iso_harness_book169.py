@@ -17,7 +17,16 @@ REAL_DB = os.environ['DB_NAME']
 TEST_DB = 'tejas_isolated_book169_' + secrets.token_hex(4)
 assert TEST_DB != REAL_DB
 
+from tejas.exam_site import SITE as _SITE, JEELIVE as _JEELIVE  # noqa: E402
+import os as _os  # noqa: E402
+if _os.environ.get('TEJAS_SUITE_SITE') != 'neet':   # a NEET suite sets it before importing this harness (Phase 23)
+    _SITE.update(_JEELIVE)  # before the app is built: JEE-machinery suites keep JeeLive's catalogue and profile (that code stays on NeetLive, hidden)
 import server  # noqa
+
+
+def use_neet():
+    from tejas.exam_site import load
+    _SITE.update(load())   # this site's own catalogue (assets/exams/site.json): NEET UG only
 import tejas  # noqa
 from motor.motor_asyncio import AsyncIOMotorCollection, AsyncIOMotorDatabase  # noqa
 for m in pkgutil.iter_modules(tejas.__path__):

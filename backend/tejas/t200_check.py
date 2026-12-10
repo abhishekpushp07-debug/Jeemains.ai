@@ -8,7 +8,9 @@ from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 
 from .t200_meta import evidence, tag
-from .t200_read import SUBJECTS, qid_parts, subject_of
+from .t200_read import NUMQ, PAPER, PER, SUBJECTS, qid_parts, subject_of
+from .exam_profile import profile as _exam_profile
+SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
 BINS = {'bloodline': [('[40, 45)', 40, 45, True, False), ('[45, 50)', 45, 50, True, False), ('[50, 55)', 50, 55, True, False), ('[55, 60]', 55, 60, True, True)],
         'wingfire': [('(55, 60)', 55, 60, False, False), ('[60, 65)', 60, 65, True, False), ('[65, 70)', 65, 70, True, False), ('[70, 75)', 70, 75, True, False),
@@ -259,19 +261,18 @@ def reconcile(series, pdf, meta, machine=None):
         issues = map_check(series, recipe, (pdf.get('mock_maps') or {}).get(m) or {})
         if order != [x['qid'] for x in rows]:
             issues.append('Locator ka order sawaalon ki ID se nahi milta.')
-        if len(rows) != 75:
-            issues.append(f'{len(rows)} sawaal, 75 chahiye.')
+        if len(rows) != PAPER:
+            issues.append(f'{len(rows)} sawaal, {PAPER} chahiye.')
         for s in SUBJECTS:
             sub = [x for x in rows if x['subject'] == s]
-            if [x['format'] for x in sub] != ['mcq'] * 20 + ['integer'] * 5:
-                issues.append(f'{s}: 20 MCQ phir 5 numerical ka order nahi.')
+            if [x['format'] for x in sub] != ['mcq'] * (PER - NUMQ) + ['integer'] * NUMQ:
+                issues.append(f'{s}: {PER - NUMQ} MCQ phir {NUMQ} numerical ka order nahi.')
         mocks[m] = {'mock': m, 'phase': phase_of(m), 'ids': order or [x['qid'] for x in rows], 'recipe': recipe, 'issues': issues}
         report_mocks.append({'mock': m, 'phase': phase_of(m), 'count': len(rows), 'issues': issues,
-                             'held': sum(x['status'] != 'matched' for x in rows), 'minutes': round((recipe['Physics']['seconds'] or 0) / 60 + (recipe['Chemistry']['seconds'] or 0) / 60
-                                                                                                + (recipe['Mathematics']['seconds'] or 0) / 60, 1) or None})
+                             'held': sum(x['status'] != 'matched' for x in rows), 'minutes': round(sum((recipe.get(s, {}).get('seconds') or 0) / 60 for s in SUBJECTS), 1) or None})
     status = Counter(x['status'] for x in items)
     exp = EXPECT[series]
-    summary = {'ids': len(items), 'distinct': len({x['qid'] for x in items}), 'mocks': sum(1 for m in mocks.values() if len(m['ids']) == 75),
+    summary = {'ids': len(items), 'distinct': len({x['qid'] for x in items}), 'mocks': sum(1 for m in mocks.values() if len(m['ids']) == PAPER),
                'by_subject': dict(Counter(x['subject'] for x in items)), 'matched': status['matched'], 'held': status['held'], 'unresolved': status['unresolved'],
                'eligible': status['matched'], 'supplied': sum(x['supplied'] for x in items), 'credited': sum(x['credited'] for x in items),
                'expected': exp, 'bands': dict(Counter(x['band'] for x in items)), 'bins': dict(Counter(x['bin'] for x in items)),
@@ -281,7 +282,7 @@ def reconcile(series, pdf, meta, machine=None):
                'machine': None if machine is None else {'cut': len(machine), 'agree': sum(not v for v in machine.values()), 'differ': sum(bool(v) for v in machine.values())}}
     mc = summary['machine']
     checks = [('1,800 alag Question ID', summary['distinct'] == 1800, summary['distinct']),
-              ('24 published mock, har ek 75', summary['mocks'] == 24, summary['mocks']),
+              (f'24 published mock, har ek {PAPER}', summary['mocks'] == 24, summary['mocks']),
               ('Har subject 600', all(summary['by_subject'].get(s) == 600 for s in SUBJECTS), summary['by_subject']),
               (f"Figure diye {exp['supplied']}", summary['supplied'] == exp['supplied'],
                summary['supplied'] if summary['supplied'] == exp['supplied'] else
@@ -290,7 +291,7 @@ def reconcile(series, pdf, meta, machine=None):
               ('Band split ' + ' / '.join(map(str, exp['bands'])), [summary['bands'].get(b[0], 0) for b in BANDS[series]] == exp['bands'],
                [summary['bands'].get(b[0], 0) for b in BANDS[series]]),
               ('Mock map = sawaal (har mock)', summary['mock_issues'] == 0, summary['mock_issues']),
-              ('Original machine ka cut = Score 200 cut (har sawaal)', bool(mc) and mc['differ'] == 0 and mc['cut'] == len(items_pdf),
+              (f'Original machine ka cut = {SCORE} cut (har sawaal)', bool(mc) and mc['differ'] == 0 and mc['cut'] == len(items_pdf),
                'machine nahi chali' if not mc else f"{mc['agree']} mile, {mc['differ']} alag" + (': ' + ', '.join(sorted(q for q, v in machine.items() if v))[:300] if mc['differ'] else ''))]
     summary['checks'] = [{'name': n, 'ok': bool(ok), 'value': v} for n, ok, v in checks]
     return items, mocks, {'summary': summary, 'mocks': report_mocks}

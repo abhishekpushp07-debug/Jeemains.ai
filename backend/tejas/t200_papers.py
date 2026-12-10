@@ -11,11 +11,15 @@ from .choice import papers
 from .db import attempts, now
 from .t200_check import phase_of
 from .t200_engine import check_paper, generate, rotation, shortage, _cells, _dp
-from .t200_read import NAME, SUBJECTS
+from .t200_read import NAME, PAPER, PER, SUBJECTS
 from .t200_store import col, state
+from .exam_profile import profile as _exam_profile
+SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
 KIND = 'score200'
-TAG = {'bloodline': 'Push to 160', 'wingfire': 'Fly to 200'}
+from .exam_profile import profile as _pp
+_T = _pp()['score_target']
+TAG = {'bloodline': f'Push to {round(_T * 0.8)}', 'wingfire': f'Fly to {_T}'}   # JeeLive 160 / 200; NEET 520 / 650
 SHORT = {'bloodline': 'bl', 'wingfire': 'wf'}
 RULES = {'minutes': 180, 'correct': 4, 'wrong': -1, 'skipped': 0}
 SAMPLES = 5
@@ -48,18 +52,26 @@ def question(it, number):
             'topic': it.get('alloc') or (it.get('primary') or {}).get('chapter') or '', 'render_mode': 'source', 'accessible_text': words,
             'solution_accessible_text': (it.get('solution_text') or 'Worked solution picture.')[:6000], 'solution_kind': 'original',
             'q_refs': c['q_refs'], 's_refs': c['s_refs'], 'c_refs': c['c_refs'], 'disposition': 'standard', 'approved': True, 'issues': [],
-            'review_note': 'Score 200 source PDF; supplied key preserved.',
+            'review_note': f'{SCORE} source PDF; supplied key preserved.',
             'source_evidence': {'score200': {'series': it['series'], 'qid': it['qid'], 'mock': it['mock'], 'pos': it['pos'], 'rev': it.get('rev', 0),
                                              'alloc': it.get('alloc'), 'bin': it.get('bin'), 'band': it.get('band'), 'level': it.get('level'),
                                              'primary': it.get('primary'), 'secondary': it.get('secondary'), 'third': it.get('third'),
                                              'credited': it.get('credited'), 'route': it.get('route'), 'seconds': it.get('seconds')}}}
 
 
-def paper_doc(pid, title, questions, extra, user_id=None, is_open=False, revision=1):
+async def _fresh_minutes(questions):
+    from collections import Counter
+    from .choice import paper_minutes, rates
+    return paper_minutes(Counter(q['subject'] for q in questions), await rates())
+
+
+def paper_doc(pid, title, questions, extra, user_id=None, is_open=False, revision=1, minutes=None):
     from .content import valid_rules
     t = now()
-    return {'_id': pid, 'id': pid, 'user_id': user_id, 'open': is_open, 'exam': 'JEE Main', 'exam_slug': 'jee-main', 'mode': KIND, 'title': title,
-            'rules': valid_rules(dict(RULES)), 'count': len(questions), 'maximum': len(questions) * 4,
+    from .exam_profile import key as exam_key, slug as exam_slug
+    return {'_id': pid, 'id': pid, 'user_id': user_id, 'open': is_open, 'exam': exam_key(), 'exam_slug': exam_slug(), 'mode': KIND, 'title': title,
+            'rules': valid_rules({**RULES, 'minutes': minutes or RULES['minutes']}),   # the 24 original mocks: fixed 180; fresh papers by the rates
+            'count': len(questions), 'maximum': len(questions) * 4,
             'counts': {s: sum(q['subject'] == s for q in questions) for s in SUBJECTS},
             'types': {k: sum(q['type'] == k for q in questions) for k in ('mcq', 'integer')},
             'items': [{'token': q['id'], 'qid': qid_of(q), 'subject': q['subject'], 'type': q['type']} for q in questions], 'questions': questions,
@@ -88,9 +100,9 @@ async def refresh_mocks(series):
         rows = await items_of(series, m['ids'])
         states = [state(x, sha) for x in rows]
         fp = fingerprint(rows)
-        blocked = [x for x in m.get('issues') or [] if '75' in x or 'order' in x.lower() or 'Locator' in x]
-        if len(rows) != 75:
-            blocked.append(f'{len(rows)} sawaal mile, 75 chahiye.')
+        blocked = [x for x in m.get('issues') or [] if str(PAPER) in x or 'order' in x.lower() or 'Locator' in x]
+        if len(rows) != PAPER:
+            blocked.append(f'{len(rows)} sawaal mile, {PAPER} chahiye.')
         count = {k: states.count(k) for k in ('matched', 'held', 'unresolved', 'crop')}
         if count['held'] or count['unresolved']:
             blocked.append(f"{count['held']} held, {count['unresolved']} unresolved sawaal.")
@@ -162,8 +174,12 @@ async def go_live(series, mock, on, actor, fresh=True):
         raise ValueError('Live nahi ho sakta: ' + ' '.join(m.get('blocked') or []))
     rows = await items_of(series, m['ids'])
     questions = [question(x, n) for n, x in enumerate(rows, 1)]
-    if [q['subject'] for q in questions] != [s for s in SUBJECTS for _ in range(25)]:
-        raise ValueError('Paper ka subject order Physics 25, Chemistry 25, Maths 25 nahi.')
+    if [q['subject'] for q in questions] != [s for s in SUBJECTS for _ in range(PER)]:
+        raise ValueError('Paper ka subject order ' + ', '.join(f'{s} {PER}' for s in SUBJECTS) + ' nahi.')
+    from .exam_profile import mcq_only
+    bad = [q['number'] for q in questions if mcq_only() and (q['type'] != 'mcq' or q['answer'] not in ('A', 'B', 'C', 'D'))]
+    if bad:
+        raise ValueError(f"NEET UG MCQ only (key A–D): Q{', Q'.join(map(str, bad[:8]))} numerical ya key A–D se bahar.")
     pid = m.get('paper_id')
     if not pid or m.get('paper_fp') != m['fp']:
         rev = int(m.get('paper_rev') or 0) + 1
@@ -317,7 +333,7 @@ async def _make(u, series, mock=None):
     acc = got['account']
     doc = paper_doc(pid, f'{NAME[series]} · Weightage Precised Mock #{n} · Mock {mock:02d} recipe', questions,
                     {'series': series, 'kind': 'weightage', 'mock': mock, 'number': n, 'phase': phase_label(mock), 'combo': acc['combo'],
-                     'bank_version': bank.get('version')}, user_id=u['id'])
+                     'bank_version': bank.get('version')}, user_id=u['id'], minutes=await _fresh_minutes(questions))
     await papers.insert_one(doc)
     await col('issued').insert_one({'_id': pid, 'paper_id': pid, 'user_id': u['id'], 'series': series, 'mock': mock, 'number': n, 'combo': acc['combo'],
                                     'account': acc, 'check': problems, 'bank_version': bank.get('version'), 'at': now()})

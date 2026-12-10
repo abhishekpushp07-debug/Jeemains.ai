@@ -1,5 +1,5 @@
-// High chance chapter-wise, "Sawaal khud chuno", step 2 of 2: the questions of the ticked chapters (from all three subjects), without
-// options, each under its chapter; a tap ticks it (75 at most). The review box shows them chapter by chapter before the mock is made.
+// High chance chapter-wise, "Sawaal khud chuno", step 2 of 2: the questions of the ticked chapters (from all the subjects), without
+// options, each under its chapter; a tap ticks it (the paper size at most). The review box shows them chapter by chapter before the mock is made.
 import React,{useEffect,useState} from 'react';
 import {Loader2} from 'lucide-react';
 import {NONE,SHORT,timeLabel} from '../../../lib/choice';
@@ -9,6 +9,7 @@ import {QuestionCard,StepBar,subjectKey} from '../../choice/ChoiceParts';
 import {ErrorBox} from '../../Shared';
 import {CwReview} from './CwReview';
 
+import {PROFILE} from '../../../lib/examProfile';
 function useQuestions(subjects){
  const [qs,setQs]=useState(null),[error,setError]=useState(''),[tick,setTick]=useState(0),want=subjects.join(',');
  useEffect(()=>{
@@ -28,7 +29,7 @@ export function CwPick({data,go,onMade,onStale}){
  if(!mine.length)return null;
  if(error)return <ErrorBox error={error} retry={retry}/>;
  if(!qs)return <p className="ch-muted" data-testid="hc-cw-pick-loading"><Loader2 size={15} className="spin"/>Sawaal load ho rahe hain…</p>;
- const top=Math.min(75,data.max_questions||75),on=new Set(pickedIds()),counts={...NONE};
+ const top=Math.min(PROFILE.paper,data.max_questions||PROFILE.paper),on=new Set(pickedIds()),counts={...NONE};
  const ids=mine.flatMap(c=>c.ids.filter(id=>on.has(id)).map(id=>{counts[c.subject]+=1;return id;}));
  const toggle=q=>setFull(togglePick(q.id,top)==='full');
  const body={mode:'chapter_pick',chapters:mine.map(c=>({subject:c.subject,key:c.key})),question_ids:ids};

@@ -76,7 +76,7 @@ function JeeColleges({ handover }) {
   }, [query, segment, page, tries]);
   const patch = p => { setForm(f => ({ ...f, ...p })); setProblem(''); };
   const r = data?.result;
-  const share = r ? ['🎓 Mera JEELIVE.AI College Predictor · JEE Main 2026', r.summary, `Rank (CRL): ${fmtRange(r.crl)}`, '',
+  const share = r ? ['🎓 Mera NeetLive.ai College Predictor · JEE Main 2026', r.summary, `Rank (CRL): ${fmtRange(r.crl)}`, '',
     ...data.items.slice(0, 5).map((s, i) => `${i + 1}. ${s.college} · ${s.branch} (closing ${fmt(s.close)})`), '', ESTIMATE, '', invite(link)].join('\n') : '';
   return <>
     {open || !query ? <Panel form title="Your score" testId="cp-input">
@@ -117,7 +117,7 @@ function JeeColleges({ handover }) {
       {data.near?.length ? <><Heading title="Thoda aur mehnat, aur ye bhi" sub="Ye seats aapki rank se thoda pehle band hui. Kuch marks aur, aur ye aapki." />
         <div className="rk-list" data-testid="cp-near">{data.near.map((s, i) => <SeatCard key={`n-${s.prog}-${s.path}`} s={s} y25={meta?.y25_label} testId={`cp-near-${i}`} views={views}
           onOpen={() => setSheet({ ...query, inst: s.inst, prog: s.prog, quota: s.quota, gender: s.gender, seat: s.seat })} />)}</div></> : null}
-      <div className="rk-actions"><PdfButton path="/jee" body={{ ...query, segment }} filename="JEELIVE-JEE-colleges.pdf" testId="cp-pdf" /><WaButton text={share} testId="cp-share" /></div>
+      <div className="rk-actions"><PdfButton path="/jee" body={{ ...query, segment }} filename="NeetLive-JEE-colleges.pdf" testId="cp-pdf" /><WaButton text={share} testId="cp-share" /></div>
       <Notes lines={[r.spread, r.paper, r.check, r.delhi_note, ESTIMATE]} testId="cp-notes" />
     </div> : null}
     {sheet ? <JeeCollegeSheet req={sheet} onClose={() => setSheet(null)} /> : null}

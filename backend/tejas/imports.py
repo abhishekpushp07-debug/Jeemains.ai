@@ -286,8 +286,8 @@ async def schedule_import(id:str,data:ScheduleInput,u=Depends(owner)):
         if data.revision!=0: raise HTTPException(409,'Reload this import before scheduling.')
         rules=valid_rules({'minutes':r['duration_minutes'],'correct':3 if r['exam']=='BITSAT' else 4,'wrong':-1,'skipped':0})
         dest=r.get('destination')
-        from .structure import RULE_EXAMS
-        if dest and not series and dest['exam_key'] in RULE_EXAMS and dest['exam_key']!=r['exam']:
+        from .structure import PARSER_EXAMS
+        if dest and not series and dest['exam_key'] in PARSER_EXAMS and dest['exam_key']!=r['exam']:
             raise HTTPException(409,f"This paper reads as {r['exam']}, but it was uploaded to {dest['exam_name']}. Upload it again under {r['exam']}.")
         s={'id':id,'import_id':id,'title':r['title'],'exam':r['exam'],'year':'','source':'Owner-supplied '+r['format'].upper()+'; deterministic ID/number pairing; supplied keys, not independently academically verified.',
            'attribution':'Owner-supplied study material','questions':r['questions'],'file_ids':[ref['file_id'] for q in r['questions'] for key in ('q_refs','s_refs') for ref in q.get(key,[])],
@@ -298,7 +298,7 @@ async def schedule_import(id:str,data:ScheduleInput,u=Depends(owner)):
         if dest and not series:
             from .structure import next_order
             s.update(catalog_section_id=dest['section_id'],catalog_order=dest.get('replace_order') or await next_order(dest['section_id']))
-            if dest['exam_key'] not in RULE_EXAMS:s['exam']=dest['exam_key']
+            if dest['exam_key'] not in PARSER_EXAMS:s['exam']=dest['exam_key']
         if series:
             if r.get('qa_only') or not valid_paper(s):
                 raise HTTPException(409, 'Series requires a reviewed public JEE Main full paper: 20 MCQ + 5 numerical per subject, 180 minutes, +4/−1/0.')

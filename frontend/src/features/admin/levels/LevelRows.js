@@ -4,13 +4,14 @@ import {ChevronDown,Loader2} from 'lucide-react';
 import {api} from '../../../lib/api';
 import {Switch} from '../../../components/ui/switch';
 import {fmtIST} from '../../../components/master/MasterShared';
+import {HOME_EXAM} from '../../../lib/exams';
 
 const n=v=>(v||0).toLocaleString('en-IN');
 
 function MediumList({home,reasons}){
  const [reason,setReason]=useState(''),[page,setPage]=useState(1),[d,setD]=useState(null),[error,setError]=useState('');
  useEffect(()=>{let live=true;setD(null);
-  api(`/admin/levels/jee-main/medium?home=${home}&reason=${reason}&page=${page}`).then(x=>{if(live){setD(x);setError('');}}).catch(e=>{if(live)setError(e.message);});
+  api(`/admin/levels/${HOME_EXAM}/medium?home=${home}&reason=${reason}&page=${page}`).then(x=>{if(live){setD(x);setError('');}}).catch(e=>{if(live)setError(e.message);});
   return()=>{live=false;};},[home,reason,page]);
  const pick=k=>{setReason(k);setPage(1);};
  return <div className="lt-medium" data-testid={'level-medium-'+home}>

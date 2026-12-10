@@ -1,0 +1,48 @@
+{
+  "summary": "I tested Phase 20 (brand-name pass, absolute og:image, after pictures and the owner-only /super-admin/brand page) on the preview URL, backend and frontend. Backend: 17/17 pytest checks pass. The board has 15 colours (light and dark hex), 9 logos that all return 200, 166 pairs and missing_after=[]. Both before and after pictures return JPEGs to the owner. A bad side gives 422, and bad names or path tricks give 404/422. The sheet PDF is valid: NeetLive-brand-sheet.pdf, 84 pages, 6.35 MB, about 3 s. A TEST student gets 403 on all 3 brand endpoints and anonymous gets 401. POST, PUT, DELETE and PATCH on /api/admin/brand give 405. og:image and twitter:image are absolute https URLs and return 200 at 1200x630. index.html and manifest.json have no JeeLive name. Frontend: I checked the brand page at 1440 and 390 in light and dark. It shows 15 swatches, 9 of 9 logos load, 166 pairs, no edit controls, no sideways scroll, solid surfaces and every measured text over 4.5:1. The filters work (all 166, light 138, dark 28, aria-selected right). Download PDF saves NeetLive-brand-sheet.pdf. A student on /super-admin/brand is sent to /owner-login?next=... I scanned the rendered text and titles of 10 signed-out pages, 12 student pages and 10 owner pages: no JeeLive, JEELIVE.AI or jeelive.ai. The mission share caption is NeetLive.ai. On a test-only database the analysis report PDF has no JeeLive text and its file name is NeetLive_<title>_<date>. The share picture shows the Neetlive.ai logo and no JeeLive. Regression: home (light and dark), Super Admin home (both) and the result page's 'not found' state load. The result page with real data was not checked because the preview has no attempts. Main problem (HIGH): when the owner scrolls the side-by-side sheet, about 14% of the pictures stay broken. In one full scroll 46 of 332 picture requests got 503 capacity_busy.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/admin/brand/picture/{side}/{name}", "issue": "Pictures fail under normal scrolling: 46 of 332 requests returned 503 capacity_busy in one scroll (397 such 503s in backend.out.log). These requests go through the shared 'read' admission lane (tejas/admission.py workload() returns 'read'; INFLIGHT_LIMITS read=16; that lane has no ADMISSION_WAIT, so extra requests are refused at once). The page's 332 lazy <img> tags fire many requests together. The failed pictures stay broken and show alt text, and nothing retries them. While the owner scrolls, the lane is also full, so student GET reads in that lane can get 503s too.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/admin/brand/sheet.pdf", "issue": "Each pair caption reads '(left: before, JeeLive · right: after, NeetLive)'. scripts/neetlive/brand_name.py scan reports 'left 1' (brand_page.py:70), not the 'left 0' the handoff says. The label is deliberate, but REQ-191 says no PDF shows the JeeLive name. Either list this line as an allowed exception or change it to 'before (old look)'."},
+      {"endpoint": "GET /api/jobs/{id}/download, GET /api/admin/library/export", "issue": "The server still names these downloads 'jeelive-results.pdf' (jobs.py:372) and 'jeelive-library-{date}.zip' (library.py:379). The scanner skips them because its IDENT regex ignores 'jeelive-[a-z]'."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AdminBrand side-by-side sheet", "issue": "Pictures that got a 503 show as broken images with alt text (e.g. 'matched_10_exams before'). There is no retry or error placeholder.", "selector": "[data-testid=brand-sheet] img", "priority": "HIGH"}
+    ],
+    "integration_issues": [
+      {"flow": "Student Solutions / Answer keys PDF download on the result page", "issue": "ReportButton.js:10 saves the file as 'jeelive-ai-results-and-solutions.pdf' or 'jeelive-ai-results-and-answer-keys.pdf'. Students see the JeeLive name in the file name (REQ-191). Owner downloads have the same problem: AdminLibrary.js:50 'jeelive-library.zip', WriteEditor.js:26 'jeelive-excel-template.xlsx', StudioImport.js:73 'jeelive-ai-${variant}-template.xlsx'.", "affected_selectors": ["Solutions PDF button on /results/:id"]}
+    ],
+    "design_issues": [
+      {"screen": "/super-admin/brand", "issues": [
+        "The section h2 headings pick up letter-spacing -1.8px. At 16px 'Colour board' reads as 'Colourboard', and the 12px <small> 'light · dark' and '166 jode · ...' are squeezed to almost unreadable. Set letter-spacing:normal on .bp-page h2 small (and loosen the h2).",
+        "At 390px the colour-board cards reach x=380 while the page container ends at 370, so they stick out 10px on the right. There is no sideways scroll, but the right edge doesn't line up.",
+        "The Super Admin nav has no 'Brand' tab. The owner can only reach /super-admin/brand by typing the URL."
+      ]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_p20_brand_page.py", "/app/backend/tests/p20_pdf_brand_check.py", "/app/test_reports/pytest/p20_brand.xml"],
+  "action_items": [
+    "HIGH: stop brand pictures from getting 503s. Send '/api/admin/brand/picture/' to its own lane, or to 'media' (which has a wait), in admission.workload(); or serve them as cached static thumbnails; and/or have AdminBrand load images a few at a time with an onError retry that honours Retry-After.",
+    "Rename student-visible downloads: ReportButton.js to NeetLive-results-and-solutions.pdf / NeetLive-results-and-answer-keys.pdf, and jobs.py:372 the Content-Disposition. Rename the owner zip/xlsx names (AdminLibrary.js, library.py:379, WriteEditor.js, StudioImport.js). Extend brand_name.py so it catches 'jeelive-' in file names.",
+    "Fix the h2 and small letter-spacing on the brand page, and the 10px swatch overflow at 390.",
+    "Add a 'Brand' tab to the Super Admin nav (owner only).",
+    "Decide on the 'JeeLive' wording in the sheet PDF captions (brand_page.py:70) and make the scan result match the gate record (left 1, not 0)."
+  ],
+  "critical_code_review_comments": [
+    "brand_page.py rows() reads index.csv on every request, including inside the PDF build. That is fine at this size.",
+    "_sheet() rebuilds an 84-page, 6.3 MB PDF on every click with no cache. It takes about 3 s, but repeated clicks hold a threadpool worker each time. Consider caching it by the folder mtime.",
+    "AdminBrand renders 332 <img loading=lazy> tags at once with no onError handling. Together with the lane limits this causes the broken pictures."
+  ],
+  "updated_files": ["/app/backend/tests/test_p20_brand_page.py", "/app/backend/tests/p20_pdf_brand_check.py"],
+  "success_rate": {"backend": "100% (17/17 pytest); 503 load issue found in the UI", "frontend": "about 85%: brand page features all work; picture 503s, letter-spacing and file names fail"},
+  "test_credentials": "Owner preview-owner@neetlive.ai (from test_credentials.md) logged in successfully; TEST student 6000000933 / 4821 OK.",
+  "seed_data_creation": "None in the app DB. p20_pdf_brand_check.py used a test-only isolated DB (tejas_isolated_book170_*) and dropped it.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest tests/test_p20_brand_page.py -p no:xdist -o addopts=''. /api/admin/brand returns a {data, error, meta} envelope. To reproduce the 503s: sign in as owner, open /super-admin/brand at 1440, scroll to the bottom in 1800px steps every 250ms, then count [data-testid=brand-sheet] img with naturalWidth=0 and watch for 503 responses on /picture/. The preview DB has 0 attempts, so the result and analysis pages with data can only be checked through the test-only fixture (tests/p20_pdf_brand_check.py, which also writes /tmp/p20_share.png).",
+  "rca of the issue": "Brand picture 503s: AdmissionGate.workload() sends /api/admin/brand/picture/* to the 'read' lane (limit 16). That lane has no ADMISSION_WAIT entry, so wait_slot() returns False and the 17th request at the same moment gets a 503 straight away. The lazy images fire in bursts as the owner scrolls, and the failed ones are never retried. Fix: give the pictures their own lane or one with a wait, or cache them as static files, and add a retry on the client."
+}

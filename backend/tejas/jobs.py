@@ -211,6 +211,14 @@ async def run_job(id, drain=True):
                     'attempts': {'$max': [0, {'$subtract': [{'$ifNull': ['$attempts', 1]}, 1]}]}}}])
                 kick_later(kind, 21)
                 return True
+            from .scoring import PolicyError
+            if isinstance(exc, PolicyError) and kind in ('grade', 'regrade'):
+                # A key policy the engine does not know will not change on a retry: stop now, say which question and why.
+                logging.getLogger(__name__).warning('Scoring policy refused (kind=%s, job=%s): %s', kind, id, exc)
+                await jobs.update_one({'id': id, 'lease': lease, 'status': 'running'}, {'$set': {'status': 'failed', 'progress': 0, 'error': str(exc)}})
+                if kind == 'grade':
+                    await attempts.update_one({'id': j['payload']['attempt_id'], 'grading_status': {'$ne': 'ready'}}, {'$set': {'grading_status': 'failed'}})
+                return True
             logging.getLogger(__name__).exception('Background job failed (kind=%s)', kind)
             retryable = j.get('attempts', 1) < JOB_ATTEMPTS
             await jobs.update_one({'id': id, 'lease': lease, 'status': 'running', '$expr': {'$gt': ['$lease_until', EPOCH_NOW]}}, [{'$set': {
@@ -369,7 +377,7 @@ async def download(id: str, u=Depends(current)):
         raise HTTPException(403, 'Reports unlock when the competition window closes.')
     if j['status'] != 'done':
         raise HTTPException(409, 'The report is not ready yet.', headers={'Retry-After': '3'})
-    return Response(await run_in_threadpool(get_object, j['path']), media_type='application/pdf', headers={'Content-Disposition': 'attachment; filename="jeelive-results.pdf"', 'Cache-Control': 'private, no-store'})
+    return Response(await run_in_threadpool(get_object, j['path']), media_type='application/pdf', headers={'Content-Disposition': 'attachment; filename="neetlive-results.pdf"', 'Cache-Control': 'private, no-store'})
 
 
 async def drain_grades(stop):

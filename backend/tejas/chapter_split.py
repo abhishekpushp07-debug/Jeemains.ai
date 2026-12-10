@@ -5,6 +5,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response
 from pydantic import Field
 from starlette.concurrency import run_in_threadpool
 from .auth import owner
+from . import syllabus as SY
 from .db import db, audit
 from .master import Payload
 from .book_store import load_book, lock_book, save_book, unlock, mocks_for, original, normalized
@@ -104,7 +105,8 @@ async def read_chapters(id: str, u=Depends(owner)):
             'subject_mode': p.get('subject', ''), 'subjects': await exam_subjects(book), 'exam': {'name': dest['exam_name'], 'slug': dest['exam_slug']},
             'section': {'id': dest['section_id'], 'name': dest['section_name']}, 'plan_source': p.get('plan_source') if plan else 'headings',
             'chapters': chapters, 'restarts': restarts, 'draft': draft, 'locked': any(m.published_generation for m in mocks),
-            'reading': book.state in ('received', 'reading', 'matching'), 'bookmarks': len(p.get('bookmarks') or [])}
+            'reading': book.state in ('received', 'reading', 'matching'), 'bookmarks': len(p.get('bookmarks') or []),
+            'syllabus': {s: [c['name'] for c in SY.chapters() if c['subject'] == s] for s in dict.fromkeys(c['subject'] for c in SY.chapters())}}
 
 
 @router.get('/{id}/asset/page/{number}')

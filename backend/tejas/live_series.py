@@ -10,12 +10,13 @@ from .db import db, sets, attempts, get, now, audit
 from .canonical import database_now
 from . import shared_cache
 
+from . import series_const as SC
+from .exam_profile import key as exam_key, profile
+
 router = APIRouter(prefix='/api', tags=['All India series'])
-SERIES_ID = 'all-india-jee-2026-27'
-# The owner's dates: 50 papers, 9 December 2026 to 27 January 2027.
-FIRST = date(2026, 12, 9)
-TOTAL = 50
-LAST = FIRST + timedelta(days=TOTAL - 1)
+# The home exam's series (series_const, one place). JeeLive: the owner's dates, 50 papers, 9 December 2026 to 27 January 2027.
+# NeetLive: all-india-neet-2026-27 on LOCAL placeholder dates (not confirmed; the series stays hidden until the owner sets it Live).
+SERIES_ID, FIRST, TOTAL, LAST = SC.ID, SC.FIRST, SC.TOTAL, SC.LAST
 IST = ZoneInfo('Asia/Kolkata')
 
 
@@ -77,13 +78,25 @@ def paper_pattern(s):
     return {'count': len(s.get('questions', [])), 'minutes': r.get('minutes'), 'correct': r.get('correct'), 'wrong': r.get('wrong')}
 
 
+def required_shape():
+    """The home exam's full paper per subject: JEE 20 MCQ + 5 numerical in each of 3; NEET UG 45 MCQ in each of 4."""
+    p = profile()
+    kinds = [('mcq', 20), ('integer', 5)] if p['numerical'] else [('mcq', p['per_subject'])]
+    return Counter({(subject.lower(), kind): count for subject in p['subjects'] for kind, count in kinds})
+
+
+def paper_rule():
+    p = profile()
+    each = '20 MCQ + 5 numerical' if p['numerical'] else f"{p['per_subject']} MCQ"
+    return f"{p['paper']} questions: {each} in each of {', '.join(p['subjects'][:-1])} and {p['subjects'][-1]}"
+
+
 def valid_paper(s):
     if s.get('series_pattern'):
         return paper_pattern(s) == s['series_pattern'] and not s.get('rules', {}).get('bonus_rule')
     qs, r = s.get('questions', []), s.get('rules', {})
     shape = Counter((q.get('subject', '').lower().replace('maths', 'mathematics'), q.get('type')) for q in qs)
-    required = Counter({(subject, kind): count for subject in ('physics', 'chemistry', 'mathematics') for kind, count in [('mcq', 20), ('integer', 5)]})
-    return (s.get('exam') == 'JEE Main' and len(qs) == 75 and shape == required
+    return (s.get('exam') == exam_key() and len(qs) == sum(required_shape().values()) and shape == required_shape()
             and r.get('minutes') == 180 and not r.get('bonus_rule')
             and all((q.get('scoring') or r).get('correct') == 4 and (q.get('scoring') or r).get('wrong') == -1
                     and (q.get('scoring') or r).get('skipped', 0) == 0 and not q.get('bonus')
@@ -97,9 +110,9 @@ def series_problem(mock):
         return 'Confirm this mock’s rules first.'
     if r.get('minutes') != 180 or r.get('correct') != 4 or r.get('wrong') != -1 or r.get('mechanic') != 'all_compulsory' or r.get('section_scoring') or r.get('bonus_count'):
         return 'All India papers need 180 minutes and +4 / −1 / 0 marking.'
-    paper = {'exam': 'JEE Main', 'rules': {'minutes': 180, 'correct': 4, 'wrong': -1, 'skipped': 0},
+    paper = {'exam': exam_key(), 'rules': {'minutes': 180, 'correct': 4, 'wrong': -1, 'skipped': 0},
              'questions': [{'subject': q.get('subject', ''), 'type': q.get('type')} for q in mock.questions]}
-    return None if valid_paper(paper) else 'All India papers need 75 questions: 20 MCQ + 5 numerical in each of Physics, Chemistry and Mathematics.'
+    return None if valid_paper(paper) else f'All India papers need {paper_rule()}.'
 
 
 async def schedule_data(studio=False, early=False):
@@ -121,19 +134,27 @@ async def schedule_data(studio=False, early=False):
         visible = ready and (state != 'upcoming' or soon)
         slots.append({'day': i + 1, 'date': day, **w, 'state': state, 'early': soon,
                       'ready': ready if studio or soon or state != 'upcoming' else False, 'set_id': s['id'] if s and (studio or visible) else None,
-                      'title': s['title'] if s and (studio or visible) else f'All India JEE Mains · Test {i + 1:02d}',
+                      'title': s['title'] if s and (studio or visible) else f'{SC.SHORT} · Test {i + 1:02d}',
                       'can_start': ready and (state in ('live', 'archive') or soon),
                       **({'revision': s['revision'], 'publication_status': s['status'], 'series_import': s.get('series_import', False), 'live_enabled': s.get('live_enabled', False)} if studio and s else {})})
     today = datetime.fromtimestamp(t, IST).date().isoformat()
-    return {'id': SERIES_ID, 'title': 'All India JEE Mains Test Series', 'first_date': FIRST.isoformat(),
+    return {'id': SERIES_ID, 'title': SC.TITLE, 'first_date': FIRST.isoformat(),
             'last_date': LAST.isoformat(), 'total': TOTAL, 'timezone': 'Asia/Kolkata', 'server_now': t,
             'today': today, 'slots': slots, 'today_slot': next((s for s in slots if s['date'] == today), None)}
 
 
 @router.get('/series/all-india-jee')
 async def catalogue(request: Request):
+    from .series_admin import visible_series
     u = await maybe_current(request)
-    return await schedule_data(early=(u or {}).get('role') == 'owner')
+    owner_view = (u or {}).get('role') == 'owner'
+    data = await schedule_data(early=owner_view)
+    shown = any(c['id'] == SERIES_ID for c in await visible_series())
+    if not shown and not owner_view:   # hidden (NeetLive until the owner sets it Live): a calm "coming soon", no paper reachable
+        blank = {'ready': False, 'set_id': None, 'can_start': False, 'early': False}
+        data = {**data, 'slots': [{**x, **blank} for x in data['slots']]}
+        data['today_slot'] = next((x for x in data['slots'] if x['date'] == data['today']), None)
+    return {**data, 'shown': shown, 'coming_soon': not shown, 'placeholder_dates': SC.PLACEHOLDER}
 
 
 @router.get('/series/all-india-jee/history')
@@ -207,10 +228,10 @@ async def studio_schedule(u=Depends(owner)):
     from .imports import imports
     data = await schedule_data(studio=True)
     t = await database_now()
-    rows = await sets.find({'exam': 'JEE Main', '$or': [{'status': 'published'}, {'series_import': True}], 'audience': 'all', 'qa_only': {'$ne': True}, 'competition': {'$ne': True}, 'archived': {'$ne': True}}, {'_id': 0, 'questions.ai_solution': 0}).limit(500).to_list(500)
+    rows = await sets.find({'exam': exam_key(), '$or': [{'status': 'published'}, {'series_import': True}], 'audience': 'all', 'qa_only': {'$ne': True}, 'competition': {'$ne': True}, 'archived': {'$ne': True}}, {'_id': 0, 'questions.ai_solution': 0}).limit(500).to_list(500)
     used = set(await attempts.distinct('set_id', {'set_id': {'$in': [s['id'] for s in rows]}, 'mode': {'$ne': 'preview'}}))
     data['papers'] = [{'id': s['id'], 'title': s['title'], 'revision': s['revision'], 'series_date': s.get('series_date'), 'kind': 'paper'} for s in rows if valid_paper(s) and s['id'] not in used and (not s.get('series_date') or t < window(s['series_date'])['opens_at'])]
-    ready = await imports.find({'status': 'ready', 'exam': 'JEE Main', 'qa_only': {'$ne': True}, 'archived': {'$ne': True}}, {'_id': 0}).limit(500).to_list(500)
+    ready = await imports.find({'status': 'ready', 'exam': exam_key(), 'qa_only': {'$ne': True}, 'archived': {'$ne': True}}, {'_id': 0}).limit(500).to_list(500)
     existing = set(await sets.distinct('id', {'id': {'$in': [r['id'] for r in ready]}}))
     data['papers'] = [{'id': r['id'], 'title': r['title'], 'revision': 0, 'kind': 'private_import'} for r in ready if r['id'] not in existing and not r.get('issues') and valid_paper({'exam': r['exam'], 'questions': r.get('questions', []), 'rules': {'minutes': r.get('duration_minutes'), 'correct': 4, 'wrong': -1, 'skipped': 0}})] + data['papers']
     books, mocks = await series_book_mocks()
@@ -254,7 +275,7 @@ def check_range(day):
 async def set_problem(s, day):
     """Why this built paper cannot take this day (None when it can); checked before any day is freed."""
     if (s['status'] != 'published' and not s.get('series_import')) or s.get('audience') != 'all' or s.get('qa_only') or s.get('competition') or s.get('archived') or not valid_paper(s):
-        return 'Select a published public JEE Main paper: 75 questions, 20 MCQ + 5 numerical per subject, 180 minutes, +4/−1/0.'
+        return f'Select a published public {exam_key()} paper: {paper_rule()}, 180 minutes, +4/−1/0.'
     if now() >= window(day)['opens_at'] or (s.get('series_date') and now() >= window(s['series_date'])['opens_at']):
         return 'A day that has opened cannot be assigned or moved.'
     if await attempts.find_one({'set_id': s['id'], 'mode': {'$ne': 'preview'}}, {'_id': 0, 'id': 1}):
@@ -286,11 +307,11 @@ async def book_mock_problem(mid):
 
 async def import_problem(import_id):
     from .imports import imports
-    r = await imports.find_one({'id': import_id, 'status': 'ready', 'exam': 'JEE Main', 'qa_only': {'$ne': True}, 'archived': {'$ne': True}}, {'_id': 0})
+    r = await imports.find_one({'id': import_id, 'status': 'ready', 'exam': exam_key(), 'qa_only': {'$ne': True}, 'archived': {'$ne': True}}, {'_id': 0})
     if not r or r.get('issues'):
         return 'Choose a ready private import without problems.'
     if not valid_paper({'exam': r['exam'], 'questions': r.get('questions', []), 'rules': {'minutes': r.get('duration_minutes'), 'correct': 4, 'wrong': -1, 'skipped': 0}}):
-        return 'Select a JEE Main paper: 75 questions, 20 MCQ + 5 numerical per subject, 180 minutes, +4/−1/0.'
+        return f'Select a {exam_key()} paper: {paper_rule()}, 180 minutes, +4/−1/0.'
     return None
 
 
@@ -504,3 +525,6 @@ async def unassign(set_id: str, u=Depends(owner)):
         raise HTTPException(404, 'Manage this paper from its own series.')
     await unassign_set(s, u)
     return {'ok': True}
+
+
+SC.alias(router)   # NeetLive: /api/series/all-india-neet… beside the kept /api/series/all-india-jee… (studio routes unchanged)

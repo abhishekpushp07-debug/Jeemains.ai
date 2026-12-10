@@ -32,7 +32,7 @@ MODELS = {'hc_fix.fix_held': Fix}
 
 
 def units(subject):
-    return [name for _, name, _ in UNITS[subject]]
+    return [name for _, name, _ in UNITS.get(subject, ())]   # NEET: the NMC units (hc_syllabus, Phase 29)
 
 
 def fixable(h):
@@ -41,6 +41,9 @@ def fixable(h):
 
 def answer_of(kind, a):
     a = a.strip()
+    from .exam_profile import mcq_only, key_reason
+    if mcq_only() and (kind != 'mcq' or a.upper() not in ('A', 'B', 'C', 'D')):
+        raise HTTPException(422, 'NEET UG is MCQ only: four options, answer A, B, C or D.' if kind != 'mcq' else key_reason(a))
     if kind == 'mcq' and a.upper() in ('A', 'B', 'C', 'D'):
         return a.upper()
     if kind != 'mcq' and NUM.fullmatch(a):

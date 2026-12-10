@@ -10,8 +10,8 @@ from pymongo import ReturnDocument
 from .db import db, users, sessions, uid, now
 
 router = APIRouter(prefix="/api/auth", tags=["Staff accounts and sessions"])
-BLOCKED = "Yeh account band kar diya gaya hai. Madad ke liye JEELIVE.AI se sampark kijiye."
-GONE = "Yeh account delete ho chuka hai. 30 din ke andar wapas laane ke liye JEELIVE.AI se sampark kijiye."
+BLOCKED = "Yeh account band kar diya gaya hai. Madad ke liye NeetLive.ai se sampark kijiye."
+GONE = "Yeh account delete ho chuka hai. 30 din ke andar wapas laane ke liye NeetLive.ai se sampark kijiye."
 
 
 class Credentials(BaseModel):

@@ -6,7 +6,8 @@ import {api} from '../lib/api';
 import {Button} from './ui/button';
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from './ui/dialog';
 import {JEE_SERIES_DAYS as DAYS,JEE_SERIES_START,JEE_SERIES_START_SHORT} from '../lib/exams';
-const PATH='/series/all-india-jee';
+import {SERIES_PATH} from '../lib/exams';
+const PATH=SERIES_PATH;
 const dateLabel=day=>new Date(day+'T12:00:00+05:30').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
 
 const useStreak=(refreshKey)=>{

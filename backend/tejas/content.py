@@ -413,7 +413,7 @@ async def extract(id: str, data: dict, bg: BackgroundTasks, u=Depends(owner)):
 def question_issues(q, exam):
     issues = []
     if q.get("type") not in ["mcq", "integer"] or (
-        exam == "BITSAT" and q.get("type") != "mcq"
+        exam in ("BITSAT", "NEET UG") and q.get("type") != "mcq"  # single-correct MCQ only
     ):
         issues.append("Unsupported response format for this exam")
     if not q.get("text", "").strip():
@@ -584,6 +584,11 @@ async def edit_question(id: str, qid: str, data: dict, u=Depends(owner)):
     if not changed.modified_count:
         raise HTTPException(409, 'The draft changed while saving. Reload and reconcile your edits.')
     await audit(u["id"], f"Q{q['number']} draft corrected", id, q["review_note"])
+    if s.get("exam") == "NEET UG" and q.get("disposition") == "dropped":
+        full = sum((x.get('scoring') or s['rules'])['correct'] for x in s["questions"] if x["id"] != qid and x.get('disposition', 'standard') != 'dropped')
+        own = (q.get('scoring') or s['rules'])['correct']
+        q = {**q, "warning": f"NEET: 'dropped' takes Q{q['number']} out of the maximum ({full + own} → {full}). NTA gives +4 to every candidate "
+                             "for a dropped question: choose 'bonus_all' (Sabko +4) for that. Saved as you chose."}
     return q
 
 

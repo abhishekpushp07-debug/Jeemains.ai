@@ -1,0 +1,39 @@
+{
+  "summary": "Phase 26 (NEET MCQ only + Score 650 engine) tested on disposable DBs via solo.sh, one at a time. The main features work: mcq_iso26 24/24 (the pre-phase log shows 5/15 before the change). The p26_walk bridge run gave the same results as the agent's: at 340/390/1440 in light and dark, no numerical/integer words on instructions, player, result/analysis, solutions, Choice, High chance or Score 650; no numerical box; digit keys 1-4 (and 9, 0) do nothing; letter keys a/b/c/d answer; no sideways scroll; no page errors. The result views progress/accuracy/rank are also clean. Score 650 with no content shows s2-hub-empty; with BRIDGE_S650=1, Bloodline shows 1 open mock and '180 Qs'. The owner Write a mock form has no Numerical choice. Engine values are PAPER 180 / PER 45 / NUM 0 / FIG_RULE False. LEDGER_P26 has 0 open. APP_CONTRACT_NOTES.md has a Phase 26 section for Phase 84. Routes are 483/525 and openapi needs a login (401 signed out). Regression suites pass: exam_neet_iso21 34/34, hc_fix328 15/15, choice_iso229 91/91, scoring_iso25 58/58, t1_scoring_iso25 45/45. My new adversarial suite t1_mcq_iso26 gave 10/13. The 3 failures are minor gaps that the UI does not reach. Design: the Score 650 empty-state text has low contrast in light theme.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PUT /api/admin/master/written/{id}/questions", "issue": "For a NEET written mock, an MCQ with 5 options and key 'E' saves with 200. Fewer than 4 options are also allowed. check_input (written.py:185-189) only checks LETTERS[:len(options)] and does not apply the NEET rule of four options, key A-D. The UI caps at A-D but still allows 2-3 options (QuestionForm.js:33, filled.length>=2). This conflicts with 'keys A–D everywhere' and with the MCQ_ONLY_REASON text 'four options'."},
+      {"endpoint": "POST /api/admin/master/written/{id}/excel", "issue": "An empty correct_option on a NEET row is flagged with the odd message \"Key '' is not A–D. NEET UG answer keys are A, B, C or D.\" (written.py:587-588). The message should say no answer key was found."},
+      {"endpoint": "POST /api/admin/master/written/{id}/excel", "issue": "A lowercase key 'b' is stored as B but is still flagged 'MCQs require four options and an explicit A, B, C or D key.' by the organiser's issue list. Paste and High chance fix accept lowercase. This rule was there before the phase; noting it for consistency."},
+      {"endpoint": "tests/hc_fix328.py", "issue": "This suite keeps its tejas_isolated_* DB on purpose (it writes to /root/p2/kept_test_dbs.txt). I dropped the DB from my run (tejas_isolated_book170_cc6af5a3) to meet the 'leave 0 isolated DBs' rule. Next agents should drop it after running this suite."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/score-200 hub, light theme (390 and 1440)", "issues": ["s2-hub-empty text has no CSS rule of its own and uses the light-theme muted colour rgb(91,100,120) on the dark navy hub (11,18,43). Contrast is 3.12:1, below the 4.5:1 AA level. In dark theme it is 8.65:1. Add a .s2-hub-empty colour for the hub surface."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/mcq_iso26.py", "/app/backend/tests/t1_mcq_iso26.py", "/app/scripts/neetlive/p26_walk.py", "/app/scripts/neetlive/t1_p26_extra.py", "/root/p2/t1_p26_walk.log", "/root/p2/t1_p26_s650.log", "/root/p2/t1_p26_extra.log"],
+  "action_items": [
+    "NEET written PUT: require exactly 4 options and key A-D for mcq_only exams. The API should reject 5 options with key E; the form should require all four options for NEET.",
+    "Excel import: give an empty key its own reason, e.g. 'No answer key found; NEET UG keys are A, B, C or D.', not \"Key ''\".",
+    "Optional: accept a lowercase a-d key in Excel rows without the organiser's generic flag.",
+    "Raise the contrast of .s2-hub-empty in light theme on the dark Score 650 hub."
+  ],
+  "critical_code_review_comments": [
+    "written.check_input does not apply mcq_only to the mcq branch (option count and key range). Only the integer branch is blocked.",
+    "The mcq_iso26 check for the JRN-215 report line only inspects the source (inspect.getsource). It does not render the PDF/report text for a NEET attempt.",
+    "mcq_iso26 says it covers Excel rows but never calls /excel. t1_mcq_iso26.py now covers it.",
+    "Player.js:106 blocks all digit keys for NEET, including books whose printed option labels are (1)-(4) through source_option_labels. This matches JRN-215, but students used to official NTA (1)-(4) labels lose that shortcut."
+  ],
+  "updated_files": ["/app/backend/tests/t1_mcq_iso26.py (new)", "/app/scripts/neetlive/t1_p26_extra.py (new)"],
+  "success_rate": {"backend": "97% (mcq_iso26 24/24, regressions 243/243, t1 adversarial 10/13 - minor gaps)", "frontend": "98% (all JRN-215/218/219 UI checks pass; 1 contrast issue)"},
+  "seed_data_creation": "None in the customer DB. All data lived in disposable tejas_isolated_* DBs, which are dropped (0 left). Owner login was used only to read openapi. The lockout probe used the made-up email test.t1.381@neetlive.ai, now locked for 15 minutes.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && timeout 295 bash /root/p2/solo.sh python -u tests/mcq_iso26.py (24 checks) and tests/t1_mcq_iso26.py (13 checks; expect 3 FAILs until the minor gaps are fixed). UI: timeout 298 bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh scripts/neetlive/p26_walk.py; the path is relative to /app with no leading /app. Add BRIDGE_S650=1 for the live Score 650 case. scripts/neetlive/t1_p26_extra.py checks keys a/c/d/9/0, result views and the empty-state contrast. hc_fix328 leaves its DB; drop it after running. Auth: cookies are HttpOnly+Secure; 429 after 9 wrong tries; openapi gives 401 signed out and 483/525 with a login.",
+  "test_credentials": "/app/memory/test_credentials.md (owner preview-owner@neetlive.ai); bridge uses its own TEST phones."
+}

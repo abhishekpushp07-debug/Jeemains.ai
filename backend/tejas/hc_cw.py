@@ -1,6 +1,6 @@
 """High Chance 900, Phase 3: chapter-wise for students, server only (the screens come in Phase 4). Behind the chapter-wise switch
 (Off / only the test account / all). Chapters follow the owner's rule (Phase 2); a question with no chapter is never in chapter-wise.
-Weightage mock: each chapter's part by its share of the list (hc_weight), for the whole paper or per subject; "Khud chuno": up to 75
+Weightage mock: each chapter's part by its share of the list (hc_weight), for the whole paper or per subject; "Khud chuno": up to TOP (the home exam's paper: JEE 75, NEET 180, 45 a subject)
 questions from the three subjects. Inside a chapter: questions he never had first, then the one he had longest ago, over ALL his
 started High Chance mocks (Random keeps its last 200). Saved by high_chance.store: same request key, time rule and daily safety limit."""
 import random
@@ -12,7 +12,7 @@ from pydantic import Field
 
 from . import high_chance as HC
 from .auth import current
-from .choice import KEY, MINUTES, SHORT, SUBJECTS, TOP, minutes_for, papers
+from .choice import KEY, MINUTES, SHORT, SUBJECTS, TOP, minutes_for, papers, rates
 from .choice_shuffle import take
 from .db import attempts, db, now
 from .hc_chapters import table
@@ -29,7 +29,7 @@ NAMES = {'random': 'Random', 'pick': 'Subject', 'weightage': 'Weightage', 'chapt
 memory = db.tejas_hc_memory   # {_id: user id, seen: [[list question, when he last had it]], upto: newest start counted}: ids and times only
 SKEW = 120   # seconds read again around the last count: a start written a little late is never missed (a second count changes nothing)
 FULL = 86400   # once a day the memory is counted again from nothing, so it can never stay wrong
-Subject = Literal['Physics', 'Chemistry', 'Mathematics']
+Subject = Literal['Physics', 'Chemistry', 'Mathematics', 'Botany', 'Zoology']   # checked against the home exam's SUBJECTS
 Key = Annotated[str, Field(min_length=1, max_length=120)]
 
 
@@ -42,6 +42,8 @@ class Counts(Payload):
     Physics: int = Field(default=0, ge=0, le=TOP)
     Chemistry: int = Field(default=0, ge=0, le=TOP)
     Mathematics: int = Field(default=0, ge=0, le=TOP)
+    Botany: int = Field(default=0, ge=0, le=TOP)
+    Zoology: int = Field(default=0, ge=0, le=TOP)
 
 
 class Planned(Payload):
@@ -135,6 +137,8 @@ async def lists(subjects):
     """{subject: ({chapter key: [list question ids in list order]}, {chapter key: name})} for open subjects only."""
     st, out = await HC.state(), {}
     for s in subjects:
+        if s not in SUBJECTS:
+            raise HTTPException(422, HC.GONE)   # a subject of another exam
         if not st['open'][s]:
             raise HTTPException(422, HC.SHUT.format(s=SHORT[s]))
         t, pool = await table(s), {}
@@ -155,6 +159,8 @@ def weightage(b, ticked, have):
         raise HTTPException(422, HC.NONE_ASKED)
     if sum(asked.values()) > TOP:
         raise HTTPException(422, HC.TOO_MANY)
+    if HC.PER_SUBJECT and b.counts is not None and max(asked.values()) > HC.PER_SUBJECT:
+        raise HTTPException(422, HC.TOO_MANY_SUBJECT)
     give = {}
     for s, n in asked.items():
         group = [t for t in ticked if s == 'all' or t[0] == s]
@@ -199,7 +205,7 @@ async def plan(u, b):
     counts = {s: sum(r['n'] for r in rows if r['subject'] == s) for s in SUBJECTS}
     count = sum(counts.values())
     view = {'mode': b.mode, 'rows': rows, 'count': count, 'counts': counts, 'maximum': count * 4,
-            'minutes': min(HC.CUT, minutes_for(counts, MINUTES)), 'revision': revision}
+            'minutes': min(HC.CUT, minutes_for(counts, await rates())), 'revision': revision}
     return view, L, seen, picked
 
 
@@ -224,7 +230,8 @@ async def student_chapters(exam: str = Query(HC.EXAM, max_length=40), u=Depends(
                     ids.setdefault(k, []).append(i)
             out.append({'name': s, 'short': SHORT[s], 'without_chapter': t['none']['total'],
                         'chapters': [{**{k: c[k] for k in ('key', 'name', 'mcq', 'numerical', 'total')}, 'ids': ids.get(c['key'], [])} for c in t['chapters']]})
-    return {'exam': HC.EXAM, 'revision': st['revision'], 'max_questions': TOP, 'minutes_per_question': dict(MINUTES), 'subjects': out}
+    from . import syllabus as SY
+    return {'exam': HC.EXAM, 'revision': st['revision'], 'max_questions': TOP, 'minutes_per_question': await rates(), 'subjects': out, 'syllabus': SY.listing()}
 
 
 @router.post('/chapterwise/review')

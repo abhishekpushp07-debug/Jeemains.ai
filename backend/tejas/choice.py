@@ -21,13 +21,13 @@ settings_coll = db.tejas_choice_settings
 papers = db.tejas_choice_papers
 days = db.tejas_choice_days
 
-SUBJECTS = ('Physics', 'Chemistry', 'Mathematics')
-SHORT = {'Physics': 'Physics', 'Chemistry': 'Chemistry', 'Mathematics': 'Maths'}
-EXAMS = {'jee-main': 'JEE Main'}
-MINUTES = {'Physics': 2.4, 'Chemistry': 1.6, 'Mathematics': 3.2}
-DEFAULTS = {'pick': False, 'random': False, 'max_questions': 75, 'max_per_subject': None, 'minutes': MINUTES,
+from . import syllabus as SY
+from .exam_profile import SUBJECTS, SHORT, EXAMS, MINUTES, Live, paper_size, key as exam_key, slug as exam_slug, profile, mcq_only  # the home exam (MACHINE / LOCAL)
+DEFAULTS = Live(lambda: {**_DEFAULTS, 'max_questions': paper_size(), 'minutes': dict(MINUTES)})
+_DEFAULTS = {'pick': False, 'random': False, 'max_questions': 75, 'max_per_subject': None, 'minutes': None,
             'misfire': False, 'misfire_daily_limit': 5, 'shuffle': False, 'shuffle_more': False, 'shuffle_exact': False}
-TOP, PAGE, MAX_PAGES, MAX_STEM, TEXT, DAY = 75, 50, 6, 4, 3000, 86400
+TOP = paper_size()   # the home exam's paper size (JEE Main 75, NEET UG 180)
+PAGE, MAX_PAGES, MAX_STEM, TEXT, DAY = 50, 6, 4, 3000, 86400
 # owner, 30 Nov: a made paper is 180 minutes at most; Student Choice and High chance have no daily limit (CEILING only stops a runaway client)
 CAP, CEILING = 180, 100
 ID = re.compile(r'[A-Za-z0-9_-]{6,80}')
@@ -72,6 +72,18 @@ def paper_minutes(counts, per):
     return min(CAP, minutes_for(counts, per))
 
 
+async def rates():
+    """Minutes a question for every home-exam paper made from now on: the owner's Student Choice minutes (each change saved as a
+    revision), else the profile (MACHINE JEE 2.4 / 1.6 / 3.2; LOCAL NEET 1.4 / 1.0 / 0.8 / 0.8)."""
+    return dict((await settings_of(exam_slug()))['minutes'])
+
+
+def cached_rates():
+    """rates() for sync code (the analysis par): the owner's minutes as last read (15 s cache), else the profile."""
+    hit = _settings.get(exam_slug())
+    return dict(hit[1]['minutes']) if hit else dict(MINUTES)
+
+
 def split_of(n, subjects):
     """Equal over the subjects; one or two left over go to the first ones (Physics, then Chemistry)."""
     return {s: n // len(subjects) + (1 if i < n % len(subjects) else 0) for i, s in enumerate(subjects)}
@@ -102,7 +114,7 @@ async def settings_of(exam):
 # ------------------------------------------------------------------ the pool: live JEE Main chapter-wise tests
 
 def choosable(q):
-    return q.get('type') in ('mcq', 'integer') and q.get('disposition', 'standard') != 'dropped' and not q.get('bonus')
+    return q.get('type') in (('mcq',) if mcq_only() else ('mcq', 'integer')) and q.get('disposition', 'standard') != 'dropped' and not q.get('bonus')
 
 
 def chapter_title(s):
@@ -117,8 +129,8 @@ async def _load_pool():
     out = {'chapters': {}, 'questions': {}, 'by_subject': {s: [] for s in SUBJECTS}, 'bank': {s: {'mcq': [], 'integer': []} for s in SUBJECTS}}
     await visibility()
     try:
-        exam = await exam_doc('jee-main')
-        section = await section_by_slug('jee-main', 'chapters', None)
+        exam = await exam_doc(exam_slug())
+        section = await section_by_slug(exam_slug(), 'chapters', None)
     except HTTPException:
         return out  # the owner has hidden JEE Main or its chapter-wise section: nothing to choose from
     fields = {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1, 'chapter_number': 1, 'chapter_subject': 1, 'chapter_book_id': 1, 'test_kind': 1,
@@ -215,7 +227,7 @@ async def chapter_view(set_id, revision=None):
         return hit
     query = {'id': set_id, 'status': 'published', **({'revision': revision} if revision is not None else {})}
     s = await sets.find_one(query, QUESTION_FIELDS)
-    if not s or s.get('exam') != 'JEE Main':
+    if not s or s.get('exam') != exam_key():
         return None
     items, by_token = [], {}
     for q in s.get('questions', []):
@@ -287,7 +299,7 @@ async def bank(exam: str = Query('', max_length=40), u=Depends(current)):
 @router.get('/choice/chapters/{set_id}/questions')
 async def chapter_questions(set_id: str, page: int = Query(1, ge=1, le=1000), u=Depends(current)):
     try:
-        s = await settings_of('jee-main')
+        s = await settings_of(exam_slug())
         live = await pool()
         chapter = live['chapters'].get(set_id) if s['pick'] and ID.fullmatch(set_id) else None
         view = await chapter_view(set_id, chapter['revision']) if chapter else None
@@ -421,7 +433,7 @@ async def make_paper(data: ChoicePaperPayload, u=Depends(current)):
     s = await settings_of(data.exam)
     if data.mode not in ('pick', 'random', 'shuffle') or not s[data.mode]:
         raise HTTPException(409, CLOSED)
-    top, cap, per = min(TOP, int(s['max_questions'])), s['max_per_subject'], s['minutes']
+    top, cap, per = min(paper_size(), int(s['max_questions'])), s['max_per_subject'], s['minutes']
     live = await pool()
     note = None
     if data.mode == 'pick':
@@ -479,13 +491,13 @@ async def make_paper(data: ChoicePaperPayload, u=Depends(current)):
 
 # ------------------------------------------------------------------ the made paper, as attempts.py reads it
 
-SOURCES = {'choice': 'Student Choice: your own paper of JEE Main chapter-wise questions.',
+SOURCES = Live(lambda: {'choice': f'Student Choice: your own paper of {exam_key()} chapter-wise questions.',
            'misfire': 'Misfire Mock: your own open Misfire questions, exactly as you saw them.',
-           'high_chance': 'High chance: JEE Main questions on the most repeated concepts, chosen by jeelive.ai.',
-           'matched': 'Matched: our All India questions that came in JEE Main, chosen by jeelive.ai.',
-           'score200': 'Score 200: jeelive.ai Bloodline / Wing Fire mocks.'}
-LABELS = {'choice': 'JEE Main · Student Choice', 'misfire': 'JEE Main · Misfire Mock', 'high_chance': 'JEE Main · High chance mock',
-          'matched': 'JEE Main · Matched paper', 'score200': 'JEE Main · Score 200'}
+           'high_chance': f'High chance: {exam_key()} questions on the most repeated concepts, chosen by neetlive.ai.',
+           'matched': f'Matched: our All India questions that came in {exam_key()}, chosen by neetlive.ai.',
+           'score200': f'{profile()["score_name"]}: neetlive.ai Bloodline / Wing Fire mocks.'})
+LABELS = Live(lambda: {'choice': f'{exam_key()} · Student Choice', 'misfire': f'{exam_key()} · Misfire Mock', 'high_chance': f'{exam_key()} · High chance mock',
+          'matched': f'{exam_key()} · Matched paper', 'score200': f'{exam_key()} · {profile()["score_name"]}'})
 
 def MINE_OR_OPEN(u):  # noqa: N802  a Matched paper opens for every signed-in student
     return {'$or': [{'user_id': u['id']}, {'open': True}]}
@@ -553,8 +565,8 @@ async def live_now(ids):
     from .structure import exam_doc, live_query, section_by_slug, visibility
     await visibility()
     try:
-        exam = await exam_doc('jee-main')
-        section = await section_by_slug('jee-main', 'chapters', None)
+        exam = await exam_doc(exam_slug())
+        section = await section_by_slug(exam_slug(), 'chapters', None)
     except HTTPException:
         return set()
     query = {**live_query(None, exam, section), 'id': {'$in': list(ids)}}
@@ -643,7 +655,7 @@ async def home(u=Depends(current)):
     """Everything the website's Student Choice screens need in one read: the open ways, the chapters, today's count and
     the student's own state of each chapter test (for the random-only step 2)."""
     from .db import attempts
-    s = await settings_of('jee-main')
+    s = await settings_of(exam_slug())
     live = await pool()
     t = await database_now()
     ids = list(live['chapters'])
@@ -659,7 +671,12 @@ async def home(u=Depends(current)):
     if ids:
         async for x in sets.find({'id': {'$in': ids}}, {'_id': 0, 'id': 1, 'rules.minutes': 1, 'rules.correct': 1, 'rules.wrong': 1}):
             rules[x['id']] = x.get('rules') or {}
+    named = {(c['subject'], c['number']): c for c in SY.chapters()}
+    for name in SUBJECTS:   # NEET: the pack's chapter name and order (P -> C -> B -> Z, then chapter number)
+        live['by_subject'][name] = sorted(live['by_subject'][name], key=lambda cid: (live['chapters'][cid].get('number') or 999))
     subjects = [{'name': name, 'chapters': [{**{k: live['chapters'][cid][k] for k in ('id', 'number', 'title', 'count', 'mcq', 'integer')},
+                                             **({'chapter': named[(name, live['chapters'][cid].get('number'))]['name'], 'class': named[(name, live['chapters'][cid].get('number'))]['class']}
+                                                if (name, live['chapters'][cid].get('number')) in named else {}),
                                              'test': {'minutes': rules.get(cid, {}).get('minutes'), 'correct': rules.get(cid, {}).get('correct'),
                                                       'wrong': rules.get(cid, {}).get('wrong')},
                                              'attempt': latest.get(cid)} for cid in live['by_subject'][name]]} for name in SUBJECTS]
@@ -668,7 +685,7 @@ async def home(u=Depends(current)):
             'shuffle': s['shuffle'] is True, 'shuffle_more': s['shuffle'] is True and s['shuffle_more'] is True,
             'shuffle_exact': s['shuffle'] is True and s['shuffle_exact'] is True,
             'chapters': sum(len(x['chapters']) for x in subjects), 'questions': sum(c['count'] for x in subjects for c in x['chapters']),
-            'subjects': subjects, 'server_now': t}
+            'subjects': subjects, 'syllabus': SY.listing(), 'server_now': t}
 
 
 # ------------------------------------------------------------------ Super Admin › JEE Main › Student Choice
@@ -707,12 +724,12 @@ async def owner_save(exam: str, data: ChoiceSettingsPayload, u=Depends(owner)):
     if exam not in EXAMS:
         raise HTTPException(404, NO_EXAM)
     for s in SUBJECTS:
-        if not 0.5 <= getattr(data.minutes_per_question, s) <= 10:
+        if not 0.5 <= (getattr(data.minutes_per_question, s) or 0) <= 10:
             raise HTTPException(422, 'Minutes per question must be between 0.5 and 10.')
-    if not 1 <= data.max_questions <= TOP:
-        raise HTTPException(422, f'The most questions in one paper must be from 1 to {TOP}.')
-    if data.max_per_subject is not None and not 1 <= data.max_per_subject <= TOP:
-        raise HTTPException(422, f'The top per subject must be from 1 to {TOP}, or empty.')
+    if not 1 <= data.max_questions <= paper_size():
+        raise HTTPException(422, f'The most questions in one paper must be from 1 to {paper_size()}.')
+    if data.max_per_subject is not None and not 1 <= data.max_per_subject <= paper_size():
+        raise HTTPException(422, f'The top per subject must be from 1 to {paper_size()}, or empty.')
     if data.misfire_daily_limit is not None and not 1 <= data.misfire_daily_limit <= 50:
         raise HTTPException(422, 'Misfire Mocks a student may make in a day must be from 1 to 50.')
     value = {'pick': data.pick, 'random': data.random, 'max_questions': data.max_questions, 'max_per_subject': data.max_per_subject,

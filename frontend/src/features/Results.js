@@ -1,4 +1,5 @@
 import { examPath, safeExamReturn, seriesPath, JEE_SERIES } from '../lib/exams';
+import { SubjectSplit } from '../components/results/SubjectSplit';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Link,
@@ -50,6 +51,7 @@ import { MissionPopup } from '../components/mission/MissionPopup';
 import { isMissionDue, clearMissionDue } from '../components/mission/gate';
 import { ResultSparkle } from '../components/results/ResultSparkle';
 import '../choice.css';
+import {PROFILE} from '../lib/examProfile';
 export default function Results() {
   const { id } = useParams();
   return <ResultsView key={id} />;
@@ -200,11 +202,11 @@ function ResultsView() {
   if (pending) return <div className="container page" data-testid="results-grading-pending">
     <PageTitle eyebrow="SUBMISSION RECEIVED" title="Your answers are safely submitted." description="Your sealed answers are being graded in the background. You can leave this page and return from your exam’s Results section." />
     <div className="card">
-      <p data-testid="grading-status" role="status">{pending.grading_status === 'failed' ? 'Grading needs another try. Your submitted answers have not changed.' : 'Preparing your results and review…'}</p>
+      <p data-testid="grading-status" role="status">{pending.grading_reason === 'answer_key' ? 'This paper’s answer key is being fixed. Your score will appear once it is fixed; your submitted answers have not changed.' : pending.grading_status === 'failed' ? 'Grading needs another try. Your submitted answers have not changed.' : 'Preparing your results and review…'}</p>
       <p className="[overflow-wrap:anywhere]" data-testid="submission-receipt">Receipt: {pending.receipt}</p>
       <ErrorBox error={error} />
       <div className="form-actions">
-        <Button className="btn btn-primary" data-testid="grading-retry" disabled={busy} onClick={async () => {
+        <Button className="btn btn-primary" data-testid="grading-retry" disabled={busy || pending.grading_reason === 'answer_key'} onClick={async () => {
           setBusy(true);
           try { if (pending.grading_status === 'failed') await post('/jobs/' + pending.job_id + '/retry', {}); setRefresh(v => v + 1); }
           catch (e) { setError(e.message); } finally { setBusy(false); }
@@ -304,6 +306,7 @@ function ResultsView() {
       {r.misfire&&<div className="result-misfire-card" data-testid="result-misfire-card"><Crosshair size={22}/><div><strong>Samajh gaya: <b data-testid="result-misfire-understood">{r.misfire.understood}</b> / <span data-testid="result-misfire-total">{r.misfire.total}</span></strong><p>Is mock ke sahi sawaal Misfire mein "Samajh gaya" mein chale gaye. Galat ya chhode sawaal waise hi khule hain.</p></div><Link className="btn btn-secondary" to="/misfire" data-testid="result-misfire-open">Misfire kholo</Link></div>}
       <div className="results-review-shortcuts" data-testid="results-review-shortcuts"><p data-testid="results-attempt-immutable-notice"><ShieldCheck size={16}/> Your submitted answers are sealed. Review notes won’t change your score.</p>{IN_BROWSER&&ARENA&&<a className="btn btn-secondary" href={ARENA} aria-label="Revise in Rapid Fire: play in your browser" data-testid="results-rapid-fire"><Zap size={16}/>Revise in Rapid Fire</a>}</div>
       {r.questions.every(q=>q.solution_kind==='answer_key_only')&&<p className="results-key-notice" data-testid="results-answer-keys-only-disclosure">The source supplies official keys, not worked solutions. Saved owner or auto-generated explanations appear in Solutions where available.</p>}
+      <SubjectSplit subjects={s.subjects} order={subjects} correct={r.rules?.correct} counts={allQuestions.reduce((m, q) => ({ ...m, [q.subject]: (m[q.subject] || 0) + 1 }), {})} />
       {(view !== 'analysis' || !analysis.data || due) && <div className="results-summary" data-testid="results-summary-tiles">
         <div className="score-card feature-dark">
           <span>Your score</span>
@@ -354,7 +357,7 @@ function ResultsView() {
       {popup && <MissionPopup onDone={seen} />}
       {view==='progress'&&<JourneyView data={meters.journey} retry={meters.retry}/>}
       {view==='accuracy'&&<ConfidenceView data={meters.journey} retry={meters.retry} latestAccuracy={s.accuracy}/>}
-      {view==='rank'&&(r.test_kind==='misfire'?<section className="result-view-panel result-choice-no-rank" data-testid="result-misfire-no-rank"><Trophy size={22}/><h2>Is test par Rank nahi banta</h2><p>Misfire Mock aapke apne galat aur chhode sawaalon se bana hai, har student ka alag. Isliye ispe rank ya class se tulna nahi hoti, aur yeh Dream College meter mein full mock nahi ginta. Score, analysis aur solutions poore milte hain.</p></section>:r.test_kind==='matched'?<section className="result-view-panel result-choice-no-rank" data-testid="result-matched-no-rank"><Trophy size={22}/><h2>Is test par Rank nahi banta</h2><p>Matched paper par rank ya class se tulna nahi hoti. Poore paper jitna lamba (75 sawaal) Matched paper Dream College meter mein full mock ginta hai; chhota nahi. Score, analysis aur solutions poore milte hain; solutions mein har sawaal ke neeche JEE ka asli sawaal bhi.</p></section>:r.test_kind==='choice'||r.test_kind==='high_chance'?<section className="result-view-panel result-choice-no-rank" data-testid="result-choice-no-rank"><Trophy size={22}/><h2>Is test par Rank nahi banta</h2><p>{r.test_kind==='high_chance'?'High chance mock':'Student Choice ka paper'} aapka apna hai, har student ka alag. Isliye ispe rank ya class se tulna nahi hoti, aur yeh Dream College meter mein full mock nahi ginta. Score, analysis aur solutions poore milte hain.</p></section>:r.exam==='BITSAT'?<BitsatBranchView key={`${id}-${scoreVersion}`} data={meters.rank} retry={meters.retry}/>:<HistoricalRankView data={meters.rank} cohort={extras.cohort} retry={meters.retry}/>)}
+      {view==='rank'&&(r.test_kind==='misfire'?<section className="result-view-panel result-choice-no-rank" data-testid="result-misfire-no-rank"><Trophy size={22}/><h2>Is test par Rank nahi banta</h2><p>Misfire Mock aapke apne galat aur chhode sawaalon se bana hai, har student ka alag. Isliye ispe rank ya class se tulna nahi hoti, aur yeh Dream College meter mein full mock nahi ginta. Score, analysis aur solutions poore milte hain.</p></section>:r.test_kind==='matched'?<section className="result-view-panel result-choice-no-rank" data-testid="result-matched-no-rank"><Trophy size={22}/><h2>Is test par Rank nahi banta</h2><p>Matched paper par rank ya class se tulna nahi hoti. Poore paper jitna lamba (75 sawaal) Matched paper Dream College meter mein full mock ginta hai; chhota nahi. Score, analysis aur solutions poore milte hain; solutions mein har sawaal ke neeche {PROFILE.key} ka asli sawaal bhi.</p></section>:r.test_kind==='choice'||r.test_kind==='high_chance'?<section className="result-view-panel result-choice-no-rank" data-testid="result-choice-no-rank"><Trophy size={22}/><h2>Is test par Rank nahi banta</h2><p>{r.test_kind==='high_chance'?'High chance mock':'Student Choice ka paper'} aapka apna hai, har student ka alag. Isliye ispe rank ya class se tulna nahi hoti, aur yeh Dream College meter mein full mock nahi ginta. Score, analysis aur solutions poore milte hain.</p></section>:r.exam==='BITSAT'?<BitsatBranchView key={`${id}-${scoreVersion}`} data={meters.rank} retry={meters.retry}/>:<HistoricalRankView data={meters.rank} cohort={extras.cohort} retry={meters.retry}/>)}
       {view === 'solutions' && <section className="result-view-panel" data-testid="result-solutions-panel" aria-label="Question solutions">
       <SolutionNavigator subjects={subjects} subject={activeSubject} questions={qs} allQuestions={allQuestions} filter={filter} selected={activeQuestion?.id} onSubject={chooseSubject} onQuestion={openQuestion} tags={analysis.data?.copy?.tags}/>
       <div className="review-heading" id="results-review-heading">

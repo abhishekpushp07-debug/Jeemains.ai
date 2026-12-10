@@ -10,7 +10,7 @@ export {ARENA,PLAY_STORE};
 export const IN_BROWSER=!ANDROID;
 
 const BROWSER={href:ARENA,'aria-label':'Rapid Fire: play in your browser'};
-const PLAY={href:PLAY_STORE,target:'_blank',rel:'noopener noreferrer','aria-label':'Rapid Fire: JEELIVE.AI app on Google Play'};
+const PLAY={href:PLAY_STORE,target:'_blank',rel:'noopener noreferrer','aria-label':'Rapid Fire: NeetLive.ai app on Google Play'};
 // Phase 7: every QUIZ / Rapid Fire entry is hidden while this device's Rapid Fire address is empty (Rapid Fire Off)
 export const RAPID_ON=!!(IN_BROWSER?ARENA:PLAY_STORE);
 const OFF={'aria-disabled':'true','aria-label':'Rapid Fire'};  // no address configured: the mark stays, it opens nothing

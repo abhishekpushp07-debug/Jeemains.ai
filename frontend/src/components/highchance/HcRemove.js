@@ -5,8 +5,9 @@ import {ListPlus,Loader2,RotateCcw,Trash2} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post} from '../../lib/api';
 import {AlertDialog,AlertDialogCancel,AlertDialogContent,AlertDialogDescription,AlertDialogFooter,AlertDialogHeader,AlertDialogTitle} from '../ui/alert-dialog';
+import {HOME_EXAM} from '../../lib/exams';
 
-const base=(kind,id)=>`/admin/high-chance/jee-main/pdfs/${kind}/${id}`;
+const base=(kind,id)=>`/admin/high-chance/${HOME_EXAM}/pdfs/${kind}/${id}`;
 const fail=e=>toast.error(e.message,{duration:10000});
 
 function Counts({kind,f}){

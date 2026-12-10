@@ -15,8 +15,8 @@ export const MissionCard = forwardRef(function MissionCard({ helped = 0, name = 
     <div className="ms-ribbon" aria-hidden="true"><span>100% MADE BY ASTRA</span></div>
     <small className="ms-eyebrow">EK CHHOTI SI BAAT</small>
     <div className="ms-letter"><span className="ms-quote">“</span>
-      <p>Maine ise apne kharche par, bahut mehnat se banaya hai. Taaki har JEE student <em>100% free</em> mein padh sake.</p></div>
-    <div className="ms-sign"><i /><div><b>{MAKER}</b><small>Creator, JEELIVE.AI</small></div><span className="ms-seal">AP</span></div>
+      <p>Maine ise apne kharche par, bahut mehnat se banaya hai. Taaki har NEET student <em>100% free</em> mein padh sake.</p></div>
+    <div className="ms-sign"><i /><div><b>{MAKER}</b><small>Creator, NeetLive.ai</small></div><span className="ms-seal">AP</span></div>
     {thanks ? <div className="ms-thanks" data-testid="mission-card-thanks"><span className="ms-medal"><b data-testid="mission-card-thanks-count">{n}</b><small>DOST</small></span>
       <div><small>THANK YOU{name ? `, ${name.toUpperCase()}` : ''} 🙏</small><p>Aapne <b>{n} {helped === 1 ? 'dost' : 'logon'}</b> ki free education mein help ki</p></div></div> : null}
     <div className="ms-chips">{SEGMENTS.map(([icon, title, short]) => { const I = ICONS[icon]; return <div key={title}><I size={13} /><span><b>{title}</b><small>{short}</small></span></div>; })}</div>
@@ -54,7 +54,7 @@ export function ImpactPanel({ stats, loading }) {
     </div>
     {helped > 0 ? <div className="ms-goal"><div><span>Agla padaav: {shortCount(goal)} dost</span><b data-testid="mission-impact-goal">{shortCount(helped)}/{shortCount(goal)}</b></div>
       <i><i style={{ width: `${Math.max(6, Math.min(100, (helped / goal) * 100))}%` }} /></i></div> : null}
-    <hr /><p className="ms-how" data-testid="mission-impact-how">Jab koi dost aapke link se JEELIVE.AI kholta hai, wo yahan gina jaata hai. Har dost sirf ek baar.</p>
+    <hr /><p className="ms-how" data-testid="mission-impact-how">Jab koi dost aapke link se NeetLive.ai kholta hai, wo yahan gina jaata hai. Har dost sirf ek baar.</p>
   </section>;
 }
 
@@ -98,7 +98,7 @@ export function useMissionShare(card, caption, onShared, ready = true) {
     const node = card.current;
     if (!node) return null;
     const blob = await toBlob(node, { pixelRatio: 1080 / node.offsetWidth, cacheBust: true }).catch(() => null);
-    file.current = blob ? new File([blob], 'JEELIVE-Mission.png', { type: 'image/png' }) : null;
+    file.current = blob ? new File([blob], 'NeetLive-Mission.png', { type: 'image/png' }) : null;
     return file.current;
   }, [card]);
   useEffect(() => { if (!ready) return undefined; const t = setTimeout(draw, 700); return () => clearTimeout(t); }, [draw, ready]);

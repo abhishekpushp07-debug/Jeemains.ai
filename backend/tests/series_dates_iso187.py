@@ -13,6 +13,20 @@ from tejas import structure, live_series, series_admin  # noqa: E402
 
 DB = H.TDB; SETS, M, S = DB.tejas_sets, '/api/admin/master', live_series.SERIES_ID
 
+# Fixed clock (Phase 30): 1 Dec 2026 12:00 IST, so the suite's December days are always still to come (database_now and live_series.now).
+from datetime import datetime as _dt  # noqa: E402
+FIXED_NOW = _dt(2026, 12, 1, 12, 0, tzinfo=live_series.IST).timestamp()
+
+
+async def _fixed_now():
+    return FIXED_NOW
+
+
+for _m in list(sys.modules.values()):
+    if getattr(_m, '__name__', '').startswith('tejas') and hasattr(_m, 'database_now'):
+        _m.database_now = _fixed_now
+live_series.now = lambda: FIXED_NOW
+
 
 def J(r):
     try: d = r.json()
@@ -85,7 +99,11 @@ async def early_and_lock(own, stu, anon):
         x = slot(J(await c.get('/api/series/all-india-jee')))
         check(f'{who} sees placeholder only', x['early'] is False and x['can_start'] is False and x['set_id'] is None and x['title'] == 'All India JEE Mains · Test 02', x)
     r = await stu.get(f'/api/sets/{sid}'); check('student GET set before day 404', r.status_code == 404, r.status_code)
+    keep = await SETS.find_one({'id': sid}, {'_id': 0, 'series_window': 1, 'start_at': 1, 'end_at': 1})
+    fut = live_series.window('2027-01-25')   # the start reads the database's own clock: keep the day really in the future for this check
+    await SETS.update_one({'id': sid}, {'$set': {'series_window': fut, 'start_at': fut['opens_at'], 'end_at': fut['closes_at']}})
     r = await start(stu, sid); check('student start before day 404/409', r.status_code in (404, 409), (r.status_code, r.text[:150]))
+    await SETS.update_one({'id': sid}, {'$set': keep})
     r = await stu.get(f'/api/my/sets/{sid}'); check('student GET /my/sets before day 404', r.status_code == 404, r.status_code)
     r = await own.get(f'/api/my/sets/{sid}'); check('owner GET /my/sets before day 200 (UI path)', r.status_code == 200, (r.status_code, r.text[:150]))
     r = await own.get(f'/api/sets/{sid}'); check('INFO owner GET anonymous /api/sets before day (expected 404, anon route)', True, r.status_code)

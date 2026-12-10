@@ -5,6 +5,7 @@ import { Block, Tile, mmss, pc, TIP, LEGEND, AXIS, GRID } from './parts';
 import { useBoard } from './Leaderboard';
 import { explain } from './explain';
 import { LEVEL_TONE } from '../LevelChip';
+import {PCT_WORDS} from '../../lib/examProfile';
 
 const TARGETS = [['topper', 'Topper'], ['top10', 'Top 10%'], ['average', 'Class average']];
 
@@ -69,8 +70,8 @@ export function CompareBody({ an, part }) {
     {self && <p className="a2-above" data-testid="a2-compare-self"><Crown size={16} className="a2-gold" aria-hidden="true" /> Aap khud is paper ke topper ho, isliye yeh compare aapka apne hi saath hai. Upar se Top 10% ya Class average chuno.</p>}
     {show('head') && <Block id="compare-head" kicker="COMPARATIVE" title={`Aap vs ${c.label}`} note={`Sirf totals aur averages. Kisi doosre student ke jawab kabhi nahi dikhte.${c.n > 1 ? ` ${c.n} students ka hisaab.` : ''}`}>
       <div className="a2-tiles four">
-        <Tile id="compare-you" label="Aapka Score" value={you.score} sub={mine.rank ? `Rank #${mine.rank} · Percentile ${mine.percentile}` : `Accuracy ${pc(you.accuracy)}`} tone="brand" />
-        <Tile id="compare-them" label={c.label} value={them.score} sub={c.rank ? `Rank #${c.rank} · Percentile ${c.percentile}` : `Accuracy ${pc(them.accuracy)}`} tone="warn" />
+        <Tile id="compare-you" label="Aapka Score" value={you.score} sub={mine.rank ? `Rank #${mine.rank}${PCT_WORDS ? ` · Percentile ${mine.percentile}` : ''}` : `Accuracy ${pc(you.accuracy)}`} tone="brand" />
+        <Tile id="compare-them" label={c.label} value={them.score} sub={c.rank ? `Rank #${c.rank}${PCT_WORDS ? ` · Percentile ${c.percentile}` : ''}` : `Accuracy ${pc(them.accuracy)}`} tone="warn" />
         <Tile id="compare-gap" label="Gap" value={Math.abs(c.gap)} sub={c.gap > 0 ? 'marks peeche ho' : c.gap < 0 ? 'marks aage ho' : 'barabar'} tone={c.gap > 0 ? 'bad' : 'good'} />
         <Tile id="compare-time" label="Time" value={mmss(you.time)} sub={`${c.label}: ${mmss(them.time)}`} />
       </div>

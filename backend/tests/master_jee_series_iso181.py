@@ -12,6 +12,20 @@ from tejas import structure, live_series  # noqa: E402
 
 SETS, M, S = H.TDB.tejas_sets, '/api/admin/master', live_series.SERIES_ID
 
+# Fixed clock (Phase 30): the suite's days (9–11 Dec 2026) are always in the future, whatever today is. Every tejas module that took
+# database_now (and canonical itself, for the function-level imports) reads 1 Dec 2026 12:00 IST.
+from datetime import datetime as _dt  # noqa: E402
+FIXED_NOW = _dt(2026, 12, 1, 12, 0, tzinfo=live_series.IST).timestamp()
+
+
+async def _fixed_now():
+    return FIXED_NOW
+
+
+for _m in list(sys.modules.values()):
+    if getattr(_m, '__name__', '').startswith('tejas') and hasattr(_m, 'database_now'):
+        _m.database_now = _fixed_now
+
 
 def J(r):
     try: d = r.json()

@@ -20,7 +20,7 @@ import fitz
 LIMIT = 100 * 1024 * 1024
 OUTPUT_LIMIT = 48 * 1024 * 1024
 ANCHOR = re.compile(r'^(?:(?:Q(?:uestion)?\.?\s*)(\d{1,3})\s*[.:)\-]?\s*|(\d{1,3})\s*[.)]\s+)(.*)$', re.I)
-SUBJECT = re.compile(r'^(Physics|Chemistry|Mathematics|Maths|English|Logical Reasoning|Biology)\b', re.I)
+SUBJECT = re.compile(r'^(Physics|Chemistry|Mathematics|Maths|English|Logical Reasoning|Biology|Botany|Zoology)\b', re.I)   # NEET: Botany, Zoology (Phase 23)
 KEY = re.compile(r'(?:\bAnswer|\bAns\.?|\bCorrect\s+(?:option|answer))\s*(?:is\s*)?[:=\-]?\s*[\[(]?\s*([A-D](?![A-Za-z])|[+\-]?\d+(?![\d.]))\s*[\])]?', re.I)
 
 

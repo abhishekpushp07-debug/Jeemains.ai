@@ -1,0 +1,43 @@
+file,line,kind,status,why,text
+frontend/src/lib/exams.js,24,old-series,explained,the one constant: MACHINE JEE default (JeeLive); NeetLive reads LOCAL series (all-india-neet),"const JEE_SERIES_CFG = {slug:'all-india-jee', id:'all-india-jee-2026-27', title:'All India JEE Mains Test Series', short:'All India JEE Main"
+frontend/src/features/StudioImport.js,136,old-series,explained,studio import shortcut shown only for record.exam==='JEE Main' (JeeLive),"{record.exam==='JEE Main'&&(!record.set_id||record.series_import)&&<div className=""series-preflight-note"" data-testid=""import-series-shortcu"
+frontend/src/seo/pages.json,20,old-series,explained,"JEE SEO copy (JeeLive pages, not routed on NeetLive)","""From 9 December 2026 to 27 January 2027 a new All India JEE Main mock opens every day: 50 full papers in the JEE Main pattern."""
+frontend/src/seo/pages.json,25,old-series,explained,"JEE SEO copy (JeeLive pages, not routed on NeetLive)","{""text"": ""All India JEE Main test series"", ""href"": ""/series/all-india-jee""},"
+frontend/src/seo/pages.json,45,old-series,explained,"JEE SEO copy (JeeLive pages, not routed on NeetLive)","""The All India JEE Main Test Series on NeetLive.ai gives you 50 full-length mock tests for JEE Main 2027, completely free. One new paper ope"
+frontend/src/seo/pages.json,49,old-series,explained,"JEE SEO copy (JeeLive pages, not routed on NeetLive)","""cta"": [{""text"": ""See the test series"", ""href"": ""/series/all-india-jee""}, {""text"": ""Sign up free"", ""href"": ""/signup""}],"
+frontend/src/seo/pages.json,277,old-series,explained,"JEE SEO copy (JeeLive pages, not routed on NeetLive)","{""text"": ""All India JEE Main test series"", ""href"": ""/series/all-india-jee""},"
+frontend/src/seo/pages.json,307,old-series,explained,"JEE SEO copy (JeeLive pages, not routed on NeetLive)","{""text"": ""50 free All India JEE Main mocks"", ""href"": ""/jee-main/free-mock-tests""},"
+frontend/src/seo/pages.json,354,old-series,explained,"JEE SEO copy (JeeLive pages, not routed on NeetLive)","""path"": ""/series/all-india-jee"","
+frontend/src/seo/pages.json,357,old-series,explained,"JEE SEO copy (JeeLive pages, not routed on NeetLive)","""title"": ""All India JEE Main Test Series 2026-27 (Free) | NeetLive.ai"","
+frontend/src/seo/pages.json,358,old-series,explained,"JEE SEO copy (JeeLive pages, not routed on NeetLive)","""description"": ""Free All India JEE Main test series: 50 daily full mocks from 9 Dec 2026 to 27 Jan 2027 in the JEE Main pattern, with result"
+frontend/src/seo/pages.json,359,old-series,explained,"JEE SEO copy (JeeLive pages, not routed on NeetLive)","""h1"": ""All India JEE Mains Test Series"","
+backend/tejas/live_series.py,146,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)",@router.get('/series/all-india-jee')
+backend/tejas/live_series.py,160,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)",@router.get('/series/all-india-jee/history')
+backend/tejas/live_series.py,226,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)",@router.get('/studio/all-india-jee')
+backend/tejas/live_series.py,404,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)",@router.post('/studio/all-india-jee/assign')
+backend/tejas/live_series.py,443,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)",@router.post('/studio/all-india-jee/fill')
+backend/tejas/live_series.py,501,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)",@router.post('/studio/all-india-jee/clear')
+backend/tejas/live_series.py,514,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)",@router.delete('/studio/all-india-jee/book-mocks/{mock_id}')
+backend/tejas/live_series.py,521,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)",@router.delete('/studio/all-india-jee/{set_id}')
+backend/tejas/live_series.py,530,old-series,explained,comment naming the kept old routes beside the alias call,SC.alias(router)   # NeetLive: /api/series/all-india-neet… beside the kept /api/series/all-india-jee… (studio routes unchanged)
+backend/tejas/series_admin.py,20,old-series,explained,MACHINE JEE series seed (seeded only when jee-main is a built-in exam: JeeLive),"JEE = {'id': SC.JEE_ID, 'exam_slug': 'jee-main', 'section_id': 'jee-main:aits', 'title': 'All India JEE Mains Test Series',"
+backend/tejas/series_board.py,1,old-series,explained,comment / docstring,"""""""All India series: the whole-series leaderboard (GET /api/series/all-india-jee/leaderboard, signed in; ?q= a name or a Rank)."
+backend/tejas/series_board.py,21,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)","router = APIRouter(prefix='/api/series/all-india-jee', tags=['All India series'])"
+backend/tejas/series_board.py,172,old-series,explained,comment naming the kept old routes beside the alias call,_SC.alias(router)   # NeetLive: /api/series/all-india-neet/… beside the kept all-india-jee routes
+backend/tejas/series_streak.py,11,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)","router = APIRouter(prefix='/api/series/all-india-jee', tags=['Personal series streak'])"
+backend/tejas/series_streak.py,142,old-series,explained,comment naming the kept old routes beside the alias call,_SC.alias(router)   # NeetLive: /api/series/all-india-neet/… beside the kept all-india-jee routes
+backend/tejas/series_const.py,10,old-series,explained,the one constant: MACHINE JEE default (JeeLive); NeetLive reads LOCAL series (all-india-neet),"JEE = {'slug': 'all-india-jee', 'id': 'all-india-jee-2026-27', 'title': 'All India JEE Mains Test Series', 'short': 'All India JEE Mains',"
+backend/tejas/series_const.py,24,old-series,explained,the one constant: MACHINE JEE default (JeeLive); NeetLive reads LOCAL series (all-india-neet),"""""""Serve every /…/all-india-jee… route of this router under the home slug as well (same endpoint, so the same contract); none removed."""""""
+backend/tejas/series_insights.py,12,old-series,explained,"old JEE API route kept in code (hide, not delete); NeetLive screens call /api/series/all-india-neet (series_const.alias)","router = APIRouter(prefix='/api/series/all-india-jee', tags=['Personal series insights'])"
+backend/tejas/series_insights.py,130,old-series,explained,comment naming the kept old routes beside the alias call,_SC.alias(router)   # NeetLive: /api/series/all-india-neet/… beside the kept all-india-jee routes
+backend/tejas/series_const.py,0,change,fixed,one per-exam constant (back): slug / id / title / dates / alias(),
+frontend/src/lib/exams.js,0,change,fixed,"one per-exam constant (front): SERIES, SERIES_PATH, OLD_SERIES_SLUG",
+frontend/src/App.js,0,change,fixed,old /series/all-india-jee… and the id address redirect to SERIES_PATH,
+backend/tejas/live_series.py,0,change,fixed,home series id / dates / title / paper rule from the profile; hidden = coming soon,
+backend/tejas/series_admin.py,0,change,fixed,"NEET seed: hidden, LOCAL placeholder dates (follow series_const), dates not edited in Master",
+frontend/src/features/ExamSection.js,0,change,fixed,direct /exams/neet-ug/aits → series hub; empty year paper page: calm coming soon,
+frontend/src/features/admin/master/MasterType.js,0,change,fixed,series type page shows its path line,
+frontend/src/components/series/SeriesShare.js,0,change,fixed,share links open SERIES_PATH (keep ?ref),
+frontend/src/components/series/DayCards.js + StartSheet.js + home/HomeParts.js,0,change,fixed,75 → the profile paper size (180),
+backend/tests/master_jee_series_iso181.py,0,change,fixed,fixed clock (1 Dec 2026): no longer date-bound,
+scripts/neetlive/speed_api.py,0,change,fixed,catalogue probe on the home exam (neet-ug): a real 200,

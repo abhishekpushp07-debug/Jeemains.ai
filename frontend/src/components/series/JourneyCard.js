@@ -6,10 +6,11 @@ import {StreakShare} from './SeriesShare';
 import {shortDate} from './seriesData';
 import {SERIES_PATH} from '../LiveSeriesBanner';
 import {JEE_SERIES_DAYS,JEE_SERIES_START_SHORT} from '../../lib/exams';
+import {token} from '../../lib/colours';
 
 const R=46,C=2*Math.PI*R;
 const Ring=({done,total})=><div className="sh-ring" role="progressbar" aria-label={`${done} of ${total} days`} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} data-testid="streak-done">
-  <svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="shRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FF5C8A"/><stop offset="1" stopColor="#B983FF"/></linearGradient></defs>
+  <svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="shRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={token('--blue')}/><stop offset="1" stopColor={token('--soft-200')}/></linearGradient></defs>
     <circle cx="54" cy="54" r={R} className="sh-ring-track"/><circle cx="54" cy="54" r={R} className="sh-ring-fill" stroke="url(#shRingGrad)" strokeDasharray={C} strokeDashoffset={C*(1-done/total)}/></svg>
   <strong>{done}</strong><small>/{total} days</small>
 </div>;

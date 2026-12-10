@@ -1,0 +1,656 @@
+# A6. Test suites (generated)
+
+Every suite in `backend/tests/` with its own first line. Isolated suites make their own
+tejas_isolated_* database and run ONE at a time (`bash /root/p2/solo.sh ...` in JeeLive; copy that lock script into NeetLive).
+
+- `abh_bridge1c5.py` TEST-ONLY pocket 1C.5 (4 Dec) browser bridge: the real app on 127.0.0.1:8807 bound to an isolated test DB with bank327's Yaad fixtures, one published shift (TES
+- `abhyaas1c4.py` TEST-ONLY pockets 1C.4 + 1C.4c (4 Dec): Matched > Abhyaas. The owner picks a published JEE Main shift; it is matched against Yaad as if held today, every Yaad c
+- `abhyaas_adv_t1_1e.py` TEST-ONLY T1 adversarial checks for Phase 1 (1C.2 Yaad limit, 1C.4 Abhyaas): a start that fails after taking the one-run lock, stop-then-start, bad ids/bodies, 
+- `account_bridge273.py` TEST-ONLY iteration 273 browser bridge (charan 3): the real app on 127.0.0.1:8793 bound to an isolated test DB with tests/levels_iso271.py build() and two TEST 
+- `account_iso273.py` TEST-ONLY iteration 273 (Phase 1, charan 3): the app server's secret pipeline (the secret itself is filled later) and account delete. The real app in an isolate
+- `af_bridge314.py` TEST-ONLY iteration 314 browser bridge (App-first): the real app on 127.0.0.1:8814 bound to a disposable isolated DB (left in place, never dropped); storage/AI 
+- `aits_real247.py` TEST-ONLY iteration 247: one of the owner's All India Test Series books (Mocks 01-25 or 26-50) through the real app (upload -> Draft, into the built-in JEE seri
+- `aits_repro_debug.py` 
+- `analysis_bridge196.py` TEST-ONLY iteration 196 browser bridge: real app on 127.0.0.1:$BRIDGE_PORT (default 8773) with a disposable DB holding the analysis fixture of iteration 195 (on
+- `analysis_fixture195.py` TEST-ONLY iteration 195 fixture: one 30-question paper and a class of 14 students with time records, in the isolated disposable DB. The hero's paper is scripted
+- `analysis_iso195.py` TEST-ONLY iteration 195: Analysis 2.0 end to end in an isolated disposable DB (storage + AI mocked, customer DB never written). Run: cd /app/backend && python t
+- `android_ua.py` TEST-ONLY helper: make one Playwright page an Android phone for the website (navigator.userAgent), before its first visit. Since 5 Dec 2026 Rapid Fire opens the
+- `app_first314.py` TEST-ONLY iteration 314: App-first on Android, the server side. Throw-away isolated DB (left in place, never dropped); storage/AI mocked. S the owner's switch: 
+- `app_pack328.py` TEST-ONLY iteration 328: writes the app team's real JSON samples (docs/app_reply_v7/samples) from the actual website code on an isolated test DB (kept), storage
+- `attempt_bridge264.py` TEST-ONLY iteration 264 browser bridge (2027 JEE Main Jan Attempt): the real app on 127.0.0.1:8787 bound to a disposable isolated DB (storage in memory, no AI, 
+- `attempt_iso264.py` TEST-ONLY iteration 264: 2027 JEE Main Jan Attempt (pockets 1-3). Throw-away isolated DB (dropped at the end); storage and AI mocked. Run: cd /app/backend && ba
+- `attempt_pdf_iso265.py` TEST-ONLY iteration 265: 2027 JEE Main Jan Attempt, the Upload PDF road end to end (pockets 2-3). A real small PDF goes in with its identity, is read into a Dra
+- `audit_crops.py` TEST-ONLY: render random question/solution crops from a repro AUDIT json into one tall image for visual checks. Usage: python tests/audit_crops.py book.pdf audi
+- `badge_bridge236.py` TEST-ONLY iteration 236 browser bridge (packet D, the storage badge): the real app on 127.0.0.1:8777 bound to a disposable isolated DB, Supabase faked at the wi
+- `bank327.py` TEST-ONLY iteration 327 (Phase 2–3): Matched › Yaad and Matched from the whole database, end to end with stand-in AI. Isolated test DB (kept), no real AI. Fixtu
+- `bank_engine_iso1208.py` TEST-ONLY 8 Dec 2026, Matched engine pocket 6: a real paper's questions against the whole database, owner-only. Throw-away isolated DB (dropped at the end); bot
+- `bank_list1d1.py` TEST-ONLY pocket 1D.1 (4 Dec): Matched > Poora database opens from each shift's saved summary; a change (the worker, a claim taken away, the limits, a Matched s
+- `bank_publish_iso1208.py` TEST-ONLY 8 Dec 2026, Matched engine pocket 7: "Naya Matched students ko" (automatic, gated publication), removal and undo. Isolated test DB (kept), stand-in AI
+- `bank_removed_iso1208.py` TEST-ONLY 8 Dec 2026, "Hataye hue" (removed matches log): one owner screen listing every match, whole question and whole paper taken off the students' page and 
+- `bank_resume1b3.py` TEST-ONLY pocket 1B.3 (4 Dec): after a restart, the 15-minute upkeep starts Yaad reading / whole-database matching again where it stopped, only while the owner'
+- `bench_iter163_perf_baseline.py` TEST-ONLY iteration 163 PERFORMANCE BASELINE (no app changes). Re-run unchanged AFTER fixes for exact comparison. Isolated disposable DB (dropped before/after),
+- `bench_iter166_png6_cpu_gil.py` TEST-ONLY iter166 microbench: PNG encode CPU/bytes pre-163 (pix.tobytes('png') RGB) vs current (gray check + Pillow compress 6), on ALL full-res reviewed refs o
+- `bench_scale176.py` TEST-ONLY iteration 176 'everyone at once' exam benchmark against the REAL ASGI app (all middleware + AdmissionGate) in a disposable isolated DB. REAL cookie/JW
+- `bits_reader_adv_t1_303.py` TEST-ONLY (T1 iteration 252): adversarial probes for the BITS reader pocket (card crop, per-mock subject reset, Extra heading, extra_subjects, infer_rules, name
+- `bits_real_iso303.py` BITS real-PDF check in an isolated DB (mocked storage and AI): the supplied '1 to 20 bits mocks.pdf' (3,626 pages, 20 BITSAT mocks x 142) is uploaded under BITS
+- `bitsat_key_audit213.py` TEST-ONLY: compare harness AUDIT answers against the printed 'Q01 A' key pages (via bookmarks), crop heights, solution regions.
+- `book_bridge170.py` TEST-ONLY iteration 170 browser bridge: serves the REAL app bound to a disposable isolated DB on 127.0.0.1:8770 (storage+AI MOCKED by harness, real sealed PDF w
+- `book_bridge171.py` TEST-ONLY iteration 171 browser bridge: REAL app on 127.0.0.1:8770 bound to a disposable isolated DB (storage+AI MOCKED, real sealed PDF worker). Seeds a >1000-
+- `book_bridge172.py` TEST-ONLY iteration 172 browser bridge: the real app on 127.0.0.1:8770 bound to a disposable isolated DB. Storage and AI are MOCKED by iso_harness_book170; the 
+- `book_capture_iso169.py` TEST-ONLY iteration 169: capture REAL isolated API responses (envelopes + PNG crops) for browser route fulfilment. Run: cd /app/backend && python tests/book_cap
+- `book_capture_iso170.py` TEST-ONLY iteration 170: capture REAL isolated API responses (envelopes + PNG crops) for browser route fulfilment. Run: cd /app/backend && python tests/book_cap
+- `book_publishing_ext170.py` TEST-ONLY iteration 170: extended isolated coverage (sparse-page scoping, consolidated keys, original worked solutions, continuation repair, promise/identity ru
+- `book_publishing_iso169.py` TEST-ONLY iteration 169: adversarial isolated workflow for source-first PDF-to-mock book publishing. Run: cd /app/backend && python tests/book_publishing_iso169
+- `book_publishing_iso170.py` TEST-ONLY iteration 170: adversarial isolated workflow for source-first PDF-to-mock book publishing. Run: cd /app/backend && python tests/book_publishing_iso170
+- `book_publishing_rules_iso169.py` TEST-ONLY iteration 169 part 2: scale (10/50/51 mocks), holds isolation, rules, schedule/competition, AI reading (MOCKED). Run: cd /app/backend && python tests/
+- `book_publishing_rules_iso170.py` TEST-ONLY iteration 170 part 2: scale (10/50/51 mocks), holds isolation, rules, schedule/competition, AI reading (MOCKED). Run: cd /app/backend && python tests/
+- `book_reader_regressions178.py` TEST-ONLY: page-reader regressions from the 50-mock book that held every mock (answer keys read as instructions). Pure function checks, no database. Run: cd /ap
+- `book_scale_iso171.py` TEST-ONLY iteration 171: limits removal (100 MB only, no page / mock cap) + scale architecture. Isolated DB + MOCKED storage/AI via iso_harness_book170 (importe
+- `book_speed211.py` TEST-ONLY iteration 211: the owner's whole boxed chemistry book through the real app (upload -> Draft) in a disposable DB. Measures how long the owner waits, an
+- `book_time_bridge244.py` TEST-ONLY iteration 244 browser bridge: the real app on 127.0.0.1:8786 bound to a disposable isolated DB with one JEE Main Physics chapter book (chapters of 50,
+- `boundary_slice179.py` TEST-ONLY: find question crops whose top/bottom boundary slices through a text span or drawing (e.g. a matrix raised above the question number). Usage: python b
+- `bridge_refresh217.py` TEST-ONLY (iteration 217): refresh expired bridge cookies in place. Run: python tests/bridge_refresh217.py /tmp/uibridge/bridge.json 8770 owner [role...]
+- `c11_bridge291.py` TEST-ONLY iteration 291 browser bridge (Phase 3, charan 11): the real app on 127.0.0.1:8801 bound to an isolated test DB with one published Matched shift (22 Ja
+- `c11_rest_iso291.py` TEST-ONLY iteration 291 (Phase 3, charan 11, pockets 2-5): Misfire checks (every kind feeds, filter by kind, old rows get their kind, a paper still being graded
+- `card_phase2_iso1209.py` TEST-ONLY 9 Dec 2026, Matched engine Phase 2: the owner's card edit ("Badlo"), the card Excel out and back, and the upload list with its price. Isolated test DB
+- `card_student_iso1209.py` TEST-ONLY 9 Dec 2026, Matched Phase 2 pocket D: "AI wale level aur tags students ko". Isolated test DB, synthetic cards, no AI call. Proves: Off (default) lets 
+- `catalogue262.py` TEST-ONLY iteration 262 (the app's note of 27 Nov 2026, part 2): the chapter catalogue honours per_page (1 to 100); 12 stays the page size when it is not sent; 
+- `ceo_bridge228.py` TEST-ONLY iteration 228 bridge: CEO dashboard API + Mission contacts + usage events on an isolated, throw-away DB. Clock for the CEO numbers is frozen at 2026-1
+- `changed150_iso278.py` TEST-ONLY iteration 278 (Phase 2, charan 8): "Badle hue sawaal", the 150 changed Chemistry questions (50 AITS mocks x 3). The real app in an isolated test DB (k
+- `changed_bridge278.py` TEST-ONLY iteration 278 browser bridge (Phase 2, charan 8): the real app on 127.0.0.1:8798 bound to an isolated test DB with the "Badle hue sawaal" Drafts of te
+- `chapter_bridge275.py` TEST-ONLY iteration 275 browser bridge (Phase 2, charan 5): the real app on 127.0.0.1:8795 bound to an isolated test DB seeded by tests/chapter_iso275.py (level
+- `chapter_iso275.py` TEST-ONLY iteration 275 (Phase 2, charan 5): one chapter one name (no number), the tags door, Class 11 / 12. Builds on levels_iso271's world in an isolated test
+- `chapter_solutions_replay190.py` TEST-ONLY iteration 190: replays the page reader over a chapter-wise PDF whose chapters print Questions -> Answer key -> Solutions. Run: cd /app/backend && pyth
+- `chapter_time244.py` TEST-ONLY iteration 244: JEE Main chapter-wise time by the ratio (app list A4), on a throw-away isolated DB (dropped at the end). Run: cd /app/backend && bash /
+- `chapter_time_bridge244.py` TEST-ONLY iteration 244 browser bridge: the real app on 127.0.0.1:8785 bound to a disposable isolated DB with the chapter tests of tests/choice_iso229.py, the r
+- `chapter_time_edge_245.py` TEST-ONLY iteration 245 (testing agent): edge checks for JEE Main chapter-wise time by ratio (tejas/chapter_time.py) and the chapter-book organiser path (tejas/
+- `chapter_time_iso28.py` TEST-ONLY Phase 28 (REQ-253..260, JRN-231..238): NEET chapter time — minutes a question P 1.4, C 1.0, B 0.8, Z 0.8 from the profile, 45 a subject = 180 minutes,
+- `chapters_bridge182.py` TEST-ONLY iteration 182 browser bridge: the real app on 127.0.0.1:8770 with a disposable isolated DB (storage + AI mocked). Seeds BITSAT › Chapter-wise with: a 
+- `chapters_iso182.py` TEST-ONLY iteration 182: chapter-wise PDF reader (headings, bookmarks, owner-marked starts, subjects) and Draft preview. Run: cd /app/backend && python tests/ch
+- `check_iter168_png.py` TEST-ONLY iter168: decode /tmp/iter168_png vs /tmp/iter166_png (if present): pixel-equality, size, mode, bytes.
+- `check_preview_hosts.py` 
+- `choice_adversarial_t1_232.py` TEST-ONLY (testing agent, iteration 232): adversarial + app-contract checks for Student Choice on a throw-away isolated DB. Reuses seed/staff/student of tests/c
+- `choice_bridge229.py` TEST-ONLY iteration 229 browser bridge (Student Choice): the real app on 127.0.0.1:8783 bound to a disposable isolated DB (storage in memory, no AI, no network)
+- `choice_iso229.py` TEST-ONLY iteration 229: Student Choice (JEE Main) doors A/B/C, owner settings, the made paper's start/grade/results, and every exclusion (rank, class, Dream, c
+- `choice_shuffle_adv_t1_270.py` TEST-ONLY iteration 270: adversarial suite for Student Choice "Random sawaal" (door C, mode "shuffle") and Chapter Weightage. Reuses seed/helpers from tests/cho
+- `choice_shuffle_bridge269.py` TEST-ONLY iteration 269 browser bridge (Student Choice "Random sawaal"): the real app on 127.0.0.1:8789 bound to a disposable isolated DB (storage in memory, no
+- `choice_shuffle_iso269.py` TEST-ONLY iteration 269: Student Choice "Random sawaal" (door C, mode "shuffle") and Chapter Weightage ("more" / "zyada"), on a throw-away isolated DB (dropped 
+- `choice_six_iso276.py` TEST-ONLY iteration 276 (Phase 2, charan 6): Random sawaal "Zyada ×2" (the app's rule) and a chapter's own count ("exact", switch shuffle_exact, Off as it start
+- `compare_iter168.py` TEST-ONLY iter168: side-by-side 163/164/166/166r2/168 for key bench steps (bench_iter163_perf_baseline.py JSONs).
+- `compare_perf163.py` TEST-ONLY: compare BEFORE (iter163) vs AFTER perf baseline JSON produced by bench_iter163_perf_baseline.py. Usage: python compare_perf163.py /app/test_reports/i
+- `cut_bridge207.py` TEST-ONLY iteration 207 browser bridge for PDF Engine 2.0 (question + options cut): real app on 127.0.0.1:8772 with a disposable DB. Fixtures: one held mock (on
+- `cut_bridge210.py` TEST-ONLY iteration 210 browser bridge for PDF Engine 2.0 (printed boxes first): real app on 127.0.0.1:8772 with a disposable DB. Fixtures: the owner's own boxe
+- `cut_cases210.py` TEST-ONLY iteration 210: the cutter on made-up pages, straight on the PDF. No database, no storage, no AI. Run: cd /app/backend && python tests/cut_cases210.py 
+- `cut_compare210.py` TEST-ONLY iteration 210: compare two cut_scan209 output folders question by question. Run: python tests/cut_compare210.py <before_dir> <after_dir>
+- `cut_compare_restore211.py` TEST-ONLY iteration 211: after the rollback, compare a fresh scan with the scan made by the lost engine (21 Nov, 09:20 UTC). Run: python tests/cut_compare_resto
+- `cut_probe208.py` TEST-ONLY iteration 208: run a real PDF (or a page range of it) through PDF Engine 2.0 in a disposable DB and report every cut. No AI, storage mocked. Run: cd /
+- `cut_scan209.py` TEST-ONLY iteration 209: PDF Engine 2.0 over a real chapter-wise book WITHOUT any database. The app's own page reader finds every question; the app's own cutter
+- `db_audit_iso194.py` TEST-ONLY iteration 194: DB audit fixes C1-C7 (admission waiting line, staff out of peer stats + one-time migration, safe index builds, series CAS, phone _id==i
+- `delete_bridge234.py` TEST-ONLY iteration 234 browser bridge (packets B + C): the real app on 127.0.0.1:8776 bound to a disposable isolated DB, Supabase faked at the wire. Seeds, in 
+- `exam_cards_iso1209.py` TEST-ONLY 9 Dec 2026, Matched Phase 3: NEET UG and BITSAT packs with their own database, and "Ek sawaal, do bhasha" (card join). Isolated test DB, synthetic tes
+- `exam_neet_iso21.py` TEST-ONLY Phase 21 (REQ-197..204, JRN-177/178/180/181): NEET UG is the built-in exam. A disposable DB (storage + AI mocked, no network): a fresh DB seeds NEET U
+- `exam_pack_check.py` TEST-ONLY (8 Dec 2026), Matched engine pocket 1: the exam pack. Proves (1) the JEE Main pack gives exactly today's answers: every grade over the whole verdict s
+- `explain_page.py` TEST-ONLY: explain one page's reader issues (crossing boxes, option text) for a PDF page.
+- `fake_supabase229.py` TEST-ONLY: a Supabase Storage stand-in that answers the way the real one was seen to answer (tests/supabase_probe229.py, 24 Nov): a piece for a path that alread
+- `fake_supabase231.py` TEST-ONLY: the Supabase stand-in of tests/fake_supabase229.py plus one knob: an upload (small file, one-request big file, or a piece of a resumable upload) whos
+- `fake_supabase239.py` TEST-ONLY: the Supabase stand-in of tests/fake_supabase231.py plus two knobs for the picture proof: `vanish`: a small upload whose path contains one of these is
+- `final_check_iso293.py` TEST-ONLY iteration 293 (Phase 3, charan 12, pocket 1): Super Admin "Final check" (GET /api/admin/final-check). Owner only, read only, 14 steps in the owner's o
+- `flagged_crops179.py` TEST-ONLY: render question crops whose text contains another question-number line, or that are tall. Usage: python flagged_crops179.py book.pdf audit.json out.p
+- `forgot_pin_iso184.py` TEST-ONLY iteration 184: Forgot PIN (POST /api/auth/pin/reset), signed-in Change PIN, PIN bcrypt cost 12 -> 8 rehash, staff login unchanged, and Master type Upl
+- `fresh_start_iso183.py` TEST-ONLY iteration 183: fresh start (only JEE Main PYQ kept, Rapid Fire untouched), series days freed with dates kept, Library segments + recycle-bin restore (
+- `get_ready_iso188.py` TEST-ONLY iteration 188: simple Start test (no preflight), 60 s get-ready (ready_until/deadline), /begin, /assets/pack, All India series score+solutions on subm
+- `get_ready_iso189.py` TEST-ONLY iteration 189 retest: answer save blocked (409) while ready_until > now; /assets/pack skips crops that fail to render or whose source file is missing 
+- `guides_bridge.py` TEST-ONLY (5 Dec, JEE Guides) browser bridge: the real app on 127.0.0.1:$BRIDGE_PORT (default 8784) with a disposable DB holding one owner and three TEST guides
+- `guides_iso.py` TEST-ONLY (5 Dec, JEE Guides): the guides API end to end on the real app bound to a disposable DB (tests/book_publishing_iso170 harness: every tejas Mongo handl
+- `hc_ai_read322.py` TEST-ONLY iteration 322 (Phase 5A pocket 1, pure, no DB, no paid AI): joining AI-read pages into High Chance questions. Run: cd /app/backend && python -u tests/
+- `hc_bridge277.py` TEST-ONLY iteration 277 browser bridge (Phase 3, charan 7): the real app on 127.0.0.1:8797 bound to an isolated test DB with High chance lists (Physics 12, Chem
+- `hc_bridge_t1_321.py` TEST-ONLY T1 iteration 321 browser bridge: the real app on 127.0.0.1:8797 bound to an isolated test DB with High chance lists Physics 80 (20 chapters of 4, from
+- `hc_chapters319.py` TEST-ONLY iteration 319 (High Chance 900, Phase 2, pockets 1-11): chapters clean. The name rule and the near-name warning (pure), the owner's chapters card (MCQ
+- `hc_chapters319_t1.py` TEST-ONLY iteration 319 T1 (independent review of High Chance 900 Phase 2): extra checks on the chapters card, near names on real JEE chapter names, the tags sh
+- `hc_cov321.py` TEST-ONLY iteration 321 (High Chance 900, coverage "48% list dekh li"): per open subject, of today's list how many came in a High Chance mock the student starte
+- `hc_cw320.py` TEST-ONLY iteration 320 (High Chance 900, Phase 3, pockets 2-10): chapter-wise server. The switch (Off / test account / all) on every new door, the students' ch
+- `hc_cw320_t1.py` TEST-ONLY iteration 320 T1 (independent review of Phase 3 chapter-wise + Chapter gaps): extra checks the main suites do not hold. Same isolated harness (hc_uplo
+- `hc_day1d2.py` TEST-ONLY pocket 1D.2 (4 Dec): the High Chance AI page count changes over at Indian midnight, like the Solution owner page. On the changeover day the old UTC da
+- `hc_fix328.py` TEST-ONLY iteration 328: High Chance "Theek karo" fill and the owner's AI pages a day. Isolated test DB (kept), storage in memory, no AI. The label book holds P
+- `hc_gaps320.py` TEST-ONLY iteration 320 (High Chance 900, Chapter gaps): which official JEE Main syllabus units and which of the owner's chapters have too few questions (a numb
+- `hc_label324.py` TEST-ONLY iteration 324 (new Phase 1): High Chance "Machine se kaato" end to end on a small label-style book, and "AI se padho" on a PDF the machine does not un
+- `hc_label_book324.py` TEST-ONLY iteration 324 fixture: a small label-style High Chance book (PHY-001 ... with a UNIT heading, a key table, worked solution pages and an index), built 
+- `hc_label_read_t1_325.py` TEST-ONLY T1 iteration 325: pure (no DB, no AI) probes of tejas/hc_label_read.py robustness. Run: cd /app/backend && MONGO_URL=mongodb://127.0.0.1:1 DB_NAME=dev
+- `hc_label_real324.py` TEST-ONLY iteration 324 (new Phase 1 acceptance): the owner's real High Chance Physics PDF (502 pages) through "Machine se kaato" end to end. Isolated test DB (
+- `hc_machine308.py` TEST-ONLY iteration 308: High chance takes its questions from tests the main upload machine (Library) built. SUPERSEDED (1 Dec, Pocket 6, owner's choice): High 
+- `hc_memory_p3.py` TEST-ONLY plan Phase 3 (4 Dec): High Chance memory (which list questions a student had, and when) kept per student and brought up to date from the attempts star
+- `hc_memory_t1_p3.py` TEST-ONLY T1 adversarial (iteration 330): hc_cw.seen_all memory vs the old way in odd orders. Isolated DB, direct inserts, no AI. Run: cd /app/backend && bash t
+- `hc_mine322.py` TEST-ONLY iteration 322 (High Chance 900, Phase 5): "Mere High Chance mocks" door. The student's own HC mocks of every way (an old one without a way reads Rando
+- `hc_near_p3.py` TEST-ONLY plan Phase 3 (4 Dec): near-name warning for short forms and -ices plurals (owner page only; it never changes a name). Pure, no DB writes. Run: cd /app
+- `hc_near_t1_p3.py` 
+- `hc_remove318.py` TEST-ONLY iteration 318 (High Chance 900, Phase 1, pockets 2-14): a High Chance PDF or older upload leaves High Chance and comes back. Hatao (counted first, not
+- `hc_remove318_t1.py` TEST-ONLY iteration 318 (T1 independent review): extra checks around High Chance PDF Hatao / Wapas lao that hc_remove318 does not cover. Owner-only + validation
+- `hc_tagbank324.py` TEST-ONLY iteration 324 (new Phase 1, pocket 3): the High Chance Tag Bank on machine-cut questions (by printed label). Isolated test DB (kept), storage in memor
+- `hc_tagbank_t1_325.py` TEST-ONLY T1 iteration 325: pure (no DB) probes of tejas/hc_tagbank.py read_bank/plan. Run: cd /app/backend && MONGO_URL=mongodb://127.0.0.1:1 DB_NAME=dev_dummy
+- `hc_units_iso29.py` TEST-ONLY Phase 29 (REQ-261..267, JRN-239..245): High Chance syllabus units for NEET UG on a disposable DB. The NMC units (Physics 20, Chemistry 20; Biology spl
+- `hc_upload311.py` TEST-ONLY iteration 311 (Pocket 6): High Chance's own PDF goes through the main upload machine. Mock-wise and chapter-wise PDFs, read and cut by the same machin
+- `hc_upload_t1_311.py` TEST-ONLY T1 iteration 311 (Pocket 6, adversarial): High Chance's own PDF through the main machine. Gaps not in hc_upload311: remaining validation fields (paper
+- `hc_weight320.py` TEST-ONLY iteration 320 (High Chance 900, Phase 3, pocket 1): the weightage share, pure. No database, no server.
+- `hc_where317.py` TEST-ONLY iteration 317 (High Chance 900, Phase 1, pocket 1: look only; nothing in the app changes). Where a High Chance PDF, its tests, its listed questions an
+- `hc_whole322.py` TEST-ONLY iteration 322 (Phase 5A pocket 2): High Chance "poori PDF, AI se" end to end with a stand-in AI (no paid AI). Isolated test DB (kept), storage in memo
+- `held_render216.py` TEST-ONLY (iteration 216): render the 5 stuck-option cases from memory/pause_2026-11-20/held_cases.json with the v3 cutter into one JPEG per case (stem + A-D st
+- `hidden_picture249.py` TEST-ONLY iteration 249 (pocket R1): a picture a PDF places on a page but hides completely behind a clip path is not a picture of the page, so it can no longer 
+- `high_chance_iso277.py` TEST-ONLY iteration 277 (Phase 3, charan 7): High chance questions (JEE Main). Owner uploads (Excel and PDF through the unified importer, marked high_chance), "
+- `iso_auth_bridge_iter118.py` TEST-ONLY iteration 118 ISOLATED bridge with REAL auth (no X-Test-User override). Port 8766, lifespan off. Config only from this process env (FRONTEND_URL / COR
+- `iso_auth_harness_iter118.py` TEST-ONLY iteration 118: REAL auth (no dependency override) on an ISOLATED DB. Reuses iso_harness (handle re-bind to tejas_isolated_iter105_test, env untouched)
+- `iso_bridge_bitsat_iter113.py` TEST-ONLY MOCKED/ISOLATED browser bridge (iteration 113) for BITSAT branch matches UI. NOT production evidence. DB `tejas_isolated_iter105_test` (dedicated, dro
+- `iso_bridge_iter121.py` TEST-ONLY bridge (iteration 121) for the JeeTransferPanel UI. NOT production evidence. Isolated DB tejas_isolated_iter105_test (dropped on start and by tester a
+- `iso_bridge_iter122.py` TEST-ONLY bridge (iteration 122) for the JeeTransferPanel UI. NOT production evidence. Isolated DB tejas_isolated_iter105_test (dropped on start and by tester a
+- `iso_bridge_iter135.py` TEST-ONLY bridge (iteration 135) for the Player deadline/status UI. NOT production evidence. Isolated DB tejas_isolated_iter134 (dropped on start and on stop). 
+- `iso_bridge_iter154.py` TEST-ONLY bridge (iteration 154). Real app routes with REAL auth (no current override), lifespan off, isolated DB tejas_isolated_iter154 (dropped on start/stop)
+- `iso_bridge_iter155.py` TEST-ONLY bridge (iteration 154). Real app routes with REAL auth (no current override), lifespan off, isolated DB tejas_isolated_iter155 (dropped on start/stop)
+- `iso_bridge_iter161.py` TEST-ONLY bridge (iteration 161) for Owner Reset PIN UI. Real app routes with REAL auth, lifespan off, random isolated DB tejas_isolated_iter161_<hex> (dropped 
+- `iso_bridge_jee_iter116.py` TEST-ONLY ISOLATED bridge (iteration 116) for JEE Main chapter practice. NOT production evidence. Copies ONLY the 78 published JEE chapter sets + their 3 books 
+- `iso_bridge_perf163.py` TEST-ONLY perf163 bridge: isolated DB + PYQ import (local original PDFs) + 1 synthetic PIN student. Serves the REAL app on 127.0.0.1:8797 for browser waterfall 
+- `iso_bridge_pyq_iter139.py` TEST-ONLY bridge (iteration 139) for the PYQ UI. NOT production evidence. Real app routes (no lifespan/AI/cron) bound to isolated DB tejas_isolated_iter134 (dro
+- `iso_bridge_server.py` TEST-ONLY MOCKED/ISOLATED browser bridge (iteration 105). NOT production evidence. Serves the real FastAPI app re-bound to dedicated DB `tejas_isolated_iter105_
+- `iso_bridge_server_iter106.py` TEST-ONLY MOCKED/ISOLATED browser bridge (iteration 106). NOT production evidence. Extends iso_bridge_server (iter105) seed: source-image refs (bytes are served
+- `iso_bridge_streak_iter109.py` TEST-ONLY MOCKED/ISOLATED browser bridge (iteration 109) for the 62-day streak UI. NOT production evidence. DB `tejas_isolated_iter105_test` (dedicated, dropped
+- `iso_dbclock_override_iter136.py` TEST-ONLY pytest plugin (iteration 136) for fixed-calendar isolated suites (iter105/106) built on iso_harness. Since iter136, series/MyTests/competition gates r
+- `iso_harness.py` TEST-ONLY isolated harness (iteration 105). Imports the real FastAPI app, then re-binds every tejas module-level Mongo handle to a DEDICATED test database (neve
+- `iso_harness_book169.py` TEST-ONLY isolated harness (iteration 169) for source-first book publishing. - Real FastAPI app via httpx ASGITransport (no uvicorn, no lifespan), REAL JWT auth
+- `iso_harness_book170.py` TEST-ONLY isolated harness (iteration 170) for source-first book publishing. - Real FastAPI app via httpx ASGITransport (no uvicorn, no lifespan), REAL JWT auth
+- `iso_harness_iter134.py` TEST-ONLY isolated harness (iteration 134). Derived from iso_harness.py (iter105). - Imports the real FastAPI app WITHOUT lifespan (no owner seeding / job worke
+- `iso_harness_iter154.py` TEST-ONLY isolated harness (iteration 154): REAL auth (NO auth.current override), isolated DB. - Imports the real FastAPI app WITHOUT lifespan (no owner seeding
+- `iso_harness_iter155.py` TEST-ONLY isolated harness (iteration 155): REAL auth (NO auth.current override), isolated DB. - Imports the real FastAPI app WITHOUT lifespan (no owner seeding
+- `iso_harness_iter156.py` TEST-ONLY isolated harness (iteration 156): REAL auth (NO auth.current override), isolated DB. - Imports the real FastAPI app WITHOUT lifespan (no owner seeding
+- `iso_harness_iter161.py` TEST-ONLY isolated harness (iteration 161): REAL auth (NO auth.current override), isolated DB. - Imports the real FastAPI app WITHOUT lifespan (no owner seeding
+- `iso_harness_load145.py` TEST-ONLY iteration 145 load harness. Local copy of iso_harness_iter134 pattern with EXCLUSIVE DB `tejas_isolated_load145`. - Real FastAPI app (server.app incl.
+- `iso_harness_perf163.py` TEST-ONLY performance baseline harness (iteration 163). Reusable for AFTER-fix comparison runs. - Real FastAPI app (no lifespan / workers / AI), REAL auth (no d
+- `iso_harness_scale176.py` TEST-ONLY iteration 176 isolated harness: real FastAPI app (all middleware) without lifespan, every Motor handle rebound to a disposable DB (TEJAS_ISO_DB). REAL
+- `iter118_realdb_snapshot.py` TEST-ONLY read-only snapshot of customer DB counts (iteration 118). Usage: python iter118_realdb_snapshot.py [save|compare]
+- `iter121_realdb_readonly_probe.py` TEST-ONLY READ-ONLY probe (iteration 121) of the configured preview DB. Only find/count; no writes. Checks: baseline counts, docs lacking `id` (would break Cont
+- `iter143_seed_attempts_bridge.py` TEST-ONLY iter143: seeds attempts on the isolated bridge (127.0.0.1:8791, DB tejas_isolated_iter134) via real API. Creates: 1 submitted attempt (results UI) + 1
+- `iter164_browser_faults.py` TEST-ONLY iteration 164 browser fault-injection (prod build, isolated bridge). MOCKED faults are injected in the Playwright proxy only: first asset request -> 4
+- `iter164_browser_prod.py` TEST-ONLY iteration 164 browser E2E against the PRODUCTION build (/tmp/fe164_build, yarn build) served via Playwright request interception on the preview origin
+- `jee_chapter_audit_negative_control.py` 
+- `jee_chapter_figure_crop_check.py` 
+- `jee_chapter_source_audit.py` 
+- `jl_adv_t1_243.py` TEST-ONLY T1 adversarial checks for JLive Command tracking (iteration 243), on a throw-away isolated DB (dropped at the end). The collector is MOCKED (tejas.jl_
+- `jl_bridge242.py` TEST-ONLY iteration 242 browser bridge (JLive Command tracking): the real app on 127.0.0.1:8785 bound to a disposable isolated DB (storage in memory, no AI). Th
+- `jl_track242.py` TEST-ONLY iteration 242: JLive Command tracking (server events, opt-out, marketing consent, invite link, CEO consent field and paging), on a throw-away isolated
+- `key_table_split190.py` TEST-ONLY iteration 190: bracketed key-table cells '(B)' and a page with key table above + '<Chapter> – Solutions' heading below. Pure reader checks on syntheti
+- `levels_bridge271.py` TEST-ONLY iteration 271 browser bridge (Phase 1, charan 1e): the real app on 127.0.0.1:8791 bound to an isolated test DB seeded by tests/levels_iso271.py build(
+- `levels_iso271.py` TEST-ONLY iteration 271 (Phase 1, pockets 3 and 4): "Level aur Tags" and the card's level in the analysis. The real app in an isolated test DB (kept after the r
+- `library_aits_iso180.py` TEST-ONLY iteration 180: Library (archive/restore/export/cleanup_once), replace-via-upload, ready desk, held fixer, AITS days. Isolated disposable DB via iso_ha
+- `library_bridge183.py` TEST-ONLY iteration 183 browser bridge: real app on 127.0.0.1:8770 with a disposable DB after the fresh start (JEE Main PYQ kept, BITSAT/JEE/COMEDK tests, serie
+- `library_bridge194.py` TEST-ONLY iteration 194 browser bridge (copy of library_bridge183 with own port/out): real app on 127.0.0.1:8772 with a disposable DB after the fresh start (JEE
+- `links_bridge255.py` TEST-ONLY iteration 255 browser bridge (pocket C1a, "Jod: ek sawaal, ek record"): the real app on 127.0.0.1:8781 bound to a disposable isolated DB (storage mock
+- `make_syn170_pdf.py` TEST-ONLY: write the synthetic iso170 3-mock book to /tmp/syn170.pdf (same layout the isolated book suites upload).
+- `master_bridge181.py` TEST-ONLY iteration 181 browser bridge: the real app on 127.0.0.1:8770 bound to a disposable isolated DB (storage + AI mocked). Writes /tmp/uibridge/bridge.json
+- `master_iso181.py` TEST-ONLY iteration 181: Master (exam > mock type > mock), written mocks, five statuses, per-exam test series, single-paper PDF. Isolated disposable DB via iso_
+- `master_jee_series_iso181.py` TEST-ONLY iteration 181b: the JEE Main All India series run from the new Master routes with a real 75-question PDF book. Isolated disposable DB (storage + AI mo
+- `matched_bridge246.py` TEST-ONLY iteration 246 browser bridge: the real app on 127.0.0.1:8786 bound to a disposable isolated DB. Seeds the website's own records of AITS Mock 01 (from 
+- `matched_held_adv_t1_302.py` TEST-ONLY iteration 302 (T1 adversarial): Matched "held" cards (address now holds another question). Probes the edges the main suite (matched_held_iso301) does 
+- `matched_held_bridge302.py` TEST-ONLY iteration 302 (T1) copy of the 280 bridge + two held cards (M01-Q02 new version, M01-Q05 copies differ). Original: iteration 280 browser bridge (chara
+- `matched_held_iso301.py` TEST-ONLY iteration 301: Matched holds a card whose address holds another question now. Where the owner called the AITS paper's question a new version ("Inhe pu
+- `matched_intake_adv_t1_267.py` TEST-ONLY iteration 267: adversarial checks on Pocket 4 of the 2027 Jan Attempt that matched_intake_iso266 does not cover. Scheduled paper, Draft round-trip, pa
+- `matched_intake_bridge266.py` TEST-ONLY iteration 266 browser bridge (Pocket 4): the real app on 127.0.0.1:8788 bound to a disposable isolated DB; the AI is a script (no paid call). Seeds fo
+- `matched_intake_iso266.py` TEST-ONLY iteration 266: Pocket 4 of the 2027 Jan Attempt. A built paper of the attempt reaches Matched by itself, the AI reads each question once, what stopped
+- `matched_iso246.py` TEST-ONLY iteration 246: Matched (AITS JEE Main) Super Admin, backend. Throw-away isolated DB (dropped at the end); storage and AI mocked (a script answers ever
+- `matched_m1.py` TEST-ONLY Matched pocket M1: rules (tejas/matched_rubric.py) and the two workbook readers (tejas/matched_sources.py). Pure: no database, no network, no AI. Real
+- `matched_machine_adv_t1_281.py` TEST-ONLY iteration 281 (testing agent T1, adversarial): Matched machine (charan 10). Owner-only gates on every new route, /review/decide revision conflicts, re
+- `matched_machine_bridge280.py` TEST-ONLY iteration 280 browser bridge (charan 10, Matched machine): the real app on 127.0.0.1:8799 bound to a disposable isolated DB; both AI models are script
+- `matched_machine_iso280.py` TEST-ONLY iteration 280 (Phase 3, charan 10): Matched machine. Named pairs and match % for all 50 mocks, the bar and its lowering per mock, "47 / 75 (63%)", eac
+- `matched_pairs_iso268.py` TEST-ONLY iteration 268: Matched, count v2, pocket 1 (Phase 2). Every match is a named pair with a match %: the server's score of the AI's seven verdicts for a 
+- `matched_read_preflight.py` Paid preflight (owner-approved trial, 8 Dec): one Matched real-question read on the PREVIEW copy of a PYQ paper. Writes nothing to any database: no daily slot, 
+- `matched_students_iso290.py` TEST-ONLY iteration 290 (Phase 3, charan 11, pocket 1): Matched to students. Publish / Wapas lo per shift, the two public doors of the app's server (GET /api/ma
+- `matched_trial_iso1208.py` TEST-ONLY 8 Dec 2026: Matched one-paper trial (owner-approved paid reading of ONE PYQ paper) and the reader's money guards. Trial = reads only (no AITS card, no
+- `maths_bookmarks_iso190.py` TEST-ONLY iteration 190: owner's 640-page chapter-wise BITSAT maths PDF (bookmarks: Questions / Answer key / Solutions per chapter). Run: cd /app/backend && pyt
+- `mcq_iso26.py` TEST-ONLY Phase 26 (REQ-237..244, JRN-215..220): NEET UG is single-correct MCQ only, on a disposable DB (storage + AI mocked, no network). Write a mock (type, p
+- `media_cdn_bridge199.py` Spot checks of signed CDN picture links against the iteration-188 bridge (127.0.0.1:8770, disposable DB). Run while `python tests/ui_bridge188.py` is up: pytest
+- `media_cdn_iso198.py` TEST-ONLY iteration 198: question pictures through public, signed, CDN-cacheable links (/assets/links + /api/media/pack). Isolated disposable DB (storage + AI m
+- `media_four_qa216.py` TEST-ONLY qa216 copy of media_cdn_iso198 with 4-option questions (Phase 1 rule). iteration 198: question pictures through public, signed, CDN-cacheable links (/
+- `media_warm_iso217.py` TEST-ONLY (iteration 217): picture pre-warm + publish progress in an isolated DB (storage mocked). Same as media_cdn_iso198 but the paper uses a 4-option PDF (P
+- `misfire_adv_t1_241.py` TEST-ONLY T1 iteration 241: adversarial probes of Misfire Mock (door A/C, list, settle, exclusions) on a throw-away isolated DB. Reuses the iteration 240 harnes
+- `misfire_bridge240.py` TEST-ONLY iteration 240 browser bridge (Misfire Mock): the real app on 127.0.0.1:8784 bound to a disposable isolated DB (storage in memory, no AI, no network). 
+- `misfire_iso240.py` TEST-ONLY iteration 240: Misfire Mock (website side), pocket by pocket, on a throw-away isolated DB (dropped at the end). Storage and AI mocked. Run: cd /app/ba
+- `misfire_sync212.py` TEST-ONLY (iteration 212 T1): misfire.sync never starves newer/older papers behind papers still being graded (student bridge 8773). Clones hero's graded attempt
+- `names_bridge257.py` TEST-ONLY iteration 257 browser bridge (pocket C1b, chapter names in the AITS analysis): the real app on 127.0.0.1:8782 bound to a disposable isolated DB (stora
+- `namuna_matched305.py` TEST-ONLY iteration 305: a raw sample of one published Matched shift for the app sync pack, made by the website's own code: it runs matched_students_iso290 as i
+- `namuna_tags305.py` TEST-ONLY iteration 305: raw samples for the app sync pack, made by the website's own code in an isolated test DB (kept, its name written to /root/p2/kept_test_
+- `neet180_iso23.py` TEST-ONLY Phase 23 (REQ-213..220, JRN-191..197): a 180-question NEET UG paper (45 Physics, Chemistry, Botany, Zoology) end to end on a disposable DB (storage + 
+- `neet_bridge22.py` TEST-ONLY NEET bridge (Phase 22): the real app on 127.0.0.1:$BRIDGE_PORT bound to a disposable test DB with this site's own catalogue (NEET UG only), TEST Live 
+- `no_ai_before_live.py` TEST-ONLY (8 Dec 2026): the "before" pictures for the no-"AI"-word change, taken from the LIVE site (public pages only, signed out, read-only: three page views 
+- `no_ai_word_check.py` TEST-ONLY guard (8 Dec 2026, owner: no "AI" word on student or public screens): fails when the word comes back. Scans every student / public file of the website
+- `one_account259.py` TEST-ONLY iteration 259 (the owner's question, 27 Nov: "is your login and the app's login the same?"). The real website server in a disposable DB (storage mocke
+- `one_solution_iso1209.py` TEST-ONLY 9 Dec 2026, Matched Phase 2 pocket C: "Sirf mera hal dikhao" (one solution). Isolated test DB, synthetic PYQ paper and readings, no AI call. Proves: O
+- `organic_pdf3_adv_t1_278.py` TEST-ONLY (testing agent T1, Phase 2 QA): variation of tests/organic_pdf_iso278.py with THREE chapters in one "Organic Mix 2" PDF: Q1-Q4 "CH 20 / Haloalkanes an
+- `organic_pdf_iso278.py` TEST-ONLY iteration 278b (charan 8, the real upload): "Organic Mix 1" through Master > JEE Main > Chapter-wise > Upload PDF, the usual way (upload -> Draft -> L
+- `override_all_iso193.py` TEST-ONLY iteration 193: owner 'Override whole mock' (POST .../confirm-all), solution-page problems fields, and live ranked paper guard on BOTH Forgot PIN and s
+- `override_bridge192.py` TEST-ONLY iteration 192 browser bridge: real app on 127.0.0.1:8770 with a disposable DB and two held mocks reproducing the production case (Q3 ambiguous worked-
+- `override_bridge193.py` TEST-ONLY iteration 193 browser bridge (own port 8771 + own /tmp/uibridge193 so it never clobbers other runs): real app with a disposable DB and two held mocks 
+- `override_guard_iso192.py` TEST-ONLY iteration 192: owner per-question Override (fix confirmed:true) for held book mocks, problems attaching solution-page issues to their question, review
+- `p15_noncolour_diff.py` 
+- `p15_ovf_probe.py` TEST-ONLY (iteration_364 Mission chip text overflow; from iteration_363, Phase 15 check): signed-in TEST student via bridge; reads computed colours of header / 
+- `p15_probe.py` TEST-ONLY (iteration_363, Phase 15 check): signed-in TEST student via bridge; reads computed colours of header / active nav / Mission card / series hub today ca
+- `p18_dump_mock.py` TEST-ONLY (testing agent, Phase 18): dump a TEST attempt's result + analysis JSON from a disposable DB to /tmp/p18t/mock.json for frontend route-mocks. Run: cd 
+- `p18_endpoint_colours.py` TEST-ONLY (testing agent, Phase 18): GET report.pdf + share.png through the API in a disposable DB; sample every PDF page and the PNG for colours. Run: cd /app/
+- `p18_pdf_pink_probe.py` TEST-ONLY: where are pinkish pixels in the API PDF? edges (anti-alias) or fills. Run via solo.sh.
+- `p18_pictures.py` TEST-ONLY tooling (NeetLive Phase 18, JRN-161 / JRN-162): the A4 report page 1 and the share picture, drawn from a TEST attempt in a disposable DB. Run: cd /app
+- `p20_brand_retest_walk.py` TEST-ONLY (iteration_372 retest): owner fast-scrolls /super-admin/brand at 1440 (light+dark), counts picture 5xx, broken imgs, '-failed' placeholders; checks na
+- `p20_brand_walk.py` TEST-ONLY (NeetLive Phase 20, JRN-174/175): owner signs in on the preview, opens /super-admin/brand (light + dark, 390 + 1440), and a TEST student is refused. P
+- `p20_pdf_brand_check.py` TEST-ONLY (Phase 20 tester): render the analysis PDF + share picture from a disposable-DB TEST attempt; scan PDF text for JeeLive names.
+- `p21_api_check.py` TEST-ONLY (NeetLive Phase 21, JRN-178/180/181 API part): reads the preview DB through the API only (no writes). Owner + TEST student sign in; secrets come from 
+- `p21_preview_readonly_t1.py` TEST-ONLY (Phase 21 JRN-178, T1): READ-ONLY look at the preview DB exam records (find only, no writes).
+- `p21_walk.py` TEST-ONLY (NeetLive Phase 21, JRN-179/181, pockets V/W): a TEST student opens /exams and the old JEE / BITSAT / COMEDK hub URLs, then the owner opens Super Admi
+- `p23_extra_t1_iso.py` TEST-ONLY T1 independent Phase 23 checks on a disposable DB (storage + AI mocked): misfire subject order, Score 650 home fields, High Chance 422 via the API (20
+- `p23_probe_t1.py` TEST-ONLY T1 independent probe for Phase 23 (pure functions, no DB writes): profile, choice minutes, chapter_time, High Chance caps, NEET upload rules, Score 65
+- `paper_cards_iso1208.py` TEST-ONLY 8 Dec 2026, Matched engine pocket 5: the paper's cards come only after the PDF engine (reads what it published, never changes it). Throw-away isolated
+- `pause_baseline_check.py` Compare live preservation hashes against /app/test_reports/automatic_ai_pause_baseline.json (read-only).
+- `phase1_adv_t1_275.py` TEST-ONLY iteration 275 (testing agent T1): adversarial checks of Phase 1 (charan 2 + 3) on the isolated harness. Isolated tejas_isolated_* DB (kept; name in /r
+- `phase1_iso221.py` TEST-ONLY iteration 221: Phase 1 re-read guard and busy-PDF handling. - Master shows "dobara padhi ja rahi hai" data (rereading) for a PDF being read again, hid
+- `phase2_adv_t1_278.py` TEST-ONLY (testing agent T1, Phase 2 QA, charan 8 adversarial): "Badle hue sawaal" doors, on the isolated harness of tests/changed150_iso278.py (its seed + help
+- `picture_aits241.py` TEST-ONLY iteration 241, Packet E step 2 on the All India Test Series path: a PDF mock that is given a day becomes that day's paper only when every picture of i
+- `picture_bridge239.py` TEST-ONLY iteration 239 browser bridge (Packet E step 2, picture proof at Live): the real app on 127.0.0.1:8778 bound to a disposable isolated DB, Supabase fake
+- `picture_gate239.py` TEST-ONLY iteration 239, Packet E step 2: a mock made from a PDF becomes a test only when every picture of it is proven in storage. The app's own routes and the
+- `picture_gate_edge240.py` TEST-ONLY iteration 240, Packet E edge hunt: cases NOT covered by tests/picture_gate239.py. Same style as 239: Supabase faked (tests/fake_supabase239.py Leaky),
+- `picture_hold245.py` TEST-ONLY iteration 245 (Packet E, the remaining doors): a BUILT test that is switched on again is shown to students only after every picture of it is proven in
+- `picture_hold_edge246.py` TEST-ONLY iteration 246: testing-agent's edge suite for Packet E step 5 (picture hold). Ideas the builder's picture_hold245.py did not cover or covered thinly: 
+- `picture_late242.py` TEST-ONLY iteration 242, Packet E step 3: a PDF mock the owner scheduled for a time never opens late. If that time has passed before its paper could be made (it
+- `picture_late_edge243.py` TEST-ONLY iteration 243, Packet E step 3 EDGE HUNT: edges of the "samay nikal gaya" rule for PDF-mock scheduling. Reuses helpers from picture_late242 / picture_
+- `picture_proof238.py` TEST-ONLY iteration 238, Packet E step 1: the proof that every picture of a paper exists, all in one store (tejas/picture_proof.py). The function alone, wired t
+- `picture_proof_real239.py` TEST-ONLY Packet E on the REAL Supabase, preview bucket only. No app data: the picture records are a list in this file, not the database. A folder shaped exactl
+- `picture_text_bridge200.py` Iteration 197 checks against the ui_bridge188 bridge (127.0.0.1:8770, disposable DB): picture questions send text '' (start / get / begin / results), text paper
+- `pictures_iso220.py` TEST-ONLY iteration 220: new picture answers behind the pilot number (ETag/304/206, asset_revision, finished-attempt links and packs, solutions in packs, WebP),
+- `png_small218.py` TEST-ONLY (iteration 218): lossless PNG shrinking of real PDF crops. No database, no storage. Makes question-sized crops from local PDFs through the real sandbo
+- `pockets_adv_t1_305.py` TEST-ONLY iteration 305, testing agent's adversarial checks: compare handles, review mark on deleted / purged students, the 180 cap through the API, Misfire's o
+- `pockets_bridge305.py` TEST-ONLY iteration 305 browser bridge: the real app on 127.0.0.1:8805 bound to an isolated test DB with the 305 pockets' world (levels_iso271's students and pa
+- `pockets_iso305.py` TEST-ONLY iteration 305 (owner, 30 Nov): a made paper is 180 minutes at most (Student Choice and Misfire Mock; each subject's minutes still decide the time); St
+- `preview_ui211.py` OPERATIONAL (owner-approved, 2026-11-21): read-only look at the boxed book's Draft chapters on the REAL preview, signed in as the owner. Proof view of two chapt
+- `preview_upload211.py` OPERATIONAL (owner-approved, 2026-11-21): upload the owner's boxed chemistry book to the PREVIEW app as the owner, exactly as Master does, and time upload -> Dr
+- `probe_a2_t1_332.py` TEST-ONLY probe (T1 332): the two ui_analysis2_t1 failures. Waterfall x ticks at 390 px, and two fast "Pichhla" clicks at 1920 px, each with and without the new
+- `probe_bottom_t1_332.py` TEST-ONLY probe (T1 332): what is under the dark Score 200 pages at the very bottom on a phone (light theme), bridge 8783.
+- `prof_save176.py` TEST-ONLY iteration 176 profile of the answer-save hot path (isolated DB, dropped at the end).
+- `proof_422_probe216.py` TEST-ONLY (iteration 216): open the boxed chapter Proof view on desktop 1920 via the bridge and print every /api 4xx with its full URL and body.
+- `proof_page_probe216.py` TEST-ONLY (iteration 216): ask the bridge (:8772) for every page of the boxed chapter's proof view as owner, sequentially and then 6 at once (as the desktop pro
+- `publish_fail_iso211.py` TEST-ONLY (iteration 211 T1): FAILURE PATH of publish progress -- crop_ref fails on the 2nd picture; the progress doc must be gone. Based on {done,total} visibl
+- `publish_progress_iso217.py` TEST-ONLY (iteration 217): publish progress {done,total} visible while a book mock goes Live (crop_ref slowed down), shown in master type_mocks as publish_progr
+- `pyq_pictures263.py` TEST-ONLY iteration 263: PYQ pictures when storage cannot give the source PDF back, and an empty picture part. (a) a PYQ original is read from its kept copy in 
+- `pyq_pictures_real263.py` TEST-ONLY iteration 263, no database: the preview's REAL storage does not give back a PYQ original (the fault the app saw on live); the website now cuts the pic
+- `question_link_unit252.py` TEST-ONLY iteration 252 (pocket C1a): the plain reading behind "one question, one record": the printed address, a question's own words, and the locks (same kind
+- `question_names256.py` TEST-ONLY iteration 256 (pocket C1b): chapter names in the analysis of an All India paper, taken from the join, behind the owner's switch. The real app in a dis
+- `question_names_edge258.py` TEST-ONLY iteration 258 (pocket C1b edges). First written by the testing agent (iteration 231, stopped at its time limit); put right by the builder: 3 reads the
+- `question_records_build253.py` TEST-ONLY iteration 253 (pocket C1a): the records at full size, made from the owner's own books as the app's reader took them (/root/link/real_a.pkl and real_b.
+- `question_records_iso254.py` TEST-ONLY iteration 254 (pocket C1a, "Jod: ek sawaal, ek record"): the real app in a disposable DB (storage mocked, no AI, no network). Two of the owner's All I
+- `rapid_fire_link_adv.py` TEST-ONLY (Dec 2026, testing agent) adversarial checks for Rapid Fire no-sign-in-wall Phase 1 (tejas/rapid_fire_link.py). Same harness as rapid_fire_link_api.py
+- `rapid_fire_link_api.py` TEST-ONLY (7 Dec 2026) Rapid Fire with no sign-in wall, Phase 1, the website's half (tejas/rapid_fire_link.py + the sign-in hooks in auth.py, phone.py, students
+- `reader_v7_edges213.py` TEST-ONLY iteration 213 edge probes for READER_VERSION 7 (expected to print OK once fixed).
+- `repaint_bridge250.py` TEST-ONLY iteration 250 browser bridge (pocket S1b, "Line hatao"): the real app on 127.0.0.1:8779 bound to a disposable isolated DB, Supabase faked at the wire.
+- `replace_edges_t1_300.py` TEST-ONLY (T1 iteration 248): edge probes for Picture badlo beyond replace_iso300. 1) Draft replacement -> mock goes Live -> owner presses undo on that (Draft-t
+- `replace_iso300.py` TEST-ONLY iteration 300: the owner's "Picture badlo" (tejas/book_replace.py). Draft mock: a solution picture and an option piece are replaced from an uploaded i
+- `replace_shared_t1_249.py` TEST-ONLY (T1 iteration 249): the replacement record is named by book + picture bytes (not by mock). P1) Same owner picture chosen while Draft in Mock 1 AND Moc
+- `repro_book_issues.py` TEST-ONLY: read a mock-book PDF with the real page reader and count page-level issues (no DB writes).
+- `repro_book_rebuild.py` TEST-ONLY: run the real page reader + real mock rebuild over a whole mock-book PDF in memory (no DB writes).
+- `reread_iso179.py` TEST-ONLY iteration 179: books read by an older page reader are re-read automatically and safely. Isolated disposable DB via iso_harness_book170 (storage + AI m
+- `retest_iso186.py` TEST-ONLY iteration 186 retest: Library delete not partial with ids+uploads (active attempt pre-check), series paper_live 404 for sets with series_id but no ser
+- `scoring_iso25.py` TEST-ONLY Phase 25 scoring proof (REQ-229..236, JRN-207..214) on a disposable DB (storage + AI mocked, no network). A 180-question NEET UG paper (45 Physics, Ch
+- `screens316.py` TEST-ONLY iteration 316: JEELIVE screen atlas for the NEET Life guide. Every page and the main clicks, phone (390, x2) + laptop (1440), against the preview fron
+- `section_preview_iso175.py` TEST-ONLY iteration 175: shareable section preview link (owner create/rotate/revoke + public read-only preview). Isolated disposable DB via iso_harness_book170 
+- `sections_neet_iso22.py` TEST-ONLY Phase 22 (REQ-205..212, JRN-183..188/190): NEET UG section defaults. A disposable DB (storage + AI mocked, no network). Wording (no shift / session), 
+- `seed_ui_journey.py` Seed/cleanup synthetic TEST_JR_ fixtures for UI testing of My Tests/Results meters/Report priorities. Usage: python seed_ui_journey.py seed | cleanup (state sav
+- `seed_ui_real_attempts.py` Create 3 REAL start/answer/submit JEE full-mock attempts on synthetic TEST_JR_ restricted sets (UI fixture). Run after seed_ui_journey.py seed; cleaned up by se
+- `seo_admin_cards_walk.py` TEST-ONLY walk (7 Dec 2026), SEO Phase 1 pockets 9 + 10 on Super Admin home: the IndexNow line ("Abhi bhejo") inside the Google-pages card and the "Search se st
+- `seo_indexnow_api.py` TEST-ONLY (7 Dec 2026) SEO Phase 1 pocket 9: IndexNow (tejas/seo_indexnow.py). Isolated DB (iso_harness_book170), a TEST owner and reviewer; the outside world i
+- `seo_pyq_api.py` TEST-ONLY (6 Dec 2026) SEO Phase 1 pocket 2: /api/public/pyq*, /api/admin/seo. Isolated DB (iso_harness_book170): two real PYQ papers copied read-only from the 
+- `seo_pyq_bridge.py` TEST-ONLY bridge (6 Dec 2026), SEO Phase 1 pocket 3: the real app on 127.0.0.1:$BRIDGE_PORT bound to a disposable test DB with two real PYQ papers (copied read-
+- `seo_pyq_chapter_check.py` TEST-ONLY check (7 Dec 2026), SEO Phase 1 pocket 7: chapter-wise PYQ pages. Fixture tests/seo_pyq_bridge.py: Maths 'TEST Chapter A' has 4 public questions (q1 q
+- `seo_pyq_invite_walk.py` TEST-ONLY walk (7 Dec 2026), SEO Phase 1 pocket 6c: after 3 tries in one browser a signed-out student gets one quiet sign-up card under the answer (no wall, no 
+- `seo_pyq_pdf_walk.py` TEST-ONLY walk (7 Dec 2026), SEO Phase 1 pocket 11: "Save as PDF" on a PYQ paper page. Signed out it is a link to the free sign-in (next = the paper page); sign
+- `seo_pyq_stats_check.py` TEST-ONLY check (7 Dec 2026), SEO Phase 1 pocket 6b: the JEELIVE students line on PYQ question pages. Needs tests/seo_pyq_bridge.py (its TEST attempts: q1 32% o
+- `seo_pyq_try_walk.py` TEST-ONLY walk (6 Dec 2026), SEO Phase 1 pocket 6 "Try It Free": on the built PYQ question pages (same-origin test server /root/p2/pyq_static.py -> tests/seo_py
+- `seo_static_t1_332.py` TEST-ONLY iteration 332 (T1): static HTML SEO guard. Serves /app/frontend/build on a local port with python http.server and loads pages in a browser with /stati
+- `seo_students_api.py` TEST-ONLY (7 Dec 2026) SEO Phase 1 pocket 10: GET /api/admin/seo/search-students. Isolated DB (iso_harness_book170): scripted student profiles with the signup_s
+- `seo_trust_check.py` TEST-ONLY check (7 Dec 2026), SEO Phase 1 pocket 8: the page /how-we-check and, under every PYQ solution, "Report a mistake" (an email to the Contact page's add
+- `series_board_iso272.py` TEST-ONLY iteration 272 (Phase 1, charan 2): the whole-series leaderboard, the owner's test account, the speed of an analysis and the series' three confirmation
+- `series_bridge272.py` TEST-ONLY iteration 272 browser bridge (charan 2): the real app on 127.0.0.1:8792 bound to an isolated test DB with tests/levels_iso271.py build() and the All I
+- `series_dates_iso187.py` TEST-ONLY iteration 187: JEE series 9 Dec 2026 - 27 Jan 2027 (50 days), one-time date migration, owner early access (JEE + custom series), exam catalog series_p
+- `series_hub_bridge227.py` TEST-ONLY iteration 227 browser bridge for the All India series hub (app look, marks on day buttons, day analysis). Real app on 127.0.0.1:8775 bound to a dispos
+- `series_insights_bridge228.py` TEST-ONLY iteration 228 bridge for the All India 'saare din ek saath' insights + day result buttons. Real app on 127.0.0.1:8777 bound to a disposable isolated D
+- `series_neet_iso30.py` TEST-ONLY Phase 30 (REQ-269..276, JRN-246..252): the All India series constant on NeetLive, on a disposable DB with a fixed clock (31 Jan 2027 while the owner g
+- `shift_adv_t1_279.py` TEST-ONLY T1 adversarial checks for charan 9 (2027 Jan Attempt): level sheet edge cases, list cache freshness, rank without test accounts, an attempt that keeps
+- `shift_bridge279.py` TEST-ONLY iteration 279 browser bridge (Phase 3, charan 9): the real app on 127.0.0.1:8799 bound to an isolated test DB with two Live 2027 Jan Attempt papers (T
+- `shift_iso279.py` TEST-ONLY iteration 279 (Phase 3, charan 9): 2027 Jan Attempt for the app. Kind 'shift', time by the ratio, GET /api/shift-papers (anon + signed in, first attem
+- `signin_bridge.py` TEST-ONLY browser bridge (6 Dec 2026): sign-out landing + the homepage sign-in pop-up. The real app on 127.0.0.1:$BRIDGE_PORT bound to a disposable test DB: the
+- `signin_walk_kit.py` TEST-ONLY parts shared by ui_signout_home.py and ui_signin_pop.py (6 Dec 2026): the devices, a browser whose /api goes to the disposable tests/signin_bridge.py 
+- `six_bridge276.py` TEST-ONLY iteration 276 browser bridge (Phase 2, charan 6): the real app on 127.0.0.1:8796 bound to an isolated test DB seeded by tests/levels_iso271.py build()
+- `sol_bridge328.py` TEST-ONLY iteration 328 browser bridge: the real app on 127.0.0.1:8806 bound to an isolated test DB with a machine-cut High Chance Physics book (every question 
+- `sol_pdf_p3.py` TEST-ONLY plan Phase 3 (4 Dec): "Solution dekha" in the analysis and its PDF. Isolated test DB (kept), storage in memory, no AI. Paper A: Q1 and Q3 solutions op
+- `solution326.py` TEST-ONLY iteration 326 (Phase 6): the Solution button during a JEE Main paper, server side, end to end. Isolated test DB (kept), storage in memory, no AI. Pape
+- `solution_adv_t1_328.py` TEST-ONLY (testing agent, iteration 328): adversarial checks of the Solution doors - races between two opens, open vs answer save, request-key reuse, unknown qu
+- `solution_head300.py` TEST-ONLY: 'Solution N' headings on replaced solution pages (revised AITS book, Mock 1 Q55 on page 135). Pure function checks, no database. Run: cd /app/backend
+- `solution_reread_iso300.py` TEST-ONLY iteration 300: 'Solution N' headed solution pages (revised AITS Mock 1 Q55 on page 135) and the owner's "Dobara padho". A book read by the earlier rea
+- `source_hidden248.py` TEST-ONLY iteration 248 (pocket H1): where a question was printed from ('Source: AITS Mock 06 / Q65') is the Super Admin's, never the student's. Chapter 8 of th
+- `source_repaint250.py` TEST-ONLY iteration 250 (pocket S1b): pictures saved BEFORE the printed address ('Source: AITS Mock 06 / Q65') was hidden still show it. "Line hatao" cuts them 
+- `source_repaint_full251.py` TEST-ONLY iteration 251 (pocket S1b at full size): the owner's whole chapter-wise Chemistry book (24 chapters, 1,250 questions) through the real app (upload -> 
+- `speed_same211.py` TEST-ONLY iteration 211: the faster PDF reading (letters only, page read once) must give exactly what the old reading gave. Compares the page reader's input (te
+- `step_guard233.py` TEST-ONLY iteration 233, packet B: a PDF step that goes silent is let go and the PDF lane carries on. The app's own routes and the real book worker; Supabase fa
+- `storage_badge236.py` TEST-ONLY iteration 236, packet D (the storage badge that tells the truth). The app's own routes and storage code, Supabase faked at the wire (tests/fake_supaba
+- `storage_badge_edge237.py` TEST-ONLY iteration 237, packet D edges not already covered by storage_badge236.py. Edges tested here, all in-process, isolated DB, fake Supabase (fake_supabase
+- `storage_badge_real236.py` TEST-ONLY packet D on the REAL Supabase, preview bucket only. No app data, no database. The app's own storage checks run for real: the small check (a new file n
+- `storage_before229.py` TEST-ONLY iteration 229: the stand-in Supabase shows the live fault with the storage code that was live on 24 Nov (taken from git, commit before the Pocket 1 wo
+- `storage_big229.py` TEST-ONLY iteration 229, Pocket 1: the big-file route (an original PDF over 6 MB). The fake answers the way real Supabase was seen to answer (tests/fake_supabas
+- `storage_book229.py` TEST-ONLY iteration 229, Pocket 1 end to end: the app's own upload routes and the real book worker, Supabase faked at the wire (tests/fake_supabase229.py answer
+- `storage_delete_real234.py` TEST-ONLY packet C on the REAL Supabase, preview bucket only. No app data, no database. A folder shaped exactly like one upload's own folder (jeelive/books/<a f
+- `storage_dual216.py` TEST-ONLY iteration 216 (policy updated in 224): Supabase only for new files. When Supabase cannot take a file the write waits (StorageWaiting) and NOTHING goes
+- `storage_edge230.py` TEST-ONLY iteration 230, Pocket 1 edge-case hunt: new scenarios NOT covered by storage_big229/before229/book229. Extends FakeSupabase only by adding knobs or th
+- `storage_fail215.py` TEST-ONLY iteration 215: storage failures never sink a whole book, and the same PDF chosen again after a failure carries on. Disposable DB, storage mocked (iso 
+- `storage_health_api_qa216.py` 
+- `storage_move225.py` TEST-ONLY iteration 225: old Emergent files are copied into Supabase with the SAME bytes, so a phone sees the same ETag and asset_revision (nothing downloaded a
+- `storage_move_edge225.py` TEST-ONLY (testing agent, iteration 218): edge cases for tejas/storage_move.py. 1) more than BATCH import docs with an un-copyable source must not hide later go
+- `storage_move_fix226.py` TEST-ONLY (testing agent, iteration 219): retest of storage_move fixes C/D/E/F. C) lease_until renewed before every file and on progress callbacks D) switch req
+- `storage_nocallback234.py` TEST-ONLY iteration 234 (code-review finding, medium): a big file sent by a caller that keeps no place between tries (chapter book, Studio import, report PDF). 
+- `storage_read530.py` TEST-ONLY (7 Dec 2026) Super Admin Mock 5 / Mock 7 on live: "Supabase file unavailable (530|403). Retry later." held a whole mock in "Fix karna hai" with nothin
+- `storage_read530_adv.py` TEST-ONLY (T1, 7 Dec 2026) adversarial cases for the Mock 5 / Mock 7 storage-read fix (storage_read530.py's harness). A. sb_get classification at the wire: 520/
+- `storage_real229.py` TEST-ONLY Pocket 1 on the REAL Supabase, preview bucket only, TEST_p229/ paths only (removed afterwards). Changes no app data. Run: cd /app/backend && python te
+- `storage_real_qa216.py` 
+- `storage_retry_bridge530.py` TEST-ONLY (T1, 7 Dec 2026) browser bridge for the Fix page storage-retry box: the real app on 127.0.0.1:$BRIDGE_PORT bound to a disposable isolated DB, Supabase
+- `storage_stuck231.py` TEST-ONLY iteration 231, Pocket 2: one file's fault stays with that file. The app's own routes and the real book worker, Supabase faked at the wire (tests/fake_
+- `storage_stuck_bridge231.py` TEST-ONLY iteration 231 browser bridge (Pocket 2): the real app on 127.0.0.1:8775 bound to a disposable isolated DB, Supabase faked at the wire. An upload whose
+- `storage_stuck_edge232.py` TEST-ONLY iteration 232, Pocket 2 edge hunt: cases NOT covered by tests/storage_stuck231.py. Subclasses tests/fake_supabase231.py's Picky without changing its b
+- `storage_stuck_real231.py` TEST-ONLY Pocket 2 on the REAL Supabase, preview bucket only, TEST_p231/ paths only (removed afterwards). Changes no app data. Real Supabase cannot be made to r
+- `storage_wait224.py` TEST-ONLY iteration 224: Supabase away = the book WAITS (never Emergent), shows its place, and carries on from there when Supabase is back. Disposable DB (iso h
+- `storage_wait_api_qa224.py` TEST-ONLY iteration 224 QA: storage health/retry/machine APIs on the isolated bridge (127.0.0.1:8774). Supabase must be DOWN (flag file present). Run: cd /app/b
+- `storage_wait_bridge224.py` TEST-ONLY iteration 224 browser bridge: the real app on 127.0.0.1:8774 bound to a disposable isolated DB, Supabase faked in memory. Supabase is DOWN while /tmp/
+- `structure_bridge173.py` TEST-ONLY iteration 173 browser bridge: real app on 127.0.0.1:8773 bound to a disposable isolated DB (storage/AI mocked). Seeds built-in structure + TEST_ fixtu
+- `structure_imports_iso174.py` TEST-ONLY iteration 174: destination-first paper/Excel import, chapter-book destination, book scheduled view, legacy publish. Isolated disposable DB via iso_har
+- `structure_iso173.py` TEST-ONLY iteration 173: organised Super Admin structure (exams -> sections -> tests) + book destination/publish_ready. Isolated disposable DB via iso_harness_b
+- `supabase_probe229.py` TEST-ONLY Pocket 0 probe: what the REAL Supabase (preview bucket only) answers when a big file goes to the same path twice, and when the answer to the last piec
+- `supabase_remedy229.py` 
+- `syllabus_iso27.py` TEST-ONLY Phase 27 (REQ-245..252, JRN-223..230): the NEET UG syllabus pack + Level aur Tags for NEET, on a disposable DB (storage + AI mocked). Counts 29 / 21 /
+- `sync_pack305.py` TEST-ONLY iteration 305: makes the app sync pack's generated parts in /app/handoff/website_to_app/ — five Excel templates (header row from the website's own col
+- `t1_c11_adversarial_iso292.py` TEST-ONLY T1 adversarial suite for charan 11 (iteration 292): edge cases of my-days, CEO signups, Misfire kind filters/waiting and the Rank X relay. Same harnes
+- `t1_crumbs_probe.py` TEST-ONLY (T1): measure breadcrumb vs sticky header on iPhone 390 for PYQ pages and the existing hub (fresh load, scrollY=0).
+- `t1_hc_neet_p29_384.py` TEST-ONLY T1 iteration 384 (Phase 29, JRN-239..244): independent NEET-mode probes of High Chance units on a disposable DB (dropped). - pure: alias / near-match 
+- `t1_mcq_iso26.py` TEST-ONLY T1 iteration 381 (Phase 26 adversarial): Excel import key rule (A, D, E, 5, empty, numerical row), paste edge keys (lowercase b, 1), PUT MCQ with key 
+- `t1_noai_results_bridge.py` TEST-ONLY (T1, 8 Dec 2026): no-"AI"-word check of the Results solutions. Like tests/signin_bridge.py (disposable tejas_isolated_* DB, TEST students PIN 8261) pl
+- `t1_owner_card.py` TEST-ONLY (T1): owner card on Super Admin home (TEST owner of the bridge DB): master toggle flips, public API follows, held list, both On at the end.
+- `t1_p10_checks.py` TEST-ONLY Phase 10 (T1): health, owner openapi counts, JRN-108 old-staff-login refusal (one wrong password for the current email), old_secrets folder gone, isol
+- `t1_p10_preview_net.py` TEST-ONLY Phase 10 (T1): own quick preview browser check with request log. 390 px signed-out landing + /login; 1440 px staff sign-in via /owner-login form → /su
+- `t1_p10_switches.py` TEST-ONLY Phase 10 (T1): read every readable switch in SWITCH_LEDGER with the owner session (GET only). Prints values only.
+- `t1_p11_checks.py` TEST-ONLY Phase 11 (T1): preview brand checks (logo src/alt per theme, sideways scroll, footer, title, service worker), owner-login -> super-admin logo, owner o
+- `t1_p25_engine_speed.py` TEST-ONLY: engine cost of score() for a 180-question NEET paper (check_policies overhead). No DB.
+- `t1_p25_public_probe.py` TEST-ONLY T1 Phase 25 public probe (read-only + held routes): openapi route count, hold 503 on the running server, health speed. Run: cd /app/backend && python 
+- `t1_p9_live_crons.py` TEST-ONLY Phase 9 live preview checks (JRN-92 Q-25 ack timing, JRN-93 401, JRN-96 key files, JRN-97 IndexNow skipped). Prints statuses only, never secrets.
+- `t1_p9_preview_api_cleanup.py` TEST-ONLY Phase 9: health, owner openapi counts, then delete only the TEST-t1-* cron receipts this run created (by exact ids). Prints statuses only.
+- `t1_preview_readonly.py` TEST-ONLY (T1): read-only preview check (switches Off there): PYQ question address shows 'not here' + noindex; the hub still draws.
+- `t1_pyq_walk_adv.py` TEST-ONLY (T1, Dec 2026): adversarial browser checks of the built JEE Main PYQ pages on the same-origin test server. Run: PLAYWRIGHT_BROWSERS_PATH=/pw-browsers 
+- `t1_routecount_p23.py` TEST-ONLY T1: count API paths / operations on the built app (isolated harness), drop its DB.
+- `t1_scoring_iso25.py` TEST-ONLY T1 independent Phase 25 NEET scoring proof (JRN-207..214) on a disposable DB (storage + AI mocked, no network). Different angles from scoring_iso25.py
+- `t1_seo_p11_pdf.py` TEST-ONLY T1 (iteration 340): the real Chrome print-to-PDF of a PYQ paper after the free sign-in, read back with PyMuPDF. Run: PLAYWRIGHT_BROWSERS_PATH=/pw-brow
+- `t1_seo_p11_walk.py` TEST-ONLY T1 (iteration 340): independent adversarial browser walk for SEO pockets 8/9/10/11 on the fixture build (bridge + same-origin static server from tests
+- `t1_seo_p9_p10_adv.py` TEST-ONLY T1 (iteration 340, Dec 2026): independent adversarial checks for SEO Phase 1 pockets 9 (IndexNow cron + owner endpoints) and 10 (search-students count
+- `t1_seo_pyq_adversarial.py` TEST-ONLY (T1, Dec 2026): adversarial HTTP checks of /api/public/pyq*, /api/media/pyq*, /api/admin/seo against the running SEO bridge (tests/seo_pyq_bridge.py, 
+- `t1_seo_pyq_build_check.py` TEST-ONLY (T1, Dec 2026): checks a production-like build (copy) for the JEE Main PYQ Google pages. Run: python tests/t1_seo_pyq_build_check.py /root/p2/rffe/bui
+- `t1_ui_c11_ext292.py` TEST-ONLY T1 extension of the charan-11 UI walk (iteration 292) on c11_bridge291 (127.0.0.1:8801): Rank X details per exam, bad marks, exam switch, handover, Co
+- `t1_ui_glint292.py` TEST-ONLY T1 (iteration 292): confirm the 'rk-profile-glint' overflow flag on mobile Cut off is decorative (clipped by an overflow:hidden parent).
+- `t1_ui_misfire_wait292.py` TEST-ONLY T1 (iteration 292): Misfire 'intezaar' line on the c11 bridge. Inserts ONE queued attempt into the bridge's throw-away tejas_isolated_* DB for the bri
+- `t1_ui_noai_mission.py` 
+- `t1_ui_noai_public.py` TEST-ONLY (T1, 8 Dec 2026): public pages signed out (expected new words, no "AI" word, raw prerendered HTML too, layout at 340/390/1280), signed-in student page
+- `t1_ui_noai_results.py` TEST-ONLY (T1, 8 Dec 2026): Results page solutions say "Auto-generated", never "AI", on laptop / 390 px / 340 px, no clipped text. Needs tests/t1_noai_results_b
+- `t200_all312.py` TEST-ONLY iteration 312: Score 200 "sab ek saath" bar on the real Bloodline PDF: crop check Pass for all (only mocks whose only wait is the crop check; a held i
+- `t200_all312_qa.py` TEST-ONLY iteration 312 QA add-on: staff (reviewer) refused on the 3 "sab ek saath" routes, Live audit rows, racing taps (two crop-pass-all at once, two all/liv
+- `t200_bridge306.py` TEST-ONLY iteration 306 browser bridge (Score 200): the real app on 127.0.0.1:8806 bound to a disposable isolated DB; storage in memory; no AI. Runs the real Bl
+- `t200_dna307.py` TEST-ONLY iteration 307: the real release pair on an isolated DB (dropped afterwards). Bloodline = PDF + Bloodline_Final_DNA.xlsx, Wing Fire = PDF + Wing_Fire_S
+- `t200_fill1e.py` TEST-ONLY (4 Dec): Score 200 type / skill for a bank applied before the tags door. Live (deployer read, 4 Dec) has 1,800 items a series with primary chapter / t
+- `t200_iso306.py` TEST-ONLY iteration 306: Score 200 (Bloodline) end to end on the real supplied PDF: chunked upload, dry run report, Lagao, crop job, crop-check gate, Live, stud
+- `t200_limit_p3.py` TEST-ONLY plan Phase 3 (4 Dec): Score 200 upload size rule = the main upload machine's (100 MB), refused at the start with its sentence. Before: up to 120 MB wa
+- `t200_machine308.py` TEST-ONLY iteration 308: the main machine's second cut for Score 200 (t200_machine). No database. A real Bloodline page agrees; a cut that leaves part of the qu
+- `t200_mem_p3.py` TEST-ONLY plan Phase 3 (4 Dec): peak memory of the Score 200 dry run's reading steps (in the server process) on one PDF. No DB, no AI. Run: /usr/bin/time -v pyt
+- `t200_tags310.py` TEST-ONLY iteration 310 (pocket 4): Score 200 tags on the tags door, on an isolated DB (dropped afterwards). Bloodline = PDF + Bloodline_Final_DNA.xlsx, Wing Fi
+- `t200_wf_iso306.py` TEST-ONLY iteration 306b: Score 200 Wing Fire on the real supplied PDF + source text: dry run report (every release check), Lagao, crop job, crop check, Live, a
+- `tags_bridge304.py` TEST-ONLY iteration 304 browser bridge: the real app on 127.0.0.1:8804 bound to an isolated test DB with tags_made_iso304's world (levels_iso271's Student Choic
+- `tags_made_adv_t1_304.py` TEST-ONLY iteration 304 (testing agent T1, adversarial): the tags door for made papers on edges the main suite does not walk. Isolated DB through the same harne
+- `tags_made_iso304.py` TEST-ONLY iteration 304: the tags door for papers students make (Student Choice, Misfire Mock, High chance) and the paper's highlight cards (from published Matc
+- `test_additional_verification.py` Additional verification tests for PDF reports and specific attempt access.
+- `test_ai_pause.py` Regression: automatic AI solving is paused (iteration 96). Synthetic/unit tests run in-process against real MongoDB using TEST_ fixtures (cleaned up) with the L
+- `test_ai_tags_review.py` 
+- `test_app_connect_iter202.py` 
+- `test_app_connect_iter203.py` 
+- `test_bitsat_mock_expiry.py` 
+- `test_bitsat_mocks.py` 
+- `test_ceo_dashboard228.py` 
+- `test_draft_preview_bridge213.py` 
+- `test_dup_cache211.py` TEST-ONLY (iteration 211): duplicate cache staleness retest on master bridge 8770 (disposable DB). Needs: TEST_dup_a mock Live (set) + TEST_dup_b waiting mock i
+- `test_duplicates_unit217.py` TEST-ONLY (iteration 217): pure unit checks of tejas.duplicates fingerprint/matches. Run: cd /app/backend && python -m pytest tests/test_duplicates_unit217.py -
+- `test_guides_parse_t1.py` TEST-ONLY (T1, 5 Dec): pure unit checks of tejas/guides.py parse()/safe_href()/inline() - no DB call is made (DB_NAME is pointed at a never-used tejas_isolated_
+- `test_hc_whole_review_t1_323.py` 
+- `test_integrity176_isolated.py` TEST-ONLY iteration 176: race-condition + integrity-repair regression suite against the REAL ASGI app and REAL cookie auth in a disposable isolated DB (dropped 
+- `test_iter103_regressions.py` Iteration 103 regressions: (1) legacy completed attempt lacking receipt -> results 202 not 500, (2) discovery catalogue returns batched per-user `saved` flags, 
+- `test_iter105_live_series_isolated.py` Iteration 105: All India JEE live series + historical rank (TEST-ONLY ISOLATED, dedicated test DB). Run: cd /app/backend && python -m pytest tests/test_iter105_
+- `test_iter106_private_import_series_isolated.py` Iteration 106: hidden private-import -> All India JEE series publication path (TEST-ONLY ISOLATED). Run: cd /app/backend && python -m pytest tests/test_iter106_
+- `test_iter109_series_streak_isolated.py` Iteration 109: Personal 62-day live-series streak (TEST-ONLY ISOLATED, dedicated test DB). Run: cd /app/backend && python -m pytest tests/test_iter109_series_st
+- `test_iter113_bitsat_branches_isolated.py` Iteration 113: BITSAT branch matches + historical-rank BITSAT delegation (TEST-ONLY ISOLATED DB). Run: cd /app/backend && python -m pytest tests/test_iter113_bi
+- `test_iter116_jee_attempt_flow_isolated.py` Iteration 116: ISOLATED end-to-end JEE chapter attempt flow against the TEST-ONLY bridge (iso_bridge_jee_iter116.py, port 8765). Bridge DB = tejas_isolated_iter
+- `test_iter116_jee_chapters_readonly.py` Iteration 116: READ-ONLY post-publication verification of the 78 JEE Main chapter sets on the REAL customer DB. No writes: only find/count/aggregate. The actual
+- `test_iter118_auth_cors_isolated.py` TEST-ONLY iteration 118: CORS + unsafe-write origin fence + REAL auth integration on an ISOLATED DB via in-process ASGI. Run (env only in the subprocess; .env u
+- `test_iter118_misconfig_repro.py` TEST-ONLY iteration 118: reproduce the original production misconfiguration (FRONTEND_URL=https://www.jeelive.ai, CORS_ORIGINS='*') in-process on an ISOLATED DB
+- `test_iter118_origins_unit.py` TEST-ONLY iteration 118: pure unit tests for tejas/origins.py (no DB, no network).
+- `test_iter119_denied_headers.py` TEST-ONLY iteration 119: denied-origin 403 now carries security headers + matching request id (isolated ASGI, real auth). Run: cd /app/backend/tests && FRONTEND
+- `test_iter121_jee_transfer_isolated.py` TEST-ONLY iteration 121: owner-only verified JEE transfer importer (tejas/jee_transfer.py) on an ISOLATED DB. - DB: iso_harness rebinds every tejas Motor handle
+- `test_iter122_jee_transfer_isolated.py` TEST-ONLY iteration 122 (based on 121 + bounded PDF-verifier slot, explicit wrong-owner 409, malformed legacy id 409): owner-only verified JEE transfer importer
+- `test_iter123_driver_isolated.py` TEST-ONLY iteration 123: operational driver tools/run_jee_transfer.py exercised with a FAKE requests.Session. NEVER contacts live/preview. Non-auth calls are fo
+- `test_iter123_jee_lock_guard_isolated.py` TEST-ONLY iteration 122 (based on 121 + bounded PDF-verifier slot, explicit wrong-owner 409, malformed legacy id 409): owner-only verified JEE transfer importer
+- `test_iter134_canonical_faults_isolated.py` TEST-ONLY iteration 134: isolated fault reproduction + small canonical baseline (INITIAL AUDIT, no app code changed). - DB: iso_harness_iter134 rebinds ALL teja
+- `test_iter135_canonical_regression_isolated.py` TEST-ONLY iteration 135: REGRESSION of iter134 faults after fixes (xfail removed; invariants unchanged). - DB: iso_harness_iter134 rebinds ALL tejas/server Moto
+- `test_iter135_hardening_isolated.py` TEST-ONLY iteration 135: new hardening features (status header, packs fail-closed, assets, ledger, admission, jobs/cron, index plans, capacity/contracts). Isola
+- `test_iter136_db_clock_release_isolated.py` TEST-ONLY iteration 136: DB-clock embargo/label gates across satellite APIs, jobs $literal, FIFO index, outbox starvation, cron envelope, score_version/legacy a
+- `test_iter137_db_window_matrix_isolated.py` TEST-ONLY iteration 137: DB-clock start/list window matrix + expiry date + start-key resume + cron auth-first. Isolated DB via iso_harness_iter134 (all Motor ha
+- `test_iter139_pyq_isolated.py` TEST-ONLY iteration 139: JEE Main date-wise PYQ bundle/import/catalogue/attempt/results/crop. Isolated DB via iso_harness_iter134 (all Motor handles rebound, no
+- `test_iter140_reviewed_large_pages.py` TEST-ONLY iteration 140: reviewed large-page policy guards (validate_pdf / crop_png / render_crop). No DB, no network. Storage GET boundary is monkeypatched to 
+- `test_iter141_preflight_api_isolated.py` TEST-ONLY iteration 141: API-level PYQ preflight batch validation in the isolated DB (tejas_isolated_iter134). Reuses iter139 harness (storage GET -> original l
+- `test_iter141_preflight_perf.py` TEST-ONLY iteration 141: PYQ preflight performance + guard cases for derivatives.validate_source_crops. No DB, no network. Storage GET boundary monkeypatched to
+- `test_iter144_student_reset.py` Iteration 144 TEST-ONLY: backend/tools/reset_student_data.py prepare/apply against dedicated isolated DBs (tejas_isolated_reset144 / shadow tejas_isolated_resto
+- `test_iter145_load.py` TEST-ONLY iteration 145: bounded load + logic + speed exercise against the REAL ASGI app (AdmissionGate and all middleware) in the EXCLUSIVE isolated DB tejas_i
+- `test_iter154_pin_auth_isolated.py` TEST-ONLY iteration 154: REAL student PIN signup/login/change + owner student directory + staff regression. Real HTTP boundary (httpx ASGITransport over the rea
+- `test_iter154_pyq_bridge.py` TEST-ONLY iteration 154: PYQ catalogue regression via REAL auth over the isolated bridge (iso_bridge_iter154.py, port 8792). Requires the bridge running. Real s
+- `test_iter155_pin_retest_isolated.py` TEST-ONLY iteration 155: narrow retest of iteration-154 PIN bugs + ISOLATED two-cookie PYQ attempt proof. REAL FastAPI app over httpx ASGITransport (explicit cl
+- `test_iter156_pin_hour_budget_isolated.py` TEST-ONLY iteration 156: hourly failed-PIN budget + IP-before-account ordering + fail-closed limiter. REAL FastAPI app over httpx ASGITransport with explicit cl
+- `test_iter161_owner_pin_reset_isolated.py` TEST-ONLY iteration 161: owner-only student PIN reset POST /api/auth/owner/student-pin-reset. REAL FastAPI app over httpx ASGITransport, REAL JWT cookies/sessio
+- `test_iter162_owner_pin_phone_ascii.py` TEST-ONLY iteration 162: OwnerPinResetPayload ASCII-only phone pattern (non-ASCII digits -> 422, no mutation, no secret echo) + ASCII 0/91/+91/space formats and
+- `test_iter164_pixel_fidelity.py` TEST-ONLY iteration 164: pixel fidelity of the new renderer (grayscale-when-identical + DisplayList validation) vs an ISOLATED copy of the pre-change renderer f
+- `test_iter164_source_cache.py` TEST-ONLY iteration 164: tejas_storage source-cache singleflight / byte-bound eviction / PUT invalidation. Storage boundary (tejas_storage.request) is MOCKED in
+- `test_iter166_wholepage_validation.py` TEST-ONLY iteration 166: whole-page low-res validation (tejas_core.validate_crop_pages) correctness + fail-closed. No DB, no network. Storage GET monkeypatched 
+- `test_iter177_t1_isolated.py` TEST-ONLY iteration 177 (T1 testing agent): independent gap regression for the scale/integrity change against the REAL ASGI app + REAL cookie auth in a disposab
+- `test_iter178_t1_window_isolated.py` TEST-ONLY iteration 178 (T1): extra edge cases for the 15-minute live start window + instant score. REAL ASGI app + REAL cookie auth in a disposable isolated DB
+- `test_manual_solve_reports.py` Regression (iteration 98): explicit owner manual Solve + student 'Report as wrong'. In-process tests use isolated TEST_MS_ fixtures with a MOCK model boundary a
+- `test_matched_ladder_t1.py` 
+- `test_misfire_dups217.py` TEST-ONLY (iteration 217): API regression for Misfire (student bridge 8773), duplicates + set detail pre-warm (master bridge 8770). Bridges are disposable isola
+- `test_my_tests_journey.py` Iteration 102: journey (full-mock progress), historical-rank evidence gate, My Tests tabs, bookmarks, side-by-side comparison and question-report priorities. Sy
+- `test_my_tests_kinds_t1_333.py` TEST-ONLY (T1, iteration 333): GET /api/my/tests kind_counts + kind=score200, against an ISOLATED bridge only (tests/analysis_bridge196.py held by runners/t1_33
+- `test_p16_import_order.py` TEST-ONLY (NeetLive Phase 16, REQ-169 / JRN-148): app-theme.css must be imported after every older sheet that declares the same :root tokens (App.css, exam-ligh
+- `test_p18_chart_hex.py` NeetLive Phase 18 guard (REQ-182, JRN-163): chart components never carry a raw hex for a subject colour, and JS reads colours only through lib/colours.js. Run: 
+- `test_p18_palette.py` NeetLive Phase 18 (REQ-180 / REQ-181): backend picture makers read brand_palette (MACHINE) with the LOCAL NeetLive values. Run: cd /app/backend && python -m pyt
+- `test_p20_brand_page.py` 
+- `test_p20_brand_retest.py` 
+- `test_p27_syllabus_public.py` Phase 27 (JRN-223..230) public-URL checks: NEET syllabus pack + Level aur Tags. Read-only on real data (no PUT on real tests).
+- `test_p28_chapter_time_public.py` Phase 28 (JRN-231..238) public-URL checks: chapter time rates P 1.4 / C 1.0 / B 0.8 / Z 0.8 everywhere. The owner rate change (JRN-235) sets Physics 1.5 and ALW
+- `test_p5_config_failclosed_isolated.py` TEST-ONLY NeetLive Phase 5: fail-closed configuration on an ISOLATED DB (in-process ASGI, real auth). REQ-61 required name missing/empty -> start refused with o
+- `test_p5_preview_journeys.py` TEST-ONLY NeetLive Phase 5 preview journeys (public URL): JRN-49 staff login new/old, JRN-51 TEST student signup, JRN-56 cron secret, route contract (openapi 48
+- `test_p6_hosts_isolated.py` TEST-ONLY NeetLive Phase 6: no JeeLive host in live code; addresses come from this site's own FRONTEND_URL or configuration (empty = off), on an ISOLATED DB. Ou
+- `test_p7_journey_isolated.py` TEST-ONLY NeetLive Phase 7 (REQ-90): every outside connection empty -> a full student journey on an ISOLATED DB: sign-up -> Home reads -> paper -> submit -> res
+- `test_p7_outside_isolated.py` TEST-ONLY NeetLive Phase 7: outside connections answer "not available" on an ISOLATED DB (in-process ASGI, real auth). REQ-79 empty app server -> 503 try-again 
+- `test_p7_preview_public.py` 
+- `test_p8_preview_api.py` 
+- `test_p8_storage_cache_isolated.py` TEST-ONLY NeetLive Phase 8: storage and cache separation (no network, no real storage; isolated by design). REQ-94 CACHE_PREFIX names the cache space (two prefi
+- `test_p9_crons_isolated.py` TEST-ONLY NeetLive Phase 9: crons and IndexNow on an ISOLATED DB (in-process ASGI, real auth, TEST secret, fake IndexNow). REQ-103 401 / no receipt; REQ-104 / Q
+- `test_pass309.py` TEST-ONLY iteration 309: test pass. The owner's test account takes an upcoming All India day as its own private copy. The real app in a disposable DB (storage m
+- `test_pass_marks310.py` TEST-ONLY iteration 310: the TEST copy's sign and that it is counted nowhere (pockets 1 and 2), same harness as tests/test_pass309.py. P1 the copy's paper, its 
+- `test_pass_t1_309.py` TEST-ONLY T1 extra checks for the test pass (iteration 309), same isolated harness as tests/test_pass309.py (disposable tejas_isolated_* DB). F owner mark/unmar
+- `test_phase4_evidence.py` 
+- `test_post_cleanup_verification.py` Post-cleanup verification tests for QA withdrawal, auth rate limiting, and edge cases. Tests are READ-ONLY and do not create new fixtures or modify existing dat
+- `test_result_analysis_ai.py` 
+- `test_series_insights228.py` 
+- `test_start_window177_isolated.py` TEST-ONLY iteration 177: live exam 15-minute start window + instant score, against the REAL ASGI app and REAL cookie auth in a disposable isolated DB (dropped a
+- `test_t1_seo_pyq_gate.py` TEST-ONLY (T1, Dec 2026): pure unit checks of tejas.seo_pyq.gate() and paper_of() (no DB read or write; DB_NAME is pointed at an unused name). Run: cd /app/back
+- `test_v5_faults.py` V5 Fault Injection Tests - NARROW backend-only fault tests with REAL failure injection. Tests actual crash scenarios, poison jobs, and replay protection using m
+- `theme_start_attempts198.py` 
+- `tp_bridge309.py` TEST-ONLY iteration 309 browser bridge (test pass): the real app on 127.0.0.1:8809 bound to a disposable isolated DB; storage in memory; no AI. Mock 06 of the o
+- `typed_bridge185.py` TEST-ONLY iteration 185 browser bridge: real app on 127.0.0.1:8770 with a disposable DB and fixtures for Master Live switch / Edit questions / typed options / s
+- `typed_delete_iso185.py` TEST-ONLY iteration 185: upload resume from Library, edit-all questions + typed missing options, series day Live/Off, Library permanent delete (score lines kept
+- `ui186_attempt.py` TEST-ONLY: start an active attempt on the bridge typed set for Player UI checks (bridge on 127.0.0.1:8770).
+- `ui193.py` TEST-ONLY iteration 193 UI check via local Playwright against the public preview frontend, with /api routed to the isolated bridge (tests/override_bridge193.py 
+- `ui194.py` TEST-ONLY iteration 194 UI check via local Playwright: public preview frontend, /api routed to the isolated bridge (tests/library_bridge194.py on 127.0.0.1:8772
+- `ui196.py` TEST-ONLY iteration 196 Analysis 2.0 screenshots via local Playwright: public preview frontend, /api routed to the isolated bridge (tests/analysis_bridge196.py)
+- `ui197_check.py` TEST-ONLY iteration 197 quick check: section nav + mode switch (functional URL updates) and Solutions filter jumping subjects. Needs tests/analysis_bridge196.py
+- `ui_abh1c5.py` TEST-ONLY pocket 1C.5 (4 Dec) browser walk on the isolated bridge (tests/abh_bridge1c5.py, 127.0.0.1:8807): Matched > Yaad shows the cost, finish date and Yaad'
+- `ui_account273.py` TEST-ONLY iteration 273 browser walk (charan 3): the public /delete-account page, Profile › "Account delete karo" with the PIN, and the owner's "Wapas lao" in S
+- `ui_admin_regress217.py` TEST-ONLY (iteration 217): Super Admin regression on master bridge: Master home/exam/type pages, storage badge, Try as student, Library. Run: python tests/ui_ad
+- `ui_af314.py` TEST-ONLY iteration 314 browser walk: App-first on Android (owner's plan, 2 Dec), preview frontend with /api routed to tests/af_bridge314.py. A signed-out Andro
+- `ui_af314_t1.py` TEST-ONLY T1 probe for iteration 315 App-first glimpse (owner correction: second pages -> any tap straight to Play Store, direct links straight to Play Store wi
+- `ui_analysis2_debug.py` 
+- `ui_analysis2_flows206.py` TEST-ONLY: Analysis 2.0 flows in a browser (toggles, 3 seekh, leaderboard search + Compare, empty filter, contrast, leftover English, sticky bar). Needs tests/a
+- `ui_analysis2_focused205.py` Focused UI checks for Analysis 2.0 that the walk script does not cover. Routes **/api/** to the bridge on 127.0.0.1:8773 with the hero/old/friend cookies. Print
+- `ui_analysis2_focused205b.py` Focused UI re-run with corrected selectors. Does not edit app code.
+- `ui_analysis2_focused205c.py` Leaderboard, comparative picker, solutions nav for Q11, old PDF page count.
+- `ui_analysis2_t1.py` TEST-ONLY Analysis 2.0 functional UI test (testing agent). Local Playwright, public preview frontend, /api routed to the isolated bridge (tests/analysis_bridge1
+- `ui_analysis2_t1_probe.py` TEST-ONLY follow-up probes (solutions filters per subject, downloads, personal-mode compare column).
+- `ui_analysis2_t1_probe2.py` TEST-ONLY probe 2: personal-mode stale compare column + compare payload privacy.
+- `ui_analysis2_walk204.py` 
+- `ui_arena_ios_live.py` TEST-ONLY, READ-ONLY (6 Dec 2026): the app's own browser Rapid Fire (LIVE, app side) opened in Safari's engine (WebKit) on iPhone 15, a new iPad and Mac Safari.
+- `ui_attempt264.py` TEST-ONLY iteration 264 UI walk: 2027 JEE Main Jan Attempt (pockets 1-3) on the preview frontend with /api routed to tests/attempt_bridge264.py. Signed out: the
+- `ui_badge236.py` TEST-ONLY iteration 236 browser walk (packet D): the storage badge's colour and reasons, its three lines, "Badi file ka test", the list of storage failures and 
+- `ui_bank_pub1208.py` TEST-ONLY browser walk (8 Dec 2026): Matched engine pockets 7–8 at 340px, 390px and a laptop. Preview frontend, /api routed to tests/signin_bridge.py (disposabl
+- `ui_bank_removed1208.py` TEST-ONLY browser walk (8 Dec 2026): Matched › Poora database › "Hataye hue" at 340px, 390px and a laptop. Preview frontend, /api routed to tests/signin_bridge.
+- `ui_batch_dups217.py` TEST-ONLY (iteration 217): multi-PDF upload (batch, failure + resend unsent only), duplicate red alert same section vs other section, Fix page alert, go Live wi
+- `ui_book_time244.py` TEST-ONLY iteration 244 UI walk: owner's Chapter Book page shows the per-chapter time range for a JEE Main book. Run: BRIDGE_OUT=/tmp/uibridge244b BRIDGE_PORT=8
+- `ui_bridge187.py` TEST-ONLY iteration 187 browser bridge (copy of 185 + owner early JEE paper on 2026-12-15): real app on 127.0.0.1:8770 with a disposable DB and fixtures for Mas
+- `ui_bridge188.py` TEST-ONLY iteration 188 browser bridge: real app on 127.0.0.1:8770 with a disposable DB. Fixtures: picture book-mock practice set, plain practice set, open seri
+- `ui_c11_291.py` TEST-ONLY iteration 291 UI walk (charan 11) on c11_bridge291 (127.0.0.1:8801): Rank X tools (JEE Advanced, WBJEE), Cut off's arrow / Compare / two PDF buttons, 
+- `ui_card_phase2_1209.py` TEST-ONLY browser walk (9 Dec 2026): Matched Phase 2 owner screens at 340px, 390px and a laptop. Preview frontend, /api routed to tests/signin_bridge.py (dispos
+- `ui_ceo228.py` 
+- `ui_changed278.py` TEST-ONLY iteration 278 browser walk (Phase 2, charan 8): "Badle hue sawaal" on Super Admin › JEE Main › All India Test Series (Jod). Desk: the panel (150 found
+- `ui_changed_adv_t1_278.py` TEST-ONLY (testing agent T1, Phase 2 QA) extra browser walk on the "Badle hue sawaal" panel (bridge tests/changed_bridge278.py, 127.0.0.1:8798). Desk 1920: no s
+- `ui_chapter275.py` TEST-ONLY iteration 275 browser walk (Phase 2, charan 5): the owner's "Tags students ko" switch and Class 11 / 12 list, and the student's analysis and Solutions
+- `ui_chapter_time244.py` TEST-ONLY iteration 244 UI walk: JEE Main chapter-wise time by the ratio, preview frontend with /api routed to tests/chapter_time_bridge244.py (127.0.0.1:8785).
+- `ui_choice229.py` TEST-ONLY iteration 229 UI walk for Student Choice via local Playwright against the preview frontend, /api routed to tests/choice_bridge229.py (127.0.0.1:8783).
+- `ui_choice_shuffle269.py` TEST-ONLY iteration 269 UI walk for Student Choice "Random sawaal" and Chapter Weightage via local Playwright against the preview frontend, /api routed to tests
+- `ui_choice_t1_232.py` TEST-ONLY (testing agent, iteration 232) extra UI walk for Student Choice on the iteration-229 bridge (127.0.0.1:8783): results rank tab notice, history badge, 
+- `ui_class_wait214.py` TEST-ONLY (iteration 214): Solutions class wait text uses '1 student' singular when one student finished. Run: python tests/ui_class_wait214.py
+- `ui_contact.py` TEST-ONLY browser walk (6 Dec 2026): the Contact page (/contact) and the footer's "Contact us" link. Laptop, desktop, Mac, iPad, iPhone (small too), Android pho
+- `ui_cut207.py` TEST-ONLY iteration 207 UI walk for PDF Engine 2.0 via local Playwright against the preview frontend, with /api routed to the isolated bridge (tests/cut_bridge2
+- `ui_cut210.py` TEST-ONLY iteration 210 UI walk for PDF Engine 2.0 (printed boxes first) via local Playwright against the preview frontend, with /api routed to the isolated bri
+- `ui_cut_autoadvance214.py` TEST-ONLY (iteration 214): CutTool draw-first auto-advance on the plain held fix tool (no save, no mutation): draw -> kiska hai -> Sawaal -> A armed; re-tap arm
+- `ui_dark_t1.py` TEST-ONLY (T1, 5 Dec): DARK theme pictures of the new pockets (JEE Main hub, AITS series, Misfire chapter sheet) at 390 px on tests/analysis_bridge196.py. Run: 
+- `ui_delete234.py` TEST-ONLY iteration 234 browser walk (packets B + C): the Delete button and its box, the "latke kadam" lines, the pending clean-up line. /api is routed to tests
+- `ui_dup_live217.py` TEST-ONLY (iteration 217): fix the held Q1 of a duplicate mock, then Go Live (duplicates are warning only) and watch publish progress. Run: python tests/ui_dup_
+- `ui_dup_new_upload211.py` TEST-ONLY (iteration 211 T1): red duplicate note shows right after a NEW upload finishes reading (no cache wait). Master bridge 8770. Run: python tests/ui_dup_n
+- `ui_exam_join1209.py` TEST-ONLY browser walk (9 Dec 2026): Matched Phase 3 at 340px, 390px and a laptop. Preview frontend, /api routed to tests/signin_bridge.py (disposable DB, TEST 
+- `ui_fixtures174.py` TEST-ONLY: writes paper PDFs + combined xlsx into /tmp/uibridge173 for the wizard browser regression (no DB access).
+- `ui_gate_share217.py` TEST-ONLY (iteration 217): mobile ShareGate opens result only after share (navigator.share stubbed). Run: python tests/ui_gate_share217.py
+- `ui_guides_g1.py` TEST-ONLY (5 Dec, JEE Guides) browser walk at 390 px and 1920 px; /api goes to tests/guides_bridge.py (disposable DB, one owner, two published TEST guides and o
+- `ui_hc277.py` TEST-ONLY iteration 277 browser walk (Phase 3, charan 7): High chance on the website. Owner: Super Admin › High chance (switches, list, order, take off / put ba
+- `ui_hc_chapters319.py` TEST-ONLY iteration 319 browser walk (High Chance 900, Phase 2): Super Admin › High chance. The chapter-wise switch (three states, Off first, back to Off), the 
+- `ui_hc_cw321.py` TEST-ONLY iteration 321 browser walk (High Chance 900, Phase 4): the student's chapter-wise screens on the isolated bridge. Switch Off -> nothing new on the Hig
+- `ui_hc_cw_t1_321.py` TEST-ONLY T1 iteration 321 exploration walk (High Chance 900, Phase 4 chapter-wise screens) on tests/hc_bridge_t1_321.py (Physics 80 in 20 chapters, Chemistry 8
+- `ui_hc_gaps320.py` TEST-ONLY iteration 320 browser walk (High Chance 900, Chapter gaps): Super Admin › High chance › Physics. The gaps card (summary, syllabus units needing questi
+- `ui_hc_label324.py` TEST-ONLY iteration 324 browser walk (new Phase 1 "Machine se kaato" + two buttons): Super Admin › High chance › Physics on the isolated bridge (tests/hc_bridge
+- `ui_hc_remove318.py` TEST-ONLY iteration 318 browser walk (High Chance 900, Phase 1): Super Admin › High chance, Physics. A small synthetic mock-wise PDF through the main machine, t
+- `ui_hc_t1_311.py` TEST-ONLY T1 iteration 311 browser walk (Pocket 6): Super Admin › High chance, Physics panel. Mock-wise toggle, a small synthetic PDF through 'PDF upload karo' 
+- `ui_hc_whole_t1_323.py` TEST-ONLY T1 iteration 323 browser walk (Phase 5A "poori PDF, AI se"): Super Admin › High chance › Physics on the isolated bridge (tests/hc_bridge277.py, stand-
+- `ui_header_orb.py` TEST-ONLY browser walk (6 Dec 2026): the header QUIZ orb. Desktop / laptop browsers (Chromium, any width from 768 px; Mac Safari): the header's Rapid Fire item 
+- `ui_ios_journeys.py` TEST-ONLY Safari-engine walk (6 Dec 2026): the website's main journeys on iPhone 15, iPhone SE, a new iPad and Mac Safari, in Playwright's WebKit (closest thing
+- `ui_jan_p9.py` TEST-ONLY plan12 phase 9 (4 Dec) browser walk on the isolated bridge (tests/abh_bridge1c5.py, 127.0.0.1:8807): Matched > January din shows the three before-sess
+- `ui_jl242.py` TEST-ONLY iteration 242 UI walk (JLive Command tracking) via local Playwright against the preview frontend, /api routed to tests/jl_bridge242.py (127.0.0.1:8785
+- `ui_jl_t1_243.py` TEST-ONLY T1 extra UI walk (iteration 243, JLive Command tracking) against the preview frontend with /api routed to the tests/jl_bridge242.py bridge (127.0.0.1:
+- `ui_legacy_move225.py` TEST-ONLY iteration 218 (testing agent): 'Purani files' (LegacyMove) section in the Storage badge popover, on the bridge 127.0.0.1:8774. Usage: cd /app/backend 
+- `ui_legacy_move226.py` TEST-ONLY iteration 219 QA (testing agent): LegacyMove ('Purani files Supabase mein copy karo') UI on bridge 127.0.0.1:8774. A) Supabase down: 3 old files liste
+- `ui_levels271.py` TEST-ONLY iteration 271 browser walk (Phase 1, charan 1e): the owner's "Level aur Tags" page and the student's analysis of a chapter test with the Chapter-wise 
+- `ui_links255.py` TEST-ONLY iteration 255 browser walk (pocket C1a): Super Admin > JEE Main > All India Test Series > "Jod: ek sawaal, ek record". /api is routed to tests/links_b
+- `ui_look261.py` TEST-ONLY iteration 261: PICTURES ONLY, nothing is checked and nothing is pressed. The website's Home, Rank, My Tests and Misfire at a phone's size (390 px), to
+- `ui_look_d0.py` TEST-ONLY D0 (5 Dec): PICTURES ONLY, nothing pressed but links. The website's Home, My Tests, a result, Score 200 and BITSAT at 390 px, to lay beside the owner'
+- `ui_look_e0.py` TEST-ONLY E0 (5 Dec): PICTURES ONLY. JEE Main hub, High chance (+ its count sheet), All India Series and Misfire (+ chapter filter) at 390 px, to lay beside the
+- `ui_look_t1_332.py` TEST-ONLY iteration 332 (T1): independent look + function walk of the 5 Dec app-look pockets on analysis_bridge196 (BRIDGE_OUT=/tmp/uibridge260 BRIDGE_PORT=8783
+- `ui_look_t1_333.py` TEST-ONLY iteration 333 (T1): function + look walk of the 5 Dec pockets (Score 200 series art/colours, BITSAT hub, result header / tabs / bottom bar / report ta
+- `ui_master217_lib.py` TEST-ONLY (iteration 217, T1): Playwright helpers routing /api to the master bridge (tests/master_bridge181.py on 127.0.0.1:8770).
+- `ui_matched246.py` TEST-ONLY iteration 246 UI walk: Super Admin › Matched on the preview frontend with /api routed to tests/matched_bridge246.py. Desk: upload the owner's Engine P
+- `ui_matched_held302.py` TEST-ONLY iteration 302 (T1) UI walk: Super Admin > Matched with two held cards (bridge tests/matched_held_bridge302.py). Home tile "Sawaal badla, card ruka", C
+- `ui_matched_intake266.py` TEST-ONLY iteration 266 UI walk (Pocket 4): Super Admin › Matched on the preview frontend with /api routed to tests/matched_intake_bridge266.py. Desk: the AITS 
+- `ui_matched_machine280.py` TEST-ONLY iteration 280 UI walk (charan 10, Matched machine): Super Admin › Matched on the preview frontend with /api routed to tests/matched_machine_bridge280.
+- `ui_matched_machine_t1_281.py` TEST-ONLY iteration 281 (testing agent T1) UI walk on tests/matched_machine_bridge280.py: Jaanch edges the base walk does not press (the unpaired toggle back an
+- `ui_matched_pairs268.py` TEST-ONLY iteration 268 UI walk (Matched count v2, pocket 1): Super Admin › Matched › 50 Mocks on the preview frontend with /api routed to tests/matched_intake_
+- `ui_matched_trial1208.py` TEST-ONLY browser walk (8 Dec 2026): Matched › Real papers › "Ek paper padho (trial)". Preview frontend, /api routed to tests/signin_bridge.py (disposable DB, T
+- `ui_misfire240.py` TEST-ONLY iteration 240 UI walk for Misfire Mock via local Playwright against the preview frontend, /api routed to tests/misfire_bridge240.py (127.0.0.1:8784). 
+- `ui_misfire_empty217.py` TEST-ONLY (iteration 217): Misfire empty states with faked API replies (bridge 8773). Run: python tests/ui_misfire_empty217.py
+- `ui_misfire_pick_t1.py` TEST-ONLY (T1, 5 Dec): Misfire 'Chapter chuno' bottom sheet walk at 390 and 1920 px on tests/analysis_bridge196.py (signed-in student 'hero' with misfire items 
+- `ui_mission274.py` TEST-ONLY iteration 274 browser walk (charan 4): marks open at once after a submission; the Mission popup comes only when Analysis is opened, once per attempt, 
+- `ui_names257.py` TEST-ONLY iteration 257 browser walk (pocket C1b): the owner's switch "AITS ke analysis mein chapter ke naam dikhao" and what the student then sees in the analy
+- `ui_neet_guide_shots1209.py` TEST-ONLY (9 Dec 2026): screenshots of the JeeLive machine for the NeetLive guide (/app/docs/neetlive). Preview frontend, /api routed to tests/signin_bridge.py 
+- `ui_no_ai_words1208.py` TEST-ONLY browser walk (8 Dec 2026, owner: no "AI" word on student or public screens). Preview frontend, /api to tests/signin_bridge.py (disposable DB, TEST stu
+- `ui_pad_probe215.py` TEST-ONLY probe (iteration 215): every box between the phone screen edge and the question picture (padding, margin, border). Bridge :8772.
+- `ui_phase1_iso222.py` TEST-ONLY Phase 1 Super Admin UI walk (students block/unblock, machine panel, re-read progress, Hinglish copy, 44px/390px, noindex). Preview frontend with /api 
+- `ui_phase1_iso222_recheck.py` TEST-ONLY recheck: tap sizes after open animations settle (popover / dialogs), PIN reset dialog, retry busy state. Uses ui_phase1_iso222 helpers.
+- `ui_phone_width216.py` TEST-ONLY (iteration 216): independent phone/desktop width check of the student Player and Results/Solutions pictures. Phone 390x844: stem + option cards span ~
+- `ui_picture239.py` TEST-ONLY iteration 239 browser walk (Packet E step 2): Super Admin says "Atki hai: pictures storage mein saabit nahi hui" with the count on the upload, its moc
+- `ui_pockets305.py` TEST-ONLY iteration 305 browser walk (testing agent): Student Choice no-limit + 180 cap words, owner Choice / High chance pages, Class 11/12 tabs, AITS friend c
+- `ui_probe212.py` TEST-ONLY probe for DOM structure (iteration 212).
+- `ui_proof_labels216.py` TEST-ONLY (iteration 216): Proof view of the plain (non-boxed) fixtures on desktop: screenshot option cards to check the printed '(A)' label is fully gone (no f
+- `ui_quiz313.py` TEST-ONLY iteration 313: the phone bottom bar's Rapid Fire button looks like the app's (owner's 1 Dec screenshot): a still royal-blue circle, the blue diamond w
+- `ui_quiz_t1_313.py` TEST-ONLY iteration 313 (testing agent): independent walk of the phone bottom-bar QUIZ orb. Adds what ui_quiz313.py does not: tap circle / tap QUIZ word -> new 
+- `ui_rapid260.py` TEST-ONLY iteration 260 browser walk: the website's three Rapid Fire marks open the app's Google Play page (the owner, 27 Nov 2026). The marks: the header (desk
+- `ui_rapid_fire_link.py` TEST-ONLY browser walk (Dec 2026, testing agent): Rapid Fire no-sign-in-wall Phase 1, website side. Preview frontend with /api routed to tests/signin_bridge.py 
+- `ui_rapid_ios.py` TEST-ONLY Safari-engine walk (6 Dec 2026): the website's Rapid Fire on iPhone, iPad and Mac Safari, in Playwright's WebKit. WebKit is the closest thing to a rea
+- `ui_rapid_mid.py` TEST-ONLY browser walk (6 Dec 2026): the header's Rapid Fire at 768-1023 px. iPad, small laptop and Android tablet now get the header button (icon only at 768-8
+- `ui_rapid_mid_t1.py` 
+- `ui_rapid_warm.py` TEST-ONLY browser walk (6 Dec 2026): Rapid Fire warm-up. A signed-in student on a laptop, iPhone or iPad gets the connection to the app's server opened ahead (t
+- `ui_rapid_web.py` TEST-ONLY browser walk (5 Dec 2026): the website's Rapid Fire opens the app's browser Rapid Fire on a desktop, laptop, iPhone and iPad, and stays Google Play, e
+- `ui_rapid_web_t1.py` T1 independent walk (Dec 2026): Rapid Fire in-browser link on desktop/laptop/iPhone/iPad, Google Play unchanged on Android. Preview frontend, /api routed to the
+- `ui_repaint250.py` TEST-ONLY iteration 250 browser walk (pocket S1b): Super Admin > storage badge > "Purani pictures jinmein 'Source' line ho sakti hai". /api is routed to tests/r
+- `ui_replace300_t1.py` TEST-ONLY (T1 iteration 248) UI walk for 'Picture badlo' via the isolated bridge (tests/cut_bridge210.py on 127.0.0.1:8772). Run: BRIDGE_OUT=/root/p2/uibridge21
+- `ui_reread300.py` TEST-ONLY UI walk for the 'Dobara padho' (reread) button in the book workspace, against the isolated bridge (tests/cut_bridge210.py on 127.0.0.1:8772). Run: BRI
+- `ui_reread_followup_t1.py` TEST-ONLY (T1 iteration 248): Pocket A follow-ups. 'Dobara padho' disabled while state is received/reading; .book-confirm text readable. Bridge tests/cut_bridge
+- `ui_series272.py` TEST-ONLY iteration 272 browser walk (charan 2): the "Poori series" tab on the All India series Analysis page, and the owner's "Test account" button in Super Ad
+- `ui_series_hub227.py` TEST-ONLY iteration 227 smoke: All India hub in the app look with /api routed to tests/series_hub_bridge227.py (127.0.0.1:8775, clock frozen at day 6). Marks on
+- `ui_series_hub227_t1.py` TEST-ONLY iteration 227 independent checks (testing agent) for the All India hub on the isolated bridge 8775. Header/brand/no tabs, More links -> ?tab views, up
+- `ui_series_insights228.py` TEST-ONLY iteration 222 UI walk: AITS 'Saare din ek saath' insights + day page, /api routed to tests/series_insights_bridge228.py. Run: BRIDGE_OUT=/tmp/uibridge
+- `ui_series_start1209.py` TEST-ONLY 9 Dec: the All India start flow. Home card Start -> series hub (never straight into the paper) -> the start pop-up; 'Abhi nahi' starts nothing; 'Haan,
+- `ui_shift279.py` TEST-ONLY iteration 279 browser walk (Phase 3, charan 9): 2027 Jan Attempt level sheet on the paper's own row (Master › JEE Main › 2027 Jan Attempt), dry run th
+- `ui_shift_adv_t1_279.py` TEST-ONLY T1 browser checks for charan 9 on the isolated bridge (tests/shift_bridge279.py, 127.0.0.1:8799): Chhodo writes nothing, a non-xlsx file is refused in
+- `ui_signin_pop.py` TEST-ONLY browser walk (6 Dec 2026), pocket 2: the homepage sign-in pop-up. Laptop, desktop, Mac, iPad (old + new), iPhone: signed out, 5 s after the homepage o
+- `ui_signin_t1.py` TEST-ONLY independent T1 walk (6 Dec 2026): sign-out lands on '/', homepage sign-in pop-up (5 s), closing, sign-in inside it, never-shown devices, owner path. U
+- `ui_signout_home.py` TEST-ONLY browser walk (6 Dec 2026), pocket 1: a student who signs out lands on the public home page ('/'), not on the login page. Laptop, desktop, Mac, iPad (o
+- `ui_six276.py` TEST-ONLY iteration 276 browser walk (Phase 2, charan 6): the owner's Student Choice page with the new "pakki ginti" switch and the "Zyada ×2" words, and "Meri 
+- `ui_small_fixes_1208.py` TEST-ONLY browser walk (8 Dec 2026): two small fixes. (1) staff login boxes 16px on iPhone (no zoom), student boxes unchanged; (2) the shared main button (.ch-b
+- `ui_sol328.py` TEST-ONLY iteration 328 browser walk on the isolated bridge (tests/sol_bridge328.py, 127.0.0.1:8806): the Solution button in the website player, the result mark
+- `ui_solstrips212.py` TEST-ONLY: montage of the top strip of each worked solution picture on Results (iteration 212), for visual Q-number/Source match.
+- `ui_storage_alert217.py` TEST-ONLY (iteration 217): Storage alert on /super-admin with faked /api/admin/storage/health. Run: python tests/ui_storage_alert217.py
+- `ui_storage_badge_event224.py` TEST-ONLY iteration 217 QA (testing agent): FIX 1 badge staleness + FIX 4 waiting message, on the isolated bridge 127.0.0.1:8774. (a) Supabase up, badge 'Storag
+- `ui_storage_badge_qa216.py` TEST-ONLY qa216: Super Admin storage badge + upload-dialog notice via master bridge (:8770). Modes faked by fulfilling /api/admin/storage/health. Run: python te
+- `ui_storage_notice_qa216.py` TEST-ONLY qa216: upload dialog storage notice per mode (master bridge :8770, faked health).
+- `ui_storage_retry530.py` TEST-ONLY (T1, 7 Dec 2026) UI walk: Fix page "Dobara koshish karo" for a storage hold. /api routed to tests/storage_retry_bridge530.py. Run: cd /app/backend && 
+- `ui_storage_stuck231.py` TEST-ONLY iteration 231 smoke (Pocket 2): Super Admin shows "Atki hai" with the reason on the stuck upload, its mock and the machine panel, the 15-minute alert 
+- `ui_storage_wait224.py` TEST-ONLY iteration 224 smoke: Super Admin shows a PDF waiting for Supabase (Supabase %, wait note, badge, machine panel), with /api routed to tests/storage_wai
+- `ui_storage_wait_qa224.py` TEST-ONLY iteration 224 QA (testing agent): full Supabase-wait UI flow on the isolated bridge 127.0.0.1:8774. Phase A (Supabase down): wait note, % bar, badge, 
+- `ui_student211.py` TEST-ONLY (iteration 211 T1): desktop ShareGate fires onOpen once when Share is pressed during the countdown; /misfire chapter shadcn Select, MCQ option text in
+- `ui_student217.py` TEST-ONLY (iteration 217): student UI via bridge 8773 (analysis_bridge196): desktop/mobile ShareGate, Home Misfire card, /misfire page, chapter report, Results 
+- `ui_student217_lib.py` TEST-ONLY (iteration 217): shared helpers of ui_student217 for other scripts.
+- `ui_t200_306.py` TEST-ONLY iteration 306 UI walk (Score 200) on the preview frontend with /api routed to tests/t200_bridge306.py. Student: Home card -> hub -> Bloodline (result 
+- `ui_tags304.py` TEST-ONLY iteration 304 browser walk: the highlight cards under the Score (a Student Choice paper and a chapter test), their "Sawaal dekho" list, and a Student 
+- `ui_tp309.py` TEST-ONLY iteration 309 UI walk (test pass) on the preview frontend with /api routed to tests/tp_bridge309.py. Test account: /test-pass lists the 50 days, "Test
+- `ui_tp_t1_311.py` TEST-ONLY T1 iteration 311 UI walk (TEST copy back links): player exit and result page of the private TEST copy lead to /test-pass with 'Back to Aage ke AITS'. 
+- `ui_tryst_extra213.py` TEST-ONLY (iteration 213): Try as student extras — toast on Fix page, back link href + click back, popup-blocked same-tab fallback, MockList Draft rows open a n
+- `ui_upload215.py` TEST-ONLY (iteration 215, T1): Upload PDF resilience via the bridge (:8772). Upload physics.pdf to the chapter-wise type, same PDF again, failed -> 'Dobara chal
+- `ui_upload_pause211.py` TEST-ONLY (iteration 211 T1): Upload dialog 'Clear all' + Pause info toast (master bridge 8770). Run: python tests/ui_upload_pause211.py Creates at most one boo
+- `ui_upload_pause212.py` TEST-ONLY (iteration 212 T1): batch Pause retest on master bridge 8770. S1: Pause while PDF 1 of 2 is in flight -> row back to 'waiting' + Paused msg, info toas
+- `ui_upload_picker224.py` TEST-ONLY iteration 224/215: Upload PDF dialog file picker fix ('PDF chuniye' button) via local Playwright against the preview frontend with /api routed to the 
+- `ui_upload_repro223.py` TEST-ONLY iteration 223 repro: Upload PDF dialog file chooser + upload speed, via local Playwright against the preview frontend with /api routed to the isolated
+- `ui_verify211.py` TEST-ONLY independent browser verification (iteration 211) of PDF Engine 2.0 stacked options + full-page fix tool. Routes /api to the disposable bridge (tests/c
+- `ui_verify211_lib.py` TEST-ONLY independent browser verification (iteration 211) of PDF Engine 2.0 stacked options + full-page fix tool. Routes /api to the disposable bridge (tests/c
+- `ui_verify212.py` TEST-ONLY browser walk (iteration 212): Super admin Master -> CUTX, proof view of boxed chapter (16 q), Try as student, Live rules, boxed fix tool, solutions ma
+- `ui_yaad_cards1208.py` TEST-ONLY browser walk (8 Dec 2026): Matched › Yaad › "Card ke khaane" and "Card dekho" (engine pockets 2–3) at 340px, 390px and a laptop. Preview frontend, /ap
+- `ui_zoom_probe215.py` TEST-ONLY probe (iteration 215): how wide the question and option pictures are on a phone. Routes /api to bridge :8772.
+- `upload_delete234.py` TEST-ONLY iteration 234, packet C: the owner deletes for good an upload that never reached students. The app's own routes and the real book worker; Supabase fak
+- `upload_delete_edge235.py` TEST-ONLY iteration 235, packet C edges NOT covered by tests/upload_delete234.py. This file does not repeat the main agent's 31 checks; it adds edges around the
+- `upload_load215.py` TEST-ONLY iteration 215: is Super Admin slow while a book is read? Real app over real HTTP (127.0.0.1:8773), disposable DB, storage mocked. Book 1 (owner's boxe
+- `written_live244.py` TEST-ONLY iteration 244 (Packet E, written mocks): a mock typed in Master is shown to students only when every photo of it is proven in storage: read back from 
+- `wrong_pin_iso197.py` TEST-ONLY iteration 197: sign-in limit counts only wrong PINs, per number (10 -> 15 min wait) and per real student address (100). Real app over httpx ASGITransp
+- `yaad_cost1c1.py` TEST-ONLY pocket 1C.1 (4 Dec): Matched > Yaad shows per section the cards, the readings reused from AITS, the cards still to read and their AI calls (pictures i
+- `yaad_fill_iso1208.py` TEST-ONLY 8 Dec 2026, Matched engine pocket 2: the database cards' fields with no AI and no money (Yaad › "Card banao"). Throw-away isolated DB (dropped at the 
+- `yaad_limit1c2.py` TEST-ONLY pockets 1C.2 + 1C.3 (4 Dec): Yaad's own daily AI limit inside Matched's allowance, AITS Matched always first, and the clean stop: the limit or the AI 
+- `yaad_night1b4.py` TEST-ONLY pocket 1B.4 (4 Dec): once a night at about 2:30 AM India time the 15-minute upkeep refreshes Yaad: newly published questions come in, hidden ones leav
+- `yaad_padhai_iso1208.py` TEST-ONLY 8 Dec 2026, Matched engine pocket 4: the database's AI reading (Yaad › "Database ki padhai"). Throw-away isolated DB (dropped at the end); the model i

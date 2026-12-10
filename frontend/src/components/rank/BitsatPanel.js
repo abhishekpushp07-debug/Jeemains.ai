@@ -34,7 +34,7 @@ export function BitsatPanel() {
     setQuery({ score: n, campus: f.campus, degree: f.degree }); setOpen(false);
   };
   const res = data?.result;
-  const share = res ? ['🎓 Mera JEELIVE.AI BITSAT Predictor · 2026', `${res.score} / ${res.max} score · ${res.cleared} / ${res.total} programs clear`,
+  const share = res ? ['🎓 Mera NeetLive.ai BITSAT Predictor · 2026', `${res.score} / ${res.max} score · ${res.cleared} / ${res.total} programs clear`,
     ...data.items.slice(0, 5).map((b, i) => `${i + 1}. ${b.college} · ${b.program} (cutoff ${b.cutoff})`), '', ESTIMATE, '', invite(link)].join('\n') : '';
   const card = (b, i, prefix, first) => <BitsatCard key={prefix + b.id} b={b} n={prefix === 'bt-item' ? i + 1 : null} score={res.score} years={data.years} testId={`${prefix}-${i}`} views={views} first={first}
     open={openId === b.id} onOpen={() => { views.mark(b.id); setOpenId(o => (o === b.id ? null : b.id)); }} />;
@@ -60,7 +60,7 @@ export function BitsatPanel() {
       {data.near?.length ? <><Heading title="Bas thoda door" sub="In programs tak kuch marks aur." /><div className="rk-list" data-testid="bt-near">{data.near.map((b, i) => card(b, i, 'bt-near'))}</div></> : null}
       {data.rest?.length ? <><button type="button" className="rk-outline" onClick={() => setRest(v => !v)} data-testid="bt-rest-toggle">{rest ? 'Baaki programs chhupao' : `Baaki programs dekho (${data.rest.length})`}</button>
         {rest ? <div className="rk-list" data-testid="bt-rest">{data.rest.map((b, i) => card(b, i, 'bt-rest'))}</div> : null}</> : null}
-      <div className="rk-actions"><PdfButton path="/bitsat" body={query} filename="JEELIVE-BITSAT.pdf" testId="bt-pdf" /><WaButton text={share} testId="bt-share" /></div>
+      <div className="rk-actions"><PdfButton path="/bitsat" body={query} filename="NeetLive-BITSAT.pdf" testId="bt-pdf" /><WaButton text={share} testId="bt-share" /></div>
       <Notes lines={[...data.notes, ESTIMATE]} testId="bt-notes" />
     </div> : null}
   </>;

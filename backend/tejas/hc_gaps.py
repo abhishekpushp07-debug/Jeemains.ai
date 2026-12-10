@@ -9,7 +9,8 @@ from . import high_chance as HC
 from .auth import owner
 from .db import audit
 from .hc_chapters import key_of, loose, near, table
-from .hc_syllabus import SOURCE, UNITS
+from .hc_syllabus import SOURCE, UNITS, VERSION
+from . import syllabus as SY
 from .request_contracts import Payload
 
 router = APIRouter(prefix='/api/admin/high-chance', tags=['High chance gaps'])
@@ -39,9 +40,9 @@ def unit_of(subject, key):
     if hit is not None or (subject, key) in _matches:
         return hit
     lk = loose(key)
-    found = next((n for n, _, keys in _units[subject] if any(loose(k) == lk for k in keys)), None)
+    found = next((n for n, _, keys in _units.get(subject, ()) if any(loose(k) == lk for k in keys)), None)
     if found is None:
-        found = next((n for n, _, keys in _units[subject] if any(near(k, key) for k in keys)), None)
+        found = next((n for n, _, keys in _units.get(subject, ()) if any(near(k, key) for k in keys)), None)
     if len(_matches) > 5000:
         _matches.clear()
     _matches[(subject, key)] = found
@@ -49,7 +50,7 @@ def unit_of(subject, key):
 
 
 def view(subject, t, few):
-    units = {n: {'number': n, 'name': name, 'mcq': 0, 'numerical': 0, 'total': 0, 'chapters': []} for n, name, _ in _units[subject]}
+    units = {n: {'number': n, 'name': name, 'mcq': 0, 'numerical': 0, 'total': 0, 'chapters': []} for n, name, _ in _units.get(subject, ())}
     unmatched = []
     for c in t['chapters']:
         n = unit_of(subject, c['key'])
@@ -66,10 +67,11 @@ def view(subject, t, few):
         u['no_numerical'] = bool(u['total']) and not u['numerical']
     rows = list(units.values())
     below = sorted(({k: c[k] for k in ('name', 'mcq', 'numerical', 'total')} for c in t['chapters'] if c['total'] < few), key=lambda c: (c['total'], c['name']))
-    return {'subject': subject, 'few': few, 'source': SOURCE, 'units': rows, 'missing': sum(u['state'] == 'none' for u in rows),
+    return {'subject': subject, 'few': few, 'source': SOURCE if subject in UNITS else '', 'units': rows, 'missing': sum(u['state'] == 'none' for u in rows),
             'few_units': sum(u['state'] == 'few' for u in rows), 'below': below,
             'no_numerical': [c['name'] for c in t['chapters'] if c['mcq'] and not c['numerical']],
-            'unmatched': unmatched, 'without_chapter': t['none']['total'], 'chapters': len(t['chapters']), 'revision': t['revision']}
+            'unmatched': unmatched, 'held': [{'name': x, 'reason': SY.held_reason(x, subject)} for x in unmatched] if SY.chapters() else [],
+            'version': VERSION, 'without_chapter': t['none']['total'], 'chapters': len(t['chapters']), 'revision': t['revision']}
 
 
 @router.get('/{exam}/gaps')

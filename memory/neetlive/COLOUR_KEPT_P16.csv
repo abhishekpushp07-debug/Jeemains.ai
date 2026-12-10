@@ -1,25 +1,22 @@
 file,line,selector_or_component,property,literal,class,keep_reason
-frontend/src/analysis2.css,2,:root,--a-good,#0B8A5F,correct,"JeeLive token-layer slot --a-good (JeeLive value #0B8A5F): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
-frontend/src/analysis2.css,2,:root,--a-mute,#6B8192,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/analysis2.css,4,:root.dark:not(.exam-light),--a-good,#34D399,correct,"JeeLive token-layer slot --a-good (JeeLive value #34D399): the NeetLive token blocks set it later in the cascade in both themes, so this value is never shown"
 frontend/src/analysis2.css,4,:root.dark:not(.exam-light),--a-mute,#94A5C3,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
 frontend/src/analysis2.css,27,.a2-block,box-shadow,rgb(0 0 0 / .12),dark-stage,"black shadow: depth, not a colour meaning"
 frontend/src/analysis2.css,65,.a2-tile.tap:hover,box-shadow,rgb(0 0 0 / .18),dark-stage,"black shadow: depth, not a colour meaning"
-frontend/src/analysis2.css,109,.a2-next-no,color,#fff,neutral,white: 06 §5 keep
-frontend/src/analysis2.css,128,.a2-hist-col em,color,#fff,neutral,white: 06 §5 keep
-frontend/src/analysis2.css,149,.a2-tip,box-shadow,rgb(0 0 0 / .35),dark-stage,"black shadow: depth, not a colour meaning"
-frontend/src/analysis2.css,156,.a2-pills button.on,color,#fff,neutral,white: 06 §5 keep
-frontend/src/analysis2.css,242,.a2-bar,box-shadow,rgb(0 0 0 / .28),dark-stage,"black shadow: depth, not a colour meaning"
-frontend/src/analysis2.css,245,.a2-mode button.on,box-shadow,rgb(0 0 0 / .25),dark-stage,"black shadow: depth, not a colour meaning"
-frontend/src/analysis2.css,251,.a2-nav button.on,color,#fff,neutral,white: 06 §5 keep
-frontend/src/analysis2.css,308,.a2-info-pop[data-state],box-shadow,rgb(0 0 0 / .35),dark-stage,"black shadow: depth, not a colour meaning"
-frontend/src/analysis2.css,398,.a2-report,color,#FFFFFF,neutral,white: 06 §5 keep
-frontend/src/analysis2.css,399,.a2-report,background,rgb(255 255 255 / .14),neutral,white: 06 §5 keep
-frontend/src/analysis2.css,404,.a2-report-pdf,background,rgb(255 255 255 / .1),neutral,white: 06 §5 keep
-frontend/src/analysis2.css,407,.a2-report-text strong,color,#FFFFFF,neutral,white: 06 §5 keep
-frontend/src/analysis2.css,408,.a2-report-text small,color,rgb(255 255 255 / .82),neutral,white: 06 §5 keep
-frontend/src/analysis2.css,410,.a2-report-go,box-shadow,rgb(255 255 255 / .6),neutral,white: 06 §5 keep
-frontend/src/analysis2.css,410,.a2-report-go,box-shadow,rgb(0 0 0 / .5),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/analysis2.css,110,.a2-next-no,color,#fff,neutral,white: 06 §5 keep
+frontend/src/analysis2.css,129,.a2-hist-col em,color,#fff,neutral,white: 06 §5 keep
+frontend/src/analysis2.css,150,.a2-tip,box-shadow,rgb(0 0 0 / .35),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/analysis2.css,157,.a2-pills button.on,color,#fff,neutral,white: 06 §5 keep
+frontend/src/analysis2.css,243,.a2-bar,box-shadow,rgb(0 0 0 / .28),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/analysis2.css,246,.a2-mode button.on,box-shadow,rgb(0 0 0 / .25),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/analysis2.css,252,.a2-nav button.on,color,#fff,neutral,white: 06 §5 keep
+frontend/src/analysis2.css,309,.a2-info-pop[data-state],box-shadow,rgb(0 0 0 / .35),dark-stage,"black shadow: depth, not a colour meaning"
+frontend/src/analysis2.css,399,.a2-report,color,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/analysis2.css,405,.a2-report-pdf,background,rgb(255 255 255 / .1),neutral,white: 06 §5 keep
+frontend/src/analysis2.css,408,.a2-report-text strong,color,#FFFFFF,neutral,white: 06 §5 keep
+frontend/src/analysis2.css,409,.a2-report-text small,color,rgb(255 255 255 / .82),neutral,white: 06 §5 keep
+frontend/src/analysis2.css,411,.a2-report-go,box-shadow,rgb(255 255 255 / .6),neutral,white: 06 §5 keep
+frontend/src/analysis2.css,411,.a2-report-go,box-shadow,rgb(0 0 0 / .5),dark-stage,"black shadow: depth, not a colour meaning"
 frontend/src/bitsat-branches.css,1,.bitsat-branches,--branch-accent,#A54507,live-now,BITSAT / COMEDK / Rapid Fire sheet: never rendered for NEET (Phase 16 decision: skip)
 frontend/src/bitsat-branches.css,1,.bitsat-branches,--branch-ink,#44220C,live-now,BITSAT / COMEDK / Rapid Fire sheet: never rendered for NEET (Phase 16 decision: skip)
 frontend/src/bitsat-branches.css,1,.bitsat-branches,--branch-soft,#FFF3E4,live-now,BITSAT / COMEDK / Rapid Fire sheet: never rendered for NEET (Phase 16 decision: skip)
@@ -180,32 +177,23 @@ frontend/src/choice.css,13,.ch-counts,background,rgb(255 255 255 / .12),neutral,
 frontend/src/choice.css,14,.ch-counts span,color,rgb(255 255 255 / .75),neutral,white: 06 §5 keep
 frontend/src/choice.css,15,.ch-counts span + span,border-left,rgb(255 255 255 / .15),neutral,white: 06 §5 keep
 frontend/src/choice.css,16,.ch-counts b,color,#fff,neutral,white: 06 §5 keep
-frontend/src/choice.css,58,.ch-subject.is-on.is-physics,color,#fff,neutral,white: 06 §5 keep
-frontend/src/choice.css,59,.ch-subject.is-on.is-chemistry,color,#fff,neutral,white: 06 §5 keep
-frontend/src/choice.css,60,.ch-subject.is-on.is-mathematics,color,#fff,neutral,white: 06 §5 keep
-frontend/src/choice.css,61,.ch-subject.is-on b,background,rgb(255 255 255 / .22),neutral,white: 06 §5 keep
+frontend/src/choice.css,61,.ch-subject.is-on b,background,rgb(0 0 0 / .22),dark-stage,"black overlay (22 %): darkens the royal-blue pill under its white count (Phase 17 retest fix), a shade, not a colour meaning"
 frontend/src/choice.css,61,.ch-subject.is-on b,color,#fff,neutral,white: 06 §5 keep
 frontend/src/choice.css,73,.ch-tick,color,#fff,neutral,white: 06 §5 keep
 frontend/src/choice.css,87,.ch-stem-img,background,#fff,neutral,white: 06 §5 keep
-frontend/src/choice.css,95,.ch-action.is-start,color,#fff,neutral,white: 06 §5 keep
-frontend/src/choice.css,105,.ch-btn,color,#fff,neutral,white: 06 §5 keep
 frontend/src/choice.css,106,.ch-btn:hover,color,#fff,neutral,white: 06 §5 keep
 frontend/src/choice.css,112,:root.dark:not(.exam-light) .ch-btn:not(.ghost):not(.mx-light):not(.ch-shuffle-open),color,#fff,neutral,white: 06 §5 keep
 frontend/src/choice.css,161,.ch-shuffle-open,box-shadow,rgb(0 0 0 / .6),dark-stage,"black shadow: depth, not a colour meaning"
-frontend/src/choice.css,184,.ch-more-chip b,color,#fff,neutral,white: 06 §5 keep
-frontend/src/components/analysis/questionTags.css,12,.qt-card,border,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/components/analysis/questionTags.css,12,.qt-card,background,rgb(47 143 111 / .08),correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/components/analysis/questionTags.css,13,.qt-card svg:first-child,color,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/components/analysis/questionTags.css,14,.qt-card b,color,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/components/analysis/questionTags.css,12,.qt-card,border,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
+frontend/src/components/analysis/questionTags.css,12,.qt-card,background,rgb(47 143 111 / .08),correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
 frontend/src/components/home/signinpop.css,4,.sp,box-shadow,rgb(17 10 12 / .38),dark-stage,"black shadow: depth, not a colour meaning"
 frontend/src/components/home/signinpop.css,4,.sp,box-shadow,rgb(17 10 12 / .08),dark-stage,"black shadow: depth, not a colour meaning"
 frontend/src/components/player/solution.css,6,.solution-sheet,box-shadow,"rgba(11, 31, 42, .22)",dark-stage,"black shadow: depth, not a colour meaning"
 frontend/src/components/player/solution.css,31,.player-timer .timer-paused,background,"rgba(255, 255, 255, .16)",neutral,white: 06 §5 keep
 frontend/src/components/player/solution.css,47,.sol-admin-seg button.on,box-shadow,"rgba(11, 31, 42, .14)",dark-stage,"black shadow: depth, not a colour meaning"
-frontend/src/features/attempt.css,4,.attempt-page .attempt-origin.is-nta,color,#9BDBC3,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/features/attempt.css,4,.attempt-page .attempt-origin.is-nta,border-color,#2F7A5F,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/features/attempt.css,4,.attempt-page .attempt-origin.is-nta,border-color,#2F7A5F,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
 frontend/src/features/attempt.css,9,.light .attempt-page .pyq-tone-2,--pyq-accent,#6B2BC9,review,review violet: kept (06 §3)
-frontend/src/features/attempt.css,10,.light .attempt-page .pyq-tone-3,--pyq-accent,#0E7C45,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/features/attempt.css,10,.light .attempt-page .pyq-tone-3,--pyq-accent,#0E7C45,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
 frontend/src/features/attempt.css,19,.light .attempt-page .pyq-paper-actions a[data-ui-variant=outline],background,#FFF,neutral,white: 06 §5 keep
 frontend/src/highchance.css,3,.hc-big,color,#fff,neutral,white: 06 §5 keep
 frontend/src/highchance.css,4,.hc-big::after,background,rgb(255 255 255 / .08),neutral,white: 06 §5 keep
@@ -221,7 +209,6 @@ frontend/src/highchance.css,39,.hc-cw-gone,background,#f4f4f5,neutral,white: 06 
 frontend/src/highchance.css,41,.hc-cw-changed,background,#f4f4f5,neutral,white: 06 §5 keep
 frontend/src/highchance.css,85,.hc-danger.is-solid,color,#fff,neutral,white: 06 §5 keep
 frontend/src/highchance.css,137,.hc-card,border,#e5e5e5,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/highchance.css,140,.hc-ok,color,#15803d,correct,correct green: kept meaning (06 §2 green = right)
 frontend/src/highchance.css,180,.hc-q.is-on,color,#fff,neutral,white: 06 §5 keep
 frontend/src/highchance.css,186,.hc-split,background,#F6F6F8,neutral,white: 06 §5 keep
 frontend/src/highchance.css,198,.hc-make,color,#fff,neutral,white: 06 §5 keep
@@ -286,21 +273,18 @@ frontend/src/learning-workspace.css,300,.set-detail .device-check-callout,box-sh
 frontend/src/learning-workspace.css,303,.set-detail .device-check-callout > p,color,#D8C9D2,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/learning-workspace.css,304,.set-detail .device-check-callout .device-check-callout-button,color,#FFF,neutral,white: 06 §5 keep
 frontend/src/learning-workspace.css,305,.set-detail .device-check-callout .device-check-callout-button:hover,color,#FFF,neutral,white: 06 §5 keep
-frontend/src/learning-workspace.css,307,.set-detail .device-check-callout.is-checked,border-color,#42785D,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/learning-workspace.css,308,".set-detail .device-check-callout.is-checked .device-check-callout-heading,.set-detail .device-check-callout.is-checked .device-check-success",color,#BCEACF,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/learning-workspace.css,307,.set-detail .device-check-callout.is-checked,border-color,#42785D,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
 frontend/src/matched-student.css,2,.mx-light,background,#fff,neutral,white: 06 §5 keep
-frontend/src/matched-student.css,6,a.mx-card:hover,border-color,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/matched-student.css,7,".mx-card-kicker,.mx-label",color,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/matched-student.css,6,a.mx-card:hover,border-color,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
 frontend/src/matched-student.css,9,.mx-big small,color,#667,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/matched-student.css,14,.mx-origin.is-nta,color,#0b6b3a,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/matched-student.css,14,.mx-origin.is-nta,background,#e9f8ef,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/matched-student.css,14,.mx-origin.is-nta,background,#e9f8ef,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
 frontend/src/matched-student.css,18,.mx-hero .mx-sections,color,#fff,neutral,white: 06 §5 keep
-frontend/src/matched-student.css,24,.mx-ours,border,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/matched-student.css,26,.mx-seal,background,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/matched-student.css,24,.mx-ours,border,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
+frontend/src/matched-student.css,26,.mx-seal,background,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
 frontend/src/matched-student.css,26,.mx-seal,color,#fff,neutral,white: 06 §5 keep
 frontend/src/matched-student.css,28,.mx-pics img,background,#fff,neutral,white: 06 §5 keep
-frontend/src/matched-student.css,31,.mx-under,border,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/matched-student.css,31,.mx-under,background,rgb(47 143 111 / .06),correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/matched-student.css,31,.mx-under,border,#2f8f6f,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
+frontend/src/matched-student.css,31,.mx-under,background,rgb(47 143 111 / .06),correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
 frontend/src/misfire.css,3,.light .misfire-card,background,#FFFFFF,neutral,white: 06 §5 keep
 frontend/src/misfire.css,3,.light .misfire-card,background,#F5F5F7,neutral,white: 06 §5 keep
 frontend/src/misfire.css,3,.light .misfire-card,box-shadow,#FFF,neutral,white: 06 §5 keep
@@ -309,8 +293,8 @@ frontend/src/misfire.css,22,.mf-tab.is-on,box-shadow,rgb(0 0 0 / .12),dark-stage
 frontend/src/misfire.css,35,".mf-question img, .mf-solution img",background,#fff,neutral,white: 06 §5 keep
 frontend/src/misfire.css,131,.misfire-card.mf-glow,color,#FFFFFF,neutral,white: 06 §5 keep
 frontend/src/misfire.css,132,.misfire-card.mf-glow,box-shadow,rgb(255 255 255 / .06),neutral,white: 06 §5 keep
-frontend/src/misfire.css,135,.mf-glow::after,background-image,#7CF5D6,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/misfire.css,135,.mf-glow::after,background-image,rgb(124 245 214 / .3),correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/misfire.css,135,.mf-glow::after,background-image,#7CF5D6,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
+frontend/src/misfire.css,135,.mf-glow::after,background-image,rgb(124 245 214 / .3),correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
 frontend/src/misfire.css,138,.mf-glow .mf-face,background,rgb(255 255 255 / .24),neutral,white: 06 §5 keep
 frontend/src/misfire.css,138,.mf-glow .mf-face,background,rgb(255 255 255 / .07),neutral,white: 06 §5 keep
 frontend/src/misfire.css,139,.mf-glow .mf-face,box-shadow,rgb(255 255 255 / .35),neutral,white: 06 §5 keep
@@ -327,7 +311,6 @@ frontend/src/misfire.css,146,.mf-glow .mf-go,color,#FFFFFF,neutral,white: 06 §5
 frontend/src/misfire.css,147,.misfire-card.mf-glow:hover,color,#FFFFFF,neutral,white: 06 §5 keep
 frontend/src/misfire.css,164,.mf-sheet>button[data-testid='sheet-close'],background,#F2F2F4,neutral,white: 06 §5 keep
 frontend/src/mytests-look.css,8,:root .library-tabs.mt-look.mt-look [role='tab'].jeelive-tab.mt-pill.mt-pill[data-state='active'],box-shadow,rgb(255 255 255 / .6),neutral,white: 06 §5 keep
-frontend/src/mytests-look.css,9,:root .library-tabs.mt-look.mt-look [role='tab'].jeelive-tab.mt-pill.mt-pill>span,color,#2A2A2A,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/mytests-look.css,10,:root .library-tabs.mt-look.mt-look [role='tab'].jeelive-tab.mt-pill.mt-pill[data-state='active']>span,background,#FFFFFF,neutral,white: 06 §5 keep
 frontend/src/mytests-look.css,10,:root .library-tabs.mt-look.mt-look [role='tab'].jeelive-tab.mt-pill.mt-pill[data-state='active']>span,box-shadow,rgb(0 0 0 / .12),dark-stage,"black shadow: depth, not a colour meaning"
 frontend/src/mytests-look.css,12,.mt-pill.mt-completed,--mt-edge,#B657E0,review,review violet: kept (06 §3)
@@ -403,16 +386,13 @@ frontend/src/result-analysis.css,79,.ai-review-images img,background,#fff,neutra
 frontend/src/result-look.css,18,:root .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab,border,#E2E2E8,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/result-look.css,19,:root .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab,background,#FFFFFF,neutral,white: 06 §5 keep
 frontend/src/result-look.css,20,:root .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab:not([data-state='active']):hover:not(:disabled),background,#FFFFFF,neutral,white: 06 §5 keep
-frontend/src/result-look.css,21,:root .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab[data-state='active'],color,#FFFFFF,neutral,white: 06 §5 keep
 frontend/src/result-look.css,22,:root.dark .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab:not([data-state='active']),border-color,#2E2E36,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/result-look.css,22,:root.dark .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab:not([data-state='active']),color,#FFFFFF,neutral,white: 06 §5 keep
-frontend/src/result-look.css,23,:root.dark .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab[data-state='active'],background,#FFFFFF,neutral,white: 06 §5 keep
-frontend/src/result-look.css,23,:root.dark .results-page .result-destinations.result-destinations [role='tab'].jeelive-tab[data-state='active'],border-color,#FFFFFF,neutral,white: 06 §5 keep
 frontend/src/result-look.css,25,:root.light .results-page .a2-mode,border,#E6E6EA,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/result-look.css,25,:root.light .results-page .a2-mode,background,#F3F3F6,brand-action,"pale grey-blue (silver / navy-family neutral on a dark card), kept as the value"
 frontend/src/result-look.css,26,:root.light .results-page .a2-mode button,color,#2A2A30,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/result-look.css,27,:root.light .results-page .a2-mode button.on,color,#FFFFFF,neutral,white: 06 §5 keep
-frontend/src/result-look.css,29,:root.light .results-page .a2-nav button,background,#AAF0DB,correct,correct green: kept meaning (06 §2 green = right)
+frontend/src/result-look.css,29,:root.light .results-page .a2-nav button,background,#AAF0DB,correct,correct green: kept meaning (06 §2 green = right); a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)
 frontend/src/result-look.css,31,:root.light .results-page .a2-nav button.on,color,#FFFFFF,neutral,white: 06 §5 keep
 frontend/src/score200.css,2,.s2-page,--ink,#fff,neutral,white: 06 §5 keep
 frontend/src/score200.css,2,.s2-page,--muted,"rgba(255,255,255,.62)",neutral,white: 06 §5 keep
@@ -445,9 +425,8 @@ frontend/src/score200.css,74,.s2-hub-head h1,color,#fff,neutral,white: 06 §5 ke
 frontend/src/score200.css,75,.s2-hub-label,color,#c9b1b5,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/score200.css,76,.s2-hub-text,color,"rgba(255,255,255,.78)",neutral,white: 06 §5 keep
 frontend/src/score200.css,77,.s2-card,color,#fff,neutral,white: 06 §5 keep
-frontend/src/score200.css,83,.s2-card small,color,"rgba(255,255,255,.7)",neutral,white: 06 §5 keep
+frontend/src/score200.css,83,.s2-card small,color,"rgba(255,255,255,.9)",neutral,white: 06 §5 keep
 frontend/src/score200.css,84,.s2-card h2,color,#fff,neutral,white: 06 §5 keep
-frontend/src/score200.css,87,.s2-chips span,background,"rgba(255,255,255,.08)",neutral,white: 06 §5 keep
 frontend/src/score200.css,87,.s2-chips span,border,"rgba(255,255,255,.2)",neutral,white: 06 §5 keep
 frontend/src/score200.css,87,.s2-chips span,color,#fff,neutral,white: 06 §5 keep
 frontend/src/score200.css,88,.s2-arrow,box-shadow,"rgba(0,0,0,.35)",dark-stage,"black shadow: depth, not a colour meaning"
@@ -460,29 +439,6 @@ frontend/src/score200.css,111,.s2-page,--gloss,"rgba(255,255,255,.06)",neutral,w
 frontend/src/score200.css,111,.s2-page,--gloss,"rgba(255,255,255,0)",neutral,white: 06 §5 keep
 frontend/src/score200.css,114,.s2-page .s2-row.is-next,background,"rgba(255,255,255,.05)",neutral,white: 06 §5 keep
 frontend/src/score200.css,115,.s2-page .s2-row.is-next::after,background,"rgba(255,255,255,.12)",neutral,white: 06 §5 keep
-frontend/src/score200.css,123,.s2a-tabs button,border,#ddd,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/score200.css,123,.s2a-tabs button,background,#fff,neutral,white: 06 §5 keep
-frontend/src/score200.css,124,.s2a-tabs button.on,color,#fff,neutral,white: 06 §5 keep
-frontend/src/score200.css,126,.s2a-card,background,#fff,neutral,white: 06 §5 keep
-frontend/src/score200.css,126,.s2a-card,border,#e6e6e6,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/score200.css,129,.s2a-chip,background,#eee,neutral,white: 06 §5 keep
-frontend/src/score200.css,129,.s2a-chip,color,#333,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/score200.css,130,.s2a-chip.ok,background,#e3f6e8,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/score200.css,130,.s2a-chip.ok,color,#17663a,correct,correct green: kept meaning (06 §2 green = right)
-frontend/src/score200.css,132,.s2a-card.is-picked,box-shadow,#141414,dark-stage,"black shadow: depth, not a colour meaning"
-frontend/src/score200.css,143,".s2a-table th,.s2a-table td",border-bottom,#eee,neutral,white: 06 §5 keep
-frontend/src/score200.css,144,".s2a-bar,.ch-admin-stats .s2a-bar",background,#eee,neutral,white: 06 §5 keep
-frontend/src/score200.css,146,.s2a-item,background,#fff,neutral,white: 06 §5 keep
-frontend/src/score200.css,146,.s2a-item,border,#e6e6e6,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/score200.css,150,.s2a-pic,background,#fafafa,neutral,white: 06 §5 keep
-frontend/src/score200.css,150,.s2a-pic,border,#ddd,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/score200.css,152,.s2a-pic b,color,#888,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/score200.css,153,.s2a-sticky,background,#fff,neutral,white: 06 §5 keep
-frontend/src/score200.css,153,.s2a-sticky,border-top,#e6e6e6,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/score200.css,154,".s2a-sticky input,.s2a input[type=text]",border,#ddd,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/score200.css,156,.s2a-file,border,#ccc,neutral,neutral grey: 06 §5 keep (slate / greys)
-frontend/src/score200.css,156,.s2a-file,background,#fff,neutral,white: 06 §5 keep
-frontend/src/score200.css,158,.s2a small,color,#666,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/testpass.css,3,.tp-back,color,#555,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/testpass.css,7,.tp-lead,color,#555,neutral,neutral grey: 06 §5 keep (slate / greys)
 frontend/src/testpass.css,9,.tp-note,color,#777,neutral,neutral grey: 06 §5 keep (slate / greys)

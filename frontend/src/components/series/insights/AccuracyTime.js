@@ -1,6 +1,7 @@
 import React from 'react';
 import {Lines} from './Lines';
 import {Block,avg} from './parts';
+import {token} from '../../../lib/colours';
 
 function tip(days){
   const last=days.slice(-3),n=last.length;
@@ -12,9 +13,9 @@ function tip(days){
 }
 
 export function AccuracyTime({days}){
-  const acc=[{key:'accuracy',label:'Accuracy %',color:'#0E9F6E',points:days.filter(d=>d.accuracy!=null).map(d=>({day:d.day,value:d.accuracy}))},
-    {key:'tried',label:'Kitne sawaal try kiye %',color:'#2563EB',dash:'5 4',points:days.filter(d=>d.attempt_rate!=null).map(d=>({day:d.day,value:d.attempt_rate}))}];
-  const time=[{key:'minutes',label:'Minute lage',color:'#7C3AED',points:days.map(d=>({day:d.day,value:d.minutes}))}];
+  const acc=[{key:'accuracy',label:'Accuracy %',color:token('--success'),points:days.filter(d=>d.accuracy!=null).map(d=>({day:d.day,value:d.accuracy}))},
+    {key:'tried',label:'Kitne sawaal try kiye %',color:token('--ui-blue'),dash:'5 4',points:days.filter(d=>d.attempt_rate!=null).map(d=>({day:d.day,value:d.attempt_rate}))}];
+  const time=[{key:'minutes',label:'Minute lage',color:token('--review'),points:days.map(d=>({day:d.day,value:d.minutes}))}];
   return <Block title="Accuracy aur time" note="Har din" testId="si-accuracy-time">
     <Lines series={acc} lo={0} hi={100} suffix="%" label="Accuracy and questions tried by day" testId="si-accuracy-chart"/>
     <Lines series={time} lo={0} hi={Math.max(180,...days.map(d=>d.minutes))} label="Minutes used by day" testId="si-time-chart"/>

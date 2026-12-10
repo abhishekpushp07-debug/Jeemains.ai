@@ -44,7 +44,10 @@ def standard_par(questions, minutes, rules=RULES):
     if not minutes or not questions:
         return {}
     factor = rules['par']['type_factor']
-    weight = {q['id']: factor.get(q['type'], 1) for q in questions}
+    from .exam_profile import profile
+    from .choice import cached_rates
+    by = cached_rates() if profile().get('par_by_subject') else {}   # NEET: the owner's minutes (else the profile 1.4 : 1.0 : 0.8 : 0.8) share the paper's time
+    weight = {q['id']: factor.get(q['type'], 1) * by.get(q.get('subject'), 1) for q in questions}
     total = sum(weight.values())
     return {qid: round(rules['par']['share_of_duration'] * minutes * 60 * w / total, 1) for qid, w in weight.items()}
 

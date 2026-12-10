@@ -7,6 +7,8 @@ from starlette.concurrency import run_in_threadpool
 from .auth import owner, staff
 from .db import db, sets, files, now, uid, audit
 from .canonical import database_now
+from .exam_profile import mcq_only, MCQ_ONLY_REASON, key_reason
+from . import syllabus as SY
 from tejas_storage import put_object, get_object
 
 router = APIRouter(prefix='/api/admin/master', tags=['Written mocks'])
@@ -184,11 +186,17 @@ def check_input(body, exam):
     if body.type == 'mcq':
         if len(body.options) < 2 or any(not o.text.strip() and not o.image for o in body.options):
             raise HTTPException(422, 'Give every option some text or a photo, at least two options.')
+        if mcq_only(exam) and len(body.options) != 4:
+            raise HTTPException(422, 'NEET UG questions have exactly four options, (A) to (D).')
+        if mcq_only(exam) and answer.upper() not in ('A', 'B', 'C', 'D'):
+            raise HTTPException(422, key_reason(answer) if answer else 'Choose the correct option: A, B, C or D.')
         if answer.upper() not in LETTERS[:len(body.options)]:
             raise HTTPException(422, 'Choose the correct option.')
     else:
         if exam == 'BITSAT':
             raise HTTPException(422, 'BITSAT questions need options.')
+        if mcq_only(exam):
+            raise HTTPException(422, 'NEET UG is MCQ only: give four options (A)–(D) and choose the correct one.')
         if not NUMBER.fullmatch(answer):
             raise HTTPException(422, 'A numerical answer must be a whole number, for example 12 or -3.')
 
@@ -265,6 +273,9 @@ async def create_written(sid: str, body: WrittenInput, u=Depends(owner)):
         if not body.year:
             raise HTTPException(422, 'Enter the year of this PYQ paper.')
         doc.update(test_kind='pyq', master_pyq=True, pyq_year=body.year, pyq_date=body.exam_date, pyq_shift=body.shift or 0)
+        from .structure import pyq_title
+        if pyq_title(e['name'], body.year):
+            doc['display_title'] = pyq_title(e['name'], body.year)
     if s['kind'] == 'attempt':
         from .attempt_papers import written_fields
         doc.update(written_fields(s, body))
@@ -397,11 +408,11 @@ QUESTION = re.compile(r'^\s*(?:Q(?:uestion|ues)?\.?\s*)?(\d{1,3})\s*[.):\]]\s*(.
 OPTION = re.compile(r'^\s*(?:\(\s*([A-Da-d1-4])\s*\)|([A-Da-d])\s*[).\]])\s*(.*)$')
 INLINE_OPTIONS = re.compile(r'\(\s*([A-Da-d1-4])\s*\)')
 LABEL = {'1': 'A', '2': 'B', '3': 'C', '4': 'D'}
-ANSWER = re.compile(r'^\s*(?:ans(?:wer)?|correct\s+(?:answer|option)|key)\s*[:.\-–]\s*\(?\s*([A-Da-d]|[+-]?\d+(?:\.\d+)?)\s*\)?\s*\.?\s*$', re.I)
+ANSWER = re.compile(r'^\s*(?:ans(?:wer)?|correct\s+(?:answer|option)|key)\s*[:.\-–]\s*\(?\s*([A-Za-z]|[+-]?\d+(?:\.\d+)?)\s*\)?\s*\.?\s*$', re.I)
 SOLUTION = re.compile(r'^\s*(?:sol(?:ution|n)?|explanation|hint)\s*[:.\-–]\s*(.*)$', re.I)
 KEY_HEAD = re.compile(r'^\s*(?:answer\s*keys?|answers|key)\s*[:.\-–]?\s*$', re.I)
 SOLUTIONS_HEAD = re.compile(r'^\s*(?:(?:hints?\s*(?:and|&)\s*)?solutions?|explanations?|detailed\s+solutions?)\s*[:.\-–]?\s*$', re.I)
-KEY_PAIR = re.compile(r'(\d{1,3})\s*[.):\-–]?\s*\(?\s*([A-Da-d]|[+-]?\d+(?:\.\d+)?)\s*\)?(?=\s|,|;|$)')
+KEY_PAIR = re.compile(r'(\d{1,3})\s*[.):\-–]?\s*\(?\s*([A-Za-z]|[+-]?\d+(?:\.\d+)?)\s*\)?(?=\s|,|;|$)')
 
 
 def subject_of(line):
@@ -522,6 +533,11 @@ async def paste(id: str, body: PasteInput, u=Depends(owner)):
     for p in parsed:
         if s['exam'] == 'BITSAT' and p['type'] == 'integer' and not p['flag']:
             p['flag'] = 'BITSAT questions need options.'
+        if mcq_only(s['exam']):
+            if p['type'] == 'integer':
+                p['flag'] = MCQ_ONLY_REASON if NUMBER.fullmatch(p['answer']) else 'NEET UG is MCQ only: options (A)–(D) were not found.'
+            elif p['answer'] not in ('A', 'B', 'C', 'D', '?'):
+                p['flag'] = key_reason(p['answer'])
         if not p['flag'] and not await math_ok(p['text'], p['solution'], *(o['text'] for o in p['options'])):
             p['flag'] = 'The maths between $ signs could not be read.'
         body_in = QuestionInput.model_construct(id='', subject=p['subject'], chapter=s.get('chapter_title', ''), text=p['text'], image='',
@@ -570,9 +586,26 @@ async def excel(id: str, file: UploadFile = File(...), u=Depends(owner)):
     for r in rows:
         mcq = r['type'] == 'mcq'
         flags = [m for m in r.get('issues', []) if m != 'Matched solution text is required.']
+        if mcq_only(s['exam']):   # NEET: a numerical row or a key outside A–D is held with its reason
+            key = str(r.get('answer') or '').strip()
+            if not mcq:
+                flags.insert(0, MCQ_ONLY_REASON)
+            elif not key:
+                flags.insert(0, 'No answer key was found for this row. NEET UG keys are A, B, C or D.')
+            elif key.upper() not in ('A', 'B', 'C', 'D'):
+                flags.insert(0, key_reason(key))
+            elif sum(1 for x in 'ABCD' if str((r.get('options') or {}).get(x, '')).strip()) == 4:   # a lowercase a–d key is a valid key (stored upper-case)
+                flags = [m for m in flags if m != 'MCQs require four options and an explicit A, B, C or D key.']
+        topic = ' '.join(str(r.get('topic') or '').split())
+        if topic and SY.chapters():   # NEET: the pack's chapter (subject + name; an alias spelling maps), else held with the closest names
+            hit = SY.resolve(topic, r.get('subject'))
+            if hit:
+                r['topic'], r['subject'] = hit['name'], hit['subject']   # 'physics' / 'Biology' -> the pack subject
+            else:
+                flags.insert(0, SY.held_reason(topic, r.get('subject')))
         body = QuestionInput.model_construct(id='', subject=r.get('subject') or 'General', chapter=r.get('topic', ''), text=r.get('text', ''), image='',
             type='mcq' if mcq else 'integer', options=[OptionInput.model_construct(text=str(r['options'].get(x, '')), image='') for x in 'ABCD'] if mcq else [],
-            answer=str(r.get('answer') or '?'), solution=r.get('solution', ''), solution_image='')
+            answer=str(r.get('answer') or '?').strip().upper() if mcq else str(r.get('answer') or '?'), solution=r.get('solution', ''), solution_image='')
         qs.append(build(body, len(qs) + 1, uid(), flags[0] if flags else ''))
     await save_questions(s, qs, u, f'{len(rows)} questions imported from Excel')
     flagged = sum(1 for q in qs[-len(rows):] if q['flag'])

@@ -10,8 +10,9 @@ from book_publishing_iso170 import H, client, check, RESULTS  # noqa: E402
 from structure_iso173 import mkset, start  # noqa: E402
 from tejas import structure  # noqa: E402
 
-URL = '/api/exam-navigation/jee-main/catalogue'
-SUBJECTS = ('Physics', 'Chemistry', 'Mathematics')
+URL = '/api/exam-navigation/neet-ug/catalogue'   # Phase 21: NEET UG is the built-in exam
+SUBJECTS = ('Physics', 'Chemistry', 'Botany', 'Zoology')
+COUNTS = {s: sum(1 for n in range(1, 31) if SUBJECTS[n % 4] == s) for s in SUBJECTS}   # 8 / 8 / 7 / 7
 
 
 async def read(c, **params):
@@ -26,12 +27,13 @@ def ids(d):
 async def main():
     try:
         check('no customer DB handles', not H.leftover_real_handles(), H.leftover_real_handles())
+        H.use_neet()
         await structure.seed()
         stu = client()
         r = await stu.post('/api/auth/phone/signup', json={'phone': '97' + f'{secrets.randbelow(10 ** 8):08d}', 'pin': '4826', 'confirm_pin': '4826'})
         check('a student signs up', r.status_code == 200, r.text[:200])
         t = time.time()
-        made = [await mkset(f'C{n:02d}', exam='JEE Main', test_kind='chapter', chapter_book_id='TEST_CB262', chapter_subject=SUBJECTS[n % 3], chapter_number=n,
+        made = [await mkset(f'C{n:02d}', exam='NEET UG', test_kind='chapter', chapter_book_id='TEST_CB262', chapter_subject=SUBJECTS[n % 4], chapter_number=n,
                             live_enabled=True, start_at=t - 3600, end_at=t + 86400 * 30) for n in range(1, 31)]
         code, d = await read(stu)
         check('per_page not sent: 12 on a page, 30 in all, 3 pages (as before)', code == 200 and len(ids(d)) == 12 and d.get('total') == 30 and d.get('pages') == 3 and d.get('page') == 1,
@@ -44,12 +46,12 @@ async def main():
               (code, len(ids(big)), big.get('pages')))
         check('per_page=100: an item has exactly the fields it had', bool(keys) and all(set(x) == keys for x in big.get('items', [])), sorted(keys))
         check('per_page=100: subject_counts and section are as without it',
-              big.get('subject_counts') == d.get('subject_counts') == {s: 10 for s in SUBJECTS} and big.get('section') == d.get('section'), (big.get('subject_counts'), d.get('subject_counts')))
+              big.get('subject_counts') == d.get('subject_counts') == COUNTS and big.get('section') == d.get('section'), (big.get('subject_counts'), d.get('subject_counts')))
         (code, p), (_, last), (code_over, over) = await read(stu, per_page=5, page=2), await read(stu, per_page=5, page=6), await read(stu, per_page=5, page=7)
         check('per_page=5: page 2 is the 6th to the 10th, 6 pages; page 6 is the last five; page 7 is empty', code == 200 and ids(p) == walked[5:10] and p.get('pages') == 6
               and ids(last) == walked[25:] and code_over == 200 and over.get('items') == [], (code, ids(p) == walked[5:10], p.get('pages'), len(ids(last)), code_over))
         code, s = await read(stu, per_page=100, subject='Chemistry')
-        check("per_page=100 with a subject: that subject's 10 only", code == 200 and len(ids(s)) == 10 and all(x['chapter_subject'] == 'Chemistry' for x in s['items']) and s.get('total') == 10,
+        check(f"per_page=100 with a subject: that subject's {COUNTS['Chemistry']} only", code == 200 and len(ids(s)) == COUNTS['Chemistry'] and all(x['chapter_subject'] == 'Chemistry' for x in s['items']) and s.get('total') == COUNTS['Chemistry'],
               (code, len(ids(s)), s.get('total')))
         bad = [(await read(stu, per_page=v))[0] for v in (0, 101, -1, 'all')]
         check('per_page 0, 101, -1 or a word is refused (422), never silently changed', bad == [422] * 4, bad)

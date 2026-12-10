@@ -16,7 +16,16 @@ import secrets as _s
 TEST_DB = 'tejas_isolated_iter156_' + _s.token_hex(4)
 assert TEST_DB != REAL_DB
 
+from tejas.exam_site import SITE as _SITE, JEELIVE as _JEELIVE  # noqa: E402
+import os as _os  # noqa: E402
+if _os.environ.get('TEJAS_SUITE_SITE') != 'neet':   # a NEET suite sets it before importing this harness (Phase 23)
+    _SITE.update(_JEELIVE)  # before the app is built: JEE-machinery suites keep JeeLive's catalogue and profile (that code stays on NeetLive, hidden)
 import server  # noqa: E402
+
+
+def use_neet():
+    from tejas.exam_site import load
+    _SITE.update(load())   # this site's own catalogue (assets/exams/site.json): NEET UG only
 import tejas  # noqa: E402
 from motor.motor_asyncio import AsyncIOMotorCollection, AsyncIOMotorDatabase  # noqa: E402
 

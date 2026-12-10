@@ -106,7 +106,7 @@ class RangeMap(Input):
 
 
 class MockRules(Input):
-    exam: Literal['JEE Main','BITSAT','COMEDK','Custom']
+    exam: Literal['JEE Main','BITSAT','COMEDK','NEET UG','Custom']
     minutes: float = Field(gt=0, le=1440)
     expected_questions: int = Field(ge=1, le=600)
     correct: float = Field(gt=0, le=100)

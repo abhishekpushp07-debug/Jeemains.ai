@@ -1,15 +1,15 @@
 /* Four levels, one colour each wherever a level is shown: Easy green, Medium amber, Hard orange, Extremely hard dark red. */
 :root {
   --lvl-easy-text:#0D5A2E; --lvl-easy-bg:#DCF5E6; --lvl-easy-line:#A3E2BD; --lvl-easy-solid:#0E7C45;
-  --lvl-medium-text:#7A4100; --lvl-medium-bg:#FFF3CD; --lvl-medium-line:#F3D182; --lvl-medium-solid:#B46504;
-  --lvl-hard-text:#943A00; --lvl-hard-bg:#FFEAD2; --lvl-hard-line:#FDBA74; --lvl-hard-solid:#EA580C;
-  --lvl-extreme-text:#800A1D; --lvl-extreme-bg:#FEE2E2; --lvl-extreme-line:#FCA5A5; --lvl-extreme-solid:#B91C1C;
+  --lvl-medium-text:var(--warning); --lvl-medium-bg:var(--warning-soft); --lvl-medium-line:var(--ui-amber); --lvl-medium-solid:var(--ui-amber);
+  --lvl-hard-text:var(--warning); --lvl-hard-bg:var(--warning-soft); --lvl-hard-line:var(--ui-amber); --lvl-hard-solid:var(--ui-amber);
+  --lvl-extreme-text:var(--danger); --lvl-extreme-bg:var(--danger-soft); --lvl-extreme-line:var(--danger-line); --lvl-extreme-solid:var(--danger);
 }
 :root.dark {
   --lvl-easy-text:#6EE7B0; --lvl-easy-bg:rgba(110,231,176,.12); --lvl-easy-line:rgba(110,231,176,.32); --lvl-easy-solid:#34D399;
-  --lvl-medium-text:#FCD34D; --lvl-medium-bg:rgba(251,191,36,.12); --lvl-medium-line:rgba(251,191,36,.32); --lvl-medium-solid:#FBBF24;
-  --lvl-hard-text:#FB923C; --lvl-hard-bg:rgba(251,146,60,.12); --lvl-hard-line:rgba(251,146,60,.32); --lvl-hard-solid:#F97316;
-  --lvl-extreme-text:#FDA4AF; --lvl-extreme-bg:rgba(244,63,94,.14); --lvl-extreme-line:rgba(244,63,94,.36); --lvl-extreme-solid:#F43F5E;
+  --lvl-medium-text:var(--warning); --lvl-medium-bg:color-mix(in srgb,var(--ui-amber) 12%,transparent); --lvl-medium-line:color-mix(in srgb,var(--ui-amber) 32%,transparent); --lvl-medium-solid:var(--ui-amber);
+  --lvl-hard-text:var(--warning); --lvl-hard-bg:color-mix(in srgb,var(--ui-amber) 12%,transparent); --lvl-hard-line:color-mix(in srgb,var(--ui-amber) 32%,transparent); --lvl-hard-solid:var(--ui-amber);
+  --lvl-extreme-text:var(--danger); --lvl-extreme-bg:var(--danger-soft); --lvl-extreme-line:var(--danger-line); --lvl-extreme-solid:var(--danger);
 }
 .lvl-easy { --lvl-text:var(--lvl-easy-text); --lvl-bg:var(--lvl-easy-bg); --lvl-line:var(--lvl-easy-line); --lvl-solid:var(--lvl-easy-solid); }
 .lvl-medium { --lvl-text:var(--lvl-medium-text); --lvl-bg:var(--lvl-medium-bg); --lvl-line:var(--lvl-medium-line); --lvl-solid:var(--lvl-medium-solid); }
@@ -61,7 +61,7 @@
 .lt-medium { display:grid; gap:10px; padding-top:10px; border-top:1px solid var(--line); min-width:0; }
 .lt-pills { display:flex; flex-wrap:wrap; gap:6px; }
 .lt-pills button { padding:6px 12px; border-radius:999px; border:1px solid var(--line); font-size:12.5px; font-weight:700; transition:background-color .15s ease,color .15s ease; }
-.lt-pills button.is-on { background:var(--brand-text); border-color:var(--brand-text); color:#fff; }
+.lt-pills button.is-on { background:hsl(var(--primary)); border-color:hsl(var(--primary)); color:hsl(var(--primary-foreground)); }
 .lt-items { display:grid; gap:8px; list-style:none; padding:0; margin:0; }
 .lt-items li { display:grid; gap:2px; padding:10px 12px; border-radius:12px; background:var(--surface-alt); font-size:13px; min-width:0; overflow-wrap:anywhere; }
 .lt-items small { color:var(--text-muted); }

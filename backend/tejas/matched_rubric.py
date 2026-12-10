@@ -4,7 +4,7 @@ import unicodedata
 from decimal import Decimal, InvalidOperation
 
 RUBRIC = 'difficulty-v1'
-SERIES = 'all-india-jee-2026-27'
+from .series_const import ID as SERIES   # noqa: E402  the home exam's AITS id (series_const)
 EXAM = 'jee-main'
 MOCKS, PER_MOCK = 50, 75
 SUBJECTS = ('Physics', 'Chemistry', 'Mathematics')

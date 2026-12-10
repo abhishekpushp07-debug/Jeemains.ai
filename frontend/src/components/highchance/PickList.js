@@ -1,4 +1,4 @@
-// High chance, one subject's "Sawaal khud chuno": the list without options, each under its chapter's name; a tap ticks it (75 at most).
+// High chance, one subject's "Sawaal khud chuno": the list without options, each under its chapter's name; a tap ticks it (the paper size at most).
 import React,{useEffect,useState} from 'react';
 import {Loader2} from 'lucide-react';
 import {NONE,SHORT,timeLabel} from '../../lib/choice';
@@ -7,6 +7,7 @@ import {QuestionCard,StepBar,subjectKey} from '../choice/ChoiceParts';
 import {ErrorBox} from '../Shared';
 import {MockSheet} from './HcParts';
 
+import {PROFILE} from '../../lib/examProfile';
 export function PickList({bank,subject,onMade}){
  const [list,setList]=useState(null),[error,setError]=useState(''),[tick,setTick]=useState(0),[on,setOn]=useState([]),[sheet,setSheet]=useState(false),[full,setFull]=useState(false),[stale,setStale]=useState(false);
  useEffect(()=>{
@@ -16,7 +17,7 @@ export function PickList({bank,subject,onMade}){
  },[subject,tick]);
  if(error)return <ErrorBox error={error} retry={()=>setTick(v=>v+1)}/>;
  if(!list)return <p className="ch-muted" data-testid="hc-pick-loading"><Loader2 size={15} className="spin"/>Sawaal load ho rahe hain…</p>;
- const top=Math.min(75,bank.max_questions||75);
+ const top=Math.min(PROFILE.paper,bank.max_questions||PROFILE.paper);
  const toggle=q=>setOn(v=>{if(v.includes(q.id)){setFull(false);return v.filter(x=>x!==q.id);}if(v.length>=top){setFull(true);return v;}return [...v,q.id];});
  const ids=list.filter(q=>on.includes(q.id)).map(q=>q.id),counts={...NONE,[subject]:ids.length};
  let last='';

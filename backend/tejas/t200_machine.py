@@ -8,6 +8,8 @@ import fitz
 import numpy as np
 
 from .book_pdf import run
+from .exam_profile import profile as _exam_profile
+SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
 BATCH, TOL, DARK, LEFT, SPARE = 24, 3.0, 150, 76, 6
 
@@ -54,7 +56,7 @@ def verdict(it, cut, page):
     W, H, boxes = page.rect.width, page.rect.height, _boxes(it)
     frames = [_pts(f, W, H) for f in cut.get('frames') or []]
     if not all(any(_near(f, b) for f in frames) for b in boxes):
-        return f'machine ko {len(frames)} box mile, Score 200 ko {len(boxes)}'
+        return f'machine ko {len(frames)} box mile, {SCORE} ko {len(boxes)}'
     for part, b in zip(['q', 'A', 'B', 'C', 'D'], boxes):
         name = 'sawaal' if part == 'q' else f'option {part}'
         piece = (cut.get('pieces') or {}).get(part)

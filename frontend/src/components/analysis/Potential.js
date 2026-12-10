@@ -3,6 +3,7 @@ import { Zap, ShieldAlert, Timer, Dices } from 'lucide-react';
 import { Block, Tile, QChips, Meter, Info, r1, slug } from './parts';
 import { Waterfall } from './charts';
 import { explain } from './explain';
+import {PCT_WORDS} from '../../lib/examProfile';
 
 const STEP = {
   careless: ['Careless galti theek', Zap, 'Jo sawaal Par time ke aadhe se kam mein galat hue. Aaram se padhte to sahi + negative wapas.'],
@@ -74,7 +75,7 @@ export function Potential({ an, onDrill, onOpen }) {
     </Block>
     <Steps an={an} p={p} onDrill={onDrill} onOpen={onOpen} X={X} />
     {ranked.length > 0 && <Block id="potential-rank" kicker={`ISI PAPER KE ${ranked[0].of} STUDENTS SE`} title="Itne marks par Rank lagbhag" info={X.rank}>
-      <div className="a2-tiles three">{ranked.map(x => <Tile key={x.key} id={'at-' + x.key} label={`${AT[x.key]} · ${x.score} marks`} value={'#' + x.rank} sub={`${x.of} mein · Percentile ${x.percentile}`} tone={x.key === 'current' ? '' : 'good'} />)}</div>
+      <div className="a2-tiles three">{ranked.map(x => <Tile key={x.key} id={'at-' + x.key} label={`${AT[x.key]} · ${x.score} marks`} value={'#' + x.rank} sub={`${x.of} mein${PCT_WORDS ? ` · Percentile ${x.percentile}` : ''}`} tone={x.key === 'current' ? '' : 'good'} />)}</div>
     </Block>}
     <WrongByChapter an={an} onDrill={onDrill} />
     <Block id="guess" kicker="NEGATIVE MARKING" title="Guess ka niyam" info={X.guess}>

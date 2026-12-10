@@ -5,6 +5,7 @@ import { ScoreRing, Histogram, QGrid, Split, SubjectVs } from './charts';
 import { Learnings } from './Learnings';
 import { explain } from './explain';
 import { PaperCards } from './QuestionTags';
+import {PCT_WORDS} from '../../lib/examProfile';
 
 export const RANK_NOTE = {
   sealed: 'Rank sabka time khatam hone par aayega', preparing: 'Class ka data ban raha hai…', staff: 'Staff attempt par Rank nahi banta',
@@ -26,7 +27,7 @@ function Hero({ an, onDrill, go, toBoard, X }) {
           )}
           <div className="a2-tiles four">
             <Tile id="rank" label="Rank" value={o.rank ? '#' + o.rank : '—'} sub={o.rank ? `${o.of} students mein` : RANK_NOTE[an.class.state]} tone="brand" onTap={o.rank && toBoard ? toBoard : null} tap="Leaderboard dekho →" info={X.rank} />
-            <Tile id="percentile" label="Percentile" value={o.percentile ?? '—'} sub={o.rank ? 'is paper par' : 'Rank ke saath aayega'} info={X.percentile} />
+            {PCT_WORDS && <Tile id="percentile" label="Percentile" value={o.percentile ?? '—'} sub={o.rank ? 'is paper par' : 'Rank ke saath aayega'} info={X.percentile} />}
             <Tile id="accuracy" label="Accuracy" value={pc(o.accuracy)} sub={`${o.correct} sahi / ${o.attempted} attempted`} tone={o.accuracy >= 75 ? 'good' : o.accuracy < 50 ? 'bad' : 'warn'} info={X.accuracy} />
             <Tile id="time" label="Time" value={mmss(o.time_used)} sub={o.time_on_screen != null ? 'Sawaalon par ' + mmss(o.time_on_screen) : 'paper mein laga'} info={X.time} />
           </div>
@@ -65,7 +66,7 @@ function Standing({ an, X }) {
   }
   const above = k.above;
   return (
-    <Block id="standing" kicker={`${d.n} STUDENTS NE YEH PAPER DIYA`} title="Class mein aap kahan khade ho" info={X.standing} note="Har column ek Score range hai. Laal column mein aap ho.">
+    <Block id="standing" kicker={`${d.n} STUDENTS NE YEH PAPER DIYA`} title="Class mein aap kahan khade ho" info={X.standing} note="Har column ek Score range hai. Neela column mein aap ho.">
       <Histogram dist={d} />
       <div className="a2-facts">
         <span>Class average <b>{d.average}</b></span><span>Median <b>{d.median}</b></span><span>Top Score <b>{d.top}</b></span>

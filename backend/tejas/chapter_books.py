@@ -155,8 +155,8 @@ async def upload_book(request:Request,bg:BackgroundTasks,u=Depends(owner)):
         path=await run_in_threadpool(put_object,f'tejas/chapter-books/{identity}/{fid}.pdf',raw)
         source={'id':fid,'path':path,'sha256':sha,'kind':'combined','name':Path(f.filename).name[:160],'size':len(raw),'set_id':identity,'created_at':now(),'is_deleted':False}
         await files.update_one({'id':fid},{'$setOnInsert':source},upsert=True)
-        from .structure import RULE_EXAMS
-        record={'id':identity,'title':Path(f.filename).stem.replace('_',' ')[:160],'source':source,'status':'queued','revision':0,'created_at':now(),'created_by':u['id'],**({'destination':dest} if dest else {}),**({'exam':dest['exam_key']} if dest and dest.get('exam_key') in RULE_EXAMS else {})}
+        from .structure import PARSER_EXAMS
+        record={'id':identity,'title':Path(f.filename).stem.replace('_',' ')[:160],'source':source,'status':'queued','revision':0,'created_at':now(),'created_by':u['id'],**({'destination':dest} if dest else {}),**({'exam':dest['exam_key']} if dest and dest.get('exam_key') in PARSER_EXAMS else {})}
         await books.update_one({'id':identity},{'$setOnInsert':record},upsert=True)
         from .structure import mark_replacing
         await mark_replacing(dest,record['title'])
@@ -177,15 +177,18 @@ async def process_book(identity):
             with tempfile.TemporaryDirectory() as directory:
                 p=Path(directory)/'book.pdf';p.write_bytes(raw)
                 result=await organise_pdfs(p,chapter_book=True)
-            if result.get('exam')=='JEE Main':
+            from .exam_profile import key as home_key, MINUTES as home_minutes
+            if result.get('exam')=='JEE Main' or ((r.get('destination') or {}).get('exam_key')==home_key() and result.get('subject') in home_minutes):
                 from .chapter_time import chapter_minutes
                 result['source_minutes']=result['minutes']
-                result['minutes']={'Physics':90,'Mathematics':120,'Chemistry':70}[result['subject']]
+                result['minutes']={'Physics':90,'Mathematics':120,'Chemistry':70}.get(result['subject']) or result['minutes']   # JEE book times; NEET: each chapter by the ratio below
                 # each chapter's own time by the ratio (owner 28 Nov), 180 at most
-                for chapter in result['chapters']: chapter['minutes']=chapter_minutes(result['subject'],len(chapter['questions'])) or result['minutes']
+                from .choice import rates
+                per=await rates()
+                for chapter in result['chapters']: chapter['minutes']=chapter_minutes(result['subject'],len(chapter['questions']),per) or result['minutes']
             dest=r.get('destination')
-            from .structure import RULE_EXAMS
-            if dest and dest['exam_key'] in RULE_EXAMS and dest['exam_key']!=result.get('exam','BITSAT'):
+            from .structure import PARSER_EXAMS
+            if dest and dest['exam_key'] in PARSER_EXAMS and dest['exam_key']!=result.get('exam','BITSAT'):
                 raise ValueError(f"This book reads as {result.get('exam','BITSAT')}, but it was uploaded to {dest['exam_name']}. Upload it again under {result.get('exam','BITSAT')}.")
             parsed_sha=hashlib.sha256(json.dumps(result).encode()).hexdigest()
             for c in result['chapters']:
@@ -209,7 +212,7 @@ async def process_book(identity):
                    'independent_check':evidence,'start_page':c['start_page'],'end_page':c['end_page'],'key_page':c['key_page']}
                 if dest:
                     s.update(catalog_section_id=dest['section_id'])
-                    if dest['exam_key'] not in RULE_EXAMS:s['exam']=dest['exam_key']
+                    if dest['exam_key'] not in PARSER_EXAMS:s['exam']=dest['exam_key']
                 if s['exam']=='JEE Main':s['minutes_rule']='ratio-v1'
                 await sets.update_one({'id':sid},{'$setOnInsert':s},upsert=True)
             await books.update_one(fence,{'$set':{'status':'ready','subject':result['subject'],'pages':result['pages'],'parsed_sha256':parsed_sha,

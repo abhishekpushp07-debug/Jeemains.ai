@@ -89,7 +89,7 @@ async def catalogue(slug: str, kind: Literal['mocks', 'chapters'] = 'chapters', 
                 value['status'] = 'completed'
             latest[a['_id']] = value
     saved_ids = {d['set_id'] async for d in db.tejas_saved_tests.find({'user_id': user['id'], 'set_id': {'$in': [s['id'] for s in rows]}}, {'_id': 0, 'set_id': 1})} if rows else set()
-    classes = await class_levels.for_sets(rows) if kind == 'chapters' and exam.get('key') == 'JEE Main' and rows else {}
+    classes = await class_levels.for_sets(rows) if kind == 'chapters' and exam.get('key') == class_levels.LIVE['exam'] and rows else {}
     return NavigationCatalogue(exam=exam['name'], kind=kind, section=section_view(found), total=total, page=page,
         pages=max(1, (total + per_page - 1) // per_page),
         subject_counts={s['_id']: s['count'] for s in subjects if s['_id']},

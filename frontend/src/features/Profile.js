@@ -17,6 +17,7 @@ import {ChangePin} from '../components/ChangePin';
 import {DisplayName} from '../components/DisplayName';
 import {ProfileSettings} from '../components/profile/ProfileSettings';
 import {AccountDelete} from '../components/profile/AccountDelete';
+import {PROFILE} from '../lib/examProfile';
 
 const DateFilter=({label,value,onChange,id})=>{
  const [open,setOpen]=useState(false);const parsed=value?parseISO(value):null;const selected=parsed&&isValid(parsed)?parsed:undefined;
@@ -24,7 +25,7 @@ const DateFilter=({label,value,onChange,id})=>{
 };
 
 // the app's kind row: Sab · Chapter-wise · Student Choice · Score200 · PYQ, each with its count under the current filters
-const KINDS=[['','Sab','all'],['chapter','Chapter-wise','chapter'],['choice','Student Choice','choice'],['score200','Score200','score200'],['pyq','PYQ','pyq']];
+const KINDS=[['','Sab','all'],['chapter','Chapter-wise','chapter'],['choice','Student Choice','choice'],['score200',PROFILE.score_name,'score200'],['pyq','PYQ','pyq']];
 const KindChips=({kind,counts,onPick})=><div className="chip-row mt-kinds" role="group" aria-label="Filter by kind" data-testid="my-tests-kinds">{KINDS.map(([value,label,id])=><button type="button" key={id} className={'chip'+(kind===value?' is-on':'')} aria-pressed={kind===value} onClick={()=>onPick(value)} data-testid={'my-tests-kind-'+id}>{label}{counts&&<span data-testid={'my-tests-kind-count-'+id}>{counts[id]||0}</span>}</button>)}</div>;
 
 export default function Profile(){

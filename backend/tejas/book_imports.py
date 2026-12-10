@@ -471,6 +471,10 @@ async def fix_question(id:str,mid:str,body:QuestionFix,bg:BackgroundTasks,u=Depe
         if not q:raise HTTPException(404,'This question is no longer in the mock. Reload.')
         mcq=body.response_type=='mcq';labels=list(dict.fromkeys(body.option_labels)) if mcq else []
         answer=body.answer.strip().upper() if mcq else body.answer.strip()
+        from .exam_profile import mcq_only, key_reason
+        if mcq_only(mock.rules.get('exam') if isinstance(mock.rules,dict) else getattr(mock.rules,'exam',None)):
+            if not mcq:raise HTTPException(422,'NEET UG is MCQ only: tick its printed options (A)–(D) and choose the correct one.')
+            if answer and answer not in ('A','B','C','D'):raise HTTPException(422,key_reason(answer))
         if mcq and (len(labels)<2 or answer not in labels):raise HTTPException(422,'Tick at least two printed options and choose the correct one among them.')
         if not mcq and not re.fullmatch(r'[+-]?\d{1,20}',answer):raise HTTPException(422,'A numerical answer must be a whole number, for example 12 or -3.')
         texts={k:v.strip() for k,v in body.option_texts.items() if mcq and k in labels and v.strip()}

@@ -9,6 +9,7 @@ import {CutTool} from './CutTool';
 import {ReplaceParts} from './ReplacePicture';
 import {plain} from '../master/MasterShared';
 import {toast} from 'sonner';
+import {MCQ_ONLY} from '../../lib/examProfile';
 
 const LETTERS=['A','B','C','D','E'];
 const pagesIn=text=>[...new Set([...text.matchAll(/Page (\d+)/g)].map(m=>Number(m[1])))].slice(0,4);
@@ -46,7 +47,7 @@ export function QuestionCard({q,bookId,mockId,revision,frozen,onSaved,onReplaced
   <ReplaceParts q={q} bookId={bookId} mockId={mockId} revision={revision} frozen={frozen} onSaved={onReplaced||onSaved}/>
   {onOpenPage&&<div className="book-actions">{q.pages.map(n=><Button key={n} variant="outline" size="sm" onClick={()=>onOpenPage(n)} data-testid={`${tag}-page-${n}`}>Poora page {n}</Button>)}{q.next_page&&<Button variant="outline" size="sm" onClick={()=>onOpenPage(q.next_page)} data-testid={`${tag}-next-page`}>Agla page {q.next_page}</Button>}{solPages.slice(0,3).map(n=><Button key={'s'+n} variant="outline" size="sm" onClick={()=>onOpenPage(n)} data-testid={`${tag}-sol-page-${n}`}>Solution page {n}</Button>)}</div>}
   <div className="held-form">
-   <fieldset><legend>1. Jawab kis tarah ka hai</legend><Choice value={type} onChange={v=>{setType(v);setAnswer('');}} options={[['mcq','Options (MCQ)'],['integer','Numerical jawab']]} testId={tag+'-type'}/></fieldset>
+   <fieldset><legend>1. Jawab kis tarah ka hai</legend><Choice value={type} onChange={v=>{setType(v);setAnswer('');}} options={MCQ_ONLY?[['mcq','Options (MCQ)']]:[['mcq','Options (MCQ)'],['integer','Numerical jawab']]} testId={tag+'-type'}/></fieldset>
    {type==='mcq'&&<fieldset><legend>2. Student ko kaun se option button milenge</legend>{LETTERS.map(l=><label key={l} className="book-check held-option"><input type="checkbox" checked={options.includes(l)} onChange={()=>toggle(l)} data-testid={`${tag}-option-${l}`}/><span>{l}</span></label>)}</fieldset>}
    {type==='mcq'&&<TypedOptions tag={tag} options={options} typed={typed} onChange={setTyped} cut={!!q.cut}/>}
    <fieldset><legend>{type==='mcq'?'4. Sahi option':'2. Sahi jawab'}</legend>{type==='mcq'?<Choice value={answer} onChange={setAnswer} options={options.map(l=>[l,l])} testId={tag+'-answer'}/>:<Input value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="jaise 12" inputMode="numeric" className="held-number" data-testid={tag+'-answer-input'}/>}<small className="held-hint">{q.answer?`Kitaab ki answer key kehti hai: ${q.answer}.`:'Iski chhapi hui key abhi tak nahi mili.'}</small></fieldset>

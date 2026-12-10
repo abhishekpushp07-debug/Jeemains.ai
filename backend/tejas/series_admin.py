@@ -1,4 +1,5 @@
-"""All India Test Series for any exam: one paper a day on its own dates and times. Students open it inside its exam; only JEE Main has the Home banner."""
+"""All India Test Series for any exam: one paper a day on its own dates and times. Students open it inside its exam; only the home exam's
+series (series_const: JeeLive JEE Main, NeetLive NEET UG) has the Home banner and the /series/<slug> address."""
 import time
 from datetime import date, datetime, timedelta
 from typing import Annotated, Literal
@@ -8,17 +9,19 @@ from pymongo.errors import DuplicateKeyError
 from .auth import current, owner, maybe_current
 from .db import db, sets, attempts, now, audit
 from .canonical import database_now
-from .live_series import SERIES_ID, IST, JEE_TIMES, FIRST, LAST, TOTAL, window, phase, valid_paper, paper_pattern, series_problem
+from . import series_const as SC
+from .live_series import SERIES_ID, paper_rule, IST, JEE_TIMES, FIRST, LAST, TOTAL, window, phase, valid_paper, paper_pattern, series_problem
 
 router = APIRouter(prefix='/api', tags=['Test series'])
 series = db.tejas_series
 Identity = Annotated[str, Field(min_length=1, max_length=100)]
 Clock = Annotated[str, Field(pattern=r'^([01]\d|2[0-3]):[0-5]\d$')]
 Day = Annotated[str, Field(pattern=r'^\d{4}-\d{2}-\d{2}$')]
-JEE = {'id': SERIES_ID, 'exam_slug': 'jee-main', 'section_id': 'jee-main:aits', 'title': 'All India JEE Mains Test Series',
+JEE = {'id': SC.JEE_ID, 'exam_slug': 'jee-main', 'section_id': 'jee-main:aits', 'title': 'All India JEE Mains Test Series',
        'first_date': FIRST.isoformat(), 'days': TOTAL, **JEE_TIMES, 'shown': True, 'builtin': True, 'pattern': None}
 JEE_DATES_ID = 'jee-series-2026-12-09-50-days'
-JEE_RULE = 'All India JEE papers need 75 questions (20 MCQ + 5 numerical in each subject), 180 minutes and +4 / −1 marking.'
+def home_rule():
+    return f'All India {SC.SHORT.replace("All India ", "")} papers need {paper_rule()}, 180 minutes and +4 / −1 marking.'
 
 
 class Payload(BaseModel):
@@ -52,11 +55,37 @@ class SeriesLive(Payload):
 
 async def seed_jee():
     from .structure import sections
-    await series.update_one({'_id': SERIES_ID}, {'$setOnInsert': {**JEE, 'created_at': now()}}, upsert=True)
+    await series.update_one({'_id': JEE['id']}, {'$setOnInsert': {**JEE, 'created_at': now()}}, upsert=True)
     await sections.update_one({'_id': 'jee-main:aits'}, {'$setOnInsert': {
         'id': 'jee-main:aits', 'exam_slug': 'jee-main', 'slug': 'aits', 'kind': 'aits', 'name': 'All India Test Series',
         'description': 'One paper a day with an all-India rank.', 'layout': 'list', 'builtin': True, 'hidden': False, 'order': 4,
-        'series_id': SERIES_ID, 'defaults': {'minutes': 180, 'correct': 4, 'wrong': -1}, 'created_at': now()}}, upsert=True)
+        'series_id': JEE['id'], 'defaults': {'minutes': 180, 'correct': 4, 'wrong': -1}, 'created_at': now()}}, upsert=True)
+
+
+NEET = {'id': 'all-india-neet-2026-27', 'exam_slug': 'neet-ug', 'section_id': 'neet-ug:aits', 'title': 'All India NEET Test Series',
+        'first_date': FIRST.isoformat(), 'days': TOTAL, **JEE_TIMES, 'shown': False, 'builtin': False,
+        'pattern': {'count': None, 'minutes': 180, 'correct': 4, 'wrong': -1},
+        'placeholder_dates': SC.PLACEHOLDER and SC.ID == 'all-india-neet-2026-27'}   # hidden until the owner sets it Live; LOCAL placeholder dates (PENDING_OWNER)
+
+
+async def seed_neet():
+    from .structure import sections, section_text, hub_position
+    keep = {'first_date': NEET['first_date'], 'days': NEET['days'], 'placeholder_dates': NEET['placeholder_dates']} if SC.ID == NEET['id'] else {}
+    await series.update_one({'_id': NEET['id']}, {'$setOnInsert': {**{k: v for k, v in NEET.items() if k not in keep}, 'created_at': now()},
+                                                  **({'$set': keep} if keep else {})}, upsert=True)   # home: dates follow series_const
+    await sections.update_one({'_id': NEET['section_id']}, {'$setOnInsert': {
+        'id': NEET['section_id'], 'exam_slug': 'neet-ug', 'slug': 'aits', 'kind': 'aits', 'name': section_text('aits')[0],
+        'description': section_text('aits')[1], 'layout': 'list', 'builtin': True, 'hidden': False, 'order': hub_position('aits', 4),
+        'series_id': NEET['id'], 'defaults': {'minutes': 180, 'correct': 4, 'wrong': -1}, 'created_at': now()}}, upsert=True)
+
+
+SERIES_SEEDS = {'jee-main': seed_jee, 'neet-ug': seed_neet}
+
+
+async def seed_series(slugs):
+    for slug in slugs:
+        if slug in SERIES_SEEDS:
+            await SERIES_SEEDS[slug]()
 
 
 def minutes_of(t):
@@ -96,6 +125,7 @@ async def series_cfg(sid=None):
 
 
 def is_jee(cfg):
+    """The home exam's built-in series (name kept): JeeLive the JEE Main series, NeetLive all-india-neet-2026-27 (its profile's paper rules)."""
     return cfg['id'] == SERIES_ID
 
 
@@ -116,7 +146,7 @@ def book_scope(cfg):
 
 def pattern_problem(cfg, pattern, jee_ok=True):
     if is_jee(cfg):
-        return None if jee_ok else JEE_RULE
+        return None if jee_ok else home_rule()
     want = {k: v for k, v in (cfg.get('pattern') or {}).items() if v is not None}
     if any(pattern.get(k) != v for k, v in want.items()):
         p = cfg['pattern']
@@ -225,7 +255,8 @@ async def schedule(cfg, studio=False, early=False):
             'last_date': dates(cfg)[-1], 'total': cfg['days'], 'timezone': 'Asia/Kolkata', 'open_time': cfg['open_time'],
             'last_start': cfg['last_start'], 'close_time': cfg.get('close_time', '23:59'), 'server_now': t, 'today': today,
             'slots': days, 'today_slot': next((s for s in days if s['date'] == today), None), 'builtin': cfg.get('builtin', False),
-            'shown': cfg.get('shown', False), 'exam_shown': e.get('shown', False), 'pattern': cfg.get('pattern')}
+            'shown': cfg.get('shown', False), 'exam_shown': e.get('shown', False), 'pattern': cfg.get('pattern'),
+            'placeholder_dates': bool(cfg.get('placeholder_dates'))}
 
 
 async def visible_series():
@@ -281,6 +312,10 @@ async def update_config(sid: str, body: SeriesConfig, u=Depends(owner)):
     change = {k: v for k, v in body.model_dump(exclude_unset=True).items() if v is not None}
     if not change:
         raise HTTPException(422, 'Nothing to change.')
+    if is_jee(cfg) and not cfg.get('builtin') and set(change) - {'title', 'shown'}:
+        # NeetLive's home series: its dates live in one place (series_const, LOCAL site.json) so hub, streak and insights agree.
+        raise HTTPException(409, f"{cfg['title']} ki dates site settings se aati hain ({'PLACEHOLDER, abhi confirm nahi' if SC.PLACEHOLDER else 'confirmed'}). "
+                                 'Yahan sirf naam aur students ko dikhana (Live) badalta hai.')
     if cfg.get('builtin') and set(change) - {'title'}:
         raise HTTPException(409, f'The JEE Main series keeps its {TOTAL} days ({FIRST.day} {FIRST:%b} – {LAST.day} {LAST:%b}), its times and its Home banner.')
     new = {**cfg, **change}
@@ -525,6 +560,8 @@ async def jee_dates_job():
 
 
 async def jee_dates_once():
+    if SC.SLUG != SC.JEE_SLUG:   # JeeLive's one-time move only; NeetLive's series keeps its own (placeholder) dates
+        return None
     from .library import run_once
     return await run_once(JEE_DATES_ID, jee_dates_job, 'JEE Main series moved to 9 Dec 2026 – 27 Jan 2027')
 

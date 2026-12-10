@@ -5,16 +5,17 @@ from zoneinfo import ZoneInfo
 import fitz
 
 from . import site
+from . import brand_palette as palette
 
 BRAND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'brand')
 REPORT_LOGO = os.path.join(BRAND_DIR, 'neetlive-logo-report.png')  # A4 report header, on white
 SHARE_LOGO = os.path.join(BRAND_DIR, 'neetlive-logo-share-dark.png')  # share picture, on the dark card
 
 IST = ZoneInfo('Asia/Kolkata')
-INK, MUTE, RED, GREEN, AMBER, BLUE, LINE, SOFT, WHITE = ((0.07, 0.07, 0.1), (0.42, 0.42, 0.48), (0.85, 0.07, 0.13), (0.1, 0.58, 0.36), (0.82, 0.55, 0.1),
-                                                         (0.16, 0.38, 0.82), (0.86, 0.86, 0.9), (0.95, 0.95, 0.97), (1, 1, 1))
+# One red did two jobs; now ACTION (headings, bands, the student's own bar) and WRONG (galat) are separate colours.
+INK, MUTE, ACTION, WRONG, GREEN, AMBER, BLUE, LINE, SOFT, WHITE = (palette.pdf(k) for k in ('ink', 'mute', 'action', 'wrong', 'correct', 'amber', 'info', 'line', 'soft', 'white'))
 RESULT = {'correct': 'Sahi', 'incorrect': 'Galat', 'skipped': 'Chhoda', 'dropped': 'Dropped', 'bonus': 'Bonus'}
-TONE = {'correct': GREEN, 'incorrect': RED, 'skipped': MUTE, 'dropped': MUTE, 'bonus': GREEN}
+TONE = {'correct': GREEN, 'incorrect': WRONG, 'skipped': MUTE, 'dropped': MUTE, 'bonus': GREEN}
 SOURCE = {'students': 'students ke result se', 'early': 'shuruaati result se', 'paper': 'paper ke tag se', 'none': 'Not rated'}
 
 
@@ -51,7 +52,7 @@ def when(an):
 
 def file_name(an):
     title = re.sub(r'[^A-Za-z0-9]+', '_', an.get('title') or 'Mock').strip('_')[:60] or 'Mock'
-    return f'JEELIVE_{title}_{when(an):%Y-%m-%d}'
+    return f'NeetLive_{title}_{when(an):%Y-%m-%d}'
 
 
 class Sheet:
@@ -73,9 +74,9 @@ class Sheet:
 
     def new(self):
         self.page = self.doc.new_page(width=595, height=842)
-        self.box(0, 0, 595, 6, RED)
+        self.box(0, 0, 595, 6, ACTION)
         self.page.insert_image(fitz.Rect(40, 18, 82, 30), filename=REPORT_LOGO, keep_proportion=True)
-        self.text((88, 30), '|  ANALYSIS REPORT', 8, RED, True)
+        self.text((88, 30), '|  ANALYSIS REPORT', 8, ACTION, True)
         self.text((40, 44), self.title[:95], 9, MUTE)
         self.y = 66
 
@@ -102,7 +103,7 @@ class Sheet:
         """Section heading kept on the same page as the first lines below it."""
         self.need(44 + keep)
         self.y += 4
-        self.text((40, self.y + 12), text, 11.5, RED, True)
+        self.text((40, self.y + 12), text, 11.5, ACTION, True)
         self.y += 20
 
     def para(self, text, size=10, color=INK, bold=False):
@@ -142,7 +143,7 @@ class Sheet:
             self.text((a + 8, self.y + 37), value, 14, INK, True)
         self.y += h + 12
 
-    def bar(self, label, value, most, color=RED, note=''):
+    def bar(self, label, value, most, color=ACTION, note=''):
         self.need(20)
         self.text((40, self.y + 10), plain(label)[:38], 9)
         self.box(220, self.y + 2, 460, self.y + 12, SOFT)
@@ -210,9 +211,9 @@ class Sheet:
             if right:
                 self.box(a, y1 - h1, a + w * 0.6, y1, GREEN)
             if wrong:
-                self.box(a, y1 - h1 - h2, a + w * 0.6, y1 - h1, RED)
+                self.box(a, y1 - h1 - h2, a + w * 0.6, y1 - h1, WRONG)
             self.text((a, y1 + 10), label, 7, MUTE)
-        self.legend([('Sahi', GREEN), ('Galat', RED)], y1 + 22)
+        self.legend([('Sahi', GREEN), ('Galat', WRONG)], y1 + 22)
         self.y = y1 + 34
 
     def scatter(self, points, height=150):
@@ -220,7 +221,7 @@ class Sheet:
         self.need(height + 34)
         x0, x1, y0 = 110, 545, self.y + 4
         lane = (height - 8) / 3
-        for i, (name, color) in enumerate((('Sahi', GREEN), ('Galat', RED), ('Chhoda', MUTE))):
+        for i, (name, color) in enumerate((('Sahi', GREEN), ('Galat', WRONG), ('Chhoda', MUTE))):
             self.box(x0, y0 + i * lane, x1, y0 + (i + 1) * lane - 3, SOFT)
             self.text((44, y0 + i * lane + lane / 2 + 3), name, 9, color, True)
         for mult, label in ((0.5, '0.5x'), (1, 'Par'), (1.5, '1.5x'), (2, '2x'), (3, '3x+')):
@@ -247,7 +248,7 @@ class Sheet:
             if i % cols == cols - 1 or i == len(items) - 1:
                 self.y += h + 4
 
-    def ring(self, cx, cy, r, share, color=RED):
+    def ring(self, cx, cy, r, share, color=ACTION):
         self.page.draw_circle((cx, cy), r, color=SOFT, fill=SOFT)
         if share > 0.999:
             self.page.draw_circle((cx, cy), r, color=color, fill=color)
@@ -272,7 +273,7 @@ def num(v):
 def render(an, notes=None):
     o, copy, tags, L = an['overview'], an['copy'], an['copy']['tags'], an['copy']['levels']
     name = (an.get('student') or {}).get('name')
-    s = Sheet(an.get('title') or 'Mock', f"{an.get('exam') or 'JEELIVE.AI'} | {when(an):%d %b %Y}" + (f' | {name}' if name else ''))
+    s = Sheet(an.get('title') or 'Mock', f"{an.get('exam') or 'NeetLive.ai'} | {when(an):%d %b %Y}" + (f' | {name}' if name else ''))
     rows = {q['id']: q for q in an['questions']}
     qn = lambda ids, most=45: (', '.join('Q' + str(rows[i]['number']) for i in ids[:most] if i in rows) + (f' +{len(ids) - most} aur' if len(ids) > most else '')) or '-'
     later = 'Is attempt mein har sawaal ka time record nahi hua tha. Yeh hissa agle mock se apne aap bharega.'
@@ -280,7 +281,7 @@ def render(an, notes=None):
 
     # Cover
     s.new()
-    s.text((40, 110), 'ANALYSIS REPORT', 10, RED, True)
+    s.text((40, 110), 'ANALYSIS REPORT', 10, ACTION, True)
     y = 140
     for line in textwrap.wrap(plain(an.get('title') or 'Mock'), 34)[:3]:
         s.text((40, y), line, 24, INK, True)
@@ -295,13 +296,13 @@ def render(an, notes=None):
     s.tiles([('Rank', f"#{o['rank']} / {o['of']}" if o.get('rank') else '-'), ('Percentile', o.get('percentile', '-'))], 220)
     s.tiles([('Accuracy', pc(o['accuracy'])), ('Time', mmss(o['time_used']))], 220)
     s.y = cy + 92
-    s.box(40, s.y, 555, s.y + 3, RED)
+    s.box(40, s.y, 555, s.y + 3, ACTION)
     s.y += 14
     s.para(o['verdict']['text'], 12.5, INK, True)
     s.y += 6
     led = o['ledger']
     s.h2('Marks ka hisaab')
-    s.stack([('Kamaye', led['earned'], GREEN), ('Galat mein reh gaye', led['left_wrong'], RED), ('Chhode mein reh gaye', led['left_skipped'], MUTE)])
+    s.stack([('Kamaye', led['earned'], GREEN), ('Galat mein reh gaye', led['left_wrong'], WRONG), ('Chhode mein reh gaye', led['left_skipped'], MUTE)])
     s.para(f"Negative mein kate: {led['negative']} marks. Net Score: {led['net']} / {led['maximum']}. Bina kisi galat jawab ke Score {led['no_negative']} hota.", 9.5)
     seen = an.get('solution_seen') or {}
     if seen.get('count'):
@@ -330,7 +331,7 @@ def render(an, notes=None):
         most = max(b['count'] for b in dist['bins']) or 1
         for b in dist['bins']:
             if b['count'] or b['you']:
-                s.bar(f"{b['from']} se {b['to']}" + ('  <- AAP' if b['you'] else ''), b['count'], most, RED if b['you'] else MUTE, str(b['count']))
+                s.bar(f"{b['from']} se {b['to']}" + ('  <- AAP' if b['you'] else ''), b['count'], most, ACTION if b['you'] else MUTE, str(b['count']))
         s.para(f"Class average {dist['average']}, median {dist['median']}, top Score {dist['top']}.", 9, MUTE)
     elif klass['state'] == 'ready':
         s.para(f"Abhi {klass['n']} student ne yeh paper diya hai. Aur students aate hi class ka chart yahan dikhega.", 9, MUTE)
@@ -349,16 +350,17 @@ def render(an, notes=None):
     s.new()
     perf = an['performance']
     s.h1('2. Performance', 'Har subject mein Score, Accuracy, Attempt rate aur negative marks.')
-    s.table(['Subject', 'Score', 'Accuracy', 'Attempt rate', 'Negative', 'Dekha nahi', 'MCQ sahi', 'Numerical'],
+    numerical = any(g['types'].get('integer', {}).get('count') for g in perf['subjects'])   # a paper with no numerical question (NEET) has no Numerical column
+    s.table(['Subject', 'Score', 'Accuracy', 'Attempt rate', 'Negative', 'Dekha nahi', 'MCQ sahi'] + (['Numerical'] if numerical else []),
             [[g['name'], f"{g['score']} / {g['maximum']}", pc(g['accuracy']), pc(g['attempt_rate']), g['negative'], g['not_seen'],
-              f"{g['types'].get('mcq', {}).get('correct', 0)} / {g['types'].get('mcq', {}).get('count', 0)}",
-              f"{g['types'].get('integer', {}).get('correct', 0)} / {g['types'].get('integer', {}).get('count', 0)}"] for g in perf['subjects']],
-            [100, 60, 58, 68, 54, 60, 55, 60])
+              f"{g['types'].get('mcq', {}).get('correct', 0)} / {g['types'].get('mcq', {}).get('count', 0)}"]
+             + ([f"{g['types'].get('integer', {}).get('correct', 0)} / {g['types'].get('integer', {}).get('count', 0)}"] if numerical else []) for g in perf['subjects']],
+            [100, 60, 58, 68, 54, 60, 55, 60] if numerical else [110, 66, 64, 74, 60, 66, 75])
     if perf['weak']:
         s.h2('Marks kis chapter se gaye')
         most = max(g['lost'] for g in perf['weak']) or 1
         for g in perf['weak'][:8]:
-            s.bar(f"{g['name']} ({g['subject'][:4]})", g['lost'], most, RED, f"-{g['lost']}  ({g['wrong']} galat, {g['skipped']} chhode)")
+            s.bar(f"{g['name']} ({g['subject'][:4]})", g['lost'], most, WRONG, f"-{g['lost']}  ({g['wrong']} galat, {g['skipped']} chhode)")
         s.y += 6
     chapters = [[g['name'], c['name'], c['count'], c['correct'], c['incorrect'], c['skipped'], pc(c['accuracy']), {'strong': 'Mazboot', 'weak': 'Kamzor', 'steady': 'Theek'}.get(c['label'], '-')]
                 for g in perf['subjects'] for c in g['chapters']]
@@ -404,7 +406,7 @@ def render(an, notes=None):
         most = max(an['paper']['count'], 1)
         for key, value in quality['counts'].items():
             if value:
-                s.bar(tags[key][0], value, most, GREEN if key == 'perfect' else RED if key in ('wasted', 'costly_overtime', 'concept_gap') else AMBER, str(value))
+                s.bar(tags[key][0], value, most, GREEN if key == 'perfect' else WRONG if key in ('wasted', 'costly_overtime', 'concept_gap') else AMBER, str(value))
         s.y += 6
         s.table(['Subject', 'Perfect', 'Careless', 'Concept gap', 'Overtime', 'Confused', 'Smart skip'],
                 [[x['name'], x['counts']['perfect'], x['counts']['wasted'], x['counts']['concept_gap'], x['counts']['slow_correct'] + x['counts']['costly_overtime'],
@@ -429,7 +431,7 @@ def render(an, notes=None):
     if time['available']:
         by = time['by_outcome']
         s.tiles([('Paper mein laga', mmss(time['elapsed'])), ('Screen par', mmss(time['on_screen'])), ('Screen se bahar', mmss(time['off_screen']))])
-        s.stack([('Sahi par (sec)', by['correct'], GREEN), ('Galat par (sec)', by['incorrect'], RED), ('Bina jawab (sec)', by['unanswered'], MUTE)])
+        s.stack([('Sahi par (sec)', by['correct'], GREEN), ('Galat par (sec)', by['incorrect'], WRONG), ('Bina jawab (sec)', by['unanswered'], MUTE)])
         share = {x['name']: x for x in time['share']}
         s.table(['Subject', 'Time', 'Time ka hissa', 'Marks ka hissa', 'Attempted', 'Accuracy'],
                 [[x['name'], mmss(x['time']), pc(share[x['name']]['time_pct']), pc(share[x['name']]['weight_pct']), f"{x['attempted']} / {x['count']}", pc(x['accuracy'])] for x in time['by_subject']],
@@ -439,7 +441,7 @@ def render(an, notes=None):
         split = time.get('pace_split')
         if time['pace'] and split:
             s.h2('Pace curve')
-            s.lines([('Sab jawab', time['pace'], INK), ('Sahi', split['correct'], GREEN), ('Galat', split['incorrect'], RED)], '0 min', f"{round(an['paper']['duration'] / 60)} min")
+            s.lines([('Sab jawab', time['pace'], INK), ('Sahi', split['correct'], GREEN), ('Galat', split['incorrect'], WRONG)], '0 min', f"{round(an['paper']['duration'] / 60)} min")
         look = time['first_look']
         s.h2('Pehli nazar vs wapas aakar')
         s.table(['Kab jawab diya', 'Jawab', 'Sahi', 'Accuracy', 'Time'],
@@ -517,6 +519,17 @@ def render(an, notes=None):
     return s.done()
 
 
+def address_line(d, font, lead, host, room, size=30, least=20):
+    """The site address on the share picture: host only, smaller until it fits (not below `least`), then cut in the middle with "…"; never at the edge."""
+    for z in range(size, least - 1, -1):
+        if d.textlength(lead + host, font=font(z)) <= room:
+            return z, lead + host
+    keep = len(host)
+    while keep > 4 and d.textlength(f"{lead}{host[:(keep + 1) // 2]}…{host[len(host) - keep // 2:]}", font=font(least)) > room:
+        keep -= 1
+    return least, f"{lead}{host[:(keep + 1) // 2]}…{host[len(host) - keep // 2:]}"
+
+
 def share_png(an):
     """Scorecard for WhatsApp: Score, Rank, Percentile and the display name if the student set one. Never the phone number."""
     import matplotlib
@@ -524,9 +537,9 @@ def share_png(an):
     base = matplotlib.get_data_path() + '/fonts/ttf/DejaVuSans'
     font = lambda size, bold=True: ImageFont.truetype(base + ('-Bold.ttf' if bold else '.ttf'), size)
     o, name = an['overview'], (an.get('student') or {}).get('name')
-    img = Image.new('RGB', (1080, 1350), '#08080A')
+    img = Image.new('RGB', (1080, 1350), palette.hex_('share_bg'))
     d = ImageDraw.Draw(img)
-    d.rectangle((0, 0, 1080, 14), fill='#D91222')
+    d.rectangle((0, 0, 1080, 14), fill=palette.hex_('share_band'))
 
     def put(xy, s, size, bold, fill):
         s = plain(s)
@@ -544,45 +557,46 @@ def share_png(an):
     logo = Image.open(SHARE_LOGO).convert('RGBA')
     logo = logo.resize((round(logo.width * 56 / logo.height), 56), Image.LANCZOS)
     img.paste(logo, (72, 78), logo)
-    put((72, 150), ' · '.join(x for x in ((an.get('exam') or '').upper(), name) if x), 26, False, '#B0B0BF')
+    put((72, 150), ' · '.join(x for x in ((an.get('exam') or '').upper(), name) if x), 26, False, palette.hex_('share_muted'))
     y = 215
     for line in textwrap.wrap(plain(an.get('title') or 'Mock'), 30)[:3]:
-        put((72, y), line, 50, True, '#F8FAFC')
+        put((72, y), line, 50, True, palette.hex_('share_text'))
         y += 66
     top = y + 44
-    d.rounded_rectangle((72, top, 1008, top + 300), 36, fill='#14141C', outline='#67202C', width=3)
-    d.text((112, top + 32), 'SCORE', font=font(30), fill='#B0B0BF')
-    d.text((112, top + 80), str(o['score']), font=font(160), fill='#F8FAFC')
-    d.text((112 + d.textlength(str(o['score']), font=font(160)) + 20, top + 190), f"/ {o['maximum']}", font=font(56, False), fill='#B0B0BF')
+    d.rounded_rectangle((72, top, 1008, top + 300), 36, fill=palette.hex_('share_card'), outline=palette.hex_('share_card_line'), width=3)
+    d.text((112, top + 32), 'SCORE', font=font(30), fill=palette.hex_('share_muted'))
+    d.text((112, top + 80), str(o['score']), font=font(160), fill=palette.hex_('share_text'))
+    d.text((112 + d.textlength(str(o['score']), font=font(160)) + 20, top + 190), f"/ {o['maximum']}", font=font(56, False), fill=palette.hex_('share_muted'))
     share = max(0, min(1, o['score'] / max(o['maximum'], 1)))
-    d.arc((790, top + 70, 960, top + 240), 0, 360, fill='#2A1018', width=22)
+    d.arc((790, top + 70, 960, top + 240), 0, 360, fill=palette.hex_('share_track'), width=22)
     if share:
-        d.arc((790, top + 70, 960, top + 240), -90, -90 + 360 * share, fill='#E11D48', width=22)
+        d.arc((790, top + 70, 960, top + 240), -90, -90 + 360 * share, fill=palette.hex_('share_fill'), width=22)
     pct = f"{round(100 * share)}%"
-    d.text((875 - d.textlength(pct, font=font(34)) / 2, top + 135), pct, font=font(34), fill='#F8FAFC')
+    d.text((875 - d.textlength(pct, font=font(34)) / 2, top + 135), pct, font=font(34), fill=palette.hex_('share_text'))
     tiles = [('RANK', f"#{o['rank']}" if o.get('rank') else '-', f"{o['of']} mein se" if o.get('rank') else 'Result ke baad'),
              ('PERCENTILE', str(o.get('percentile', '-')), 'is paper par'), ('ACCURACY', pc(o['accuracy']), f"{o['correct']} sahi / {o['attempted']}")]
     y = top + 340
     for i, (label, value, note) in enumerate(tiles):
         x = 72 + i * 320
-        d.rounded_rectangle((x, y, x + 296, y + 220), 28, fill='#0F0F14', outline='#2A2A38', width=2)
-        d.text((x + 28, y + 28), label, font=font(24), fill='#B0B0BF')
-        d.text((x + 28, y + 74), value, font=font(60), fill='#FF6974' if i == 0 else '#F8FAFC')
-        d.text((x + 28, y + 168), note, font=font(22, False), fill='#9292A5')
+        d.rounded_rectangle((x, y, x + 296, y + 220), 28, fill=palette.hex_('share_tile'), outline=palette.hex_('share_tile_line'), width=2)
+        d.text((x + 28, y + 28), label, font=font(24), fill=palette.hex_('share_muted'))
+        d.text((x + 28, y + 74), value, font=font(60), fill=palette.hex_('share_rank') if i == 0 else palette.hex_('share_text'))
+        d.text((x + 28, y + 168), note, font=font(22, False), fill=palette.hex_('share_dim'))
     y += 250
     subjects = o.get('subjects') or []
     if subjects and y + 120 < 1140:
         w = 936 / min(4, len(subjects))
         for i, g in enumerate(subjects[:4]):
             x = 72 + i * w
-            put((x, y), plain(g['name'])[:14].upper(), 20, True, '#9292A5')
-            d.text((x, y + 30), f"{g['score']}/{g['maximum']}", font=font(34), fill='#F8FAFC')
-            d.rounded_rectangle((x, y + 80, x + w - 24, y + 92), 6, fill='#2A1018')
+            put((x, y), plain(g['name'])[:14].upper(), 20, True, palette.hex_('share_dim'))
+            d.text((x, y + 30), f"{g['score']}/{g['maximum']}", font=font(34), fill=palette.hex_('share_text'))
+            d.rounded_rectangle((x, y + 80, x + w - 24, y + 92), 6, fill=palette.hex_('share_track'))
             part = max(0, min(1, g['score'] / max(g['maximum'], 1)))
             if part:
-                d.rounded_rectangle((x, y + 80, x + max(12, (w - 24) * part), y + 92), 6, fill='#E11D48')
-    d.text((72, 1160), f"{when(an):%d %b %Y}", font=font(28, False), fill='#B0B0BF')
-    d.text((72, 1215), f'Free mock tests + poora analysis: {site.host()}', font=font(30), fill='#F8FAFC')
+                d.rounded_rectangle((x, y + 80, x + max(12, (w - 24) * part), y + 92), 6, fill=palette.subject(g.get('subject') or g['name']))
+    d.text((72, 1160), f"{when(an):%d %b %Y}", font=font(28, False), fill=palette.hex_('share_muted'))
+    size, line = address_line(d, font, 'Free mock tests + poora analysis: ', site.host(), 936)
+    d.text((72, 1215 + (30 - size) // 2), line, font=font(size), fill=palette.hex_('share_text'))
     out = io.BytesIO()
     img.save(out, 'PNG', optimize=True)
     return out.getvalue()

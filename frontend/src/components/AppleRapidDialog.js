@@ -5,7 +5,7 @@ import {AlertDialog,AlertDialogAction,AlertDialogContent,AlertDialogDescription,
 
 export default function AppleRapidDialog({open,setOpen}){
  return <AlertDialog open={open} onOpenChange={setOpen}><AlertDialogContent className="apple-rapid-card" data-testid="apple-rapid-card">
-  <AlertDialogHeader><AlertDialogTitle data-testid="apple-rapid-title">JEELIVE.AI app abhi sirf Android par hai.</AlertDialogTitle>
+  <AlertDialogHeader><AlertDialogTitle data-testid="apple-rapid-title">NeetLive.ai app abhi sirf Android par hai.</AlertDialogTitle>
    <AlertDialogDescription>Rapid Fire aur baaki sab yahin website par chalta hai.</AlertDialogDescription></AlertDialogHeader>
   <AlertDialogFooter><AlertDialogAction data-testid="apple-rapid-close">Theek hai</AlertDialogAction></AlertDialogFooter>
  </AlertDialogContent></AlertDialog>;

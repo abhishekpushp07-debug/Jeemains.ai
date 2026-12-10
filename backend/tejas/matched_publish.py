@@ -244,12 +244,12 @@ def copied(q, s, token, number, subject, pointer):
     return c
 
 
-def paper_doc(pid, title, questions, rights, extra, prev):
+def paper_doc(pid, title, questions, rights, extra, prev, per=None):
     from .content import valid_rules
     counts = {x: sum(q['subject'] == x for q in questions) for x in SUBJECTS}
     t = now()
     return {'_id': pid, 'id': pid, 'user_id': None, 'open': False, 'exam': 'JEE Main', 'exam_slug': 'jee-main', 'mode': 'matched',
-            'title': title, 'rules': valid_rules({'minutes': minutes_of(questions) or 1, 'correct': 4, 'wrong': -1, 'skipped': 0}),
+            'title': title, 'rules': valid_rules({'minutes': minutes_of(questions, per) or 1, 'correct': 4, 'wrong': -1, 'skipped': 0}),
             'count': len(questions), 'maximum': len(questions) * 4, 'counts': counts,
             'types': {k: sum(q['type'] == k for q in questions) for k in ('mcq', 'integer')},
             'items': [{'token': q['id'], 'subject': q['subject'], 'type': q['type']} for q in questions], 'questions': questions,
@@ -410,7 +410,8 @@ async def make_mock(data: NewMock, u=Depends(owner)):
     cards = [c for _, c in pairs]
     number = 1 + max([m.get('number') or 0 async for m in mocks.find({}, {'number': 1})] or [0])
     mid = f'matched-mock-{number:02d}'
-    doc = paper_doc(mid, f'Matched Mock {number}', picked, rights, {'mock': mid}, None)
+    from .choice import rates
+    doc = paper_doc(mid, f'Matched Mock {number}', picked, rights, {'mock': mid}, None, per=await rates())
     await papers.insert_one(doc)
     t = stamp(0)
     m = {'_id': mid, 'id': mid, 'number': number, 'title': f'Matched Mock {number}', 'paper_id': mid, 'shifts': data.shifts,

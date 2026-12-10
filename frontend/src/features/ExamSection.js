@@ -1,8 +1,9 @@
 import React,{useEffect,useState} from 'react';
 import {Link,Navigate,useParams,useSearchParams} from 'react-router-dom';
-import {ArrowLeft,ArrowRight,Atom,FlaskConical,Calculator,BookOpen,Search} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Atom,FlaskConical,Calculator,BookOpen,Search,Leaf,PawPrint} from 'lucide-react';
 import {api} from '../lib/api';
-import {examBySlug} from '../lib/exams';
+import {examBySlug,HOME_EXAM,SERIES_PATH} from '../lib/exams';
+import {HOME_SUBJECTS} from '../lib/examProfile';
 import {ExamBreadcrumbs,ExamDestinations,NavigationCard} from '../components/exams/ExamNavigation';
 import {ClassTabs,byClass} from '../components/exams/ClassTabs';
 import {SetCard,SetRow} from './Exams';
@@ -14,7 +15,7 @@ import {Skeleton} from '../components/ui/skeleton';
 export default function ExamSection({kind='chapters'}){
  const {examSlug,sectionSlug}=useParams();const slug=sectionSlug||kind;const [params,setParams]=useSearchParams();
  const subject=params.get('subject')||'',q=params.get('q')||'',page=Math.max(1,Math.min(10000,Number(params.get('page'))||1)),cls=['11','12'].includes(params.get('class'))?params.get('class'):'';
- const whole=examSlug==='jee-main'&&slug==='chapters'&&!!subject;   // one subject's chapters on one page, so the Class tabs count all of them
+ const whole=examSlug===HOME_EXAM&&slug==='chapters'&&!!subject;   // one subject's chapters on one page, so the Class tabs count all of them
  const [data,setData]=useState(null),[error,setError]=useState(''),[reload,setReload]=useState(0);
  const [search,setSearch]=useState(q);
  useEffect(()=>setSearch(q),[q]);
@@ -27,8 +28,11 @@ export default function ExamSection({kind='chapters'}){
  const exam=examBySlug(examSlug)||(data&&{slug:examSlug,name:data.exam,custom:true});
  if(error&&!data&&/not available/i.test(error))return <div className="container page"><Empty title="This section is not available." action={<Button asChild><Link to={'/exams/'+examSlug} data-testid="catalogue-invalid-exam-home">Back to the exam</Link></Button>}>Choose another section from the exam page.</Empty></div>;
  if(examSlug==='jee-main'&&slug==='mocks'&&data&&!data.total&&!q)return <Navigate to="/exams/jee-main/pyq" replace/>;
+ // Direct addresses (Phase 30): the series section opens the series hub (its own "coming soon" while hidden); the year's paper page waits calmly.
+ if(data?.section?.kind==='aits'&&examSlug===HOME_EXAM)return <Navigate to={SERIES_PATH} replace/>;
+ if(data?.section?.kind==='attempt'&&!data.total)return <div className="container page"><Empty title={`${data.section.name||'Is saal ka paper'} jald aa raha hai.`} action={<Button asChild variant="outline"><Link to={'/exams/'+examSlug} data-testid="attempt-soon-back">Back to {data.exam}</Link></Button>}><span data-testid="attempt-coming-soon">Asli paper exam ke baad yahan aayega, uske solutions ke saath. Tab tak mocks aur chapter tests se practice jaari rakhiye.</span></Empty></div>;
  const chapters=data?data.section?.layout==='chapters':slug==='chapters',base=`/exams/${examSlug}/${slug}`,label=data?.section?.name||(chapters?'Chapter-wise Tests':'Mock Tests');
- const subjects=Object.entries(data?.subject_counts||{}).sort((a,b)=>{const order=['Physics','Chemistry','Mathematics'];const ai=order.indexOf(a[0]),bi=order.indexOf(b[0]);return(ai<0?99:ai)-(bi<0?99:bi)||a[0].localeCompare(b[0])});
+ const subjects=Object.entries({...(examSlug===HOME_EXAM&&slug==='chapters'?Object.fromEntries(HOME_SUBJECTS.map(n=>[n,0])):{}),...(data?.subject_counts||{})}).sort((a,b)=>{const order=exam?.subjects||['Physics','Chemistry','Mathematics'];const ai=order.indexOf(a[0]),bi=order.indexOf(b[0]);return(ai<0?99:ai)-(bi<0?99:bi)||a[0].localeCompare(b[0])});
  const pickingSubject=chapters&&!subject;
  const examName=exam?.name||'';
  function update(values){const next=new URLSearchParams(params);Object.entries(values).forEach(([k,v])=>v?next.set(k,String(v)):next.delete(k));setParams(next)}
@@ -40,7 +44,7 @@ export default function ExamSection({kind='chapters'}){
   <ErrorBox error={error} retry={()=>setReload(n=>n+1)}/>
   {pickingSubject?<>
    {!data&&!error&&<div className="exam-choice-grid" data-testid="subjects-loading">{[1,2,3].map(n=><Skeleton key={n} className="h-56"/>)}</div>}
-   {data&&subjects.length>0&&<div className="exam-choice-grid subject-choice-grid" data-testid="chapters-subject-grid">{subjects.map(([name,count],i)=><NavigationCard key={name} to={base+'?subject='+encodeURIComponent(name)} title={name} description={`${count} live chapter test${count===1?'':'s'}`} Icon={{Physics:Atom,Chemistry:FlaskConical,Mathematics:Calculator}[name]||BookOpen} testId={'chapters-subject-'+name.toLowerCase().replace(/\s+/g,'-')} index={'0'+(i+1)}/>)}</div>}
+   {data&&subjects.length>0&&<div className="exam-choice-grid subject-choice-grid" data-testid="chapters-subject-grid">{subjects.map(([name,count],i)=><NavigationCard key={name} to={base+'?subject='+encodeURIComponent(name)} title={name} description={`${count} live chapter test${count===1?'':'s'}`} Icon={{Physics:Atom,Chemistry:FlaskConical,Mathematics:Calculator,Botany:Leaf,Zoology:PawPrint}[name]||BookOpen} testId={'chapters-subject-'+name.toLowerCase().replace(/\s+/g,'-')} index={'0'+(i+1)}/>)}</div>}
    {data&&!subjects.length&&<Empty title="Tests here are not live yet." action={<Button asChild variant="outline"><Link to={'/exams/'+examSlug} data-testid="chapters-empty-back">Back to {examName}</Link></Button>}>Reviewed {examName} tests will appear here when published. Tests from other exams are kept separate.</Empty>}
   </>:<>
    <form className="exam-section-search" onSubmit={e=>{e.preventDefault();update({q:search.trim(),page:null})}} data-testid="exam-section-search-form"><Search size={18}/><Input value={search} onChange={e=>setSearch(e.target.value)} maxLength={100} placeholder={chapters?'Find a chapter…':'Find a test…'} aria-label="Search available tests" data-testid="exams-search-input"/><Button type="submit" variant="outline" data-testid="exam-section-search-submit">Search</Button>{q&&<Button type="button" variant="ghost" onClick={()=>update({q:null,page:null})} data-testid="exam-section-clear-search">Clear</Button>}</form>

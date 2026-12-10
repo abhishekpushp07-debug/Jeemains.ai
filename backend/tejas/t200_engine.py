@@ -9,11 +9,13 @@ import re
 from collections import Counter, defaultdict
 
 from .t200_check import FAMILIES, norm, phase_of
-from .t200_read import SUBJECTS
+from .t200_read import PAPER, PER, SUBJECTS
 
 TYPES = ((False, False), (False, True), (True, False), (True, True))   # (numerical, credited figure)
-NUM, FIG, BUDGET, TRIES, KEEP = 5, 8, 190, 40, 3
-SHORT = {'Physics': 'Physics', 'Chemistry': 'Chemistry', 'Mathematics': 'Maths'}
+from .t200_read import NUMQ, FIGS
+from .exam_profile import SHORT
+FIG_RULE = FIGS is not None   # JEE: exactly 8 credited figures a subject; NEET: no figure-count rule (profile)
+NUM, FIG, BUDGET, TRIES, KEEP = NUMQ, FIGS or 0, 190, 40, 3   # NUM: numerical a subject from the profile (NEET 0)
 
 
 def shingles(text):
@@ -32,7 +34,7 @@ def combo(ids):
 
 
 def _type(x):
-    return TYPES.index((x['format'] == 'integer', bool(x['credited'])))
+    return TYPES.index((x['format'] == 'integer', bool(x['credited']) and FIG_RULE))
 
 
 def _splits(n, avail):
@@ -117,7 +119,7 @@ def _cells(subject, recipe, pool):
         for x in cands:
             avail[_type(x)] += 1
             by_type[_type(x)].add(x['route'] or x['qid'])
-        cells.append({'alloc': a, 'bin': b, 'n': n, 'cands': cands, 'avail': avail, 'ref_num': ref_num.get((a, b), 0), 'ref_fig': ref_fig.get((a, b), 0),
+        cells.append({'alloc': a, 'bin': b, 'n': n, 'cands': cands, 'avail': avail, 'ref_num': ref_num.get((a, b), 0), 'ref_fig': ref_fig.get((a, b), 0) if FIG_RULE else 0,
                       'splits': [s for s in _splits(n, avail) if _route_ok(s, by_type)]})
     return cells
 
@@ -132,7 +134,7 @@ def shortage(subject, cells):
                         'text': f"{SHORT[subject]} · {c['alloc']} · {c['bin']}: {c['n']} chahiye, {have} hi eligible."})
     if out:
         return out
-    for index, want, word in ((0, NUM, 'numerical'), (1, FIG, 'credited figure wale')):
+    for index, want, word in ((0, NUM, 'numerical'), (1, FIG, 'credited figure wale'))[:2 if FIG_RULE else 1]:
         lo, hi = _range(cells, index)
         if not lo <= want <= hi:
             tight = sorted(cells, key=lambda c: (c['avail'][2] + c['avail'][3]) if index == 0 else (c['avail'][1] + c['avail'][3]))[:3]
@@ -302,16 +304,18 @@ def generate(series, mock, recipe, pool, seen=None, avoid=(), seed='', reference
 def check_paper(recipe, rows):
     """Independent re-check of an issued paper against the hard rules; [] when it complies."""
     out = []
-    if len(rows) != 75 or len({x['qid'] for x in rows}) != 75:
-        out.append('75 alag sawaal nahi.')
+    if len(rows) != PAPER or len({x['qid'] for x in rows}) != PAPER:
+        out.append(f'{PAPER} alag sawaal nahi.')
     for k, s in enumerate(SUBJECTS):
-        sub = rows[k * 25:(k + 1) * 25]
+        sub = rows[k * PER:(k + 1) * PER]
         if any(x['subject'] != s for x in sub):
             out.append(f'{s}: block mein doosre subject ka sawaal.')
-        if [x['format'] for x in sub] != ['mcq'] * 20 + ['integer'] * NUM:
-            out.append(f'{s}: 20 MCQ + 5 numerical ka order nahi.')
-        if sum(bool(x['credited']) for x in sub) != FIG:
-            out.append(f'{s}: credited figure 8 nahi.')
+        if [x['format'] for x in sub] != ['mcq'] * (PER - NUM) + ['integer'] * NUM:
+            out.append(f'{s}: {PER - NUM} MCQ + {NUM} numerical ka order nahi.')
+        if FIG_RULE and sum(bool(x['credited']) for x in sub) != FIG:
+            out.append(f'{s}: credited figure {FIG} nahi.')
+        if NUM == 0 and any(x['format'] != 'mcq' or str(x.get('key', 'A')) not in ('A', 'B', 'C', 'D') for x in sub):
+            out.append(f'{s}: NEET UG MCQ only (key A–D) nahi.')
         got = Counter((x['alloc'], x['bin']) for x in sub)
         if got != Counter({(a, b): n for a, b, n in recipe[s]['cells']}):
             out.append(f'{s}: chapter x level ginti recipe se nahi milti.')

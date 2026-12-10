@@ -81,7 +81,7 @@ export function RankCard({ testId, badge, eyebrow, big, caps, gem, rule, smalls 
   return <article className="rk-card" data-testid={testId}>
     <DiamondLine />
     <i className="rk-card-sheen" aria-hidden="true" /><i className="rk-card-edge" aria-hidden="true" />
-    <div className="rk-card-top"><span className="rk-card-brand"><DiamondMark />JEELIVE.AI</span><span className="rk-card-badge">{badge}</span></div>
+    <div className="rk-card-top"><span className="rk-card-brand"><DiamondMark />NeetLive.ai</span><span className="rk-card-badge">{badge}</span></div>
     <small className="rk-eyebrow">{eyebrow}</small>
     <div className="rk-big-row"><strong className="rk-big" data-testid={testId + '-big'}>{big}</strong>{gem ? <Gem size={62} className="rk-card-gem" sparkle /> : <Stars />}</div>
     {caps ? <span className="rk-card-caps" data-testid={testId + '-caps'}>{caps}</span> : null}
@@ -183,7 +183,7 @@ export function RankSheet({ open, onClose, title, sub, testId, children }) {
   </Sheet>;
 }
 
-/** Every round's closing rank as a red bar; the dark line and soft band are the student's rank (best to worst estimate). */
+/** Every round's closing rank as a blue bar; the dark line and soft band are the student's rank (best to worst estimate). */
 export function RoundLadder({ title, sub, rounds, cells, prev, quiet, testId }) {
   const closes = [...cells.map(c => c.close), prev?.close].filter(Boolean);
   const yours = quiet ? [] : cells.map(c => c.hi ?? c.mine ?? 0);
@@ -193,7 +193,7 @@ export function RoundLadder({ title, sub, rounds, cells, prev, quiet, testId }) 
     <small className="rk-eyebrow red">ROUND-WISE CLOSING RANK</small><b>{title}</b>{sub ? <small>{sub}</small> : null}
     {rounds.map((rd, i) => <Rung key={rd} label={rd} cell={cells[i] ?? { close: null, in: false }} top={top} quiet={quiet} testId={`${testId}-${i}`} />)}
     {prev ? <><hr /><Rung label={prev.label} cell={{ close: prev.close, in: false, mine: first?.mine, hi: first?.hi }} top={top} past testId={`${testId}-prev`} /></> : null}
-    {quiet ? null : <div className="rk-legend"><span><i className="mark" />kaali line = aapki rank</span><span><i className="bar" />laal patti = closing rank</span></div>}
+    {quiet ? null : <div className="rk-legend"><span><i className="mark" />khadi line = aapki rank</span><span><i className="bar" />neeli patti = closing rank</span></div>}
   </div>;
 }
 

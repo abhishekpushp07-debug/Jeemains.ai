@@ -364,6 +364,7 @@ def install_contracts(app):
     from .t200_student import CONTRACTS as T200S, MODELS as T200S_MODELS
     from .test_pass import CONTRACTS as PASS
     from .app_first import CONTRACTS as FIRST, MODELS as FIRST_MODELS
+    from .brand_page import CONTRACTS as BRAND
     from .guides import CONTRACTS as GUIDES, MODELS as GUIDE_MODELS
     from .seo_pyq import CONTRACTS as SEO_PYQ, MODELS as SEO_PYQ_MODELS
     from .seo_indexnow import CONTRACTS as INDEXNOW
@@ -380,6 +381,7 @@ def install_contracts(app):
     SPEC.update(GUIDES)
     MODELS.update(GUIDE_MODELS)
     SPEC.update(FIRST)
+    SPEC.update(BRAND)
     MODELS.update(FIRST_MODELS)
     SPEC.update(PASS)
     SPEC.update(T200A)

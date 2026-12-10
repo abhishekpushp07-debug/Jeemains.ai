@@ -17,7 +17,7 @@ from starlette.concurrency import run_in_threadpool
 from . import matched_rubric as R
 from .auth import current, owner
 from .canonical import database_now
-from .choice import (CEILING, EXAMS, KEY, MINUTES, SHORT, SUBJECTS, TOP, choosable, ist_day, listed, minutes_for, papers, picture_base, picture_bytes,
+from .choice import (rates, CEILING, EXAMS, KEY, MINUTES, SHORT, SUBJECTS, TOP, choosable, ist_day, listed, minutes_for, papers, picture_base, picture_bytes,
                      reserve, typed_words)
 from .choice_shuffle import take
 from .db import attempts, audit, db, now
@@ -27,14 +27,17 @@ from .request_contracts import Payload
 router = APIRouter(prefix='/api', tags=['High chance'])
 settings = db.tejas_hc_settings
 items = db.tejas_hc_items
-EXAM = 'jee-main'
+from .exam_profile import profile as _profile, mcq_only
+EXAM, EXAM_KEY = _profile()['slug'], _profile()['key']   # the home exam (JeeLive: jee-main)
+PER_SUBJECT = _profile()['hc_per_subject']   # NEET UG: 45 a subject; JeeLive: no per-subject cap
 PAGE, MAX_PAGES, MAX_LIST, CUT, DAY, TTL = 50, 8, 2000, 180, 86400, 15
-CODE = {'Physics': 'phy', 'Chemistry': 'chem', 'Mathematics': 'maths'}
+CODE = dict(_profile()['code'])
 ITEM = re.compile(r'hc-(phy|chem|maths)-[0-9a-f]{12}')
 _NAME = re.compile(r'(\d{1,2})-(\d{10})-([A-Za-z0-9_-]{22})')
 
 NONE_ASKED = 'Kam se kam ek sawaal maango.'
-TOO_MANY = 'Ek mock mein 75 se zyada sawaal nahi ho sakte.'
+TOO_MANY = f'Ek mock mein {TOP} se zyada sawaal nahi ho sakte.'
+TOO_MANY_SUBJECT = f'Ek subject se {PER_SUBJECT} se zyada sawaal nahi ho sakte.'
 SHUT = '{s} ke high chance sawaal abhi nahi khule hain.'
 FEW = '{s} ke high chance sawaal itne nahi hain. Ginti kam karo.'
 GONE = 'Chune hue sawaalon mein se kuch ab is list mein nahi hain. List dobara kholo.'
@@ -64,10 +67,12 @@ class PaperAsk(Payload):
     question_ids: list[Annotated[str, Field(max_length=120)]] | None = Field(default=None, max_length=400)
 
 
-class OpenSubjects(Payload):
+class OpenSubjects(Payload):   # the home exam's subjects (a missing one stays closed)
     Physics: bool
     Chemistry: bool
-    Mathematics: bool
+    Mathematics: bool = False
+    Botany: bool = False
+    Zoology: bool = False
 
 
 class SettingsSave(Payload):
@@ -139,7 +144,7 @@ async def subject_view(subject):
     rows = []
     async for it in items.find({'subject': subject, 'removed': {'$ne': True}}, {'_id': 0, 'id': 1, 'chapter': 1, 'question': 1}).sort([('position', 1), ('id', 1)]).limit(MAX_LIST):
         q = it['question']
-        shown = shown_of(q)
+        shown = shown_of(q) if q.get('type') == 'mcq' or not mcq_only() else None   # NEET: MCQ only
         if shown:
             rows.append({'id': it['id'], 'number': len(rows) + 1, 'type': q['type'], 'chapter': (it.get('chapter') or SHORT[subject])[:120],
                          'text': (shown[0] or '')[:3000], 'stems': shown[1]})
@@ -173,7 +178,7 @@ async def bank(exam: str = Query(EXAM, max_length=40), u=Depends(current)):
         raise HTTPException(404, NO_EXAM)
     st = await state()
     return {'subjects': {s: {'open': st['open'][s] and st['count'][s] > 0, 'count': st['count'][s]} for s in SUBJECTS},
-            'max_questions': TOP, 'minutes_per_question': dict(MINUTES)}
+            'max_questions': TOP, 'minutes_per_question': await rates()}
 
 
 def _sig(hc_id, index, exp):
@@ -242,12 +247,22 @@ async def picture(hc_id: str, name: str):
 # ------------------------------------------------------------------ door 3: make the mock
 
 def asked_counts(raw):
-    """Three whole numbers from 0 whose sum is 1 to 75, or the plain sentence of what is wrong."""
+    """One whole number a home-exam subject, from 0, summing 1 to TOP (JEE 75; NEET 180, at most 45 a subject), or the plain sentence of what is wrong."""
     if not isinstance(raw, dict) or set(raw) != set(SUBJECTS) or any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in raw.values()) or not sum(raw.values()):
         raise HTTPException(422, NONE_ASKED)
     if sum(raw.values()) > TOP:
         raise HTTPException(422, TOO_MANY)
+    if PER_SUBJECT and max(raw.values()) > PER_SUBJECT:
+        raise HTTPException(422, TOO_MANY_SUBJECT)
     return {s: raw[s] for s in SUBJECTS}
+
+
+def cap_counts(raw):
+    """What a request may hold at most: each subject up to PER_SUBJECT (when the exam has one), the paper up to TOP."""
+    out, left = {}, TOP
+    for s in SUBJECTS:
+        out[s] = min(int(raw.get(s, 0)), PER_SUBJECT or TOP, left); left -= out[s]
+    return out
 
 
 async def seen_by(user_id):
@@ -302,6 +317,8 @@ async def make_paper(data: PaperAsk, u=Depends(current)):
             raise HTTPException(422, GONE)
         if len(ids) > TOP:
             raise HTTPException(422, TOO_MANY)
+        if PER_SUBJECT and len(ids) > PER_SUBJECT:
+            raise HTTPException(422, TOO_MANY_SUBJECT)
         if not st['open'][data.subject]:
             raise HTTPException(422, SHUT.format(s=SHORT[data.subject]))
         have = (await subject_view(data.subject))['by_id']
@@ -324,6 +341,8 @@ async def store(u, exam, request_key, mode, chosen, extra=None, label=None):
     docs = {d['id']: d async for d in items.find({'id': {'$in': chosen}, 'removed': {'$ne': True}}, {'_id': 0})}
     if len(docs) != len(chosen):
         raise HTTPException(422, GONE)
+    if mcq_only() and any(d['question']['type'] != 'mcq' for d in docs.values()):
+        raise HTTPException(422, 'NEET UG is MCQ only: a numerical question cannot be in this mock.')
     rows = sorted(docs.values(), key=lambda d: (SUBJECTS.index(d['subject']), 0 if d['question']['type'] == 'mcq' else 1, d.get('position', 0), d['id']))
     counts = {s: sum(d['subject'] == s for d in rows) for s in SUBJECTS}
     t = await database_now()
@@ -334,7 +353,7 @@ async def store(u, exam, request_key, mode, chosen, extra=None, label=None):
     word = f'{label} · ' if label else ''
     title = f"High chance · {SHORT[one[0]]} · {word}{count} Q · {d0.day} {d0:%b}" if len(one) == 1 else f'High chance · {word}{count} Q · {d0.day} {d0:%b}'
     doc = {'_id': pid, 'id': pid, 'user_id': u['id'], 'exam': EXAMS[exam], 'exam_slug': exam, 'mode': mode, 'request_key': request_key,
-           'title': title, 'rules': valid_rules({'minutes': min(CUT, minutes_for(counts, MINUTES)), 'correct': 4, 'wrong': -1, 'skipped': 0}),
+           'title': title, 'rules': valid_rules({'minutes': min(CUT, minutes_for(counts, await rates())), 'correct': 4, 'wrong': -1, 'skipped': 0}),
            'count': count, 'maximum': count * 4, 'counts': counts, 'types': {k: sum(d['question']['type'] == k for d in rows) for k in ('mcq', 'integer')},
            'items': [{'token': token_of(d['id']), 'hc_id': d['id'], 'subject': d['subject'], 'type': d['question']['type']} for d in rows],
            'questions': [copied(d, n) for n, d in enumerate(rows, 1)], 'rights_report': True, 'test_kind': 'high_chance',
@@ -359,7 +378,7 @@ def _exam(exam):
 
 def _subject(subject):
     if subject not in SUBJECTS:
-        raise HTTPException(404, 'Subject Physics, Chemistry ya Mathematics hi ho sakta hai.')
+        raise HTTPException(404, f"Subject {', '.join(SUBJECTS[:-1])} ya {SUBJECTS[-1]} hi ho sakta hai.")
 
 
 async def claim(expected, u, change=None):
@@ -389,7 +408,7 @@ async def uploads_of(subject):
     return out
 
 
-OWN = {'exam': 'JEE Main', 'is_deleted': {'$ne': True}, 'status': {'$nin': ['withdrawn', 'deleted']}, 'archived': {'$ne': True}}
+OWN = {'exam': EXAM_KEY, 'is_deleted': {'$ne': True}, 'status': {'$nin': ['withdrawn', 'deleted']}, 'archived': {'$ne': True}}
 
 
 async def gone_books(subject):
@@ -467,10 +486,10 @@ async def page():
     from .levels import state as level_state
     cfg = await settings.find_one({'_id': EXAM}) or {}
     st, lv = await state(), await level_state()
-    return {'exam': 'JEE Main', 'revision': cfg.get('revision', 0), 'chapterwise': state_of(cfg), 'ai_pages': await ai_pages_view(),
+    return {'exam': EXAM_KEY, 'revision': cfg.get('revision', 0), 'chapterwise': state_of(cfg), 'ai_pages': await ai_pages_view(),
             'units': {s: units(s) for s in SUBJECTS},
             'updated_at': cfg.get('updated_at'), 'updated_by': cfg.get('updated_by_name') or '', 'levels_on': bool(lv.get('high_chance')),
-            'max_questions': TOP, 'minutes_per_question': dict(MINUTES), 'stats': await stats(),
+            'max_questions': TOP, 'minutes_per_question': await rates(), 'stats': await stats(),
             'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'books': await machine_books_of(s), 'tests': await machine_tests_of(s), 'items': await owner_items(s), 'removed_pdfs': await removed_of(s)}
                          for s in SUBJECTS]}
 
@@ -487,7 +506,9 @@ async def owner_settings(exam: str, body: SettingsSave, u=Depends(owner)):
     """Each subject's "open" switch (Off as it starts). No daily limit (owner, 30 Nov)."""
     _exam(exam)
     forget()
-    st, opened = await state(), body.open.model_dump()
+    if not set(SUBJECTS) <= body.open.model_fields_set:
+        raise HTTPException(422, 'Har subject ka switch bhejiye.')   # the home exam's subjects are all required (others default closed)
+    st, opened = await state(), {s: v for s, v in body.open.model_dump().items() if s in SUBJECTS}
     for s in SUBJECTS:
         if opened[s] and not st['count'][s]:
             raise HTTPException(409, f'{SHORT[s]} ki list khaali hai. Pehle sawaal jodiye, phir kholiye.')

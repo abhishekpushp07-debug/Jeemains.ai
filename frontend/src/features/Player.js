@@ -1,5 +1,5 @@
 import { examPath, safeExamReturn, seriesPath } from '../lib/exams';
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -31,6 +31,8 @@ import { GetReady } from '../components/player/GetReady';
 import { SolutionButton } from '../components/player/SolutionButton';
 import { SolutionSheet } from '../components/player/SolutionSheet';
 import { SolutionRuleCard } from '../components/player/SolutionRuleCard';
+import { SubjectTabs, subjectParts } from '../components/player/SubjectTabs';
+import { subjectSlug, MCQ_ONLY } from '../lib/examProfile';
 
 export default function Player() {
   const { id } = useParams();
@@ -76,6 +78,9 @@ export default function Player() {
   const qs = !a ? [] : bonusRule ? a.questions.filter((x) => !!x.bonus === bonusOpen) : a.questions;
   const q = qs[index] || qs[0];
   const questionId = q?.id;
+  const renderStart = performance.now();
+  const parts = useMemo(() => subjectParts(qs), [a?.questions, bonusRule, bonusOpen]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => { if (qs.length) window.__paletteRender = { items: qs.length, ms: Math.round((performance.now() - renderStart) * 10) / 10 }; }, [qs.length]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(()=>{
     if(!a||a.status!=='active')return;
     // A cut question loads its pieces (the question and each option); every other question loads its whole picture.
@@ -98,6 +103,7 @@ export default function Player() {
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || confirm || bonusConfirm || navOpen || document.querySelector('[role="dialog"]')) return;
       if (e.target.closest('input, textarea, select, button, a, canvas, [contenteditable="true"], [role="slider"], [role="radio"], [role="tab"]')) return;
       const key=e.key.toUpperCase();
+      if (MCQ_ONLY && /^[0-9]$/.test(key)) return;   // NEET: digit keys do nothing
       if (key==='ARROWRIGHT' || key==='ARROWLEFT') {
         e.preventDefault();setIndex(i=>Math.max(0,Math.min(qs.length-1,i+(key==='ARROWRIGHT'?1:-1))));return;
       }
@@ -248,6 +254,8 @@ export default function Player() {
       <p className="compact-practice-note">
         Compact mobile practice · Server time controls the deadline
       </p>
+      <SubjectTabs parts={parts} current={q?.subject} onPick={setIndex}
+        answered={p => qs.slice(p.first, p.first + p.count).filter(x => all[x.id]?.value?.trim()).length} />
       <div className="player-body">
         <aside className={"question-navigator " + (navOpen ? "open" : "")}>
           <Button variant="ghost"
@@ -262,7 +270,7 @@ export default function Player() {
           <div className="navigator-content">
             {Array.from(new Set(qs.map((x) => x.subject))).map(
               (subject) => (
-                <div className="nav-subject" key={subject}>
+                <div className={"nav-subject" + (subject === q?.subject ? " current-part" : "")} key={subject} data-testid={"player-nav-part-" + String(subject).toLowerCase()}>
                   <h4>{subject}</h4>
                   <div className="number-grid">
                     {qs.map((x, i) =>
@@ -362,7 +370,7 @@ export default function Player() {
           <SolutionRuleCard block={a.solution} attemptId={a.id} compact />
           <article className="card question-card">
             <div className="question-topline">
-              <Badge>{q.subject}</Badge>
+              <Badge className={'subject-badge subject-tone-' + subjectSlug(q.subject)} data-testid="player-question-subject">{q.subject}</Badge>
               <span>
                 {q.type === "integer" ? "Integer answer" : "Single correct"} · +
                 {a.rules.correct} / {a.rules.wrong}
@@ -410,7 +418,7 @@ export default function Player() {
             )}
             <fieldset disabled={(cut && q.type === "mcq" ? seconds === 0 || conflict : locked) || solFrozen} className={"answer-fieldset" + (seenLock ? " is-solution-locked" : "")}>
               <legend>
-                {q.type === "mcq"
+                {q.type === "mcq" || MCQ_ONLY
                   ? "Select one answer"
                   : "Enter your integer answer"}
               </legend>
@@ -449,6 +457,8 @@ export default function Player() {
                     </label>
                   ))}
                 </div>
+              ) : MCQ_ONLY ? (
+                <p className="muted-text" data-testid="player-mcq-only-note">Is sawaal ke options nahi mile. Isse chhod kar aage badhiye.</p>
               ) : (
                 <>
                   <Input
@@ -558,8 +568,7 @@ export default function Player() {
         </p>
         {nPending > 0 && (
           <p className="warning-text">
-            Pending responses must be acknowledged before submission. Invalid
-            integer drafts need correction.
+            Pending responses must be acknowledged before submission.{MCQ_ONLY ? "" : " Invalid integer drafts need correction."}
           </p>
         )}
         <p>

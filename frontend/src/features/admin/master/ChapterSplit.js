@@ -53,7 +53,7 @@ function ChapterRow({c,row,subjects,onChange}){
  return <li className="chapter-row" data-testid={'chapter-row-'+c.number}>
   <span className="admin-test-index" aria-hidden="true">{String(c.number).padStart(2,'0')}</span>
   <div className="chapter-row-main">
-   <Input value={row.title} maxLength={120} disabled={locked} onChange={e=>onChange({...row,title:e.target.value})} aria-label={'Name of chapter '+c.number} data-testid={'chapter-title-'+c.number}/>
+   <Input value={row.title} list={'syllabus-'+(row.subject||c.subject||'')} maxLength={120} disabled={locked} onChange={e=>onChange({...row,title:e.target.value})} aria-label={'Name of chapter '+c.number} data-testid={'chapter-title-'+c.number}/>
    <small>{[pagesText(c),plural(c.count,'question'),c.subject_from&&row.subject===c.subject?'Subject: '+c.subject_from.toLowerCase():null].filter(Boolean).join(' · ')}</small>
   </div>
   <SubjectPick value={row.subject} subjects={subjects} disabled={locked} onChange={subject=>onChange({...row,subject})} testId={'chapter-subject-'+c.number}/>
@@ -108,7 +108,7 @@ function PlanChapters({chapters,starts,subjects,onChange,onRemove,onAdd}){
  return <div className="chapter-plan-list" data-testid="chapter-plan-list"><h3><ListOrdered size={16}/>Chapters</h3>
   <ol>{chapters.map((c,i)=>{const q=starts.find(s=>s.chapter===i&&s.role==='question');return <li key={i} data-testid={'chapter-plan-'+i}>
    <span className="admin-test-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
-   <div className="chapter-plan-fields"><Input value={c.title} maxLength={120} placeholder="Chapter name" onChange={e=>onChange(i,{...c,title:e.target.value})} aria-label={'Name of chapter '+(i+1)} data-testid={'chapter-plan-title-'+i}/>
+   <div className="chapter-plan-fields"><Input value={c.title} list={'syllabus-'+(c.subject||'')} maxLength={120} placeholder="Chapter name" onChange={e=>onChange(i,{...c,title:e.target.value})} aria-label={'Name of chapter '+(i+1)} data-testid={'chapter-plan-title-'+i}/>
     <SubjectPick value={c.subject} subjects={subjects} onChange={subject=>onChange(i,{...c,subject})} testId={'chapter-plan-subject-'+i}/>
     <small className={q?'':'warn'}>{q?`Questions start on page ${q.page}`:'Mark the page where its questions start'}</small></div>
    <Button size="icon" variant="ghost" onClick={()=>onRemove(i)} aria-label={'Remove chapter '+(i+1)} data-testid={'chapter-plan-remove-'+i}><Trash2 size={15}/></Button>
@@ -159,6 +159,7 @@ export default function ChapterSplit(){
  const how=data.plan_source==='owner'?'Split by the pages you marked.':data.plan_source==='bookmarks'?'Split by the PDF’s own bookmarks.':'Split by the chapter headings printed in the PDF.';
  return <div className="admin-page master-page" data-testid="chapter-split-page">
   <MasterCrumbs exam={data.exam} type={{id:data.section.id,name:data.section.name}} last="Chapters"/>
+  {Object.entries(data.syllabus||{}).map(([sub,names])=><datalist key={sub} id={'syllabus-'+sub} data-testid={'chapter-syllabus-'+sub.toLowerCase()}>{names.map(n=><option key={n} value={n}/>)}</datalist>)}
   <AdminHeading testId="chapter-split-title" title={data.title} text={data.state==='chapters_needed'?'Chapter headings were not found in this PDF. Mark where each chapter starts and it is split by itself.':`${how} Each chapter is its own Draft test.`}
    action={!marking&&!data.reading&&<div className="admin-actions">{!data.locked&&<Button variant="outline" onClick={()=>setMarking(true)} data-testid="chapter-change-starts"><Flag size={16}/>Change where chapters start</Button>}{data.plan_source&&data.plan_source!=='headings'&&!data.locked&&<Button variant="ghost" onClick={()=>setAsking(true)} data-testid="chapter-use-headings"><RotateCcw size={16}/>Read the PDF by itself again</Button>}</div>}/>
   {data.reading&&<div className="admin-progress" role="status" data-testid="chapter-reading"><progress value={data.read_pages} max={data.pages||1}/><small><Loader2 size={13} className="spin"/> {data.message}</small></div>}

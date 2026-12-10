@@ -286,6 +286,25 @@ def aits_mock(n):
 
 
 async def aits_tests(own, stu):
+    """Fixed clock for the series days (Phase 30): 1 Dec 2026 12:00 IST, so 9–13 Dec 2026 are always still to come."""
+    from datetime import datetime as _dt
+    fixed = _dt(2026, 12, 1, 12, 0, tzinfo=live_series.IST).timestamp()
+
+    async def _now():
+        return fixed
+    saved = {m: m.database_now for m in list(sys.modules.values()) if getattr(m, '__name__', '').startswith('tejas') and hasattr(m, 'database_now')}
+    for m in saved:
+        m.database_now = _now
+    real_now, live_series.now = live_series.now, (lambda: fixed)   # the studio fill / day guards read now()
+    try:
+        await _aits_tests(own, stu)
+    finally:
+        for m, f in saved.items():
+            m.database_now = f
+        live_series.now = real_now
+
+
+async def _aits_tests(own, stu):
     r = await own.get('/api/studio/all-india-jee'); d = env(r)
     check('studio AITS 200 with 50 slots + papers/books/book_mocks', r.status_code == 200 and len(d.get('slots', [])) == 50 and {'papers', 'books', 'book_mocks'} <= set(d), (r.status_code, sorted(d)))
     # small non-conforming book -> rule problem

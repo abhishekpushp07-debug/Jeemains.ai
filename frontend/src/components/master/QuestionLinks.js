@@ -7,13 +7,14 @@ import {Switch} from '../ui/switch';
 import {fmtIST} from './MasterShared';
 import {ChangedQuestions} from './ChangedQuestions';
 
+import {PROFILE} from '../../lib/examProfile';
 const SIDE={paper:'AITS paper',chapter:'Chapter-wise'};
 const TILES=[['records','Kul record','Har sawaal ka ek'],['linked','Dono jagah jude','AITS paper + chapter test'],['paper','Sirf AITS paper','Chapter-wise mein abhi nahi'],
  ['chapter','Sirf chapter-wise','AITS paper abhi nahi aaya'],['review','Aap dekhiye','Taala nahi khula'],['bare','Bina pate ke','PDF par pata chhapa nahi']];
 
 function Mocks({rows}){
  if(!rows.length)return null;
- return <div className="link-block"><h3>Har mock: 75 mein se kitne chapter-wise se jude</h3>
+ return <div className="link-block"><h3>Har mock: {PROFILE.paper} mein se kitne chapter-wise se jude</h3>
   <ol className="link-mocks" data-testid="links-mocks">{rows.map(m=>{const full=m.questions>0&&m.linked===m.questions;
    return <li key={m.mock} className={'link-mock'+(full?' is-full':'')+(m.review?' has-review':'')} data-testid={'links-mock-'+m.mock}>
     <span>{m.label||'Mock '+m.mock}</span><strong data-testid={'links-mock-count-'+m.mock}>{m.linked} / {m.questions}</strong>

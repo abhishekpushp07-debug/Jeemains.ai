@@ -5,8 +5,9 @@ import {ChevronLeft,Loader2} from 'lucide-react';
 import {api,post} from '../../lib/api';
 import {usePageTitle} from '../../lib/pageMeta';
 import {ErrorBox} from '../../components/Shared';
-import {Art,LOOK,MockRow,Stats,WhyBox,rowState} from './parts';
+import {Art,LOOK,MockRow,Stats,WhyBox,rowState,PAPER_LINE} from './parts';
 import '../../score200.css';
+import {PROFILE} from '../../lib/examProfile';
 
 const SERIES=['bloodline','wingfire'];
 const pad=n=>String(n).padStart(2,'0');
@@ -15,10 +16,10 @@ const phaseParts=label=>{const [range,name]=label.split(' · ');return {range,na
 function Hero({s,look,onBack}){
  return <section className="s2-hero" data-testid="s2-hero"><Art series={s}/><div className="s2-hero-in">
   <button type="button" className="s2-back" onClick={onBack} aria-label="Back" data-testid="s2-back"><ChevronLeft size={22}/></button>
-  <p className="s2-eyebrow">SCORE 200 · JEE MAIN</p>
+  <p className="s2-eyebrow">{PROFILE.score_name.toUpperCase()} · {PROFILE.key.toUpperCase()}</p>
   <h1 className="s2-title" data-testid="s2-title">{look.name}.</h1>
   <p className="s2-tag">{look.tag}</p>
-  <p className="s2-meta">24 mocks · 75 Qs · 3 hrs each · built for {look.correct} correct</p>
+  <p className="s2-meta">24 mocks · {PAPER_LINE} each · built for {look.correct} correct</p>
  </div></section>;
 }
 
@@ -35,7 +36,7 @@ function Weightage({s,d,look,next,onMade}){
  }
  return <section className="s2-box" data-testid="s2-fresh">
   <p className="s2-kick">Weightage Precised Mocks</p><h2>Create {look.name} mock</h2>
-  <p>A new 75-question paper on the recipe of the mock you pick: the same chapters, difficulty mix and figures, with the questions you have not seen first.</p>
+  <p>A new {PROFILE.paper}-question paper on the recipe of the mock you pick: the same chapters, difficulty mix{PROFILE.score_figures?' and figures':''}, with the questions you have not seen first.</p>
   <p className="s2-mini">Recipe of</p>
   <div className="s2-recipes" ref={row} role="radiogroup" aria-label="Recipe of" data-testid="s2-fresh-recipes">{d.live_mocks.map(n=>
    <button key={n} type="button" role="radio" aria-checked={n===sel} className={'s2-rchip'+(n===sel?' on':'')} onClick={()=>setMock(n)} data-testid={'s2-fresh-recipe-'+n}>{pad(n)}</button>)}</div>
@@ -44,19 +45,19 @@ function Weightage({s,d,look,next,onMade}){
  </section>;
 }
 
-const Forge=()=><section className="s2-box s2-note" data-testid="s2-forge"><i/><p>The forge is hot. The mocks are being made on jeelive.ai; each one opens here by itself the day it is published.</p></section>;
+const Forge=()=><section className="s2-box s2-note" data-testid="s2-forge"><i/><p>The forge is hot. The mocks are being made on neetlive.ai; each one opens here by itself the day it is published.</p></section>;
 
 function MockList({d,back,now,next}){
  return <section data-testid="s2-mocks"><p className="s2-label">The 24 mocks · in order</p>
   {d.phases.map((p,i)=>{const {range,name}=phaseParts(p.label);return <div key={p.label}>
    {i>0&&<p className="s2-phase-head" data-testid={'s2-phase-'+(i+1)}>Phase {i+1} · {name}<span>{range}</span></p>}
-   {p.mocks.map(m=><MockRow key={m.mock} m={m} label={'Mock '+m.mock} sub={'75 Qs · 3 hrs · '+name} tile={pad(m.mock)} next={m.mock===next}
+   {p.mocks.map(m=><MockRow key={m.mock} m={m} label={'Mock '+m.mock} sub={PAPER_LINE+' · '+name} tile={pad(m.mock)} next={m.mock===next}
     offset={d.offset} now={now} back={back} testId={'s2-mock-'+m.mock}/>)}</div>;})}
  </section>;
 }
 
 const Papers=({d,back,now})=>d.weightage.length>0&&<section data-testid="s2-papers"><p className="s2-label">Your Weightage Precised Mocks</p>
- {d.weightage.map(p=><MockRow key={p.paper_id} m={{...p,open:true}} label={'Weightage Precised Mock #'+p.number} sub={`Mock ${pad(p.mock)} recipe · 75 Qs · 3 hrs`} tile={'W'+p.number}
+ {d.weightage.map(p=><MockRow key={p.paper_id} m={{...p,open:true}} label={'Weightage Precised Mock #'+p.number} sub={`Mock ${pad(p.mock)} recipe · ${PAPER_LINE}`} tile={'W'+p.number}
   offset={d.offset} now={now} back={back} testId={'s2-paper-'+p.number}/>)}</section>;
 
 function Body({s,d,nav}){
@@ -78,7 +79,7 @@ function Body({s,d,nav}){
 export default function Score200Series(){
  const {series}=useParams();const nav=useNavigate();
  const s=SERIES.includes(series)?series:null;
- usePageTitle(s?LOOK[s].name+' · Score 200':'Score 200');
+ usePageTitle(s?LOOK[s].name+' · '+PROFILE.score_name:PROFILE.score_name);
  const [d,setD]=useState(null),[error,setError]=useState('');
  const load=useCallback(()=>api('/score200/'+s).then(x=>{setD({...x,offset:x.server_now-Date.now()/1000});setError('');}).catch(e=>setError(e.message)),[s]);
  useEffect(()=>{if(s)load();},[s,load]);

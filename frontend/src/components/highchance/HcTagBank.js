@@ -4,6 +4,7 @@ import React,{useRef,useState} from 'react';
 import {BookOpen,Loader2,Tags} from 'lucide-react';
 import {toast} from 'sonner';
 import {api} from '../../lib/api';
+import {HOME_EXAM} from '../../lib/exams';
 
 const LV={easy:'Easy',medium:'Medium',hard:'Hard',extremely_hard:'Extremely hard',none:'Score nahi'};
 
@@ -23,7 +24,7 @@ function Books({r,busy,pick}){
 export function HcTagBank({d,subject,onPage}){
  const ref=useRef(null),[busy,setBusy]=useState(false),[dry,setDry]=useState(null);
  async function send(f,apply,book=''){if(!f)return;setBusy(true);const form=new FormData();form.append('file',f);
-  try{const r=await api(`/admin/high-chance/jee-main/${subject}/tag-bank?revision=${d.revision}${apply?'':'&dry=true'}${book?`&book=${encodeURIComponent(book)}`:''}`,{method:'POST',body:form});
+  try{const r=await api(`/admin/high-chance/${HOME_EXAM}/${subject}/tag-bank?revision=${d.revision}${apply?'':'&dry=true'}${book?`&book=${encodeURIComponent(book)}`:''}`,{method:'POST',body:form});
    if(apply){toast.success(r.message);setDry(null);onPage(r);}else setDry({file:f,r,book});}
   catch(e){toast.error(e.message,{duration:15000});setDry(null);}finally{setBusy(false);if(ref.current)ref.current.value='';}}
  const many=dry&&dry.r.books.length>1;

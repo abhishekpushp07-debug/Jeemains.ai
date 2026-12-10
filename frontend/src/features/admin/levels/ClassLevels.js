@@ -3,13 +3,14 @@ import React,{useEffect,useState} from 'react';
 import {ChevronDown} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,put} from '../../../lib/api';
+import {HOME_EXAM} from '../../../lib/exams';
 
 const VALUE={'11':11,'12':12,'':null};
 
 function Row({x,onSaved}){
  const [busy,setBusy]=useState(false);
- const save=v=>{setBusy(true);put('/admin/levels/jee-main/classes/'+x.id,{class_level:VALUE[v]}).then(r=>{onSaved({...x,...r});toast.success(`${x.title}: ${r.class_level?'Class '+r.class_level:'khaali'}`);}).catch(e=>toast.error(e.message)).finally(()=>setBusy(false));};
- return <li data-testid={'class-row-'+x.id}><span><b>{x.title}</b><small>{x.subject}{x.number?' · '+x.number:''}{x.changed&&x.class_level!==x.default?' · aapne badla':''}</small></span>
+ const save=v=>{setBusy(true);put(`/admin/levels/${HOME_EXAM}/classes/`+x.id,{class_level:VALUE[v]}).then(r=>{onSaved({...x,...r});toast.success(`${x.title}: ${r.class_level?'Class '+r.class_level:'khaali'}`);}).catch(e=>toast.error(e.message)).finally(()=>setBusy(false));};
+ return <li data-testid={'class-row-'+x.id}><span><b>{x.title}</b><small>{x.subject}{x.number?' · '+x.number:''}{x.chapter?' · '+x.chapter:''}{x.changed&&x.class_level!==x.default?' · aapne badla':''}</small></span>
   <select value={x.class_level?String(x.class_level):''} disabled={busy} onChange={e=>save(e.target.value)} aria-label={x.title+' ki class'} data-testid={'class-select-'+x.id}>
    <option value="11">Class 11</option><option value="12">Class 12</option><option value="">Khaali</option></select></li>;
 }
@@ -17,7 +18,7 @@ function Row({x,onSaved}){
 export function ClassLevels(){
  const [open,setOpen]=useState(false),[items,setItems]=useState(null),[error,setError]=useState('');
  useEffect(()=>{if(!open||items)return undefined;let live=true;
-  api('/admin/levels/jee-main/classes').then(d=>{if(live)setItems(d.items);}).catch(e=>{if(live)setError(e.message);});
+  api(`/admin/levels/${HOME_EXAM}/classes`).then(d=>{if(live)setItems(d.items);}).catch(e=>{if(live)setError(e.message);});
   return()=>{live=false;};},[open,items]);
  const saved=x=>setItems(list=>list.map(y=>y.id===x.id?x:y));
  return <section className="lt-panel" data-testid="class-levels">

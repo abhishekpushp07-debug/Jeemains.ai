@@ -9,7 +9,8 @@ import {StepBar,subjectKey} from '../../choice/ChoiceParts';
 import {Stepper} from '../HcParts';
 import {CwReview} from './CwReview';
 
-const QUICK=[10,15,30,45,60,75],TINY={Physics:'Phy',Chemistry:'Chem',Mathematics:'Maths'};
+import {PROFILE,QUICK_COUNTS,TINY as TINY_NAMES} from '../../../lib/examProfile';
+const QUICK=[10,...QUICK_COUNTS],TINY=TINY_NAMES;
 
 function Zyada({mine}){
  if(mine.length<2)return null;
@@ -29,7 +30,7 @@ export function CwCount({data,go,onMade,onStale}){
  const [review,setReview]=useState(false);
  useEffect(()=>{if(!mine.length)go('chapters');},[mine.length,go]);
  if(!mine.length)return null;
- const a=askOf(),per=data.minutes_per_question,top=Math.min(75,data.max_questions||75),zy=mine.filter(c=>hasMore(c.id));
+ const a=askOf(),per=data.minutes_per_question,top=Math.min(PROFILE.paper,data.max_questions||PROFILE.paper),zy=mine.filter(c=>hasMore(c.id));
  const has=Object.fromEntries(SUBJECTS.map(s=>[s,mine.filter(c=>c.subject===s).reduce((n,c)=>n+c.total,0)])),subs=SUBJECTS.filter(s=>has[s]);
  const least=Math.max(1,zy.length),most=Math.max(least,Math.min(top,totalOf(has)));
  const total=Math.min(most,Math.max(least,a.total));

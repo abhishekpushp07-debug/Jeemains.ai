@@ -150,8 +150,9 @@ async def mock_rows(book, kinds=False):
 
 
 async def book_view(book, detail=True):
+    from .series_const import ID as SERIES_ID   # the home exam's series
     p=book.payload
-    series=bool((p.get('destination') or {}).get('series')) and (p['destination'].get('series_id') or 'all-india-jee-2026-27')=='all-india-jee-2026-27'
+    series=bool((p.get('destination') or {}).get('series')) and (p['destination'].get('series_id') or SERIES_ID)==SERIES_ID
     rows=await mock_rows(book,series) if detail else []
     items=[m for m,_ in rows]
     from .canonical import database_now

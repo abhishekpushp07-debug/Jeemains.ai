@@ -1,7 +1,8 @@
 import React, {useEffect, useState} from 'react';
 import {Sparkles} from 'lucide-react';
 import {api} from '../lib/api';
-export const SERIES_PATH = '/series/all-india-jee';
+import {SERIES_PATH} from '../lib/exams';
+export {SERIES_PATH};   // the home exam's series address (lib/exams SERIES, one place)
 export const SeriesIdentity = ({context}) => <div className={'series-astra-identity astra-on-'+context} data-testid={'series-astra-identity-'+context}><Sparkles size={18} aria-hidden="true"/><span>Created by <strong>Astra</strong></span></div>;
 
 export function useSeriesSchedule() {

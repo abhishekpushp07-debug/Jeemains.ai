@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Loader2, Plus, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import { post } from '../../lib/api';
+import {HOME_EXAM} from '../../lib/exams';
 
 function Answer({ h, value, onChange }) {
   const t = `hc-fix-answer-${h.page}-${h.number}`;
@@ -19,7 +20,7 @@ export function HcFixRow({ b, h, d, onPage }) {
   async function save() {
     setBusy(true);
     try {
-      const r = await post(`/admin/high-chance/jee-main/held/${encodeURIComponent(h.id)}/fix`, { answer, chapter, expected_revision: d.revision });
+      const r = await post(`/admin/high-chance/${HOME_EXAM}/held/${encodeURIComponent(h.id)}/fix`, { answer, chapter, expected_revision: d.revision });
       toast.success(r.message, { duration: 8000 });
       onPage(r);
     } catch (e) { toast.error(e.message, { duration: 10000 }); } finally { setBusy(false); }

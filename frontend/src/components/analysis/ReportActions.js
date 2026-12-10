@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Download, Share2, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { fetchWithSession } from '../../lib/api';
+import { token } from '../../lib/colours';
 
 const save = (blob, name) => {
   const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -13,7 +14,7 @@ export function useReportFiles(id, an) {
   const [busy, setBusy] = useState('');
   const named = () => {
     const day = new Date((an.submitted_at || 0) * 1000).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-    return `JEELIVE_${(an.title || 'Mock').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60) || 'Mock'}_${day}`;
+    return `NeetLive_${(an.title || 'Mock').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60) || 'Mock'}_${day}`;
   };
   const fetchFile = async path => {
     const res = await fetchWithSession(path);
@@ -32,13 +33,13 @@ export function useReportFiles(id, an) {
     const name = named();
     const file = new File([await fetchFile(`/attempts/${id}/analysis/share.png`)], name + '.png', { type: 'image/png' });
     const o = an.overview;
-    if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: an.title, text: `Mera Score ${o.score}/${o.maximum} · JEELIVE.AI` });
+    if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: an.title, text: `Mera Score ${o.score}/${o.maximum} · NeetLive.ai` });
     else { save(file, file.name); toast.success('Scorecard download ho gaya. Ab WhatsApp par bhej sakte ho.'); }
   });
   return { busy, report, share };
 }
 
-const Gate = () => <svg className="a2-report-gate" viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke="#F3C969" strokeOpacity=".42" strokeWidth="1.4">
+const Gate = () => <svg className="a2-report-gate" viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke={token('--ui-amber')} strokeOpacity=".42" strokeWidth="1.4">
   <path d="M18 108V40h124v68M18 40l8-12h108l8 12M30 28V18h100v10M44 18l6-8h60l6 8"/><path d="M56 108V72a24 24 0 0148 0v36"/>
   <path d="M28 52h18v56M114 108V52h18M28 64h18M114 64h18M62 40v-6h36v6M68 52h24"/></g></svg>;
 

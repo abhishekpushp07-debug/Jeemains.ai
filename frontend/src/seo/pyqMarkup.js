@@ -70,7 +70,7 @@ function questionPage(p, q, prev, next) {
       + '<button type="submit" class="btn btn-primary pyq-num-check" data-testid="pyq-num-check">Check</button></span></form>';
   const verdict = '<p class="pyq-verdict" role="status" aria-live="polite" data-testid="pyq-verdict"></p>';
   // pocket 6b: real JEELIVE students' first attempts, only from 30 students up (the API leaves it out below that)
-  const stats = q.students ? `<p class="pyq-stats" data-testid="pyq-stats">On JEELIVE, <b>${Math.round(Number(q.students.right))}%</b> of ${Math.round(Number(q.students.answered))} students got this right in their first attempt at this paper.</p>` : '';
+  const stats = q.students ? `<p class="pyq-stats" data-testid="pyq-stats">On NeetLive, <b>${Math.round(Number(q.students.right))}%</b> of ${Math.round(Number(q.students.answered))} students got this right in their first attempt at this paper.</p>` : '';
   const s = q.solution, own = !s.steps.length;   // own: the owner's "Sirf mera hal dikhao" left only the paper's own solution
   const steps = `<ol class="pyq-steps">${s.steps.map(x => `<li>${x.title ? `<strong>${esc(x.title)}.</strong> ` : ''}${math(x.work)}</li>`).join('')}</ol>`;
   const sol = `<div class="pyq-solution"><p class="pyq-key"><b>Answer: ${esc(keyText(q))}</b> (the paper's answer key)</p>`
@@ -126,7 +126,7 @@ function yearPage(year, papers) {
     + `<p>${esc(`Every JEE Main ${year} shift on JEELIVE.AI with its questions, answer keys and step-by-step solutions.`)}</p></header>`
     + `<section class="seo-section card"><h2>${esc(`JEE Main ${year} papers (${papers.length})`)}</h2><ul class="seo-list">${papers.map(p => `<li>${a(paperPath(p), esc(p.name))}<em> — ${p.ready} questions with solutions</em></li>`).join('')}</ul></section>` + more(null, null);
   return {path: yearPath(year), kind: 'year', crumbs, inner, title: `JEE Main ${year} PYQ Papers with Solutions, Shift-wise | NeetLive.ai`,
-    description: `All JEE Main ${year} shifts: questions with the answer key and step-by-step solutions, free on JEELIVE.AI.`,
+    description: `All JEE Main ${year} shifts: questions with the answer key and step-by-step solutions, free on NeetLive.ai.`,
     ld: [{'@context': 'https://schema.org', '@type': 'ItemList', name: `JEE Main ${year} papers`, itemListElement: papers.map((p, i) => ({'@type': 'ListItem', position: i + 1, url: ORIGIN + paperPath(p), name: p.name}))}]};
 }
 

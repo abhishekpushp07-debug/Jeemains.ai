@@ -13,7 +13,7 @@ router = APIRouter(prefix='/api/series/all-india-jee', tags=['Personal series in
 DAY_OF = {(FIRST + timedelta(days=i)).isoformat(): i + 1 for i in range(TOTAL)}
 RANKED = {'mode': 'series_live', 'status': 'completed', 'grading_status': 'ready'}
 FIELDS = {'_id': 0, 'id': 1, 'set_id': 1, 'mode': 1, 'series_date': 1, 'submitted_at': 1, 'competition_end': 1, 'summary': 1}
-ORDER = ('Physics', 'Chemistry', 'Mathematics')
+from .exam_profile import SUBJECTS as ORDER   # the home exam's subject order (live)
 _class = {}
 
 
@@ -124,3 +124,7 @@ async def insights(u=Depends(current)):
                         'direction': way, 'change': change, 'accuracy': mean(accs), 'accuracy_direction': acc_way, 'accuracy_change': acc_change,
                         'minutes': mean([d['minutes'] for d in days]), 'compared_days': len(ready),
                         'above_average_days': sum(d['score'] > d['class']['average'] for d in ready)}}
+
+
+from . import series_const as _SC  # noqa: E402
+_SC.alias(router)   # NeetLive: /api/series/all-india-neet/… beside the kept all-india-jee routes

@@ -12,6 +12,8 @@ from .book_replace import swap_in
 from .png_small import shrink_many
 from .step_guard import beat
 from .content import valid_rules, question_issues, publish_validated
+from .exam_profile import mcq_only, MCQ_ONLY_REASON, key_reason
+from . import syllabus as SY
 from .chapter_reader import book_subjects, match_subject, syllabus_subject, resolve_subject, bookmark_title
 from .picture_proof import checked, unproven, remember
 from tejas_storage import put_object, configured
@@ -19,7 +21,7 @@ from tejas_core import without_source, printed_address
 from .chapter_name import own_chapters
 
 
-HARD=('missing or conflicting supplied key','incomplete options or key','unsupported exact-integer key','response type is unresolved','original key region required')
+HARD=('missing or conflicting supplied key','incomplete options or key','unsupported exact-integer key','response type is unresolved','original key region required','NEET UG is MCQ only','NEET UG answer keys are A, B, C or D')
 SOURCE=re.compile(r'(?im)^[ \t]*Source[ \t]*:[ \t]*(\S[^\n]{0,80}?)[ \t]*$')
 
 
@@ -186,7 +188,7 @@ async def rebuild(book, token, source=None):
             if re.search(r'\b(?:worked|detailed)\s+solutions?\s+(?:follow|provided|included|for\s+(?:all|every))',raw_instructions,re.I) and rules.get('solution_policy')!='original_expected':
                 issues.append('Printed instructions promise original worked solutions. Failed capture cannot be relabelled key-only.')
             # '75 questions: 25 Mathematics, 25 Physics…' prints a per-subject count after the colon, not the paper's total.
-            declared_counts={int(n) for n in re.findall(r'(?:total\s+(?:number\s+of\s+)?questions|questions)\s*[:=]\s*(\d+)\b(?!\s*(?:physics|chemistry|math\w*|biology|english|logical|single|multiple|numerical|integer|mcqs?)\b)',raw_instructions,re.I)}
+            declared_counts={int(n) for n in re.findall(r'(?:total\s+(?:number\s+of\s+)?questions|questions)\s*[:=]\s*(\d+)\b(?!\s*(?:physics|chemistry|math\w*|biology|botany|zoology|english|logical|single|multiple|numerical|integer|mcqs?)\b)',raw_instructions,re.I)}
             if declared_counts and declared_counts!={rules['expected_questions']}:
                 issues.append('Printed question count conflicts with the proposed count; a missing source question cannot be waived.')
             section_ids=[(normalized(s['subject']),normalized(s['section'])) for s in rules.get('section_scoring',[])]
@@ -219,9 +221,13 @@ async def rebuild(book, token, source=None):
             labels_for_options=list(dict.fromkeys(x for _,r in entries for x in r.option_labels))
             typed={x:t for _,r in entries for x,t in r.option_texts.items() if x in labels_for_options and t}
             kind=first.response_type if first.response_type!='unresolved' or len(labels_for_options)<2 else 'mcq'
+            neet=mcq_only(rules.get('exam'))
+            if neet and kind=='unresolved' and re.fullmatch(r'[+-]?\d+(?:\.\d+)?',answer):kind='integer'   # no options and a number for its key: a numerical row
             if kind=='unresolved':issues.append(f'{first.subject} Q{first.number}: response type is unresolved.')
-            if kind=='mcq' and (len(labels_for_options)<2 or answer not in labels_for_options):issues.append(f'{first.subject} Q{first.number}: incomplete options or key does not match printed labels.')
-            if kind=='integer' and not re.fullmatch(r'[+-]?\d{1,20}',answer):issues.append(f'{first.subject} Q{first.number}: unsupported exact-integer key.')
+            if neet and kind=='integer':issues.append(f'{first.subject} Q{first.number}: {MCQ_ONLY_REASON}')
+            elif neet and kind=='mcq' and answer and answer not in ('A','B','C','D'):issues.append(f'{first.subject} Q{first.number}: {key_reason(answer)}')
+            elif kind=='mcq' and (len(labels_for_options)<2 or answer not in labels_for_options):issues.append(f'{first.subject} Q{first.number}: incomplete options or key does not match printed labels.')
+            if kind=='integer' and not neet and not re.fullmatch(r'[+-]?\d{1,20}',answer):issues.append(f'{first.subject} Q{first.number}: unsupported exact-integer key.')
             coverage_key=f'{first.subject}|{first.section or first.subject}|{first.number}'
             source_expects=coverage_key in mock.original_solution_identities or bool(solutions)
             if solutions and coverage_key not in mock.original_solution_identities:mock.original_solution_identities.append(coverage_key)
@@ -263,6 +269,10 @@ async def rebuild(book, token, source=None):
         if chapters is not None:
             mock.chapter=chapter_record(book,mock,label,relevant,chapters,order)
             if not mock.chapter['subject']:issues.append('Choose the subject for this chapter.')
+            elif SY.chapters():   # NEET: the pack's chapter (subject + name; aliases map), its number for Class 11 / 12; else held with the closest names
+                hit=SY.resolve(mock.chapter['title'],mock.chapter['subject'])
+                if hit:mock.chapter.update(title=hit['name'],number=hit['number'],syllabus=hit['key'])
+                else:issues.append(SY.held_reason(mock.chapter['title'],mock.chapter['subject']))
         mock.pages={role:sorted({p.number for p,r in relevant if r.role==role}) for role in ('question','key','solution','instructions')}
         mock.questions=questions;mock.issues=list(dict.fromkeys(issues))[:500]
         mock.cut_summary=cut_summary(questions,set(mock.confirmed)) if engine else {}
@@ -492,7 +502,10 @@ async def publish_ready(book,token,raw,only_mid=None):
             from .structure import next_order
             if 'catalog_base' not in book.payload:book.payload['catalog_base']=(dest.get('replace_order') or await next_order(dest['section_id']))-1
             data.update(catalog_section_id=dest['section_id'],catalog_order=book.payload['catalog_base']+mock.order)
-            if dest.get('pyq'):data.update(test_kind='pyq',master_pyq=True,pyq_year=dest['year'],pyq_date='',pyq_shift=0)
+            if dest.get('pyq'):
+                from .structure import pyq_title
+                data.update(test_kind='pyq',master_pyq=True,pyq_year=dest['year'],pyq_date='',pyq_shift=0)
+                if not dest.get('attempt') and pyq_title(dest['exam_name'],dest['year']):data['display_title']=pyq_title(dest['exam_name'],dest['year'])
             if dest.get('attempt'):
                 from .attempt_papers import paper_for_book,set_fields
                 data.update(set_fields(await paper_for_book(book.id,dest)));data['title']=data['display_title']+suffix

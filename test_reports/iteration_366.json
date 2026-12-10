@@ -1,0 +1,27 @@
+{
+  "summary": "Phase 17 RETEST of the iteration_366 defects (frontend only, owner session reused, no data or switch changes). All 3 defects are FIXED. Defect 1: in dark, the green Studio badges (s-stored/applied/ready/resolved/confirmed) are rgb(16,35,28) with text rgb(52,211,153) = 8.54:1. The real 'Abhi baaki' on Matched › January din is 8.54 in dark and 4.78 in light. src-owner/by-owner use the review tokens (8.93 dark, 6.58 light). src-A/by-ai sit on the brand-soft ground (8.91 dark, 7.81 light). Every other state badge is >=4.69 in both themes. Defect 2: the High chance active subject pill is royal blue rgb(35,80,215) with white text (6.56) for Physics and Chemistry. The subject colour stays on the border (Chemistry orange #FA771E). No white-on-orange anywhere. Defect 3: the dark off Switch track is hsl(muted-fg/.6), which comes to 3.74:1 against the #121A38 card on both Score 200 and High chance. storage-reasons.ok was checked on an injected element (no real one on screen): box rgb(16,35,28), text 7.68:1 in dark and 5.38 in light. Regression walk: 15 Super Admin tabs and 12 Matched tabs at 1440, light and dark (54 views). 0 white cards in dark, 0 white-on-orange, no horizontal scroll at 390 or 1440. All Matched/Score 200 active pills are royal blue. Super Admin dialogs and toasts are solid (no backdrop-filter). The site header keeps its glass and student dialogs keep glass. Contrast at 390 was checked on 8 key views in light and dark. One small contrast failure remains, on High chance in both themes at 1440 and 390: the count bubble '0' inside the active subject pill is white on rgba(255,255,255,.22) over royal blue = 4.15:1 (12px bold, needs 4.5). One REQ-173 gap was also found (see minor).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "High chance subject pill count bubble", "issue": "In both themes, '.ch-subject.is-on b' is white text on rgb(255 255 255 / .22) over royal blue, which gives rgb(83,119,224) at 4.15:1 for a 12px label. Fix: use a darker bubble such as rgb(0 0 0 / .22) or color-mix(in srgb,#000 25%,hsl(var(--primary))), or lower the white alpha to <= .12.", "selector": ".ch-subject.is-on b (choice.css ~61)", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/super-admin/high-chance › Chapter-wise segmented control (HcSwitch)", "issues": ["The active state '.hc-seg button.is-on' uses var(--ink), not royal blue. That is near-black in light and an almost white pill rgb(232,234,242) in dark. REQ-173 says Toggles On = royal blue, and this is a toggle (highchance.css line 123). Same --ink pattern in choice.css: .ch-tick.is-on, .ch-chip.is-on, .ch-q.is-on (lines 74/78/82). Confirm whether these should be royal blue."]},
+      {"screen": "Light theme off Switch", "issues": ["The light off-switch track rgb(219,219,225) on a white card is 1.38:1, under the 3:1 non-text guideline. It is unchanged and outside this retest; dark is fixed."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/p17_retest3.py", "/app/tests/p17_walk.py", "/app/tests/p17_390.py", "/app/tests/p17_timing.py", "/app/tests/p17_seg.py"],
+  "action_items": [
+    "(LOW) Make the count bubble inside the active subject pill readable: '.ch-subject.is-on b' background darker (e.g. rgb(0 0 0 / .22)) so the white '0' is >= 4.5:1",
+    "(LOW / confirm) Make the active Chapter-wise segment '.hc-seg button.is-on' royal blue (hsl(var(--primary)) with primary-foreground) per REQ-173 instead of --ink (white pill in dark); review .ch-chip/.ch-tick/.ch-q .is-on on the Choice tab too",
+    "(optional) Light off-Switch track contrast 1.38:1 against the white card"
+  ],
+  "critical_code_review_comments": ["The Phase 17 fixes in matched.css, choice.css, master.css and app-theme.css are token-based and correct. The rule ':root:has(.master-topbar)' for the solid dialog works. The '--ink' active states left over in highchance.css/choice.css are the last place where an active pill is not royal blue."],
+  "updated_files": ["/app/tests/p17_retest3.py", "/app/tests/p17_390.py", "/app/tests/p17_timing.py", "/app/tests/p17_seg.py"],
+  "success_rate": {"backend": "n/a", "frontend": "~98% (3/3 retest defects fixed; 1 small leftover contrast failure + 1 token gap)"},
+  "seed_data_creation": "None. Probes used injected/cloned DOM elements only. Clicking the High chance Chemistry pill is a view filter and saves nothing.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The owner session in /tmp/p17_owner_state.json was still valid (no login was needed). Run p17_walk.py in the background (about 7 min). It writes /tmp/p17_walk.json only at the end, so do not read the JSON until the log shows 'dark 390 hscroll'. The previous JSON is stale. p17_retest3.py covers badge, pill, switch and storage-reasons contrast. p17_390.py covers 390px contrast plus the header glass check."
+}

@@ -4,8 +4,9 @@ import {toast} from 'sonner';
 import {api} from '../../lib/api';
 import {jlTrack} from '../../lib/track';
 import {Button} from '../ui/button';
+import {PROFILE} from '../../lib/examProfile';
 
-const MESSAGE='JLive par JEE ki free practice karo, mere saath:';
+const MESSAGE=`NeetLive par ${PROFILE.key} ki free practice karo, mere saath:`;
 
 /** His own invite link (from JLive Command, stable): copy it or share it on WhatsApp. */
 export function InviteFriends(){

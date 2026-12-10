@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 BASE = [l.split('=', 1)[1].strip() for l in open('/app/frontend/.env') if l.startswith('REACT_APP_BACKEND_URL')][0].rstrip('/')
 API = f"http://127.0.0.1:{os.environ['BRIDGE_PORT']}"
 B = json.load(open(os.environ['BRIDGE_OUT'] + '/bridge.json'))
-OUT = Path('/app/memory/neetlive/before_pictures'); OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path(os.environ.get('P4_OUT', '/app/memory/neetlive/before_pictures')); OUT.mkdir(parents=True, exist_ok=True)  # Phase 19: P4_OUT re-runs the baseline elsewhere
 DB = MongoClient('mongodb://localhost:27017')[os.environ['BRIDGE_DB']]
 assert os.environ['BRIDGE_DB'].startswith('tejas_isolated_')
 SET = (DB.tejas_sets.find_one({}, {'id': 1}) or {}).get('id', 'none')

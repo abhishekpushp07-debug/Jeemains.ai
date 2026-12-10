@@ -16,7 +16,7 @@ export function MissionPopup({ onDone }) {
   return <Dialog open onOpenChange={v => { if (!v) onDone(); }}>
     <DialogContent className="ms-pop" data-testid="mission-popup">
       <DialogHeader><DialogTitle data-testid="mission-popup-title">Analysis khulne se pehle, ek chhoti si baat</DialogTitle>
-        <DialogDescription>JEELIVE.AI sab students ke liye free hai. Aapka ek share kisi aur student tak bhi ise pahunchata hai.</DialogDescription></DialogHeader>
+        <DialogDescription>NeetLive.ai sab students ke liye free hai. Aapka ek share kisi aur student tak bhi ise pahunchata hai.</DialogDescription></DialogHeader>
       <div className="ms-card-wrap ms-pop-card"><MissionCard ref={card} helped={mission.stats?.helped} name={mission.name} /></div>
       {thanks
         ? <div className="ms-thanks-btn" role="status" data-testid="mission-popup-thanks"><Heart size={20} />Shukriya! Analysis khul raha hai…</div>

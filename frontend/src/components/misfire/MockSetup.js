@@ -5,7 +5,8 @@ import {SUBJECTS,minutesFor,timeLabel,uuid} from '../../lib/choice';
 import {makeMock,sumOf} from '../../lib/misfireMock';
 import {MockSubject} from './MockSubject';
 
-const ZERO={Physics:0,Chemistry:0,Mathematics:0};
+import {PROFILE} from '../../lib/examProfile';
+const ZERO=Object.fromEntries(PROFILE.subjects.map(s=>[s,0]));
 
 /** Make a mock: counts and chapters; a new request_key whenever they change, the same one when a failed press is retried. */
 export function MockSetup({home}){
@@ -25,7 +26,7 @@ export function MockSetup({home}){
  }
  return <section className="mk-setup" data-testid="mock-setup">
   <h2 className="mk-h2">Naya Misfire Mock</h2>
-  <p className="mf-muted">Har subject mein 25 tak sawaal, sirf aapke khule Misfire sawaalon se. Har sahi jawab "Samajh gaya" mein chala jayega.</p>
+  <p className="mf-muted">Har subject mein {PROFILE.per_subject} tak sawaal, sirf aapke khule Misfire sawaalon se. Har sahi jawab "Samajh gaya" mein chala jayega.</p>
   {home.subjects.map(s=><MockSubject key={s.name} s={s} n={counts[s.name]} setN={n=>setN(s.name,n)} picked={chapters[s.name]||[]} toggle={name=>toggle(s.name,name)}/>)}
   <div className="mk-total" data-testid="mock-total"><b data-testid="mock-total-questions">{total} sawaal</b><span data-testid="mock-total-minutes">{timeLabel(minutesFor(counts,home.minutes_per_question))}</span>
    <small>+4 sahi · −1 galat · jitne khule hain, utne hi milenge</small></div>

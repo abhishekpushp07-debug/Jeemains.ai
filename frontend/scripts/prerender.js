@@ -144,7 +144,7 @@ const guard = known => `<script>(function(){var k=${JSON.stringify(known)},p=loc
   + `var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';h.appendChild(m)})();</script>`;
 
 // ---- JEE Guides: the articles published when the site is built (GET /api/guides?full=1), same markup as features/Guides.js ----
-const PRACTICE = [{text: 'Free JEE Main mock tests', href: '/jee-main/free-mock-tests'}, {text: 'JEE Main PYQ papers with solutions', href: '/jee-main/pyq'}];
+const PRACTICE = [{text: 'Free NEET UG mock tests', href: '/neet-ug/free-mock-tests'}, {text: 'NEET UG previous year papers', href: '/neet-ug/pyq'}];
 const readTime = w => `${Math.max(1, Math.round((w || 0) / 200))} min read`;
 const day = t => new Date(t * 1000).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
 const line = x => x.map(s => (s.t === 'b' ? `<strong>${esc(s.v)}</strong>` : s.t === 'a' && s.href ? a(s.href, esc(s.v)) : esc(s.v))).join('');

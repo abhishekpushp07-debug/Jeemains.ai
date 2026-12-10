@@ -3,6 +3,8 @@
 import {useCallback,useEffect,useState,useSyncExternalStore} from 'react';
 import {api,post} from './api';
 import {NONE,SUBJECTS,uuid} from './choice';
+import {PROFILE} from './examProfile';
+import {HOME_EXAM} from './exams';
 
 export const WAYS=['weightage','pick'];
 export const chapterId=(subject,key)=>subject+'|'+key;
@@ -13,7 +15,7 @@ export function useHcChapters(enabled=true){
  const [data,setData]=useState(null),[error,setError]=useState(null),[tick,setTick]=useState(0);
  useEffect(()=>{
   if(!enabled)return undefined;const c=new AbortController();setError(null);
-  api('/high-chance/chapters?exam=jee-main',{signal:c.signal}).then(d=>{if(!c.signal.aborted)setData(d);})
+  api('/high-chance/chapters?exam='+HOME_EXAM,{signal:c.signal}).then(d=>{if(!c.signal.aborted)setData(d);})
    .catch(e=>{if(!c.signal.aborted&&e.name!=='AbortError')setError(e);});
   return()=>c.abort();
  },[enabled,tick]);
@@ -25,7 +27,7 @@ export function useCwOpen(enabled=true){
  const [open,setOpen]=useState(null);
  useEffect(()=>{
   if(!enabled)return undefined;const c=new AbortController();
-  api('/high-chance/chapterwise/open?exam=jee-main',{signal:c.signal}).then(d=>{if(!c.signal.aborted)setOpen(d.open===true);}).catch(()=>{/* offline: nothing new is shown */});
+  api('/high-chance/chapterwise/open?exam='+HOME_EXAM,{signal:c.signal}).then(d=>{if(!c.signal.aborted)setOpen(d.open===true);}).catch(()=>{/* offline: nothing new is shown */});
   return()=>c.abort();
  },[enabled]);
  return open;
@@ -36,18 +38,18 @@ export function useHcCoverage(enabled=true){
  const [data,setData]=useState(null);
  useEffect(()=>{
   if(!enabled)return undefined;const c=new AbortController();
-  api('/high-chance/coverage?exam=jee-main',{signal:c.signal}).then(d=>{if(!c.signal.aborted)setData(d.subjects||{});}).catch(()=>{/* closed or offline: no badge */});
+  api('/high-chance/coverage?exam='+HOME_EXAM,{signal:c.signal}).then(d=>{if(!c.signal.aborted)setData(Object.fromEntries(Object.entries(d.subjects||{}).map(([k,v])=>[k,{...v,units:(d.units||{})[k]||[]}])));}).catch(()=>{/* closed or offline: no badge */});
   return()=>c.abort();
  },[enabled]);
  return data;
 }
 
-/** Every chapter as {id, subject, ...} in the page's order (Physics, Chemistry, Maths; the list's chapter order). */
+/** Every chapter as {id, subject, ...} in the page's order (the home exam's subjects in order; the list's chapter order). */
 export const allChapters=data=>(data?.subjects||[]).flatMap(s=>s.chapters.map(c=>({...c,id:chapterId(s.name,c.key),subject:s.name})));
 
-export const review=body=>post('/high-chance/chapterwise/review',{exam:'jee-main',...body});
+export const review=body=>post('/high-chance/chapterwise/review',{exam:HOME_EXAM,...body});
 /** One ask, one key: a retry of the same ask sends the same key and gets the same mock. */
-export async function makeCw(body,key){return (await post('/high-chance/chapterwise/papers',{exam:'jee-main',request_key:key,...body})).set_id;}
+export async function makeCw(body,key){return (await post('/high-chance/chapterwise/papers',{exam:HOME_EXAM,request_key:key,...body})).set_id;}
 export const newKey=uuid;
 
 // ---- this student's choice
@@ -61,14 +63,14 @@ function keep(){
   sessionStorage.setItem(K('picked'),JSON.stringify(picked));}catch{/* private mode */}
 }
 const strings=(v,n)=>Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.length<=200).slice(0,n):[];
-const count=v=>Number.isInteger(v)&&v>=0&&v<=75?v:0;
+const count=v=>Number.isInteger(v)&&v>=0&&v<=PROFILE.paper?v:0;
 function open(uid){
  if(owner===uid)return;
  owner=uid;ticks=[];more=[];picked=[];ask={split:false,total:30,counts:{...NONE}};gone=0;
  try{
   ticks=strings(JSON.parse(localStorage.getItem(K('chapters'))||'[]'),300);
   more=strings(JSON.parse(localStorage.getItem(K('more'))||'[]'),300).filter(x=>ticks.includes(x));
-  picked=strings(JSON.parse(sessionStorage.getItem(K('picked'))||'[]'),75);
+  picked=strings(JSON.parse(sessionStorage.getItem(K('picked'))||'[]'),PROFILE.paper);
   const a=JSON.parse(localStorage.getItem(K('ask'))||'{}')||{};
   ask={split:a.split===true,total:count(a.total)||30,counts:Object.fromEntries(SUBJECTS.map(s=>[s,count(a.counts?.[s])]))};
  }catch{/* a broken copy starts empty */}
@@ -94,7 +96,7 @@ export function setTicks(chapters,on){
  keep();changed();
 }
 export function toggleMore(id){more=more.includes(id)?more.filter(x=>x!==id):ticks.includes(id)?[...more,id]:more;keep();changed();}
-/** 'full' = not ticked: a mock has 75 questions at most. */
+/** 'full' = not ticked: a mock has the home exam's paper size at most (JEE 75, NEET 180). */
 export function togglePick(id,most){
  if(picked.includes(id))picked=picked.filter(x=>x!==id);
  else if(picked.length>=most)return 'full';

@@ -1,14 +1,18 @@
 import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
 import {ChevronDown,LifeBuoy,ShieldCheck,Upload} from 'lucide-react';
+import {EXAMS} from '../../lib/exams';
 
 const when=t=>t?new Date(t*1000).toLocaleDateString('en-IN',{dateStyle:'medium'}):'';
-const NEXT=[
+const ALL_NEXT=[
+ ['NEET UG chapter-wise tests','/super-admin/exam/neet-ug/neet-ug:chapters','Chapter-wise Tests mein Upload PDF kijiye. Har chapter apne aap apna alag test ban jata hai.'],
+ ['NEET UG PYQ papers','/super-admin/exam/neet-ug/neet-ug:pyq','PYQ Papers mein har saal ka ek paper: Upload PDF, phir saal likhiye.'],
  ['JEE Main chapter-wise PYQ','/super-admin/exam/jee-main/jee-main:chapters','Chapter-wise Tests mein Upload PDF kijiye. Har chapter apne aap apna alag test ban jata hai.'],
  ['JEE Main All India Test Series','/super-admin/exam/jee-main/jee-main:aits','Aapki 50 dates (9 Dec – 27 Jan) rakhi gayi hain. Paper upload kijiye, phir Din order se bharo dabaiye.'],
  ['BITSAT chapter-wise PYQ','/super-admin/exam/bitsat/bitsat:chapters','JEE Main jaisa hi: ek PDF, har chapter ka ek test.'],
  ['BITSAT All India Test Series','/super-admin/exam/bitsat','BITSAT kholiye, All India Test Series type jodiye, uski dates chuniye, phir upload kijiye.'],
 ];
+const NEXT=ALL_NEXT.filter(([,to])=>EXAMS.some(e=>to.startsWith('/super-admin/exam/'+e.slug+'/')||to==='/super-admin/exam/'+e.slug));
 
 // Plain rules of the Library and, after the fresh start, what to upload next.
 export function LibraryGuide({fresh}){

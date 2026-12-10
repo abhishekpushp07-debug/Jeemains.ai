@@ -3,7 +3,7 @@ import re
 
 WORDS = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
 NUMBER = r'(?P<num>\d{1,3}|[ivxl]{1,6}|' + '|'.join(WORDS) + r')'
-SUBJECTS = r'physics|chemistry|math(?:ematic)?s|biology|english|logical\s+reasoning'
+SUBJECTS = r'physics|chemistry|math(?:ematic)?s|biology|botany|zoology|english|logical\s+reasoning'
 SUBJECT_LINE = re.compile(rf'^(?:{SUBJECTS})$', re.I)
 HEAD = re.compile(rf'^(?:(?P<subj>{SUBJECTS})\s*[-–—:|/·]?\s*)?(?:chapter(?:[- ]?wise)?(?:\s+(?:test|practice))?|ch\.?|unit|topic)\s*(?:no\.?\s*)?[-–—:#]?\s*{NUMBER}\b(?!\.\d)\.?\s*(?:[:\-–—|)/.·•]\s*)?(?P<title>.*)$', re.I)
 ROLE_FIRST = re.compile(rf'^(?:(?:detailed|worked|hints?\s*(?:&|and))\s+)?(?P<role>solutions?|answers?\s*keys?|answers?)\s*(?:[:\-–—|·•]\s*|\s+(?:for|to|of)\s+)?(?:chapter|ch\.?|unit|topic)\s*(?:no\.?\s*)?[-–—:#]?\s*{NUMBER}\b(?!\.\d)\.?\s*(?:[:\-–—|(]\s*)?(?P<title>.*?)\)?$', re.I)

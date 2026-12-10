@@ -40,7 +40,7 @@ export function JeeCollegeSheet({ req, onClose }) {
       {data.rows.length === 0 ? <p className="rk-dim">Is raaste par 2026 mein koi seat nahi thi.</p>
         : <RoundTable prefix="cp-college" rounds={data.rounds} prevLabel={data.y25_label} pick={pick} onPick={setPick}
           rows={data.rows.map(r => ({ key: r.prog, name: `${r.branch}${r.degree ? ` (${r.degree})` : ''}`, cells: r.cells, prev: r.y25 }))} />}
-      <small className="rk-dim">Kisi bhi branch par tap karo, uska har round upar dikhega. Hara = aapki poori rank range andar, peela = range ka sirf kuch hissa. {data.official_csab ? 'CSAB rounds mein CRL dekhi jaati hai.' : 'Upgrade aur Spot round ki rank JAC ne publish nahi ki.'}</small>
+      <small className="rk-dim">Kisi bhi branch par tap karo, uska har round upar dikhega. Hara = aapki poori rank range andar, orange = range ka sirf kuch hissa. {data.official_csab ? 'CSAB rounds mein CRL dekhi jaati hai.' : 'Upgrade aur Spot round ki rank JAC ne publish nahi ki.'}</small>
       {!all && data.total > data.rows.length ? <button type="button" className="rk-outline" onClick={() => setAll(true)} data-testid="cp-college-all">Saari branches dikhao ({data.total})</button> : null}
       <div className="rk-officials"><Official href={data.official} label={`Official page (${data.official_csab ? 'JoSAA' : 'JAC Delhi'})`} testId="cp-college-official" />
         {data.official_csab ? <Official href={data.official_csab} label="CSAB Special official page" testId="cp-college-official-csab" /> : null}</div>

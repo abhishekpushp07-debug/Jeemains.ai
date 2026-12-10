@@ -76,7 +76,7 @@ function JeeTarget() {
     {t.data ? <div className="rk-stack rk-reveal">
       <Heading title={`${t.data.college.short}: kitne marks chahiye`} sub={`${t.data.rows.length} branches · aapke liye sabse aasaan seat raasta`} />
       <div className="rk-list" data-testid="tm-jee-rows">{t.data.rows.map((r, i) => <JeeRow key={`${r.prog}-${r.path}`} college={t.data.college.short} r={r} testId={`tm-jee-row-${i}`} />)}</div>
-      <div className="rk-actions"><PdfButton path="/target/jee" body={{ inst: college.inst, ...profile }} filename={`JEELIVE-target-${t.data.college.short}.pdf`} testId="tm-jee-pdf" />
+      <div className="rk-actions"><PdfButton path="/target/jee" body={{ inst: college.inst, ...profile }} filename={`NeetLive-target-${t.data.college.short}.pdf`} testId="tm-jee-pdf" />
         <a className="rk-ghost" href={t.data.official} target="_blank" rel="noopener noreferrer" data-testid="tm-jee-official">Official page</a></div>
       <Notes lines={t.data.notes} testId="tm-jee-notes" />
     </div> : null}
@@ -120,7 +120,7 @@ function ComedkTarget() {
     {t.data ? <div className="rk-stack rk-reveal">
       <Heading title={`${t.data.college.short}: kitne marks chahiye`} sub={`${t.data.rows.length} courses · GM rank, 180 marks mein`} />
       <div className="rk-list" data-testid="tm-ck-rows">{t.data.rows.map((r, i) => <ComedkRow key={r.cc} code={college.code} college={t.data.college.short} r={r} testId={`tm-ck-row-${i}`} />)}</div>
-      <div className="rk-actions"><PdfButton path="/target/comedk" body={{ code: college.code }} filename={`JEELIVE-target-${t.data.college.short}.pdf`} testId="tm-ck-pdf" /></div>
+      <div className="rk-actions"><PdfButton path="/target/comedk" body={{ code: college.code }} filename={`NeetLive-target-${t.data.college.short}.pdf`} testId="tm-ck-pdf" /></div>
       <Notes lines={t.data.notes} testId="tm-ck-notes" />
     </div> : null}
   </div>;
@@ -151,7 +151,7 @@ function BitsatTarget() {
     {t.data ? <div className="rk-stack rk-reveal">
       <Heading title={`${rows.length} programs: kitne marks chahiye`} sub={t.data.source} />
       <div className="rk-list" data-testid="tm-bt-rows">{rows.map((r, i) => <BitsatRow key={r.id} r={r} years={t.data.years} testId={`tm-bt-row-${i}`} />)}</div>
-      <div className="rk-actions"><PdfButton path="/target/bitsat" body={{ campus }} filename={`JEELIVE-target-BITSAT-${campus}.pdf`} testId="tm-bt-pdf" /></div>
+      <div className="rk-actions"><PdfButton path="/target/bitsat" body={{ campus }} filename={`NeetLive-target-BITSAT-${campus}.pdf`} testId="tm-bt-pdf" /></div>
       <Notes lines={t.data.notes} testId="tm-bt-notes" />
     </div> : !t.error ? <div className="rk-loading" /> : null}
   </div>;

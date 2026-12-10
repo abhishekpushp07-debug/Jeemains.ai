@@ -21,7 +21,8 @@ router = APIRouter(prefix='/api/my/tests', tags=['My Tests'])
 saved = db.tejas_saved_tests
 SIZE = 12
 KINDS = ('chapter', 'pyq', 'series', 'choice', 'high_chance', 'matched', 'shift', 'misfire', 'full', 'score200', 'mock')
-EXAMS = {'JEE Main', 'BITSAT', 'COMEDK'}
+from .structure import RULE_EXAMS
+EXAMS = set(RULE_EXAMS)   # JEE Main, BITSAT, COMEDK, NEET UG (Phase 23)
 
 
 class SavedPaper(BaseDocument):

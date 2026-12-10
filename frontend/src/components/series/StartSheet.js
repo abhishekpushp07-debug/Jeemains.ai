@@ -5,11 +5,12 @@ import {Dialog,DialogContent,DialogTitle,DialogDescription} from '../ui/dialog';
 import {useAuth} from '../../lib/auth';
 import {SERIES_PATH} from '../LiveSeriesBanner';
 import {istTime,shortDate} from './seriesData';
+import {PROFILE} from '../../lib/examProfile';
 
 const Ctx=createContext(null);
 // The hub's "start this paper" pop-up; null outside the hub, where buttons keep their old page link.
 export const useStartSheet=()=>useContext(Ctx);
-const FACTS=[['75','questions'],['180','minutes'],['+4 / −1','marking']];
+const FACTS=[[String(PROFILE.paper),'questions'],['180','minutes'],['+4 / −1','marking']];
 
 function Notes({slot}){
   if(slot.state==='archive')return <ul className="sh-start-notes"><li data-testid="series-start-confirm-practice">Yeh din nikal chuka hai, isliye yeh practice attempt hai — live streak aur live result mein nahi judega.</li><li>Haan dabate hi get-ready screen khulegi, phir aapka timer chalega. Submit final hota hai.</li></ul>;

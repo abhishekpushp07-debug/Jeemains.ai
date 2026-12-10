@@ -70,7 +70,7 @@ export function RankPredictor({ onColleges }) {
 function JeeEstimate({ data, level, onLevel, busy }) {
   const link = useShareLink();
   const r = data.result;
-  const text = ['🎯 Mera JEELIVE.AI Rank Predictor · JEE Main 2026', r.summary, `Rank (CRL): ${fmtRange(r.crl)}`, `Percentile: ${fmtPct(r.percentile)}`,
+  const text = ['🎯 Mera NeetLive.ai Rank Predictor · JEE Main 2026', r.summary, `Rank (CRL): ${fmtRange(r.crl)}`, `Percentile: ${fmtPct(r.percentile)}`,
     ...data.levels.map(l => `${LEVEL[l.level]}: ${fmtPct(l.percentile)} percentile · rank ${fmtRange(l.crl)}`), '', ESTIMATE, '', invite(link)].join('\n');
   return <div className="rk-stack rk-reveal">
     <RankCard testId="rp-card" badge="JEE MAIN 2026" eyebrow="EXPECTED PERCENTILE" big={fmtPct(r.percentile)} rule={`RANK (CRL)  ${fmtRange(r.crl)}`}
@@ -93,7 +93,7 @@ function JeeEstimate({ data, level, onLevel, busy }) {
 
 function ComedkEstimate({ data }) {
   const link = useShareLink();
-  const text = ['🎯 Mera JEELIVE.AI Rank Predictor · COMEDK 2026', data.summary, `Expected rank: ${fmtRange(data.rank)}`, `Percentile: lagbhag ${fmtPct(data.percentile)}`, '', ESTIMATE, '', invite(link)].join('\n');
+  const text = ['🎯 Mera NeetLive.ai Rank Predictor · COMEDK 2026', data.summary, `Expected rank: ${fmtRange(data.rank)}`, `Percentile: lagbhag ${fmtPct(data.percentile)}`, '', ESTIMATE, '', invite(link)].join('\n');
   return <div className="rk-stack rk-reveal">
     <RankCard testId="rp-card" badge="COMEDK 2026" eyebrow="EXPECTED RANK" big={fmtRange(data.rank)} rule={`PERCENTILE  ${fmtPct(data.percentile)}`}
       summary={data.summary} serial={fmt(data.mid)} of={fmt(data.candidates)} />

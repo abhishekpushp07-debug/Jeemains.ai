@@ -7,9 +7,10 @@ import {PieceScaleProvider,PieceStem,PieceOptions} from '../QuestionPieces';
 import {BookError} from './BookShared';
 import {ReplacedPiece} from './ReplacePicture';
 import {toast} from 'sonner';
+import {token} from '../../lib/colours';
 
 // PDF Engine 2.0 fix tool: the whole page; draw a rectangle (or tap a printed box), say whose it is (Sawaal, A, B, C, D), and see beside it exactly what the student gets.
-const TONES=['#2563EB','#D97706','#059669','#7C3AED','#DB2777','#0891B2'];
+const TONES=['--blue','--warning','--success','--review','--subj-chemistry-line','--brand-text'].map(token);
 const NAME=k=>k==='q'?'Sawaal':k;
 const MIN=.006,STEP=.002,ZOOMS=[1,1.5,2,3];
 const round=b=>b.map(x=>Math.round(x*1e5)/1e5);

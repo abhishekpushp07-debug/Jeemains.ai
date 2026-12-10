@@ -29,6 +29,9 @@ def current():
     return {'app': {k: v.strip() for k, v in block(a, ':root.light').items()}, 'index': {k: v.strip() for k, v in block(i, ':root').items()}}
 
 
+OWNER_16_1 = {'app': {'--accent': '171 47% 88%', '--surface-alt': '#F4FBFA', '--brand-soft': '#E9F7F5', '--brand-line': '#A9E0D9', '--line': '#DCEBE8'}, 'index': {'--accent': '171 47% 88%'}}
+
+
 def guide():
     g = GUIDE.read_text()
     sec = g[g.index('## 3. The tokens'):g.index('### Dark mode')]
@@ -48,6 +51,10 @@ def guide():
             for t, v in re.findall(r'`(--ui-[a-z]+) (#[0-9A-Fa-f]{6})`', part):
                 rows[t] = v
         out[name] = rows
+    for name, vals in OWNER_16_1.items():  # owner change 9 Dec (06 §0 note): baby pink → faded teal
+        for t, v in vals.items():
+            if t in out[name]:
+                out[name][t] = v
     return out
 
 

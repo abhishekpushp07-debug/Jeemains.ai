@@ -13,6 +13,8 @@ import time
 from fastapi import HTTPException
 
 from .db import db, now
+from .exam_profile import profile as _exam_profile
+SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
 PER_QUESTION = 600
 TOTAL_HOURS = 5
@@ -25,7 +27,7 @@ KINDS = {
     'mock': 'Owner ke mocks (Live exam nahi)',
     'pyq': 'PYQ aur 2027 Jan Attempt',
     'choice': 'Student Choice aur High Chance',
-    'score200': 'Bloodline aur Wing Fire (Score 200)',
+    'score200': f'Bloodline aur Wing Fire ({SCORE})',
     'misfire': 'Misfire Mock',
     'matched': 'Matched papers',
     'retry': 'Galtiyan dobara (Mistake retry)',

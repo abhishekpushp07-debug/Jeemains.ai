@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, History, Loader2, Play, Trophy } from 'lucide-react';
 import { api } from '../../lib/api';
+import {HOME_EXAM} from '../../lib/exams';
 
 const ACT = { start: ['Start', Play], resume: ['Resume', ArrowRight], result: ['Result', Trophy] };
 
@@ -22,7 +23,7 @@ export function HcMine() {
   const [d, setD] = useState(null), [items, setItems] = useState([]), [busy, setBusy] = useState(false), [hidden, setHidden] = useState(false);
   const page = useCallback(async (n) => {
     setBusy(true);
-    try { const r = await api('/high-chance/my-mocks?exam=jee-main&page=' + n); setD(r); setItems((old) => (n === 1 ? r.items : [...old, ...r.items])); }
+    try { const r = await api('/high-chance/my-mocks?exam='+HOME_EXAM+'&page=' + n); setD(r); setItems((old) => (n === 1 ? r.items : [...old, ...r.items])); }
     catch { setHidden(true); } finally { setBusy(false); }
   }, []);
   useEffect(() => { page(1); }, [page]);

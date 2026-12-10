@@ -4,6 +4,7 @@ import math
 from collections import Counter
 from .analysis_rules import RULES, VERSION, TAGS, LEVELS, COPY, standard_par, par_for, tag_for, difficulty_for
 from .chapter_name import is_chapter
+from . import syllabus as SY
 
 ANALYSIS_VERSION = 4
 PACE_POINTS = 20
@@ -234,7 +235,9 @@ def performance(rows, table):
         _add(g, r)
         _add(g['types'].setdefault(r['type'], _blank()), r)
         if is_chapter(t['topic']):
-            _add(g['chapters'].setdefault(t['topic'], _blank(t['topic'])), r)
+            hit = SY.resolve(t['topic'], r['subject'])   # NEET: an alias spelling counts under the pack's chapter name
+            name = hit['name'] if hit else t['topic']
+            _add(g['chapters'].setdefault(name, _blank(name)), r)
     out = []
     for g in by.values():
         chapters = []

@@ -7,6 +7,8 @@ import {post} from '../../lib/api';
 import {sendBook} from '../master/uploadBook';
 import {HcAddAll,HcRemoveButton} from './HcRemove';
 import {HcFixRow} from './HcFixRow';
+import {MCQ_ONLY} from '../../lib/examProfile';
+import {HOME_EXAM} from '../../lib/exams';
 
 const BOOK={uploading:'Bhej rahe hain',received:'Line mein',reading:'Padh rahi hai',chapters_needed:'Chapter ke page mark karo',matching:'Kaat rahi hai',
  attention_needed:'Kuch sawaal theek karne hain',ready:'Taiyaar',published:'Test ban gaye',failed:'Ruk gaya'};
@@ -44,7 +46,7 @@ function Mark({ok}){return ok?<Check size={13} className="hc-ok"/>:<X size={13} 
 // The samajh-card: what the machine understood of the PDF before cutting it.
 function HcCard({c,id}){
  const w=c.where||{},n=c.questions;
- const rows=[['questions',`Sawaal ${n} (${c.mcq} MCQ, ${c.integer} numerical)${c.missing?` · ${c.missing} key mein hain par sawaal nahi mile`:''}`,w.question,n>0&&!c.missing],['keys',`Key ${c.keys}`,w.key,n>0&&c.keys===n],
+ const rows=[['questions',`Sawaal ${n} (${c.mcq} MCQ${MCQ_ONLY?'':`, ${c.integer} numerical`})${c.missing?` · ${c.missing} key mein hain par sawaal nahi mile`:''}`,w.question,n>0&&!c.missing],['keys',`Key ${c.keys}`,w.key,n>0&&c.keys===n],
   ['solutions',`Solutions ${c.solutions}`,w.solution,n>0&&c.solutions===n],['chapters',`Chapter ${c.chapters}/${n}`,null,n>0&&c.chapters===n]];
  return <div className="hc-card" data-testid={'hc-admin-card-'+id}>
   <b>Machine ki samajh{c.label?` · label ${c.label}-001…`:''}</b>
@@ -60,7 +62,7 @@ const stateOf=b=>b.reader==='machine'&&b.state==='reading'?'Machine padh rahi ha
 
 function AiButton({b,d,onPage}){
  const [busy,setBusy]=useState(false);
- async function go(){setBusy(true);try{const r=await post(`/admin/high-chance/jee-main/pdfs/book/${b.id}/read-with-ai`,{expected_revision:d.revision});toast.success(r.message);onPage(r);}
+ async function go(){setBusy(true);try{const r=await post(`/admin/high-chance/${HOME_EXAM}/pdfs/book/${b.id}/read-with-ai`,{expected_revision:d.revision});toast.success(r.message);onPage(r);}
   catch(e){toast.error(e.message,{duration:10000});}finally{setBusy(false);}}
  return <button type="button" className="hc-icon" disabled={busy} onClick={go} data-testid={'hc-admin-book-ai-'+b.id}>{busy?<Loader2 size={14} className="spin"/>:<Sparkles size={14}/>}AI se padho</button>;
 }
@@ -107,7 +109,7 @@ export function HcBooks({books,reload,d,onPage}){
 
 export function MachineTests({d,subject,short,tests,onPage}){
  const [busy,setBusy]=useState('');
- async function add(id){setBusy(id);try{const r=await post(`/admin/high-chance/jee-main/${subject}/add-test`,{set_id:id,expected_revision:d.revision});toast.success(r.message);onPage(r);}catch(e){toast.error(e.message,{duration:10000});}finally{setBusy('');}}
+ async function add(id){setBusy(id);try{const r=await post(`/admin/high-chance/${HOME_EXAM}/${subject}/add-test`,{set_id:id,expected_revision:d.revision});toast.success(r.message);onPage(r);}catch(e){toast.error(e.message,{duration:10000});}finally{setBusy('');}}
  return tests.length?<ul className="hc-admin-uploads" data-testid="hc-admin-tests">{tests.map(x=><li key={x.id} data-testid={'hc-admin-test-'+x.id}>
    <span><b>{x.title}</b>{x.book_series_title?` · ${x.book_series_title}`:''} · {SET[x.status]||x.status} · {x.count} sawaal{x.added?` · ${x.added} list mein`:''}</span>
    <span className="hc-admin-actions">{x.added<x.count&&<button type="button" disabled={!!busy} onClick={()=>add(x.id)} data-testid={'hc-admin-test-add-'+x.id}>{busy===x.id?<Loader2 size={14} className="spin"/>:<Plus size={14}/>}List mein jodo</button>}</span></li>)}</ul>

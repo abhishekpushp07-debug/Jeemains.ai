@@ -106,6 +106,6 @@ function BranchesCompare({ onTool }) {
     <Go label={chosen.length < 2 ? '2 ya 3 branch chuno' : `${chosen.length} branch compare karo`} busy={cmp.busy} onClick={() => chosen.length >= 2 && cmp.run()} testId="cmp-br-run" />
     <Err error={cmp.error} retry={cmp.run} testId="cmp-br-error" />
     {cmp.data ? <div className="rk-stack rk-reveal"><Table cols={cmp.data.items} rows={BRANCH_ROWS} testId="cmp-br-table" /><Notes lines={cmp.data.notes} testId="cmp-br-notes" /></div> : null}
-    <div className="rk-actions"><PdfButton path="/saved" body={savedPdfBody(list, pick)} filename={`JEELIVE-saved-colleges-${list.length}.pdf`} label="Saari list ka PDF" testId="cmp-br-pdf" /></div>
+    <div className="rk-actions"><PdfButton path="/saved" body={savedPdfBody(list, pick)} filename={`NeetLive-saved-colleges-${list.length}.pdf`} label="Saari list ka PDF" testId="cmp-br-pdf" /></div>
   </div>;
 }

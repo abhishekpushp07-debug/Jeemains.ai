@@ -68,5 +68,16 @@ CLASS = {'Physics': {**{n: 11 for n in range(1, 16)}, **{n: 12 for n in range(16
          'Mathematics': {**{n: 11 for n in range(1, 18)}, **{n: 12 for n in range(18, 28)}}}
 
 
+JEE_CLASS = CLASS
+
+
+def _home_class():
+    from .syllabus import class_map
+    return class_map() or JEE_CLASS   # NEET UG: by the pack's chapter order (NCERT); JeeLive: the JEE Main list above
+
+
+CLASS = _home_class()
+
+
 def class_of(subject, number):
     return CLASS.get(subject or '', {}).get(number) if isinstance(number, int) else None

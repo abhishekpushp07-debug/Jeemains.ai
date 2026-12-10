@@ -19,6 +19,7 @@
 - Phase 13 done 9 Dec: dark tokens exactly per 06 §3 (0 differences), navy featured cards with blue / pink glows, blue dark button, browser bar #0B122B, theme persists; 43 dark contrast pairs pass; light unchanged.
 - Phase 14 done 9 Dec: COLOUR_MAP.csv (3,296 literals, 0 unknown, every JeeLive-red split with a reason, 06 §5 fully covered), work lists for Phases 15–18, 32 additive meaning tokens (light + dark, contrast pass); no component recoloured.
 - Phase 15 done 9 Dec: 17 student shell sheets on tokens (1,047 literals replaced/removed, 862 kept with reasons, 0 left), dark header + first paint navy, active pills royal blue, Mission 3-tile row; 90 views ±0 px, contrast walk 0 below.
+- Phase 16 + 16.1 done 9 Dec: paper / practice sheets on tokens, player palette states with shape + label, result tabs + Report download royal blue; owner change: faded teal replaces baby pink + glass (header, bottom bar, featured cards, dialogs, toasts), frame p95 ≤ 16.8 ms at 4× throttle.
 
 - Phase 3 done 9 Dec (engines): ledger covers all 596 A6 suites (PASS 167, FAIL 63: 32 stale, 29 need content, 2 environment; SKIP 353 = walks/bridges for Phase 4 + helpers; OBSOLETE 13); 0 proven defects; NEEDS_CONTENT.md; sandbox-bypass leads L1–L5 in FIX_LIST.
 
@@ -784,3 +785,19 @@ one-paper reading trial (Super Admin › Matched › Real papers) with money gua
 8 Dec (owner's plan "Students aur public pages par 'AI' nahi, 'JEE experts'"): "AI" removed from every student / public screen and the
 server texts students see; machine-written text is labelled "Auto-generated" (not "JEE experts"); brand, logo, Super Admin unchanged.
 
+
+- 2026-12: Phase 17 done — Super Admin colours on tokens (G2 part 7); next Phase 18 per G02.md.
+- 2026-12: Phase 18 — JS / chart / PDF / share colours on tokens and palette (G2 part 8).
+- 2026-12: Phase 19 — G2 proof pass (contrast incl. glass/gradients, focus rings, logo DPR, boxes, tap targets, 340 px) recorded in G2_PROOF.md.
+- 2026-12: Phase 20 — brand name NeetLive everywhere rendered, owner brand page with side-by-side sheet + PDF, G2 closed (owner look pending).
+- Dec 2026 Phase 20: NeetLive.ai brand-name pass (COPY_LEDGER 132 rows, scanner left 0), absolute og:image, 166 after pictures, owner-only read-only /super-admin/brand (colour board, logos, side-by-side, PDF), G2 closed with owner look pending. Tested iteration_371/372.
+- Dec 2026 Phase 21: NEET UG is the only seeded built-in exam (P/C/B/Z, 180 / +4 / −1, sections PYQ, Mock Tests, Chapter-wise, All India series (hidden), NEET 2027 paper); JEE / BITSAT / COMEDK kept in code, hidden in DB; /exams and old hubs → /exams/neet-ug; one Master card.
+- Dec 2026 Phase 22: NEET section defaults — wording (no shift / session), hub order Mock Tests › Chapter-wise › PYQ › All India NEET Test Series › NEET 2027 paper, PYQ titles 'NEET UG PYQ · <year>', one-PYQ-a-year warning, Library filter offers NEET UG.
+- Dec 2026 Phase 23: backend runs 4-subject 180-question NEET papers end to end (start, saves, submit, +4 / −1 scoring to 720, analysis, PDF, cohorts, choice minutes 1.4 / 1.0 / 0.8 / 0.8, High Chance 180 / 45, Score 650 of 720, NEET upload rules).
+- Dec 2026 Phase 24: four-subject 180-question screens — player subject tabs (one part at 340 px), result /720 with subject split + Biology total, subject colours, NEET Choice / High chance words and counts, Score 650 / Level aur Tags coming soon, Draft / Live PYQ warning.
+- Dec 2026 Phase 25: NEET scoring proven (NTA 2026 policy) — extremes, mixed, bonus_all, multiple keys, unknown policy fails closed, corrections as new versions, stats / analysis / PDF / rank agree, double + racing submits safe.
+- Dec 2026 Phase 26: NEET is MCQ only everywhere (numericals held with reasons, keys A–D); Score 650 engine checks NEET papers; Score 650 student screens live with a calm empty state.
+- Dec 2026 Phase 27: NEET syllabus pack (82 chapters) drives classes, chapter lists and aliases; Level aur Tags open for NEET; unknown chapters held with suggestions.
+- Dec 2026 Phase 28: NEET chapter time 1.4 / 1.0 / 0.8 / 0.8 everywhere (owner-editable, revisioned); full papers fixed at 180.
+- Dec 2026 · Phase 29 High Chance NMC NEET units (P20/C20/B8/Z8, 82 chapters once), PHY/CHE/BOT/ZOO labels, unit coverage, HC exam slug fix; iteration 384.
+- Dec 2026 · Phase 30 series constant per exam (/series/all-india-neet, all-india-neet-2026-27, /api/series/all-india-neet/*), old addresses redirect, hidden coming soon, placeholder dates marked; iterations 385/386.

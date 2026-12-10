@@ -176,6 +176,8 @@ async def refresh(job):
         q[item['id']] = {'n': c + w + s, 'correct': c, 'incorrect': w, 'skipped': s, 'attempted': c + w, 'options': dict(options[i]),
                          'solvers': len(times), 'median': (times[(len(times) - 1) // 2] + times[len(times) // 2]) / 2 if times else None,
                          'avg': round(spent[i][0] / spent[i][1]) if spent[i][1] else None, 'topper': None}
+    from .choice import rates
+    await rates()
     frame = frame_for(questions, q, minutes, a['rules'], await hints_for(a['set_id']))
     duration = round(minutes * 60)
     first = board[0][2] if board else None

@@ -8,6 +8,7 @@ import {Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle} from '.
 import {MARKS,SHORT,chosenChapters,clearChoice,counts,hasQuestion,makePaper,minutesFor,orderedIds,pickedCount,pickedIn,timeLabel,toggleQuestion,totalOf,uuid} from '../../lib/choice';
 import {Makeup,QuestionCard,StepBar,SubjectTabs} from './ChoiceParts';
 
+import {SUBJECT_ORDER} from '../../lib/examProfile';
 const pages=new Map(); // a chapter's questions while this tab is open (their picture links live a day or more)
 
 async function chapterQuestions(id){
@@ -35,7 +36,7 @@ function Review({open,setOpen,bank,onMade}){
   catch(e){setError(e.message||'Paper ban nahi paaya. Dobara try karo.');setBusy(false);}
  }
  return <Dialog open={open} onOpenChange={v=>{if(!busy)setOpen(v);}}><DialogContent className="ch-dialog" data-testid="choice-review-sheet">
-  <DialogHeader><DialogTitle>Aapka paper</DialogTitle><DialogDescription>Paper Physics, Chemistry, Maths ke order mein banega.</DialogDescription></DialogHeader>
+  <DialogHeader><DialogTitle>Aapka paper</DialogTitle><DialogDescription>Paper {SUBJECT_ORDER} ke order mein banega.</DialogDescription></DialogHeader>
   <Makeup testId="choice-review-makeup" counts={made} bank={bank}/>
   <p className="ch-muted" data-testid="choice-review-rule">Poore {totalOf(made)*MARKS.correct} marks. Sahi jawab +{MARKS.correct}, galat {MARKS.wrong}, chhoda hua 0. Result, analysis aur solutions har paper ki tarah milenge.</p>
   {error&&<p className="ch-error" role="alert" data-testid="choice-review-error">{error}</p>}

@@ -24,8 +24,8 @@ def nl_names():
 
 
 NL = nl_names()
-PREFER = ['--page', '--surface-card', '--card-alt', '--blue', '--brand-text', '--brand-hover', '--brand-active', '--pink-200', '--blue-on-dark', '--danger-on-dark', '--brand-soft', '--brand-line',
-          '--danger', '--danger-soft', '--warning', '--ui-amber', '--ink', '--text-muted', '--line', '--hero-dark', '--pink-ink', '--chip-scheduled-soft']
+PREFER = ['--page', '--surface-card', '--card-alt', '--blue', '--brand-text', '--brand-hover', '--brand-active', '--soft-200', '--blue-on-dark', '--danger-on-dark', '--brand-soft', '--brand-line',
+          '--danger', '--danger-soft', '--warning', '--ui-amber', '--ink', '--text-muted', '--line', '--hero-dark', '--chip-library', '--chip-scheduled-soft']
 
 
 def value_maps():  # NeetLive token values per theme: a literal that already is a NeetLive value keeps it through its token
@@ -80,12 +80,20 @@ def keep_reason(r):
         return 'white: 06 §5 keep'
     if fam == 'grey' or (cls == 'neutral' and fam not in ('black', 'dark') and not re.search(r'var\(--chip-', r['target'])):
         return 'neutral grey: 06 §5 keep (slate / greys)'
-    if cls == 'correct':
-        return 'correct green: kept meaning (06 §2 green = right)'
+    if cls == 'correct' and not (PHASE != '15' and (prop or '').lower() in ('color', '-webkit-text-fill-color')):
+        return 'correct green: kept meaning (06 §2 green = right)' + ('; a fill / edge carrying white words keeps its green (the palette uses --state-answered + ink)' if PHASE != '15' else '')
     if cls == 'review':
         return 'review violet: kept (06 §3)'
     if cls == 'data-chart' and not re.search(r'var\(--subj-[a-z]+\)', r['target']):
         return 'data scale (level / exam / category colour) shown with its label: kept until the chart work (Phase 18)'
+    if '.ch-subject.is-on b' in sel and fam in ('black', 'dark'):
+        return 'black overlay (22 %): darkens the royal-blue pill under its white count (Phase 17 retest fix), a shade, not a colour meaning'
+    if PHASE == '18' and re.fullmatch(r'[a-z]+', r['literal']) and r['file'].endswith('.js'):
+        return 'a colour NAME used as a class / data-attribute key (exam-color-*, data-nav-tone, tone-*); its stylesheet rule paints the token (Phases 15–17)'
+    if PHASE == '18' and 'FireArt' in sel:
+        return 'Wing Fire illustration: warm gold flame art on its own dark scene (decoration with no meaning; not red, not pink)'
+    if PHASE == '18' and 'BROWSER_BAR' in sel:
+        return 'browser bar colour: set on <meta theme-color> and the page ground before any stylesheet applies; the one source (tokens.py checks it)'
     if fam in ('black', 'dark') and SHADOW.search(prop):
         return 'black shadow: depth, not a colour meaning'
     return None
@@ -111,7 +119,7 @@ def token(r):
         return vm, mix(vm, a)
     if cls == 'brand-action':
         if not text and not line and light_val > 0.75:  # a soft ground: blue-soft for blues, the baby-pink soft for the rest
-            t = ('--chip-scheduled-soft' if dark else '--blue-50' if light_val > 0.93 else '--blue-100') if 180 <= hue < 260 else '--brand-soft' if dark else '--pink-100'
+            t = ('--chip-scheduled-soft' if dark else '--blue-50' if light_val > 0.93 else '--blue-100') if 180 <= hue < 260 else '--brand-soft' if dark else '--soft-100'
         else:
             t = '--brand-text' if text else '--brand-line' if line and a < 0.6 else '--brand-hover' if hover else '--blue'
     elif cls == 'danger-wrong':
@@ -119,7 +127,7 @@ def token(r):
     elif cls == 'live-now':
         t = '--warning' if text else '--warning-soft' if fam == 'cream' else '--ui-amber'
     elif cls == 'warmth-grouping':
-        t = ('--pink-200' if light_val > 0.6 or dark else '--pink-ink') if text else '--brand-line' if line else (('--brand-soft' if dark else '--pink-50' if light_val > 0.95 else '--pink-100') if light_val > 0.86 else '--pink-200')
+        t = ('--soft-200' if light_val > 0.6 or dark else '--chip-library') if text else '--brand-line' if line else (('--brand-soft' if dark else '--soft-50' if light_val > 0.95 else '--soft-100') if light_val > 0.86 else '--soft-200')
     elif cls == 'dark-stage':
         if fam == 'maroon' and text:
             t = '--brand-active'
@@ -135,6 +143,8 @@ def token(r):
         t = re.search(r'var\((--chip-[a-z-]+)\)', r['target']).group(1) + ('' if text else '-soft')
     elif cls == 'neutral':  # black / dark text: theme-aware ink only in theme-scoped rules; elsewhere the fixed dark ink (the literal was the same in both themes)
         t = '--ink' if re.search(r'(^|\s|,)\.(dark|light)\b|:root', sel) else '--on-light'
+    elif cls == 'correct':
+        t = '--result-correct'
     elif cls == 'medal':
         t = '--medal-gold-ink' if text else '--medal-gold'
     elif cls == 'data-chart':
@@ -165,7 +175,7 @@ def apply(rel):
             continue
         tk = token(r)
         if tk and tk[0] == prop:  # a scoped slot of the same name (e.g. .rk-night --brand-text): use the theme-independent twin
-            twin = {'--brand-text': '--pink-200', '--danger': '--danger-on-dark', '--blue': '--blue-on-dark', '--brand-soft': '--chip-library-soft'}.get(prop)
+            twin = {'--brand-text': '--soft-200', '--danger': '--danger-on-dark', '--blue': '--blue-on-dark', '--brand-soft': '--chip-library-soft'}.get(prop)
             tk = (twin, mix(twin, float(r['alpha']))) if twin else None
         if not tk:
             kept += 1; continue

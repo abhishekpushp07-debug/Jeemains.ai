@@ -58,7 +58,7 @@ export function GetReady({ attempt: a, seconds, loaded, onBegin }) {
         <div>
           <span className="get-ready-kicker">GET SET · 60 SECONDS</span>
           <h1 data-testid="get-ready-title">Deep breath. You’ve got this.</h1>
-          <p data-testid="get-ready-paper">{a.title} · {a.count} questions{a.rules.minutes ? ` · ${a.rules.minutes} minutes` : ''}</p>
+          <p data-testid="get-ready-paper">{a.title} · {a.count} questions{a.rules.minutes ? ` · ${a.rules.minutes} minutes` : ''}{a.rules.correct ? ` · maximum ${a.count * a.rules.correct}` : ''}</p>
         </div>
       </div>
       <ol className="get-ready-rules" data-testid="get-ready-rules">

@@ -4,6 +4,7 @@ import {ArrowUpRight,BarChart3,Play} from 'lucide-react';
 import {SERIES_PATH} from '../LiveSeriesBanner';
 import {istTime,openAnalysis,shortDate} from './seriesData';
 import {useStartSheet} from './StartSheet';
+import {PROFILE} from '../../lib/examProfile';
 
 function action(d){
   const {live,slot,scored,openPractice}=d;
@@ -22,7 +23,7 @@ function dayNote(d){
   if(slot.state==='upcoming')return `Opens ${shortDate(d.date)} · ${istTime(slot.opens_at)} IST`;
   if(slot.state==='start_closed')return `New starts closed at ${istTime(slot.last_start_at)}. Existing attempts keep their timer.`;
   if(slot.state==='ended')return 'Results released. Archive opens at midnight.';
-  return '75 questions · 180 minutes · +4 / −1';
+  return `${PROFILE.paper} questions · 180 minutes · +4 / −1`;
 }
 
 export function DayAction({d}){
@@ -44,7 +45,7 @@ export function TodayCard({series,day}){
     </div></article>;
   }
   return <article className="sh-glow sh-glow-sky sh-today" data-testid={'series-day-'+day.day}><div className="sh-today-body">
-    <Top d={day}/><h3 data-testid="series-today-title">{day.slot.title}</h3><p>75 Q · 180 min · +4 / −1</p><DayAction d={day}/>
+    <Top d={day}/><h3 data-testid="series-today-title">{day.slot.title}</h3><p>{PROFILE.paper} Q · 180 min · +4 / −1</p><DayAction d={day}/>
   </div></article>;
 }
 

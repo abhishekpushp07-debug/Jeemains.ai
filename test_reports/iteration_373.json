@@ -1,0 +1,25 @@
+{
+  "summary": "Phase 21 (NEET UG is the built-in exam) tested end to end. Everything requested passed. JRN-177 exam_neet_iso21 34/34 (isolated, run through solo.sh). JRN-178: read-only look at the preview DB: jee-main, bitsat and comedk are shown:false with all fields kept; their sections (jee-main:pyq/mocks/chapters/aits/jan-2027, bitsat:mocks/chapters, comedk:mocks/chapters) and the series all-india-jee-2026-27 still exist; neet-ug is shown:true with sections pyq/mocks/chapters/aits/neet-2027. JRN-179: as the TEST student all 10 old URLs land on /exams/neet-ug with eyebrow 'YOUR NEET UG SPACE'. Checked at 390 and 1440 px, light and dark; no sideways scroll; no page errors. JRN-180: the student catalogue lists only neet-ug; jee-main/bitsat/comedk hubs return 404; neet-ug returns 200 with 4 subjects. JRN-181: the Master grid has exactly one card, master-exam-neet-ug, class 'master-exam-card exam-color-neet-ug', colour #2350D9, text 'PYQ Papers · Mock Tests · Chapter-wise Tests · All India Test Series · NEET 2027 paper'. /api/admin/catalog lists only neet-ug. Owner /exams/jee-main lands on /exams/neet-ug. JRN-182: catalogue262 12/12, db_audit_iso194 71/71, structure_iso173 133/133; routes 483 paths / 525 ops. Regression: student Home, owner /super-admin and /super-admin/brand load; test_p20_brand_page.py 17/17.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Super Admin home / footer", "issues": ["JEE words remain: the Google pages setting 'JEE Main PYQ' and the footer link 'JEE Guides'. This is wording for later phases, not a Phase 21 bug (no exam can be opened from them)."]},
+      {"screen": "Master card", "issues": ["'5 mock type' counter is Hinglish-singular wording ('5 mock types'); cosmetic, pre-existing."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/exam_neet_iso21.py", "/app/backend/tests/p21_api_check.py", "/app/backend/tests/p21_walk.py", "/app/backend/tests/p21_preview_readonly_t1.py", "/app/backend/tests/test_p20_brand_page.py"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "structure.py: RULE_EXAMS = ('JEE Main','BITSAT','COMEDK') does not include 'NEET UG', but EXAM_RULES does. imports.py and chapter_books.py use RULE_EXAMS to decide when to keep exam rules. Before the Phase 23-24 machinery work, check that NEET imports get the intended rules.",
+    "The student URL /series/all-india-jee still renders the series page shell (its API data is empty or 404). The brief marks the series path as a later phase; this is only a note.",
+    "seed() hides unseeded built-in exams with update_many on shown != False on every start. This is idempotent and audited once (verified). An owner can never re-show a retired built-in exam through the seed. That matches 'hide, never delete'."
+  ],
+  "updated_files": ["/app/backend/tests/p21_preview_readonly_t1.py (new, read-only find() on preview DB)"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None. The isolated suites used disposable tejas_isolated_* DBs, which were dropped. Nothing was written to the preview DB.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Phase 21 accepted. Run isolated suites one at a time via 'bash /root/p2/solo.sh python -u tests/X.py'. Theme localStorage key is 'jeelive-theme'. Run the routes check from /app/backend (import server): 483/525. The preview DB has 4 exam records: 3 hidden JEE-family records and NEET shown."
+}

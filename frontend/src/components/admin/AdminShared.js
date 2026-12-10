@@ -10,6 +10,7 @@ import {invalidateCatalog} from '../../lib/catalog';
 import {usePageTitle} from '../../lib/pageMeta';
 import {toast} from 'sonner';
 
+import {PROFILE} from '../../lib/examProfile';
 const TONES={uploading:'processing',received:'processing',reading:'processing',matching:'processing',publishing:'processing',queued:'processing',organising:'processing',
  held:'attention',attention_needed:'attention',chapters_needed:'attention',done:'ready',failed:'attention',blocked:'attention',interrupted:'attention',stuck:'attention',
  ready:'ready',published:'live',live:'live',scheduled:'scheduled',unlive:'hidden',paused:'hidden',draft:'hidden',hidden:'hidden',removed:'hidden',ended:'ended',archived:'hidden'};
@@ -37,7 +38,7 @@ export function ConfirmDialog({open,onClose,title,text,button,onConfirm,busy,tes
 
 const COLORS=['teal','amber','violet','rose','lime','sky'];
 export function ExamDialog({open,onClose,onCreated}){
- const [name,setName]=useState(''),[short,setShort]=useState(''),[subjects,setSubjects]=useState('Physics, Chemistry, Mathematics'),[color,setColor]=useState('teal'),[busy,setBusy]=useState(false);
+ const [name,setName]=useState(''),[short,setShort]=useState(''),[subjects,setSubjects]=useState(PROFILE.subjects.join(', ')),[color,setColor]=useState('teal'),[busy,setBusy]=useState(false);
  async function save(){setBusy(true);try{const exam=await post('/admin/catalog/exams',{name:name.trim(),short:short.trim(),subjects:subjects.split(',').map(s=>s.trim()).filter(Boolean),color});invalidateCatalog();toast.success(`${exam.name} ban gaya. Jab tak aap Home par dikhao nahi dabate, students ko nahi dikhega.`);setName('');setShort('');onCreated(exam);onClose();}catch(e){toast.error(e.message);}finally{setBusy(false);}}
  return <AdminDialog open={open} onClose={onClose} title="Naya exam" text="Naya exam tab tak students se chhupa rehta hai jab tak aap Home par dikhao nahi dabate." testId="exam-dialog" busy={busy} canSave={name.trim().length>=2&&short.trim()&&subjects.trim()} onSave={save} button="Exam banao">
   <Label htmlFor="exam-name">Exam ka naam</Label><Input id="exam-name" value={name} maxLength={60} onChange={e=>setName(e.target.value)} placeholder="jaise NEET" data-testid="exam-name-input"/>

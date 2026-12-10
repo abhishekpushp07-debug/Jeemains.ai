@@ -8,8 +8,9 @@ import { useAuth } from '../../lib/auth';
 import { claimCheer, reloadDreams, useDreams } from '../rank/rankStore';
 import { DreamMeter } from '../rank/DreamMeter';
 import '../../celebrate.css';
+import { token } from '../../lib/colours';
 
-const COLORS = ['#D90F23', '#F2C14E', '#FFFFFF', '#8A1538', '#FF8E98', '#FFE6A3'];
+const COLORS = ['--blue', '--ui-amber', '--on-brand', '--hero-dark', '--soft-200', '--warning-soft'].map(token);
 function Burst() {
   const bits = useMemo(() => Array.from({ length: 34 }, (_, i) => ({ x: Math.round(Math.random() * 100), d: Math.round(Math.random() * 700), s: 6 + Math.round(Math.random() * 8),
     r: Math.round(Math.random() * 360), dur: 1700 + Math.round(Math.random() * 900), c: COLORS[i % COLORS.length], star: i % 3 === 0 })), []);

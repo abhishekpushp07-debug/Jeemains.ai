@@ -212,7 +212,10 @@ async def library(u=Depends(owner)):
                       'exam_name': exam_names.get(eslug, r.get('exam') or ''), 'archived_at': r.get('archived_at'), 'reason': r.get('archived_reason', ''),
                       'attempts': taken.get(r['id'], 0), 'series_date': (r.get('library_series') or {}).get('series_date')})
     fresh = await db.tejas_migrations.find_one({'_id': FRESH_ID, 'state': 'done'}, {'_id': 0, 'finished_at': 1, 'counts': 1})
-    return {'items': items, 'total': len(items), 'uploads': await archived_uploads(rows), 'exams': [{'slug': e['slug'], 'name': e['name']} for e in exam_rows],
+    from .structure import listed, builtin as structure_builtin
+    offered = {e['slug'] for e in await exams.find(listed(), {'_id': 0, 'slug': 1}).to_list(500)} | {x['exam_slug'] for x in items}
+    filters = sorted((e for e in exam_rows if e['slug'] in offered), key=lambda e: (e['slug'] not in {b[0] for b in structure_builtin()}, e.get('order', 0)))
+    return {'items': items, 'total': len(items), 'uploads': await archived_uploads(rows), 'exams': [{'slug': e['slug'], 'name': e['name']} for e in filters],
             'attempts_kept': sum(taken.values()), 'fresh_start': fresh}
 
 
@@ -346,7 +349,7 @@ def build_zip(rows, where, sources):
             except Exception:
                 missing.append(title)
         z.writestr('manifest.json', json.dumps({'exported_at': datetime.now(timezone.utc).isoformat(), 'tests': manifest, 'originals_unavailable': missing}, indent=1))
-        z.writestr('README.txt', 'jeelive.ai Library export.\n\ntests/: every question, option, key, solution and source-page reference, one JSON file per test.\n'
+        z.writestr('README.txt', 'neetlive.ai Library export.\n\ntests/: every question, option, key, solution and source-page reference, one JSON file per test.\n'
                    'originals/: the PDFs or workbooks they were made from.\nRestore from Super Admin > Library; nothing here is shown to students.\n')
     tmp.close()
     return tmp.name
@@ -376,7 +379,7 @@ async def export(section_id: str = Query('', max_length=100), u=Depends(owner)):
     path = await run_in_threadpool(build_zip, rows, where, sources)
     await audit(u['id'], 'Library exported', section_id or 'all', f'{len(rows)} tests, {len(sources)} originals')
     stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d')
-    return FileResponse(path, media_type='application/zip', filename=f'jeelive-library-{stamp}.zip', background=BackgroundTask(os.unlink, path))
+    return FileResponse(path, media_type='application/zip', filename=f'neetlive-library-{stamp}.zip', background=BackgroundTask(os.unlink, path))
 
 
 async def run_once(mid, job, label):

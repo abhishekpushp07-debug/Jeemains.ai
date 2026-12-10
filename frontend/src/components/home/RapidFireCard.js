@@ -7,7 +7,7 @@ import '../../rapidfire.css';
 // Rapid Fire card on Home and the landing page (owner, 5 Dec 2026): laptop, desktop, iPhone and iPad only; it opens the app's
 // browser Rapid Fire in the same tab (app book 5.3). Android phones and tablets never see it. Line from the app's reply (rf v1, R2, 6 Dec 2026): for everyone, no match link needed.
 // One sign-in (owner's plan, 7 Dec 2026): once the owner's switch is On (the app team's half is live) the line says there is no sign-in step.
-const TODAY='Rapid Fire khelo — apne JEELIVE.AI mobile number aur PIN se sign in karo.';
+const TODAY='Rapid Fire khelo — apne NeetLive.ai mobile number aur PIN se sign in karo.';
 
 export function RapidFireCard({testId='home-rapid-fire-card'}){
  const one=useRapidOneSignIn();

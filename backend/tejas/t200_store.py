@@ -19,6 +19,8 @@ from .t200_check import reconcile, skill_of
 from .t200_machine import machine_cuts
 from .t200_meta import MetaError, read_meta, tag
 from .t200_read import NAME, read_pdf
+from .exam_profile import profile as _exam_profile
+SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
 CHUNK, LEASE = 4 * 2**20, 600
 MAX = 100 * 2**20   # the main upload machine's own limit (book_pdf.LIMIT): it makes the second cut, so a bigger PDF could never be checked
@@ -382,7 +384,7 @@ async def fill_tags():
                 try:
                     n += await _fill(b)
                 except Exception:  # noqa: BLE001  the other bank still goes, the next upkeep run tries this one again
-                    logging.getLogger(__name__).warning('Score 200 %s: type / skill could not be filled; the next run tries.', b['_id'], exc_info=True)
+                    logging.getLogger(__name__).warning(f'{SCORE} %s: type / skill could not be filled; the next run tries.', b['_id'], exc_info=True)
     finally:
         _filling['on'] = False
     return n

@@ -1,6 +1,6 @@
 /* Rank, as the app's Rank tab: always a black page (.rk-night), six glossy tiles each in its tool's own colour, each tool's form in its accent. Dark metal Rank Card. */
 .rk-page, .rk-sheet {
-  --acc: var(--blue); --acc-on: #FFFFFF; --acc-ink: var(--brand-active); --acc-soft: var(--pink-50); --acc-line: var(--brand-line);
+  --acc: var(--blue); --acc-on: #FFFFFF; --acc-ink: var(--brand-active); --acc-soft: var(--soft-50); --acc-line: var(--brand-line);
   --rk-card: var(--surface-card, #FFFFFF); --rk-alt: var(--surface-alt, #F5F5F7); --rk-line: var(--line, #E6E6EB);
   --rk-text: var(--text); --rk-muted: var(--text-muted, #5E5E69);
   --rk-serif: Georgia, 'Times New Roman', serif;
@@ -11,8 +11,8 @@
 /* The app's form colours: Rank yellow, Percentile teal, Target lime, College blood red, Compare sky, Dream violet. --acc-ink = readable on white. */
 .rk-page .acc-rank { --acc: var(--ui-amber); --acc-on: var(--hero-dark); --acc-ink: var(--warning); --acc-soft: var(--warning-soft); --acc-line: var(--ui-amber); }
 .rk-page .acc-pct { --acc: #2DE1C2; --acc-on: var(--hero-dark); --acc-ink: var(--brand-text); --acc-soft: #E7FBF7; --acc-line: #5FDCC6; }
-.rk-page .acc-target { --acc: var(--pink-200); --acc-on: var(--hero-dark); --acc-ink: #4A7300; --acc-soft: #F4FDE4; --acc-line: #A6DE3B; }
-.rk-page .acc-college { --acc: var(--blue); --acc-on: #FFF; --acc-ink: var(--brand-text); --acc-soft: var(--pink-50); --acc-line: var(--blue); }
+.rk-page .acc-target { --acc: var(--soft-200); --acc-on: var(--hero-dark); --acc-ink: #4A7300; --acc-soft: #F4FDE4; --acc-line: #A6DE3B; }
+.rk-page .acc-college { --acc: var(--blue); --acc-on: #FFF; --acc-ink: var(--brand-text); --acc-soft: var(--soft-50); --acc-line: var(--blue); }
 .rk-page .acc-compare { --acc: var(--blue); --acc-on: var(--hero-dark); --acc-ink: var(--brand-text); --acc-soft: var(--blue-50); --acc-line: var(--blue); }
 .rk-page .acc-dream { --acc: #7B2CBF; --acc-on: #FFF; --acc-ink: #6421A3; --acc-soft: #F4EEFE; --acc-line: #B983FF; }
 .dark .rk-page .rk-stage { --acc-soft: rgb(255 255 255 / .06); }
@@ -33,15 +33,15 @@
 @property --rk-spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .rk-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 900px) { .rk-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
-.jewel-maroon { --from: var(--blue); --to: var(--blue); --chip: var(--blue); --line: var(--blue); --ink: #FFFFFF; --soft: var(--pink-100); --e1: var(--blue); --e2: var(--ui-amber); --e3: var(--pink-100); --form: var(--pink-100); }
-.jewel-indigo { --from: var(--blue); --to: var(--blue); --chip: var(--blue); --line: var(--blue); --ink: #FFFFFF; --soft: var(--blue-50); --e1: var(--blue-100); --e2: var(--blue); --e3: var(--blue-100); --form: #2DE1C2; }
-.jewel-teal { --from: var(--blue); --to: var(--blue); --chip: var(--blue); --line: var(--blue); --ink: #FFFFFF; --soft: #DFFBF6; --e1: var(--blue); --e2: var(--pink-200); --e3: #D5FFF7; --form: var(--pink-200); }
-.jewel-blood { --from: var(--blue); --to: var(--blue); --chip: var(--blue); --line: var(--blue); --ink: #FFFFFF; --soft: var(--pink-100); --e1: var(--ui-amber); --e2: var(--pink-100); --e3: var(--pink-100); --form: var(--blue); }
-.jewel-champ { --from: var(--ui-amber); --to: var(--ui-amber); --chip: var(--ui-amber); --line: var(--ui-amber); --ink: var(--hero-dark); --soft: var(--ui-amber); --e1: var(--warning-soft); --e2: var(--ui-amber); --e3: var(--ui-amber); --form: var(--blue);
+.jewel-maroon { --from: var(--blue); --to: var(--brand-active); --chip: var(--blue); --line: var(--blue); --ink: #FFFFFF; --soft: var(--on-brand); --e1: var(--blue); --e2: var(--ui-amber); --e3: var(--soft-100); --form: var(--soft-100); }
+.jewel-indigo { --from: var(--blue); --to: var(--brand-active); --chip: var(--blue); --line: var(--blue); --ink: #FFFFFF; --soft: var(--on-brand); --e1: var(--blue-100); --e2: var(--blue); --e3: var(--blue-100); --form: #2DE1C2; }
+.jewel-teal { --from: var(--blue); --to: var(--brand-active); --chip: var(--blue); --line: var(--blue); --ink: #FFFFFF; --soft: var(--on-brand); --e1: var(--blue); --e2: var(--soft-200); --e3: #D5FFF7; --form: var(--soft-200); }
+.jewel-blood { --from: var(--blue); --to: var(--brand-active); --chip: var(--blue); --line: var(--blue); --ink: #FFFFFF; --soft: var(--on-brand); --e1: var(--ui-amber); --e2: var(--soft-100); --e3: var(--soft-100); --form: var(--blue); }
+.jewel-champ { --from: var(--ui-amber); --to: var(--ui-amber); --chip: var(--ui-amber); --line: var(--ui-amber); --ink: var(--hero-dark); --soft: var(--hero-dark); --e1: var(--warning-soft); --e2: var(--ui-amber); --e3: var(--ui-amber); --form: var(--blue);
   --gloss: rgba(255,255,255,.5); --glint: rgba(255,255,255,.9); }
-.jewel-violet { --from: #8E3BD9; --to: #58169A; --chip: #6C22B5; --line: #D2A8FF; --ink: #FFFFFF; --soft: #F0E2FF; --e1: #C9A0FF; --e2: var(--pink-200); --e3: var(--blue); --form: #B983FF; }
+.jewel-violet { --from: #8E3BD9; --to: #58169A; --chip: #6C22B5; --line: #D2A8FF; --ink: #FFFFFF; --soft: #F0E2FF; --e1: #C9A0FF; --e2: var(--soft-200); --e3: var(--blue); --form: #B983FF; }
 .rk-tile { --ring: 2px; position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 14px; border-radius: 18px;
-  border: 0; background: var(--to); color: var(--ink); text-align: left; cursor: pointer; box-shadow: 0 10px 22px -16px rgb(0 0 0 / .7);
+  border: 0; background: linear-gradient(135deg, var(--from), var(--to)); color: var(--ink); text-align: left; cursor: pointer; box-shadow: 0 10px 22px -16px rgb(0 0 0 / .7);
   transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; animation: rk-rise .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 50ms); }
 .rk-tile:hover { transform: translateY(-2px); }
 .rk-tile:active { transform: scale(.97); }
@@ -96,7 +96,7 @@
 .rk-chip:hover { border-color: var(--acc-line); }
 .rk-chip:active { transform: scale(.97); }
 .rk-chip.is-on { background: var(--acc); border-color: var(--acc); color: var(--acc-on); }
-.rk-chip.tone-lvl-tough.is-on { background: var(--pink-50); border-color: var(--blue); color: var(--brand-text); }
+.rk-chip.tone-lvl-tough.is-on { background: var(--soft-50); border-color: var(--blue); color: var(--brand-text); }
 .rk-chip.tone-lvl-normal.is-on { background: var(--blue-50); border-color: var(--blue); color: var(--brand-text); }
 .rk-chip.tone-lvl-easy.is-on { background: #EAF7EF; border-color: #0E7C45; color: #0E7C45; }
 .rk-panel { border-radius: 22px; border: 1px solid var(--rk-line); background: var(--rk-card); overflow: hidden; }
@@ -168,17 +168,17 @@
 .tag-borderline { background: var(--rk-border-soft); color: var(--rk-border); }
 .rk-tag { border: 1px solid currentColor; }
 .tag-borderline { --rk-border: var(--ui-amber); --rk-border-soft: var(--warning-soft); }
-.kind-NIT { background: var(--pink-50); color: var(--brand-text); }
-.kind-IIIT { background: var(--pink-100); color: var(--brand-text); }
+.kind-NIT { background: var(--soft-50); color: var(--brand-text); }
+.kind-IIIT { background: var(--soft-100); color: var(--brand-text); }
 .kind-GFTI { background: var(--warning-soft); color: var(--warning); }
 .kind-DELHI { background: var(--blue-50); color: var(--brand-text); }
 /* Dark mode: the app's own tag colours (docs/06 §9) */
-.dark .tag-safe { background: #0E3A2D; color: var(--pink-200); }
+.dark .tag-safe { background: #0E3A2D; color: var(--soft-200); }
 .dark .tag-likely { background: var(--card-alt); color: var(--brand-text); }
 .dark .tag-borderline { background: var(--ui-amber); color: var(--warning); }
 .dark .kind-NIT, .dark .kind-IIIT, .dark .kind-GFTI, .dark .kind-DELHI { background: var(--card-alt); }
-.dark .kind-NIT { color: #F9A8C0; } .dark .kind-IIIT { color: var(--pink-200); } .dark .kind-GFTI { color: var(--warning); } .dark .kind-DELHI { color: var(--brand-text); }
-.lvl-tough { background: var(--pink-50); color: var(--brand-text); }
+.dark .kind-NIT { color: #F9A8C0; } .dark .kind-IIIT { color: var(--soft-200); } .dark .kind-GFTI { color: var(--warning); } .dark .kind-DELHI { color: var(--brand-text); }
+.lvl-tough { background: var(--soft-50); color: var(--brand-text); }
 .lvl-normal { background: var(--blue-50); color: var(--brand-text); }
 .lvl-easy { background: #EAF7EF; color: #0E7C45; }
 
@@ -200,8 +200,8 @@
 .rk-stars svg { position: absolute; left: 4px; top: 0; animation: rk-glint 3.4s ease-in-out infinite; }
 .rk-stars svg + svg { left: 15px; top: 18px; animation-direction: reverse; }
 .rk-rule { display: flex; align-items: center; gap: 10px; }
-.rk-rule i { flex: none; width: 26px; height: 1.5px; background: linear-gradient(90deg, var(--pink-200), var(--pink-200)); }
-.rk-rule span { min-width: 0; font-size: 11.5px; font-weight: 800; letter-spacing: .27em; color: var(--pink-200); white-space: pre-wrap; }
+.rk-rule i { flex: none; width: 26px; height: 1.5px; background: linear-gradient(90deg, var(--soft-200), var(--soft-200)); }
+.rk-rule span { min-width: 0; font-size: 11.5px; font-weight: 800; letter-spacing: .27em; color: var(--soft-200); white-space: pre-wrap; }
 .rk-smalls { display: flex; flex-wrap: wrap; gap: 12px 18px; }
 .rk-small { flex: 1 1 40%; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .rk-small small { font-size: 10.5px; font-weight: 800; letter-spacing: .2em; color: #94A3B8; }
@@ -213,7 +213,7 @@
 .rk-card-caps { margin-top: -8px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #EEF2F7; }
 .rk-card-note { font-size: 11px; color: #94A3B8; }
 .rk-serial { flex: none; display: flex; align-items: baseline; }
-.rk-serial small { font-family: var(--rk-serif); color: var(--pink-200); font-size: 13px; }
+.rk-serial small { font-family: var(--rk-serif); color: var(--soft-200); font-size: 13px; }
 .rk-serial b { font-family: var(--rk-serif); font-weight: 400; font-size: 24px; line-height: 28px; color: #EEF2F7; text-shadow: 0 0 8px rgba(255,255,255,.26); }
 .rk-serial i { font-family: var(--rk-serif); font-style: normal; font-size: 13px; color: #94A3B8; }
 
@@ -263,7 +263,7 @@
 .rk-college.is-top { border-color: var(--acc-line); }
 .rk-college-edge { position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: var(--rk-line); }
 .edge-safe { background: #15A06B; } .edge-likely { background: var(--blue); } .edge-borderline { background: var(--ui-amber); } .edge-near { background: var(--ui-amber); }
-.dark .edge-safe { background: var(--pink-200); } .dark .edge-likely { background: var(--chip-scheduled-soft); } .dark .edge-borderline { background: var(--ui-amber); }
+.dark .edge-safe { background: var(--soft-200); } .dark .edge-likely { background: var(--chip-scheduled-soft); } .dark .edge-borderline { background: var(--ui-amber); }
 .rk-college-gap { font-size: 12.5px; font-weight: 700; color: var(--warning); line-height: 1.45; }
 .dark .rk-college-gap { color: var(--warning); }
 .rk-college.wash-1 { background: linear-gradient(90deg, color-mix(in srgb,var(--ui-amber) 16%,transparent), var(--rk-card) 55%); }
@@ -382,7 +382,7 @@
 .rk-rung-label { grid-area: l; font-size: 12px; font-weight: 800; color: var(--rk-muted); }
 .rk-rung-track { grid-area: t; position: relative; height: 12px; border-radius: 6px; background: var(--rk-card); border: 1px solid var(--rk-line); }
 .rk-rung-track .fill { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: linear-gradient(90deg, var(--hero-dark), var(--subj-physics)); animation: rk-grow-x .7s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
-.rk-rung-track .fill.past { background: #B9A7AC; }
+.rk-rung-track .fill.past { background: color-mix(in srgb, var(--blue-on-dark) 60%, var(--hero-dark)); }
 .rk-rung-track .band { position: absolute; top: -3px; bottom: -3px; background: color-mix(in srgb,var(--hero-dark) 14%,transparent); border-radius: 4px; }
 .rk-rung-track .mark { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--rk-text); }
 .rk-rung-value { grid-area: v; text-align: right; }
@@ -471,13 +471,13 @@
 .rk-night .rk-page .acc-college, .rk-night .rk-page .acc-dream { --acc-ink: var(--brand-text); }
 .rk-night .rk-page .acc-dream { --acc-ink: #C9A2FF; }
 .rk-night .rk-free { background: rgb(110 231 176 / .12); color: #6EE7B0; }
-.rk-night .tag-safe { background: #0E3A2D; color: var(--pink-200); }
+.rk-night .tag-safe { background: #0E3A2D; color: var(--soft-200); }
 .rk-night .tag-likely { background: var(--hero-dark); color: var(--brand-text); }
 .rk-night .tag-borderline { background: var(--ui-amber); color: var(--warning); }
 .rk-night .kind-NIT, .rk-night .kind-IIIT, .rk-night .kind-GFTI, .rk-night .kind-DELHI { background: var(--hero-dark); }
-.rk-night .kind-NIT { color: #F9A8C0; } .rk-night .kind-IIIT { color: var(--pink-200); } .rk-night .kind-GFTI { color: var(--warning); } .rk-night .kind-DELHI { color: var(--brand-text); }
+.rk-night .kind-NIT { color: #F9A8C0; } .rk-night .kind-IIIT { color: var(--soft-200); } .rk-night .kind-GFTI { color: var(--warning); } .rk-night .kind-DELHI { color: var(--brand-text); }
 .rk-night .rk-card { border-color: rgba(255,255,255,.16); box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 14px 30px -10px rgb(0 0 0 / .8); }
-.rk-night .edge-safe { background: var(--pink-200); } .rk-night .edge-likely { background: var(--chip-scheduled-soft); } .rk-night .edge-borderline { background: var(--ui-amber); }
+.rk-night .edge-safe { background: var(--soft-200); } .rk-night .edge-likely { background: var(--chip-scheduled-soft); } .rk-night .edge-borderline { background: var(--ui-amber); }
 .rk-night .rk-college-gap { color: var(--warning); }
 .rk-night .rk-stats b.tone-good { color: #6EE7B7; } .rk-night .rk-stats b.tone-bad { color: var(--danger); } .rk-night .rk-stats b.tone-flame { color: var(--warning); }
 .rk-night .rk-act.cmp.is-on, .rk-night .rk-act.dream.is-on, .rk-night .rk-act:hover { background: rgb(255 255 255 / .08); color: #FFF; }
@@ -487,28 +487,28 @@
 /* Base colours of the black page (the app's Rank palette) */
 .rk-screen { min-height: calc(100dvh - 64px); background: var(--hero-dark); color: #E6E8EE; color-scheme: dark; box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax); }
 .rk-night .rk-page, .rk-sheet.rk-night { --rk-card: var(--hero-dark); --rk-alt: var(--hero-dark); --rk-line: #30303E; --rk-text: #E6E8EE; --rk-muted: #8F92A3; --text-muted-2: #6E6E7A;
-  --brand-text: var(--pink-200); --danger: var(--danger-on-dark); --danger-soft: var(--danger); --danger-line: var(--danger); }
+  --brand-text: var(--soft-200); --danger: var(--danger-on-dark); --danger-soft: var(--danger); --danger-line: var(--danger); }
 .rk-sheet.rk-night { background: var(--hero-dark); color: #E6E8EE; border-color: #30303E; }
 .rk-night .rk-stage { background: var(--hero-dark); border-color: #23232E; box-shadow: none; }
 .rk-night .rk-chip.tone-lvl-tough.is-on { background: var(--hero-dark); border-color: var(--blue); color: var(--brand-text); }
 .rk-night .rk-chip.tone-lvl-normal.is-on { background: var(--hero-dark); border-color: var(--blue); color: var(--brand-text); }
-.rk-night .rk-chip.tone-lvl-easy.is-on { background: #0E3A2D; border-color: var(--brand-line); color: var(--pink-200); }
-.rk-night .lvl-tough { background: var(--hero-dark); color: #FCA5A5; } .rk-night .lvl-normal { background: var(--hero-dark); color: var(--brand-text); } .rk-night .lvl-easy { background: #0E3A2D; color: var(--pink-200); }
-.rk-night .edge-safe { background: var(--pink-200); } .rk-night .edge-near { background: var(--ui-amber); }
+.rk-night .rk-chip.tone-lvl-easy.is-on { background: #0E3A2D; border-color: var(--brand-line); color: var(--soft-200); }
+.rk-night .lvl-tough { background: var(--hero-dark); color: #FCA5A5; } .rk-night .lvl-normal { background: var(--hero-dark); color: var(--brand-text); } .rk-night .lvl-easy { background: #0E3A2D; color: var(--soft-200); }
+.rk-night .edge-safe { background: var(--soft-200); } .rk-night .edge-near { background: var(--ui-amber); }
 /* Each tool's form colour, as the app: Rank maroon, Cut off aqua, Target lime, College blood red, Compare sky, Dream violet (--acc-ink = words on black). */
 .rk-night .rk-page .acc-rank { --acc: var(--blue); --acc-on: #FFFFFF; --acc-ink: var(--brand-text); --acc-soft: color-mix(in srgb,var(--blue) 18%,transparent); --acc-line: color-mix(in srgb,var(--blue) 65%,transparent); }
 .rk-night .rk-page .acc-cutoff { --acc: #2DE1C2; --acc-on: var(--hero-dark); --acc-ink: #2DE1C2; --acc-soft: rgba(45,225,194,.12); --acc-line: rgba(45,225,194,.62); }
-.rk-night .rk-page .acc-target { --acc: var(--pink-200); --acc-on: var(--hero-dark); --acc-ink: var(--pink-200); --acc-soft: color-mix(in srgb,var(--pink-200) 12%,transparent); --acc-line: color-mix(in srgb,var(--brand-line) 62%,transparent); }
+.rk-night .rk-page .acc-target { --acc: var(--soft-200); --acc-on: var(--hero-dark); --acc-ink: var(--soft-200); --acc-soft: color-mix(in srgb,var(--soft-200) 12%,transparent); --acc-line: color-mix(in srgb,var(--brand-line) 62%,transparent); }
 .rk-night .rk-page .acc-college { --acc: var(--blue); --acc-on: #FFFFFF; --acc-ink: var(--brand-text); --acc-soft: color-mix(in srgb,var(--blue) 16%,transparent); --acc-line: color-mix(in srgb,var(--blue) 75%,transparent); }
 .rk-night .rk-page .acc-compare { --acc: var(--blue); --acc-on: var(--hero-dark); --acc-ink: var(--brand-text); --acc-soft: color-mix(in srgb,var(--blue) 12%,transparent); --acc-line: color-mix(in srgb,var(--blue) 62%,transparent); }
 .rk-night .rk-page .acc-dream { --acc: #7B2CBF; --acc-on: #FFFFFF; --acc-ink: #B983FF; --acc-soft: rgba(123,44,191,.18); --acc-line: rgba(185,131,255,.65); }
 
 /* "Meri details": a baby pink bar; a row of lights runs round its dotted rim */
 .rk-profile { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin: 0 0 16px; padding: 12px 12px 12px 14px;
-  border: 0; border-radius: 20px; background: linear-gradient(135deg, var(--pink-100), var(--pink-200)); color: var(--on-light); text-align: left; cursor: pointer; transition: transform .15s ease; animation: rk-rise .45s cubic-bezier(.2,.8,.2,1) both; }
+  border: 0; border-radius: 20px; background: linear-gradient(135deg, var(--soft-100), var(--soft-200)); color: var(--on-light); text-align: left; cursor: pointer; transition: transform .15s ease; animation: rk-rise .45s cubic-bezier(.2,.8,.2,1) both; }
 .rk-profile:active { transform: scale(.99); }
 .rk-profile:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.rk-profile-rim { position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 5px; pointer-events: none; background: conic-gradient(from var(--rk-spin), var(--pink-200), var(--ui-amber), #FFFFFF, #B45CFF, var(--pink-200));
+.rk-profile-rim { position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 5px; pointer-events: none; background: conic-gradient(from var(--rk-spin), var(--soft-200), var(--ui-amber), #FFFFFF, #B45CFF, var(--soft-200));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: rk-edge-spin 4s linear infinite; }
 .rk-profile-rim::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 5px dotted var(--hero-dark); }
 .rk-profile-glint { position: absolute; z-index: -1; top: -20px; bottom: -20px; left: -120px; width: 80px; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: rk-sweep 4.5s ease-in-out infinite; pointer-events: none; }
@@ -518,7 +518,7 @@
 .rk-profile-text small { font-size: 12.5px; line-height: 1.45; color: #5B3A46; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .rk-profile-text em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--on-light); }
 .rk-profile-edit { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--hero-dark); color: #FFFFFF; font-weight: 900; font-size: 13.5px; }
-.rk-profile-form { margin: 0 0 16px; --acc: var(--pink-200); --acc-on: var(--hero-dark); --acc-ink: var(--pink-200); --acc-soft: color-mix(in srgb,var(--pink-200) 14%,transparent); --acc-line: color-mix(in srgb,var(--brand-line) 60%,transparent); }
+.rk-profile-form { margin: 0 0 16px; --acc: var(--soft-200); --acc-on: var(--hero-dark); --acc-ink: var(--soft-200); --acc-soft: color-mix(in srgb,var(--soft-200) 14%,transparent); --acc-line: color-mix(in srgb,var(--brand-line) 60%,transparent); }
 .rk-x { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: color-mix(in srgb,var(--hero-dark) 8%,transparent); color: var(--acc-on); cursor: pointer; }
 .rk-three { display: grid; gap: 10px; }
 @media (min-width: 640px) { .rk-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -540,8 +540,8 @@
 .rk-round small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: #9095AB; }
 .rk-round b { font-size: 13px; font-weight: 900; color: #E6E8EE; }
 .rk-round.is-past { border-style: dashed; } .rk-round.is-past b { color: #C3C6D0; }
-.rk-round.is-in { background: #0E3A2D; border-color: var(--brand-line); } .rk-round.is-in b { color: var(--pink-200); }
-.rk-round.is-edge { background: var(--ui-amber); border-color: var(--ui-amber); } .rk-round.is-edge b { color: var(--warning); }
+.rk-round.is-in { background: #0E3A2D; border-color: var(--brand-line); } .rk-round.is-in b { color: var(--soft-200); }
+.rk-round.is-edge { background: var(--ui-amber); border-color: var(--ui-amber); } .rk-round.is-edge b { color: var(--hero-dark); } .rk-round.is-edge, .rk-round.is-edge small, .rk-round.is-edge span { color: var(--hero-dark); }
 .rk-cut-final { margin: 0; font-size: 12px; line-height: 1.5; color: #C3C6D0; }
 .rk-cut-row footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .rk-cut-trend { display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: 11.5px; color: var(--rk-muted); }

@@ -136,3 +136,7 @@ async def compare(friend: str = Query('', alias='with'), u=Depends(current)):
     side = lambda uid, h, days: {'handle': h, 'name': names.get(uid) or (class_stats.learner(h) if h else 'Aap'),   # noqa: E731
                                  'days': [{k: d[k] for k in ('day', 'date', 'rank', 'n', 'score', 'maximum')} for d in days]}
     return {'series_id': SERIES_ID, 'you': side(u['id'], me.get('handle'), mine), 'them': side(row['_id'], row['handle'], theirs), 'updated_at': t}
+
+
+from . import series_const as _SC  # noqa: E402
+_SC.alias(router)   # NeetLive: /api/series/all-india-neet/… beside the kept all-india-jee routes

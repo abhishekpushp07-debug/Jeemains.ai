@@ -14,7 +14,7 @@ const WHAT = { jee: { college: 'branches', branch: 'college-branch' }, comedk: {
 export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, query }) {
   const [editing, setEditing] = useState(false), [problem, setProblem] = useState(''), [shown, setShown] = useState(PAGE), [ready, setReady] = useState('');
   const you = data.you, rule = SCORE[data.exam][pick.kind] || SCORE[data.exam].marks, what = WHAT[data.exam][data.by];
-  const drawn = JSON.stringify(query), caption = `JEELIVE.AI · ${data.title} · ${you ? 'Eligible list' : 'Cut off list'}\n${ESTIMATE}`;
+  const drawn = JSON.stringify(query), caption = `NeetLive.ai · ${data.title} · ${you ? 'Eligible list' : 'Cut off list'}\n${ESTIMATE}`;
   const count = you ? `${data.eligible} / ${data.total} ${what} eligible${data.rows.length < (data.eligible ?? 0) ? ` · top ${data.rows.length} dikh rahe` : ''}`
     : data.limit && data.total > data.limit ? `Top ${data.limit} of ${data.total} ${what} · sabse zyada demand wale pehle`
     : `${data.total} ${what} · ${data.metric === 'score' ? '5 saal ke cutoff score' : 'har round ki closing rank'}`;
@@ -35,7 +35,7 @@ export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, qu
           <b data-testid="cut-you-line">{you.line}</b>
           {[you.cat_rank, you.pwd_rank].filter(Boolean).map(x => <small key={x.label} className="rk-dim">{x.label}: {fmtRange(x.range)}</small>)}
           <div className="rk-chips">{['safe', 'likely', 'borderline'].map(c => <span key={c} className={'rk-tag tag-' + c} data-testid={`cut-count-${c}`}>{TAG[c]} {you.counts[c]}</span>)}</div>
-          <small className="rk-dim" data-testid="cut-you-key">{data.metric === 'score' ? 'Hara box = 2026 ka cutoff aap clear karte ho. Peela = kinare par, pakka nahi.' : 'Hara box = us round mein aap andar. Peela = kinare par, pakka nahi.'}</small>
+          <small className="rk-dim" data-testid="cut-you-key">{data.metric === 'score' ? 'Hara box = 2026 ka cutoff aap clear karte ho. Orange = kinare par, pakka nahi.' : 'Hara box = us round mein aap andar. Orange = kinare par, pakka nahi.'}</small>
           {you.check ? <small className="rk-cut-check" data-testid="cut-you-check">{you.check}</small> : null}
           <div className="rk-two"><button type="button" className="rk-ghost" onClick={() => setEditing(true)} data-testid="cut-edit">Score badlo</button>
             <button type="button" className="rk-ghost" onClick={showAll} data-testid="cut-clear">Sab cutoffs dikhao</button></div>
@@ -52,8 +52,8 @@ export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, qu
           {pick.score ? <button type="button" className="rk-link" onClick={showAll} data-testid="cut-clear">Sab cutoffs dikhao</button> : null}
         </div>}
         {data.rows.length ? <div className="rk-actions" data-testid="cut-pdfs">
-          <PdfButton path="/cutoff" body={query} filename={`JEELIVE-cutoff-${data.title}.pdf`} label="PDF WhatsApp" caption={caption} onDone={() => setReady(drawn)} testId="cut-pdf-wa" />
-          <PdfButton path="/cutoff" body={query} filename={`JEELIVE-cutoff-${data.title}.pdf`} label={you ? 'Eligible list ki PDF' : 'Cut off list ki PDF'} onDone={() => setReady(drawn)} testId="cut-pdf" /></div> : null}
+          <PdfButton path="/cutoff" body={query} filename={`NeetLive-cutoff-${data.title}.pdf`} label="PDF WhatsApp" caption={caption} onDone={() => setReady(drawn)} testId="cut-pdf-wa" />
+          <PdfButton path="/cutoff" body={query} filename={`NeetLive-cutoff-${data.title}.pdf`} label={you ? 'Eligible list ki PDF' : 'Cut off list ki PDF'} onDone={() => setReady(drawn)} testId="cut-pdf" /></div> : null}
         {data.rows.length > 0 && ready === drawn ? <small className="rk-dim" data-testid="cut-pdf-ready">PDF taiyaar: isi list ki hai.</small> : null}
       </div>
     </section>

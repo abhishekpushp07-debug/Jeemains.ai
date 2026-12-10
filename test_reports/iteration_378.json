@@ -1,0 +1,45 @@
+{
+  "summary": "Retest of the iteration 377 findings for Phase 24. I ran 2 serial disposable NEET bridges (solo.sh + neet_bridge_run.sh) with my new scripts/neetlive/t1_p24_retest.py, using chromium at 340/390/1440 in light and dark. FIXED: the Choice closed card now uses NEET wording and links to the NEET chapters page. Choice is wired to neet-ug for admin GET/PUT and student POST /choice/papers. The open Choice state is NEET-only. Super Admin Choice has no JEE words. 'Score 650' shows in the admin nav and the My Tests chip. The 340 tab strip has 4px side padding and no sideways scroll. Regression passes. STILL FAILING (3): (1) the solution subject tabs are not subject-coloured; (2) the player question subject badge is not subject-coloured and has no data-testid; (3) the current player tab has no fill because var(--surface) is not defined anywhere.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Player question subject badge (features/Player.js:372, components/Shared.js:94)", "issue": "Player.js imports Badge from components/Shared, not from ui/badge. Shared's Badge is ({children, tone}) => <span className={'badge '+tone}>, so it drops className and data-testid. The result: [data-testid=player-question-subject] does not exist in the DOM, the subject-tone-* class is never applied, and every subject gets the same badge (light: text rgb(28,63,183) on rgb(233,247,245); dark: rgb(169,224,217) on rgb(19,53,64)). Fix: pass tone=, or let Shared Badge forward className and ...props.", "selector": ".question-topline .badge", "priority": "HIGH"},
+      {"component": "Solution subject tabs (neet-subjects.css:22-24 vs vibrant-ui.css:190)", "issue": "vibrant-ui.css:190 sets '.jeelive-tabs .jeelive-tab {--tab-accent:var(--blue)!important}', which overrides the new neet-subjects.css rules (they have no !important). Computed --tab-accent is #2350D9 on all 4 tabs in light and dark. The active Zoology, Botany and Chemistry tabs show blue, as seen in the screenshots. So Chemistry is not orange, Botany is not green and Zoology is not deep rose.", "selector": "[data-testid=solution-subject-chemistry|botany|zoology]", "priority": "HIGH"},
+      {"component": "Phase 24 CSS block (app-theme.css:505-530)", "issue": "var(--surface) is used but never defined in any css file (0 definitions; --brand is also missing). So color-mix(... var(--surface)) is invalid and the background computes to transparent. Effects: .player-subject-tab.current has no 22% tint (background rgba(0,0,0,0) for both the current and the other tabs); the .subject-badge background, .subject-split-row background and .coming-soon-card background are also transparent. The current tab is still told apart by a coloured border, a 3px+3px underline and weight 800 vs 600, but the intended 'clearly stronger' fill is missing. Use --surface-card.", "selector": "[data-testid^=player-subject-tab-]", "priority": "MEDIUM"},
+      {"component": "ChoiceStart not-ready card (components/choice/ChoiceStart.js:33)", "issue": "The open-but-no-chapters card still links to the hardcoded '/exams/jee-main/chapters' (data-testid choice-open-chapters). The closed card was fixed to use HOME_EXAM, but this one was not. The bridge did not show it (it has 3 chapters); the problem was found by code review.", "selector": "[data-testid=choice-open-chapters]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Choice random dialog", "issues": ["The choice-random-quick-* buttons did not render in the bridge, because the pool is only 3 chapters. Not a defect by itself; noted for context."]}
+    ]
+  },
+  "verified_passing": [
+    "/choice closed (390 light): 'Tab tak NEET UG ke chapter-wise tests do: har chapter ka poora test.' choice-closed-chapters href=/exams/neet-ug/chapters. Clicking it lands on the NEET UG chapter-wise page. No JEE/Maths words, even including the footer.",
+    "Owner: GET /api/admin/choice/neet-ug returns 200 with P/C/B/Z only; PUT returns 200 (revision 0→1). Admin page /super-admin/choice loads /api/admin/choice/neet-ug. The UI Save sends PUT /api/admin/choice/neet-ug (revision 1→2). /api/admin/choice/jee-main returns 404. Super Admin Choice has no JEE words (main and outside the footer), light and dark.",
+    "Student /choice open at 1440 light, 390 dark and 340 light: 'NEET UG · CHAPTER-WISE SAWAAL', facts '180 sawaal tak · +4/−1', Physics/Chemistry/Botany/Zoology, no JEE/Maths outside the footer, no sideways scroll. The Random mock (count 4) POSTs /api/choice/papers with exam:'neet-ug' and opens /sets/<id>.",
+    "Super Admin nav shows 'Score 650' in light and dark. The My Tests kind chips are 'Sab, Chapter-wise, Student Choice, Score 650, PYQ'.",
+    "Player tabs at 340/390, light and dark: the strip has 4px padding (first tab left=4, last right=336/386), scrollWidth = clientWidth, no sideways scroll. Each tab click sets aria-pressed=true and shows exactly 1 part. Tab borders use the subject colours: light #2350D9/#C2410C/#0E7C45/#A3164F, dark #5B83F0/#FA771E/#22A06B/#E879A9.",
+    "Result: split Physics 48 / Chemistry 44 / Botany 44 / Zoology 44 (each /180) and Biology total 88/360 = Botany + Zoology. '/ 720' is shown, light and dark.",
+    "/score-200 and /score-200/neet-series-x show score-coming-soon. /super-admin/levels and /super-admin/score-200 show the coming-soon pages. PYQ write-year: 2024 draft, 2025 live, 2026 none. openapi has 483 paths / 525 operations. No page errors in any context."
+  ],
+  "test_report_links": ["/app/scripts/neetlive/t1_p24_retest.py", "/root/p2/t1r_out.txt", "/root/p2/t1r_out2.txt"],
+  "action_items": [
+    "Make the player subject badge subject-coloured and testable: Shared.js Badge must forward className and ...props (or Player.js should use ui/badge). Then the subject-tone-* class and data-testid player-question-subject reach the DOM.",
+    "Solution tabs: neet-subjects.css lines 22-24 (and physics) need !important, or must beat vibrant-ui.css:190 '--tab-accent:var(--blue)!important'. Check that the active Chemistry tab is orange, Botany green and Zoology #A3164F / dark light rose.",
+    "Replace the undefined var(--surface) (and var(--brand)) in the app-theme.css Phase 24 block with --surface-card (or define --surface), so the current tab gets its tint.",
+    "ChoiceStart.js:33: use `/exams/${HOME_EXAM}/chapters` instead of the hardcoded /exams/jee-main/chapters.",
+    "Fix p24_walk.py so it checks computed colours of the badge, solution tabs and current tab, not only that the CSS rules exist."
+  ],
+  "critical_code_review_comments": [
+    "Shared.js Badge silently drops props. Any caller that passes data-testid or className (Player.js:372) gets neither.",
+    "The Phase 24 CSS relies on undefined custom properties (--surface, --brand). Invalid color-mix() falls back silently, so it does not show up as an error.",
+    "The comment at the top of StudentChoice.js still says '(JEE Main)', and the choice/*.js comments mention jeelive.ai. These are code comments only, not shown to users."
+  ],
+  "updated_files": ["/app/scripts/neetlive/t1_p24_retest.py (new, TEST-ONLY)"],
+  "success_rate": {"backend": "n/a", "frontend": "7/10 retest items pass (Choice closed, Choice wiring, Admin Choice words, Score 650, 340 strip padding, regression, current-tab stronger partially); solution tab colours, badge colour and current-tab fill fail"},
+  "seed_data_creation": "None outside the bridges. Each bridge dropped its own DB (tejas_isolated_book170_6def1670 and ..._94acff93). 0 tejas_isolated_* DBs remain.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && timeout 298 bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh scripts/neetlive/t1_p24_retest.py. Set T1_ONLY=player,results (comma list of function names) to run a subset; the env var passes through solo.sh. The badge selector falls back to '.question-topline .badge' when the testid is missing. Solution tabs are checked through the computed --tab-accent and background of [data-testid=solution-subject-<s>] after clicking them.",
+  "rca of the issue": "Badge: wrong component (Shared Badge has no prop pass-through). Solution tabs: specificity / !important conflict with vibrant-ui.css:190. Tab fill: undefined CSS variable --surface. E1's walk checked only that the CSS rules exist, not the computed colours, so it missed all three."
+}

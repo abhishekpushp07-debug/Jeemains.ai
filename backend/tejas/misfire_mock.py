@@ -18,11 +18,12 @@ from .misfire import misfires, sync
 
 router = APIRouter(prefix='/api/my', tags=['Misfire Mock'])
 outcomes = db.tejas_misfire_mock_results
-TOP, POOL_ROWS, TYPES, PAGE = 25, 5000, ('mcq', 'integer'), 20
+from .exam_profile import profile as _p
+TOP, POOL_ROWS, TYPES, PAGE = _p()['per_subject'], 5000, ('mcq', 'integer') if _p()['numerical'] else ('mcq',), 20   # up to a subject's share of the paper (JEE 25, NEET 45)
 HEAD = {'_id': 0, 'items': 0, 'questions': 0}
 
 EMPTY = 'Chune hue chapters mein abhi koi khula sawaal nahi hai. Doosre chapter chuno.'
-RANGE = 'Har subject mein 25 tak sawaal chuno, kul kam se kam 1.'
+RANGE = f'Har subject mein {TOP} tak sawaal chuno, kul kam se kam 1.'
 OFF = 'Misfire Mock abhi band hai.'
 SAME = 'Yeh mock pehle hi ban chuka hai. Misfire ke Mock tab mein dekho.'
 DAILY = 'Aaj ke Misfire Mock poore ho gaye. Kal naya mock banao.'
@@ -45,7 +46,7 @@ def day_id(user_id, day):
 # ------------------------------------------------------------------ the pool: the student's own open questions
 
 async def pool_of(uid):
-    """His open Misfire questions in Physics, Chemistry and Maths (single-answer MCQ and numerical), one per question:
+    """His open Misfire questions in the home exam's subjects (single-answer MCQ, and numerical on JEE papers), one per question:
     a question listed twice (two attempts of a paper, or a Student Choice copy of a chapter question) is one, with both entries."""
     rows = await misfires.find({'user_id': uid, 'status': 'open', 'subject': {'$in': list(SUBJECTS)}, 'type': {'$in': list(TYPES)}},
                                {'_id': 1, 'attempt_id': 1, 'question_id': 1, 'set_id': 1, 'subject': 1, 'chapter': 1, 'type': 1, 'at': 1, 'number': 1}
@@ -313,7 +314,8 @@ async def mocks(page: int = Query(1, ge=1, le=1000), u=Depends(current)):
 @router.get('/misfire/mock-home')
 async def mock_home(u=Depends(current)):
     """The website's Mock tab in one read: closed, or his open questions per subject and chapter and today's count."""
-    s = await settings_of('jee-main')
+    from .exam_profile import slug as _home
+    s = await settings_of(_home())
     if s['misfire'] is not True:
         return {'on': False}
     await sync(u)

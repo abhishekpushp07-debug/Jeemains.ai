@@ -41,7 +41,7 @@ export function ContactInvite({ text }) {
   return <section className="ms-contacts" data-testid="mission-contacts">
     <button type="button" className="ms-contacts-pick" onClick={pick} disabled={busy} data-testid="mission-contacts-pick">
       {busy ? <Loader2 size={20} className="animate-spin" /> : <UserPlus size={20} />}<span><b>Contacts se dost chuno</b><small>Jinhe invite karna hai, sirf unhe chuno</small></span></button>
-    <p className="ms-contacts-consent" data-testid="mission-contacts-consent">Aap jo dost chunoge, unka naam aur number JEELIVE ke paas save hoga taaki team dekh sake kise invite kiya gaya. Kisi ko bhi kabhi bhi hata sakte ho.</p>
+    <p className="ms-contacts-consent" data-testid="mission-contacts-consent">Aap jo dost chunoge, unka naam aur number NeetLive ke paas save hoga taaki team dekh sake kise invite kiya gaya. Kisi ko bhi kabhi bhi hata sakte ho.</p>
     {note ? <p className="ms-contacts-note" role="status" data-testid="mission-contacts-note">{note}</p> : null}
     {items.length ? <ul className="ms-contacts-list" data-testid="mission-contacts-list">{items.map(c => <ContactRow key={c.id} c={c} text={text} onRemove={remove} />)}</ul> : null}
   </section>;

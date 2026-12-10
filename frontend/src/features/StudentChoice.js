@@ -14,6 +14,8 @@ import {RandomDialog} from '../components/choice/RandomDialog';
 import {ShuffleCounts} from '../components/choice/ShuffleCounts';
 import {ErrorBox} from '../components/Shared';
 import '../choice.css';
+import {PROFILE} from '../lib/examProfile';
+import {HOME_EXAM} from '../lib/exams';
 
 const STEPS=['chapters','questions','tests','shuffle'];
 
@@ -35,8 +37,8 @@ export default function StudentChoice(){
   <Link className="breadcrumb" to={safeStep?(safeStep==='chapters'?'/choice':'/choice?step=chapters'):'/home'} data-testid="choice-back"><ArrowLeft size={15}/>{safeStep?'Peeche':'Home'}</Link>
   <ErrorBox error={home.error} retry={home.reload}/>
   {!bank&&!home.error&&<p className="ch-muted" data-testid="choice-loading"><Loader2 size={15} className="spin"/>Load ho raha hai…</p>}
-  {bank&&!open&&<section className="ch-card ch-empty" data-testid="choice-closed"><h1>Student Choice abhi band hai</h1><p>Tab tak JEE Main ke chapter-wise tests do: har chapter ka poora test.</p>
-   <Link className="ch-btn" to="/exams/jee-main/chapters" data-testid="choice-closed-chapters">Chapter-wise tests</Link></section>}
+  {bank&&!open&&<section className="ch-card ch-empty" data-testid="choice-closed"><h1>Student Choice abhi band hai</h1><p>Tab tak {PROFILE.key} ke chapter-wise tests do: har chapter ka poora test.</p>
+   <Link className="ch-btn" to={`/exams/${HOME_EXAM}/chapters`} data-testid="choice-closed-chapters">Chapter-wise tests</Link></section>}
   {open&&!safeStep&&<ChoiceStart bank={bank} ticked={ticked} picked={pickedCount()} onRandom={()=>setRandom(true)}/>}
   {open&&safeStep==='chapters'&&<ChooseChapters bank={bank} go={go}/>}
   {open&&safeStep==='questions'&&<ChooseQuestions bank={bank} go={go}/>}

@@ -1,8 +1,8 @@
 import React from 'react';
 import {TrendingUp,TrendingDown,Minus} from 'lucide-react';
+import {subjectColour} from '../../../lib/colours';
 
-const COLOR={Physics:'#2563EB',Chemistry:'#0E9F6E',Mathematics:'#D97706'};
-export const colorOf=name=>COLOR[name]||'#7C3AED';
+export const colorOf=subjectColour;
 export const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 export const avg=xs=>xs.length?Math.round(xs.reduce((a,b)=>a+b,0)/xs.length*10)/10:null;
 

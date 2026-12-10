@@ -5,7 +5,8 @@ import {Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle} from '.
 import {MARKS,SHORT,makePaper,minutesFor,splitOf,timeLabel,uuid} from '../../lib/choice';
 import {Makeup} from './ChoiceParts';
 
-const QUICK=[15,30,45,60,75];
+import {PROFILE,QUICK_COUNTS} from '../../lib/examProfile';
+const QUICK=QUICK_COUNTS;
 
 export function RandomDialog({open,onOpenChange,bank,onMade}){
  const subjects=bank.subjects.filter(s=>s.chapters.length).map(s=>s.name);
@@ -22,7 +23,7 @@ export function RandomDialog({open,onOpenChange,bank,onMade}){
  }
  return <Dialog open={open} onOpenChange={v=>{if(!busy)onOpenChange(v);}}>
   <DialogContent className="ch-dialog" data-testid="choice-random-sheet">
-   <DialogHeader><DialogTitle>Random mock</DialogTitle><DialogDescription>Bas ginti batao. Sawaal {subjects.map(s=>SHORT[s]).join(', ')} se barabar aur mile-jule aayenge, JEE Main ke paper ki tarah.</DialogDescription></DialogHeader>
+   <DialogHeader><DialogTitle>Random mock</DialogTitle><DialogDescription>Bas ginti batao. Sawaal {subjects.map(s=>SHORT[s]).join(', ')} se barabar aur mile-jule aayenge, {PROFILE.key} ke paper ki tarah.</DialogDescription></DialogHeader>
    <form onSubmit={make} className="ch-form">
     <label htmlFor="choice-random-input" className="ch-label">Kitne sawaal? ({least} se {most})</label>
     <input id="choice-random-input" className="ch-count-input" inputMode="numeric" maxLength={3} value={text} disabled={busy} placeholder="30"

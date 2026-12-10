@@ -9,6 +9,7 @@ import {PrivateBookImage} from '../books/BookShared';
 import {MathText} from '../QuestionContent';
 import {Field} from './MasterShared';
 import {toast} from 'sonner';
+import {MCQ_ONLY} from '../../lib/examProfile';
 
 const LETTERS=['A','B','C','D'];
 const blank=subject=>({subject,chapter:'',text:'',image:'',type:'mcq',options:LETTERS.map(()=>({text:'',image:''})),answer:'',solution:'',solution_image:''});
@@ -29,7 +30,7 @@ export function QuestionForm({mock,question,subjects,onSaved,onDelete,disabled})
  const set=(k,x)=>setV(p=>({...p,[k]:x}));
  const setOpt=(i,k,x)=>setV(p=>({...p,options:p.options.map((o,j)=>j===i?{...o,[k]:x}:o)}));
  const mcq=v.type==='mcq',filled=v.options.filter(o=>o.text.trim()||o.image);
- const ok=v.subject&&(v.text.trim()||v.image)&&(mcq?filled.length>=2&&LETTERS.slice(0,filled.length).includes(v.answer):/^[+-]?\d{1,20}$/.test(v.answer.trim()));
+ const ok=v.subject&&(v.text.trim()||v.image)&&(mcq?filled.length>=(MCQ_ONLY?4:2)&&LETTERS.slice(0,filled.length).includes(v.answer):/^[+-]?\d{1,20}$/.test(v.answer.trim()));
  async function save(){setBusy(true);try{
   const options=mcq?v.options.slice(0,Math.max(2,v.options.findLastIndex(o=>o.text.trim()||o.image)+1)):[];
   const r=await put(`/admin/master/written/${mock.id}/questions`,{...v,id:question?.id||'',answer:v.answer.trim(),options});
@@ -42,10 +43,10 @@ export function QuestionForm({mock,question,subjects,onSaved,onDelete,disabled})
    <Field label="Subject" id="q-subject"><Select value={v.subject} onValueChange={x=>set('subject',x)}><SelectTrigger id="q-subject" data-testid="question-subject"><SelectValue placeholder="Choose"/></SelectTrigger><SelectContent>{[...new Set([...subjects,v.subject].filter(Boolean))].map(s=><SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select></Field>
    {mock.test_kind==='chapter'&&<Field label="Topic (optional)" id="q-chapter"><Input id="q-chapter" value={v.chapter} maxLength={120} onChange={e=>set('chapter',e.target.value)} data-testid="question-chapter"/></Field>}
   </div>
-  <Field label="Question (maths between $ signs, e.g. $x^2$)" id="q-text"><Textarea id="q-text" rows={5} value={v.text} maxLength={20000} onChange={e=>set('text',e.target.value)} data-testid="question-text"/></Field>
+  <Field label="Question (formulas between $ signs, e.g. $x^2$)" id="q-text"><Textarea id="q-text" rows={5} value={v.text} maxLength={20000} onChange={e=>set('text',e.target.value)} data-testid="question-text"/></Field>
   {v.text.includes('$')&&<div className="master-preview" data-testid="question-preview"><MathText text={v.text}/></div>}
   <Photo mockId={mock.id} value={v.image} onChange={x=>set('image',x)} label="Question photo" testId="question-photo"/>
-  <fieldset className="master-answer-type"><legend>Answer type</legend>{[['mcq','Options'],['integer','Numerical']].map(([k,l])=><button type="button" key={k} className={'admin-pill'+(v.type===k?' is-picked':'')} aria-pressed={v.type===k} onClick={()=>setV(p=>({...p,type:k,answer:''}))} data-testid={'question-type-'+k}>{l}</button>)}</fieldset>
+  <fieldset className="master-answer-type"><legend>Answer type</legend>{(MCQ_ONLY?[['mcq','Options']]:[['mcq','Options'],['integer','Numerical']]).map(([k,l])=><button type="button" key={k} className={'admin-pill'+(v.type===k?' is-picked':'')} aria-pressed={v.type===k} onClick={()=>setV(p=>({...p,type:k,answer:''}))} data-testid={'question-type-'+k}>{l}</button>)}</fieldset>
   {mcq?<div className="master-options">{v.options.map((o,i)=><div key={i} className={'master-option'+(v.answer===LETTERS[i]?' is-correct':'')} data-testid={'question-option-'+LETTERS[i]}>
     <button type="button" className="master-option-letter" aria-pressed={v.answer===LETTERS[i]} aria-label={'Option '+LETTERS[i]+' is correct'} onClick={()=>set('answer',LETTERS[i])} data-testid={'question-correct-'+LETTERS[i]}>{LETTERS[i]}</button>
     <Input value={o.text} maxLength={4000} placeholder={'Option '+LETTERS[i]} onChange={e=>setOpt(i,'text',e.target.value)} data-testid={'question-option-text-'+LETTERS[i]}/>

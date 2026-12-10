@@ -7,6 +7,8 @@ import {useExamList} from '../../lib/catalog';
 import {SERIES_PATH} from '../LiveSeriesBanner';
 import {RAPID_ON,rapidLink} from '../../lib/rapidFire';
 import {JEE_SERIES_DAYS,JEE_SERIES_DATES_SHORT,JEE_SERIES_START_SHORT} from '../../lib/exams';
+import {PROFILE} from '../../lib/examProfile';
+import {HOME_EXAM} from '../../lib/exams';
 
 const dayPart=h=>h<5?'good night':h<12?'good morning':h<17?'good afternoon':h<21?'good evening':'good night';
 
@@ -28,13 +30,14 @@ const Ring=({done,total})=><div className="sf-ring" data-testid="series-feature-
 
 // Every action opens the series hub first; a Start there offers today's paper in a pop-up.
 function seriesState(data,mine){
+ if(data?.coming_soon)return {kicker:'COMING SOON',live:false,to:SERIES_PATH,label:'Series coming soon',Icon:CalendarDays};   // hidden: no unconfirmed dates
  const t=data?.today_slot,ended=!!data&&data.today>data.last_date,ts=mine?.today_state;
  const live=!!t?.ready&&['live','start_closed'].includes(t.state);
- const kicker=ended?'SERIES COMPLETE':live?`LIVE NOW · DAY ${t.day}`:t?`DAY ${t.day} · TODAY`:`STARTS ${JEE_SERIES_START_SHORT.toUpperCase()}`;
+ const kicker=ended?'SERIES COMPLETE':live?`LIVE NOW · DAY ${t.day}`:t?`DAY ${t.day} · TODAY`:`STARTS ${JEE_SERIES_START_SHORT.toUpperCase()}${data?.placeholder_dates?' · TBC':''}`;
  if(t&&ts==='in_progress')return {kicker,live,to:SERIES_PATH,label:'Resume today’s mock',Icon:ArrowRight};
  if(t&&(ts==='completed'||ts==='pending'))return {kicker,live,to:SERIES_PATH,label:'See today’s attempt',Icon:ArrowRight};
  if(t?.can_start&&t.set_id&&t.state!=='archive')return {kicker,live,to:SERIES_PATH,start:true,label:'Start today’s mock',Icon:ArrowRight};
- if(!t&&!ended)return {kicker,live,to:SERIES_PATH,label:'Opens '+JEE_SERIES_START_SHORT,Icon:CalendarDays};
+ if(!t&&!ended)return {kicker,live,to:SERIES_PATH,label:'Opens '+JEE_SERIES_START_SHORT+(data?.placeholder_dates?' (TBC)':''),Icon:CalendarDays};
  return {kicker,live,to:SERIES_PATH,label:ended?'Open practice archive':'Open series hub',Icon:ArrowRight};
 }
 
@@ -43,14 +46,14 @@ export function SeriesFeatureCard({series}){
  return <section className="feature-dark series-feature" data-testid="series-feature-card">
   <div className="sf-top"><span className="sf-chip"><i/>ALL INDIA SERIES</span><span className="sf-days">{JEE_SERIES_DAYS} DAYS</span></div>
   <div className="sf-main"><div><span className={'sf-kicker'+(s.live?' is-live':'')} data-testid="series-feature-status">{s.kicker}</span><h2 data-testid="series-feature-title">{JEE_SERIES_DAYS} daily full mocks</h2></div><Ring done={done} total={JEE_SERIES_DAYS}/></div>
-  <div className="sf-stats" data-testid="series-feature-stats"><div><strong>75</strong><span>questions</span></div><div><strong>180</strong><span>minutes</span></div><div><strong>+4 / −1</strong><span>marking</span></div></div>
-  <div className="sf-foot"><span>{JEE_SERIES_DATES_SHORT} · one mock a day</span><span className="sf-ai">100% Astra</span></div>
+  <div className="sf-stats" data-testid="series-feature-stats"><div><strong>{PROFILE.paper}</strong><span>questions</span></div><div><strong>180</strong><span>minutes</span></div><div><strong>+4 / −1</strong><span>marking</span></div></div>
+  <div className="sf-foot"><span data-testid="series-feature-dates">{series.data?.coming_soon?'Dates jald':JEE_SERIES_DATES_SHORT+(series.data?.placeholder_dates?' (TBC)':'')} · one mock a day</span><span className="sf-ai">100% Astra</span></div>
   <Link className="sf-cta" to={s.to} state={s.start?{startToday:true}:undefined} data-testid="series-feature-cta">{s.label}<s.Icon size={19}/></Link>
   {series.error&&<small className="sf-error" data-testid="series-feature-error">Live status unavailable. Open the series hub to retry.</small>}
  </section>;
 }
 
-const BUILT=[
+const BUILT_JEE=[
  {slug:'jee-main',title:'JEE MAIN',sub:'pyq papers',to:'/exams/jee-main/pyq',Icon:Atom,chip:'PYQ'},
  {slug:'score-200',title:'SCORE 200',sub:'wingfire · bloodline',to:'/score-200',Icon:Target,chip:'NEW'},
  {slug:'jee-main-jan-2027',title:'2027 JEE MAIN',sub:'jan attempt',to:'/exams/jee-main/jan-2027',Icon:CalendarClock,attempt:'jan-2027'},
@@ -64,8 +67,15 @@ function useAttemptLive(slug){
 }
 const PracticeCard=({c,i})=><Link to={c.to} className="practice-card" style={{animationDelay:i*60+'ms'}} data-testid={'exam-home-exam-card-'+c.slug}><span className="pc-icon"><c.Icon size={26} strokeWidth={1.6}/></span>{c.chip&&<span className="pc-chip">{c.chip}</span>}{c.ribbon&&<span className="pc-ribbon-wrap"><span className="pc-ribbon" data-testid={'exam-home-ribbon-'+c.slug}>COMING SOON</span></span>}<span className="pc-title">{c.title}</span><span className="pc-sub">{c.sub}<ChevronRight size={17}/></span></Link>;
 
+// The home exam's cards (Phase 31): NeetLive shows NEET UG, its Score paper and the year's paper; JeeLive keeps BUILT_JEE.
+const BUILT=HOME_EXAM==='jee-main'?BUILT_JEE:[
+ {slug:'neet-ug',title:'NEET UG',sub:'pyq papers',to:'/exams/neet-ug',Icon:Atom,chip:'PYQ'},
+ {slug:'score-200',title:PROFILE.score_name.toUpperCase(),sub:'wingfire · bloodline',to:'/score-200',Icon:Target,chip:'NEW'},
+ {slug:'neet-ug-2027',title:'NEET UG 2027',sub:'is saal ka paper',to:'/exams/neet-ug/neet-2027',Icon:CalendarClock,attempt:'neet-2027'},
+ BUILT_JEE[3],
+];
 export function PracticeGrid(){
- const attemptLive=useAttemptLive('jan-2027');
+ const attemptLive=useAttemptLive(HOME_EXAM==='jee-main'?'jan-2027':'neet-2027');
  const built=BUILT.map(c=>c.attempt?{...c,ribbon:!attemptLive}:c);
  const custom=(useExamList()||[]).filter(e=>!e.builtin).map(e=>({slug:e.slug,title:e.name.toUpperCase(),sub:e.shown===false?'hidden · owner view':'tests',to:'/exams/'+e.slug,Icon:BookMarked}));
  return <div className="practice-grid" data-testid="exam-home-exam-card-grid">{[...built,...custom].map((c,i)=><PracticeCard key={c.slug} c={c} i={i}/>)}</div>;

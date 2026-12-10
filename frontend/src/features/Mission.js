@@ -14,7 +14,7 @@ export default function Mission() {
   const { busy, note, share } = useMissionShare(card, mission.caption, undefined, !mission.loading);
   const button = where => <ShareCta testId={`mission-share-${where}`} title="Please share karo" busy={busy} onClick={() => { track('mission_share'); share(true); }} />;
   return <div className="ms-page" data-testid="mission-page">
-    <header className="ms-page-head"><small>JEELIVE.AI · OUR MISSION</small><h1>Ek share, kisi ki free taiyari</h1></header>
+    <header className="ms-page-head"><small>NeetLive.ai · OUR MISSION</small><h1>Ek share, kisi ki free taiyari</h1></header>
     <div className="ms-layout">
       <div className="ms-col">
         <ImpactPanel stats={mission.stats} loading={mission.loading} />

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Users, X } from 'lucide-react';
 import { api } from '../../lib/api';
+import {SERIES_PATH} from '../../lib/exams';
 
 // AITS: you and one friend from the whole-series leaderboard, day by day (each released live day's marks and Rank). Names and numbers only.
 function useCompare(handle) {
@@ -8,7 +9,7 @@ function useCompare(handle) {
   useEffect(() => {
     let live = true;
     setD(null);
-    api('/series/all-india-jee/compare?with=' + encodeURIComponent(handle)).then(x => live && setD(x)).catch(e => live && setD({ error: e.message }));
+    api(SERIES_PATH + '/compare?with=' + encodeURIComponent(handle)).then(x => live && setD(x)).catch(e => live && setD({ error: e.message }));
     return () => { live = false; };
   }, [handle]);
   return d;

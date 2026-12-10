@@ -43,7 +43,7 @@ BUSY_ACCOUNT = "Abhi load nahi hua. Thodi der mein dobara try karo."
 CODE = re.compile(r"^[A-Za-z2-9]{7}$")
 NO_STORE = {"Cache-Control": "no-store"}
 
-router = APIRouter(prefix="/api", tags=["JEELIVE app server"])
+router = APIRouter(prefix="/api", tags=["NeetLive app server"])
 _http: Optional[httpx.AsyncClient] = None
 _static: dict = {}
 _grants: OrderedDict = OrderedDict()
@@ -121,7 +121,7 @@ async def rank_post(path: str, request: Request):
         res = await _call("POST", f"/rank/{path}", content=body, timeout=30.0, busy="PDF nahi bani. Network check karke dobara try karo.")
         if res.status_code != 200:
             return _relay(res)
-        name = res.headers.get("content-disposition", 'attachment; filename="JEELIVE-Rank.pdf"')
+        name = res.headers.get("content-disposition", 'attachment; filename="NeetLive-Rank.pdf"')
         return Response(res.content, media_type="application/pdf", headers={"Content-Disposition": name, **NO_STORE})
     return _relay(await _call("POST", f"/rank/{path}", content=body))
 

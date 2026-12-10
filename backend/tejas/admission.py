@@ -13,7 +13,7 @@ def workload(path, method):
         return 'probe'
     if path in ('/api/auth/login', '/api/auth/phone', '/api/auth/phone/signup', '/api/auth/pin', '/api/auth/pin/reset', '/api/auth/owner/student-pin-reset', '/api/auth/register'):
         return 'auth'
-    if path.startswith('/api/media/'):
+    if path.startswith(('/api/media/', '/api/admin/brand/picture/')):
         return 'media'
     if '/asset/' in path or path.endswith('/download') or '/source/' in path:
         return 'asset'

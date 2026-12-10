@@ -5,13 +5,14 @@ import { mmss, pc } from '../analysis/parts';
 import { FriendCompare } from './FriendCompare';
 import { DisplayName } from '../DisplayName';
 import { RankShare } from './SeriesShare';
+import {SERIES_PATH} from '../../lib/exams';
 
 // The whole All India series: total marks of the days whose result is out, one row a student. Names and totals only.
 function useSeriesBoard(term, tick) {
   const [d, setD] = useState(null);
   useEffect(() => {
     let live = true;
-    const t = setTimeout(() => api('/series/all-india-jee/leaderboard' + (term ? '?q=' + encodeURIComponent(term) : ''))
+    const t = setTimeout(() => api(SERIES_PATH + '/leaderboard' + (term ? '?q=' + encodeURIComponent(term) : ''))
       .then(x => live && setD(x)).catch(e => live && setD({ state: 'error', message: e.message, rows: [], around: [], found: [] })), term ? 350 : 0);
     return () => { live = false; clearTimeout(t); };
   }, [term, tick]);

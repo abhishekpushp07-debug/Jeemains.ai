@@ -7,6 +7,8 @@ import fitz
 from matplotlib.mathtext import math_to_image
 from matplotlib.font_manager import FontProperties
 from tejas_core import crop_png, score_attempt
+from .exam_profile import mcq_only
+from tejas import brand_palette as palette
 
 _math_lock = threading.Lock()
 PATTERN = r"(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)"
@@ -24,7 +26,7 @@ def math_png(formula):
                 prop=FontProperties(size=14),
                 dpi=180,
                 format="png",
-                color="#0B1F2A",
+                color=palette.hex_('ink'),
             )
     except Exception:
         raise ValueError(
@@ -46,7 +48,7 @@ def validate_typed_math(q):
 
 class Report:
     def __init__(self, answer_key_only=False):
-        self.header = 'JEELIVE.AI / RESULTS & ANSWER KEYS' if answer_key_only else 'JEELIVE.AI / RESULTS & SOLUTIONS'
+        self.header = 'NeetLive.ai / RESULTS & ANSWER KEYS' if answer_key_only else 'NeetLive.ai / RESULTS & SOLUTIONS'
         self.doc = fitz.open()
         self.page = None
         self.y = 0
@@ -58,18 +60,18 @@ class Report:
         self.y = 108
         self.page.draw_rect(
             fitz.Rect(0, 0, 595, 7),
-            color=(0.059, 0.463, 0.431),
-            fill=(0.059, 0.463, 0.431),
+            color=palette.pdf('action'),
+            fill=palette.pdf('action'),
         )
         self.page.insert_text(
             (40, 36),
             self.header,
             fontsize=10,
-            color=(0.059, 0.463, 0.431),
+            color=palette.pdf('action'),
         )
         self.page.insert_htmlbox(
             fitz.Rect(40, 49, 555, 95),
-            '<div style="font-size:16pt;color:#071A2B">'
+            f'<div style="font-size:16pt;color:{palette.hex_("ink")}">'
             + html.escape(title)
             + "</div>",
         )
@@ -78,7 +80,7 @@ class Report:
         if self.y + h > 780:
             self.page_for(self.context + " · continued")
 
-    def text(self, text, size=11, color="#294739", need=125):
+    def text(self, text, size=11, color=palette.hex_('ink'), need=125):
         # Conservative chunks avoid forcing a long paragraph into unreadable tiny type.
         for chunk in [str(text)[i : i + 1300] for i in range(0, len(str(text)), 1300)]:
             self.ensure(need)
@@ -175,12 +177,12 @@ def render_report(a, loader):
     report.page_for(a["title"])
     percent = s.get("percentage")
     percentage = "Not applicable" if percent is None else str(percent) + "%"
-    summary = f"{a['exam']} · Nonofficial practice\nAttempt: {a['id']}\nStarted: {datetime.fromtimestamp(a['started_at'],timezone.utc).isoformat()}\nContent version: {a.get('version',1)} · Key version: {a.get('key_version',a.get('version',1))}\nScore version: {a.get('score_version','original')}\n\nScore: {s['score']} / {s['maximum']} · Percentage: {percentage} (not a percentile)\nCorrect: {s['correct']} · Incorrect: {s['incorrect']} · Skipped: {s['skipped']}\nDropped: {s.get('dropped',0)} · Bonus-to-all: {s.get('bonus',0)}\nAttempt rate: {s['attempt_rate']}% · Accuracy: {str(s['accuracy'])+'%' if s['accuracy'] is not None else 'Not applicable (no attempts)'}\nAccuracy = correct / attempted; dropped and bonus items excluded.\nPenalty marks: {s['penalties']} · Elapsed: {s['total_seconds']} seconds\nRules: +{r['correct']} correct, {r['wrong']} wrong, {r['skipped']} unanswered\nNumerical: {r['numeric_rule']}\n\nComplete record: all {len(result['questions'])} questions in original delivery order.\n{review_notice}\nDownloaded copies are outside jeelive.ai access controls.\nAttribution: {a.get('attribution','Owner-supplied content')}"
+    summary = f"{a['exam']} · Nonofficial practice\nAttempt: {a['id']}\nStarted: {datetime.fromtimestamp(a['started_at'],timezone.utc).isoformat()}\nContent version: {a.get('version',1)} · Key version: {a.get('key_version',a.get('version',1))}\nScore version: {a.get('score_version','original')}\n\nScore: {s['score']} / {s['maximum']} · Percentage: {percentage} (not a percentile)\nCorrect: {s['correct']} · Incorrect: {s['incorrect']} · Skipped: {s['skipped']}\nDropped: {s.get('dropped',0)} · Bonus-to-all: {s.get('bonus',0)}\nAttempt rate: {s['attempt_rate']}% · Accuracy: {str(s['accuracy'])+'%' if s['accuracy'] is not None else 'Not applicable (no attempts)'}\nAccuracy = correct / attempted; dropped and bonus items excluded.\nPenalty marks: {s['penalties']} · Elapsed: {s['total_seconds']} seconds\nRules: +{r['correct']} correct, {r['wrong']} wrong, {r['skipped']} unanswered{'' if mcq_only(a.get('exam')) else chr(10) + 'Numerical: ' + str(r.get('numeric_rule', ''))}\n\nComplete record: all {len(result['questions'])} questions in original delivery order.\n{review_notice}\nDownloaded copies are outside neetlive.ai access controls.\nAttribution: {a.get('attribution','Owner-supplied content')}"
     if a.get("mode") == "preview":
         report.text(
             "UNAPPROVED PRIVATE REVIEW PROOF — author keys and solutions still require human verification.",
             11,
-            "#8C5D18",
+            palette.hex_('amber'),
         )
     report.text(summary)
     if s.get("sections"):
@@ -209,7 +211,7 @@ def render_report(a, loader):
         ]:
             report.context = f"Question {q['number']} · {label}"
             report.ensure(70)
-            report.text(label, 12, "#0F766E")
+            report.text(label, 12, palette.hex_('action'))
             if q.get("render_mode") == "source" and q.get(key):
                 for ref in q[key]:
                     rect = fitz.Rect(ref["rect"])
@@ -218,7 +220,7 @@ def render_report(a, loader):
                     raw = loader(ref['file_id'])
                     report.image(raw if ref.get('prerendered') else crop_png(raw, ref, 2), w, h)
                     report.text(
-                        f"Source {ref['file_id']} · page {ref['page']}", 8, "#6C8278"
+                        f"Source {ref['file_id']} · page {ref['page']}", 8, palette.hex_('mute')
                     )
             else:
                 if label == "Question" and q["type"] == "mcq":
@@ -230,7 +232,7 @@ def render_report(a, loader):
         if ai:
             report.context = f"Question {q['number']} · Auto-generated solution"
             report.ensure(70)
-            report.text("Auto-generated step-by-step solution · " + ai["difficulty"], 12, "#5C0025")
+            report.text("Auto-generated step-by-step solution · " + ai["difficulty"], 12, palette.hex_('action'))
             parts = ["Concept: " + ai["concept"]]
             if ai["given"]:
                 parts.append("Given: " + "; ".join(ai["given"]))
@@ -243,13 +245,13 @@ def render_report(a, loader):
                 parts.append("Common mistakes: " + "; ".join(ai["common_mistakes"]))
             parts.append("Time tip: " + ai["time_tip"])
             for part in parts:
-                report.text(re.sub(r'\n\s*\n+', '\n', latex_plain(part)), 9.5, "#2B2B2B", 48)
+                report.text(re.sub(r'\n\s*\n+', '\n', latex_plain(part)), 9.5, palette.hex_('ink'), 48)
     total = len(report.doc)
     for i, p in enumerate(report.doc):
         p.insert_text(
             (40, 819),
             f"Personal study report | {i+1} / {total}",
             fontsize=8,
-            color=(0.3, 0.4, 0.35),
+            color=palette.pdf('mute'),
         )
     return report.doc.tobytes(garbage=4, deflate=True)

@@ -1,3 +1,4 @@
+import {MCQ_ONLY} from '../../lib/examProfile';
 // "Yeh kaise bana": one plain line per number, written from the server's own rulebook (an.rules), so the text can never drift from the maths.
 export function explain(an) {
   if (!an?.rules) return {};
@@ -14,7 +15,7 @@ export function explain(an) {
     attempted: 'Jin sawaalon ka jawab diya: Sahi + Galat. Dropped ya sabko-bonus wale sawaal isme nahi.',
     ledger: 'Kamaye = sahi jawabon ke marks. Negative mein kate = galat jawabon ki penalty. Reh gaye = galat ya chhode sawaalon ke poore marks jo mil sakte the. Kamaye + reh gaye = paper ke kul marks.',
     next3: 'Teeno kaam isi attempt ke sawaalon se nikle hain. Jis kaam mein sabse zyada marks daav par hain, woh sabse upar. Koi andaza nahi.',
-    standing: 'Sab students ke Score 10 barabar hisson mein baante gaye hain. Laal column woh hai jisme aapka Score aata hai.',
+    standing: 'Sab students ke Score 10 barabar hisson mein baante gaye hain. Neela column woh hai jisme aapka Score aata hai.',
     attempt_rate: 'Attempt rate = (Sahi + Galat) ÷ (Sahi + Galat + Chhode) × 100.',
     negative: 'Galat jawabon par kate marks ka jod.',
     not_seen: 'Jo sawaal ek baar bhi screen par nahi khula.',
@@ -26,7 +27,7 @@ export function explain(an) {
     guard: `${an.difficulty?.bands ? 'Hard aur Extremely hard' : 'Tough'} sawaal jo class mein ${t.guard_solved_below}% se kam students se bane aur aapse galat hue. Chhod dete to negative bachta. Class ka data ${c.min_finishers} students ke baad hi ginta hai.`,
     reinvest: 'Atka time = Mehnga overtime mein Par se upar ka time + Confused sawaalon ka poora time. Yeh time chhode hue sawaalon ko diya gaya (Easy pehle), aapki apni Accuracy par.',
     guess: `Break-even = penalty ÷ (sahi ke marks + penalty). +${m.correct} / ${m.wrong} par ${m.wrong < 0 ? Math.round((1000 * -m.wrong) / swing) / 10 : 0}%.`,
-    par: `Par time = us sawaal ka ideal time. ${p.min_solvers} ya zyada students ne sahi kiya ho to unka beech ka (median) time. Warna paper standard: paper ke ${share(p.share_of_duration)}% time ka hissa, Numerical ko MCQ se zyada.`,
+    par: `Par time = us sawaal ka ideal time. ${p.min_solvers} ya zyada students ne sahi kiya ho to unka beech ka (median) time. Warna paper standard: paper ke ${share(p.share_of_duration)}% time ka hissa${MCQ_ONLY ? '' : ', Numerical ko MCQ se zyada'}.`,
     perfect: `Sahi jawab, aur time Par ke ${q.perfect_x} guna tak.`,
     wasted: `Galat jawab, aur time Par ke ${q.wasted_x} guna se kam.`,
     overtime: `Sahi par Par ke ${q.perfect_x} guna se zyada time (Slow-correct), ya galat par ${q.gap_x} guna se zyada (Mehnga overtime).`,

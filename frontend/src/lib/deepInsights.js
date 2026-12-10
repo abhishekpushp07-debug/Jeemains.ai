@@ -1,3 +1,4 @@
+import {PCT_WORDS} from './examProfile';
 const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : null);
 const fmt = (n) => (n == null ? '—' : Math.round(n * 100) / 100);
 
@@ -74,7 +75,7 @@ export function deepInsights(r, c) {
   add('breakeven', 'Smart guessing rule', minus ? `${Math.round((100 * minus) / (plus + minus))}% break-even` : null, `With +${plus}/−${minus}, guess only when you can eliminate options and are more than ${Math.round((100 * minus) / (plus + minus))}% sure.`, 'info', minus > 0);
   add('bonus', 'Bonus decision', r.rules?.bonus_rule ? (r.bonus_unlocked_at ? `Entered · ${s.bonus_block?.score} marks` : 'Not entered') : null, r.bonus_unlocked_at ? `${s.bonus_block?.correct} correct, ${s.bonus_block?.incorrect} wrong in the bonus.` : 'Bonus opens only after all main questions are answered.', r.bonus_unlocked_at ? 'good' : 'info');
   add('rank', 'App cohort rank', peerOK && c.rank ? `#${c.rank} of ${c.sample_size}` : null, c?.sample_size < (c?.stable_sample || 100) ? 'Live rank among students who took this paper so far (early sample).' : 'Live rank among students who took this paper.', 'good');
-  add('percentile', 'Percentile', peerOK && c.percentile != null ? `${c.percentile}` : null, 'Share of students who scored at or below you on this paper.', 'good');
+  if (PCT_WORDS) add('percentile', 'Percentile', peerOK && c.percentile != null ? `${c.percentile}` : null, 'Share of students who scored at or below you on this paper.', 'good');
   add('avg', 'Versus average', peerOK && c.average != null ? `${Number(s.score) - c.average >= 0 ? '+' : ''}${fmt(Number(s.score) - c.average)}` : null, peerOK && `Average score is ${c.average}; median ${c.median}.`, peerOK && Number(s.score) >= c.average ? 'good' : 'warn');
   add('top', 'Gap to topper', peerOK && c.top != null ? `${fmt(c.top - Number(s.score))} marks` : null, peerOK && `Top score on this paper so far: ${c.top}.`);
   add('easy', 'Questions most students solved', peerOK ? `${easyMiss.length} missed` : null, easyMiss.length ? `You missed Q${easyMiss.slice(0, 8).map((q) => q.number).join(', Q')} — 60%+ of students got these. Fix them first.` : 'You did not miss any question that most students solved.', easyMiss.length ? 'warn' : 'good');

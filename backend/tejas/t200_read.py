@@ -5,10 +5,15 @@ key, the worked-solution region and its nine parts, the mock-order locator and e
 import re
 
 import fitz
+from .exam_profile import profile as _exam_profile
+SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
 SERIES = {'BL': 'bloodline', 'WF': 'wingfire'}
 NAME = {'bloodline': 'Bloodline', 'wingfire': 'Wing Fire'}
-SUBJECTS = ('Physics', 'Chemistry', 'Mathematics')
+from .exam_profile import profile as _p
+SUBJECTS, PER, PAPER = tuple(_p()['subjects']), _p()['per_subject'], _p()['paper']   # JeeLive 3 × 25 = 75; NEET UG 4 × 45 = 180
+NUMQ = 5 if _p()['numerical'] else 0   # numerical questions a subject (JEE 5; NEET none: MCQ only)
+FIGS = _p()['score_figures']   # credited figures a subject: JEE release DNA 8; NEET no figure-count rule (None)
 QBLOCK, OBLOCK, TOL = 216.0, 86.4, 0.8
 ID = re.compile(r'\b(BL|WF)-(\d{2})-(\d{2})\b')
 HEAD = re.compile(r'^(BL|WF)-(\d{2})-(\d{2}) Question (\d{1,2}) (\d{1,2}(?:\.\d+)?)/85 · (Single-correct MCQ|Numerical response)\s*$')
@@ -23,7 +28,7 @@ def qid_parts(qid):
 
 
 def subject_of(pos):
-    return SUBJECTS[(pos - 1) // 25] if 1 <= pos <= 75 else None
+    return SUBJECTS[(pos - 1) // PER] if 1 <= pos <= PAPER else None
 
 
 def _near(a, b, tol=TOL):
@@ -301,7 +306,7 @@ def read_pdf(raw, progress=None):
         first_k = next((p for p in range(first_q or 1, len(doc) + 1) if 'ANSWER KEY' in doc[p - 1].get_text()[:120]), None)
         first_s = next((p for p in range(first_k or 1, len(doc) + 1) if 'WORKED SOLUTIONS' in doc[p - 1].get_text()[:120]), None)
         if not (series and first_q and first_k and first_s):
-            raise ValueError('Yeh Score 200 ka question bank PDF nahi lagta (Questions / Answer key / Worked solutions nahi mile).')
+            raise ValueError(f'Yeh {SCORE} ka question bank PDF nahi lagta (Questions / Answer key / Worked solutions nahi mile).')
         nbins = 4 if series == 'bloodline' else 6
         mock_first = 6
         maps = read_mock_maps(doc, mock_first, nbins)

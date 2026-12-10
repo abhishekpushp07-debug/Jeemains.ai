@@ -1,0 +1,65 @@
+{
+  "summary": "Independent check of NeetLive Phase 18 (JS / chart / PDF / share-picture colours, REQ-178..183). BACKEND PASS: the 11 guard tests pass (test_p18_chart_hex + test_p18_palette); p18_pictures.py run under solo.sh: 6 share cases (result/series x long/short host, 4 subjects, very long host), right-margin ink 0 every time, rightmost text px 1004-1005 of 1080; long hosts are middle-ellipsised ('neet-mock-live--064ec…iew.emergentagent.com'). I also wrote my own isolated test that calls the HTTP endpoints GET /api/attempts/{id}/analysis/report.pdf and /share.png (200, application/pdf, 8 pages). Across all 8 pages the vector fills are only palette colours (#2350D9, #B0121B, #0E7C45, #E9F7F5, #5B6478, #C2410C, #0B122B, #FFFFFF). There is 0 JeeLive #D91221/#D91222/#E11D48/#FF6974. The 'pinkish' pixels are all anti-alias edges (0 solid fill pixels at 60 and 120 dpi). Bold headings use #2350D9 / #0B122B, the 'Galat' marker is #B0121B and the 'Sahi' marker #0E7C45. The share PNG has ground #0B122B and band #2350D9, subject bars in the four subject colours, and 0 pink. FRONTEND PASS for charts: series insights (4-subject TEST route-mock) draw Physics #2350D9 / Chemistry #FA771E / Botany #0E7C45 / Zoology #A3164F in light. The toggle (data-testid=theme-toggle) recolours every line, dot, legend swatch, row swatch and loss bar to #5B83F0 / #FA771E / #22A06B / #E879A9 without a reload (a window marker survived), and toggling back restores the light values. The legend labels every line. The result/analysis page (route-mocked with a real TEST analysis dumped from an isolated DB): 81 of 136 SVG parts repaint on toggle, no reload. The error toast icon = --danger (#FF7A85 in dark). Colour walk (16 views: Home, Mission, Rank, Score 200, My Tests, series hub, series board, exam hub, Super Admin Matched / Score 200 / Levels / Library, light + dark): JeeLive red 0. NEW ISSUES were found where text sits on gradient grounds, which the earlier contrast walkers skip. See issues.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/attempts/{id}/analysis/share.png", "issue": "The share picture is navy, yet its subject bars use the LIGHT subject colours. Zoology #A3164F on track #26335E is 1.62:1 and Physics #2350D9 on #26335E is 1.88:1, so the bars barely show. Labels exist, so colour is not the only signal. The app's dark variants (#5B83F0 / #22A06B / #E879A9) would read better on navy."},
+      {"endpoint": "analysis_api.stored() cache", "issue": "The cache key 'mark' for stored PDF/PNG does not include a palette or render version. A later palette change would keep serving old pictures until the analysis changes. Today 0 stored pdf/png docs exist, so there is no impact now."},
+      {"endpoint": "share.png on JEE papers", "issue": "Mathematics maps to the same #2350D9 as Physics (palette.json 'math'), so the 3 JEE subject bars use 2 identical blues. Labels exist."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Result / analysis Overview hero card (feature-dark)", "issue": "The kicker '30 SAWAAL · 60 MIN · +4 / -1', the Rank tile value '#9' and the ring percent pill '50.83%' render rgba(255,255,255,0.07), which is practically invisible in BOTH themes. RCA: app-theme.css:93 inside .feature-dark sets --a-brand:var(--brand-soft), and line 90 of the same scope sets --brand-soft:rgb(255 255 255 / .07). Before commit 2f2b3d96 it was --a-brand:#FF8E98, so a text colour was mapped to a glass ground token. Fix: --a-brand:var(--brand-text) (teal 200 #A9E0D9) or var(--blue-on-dark). Check --a-info:var(--chip-scheduled-soft) in the same line too: it is #1A2A60 in dark and is used as text in .a2-visit em.", "selector": "[data-testid=result-analysis-panel] .a2-kicker, .a2-ring em, a2 rank tile value", "priority": "HIGH"},
+      {"component": "Series hub (light) empty-results card / trend card", "issue": "series-app.css:285: '.light .sh-hub :is(.sh-trend,.sh-card.sh-empty)' ground became solid royal blue (var(--subj-physics) x3). It used to be the pale blue #F1F9FF→#CBE8FF, mapped to the subject token by mistake. Its text stays navy/grey: h3 'Your first attempt starts your story.' #111827 on #2350D9 = 2.72:1, and the p 'Series attempts and released results appear here…' #5B6478 on #2350D9 = 1.1:1 (unreadable). Fix: a pale token (e.g. --blue-50/--blue-100 or teal soft) as the ground, or white text.", "selector": "[data-testid=series-results-empty]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Result / analysis Overview 'Class mein aap kahan khade ho'", "issues": ["The copy says 'Laal column mein aap ho' (Overview.js:68, explain.js:17 'Laal column woh hai…'), but the student's column is now royal blue. Rank legend RankUi.js:196 says 'laal patti = closing rank', but .rk-legend .bar is var(--subj-physics) (blue). The colour change made the Hinglish copy wrong. REQ-183 forbids copy changes, so the owner has to decide."]},
+      {"screen": "Series hub /series/all-india-jee (light)", "issues": ["Baby pink is left: .sh-map ground literal #FFF4F6 (series-app.css:286), and missed-day tiles / legend use --danger-soft #FFF0F1 (rgb 255,240,241) on the pale map, which reads as baby pink. The legend swatches for 'Today' (#E9F7F5) and 'Missed' are almost invisible on the pale map ground."]},
+      {"screen": "Super Admin Levels (dark)", "issues": ["The 'Extremely hard' chip (lvl-chip lvl-extreme) still uses the JeeLive rose #F43F5E (rgba 244,63,94) ground/border and #FDA4AF text: levels.css:12 literals."]},
+      {"screen": "Series analysis charts (dark)", "issues": ["The VsClass 'Aap' line and the AccuracyTime 'Kitne sawaal try kiye' line use --blue, which stays #2350D9 in dark: 2.62:1 on card #121A38, below 3:1 for graphics. Physics already lifts to #5B83F0, and --blue-on-dark would match."]},
+      {"screen": "Series hub (dark)", "issues": ["The 'TODAY'S MARKS' tile has white text on a grey-orange glass gradient (about 3.7:1 at the grey part), and the '1 skipped' icon is faint. The walker skips gradient grounds, so this was not measured."]},
+      {"screen": "Dead CSS", "issues": ["vibrant-ui.css still carries JeeLive literals (--ui-green:#D91222, --primary:355 85% 46%, --exam-button:#D91222, #FF7883, .bitsat-branches #FF7883). They are overridden at runtime (computed --primary=225 72% 49%, --ui-green #0E7C45/#34D399) and nothing rendered was red, but they are leftovers."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_p18_chart_hex.py",
+    "/app/backend/tests/test_p18_palette.py",
+    "/app/backend/tests/p18_pictures.py",
+    "/app/backend/tests/p18_endpoint_colours.py",
+    "/app/backend/tests/p18_pdf_pink_probe.py",
+    "/app/backend/tests/p18_dump_mock.py",
+    "/app/tests/p18_walk.py",
+    "/app/tests/p18_cache_probe.py",
+    "/app/test_reports/pytest/p18_iter367.xml"
+  ],
+  "action_items": [
+    "HIGH: app-theme.css:93 (.feature-dark) --a-brand:var(--brand-soft) → a readable text token (var(--brand-text) / var(--blue-on-dark)). Today the Overview hero kicker, Rank '#9' and the ring % pill are invisible (alpha .07) in both themes. Also review --a-info:var(--chip-scheduled-soft) there.",
+    "HIGH: series-app.css:285 light .sh-trend / .sh-card.sh-empty ground = solid --subj-physics with navy/grey text (2.72:1 / 1.1:1). Restore a pale ground token or switch the text to white.",
+    "Extend the contrast walker to sample gradient / background-image grounds (render-and-sample, or read the first gradient stop). Both HIGH bugs were missed because PROBE skips grounds with a background-image.",
+    "Decide the copy 'Laal column mein aap ho' / 'laal patti = closing rank' now that those marks are royal blue (owner call: REQ-183 forbids copy change).",
+    "Remove the remaining pinks: series-app.css:286 #FFF4F6; levels.css:12 lvl-extreme #F43F5E / #FDA4AF (dark).",
+    "Optional: share picture subject bars → the dark subject variants on the navy ground; add a palette/render version to the stored PDF/PNG cache mark; give --blue lines a dark variant (--blue-on-dark) in series charts."
+  ],
+  "critical_code_review_comments": [
+    "lib/colours.js is small and correct: token() returns var() strings, so DOM/SVG follow the theme with no re-render. No canvas consumer gets var() strings (the only canvases are CutTool/SourceDetailViewer, which draw no theme colours).",
+    "brand_palette.load() merges only keys known in JEELIVE, so a typo key in palette.json is silently dropped. Consider warning on unknown keys.",
+    "brand_palette.subject() matches by prefix ('phys', 'chem', 'bot', 'zoo', 'bio', 'math'). Hindi subject names fall back to share_fill, which is acceptable.",
+    "address_line() guarantees fit at 20px with a middle ellipsis. The verified rightmost pixel is 1005 of 1080 (room 936 + 72 left).",
+    "The PDF Qs-by-Qs table prints 'Galat'/'Sahi' text in ink. Only the dots and markers are tone-coloured, so text stays the main signal. Fine."
+  ],
+  "updated_files": [
+    "/app/backend/tests/p18_endpoint_colours.py (new, TEST-only)",
+    "/app/backend/tests/p18_pdf_pink_probe.py (new, TEST-only)",
+    "/app/backend/tests/p18_dump_mock.py (new, TEST-only)",
+    "/app/tests/p18_walk.py (new)",
+    "/app/tests/p18_cache_probe.py (new, read-only)"
+  ],
+  "success_rate": {"backend": "100% (11/11 pytest + 6/6 share cases + endpoint PDF/PNG colour checks)", "frontend": "~80% (chart recolouring / no-reload / legend / toast PASS; 2 HIGH contrast regressions on gradient grounds plus leftover pinks)"},
+  "seed_data_creation": "None in the live DB. I only signed in as the TEST student +91 60000 00933 (PIN 4821) and the staff owner. Isolated DBs (tejas_isolated_book170_*) were made by the fixture under /root/p2/solo.sh and dropped (0 left). The frontend used route-mocks only (TEST_att_* ids; real TEST analysis JSON dumped to /tmp/p18t/mock.json).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The TEST students have 0 attempts on the live DB, so the result/analysis pages were tested by route-mocking /api/attempts/<aid>/** with /tmp/p18t/mock.json (regenerate: cd /app/backend && bash /root/p2/solo.sh python tests/p18_dump_mock.py). The api() helper needs the envelope {data, error, meta}: without 'meta' the series history mock fails with 'first.items is not iterable'. The theme key in localStorage is 'jeelive-theme'. Owner storage state: /tmp/p18_owner_state.json. Not reached: DreamMeter lines on /rank (no TEST data), ResultSparkle confetti (needs a fresh submit), Rank 'College compare' sub-label and the ledger 'galat' chip (need data). These were checked by code review only (they use tokens).",
+  "rca of the issue": "Both HIGH bugs come from the Phase 15-17 literal→token mapping (commit 2f2b3d96), not from Phase 18 code: a text colour (#FF8E98) was mapped to a glass ground token (--brand-soft), and a pale-blue decorative gradient was mapped to the Physics subject token. The iteration 364-366 contrast walkers skip any element whose ground has a background-image, so neither was caught. Reproduce: open /results/<aid> (any released attempt) → Overview hero, and /series/all-india-jee in light with no released series results."
+}

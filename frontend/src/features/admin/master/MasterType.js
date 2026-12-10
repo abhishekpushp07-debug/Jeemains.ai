@@ -62,7 +62,7 @@ function TypePage({sid}){
     <Button variant="outline" onClick={()=>setDialog('write')} data-testid="type-write"><PencilLine size={17}/>Write</Button>
     {!series&&<PreviewLink section={section} exam={exam}/>}
    </div>}/>
-  {!series&&<StudentPath exam={exam.name} section={section.name}/>}
+  <StudentPath exam={exam.name} section={section.name}/>
   {section.hidden&&<p className="admin-note warn" data-testid="type-hidden-note">Yeh mock type students se chhupa hai.</p>}
   <Uploads items={data.uploads} onChanged={()=>setReload(n=>n+1)}/>
   {series?<SeriesDays section={section} reloadKey={reload} onChanged={refresh}/>:<section className="admin-panel" data-testid="type-mocks-panel">
@@ -70,8 +70,8 @@ function TypePage({sid}){
    <MockList items={data.items} onChanged={refresh} onReplace={ids=>setDialog({upload:ids})}/>
   </section>}
   {series&&<QuestionLinks exam={exam} reloadKey={reload}/>}
-  <UploadDialog open={dialog?.upload!==undefined} onClose={()=>setDialog(null)} section={section} exam={exam} replace={dialog?.upload||''} onStarted={refresh}/>
-  <WriteDialog open={dialog==='write'} onClose={()=>setDialog(null)} section={section} exam={exam} onCreated={id=>nav('/super-admin/write/'+id)}/>
+  <UploadDialog open={dialog?.upload!==undefined} onClose={()=>setDialog(null)} section={section} exam={exam} replace={dialog?.upload||''} onStarted={refresh} years={data.items.filter(m=>m.year).map(m=>({year:m.year,status:m.status}))}/>
+  <WriteDialog open={dialog==='write'} onClose={()=>setDialog(null)} section={section} exam={exam} onCreated={id=>nav('/super-admin/write/'+id)} years={data.items.filter(m=>m.year).map(m=>({year:m.year,status:m.status}))}/>
  </div>;
 }
 

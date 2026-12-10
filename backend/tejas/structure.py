@@ -7,6 +7,7 @@ from pymongo import UpdateOne
 from .auth import current, owner, staff
 from .db import db, sets, now, audit, SafeIndexes
 from .canonical import database_now
+from .exam_site import SITE
 
 
 class Payload(BaseModel):
@@ -35,20 +36,52 @@ ADMIN_BASE = {'qa_only': {'$ne': True}, 'status': {'$ne': 'withdrawn'}, 'is_dele
               'series_id': {'$exists': False}, 'series_import': {'$ne': True}}
 SERIES_SECTION = 'jee-main:aits'
 SINGLE_KINDS = ('pyq', 'mocks', 'chapters', 'aits')
-EXAM_RULES = {'JEE Main': (180, 4, -1), 'BITSAT': (180, 3, -1), 'COMEDK': (180, 1, 0)}
+EXAM_RULES = {'JEE Main': (180, 4, -1), 'BITSAT': (180, 3, -1), 'COMEDK': (180, 1, 0), 'NEET UG': (180, 4, -1)}
 ORDER = [('catalog_order', 1), ('chapter_subject', 1), ('chapter_number', 1), ('mock_number', 1), ('created_at', -1), ('id', 1)]
-BUILTIN = (
+KNOWN_EXAMS = (
     ('jee-main', 'JEE Main', 'JEE', ['Physics', 'Chemistry', 'Mathematics'], ('pyq', 'mocks', 'chapters')),
     ('bitsat', 'BITSAT', 'BITS', ['Physics', 'Chemistry', 'Mathematics', 'English', 'Logical reasoning'], ('mocks', 'chapters')),
     ('comedk', 'COMEDK', 'COMEDK', ['Physics', 'Chemistry', 'Mathematics'], ('mocks', 'chapters')),
+    ('neet-ug', 'NEET UG', 'NEET', ['Physics', 'Chemistry', 'Botany', 'Zoology'], ('pyq', 'mocks', 'chapters')),
 )
-RULE_EXAMS = ('JEE Main', 'BITSAT', 'COMEDK')
+
+
+def builtin():
+    """The built-in exams this site seeds (exam_site.SITE); the others stay in code, unseeded."""
+    return tuple(e for e in KNOWN_EXAMS if e[0] in SITE['builtin'])
+
+
+def listed():
+    """A built-in exam this site no longer seeds is not listed (students or Super Admin); custom exams always are."""
+    return {'$or': [{'builtin': {'$ne': True}}, {'_id': {'$in': [e[0] for e in builtin()]}}]}
+
+
+BUILTIN = builtin()
+PARSER_EXAMS = ('JEE Main', 'BITSAT', 'COMEDK')   # exams the PDF readers recognise by their printed name
+RULE_EXAMS = PARSER_EXAMS + ('NEET UG',)           # exams whose uploads get their own marking rules (Phase 23: NEET UG 180 / +4 / −1)
 SECTION_DEFAULTS = {
     'pyq': ('PYQ Papers', 'Choose an exam date and shift. Start a full paper or revisit your results.', 'list'),
     'mocks': ('Mock Tests', 'Live, full-length papers. Practice the complete test in one sitting.', 'list'),
     'chapters': ('Chapter-wise Tests', 'Choose a subject, pick a chapter and build understanding.', 'chapters'),
     'aits': ('All India Test Series', 'One paper a day with an all-India rank.', 'list'),
 }
+
+
+def section_text(kind):
+    """(name, description, layout) of a built-in section kind: the site's own wording (exam_site) over the code's defaults."""
+    name, description, layout = SECTION_DEFAULTS[kind]
+    return (*(SITE['sections'].get(kind) or (name, description))[:2], layout)
+
+
+def hub_position(kind, fallback):
+    return SITE['hub_order'].index(kind) + 1 if kind in SITE['hub_order'] else fallback
+
+
+def pyq_title(exam_name, year):
+    """The site's PYQ title, e.g. 'NEET UG PYQ · 2025'; None keeps the title the paper was given."""
+    return SITE['pyq_title'].format(exam=exam_name, year=year) if SITE['pyq_title'] and year else None
+
+
 Color = Literal['teal', 'amber', 'violet', 'rose', 'lime', 'sky']
 Name = Annotated[str, Field(min_length=2, max_length=60)]
 Subject = Annotated[str, Field(min_length=1, max_length=40)]
@@ -154,23 +187,49 @@ async def seed():
     await SafeIndexes(sections).create_index([('exam_slug', 1), ('slug', 1)], unique=True)
     await SafeIndexes(sets).create_index('catalog_section_id', sparse=True)
     await SafeIndexes(previews).create_index([('section_id', 1), ('created_at', -1)])
-    for order, (slug, key, short, subjects, kinds) in enumerate(BUILTIN, 1):
+    seeded = builtin()
+    slugs = [e[0] for e in seeded]
+    for order, (slug, key, short, subjects, kinds) in enumerate(seeded, 1):
         await exams.update_one({'_id': slug}, {'$setOnInsert': {'slug': slug, 'key': key, 'name': key, 'short': short,
             'subjects': subjects, 'color': slug, 'builtin': True, 'shown': True, 'order': order, 'created_at': now()}}, upsert=True)
         for position, kind in enumerate(kinds, 1):
-            name, description, layout = SECTION_DEFAULTS[kind]
+            name, description, layout = section_text(kind)
             sid = f'{slug}:{kind}'
             await sections.update_one({'_id': sid}, {'$setOnInsert': {'id': sid, 'exam_slug': slug, 'slug': kind, 'kind': kind,
                 'name': name, 'description': description, 'layout': layout, 'builtin': True, 'hidden': False,
-                'order': position, 'created_at': now()}}, upsert=True)
-    from .series_admin import seed_jee
-    await seed_jee()
+                'order': hub_position(kind, position), 'created_at': now()}}, upsert=True)
+    from .series_admin import seed_series
+    await seed_series(slugs)
     from .attempt_papers import seed as seed_attempts
-    await seed_attempts()
-    for e in await exams.find({'key': {'$in': list(EXAM_RULES)}}, {'_id': 0, 'slug': 1, 'key': 1}).to_list(10):
+    await seed_attempts(slugs)
+    # A built-in exam this site no longer seeds is hidden with the state it already has (shown False); its data stays.
+    gone = await exams.update_many({'builtin': True, '_id': {'$nin': slugs}, 'shown': {'$ne': False}}, {'$set': {'shown': False}})
+    if gone.modified_count:
+        await audit('system', 'Built-in exams hidden (not seeded on this site)', ','.join(sorted(set(e[0] for e in KNOWN_EXAMS) - set(slugs))), str(gone.modified_count))
+    await site_defaults(slugs)
+    for e in await exams.find({'_id': {'$in': slugs}, 'key': {'$in': list(EXAM_RULES)}}, {'_id': 0, 'slug': 1, 'key': 1}).to_list(10):
         async for s in sections.find({'exam_slug': e['slug'], 'defaults': {'$exists': False}}, {'_id': 1, 'kind': 1}):
             await sections.update_one({'_id': s['_id'], 'defaults': {'$exists': False}}, {'$set': {'defaults': default_rules(e['key'], s['kind'])}})
     await visibility(force=True)
+
+
+SITE_DEFAULTS_ID = 'site-section-defaults-p22'
+
+
+async def site_defaults(slugs):
+    """Once: built-in sections seeded before the site had its own wording / hub order get them; an owner's own text stays."""
+    from .db import db as base
+    if not (SITE['sections'] or SITE['hub_order']) or await base.tejas_migrations.find_one({'_id': SITE_DEFAULTS_ID}):
+        return
+    async for x in sections.find({'exam_slug': {'$in': slugs}, 'builtin': True}, {'_id': 1, 'kind': 1, 'slug': 1, 'name': 1, 'description': 1}):
+        change = {}
+        if x['kind'] in SECTION_DEFAULTS and (x.get('name'), x.get('description')) == SECTION_DEFAULTS[x['kind']][:2]:
+            change.update(zip(('name', 'description'), section_text(x['kind'])[:2]))
+        if x['slug'] in SITE['hub_order']:
+            change['order'] = hub_position(x['slug'], 0)
+        if change:
+            await sections.update_one({'_id': x['_id']}, {'$set': change})
+    await base.tejas_migrations.update_one({'_id': SITE_DEFAULTS_ID}, {'$setOnInsert': {'state': 'done', 'finished_at': now()}}, upsert=True)
 
 
 async def visibility(force=False):
@@ -378,7 +437,7 @@ async def section_tests(section, exam_key):
 @router.get('/catalog/exams')
 async def student_exams(u=Depends(current)):
     await visibility()
-    q = {} if u.get('role') == 'owner' else {'shown': True}
+    q = listed() if u.get('role') == 'owner' else {'$and': [listed(), {'shown': True}]}
     rows = await exams.find(q, {'_id': 0}).sort([('order', 1), ('created_at', 1)]).to_list(200)
     return {'items': [exam_view(e) for e in rows]}
 
@@ -389,16 +448,20 @@ async def student_exam(slug: str, u=Depends(current)):
     e = await exam_doc(slug, u)
     from .series_admin import visible_series
     from .live_series import SERIES_ID
+    from . import series_const as SC
     open_series = {c['section_id']: c['id'] for c in await visible_series()}
     found = []
     for s in await exam_sections(slug):
         if s['kind'] == 'attempt':
-            continue  # an attempt's real papers open only from their own Home card
+            count = sum(1 for sid in _seen['attempt_shown'].values() if sid == s['id']) if SITE['attempt_in_hub'] else 0
+            if count:   # the year's real paper as a list (NEET: one paper); JeeLive opens it only from its Home card
+                found.append({**section_view(s), 'live_count': count})
+            continue
         if s['kind'] == 'aits':
-            # A test series opens inside its own exam; only JEE Main also has the Home banner.
+            # A test series opens inside its own exam; only the home exam's series also has the Home banner (series_const.PATH).
             if s['id'] in open_series:
                 sid = open_series[s['id']]
-                found.append({**section_view(s), 'live_count': 0, 'series_path': '/series/all-india-jee' if sid == SERIES_ID else '/series/' + sid})
+                found.append({**section_view(s), 'live_count': 0, 'series_path': SC.PATH if sid == SERIES_ID else '/series/' + sid})
             continue
         count = await sets.count_documents(live_query(u, e, s))
         if count:
@@ -409,7 +472,7 @@ async def student_exam(slug: str, u=Depends(current)):
 # Owner administration
 
 async def admin_exams():
-    return await exams.find({}, {'_id': 0}).sort([('order', 1), ('created_at', 1)]).to_list(200)
+    return await exams.find(listed(), {'_id': 0}).sort([('order', 1), ('created_at', 1)]).to_list(200)
 
 
 @router.get('/admin/catalog')
@@ -461,7 +524,7 @@ async def update_exam(slug: str, body: ExamPatch, u=Depends(owner)):
     if not e:
         raise HTTPException(404, 'Exam not found.')
     if e['builtin']:
-        raise HTTPException(422, 'JEE Main, BITSAT and COMEDK keep their name, colours and Home visibility.')
+        raise HTTPException(422, 'Built-in exams keep their name, colours and Home visibility.')
     change = {k: v for k, v in body.model_dump(exclude_unset=True).items() if v is not None}
     if 'name' in change:
         change['name'] = ' '.join(change['name'].split())

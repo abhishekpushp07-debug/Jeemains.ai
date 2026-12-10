@@ -23,7 +23,7 @@ export const POINTS = shown([
 ]);
 export const caption = link => [
   '🙏 Please share karo aur free education ko support karo!', '',
-  'JEELIVE.AI: 100% free JEE Main, BITSAT & COMEDK prep. Abhishek Pushp ne ise apne kharche par banaya hai.', '',
+  'NeetLive.ai: 100% free NEET UG prep. Abhishek Pushp ne ise apne kharche par banaya hai.'   /* NEET default; the owner's Mission story is PENDING */, '',
   '🧬 Har sawaal ka DNA 4,000+ PYQs analyse karke bana',
   '🎯 Target: har session 200+ marks ke sawaal isi Mock aur All India Test Series se',
   ...(RAPID_ON ? ['⚡ Rapid Fire: revision ka competitive game'] : []),

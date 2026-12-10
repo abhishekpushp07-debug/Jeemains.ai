@@ -1,0 +1,18 @@
+{
+  "summary": "I retested the iteration_371 fixes on the preview URL. All of them pass. Brand sheet: the owner scrolled the sheet at 1440 in light and dark mode. Every picture response was 200: light 332/332 loaded, dark 294/294 got 200. There were 0 broken images, 0 '-failed' placeholders, and 0 503s in the browser and in backend.out.log. API burst: 332 picture GETs with 56 parallel workers plus 40 student reads (/api/auth/me) all came back without a 503, and all pictures were 200. A student loop running in parallel with the browser scroll got 200 on /api/auth/me and never a 503. The 404s were on a route that does not exist for students. The 429s were the rate limiter reacting to my own very fast loop. brand_name.py prints 'left 0'. All 8 download file names now read neetlive-*. The sheet PDF text has no 'jeelive' on any page, and the caption '(left: before, old look · right: after, new look)' is there. The nav tab admin-nav-brand is present and points to /super-admin/brand. Brand h2 headings have letter-spacing normal, and the <small> text is 12.5px muted (light rgb(91,100,120), dark rgb(169,177,201)). At 390 px the 15 colour cards stay inside the page (page 20-370, max card right edge 370) with no sideways scroll in light or dark. Regression: test_p20_brand_page.py 17/17 pass (owner 200, student 403, anonymous 401, writes 405, og:image). A student on /super-admin/brand is sent to /owner-login?next=%2Fsuper-admin%2Fbrand. JEE exam words are still in place (192 whole-word JEE uses in frontend/src; the 'JEE Main' chip shows in the after pictures).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [{"screen": "/super-admin/brand after pictures", "issues": ["Cosmetic, not blocking: the after pictures were taken on the preview, so the share line shows the preview host (neet-mock-live--064ec8ar.preview.emergentagent.com) where production would show neetlive.ai. Retake these pictures on production if they will be shown outside the team."]}]
+  },
+  "test_report_links": ["/app/backend/tests/test_p20_brand_retest.py", "/app/backend/tests/p20_brand_retest_walk.py", "/app/backend/tests/test_p20_brand_page.py", "/app/test_reports/pytest/p20_retest.xml"],
+  "action_items": [],
+  "critical_code_review_comments": ["The Shot component in AdminBrand.js retries at 600*(n+1) ms and stops after 5 tries. This is fine. The ?try=n query string skips the browser cache, which is correct for a failed load.", "The fast walk (scrollIntoView every 40-60 ms) left about 32-38 lazy images not started. Chrome only starts a lazy load while the image is near the viewport, so this was not a failure. A slower sweep loaded all 332, and none were broken or failed.", "Old tracebacks in backend.err.log (fitz import, NameError for 'site' and 'brand_page') are from before the last reload. Nothing new was logged during this run."],
+  "updated_files": ["/app/backend/tests/test_p20_brand_retest.py", "/app/backend/tests/p20_brand_retest_walk.py"],
+  "success_rate": {"backend": "100% (19/19 pytest)", "frontend": "100%"},
+  "seed_data_creation": "None. No DB writes; only GET calls with the owner and the existing TEST student (+91 60000 00933).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Phase 20 brand page is fully verified. Run `python tests/p20_brand_retest_walk.py` from /app/backend for the scroll, nav, style and 390 checks; it reads secrets from .env and never prints them. Run `pytest tests/test_p20_brand_retest.py tests/test_p20_brand_page.py` for the API checks. The picture route uses the media lane (limit 32, wait 3 s)."
+}

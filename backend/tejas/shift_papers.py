@@ -40,12 +40,13 @@ def forget():
     _cache.clear()
 
 
-def minutes_of(questions):
-    """A whole paper (75) gets 180; a part paper Physics 2.4, Chemistry 1.6, Maths 3.2 minutes a question, rounded up, 180 at most."""
+def minutes_of(questions, per=None):
+    """A whole paper (75) gets 180; a part paper the minutes a question passed in (choice.rates()) or the profile minutes a question, rounded up, 180 at most."""
     if len(questions) >= FULL:
         return CAP
-    seen = Counter(q.get('subject') for q in questions if q.get('subject') in MINUTES)
-    return min(CAP, minutes_for(seen, MINUTES)) if seen else None
+    seen = Counter(q.get('subject') for q in questions if q.get('subject') in (per or MINUTES))
+    per = per or MINUTES
+    return min(CAP, minutes_for(seen, per)) if seen else None
 
 
 async def apply_time_once():

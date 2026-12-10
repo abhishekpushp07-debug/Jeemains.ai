@@ -11,6 +11,11 @@ from .db import db, attempts, now
 from .live_window import answers_sealed
 from .scoring import canonical
 
+def ORDER_RANK():
+    from .exam_profile import SUBJECTS
+    return {x: i for i, x in enumerate(SUBJECTS)}   # subjects tie in the home exam's order
+
+
 router = APIRouter(prefix='/api/my', tags=['Misfire'])
 misfires, chapter_rows, synced = db.tejas_misfires, db.tejas_chapter_stats, db.tejas_misfire_sync
 BATCH, PAGE = 12, 20
@@ -123,7 +128,8 @@ async def summary(u=Depends(current)):
     subjects = {}
     for r in rows:
         subjects.setdefault(r['_id']['s'], {'name': r['_id']['s'], 'open': 0, 'fixed': 0})[r['_id']['st']] += r['n']
-    items = sorted(subjects.values(), key=lambda s: -s['open'])
+    rank = ORDER_RANK()
+    items = sorted(subjects.values(), key=lambda s: (-s['open'], rank.get(s['name'], 99)))   # ties in the home exam's order
     return {'open': sum(s['open'] for s in items), 'fixed': sum(s['fixed'] for s in items), 'subjects': items, 'waiting': waiting}
 
 
@@ -232,4 +238,4 @@ async def chapters(u=Depends(current)):
             fold(subjects, name, s)
     rows = sorted((close(g) for k, g in by.items() if k[1]), key=lambda g: -g['lost'])
     return {'papers': len(papers), 'waiting': waiting, 'chapters': rows,
-            'subjects': sorted((close(g) for g in subjects.values()), key=lambda g: -g['lost']), 'untagged': sum(g['total'] for k, g in by.items() if not k[1])}
+            'subjects': sorted((close(g) for g in subjects.values()), key=lambda g: (-g['lost'], ORDER_RANK().get(g.get('name'), 99))), 'untagged': sum(g['total'] for k, g in by.items() if not k[1])}

@@ -1,4 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {PyqYearNote} from './PyqYearNote';
+import {EXAM_SHIFTS} from '../../lib/exams';
 import {UploadCloud,Loader2,FileText,FolderOpen,X} from 'lucide-react';
 import {Dialog,DialogContent,DialogTitle,DialogDescription} from '../ui/dialog';
 import {Button} from '../ui/button';
@@ -22,7 +24,7 @@ function PdfBox({label,hint,file,onPick,disabled,testId,required,multiple}){
  </div>;
 }
 
-export function UploadDialog({open,onClose,section,exam,replace,onStarted}){
+export function UploadDialog({open,onClose,section,exam,replace,onStarted,years}){
  const [main,setMain]=useState(null),[key,setKey]=useState(null),[sols,setSols]=useState(null),[title,setTitle]=useState(''),[year,setYear]=useState(''),[rights,setRights]=useState(false),[subject,setSubject]=useState('');
  const [busy,setBusy]=useState(false),[msg,setMsg]=useState(''),[progress,setProgress]=useState(0),[batch,setBatch]=useState([]),[paper,setPaper]=useState({});const stopped=useRef(false);
  useEffect(()=>{if(open){setMain(null);setKey(null);setSols(null);setTitle('');setYear('');setRights(false);setSubject('');setMsg('');setProgress(0);setBatch([]);setPaper({});}},[open]);
@@ -51,7 +53,7 @@ export function UploadDialog({open,onClose,section,exam,replace,onStarted}){
  const left=batch.filter(r=>r.state!=='done').length;
  return <Dialog open={open} onOpenChange={v=>!v&&!busy&&onClose()}><DialogContent className="tejas-dialog admin-dialog master-dialog" data-testid="upload-dialog">
   <DialogTitle>{section.name} mein PDF upload karo</DialogTitle>
-  <DialogDescription>{attempt?'Ek PDF = ek shift ka paper. Answer key aur solutions isi PDF mein ya alag PDF mein.':chapters?'PDF ka har chapter apna alag test banta hai, layout chahe jo ho. Agar chapter kahan shuru hote hain yeh na mile, toh aap pages par mark karenge.':'PDF mein ek mock ho ya kai; har chhapa hua mock apna alag test banta hai.'} Har mock Draft ki tarah aata hai. Koi AI nahi lagta.</DialogDescription>
+  <DialogDescription>{attempt?(EXAM_SHIFTS?'Ek PDF = ek shift ka paper. ':'Ek PDF = saal ka ek paper. ')+'Answer key aur solutions isi PDF mein ya alag PDF mein.':chapters?'PDF ka har chapter apna alag test banta hai, layout chahe jo ho. Agar chapter kahan shuru hote hain yeh na mile, toh aap pages par mark karenge.':'PDF mein ek mock ho ya kai; har chhapa hua mock apna alag test banta hai.'} Har mock Draft ki tarah aata hai. Koi AI nahi lagta.</DialogDescription>
   {count&&<p className="admin-note warn" data-testid="upload-replace-note">{count} badle ja rahe hain. Purane tab tak Live rahenge jab tak naye Live na ho jayein, phir woh Library mein chale jayenge. Students ke score rahenge.</p>}
   {open&&<StorageNotice/>}
   <form className="admin-form" onSubmit={e=>{e.preventDefault();if(ok&&!busy)send();}}>
@@ -71,6 +73,7 @@ export function UploadDialog({open,onClose,section,exam,replace,onStarted}){
     {(exam?.subjects||[]).map(s=><SelectItem key={s} value={s} data-testid={'upload-subject-'+s.toLowerCase()}>Saare chapter {s} ke hain</SelectItem>)}
    </SelectContent></Select></Field>}
    {pyq&&!many&&<Field label="Paper ka saal" id="upload-year"><Input id="upload-year" inputMode="numeric" maxLength={4} value={year} disabled={busy} onChange={e=>setYear(e.target.value.replace(/\D/g,''))} placeholder="jaise 2025" data-testid="upload-year"/></Field>}
+   {pyq&&!many&&<PyqYearNote year={year} years={years} testId="upload-year-warning"/>}
    <label className="book-check"><input type="checkbox" checked={rights} disabled={busy} onChange={e=>setRights(e.target.checked)} data-testid="upload-rights"/><span>Mere paas yeh content students ko dikhane ki permission hai.</span></label>
    <p className="master-hint">Bina answer key wala mock Live nahi ho sakta. Solutions zaroori nahi: unke bina students ko answer key dikhti hai.</p>
    {msg&&!many&&<div className="admin-progress" role="status" data-testid="upload-progress"><progress value={progress} max={1}/><small>{Math.round(progress*100)}% · {msg}</small></div>}

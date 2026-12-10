@@ -46,7 +46,7 @@ export function ComedkPanel({ handover }) {
   }, [query, area, page, tries]);
   const patch = p => { setForm(f => ({ ...f, ...p })); setProblem(''); };
   const r = data?.result;
-  const share = r ? ['🎓 Mera JEELIVE.AI College Predictor · COMEDK 2026', r.summary, `Expected rank: ${fmtRange(r.rank)}`, '',
+  const share = r ? ['🎓 Mera NeetLive.ai College Predictor · COMEDK 2026', r.summary, `Expected rank: ${fmtRange(r.rank)}`, '',
     ...data.items.slice(0, 5).map((c, i) => `${i + 1}. ${c.college} · ${c.course} (closing ${fmt(c.close)})`), '', ESTIMATE, '', invite(link)].join('\n') : '';
   const summary = query ? [query.marks != null ? `${query.marks} / 180 marks` : `Rank ${fmt(query.rank)}`, query.branches.length ? `${query.branches.length} course group` : 'Saare courses', 'COMEDK 2026'].join(' · ') : '';
   return <>
@@ -72,7 +72,7 @@ export function ComedkPanel({ handover }) {
       <Pager page={page} pages={data.pages} onPage={p => { setPage(p); requestAnimationFrame(() => document.querySelector('[data-testid="ck-list"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }} prefix="ck" />
       {data.near?.length ? <><Heading title="Thoda aur mehnat, aur ye bhi" sub="Ye seats aapki rank se thoda pehle band hui." />
         <div className="rk-list" data-testid="ck-near">{data.near.map((c, i) => <ComedkCard key={'n' + c.id} c={c} testId={`ck-near-${i}`} views={views} onOpen={() => setSheet({ ...query, code: c.code, course: c.cc })} />)}</div></> : null}
-      <div className="rk-actions"><PdfButton path="/comedk" body={{ ...query, area }} filename="JEELIVE-COMEDK-colleges.pdf" testId="ck-pdf" /><WaButton text={share} testId="ck-share" /></div>
+      <div className="rk-actions"><PdfButton path="/comedk" body={{ ...query, area }} filename="NeetLive-COMEDK-colleges.pdf" testId="ck-pdf" /><WaButton text={share} testId="ck-share" /></div>
       <Notes lines={[r.spread, r.check, ...data.notes]} testId="ck-notes" />
     </div> : null}
     {sheet ? <ComedkCollegeSheet req={sheet} onClose={() => setSheet(null)} /> : null}

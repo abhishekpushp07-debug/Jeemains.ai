@@ -74,7 +74,7 @@ async def gaps(own, stu):
     check('gaps: Kinematics 12 -> fine; Current Electricity 2 -> few and "Numerical nahi"', u[2]['state'] == 'ok' and u[12]['state'] == 'few' and u[12]['no_numerical'], (u[2], u[12]))
     check('gaps: 17 units with no question at all, 2 with too few', g.get('missing') == 17 and g.get('few_units') == 2 and u[20]['state'] == 'none', (g.get('missing'), g.get('few_units')))
     check('gaps: your chapters under 10, fewest first', [c['name'] for c in g.get('below', [])] == ['Current Electricity', 'Wave Optics', 'Modern Physics', 'Ray Optics'], g.get('below'))
-    check('gaps: MCQ but no numerical flagged apart', g.get('no_numerical') == ['Ray Optics', 'Modern Physics', 'Current Electricity'], g.get('no_numerical'))
+    check('gaps: MCQ but no numerical flagged apart', sorted(g.get('no_numerical') or []) == sorted(['Ray Optics', 'Modern Physics', 'Current Electricity']), g.get('no_numerical'))   # order: syllabus order since Phase 27
     check('gaps: a chapter matching no unit is listed apart, never counted as a gap', g.get('unmatched') == ['Modern Physics'] and g.get('without_chapter') == 2, g.get('unmatched'))
     check('gaps: reads only (the page revision did not move)', await rev(own) == r0)
     c = J(await own.get(f'{ADMIN}/gaps?subject=Chemistry'))

@@ -17,6 +17,9 @@ import { BottomTabs } from './components/BottomTabs';
 import { AppFirstGate, AppleRapidCard } from './components/AppFirst';
 import { useGlimpse } from './lib/appFirst';
 import { leavingHere } from './lib/signOutHome';
+import { HOME_EXAM, RETIRED_EXAMS, SERIES, SERIES_PATH, OLD_SERIES_SLUG } from './lib/exams';
+import { PROFILE } from './lib/examProfile';
+import { ComingSoon } from './components/ComingSoon';
 import { Header, Footer, Loading, Empty } from "./components/Shared";
 import Landing from "./features/Landing";
 import { RouteHead } from "./seo/Head";
@@ -50,6 +53,7 @@ import './result-look.css';
 import './seo.css';
 import './guides.css';
 import './series-app.css';
+import './neet-subjects.css';
 const Rank = lazy(() => import('./features/Rank'));
 const Matched = lazy(() => import('./features/Matched'));
 const Mission = lazy(() => import('./features/Mission'));
@@ -80,10 +84,15 @@ const Contact = lazy(() => import("./features/Contact"));
 const SeoPage = lazy(() => import("./features/SeoPage"));
 const GuideIndex = lazy(() => import("./features/Guides").then(m => ({default: m.GuideIndex})));
 const GuideArticle = lazy(() => import("./features/Guides").then(m => ({default: m.GuideArticle})));
-const PyqPublic = lazy(() => import("./features/PyqPublic"));
 const DeleteAccount = lazy(() => import("./features/DeleteAccount"));
 const SectionPreview = lazy(() => import('./features/SectionPreview'));
 const SeriesPage = lazy(() => import('./features/SeriesPage'));
+/** An old series address (JeeLive's OLD_SERIES_SLUG path or the series id): students go to the same page on the home series path. */
+function OldSeries({from = '/series/' + OLD_SERIES_SLUG}) {
+  const loc = useLocation();
+  return <Navigate to={SERIES_PATH + loc.pathname.slice(from.length) + loc.search} replace />;
+}
+
 function Protected({ children, staff = false }) {
   const { user, checking } = useAuth();
   const loc = useLocation();
@@ -161,12 +170,17 @@ function NotFound() {
   return <div className="container page" data-testid="not-found-page"><h1 className="sr-only">Page not found</h1><Empty title="This page isn’t here" action={<div className="not-found-links">
     <Button asChild className="btn btn-primary"><a href="/exams" data-testid="not-found-exams">Explore exams</a></Button>
     <Button asChild variant="outline"><a href="/" data-testid="not-found-home">Home</a></Button>
-    <Button asChild variant="outline"><a href="/jee-main/free-mock-tests" data-testid="not-found-free-mocks">Free JEE Main mocks</a></Button></div>}>
+    <Button asChild variant="outline"><a href="/neet-ug/free-mock-tests" data-testid="not-found-free-mocks">Free NEET UG mocks</a></Button></div>}>
     Use Explore exams to find an available practice set.
   </Empty></div>;
 }
-const SEO_PATHS = ['/about', '/how-we-check', '/jee-main/2027', '/jee-main/free-mock-tests', '/jee-main/pyq', '/jee-main/chapter-wise/physics',
-  '/jee-main/chapter-wise/chemistry', '/jee-main/chapter-wise/mathematics', '/bitsat/free-mock-tests'];
+const SEO_PATHS = ['/about', '/how-we-check', '/neet-ug/2027', '/neet-ug/free-mock-tests', '/neet-ug/pyq', '/neet-ug/chapter-wise/physics',
+  '/neet-ug/chapter-wise/chemistry', '/neet-ug/chapter-wise/botany', '/neet-ug/chapter-wise/zoology'];
+// Phase 31: JeeLive's public pages are not NeetLive pages: each old address goes to its NEET page (never a broken JEE page).
+const OLD_SEO = {'/jee-main/2027': '/neet-ug/2027', '/jee-main/free-mock-tests': '/neet-ug/free-mock-tests', '/jee-main/pyq': '/neet-ug/pyq',
+  '/jee-main/chapter-wise/physics': '/neet-ug/chapter-wise/physics', '/jee-main/chapter-wise/chemistry': '/neet-ug/chapter-wise/chemistry',
+  '/jee-main/chapter-wise/mathematics': '/neet-ug/2027', '/bitsat/free-mock-tests': '/neet-ug/free-mock-tests', '/jee-main/pyq/:paper': '/neet-ug/pyq',
+  '/jee-main/pyq/:paper/:q': '/neet-ug/pyq'};
 function Shell() {
   const loc = useLocation();
   const { user } = useAuth();
@@ -194,15 +208,21 @@ function Shell() {
           <AppFirstGate>
           <Routes>
             <Route path="/" element={<Landing />} />
-            <Route path="/series/all-india-jee" element={<LiveSeries />} />
-            <Route path="/series/all-india-jee/analysis" element={<Protected><SeriesAnalysis /></Protected>} />
-            <Route path="/series/all-india-jee/analysis/:attemptId" element={<Protected><SeriesAnalysis /></Protected>} />
+            <Route path={SERIES_PATH} element={<LiveSeries />} />
+            <Route path={SERIES_PATH + '/analysis'} element={<Protected><SeriesAnalysis /></Protected>} />
+            <Route path={SERIES_PATH + '/analysis/:attemptId'} element={<Protected><SeriesAnalysis /></Protected>} />
+            {SERIES.slug !== OLD_SERIES_SLUG && <Route path={'/series/' + OLD_SERIES_SLUG + '/*'} element={<OldSeries />} />}
+            {SERIES.slug !== OLD_SERIES_SLUG && <Route path={'/series/' + OLD_SERIES_SLUG} element={<OldSeries />} />}
+            <Route path={'/series/' + SERIES.id} element={<OldSeries from={'/series/' + SERIES.id} />} />
             <Route path="/series/:seriesId" element={<SeriesPage />} />
             <Route path="/exams" element={<Exams />} />
             <Route path="/preview/s/:token" element={<SectionPreview />} />
             <Route path="/exams/:examSlug" element={<Protected><ExamHub /></Protected>} />
+            {RETIRED_EXAMS.flatMap(slug=>[`/exams/${slug}`,`/exams/${slug}/:rest`,`/exams/${slug}/*`]).map(path=><Route key={path} path={path} element={<Navigate to={'/exams/'+HOME_EXAM} replace />} />)}
+            {!RETIRED_EXAMS.includes('jee-main')&&<>
             <Route path="/exams/jee-main/pyq" element={<Protected><PyqCatalogue /></Protected>} />
             <Route path="/exams/jee-main/jan-2027" element={<Protected><AttemptPapers /></Protected>} />
+            </>}
             <Route path="/exams/:examSlug/mocks" element={<Protected><ExamSection kind="mocks" /></Protected>} />
             <Route path="/exams/:examSlug/chapters" element={<Protected><ExamSection kind="chapters" /></Protected>} />
             <Route path="/exams/:examSlug/results" element={<Protected><ExamHistory /></Protected>} />
@@ -217,8 +237,8 @@ function Shell() {
             <Route path="/misfire" element={<Protected><Misfire /></Protected>} />
             <Route path="/choice" element={<Protected><StudentChoice /></Protected>} />
             <Route path="/high-chance" element={<Protected><HighChance /></Protected>} />
-            <Route path="/score-200" element={<Protected><Score200Hub /></Protected>} />
-            <Route path="/score-200/:series" element={<Protected><Score200Series /></Protected>} />
+            <Route path="/score-200" element={<Protected>{PROFILE.score_ready ? <Score200Hub /> : <ComingSoon name={PROFILE.score_name} testId="score-coming-soon" body={`${PROFILE.score_name} ke papers (${PROFILE.paper} sawaal, ${PROFILE.score_max} mein se) NEET releases ke saath aayenge. Tab tak Mock Tests aur Chapter-wise se practice karo.`}/>}</Protected>} />
+            <Route path="/score-200/:series" element={<Protected>{PROFILE.score_ready ? <Score200Series /> : <ComingSoon name={PROFILE.score_name} testId="score-coming-soon" body={`${PROFILE.score_name} ke papers (${PROFILE.paper} sawaal, ${PROFILE.score_max} mein se) NEET releases ke saath aayenge. Tab tak Mock Tests aur Chapter-wise se practice karo.`}/>}</Protected>} />
             <Route path="/test-pass" element={<Protected><TestPass /></Protected>} />
             <Route path="/matched" element={<Matched />} />
             <Route path="/matched/:sid" element={<Matched />} />
@@ -282,8 +302,7 @@ function Shell() {
             {SEO_PATHS.map(p => <Route key={p} path={p} element={<SeoPage />} />)}
             <Route path="/guides" element={<GuideIndex />} />
             <Route path="/guides/:slug" element={<GuideArticle />} />
-            <Route path="/jee-main/pyq/:paper" element={<PyqPublic />} />
-            <Route path="/jee-main/pyq/:paper/:q" element={<PyqPublic />} />
+            {Object.entries(OLD_SEO).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
             <Route path="*" element={<NotFound />} />
           </Routes>
           </AppFirstGate>

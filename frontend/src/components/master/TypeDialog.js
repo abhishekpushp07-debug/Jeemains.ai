@@ -9,7 +9,7 @@ import {Field} from './MasterShared';
 import {toast} from 'sonner';
 
 const KINDS=[['pyq','PYQ','Saal ke hisaab se paper','PYQ Papers'],['mocks','Mock','Poore papers ki seedhi list','Mock Tests'],['chapters','Chapter-wise','Subject › chapter','Chapter-wise Tests'],['aits','All India Test Series','Roz ek paper, rank aur Home par apna card','All India Test Series'],['custom','Apna type','Naam aap rakhiye, jaise Revision Tests','']];
-const RULES={'jee-main':[180,4,-1],bitsat:[180,3,-1],comedk:[180,1,0]};
+const RULES={'jee-main':[180,4,-1],bitsat:[180,3,-1],comedk:[180,1,0],'neet-ug':[180,4,-1]};   // the server's EXAM_RULES
 
 function Marks({v,set}){
  return <div className="master-field-row">

@@ -166,3 +166,7 @@ async def leaderboard(bg: BackgroundTasks, q: str = Query('', max_length=20), u=
     return {'state': 'ready', 'n': n, 'title': 'All India Test Series · Poori series', 'days_counted': m['days_counted'],
             'maximum': m['maximum'], 'rows': out(top), 'around': out(around), 'found': out(found), 'query': term,
             'you': view(mine, names, ranks[mine['total']], u['id']) if mine else None, 'updated_at': m['at'], 'release_at': m.get('release_at')}
+
+
+from . import series_const as _SC  # noqa: E402
+_SC.alias(router)   # NeetLive: /api/series/all-india-neet/… beside the kept all-india-jee routes

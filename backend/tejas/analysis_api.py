@@ -116,6 +116,8 @@ async def load(a, u, bg, version='original'):
     events = (await timelines.find_one({'_id': a['id']}, {'_id': 0, 'events': 1}) or {}).get('events')
     hints = await class_stats.hints_for(a['set_id'])
     cards = await card_levels.for_questions(a, result['questions']) if lvl else None   # a label for this analysis only: nothing is written into the paper or the attempt
+    from .choice import rates
+    await rates()   # warm the owner's minutes for the analysis par (sync build)
     analysis = await run_in_threadpool(build_analysis, graded, result, stats, RULES, events, hints, klass, {'name': name}, cards, floor)
     analysis['set_id'] = a['set_id']   # the paper's tags door (/api/question-tags/<set_id>)
     if seen['count']:   # plan Phase 3: "Solution dekha" in the analysis and its PDF; a paper without it stays exactly as before
@@ -309,11 +311,12 @@ async def leaderboard(id: str, bg: BackgroundTasks, q: str = Query('', max_lengt
 
 async def stored(key, field, make):
     """The file made once for this analysis; a changed analysis drops it."""
-    hit = await cache.find_one({'_id': key, field: {'$exists': True}}, {'_id': 0, field: 1})
+    from .brand_palette import SIG  # a palette change draws the picture again
+    hit = await cache.find_one({'_id': key, field: {'$exists': True}, field + '_palette': SIG}, {'_id': 0, field: 1})
     if hit:
         return bytes(hit[field])
     data = await run_in_threadpool(make)
-    await cache.update_one({'_id': key}, {'$set': {field: Binary(data)}})
+    await cache.update_one({'_id': key}, {'$set': {field: Binary(data), field + '_palette': SIG}})
     return data
 
 

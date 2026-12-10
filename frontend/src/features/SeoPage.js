@@ -10,7 +10,7 @@ import {Crumbs} from '../components/Crumbs';
 import {Loading} from '../components/Shared';
 import {api} from '../lib/api';
 
-const HUB = '/jee-main/pyq';
+const HUB = '/neet-ug/pyq';   // the home exam's public PYQ hub (Phase 31)
 
 /** On the PYQ hub only: a paper's name links to its public page once it has one (the same rule as scripts/prerender.js linkHub). */
 function useHubLinks(p) {

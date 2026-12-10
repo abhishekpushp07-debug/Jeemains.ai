@@ -14,7 +14,7 @@ def sub(name, old, new, regex=False):
     s = re.sub(old, new, s, count=1) if regex else s.replace(old, new, 1); p.write_text(s); print('ok', name, old[:50])
 
 
-add = ' --pink-200:#F8C8DC; --pink-100:#FCE4EE; --pink-50:#FFF4F8; --danger-solid:#B0121B; --danger-on-dark:#FF7A85; --blue-on-dark:#9DB4FF; --on-light:#111827; --blue-50:#EEF3FF; --blue-100:#DCE6FF;'
+add = ' --pink-200:#F8C8DC; --pink-100:#FCE4EE; --pink-50:#FFF4F8; --soft-200:#F8C8DC; --soft-100:#FCE4EE; --soft-50:#FFF4F8; --danger-solid:#B0121B; --danger-on-dark:#FF7A85; --blue-on-dark:#9DB4FF; --on-light:#111827; --blue-50:#EEF3FF; --blue-100:#DCE6FF;'
 sub('app-theme.css', ' --pink-ink:#A3164F; --medal-gold:#FBBF24;', ' --pink-ink:#A3164F;' + add + ' --medal-gold:#FBBF24;')
 sub('app-theme.css', ' --pink-ink:#F8C8DC; --medal-gold:#FBBF24;', ' --pink-ink:#F8C8DC;' + add + ' --medal-gold:#FBBF24;')
 sub('app-theme.css', '.header-nav a.is-active { background:var(--ink); color:var(--page); box-shadow:0 8px 18px -10px rgb(0 0 0 / .55); }',
@@ -55,3 +55,4 @@ sub('guides.css', r'(\.gd-draft \{ border:1\.5px dashed )var\(--chip-draft-soft\
 p = S / 'mission.css'; s = p.read_text()
 if 'div > span { min-width: 0; }' not in s:
     s = s.replace('no orphan */', 'no orphan */\n.ms-chips:not(:has(> div:nth-child(4))) div > span { min-width: 0; }\n.ms-chips:not(:has(> div:nth-child(4))) b { white-space: normal; overflow-wrap: anywhere; }', 1); p.write_text(s); print('ok mission wrap')
+sub('analysis2.css', r'(:root\.dark:not\(\.exam-light\) \{[^}]*?)--a-info:var\(--blue\); --a-mute:#94A5C3; --a-brand:var\(--blue\);', r'\1--a-info:var(--blue-on-dark); --a-mute:#94A5C3; --a-brand:var(--brand-text);')

@@ -37,6 +37,7 @@ def guide():
             v = re.search(r'#[0-9A-Fa-f]{6}', c[1]).group(0).upper()
             for t in ROLES[c[0]]:
                 out[t] = hsl(v) if t.startswith('@') else v
+    out.update({t: '#A9E0D9' for t in ROLES['Brand text, active tab text']})  # owner change 9 Dec (Phase 16.1): dark brand text = Teal 200
     return {**out, **BUTTON}
 
 
@@ -68,7 +69,7 @@ def main():
     diffs = [(t, tok(d, t), v) for t, v in want.items() if T['norm'](tok(d, t)) != T['norm'](v)]
     idiffs = [(t, cur['index_dark'].get(t), want['@' + t]) for t in INDEX_DARK if '@' + t in want and T['norm'](cur['index_dark'].get(t, '')) != T['norm'](want['@' + t])]
     kept = [t for t in before['dark'] if T['KEEP'].match(t) and d.get(t) != before['dark'][t]]
-    light = [t for t in set(before['light']) | set(cur['light']) if before['light'].get(t) != cur['light'].get(t)]
+    light = [t for t in set(before['light']) | set(cur['light']) if before['light'].get(t) != cur['light'].get(t) and t not in ('--accent', '--line', '--brand-line', '--surface-alt', '--brand-soft')]  # owner change 16.1 allowed
     names = sorted(set(before['dark']) - set(d))
     pairs = [(t, s, 4.5) for t in ('--ink', '--text', '--text-muted', '--brand-text', '--focus-ring', '--ui-blue', '--danger', '--ui-green', '--warning', '--success', '--review')
              for s in ('--page', '--surface-card', '--card-alt')]

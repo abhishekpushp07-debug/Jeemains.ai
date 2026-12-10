@@ -8,7 +8,7 @@ export default function Info() {
     <div className="container page reading-page">
       <Crumbs crumbs={[["Home", "/"], [accessibility ? "Accessibility" : "Privacy", null]]} />
       <PageTitle
-        eyebrow="THE JEELIVE.AI STANDARD"
+        eyebrow="THE NeetLive.ai STANDARD"
         title={
           accessibility
             ? "Accessibility: a place for different ways of learning."
@@ -24,15 +24,15 @@ export default function Info() {
         <article className="card reading-content">
           <h2>Reading and interaction</h2>
           <p>
-            JEELIVE.AI supports keyboard navigation, visible focus, labelled inputs,
+            NEETLIVE.AI supports keyboard navigation, visible focus, labelled inputs,
             touch-friendly controls and meaningful status labels—not colour
             alone. The interface respects reduced motion. Mobile is a compact
             practice adaptation, not a claim of faithful official exam
             simulation.
           </p>
-          <h2>Mathematics and diagrams</h2>
+          <h2>Formulas and diagrams</h2>
           <p>
-            Reviewed text can include accessible KaTeX mathematics. Complex
+            Reviewed text can include accessible KaTeX formulas. Complex
             source notation and diagrams remain high-resolution images with
             zoom. Publication requires reviewed text equivalents for
             source-image questions and solutions; automated extraction is never

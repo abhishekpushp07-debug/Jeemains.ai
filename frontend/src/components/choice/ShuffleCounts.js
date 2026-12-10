@@ -7,7 +7,8 @@ import {Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle} from '.
 import {MARKS,NONE,SHORT,SUBJECTS,chosenChapters,fixedOf,hasMore,makePaper,minutesFor,setFixed,shareTotal,splitMinutes,timeLabel,toggleMore,totalOf,uuid} from '../../lib/choice';
 import {Makeup,StepBar,subjectKey} from './ChoiceParts';
 
-const QUICK=[15,30,45,60,75],TINY={Physics:'Phy',Chemistry:'Chem',Mathematics:'Maths'};
+import {SUBJECT_ORDER,QUICK_COUNTS,TINY as TINY_NAMES} from '../../lib/examProfile';
+const QUICK=QUICK_COUNTS,TINY=TINY_NAMES;
 
 function Stepper({value,least,most,onChange,testId,label}){
  const btn=d=><button type="button" key={d} disabled={d<0?value<=least:value>=most} onClick={()=>onChange(Math.max(least,Math.min(most,value+d)))}
@@ -52,7 +53,7 @@ function Review({open,setOpen,bank,body,marked,pinned,onMade}){
   catch(e){setError(e.message||'Paper ban nahi paaya. Dobara try karo.');setBusy(false);}
  }
  return <Dialog open={open} onOpenChange={v=>{if(!busy)setOpen(v);}}><DialogContent className="ch-dialog" data-testid="choice-shuffle-sheet">
-  <DialogHeader><DialogTitle>Aapka paper</DialogTitle><DialogDescription>Sawaal aapke chune chapters se random aayenge. Paper Physics, Chemistry, Maths ke order mein banega.</DialogDescription></DialogHeader>
+  <DialogHeader><DialogTitle>Aapka paper</DialogTitle><DialogDescription>Sawaal aapke chune chapters se random aayenge. Paper {SUBJECT_ORDER} ke order mein banega.</DialogDescription></DialogHeader>
   <Makeup testId="choice-shuffle-makeup" counts={body.counts} bank={bank}/>
   <p className="ch-muted" data-testid="choice-shuffle-rule">Poore {totalOf(body.counts)*MARKS.correct} marks. Sahi jawab +{MARKS.correct}, galat {MARKS.wrong}, chhoda hua 0.{pinned?` ${pinned} chapter${pinned===1?'':'s'} ki pakki ginti: unse theek utne hi sawaal.`:''}{marked?` ${marked} chapter${marked===1?'':'s'} "Zyada ×2": unke har sawaal ka chance doguna. Ginti pakki nahi hoti.`:''}</p>
   {error&&<p className="ch-error" role="alert" data-testid="choice-shuffle-error">{error}</p>}

@@ -10,10 +10,13 @@ from pydantic import BaseModel, ConfigDict, Field
 from .auth import current, owner
 from .canonical import database_now
 from .db import audit, db, now, sets
+from .exam_site import SITE
 
 router = APIRouter(prefix='/api', tags=['Attempt papers'])
 ATTEMPTS = {'jee-main:jan-2027': {'exam': 'jee-main', 'slug': 'jan-2027', 'name': '2027 Jan Attempt', 'year': 2027,
-                                  'description': 'Real JEE Main 2027 January papers, shift by shift.'}}
+                                  'description': 'Real JEE Main 2027 January papers, shift by shift.'},
+            'neet-ug:neet-2027': {'exam': 'neet-ug', 'slug': 'neet-2027', 'name': 'NEET 2027 paper', 'year': 2027,
+                                  'description': 'The real NEET UG 2027 paper.'}}
 BY_SLUG = {a['slug']: sid for sid, a in ATTEMPTS.items()}
 ORIGIN = {'memory': 'Memory-based', 'nta': 'NTA'}
 drafts = db.tejas_attempt_drafts
@@ -35,12 +38,12 @@ class PaperInput(Payload):
 
 def paper_name(p):
     d = Date.fromisoformat(p['date'])
-    return f"{d.day} {d.strftime('%b')} {d.year} · Shift {p['shift']} · {ORIGIN[p['origin']]}"
+    return f"{d.day} {d.strftime('%b')} {d.year} · " + (f"Shift {p['shift']} · " if SITE['shifts'] else '') + ORIGIN[p['origin']]
 
 
 def checked(section_id, p):
     if not p:
-        raise HTTPException(422, 'Paper ki tareekh, shift aur kism (Memory-based / NTA) chuniye.')
+        raise HTTPException(422, 'Paper ki tareekh, shift aur kism (Memory-based / NTA) chuniye.' if SITE['shifts'] else 'Paper ki tareekh aur kism (Memory-based / NTA) chuniye.')
     try:
         d = Date.fromisoformat(p['date'])
     except ValueError:
@@ -74,11 +77,13 @@ def written_fields(section, body):
     return {'test_kind': 'pyq', 'master_pyq': True, 'full_length': True, 'pyq_year': ATTEMPTS[section['id']]['year'], **set_fields(p), 'title': paper_name(p)}
 
 
-async def seed():
+async def seed(exams=None):
     from pymongo.errors import DuplicateKeyError
 
     from .structure import sections
     for sid, a in ATTEMPTS.items():
+        if exams is not None and a['exam'] not in exams:
+            continue   # an exam this site does not seed gets no attempt section
         if await sections.find_one({'_id': sid}, {'_id': 1}):
             continue
         last = await sections.find_one({'exam_slug': a['exam']}, {'_id': 0, 'order': 1}, sort=[('order', -1)])

@@ -2,20 +2,30 @@
 import React,{useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {ChevronRight,Lock} from 'lucide-react';
+import {token} from '../../lib/colours';
+import {PROFILE} from '../../lib/examProfile';
 
-export const LOOK={
+const JEE_LOOK={
  bloodline:{name:'Bloodline',tag:'Push to 160',target:'160+',correct:'40+',why:'Lock in the scoring questions.',
-  text:'For students who want the questions that score: easier-to-crack question types and the concepts JEE repeats again and again. Every mock is precisely designed to get you at least 40 correct.'},
+  text:'For students who want the questions that score: easier-to-crack question types and the concepts the exam repeats again and again. Every mock is precisely designed to get you at least 40 correct.'},
  wingfire:{name:'WingFire',tag:'Fly to 200',target:'200+',correct:'50+',why:'Only the questions that matter.',
   text:'High-frequency questions, picked with precision for a 200+ score. Every mock is precisely designed to get you at least 50 correct.'},
 };
+const NEET_LOOK={
+ bloodline:{name:'Bloodline',tag:'Push to 520',target:'520+',correct:'130+',why:'Lock in the scoring questions.',
+  text:'For students who want the questions that score: easier-to-crack question types and the concepts NEET repeats again and again. Every mock is precisely designed to get you at least 130 correct.'},
+ wingfire:{name:'WingFire',tag:'Fly to 650',target:'650+',correct:'163+',why:'Only the questions that matter.',
+  text:'High-frequency questions, picked with precision for a 650+ score. Every mock is precisely designed to get you at least 163 correct.'},
+};
+export const LOOK=PROFILE.key==='JEE Main'?JEE_LOOK:NEET_LOOK;
+export const PAPER_LINE=`${PROFILE.paper} Qs · 3 hrs`;
 
 const BloodArt=()=><svg className="s2-art" viewBox="0 0 390 290" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
  <defs><linearGradient id="s2b1" x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#fff" stopOpacity=".45"/></linearGradient></defs>
  <path d="M228 0 L390 250" stroke="#fff" strokeOpacity=".18" strokeWidth="26"/><path d="M390 10 L250 290" stroke="#fff" strokeOpacity=".12" strokeWidth="18"/>
  <path d="M40 290 C140 230 250 170 390 120" stroke="url(#s2b1)" strokeWidth="46" fill="none" strokeOpacity=".5"/>
  <path d="M90 290 C190 245 280 200 390 175" stroke="url(#s2b1)" strokeWidth="22" fill="none" strokeOpacity=".7"/>
- <polyline points="120,236 232,236 244,204 257,262 270,188 283,236 390,236" fill="none" stroke="#ff2b47" strokeWidth="2.2"/>
+ <polyline points="120,236 232,236 244,204 257,262 270,188 283,236 390,236" fill="none" stroke={token('--blue-on-dark')} strokeWidth="2.2"/>
 </svg>;
 
 // WingFire, as the app draws it: a fan of slim gold blades opening up-left from one point low on the right, and a wide cream
@@ -60,7 +70,7 @@ export const WhyBox=({look,testId})=><div className="s2-shape" data-testid={test
 
 export const Stats=({done,best,look})=><div className="s2-stats" data-testid="s2-stats">
  <div><strong data-testid="s2-stat-done">{done}/24</strong><span>Done</span></div>
- <div><strong data-testid="s2-stat-best">{best==null?'—':`${best}/300`}</strong><span>Best</span></div>
+ <div><strong data-testid="s2-stat-best">{best==null?'—':`${best}/${PROFILE.score_max}`}</strong><span>Best</span></div>
  <div><strong>{look.target}</strong><span>Target</span></div>
 </div>;
 
@@ -85,7 +95,7 @@ export function MockAction({m,st,offset,back,testId}){
  const a=m.mine;
  if(st==='resume')return <><Link className="s2-btn ghost" to={'/attempts/'+a.attempt_id} data-testid={testId+'-resume'}>Resume</Link><Left deadline={a.deadline} offset={offset}/></>;
  if(st==='result')return <Link to={'/results/'+a.attempt_id} data-testid={testId+'-result'}>
-  {a.best!=null&&<span className="s2-score">{a.best}<em>/300</em></span>}<span className="s2-res">RESULT<ChevronRight size={13}/></span></Link>;
+  {a.best!=null&&<span className="s2-score">{a.best}<em>/{PROFILE.score_max}</em></span>}<span className="s2-res">RESULT<ChevronRight size={13}/></span></Link>;
  return <Link className="s2-btn" to={'/sets/'+m.paper_id} state={{returnTo:back}} data-testid={testId+'-start'}>Start</Link>;
 }
 

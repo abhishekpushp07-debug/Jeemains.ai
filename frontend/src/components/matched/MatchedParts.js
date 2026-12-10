@@ -3,6 +3,7 @@ import React from 'react';
 import {Link} from 'react-router-dom';
 import {MathText} from '../QuestionContent';
 import {SUBJECT_SHORT,shiftName} from '../../lib/matched';
+import {PROFILE} from '../../lib/examProfile';
 
 export function Pics({list,testId}){
  if(!list?.length)return null;
@@ -39,7 +40,7 @@ export function Sections({counts,testId}){
 
 export function ShiftCard({s}){
  return <Link to={'/matched/'+s.id} className="ch-card mx-card" data-testid={'matched-shift-card-'+s.id}>
-  <span className="mx-card-kicker">JEE MAIN {s.id.slice(0,4)}</span><b>{shiftName(s.id)}</b>
+  <span className="mx-card-kicker">{PROFILE.key.toUpperCase()} {s.id.slice(0,4)}</span><b>{shiftName(s.id)}</b>
   <Origin origin={s.origin} testId={'matched-shift-origin-'+s.id}/>
   <span className="mx-big" data-testid={'matched-shift-count-'+s.id}>{s.matched}{s.asked>=s.matched?<small> of {s.asked} matched</small>:<small> matched</small>}</span>
   <Subjects counts={s.subjects} testId={'matched-shift-subjects-'+s.id}/>

@@ -1,0 +1,43 @@
+{
+  "summary": "Iteration 385, Phase 30 (JRN-246..252, the series constant). I ran every check myself on throw-away tejas_isolated_* DBs, one at a time through /root/p2/solo.sh. Each of my DBs printed 'dropped'. Suites: series_neet_iso30 33/33, master_jee_series_iso181 17/17 (JEE MACHINE mode, fixed clock), library_aits_iso180 125/125, series_board_iso272 22/22, neet180_iso23 39/39. Routes are 492/534 (485/527 + 7 /api/series/all-india-neet* aliases), and the old /api/series/all-india-jee routes are still there. The ledger (ledger_p30.py) has 42 rows and 0 open. The CHANGELOG line and the APP_CONTRACT_NOTES entry (memory/neetlive) are both there. On the public preview, GET /api/series/all-india-neet returns id all-india-neet-2026-27, coming_soon true, placeholder_dates true and set_id null on all 50 slots. Without a login, the series APIs return 401. Playwright on the preview and on the NEET bridge, at 390 and 1440: /series/all-india-jee, /analysis, /analysis/:id?x=1, ?ref=ab and /series/all-india-neet-2026-27 each redirect (replace) to their /series/all-india-neet version, keeping the query. /exams/neet-ug/aits opens the hub. /exams/neet-ug/neet-2027 shows the calm attempt-coming-soon text. The hub title is 'All India NEET Test Series' and the calm 'Series coming soon' shows. The Home card reads 'COMING SOON · Dates jald · Series coming soon'. No sideways scroll and no page errors. Master › NEET UG › All India Test Series shows the path line 'Website aur App: Home › NEET UG › All India NEET Test Series' and series-placeholder-note. As owner on the bridge: PUT {shown:true} returns 200, and a date edit returns 409 (by design). As a student, history/streak/my-days/insights/leaderboard all return 200 on the NEET path with no JEE words. CORS uses an explicit origin with credentials; an unknown origin gets no ACAO header. Problems found: (1) the hub's 'How the series works' explainer still says the JEE paper size; (2) once the owner sets the series Live, students see the placeholder dates with no 'to be confirmed' mark; (3) series_dates_iso187 fails 10/47 because it depends on today's date; (4) small wording and layout issues, listed below.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "tests/series_dates_iso187.py (JeeLive MACHINE mode)", "issue": "37/47 pass, 10 fail. The suite assumes days 2026-12-03/10 are still in the future. Today (10 Dec 2026) is JEE day 2, so the real clock now returns 409 'A day that has opened cannot be changed', the early-slot checks fail, and the migration counts are off (moved 1 vs 2). It is the same class of problem as the known test_iter105/106 baselines, but it was not in the main agent's guard list. It needs the fixed-clock treatment that master_jee_series_iso181 got."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "components/SeriesExplainer.js line 12 (dialog opened by series-about on the NEET hub)", "issue": "The series-modal-rules list says 'One owner-uploaded full mock each day. 75 questions · 300 marks · 180 minutes.' That is the JEE paper on a NEET series screen. It should come from PROFILE (180 questions · 720 marks). Students see it both while hidden and while Live, at 390 and 1440.", "selector": "[data-testid=series-modal-rules]", "priority": "MEDIUM"},
+      {"component": "features/LiveSeries.js line 21 SlotCard (EarlyPapers, owner early view)", "issue": "The status text is hard-coded as '75 questions · 180 minutes · +4 / −1'. That is JEE wording on a series screen. It should use PROFILE.paper.", "selector": "[data-testid^=series-day-status-]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Owner sets the series Live while the dates are still placeholders (site.json placeholder:true)", "issue": "Once shown:true is set, coming_soon becomes false. The Home card then shows 'STARTS 1 FEB', '1 Feb – 22 Mar · one mock a day' and 'Opens 1 Feb', and the hub shows the day dates. None of these carry a 'dates to be confirmed' mark, even though the API still returns placeholder_dates:true. On the student side, no frontend code reads placeholder_dates; only Master SeriesDays does. So placeholder dates are shown to students as real as soon as the owner sets Live. Suggestion: while placeholder_dates is true, add a 'dates to be confirmed' suffix on student surfaces, or warn the owner in the Live toggle.", "affected_selectors": ["[data-testid=series-feature-status]", "[data-testid=series-feature-cta]", "[data-testid^=series-day-date-]"]},
+      {"flow": "Explainer while hidden", "issue": "The hub says 'Dates confirm hote hi yahan dikhengi', but the explainer on the same page shows '1 Feb – 22 Mar 2027 (dates to be confirmed)'. The date is marked, but this conflicts with the coming-soon copy. Consider hiding JEE_SERIES_DATES in the explainer while coming_soon is true.", "affected_selectors": ["[data-testid=series-modal-description]"]}
+    ],
+    "design_issues": [
+      {"screen": "Series hub coming-soon card", "issues": ["The 'Series coming soon' h2 has very tight letter-spacing and reads almost as one word at both widths. Loosen the tracking."]},
+      {"screen": "Hub header nav and guest Home (outside Phase 30 scope, noted for Phase 31)", "issues": ["At 1440 the header nav on the series hub shows 'JEE Main 2027' and 'BITSAT'.", "The guest '/' page below the series card shows 'Free JEE Main mock tests.', the cards 'JEE MAIN' / 'SCORE 200' / '2027 JEE MAIN', and the 'JEE Guides' footer link."]}
+    ]
+  },
+  "test_report_links": ["/app/scripts/neetlive/t1_p30_walk.py", "/app/backend/tests/series_neet_iso30.py", "/app/backend/tests/master_jee_series_iso181.py", "/app/scripts/neetlive/p30_walk.py"],
+  "action_items": [
+    "SeriesExplainer.js: replace '75 questions · 300 marks · 180 minutes' with PROFILE-driven values (NEET 180 · 720 · 180 min). Add a guard in series_neet_iso30 that greps for it.",
+    "LiveSeries.js SlotCard: replace the hard-coded '75 questions' with PROFILE.paper.",
+    "Decide how placeholder dates behave once the owner sets Live: add a 'dates to be confirmed' mark on the student Home card, hub and day cards while placeholder_dates is true, or block/warn on Live. Also hide the dates in the explainer while coming_soon is true.",
+    "Give series_dates_iso187 a fixed clock (like master_jee_series_iso181) and add it to the guard list. It currently fails 10/47 on the real date.",
+    "Optional: loosen the letter-spacing on the series-coming-soon h2."
+  ],
+  "critical_code_review_comments": [
+    "lib/exams.js spreads SITE.series over JEE_SERIES_CFG. If a future site's series block leaves out dates/start/start_short/dates_short, the JEE dates ('9 Dec 2026 …') leak silently. Consider having non-JEE sites fail fast or default to empty strings.",
+    "p30_walk's 'old_api_calls' filter also counts page navigations to /series/all-india-jee (document requests), not only /api calls. It is harmless, but the list is not empty, so it reads like an API leak. Filter it to '/api/'.",
+    "seo/pages.json still links '/series/all-india-jee' with JEE copy. It is explained in LEDGER_P30 as JeeLive-only SEO. On NeetLive, the hub and '/' head tags are correct NEET ones, with no all-india-jee links in the DOM."
+  ],
+  "updated_files": ["/app/scripts/neetlive/t1_p30_walk.py (new, TEST-only walk tool)"],
+  "success_rate": {"backend": "100% of Phase 30 suites (236/236 across 5 suites); series_dates_iso187 37/47 (date-dependent)", "frontend": "~90% (all redirects, coming-soon, path line and APIs pass; explainer JEE wording fails; placeholder-date marking missing once Live)"},
+  "seed_data_creation": "None on the main DB. The bridge DB tejas_isolated_book170_d27ec1fe (owner set Live there) and the suite DBs were all dropped. There are 7 leftover tejas_isolated_* DBs from other runs (book170_47d55330, 6256ad7b, ce194cb8, dc88e2d4, ee31fa4d, f31b251c, window177_b46569). They are not mine and I did not touch them.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "test_credentials": "The bridge makes its own TEST owner and phone students (bridge.json). No real accounts were used.",
+  "context_for_next_testing_agent": "Run the walk with: cd /app/backend && bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh scripts/neetlive/p30_walk.py scripts/neetlive/t1_p30_walk.py. t1_p30_walk checks the explainer rules text, sets the series Live as owner (PUT shown:true), then repeats the student view. After the fix, expect the explainer to show no '75 questions' and the student live view to mark the dates as placeholder. Server date is 10 Dec 2026, inside the JEE window, so JEE-date suites without a fixed clock fail."
+}

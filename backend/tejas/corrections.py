@@ -77,6 +77,8 @@ async def with_grade(a, version=None):
 async def run_regrade(job):
     require_capability(Capability.REGRADE)
     s = job["payload"]["set_snapshot"]
+    from .scoring import check_policies
+    check_policies(s["questions"])   # before any version is written: an unknown policy writes nothing
     latest = {q["id"]: q for q in s["questions"]}
     created = skipped = 0
     from .jobs import require_lease

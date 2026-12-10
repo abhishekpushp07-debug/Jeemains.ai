@@ -4,7 +4,7 @@ import { API } from './api';
 const VID = 'jl.vid', SRC = 'jl.src';
 const WORD = /^[A-Za-z0-9 ._+-]{1,80}$/;
 const PAGES = [[/^\/$/, 'landing'], [/^\/home/, 'home'], [/^\/rank/, 'rank'], [/^\/mission/, 'mission'],
-  [/^\/series\/all-india-jee\/analysis/, 'aits_analysis'], [/^\/series/, 'aits'], [/^\/my-tests/, 'my_tests'], [/^\/misfire/, 'misfire'],
+  [/^\/series\/all-india-[a-z]+\/analysis/, 'aits_analysis'], [/^\/series/, 'aits'], [/^\/my-tests/, 'my_tests'], [/^\/misfire/, 'misfire'],
   [/^\/results\//, 'result'], [/^\/attempts\//, 'test'], [/^\/sets\//, 'paper'], [/^\/exams\/jee-main\/pyq/, 'pyq'], [/^\/exams/, 'exams'],
   [/^\/competitions/, 'competitions'], [/^\/book-series/, 'books'], [/^\/profile/, 'profile'], [/^\/signup/, 'signup'], [/^\/login/, 'login']];
 

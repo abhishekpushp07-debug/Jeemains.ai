@@ -2,8 +2,10 @@ import React, { useMemo } from 'react';
 import { Trophy, Users, TrendingUp, Award, Sparkles, CheckCircle2, AlertTriangle, Info } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell, PieChart, Pie, Legend, CartesianGrid } from 'recharts';
 import { deepInsights } from '../../lib/deepInsights';
+import { token } from '../../lib/colours';
+import {PCT_WORDS} from '../../lib/examProfile';
 
-const C = { brand: 'var(--blue)', soft: '#9B7380', gold: 'var(--warning)', good: 'var(--success)', bad: 'var(--danger)', mute: '#9292A5' };
+const C = { brand: token('--blue'), soft: token('--brand-line'), gold: token('--warning'), good: token('--success'), bad: token('--danger'), mute: token('--text-muted') };
 
 const Stat = ({ icon: Icon, label, value, sub, testId }) => <div className="peer-stat" data-testid={testId}><Icon size={18} /><span>{label}</span><strong>{value}</strong>{sub && <small>{sub}</small>}</div>;
 
@@ -11,7 +13,7 @@ const RankStrip = ({ c, score }) => {
   if (!c || c.state !== 'available') return <p className="import-fineprint" data-testid="peer-preparing">{c?.reason || 'Preparing live comparison with other students…'}</p>;
   return <div className="peer-stats" data-testid="peer-rank-strip">
     <Stat icon={Trophy} label="App cohort rank" value={`#${c.rank}`} sub={`of ${c.sample_size} profiles · not national rank`} testId="peer-rank" />
-    <Stat icon={TrendingUp} label="App percentile" value={c.percentile} sub="within this platform cohort only" testId="peer-percentile" />
+    {PCT_WORDS && <Stat icon={TrendingUp} label="App percentile" value={c.percentile} sub="within this platform cohort only" testId="peer-percentile" />}
     <Stat icon={Users} label="Average score" value={c.average ?? '—'} sub={`median ${c.median ?? '—'}`} testId="peer-average" />
     <Stat icon={Award} label="Top score" value={c.top ?? '—'} sub={`you: ${score}`} testId="peer-top" />
   </div>;
@@ -24,7 +26,7 @@ const Distribution = ({ c, score }) => {
     <ResponsiveContainer width="100%" height={220}><BarChart data={c.distribution} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
       <CartesianGrid vertical={false} stroke="var(--line)" /><XAxis dataKey="label" tick={{ fontSize: 10 }} interval={0} angle={-30} textAnchor="end" height={48} /><YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
       <Tooltip formatter={(v) => [v, 'students']} /><Bar dataKey="count" radius={[4, 4, 0, 0]}>{c.distribution.map((_, i) => <Cell key={i} fill={i === mine ? C.brand : C.soft} />)}</Bar>
-    </BarChart></ResponsiveContainer><p className="import-fineprint" data-testid="distribution-colour-legend">Red bar = your score band.</p></div>;
+    </BarChart></ResponsiveContainer><p className="import-fineprint" data-testid="distribution-colour-legend">Blue bar = your score band.</p></div>;
 };
 
 const Sections = ({ s, c }) => {

@@ -11,6 +11,8 @@ import {fmtIST} from '../../../components/master/MasterShared';
 import {HomeRow,TagsRow} from './LevelRows';
 import {ClassLevels} from './ClassLevels';
 import '../../../choice.css';
+import {HOME_EXAM} from '../../../lib/exams';
+import {SyllabusCard} from './SyllabusCard';
 
 const n=v=>(v||0).toLocaleString('en-IN');
 const NAME={aits:'AITS (All India)',chapters:'Chapter-wise',tags:'Tags students ko',high_chance:'High chance'};
@@ -25,7 +27,7 @@ function File({f,label,id}){
 }
 
 function Strip({s}){
- const jod=s.jod,page=jod.section?`/super-admin/exam/jee-main/${jod.section}`:'/super-admin';
+ const jod=s.jod,page=jod.section?`/super-admin/exam/${HOME_EXAM}/${jod.section}`:'/super-admin';
  return <section className="lt-strip" data-testid="level-strip">
   <div><h3><Clock size={13} aria-hidden="true"/>Excel kab laga</h3>
    <p data-testid="level-excel-cards"><b>{n(s.excel.cards)}</b> cards</p><File f={s.excel.a} label="Source A" id="a"/><File f={s.excel.b} label="Source B" id="b"/>
@@ -49,20 +51,21 @@ function Log({rows}){
 export default function LevelAurTags(){
  usePageTitle('Level aur Tags');
  const [d,setD]=useState(null),[error,setError]=useState(''),[saving,setSaving]=useState('');
- const load=useCallback(()=>api('/admin/levels/jee-main').then(x=>{setD(x);setError('');}).catch(e=>setError(e.message)),[]);
+ const load=useCallback(()=>api(`/admin/levels/${HOME_EXAM}`).then(x=>{setD(x);setError('');}).catch(e=>setError(e.message)),[]);
  useEffect(()=>{load();},[load]);
  const flip=(home,on)=>{setSaving(home);
-  put('/admin/levels/jee-main/switch',{home,on,expected_revision:d.revision}).then(x=>{setD(x);toast.success(home==='tags'?(on?'Tags students ko: On. AITS (result ke baad) aur chapter-wise ke tag ab dikhenge.':'Tags students ko: Off. Ab koi tag nahi jata.'):home==='high_chance'?(on?'High chance: On. Analysis mein level ab tags sheet ke score se dikhega.':'High chance: Off. Analysis pehle jaisa.'):on?`${NAME[home]}: On. Analysis mein level ab card se dikhega.`:`${NAME[home]}: Off. Analysis pehle jaisa.`);})
+  put(`/admin/levels/${HOME_EXAM}/switch`,{home,on,expected_revision:d.revision}).then(x=>{setD(x);toast.success(home==='tags'?(on?'Tags students ko: On. AITS (result ke baad) aur chapter-wise ke tag ab dikhenge.':'Tags students ko: Off. Ab koi tag nahi jata.'):home==='high_chance'?(on?'High chance: On. Analysis mein level ab tags sheet ke score se dikhega.':'High chance: Off. Analysis pehle jaisa.'):on?`${NAME[home]}: On. Analysis mein level ab card se dikhega.`:`${NAME[home]}: Off. Analysis pehle jaisa.`);})
    .catch(e=>{toast.error(e.message,{duration:10000});load();}).finally(()=>setSaving(''));};
  if(!d)return <div className="lt-page" data-testid="level-page"><ErrorBox error={error} retry={load}/>{!error&&<p className="ch-muted"><Loader2 size={15} className="spin"/>Loading…</p>}</div>;
  return <div className="lt-page" data-testid="level-page">
-  <header className="lt-head"><span className="ch-kicker dark">JEE MAIN</span><h1>Level aur Tags</h1>
+  <header className="lt-head"><span className="ch-kicker dark">{d.exam?.name?.toUpperCase()}</span><h1>Level aur Tags</h1>
    <p>Har sawaal ka level uske "ghar" se aata hai. Switch On karne par us ghar ke analysis mein level sawaal ke card se dikhta hai: Easy, Medium, Hard, Extremely hard. Score, rank, paper aur attempt kabhi nahi badalte; Off karte hi analysis pehle jaisa ho jata hai.</p></header>
   <Legend lv={d.levels}/>
   <Strip s={d.strip}/>
   <ErrorBox error={error}/>
   <ul className="lt-rows" data-testid="level-rows">{d.homes.map(h=><HomeRow key={h.key} h={h} saving={saving} flip={flip}/>)}</ul>
   {d.tags&&<TagsRow t={d.tags} saving={saving} flip={flip}/>}
+  <SyllabusCard s={d.syllabus}/>
   <ClassLevels/>
   <Log rows={d.log}/>
  </div>;

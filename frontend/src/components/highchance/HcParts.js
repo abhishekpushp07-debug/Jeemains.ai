@@ -6,7 +6,8 @@ import {MARKS,NONE,SHORT,SUBJECTS,splitOf,timeLabel,totalOf,uuid} from '../../li
 import {hcMinutes,makeMock} from '../../lib/highChance';
 import {Makeup} from '../choice/ChoiceParts';
 
-const QUICK=[10,15,30,45,60,75];
+import {PROFILE,SUBJECT_WORDS,QUICK_COUNTS} from '../../lib/examProfile';
+const QUICK=[10,...QUICK_COUNTS];
 
 export function Stepper({value,least,most,onChange,testId,label}){
  const btn=d=><button type="button" key={d} disabled={d<0?value<=least:value>=most} onClick={()=>onChange(Math.max(least,Math.min(most,value+d)))}
@@ -24,11 +25,11 @@ export function MockSheet({open,setOpen,bank,body,counts,onMade,onStale,testId})
   setBusy(true);setError('');
   try{onMade(await makeMock(body,asked.current.key));}
   catch(e){setBusy(false);if(onStale&&e.status===422&&/List dobara kholo/.test(e.message||'')){onStale();return;}
-   setError(e.status===404||e.status===405?'High chance mock abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapki ginti yahin rahegi.':e.message||'Mock ban nahi paaya. Dobara try karo.');}
+   setError(e.status===404||e.status===405?'High chance mock abhi neetlive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapki ginti yahin rahegi.':e.message||'Mock ban nahi paaya. Dobara try karo.');}
  }
  const per=bank.minutes_per_question,total=totalOf(counts),cut=hcMinutes(counts,per);
  return <Dialog open={open} onOpenChange={v=>{if(!busy)setOpen(v);}}><DialogContent className="ch-dialog" data-testid={testId}>
-  <DialogHeader><DialogTitle>High chance mock</DialogTitle><DialogDescription>Sabse zyada repeat hone wale concepts ke JEE Main sawaal. Naye sawaal pehle aate hain.</DialogDescription></DialogHeader>
+  <DialogHeader><DialogTitle>High chance mock</DialogTitle><DialogDescription>Sabse zyada repeat hone wale concepts ke {PROFILE.key} sawaal. Naye sawaal pehle aate hain.</DialogDescription></DialogHeader>
   <Makeup testId={testId+'-makeup'} counts={counts} bank={{minutes_per_question:per}}/>
   <p className="ch-muted" data-testid={testId+'-rule'}>Poore {total*MARKS.correct} marks · {timeLabel(cut)}{cut===180&&cut<Math.ceil(SUBJECTS.reduce((n,s)=>n+(counts[s]||0)*per[s],0))?' (3 ghante se zyada nahi)':''}. Sahi +{MARKS.correct}, galat {MARKS.wrong}, chhoda 0. Is mock par Rank nahi banta.</p>
   {error&&<p className="ch-error" role="alert" data-testid={testId+'-error'}>{error}</p>}
@@ -45,7 +46,7 @@ export function CountCard({bank,subject,least,most,onMade,testId}){
  const per=bank.minutes_per_question,quick=QUICK.filter(q=>q>=least&&q<=most);
  return <section className="ch-card hc-count" data-testid={testId}>
   <div className="hc-count-head"><strong>{subject?`${SHORT[subject]} · High chance mock`:'High chance mock'}</strong>
-   <small>{subject?`Kitne sawaal? Sab ${SHORT[subject]} se aayenge.`:'Kitne sawaal? Physics, Chemistry aur Maths se barabar aayenge.'} {least} se {most} tak.</small></div>
+   <small>{subject?`Kitne sawaal? Sab ${SHORT[subject]} se aayenge.`:`Kitne sawaal? ${SUBJECT_WORDS} se barabar aayenge.`} {least} se {most} tak.</small></div>
   {quick.length>0&&<div className="hc-quick" role="group" aria-label="Jaldi chuno">{quick.map(q=><button type="button" key={q} className={'hc-q'+(n===q?' is-on':'')} aria-pressed={n===q} onClick={()=>setN(q)} data-testid={`${testId}-quick-${q}`}>{q}</button>)}</div>}
   <Stepper testId={testId+'-count'} label="Mock ke sawaal" value={n} least={least} most={most} onChange={setN}/>
   <div className="hc-split" data-testid={testId+'-share'}>

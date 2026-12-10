@@ -8,19 +8,19 @@ Differences from 06 §3: **0** · names removed / added: 0 / 0 · other tokens c
 |---|---|---|---|---|
 | app-theme.css | `--primary` | 355 87% 45% | 225 72% 49% | action (shadcn) |
 | app-theme.css | `--ring` | 355 87% 45% | 225 72% 49% | focus ring (shadcn) |
-| app-theme.css | `--accent` | 352 70% 97% | 335 80% 94% | warm ground (shadcn) |
+| app-theme.css | `--accent` | 352 70% 97% | 171 47% 88% | warm ground (shadcn) |
 | app-theme.css | `--destructive` | 352 85% 42% | 357 81% 38% | wrong / danger (shadcn) |
 | app-theme.css | `--blue` | #D90F23 | #2350D9 | brand action colour |
 | app-theme.css | `--brand-text` | #8A1538 | #1C3FB7 | brand text / links |
 | app-theme.css | `--brand-hover` | #BD0C1E | #1C3FB7 | action hover |
 | app-theme.css | `--brand-active` | #9C0A19 | #16318C | action pressed |
-| app-theme.css | `--brand-soft` | #FCEFF1 | #FCE4EE | warm grouping ground |
-| app-theme.css | `--brand-line` | #F1CDD4 | #F3C4D8 | warm grouping line |
+| app-theme.css | `--brand-soft` | #FCEFF1 | #E9F7F5 | warm grouping ground |
+| app-theme.css | `--brand-line` | #F1CDD4 | #A9E0D9 | warm grouping line |
 | app-theme.css | `--focus-ring` | #D90F23 | #2350D9 | keyboard focus |
 | app-theme.css | `--on-brand` | #FFFFFF | #FFFFFF | text on action |
 | app-theme.css | `--hero-dark` | #120709 | #0B122B | dark stage |
-| app-theme.css | `--surface-alt` | #F5F5F7 | #FFF4F8 | soft page ground |
-| app-theme.css | `--line` | #E6E6EB | #EEE4EA | lines |
+| app-theme.css | `--surface-alt` | #F5F5F7 | #F4FBFA | soft page ground |
+| app-theme.css | `--line` | #E6E6EB | #DCEBE8 | lines |
 | app-theme.css | `--ink` | #0B0B0F | #111827 | body text |
 | app-theme.css | `--text` | #0B0B0F | #111827 | body text |
 | app-theme.css | `--text-muted` | #5E5E69 | #5B6478 | secondary text |
@@ -39,7 +39,7 @@ Differences from 06 §3: **0** · names removed / added: 0 / 0 · other tokens c
 | app-theme.css | `--shadow-tint` | rgb(17 10 12 / .06) | rgb(11 18 43 / .06) | shadow |
 | index.css | `--primary` | 338 100% 18% | 226 73% 32% | action (shadcn) |
 | index.css | `--ring` | 345 65% 33% | 225 72% 49% | focus ring (shadcn) |
-| index.css | `--accent` | 340 25% 95% | 335 80% 94% | warm ground (shadcn) |
+| index.css | `--accent` | 340 25% 95% | 171 47% 88% | warm ground (shadcn) |
 | index.css | `--secondary` | 204 100% 97% | 338 100% 98% | soft ground (shadcn) |
 | index.css | `--destructive` | 354 68% 42% | 357 81% 38% | wrong / danger (shadcn) |
 
@@ -49,52 +49,52 @@ Differences from 06 §3: **0** · names removed / added: 0 / 0 · other tokens c
 |---|---|---|---|---|
 | `--ink` #111827 | `--page` #FFFFFF | 17.74 : 1 | 4.5 | ok |
 | `--ink` #111827 | `--surface-card` #FFFFFF | 17.74 : 1 | 4.5 | ok |
-| `--ink` #111827 | `--surface-alt` #FFF4F8 | 16.51 : 1 | 4.5 | ok |
+| `--ink` #111827 | `--surface-alt` #F4FBFA | 16.92 : 1 | 4.5 | ok |
 | `--ink` #111827 | `--card-alt` #FAFAFB | 17.01 : 1 | 4.5 | ok |
-| `--ink` #111827 | `--brand-soft` #FCE4EE | 14.76 : 1 | 4.5 | ok |
+| `--ink` #111827 | `--brand-soft` #E9F7F5 | 16.12 : 1 | 4.5 | ok |
 | `--text` #111827 | `--page` #FFFFFF | 17.74 : 1 | 4.5 | ok |
 | `--text` #111827 | `--surface-card` #FFFFFF | 17.74 : 1 | 4.5 | ok |
-| `--text` #111827 | `--surface-alt` #FFF4F8 | 16.51 : 1 | 4.5 | ok |
+| `--text` #111827 | `--surface-alt` #F4FBFA | 16.92 : 1 | 4.5 | ok |
 | `--text` #111827 | `--card-alt` #FAFAFB | 17.01 : 1 | 4.5 | ok |
-| `--text` #111827 | `--brand-soft` #FCE4EE | 14.76 : 1 | 4.5 | ok |
+| `--text` #111827 | `--brand-soft` #E9F7F5 | 16.12 : 1 | 4.5 | ok |
 | `--text-muted` #5B6478 | `--page` #FFFFFF | 5.93 : 1 | 4.5 | ok |
 | `--text-muted` #5B6478 | `--surface-card` #FFFFFF | 5.93 : 1 | 4.5 | ok |
-| `--text-muted` #5B6478 | `--surface-alt` #FFF4F8 | 5.52 : 1 | 4.5 | ok |
+| `--text-muted` #5B6478 | `--surface-alt` #F4FBFA | 5.66 : 1 | 4.5 | ok |
 | `--text-muted` #5B6478 | `--card-alt` #FAFAFB | 5.69 : 1 | 4.5 | ok |
-| `--text-muted` #5B6478 | `--brand-soft` #FCE4EE | 4.94 : 1 | 4.5 | ok |
+| `--text-muted` #5B6478 | `--brand-soft` #E9F7F5 | 5.39 : 1 | 4.5 | ok |
 | `--brand-text` #1C3FB7 | `--page` #FFFFFF | 8.59 : 1 | 4.5 | ok |
 | `--brand-text` #1C3FB7 | `--surface-card` #FFFFFF | 8.59 : 1 | 4.5 | ok |
-| `--brand-text` #1C3FB7 | `--surface-alt` #FFF4F8 | 8.00 : 1 | 4.5 | ok |
+| `--brand-text` #1C3FB7 | `--surface-alt` #F4FBFA | 8.19 : 1 | 4.5 | ok |
 | `--brand-text` #1C3FB7 | `--card-alt` #FAFAFB | 8.24 : 1 | 4.5 | ok |
-| `--brand-text` #1C3FB7 | `--brand-soft` #FCE4EE | 7.15 : 1 | 4.5 | ok |
+| `--brand-text` #1C3FB7 | `--brand-soft` #E9F7F5 | 7.81 : 1 | 4.5 | ok |
 | `--blue` #2350D9 | `--page` #FFFFFF | 6.52 : 1 | 4.5 | ok |
 | `--blue` #2350D9 | `--surface-card` #FFFFFF | 6.52 : 1 | 4.5 | ok |
-| `--blue` #2350D9 | `--surface-alt` #FFF4F8 | 6.07 : 1 | 4.5 | ok |
+| `--blue` #2350D9 | `--surface-alt` #F4FBFA | 6.22 : 1 | 4.5 | ok |
 | `--blue` #2350D9 | `--card-alt` #FAFAFB | 6.25 : 1 | 4.5 | ok |
-| `--blue` #2350D9 | `--brand-soft` #FCE4EE | 5.42 : 1 | 4.5 | ok |
+| `--blue` #2350D9 | `--brand-soft` #E9F7F5 | 5.93 : 1 | 4.5 | ok |
 | `--danger` #B0121B | `--page` #FFFFFF | 7.12 : 1 | 4.5 | ok |
 | `--danger` #B0121B | `--surface-card` #FFFFFF | 7.12 : 1 | 4.5 | ok |
-| `--danger` #B0121B | `--surface-alt` #FFF4F8 | 6.63 : 1 | 4.5 | ok |
+| `--danger` #B0121B | `--surface-alt` #F4FBFA | 6.79 : 1 | 4.5 | ok |
 | `--danger` #B0121B | `--card-alt` #FAFAFB | 6.83 : 1 | 4.5 | ok |
 | `--warning` #C2410C | `--page` #FFFFFF | 5.18 : 1 | 4.5 | ok |
 | `--warning` #C2410C | `--surface-card` #FFFFFF | 5.18 : 1 | 4.5 | ok |
-| `--warning` #C2410C | `--surface-alt` #FFF4F8 | 4.82 : 1 | 4.5 | ok |
+| `--warning` #C2410C | `--surface-alt` #F4FBFA | 4.94 : 1 | 4.5 | ok |
 | `--warning` #C2410C | `--card-alt` #FAFAFB | 4.96 : 1 | 4.5 | ok |
 | `--success` #0E7C45 | `--page` #FFFFFF | 5.27 : 1 | 4.5 | ok |
 | `--success` #0E7C45 | `--surface-card` #FFFFFF | 5.27 : 1 | 4.5 | ok |
-| `--success` #0E7C45 | `--surface-alt` #FFF4F8 | 4.90 : 1 | 4.5 | ok |
+| `--success` #0E7C45 | `--surface-alt` #F4FBFA | 5.02 : 1 | 4.5 | ok |
 | `--success` #0E7C45 | `--card-alt` #FAFAFB | 5.05 : 1 | 4.5 | ok |
 | `--review` #6B2BC9 | `--page` #FFFFFF | 7.46 : 1 | 4.5 | ok |
 | `--review` #6B2BC9 | `--surface-card` #FFFFFF | 7.46 : 1 | 4.5 | ok |
-| `--review` #6B2BC9 | `--surface-alt` #FFF4F8 | 6.95 : 1 | 4.5 | ok |
+| `--review` #6B2BC9 | `--surface-alt` #F4FBFA | 7.12 : 1 | 4.5 | ok |
 | `--review` #6B2BC9 | `--card-alt` #FAFAFB | 7.15 : 1 | 4.5 | ok |
 | `--learn-maroon` #1C3FB7 | `--page` #FFFFFF | 8.59 : 1 | 4.5 | ok |
 | `--learn-maroon` #1C3FB7 | `--surface-card` #FFFFFF | 8.59 : 1 | 4.5 | ok |
-| `--learn-maroon` #1C3FB7 | `--surface-alt` #FFF4F8 | 8.00 : 1 | 4.5 | ok |
+| `--learn-maroon` #1C3FB7 | `--surface-alt` #F4FBFA | 8.19 : 1 | 4.5 | ok |
 | `--learn-maroon` #1C3FB7 | `--card-alt` #FAFAFB | 8.24 : 1 | 4.5 | ok |
 | `--learn-blue` #1C3FB7 | `--page` #FFFFFF | 8.59 : 1 | 4.5 | ok |
 | `--learn-blue` #1C3FB7 | `--surface-card` #FFFFFF | 8.59 : 1 | 4.5 | ok |
-| `--learn-blue` #1C3FB7 | `--surface-alt` #FFF4F8 | 8.00 : 1 | 4.5 | ok |
+| `--learn-blue` #1C3FB7 | `--surface-alt` #F4FBFA | 8.19 : 1 | 4.5 | ok |
 | `--learn-blue` #1C3FB7 | `--card-alt` #FAFAFB | 8.24 : 1 | 4.5 | ok |
 | `--danger` #B0121B | `--danger-soft` #FFF0F1 | 6.44 : 1 | 4.5 | ok |
 | `--warning` #C2410C | `--warning-soft` #FFF1E8 | 4.69 : 1 | 4.5 | ok |
@@ -111,10 +111,10 @@ Differences from 06 §3: **0** · names removed / added: 0 / 0 · other tokens c
 
 | Text | Ground | Contrast | |
 |---|---|---|---|
-| `--danger` #B0121B | `--brand-soft` #FCE4EE | 5.93 : 1 | ok |
-| `--warning` #C2410C | `--brand-soft` #FCE4EE | 4.31 : 1 | use bold / large or a white chip |
-| `--success` #0E7C45 | `--brand-soft` #FCE4EE | 4.38 : 1 | use bold / large or a white chip |
-| `--review` #6B2BC9 | `--brand-soft` #FCE4EE | 6.21 : 1 | ok |
+| `--danger` #B0121B | `--brand-soft` #E9F7F5 | 6.47 : 1 | ok |
+| `--warning` #C2410C | `--brand-soft` #E9F7F5 | 4.71 : 1 | ok |
+| `--success` #0E7C45 | `--brand-soft` #E9F7F5 | 4.79 : 1 | ok |
+| `--review` #6B2BC9 | `--brand-soft` #E9F7F5 | 6.78 : 1 | ok |
 
 Notes: `--text-muted-2` is the small-hint token (not in 06 §3, unchanged); it is checked at 3 : 1 (large / non-body). Hard-coded colours in component CSS / JS are not tokens: they stay JeeLive red until Phases 14–18.
 
@@ -148,7 +148,7 @@ Differences from 06 §3: **0** · index.css dark base differences: 0 · token na
 | Body text | `--accent-foreground` (hsl) | 0 0% 100% | 228 28% 93% |
 | Muted text | `--text-muted` | #B0B0BF | #A9B1C9 |
 | Muted text | `--muted-foreground` (hsl) | 240 9% 70% | 225 23% 73% |
-| Brand text, active tab text | `--brand-text` | #FF6974 | #F8C8DC |
+| Brand text, active tab text | `--brand-text` | #FF6974 | #A9E0D9 |
 | Links | `--focus-ring` | #FF7883 | #9DB4FF |
 | Links | `--ui-blue` | #D91222 | #9DB4FF |
 | Links | `--ui-cyan` | #D91222 | #9DB4FF |
@@ -170,7 +170,7 @@ Differences from 06 §3: **0** · index.css dark base differences: 0 · token na
 | Primary button (Royal Blue 600, white text) | `--on-brand` | #FFFFFF | #FFFFFF |
 | Primary button (Royal Blue 600, white text) | `--primary-foreground` (hsl) | 0 0% 100% | 0 0% 100% |
 
-Not in the guide table, set to fit the navy ground (checked below): `--border` 227 42% 26%, `--brand-line` #3B4A85, `--brand-soft` #2A2550, `--danger-line` #6B2A45, `--danger-soft` #2E1632, `--input` 227 42% 26%, `--line` #26325E, `--shadow-tint` rgb(3 6 20 / .35), `--text-muted-2` #8D96B4.
+Not in the guide table, set to fit the navy ground (checked below): `--border` 227 42% 26%, `--brand-line` #3B4A85, `--brand-soft` #133540, `--danger-line` #6B2A45, `--danger-soft` #2E1632, `--input` 227 42% 26%, `--line` #26325E, `--shadow-tint` rgb(3 6 20 / .35), `--text-muted-2` #8D96B4.
 `--success*` and `--review*` keep their JeeLive dark values (REQ-149); the "correct #34D399" of the guide is `--ui-green` / `--learn-green` and the analysis `--a-good` (already #34D399).
 
 ## Contrast of text-token pairs (dark)
@@ -186,9 +186,9 @@ Not in the guide table, set to fit the navy ground (checked below): `--border` 2
 | `--text-muted` #A9B1C9 | `--page` #0B122B | 8.65 : 1 | 4.5 | ok |
 | `--text-muted` #A9B1C9 | `--surface-card` #121A38 | 7.98 : 1 | 4.5 | ok |
 | `--text-muted` #A9B1C9 | `--card-alt` #1A2550 | 6.89 : 1 | 4.5 | ok |
-| `--brand-text` #F8C8DC | `--page` #0B122B | 12.58 : 1 | 4.5 | ok |
-| `--brand-text` #F8C8DC | `--surface-card` #121A38 | 11.61 : 1 | 4.5 | ok |
-| `--brand-text` #F8C8DC | `--card-alt` #1A2550 | 10.03 : 1 | 4.5 | ok |
+| `--brand-text` #A9E0D9 | `--page` #0B122B | 12.64 : 1 | 4.5 | ok |
+| `--brand-text` #A9E0D9 | `--surface-card` #121A38 | 11.66 : 1 | 4.5 | ok |
+| `--brand-text` #A9E0D9 | `--card-alt` #1A2550 | 10.08 : 1 | 4.5 | ok |
 | `--focus-ring` #9DB4FF | `--page` #0B122B | 9.16 : 1 | 4.5 | ok |
 | `--focus-ring` #9DB4FF | `--surface-card` #121A38 | 8.46 : 1 | 4.5 | ok |
 | `--focus-ring` #9DB4FF | `--card-alt` #1A2550 | 7.31 : 1 | 4.5 | ok |
@@ -210,7 +210,7 @@ Not in the guide table, set to fit the navy ground (checked below): `--border` 2
 | `--review` #D9B1E9 | `--page` #0B122B | 10.05 : 1 | 4.5 | ok |
 | `--review` #D9B1E9 | `--surface-card` #121A38 | 9.28 : 1 | 4.5 | ok |
 | `--review` #D9B1E9 | `--card-alt` #1A2550 | 8.01 : 1 | 4.5 | ok |
-| `--brand-text` #F8C8DC | `--brand-soft` #2A2550 | 9.66 : 1 | 4.5 | ok |
+| `--brand-text` #A9E0D9 | `--brand-soft` #133540 | 8.91 : 1 | 4.5 | ok |
 | `--danger` #FF7A85 | `--danger-soft` #2E1632 | 6.56 : 1 | 4.5 | ok |
 | `--warning` #FA771E | `--warning-soft` #2A1F1A | 5.90 : 1 | 4.5 | ok |
 | `--success` #56D99A | `--success-soft` #10231C | 9.21 : 1 | 4.5 | ok |

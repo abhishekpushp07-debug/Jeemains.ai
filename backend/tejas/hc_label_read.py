@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from .hc_ai_read import answer_of, unit_name
 from .hc_chapters import key_of
 from .hc_gaps import unit_of
+from .hc_syllabus import label_reason
 
 LABEL = re.compile(r'^([A-Z]{2,5})-(\d{2,4})$')
 UNIT = re.compile(r'^unit\s*(\d{1,2})\b', re.I)
@@ -275,4 +276,9 @@ def understand(pages, subject):
             'integer': sum(q['type'] == 'integer' for q in qs), 'keys': sum(bool(q['answer']) for q in qs), 'in_key': len(table), 'missing': len(lost),
             'solutions': sum(bool(q['solutions']) for q in qs), 'chapters': sum(bool(q['chapter']) for q in qs),
             'ready': sum(not q['why'] for q in qs), 'ok': bool(prefix and qs and any(q['answer'] for q in qs))}
+    held = label_reason(prefix, subject) if prefix else ''
+    if held:   # NEET: MAT- / unknown / another subject's label -> every row held with the reason, nothing ready
+        card.update(held=held, ok=False, ready=0)
+        for q in qs + lost:
+            q['why'] = held
     return card, qs + lost

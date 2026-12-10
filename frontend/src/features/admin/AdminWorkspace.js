@@ -1,6 +1,6 @@
 import React from 'react';
 import {NavLink,Navigate,Route,Routes,useLocation,useSearchParams} from 'react-router-dom';
-import {LayoutGrid,Archive,UsersRound,ShieldCheck,ListChecks,Target,SlidersHorizontal,Flame,ClipboardCheck,Crosshair,BookOpenCheck,Newspaper} from 'lucide-react';
+import {LayoutGrid,Archive,UsersRound,ShieldCheck,ListChecks,Target,SlidersHorizontal,Flame,ClipboardCheck,Crosshair,BookOpenCheck,Newspaper,Palette} from 'lucide-react';
 import {useAuth} from '../../lib/auth';
 import MasterHome from './master/MasterHome';
 import MasterExam from './master/MasterExam';
@@ -21,12 +21,15 @@ import MatchedHome from './matched/MatchedHome';
 import LevelAurTags from './levels/LevelAurTags';
 import FinalCheck from './FinalCheck';
 import Score200Admin from './score200/Score200Admin';
+import {PROFILE} from '../../lib/examProfile';
+import {ComingSoon} from '../../components/ComingSoon';
+import AdminBrand from './AdminBrand';
 import BookPublishing from '../BookPublishing';
 import {StorageBadge} from '../../components/master/StorageBadge';
 import {useNoIndex,usePageTitle} from '../../lib/pageMeta';
 import '../../book-publishing.css';
 
-const LINKS=[['library','Library',Archive],['students','Students',UsersRound],['team','Team',ShieldCheck],['choice','Student Choice',ListChecks],['high-chance','High chance',Flame],['solution','Solution button',BookOpenCheck],['matched','Matched',Target],['score-200','Score 200',Crosshair],['levels','Level aur Tags',SlidersHorizontal],['final-check','Final check',ClipboardCheck],['guides','Guides',Newspaper]];
+const LINKS=[['library','Library',Archive],['students','Students',UsersRound],['team','Team',ShieldCheck],['choice','Student Choice',ListChecks],['high-chance','High chance',Flame],['solution','Solution button',BookOpenCheck],['matched','Matched',Target],['score-200',PROFILE.score_name,Crosshair],['levels','Level aur Tags',SlidersHorizontal],['final-check','Final check',ClipboardCheck],['guides','Guides',Newspaper],['brand','Brand',Palette]];
 
 function BookRepair(){
  const [params]=useSearchParams();
@@ -67,9 +70,10 @@ export default function AdminWorkspace(){
     <Route path="solution" element={gate(<AdminSolution/>)}/>
     <Route path="guides" element={gate(<AdminGuides/>)}/>
     <Route path="matched" element={gate(<MatchedHome/>)}/>
-    <Route path="levels" element={gate(<LevelAurTags/>)}/>
+    <Route path="levels" element={gate(PROFILE.levels_ready?<LevelAurTags/>:<ComingSoon name="Level aur Tags" testId="levels-coming-soon" back="/super-admin" body={`${PROFILE.key} ke chapters aur levels NEET syllabus ke saath aayenge.`}/>)}/>
     <Route path="final-check" element={gate(<FinalCheck/>)}/>
-    <Route path="score-200" element={gate(<Score200Admin/>)}/>
+    <Route path="score-200" element={gate(PROFILE.score_admin_ready?<Score200Admin/>:<ComingSoon name={PROFILE.score_name} testId="score-admin-coming-soon" back="/super-admin" body={`${PROFILE.score_name} ki NEET releases (${PROFILE.paper} sawaal, ${PROFILE.per_subject} har subject) aate hi yahan dikhengi.`}/>)}/>
+    <Route path="brand" element={gate(<AdminBrand/>)}/>
     <Route path="*" element={<Navigate to="/super-admin" replace/>}/>
    </Routes>
   </section>

@@ -13,8 +13,9 @@ import { Gem, RankCard } from './RankUi';
 import { dreamsOf, FULL, MAX_DREAMS, mocksOf, removeDream, useDreams } from './rankStore';
 import '../../rank.css';
 import '../../dream.css';
+import { token } from '../../lib/colours';
 
-export const LINE_COLORS = ['#9DB6FF', '#5EF0D6', '#FFC94D', '#FF8FC7', '#C6F36B'];
+export const LINE_COLORS = [1, 2, 3, 4, 5].map(i => token(`--dream-${i}`));
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const day = at => { const d = new Date(at); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
 const r1 = v => Math.round(v * 10) / 10;
@@ -137,7 +138,7 @@ function useDreamShare(d, mock) {
     try {
       const node = ref.current;
       const blob = node ? await toBlob(node, { pixelRatio: 1080 / node.offsetWidth, cacheBust: true }).catch(() => null) : null;
-      const file = blob ? new File([blob], 'JEELIVE-Dream-Unlocked.png', { type: 'image/png' }) : null;
+      const file = blob ? new File([blob], 'NeetLive-Dream-Unlocked.png', { type: 'image/png' }) : null;
       const text = dreamText(d, mock, link);
       const out = await sendCard(file, true, file ? text.caption : text.fallback);
       setNote(out.shared ? out.note : '');
@@ -204,7 +205,7 @@ function ProgressChart({ exam, series, dreams, compact, here, testId }) {
   const gid = `${testId}-area`, f = v => v.toFixed(1);
   // One fixed markup string: the preview editor wraps dynamic JSX children in <span>, which an SVG would not draw.
   const markup = [
-    `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A855F7" stop-opacity=".45"/><stop offset="1" stop-color="#A855F7" stop-opacity="0"/></linearGradient></defs>`,
+    `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${token('--review')}" stop-opacity=".45"/><stop offset="1" stop-color="${token('--review')}" stop-opacity="0"/></linearGradient></defs>`,
     ...ticks.map(v => `<line x1="${L}" x2="${f(L + plotW)}" y1="${f(y(v))}" y2="${f(y(v))}" class="grid"/><text x="${L - 6}" y="${f(y(v) + 3.5)}" text-anchor="end" class="tick">${v}</text>`),
     ...dreams.map((d, i) => `<line x1="${L}" x2="${f(L + plotW)}" y1="${f(y(d.need))}" y2="${f(y(d.need))}" stroke="${LINE_COLORS[i % LINE_COLORS.length]}" stroke-width="1.6"${last >= d.need ? '' : ' stroke-dasharray="6 4"'}/>`),
     `<line x1="${f(px)}" x2="${f(px)}" y1="${TOP}" y2="${f(base)}" class="cursor"/>`,

@@ -4,6 +4,24 @@ from fractions import Fraction
 import re
 
 
+KNOWN = ("standard", "dropped", "bonus_all", "multiple_accepted")
+
+
+class PolicyError(ValueError):
+    """A key policy the engine does not know: no score is written (fails closed)."""
+
+
+def check_policies(questions):
+    for q in questions:
+        d = q.get("disposition", "standard")
+        if d not in KNOWN:
+            raise PolicyError(f"Q{q.get('number', '?')} has an unknown scoring policy '{d}'. No score was written. "
+                              f"Set one of {', '.join(KNOWN)} and grade again.")
+        if d == "multiple_accepted" and not q.get("accepted_answers"):
+            raise PolicyError(f"Q{q.get('number', '?')} is 'multiple_accepted' with no accepted keys. No score was written. "
+                              "Add its accepted keys and grade again.")
+
+
 def canonical(value, kind):
     s = str(value).strip().replace("\u2212", "-")
     if not s:
@@ -30,6 +48,7 @@ def score(attempt):
     rows = []
     net = Fraction(0)
     maximum = Fraction(0)
+    check_policies(attempt["questions"])
     for q in attempt["questions"]:
         scoring = q.get('scoring') or rules
         positive = Fraction(str(scoring['correct']))
@@ -44,7 +63,7 @@ def score(attempt):
             else [q["answer"]]
         )
         if not accepted:
-            raise ValueError("Approved accepted-answer policy is missing its keys.")
+            raise PolicyError("Approved accepted-answer policy is missing its keys.")
         is_correct = bool(normalized) and normalized in [
             canonical(v, q["type"]) for v in accepted
         ]
@@ -73,7 +92,7 @@ def score(attempt):
             )
             maximum += positive
         else:
-            raise ValueError(
+            raise PolicyError(
                 "Unresolved or unsupported scoring disposition cannot produce a result."
             )
         net += marks

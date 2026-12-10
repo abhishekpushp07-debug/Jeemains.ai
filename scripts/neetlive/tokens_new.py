@@ -6,7 +6,7 @@ from pathlib import Path
 
 T = {}; exec(compile(Path('/app/scripts/neetlive/tokens.py').read_text().replace('sys.exit(main())', ''), 'tokens.py', 'exec'), T)
 APP, DOC = Path('/app/frontend/src/app-theme.css'), Path('/app/memory/neetlive/TOKENS_NEW.md')
-GUIDE = {'--subj-physics': '#2350D9', '--subj-chemistry': '#FA771E', '--subj-botany': '#0E7C45', '--subj-zoology': '#A3164F', '--pink-ink': '#A3164F',
+GUIDE = {'--subj-physics': '#2350D9', '--subj-chemistry': '#FA771E', '--subj-botany': '#0E7C45', '--subj-zoology': '#A3164F', '--pink-ink': '#0D6B66',
          '--chip-live': '#0E7C45', '--chip-scheduled': '#1C3FB7', '--toggle-on': '#2350D9', '--state-answered': '#0E7C45', '--state-not-answered': '#B0121B',
          '--state-review': '#6B2BC9', '--state-current': '#2350D9', '--result-correct': '#0E7C45', '--result-incorrect': '#B0121B', '--result-skipped': '#C2410C'}
 # (token, ground or ink, need, use) — the ground is the page / card the token sits on, or the ink that sits on the token

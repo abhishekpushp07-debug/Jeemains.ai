@@ -10,7 +10,7 @@ from .packs import hydrate
 from .canonical import EPOCH_NOW
 
 router = APIRouter(prefix='/api/attempts', tags=['Personal mock progress'])
-EXAM_COUNTS = {'JEE Main': (75, 0), 'BITSAT': (130, 12), 'COMEDK': (180, 0)}
+EXAM_COUNTS = {'JEE Main': (75, 0), 'BITSAT': (130, 12), 'COMEDK': (180, 0), 'NEET UG': (180, 0)}   # NEET UG: 180 questions, no bonus (Phase 23)
 
 
 def family(a):

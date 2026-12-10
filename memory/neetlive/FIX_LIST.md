@@ -70,3 +70,27 @@ G0-blocking defects found in Phase 4: none, so no application code changed (REQ-
 - Phase 13: sonner toasts, dialogs / sheets, charts and Super Admin tables follow the shadcn / app tokens (now navy); none of them was seen with its own JeeLive dark literal in the allowed files — anything found in their own files goes with the list above.
 - Phase 13 (iteration_361): public/index.html inline pre-JS theme script still paints a stored dark choice #08080A for the moment before theme.js sets #0B122B (a brief near-black flash); index.html is outside the Phase 13 files — change it to #0B122B (or read BROWSER_BAR) with the Phase 15 header / page-ground work.
 - Phase 15 (iteration_364): series-hub streak card 'Today's marks' silver glass tile — pale-pink caps and white line on silver, low contrast (same before Phase 15) → Phase 19 polish. Rank tool gradients flattened to one royal blue → two-stop blue gradient in Phase 19. Keep App.js import order (app-theme.css after vibrant-ui.css / App.css): the kept JeeLive layer slots rely on it.
+
+- MOVED → Phase 19 item 1 / pocket R (fixed there). Was: (Phase 17) /super-admin/high-chance at 340 px scrolls sideways (before and after Phase 17 — layout, not colour; not touched).
+- FIXED Phase 20 (brand_name.py). Was: (Phase 18, iteration 368) Mission copy still says JeeLive: components/mission/MissionCard.js:19 'Creator, JEELIVE.AI', MissionPopup.js:19 'JEELIVE.AI sab students ke liye free hai', missionApi.js:26 share text 'JEELIVE.AI: 100% free JEE Main, BITSAT & COMEDK prep' — copy, outside the colours-only phases; for the copy / branding pocket.
+- LEFT by root ruling (Phase 20: the A4 PDF is the print path). Was: (Phase 19) Browser print of the result / analysis page keeps the sticky header and the analysis tab bar over the content (only seo.css has print rules). The A4 PDF report is the print path; a print stylesheet is layout work outside Phase 19's three items.
+- MOVED → Phase 50 (result). Was: (Phase 19, iteration 369) Result analysis info buttons (a2-info-*) are 26–30 px, under 44 px; the Phase 4 baseline row was the empty result, so there is no like-for-like comparison. Tap-target sizing is layout, outside Phase 19's three items.
+- FIXED Phase 20 (absolute from %REACT_APP_BACKEND_URL%). Was: (Phase 19, iteration 369) public/index.html og:image / twitter:image are relative (/brand/...); seo/Head.js makes them absolute at runtime, but crawlers that skip JS see a relative URL (SEO, not colour).
+- FIXED Phase 20 (iteration_371, retest iteration_372 pass). Was: brand pictures 503 under scroll (read lane), jeelive-* download file names, PDF caption named JeeLive, no Brand nav tab, squeezed h2 small, 390 board 10 px over.
+- MOVED → Phase 99 (root ruling). Was: after pictures show the preview host in the share line; retake on production before showing outside the team (iteration_372, cosmetic).
+- CLOSED Phase 30 (fixed clock / redirect / path line + direct-address states) — was OPEN (Phase 21): tests/master_jee_series_iso181.py 4 of 17 fail on dates (it assumes 9 Dec 2026 has not opened); JEE series suite, not run on NeetLive's catalogue — fix its clock when the series moves (Phase 30).
+- CLOSED Phase 30 (fixed clock / redirect / path line + direct-address states) — was OPEN → Phase 30 (Phase 21): /series/all-india-jee (and its Home banner path) still answers for students, empty; Phase 30 E redirects it to the NEET path.
+- OPEN → Phase 23 (iteration_373 note): RULE_EXAMS has no 'NEET UG' (EXAM_RULES does). NEET uploads get the destination's section rules as a custom exam would; confirm imports / chapter books keep 180 / +4 / −1 for NEET in the 180-question work.
+- FIXED Phase 22 (iteration_374 note): PYQ Write dialog title box replaced by the automatic-name line.
+- CLOSED Phase 30 (fixed clock / redirect / path line + direct-address states) — was OPEN → Phase 30 (iteration_374): All India NEET Test Series type page has no student-path line (series pages never had one); students opening /exams/neet-ug/aits or /neet-2027 directly see 'not live yet' (hub hides them correctly).
+- OPEN (iteration_374, soft): the one-PYQ-a-year warning also counts a Draft of that year; wording could say 'Draft ya Live'.
+- MOVED → Phase 24 (Phase 23): draft-aware one-PYQ-a-year warning (frontend).
+- OPEN (Phase 23): tests/t200_iso306.py and t200_wf_iso306.py need /root/p2/t200src (source PDFs no longer on this pod); re-run when the files are back.
+- OPEN → Phase 33 (Phase 23): High chance syllabus (hc_syllabus) and imports' High chance subject list are JEE; NEET units arrive with the NEET High chance list.
+- FIXED Phase 23 (iteration_375): NEET High Chance owner 500s; misfire subject tie order; Score 650 taglines; t200_check shape / recipe; ledger honesty.
+- OPEN → Phase 26 (iteration_375): Score 650 engine credited-figure rule FIG 8 (JEE release DNA) rejects a NEET-shaped paper; NEET fresh-paper rules with MCQ-only.
+- OPEN → Phase 27 (iteration_375): Level aur Tags is JEE Main only (404 'abhi sirf JEE Main' for neet-ug).
+- NOTE (iteration_375): high_chance_iso277 / hc_memory_t1_p3 / choice_six_iso276 keep their DB by design (logged to /root/p2/kept_test_dbs.txt); drop after a run.
+- FIXED Phase 24: draft-aware one-PYQ-a-year warning.
+- C4 root cause (Phase 24): app tap path works on Chromium + WebKit iPad touch (c4_ipad_tap.py); the iOS walk's tap timing is at fault → Phase 49 corrects the walk.
+- OPEN → Phase 31 (Phase 24): footer 'JEE Guides' and other JEE exam words on Choice / Score pages' footer.

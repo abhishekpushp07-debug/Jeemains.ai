@@ -15,13 +15,15 @@ from pymongo.errors import DuplicateKeyError
 from . import matched_rubric as R
 from . import matched_store as S
 from . import question_link as L
+from . import syllabus as SY
 from .auth import owner
 from .db import audit, db, now, sets
 from .request_contracts import Payload
 
 router = APIRouter(prefix='/api/admin/levels', tags=['Level aur Tags'])
 settings = db.tejas_level_settings
-EXAM, EXAM_KEY = R.EXAM, 'JEE Main'
+from .exam_profile import slug as _home_slug, key as _home_key
+EXAM, EXAM_KEY = _home_slug(), _home_key()   # the home exam (JeeLive: jee-main = matched_rubric.EXAM; NeetLive: neet-ug)
 HOMES = ('aits', 'chapters')
 NAME = {'aits': 'AITS (All India)', 'chapters': 'Chapter-wise', 'tags': 'Tags students ko', 'high_chance': 'High chance', 'shift': '2027 Jan Attempt'}
 TTL, KEEP, PAGE = 30, 20, 50   # seconds a server remembers the switches / the owner's counts; rows of the owner's list
@@ -278,14 +280,15 @@ async def view():
                       await HC.level_row(cfg),
                       {'key': 'choice', 'name': 'Student Choice, Misfire Mock', 'source': 'Apne sawaal ke ghar se', 'switch': False,
                        'line': 'Level Chapter-wise ke switch ke saath chalta hai. Misfire Mock mein AITS ka sawaal AITS ke switch ke saath, aur PYQ ka sawaal students ke result se.'},
-                      await SP.level_row(cfg),
-                      {'key': 'pyq', 'name': 'PYQ Papers, BITSAT', 'source': 'Students ke result se', 'switch': False,
-                       'line': 'Easy / Moderate / Tough, aaj jaisa. Yahan koi switch nahi.'}]}
+                      *([await SP.level_row(cfg)] if EXAM == 'jee-main' else []),   # the 2027 Jan Attempt shift papers are JEE Main only
+                      {'key': 'pyq', 'name': 'PYQ Papers, BITSAT' if EXAM == 'jee-main' else 'PYQ Papers', 'source': 'Students ke result se', 'switch': False,
+                       'line': 'Easy / Moderate / Tough, aaj jaisa. Yahan koi switch nahi.'}],
+            'syllabus': {'version': SY.pack()['version'], 'chapters': SY.listing()}}
 
 
 def _exam(slug):
     if slug != EXAM:
-        raise HTTPException(404, 'Level aur Tags abhi sirf JEE Main ke liye hai.')
+        raise HTTPException(404, f'Level aur Tags abhi sirf {EXAM_KEY} ke liye hai.')
 
 
 @router.get('/{slug}')

@@ -28,6 +28,8 @@ class MisfireCounts(Payload):
     Physics: int = Field(default=0, ge=-100000, le=100000)
     Chemistry: int = Field(default=0, ge=-100000, le=100000)
     Mathematics: int = Field(default=0, ge=-100000, le=100000)
+    Botany: int = Field(default=0, ge=-100000, le=100000)     # NEET (Phase 23)
+    Zoology: int = Field(default=0, ge=-100000, le=100000)
 
 
 ChapterNames = list[Annotated[str, Field(max_length=200)]] | None
@@ -37,6 +39,8 @@ class MisfireChapters(Payload):
     Physics: ChapterNames = Field(default=None, max_length=100)
     Chemistry: ChapterNames = Field(default=None, max_length=100)
     Mathematics: ChapterNames = Field(default=None, max_length=100)
+    Botany: ChapterNames = Field(default=None, max_length=100)
+    Zoology: ChapterNames = Field(default=None, max_length=100)
 
 
 ExactCounts = dict[Annotated[str, Field(max_length=120)], int] | None
@@ -46,6 +50,8 @@ class ChoiceExact(Payload):
     Physics: ExactCounts = Field(default=None, max_length=100)
     Chemistry: ExactCounts = Field(default=None, max_length=100)
     Mathematics: ExactCounts = Field(default=None, max_length=100)
+    Botany: ExactCounts = Field(default=None, max_length=100)
+    Zoology: ExactCounts = Field(default=None, max_length=100)
 
 
 class ChoicePaperPayload(Payload):
@@ -62,10 +68,12 @@ class ChoicePaperPayload(Payload):
     exact: ChoiceExact | None = None
 
 
-class ChoiceMinutes(Payload):
-    Physics: float
-    Chemistry: float
-    Mathematics: float
+class ChoiceMinutes(Payload):   # the home exam's subjects must all be given (choice.save_settings checks)
+    Physics: float | None = None
+    Chemistry: float | None = None
+    Mathematics: float | None = None
+    Botany: float | None = None
+    Zoology: float | None = None
 
 
 class ChoiceSettingsPayload(Payload):

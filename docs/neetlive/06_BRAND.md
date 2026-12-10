@@ -11,6 +11,8 @@
 
 ---
 
+> **Owner change, 9 Dec 2026 (Phase 16.1, memory/product/phase16/addendum_16_1.md): baby pink is replaced by the lightest faded teal with a glass look.** Teal 25 #F4FBFA · Teal 50 #E9F7F5 · Teal 100 #D3EFEB · Teal 200 #A9E0D9 · Teal 300 #7FCDC4 · Teal Ink 700 #0D6B66 (the only teal for text on light grounds). Wherever this guide says Baby Pink 50 / 100 / 200 or Pink Ink 700 (warmth, grouping, soft grounds, decoration on dark, dark-mode brand text), read the teal step instead; token names do not change. Zoology stays #A3164F. Glass only on the header, the bottom bar, featured cards, dialogs / sheets and toasts, with a solid fallback.
+
 ## 1. The logo
 
 The owner sent three pictures on 9 Dec 2026. They are public at:

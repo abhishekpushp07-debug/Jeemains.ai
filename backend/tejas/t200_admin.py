@@ -11,8 +11,10 @@ from . import t200_store as S
 from .auth import owner
 from .db import audit, files, get, now
 from .request_contracts import Payload
+from .exam_profile import profile as _exam_profile
+SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
-router = APIRouter(prefix='/api/admin/score200', tags=['Score 200'])
+router = APIRouter(prefix='/api/admin/score200', tags=[f'{SCORE}'])
 Series = Literal['bloodline', 'wingfire']
 SER = Path(pattern=r'^(bloodline|wingfire)$')
 MOCK = Path(ge=1, le=24)
@@ -132,7 +134,7 @@ async def complete_file(fid: str, u=Depends(owner)):
 @router.post('/imports')
 async def new_import(body: NewImport, u=Depends(owner)):
     iid = await guard(S.start_import(body.series, body.pdf, body.meta, u['id']))
-    await audit(u['id'], 'Score 200 dry run', iid, body.series)
+    await audit(u['id'], f'{SCORE} dry run', iid, body.series)
     return {'id': iid, 'message': 'Dry run shuru. Kuch bhi students tak nahi jaata jab tak aap "Lagao" na dabayein.'}
 
 
@@ -159,7 +161,7 @@ async def import_view(iid: str, status: str = Query('', pattern=r'^(|matched|hel
 @router.post('/imports/{iid}/apply')
 async def apply_import(iid: str, u=Depends(owner)):
     got = await guard(S.apply(iid, u['id']))
-    await audit(u['id'], 'Score 200 applied', iid, f"version {got['version']}, {got['changed']} badle")
+    await audit(u['id'], f'{SCORE} applied', iid, f"version {got['version']}, {got['changed']} badle")
     return {**got, 'message': f"Version {got['version']} lag gaya ({got['changed']} sawaal naye/badle). Tasveerein ab ban rahi hain."}
 
 
@@ -202,21 +204,21 @@ async def mock_gallery(series: str = SER, mock: int = MOCK, u=Depends(owner)):
 @router.post('/{series}/mocks/{mock}/crop-check')
 async def crop_decide(body: CropDecide, series: str = SER, mock: int = MOCK, u=Depends(owner)):
     m = await guard(P.crop_check(series, mock, body.ok, body.note, u['id']))
-    await audit(u['id'], 'Score 200 crop check', f'{series}:{mock}', 'pass' if body.ok else 'fail')
+    await audit(u['id'], f'{SCORE} crop check', f'{series}:{mock}', 'pass' if body.ok else 'fail')
     return {'message': 'Crop check Pass.' if body.ok else 'Crop check Fail likha gaya; mock Live nahi ho sakta.', 'mock': mock_row(m)}
 
 
 @router.post('/{series}/mocks/{mock}/live')
 async def live_change(body: Flag, series: str = SER, mock: int = MOCK, u=Depends(owner)):
     got = await guard(P.go_live(series, mock, body.on, u['id']))
-    await audit(u['id'], 'Score 200 mock live' if body.on else 'Score 200 mock taken back', f'{series}:{mock}', got.get('paper_id', ''))
+    await audit(u['id'], f'{SCORE} mock live' if body.on else f'{SCORE} mock taken back', f'{series}:{mock}', got.get('paper_id', ''))
     return got
 
 
 @router.post('/{series}/mocks/{mock}/samples')
 async def make_samples(series: str = SER, mock: int = MOCK, u=Depends(owner)):
     doc = await guard(P.samples(series, mock, u['id']))
-    await audit(u['id'], 'Score 200 samples', f'{series}:{mock}', f"{sum(1 for p in doc['papers'] if p.get('ok'))} bane")
+    await audit(u['id'], f'{SCORE} samples', f'{series}:{mock}', f"{sum(1 for p in doc['papers'] if p.get('ok'))} bane")
     return doc
 
 
@@ -234,7 +236,7 @@ async def crop_pass_all(body: AllNote, series: str = SER, u=Depends(owner)):
     await _has_mocks(series)
     got = await P.crop_pass_all(series, body.note, u['id'])
     for n in got['passed']:
-        await audit(u['id'], 'Score 200 crop check', f'{series}:{n}', 'pass (sab ek saath)')
+        await audit(u['id'], f'{SCORE} crop check', f'{series}:{n}', 'pass (sab ek saath)')
     msg = f"{len(got['passed'])} mock ka crop check Pass." + (f" {len(got['already'])} pehle se Pass." if got['already'] else '') + \
         (f" {len(got['skipped'])} ruke: " + _why(got['skipped']) if got['skipped'] else '')
     return {**got, 'message': msg}
@@ -247,7 +249,7 @@ async def samples_all(series: str = SER, u=Depends(owner)):
         raise HTTPException(422, 'Pehle kisi mock ka crop check Pass kijiye.')
     got = await P.samples_all(series, u['id'])
     for x in got['made']:
-        await audit(u['id'], 'Score 200 samples', f"{series}:{x['mock']}", f"{x['ok']} bane (sab ek saath)")
+        await audit(u['id'], f'{SCORE} samples', f"{series}:{x['mock']}", f"{x['ok']} bane (sab ek saath)")
     short = [x for x in got['made'] if x['ok'] < 5]
     msg = f"{len(got['made'])} mock ke samples bane, {len(got['made']) - len(short)} ke 5/5 theek." + \
         (f" {len(short)} mein kami: " + _why([{'mock': x['mock'], 'why': ' · '.join(x['shortage']) or f"{x['ok']}/5 theek"} for x in short]) if short else '')
@@ -259,7 +261,7 @@ async def live_chosen(body: Chosen, series: str = SER, u=Depends(owner)):
     await _has_mocks(series)
     got = await P.live_many(series, body.mocks, u['id'])
     for x in got['live']:
-        await audit(u['id'], 'Score 200 mock live', f"{series}:{x['mock']}", x['paper_id'])
+        await audit(u['id'], f'{SCORE} mock live', f"{series}:{x['mock']}", x['paper_id'])
     msg = f"{len(got['live'])} mock Live ho gaye." + (f" {len(got['already'])} pehle se Live." if got['already'] else '') + \
         (f" {len(got['skipped'])} Live nahi hue: " + _why(got['skipped']) if got['skipped'] else '')
     return {**got, 'message': msg}
@@ -285,7 +287,7 @@ async def switches(body: Switches, series: str = SER, u=Depends(owner)):
     if upd.get('weightage_on') and not await S.col('samples').find_one({'series': series, 'papers.ok': True}):
         raise HTTPException(422, 'Pehle kisi ek mock ke 5 sample paper bana kar dekhiye, phir Weightage chalu kijiye.')
     await S.col('banks').update_one({'_id': series}, {'$set': {**upd, 'switched_at': now(), 'switched_by': u['id']}})
-    await audit(u['id'], 'Score 200 switches', series, str(upd))
+    await audit(u['id'], f'{SCORE} switches', series, str(upd))
     return {'message': 'Badal diya.', **upd}
 
 
@@ -297,7 +299,7 @@ async def _flag(series, qid, field, body, u):
         raise HTTPException(422, 'Sirf "held" sawaal chhode ja sakte hain; unresolved ko pehle PDF mein theek kijiye.')
     await S.col('items').update_one({'_id': x['_id']}, {'$set': {field: {'on': body.on, 'why': body.why, 'by': u['id'], 'at': now()}}})
     await P.refresh_mocks(series)
-    await audit(u['id'], f'Score 200 {field}', f'{series}:{qid}', f"{'on' if body.on else 'off'} {body.why}")
+    await audit(u['id'], f'{SCORE} {field}', f'{series}:{qid}', f"{'on' if body.on else 'off'} {body.why}")
     y = await S.col('items').find_one({'_id': x['_id']})
     return {'message': 'Badal diya.', 'item': item_card(y, (await P.bank_of(series)).get('pdf_sha'))}
 

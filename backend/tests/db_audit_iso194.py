@@ -166,7 +166,7 @@ async def complete_practice(c, sid):
 
 
 async def cohort_tests(own, own_id, stu):
-    sid = await mkset('C2', exam='JEE Main')
+    sid = await mkset('C2', exam='NEET UG')
     aid_s = await complete_practice(own, sid)
     a = await DB.tejas_attempts.find_one({'id': aid_s}, {'_id': 0})
     r = await own.get(f'/api/attempts/{aid_s}/cohort'); d = J(r)
@@ -321,6 +321,7 @@ async def qa_cleanup_tests(own, rev, stu, burst_phones, burst_clients, keep_phon
 
 async def main():
     check('no customer DB handles', not H.leftover_real_handles(), H.leftover_real_handles())
+    H.use_neet()   # Phase 21: this site's own catalogue (NEET UG only)
     await H.tdbmod.indexes(); await structure.seed()
     try:
         await gate_tests()

@@ -3,10 +3,12 @@
 import {useCallback,useEffect,useState,useSyncExternalStore} from 'react';
 import {api,post} from './api';
 
-export const SUBJECTS=['Physics','Chemistry','Mathematics'];
-export const SHORT={Physics:'Physics',Chemistry:'Chemistry',Mathematics:'Maths'};
+import {PROFILE} from './examProfile';
+import {HOME_EXAM} from './exams';
+export const SUBJECTS=PROFILE.subjects;   // the home exam's subjects in paper order (NEET: P, C, B, Z)
+export const SHORT=PROFILE.short;
 export const MARKS={correct:4,wrong:-1};
-export const NONE={Physics:0,Chemistry:0,Mathematics:0};
+export const NONE=Object.fromEntries(PROFILE.subjects.map(s=>[s,0]));
 export const totalOf=c=>SUBJECTS.reduce((n,s)=>n+(c[s]||0),0);
 
 export const CAP=180;
@@ -46,7 +48,7 @@ export const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'k'+Math.random().t
 
 /** One paper, one request_key: a retry of the same paper sends the same key, so it is never made (or counted) twice. */
 export async function makePaper(body,key){
- const d=await post('/choice/papers',{exam:'jee-main',request_key:key,...body});
+ const d=await post('/choice/papers',{exam:HOME_EXAM,request_key:key,...body});
  return d.set_id;
 }
 
@@ -79,7 +81,7 @@ function open(uid){
   const m=JSON.parse(localStorage.getItem('jl-choice-more-'+uid)||'[]');
   more=Array.isArray(m)?m.filter(x=>typeof x==='string'&&chapters.includes(x)):[];
   const f=JSON.parse(localStorage.getItem('jl-choice-fixed-'+uid)||'{}');
-  fixed=f&&typeof f==='object'&&!Array.isArray(f)?Object.fromEntries(Object.entries(f).filter(([k,v])=>chapters.includes(k)&&Number.isInteger(v)&&v>0&&v<=75)):{};
+  fixed=f&&typeof f==='object'&&!Array.isArray(f)?Object.fromEntries(Object.entries(f).filter(([k,v])=>chapters.includes(k)&&Number.isInteger(v)&&v>0&&v<=PROFILE.paper)):{};
  }catch{/* a broken copy starts empty */}
  changed();
 }
@@ -124,7 +126,7 @@ export function dropGone(bank){
  const next=Object.fromEntries(Object.entries(picked).filter(([,p])=>live.has(p.chapter)));
  if(Object.keys(next).length!==pickedCount()){picked=next;keep();changed();}
 }
-/** The paper's order: Physics, Chemistry, Mathematics; then the chapter's place; then the question's number. */
+/** The paper's order: the home exam's subjects (NEET: Physics, Chemistry, Botany, Zoology); then the chapter's place; then the question's number. */
 export function orderedIds(bank){
  const place=new Map();bank.subjects.forEach(s=>s.chapters.forEach((c,i)=>place.set(c.id,i)));
  return Object.entries(picked).sort(([,a],[,b])=>SUBJECTS.indexOf(a.subject)-SUBJECTS.indexOf(b.subject)||(place.get(a.chapter)??0)-(place.get(b.chapter)??0)||a.n-b.n).map(([id])=>id);

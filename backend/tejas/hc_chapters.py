@@ -11,6 +11,7 @@ from collections import Counter
 from fastapi import APIRouter, Depends, Query
 
 from . import high_chance as HC
+from . import syllabus as SY
 from .auth import owner
 from .db import db
 
@@ -152,6 +153,9 @@ async def table(subject):
         if not k and key_of(titles.get(r.get('import_id'))):
             k, name = key_of(titles[r['import_id']]), tidy(titles[r['import_id']])
             from_pdf += 1
+        hit = SY.resolve(name, subject) if k else None
+        if hit:   # NEET: an alias spelling counts under the pack's chapter (subject + name)
+            k, name = key_of(hit['name']), hit['name']
         kind = 'numerical' if shown[r['id']]['type'] == 'integer' else 'mcq'
         out.append((r['id'], k, kind))
         if not k:
@@ -164,7 +168,11 @@ async def table(subject):
         c['spellings'][name] += 1
     for k, c in counts.items():
         names[k] = c['spellings'].most_common(1)[0][0]   # the most used spelling; the first seen on a tie
+    order = {key_of(c['name']): c['number'] for c in SY.chapters() if c['subject'] == subject}
+    counts = dict(sorted(counts.items(), key=lambda kv: (order.get(kv[0], 999), kv[0])))
     view = {'revision': rev, 'items': out, 'none': none, 'from_pdf': from_pdf, 'total': len(out),
+            'syllabus': [c for c in SY.listing() if c['subject'] == subject],
+            'unknown': [names[k] for k in counts if SY.chapters() and k not in order],
             'chapters': [{'key': k, 'name': names[k], 'mcq': c['mcq'], 'numerical': c['numerical'], 'total': c['total'],
                           'spellings': [s for s, _ in c['spellings'].most_common()] if len(c['spellings']) > 1 else []} for k, c in counts.items()],
             'similar': similar(names)}

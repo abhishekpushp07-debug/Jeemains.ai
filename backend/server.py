@@ -96,6 +96,7 @@ from tejas import seo_pyq
 from tejas import seo_indexnow
 from tejas import seo_students
 from tejas import rapid_fire_link
+from tejas import brand_page
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
 
@@ -423,6 +424,7 @@ for module in [
     seo_indexnow,
     seo_students,
     rapid_fire_link,
+    brand_page,
 ]:
     app.include_router(module.router)
 

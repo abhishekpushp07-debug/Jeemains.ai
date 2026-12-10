@@ -8,8 +8,10 @@ from .choice import papers
 from .db import attempts
 from .request_contracts import Payload
 from .t200_store import SERIES, col
+from .exam_profile import profile as _exam_profile
+SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
-router = APIRouter(prefix='/api/score200', tags=['Score 200'])
+router = APIRouter(prefix='/api/score200', tags=[f'{SCORE}'])
 SER = Path(pattern=r'^(bloodline|wingfire)$')
 
 
@@ -46,7 +48,9 @@ async def home(u=Depends(current)):
         done = len(await attempts.distinct('set_id', {'user_id': u['id'], 'set_id': {'$in': ids}, 'status': 'completed', 'mode': {'$ne': 'preview'}})) if ids else 0
         rows.append({'series': s, 'name': P.NAME[s], 'tag': P.TAG[s], 'live': live, 'weightage_on': live and bool(b.get('weightage_on')),
                      'mocks': len(ids), 'done': done})   # done: this student's finished original mocks (the app's "1/24 done")
-    return {'series': rows}
+    p = _exam_profile()
+    return {'series': rows, 'name': SCORE, 'target': p['score_target'], 'maximum': p['score_max'], 'subjects': list(p['subjects']),
+            'paper': p['paper']}   # NEET UG: Score 650 of 720 (180 × 4); JeeLive: Score 200 of 300
 
 
 @router.get('/{series}')
@@ -65,7 +69,7 @@ async def series_page(series: str = SER, u=Depends(current)):
                                                      'mine': done.get(m['paper_id']) if m else None})
     from .db import now
     return {'series': series, 'name': P.NAME[series], 'tag': P.TAG[series], 'live': open_, 'weightage_on': open_ and bool(b.get('weightage_on')),
-            'rules': {'questions': 75, 'minutes': 180, 'correct': 4, 'wrong': -1, 'skipped': 0}, 'server_now': now(),
+            'rules': {'questions': _exam_profile()['paper'], 'minutes': 180, 'correct': 4, 'wrong': -1, 'skipped': 0}, 'server_now': now(),
             'phases': [{'label': k, 'mocks': v} for k, v in groups.items()], 'live_mocks': [m['mock'] for m in live],
             'weightage': [{'paper_id': p['id'], 'title': p['title'], 'created_at': p['created_at'], 'mock': (p.get('score200') or {}).get('mock'),
                            'number': (p.get('score200') or {}).get('number'), 'mine': done.get(p['id'])} for p in made]}

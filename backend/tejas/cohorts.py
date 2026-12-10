@@ -10,6 +10,13 @@ from .auth import current
 from .attempts import owned
 from .canonical import clocked_one
 
+def subject_rows(subjects):
+    """summary.subjects ({name: {score, …}} or [{name, score}]) as [{name, score}] in the stored order."""
+    if isinstance(subjects, dict):
+        return [{'name': k, 'score': v.get('score')} for k, v in subjects.items() if isinstance(v, dict) and v.get('score') is not None]
+    return [x for x in subjects or [] if isinstance(x, dict) and x.get('name') is not None and x.get('score') is not None]
+
+
 router=APIRouter(prefix='/api/attempts',tags=['Peer comparison'])
 MIN_SAMPLE=1
 STABLE_SAMPLE=100
@@ -72,7 +79,7 @@ async def record(a,ledger):
          'attempt_id':a['id'],'submitted_at':a['submitted_at'],'score':ledger['summary']['score'],
          'score_exact':ledger['summary'].get('score_exact',str(ledger['summary']['score'])),
          'maximum':ledger['summary']['maximum'],'updated_at':now(),
-         'sections':[{'name':x['name'],'score':x['score']} for x in ledger['summary'].get('sections') or []],
+         'sections':[{'name':x['name'],'score':x['score']} for x in ledger['summary'].get('sections') or subject_rows(ledger['summary'].get('subjects'))],   # per subject (Phase 23: summary.subjects)
          'items':[{'id':r['id'],'number':qidmeta.get(r['id'],{}).get('number'),
                    'type':qidmeta.get(r['id'],{}).get('type','mcq'), 'outcome':r['outcome'],
                    'response':r.get('normalized_response','') if qidmeta.get(r['id'],{}).get('type')=='mcq' else '',
@@ -141,7 +148,8 @@ async def refresh(job):
     ordered=[x['score'] for x in scores for _ in range(x['count'])]
     median=(ordered[(len(ordered)-1)//2]+ordered[len(ordered)//2])/2 if ordered else None
     section_stats=[{'name':x['_id'],'average':round(x['avg'],2),'top':x['top']} for x in result['sections']]
-    order=['Physics','Chemistry','English Proficiency','Logical Reasoning','Mathematics']
+    from .exam_profile import SUBJECTS
+    order=[*SUBJECTS,*(x for x in ('Physics','Chemistry','English Proficiency','Logical Reasoning','Mathematics') if x not in SUBJECTS)]   # the home exam's order first
     section_stats.sort(key=lambda x:order.index(x['name']) if x['name'] in order else 99)
     await require_lease(job)
     await db.tejas_cohort_snapshots.update_one({'id':cid},{'$set':{'sample_size':n,'maximum':maximum,'scores':scores,'distribution':distribution,

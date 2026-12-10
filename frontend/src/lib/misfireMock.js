@@ -2,6 +2,7 @@
 // these helpers read the tab's data and the student's own mock list.
 import {useCallback,useEffect,useState} from 'react';
 import {api,post} from './api';
+import {HOME_EXAM} from './exams';
 
 export const TOP=25;
 
@@ -26,6 +27,6 @@ export function useMockList(){
 }
 
 /** One mock, one request_key: a retry of the same choice sends the same key, so it is never made (or counted) twice. */
-export const makeMock=(body,key)=>post('/choice/papers',{exam:'jee-main',request_key:key,mode:'misfire',...body});
+export const makeMock=(body,key)=>post('/choice/papers',{exam:HOME_EXAM,request_key:key,mode:'misfire',...body});
 
 export const sumOf=c=>Object.values(c||{}).reduce((n,v)=>n+(v||0),0);

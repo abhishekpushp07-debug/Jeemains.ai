@@ -1,5 +1,5 @@
 """TEST-ONLY (NeetLive Phase 4): API speed baseline on the bridge (preview pod, dev build). 50 trials each:
-health, catalogue (/api/exams + /api/exams/jee-main/cards), start, answer save, submit, result. Writes /root/p2/speed_api.json."""
+health, catalogue (/api/exam-navigation/<home exam>/catalogue, the site's home exam from backend/assets/exams/site.json; Phase 30: NeetLive neet-ug, a real 200), start, answer save, submit, result. Writes /root/p2/speed_api.json."""
 import asyncio, json, os, statistics, time, uuid
 import httpx
 from pymongo import MongoClient
@@ -9,8 +9,9 @@ API = f"http://127.0.0.1:{os.environ['BRIDGE_PORT']}"
 B = json.load(open(os.environ['BRIDGE_OUT'] + '/bridge.json'))
 assert os.environ['BRIDGE_DB'].startswith('tejas_isolated_')
 DB = MongoClient('mongodb://localhost:27017')[os.environ['BRIDGE_DB']]
-SET = DB.tejas_sets.find_one({}, {'id': 1, 'questions': 1})
+SET = DB.tejas_sets.find_one({'title': os.environ['SPEED_SET']} if os.environ.get('SPEED_SET') else {}, {'id': 1, 'questions': 1})   # Phase 23: SPEED_SET picks the 180-question NEET paper
 N = 50
+HOME = json.load(open('/app/backend/assets/exams/site.json')).get('home', 'jee-main')
 T = {k: [] for k in ('health', 'catalogue', 'start', 'save', 'submit', 'result')}
 codes = {k: {} for k in T}
 
@@ -28,7 +29,7 @@ async def main():
         c.headers['cookie'] = '; '.join(f"{h.split('=', 1)[0]}={h.split('=', 1)[1].split(';', 1)[0]}" for h in r.headers.get_list('set-cookie'))
         for _ in range(N):
             await timed('health', c.get('/api/health'))
-            await timed('catalogue', c.get('/api/exam-navigation/jee-main/catalogue'))
+            await timed('catalogue', c.get(f"/api/exam-navigation/{os.environ.get('SPEED_EXAM') or HOME}/catalogue"))
         for i in range(N):
             r = await timed('start', c.post(f"/api/sets/{SET['id']}/start", json={'start_key': str(uuid.uuid4())}))
             a = (r.json().get('data') or {}) if r.status_code < 300 else {}
@@ -49,7 +50,7 @@ async def main():
         out[k] = {'n': len(v), 'p50_ms': round(statistics.median(v), 1) if v else None,
                   'p95_ms': round(v[max(0, int(len(v) * 0.95) - 1)], 1) if v else None, 'max_ms': round(v[-1], 1) if v else None, 'codes': codes[k]}
     out['questions_in_paper'] = len(SET.get('questions') or [])
-    json.dump(out, open('/root/p2/speed_api.json', 'w'), indent=1); print(json.dumps(out))
+    json.dump(out, open(os.environ.get('SPEED_OUT', '/root/p2/speed_api.json'), 'w'), indent=1); print(json.dumps(out))
 
 
 asyncio.run(main())
