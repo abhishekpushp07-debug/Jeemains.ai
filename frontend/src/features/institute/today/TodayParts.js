@@ -4,6 +4,7 @@ import {AlertTriangle,CalendarDays,ClipboardCheck,Inbox,IndianRupee,Megaphone,No
 import {Button} from '../../../components/ui/button';
 import {ClassCard,dayLabel} from '../timetable/ttParts';
 import {ClassFileLinks} from '../drive/ClassFiles';
+import {NewLectures,OnlineFor} from '../lectures/olToday';
 import {AttendanceSheet} from './AttendanceSheet';
 
 const AT=s=>new Date(s*1000).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
@@ -113,13 +114,14 @@ function FeeLine({f,base}){
    <small>{f.overdue?RS(f.overdue)+' overdue':next?`Next: ${RS(f.next.left)} by ${next}`:''}{f.reminder?' · '+f.reminder.text:''}</small></span></Link>;
 }
 
-export function StudentDay({base,d}){
+export function StudentDay({iid,base,d}){
  return <div className="td-desk" data-testid="td-student">
   <section className="inst-card cv-card"><h3>Today, {dayLabel(d.date)}</h3>
-   {d.classes.length?<div className="td-student-classes" data-testid="td-today">{d.classes.map(c=><div key={c.id} className="td-student-class"><ClassCard c={c}/><ClassFileLinks files={c.files} testId={'td-files-'+c.id}/></div>)}</div>
+   {d.classes.length?<div className="td-student-classes" data-testid="td-today">{d.classes.map(c=><div key={c.id} className="td-student-class"><ClassCard c={c}/><ClassFileLinks files={c.files} testId={'td-files-'+c.id}/><OnlineFor iid={iid} c={c} online={d.online}/></div>)}</div>
     :<p className="inst-muted" data-testid="td-today-none">No classes today.</p>}
    <Link to={base+'/timetable'} className="inst-step-open" data-testid="td-open-week">See the week</Link></section>
   <Notices n={d.notices} base={base}/>
+  <NewLectures online={d.online} base={base}/>
   {d.fees&&<FeeLine f={d.fees} base={base}/>}
   {d.homework?.due>0&&<Link to={base+'/homework'} className="inst-card td-fu-link" data-testid="td-homework"><NotebookPen size={18} aria-hidden="true"/><strong data-testid="td-homework-value">{d.homework.due} homework to hand in</strong>
    <span>{d.homework.next?`Next: ${d.homework.next.title}, due ${AT(d.homework.next.due_at)}`:'Late hand-ins are still open'}</span></Link>}

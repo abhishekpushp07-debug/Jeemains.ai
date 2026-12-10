@@ -1,0 +1,71 @@
+/* Run Your Institute: Online classes (live links, Join, recorded lectures). Its own file so no other pocket's styles change. */
+.ol-page { gap: 16px; }
+.ol-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-alt); }
+.ol-switch-btn { min-height: 36px; padding: 6px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer;
+  transition: background-color .18s ease, color .18s ease; }
+.ol-switch-btn.is-on { background: var(--surface-card); color: var(--brand-text); box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
+.ol-switch-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.ol-day { display: grid; gap: 10px; }
+.ol-day h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; color: var(--ink); }
+.ol-day h3 .inst-chip { padding: 1px 9px; font-size: 11.5px; line-height: 1.6; }
+.ol-thumb.is-youtube { background: linear-gradient(135deg, var(--brand-soft), var(--surface-alt)); }
+.ol-classes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ol-class { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line);
+  border-radius: 16px; background: var(--surface-card); animation: inst-rise .3s ease both; }
+.ol-class .tt-class { border: 0; padding: 0; background: transparent; }
+.ol-class-side { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+.ol-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-text); font-size: 12px; font-weight: 700; }
+.ol-url, .ol-rec { display: inline-flex; align-items: center; gap: 5px; color: var(--brand-text); font-size: 13px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.ol-url:hover, .ol-rec:hover { text-decoration: underline; }
+.ol-join { min-height: 40px; }
+.ol-join-note { display: inline-flex; align-items: center; gap: 6px; color: var(--muted, #6b7280); font-size: 13px; font-weight: 600; }
+.ol-today-join { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+.ol-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.ol-tools > input { flex: 1 1 220px; min-width: 0; }
+.ol-tools .inst-field { flex: 0 1 220px; margin: 0; }
+.ol-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.ol-card { display: grid; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-card);
+  color: var(--ink); text-align: left; cursor: pointer; animation: inst-rise .3s ease both; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.ol-card:hover { transform: translateY(-2px); border-color: var(--brand); box-shadow: 0 10px 24px rgba(0, 0, 0, .08); }
+.ol-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.ol-thumb-wrap { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--surface-alt); }
+.ol-thumb { display: grid; place-items: center; width: 100%; height: 100%; object-fit: cover; color: var(--brand-text); }
+.ol-thumb.is-vimeo, .ol-thumb.is-drive, .ol-thumb.is-zoom { background: linear-gradient(135deg, var(--brand-soft), var(--surface-alt)); }
+.ol-source { position: absolute; left: 10px; bottom: 10px; padding: 2px 9px; border-radius: 999px; background: rgba(17, 24, 39, .78); color: #fff; font-size: 11px; font-weight: 700; }
+.ol-card-body { display: grid; gap: 4px; padding: 12px 14px 14px; }
+.ol-card-body small { font-size: 12.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.ol-card-title { font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.ol-card-body .wk-state { justify-self: start; gap: 4px; margin-top: 4px; }
+.ol-stats { margin-top: 4px; font-size: 13px; }
+.ol-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-size: 14px; }
+
+.ol-player { max-width: min(860px, calc(100vw - 24px)); }
+.ol-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #0b0b0f; }
+.ol-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ol-open { justify-self: start; display: inline-flex; align-items: center; gap: 6px; }
+.ol-meta { margin: 0; }
+.ol-count { margin: 0; font-size: 14px; }
+.ol-roster { display: grid; gap: 2px; max-height: 320px; margin: 0; padding: 0; overflow-y: auto; list-style: none; border: 1px solid var(--line); border-radius: 12px; }
+.ol-roster li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; font-size: 14px; }
+.ol-roster li + li { border-top: 1px solid var(--line); }
+.ol-roster li span { min-width: 0; overflow-wrap: anywhere; }
+.ol-roster small { flex: none; font-size: 12.5px; }
+.ol-roster .is-yes { color: var(--success); font-weight: 700; }
+.ol-remove { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--danger-soft, #fde2e2); border-radius: 12px; background: var(--danger-soft, #fff5f5); }
+.ol-remove p { margin: 0; font-size: 14px; }
+.ol-remove-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 640px) {
+  .ol-class { grid-template-columns: minmax(0, 1fr); }
+  .ol-class-side { justify-content: flex-start; }
+  .ol-switch { width: 100%; }
+  .ol-switch-btn { flex: 1 1 0; padding: 6px 10px; }
+  .ol-tools .inst-field { flex: 1 1 100%; }
+  .ol-tools .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ol-class, .ol-card { animation: none; transition: none; }
+  .ol-card:hover { transform: none; }
+}

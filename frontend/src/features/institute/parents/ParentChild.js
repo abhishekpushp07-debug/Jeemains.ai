@@ -1,6 +1,6 @@
 import React,{useCallback,useEffect,useState} from 'react';
 import {Link,useNavigate,useParams} from 'react-router-dom';
-import {ArrowLeft,CalendarDays,ClipboardCheck,ClipboardList,FileCheck2,IndianRupee,ListTodo,Megaphone,UserMinus} from 'lucide-react';
+import {ArrowLeft,CalendarDays,ClipboardCheck,ClipboardList,FileCheck2,IndianRupee,ListTodo,Megaphone,MonitorPlay,UserMinus} from 'lucide-react';
 import {api,post} from '../../../lib/api';
 import {logoSrc,initials} from '../../../lib/institute';
 import {usePageTitle} from '../../../lib/pageMeta';
@@ -73,6 +73,8 @@ export default function ParentChild(){
     {d.report_card&&<section className="inst-card cv-card" data-testid="pc-report"><h3><FileCheck2 size={18}/>Report card</h3><p className="inst-muted inst-small">This year so far (from April): attendance, tests and homework, as a PDF.</p>
      <CardButton iid={iid} sid={sid} name={d.child.name} range={PRESETS.year[1](istToday())} label="Download report card" variant="outline" testId="pc-report-card"/></section>}
     <Pending items={d.pending}/>
+    {d.lectures&&<section className="inst-card cv-card" data-testid="pc-lectures"><h3><MonitorPlay size={18}/>Recorded lectures</h3>
+     <p data-testid="pc-lectures-value">{d.lectures.given?`${d.lectures.watched} of ${d.lectures.given} lectures from the last ${d.lectures.days} days marked watched.`:`No recorded lectures in the last ${d.lectures.days} days.`}</p></section>}
     <Notices items={d.notices}/>
     {d.fees&&<section className="inst-card cv-card" data-testid="pc-fees"><h3><IndianRupee size={18}/>Fees</h3><FeeSummary iid={iid} f={d.fees} testId="pc-fees-summary"/></section>}
    </div>

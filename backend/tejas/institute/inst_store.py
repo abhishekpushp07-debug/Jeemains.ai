@@ -21,7 +21,8 @@ DEFAULTS = {'mode': 'off', 'drive_bytes': 2 * GB, 'ai_pages_month': 0, 'students
 LIMIT_KEYS = ('drive_bytes', 'ai_pages_month', 'students_max', 'bank_papers_day')
 # the second stage's parts: each behind its own Super Admin switch, Off until JeeLive's owner turns it On
 PARTS = {'bank': "JeeLive's questions", 'print': 'Printable papers', 'parents': 'Parent access', 'followup': 'Follow-up queue', 'fees': 'Fees and receipts',
-         'homework': 'Homework uploads', 'omr': 'Offline results and makeup tests', 'roles': 'More staff roles', 'reports': 'Reports and report cards', 'public': 'Public page and enquiries', 'workload': 'Teacher workload and calendar export'}
+         'homework': 'Homework uploads', 'omr': 'Offline results and makeup tests', 'roles': 'More staff roles', 'reports': 'Reports and report cards', 'public': 'Public page and enquiries', 'workload': 'Teacher workload and calendar export',
+         'video': 'Online classes: class links and recorded lectures'}
 PART_OFF = 'This part of Run Your Institute is not open yet.'
 RANK = {'student': 0, 'accounts': 1, 'front_desk': 1, 'counsellor': 1, 'teacher': 1, 'manager': 2, 'owner': 3}
 STAFF = ('owner', 'manager', 'teacher')

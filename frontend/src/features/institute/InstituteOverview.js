@@ -70,7 +70,7 @@ export default function InstituteOverview(){
   <ErrorBox error={error} retry={reload}/>
   {!d&&!error&&<Loading/>}
   {d?.setup&&<Steps inst={inst} setup={d.setup}/>}
-  {d&&(d.role==='student'?<StudentDay base={base} d={d}/>:d.role==='teacher'?<TeacherDay iid={inst.id} base={base} d={d} reload={reload}/>
+  {d&&(d.role==='student'?<StudentDay iid={inst.id} base={base} d={d}/>:d.role==='teacher'?<TeacherDay iid={inst.id} base={base} d={d} reload={reload}/>
    :OFFICE.includes(d.role)?<OfficeDay base={base} d={d} parts={inst.parts}/>:<StaffDesk iid={inst.id} base={base} d={d} reload={reload}/>)}
   <Usage inst={inst}/>
   {inst.role==='student'&&<MyBatches iid={inst.id}/>}

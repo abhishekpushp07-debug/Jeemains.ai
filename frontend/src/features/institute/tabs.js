@@ -1,6 +1,6 @@
 // The institute's tabs. Each pocket adds its own line here; a tab shows only to the roles listed (and, with `part`, only while that Super Admin switch is On). Pages load only when opened.
 import {lazy} from 'react';
-import {LayoutDashboard,Settings,Layers,UsersRound,CalendarDays,CalendarOff,Megaphone,ClipboardCheck,HardDrive,ListChecks,FileQuestion,PhoneCall,IndianRupee,NotebookPen,ClipboardList,BarChart3,Inbox,Gauge} from 'lucide-react';
+import {LayoutDashboard,Settings,Layers,UsersRound,CalendarDays,CalendarOff,Megaphone,ClipboardCheck,HardDrive,ListChecks,FileQuestion,PhoneCall,IndianRupee,NotebookPen,ClipboardList,BarChart3,Inbox,Gauge,MonitorPlay} from 'lucide-react';
 import InstituteOverview from './InstituteOverview';
 
 const InstituteSettings=lazy(()=>import('./InstituteSettings'));
@@ -20,11 +20,13 @@ const OfflinePage=lazy(()=>import('./offline/OfflinePage'));
 const ReportsPage=lazy(()=>import('./reports/ReportsPage'));
 const EnquiriesPage=lazy(()=>import('./public/EnquiriesPage'));
 const WorkloadPage=lazy(()=>import('./workload/WorkloadPage'));
+const OnlinePage=lazy(()=>import('./lectures/OnlinePage'));
 
 export const TABS=[
  {path:'',label:'Today',icon:LayoutDashboard,roles:['owner','manager','teacher','student','counsellor','front_desk','accounts'],Page:InstituteOverview},
  {path:'timetable',label:'Timetable',icon:CalendarDays,roles:['owner','manager','teacher','student','counsellor','front_desk'],Page:TimetablePage},
  {path:'work',label:'Work',icon:ListChecks,roles:['owner','manager','teacher','student'],Page:WorkPage},
+ {path:'online',label:'Online classes',icon:MonitorPlay,roles:['owner','manager','teacher','student'],part:'video',Page:OnlinePage},
  {path:'homework',label:'Homework',icon:NotebookPen,roles:['owner','manager','teacher','student'],part:'homework',Page:HomeworkPage},
  {path:'offline',label:'Offline tests',icon:ClipboardList,roles:['owner','manager','teacher','student'],part:'omr',Page:OfflinePage},
  {path:'reports',label:'Reports',icon:BarChart3,roles:['owner','manager','teacher','counsellor','student'],part:'reports',Page:ReportsPage},
