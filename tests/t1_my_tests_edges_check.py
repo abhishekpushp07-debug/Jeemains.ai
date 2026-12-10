@@ -115,7 +115,7 @@ async def main():
         await page.wait_for_selector(tid("my-tests-kinds"), timeout=60000)
         await settle(page, lambda c: len([x for x in c if x.startswith("fx-")]) == 9)
         got = await chips(page)
-        want = ["all:Sab 14", "chapter:Chapter-wise 5", "choice:Student Choice 0", "score200:Score 200 3", "pyq:PYQ 0",
+        want = ["all:Sab 14", "series:AITS 0", "chapter:Chapter-wise 5", "choice:Student Choice 0", "score200:Score 200 3", "pyq:PYQ 0",
                 "high-chance:High chance 1", "matched:Matched 2", "mock:Mocks 2", "other:Baaki", "weird-kind:Weird kind"]
         check("completed chip order; bad/unknown counts -> 0 or dropped; uncounted kinds without a number", got == want, got)
 
@@ -135,6 +135,10 @@ async def main():
         await page.fill(tid("my-tests-search"), "test 1")
         ok = await settle(page, lambda c: c == ["fx-t1-chapter-1"])
         check("search + Chapter-wise: only 'chapter test 1'", ok, await cards(page))
+        for _ in range(24):  # the narrowed ask follows the website's first answer for the new search
+            if any(a.get("kind") == "chapter" and a.get("q") == "test 1" for a in asked[n:]):
+                break
+            await asyncio.sleep(0.25)
         check("search + chip ask carries q and kind=chapter", any(a.get("kind") == "chapter" and a.get("q") == "test 1" for a in asked[n:]), asked[n:])
         check("chapter chip still chosen/first after search", (await chips(page))[1:2] == ["chapter:Chapter-wise 5"], await chips(page))
         await page.click(tid("my-tests-clear-search"))
@@ -158,7 +162,7 @@ async def main():
         await settle(page, lambda c: c == ["fx-t1-chapter-60"])
         got = await chips(page)
         check("chosen kind kept across tab switch (progress asks kind=chapter)", any(a.get("tab") == "progress" and a.get("kind") == "chapter" for a in asked[n:]), asked[n:])
-        want = ["all:Sab 3", "chapter:Chapter-wise 1", "choice:Student Choice 1", "score200:Score 200 0", "pyq:PYQ 0", "offline:Offline Misfire 1"] if made else None
+        want = ["all:Sab 3", "chapter:Chapter-wise 1", "series:AITS 0", "choice:Student Choice 1", "score200:Score 200 0", "pyq:PYQ 0", "offline:Offline Misfire 1"] if made else None
         check("progress chips with an Offline Misfire on the phone (Sab counts it)", want is None or got == want, got)
         await page.screenshot(path=f"{OUT}/progress_{WIDTH}.jpeg", type="jpeg", quality=40)
         if made:

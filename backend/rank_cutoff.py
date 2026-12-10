@@ -22,7 +22,7 @@ NEAR = 3     # nearest misses shown under a filtered list
 KIND = {"NIT": "NIT", "IIIT": "IIIT", "GFTI": "GFTI", "DELHI": "JAC Delhi"}
 JEE_COLUMNS, JAC_COLUMNS = rp.JOSAA_ROUNDS, rp.JAC_ROUNDS[:4]  # JAC never published its Upgrade / Spot ranks
 COMEDK_MID = [ck.mid_rank(m) for m in range(ck.MAX_MARKS + 1)]  # marks -> middle rank estimate, worked out once
-ELIGIBLE = "Eligible = Safe + Likely + Borderline, College predictor wala hi rule. Borderline kinare par hai, pakka nahi."
+ELIGIBLE = "Eligible = Safe + Likely + Borderline, College world wala hi rule. Borderline kinare par hai, pakka nahi."
 
 
 class CutoffIn(rt.Profile):

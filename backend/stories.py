@@ -423,7 +423,9 @@ def make_router(db):
         tag = f'"{rec["sha"]}"'
         headers = {"Cache-Control": "public, max-age=31536000, immutable" if v == rec["sha"] else "public, max-age=300",
                    "ETag": tag, "X-Content-Type-Options": "nosniff"}
-        if request.headers.get("if-none-match") == tag:
+        # A proxy may hand the tag on as weak (W/"sha"); either form, or one of a list, still means "you have it".
+        asked = [t.strip().removeprefix("W/") for t in request.headers.get("if-none-match", "").split(",")]
+        if tag in asked or "*" in asked:
             return Response(status_code=304, headers=headers)
         data = blobs.get(rec["path"])
         if data is None:

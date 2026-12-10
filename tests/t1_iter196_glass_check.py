@@ -78,10 +78,13 @@ async def aits(b):
     ctx = await b.new_context(viewport={"width": W, "height": H}); await guard(ctx)
     page = await ctx.new_page(); page.on("pageerror", lambda e: errs.append(str(e)[:200]))
     await sign(page, PHONE, PIN)
-    await page.goto(BASE + "/live"); await page.wait_for_selector(tid("series-today-analysis-1"), timeout=60000)
+    await page.goto(BASE + "/live")
+    btn = page.locator('[data-testid^="series-today-analysis-"]').first  # today's AITS day moves every day
+    await btn.wait_for(state="visible", timeout=60000)
+    n = (await btn.get_attribute("data-testid")).rsplit("-", 1)[1]
     seen = []
     for _ in range(11):
-        seen.append(await heights(page, ids=["series-today-analysis-1", "series-day-1"])); await asyncio.sleep(1)
+        seen.append(await heights(page, ids=[f"series-today-analysis-{n}", f"series-day-{n}"])); await asyncio.sleep(1)
     hs = [s[0][1] for s in seen]; ws = [s[0][2] for s in seen]; cards = [s[1][1] if s[1] else None for s in seen]
     print("live button heights:", hs, "widths:", ws[-1], "card:", cards)
     ok("live: today button <= 60 px", max(hs) <= 60, hs)

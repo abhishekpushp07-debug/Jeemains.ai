@@ -15,7 +15,7 @@ import { ScreenMotion } from "@/src/motion";
 import { toneInk } from "@/src/components/PyqPaperCard";
 import { colors, fonts, noOutline, radius, space, tabEdges } from "@/src/theme";
 import { learningStatusTone } from "@/src/components/LearningTheme";
-import { EXAMS, fmtClock, unixDate, usesNativeTabs } from "@/src/navigation";
+import { EXAMS, fmtClock, istDate, unixDate, usesNativeTabs } from "@/src/navigation";
 import { useExams } from "@/src/api/examCatalog";
 import { timeLabel } from "@/src/choice/api";
 import { MockRow, mockOver, useMocks } from "@/src/misfire/mock/store";
@@ -23,6 +23,7 @@ import { useSendWaiting } from "@/src/misfire/mock/marking";
 import { useSearchTrack } from "@/src/searchTrack";
 import { PillRow } from "@/src/misfire/parts";
 import { OFFLINE, kindChips, readKindCounts, siteKind, testsKey, testsSearch, uncountedKinds } from "@/src/mytests/kinds";
+import { DayInfo, SeriesAttempt, dayAttempt, useSeriesData } from "@/src/series";
 
 type Tab = "progress" | "saved" | "completed";
 const TABS: Tab[] = ["completed", "progress", "saved"];
@@ -61,6 +62,21 @@ function withMocks(items: any[], mocks: MockRow[]) {
   return [...out, ...left];
 }
 
+/** AITS (All India Test Series, JEE Main): the website lists these papers under its "mock" kind (mode series_live /
+ *  series_practice). Here they are AITS: each shows as an AITS card (from the student's AITS history, the same as AITS
+ *  Analysis), and one the website's first pages do not hold yet goes in by its day, under the "AITS" chip. */
+type AitsRow = { id: string; kind: "aits"; test_kind: "series"; day: DayInfo; a: SeriesAttempt; at: number };
+const aitsAt = (d: DayInfo) => Math.round(Date.parse(d.date + "T23:59:00+05:30") / 1000);
+function withAits(items: any[], aits: AitsRow[]) {
+  const left = [...aits].sort((x, y) => y.at - x.at), out: any[] = [];
+  for (const it of items) {
+    const at = it.kind === "mock" ? mockTime(it.mock) : Number(it.submitted_at || it.started_at || 0);
+    while (left.length && left[0].at >= at) out.push(left.shift());
+    out.push(it);
+  }
+  return [...out, ...left];
+}
+
 /** A test's card: white, as Home's four exam cards; only the tabs above carry colour. `chosen` = picked for Compare. */
 function PaperCard({ testID, chosen, faded, children }: { testID: string; chosen?: boolean; faded?: boolean; children: React.ReactNode }) {
   return <LinearGradient testID={testID} colors={[colors.custom_chipFrom, colors.custom_chipTo]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }}
@@ -90,6 +106,32 @@ function MockCard({ m, onOpen }: { m: MockRow; onOpen: () => void }) {
         <Press testID={`mock-action-${m.id}`} onPress={onOpen} style={[styles.go, over ? styles.goOutline : { backgroundColor: colors.onSurface }]}>
           <T w="heavy" size={12.5} color={over ? colors.custom_tabInk : colors.custom_bar}>{action}</T>
           <Icon name="arrow-right" size={15} color={over ? colors.custom_tabInk : colors.custom_bar} />
+        </Press>
+      </View>
+    </PaperCard>
+  );
+}
+
+/** An AITS paper on the same white card: its day, date and score, and "Analysis dekho" (or "Resume" while it runs). */
+function AitsCard({ r, onOpen }: { r: AitsRow; onOpen: (to: string) => void }) {
+  const { a, day } = r, s = a.summary;
+  const to = (a.resumable ? "/attempt/" : "/result/") + a.id;
+  const label = a.resumable ? "In progress" : s ? "Scored" : a.status === "embargoed" ? "Result sealed" : "Preparing result";
+  return (
+    <PaperCard testID={`aits-container-${a.id}`}>
+      <Press testID={`aits-card-${a.id}`} onPress={() => onOpen(to)} scaleTo={0.99} style={styles.attemptContent}>
+        <View style={styles.statusRow}>
+          <StatusLine testID={`aits-status-${a.id}`} label={label} color={s ? colors.custom_royalMid : colors.custom_chipBlood} ink={colors.custom_tabInk} />
+          <T testID={`aits-exam-${a.id}`} size={11.5} color={colors.custom_tabInkSoft}>JEE Main · AITS{a.mode === "series_practice" ? " practice" : ""}</T>
+        </View>
+        <T testID={`aits-title-${a.id}`} w="heavy" size={17} color={colors.custom_tabInk}>{a.title || day.slot.title}</T>
+        <T testID={`aits-meta-${a.id}`} size={12} color={colors.custom_tabInkSoft}>Day {day.day} · {istDate(day.date)}</T>
+        {s ? <T testID={`aits-score-${a.id}`} w="heavy" size={15} color={s.score < 0 ? colors.custom_chipBloodDeep : colors.custom_tabInk}>{s.score} / {s.maximum} marks</T> : null}
+      </Press>
+      <View style={styles.actions}>
+        <Press testID={`aits-action-${a.id}`} onPress={() => onOpen(to)} style={[styles.go, a.resumable ? { backgroundColor: colors.onSurface } : styles.goOutline]}>
+          <T w="heavy" size={12.5} color={a.resumable ? colors.custom_bar : colors.custom_tabInk}>{a.resumable ? "Resume" : s ? "Analysis dekho" : "Open result"}</T>
+          <Icon name="arrow-right" size={15} color={a.resumable ? colors.custom_bar : colors.custom_tabInk} />
         </Press>
       </View>
     </PaperCard>
@@ -148,6 +190,11 @@ export default function MyTests() {
   const mocks = useMocks();
   useSendWaiting(mocks);
   const examName = examTabs.find(t => t.key === exam)?.label || "";
+  // AITS papers of this tab (finished under Completed, a running one under In progress), for the exam and search chosen.
+  const { days: aitsDays } = useSeriesData(user?.id);
+  const aitsAll = aitsDays.flatMap((d): AitsRow[] => { const a = dayAttempt(d); return a ? [{ id: a.id, kind: "aits", test_kind: "series", day: d, a, at: aitsAt(d) }] : []; });
+  const aitsHere = (t: Tab) => t === "saved" || (exam && examName !== "JEE Main") ? [] : aitsAll.filter(r => (t === "progress") === !!r.a.resumable
+    && (!query || (r.a.title || r.day.slot.title || "").toLowerCase().includes(query.toLowerCase())));
   const mine = tab === "saved" ? [] : mocks.filter(m => (tab === "completed") === mockOver(m) && (!exam || m.exam === examName) && (!query || m.title.toLowerCase().includes(query.toLowerCase())));
   // The website's list comes a page at a time: the next pages are added under the first one only when asked for
   // ("Aur tests dikhao"), and are dropped as soon as the tab, the search or the exam changes.
@@ -167,8 +214,13 @@ export default function MyTests() {
     }
   }
   const seen = new Set<string>();
-  const rows = [...(list.data?.items ?? []), ...extra.items].filter(it => !seen.has(it.id) && !!seen.add(it.id));
-  const all = withMocks(rows, mine);
+  const aitsById = new Map(aitsAll.map(r => [r.id, r]));
+  const isAits = (it: any) => aitsById.has(it.id) || String(it.mode || "").startsWith("series_");
+  const siteRows = [...(list.data?.items ?? []), ...extra.items].filter(it => !seen.has(it.id) && !!seen.add(it.id));
+  const siteAitsAsMock = siteRows.filter(it => isAits(it) && it.test_kind === "mock").length;
+  const rows = siteRows.map(it => aitsById.get(it.id) || (isAits(it) ? { ...it, test_kind: "series" } : it));
+  const aits = aitsHere(tab).filter(r => !seen.has(r.id));
+  const all = withAits(withMocks(rows, mine), aits);
   // The kinds of paper in the list so far, for the row of kind filters (only when there is more than one, or one is chosen).
   const kinds = all.reduce((m: Map<string, number>, it: any) => m.set(kindOf(it), (m.get(kindOf(it)) || 0) + 1), new Map<string, number>());
   // Saved has no kind chips: a kind chosen on Completed or In progress never hides a saved paper.
@@ -178,7 +230,19 @@ export default function MyTests() {
   const [others, setOthers] = useState({ key: "", list: "" });
   const othersNow = search === base && list.data ? uncountedKinds([...kinds.keys()]).join("|") : null;
   useEffect(() => { if (othersNow !== null) setOthers({ key: base, list: othersNow }); }, [base, othersNow]);
-  const chipRow = kindChips(kind, kc, kinds, mine.length, all.length, others.key === base && others.list ? others.list.split("|") : []);
+  // The website counts the AITS papers it lists under "mock": those move to AITS (its "all" already holds them).
+  // Taken off from the AITS history, not the rows on the phone: a narrowed list (another chip chosen) holds no AITS rows.
+  // Once the website counts "series" itself, its "mock" no longer holds them.
+  const aitsCount = Math.max(aitsHere(tab).length, siteAitsAsMock);
+  const kcAits = kc && aitsCount ? { ...kc, series: Math.max(kc.series || 0, aitsCount), mock: kc.series ? kc.mock : Math.max(0, (kc.mock || 0) - aitsCount) } : kc;
+  const chipRow = kindChips(kind, kcAits, kinds, mine.length, all.length, others.key === base && others.list ? others.list.split("|") : []);
+  // "AITS" is always in the row on Completed and In progress (owner, 10 Dec 2026), first after "Sab" unless one is chosen.
+  if (tab !== "saved" && kind !== "series") {
+    const at = chipRow.chips.findIndex(c => c.key === "series");
+    const chip = at >= 0 ? chipRow.chips.splice(at, 1)[0] : { key: "series", count: 0 };
+    chipRow.chips.splice(kind ? 1 : 0, 0, chip);
+  }
+  if (tab !== "saved") chipRow.show = true;
   const local = { completed: mocks.filter(mockOver).length, progress: mocks.filter(m => !mockOver(m)).length, saved: 0 };
 
   const choose = (item: any) => setSelected((o) => (o.some((x) => x.id === item.id) ? o.filter((x) => x.id !== item.id) : o.length < 2 ? [...o, item] : o));
@@ -199,6 +263,7 @@ export default function MyTests() {
 
   const renderItem = ({ item }: { item: any }) => {
     if (item.kind === "mock") return <MockCard m={item.mock} onOpen={() => router.push(`/misfire/mock/${item.mock.id}` as any)} />;
+    if (item.kind === "aits") return <AitsCard r={item} onOpen={(to) => router.push(to as any)} />;
     if (tab === "saved") {
       return (
         <PaperCard testID={"saved-paper-" + item.set_id} faded={!item.available}>
@@ -220,6 +285,9 @@ export default function MyTests() {
     // A scored paper's dot is royal blue: green is kept for completed All India days only.
     const dot = tone === "completed" ? colors.custom_royalMid : toneInk(tone);
     const picked = selected.some((x) => x.id === item.id);
+    // Only the same paper (same version) compares: once one is picked, the other papers' Compare goes away.
+    const first = selected[0];
+    const pairable = !first || picked || (first.set_id === item.set_id && first.version === item.version);
     return (
       <PaperCard testID={`attempt-container-${item.id}`} chosen={picked}>
         <Press testID={"attempt-card-" + item.id} onPress={() => router.push(((item.resumable ? "/attempt/" : "/result/") + item.id) as any)} scaleTo={0.99} style={styles.attemptContent}>
@@ -235,7 +303,7 @@ export default function MyTests() {
           {item.summary ? <T testID={`attempt-score-${item.id}`} w="heavy" size={15} color={item.summary.score < 0 ? colors.custom_chipBloodDeep : colors.custom_tabInk}>{item.summary.score} / {item.summary.maximum} marks{item.summary.accuracy != null ? ` · ${item.summary.accuracy}% accuracy` : ""}</T> : null}
         </Press>
         <View style={styles.actions}>
-          {item.compare_eligible ? (
+          {item.compare_eligible && pairable ? (
             <Press testID={"compare-select-" + item.id} onPress={() => choose(item)} accessibilityLabel="Select for comparison" accessibilityState={{ checked: picked }} style={[styles.compare, picked && { borderColor: colors.brandPrimary, backgroundColor: colors.custom_selectedOption }]}>
               <Icon name={picked ? "checkbox-marked-circle" : "checkbox-blank-circle-outline"} size={16} color={picked ? colors.brandText : colors.custom_tabInkSoft} />
               <T w="bold" size={12} color={colors.custom_tabInk}>Compare</T>
@@ -288,7 +356,7 @@ export default function MyTests() {
           <ErrorBox error={list.error} retry={list.reload} testID="my-tests-error" />
           {tab === "completed" ? <T size={11} color={colors.custom_eyebrow} testID="my-tests-comparison-help">Select two attempts of the same paper and version to compare.</T> : null}
         </>}
-        ListFooterComponent={list.data && extra.page < pages ? <View style={{ gap: space.sm }}>
+        ListFooterComponent={list.data && kind !== "series" && extra.page < pages ? <View style={{ gap: space.sm }}>
           <ErrorBox error={extra.error} testID="my-tests-more-error" />
           <Pill testID="my-tests-more" kind="outline" label="Aur tests dikhao" icon="chevron-down" busy={!!extra.busy} onPress={() => { void loadMore(); }} />
         </View> : undefined}

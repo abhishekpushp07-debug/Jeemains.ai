@@ -79,6 +79,38 @@ def test_counts_for_this_run(app):
     assert out["version"] == contacts.VERSION
 
 
+def test_shared_list_for_this_run(app):
+    client, sync, holder = app
+    a, b = str(uuid.uuid4()), str(uuid.uuid4())
+    shared, other = mobile(), mobile()
+    star = str(uuid.uuid4())
+    hashed = asyncio.run(social.phone_hash(AsyncMongoClient(ENV["MONGO_URL"])[NAME], shared))
+    sync.rf_profiles.insert_one({"uid": star, "pid": social.make_pid(star), "name": f"Star {shared[-4:]}", "phone_hash": hashed})
+    sync.rf_profiles.insert_one({"uid": a, "pid": social.make_pid(a), "name": f"Asha {a[:4]}"})
+    for uid, numbers in ((a, [shared, other]), (b, [shared])):
+        h = {"X-RF-User": uid}
+        client.post("/api/rf/contacts/consent", json={"version": contacts.VERSION, "platform": "ios"}, headers=h)
+        client.post("/api/rf/contacts/batch", json={"version": contacts.VERSION, "platform": "ios",
+                                                     "contacts": [{"number": n, "name": "Saved Name"} for n in numbers]}, headers=h)
+    client.post("/api/rf/contacts/stop", headers={"X-RF-User": b})
+    out = asyncio.run(contacts_ceo.shared_list(AsyncMongoClient(ENV["MONGO_URL"])[NAME], {"$in": [a, b]}, 1, 10))
+    assert out["total"] == 2 and out["pages"] == 1, out  # b stopped: b's row holds no number any more
+    got = {i["phone"]: i for i in out["items"]}
+    assert got[shared]["already_student"] is True and got[shared]["name"] == f"Star {shared[-4:]}"
+    assert got[other]["already_student"] is False and got[other]["name"] is None
+    assert got[shared]["shared_by"] == {"uid": a, "name": f"Asha {a[:4]}"} and got[shared]["shared_at"].endswith("Z")
+    assert "Saved Name" not in str(out)  # the name a student saved in their phone never leaves
+
+
+def test_list_door(app):
+    client, _, _ = app
+    assert client.get("/api/ceo/contacts/list").status_code == 401
+    assert client.get("/api/ceo/contacts/list", params={"limit": 501}, headers={"Authorization": f"Bearer {TOKEN}"}).status_code == 422
+    r = client.get("/api/ceo/contacts/list", params={"limit": 2}, headers={"Authorization": f"Bearer {TOKEN}"})
+    assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
+    assert r.json()["contract_version"] == "jeelive.ceo.execution.v1" and len(r.json()["data"]["items"]) <= 2
+
+
 def test_door_needs_the_token(app):
     client, _, _ = app
     assert client.get("/api/ceo/contacts").status_code == 401

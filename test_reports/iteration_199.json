@@ -1,0 +1,57 @@
+{
+  "summary": "Independent Stories 2.0 QA (iteration 199) at 340x720, 375x667 and 390x844 with the QA learner (READ-ONLY: every non-GET under /api/jl outside /auth stopped with 418, story taps answered in the browser; 0 writes tried) plus guest. Backend: the 4 existing stories suites pass (36), new independent suite 18/18. Frontend: 1 HIGH web bug found. On web, every story you reach from another story (tap right, auto-advance or swipe) shows its jewel or coming-soon card squeezed to about 43 px at the left edge, for all of its slides. Only the story you opened first draws correctly. Reduce Motion is not affected. 1 MEDIUM web bug: browser Back after a story's Rank or Rapid Fire button leaves the app (about:blank). 1 LOW: an unknown story id silently opens Friends. Everything else works: rail at 340/390 (9 rings, labels not clipped, scroll, nothing overlapping, rings go grey after viewing); viewer tap right/left, hold-to-pause, Escape, swipe down/up, close; the last story closes the viewer; walking all 9 stories at 340x720 and 375x667 gives two buttons on every slide, no 'predictor', nothing under the close button or the buttons; quick double taps (ring, close, Rank button, feature button); browser Back from the viewer; direct /stories/<id>; Rank button opens the right tool+exam (Target marks + BITSAT), a later Rank tab tap gives back the student's own tool+exam (Cut off + COMEDK) and the rank.* storage is unchanged; coming-soon titles and pictures (164 din baaki / Aaj exam hai / Exam ho gaya / 1 din baaki, checked with dates rewritten in the browser); Reduce Motion timer runs a normal 5 s; edition boundary emulated (server clock 20 s before 12:00 IST): the open viewer stays the same, rings light up again after closing; no page errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/app/stories/art/<id>", "issue": "If-None-Match is compared exactly (stories.py:426). The preview proxy hands clients that ask for no encoding a weak tag W/\"sha\". Sending that tag back gets 200, not 304. Browsers asking for gzip/br get the strong tag and do get 304. Fix: strip W/ and accept a comma list. Also, the preview ingress rewrites Cache-Control to 'no-store, no-cache' (the backend sends immutable / max-age=300), so the picture is never cached on preview. This is infra; check production after deploy (production has no art yet: GET art = 404 there)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "JewelCard / SoonCard inside Viewer Face (web)", "issue": "Squeezed story card. Open any story, then tap right into the next story (or let it auto-advance, or swipe). Every following story draws its card about 41-57 px wide at the left edge, for all its slides (measured at 340/375/390: friends 342 px OK; pyq, bitsat, bloodline, wingfire 43; chapters 57; comedk, wb, advanced 53). RCA: the neighbour stories are pre-rendered inside the cube Face (Viewer.tsx:179-191, rotateY about 90deg with perspective). Reanimated web's `entering={RISE}` layout animation (JewelCard.tsx:37, SoonCard.tsx:32) measures the element's on-screen box at mount and writes inline 'position:absolute; left:2px; width:40.67px; height:272px'. That box is squeezed by the rotation, and the inline style stays after the face turns to the front. The card instance is reused across slides, so it never re-measures. Under Reduce Motion (no entering, translate-only Face) all cards are 292 px wide at 340 = OK. Main agent checks miss it because they open each story by direct URL.", "testID": "story-jewel / story-soon", "priority": "HIGH"},
+      {"component": "app/stories/[id].tsx unknown id", "issue": "/stories/doesnotexist opens the Friends story without saying anything (start = max(0, -1)), counts an 'open' tap and marks Friends seen. The URL keeps the bad id. Suggest redirecting to Home (or closing) when the id is not in the row.", "testID": "story-viewer", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Story Rank button / Rapid Fire button -> browser Back (web)", "issue": "After router.dismissTo (app/stories/[id].tsx:23 and :25), browser Back leaves the app: Home -> story -> Rank button -> Back gives about:blank. The same happens with the Friends -> 'Rapid Fire kholo' button. Control cases are fine: Home -> Rank tab -> Back returns Home; story -> feature button (router.replace) -> Back returns Home. dismissTo on web pops the /stories entry and replaces the Home entry with /rank, so Home is gone from history. Native Android back is probably fine (tabs backBehavior) but was not tested.", "affected_testIDs": ["story-action-2", "story-action"]}
+    ],
+    "design_issues": [
+      {"screen": "Coming-soon story", "issues": ["The gold 'IT'S COMING SOON' pill still shows when the title says 'Aaj exam hai' or 'Exam ho gaya' (SoonCard). The copy contradicts itself; consider hiding the pill or changing it for today/over."]}
+    ],
+    "react_native_issues": [
+      {"component": "Reanimated entering Keyframe inside a 3D-transformed parent (web)", "issue": "Layout animation measures the rotated box and leaves inline width/position. Reference: /app/frontend/src/stories/JewelCard.tsx:37, /app/frontend/src/stories/SoonCard.tsx:32, /app/frontend/src/stories/Viewer.tsx:183-189"}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_stories_iter199_t1.py",
+    "/app/tests/t1_stories_iter199.py (modes rail|walk|edge|rank|motion|edition|guest)",
+    "/app/tests/t1_stories_iter199_cardwidth.py (squeezed-card repro: `390 844 normal` FAILS, `340 720 reduce` passes)",
+    "/app/tests/t1_stories_iter199_squeeze.py",
+    "/app/tests/t1_stories_iter199_back.py",
+    "/app/tests/t1_stories_iter199_soon.py",
+    "/app/tests/t1_stories_iter199_edge2.py",
+    "/app/tests/t1_stories_iter199_rankkeep.py",
+    "/app/tests/t1_stories_iter199_late.py",
+    "/app/test_reports/pytest/stories_iter199_t1.xml",
+    "/app/test_reports/pytest/stories_iter199_existing.xml",
+    "/app/tests/out_t1_199/ (squeeze_375.jpeg, walk_375x667_5.jpeg show the bug)"
+  ],
+  "action_items": [
+    "HIGH (web): fix the squeezed story card. Options: (a) give JewelCard/SoonCard `entering` only when the page is the active one in front (pass `active` from StoryPage, key the Animated.View on `${slide.key}-${active}`); (b) on web, replace the `entering` Keyframe with a shared-value opacity/translateY animation; (c) do not mount the card in neighbour faces until they are in front. Then rerun tests/t1_stories_iter199_cardwidth.py 390 844 and 340 720: all widths should be close to the slide width minus 48.",
+    "MEDIUM (web): keep Home in the browser history after a story's Rank/Rapid Fire button (app/stories/[id].tsx:23,25). For example, on web use router.back() and then router.navigate/setParams to the tab, or router.replace, instead of dismissTo. Recheck with tests/t1_stories_iter199_back.py (cases B and D should land on Home).",
+    "LOW: /stories/<unknown id> should go to Home instead of silently opening Friends (app/stories/[id].tsx:19).",
+    "LOW backend: weak ETag comparison for If-None-Match in stories.py:426.",
+    "LOW copy: hide or change the 'IT'S COMING SOON' pill when the date state is today/over."
+  ],
+  "critical_code_review_comments": [
+    "Viewer pre-renders neighbour StoryPages inside rotated faces. Any layout animation or measurement in a slide body will be wrong on web; keep the slide bodies free of measurement until they are active.",
+    "Opening a story by URL with an unknown id still runs countTap('open') + markSeen for Friends.",
+    "examDate / edition logic reviewed: IST day maths are right (164 days to 2027-05-23 from 10 Dec 2026)."
+  ],
+  "updated_files": ["/app/backend/tests/test_stories_iter199_t1.py (new)", "/app/tests/t1_stories_iter199*.py (new)"],
+  "success_rate": {"backend": "100% (54/54: 36 existing + 18 new)", "frontend": "about 93% (56/60 checks pass; failing: squeezed cards (web), Back after Rank/Rapid Fire button (web), unknown id; plus 1 copy nit)"},
+  "seed_data_creation": "None. No DB writes: valid story taps were answered in the browser, only invalid (422) taps were sent to the server. Coming-soon dates and the server clock were rewritten only in the browser. Nothing saved on /owner. The QA learner was never used to start, answer or submit, set a name or claim.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Squeezed-card repro: python3 tests/t1_stories_iter199_cardwidth.py 390 844 normal. Web Back repro: tests/t1_stories_iter199_back.py. Edition-boundary emulation: t1_stories_iter199.py edition (rewrites now/edition/next_at of GET /api/app/stories in the browser to 20 s before 12:00 IST). The 404 GET /api/jl/test-pass/aits and the 401 before sign-in are not from Stories. Home greeting showed 'good night' at 08:19 IST because headless Chromium runs in UTC (device clock); not a Stories bug.",
+  "rca_of_issue": "Squeezed card: Reanimated web's entering animation snapshots getBoundingClientRect() of the card while its Face is rotated about 90deg (cube neighbour), then writes inline position:absolute + width:~41px that stays after the face turns to the front. Reduce Motion avoids it (no entering, translate-only faces)."
+}

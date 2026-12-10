@@ -45,10 +45,19 @@ async def main():
         await page.wait_for_timeout(2500)
         sel = page.locator('[data-testid^="compare-select-"]')
         n = await sel.count()
-        check("compare selectors on completed attempts", n >= 2, n)
-        if n >= 2:
-            await sel.nth(0).click(); await sel.nth(1).click()
-            await page.wait_for_timeout(500)
+        check("compare selectors on completed attempts", n >= 1, n)
+        # Only the same paper compares (iteration 200): after one pick, other papers' selectors go away.
+        pair = 0
+        if n >= 1:
+            await sel.nth(0).click(); await page.wait_for_timeout(500)
+            left = await sel.count()
+            pair = left - 1
+            if pair:
+                await sel.nth(1).click(); await page.wait_for_timeout(500)
+            else:
+                check("after one pick, other papers' Compare is hidden (no same-paper pair here)", left == 1, left)
+                await sel.nth(0).click(); await page.wait_for_timeout(500)
+        if pair:
             btn = page.locator(tid("compare-attempts-button"))
             check("compare button appears after 2 picks", await btn.count() == 1)
             if await btn.count():

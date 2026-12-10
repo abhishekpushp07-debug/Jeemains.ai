@@ -1598,3 +1598,58 @@ pockets_9dec_b:
     file: "frontend/app/attempt/[id].tsx"
     change: "Typed (non-piece, non-integer, non-tile) options: if every option text <= 24 chars, options wrap two per row (width (column-10)/2), testID player-option-list. Cut-piece questions already had A B / C D (src/components/Pieces.tsx)."
     needs_retesting: true
+
+## 10 Dec 2026 (fork) — CEO pipeline (server only) + three small owner changes
+ceo_pipeline_10dec:
+  - task: "Rapid Fire v2 summary + compare for the CEO dashboard"
+    file: "backend/ceo_rf_v2.py (router in server.py), backend/tests/test_ceo_rf_v2.py"
+    change: "GET /api/ceo/v2/rapid-fire/summary?from&to and /compare (Bearer CEO_API_TOKEN, no-store, IST days, max 1 year, envelope jeelive.ceo.execution.v1, evidence_state, coverage_start). Finished games from game records (solo/duel/daily sum to total), bots/TEST/staff never people, guests separate. Old /api/ceo/rapid/* untouched. Env CEO_RF_V2=off switches it off (503 unavailable)."
+    needs_retesting: true
+  - task: "Owner contact list"
+    file: "backend/contacts_ceo.py"
+    change: "GET /api/ceo/contacts/list?page&limit(<=500) — numbers students still share, newest first, who shared, already_student + the JEELIVE name only for students; the name saved in the phone is never returned; stopped/deleted rows hold no number so are not listed."
+    needs_retesting: true
+  - task: "Analysis PDF same bytes + surface labels"
+    file: "backend/jl_proxy.py, frontend/src/api/client.ts, tests/pdf_agreement_check.py"
+    change: "Report PDF answered with Cache-Control private, max-age=60 (website said public); bytes and report headers pass through unchanged (8/8 read-only check). Signup/start/submit forwards carry the app surface (android/ios/web) with the relay key."
+    needs_retesting: true
+ui_changes_10dec:
+  - task: "My Tests AITS chip"
+    file: "frontend/app/(tabs)/tests.tsx"
+    change: "AITS chip always right after Sab (after the chosen chip if another kind is picked) on Completed / In progress. Website lists AITS attempts as kind mock (mode series_live), so those rows show as AITS cards (Day N · date, score, Analysis dekho/Resume) and move out of the Mocks count; attempts from /series history missing from the list are added. Tab totals stay the website's."
+    needs_retesting: true
+  - task: "Misfire 'Inhi galtiyon se mock banao' bar twice as big"
+    file: "frontend/src/misfire/AllTab.tsx"
+    change: "minHeight 56 -> 112, bigger icon/text; same action."
+    needs_retesting: true
+  - task: "Rank: predictor -> world"
+    file: "frontend/app/(tabs)/rank.tsx, src/rank/*, src/stories/rankSlide.ts, src/shift/RankCard.tsx, src/dream, src/mission copy"
+    change: "Every student-visible 'predictor/Predictor/PREDICTOR' -> 'world/World/WORLD' (strings only; code names unchanged)."
+    needs_retesting: true
+gate_10dec: "tests/regress_all.sh 136 suites: 134 exit 0 first run; the 2 failures were aits_button_check pinned to Day 1 (today is Day 2) — test now reads today's day; 7/7 at 390 and 340 on rerun."
+iteration_199_fixes:
+  - task: "Stories card squeezed after moving to the next story (web)"
+    file: "frontend/src/stories/JewelCard.tsx, SoonCard.tsx, SlideCard.tsx, StoryPage.tsx"
+    change: "The rise animation (entering RISE) runs only on the story in front (front=active, the card is keyed front/side); measured on a turned cube side it kept a ~40 px width on web."
+  - task: "Browser Back after a story's Rank / Rapid Fire button left the app"
+    file: "frontend/app/stories/[id].tsx"
+    change: "Web only: close the story (router.back), then open the tab once the browser is back on Home (popstate, 800 ms fallback). Native keeps dismissTo. Unknown story id -> Home."
+  - task: "Weak ETag 304 + pill copy"
+    file: "backend/stories.py, frontend/src/stories/SoonCard.tsx"
+    change: "If-None-Match accepts W/\"sha\", lists and *; gold pill 'IT'S TODAY' on the day, none once the exam is over."
+  verified: "t1_stories_iter199_cardwidth 390/340/reduce PASS, t1_stories_iter199_back 4/4, iter199 edge 10/10, stories_soon2 89/89 at 390+340, backend stories 54/54 (added to regress_all.sh)."
+iteration_200_fixes:
+  - task: "Web had no adjustsFontSizeToFit (Friend Code 'HSF8 MV…' at 340; 19 one-line fitted texts)"
+    file: "frontend/src/components/ui.tsx (WebFit inside T, web only)"
+    change: "One-line T asking for adjustsFontSizeToFit is set smaller on web, down to minimumFontScale (0.5 if not given), until it fits; line height unchanged; native untouched. Measured at 340: rf-my-code-text 168/168 (22.9px)."
+  - task: "Home 2x2 descriptions cut ('wingfire · bloodl…', 'apne chapters c…')"
+    file: "frontend/src/components/home/HomeParts.tsx"
+    change: "One-line description shrinks to fit (minimumFontScale 0.8), same card size. 340: 98/98, 97/97."
+  - task: "Arena top name 'Ab…' at 340"
+    file: "frontend/src/rapid/TopStrip.tsx"
+    change: "Under 360 wide: tighter gaps/pill padding and the name may shrink to 0.8. 340: 'Abhishek' 64/64."
+  - task: "My Tests Compare offered two different papers (website 409)"
+    file: "frontend/app/(tabs)/tests.tsx, tests/my_tests_tabs_check.py"
+    change: "After one pick, only the same set_id + version keeps its Compare button."
+  - not_changed: "Contacts card hidden on web by design (no address book); privacy page 10 sections (9 + Usage analytics) is correct; /health outside /api and CEO_API_TOKEN as an injected secret are as intended."
+gate_10dec_final: "tests/regress_all.sh 139 suites, 139 exit 0 (after iteration 198/199/200 fixes)."

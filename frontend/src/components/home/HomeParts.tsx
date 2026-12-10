@@ -36,7 +36,8 @@ export function ExamGrid({ items, prefix = "home-tile", testID = "home-exam-grid
           <T testID={`${prefix}-${it.id}-title`} w="heavy" size={it.label.length > 16 ? (narrow ? 10.5 : 12.5) : it.label.length > 14 ? (narrow ? 11.5 : 14) : (narrow ? 15 : 17) - (it.label.length > 11 ? 3 : 0)} color={colors.custom_royalMaroon} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}
             style={it.label.length > 11 ? styles.longName : styles.examName}>{it.label}</T>
           <View style={styles.valueRow}>
-            <T testID={`${prefix}-${it.id}-description`} w="semibold" size={it.wrap ? (narrow ? 11 : 12) : narrow ? 12.5 : 13.5} color={colors.muted} numberOfLines={it.wrap ? 2 : 1} style={{ flexShrink: 1 }}>{it.value}</T>
+            <T testID={`${prefix}-${it.id}-description`} w="semibold" size={it.wrap ? (narrow ? 11 : 12) : narrow ? 12.5 : 13.5} color={colors.muted} numberOfLines={it.wrap ? 2 : 1}
+              adjustsFontSizeToFit={!it.wrap} minimumFontScale={0.8} style={{ flexShrink: 1 }}>{it.value}</T>
             <Glyph name="chevron-right" size={15} color={colors.muted} />
           </View>
           {it.ribbon && it.ribbonTone === "pink" ? <LinearGradient testID={`${prefix}-${it.id}-ribbon`} pointerEvents="none" colors={[colors.custom_hcPink, colors.custom_hcRose, colors.custom_hcPink]}

@@ -15,12 +15,13 @@ import type { Slide } from "./slides";
 // A coming-soon story's slide (Stories 2.0, plan/plan.md pocket 5): on top (about 45% of the page) the exam's picture,
 // with rounded corners, melting into the page's colour below; until the picture has arrived (it is kept on the phone
 // after the first time) a drawn scene in the story's colours stands in its place, never an empty box. Below it
-// "IT'S COMING SOON" in a shining gold pill with soft sparkles, the exam's name in big letters, and its date: the days
+// "IT'S COMING SOON" in a shining gold pill with soft sparkles ("IT'S TODAY" on the day, none once it is over), the
+// exam's name in big letters, and its date: the days
 // to go as the biggest number, "today", "over", or "not announced yet". The words are all the app's own; the picture
 // has none.
 const GOLD = JEWELS.champ;
 
-export const SoonCard = React.memo(function SoonCard({ slide, look }: { slide: Slide; look: Look }) {
+export const SoonCard = React.memo(function SoonCard({ slide, look, front = true }: { slide: Slide; look: Look; front?: boolean }) {
   const low = useLowMotion();
   const { width, height } = useWindowDimensions();
   const info = slide.soonInfo;
@@ -29,7 +30,7 @@ export const SoonCard = React.memo(function SoonCard({ slide, look }: { slide: S
   // The picture is 4:3 and gives up height (down to 96) when the words and the buttons need the room: a short phone.
   const artH = Math.round(Math.min(height * 0.45 - 72, (width - space.xl * 2) * 0.75, 320));
   return (
-    <Animated.View testID="story-soon" entering={low ? undefined : RISE} style={styles.wrap}>
+    <Animated.View key={front ? "front" : "side"} testID="story-soon" entering={low || !front ? undefined : RISE} style={styles.wrap}>
       <View testID="story-soon-scene" style={[styles.art, { height: artH }]}>
         <LinearGradient colors={look.tile.from === look.tile.to ? [look.deep[0], look.deep[1]] : [look.tile.from, look.tile.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         <View style={[styles.sun, { backgroundColor: look.tile.line }]} />
@@ -38,12 +39,12 @@ export const SoonCard = React.memo(function SoonCard({ slide, look }: { slide: S
           style={StyleSheet.absoluteFill} accessible={false} /> : null}
         <LinearGradient pointerEvents="none" colors={[`${look.deep[0]}00`, look.deep[0]]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.fade} />
       </View>
-      <View style={styles.pillBox}>
+      {s.kind === "over" ? null : <View style={styles.pillBox}>
         <Shine radius={18} ring={1.5} edge={GOLD.edge} gloss={GOLD.gloss} glint={GOLD.glint} band={24} part={40} sparkles={3} face={styles.pill}
           backdrop={<LinearGradient pointerEvents="none" colors={[GOLD.from, GOLD.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />}>
-          <T testID="story-soon-pill" w="heavy" size={12} color={GOLD.ink} style={styles.pillText}>{"IT'S COMING SOON"}</T>
+          <T testID="story-soon-pill" w="heavy" size={12} color={GOLD.ink} style={styles.pillText}>{s.kind === "today" ? "IT'S TODAY" : "IT'S COMING SOON"}</T>
         </Shine>
-      </View>
+      </View>}
       <T testID="story-soon-exam" w="heavy" size={34} color={colors.custom_s2Ink} numberOfLines={1} adjustsFontSizeToFit style={styles.exam}>{info.exam.toUpperCase()}</T>
       <View testID={`story-soon-state-${s.kind}`} style={styles.state}>
         {s.kind === "days" ? <>

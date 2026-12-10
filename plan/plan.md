@@ -1,170 +1,223 @@
-# JEELIVE.AI app: everything still to do, by phase (fork guide, 9 Dec 2026)
+# JEELIVE.AI app: the CEO data pipeline, app side (plan, 10 Dec 2026)
 
-JEELIVE.AI is an Android/iPhone app plus a Rapid Fire arena in the browser. It covers papers and AITS, Stories, Rank tools, Dream/Mission and Rapid Fire, all on one jeelive.ai account.
-The app is published. This guide records what was finished in the last session, what is left, the order of work, and which tasks only the owner can do.
+The app's server becomes a trusted source for the owner's CEO dashboard on two things: Rapid Fire numbers and the friend contacts students chose to share. Both follow the rulebook all three projects share (`jeelive.ceo.execution.v1`), so every game, player and contact is counted once.
+The Android app is also checked against the website on AITS, regular mocks, sign-up and the Analysis PDF, so the website, the app and the dashboard always show the same facts.
 
 ## Who it's for
-- **Students:** JEE, BITSAT, COMEDK and WB students who use both the app and jeelive.ai.
-- **Guests:** people who play Rapid Fire without signing in ("Guest N").
-- **Owner:** reads Stories, the counts and Contacts on the owner page and the CEO dashboard, and does every publish and store build.
-- **Website team:** the jeelive.ai team, who build their own half of "Continue with JEELIVE.AI".
-- **CEO dashboard team:** a separate project that shows the app's numbers.
-
-## Golden ("diamond") rules for every pocket
-- Work in small, complete, separate pockets. Work on one pocket never touches another.
-- Be very careful with what is already built. No rushing; every pocket has to be perfect.
-- **Nothing is deleted from the database.** "Remove" means switch off or blank the number/name; the record stays.
-- Use TEST accounts only. The QA learner account is used read-only. No real student or owner record changes.
-- After every pocket, run the full check at 390 and 340 width. **If even one test fails, work stops there:** find the real cause, fix it, then run the full check again.
-- Only the owner publishes or makes store builds. The app team never touches website switches; they stay Off until the app team says LIVE.
-- Work never waits. If a pocket needs something only the owner can give, the next pocket goes ahead, and the question waits until the owner is back.
-- Platform goal: the lightest, fastest and most capable platform.
+- **Owner / CEO:** reads the dashboard every morning and decides from it.
+- **CEO dashboard team:** a separate project. Its server reads:
+  - Rapid Fire and friend contacts from the app's server
+  - everything academic from the website
+- **Website team:** owns accounts, AITS, mocks, ranks and the Analysis PDF, and builds its own data provider.
+- **Students:** nothing changes for them. They see the same AITS card, the same tests, the same Download button and the same "Dost dhundo".
 
 ## Core features and experience
 
-### Done in the last session (in preview, and in the publish that followed)
-- **Preview fixed after the fork:** the preview still pointed at the old preview address, so every sign-in failed. The cause was an old saved app bundle. It was moved aside (not deleted) and the preview restarted. No app code changed.
-- **AITS "Analysis" button:** now a small pill of ruby glass: see-through ruby, a white-and-rose rim, a high gloss and the moving glint. A height limit keeps it a button whatever the screen does, even at the largest phone font size. The real fix for the endless bar on Android (the shine layer growing itself) was already in. Checked at 390, 340 and foldable width (884).
-- **Sign-in Quiz card:** a frosted glass pane over a soft rose-to-royal-blue wash with three faint colour circles (ruby, royal blue, teal), so the glass now shows on the white screen. The dark dock, rotating diamond, "QUIZ" and teal tab are unchanged.
-- **Get Ready Solution card (papers that offer Solution):** teal card, royal-blue choice row, baby-pink switch. This is the owner's choice, confirmed again.
-- **Options two to a row while taking a test:**
-  - Typed options now pair (A B / C D) when every option is short: 24 characters or fewer, and no word longer than 9 letters. Longer ones stay one per row, so nothing spills at 340.
-  - Cut-picture options already paired.
-  - Question text is not shrunk; review screens are unchanged.
-- **Contacts ("Dost dhundo"), now in the app:**
-  - The card on the Mission tab.
-  - The CEO view of the numbers.
-  - The new Contacts section on the privacy page (9 sections, dated 8 Dec 2026).
-  - Phones may only read contacts; the write permission is blocked.
-  - Account deletion already wipes the student's contacts.
-- **Two Contacts fixes after the independent tester:**
-  - After "Contacts band karo" on one phone, a second phone now sends everything again instead of thinking it was already sent.
-  - On return from the phone's Settings, the card checks the permission again, so "Settings kholo" goes away once access is given.
-- **CEO numbers:** the app's server answers all four CEO data requests: Rapid Fire guests, Rapid Fire daily, Stories daily and Contacts. A short note for the dashboard team lists them (`/app/plan/ceo_dashboard_note.md`).
-- **Checks:**
-  - Full check: 127/127, then 130/130 with the Contacts checks added.
-  - Independent tester: iteration 196 (the four 9 Dec asks) and iteration 197 (Contacts), all passed.
-  - New checks were added to the full check: glass and option pairs, the Contacts card at 390/340, Contacts extras, and the server-side Contacts, CEO and privacy checks.
+### 1. Rapid Fire numbers that are right
+**What is wrong today:**
+- The current daily numbers are built from reward payments.
+- All India Rapid pays every player of a day under one shared label, so many students' runs on one day collapse into "one game".
+- Players are only counted per day, so a week's players cannot be found by adding days.
 
-### Left to do (Phase 1, in this order)
-1. **Finish the interrupted full check.** The last full run, after the two Contacts fixes, had 2 failures. Both happened while the preview was being restarted for the owner's publish: "Stories buttons" at 340 could not reach Home after "Gang kholo", and "late data hero" at 390 could not reach the sign-in page.
-   - The full check runs again from the start.
-   - If the Stories failure comes back with the preview steady, its real cause (the story's close racing the next page) is found and fixed in the test or the app, wherever it lies.
-   - Nothing new starts until the run is fully clean.
-2. **Home 2x2 grid as glass (owner's ask; nothing else on Home):**
-   - Only the four cards in the 2x2 grid on Home change: each becomes a beautiful frosted glass card.
-   - A very light baby-pink haze starts in the top-left corner, like fog forming, barely there.
-   - Card content, sizes, order, taps and everything else on Home stay exactly as they are. Checked at 390, 340 and foldable width.
-3. **Small Contacts leftovers from the independent tester:**
-   - The 5,000-a-day limit holds even if two sends arrive at the same moment.
-   - The CEO view counts "stopped" correctly.
-   - Friend names in the Contacts list are not cut at 340.
-   - Each is its own pocket, followed by the full check.
-4. **Separate tester for Stories, at 390 and 340:**
-   - Covers the Stories row, viewer, slides, owner cards, pictures, mocks, counts and "seen".
-   - Every issue found is fixed in its own pocket.
-5. **Final deep check:** an independent audit of the whole platform. Every issue is fixed in its own pocket, ending with a clean full check.
+**What comes instead:** one read-only summary, built exactly in the shape the dashboard asked for:
+- **Request:** `GET /api/ceo/v2/rapid-fire/summary?from=YYYY-MM-DD&to=YYYY-MM-DD`
+  - The dates are IST, and both days are included.
+  - It uses the same CEO bearer key as today.
+  - Answers are never stored by browsers or caches.
+- **Answer:**
+  - `contract_version` = `jeelive.ceo.execution.v1`
+  - `source` = `jlive_app`
+  - `generated_at_utc`, `data_as_of_utc` and `coverage_start`
+  - `evidence_state`: live, stale, partial or unavailable
+  - `data`, which holds:
+    - `from` and `to`
+    - `unique_signed_in_players` and `completed_games`
+    - `unique_guest_identities` (null when not known)
+    - `by_day`: a list of rows with `date`, `players` and `games`
+    - `by_mode`: `solo`, `duel` and `daily`
+- **The three modes add up** to the total games:
+  - `solo` covers online and offline sprints.
+  - `duel` covers every match with two or more sides: friend duel, quick match, practice vs bot, cup and gang.
+  - `daily` is All India Rapid.
+- **Extra detail:** a finer split by mode, and guest identities per day, are added alongside. Nothing the dashboard asked for is renamed or left out.
 
-### Owner-only tasks
-- On an Android phone, open the published app and look at the AITS Today card, AITS Analysis, the sign-in Quiz card and the Get Ready Solution card. Send a screenshot of anything that still looks wrong.
-- Make the new store build (Android and iPhone) with Contacts. Contacts can only be fully tested on a real installed build, not in Expo Go or the browser preview.
-- Put the Contacts policy text on the website, and fill in Play Data Safety and App Store privacy from the prepared answers.
-- Send the W1–W6 request to the website team.
-- Pass the CEO dashboard note to the dashboard team.
+**Counting rules (the shared rulebook):**
+| Mode | Counts as one game | Counts as people |
+|---|---|---|
+| Solo sprint, offline sprint | Each finished sprint. An offline sprint counts once the server accepts it, and an upload repeated never counts twice | The student who played |
+| Friend duel, quick match, practice vs bot, cup round, gang | Each finished match once, however many played and from whichever surface | Each real student in it; bots never |
+| All India Rapid | One completed run per player, per exam, per day | The student who played |
+| Guest games | The finished game counts | Never a person. Counted only as a "guest identity" |
+
+More rules:
+- **Forfeits (owner's choice):** a game counts if the server finished it with a final result, even if someone left. These never count:
+  - games nobody finished
+  - lobbies
+  - watched rounds
+  - rewards on their own
+- **People in a range:** the distinct signed-in accounts across the whole range, never a sum of days.
+  - Android plus the browser arena is still one person.
+  - A duel between the arena and the app is one game.
+- **Left out of people:** practice bots, TEST accounts, staff and owner accounts.
+- **Deleted accounts:** their past games stay counted, and they stay one anonymous person. No name or number is shown.
+- **Days:** IST midnight to IST midnight.
+
+**How much to trust each answer:**
+- Days before the server kept finished-game records are outside `coverage_start` and show "unavailable", never 0.
+- A source that cannot be read gives "partial" or "unavailable", never a silent 0.
+- A saved copy that is a little old is labelled "stale".
+
+**Safe roll-out:**
+- The current Rapid Fire numbers stay exactly as they are, side by side, until the dashboard has checked the new ones.
+- A day-by-day comparison report shows where old and new differ and why.
+- The new summary can be switched off on the server without a new app build.
+- Reading the numbers never slows a game.
+
+### 2. Friend contacts for the dashboard
+**Where the data is:**
+- The contacts students share through "Dost dhundo" are kept on the **app's server**, not the website.
+- That is why the website's own feed shows 0.
+- The app's server already gives the dashboard their totals, daily rows and the numbers most students have (`GET /api/ceo/contacts`).
+
+**New: the full list of shared contacts for the owner,** newest first, page by page, under the same bearer key. The fields use the names the dashboard asked for:
+- `phone`: the shared number, in full
+- `shared_at`
+- `shared_by`: the student who shared it, by account id, plus that student's name
+- `already_student`
+- `name`: the JEELIVE student's name only when the number already belongs to a student. Otherwise it is empty. The name a student saved in their phone is never given out, as the published privacy policy promises.
+
+**What is in the list:**
+- Only contacts students chose to share, after the "Dost dhundo" explanation and their own yes.
+- Nothing is read quietly or in the background.
+- A student who taps "Contacts band karo", or deletes their account, drops out of the list at once.
+
+### 3. AITS, regular mocks and the Analysis PDF agree with the website
+- **Same records:** the app's AITS card is traced to the website's exact series, day, paper and attempt, through:
+  - start
+  - answer saving
+  - submit
+  - result
+  - rank
+  - PDF
+
+  An attempt started on the website and finished in the app stays one attempt.
+- **Same PDF:**
+  - The app keeps downloading the website's own Analysis PDF for that attempt, byte for byte.
+  - The proof is the same SHA-256 fingerprint from the website and from the app for the same TEST attempt.
+  - The app never builds a PDF itself and never swaps in the Solutions PDF.
+  - Any report details the website sends (report id, version, fingerprint) pass through untouched.
+- **Never a second attempt:**
+  - If a submit's answer is lost on the way back, the retry re-sends the same submission and gets the same receipt.
+  - Drafts, offline copies and screen visits never become attempts or numbers.
+  - This is checked as it works today and changed only if a real gap is found.
+- **Same student messages:** a pending report, an expired link and an expired sign-in keep the existing student messages.
+
+### 4. Sign-ups and "which surface" labels
+- **Sign-up:** stays one account, made by the website.
+- **Today's gap:** 148 of 176 sign-ups reach the dashboard as channel "other".
+- **The fix on the app's side:**
+  - The app's server adds a trusted surface label to every sign-up, test start and submit it passes to the website: `android`, `ios` or `web`.
+  - The website can then store sign-up channel "app" for sign-ups made in the app.
+  - Older records stay "unknown".
+- **"First seen" count:** the app's own count also includes browser-arena students. It is therefore described to the dashboard as "first seen in app or arena", never as sign-ups or downloads. Sign-ups come from the website.
+- **Nothing new is collected:** no new tracking and no new name field.
+
+### 5. Handoff to the website and dashboard teams
+**When each route is live,** the dashboard gets:
+- one sample response with no keys and no real phones
+- the coverage start date
+- the exact route list
+- failure examples
+- the switch, and how to roll back
+
+**The website gets** the surface-label proposal (a header name it may accept or rename).
+
+**Shared test cases** all three projects must agree on:
+- Two signed-in students play one cross-surface duel and one All India Rapid run each, and a guest plays one solo: 4 games, 2 players, 1 guest identity.
+- Two All India Rapid finishers on one day: 2 games.
+- A player seen again the next day counts once in the range.
+- Website start → app resume → lost submit answer → retry: one student, one attempt, one receipt.
+- The same Analysis PDF from the website, the app and the owner: one fingerprint.
+
+**Security between the projects:**
+- **Dashboard → app server:** the existing CEO bearer key, server to server only.
+  - Never in the app, a browser or any handoff text.
+  - The owner keeps it in the dashboard's secret store.
+- **App server → website:** the existing relay key, unchanged.
+- **Dashboard → website:** the website's own dashboard key (`X-CEO-Key`). The app is not involved.
+- **Links:** names and numbers never appear in them.
+- **Answers:** never stored by browsers or shared caches.
+
+Ready-to-send messages for both teams are in `/app/plan/handoff_messages.md`.
 
 ## User flow
-- **Student, AITS:**
-  - Takes a test from the AITS card and comes back.
-  - The Today card and AITS Analysis show a small glass "Analysis" button that never grows.
-  - Inside a test, "Previous" sits next to the star; short options appear as A B / C D.
-- **Student, other papers:** on Get Ready, the teal Solution card with the royal-blue row and the baby-pink switch decides whether solutions show.
-- **Student, Home:** the same Home as today, with the four 2x2 cards now glass with a faint pink haze in one corner.
-- **Student, Mission:**
-  - Taps "Dost dhundo" and reads the full sheet, then taps "Haan, contacts do".
-  - Gives the phone's permission. If refused, the card asks once more, then offers "Settings kholo".
-  - Sees friends already on JEELIVE (Add friend / Challenge) and can invite others through WhatsApp/SMS.
-  - Can stop any time with "Contacts band karo".
-- **Guest:** taps the glass Quiz card on the sign-in screen to play Rapid Fire without an account.
-- **Owner:** owner page and CEO dashboard for counts, Stories and Contacts; publishes and builds.
+- **Owner:**
+  - Opens the CEO dashboard and sees the morning tile.
+  - Picks a date range and sees Rapid Fire players, games, guest identities, modes and daily rows, each with how fresh it is.
+  - Opens Friend contacts and sees every shared number in full, who shared it, and whether it is already a student. They can export it on the dashboard.
+  - Reads AITS, mocks and registrations from the website's side, and opens a student's exact Analysis PDF through the website.
+- **Dashboard team:**
+  - Reads the new routes with the bearer key.
+  - Checks them against the current numbers using the comparison report.
+  - Switches its new views on only after the shared test cases pass.
+- **Website team:**
+  - Builds its own provider.
+  - Stores "app" as the sign-up channel for app sign-ups, using the surface label.
+- **Student:** nothing changes.
 
 ## UI/UX feel
-- The app's look stays as it is today: Stories smooth, Rapid Fire bright and game-like, AITS clean and trustworthy.
-- Glass is used only where the owner asked for it:
-  - the AITS "Analysis" button
-  - the sign-in Quiz card
-  - the four Home 2x2 cards
-- The glass is light and fast: soft colour behind a frosted, see-through pane, a white rim, gloss and a soft shadow, with no heavy blur.
-- Nothing on the test screen is forced smaller. Thumb-sized buttons everywhere; nothing spills at 340 width.
-- Student text is Hinglish, like the rest of the app. The owner page and website messages are in English.
+- No app screen changes in this work.
+- The handoff texts are plain, exact and complete, so another team can build without guessing.
+- On the dashboard, every number carries how fresh and complete it is. Missing is shown as missing, never as zero.
 
 ## Implementation phases
-- **Phase 1 (now, in the fork):** the five items under "Left to do", in that order, each followed by the full check. Nothing else.
-- **Phase 2 (alongside the owner's publish/build and the website's reply):**
-  - **Live browser arena on TEST accounts,** on a real laptop (Chrome) and a real iPhone (Safari): points 1, 4, 7, 8, 9, 12, 13, 14, 17, bookmark, and Guest N coming back. A LIVE note goes to the website with IST times and screenshots. Only then does the website switch theirs On.
-  - **Native Contacts check** on the new Android and iPhone builds: sheet, permission, asking again, Settings, sending in parts, friends, stopping.
-  - **"Continue with JEELIVE.AI"**, after the website team delivers W1–W6:
-    - **Goal:** a student signed in to jeelive.ai in the phone's browser taps "Continue with JEELIVE.AI" on the app's sign-in screen and is signed in with no phone number or PIN. If not signed in there, the website's sign-in opens in the same sheet. Phone + PIN and guest play stay as today.
-    - **Website side, W1–W6:**
-      - **W1:** return address `https://jeelive-mobile.emergent.host/api/app/website-return` (a separate one for preview, TEST only). The shared secret stays the existing `APP_SERVER_KEY`, sent as header `X-JL-Relay`.
-      - **W2:** `GET https://jeelive.ai/api/app-signin/connect`, with `return_to`, `state`, `challenge` (PKCE S256) and `prompt` (`login` by default, or `signup`).
-        - Signed-in student: sent back to `return_to?code=…&state=…`.
-        - Not signed in: normal sign-in or sign-up, then the same.
-        - The student cancels: `error=cancelled`. Staff or owner: `error=not_student`.
-        - Bad address, state or challenge: 400, never a redirect; a limit on attempts per network.
-      - **W3:** `POST https://jeelive.ai/api/app-signin/exchange`, server to server only, with `X-JL-Relay`.
-        - Body: `{code, verifier, return_to, platform}`.
-        - Reply: a new app sign-in (like phone + PIN) and `student: {id, name, mobile}`.
-        - The code works once, for 60 seconds, and is used up on the first try. A wrong secret gives 403 and does not use up the code.
-      - **W4:** the new sign-in behaves like phone + PIN:
-        - It lasts as long.
-        - It ends on app sign-out, PIN change, Forgot PIN, owner PIN reset, block or delete.
-        - It shows in the website's sign-ins list.
-        - It is separate from the browser sign-in; ending one never ends the other.
-      - **W5:** the "App: Continue with JEELIVE.AI" switch stays Off until the app team says LIVE.
-      - **W6:** only the code and state appear in the URL, and neither appears in logs.
-    - **App side, A1–A4:**
-      - **A1:** three server steps:
-        - start: keeps state, challenge and the app address for 10 minutes
-        - return: state usable once
-        - sign-in: takes the new sign-in from the website and stores it like phone + PIN
-      - **A2:** the button appears only on Android and iPhone, never on the web or the browser arena.
-        - Cancelling changes nothing.
-        - Staff get a clear message.
-        - If the website can't be reached, a message shows and the PIN route stays open.
-        - Only one attempt at a time.
-      - **A3:** separate Android and iPhone switches (off / TEST / everyone), starting Off.
-      - **A4:** testing in three stages, then a LIVE note with IST times and screenshots:
-        - every route against a fake website
-        - the real website with TEST accounts
-        - real iPhone and Android builds
-    - **On iPhone:** the first time, the system asks "JEELIVE wants to use jeelive.ai to sign in", which is normal. A student who uses Chrome on iPhone has to sign in to the website separately inside the Safari sheet.
-- **Phase 3 (backlog, unchanged):**
-  - a permanent sign-out rule for the arena
-  - the Solo Sprint final card
-  - the owner's Android check
-  - TEST checks for Dream/Mission
-  - large-scale targets
-  - the shared Chip telling screen readers it is "selected"
-  - the Friend Code cut off on the Gang tab at 340
-  - the real cause of the occasional Auto-Begin failure
-  - newcomer onboarding for Rapid Fire contests
-  - giving Contacts its own secret lock key instead of sharing the CEO key
+- **Phase 1 (now, the app's side, MVP):**
+  1. The Rapid Fire summary in the dashboard's exact shape, with the counting rules, coverage, freshness, the switch and the comparison report.
+  2. The Friend contacts list for the owner.
+  3. The AITS, mocks and PDF agreement check on the preview with TEST accounts. Only real gaps are fixed.
+  4. Surface labels on the sign-up, start and submit calls passed to the website.
+  5. The handoff to both teams, with live samples and coverage dates.
+  6. Then, as already agreed: the separate Stories tester and the final deep check.
+- **Phase 2 (with the owner's build, the website and the dashboard):**
+  - **Proof on a real signed Android build:**
+    - an AITS run on a TEST account
+    - the PDF fingerprint matching between the website, the app and the owner
+    - screenshots and version numbers
+  - **The shared test cases on staging across all three projects:**
+    - The data providers go first, the dashboard's readers next, and the dashboard's switch last, after everything matches.
+  - **The Phase 2 items already planned stay:**
+    - the live browser-arena check
+    - the native Contacts check
+    - "Continue with JEELIVE.AI" after the website delivers W1–W6
+- **Phase 3 (later):**
+  - Give Contacts and stored student numbers their own secret lock. Today they share the CEO key, so that key cannot be changed until this is done. Afterwards the CEO key can be renewed or split into narrower keys.
+  - Stored daily summaries rebuilt from finished games, if volumes grow.
+  - Retire the current Rapid Fire daily numbers once the dashboard no longer reads them.
+  - The existing backlog, unchanged.
 
 ## Assumptions (decisions taken without asking)
-- **The publish:** it contains everything that was in preview at that moment: the four 9 Dec changes in their glass form, Contacts with the privacy text, and the two Contacts fixes. The full check after the last Contacts fix was interrupted by that publish's restart, so item 1 above reruns it.
-- **"2x2 grid":** the four cards in the 2x2 block on Home. The haze is baby pink, top-left corner only, very faint. Nothing else on Home changes, including colours elsewhere, text, icons, sizes and taps.
-- **Solution card:** teal card, royal-blue row, baby-pink switch, on every paper where the website offers Solution. The website does not offer it on AITS, so AITS never shows it.
-- **Option pairing:** only while taking a test. Shortness is decided by the option's own text, so long words are never squeezed.
-- **AITS button height limit:** a safety net only. The real fix stays in the shine layer. The limit leaves room for the largest phone font size.
-- **Quiz card glass:** made with soft colour and see-through layers, without real blur, to stay light and fast.
-- **Old online picture links:** the old /brand links stay switched off. The app never calls them and uses its own built-in pictures. The two old server checks that still expect them are left out of the full check rather than switching the links back on.
-- **Contacts:**
-  - On for everyone on both phones.
-  - Read-only permission.
-  - Switchable off without a new build.
-  - The owner accepted the Apple 5.1.2, DPDP and Play "prominent disclosure" risk ("if Apple rejects, we remove it").
-  - The secret lock key is shared with the CEO key for now. Changing it would lock existing stored numbers, so it moves to Phase 3.
-  - The ask counter belongs to the phone (the permission is the phone's), not to each account.
-- **CEO dashboard:** the app's data is ready. Any missing panel is the dashboard team's work, handed over through the note.
-- **Phase 2 sign-in:** nothing is built before the website delivers W1–W6. The existing `APP_SERVER_KEY` is the shared secret.
-- **Website switches:** all stay Off until the app team says LIVE.
+- **The interrupted full check:** it had passed every group it reached when the publish stopped it.
+  - The Phase 1 work only adds read-only server answers and touches no screen, so it starts now.
+  - The full check runs once at the end of Phase 1, and after any pocket that changes a screen.
+  - Any failure still stops the work until its real cause is fixed.
+- **The dashboard's request is the contract:** field names and shape exactly as the dashboard sent them. Extra detail is only added alongside.
+- **Mode groups:** practice vs bot, cup and gang go under `duel`, so `solo + duel + daily` always equals the total games. The finer split shows each one separately.
+- **Practice vs bot:** a finished game against a practice bot counts as a game, because a real student finished it. Bots are never people.
+- **Guest identities:** one per guest browser or install. The same guest on two browsers is two identities.
+- **Leaving out tests and staff:**
+  - Only real website account ids count. TEST names and ids made by tests are left out, as today.
+  - The app's server cannot tell staff by itself. It leaves out accounts the website marks as staff or owner, plus a server-side list of the owner's own accounts.
+- **Range length:** up to one year per request. People are always distinct across the whole range.
+- **History:** counts start at the oldest finished-game records the server still has. Earlier days are "unavailable".
+- **Friend contacts:**
+  - Full numbers and who shared them go to the owner only, through the dashboard's server.
+  - The names students saved in their phones are never given out, because the published privacy policy promises the team sees the numbers "without the names you saved".
+  - Export is the dashboard's feature, and stays behind the owner's password there.
+- **"Dost dhundo" and Google Play:** it is not a quiet address-book pull. Students see a full explanation and tap yes before the phone's own permission, which is the approved, disclosed kind. The owner already accepted the store risk, and the feature can be switched off on either phone without a build.
+- **Builds:**
+  - Phase 1 needs only a server update, not a new app build.
+  - The PDF proof on a real Android phone needs the owner's build (Phase 2).
+- **PDF details:** if the website does not yet send a report id, version or fingerprint, the proof reports the fingerprint of the bytes received. No ids are invented.
+- **Website and dashboard routes:** their own routes are theirs to confirm. Nothing is invented beyond the shared PDF and the dashboard's message.
+- **Secrets:** never written into any handoff. The owner moves them between the projects' secret stores.
+- **No new analytics kit:** no new mobile analytics kit and no new tracking in the app.

@@ -74,7 +74,11 @@ async def one_story(page, sid, want, days=None, art=True):
     await asyncio.sleep(1.0)
     pg = tid(f"story-page-{sid}")
     check(f"{sid} ({want}): one slide", await page.locator(pg + " [data-testid^='story-bar-']").count() == 1)
-    check(f"{sid} ({want}): the gold IT'S COMING SOON pill", (await words(page, "story-soon-pill")) == "IT'S COMING SOON")
+    if want == "over":  # once the exam is over there is no gold pill (iteration 199 copy fix)
+        check(f"{sid} ({want}): no gold pill once the exam is over", await page.locator(pg + " " + tid("story-soon-pill")).count() == 0)
+    else:
+        pill = "IT'S TODAY" if want == "today" else "IT'S COMING SOON"
+        check(f"{sid} ({want}): the gold {pill} pill", (await words(page, "story-soon-pill")) == pill, await words(page, "story-soon-pill"))
     check(f"{sid} ({want}): the exam's name in big letters", (await words(page, "story-soon-exam")) == exam, await words(page, "story-soon-exam"))
     check(f"{sid}: date state = {want}", await page.locator(pg + " " + tid(f"story-soon-state-{want}")).count() == 1,
           await page.eval_on_selector_all(pg + " [data-testid^='story-soon-state-']", "els => els.map(e => e.getAttribute('data-testid'))"))

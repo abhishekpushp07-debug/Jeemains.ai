@@ -244,7 +244,7 @@ def jee(body: JeePdfIn):
              f"List: <b>{SEGMENT[body.segment]}</b> · Branch: <b>{e(', '.join(body.branches) or 'All branches')}</b> · "
              f"Top {len(entries)} college-branch (Borderline {count['borderline']}, Likely {count['likely']}, Safe {count['safe']}) · "
              f"aapki pahunch mein kul {sum(1 for prog in best if seg_ok(prog))}"]
-    story = _head("College predictor · JEE Main 2026", "Har college-branch ki round-wise closing rank, 2025 ka final round, seats aur aapka chance.")
+    story = _head("College world · JEE Main 2026", "Har college-branch ki round-wise closing rank, 2025 ka final round, seats aur aapka chance.")
     story += _box(who, lines) + _legend('<font name="JLB" color="#A3122A">Laal number</font> = jis round ki closing se chance nikala')
     story.append(p(f"Top {len(entries)} college-branch", H2))
     story += [_jee_table(entries)] if entries else [p("Is filter mein 2026 ki koi seat aapki rank tak nahi gayi.", CELL)]
@@ -256,7 +256,7 @@ def jee(body: JeePdfIn):
                      *rp.MISSING, f"Official: {rp.OFFICIAL['josaa']}  ·  {rp.OFFICIAL['jac']}"])
     score = f"rank-{body.rank}" if body.rank is not None else f"{body.marks}-marks" if body.percentile is None else f"{body.percentile}-percentile"
     tail = "" if body.segment == "all" else f"-{body.segment}"
-    return _pdf(story, "College predictor · JEE Main 2026", f"JEELIVE-JEE-colleges-{score}{tail}.pdf")
+    return _pdf(story, "College world · JEE Main 2026", f"JEELIVE-JEE-colleges-{score}{tail}.pdf")
 
 
 # ---------- COMEDK college predictor ----------
@@ -290,7 +290,7 @@ def comedk(body: ComedkPdfIn):
              f"<b>{in_reach}</b> of {total} GM college-course pahunch mein", e(res.get("spread")), e(res.get("check")),
              f"List: <b>{AREA[body.area]}</b> · Branch: <b>{e(', '.join(body.branches) or 'All branches')}</b> · "
              f"Top {len(chosen)} college-course (Borderline {count['borderline']}, Likely {count['likely']}, Safe {count['safe']})"]
-    story = _head("College predictor · COMEDK UGET 2026", "Sirf GM (General Merit, All India) seats: round-wise closing rank, 2025 final, GM seats, fee aur chance.")
+    story = _head("College world · COMEDK UGET 2026", "Sirf GM (General Merit, All India) seats: round-wise closing rank, 2025 final, GM seats, fee aur chance.")
     story += _box(res["summary"], lines) + _legend('<font name="JLB" color="#A3122A">Laal number</font> = final closing (sabse aakhri allotment)')
     story.append(p(f"Top {len(chosen)} college-course", H2))
     story += [_comedk_table(chosen, lambda s: tags[id(s)])] if chosen else [p("Is filter mein 2026 ki koi GM seat aapki rank tak nahi gayi.", CELL)]
@@ -301,7 +301,7 @@ def comedk(body: ComedkPdfIn):
                      f"Official: {ck.OFFICIAL}"])
     score = f"{body.marks}-marks" if body.rank is None else f"rank-{body.rank}"
     tail = "" if body.area == "all" else f"-{body.area}"
-    return _pdf(story, "College predictor · COMEDK 2026", f"JEELIVE-COMEDK-colleges-{score}{tail}.pdf")
+    return _pdf(story, "College world · COMEDK 2026", f"JEELIVE-COMEDK-colleges-{score}{tail}.pdf")
 
 
 # ---------- BITSAT ----------
@@ -326,7 +326,7 @@ def bitsat(body: rb.BitsatIn):
              f"Best: <b>{e(r['best']['college'])} · {e(r['best']['program'])}</b> (cutoff {r['best']['cutoff']})" if r["best"] else "Abhi koi program clear nahi.",
              f"Agla target: {e(r['target']['college'])} · {e(r['target']['program'])}, +{r['target']['gap']} marks aur (cutoff {r['target']['cutoff']})" if r["target"] else None,
              f"List: <b>{'Sab campus' if body.campus == 'all' else body.campus}</b> · Degree: <b>{'Sab' if body.degree == 'all' else body.degree}</b>"]
-    story = _head("College predictor · BITSAT 2026", "Har BITS program ki official 2022–2026 final cutoff (score / 390) aur aapka chance.")
+    story = _head("College world · BITSAT 2026", "Har BITS program ki official 2022–2026 final cutoff (score / 390) aur aapka chance.")
     story += _box(f"{r['score']} / {r['max']} · BITSAT 2026", lines) + _legend("Aapka score = aapka score minus 2026 cutoff")
     story += [p("Aapki pahunch mein", H2), _bitsat_table(out["items"], r["score"])] if out["items"] else [p("Is score par koi program 2026 cutoff ke paas nahi.", CELL)]
     if out["near"]:
@@ -335,7 +335,7 @@ def bitsat(body: rb.BitsatIn):
         story += [Spacer(1, 8), p("Baaki programs", H2), _bitsat_table(out["rest"], r["score"], chance=False)]
     story += _notes([*rb.NOTES, f"Data: {e(rb.SOURCE)}" if isinstance(rb.SOURCE, str) else None])
     tail = "".join(f"-{x}" for x in (body.campus, body.degree) if x != "all")
-    return _pdf(story, "College predictor · BITSAT 2026", f"JEELIVE-BITSAT-{r['score']}-score{tail}.pdf")
+    return _pdf(story, "College world · BITSAT 2026", f"JEELIVE-BITSAT-{r['score']}-score{tail}.pdf")
 
 
 # ---------- Target marks ----------

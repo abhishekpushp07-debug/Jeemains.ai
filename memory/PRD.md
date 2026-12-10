@@ -1979,3 +1979,19 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - Home 2x2 grid (Home only, `ExamGrid glass`): frosted glass tiles, faint baby-pink haze top-left, gloss, rose hairline rim, soft shadow; sizes/text/taps unchanged (tests/home_glass_check.py 390/340/884).
 - Contacts leftovers: daily 5,000 cap reserved atomically (find_one_and_update + give-back); CEO "stopped" includes account deletions; friend second line drops "Rapid Fire:" below 360 wide.
 - Test race fix: stories_slides_check goto after a story round waits for commit (+1 retry); Home's Stories row is the real check.
+## 10 Dec 2026 — CEO data pipeline (app side) + owner's 3 small changes
+- GET /api/ceo/v2/rapid-fire/summary + /compare (backend/ceo_rf_v2.py): jeelive.ceo.execution.v1 envelope, counted from finished games (rf_sessions completed, rf_duels finished incl. forfeit, rf_daily_plays done), distinct players across range, guests as identities, bots/TEST/CEO_EXCLUDE_UIDS out, coverage_start, null before coverage, switch CEO_RF_V2=off.
+- GET /api/ceo/contacts/list (contacts_ceo.shared_list): full shared numbers, shared_by, already_student, JEELIVE name only; saved phone names never sent.
+- X-JL-Surface (android|ios|web) relayed only on POST auth/phone/signup, sets/{id}/start, attempts/{id}/submit (jl_proxy.surface_header); client sends it on every /api/jl call.
+- PDF agreement (tests/pdf_agreement_check.py, TEST B): website vs app SHA-256 identical; app now marks the student's own report.pdf/share.png "private" (website sends public).
+- Handoff text + samples: /app/plan/handoff_messages.md, /app/plan/samples/.
+- My Tests: "AITS" chip always (first after Sab); website lists AITS as test_kind mock/mode series_* -> shown as AITS cards (Analysis dekho / Resume), count moved from Mocks.
+- Misfire Sab: "Inhi galtiyon se mock banao" pink bar twice as tall (112).
+- Rank: every visible "predictor" -> "world" (Rank & college world, RANK WORLD, College world, share text, story slide names, Dream/Shift/Mission mentions).
+
+- Iteration 198 (independent QA) fixes: Mocks chip no longer comes back when another chip is chosen (AITS count taken off the website's mock count while the website does not count "series" itself); "Aur tests dikhao" hidden under AITS; backend "College predictor" -> "College world" in Cut off notes (rank_cutoff.py) and College PDF titles (rank_pdf.py); RF v2 summary: days after today null (evidence partial), strict YYYY-MM-DD dates; contacts list coverage_start = India day of the first consent record (null if none). Data key stays `by_mode` (owner's plan.md contract).
+- Known, not changed (pre-existing, outside the asked scope): Misfire header eyebrow "GALAT + CHHODE SAWAAL · DOBARA SOLVE KARO" is cut with "…" at 340 wide.
+- Test fixes: aits_button_check + t1_iter196_glass_check read today's AITS day (were pinned to Day 1); my-tests chip-order checks include "AITS 0"; misfire_mock_check counts exam tabs only.
+- Iteration 199 (independent Stories QA) fixes: squeezed story card on web after the first story (rise animation only on the story in front); browser Back after a story's Rank/Rapid Fire button returns Home (web: close then open the tab); unknown /stories/<id> -> Home; picture 304 also for weak/list ETags; gold pill "IT'S TODAY" on exam day, none after.
+- Iteration 200 (full-platform audit) fixes: web fit for one-line texts asking adjustsFontSizeToFit (ui.tsx T → WebFit; Friend Code readable at 340); Home 2x2 descriptions shrink to fit; arena top name readable at 340; My Tests Compare only offers the same paper/version after the first pick. No crashes / dead buttons found; backend smoke 15/15.
+- 10 Dec final gate: full regression 139/139 at 390x844 + 340x720 (+884 foldable checks).

@@ -77,7 +77,7 @@ export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ st
           <T testID="story-name" w="bold" size={14} color={colors.custom_s2Ink} numberOfLines={1} style={styles.name}>{story.name}</T>
         </View>
       </Animated.View>
-      {ready && slide ? <SlideCard testID="story-slide" slide={slide} look={look} /> : <Waiting />}
+      {ready && slide ? <SlideCard testID="story-slide" slide={slide} look={look} front={active} /> : <Waiting />}
     </View>
   );
 });

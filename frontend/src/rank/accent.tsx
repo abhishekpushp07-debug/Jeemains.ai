@@ -17,11 +17,11 @@ export type Accent = { ink: string; soft: string; line: string; on: string; text
 const light = { on: colors.custom_fOn, gloss: colors.custom_formGloss, glint: colors.custom_formGlint };
 const deep = { on: colors.onBrandPrimary, gloss: colors.custom_formDeepGloss, glint: colors.custom_formDeepGlint };
 export const ACCENTS: Record<Tool, Accent> = {
-  rank: { ink: colors.custom_fMaroon, soft: colors.custom_fMaroonSoft, line: colors.custom_fMaroonLine, ...deep, edge: formEdges.rank, text: colors.custom_fMaroonText, name: "Rank predictor", icon: "podium" },
+  rank: { ink: colors.custom_fMaroon, soft: colors.custom_fMaroonSoft, line: colors.custom_fMaroonLine, ...deep, edge: formEdges.rank, text: colors.custom_fMaroonText, name: "Rank world", icon: "podium" },
   cutoff: { ink: colors.custom_fTeal, soft: colors.custom_fTealSoft, line: colors.custom_fTealLine, ...light, edge: formEdges.cutoff, text: colors.custom_fTeal, name: "Cut off", icon: "format-list-checks" },
   target: { ink: colors.custom_fLime, soft: colors.custom_fLimeSoft, line: colors.custom_fLimeLine, ...light, edge: formEdges.target, text: colors.custom_fLime, name: "Target marks", icon: "bullseye-arrow" },
   college: { ink: colors.custom_fBlood, soft: colors.custom_fBloodSoft, line: colors.custom_fBloodLine, ...deep, edge: formEdges.college, text: colors.custom_fBloodText,
-    name: "College predictor", icon: "school-outline",
+    name: "College world", icon: "school-outline",
     bar: { from: colors.custom_fPurpleFrom, to: colors.custom_fPurpleTo, glow: colors.custom_fPurpleGlow, hint: colors.custom_fPurpleHint, chip: colors.custom_fPurpleChip } },
   compare: { ink: colors.custom_fSky, soft: colors.custom_fSkySoft, line: colors.custom_fSkyLine, ...light, edge: formEdges.compare, text: colors.custom_fSky, name: "College compare", icon: "compare-horizontal" },
   dream: { ink: colors.custom_fViolet, soft: colors.custom_fVioletSoft, line: colors.custom_fVioletLine, ...deep, edge: formEdges.dream, text: colors.custom_fVioletText,

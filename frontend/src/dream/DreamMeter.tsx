@@ -82,7 +82,7 @@ export function DreamMeter({ exam, testID, mockId, editable, limit, onAdd, onMor
 
         {dreams.length === 0 ? <View testID={`${testID}-empty`} style={styles.empty}>
           <T w="bold" size={15} color={WHITE}>Apne {MAX_DREAMS} dream college + branch chuno</T>
-          <T size={12.5} color={SOFT}>College predictor mein kisi bhi college card par 🎯 Dream college dabao. Har mock ke baad yahan dikhega kitne marks door ho.</T>
+          <T size={12.5} color={SOFT}>College world mein kisi bhi college card par 🎯 Dream college dabao. Har mock ke baad yahan dikhega kitne marks door ho.</T>
           {onAdd ? <Pill testID={`${testID}-add`} size="lg" label="Dream college chuno" iconRight="arrow-right" onPress={onAdd} bg={colors.custom_fBlood} ink={WHITE}
             style={styles.cta} /> : null}
         </View> : shown.map((d, i) => <DreamRow key={d.id} d={d} i={i} mock={last} testID={`${testID}-row-${i}`} editable={editable}

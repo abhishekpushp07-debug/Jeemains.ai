@@ -50,10 +50,10 @@ export function shareComedk(d: ComedkOut, link: string): CardShare {
 }
 
 export function shareEstimate(d: EstimateOut, link: string): CardShare {
-  if (d.exam !== "jee") return pack("JEELIVE-Rank-Predictor.png", ["🎯 Mera JEELIVE.AI Rank Predictor · COMEDK 2026", d.summary,
+  if (d.exam !== "jee") return pack("JEELIVE-Rank-World.png", ["🎯 Mera JEELIVE.AI Rank World · COMEDK 2026", d.summary,
     `Expected rank: ${fmtRange(d.rank)}`], [`Percentile: lagbhag ${fmtPct(d.percentile)}`, "", ESTIMATE], link);
   const r = d.result;
-  return pack("JEELIVE-Rank-Predictor.png", ["🎯 Mera JEELIVE.AI Rank Predictor · JEE Main 2026", r.summary, `Rank (CRL): ${fmtRange(r.crl)}`], [
+  return pack("JEELIVE-Rank-World.png", ["🎯 Mera JEELIVE.AI Rank World · JEE Main 2026", r.summary, `Rank (CRL): ${fmtRange(r.crl)}`], [
     `Percentile: ${fmtPct(r.percentile)}`,
     ...(r.cat_rank ? [`${r.cat_rank.label}: ${fmtRange(r.cat_rank.range)}`] : []),
     ...(r.pwd_rank ? [`${r.pwd_rank.label}: ${fmtRange(r.pwd_rank.range)}`] : []),
@@ -71,6 +71,6 @@ export function shareShortlist(list: Saved[], link: string): CardShare {
 
 /** JEE Advanced / WBJEE: the rank card's lines (every rank list the student is on). */
 export function shareX(name: string, r: XResult, link: string): CardShare {
-  return pack("JEELIVE-Rank-Predictor.png", [`🎯 Mera JEELIVE.AI Rank Predictor · ${name} 2026`, r.summary,
+  return pack("JEELIVE-Rank-World.png", [`🎯 Mera JEELIVE.AI Rank World · ${name} 2026`, r.summary,
     ...(r.main ? [`${r.main.label}: ${fmtRange(r.main.range)}`] : [])], [...r.lines.slice(1).map(l => `${l.label}: ${fmtRange(l.range)}`), "", ESTIMATE], link);
 }

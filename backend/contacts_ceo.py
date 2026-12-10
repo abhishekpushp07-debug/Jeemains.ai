@@ -9,7 +9,7 @@ they are kept). Read only:
   top      the numbers kept by most students: the number, how many students have it, and whether it is already a
            JEELIVE student (with that student's Rapid Fire name)
 """
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Header, Query
 from fastapi.responses import JSONResponse
@@ -21,6 +21,7 @@ from owner_panel import NO_STORE
 from rf_numbers import IST_DAY, students
 
 TOP_MOST = 200
+IST = timezone(timedelta(hours=5, minutes=30))
 
 
 async def numbers(db, days: list[str], who: dict, top: int) -> dict:
@@ -60,8 +61,47 @@ async def numbers(db, days: list[str], who: dict, top: int) -> dict:
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
 
+LIST_MOST = 500
+
+
+async def shared_list(db, who: dict, page: int, limit: int) -> dict:
+    """Every contact students chose to share and still keep, newest first, page by page: the number in full, when it
+    was first shared, who shared it, and whether it already belongs to a JEELIVE student (then that student's name).
+    The name a student saved in their phone is never given out (the privacy page promises numbers "without the names
+    you saved"). A stopped or deleted student's rows hold no number any more, so they are not listed."""
+    kept = {"hash": {"$exists": True}, "number": {"$ne": None}, "uid": who}
+    total = await db.app_contacts.count_documents(kept)
+    rows = await db.app_contacts.find(kept, {"uid": 1, "hash": 1, "number": 1, "kid": 1, "first_ts": 1}).sort(
+        [("first_ts", -1), ("_id", -1)]).skip((page - 1) * limit).limit(limit).to_list(limit)
+    uids = list({r["uid"] for r in rows})
+    sharers = {p["uid"]: p async for p in db.rf_profiles.find({"uid": {"$in": uids}})}
+    owners = {p["phone_hash"]: p async for p in db.rf_profiles.find({"phone_hash": {"$in": list({r["hash"] for r in rows})}})}
+    items = []
+    for r in rows:
+        mine = owners.get(r["hash"])
+        sharer = sharers.get(r["uid"])
+        items.append({"phone": contacts.opened(r, "number"),
+                      "shared_at": datetime.fromtimestamp(r.get("first_ts") or 0, timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+                      "shared_by": {"uid": r["uid"], "name": social.public_name(sharer) if sharer else None},
+                      "already_student": mine is not None, "name": social.public_name(mine) if mine else None})
+    return {"total": total, "page": page, "pages": (total + limit - 1) // limit, "limit": limit, "items": items}
+
+
 def make_router(db):
     router = APIRouter()
+
+    @router.get("/ceo/contacts/list")
+    async def ceo_contacts_list(authorization: str = Header(default=""), page: int = Query(1, ge=1),
+                                limit: int = Query(100, ge=1, le=LIST_MOST), include_test: int = 0):
+        """The full list of shared contacts for the owner (see shared_list), in the CEO contract's envelope."""
+        _auth(authorization)
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        data = await shared_list(db, await students(db, include_test), page, limit)
+        # Coverage starts on the India day of the first "Dost dhundo" answer this server keeps (none yet: null).
+        first = await db.app_contact_consent.find({}, {"_id": 0, "ts": 1}).sort("ts", 1).limit(1).to_list(1)
+        cover = datetime.fromtimestamp(first[0]["ts"], IST).strftime("%Y-%m-%d") if first else None
+        return JSONResponse({"contract_version": "jeelive.ceo.execution.v1", "source": "jlive_app", "generated_at_utc": now,
+                             "data_as_of_utc": now, "coverage_start": cover, "evidence_state": "live", "data": data}, headers=NO_STORE)
 
     @router.get("/ceo/contacts")
     async def ceo_contacts(authorization: str = Header(default=""), from_: str = Query("", alias="from"), to: str = "",

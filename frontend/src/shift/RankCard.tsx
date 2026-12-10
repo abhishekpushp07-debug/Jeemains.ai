@@ -131,7 +131,7 @@ function Card({ attemptId, info, score, maximum }: { attemptId: string; info: Ex
       ].filter(Boolean).map(n => <T key={n as string} size={12} color={colors.custom_eyebrow}>{n}</T>)}
     </View>
     <CardButtons prefix="shift-rank" onShare={share} />
-    {r ? <Pill testID="shift-rank-colleges" size="sm" kind="outline" icon="school-outline" label="College predictor"
+    {r ? <Pill testID="shift-rank-colleges" size="sm" kind="outline" icon="school-outline" label="College world"
       onPress={() => router.push({ pathname: "/(tabs)/rank", params: { tool: "college", at: String(Date.now()) } })} /> : null}
   </View>;
 }

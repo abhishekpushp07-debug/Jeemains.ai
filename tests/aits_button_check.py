@@ -49,8 +49,11 @@ async def main():
         await page.click(tid("entry-continue-button"))
         await page.wait_for_selector(tid("home-screen"), timeout=90000)
         await page.goto(BASE + "/live")
-        await page.wait_for_selector(tid("series-today-analysis-1"), timeout=60000)
-        live = await steady(page, ["series-day-1", "series-today-analysis-1"])
+        # Today's AITS day moves every day: read its number from the card (the QA learner has attempted it)
+        btn = page.locator('[data-testid^="series-today-analysis-"]').first
+        await btn.wait_for(state="visible", timeout=60000)
+        n = (await btn.get_attribute("data-testid")).rsplit("-", 1)[1]
+        live = await steady(page, [f"series-day-{n}", f"series-today-analysis-{n}"])
         ok("Today card: button and card keep one height for 6 s", len({tuple(x) for x in live}) == 1, live)
         ok("Today card: the button stays a button (at most 64 px tall)", live[-1][1] and live[-1][1] <= 64, live[-1])
         await page.goto(BASE + "/series-analysis")

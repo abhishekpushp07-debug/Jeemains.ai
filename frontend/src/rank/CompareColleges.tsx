@@ -111,7 +111,7 @@ export function CollegeCompare({ profile, onBranches }: { profile: JeeProfileIn;
       {hint ? <T testID="cmp-college-hint" w="semibold" size={12.5} color={colors.custom_flame}>{hint}</T> : null}
       {list.length > 0 && pick.length < 2 ? <T testID="cmp-college-need" size={12.5} color={colors.muted}>Side by side ke liye kam se kam 2 college chuno.</T> : null}
       {list.some(c => c.exam === "jee") ? <T testID="cmp-profile" size={11.5} color={colors.muted}>
-        JEE marks aapke liye: {profileText(profile)}. Badalna ho to College predictor form mein badlo.
+        JEE marks aapke liye: {profileText(profile)}. Badalna ho to College world form mein badlo.
       </T> : null}
     </Strip>
     <ErrorBox error={error ?? undefined} retry={() => setTries(t => t + 1)} testID="cmp-college-error" />

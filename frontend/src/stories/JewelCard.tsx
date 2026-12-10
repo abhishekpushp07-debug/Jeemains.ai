@@ -17,6 +17,8 @@ import type { Slide } from "./slides";
 // on the upper half, a glint that crosses corner to corner, and a thin edge of the story's colours that keeps running.
 // A title that starts with a number shows that number big, counting up from 0. The card rises 12 points as it comes.
 // Reduce Motion or a phone that cannot keep up: everything still (Shine and useLowMotion decide, as on the Rank tab).
+// The rise runs only on the story in front: measured on a turned side of the cube (a neighbour drawn ahead), the web
+// kept that squeezed width on the card, so the card is drawn afresh (no rise) there and rises once it is in front.
 export const RISE = new Keyframe({ 0: { opacity: 0, transform: [{ translateY: 12 }] }, 100: { opacity: 1, transform: [{ translateY: 0 }] } }).duration(220);
 const COUNT_MS = 600;
 
@@ -26,7 +28,7 @@ export function bigNumber(title: string): { n: number; rest: string } | null {
   return m ? { n: Number(m[1]), rest: m[2] } : null;
 }
 
-export const JewelCard = React.memo(function JewelCard({ slide, look }: { slide: Slide; look: Look }) {
+export const JewelCard = React.memo(function JewelCard({ slide, look, front = true }: { slide: Slide; look: Look; front?: boolean }) {
   const low = useLowMotion();
   // A short phone (an SE-sized one): a smaller number and title, two rows at most, so the card stays clear of the buttons.
   const compact = useWindowDimensions().height < 760;
@@ -34,7 +36,7 @@ export const JewelCard = React.memo(function JewelCard({ slide, look }: { slide:
   const tile: Tile = rank ?? look.tile;
   const big = bigNumber(slide.title);
   return (
-    <Animated.View testID={rank ? `story-jewel-${slide.tool}` : "story-jewel"} entering={low ? undefined : RISE} style={styles.wrap}>
+    <Animated.View key={front ? "front" : "side"} testID={rank ? `story-jewel-${slide.tool}` : "story-jewel"} entering={low || !front ? undefined : RISE} style={styles.wrap}>
       <Shine radius={28} ring={2} edge={tile.edge} gloss={tile.gloss} glint={tile.glint} band={56} part={34} corner face={[styles.face, compact && styles.faceCompact]}
         backdrop={<LinearGradient pointerEvents="none" colors={[tile.from, tile.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />}>
         {rank ? <View testID="story-gem" pointerEvents="none" style={styles.gem}><Diamond width={72} tint={tile.ink} sparkle opacity={0.5} /></View> : null}

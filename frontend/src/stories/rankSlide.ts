@@ -25,10 +25,10 @@ const TAKES_EXAM = new Set<Tool>(["rank", "cutoff", "target", "college"]);
 
 type Copy = { name: string; icon: IconName; label: string; title: string; sub: (exam: string) => string };
 export const RANK_COPY: Record<Tool, Copy> = {
-  rank: { name: "RANK PREDICTOR", icon: "podium", label: "Rank predict karo", title: "Marks se rank jaano", sub: e => `${e} ke marks daalo, expected rank turant.` },
+  rank: { name: "RANK WORLD", icon: "podium", label: "Rank predict karo", title: "Marks se rank jaano", sub: e => `${e} ke marks daalo, expected rank turant.` },
   cutoff: { name: "CUT OFF", icon: "format-list-checks", label: "Cut off dekho", title: "Kis college ka kitna cut off?", sub: e => `${e} ke har round ka cut off, college ya branch se.` },
   target: { name: "TARGET MARKS", icon: "bullseye-arrow", label: "Target marks dekho", title: "Dream seat ke liye kitne marks?", sub: e => `College chuno, dekho ${e} mein kitne marks chahiye.` },
-  college: { name: "COLLEGE PREDICTOR", icon: "school-outline", label: "Colleges dekho", title: "Apne score se colleges dekho", sub: e => `${e} score se Safe, Likely aur Borderline seats.` },
+  college: { name: "COLLEGE WORLD", icon: "school-outline", label: "Colleges dekho", title: "Apne score se colleges dekho", sub: e => `${e} score se Safe, Likely aur Borderline seats.` },
   compare: { name: "COLLEGE COMPARE", icon: "compare-horizontal", label: "Colleges compare karo", title: "Do colleges, side by side", sub: () => "Branch, cut off aur seats ek saath milao." },
   dream: { name: "DREAM COLLEGE", icon: "star-shooting-outline", label: "Dream college chuno", title: "Dream college kitna door?", sub: () => "Dream college chuno, dekho kitne marks door hai." },
 };

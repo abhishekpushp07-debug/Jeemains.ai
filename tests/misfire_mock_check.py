@@ -87,7 +87,7 @@ async def main():
         await page.goto(BASE + "/tests", wait_until="domcontentloaded")
         ok = await visible(page, "my-tests-exam-filters", 45000)
         check("my tests exam filter row shows", ok)
-        tabs = page.locator(tid("my-tests-exam-filters") + ' [role="tab"]')
+        tabs = page.locator(tid("my-tests-exam-filters") + ' [role="tab"][data-testid^="my-tests-exam-"]')  # the kind chips (AITS always, 10 Dec) are another row
         n = await tabs.count()
         labels = [await tabs.nth(i).inner_text() for i in range(n)]
         check("exactly 4 exam tabs", n == 4, labels)

@@ -72,8 +72,8 @@ function BranchCompare({ onGoCollege, onColleges }: { onGoCollege: () => void; o
   };
 
   if (saved.length === 0) return <Strip form title="Branches compare" testID="cmp-empty">
-    <T size={13.5} color={colors.custom_softText}>Abhi koi branch nahi judi. College predictor ke kisi bhi card par “Add to Compare” dabao, ya Colleges mein kisi college ki “Saari branches dekho” se jodo. Phir yahan 2–3 branches side by side dekho.</T>
-    <FormButton testID="cmp-go-college" label="College predictor kholo" onPress={onGoCollege} />
+    <T size={13.5} color={colors.custom_softText}>Abhi koi branch nahi judi. College world ke kisi bhi card par “Add to Compare” dabao, ya Colleges mein kisi college ki “Saari branches dekho” se jodo. Phir yahan 2–3 branches side by side dekho.</T>
+    <FormButton testID="cmp-go-college" label="College world kholo" onPress={onGoCollege} />
     <Press testID="cmp-go-colleges" onPress={onColleges} style={styles.link} accessibilityRole="button">
       <Glyph name="magnify" size={16} color={colors.custom_fSky} />
       <T w="bold" size={13.5} color={colors.custom_fSky}>Ya college dhoondo, uski branches jodo</T>

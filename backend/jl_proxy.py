@@ -27,6 +27,19 @@ from social import name_kept
 JEELIVE_API = os.environ['JEELIVE_API'].rstrip('/')
 SID_RE = re.compile(r"^[A-Za-z0-9-]{16,64}$")
 PASS_HEADERS = ("content-type", "retry-after", "location", "cache-control", "etag", "last-modified", "content-range", "accept-ranges")
+# Which surface a sign-up, test start or submit came from (CEO data pipeline, 10 Dec 2026): the app names its platform in
+# X-JL-Surface and this server passes it on to the website for these three calls only (with the relay key), so the
+# website can keep sign-up channel "app". Any other value, or any other call, passes nothing.
+SURFACES = {"android", "ios", "web"}
+# A student's own report PDF and scorecard photo: the website marks them "public, max-age=60"; here they become
+# "private" (the phone may still keep them a minute, a shared cache never), bytes untouched (10 Dec 2026).
+OWN_FILES = re.compile(r"^attempts/[^/]+/analysis/(report\.pdf|share\.png)$")
+SURFACE_PATHS = re.compile(r"^(auth/phone/signup|sets/[^/]+/start|attempts/[^/]+/submit)$")
+
+
+def surface_header(method: str, path: str, given: str) -> dict:
+    given = (given or "").strip().lower()
+    return {"X-JL-Surface": given} if method == "POST" and given in SURFACES and SURFACE_PATHS.match(path) else {}
 JAR_IDLE_DAYS = 90  # a jar no request used for 90 days is removed by Mongo (TTL on seen_at)
 JAR_TOUCH_SECONDS = 86400  # seen_at is refreshed at most once a day per jar, not on every request
 WEB_INFLIGHT_LIMIT = int(os.environ.get("JL_MAX_INFLIGHT", "3000"))  # website calls waiting at once in one process
@@ -145,6 +158,7 @@ async def forward_jeelive(path: str, request: Request, x_jl_sid: str):
     ip = client_ip(request)  # only the verified student address: entries a caller wrote themselves are never passed on
     if ip:
         headers["X-Forwarded-For"] = ip
+    headers.update(surface_header(request.method, path, request.headers.get("x-jl-surface", "")))
     body = await request.body()
     guard, paused = await login_guard.check(db, request, path, body)
     if paused:
@@ -178,6 +192,8 @@ async def forward_jeelive(path: str, request: Request, x_jl_sid: str):
         return busy_website(r.headers.get("retry-after") or "5")
     out = {k: r.headers[k] for k in PASS_HEADERS if k in r.headers}
     out['Vary'] = 'X-JL-Sid'
+    if OWN_FILES.match(path) and "cache-control" in out:
+        out["cache-control"] = re.sub(r"\bpublic\b", "private", out["cache-control"])
     if path.startswith('auth/'):
         out['Cache-Control'] = 'no-store'
     return Response(content=r.content, status_code=r.status_code, headers=out)

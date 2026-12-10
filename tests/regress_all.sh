@@ -42,6 +42,9 @@ run "stories jewel-box 390 (Stories 2.0 P4)" python3 tests/stories_jewel_check.p
 run "stories jewel-box 340 (Stories 2.0 P4)" python3 tests/stories_jewel_check.py 340
 run "stories coming soon 390 (Stories 2.0 P5)" python3 tests/stories_soon2_check.py 390
 run "stories coming soon 340 (Stories 2.0 P5)" python3 tests/stories_soon2_check.py 340
+run "stories card width 390 (iteration 199)" python3 tests/t1_stories_iter199_cardwidth.py 390 844 normal
+run "stories card width 340 (iteration 199)" python3 tests/t1_stories_iter199_cardwidth.py 340 720 normal
+run "stories browser Back 390 (iteration 199)" python3 tests/t1_stories_iter199_back.py
 run "rank story visit 390 (iteration 194 #3)" python3 tests/rank_visit_check.py 390
 run "rank story visit 340 (iteration 194 #3)" python3 tests/rank_visit_check.py 340
 run "t1_iter194 rank return 390" python3 tests/t1_iter194_rank_return.py 390
@@ -73,6 +76,8 @@ run "arena direct play android (RF1-RF3)" python3 tests/arena_direct_play_check.
 run "arena guard desktop (iteration 193 note)" python3 tests/t1_arena_devices_check.py desktop guard
 run "backend rf guests (Rapid Fire bina sign-in P1)" python3 -m pytest -q backend/tests/test_rf_guest.py
 run "backend contacts + CEO + legal (Contacts A1-A4)" python3 -m pytest -q backend/tests/test_contacts.py backend/tests/test_contacts_ceo.py backend/tests/test_iter50_legal_public_authgate.py -k "not native_launch"
+run "backend CEO v2 rapid fire + surface label (10 Dec)" python3 -m pytest -q backend/tests/test_ceo_rf_v2.py backend/tests/test_surface_header.py backend/tests/test_ceo_v2_public_iter198.py backend/tests/test_stories_iter199_t1.py
+run "pdf agreement website vs app (TEST B, 10 Dec)" python3 tests/pdf_agreement_check.py
 run "backend rf guests live (iteration 195)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_rf_guest_e2e_t1.py"
 run "backend rf website (silent login, website contract v2)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_rf_website.py"
 run "backend rf numbers (Rapid Fire Phase 3: guests and players)" bash -c "cd backend && python3 -m pytest -q -n 0 tests/test_rf_numbers.py"

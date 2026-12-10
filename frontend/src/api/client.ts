@@ -16,6 +16,7 @@ import { isGuestId } from "@/src/guestMode";
 // cookies cross-origin, and some phones cannot reach jeelive.ai directly ("Connection interrupted" at sign-in).
 // The proxy keeps this device's jeelive.ai cookies in a server-side jar named by the X-JL-Sid handle.
 const WEB = Platform.OS === "web";
+const SURFACE = Platform.OS === "ios" ? "ios" : Platform.OS === "android" ? "android" : "web";
 const extra = Constants.expoConfig?.extra;
 const CANONICAL_API = (extra?.jeeliveApi || process.env.EXPO_PUBLIC_JEELIVE_API) as string;
 // The browser arena is served by our own server, so it always talks to the server it came from.
@@ -86,6 +87,7 @@ async function headers(json: boolean) {
   const h: Record<string, string> = { Accept: "application/json" };
   if (json) h["Content-Type"] = "application/json";
   h["X-JL-Sid"] = await sessionHandle();
+  h["X-JL-Surface"] = SURFACE; // the server passes it on only for sign-up, test start and submit (jl_proxy.py)
   return h;
 }
 

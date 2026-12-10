@@ -208,7 +208,7 @@ export default function RankTab() {
         contentContainerStyle={{ paddingTop: insets.top + space.lg, paddingBottom: (usesNativeTabs ? insets.bottom : 0) + space.xxl, paddingHorizontal: space.lg, gap: space.lg }}>
         <View style={{ gap: 6 }}>
           <RuleTitle>JEELIVE.AI · Rank</RuleTitle>
-          <T testID="rank-title" style={styles.title}>Rank & college predictor</T>
+          <T testID="rank-title" style={styles.title}>Rank & college world</T>
           <T size={12.5} color={colors.muted}>JoSAA · CSAB · JAC Delhi · BITSAT · COMEDK · JEE Advanced · WBJEE, 2026 cutoffs</T>
         </View>
         <ProfileBar states={meta?.states ?? []} />

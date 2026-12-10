@@ -99,7 +99,7 @@ async def main():
                         check(f"{sid}: slide 2 not announced, expected + last time", "Date abhi aayi nahi" in lab and "Ummeed" in body and last in body, (lab, body[:200]))
                 if i == 2:
                     check(f"{sid}: slide 3 the predictor", lab.endswith("Kaunsa college milega?"), lab)
-                check(f"{sid}: slide {i + 1} has 'Rank Predictor kholo'", btn == "Rank Predictor kholo", btn)
+                check(f"{sid}: slide {i + 1} has 'Rank World kholo'", btn == "Rank World kholo", btn)  # owner 10 Dec: "predictor" -> "world"
                 await page.mouse.click(W * 0.85, H / 2)
                 await asyncio.sleep(0.8)
             print(f"  {sid} slides:", seen, flush=True)

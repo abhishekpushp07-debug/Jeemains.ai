@@ -11,11 +11,12 @@ import { SoonCard } from "./SoonCard";
 // (src/stories/JewelCard.tsx) or a coming-soon story's picture, gold pill and exam date (src/stories/SoonCard.tsx).
 // Drawn (the picture aside), so a slide is ready the moment its numbers are. Its room: below the bars and the name
 // (72 + the top inset) and above the two buttons (136 + the bottom inset, the viewer's foot, and 8 to spare).
-export const SlideCard = React.memo(function SlideCard({ slide, look, testID }: { slide: Slide; look: Look; testID?: string }) {
+// front: this story is the one in front (its neighbours are drawn on the cube's turned sides).
+export const SlideCard = React.memo(function SlideCard({ slide, look, testID, front = true }: { slide: Slide; look: Look; testID?: string; front?: boolean }) {
   const insets = useSafeAreaInsets();
   return (
     <View testID={testID} style={[styles.body, { paddingTop: insets.top + 72, paddingBottom: insets.bottom + 144 }]}>
-      {slide.soon ? <SoonCard slide={slide} look={look} /> : <JewelCard slide={slide} look={look} />}
+      {slide.soon ? <SoonCard slide={slide} look={look} front={front} /> : <JewelCard slide={slide} look={look} front={front} />}
     </View>
   );
 });

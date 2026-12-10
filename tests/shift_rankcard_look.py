@@ -66,9 +66,9 @@ async def main():
         b = await pw.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
         try:
             has, t = await case(b, "whole", WHOLE, 75, 300, BOARD)
-            check("whole paper: rank, top %, students, score, shift, expected JEE Main, WhatsApp, College predictor", has and "#123" in t and "TOP 2.7%" in t
+            check("whole paper: rank, top %, students, score, shift, expected JEE Main, WhatsApp, College world", has and "#123" in t and "TOP 2.7%" in t
                   and "4,560 STUDENTS" in t and "172 / 300" in t and "20 Jan 2027" in t and "EXPECTED JEE MAIN" in t and "PERCENTILE" in t.upper() and "WhatsApp" in t
-                  and "College predictor" in t and "MEMORY BASED" in t, t[:600])
+                  and "College world" in t and "MEMORY BASED" in t, t[:600])
             has, t = await case(b, "whole340", WHOLE, 75, 300, BOARD, 340)
             check("340 px: card drawn", has and "#123" in t, t[:200])
             has, t = await case(b, "part", PART, 62, 248, BOARD)

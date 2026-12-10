@@ -1,5 +1,5 @@
-import React, { useEffect } from "react";
-import { ActivityIndicator, Pressable, PressableProps, StyleProp, Text as RNText, TextProps, TextStyle, View, ViewStyle } from "react-native";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ActivityIndicator, Platform, Pressable, PressableProps, StyleProp, StyleSheet, Text as RNText, TextProps, TextStyle, View, ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import MaterialDesignIcons from "@react-native-vector-icons/material-design-icons";
 import * as Haptics from "expo-haptics";
@@ -12,7 +12,28 @@ export type IconName = React.ComponentProps<typeof MaterialDesignIcons>["name"];
 type W = "regular" | "medium" | "semibold" | "bold" | "heavy" | "mono" | "monoRegular";
 export function T({ w = "regular", size = 14, color, style, ...p }: TextProps & { w?: W; size?: number; color?: string }) {
   const { colors } = useTheme();
-  return <RNText {...p} maxFontSizeMultiplier={1.6} style={[{ fontFamily: fonts[w], fontSize: size, color: color ?? colors.onSurface, lineHeight: Math.round(size * 1.35) }, style as StyleProp<TextStyle>]} />;
+  const s = [{ fontFamily: fonts[w], fontSize: size, color: color ?? colors.onSurface, lineHeight: Math.round(size * 1.35) }, style as StyleProp<TextStyle>];
+  if (Platform.OS === "web" && p.adjustsFontSizeToFit && p.numberOfLines === 1) return <WebFit {...p} style={s} />;
+  return <RNText {...p} maxFontSizeMultiplier={1.6} style={s} />;
+}
+
+// The web has no adjustsFontSizeToFit (react-native-web leaves it out), so a one-line text asking for it was cut with "…"
+// there (a Friend Code at 340 wide). Here its letters are set smaller, down to minimumFontScale, until the line fits; the
+// line height stays, so nothing round it moves. Phones keep their own fitting.
+function WebFit({ style, onLayout, minimumFontScale, ...p }: TextProps) {
+  const ref = useRef<any>(null);
+  const [scale, setScale] = useState(1);
+  const base = StyleSheet.flatten(style)?.fontSize ?? 14;
+  const fit = useCallback(() => {
+    const el = ref.current;
+    if (!el || !el.clientWidth || !el.scrollWidth) return;
+    setScale((was) => {
+      const want = Math.min(1, Math.max(minimumFontScale || 0.5, Math.floor((el.clientWidth / (el.scrollWidth / was)) * 99) / 100));
+      return Math.abs(want - was) >= 0.01 ? want : was;
+    });
+  }, [minimumFontScale]);
+  useLayoutEffect(fit, [fit, p.children, base]);
+  return <RNText {...p} ref={ref} onLayout={(e) => { fit(); onLayout?.(e); }} style={[style, scale < 1 && { fontSize: base * scale }]} />;
 }
 
 export const tap = (style: "light" | "medium" = "light") => {

@@ -18,10 +18,10 @@ export const TOOLS: Tool[] = ["rank", "cutoff", "target", "college", "compare", 
 export type Ask = { exam: string; at: string };
 type Tile = { key: Tool; icon: IconName; title: string; value: string; badge?: string };
 const ROWS: Tile[][] = [
-  [{ key: "rank", icon: "podium", title: "RANK PREDICTOR", value: "marks se rank" },
+  [{ key: "rank", icon: "podium", title: "RANK WORLD", value: "marks se rank" },
    { key: "cutoff", icon: "format-list-checks", title: "CUT OFF", value: "college / branch", badge: "NEW" }],
   [{ key: "target", icon: "bullseye-arrow", title: "TARGET MARKS", value: "college ke liye", badge: "NEW" },
-   { key: "college", icon: "school-outline", title: "COLLEGE PREDICTOR", value: "colleges + cutoffs" }],
+   { key: "college", icon: "school-outline", title: "COLLEGE WORLD", value: "colleges + cutoffs" }],
   [{ key: "compare", icon: "compare-horizontal", title: "COLLEGE COMPARE", value: "side by side", badge: "NEW" },
    { key: "dream", icon: "star-shooting-outline", title: "DREAM COLLEGE", value: "kitne marks door", badge: "NEW" }],
 ];

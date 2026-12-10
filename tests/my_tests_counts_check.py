@@ -107,7 +107,7 @@ async def main():
 
         # Completed, the website's numbers
         got = await chips(page)
-        want = ["all:Sab 20", "chapter:Chapter-wise 5", "choice:Student Choice 6", "score200:Score 200 3", "pyq:PYQ 4", "mock:Mocks 2", "other:Baaki"]
+        want = ["all:Sab 20", "series:AITS 0", "chapter:Chapter-wise 5", "choice:Student Choice 6", "score200:Score 200 3", "pyq:PYQ 4", "mock:Mocks 2", "other:Baaki"]
         check("every chip has the website's number, in the website's order (Baaki without one)", got == want, got)
         check("the Score 200 chip has its clear name", "score200:Score 200 3" in got)
         check("the website's own mocks are not called Offline Misfire", not any("Offline Misfire" in c for c in got), got)
@@ -157,7 +157,7 @@ async def main():
         await page.locator(tid("my-tests-tab-progress")).click()
         await settle(page, lambda c: len(c) == 2)
         got = await chips(page)
-        check("a website without counts: today's row, counted on the phone", got == ["all:Sab 2", "chapter:Chapter-wise 1", "choice:Student Choice 1"], got)
+        check("a website without counts: today's row, counted on the phone", got == ["all:Sab 2", "series:AITS 0", "chapter:Chapter-wise 1", "choice:Student Choice 1"], got)  # AITS always (10 Dec)
 
         # Saved: no chips
         await page.locator(tid("my-tests-tab-saved")).click()

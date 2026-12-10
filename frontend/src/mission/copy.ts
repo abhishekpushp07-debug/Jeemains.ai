@@ -18,7 +18,7 @@ export const POINTS: { icon: IconName; title: string; body: string }[] = [
   { icon: "dna", title: "Har sawaal ka DNA = PYQ", body: "Saare sawaal deeply PYQ-based hain. Har sawaal ka DNA 4,000+ PYQs analyse karke bana hai, isliye ye kisi bhi institute se better hain." },
   { icon: "bullseye-arrow", title: "Target: 200+ marks", body: "Hamara target hai ki har session mein 200+ marks ke sawaal bilkul isi Mock aur All India Test Series jaise aayein." },
   { icon: "lightning-bolt", title: "Rapid Fire", body: "Aapke revision ke liye ek highly competitive game. 20 second mein ek concept, doston se seedha muqabla." },
-  { icon: "school-outline", title: "Rank + College predictor", body: "Aapke mann ki shaanti ke liye, taaki pata rahe ki aapka dream college bas kitni door hai." },
+  { icon: "school-outline", title: "Rank + College world", body: "Aapke mann ki shaanti ke liye, taaki pata rahe ki aapka dream college bas kitni door hai." },
   { icon: "rocket-launch-outline", title: "Aage aur bhi aayega", body: "Koshish hai ki aane wale waqt mein features aur badhein. Aapka ek share is mission ko aage badhata hai." },
 ];
 
@@ -31,7 +31,7 @@ export const caption = (link: string) => [
   "🧬 Har sawaal ka DNA 4,000+ PYQs analyse karke bana",
   "🎯 Target: har session 200+ marks ke sawaal isi Mock aur All India Test Series se",
   "⚡ Rapid Fire: revision ka competitive game",
-  "🎓 Rank + College predictor: dream college kitni door?",
+  "🎓 Rank + College world: dream college kitni door?",
   "",
   `Abhi kholo 👉 ${link}`,
 ].join("\n");

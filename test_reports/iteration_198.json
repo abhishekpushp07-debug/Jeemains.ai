@@ -1,0 +1,46 @@
+{
+  "summary": "Iteration 198 (10 Dec 2026 changes). BACKEND: main agent's pytest (test_ceo_rf_v2, test_contacts_ceo, test_contacts) 20/20 passed; pdf_agreement_check.py 8/8 passed (app PDF bytes == website bytes, private cache). New public-URL suite test_ceo_v2_public_iter198.py 23/24 passed: auth 401/403, bad dates/to<from/>366 days -> 400, before-coverage days null, fully-before-coverage 'unavailable', solo+duel+daily == completed_games, compare rows carry reasons, no-store everywhere, old /ceo/overview /ceo/rapid/daily /ceo/contacts still 200, contacts list envelope/limit>500/page<1 -> 422, no saved-name fields. The one failure is the field name: the data has 'by_mode' (plus 'by_mode_detail'), but the review request's contract says 'modes'. FRONTEND (QA learner, read-only, 390 and 340): My Tests Completed 17 / Sab 17 (not inflated), 'AITS 2' sits right after Sab, it lists Mock 2 (Day 2 · 10 Dec, 3/300) and Mock 1 (Day 1 · 9 Dec, 20/300), and 'Analysis dekho' opens /result/c3aadab8-... read-only. No Mocks chip on Sab. In progress shows AITS 0 with an empty state. Saved has no chips and no AITS rows. Search and BITSAT exam filter both give AITS 0 with no crash. AITS sits right after a chosen chip. BUG: when another kind chip (e.g. Chapter-wise) is chosen, a 'Mocks 2' chip comes back; tapping it shows 'Mocks 0' and an empty list. TEST 9000004282: AITS 0 right after Sab, empty state, no crash. Misfire baby-pink bar: 126px tall at 390 and 340, label not clipped, opens /misfire/mock/new and goes back (no mock created). Rank tab: title 'Rank & college world', tiles RANK WORLD / COLLEGE WORLD, no 'predictor' on the landing page, in any of the 6 tool panes, or on Home and Mission at 390 and 340. But the backend still sends student-visible 'predictor' text: the Cut off notes and the College PDF titles. No deprecated Expo packages found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/ceo/v2/rapid-fire/summary", "issue": "The data key is 'by_mode' (and 'by_mode_detail'), but the requested contract says data.modes {solo,duel,daily}. plan.md says by_mode. Agree one name with the CEO dashboard, or send both. ceo_rf_v2.py:156"},
+      {"endpoint": "GET /api/ceo/v2/rapid-fire/summary", "issue": "Future days (to after today IST, e.g. to=2026-12-20) come back as games 0 / players 0 with evidence_state 'live'. They should be null/unavailable (or rejected), not 0. ceo_rf_v2.py:131,157"},
+      {"endpoint": "GET /api/ceo/v2/rapid-fire/summary", "issue": "Dates with trailing junk are accepted (from=2026-12-10T00:00, to=2026-12-10xyz -> 200) because of to[:10] slicing in _range. ceo_rf_v2.py:52-53"},
+      {"endpoint": "GET /api/ceo/contacts/list", "issue": "coverage_start is hardcoded to '2026-12-08' and evidence_state is always 'live'. The live list is empty (total 0), so the name/already_student logic was only checked through the main agent's unit test, not with real data. contacts_ceo.py:100"},
+      {"endpoint": "POST /api/rank/cutoff (student-visible)", "issue": "The notes still include 'Eligible = Safe + Likely + Borderline, College predictor wala hi rule...'. CutoffList.tsx:100 shows it to students, so this breaks the 'no predictor word' request. rank_cutoff.py:25"},
+      {"endpoint": "POST /api/rank/pdf/jee|comedk|bitsat (student-visible)", "issue": "The College PDF heading and title still say 'College predictor · JEE Main 2026' / 'COMEDK UGET 2026' / 'BITSAT 2026'. rank_pdf.py:247,259,293,304,329,338"}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "My Tests kind chips", "issue": "On Completed, choosing another kind chip (Chapter-wise) brings back a 'Mocks 2' chip. Those are the 2 AITS papers counted again. Tapping it shows 'Mocks 0' and 'No tests match'. Root cause: tests.tsx:220/235 works out siteAitsAsMock only from the website rows loaded now. Once the website list is narrowed to kind=chapter it holds no AITS rows, so kc.mock is not reduced. Fix: take off aitsCount (or a count kept from the un-narrowed list), not siteAitsAsMock.", "testID": "my-tests-kind-mock", "priority": "MEDIUM"},
+      {"component": "My Tests AITS filter", "issue": "With the AITS chip chosen, 'Aur tests dikhao' still shows under the AITS cards or the empty state (both accounts). The AITS filter is local, so more website pages add no AITS rows. Hide it while kind==='series'.", "testID": "my-tests-kind-series", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Misfire header at 340", "issues": ["The eyebrow 'GALAT + CHHODE SAWAAL · DOBARA SOLVE KARO' is cut to '...DOBARA…' at 340 width (this was already there before this change)"]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_ceo_v2_public_iter198.py", "/app/test_reports/pytest/iter198_ceo.xml"],
+  "action_items": [
+    "Fix the Mocks chip coming back when another kind is chosen (tests.tsx:235): take off the AITS count no matter whether the website list is narrowed.",
+    "Change the student-visible 'College predictor' to 'College world' in rank_cutoff.py:25 (Cut off notes) and in rank_pdf.py:247,259,293,304,329,338 (PDF headings and titles).",
+    "Settle data.modes vs data.by_mode in the Rapid Fire v2 summary contract (ceo_rf_v2.py:156).",
+    "Return null/unavailable for future days in the RF v2 summary, or reject to > today.",
+    "Make date parsing strict (reject 'YYYY-MM-DDxyz').",
+    "Optional: hide 'Aur tests dikhao' while the AITS chip is chosen."
+  ],
+  "critical_code_review_comments": [
+    "ceo_rf_v2.coverage() is cached per process and uses created_at, while the counts use completed_at/finished_ts. If a game started before coverage_start and finished on that day, the two can differ a little.",
+    "CEO_API_TOKEN is in the process env, not in /app/backend/.env, so tests must read os.environ.",
+    "contacts_ceo shared_list: name comes from social.public_name of the rf_profile (chosen_name/display_name/masked last4). No phone-saved name is read: the projection leaves out the saved-name field, and 'kid' is fetched but never sent."
+  ],
+  "updated_files": ["/app/backend/tests/test_ceo_v2_public_iter198.py"],
+  "success_rate": {"backend": "98% (43/44 incl. main agent's 20 + pdf 8 + new 23/24 minus overlap; 1 contract key-name mismatch)", "frontend": "90% (all requested flows work; 1 Mocks-chip edge bug, 1 low)"},
+  "seed_data_creation": "None. Only GET requests on the CEO endpoints and read-only UI use of the QA learner and TEST 9000004282. No mock created, nothing started, submitted or deleted.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "QA learner Completed=17, AITS ids c3aadab8-f41b-5488-a59f-0d0c938c5967 (Mock 2) and 1beba008-0be8-5b0d-bce8-fc62fe9b922e (Mock 1). To reproduce the Mocks bug: /tests -> tap my-tests-kind-chapter -> my-tests-kind-mock shows count 2. Misfire CTA testID misfire-mock-cta goes to /misfire/mock/new. CEO token is in os.environ CEO_API_TOKEN.",
+  "rca_of_issue": "Mocks chip double count: kcAits.mock = kc.mock - siteAitsAsMock, where siteAitsAsMock only counts website rows in the list loaded now. After a kind chip is chosen, the website returns only rows of that kind (kind=chapter), so siteAitsAsMock=0. The website's kind_counts.mock still holds the 2 AITS papers, so 'Mocks 2' appears."
+}
