@@ -56,7 +56,7 @@ async def main():
             await card.wait_for(timeout=45000)
             await card.scroll_into_view_if_needed()
             stage = await page.get_by_test_id('padhai-auto-stage').inner_text()
-            say(f'{name}: the stage in words', 'poora database padha ja raha hai' in stage, stage)
+            say(f'{name}: while Band the no-hands card says so (not "padha ja raha hai")', 'band hai' in stage, stage)
             nums = [await page.get_by_test_id(f'padhai-auto-{k}').inner_text() for k in ('total', 'full', 'left', 'stuck')]
             say(f'{name}: cards: 120 in all, 40 full, 77 left, 3 stuck', [x.split()[0] for x in nums] == ['120', '40', '77', '3'], nums)
             money = await page.get_by_test_id('padhai-auto-money').inner_text()

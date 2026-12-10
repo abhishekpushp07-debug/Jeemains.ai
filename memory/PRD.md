@@ -885,3 +885,7 @@ Today the week's count. Limits stay 2 GB Drive, 0 AI pages/month, 50 papers/day.
 to take all the decisions... Always work in small and perfect pockets... Be very, very sensitive to what we have already built."
 Deploy only when the owner writes "deploy", never during a live AITS window. STATUS: built and tested on the preview (CHANGELOG end).
 
+Owner, 10 Dec night: "Ek \"Padhai band\" switch jo hamesha dikhe, chahe padhai chal rahi ho, ruki ho ya shuru hone wali ho. Band karne
+par apne aap kuch shuru na ho. - banao. Also ye har type ke paas bi button banao ki ye pdho ya ya na pdho. Toggle." Built: the switch
+starts Band; nothing is read without the owner's On (CHANGELOG end).
+

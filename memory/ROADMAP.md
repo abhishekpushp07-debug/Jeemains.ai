@@ -1,3 +1,9 @@
+## 2026-12-10 (night): "Padhai" master switch + per-type read toggles built on the PREVIEW (record: CHANGELOG end). Open:
+- Owner deploys it (the live site still runs the reading without this switch). Live starts Band: nothing read until he turns it On.
+- Until then the live brake is Yaad's "AI calls a day" = 1. Optional: "read only today's AITS paper" mode (owner asked about cost).
+
+
+
 ## 2026-12-10 (evening): plan.md Phase 1 (six pockets) built on the PREVIEW (record: CHANGELOG end). Open:
 - Owner writes "deploy" (never during a live AITS window). On the first live start: Run Your Institute for everyone with every part,
   "Naya Matched students ko" and "Sirf mera hal dikhao" go On once; within 15 minutes the no-hands reading builds cards (free) and

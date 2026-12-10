@@ -1199,3 +1199,21 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
   institute_ph3_watch_iso 24/24, institute_ph3_watch_adv_t1 14/14, online_iso 87/87, courses 50/50, courses_adv 33/33,
   ui_institute_ph3_online 63/63, ui_yaad_auto1210 24/24. Testing agent iteration 354: 1 high (preview + owner-approved sample could
   start the full run) + minors; fixed and re-run.
+
+
+## 2026-12-10 (night): the "Padhai" master switch and one read / not-read toggle per type (owner: "Padhai band switch jo hamesha dikhe ... har type ke paas toggle")
+- The owner learnt the reading costs ~$0.109 a card (~$450 for 4,125) and asked for a brake. tejas_yaad_settings 'auto': `on`
+  (Band unless he turns it On; every site starts Band) and `skip` (types not read).
+- Band blocks everything: the autopilot tick (not even the free cards), the upkeep's resume, the owner's Sample / Poora / Aage
+  chalao / retry (409 "Padhai band hai"); a running run stops before its next card (why "off"). On (owner route only) resumes a paused
+  run and the autopilot at once; a run stopped by "off", or by "Roko" before the switch went On again, carries on; a money stop stays.
+  On when already On changes nothing (a double click never lifts a "Roko").
+- Types: AITS, PYQ, High Chance, Chapter-wise, Bloodline, Wing Fire, Mocks, each with cards left and price; a card in two types is
+  read when either is wanted; skipped-only cards are never picked (sample / full / some / retry) and are skipped inside a running run;
+  the resume's money stop counts only wanted cards. "AI wale level aur tags students ko" only when no card at all is left. The
+  autopilot never writes "done" without a passed sample (testing agent iteration 355, high, fixed).
+- Backend: yaad_padhai.control() / todo_of() / types(); yaad_auto._step / _again / _finish; bank_api PUT /api/admin/matched/yaad/
+  padhai/control (PadhaiControl, owner only, audited). Frontend: features/admin/matched/YaadControl.js (switch with a price
+  confirm, toggles), YaadPadhai.js (buttons off while Band), YaadAuto.js ("band hai"), matched.css .ya-master / .ya-types.
+- Tests: yaad_control_iso1210 19/19, yaad_control_adv_t1 21/21, yaad_auto_iso1210 34/34, yaad_auto_adv_t1 17/17,
+  yaad_padhai_iso1208 31/31, ui_yaad_auto1210 34/34 (340 px, Android, laptop).

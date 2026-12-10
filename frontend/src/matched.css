@@ -69,7 +69,7 @@
 .ya-master-title { display:flex; align-items:center; gap:8px; }
 .ya-pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:700; }
 .ya-pill.is-on { background:hsl(142 60% 38% / .14); color:hsl(142 60% 30%); } .ya-pill.is-off { background:hsl(0 70% 48% / .12); color:hsl(0 70% 42%); }
-.ya-types { list-style:none; margin:0; padding:0; display:grid; }
+.ya-types { list-style:none; margin:0; padding:0; display:grid; } .ya-types.is-band { opacity:.6; }
 .ya-types li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 0; min-width:0; }
 .ya-types li + li { border-top:1px solid var(--line); }
 .ya-type-text { display:grid; min-width:0; } .ya-type-act { display:flex; align-items:center; gap:8px; flex:none; }

@@ -22,7 +22,7 @@ export function YaadAuto({a}){
  if(!a)return null;
  const c=a.cards;
  return <div className="yc-view ya-auto" data-testid="padhai-auto">
-  <p style={{margin:0}}><b>Apne aap padhai</b> · <span data-testid="padhai-auto-stage">{STAGE[a.stage]||a.stage}</span>{a.tries>1&&a.stage!=='done'?' · doosra sample (zyada dhyan se)':''}</p>
+  <p style={{margin:0}}><b>Apne aap padhai</b> · <span data-testid="padhai-auto-stage">{a.on===false?'band hai (upar "Padhai" switch se)':STAGE[a.stage]||a.stage}</span>{a.on!==false&&a.tries>1&&a.stage!=='done'?' · doosra sample (zyada dhyan se)':''}</p>
   <div className="ya-boxes">
    <Box id="padhai-auto-total" label="kul card" value={c.total}/><Box id="padhai-auto-full" label="poore" value={c.full}/>
    <Box id="padhai-auto-left" label="baaki" value={c.left}/><Box id="padhai-auto-stuck" label="ruke" value={c.stuck}/>

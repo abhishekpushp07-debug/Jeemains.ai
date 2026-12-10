@@ -1,0 +1,40 @@
+{
+  "summary": "Padhai master switch + per-type read toggles. Ran the given suites one at a time: yaad_control_iso1210 19/19, yaad_auto_iso1210 34/34, yaad_auto_adv_t1 17/17, yaad_padhai_iso1208 31/31, browser ui_yaad_auto1210 34/34. Also wrote my own adversarial suite tests/yaad_control_adv_t1.py, which got 20/21. Every run used a throw-away tejas_isolated_* DB with a scripted model, so no paid call was made and the preview DB was not touched. One real bug: if every wanted type has 0 cards left while the switch is On, the autopilot gets stuck at stage 'done' and never runs its sample.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "yaad_auto._step / _finish (autopilot tick)", "issue": "If the switch is On at stage 'start' and the wanted types have 0 cards left (for example all 7 types set to 'na padho', or only AITS left on), _step calls _finish(). _finish sets stage='done' with the note 'Poora database padh liya gaya.', although no sample was ever read or passed. When the owner later turns types back on, _step skips the sample and goes to the bottom branch: _start('full'). YP.start refuses that because passed=False and there is no approved sample. The StateError note 'Pehle 100 ka namoona padhiye.' is written on every tick and no run ever starts, so the autopilot is stuck for good. Reproduced in yaad_control_adv_t1 test 3: observed (stage 'done', note 'Pehle 100 ka namoona padhiye.', run None).", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "PUT /api/admin/matched/yaad/padhai/control {on:true}", "issue": "Sending On when the switch is already On (no Off first) still updates on_at. So a run the owner stopped with Roko gets carried on by itself (seen: stopped 'owner' after 2 cards, then run 'done' with 6 cards). This is risky if the UI or a double click sends a second On. Suggest updating on_at only when the switch actually goes from Off to On."},
+      {"endpoint": "yaad_auto._again", "issue": "A run that was paused (daily share or AITS) when the switch went Off is not picked up at once when the switch goes On. _step returns for paused runs, so it waits for the next 15-minute upkeep's YP.resume. It does carry on correctly then. Also, when stage is 'failed' or 'preview', _step returns early, so an owner-started run stopped by 'off' is never carried on by turning On; the owner has to press 'Aage chalao'."},
+      {"endpoint": "yaad_padhai.start('resume')", "issue": "The resume cap is worked out from left = every unread id in the run, including cards in skipped types. This makes the money stop a little higher than the cards that will really be read."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Super Admin > Matched > Yaad > Database ki padhai (laptop screenshot yaad_control_laptop.png)", "issues": ["While Padhai is Band, the 'Apne aap padhai' card below still says 'poora database padha ja raha hai', which contradicts the Band switch. It should say it is stopped while Band.", "While Band, the type toggles stay bright red 'Padho', which reads as active. Consider dimming them while Band (small point)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/yaad_control_adv_t1.py", "/app/backend/tests/yaad_control_iso1210.py", "/root/p2/ui_yaad_auto1210.log"],
+  "action_items": [
+    "Fix the stuck autopilot. In _step at stage 'start', when the wanted types have 0 cards left (v['todo']==0) and there is no pass yet, return without calling _finish, so stage stays 'start' and the note is not set to 'Poora database padh liya gaya'. Do the same in the bottom branch: call _finish only if st.get('passed'). Otherwise, when stage is 'done' without a pass, fall back to _sample(). Then re-run yaad_control_adv_t1 test 3.",
+    "In padhai_control, update on_at only on a real Off->On change, so a repeated On does not undo the owner's Roko.",
+    "Optional: when the switch goes On, also call YP.resume() for a paused run so it carries on at once.",
+    "Fix the 'Apne aap padhai' wording while Band."
+  ],
+  "critical_code_review_comments": [
+    "The Band gate is correct in start(), resume() and _step(), and _run checks the switch before every card. Old production code never wrote 'on' in tejas_yaad_settings 'auto', so production will start Band after deploy, as intended.",
+    "PadhaiControl uses strict, extra='forbid' with a Literal of the types, so 'yes', 1, extra keys, lowercase type, on+read and null are all rejected with 422. There is one audit row per accepted change and none for refused ones.",
+    "Concurrent On/Off flips: the two locks (yaad_auto, yaad_padhai) kept it to a single run at most.",
+    "In _run, a skipped card is dropped from the queue for that run (continue). That is fine because resume rebuilds from last['ids']."
+  ],
+  "updated_files": ["/app/backend/tests/yaad_control_adv_t1.py (new)"],
+  "success_rate": {"backend": "99% (121/122 incl. 1 real bug)", "frontend": "100% (34/34)"},
+  "seed_data_creation": "None outside the throw-away isolated DBs, which are dropped by each suite.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with: cd /app/backend && bash tests/runners/solo.sh python -u tests/yaad_control_adv_t1.py (21 checks; test 3 'BUG? types back on after all off' should pass once the fix is in). One suite or bridge at a time. In this harness, staff('teacher') cannot log in; use staff('reviewer') for a non-owner staff account.",
+  "rca of the issue": "yaad_auto._step at stage 'start': 'if not v[\"todo\"]: return await _finish(st)'. v['todo'] counts only the wanted types (todo_of(skip)), so 0 can mean 'everything wanted is skipped' and not 'database finished'. _finish then sets stage='done'. Later ticks with stage 'done' skip the sample branch and call _start('full'). YP.start refuses that because passed is False and there is no sample. Repro: switch On, all 7 types 'na padho', YA.tick(), then all types 'padho', YA.tick() -> no run, note 'Pehle 100 ka namoona padhiye.'"
+}

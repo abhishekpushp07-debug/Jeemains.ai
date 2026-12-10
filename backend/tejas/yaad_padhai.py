@@ -279,7 +279,8 @@ async def start(kind, actor, ids=None, auto=None):
             if not last or last.get('state') == 'done':
                 raise S.StateError('Aage chalane ko koi ruki hui padhai nahi.')
             rid, todo = last['_id'], last['ids']
-            left = await cards.count_documents({'_id': {'$in': todo}, 'ai_read': {'$exists': False}, 'card.state': {'$ne': 'full'}})
+            left = await cards.count_documents({'_id': {'$in': todo}, 'ai_read': {'$exists': False}, 'card.state': {'$ne': 'full'},
+                                                **({'sections': {'$elemMatch': {'$nin': skip}}} if skip else {})})
             cap = round(float(last.get('cost') or 0) + estimate(left, await rates(), await YS.a_day(), last.get('cap_x') or CAP)['cap'], 2)
             if last.get('auto') and last.get('cap0') and actor == 'auto':
                 cap = last['cap0']   # carrying on by itself keeps the money stop where it was; the owner's own "Aage chalao" sets a new one

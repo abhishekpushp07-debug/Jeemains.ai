@@ -157,8 +157,14 @@ async def _finish(st):
 async def _step():
     st = await state()
     on, skip = await YP.control()
-    if not on or st.get('stage') in ('failed', 'preview'):
+    if not on:
         return                                          # the owner's "Padhai" switch is Off: nothing at all, not even the free cards
+    if st.get('stage') in ('failed', 'preview'):
+        v = await YP.view()
+        last = v['run'] or {}
+        if not v['busy'] and last.get('state') == 'stopped' and last.get('why') == 'off':
+            await YP.start('resume', last.get('by') or ACTOR)   # the owner's own run, stopped by the switch: on again, it carries on
+        return
     if not (await SETTINGS.find_one({'_id': 'yaad'}, {'filled_at': 1}) or {}).get('filled_at'):
         await YS.sync()
         await YF.fill()
@@ -177,7 +183,9 @@ async def _step():
             await _put(passed=True, judged={'by': 'owner'}, line='Aapke "Theek" se namoona pass.')
             st = await state()
         if not v['todo']:
-            return await _finish(st)
+            if st.get('passed'):
+                return await _finish(st)
+            return await _put(note='Chuni hui types mein padhne ko koi card nahi.')   # nothing read yet: never "done" without a passed sample
         if owner_ok:
             await _put(stage='full' if FULL['on'] else 'preview', note='' if FULL['on'] else 'Preview: poora run sirf live site par.')
             return await _step() if FULL['on'] else None
@@ -198,6 +206,8 @@ async def _step():
                           note='Sample do baar fail: poora run shuru nahi hua. Wajah upar ki jaanch mein.' if FULL['on'] else 'Preview: sample fail.')
     if not FULL['on']:
         return await _put(stage='preview', note='Preview: poora run sirf live site par.')   # never the whole paid run on the preview
+    if not st.get('passed'):
+        return await _put(stage='start')              # never the whole run without a passed sample: the next look reads one
     await _night(st)
     left = await YP.cards.count_documents(YP.todo_of(skip))
     if left:

@@ -23,7 +23,7 @@ export function YaadControl({c,set}){
  if(!c)return null;
  return <div className="yc-view ya-control" data-testid="padhai-control">
   <Master c={c} set={set}/>
-  <ul className="ya-types" data-testid="padhai-types">{c.types.map(t=><li key={t.name} data-testid={'padhai-type-'+slug(t.name)}>
+  <ul className={'ya-types'+(c.on?'':' is-band')} data-testid="padhai-types">{c.types.map(t=><li key={t.name} data-testid={'padhai-type-'+slug(t.name)}>
    <span className="ya-type-text"><b>{t.name}</b><small className="ch-muted" data-testid={'padhai-type-left-'+slug(t.name)}>{t.left} card baaki · ~{money(t.cost)}</small></span>
    <span className="ya-type-act"><small className="ch-muted">{t.read?'Padho':'Na padho'}</small>
     <Switch checked={t.read} onCheckedChange={v=>set({section:t.name,read:v})} aria-label={`${t.name}: padho ya na padho`} data-testid={'padhai-type-switch-'+slug(t.name)}/></span>

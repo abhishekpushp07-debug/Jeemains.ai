@@ -21,9 +21,9 @@ from . import bank_view as BV
 from . import matched_pairs as MP
 from . import matched_publish as MPub
 from . import matched_store as MS
+from . import yaad_auto as YA
 from . import yaad_fill as YF
 from . import yaad_padhai as YP
-from . import yaad_auto as YA
 from . import yaad_read as YR
 from . import yaad_sync as YS
 from .auth import owner
@@ -210,19 +210,27 @@ async def padhai_stop(u=Depends(owner)):
     return {**v, 'message': 'Roka ja raha hai: chal raha card poora hote hi ruk jayega.'}
 
 
+async def _kick():
+    """The switch just went On: a paused run carries on (the upkeep's own resume), then the no-hands reading takes its look."""
+    await YP.resume()
+    await YA.tick()
+
+
 @router.put('/yaad/padhai/control')
 async def padhai_control(body: PadhaiControl, u=Depends(owner)):
     """The owner's "Padhai" switch (Off: nothing is read, nothing starts by itself) or one type's read / not read."""
     if (body.on is None) == (body.section is None) or (body.section is None) != (body.read is None):
         raise HTTPException(422, 'Ya "Padhai" switch, ya ek type (section + read) bhejiye.')
     if body.on is not None:
-        change, say = {'$set': {'on': body.on, 'on_by': u['id'], 'on_at' if body.on else 'off_at': now()}}, 'on' if body.on else 'off'
+        was = bool((await db.tejas_yaad_settings.find_one({'_id': 'auto'}, {'on': 1}) or {}).get('on'))
+        change, say = ({'$set': {'on': body.on, 'on_by': u['id'], 'on_at' if body.on else 'off_at': now()}} if was != body.on else None), 'on' if body.on else 'off'
     else:
         change, say = {'$pull' if body.read else '$addToSet': {'skip': body.section}}, f"{body.section}: {'read' if body.read else 'not read'}"
-    await db.tejas_yaad_settings.update_one({'_id': 'auto'}, change, upsert=True)
-    await audit(u['id'], 'Matched Yaad reading control', 'yaad', say)
-    if body.on:
-        MS.spawn(YA.tick())   # carry on now, not only at the next upkeep
+    if change:                                          # On when already On changes nothing (a double click never lifts a "Roko")
+        await db.tejas_yaad_settings.update_one({'_id': 'auto'}, change, upsert=True)
+        await audit(u['id'], 'Matched Yaad reading control', 'yaad', say)
+    if body.on and change:
+        MS.spawn(_kick())   # carry on now, not only at the next upkeep
     msg = ('Padhai chalu: chuni hui types padhi jayengi.' if body.on else 'Padhai band: chal raha card poora hote hi ruk jayegi, apne aap kuch shuru nahi hoga.') \
         if body.on is not None else f"{body.section}: {'padha jayega' if body.read else 'nahi padha jayega'}."
     return {**await YP.view(), 'auto': await YA.view(), 'message': msg}
