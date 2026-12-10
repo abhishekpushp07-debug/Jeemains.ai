@@ -130,6 +130,9 @@ async def _again(st, last):
     """A stopped run: the owner's "Roko" and the money stop stay stopped; the AI's balance, its provider or 3 useless replies carry on
     after an hour (the balance: every hour until it is back; the others at most six times a day)."""
     why = last.get('why') or ''
+    if why == 'off' or (why == 'owner' and (st.get('on_at') or 0) > (last.get('finished_at') or 0)):
+        await YP.start('resume', ACTOR)      # stopped by the switch (or "Roko" before the owner turned it On again): on again, carry on now
+        return await _put(held='', note='Padhai chalu: ruki padhai wahin se aage chali.')
     if last.get('stopped_by') or why in ('owner', 'cap'):
         return await _put(note=last.get('note') or 'Ruki hai.', held=why or 'owner')
     if why not in ('balance', 'provider', 'streak', 'error') or now() - (last.get('finished_at') or 0) < AGAIN_AFTER:
@@ -146,15 +149,16 @@ async def _finish(st):
     """The whole database is read: once, "AI wale level aur tags students ko" goes On (the owner's later Off is never undone)."""
     if st.get('stage') != 'done':
         await _put(stage='done', finished_at=now(), note='Poora database padh liya gaya.')
-    if st.get('passed') and not st.get('students_on_at'):
+    if st.get('passed') and not st.get('students_on_at') and not await YP.cards.count_documents(YP.TODO):   # every type read, none left aside
         await db.tejas_site_flags.update_one({'_id': 'card_ai_students'}, {'$set': {'on': True, 'at': now(), 'by': ACTOR}}, upsert=True)
         await _put(students_on_at=now())
 
 
 async def _step():
     st = await state()
-    if st.get('stage') in ('failed', 'preview'):
-        return
+    on, skip = await YP.control()
+    if not on or st.get('stage') in ('failed', 'preview'):
+        return                                          # the owner's "Padhai" switch is Off: nothing at all, not even the free cards
     if not (await SETTINGS.find_one({'_id': 'yaad'}, {'filled_at': 1}) or {}).get('filled_at'):
         await YS.sync()
         await YF.fill()
@@ -195,7 +199,7 @@ async def _step():
     if not FULL['on']:
         return await _put(stage='preview', note='Preview: poora run sirf live site par.')   # never the whole paid run on the preview
     await _night(st)
-    left = await YP.cards.count_documents(YP.TODO)
+    left = await YP.cards.count_documents(YP.todo_of(skip))
     if left:
         rid = await _start('full', pace=True, care=bool(st.get('care')))
         return await _put(stage='full', run=rid, held='', note=f'{left} card padhe ja rahe hain, {YP.TARGET:%d %b} tak ki raftaar se.')
@@ -205,8 +209,9 @@ async def _step():
 async def view():
     """The Yaad card's status (owner only, inside the reading's own view): where it stands, the five checks, cards, money, the finish day."""
     st = await state()
+    on, skip = await YP.control()
     live = {'gone': {'$ne': True}}
-    left = await YP.cards.count_documents(YP.TODO)
+    left = await YP.cards.count_documents(YP.todo_of(skip))
     by = {x['_id']: x['n'] async for x in YP.cards.aggregate([{'$match': live}, {'$group': {'_id': '$card.state', 'n': {'$sum': 1}}}])}
     stuck = await YP.cards.count_documents({**live, 'ai_read.state': {'$in': ['failed', 'held']}})
     spent = (await YP.runs.aggregate([{'$group': {'_id': None, 'c': {'$sum': '$cost'}}}]).to_list(1) or [{'c': 0}])[0]['c']
@@ -215,7 +220,7 @@ async def view():
     per_day = max(1, min(share, a_day))
     rest = YP.estimate(left, await YP.rates(), a_day, CAP_X)
     finish = (datetime.now(IST).date() + timedelta(days=-(-left // per_day) - (read < per_day))).isoformat() if left else None
-    return {'stage': st.get('stage') or 'start', 'note': st.get('note') or '', 'line': st.get('line') or '', 'passed': st.get('passed'),
+    return {'stage': st.get('stage') or 'start', 'on': on, 'note': st.get('note') or '', 'line': st.get('line') or '', 'passed': st.get('passed'),
             'checks': (st.get('judged') or {}).get('checks') or [], 'tries': st.get('tries') or 0, 'care': bool(st.get('care')), 'held': st.get('held') or '',
             'preview': not FULL['on'], 'target': YP.TARGET.isoformat(), 'cap_x': CAP_X, 'aits': await YP.aits_writing(), 'busy_at': YP.BUSY,
             'cards': {'total': sum(by.values()), 'full': by.get('full', 0), 'left': left, 'stuck': stuck},

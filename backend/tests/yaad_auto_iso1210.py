@@ -75,6 +75,7 @@ SUBS = ('Physics', 'Chemistry', 'Mathematics')
 
 
 async def seed():
+    await T.tejas_yaad_settings.update_one({'_id': 'auto'}, {'$set': {'on': True}}, upsert=True)   # the owner's "Padhai" switch On
     await T.tejas_matched_reference.update_one({'_id': 'current'}, {'$set': {'aliases': [[f'{s}|test ai chapter', CH] for s in SUBS]}}, upsert=True)
     await T.tejas_sets.insert_many([
         tset('TEST_P1', 'pyq', [q(f'TEST_P1-q{i}', i, SUBS[i % 3], CH) for i in range(1, 15)]),
@@ -106,6 +107,7 @@ async def reset():
     await T.tejas_yaad_runs.delete_many({})
     await T.tejas_yaad_daily.delete_many({})
     await T.tejas_yaad_settings.delete_one({'_id': 'auto'})
+    await T.tejas_yaad_settings.insert_one({'_id': 'auto', 'on': True})
     await T.tejas_yaad_cards.update_many({}, {'$unset': {'ai_read': '', 'ai_fields': '', 'ai_try': '', 'ai_nights': '', 'review': '', 'read': '', 'figure': ''}})
     from tejas import yaad_fill as YF
     await YF.fill()

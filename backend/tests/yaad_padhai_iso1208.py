@@ -89,6 +89,7 @@ async def card(qid):
 
 async def main():
     await seed()
+    await T.tejas_yaad_settings.update_one({'_id': 'auto'}, {'$set': {'on': True}}, upsert=True)   # 10 Dec: the owner's "Padhai" switch On
     own, riya, anon = await staff('owner'), await student('9' + str(int(time.time() * 1000))[-9:]), client()
     P = '/api/admin/matched/yaad/padhai'
     check('door: anonymous 401, student 403 (view, start, stop, retry, review)', (await anon.get(P)).status_code == 401 and (await riya.get(P)).status_code == 403

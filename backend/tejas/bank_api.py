@@ -49,6 +49,7 @@ CONTRACTS = {'bank_api.yaad_view': ('owner_only_matched_yaad', 'normal', 'read')
              'bank_api.padhai_start': ('owner_only_matched_yaad', 'control', 'not_idempotent_audited'),
              'bank_api.padhai_retry': ('owner_only_matched_yaad', 'control', 'not_idempotent_audited'),
              'bank_api.padhai_stop': ('owner_only_matched_yaad', 'control', 'flag_audited'),
+             'bank_api.padhai_control': ('owner_only_matched_yaad', 'control', 'flag_audited'),
              'bank_api.bank_auto': ('owner_only_matched_bank', 'control', 'flag_audited'),
              'bank_api.bank_hide': ('owner_only_matched_bank', 'control', 'flag_audited'),
              'bank_api.bank_one_ai': ('owner_only_matched_bank', 'control', 'flag_audited'),
@@ -104,8 +105,15 @@ class PadhaiRetry(Payload):
     ids: list[Annotated[str, StringConstraints(pattern=YID)]] = Field(default_factory=list, max_length=500)
 
 
+class PadhaiControl(Payload):
+    """The "Padhai" switch (on), or one type read or not (section + read)."""
+    on: bool | None = None
+    section: Literal['AITS', 'PYQ', 'High Chance', 'Chapter-wise', 'Bloodline', 'Wing Fire', 'Mocks'] | None = None
+    read: bool | None = None
+
+
 MODELS = {'bank_api.yaad_switch': Switch, 'bank_api.yaad_limits': Limits, 'bank_api.bank_remove': Remove, 'bank_api.bank_publish': Publish,
-          'bank_api.abhyaas_hide': Hidden, 'bank_api.yaad_card_review': Review, 'bank_api.padhai_start': PadhaiStart, 'bank_api.padhai_retry': PadhaiRetry,
+          'bank_api.abhyaas_hide': Hidden, 'bank_api.yaad_card_review': Review, 'bank_api.padhai_start': PadhaiStart, 'bank_api.padhai_retry': PadhaiRetry, 'bank_api.padhai_control': PadhaiControl,
           'bank_api.bank_auto': Switch, 'bank_api.bank_hide': Switch, 'bank_api.bank_one_ai': Switch}
 
 
@@ -200,6 +208,24 @@ async def padhai_stop(u=Depends(owner)):
     v = await YP.stop(u['id'])
     await audit(u['id'], 'Matched Yaad reading stop', 'yaad', '')
     return {**v, 'message': 'Roka ja raha hai: chal raha card poora hote hi ruk jayega.'}
+
+
+@router.put('/yaad/padhai/control')
+async def padhai_control(body: PadhaiControl, u=Depends(owner)):
+    """The owner's "Padhai" switch (Off: nothing is read, nothing starts by itself) or one type's read / not read."""
+    if (body.on is None) == (body.section is None) or (body.section is None) != (body.read is None):
+        raise HTTPException(422, 'Ya "Padhai" switch, ya ek type (section + read) bhejiye.')
+    if body.on is not None:
+        change, say = {'$set': {'on': body.on, 'on_by': u['id'], 'on_at' if body.on else 'off_at': now()}}, 'on' if body.on else 'off'
+    else:
+        change, say = {'$pull' if body.read else '$addToSet': {'skip': body.section}}, f"{body.section}: {'read' if body.read else 'not read'}"
+    await db.tejas_yaad_settings.update_one({'_id': 'auto'}, change, upsert=True)
+    await audit(u['id'], 'Matched Yaad reading control', 'yaad', say)
+    if body.on:
+        MS.spawn(YA.tick())   # carry on now, not only at the next upkeep
+    msg = ('Padhai chalu: chuni hui types padhi jayengi.' if body.on else 'Padhai band: chal raha card poora hote hi ruk jayegi, apne aap kuch shuru nahi hoga.') \
+        if body.on is not None else f"{body.section}: {'padha jayega' if body.read else 'nahi padha jayega'}."
+    return {**await YP.view(), 'auto': await YA.view(), 'message': msg}
 
 
 @router.put('/yaad/switch')

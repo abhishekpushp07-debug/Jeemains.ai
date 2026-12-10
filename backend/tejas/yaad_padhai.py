@@ -18,6 +18,7 @@ from . import astra
 from . import exam_pack as EP
 from . import matched_ai as A
 from . import matched_store as S
+from . import yaad_cards as Y
 from . import yaad_fill as YF
 from . import yaad_read as YR
 from . import yaad_sync as YS
@@ -100,10 +101,29 @@ def _h(x):
     return hashlib.sha256(x.encode()).hexdigest()
 
 
-async def sample_ids(n=None):
+async def control():
+    """The owner's "Padhai" switch (Off until he turns it On: nothing is read while Off) and the types he does not want read."""
+    st = await db.tejas_yaad_settings.find_one({'_id': 'auto'}, {'on': 1, 'skip': 1}) or {}
+    return bool(st.get('on')), [s for s in st.get('skip') or [] if s in Y.SECTIONS]
+
+
+def todo_of(skip):
+    """Cards still to read in the wanted types (a card in two types is read when either is wanted)."""
+    return {**TODO, 'sections': {'$elemMatch': {'$nin': list(skip)}}} if skip else TODO
+
+
+async def types(on, skip, rate):
+    """Each type with its cards still to read and their price, for the owner's toggles."""
+    left = {x['_id']: x['n'] async for x in cards.aggregate([{'$match': TODO}, {'$unwind': '$sections'}, {'$group': {'_id': '$sections', 'n': {'$sum': 1}}}])}
+    rows = [{'name': s, 'read': s not in skip, 'left': left.get(s, 0), 'cost': round(left.get(s, 0) * rate['cost'], 2)} for s in Y.SECTIONS]
+    n = await cards.count_documents(todo_of(skip))
+    return {'on': on, 'types': rows, 'left': n, 'cost': round(n * rate['cost'], 2)}
+
+
+async def sample_ids(n=None, skip=()):
     """A mixed sample: round the groups (first section x subject x picture or not), each group in a fixed shuffled order."""
     n, groups = n or SAMPLE, {}
-    async for c in cards.find(TODO, {'sections': 1, 'subject': 1, 'pictures': 1}):
+    async for c in cards.find(todo_of(skip), {'sections': 1, 'subject': 1, 'pictures': 1}):
         groups.setdefault(((c.get('sections') or ['-'])[0], c.get('subject') or '', bool(c.get('pictures'))), []).append(c['_id'])
     for v in groups.values():
         v.sort(key=_h)
@@ -149,7 +169,7 @@ async def share_today():
     """(read today, today's share): the share is what is left, spread evenly over the days to TARGET (UTC days, like the daily limit)."""
     done = int((await YR.today()).get('db') or 0)
     days = max(1, (TARGET - datetime.now(UTC).date()).days + 1)
-    return done, -(-(await cards.count_documents(TODO) + done) // days)
+    return done, -(-(await cards.count_documents(todo_of((await control())[1])) + done) // days)
 
 
 async def _may_read(r):
@@ -219,7 +239,8 @@ async def view():
     sample_ids_ = (sample or {}).get('ids') or []
     rev = {x['_id']: x['n'] async for x in cards.aggregate([{'$match': {'_id': {'$in': sample_ids_}, 'review': {'$exists': True}}},
                                                            {'$group': {'_id': '$review.ok', 'n': {'$sum': 1}}}])}
-    todo = await cards.count_documents(TODO)
+    on, skip = await control()
+    todo = await cards.count_documents(todo_of(skip))
     held = {str(x['_id']): x['n'] async for x in cards.aggregate([{'$match': {'gone': {'$ne': True}, 'ai_read.state': {'$in': ['failed', 'held']}}},
                                                                  {'$group': {'_id': '$ai_read.state', 'n': {'$sum': 1}}}])}
     rate, a_day, day = await rates(), await YS.a_day(), await YR.today()
@@ -230,7 +251,8 @@ async def view():
     return {'run': _view(r) if r else None, 'busy': lock.get('until', 0) > now(), 'todo': todo, 'failed': held.get('failed', 0), 'held': held.get('held', 0),
             'sample': {'id': (sample or {}).get('_id'), 'state': (sample or {}).get('state'), 'cards': len(sample_ids_), 'ok': ok, 'bad': rev.get(False, 0)},
             'rate': rate, 'a_day': a_day, 'today': {k: day.get(k, 0) for k in ('calls', 'db', 'taken')}, 'can': can, 'why_not_full': why, 'need_ok': NEED_OK,
-            'estimate': {'sample': estimate(min(SAMPLE, todo), rate, a_day), 'full': estimate(todo, rate, a_day)}, 'model': astra.MODEL}
+            'estimate': {'sample': estimate(min(SAMPLE, todo), rate, a_day), 'full': estimate(todo, rate, a_day)}, 'model': astra.MODEL,
+            'control': await types(on, skip, rate)}
 
 
 async def start(kind, actor, ids=None, auto=None):
@@ -238,6 +260,9 @@ async def start(kind, actor, ids=None, auto=None):
     'resume' (the last stopped run, its own cards only), 'some' (the given cards still to read, e.g. one upload's, after an approved sample).
     auto (the no-hands reading, yaad_auto): {'cap_x', 'pace', 'care'}; its 'full' needs its own machine check passed instead of 10 "Theek"."""
     v = await view()
+    on, skip = v['control']['on'], [t['name'] for t in v['control']['types'] if not t['read']]
+    if not on:
+        raise S.StateError('Padhai band hai. Upar "Padhai" switch chalu kijiye; tabhi koi card padha jayega.')
     passed = bool((await db.tejas_yaad_settings.find_one({'_id': 'auto'}, {'passed': 1}) or {}).get('passed')) if auto else False
     if kind == 'full' and not v['can']['full'] and not (passed and v['todo'] > 0):
         raise S.StateError(v['why_not_full'])
@@ -261,13 +286,14 @@ async def start(kind, actor, ids=None, auto=None):
             await runs.update_one({'_id': rid}, {'$set': {'state': 'running', 'note': '', 'why': '', 'resumed_at': now(), 'stop': False, 'estimate.cap': cap, 'cap0': cap}})
         else:
             if kind == 'retry':
-                f = {'gone': {'$ne': True}, 'ai_read.state': {'$in': ['failed', 'held']}, **({'_id': {'$in': ids}} if ids else {})}
+                f = {'gone': {'$ne': True}, 'ai_read.state': {'$in': ['failed', 'held']}, **({'_id': {'$in': ids}} if ids else {}),
+                     **({'sections': {'$elemMatch': {'$nin': skip}}} if skip else {})}
                 todo = [c['_id'] async for c in cards.find(f, {'_id': 1}).sort('_id', 1)]
                 if todo:
                     await cards.update_many({'_id': {'$in': todo}}, {'$unset': {'ai_read': '', 'ai_try': ''}})
             else:
-                pick = {**TODO, '_id': {'$in': list(ids or [])}} if kind == 'some' else TODO
-                todo = await sample_ids() if kind == 'sample' else [c['_id'] async for c in cards.find(pick, {'_id': 1}).sort([('order', 1), ('_id', 1)])]
+                pick = {**todo_of(skip), '_id': {'$in': list(ids or [])}} if kind == 'some' else todo_of(skip)
+                todo = await sample_ids(skip=skip) if kind == 'sample' else [c['_id'] async for c in cards.find(pick, {'_id': 1}).sort([('order', 1), ('_id', 1)])]
             if not todo:
                 raise S.StateError('Padhne ko koi card nahi.')
             a = auto or {}
@@ -308,11 +334,16 @@ async def _run(rid, token):
         while queue:
             if (await runs.find_one({'_id': rid}, {'stop': 1}) or {}).get('stop'):
                 raise Stop('Aapne roka. Jo padh liye, woh save hain.', 'owner')
+            on, skip = await control()
+            if not on:
+                raise Stop('Padhai band ki gayi. Jo padh liye, woh save hain; "Padhai" chalu karte hi wahin se aage chalegi.', 'off')
             if cost() >= r['estimate']['cap'] > 0:
                 raise Stop(f"Kharcha andaaze ke {r.get('cap_x') or CAP} guna (${r['estimate']['cap']}) tak pahuncha, isliye ruka. Dekh kar \"Aage chalao\" dabaiye.", 'cap')
             c = await cards.find_one({'_id': queue.popleft()})
             if not c or c.get('gone') or c.get('ai_read') or (c.get('card') or {}).get('state') == 'full':
                 continue
+            if skip and not set(c.get('sections') or []) - set(skip):
+                continue                                     # only in types the owner does not want read now; it stays to read
             try:
                 await _may_read(r)
             except A.Paused:
@@ -362,6 +393,8 @@ async def _run(rid, token):
 async def resume():
     """The 15-minute upkeep: a run the owner started that stopped only for the daily limit, for AITS Matched going first or for a server
     restart carries on (never one the owner or a guard stopped, never a new one)."""
+    if not (await control())[0]:
+        return
     r = await runs.find_one({}, sort=[('started_at', -1)])
     lock = await S.col('locks').find_one({'_id': LOCK}) or {}
     if r and (r.get('state') == 'paused' or (r.get('state') == 'running' and lock.get('until', 0) <= now())):

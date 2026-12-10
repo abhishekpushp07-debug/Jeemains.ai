@@ -4,8 +4,9 @@
 import React,{useCallback,useEffect,useState} from 'react';
 import {Loader2,Play,Square,RotateCcw} from 'lucide-react';
 import {toast} from 'sonner';
-import {api,post} from '../../../lib/api';
+import {api,post,put} from '../../../lib/api';
 import {YaadAuto} from './YaadAuto';
+import {YaadControl} from './YaadControl';
 
 const STATE={running:'chal rahi hai',done:'poori',stopped:'ruki',paused:'thami (seema / AITS pehle)'};
 const KIND={sample:'100 ka namoona',full:'poora database',retry:'ruke card dobara',some:'ek upload ke card'};
@@ -38,10 +39,12 @@ export default function YaadPadhai({onChanged}){
  useEffect(()=>{load();},[load]);
  useEffect(()=>{if(!d?.busy)return undefined;const t=setInterval(load,5000);return()=>clearInterval(t);},[d?.busy,load]);
  const act=async(path,body)=>{try{const r=await post(path,body);setD(r);toast.success(r.message);onChanged&&onChanged();load();}catch(e){toast.error(e.message);}};
+ const set=async body=>{try{const r=await put('/admin/matched/yaad/padhai/control',body);setD(r);toast.success(r.message);onChanged&&onChanged();}catch(e){toast.error(e.message);}};
  if(!d)return <p className="ch-muted" data-testid="padhai-loading">{error||<><Loader2 size={14} className="spin"/>Load ho raha hai…</>}</p>;
- const s=d.estimate.sample,f=d.estimate.full,running=d.busy;
+ const s=d.estimate.sample,f=d.estimate.full,running=d.busy||!d.control?.on;
  return <section style={{marginTop:18}} data-testid="padhai">
   <h3 className="ch-h2" style={{fontSize:16}}>Database ki padhai · apne aap, machine ki jaanch ke saath (paisa lagta hai)</h3>
+  <YaadControl c={d.control} set={set}/>
   <YaadAuto a={d.auto}/>
   <p className="ch-muted" data-testid="padhai-rate">Padhne wala: {d.model} · ek card ~{money(d.rate.cost)} aur ~{d.rate.seconds} s ({d.rate.from==='measured'?`${d.rate.read} padhe card ki asli ginti se`:'1 sawaal ki jaanch se — andaaza, naap nahi'}) · roz ki seema {d.a_day} calls (aaj {d.today.taken||d.today.calls||0} lage)</p>
   <p className="ch-muted" data-testid="padhai-todo">Khaane baaki wale card: {d.todo} · ruke: {d.failed} nahi padh saka, {d.held} picture nahi mili</p>
