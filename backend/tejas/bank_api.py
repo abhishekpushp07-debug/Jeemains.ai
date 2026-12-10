@@ -23,6 +23,7 @@ from . import matched_publish as MPub
 from . import matched_store as MS
 from . import yaad_fill as YF
 from . import yaad_padhai as YP
+from . import yaad_auto as YA
 from . import yaad_read as YR
 from . import yaad_sync as YS
 from .auth import owner
@@ -168,7 +169,7 @@ async def yaad_card_review(body: Review, yid: str = Path(pattern=YID), u=Depends
 
 @router.get('/yaad/padhai')
 async def padhai_view(u=Depends(owner)):
-    return await YP.view()
+    return {**await YP.view(), 'auto': await YA.view()}
 
 
 async def _padhai(do):

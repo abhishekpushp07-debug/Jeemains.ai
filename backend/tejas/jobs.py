@@ -466,6 +466,11 @@ async def maintain(stop, finalize, ensure_grade, archive_publication):
         await yaad_db_on()  # a database reading the owner started carries on after a stop for the daily limit (never starts one by itself)
     except Exception:  # noqa: BLE001  fenced like the line above
         logging.getLogger(__name__).warning('The Yaad database reading could not be started again; the next run tries.', exc_info=True)
+    try:
+        from .yaad_auto import tick as yaad_auto
+        run_later(yaad_auto, seconds=0)  # beside this run: the database reading with no hand on it (a sample, the machine's check, then the whole)
+    except Exception:  # noqa: BLE001  fenced like the line above
+        logging.getLogger(__name__).warning('The Yaad no-hands reading could not be looked at; the next run tries.', exc_info=True)
     from .bank_api import auto_round
     await auto_round()  # "Naya Matched students ko": nothing at all while the owner keeps it Off (never raises)
     try:

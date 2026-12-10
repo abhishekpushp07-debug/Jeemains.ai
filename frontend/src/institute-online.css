@@ -177,3 +177,21 @@
   .ol-class, .ol-card { animation: none; transition: none; }
   .ol-card:hover { transform: none; }
 }
+
+
+/* Chapter watch list (staff) and the parent's unopened lectures */
+.oc-watch { display: grid; gap: 10px; margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-card); }
+.oc-watch-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.oc-watch-head h4 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 16px; color: var(--ink); }
+.oc-watch-head p { margin: 2px 0 0; }
+.oc-watch-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.oc-w-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.oc-w-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 10px 2px; }
+.oc-w-row + .oc-w-row { border-top: 1px solid var(--line); }
+.oc-w-who { display: grid; min-width: 0; } .oc-w-who strong, .oc-w-who small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.oc-w-count { display: grid; justify-items: end; font-variant-numeric: tabular-nums; }
+.oc-w-state { font-size: 11.5px; font-weight: 700; } .oc-w-state.is-done { color: var(--brand-text); } .oc-w-state.is-not_started { color: var(--danger, #b42318); }
+.oc-w-paused { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.ol-child-list { display: grid; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.ol-child-list li { display: grid; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .oc-watch { padding: 12px; } .oc-watch-tools, .oc-watch-tools .ol-switch { width: 100%; } .oc-watch-tools .ol-switch-btn { flex: 1; } .oc-watch-tools > button { width: 100%; } }

@@ -6,6 +6,7 @@ import {Button} from '../../../components/ui/button';
 import {run} from '../people/peopleParts';
 import {dateOf} from './olDialogs';
 import {Bar,Mine,Thumb} from './olLectures';
+import {WatchList} from './olWatch';
 
 function Row({x,n,first,last,staff,busy,onOpen,onMove}){
  const m=x.mine;
@@ -47,6 +48,7 @@ export function ChapterView({inst,subject,chapter,tick,onBack,onOpen,onAdd}){
   <ErrorBox error={error} retry={load}/>{!d&&!error&&<Loading/>}
   {d&&<><Head d={d} staff={staff} onAdd={onAdd} onOpen={onOpen}/>
    <ol className="oc-lectures" data-testid="oc-lectures">{d.items.map((x,n)=><Row key={x.id} x={x} n={n} first={n===0} last={n===d.items.length-1} staff={staff} busy={busy}
-    onOpen={onOpen} onMove={move}/>)}</ol></>}
+    onOpen={onOpen} onMove={move}/>)}</ol>
+   {staff&&<WatchList inst={inst} subject={subject} chapter={chapter} tick={tick}/>}</>}
  </section>;
 }

@@ -111,7 +111,7 @@ async def teacher_course(page):
 async def student(page, ctx, l1, l2):
     await page.goto(HOME, wait_until='domcontentloaded'); await page.get_by_test_id('td-student').wait_for(timeout=25000)
     say("Riya's Today: Join on Google Meet, Watch live here, 4 new lectures", 'Join on Google Meet' in await words(page, 'td-join-' + NOW)
-        and 'Watch live here' in await words(page, 'td-join-' + YTC) and '4 new recorded lectures' in await words(page, 'td-lectures'), await words(page, 'td-lectures'))
+        and 'Watch live here' in await words(page, 'td-join-' + YTC) and '4 lectures not opened this week' in await words(page, 'td-lectures'), await words(page, 'td-lectures'))
     async with ctx.expect_page(timeout=15000) as info:
         await page.get_by_test_id('td-join-' + NOW).click()
     tab = await info.value
@@ -157,6 +157,14 @@ async def teacher_sees(page, l1):
     say('Mehta sees the chapter 50% watched', '50% watched' in await words(page, 'oc-chapter-stat-rotational-motion'), await words(page, 'oc-chapter-stat-rotational-motion'))
     await page.get_by_test_id('oc-chapter-open-rotational-motion').click(); await page.get_by_test_id('oc-lecture-stat-' + l1).wait_for(timeout=10000)
     say('...part 1: 1/1 watched', '1/1 watched' in await words(page, 'oc-lecture-stat-' + l1))
+    await page.get_by_test_id('oc-watch-list').wait_for(timeout=10000)
+    say('the chapter\'s Students: Riya 1/2, part way; "Remind 1"', '1/2' in await words(page, 'oc-watch-count-' + KID) and 'Part way' in await words(page, 'oc-watch-state-' + KID)
+        and 'Remind 1' in await words(page, 'oc-watch-remind'), await words(page, 'oc-watch'))
+    await page.get_by_test_id('oc-watch-only-incomplete').click(); await page.wait_for_timeout(600)
+    say('"Not finished" keeps Riya', await page.get_by_test_id('oc-watch-row-' + KID).count() == 1)
+    await page.get_by_test_id('oc-watch-remind').click(); await page.get_by_text('Reminder sent to 1 student').first.wait_for(timeout=10000); await page.wait_for_timeout(600)
+    say('"Remind": sent to Riya once, then "Reminded today" (off)', 'Reminded today' in await words(page, 'oc-watch-remind') and await page.get_by_test_id('oc-watch-remind').is_disabled())
+    await shot(page, 'ph3ol_06b_watch')
     await page.get_by_test_id('oc-lecture-open-' + l1).click(); await page.get_by_test_id('ol-detail-students').wait_for(timeout=10000)
     say('...the list says Riya watched it', 'TEST Riya Sharma Watched' in await words(page, 'ol-detail-students'), await words(page, 'ol-detail-students'))
     await page.get_by_test_id('ol-detail-close').click()
@@ -187,6 +195,9 @@ async def phone(pw, dev, l1):
         await page.get_by_test_id('oc-lectures').wait_for(timeout=25000); await page.wait_for_timeout(500); await no_sideways(page, f'{dev} chapter'); await shot(page, f'ph3ol_{dev}_chapter')
         await page.get_by_test_id('oc-lecture-open-' + l1).click(); await page.get_by_test_id('ol-player-list').wait_for(timeout=15000)
         await page.wait_for_timeout(600); await no_sideways(page, f'{dev} player'); await shot(page, f'ph3ol_{dev}_player')
+        await page.goto(HOME + '/notices', wait_until='domcontentloaded'); await page.locator('[data-testid^="notice-reminder-"]').first.wait_for(timeout=25000)
+        say(f'{dev}: Riya\'s Notices has the teacher\'s lecture reminder', 'Rotational Motion' in await page.locator('.nt-item').first.inner_text())
+        await no_sideways(page, f'{dev} notices'); await shot(page, f'ph3ol_{dev}_notice')
         K.no_errors(page, dev)
     finally:
         await br.close()
@@ -196,6 +207,10 @@ async def phone(pw, dev, l1):
         await page.goto(HOME + '/online', wait_until='domcontentloaded'); await page.get_by_test_id('ol-edit-' + LATER).wait_for(timeout=25000)
         await page.get_by_test_id('ol-edit-' + LATER).click(); await page.get_by_test_id('ol-link-dialog').wait_for(timeout=8000); await page.wait_for_timeout(400)
         await no_sideways(page, f'{dev} link dialog'); await shot(page, f'ph3ol_{dev}_link')
+        await page.keyboard.press('Escape')
+        await page.goto(f'{HOME}/online?view=recordings&subject={PHY}&chapter=rotational%20motion', wait_until='domcontentloaded')
+        await page.get_by_test_id('oc-watch-list').wait_for(timeout=25000); await page.wait_for_timeout(500)
+        await page.get_by_test_id('oc-watch').scroll_into_view_if_needed(); await no_sideways(page, f'{dev} watch list'); await shot(page, f'ph3ol_{dev}_watch')
         K.no_errors(page, dev + ' teacher')
     finally:
         await br.close()

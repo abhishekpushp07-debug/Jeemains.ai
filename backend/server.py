@@ -131,6 +131,12 @@ async def lifespan(app):
     except Exception:  # noqa: BLE001  never stops the server from starting; tried again at the next start
         import logging
         logging.getLogger('tejas').warning('class recount for test accounts not done this start')
+    try:
+        from tejas.switches_once import apply_once as switches_on_once
+        await switches_on_once()   # the owner's deployment switches On once; a later Off stays Off
+    except Exception:  # noqa: BLE001  never stops the server from starting; tried again at the next start
+        import logging
+        logging.getLogger('tejas').warning('deployment switches not turned On this start')
     from tejas.mock_solutions import solutions
     from tejas.db import SafeIndexes
     solutions = SafeIndexes(solutions)

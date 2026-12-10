@@ -1,207 +1,151 @@
-# JLive Command data feed: AITS days, exact reports, registrations and finished papers
+# Final plan: database 20 Dec tak padha hua, sab kuch chalu, aur coaching ke baaki hisse
 
-The JeeLive website becomes the trusted, owner-only source for the JLive Command dashboard. It supplies every AITS day's full learner list, each student's exact attempt and Analysis PDF, all registrations, and the newest finished papers.
-Students' tests, results, ranks and PDF downloads work exactly as today. The dashboard and the app each build their own side on one shared agreement.
+JeeLive ka JEE Main database 20 Dec tak apne aap padh liya jaata hai: aapko kuch dekhna ya dabana nahi padta. Machine khud quality jaanchti hai aur kharche par rok lagati hai.
+Deploy hote hi taiyaar hisse sabke liye khul jaate hain, aur coaching mein do naye hisse judte hain: "Chapter Watch List" aur parents ke liye "Ye lecture nahi khole".
 
-## Who it's for
+## Kiske liye
 
-- **JeeLive's owner:** sees every student, day and paper in the JLive Command dashboard, down to the student's own PDF.
-- **The dashboard team (separate project):** reads this feed from its own server, never from the browser.
-- **The app team (separate project):** supplies the Rapid Fire numbers, and checks that Android downloads the same PDF file as the website.
-- **Students:** see no change. Nothing new is asked of them and nothing new is collected from them.
+- **Owner (Super Admin):** sirf "deploy" likhta hai. Baaki sab apne aap chalta hai. Ek card par roz ka haal dikhta hai, par dekhna zaroori nahi.
+- **Students:** January 2027 ka paper aate hi Matched turant kaam karta hai. Coaching ke students ko apne lectures ka pura haal dikhta hai.
+- **Coaching teachers aur managers:** chapter khol kar dekh sakte hain ki kisne lectures pure dekhe aur kisne nahi, aur ek tap mein yaad dila sakte hain.
+- **Parents:** bachche ke is hafte ke lectures mein se kaunse nahi khole, ye unhe dikhta hai.
 
-## Core features and experience
+## Core features aur experience
 
-### 1. AITS day by day (the All India Test Series card)
-- **Days list:** every scheduled day of the live series (today all-india-jee-2026-27):
-  - day number and India date
-  - the paper and its version
-  - opening and closing time
-  - state: upcoming, open, closed, paper not ready
-  - future days are labelled as future
-- **Day summary:**
-  - distinct students who started and who submitted
-  - grading: pending, failed or ready
-  - how many are ranked
-  - "Absent" appears only where the series has a real list of who was expected
-  - "No one yet", "not available" and "still catching up" are shown as different things, never as a zero
-- **Full learner list for the day:** every participant, with no cap.
-  - 100 rows a page
-  - sort by rank, newest or name
-  - filter by status
-  - search by name, phone or rank number; the search is sent privately, never in the web address
-- **Each row:**
-  - name ("Name not provided" if the student never gave one)
-  - the student's own registered phone, in full, for the owner
-  - status, start time and submit time
-  - where they started and submitted: web, Android or unknown
-  - score out of maximum
-  - attempted, correct, wrong and left, plus subject splits
-  - the day's All India Rank, the number of students ranked, and whether the rank is provisional or final
-  - report state
-- **Series standing:** an overall AITS rank is shown separately, only where the series has one.
-- **Who counts:**
-  - only real students on the live day's paper
-  - practice after the day, retakes, staff, test accounts and preview fixtures stay out of official counts and ranks
-  - the same exclusion list is used everywhere
+### 1. Database card padhai, bina haath lagaye (20 Dec tak)
+- **Apne aap shuru:** deploy ke baad pehli baar site chalte hi 100 card ka sample padhna shuru ho jaata hai. Sab sections se mile-jule card hote hain: AITS, PYQ, High Chance, Chapter-wise, Bloodline, Wing Fire, Mocks.
+- **Machine ki jaanch (aapki jagah):** sample tabhi pass hota hai jab paanchon baatein sach hon:
+  - har card poora bhara ho: chapter ka raasta, 10 tags aur saare score
+  - jin sawaalon ka chapter pehle se pata hai (Chapter-wise aur PYQ), wahan AI ka chapter 10 mein se kam se kam 9 baar mile
+  - jahan aapki sheet mein level hai, wahan AI ka level 10 mein se kam se kam 8 baar ek kadam ke andar ho
+  - 100 mein se 5 se zyada card na rukein
+  - answer key aur subject kabhi nahi badalte; ye pehle se pakka niyam hai
+- **Sample fail ho toh:**
+  - ek baar aur 100 ka naya sample padha jaata hai, zyada dhyan wali padhai se
+  - phir bhi fail ho toh poora run shuru hi nahi hota, aur Super Admin card par wajah likhi milti hai
+  - kharcha do sample tak hi rukta hai
+- **Poora run:**
+  - sample pass hote hi baaki saare card padhne shuru ho jaate hain
+  - roz utna padha jaata hai jitna 20 Dec tak khatam karne ke liye chahiye
+  - shuru hone ke baad aaye naye sawaal bhi apne aap padh liye jaate hain
+- **Kharche ki rok (aapka niyam):**
+  - andaza sample ke asli kharche se banta hai: ek card ka kharcha × bache card
+  - kul kharcha andaze se 20% upar jaate hi padhai ruk jaati hai, aur card par note aata hai
+  - roz ki seema bhi lagti hai
+  - pehle se ki gayi suraksha waise hi rehti hai: har card ek hi baar padha jaata hai, bina tasveer wale sawaal par AI ko call nahi jaati, aur 3 bekaar jawab lagatar aayein toh padhai ruk jaati hai
+- **Live exam pehle:** AITS ke har live window mein padhai ruki rehti hai. Students ka test, submit aur grading kabhi dheema nahi hota.
+- **Ruke card:** har raat ek baar apne aap dobara padhe jaate hain. Phir bhi ruke rahein toh wajah card par likhi rehti hai.
+- **Balance khatam ho toh:** Universal Key ka balance khatam hote hi padhai ruk jaati hai, aur balance aate hi wahin se chal padti hai.
 
-### 2. One attempt in full
-- Opens from any row: the exact student and the exact attempt.
-- Shows score, counts and subject splits from the official grading record, never recalculated from display numbers.
-- Shows topics and chapters, accuracy, time spent and question-by-question review, including answers and solutions, for the owner.
-- The heavier sections load only when opened. Opening a list never makes an analysis or a PDF.
+### 2. Matched January paper ke liye taiyaar
+- **"Naya Matched students ko":** deploy hote hi On. Naye paper ke matches tabhi jaate hain jab paanchon checks hare hon. Koi check fail ho toh students ko purana page dikhta rehta hai.
+- **"AI wale level aur tags students ko":** poora run khatam hote hi apne aap On. Ye tabhi hota hai jab sample ki jaanch pass hui ho.
+- **"Sirf mera hal dikhao":** deploy hote hi On. Jis sawaal ka apna hal hai, wahan sirf wahi hal dikhta hai. AI ka likha hal chhupa rehta hai, delete nahi hota.
 
-### 3. The student's exact Analysis PDF
-- **The same file everywhere:** the owner gets the same Analysis PDF file the student downloads on the website and on Android, identical to the last byte.
-- **How it stays identical:**
-  - each PDF is made once for that attempt and its grading version
-  - it is kept privately, with a fingerprint
-  - the student, the app and the dashboard all receive that kept file
-  - if the grading or the student's notes change, a new version is made, and the old one is kept and labelled as old
-- **If no file exists yet:** the dashboard can ask for one. It is prepared in a small queue, with the same design the student gets.
-- **States the dashboard shows:** not released yet, being prepared, ready, failed (try again), not available.
-- **Notes:** the file includes the student's own notes, exactly as the student sees them (your choice). Every opening is logged.
-- **Links:** download links are private and expire in about a minute.
-- **The Solutions PDF** is a separate report and is never passed off as the Analysis PDF.
-- **For students:** download, file name, sharing and grade choice stay as today.
+### 3. Deploy par ek baar sab chalu
+- **Ek hi baar, sabke liye On** (aapka niyam):
+  - Run Your Institute
+  - uske saare taiyaar hisse: homework, OMR results, naye roles, reports aur report cards, coaching ka public page, teacher workload, Online classes aur Lecture courses (switch "video")
+  - upar wale Matched switches
+- **Baad mein aapka control:** ye kaam sirf ek baar hota hai. Baad mein aap koi switch Off karein toh woh Off hi rehta hai, aur agla deploy use dobara On nahi karta.
 
-### 4. Registrations
-- **Every account,** searchable, 100 rows a page:
-  - name or "Name not provided"
-  - own registered phone
-  - joining time
-  - where they signed up: web, Android or unknown
-- **One account is one signup:** a later app login to a website account stays one signup.
-- **Daily counts** in India time.
-- **Older accounts** show "unknown" for where they signed up. Web or Android is recorded from now on, only where JeeLive can be sure.
+### 4. Chapter Watch List (coaching)
+- **Kahan:** teacher jab chapter kholta hai, wahan ek naya hissa "Students" milta hai.
+- **Kaun dikhta hai:** us chapter ke batch ka har student.
+- **Har student ke saath:**
+  - kitne lecture dekhe ("3 of 5")
+  - haalat: Pura dekha / Beech mein ruka (kaunsa lecture aur kahan tak) / Shuru nahi kiya
+- **Filter aur kram:** "Jinhone pura nahi kiya" ek tap mein; sabse kam dekhne wale sabse upar.
+- **"Yaad dilao":** pura na dekhne walon ko app ke andar notice jaata hai, ek chapter ke liye din mein ek baar.
+- **Kaun kya dekhta hai:** teacher apne batch dekhta hai, manager sab. Student kisi doosre ka haal nahi dekhta.
 
-### 5. Finished papers
-- **Total:** the count of every finished paper of the chosen kinds, over all time or a chosen date range.
-- **Paper kinds** (your choice): full mocks, Misfire Mock, Student Choice, High Chance, PYQ papers, chapter quizzes, AITS and every other kind JeeLive has. Each kind is one choice in a multi-select filter with "All".
-- **The list:**
-  - the newest 1,000 finished papers of the chosen kinds, newest first
-  - the owner can raise the limit up to 10,000
-  - it is read 100 rows at a time
-  - with 738 papers, all 738 show; with 12,000 papers, the total says 12,000 and the list holds the newest 1,000 (or up to 10,000)
-- **Steady while paging:** the list is frozen while the owner pages through it, so no row repeats or goes missing, even when two papers finished in the same second.
-- **Each row:**
-  - student name and phone
-  - paper kind and paper name
-  - finish time
-  - score out of maximum
-  - attempted, correct, wrong and left
-  - rank where that paper has one, otherwise "no rank" with the reason
-  - report state
-  - it opens the same full attempt and PDF as AITS
-
-### 6. Dashboard access, owner only
-- **A new "Dashboard access" page in Super Admin:**
-  - make the dashboard's private key (shown once)
-  - see when it was last used
-  - replace it or switch it off at once
-- **The key is read-only.** It works only from the dashboard's server. It is separate from the existing CEO key, and the existing CEO numbers keep working as today.
-- **Sensitive actions** (phone search, opening an attempt, opening a PDF) need a short-lived permission for that one action.
-- **Access log in Super Admin:** what was opened, when, and whether it was allowed. It never stores PDFs or raw private data.
-- **Kept out of** web addresses, analytics, notifications and public pages: names, phone numbers and PDFs.
-- **Protected answers** are never stored in shared caches.
-- **Live exams come first:** this feed only reads. It is limited and lightly cached, so it never slows a live AITS, grading or a student's submit.
-
-### 7. Handshake with the dashboard and the app
-- **A handoff pack for the other two teams,** as files plus a PDF you forward:
-  - the agreed contract (jeelive.ceo.execution.v1)
-  - every route and how it is protected, with no secret values
-  - sample answers and the error cases
-  - the meaning of every number
-  - rank and version rules
-  - the PDF type and its fingerprint check
-  - rollout and rollback steps
-- **Two additions to the shared contract, stated clearly in the pack:**
-  - the paper-kind filter applies before the newest-N limit
-  - the limit can be 1,000 to 10,000, at 100 rows a page
-- **Practice answers built from the shared examples:**
-  - 75 questions, 50 attempted, 36 right, 14 wrong, 25 left: 130 marks
-  - scores 130, 130, 125: ranks 1, 1, 3; a search for rank 2 finds no one
-  - 1,001 papers with shared timestamps: a steady newest 1,000
-  - The dashboard can build and test against these without touching real students.
-- **A health answer for the dashboard:** how fresh each part is, what it covers, and whether it is live, stale, partial or unavailable.
-- **What the app must keep:** Android asks for the Analysis PDF by attempt and grading version, and receives the same kept file.
+### 5. Parents ke liye "Ye lecture nahi khole" (coaching)
+- **Parent ke page par:**
+  - "Is hafte ke lecture: 2 of 5 dekhe"
+  - jo nahi khole, unke naam
+- **Student ke Today par:** "Is hafte 3 lecture nahi khole", aur us par tap karte hi Lectures tab khulta hai.
+- **Parents sirf padhte hain:** woh kuch badal nahi sakte, jaise aaj.
 
 ## User flow
 
-**The owner checks today's AITS:**
-1. Opens JLive Command, then AITS, then Day 2.
-2. Sees started, submitted, graded and ranked, with "provisional" until the day is settled.
-3. Searches a phone number, opens the student, opens the attempt, then opens the PDF.
-4. Gets the same file the student has. The opening is logged.
-
-**The owner checks recent papers:**
-1. Opens Finished papers.
-2. Ticks Full mocks and PYQs, or All.
-3. Sets "newest 5,000" and pages through 100 at a time.
-4. Opens any row's attempt or PDF.
-
-**Setting up the dashboard (once):**
-1. Super Admin, then Dashboard access, then Make key.
-2. You paste the key into the dashboard project's secret settings. It is never put in chat or files.
-3. You forward the handoff pack to the dashboard and app teams.
-4. The dashboard turns on after its numbers match the website's on the practice examples.
+1. **Aap:** "deploy" likhte ho, AITS ke live window ke bahar.
+2. **Deploy ke baad pehle kuch minute:**
+   - switches ek baar On ho jaate hain
+   - 100 ka sample padhna shuru hota hai
+   - machine jaanch karti hai
+   - jaanch pass hote hi poora run shuru hota hai
+3. **Live site ki read-only jaanch:** deploy ke baad live site ko bina kuch badle jaancha jaata hai ki switches On hain, sample chala, aur jaanch ka natija kya raha. Natija aapko ek line mein milta hai.
+4. **Roz:**
+   - padhai AITS windows ke bahar chalti hai
+   - Super Admin › Matched › Yaad card par aaj ka kharcha, kul kharcha, bache card aur khatam hone ki tareekh dikhti hai
+   - aapka kuch karna zaroori nahi
+5. **Run khatam hone par:**
+   - "AI wale level aur tags students ko" On hota hai
+   - Matched January paper ke liye taiyaar rehta hai
+6. **Coaching mein:**
+   - teacher chapter kholta hai, "Students" dekhta hai aur "Yaad dilao" dabata hai
+   - parent apne page par na khole lecture dekhta hai
 
 ## UI/UX feel
 
-- **On the website, only one new screen:** "Dashboard access" in Super Admin. It uses the same calm Super Admin look, with a key card, a last-used line, Replace and Switch off buttons, and a simple access log table that works from 340 px.
-- **No change for students:** no new pages, prompts, fields or tracking. The PDF looks exactly as today.
-- **Plain words in every answer** the dashboard receives, such as "Name not provided", "provisional" and "not released yet", so its screens read clearly without guessing.
+- **Super Admin:** aaj jaisa hi look aur Hinglish.
+  - Yaad card par bade number: kul, poore, baaki, ruke, aaj ka $, kul $, khatam hone ki tareekh
+  - ek seedhi status line, jaise "Sample pass: chapter 94%, level 86%. Poora run chal raha hai."
+- **Coaching:**
+  - "Students" hissa wahi Lectures wala look rakhta hai: progress bar, saaf groups, aur 340 px phone par bhi poora dikhta hai
+  - "Yaad dilao" ke baad turant likha aata hai ki kitne students ko gaya
+- **Parents aur students:** sirf ek-ek nayi chhoti line. Koi naya page ya sawaal nahi.
 
 ## Implementation phases
 
-### Phase 1: the website's side of the feed (built now)
-Built in small, separate pockets. Each is finished and tested before the next, and none disturbs the others or what is already built.
-1. **Source map:** pin the exact AITS series, days, papers, grading and rank rules and the exclusion list, and write them into the handoff pack for the dashboard team to sign off.
-2. **Dashboard access:** the Super Admin key page, read-only scope, short-lived action permissions and the access log.
-3. **AITS days:** days list, day summary, the full learner list with search and sorting, and the series standing where one exists.
-4. **One attempt in full:** the official grading record and the analysis, loaded in parts.
-5. **The exact Analysis PDF:**
-   - one kept file per attempt and version, with a fingerprint
-   - the student's download served from the same kept file
-   - prepare on request, and download links that expire
-6. **Registrations:** the full searchable list and daily counts, with signup source recorded from now on.
-7. **Finished papers:**
-   - the total
-   - the multi-select paper-kind filter with All
-   - the newest 1,000 to 10,000 list, 100 a page, frozen while paging
-8. **Start and submit source:** web or Android recorded on each new attempt, only where certain.
-9. **Handshake:** the practice examples, the health answer and the handoff pack, with the website's own numbers checked against them.
+### Phase 1: 20 Dec ki taiyaari aur sab chalu (abhi banta hai)
+Har pocket alag banta hai aur alag jaancha jaata hai. Koi pocket doosre ko ya pehle se bane kaam ko nahi chhedta.
+1. **Bina haath lagaye padhai:**
+   - deploy ke baad apne aap sample
+   - machine jaanch, aur fail hone par ek baar dobara koshish
+   - poora run, 20 Dec tak ki raftaar se
+   - AITS windows mein rukna
+   - raat ko ruke card dobara padhna
+   - naye sawaal apne aap padhna
+2. **Kharche ki rok:** andaza sample ke asli kharche se; 20% upar jaate hi ruk jaana; balance khatam hone par rukna aur balance aate hi wahin se chalna.
+3. **Ek baar switches On:** coaching aur Matched ke switches deploy par ek baar On. Baad mein aap Off karein toh Off hi rehta hai. "AI wale level aur tags" run khatam hone par On.
+4. **Yaad card ka status:** saare number aur status line. Saath mein preview ke apne sawaalon par ek baar asli sample aur jaanch, taaki deploy se pehle padhai pakki ho (agar preview mein kaafi sawaal hon).
+5. **Chapter Watch List:** "Students" hissa, filter, kram aur "Yaad dilao".
+6. **"Ye lecture nahi khole":** parent page aur student ke Today ki line.
 
-### Phase 2: matching all three projects
-- A joint check with the app: the same PDF fingerprint from the website, signed Android and the dashboard.
-- The dashboard's numbers checked against the website's own pages. The dashboard switch turns on only after they match.
-- **The correction flow:** when a question is corrected after a day, new grades and ranks are prepared beside the old ones. They become official only after they add up, and the old version stays readable and labelled.
-- Measured response times written into the handoff, plus a read-only check on the live site after you publish.
+### Phase 2: bina bahar ki service ke agla kaam
+- **BITSAT reader, phir NEET UG reader:** wahi tareeka (sample, machine jaanch, poora run), apne exams se pehle (BITSAT April-June 2027, NEET May 2027).
+- **Multi-branch aur franchise:** head office apne papers branches ko deta hai, aur sabki group reports dekhta hai.
+- **Coaching ke beech question bank share:** sirf jab dono coaching haan kahein.
+- **Vimeo lecture ki progress:** YouTube jaisi: resume, 90% par apne aap watched, aur Up next.
+- **Naye question types:** multiple-correct, paragraph aur decimal. Pehle JeeLive ke apne player aur scoring mein, phir coaching tests mein.
+- **JLive Command Phase 2 ka website wala hissa:** PDF fingerprint ki saajhi jaanch, aur grade sudhaarne ka safe tareeka (naye grade aur rank purane ke saath, sab jud jaaye tabhi pakke).
 
-### Phase 3: more for the dashboard
-- Instant updates to the dashboard when a day closes or ranks become final, instead of the dashboard asking again and again.
-- Ready-made daily summaries built for 1 lakh students at once, so the dashboard stays fast at any size.
-- Class comparisons (how a student stands against the class on each chapter), where the analysis supports it.
-- The same feed for NeetLive when that project is ready.
+### Phase 3: bahar ki service ya doosri team ke saath
+- **SMS, WhatsApp aur email reminders:** paid provider ke zariye, sirf unhe jinhone haan kaha ho.
+- **Online fees:** coaching ke apne payment account mein.
+- **Android app mein coaching, parents aur fees:** app team ke saath.
+- **JLive Command Phase 3:** turant updates, 1 lakh students ke liye pehle se bane summaries, class se tulna, aur NeetLive ke liye bhi feed.
+- **NeetLive launch:** domain aur Play Store app ke saath, jab woh project taiyaar ho.
 
 ## Assumptions
 
-- **Owner only:** only Super Admin and the dashboard key reach this data. No coaching staff, students or other admins get it.
-- **Separate key:** the dashboard key is new, separate from the existing CEO key. The existing CEO routes and numbers stay exactly as today.
-- **PDF notes:** the owner receives the student's exact PDF, notes included (your choice). Every opening is logged, and notes are never shown as a separate field.
-- **Release rules:** the owner sees a report only once the student can see it. Before that it shows "not released yet".
-- **When a rank is final:** automatically, once the day has closed and every attempt is graded (your choice). Until then it is "provisional".
-- **Ties:** the dashboard shows exactly the rank students see. With the usual rule, two students on 130 are both rank 1 and the next is rank 3.
-- **Finished papers:** every kind, including PYQs, chapter quizzes and AITS (your choice). Two things stay out:
-  - coaching (Run Your Institute) tests, because they stay inside the coaching
-  - Rapid Fire games, which come from the app's own feed
-- **List rows are papers, not people:** a student with three finished papers appears three times. Newest 1,000 by default, up to 10,000, 100 a page.
-- **Which accounts are left out:** JeeLive's existing test-account list, staff and admin accounts, and preview fixtures. The same list is used everywhere.
-- **Phone numbers:** the student's own registered number, shown in full to the owner. Never taken from contacts, game names or matching numbers.
-- **Time:** India time for every day and date filter, from midnight to midnight.
-- **Signup and attempt source:** "unknown" for the past. Web or Android is recorded from now on, only where JeeLive can be sure, and never guessed from the browser.
-- **PDF keeping:** each kept PDF stays as long as its attempt does. A student's older file shows by version if it was kept, otherwise "not available".
-- **Publishing:** nothing is published until you say `deploy`, and never during a live AITS window.
-- **Rapid Fire:** its numbers belong to the app team's feed. No Rapid Fire code changes here.
-- **Earlier plan:** the Run Your Institute plan is kept unchanged in its own file. Its Phase 3 still waits for your word.
-- **Already built and unchanged:** every student feature, AITS, grading, ranks, the student's PDF downloads, Run Your Institute, Matched and Super Admin as they are today.
+- **Kharcha (aapka niyam):**
+  - andaza sample ke asli kharche se banta hai
+  - kul kharcha andaze se 20% upar jaate hi padhai rukti hai
+  - roz ki seema bhi lagti hai
+  - deploy se pehle preview par ek sample (lagbhag 100 card ka kharcha) padhai pakki karne ke liye
+- **Quality (aapka niyam):** machine khud jaanchti hai, upar likhi paanch baaton par. Fail hone par ek dobara koshish hoti hai, phir run ruk jaata hai.
+- **20 Dec:** ye target hai. Deploy der se ho toh raftaar roz ki seema tak badhti hai. Phir bhi na ho paye toh 20 Dec ke baad bhi wahi niyam se chalta rehta hai jab tak poora na ho.
+- **Switches (aapka niyam):** deploy par ek hi baar sabke liye On hote hain:
+  - Run Your Institute khud bhi, agar abhi Off hai
+  - aapke baad mein kiye Off ka hamesha samman hota hai
+- **Coaching ki seemaayein jaisi hain waisi:** 2 GB Drive, 0 AI pages har mahine, 50 papers roz.
+- **Yaad dilana:** sirf app ke andar notice, ek chapter ke liye din mein ek baar. SMS/WhatsApp Phase 3 mein.
+- **Parents:** sirf apne bachche ke pichhle 7 din ke na khole lecture ke naam dekhte hain.
+- **Deploy:** sirf jab aap "deploy" likhein, aur kabhi AITS ke live window ke dauraan nahi. AITS 9 Dec 2026 se 27 Jan 2027 tak roz chalta hai, toh deploy ke beech ke ghante chune jaate hain.
+- **Universal Key:** padhai ka paisa isi se jaata hai. Balance khatam ho toh padhai rukti hai, toh auto top-up On rakhna behtar hai (Profile › Manage plan › Universal Key).
+- **Aapke diye bina nahi hota:** naya naam aur logo, NeetLive ka domain, aur Mock 5/7 ki tasveeren. Tab tak sab aaj jaisa rehta hai.
+- **Doosri team ka kaam:** app ka `APP_SERVER_KEY` bhejna aur Rapid Fire ki asli phone par jaanch app team ke hisse hain.
+- **Pehle se bana aur bina badlav:** har student feature, AITS, grading, rank, PDF, Matched ki aaj ki screens, Run Your Institute ke saare bane hisse, Online classes aur Lecture courses, JLive Command feed aur Super Admin.
+- **Purane plan:** JLive Command feed ka plan ban chuka hai aur uska record docs aur memory mein hai. Run Your Institute aur "Ek sawaal, ek card" ke plan apni files mein bina badlav rehte hain.

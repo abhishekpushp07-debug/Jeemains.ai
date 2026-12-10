@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useState} from 'react';
-import {CalendarClock,Megaphone,Trash2} from 'lucide-react';
+import {BellRing,CalendarClock,Megaphone,Trash2} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post} from '../../../lib/api';
 import {ErrorBox,Loading} from '../../../components/Shared';
@@ -38,6 +38,7 @@ function NoticeItem({iid,n,onRemoved}){
  async function remove(){if(!window.confirm('Remove this notice?'))return;try{const r=await post(`/institutes/${iid}/notices/${n.id}/remove`);toast.success(r.message);onRemoved();}catch(e){toast.error(e.message);}}
  return <li className={'nt-item'+(n.new?' is-new':'')} data-testid={'notice-'+n.id}>
   <div className="nt-head">{n.kind==='change'&&<span className="tt-flag" data-testid={'notice-change-'+n.id}><CalendarClock size={13}/>Timetable</span>}
+   {n.kind==='reminder'&&<span className="tt-flag" data-testid={'notice-reminder-'+n.id}><BellRing size={13}/>Lectures</span>}
    {n.new&&<span className="nt-new" data-testid={'notice-new-'+n.id}>New</span>}
    <strong className="nt-title">{n.title}</strong></div>
   {n.body&&<p className="nt-body">{n.body}</p>}

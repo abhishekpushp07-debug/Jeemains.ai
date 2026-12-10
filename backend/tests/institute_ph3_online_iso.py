@@ -248,7 +248,10 @@ async def main():
     check("...and the new lectures of this week she has not opened", td['online']['new_lectures'] == 33, td['online'])
     check("a teacher's Today has no student line", 'online' not in body(await t.get(f'/api/institutes/{iid}/today')))
     ch = await OL._child_hook(iid, s1_id)
-    check("the parent's page: watched count over the last 30 days", ch == {'lectures': {'given': 33, 'watched': 0, 'days': 30}}, ch)
+    lw = ch['lectures']
+    check("the parent's page: watched count over the last 30 days, and this week's lectures not opened (20 named, newest first)",
+          {k: lw[k] for k in ('given', 'watched', 'days')} == {'given': 33, 'watched': 0, 'days': 30} and lw['week']['given'] == 33
+          and lw['week']['unopened'] == 33 and len(lw['week']['list']) == 20 and td['online']['week_lectures'] == 33, ch)
     # ---- the institute's log, and the switch Off again
     check('the log keeps link and lecture changes', await S.logbook.count_documents({'institute_id': iid, 'what': {'$in': ['class link set', 'lecture added', 'lecture removed']}}) >= 6)
     await part(own, 'video', False)

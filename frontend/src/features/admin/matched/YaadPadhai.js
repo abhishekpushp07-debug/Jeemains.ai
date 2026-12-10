@@ -1,9 +1,11 @@
-// Matched › Yaad › Database ki padhai (money, only when the owner presses): the price and time first, a 100-card mixed sample,
-// the owner's "Theek" on at least 10 of it, then the whole. Stops on its own after 3 useless replies or at 1.5x the price.
+// Matched › Yaad › Database ki padhai: after this deployment it runs by itself (yaad_auto: a 100-card mixed sample, the machine's five
+// checks, then the whole at the pace to 20 Dec); the owner can still stop, carry on or read a sample by hand. Stops on its own after
+// 3 useless replies or at the money cap.
 import React,{useCallback,useEffect,useState} from 'react';
 import {Loader2,Play,Square,RotateCcw} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post} from '../../../lib/api';
+import {YaadAuto} from './YaadAuto';
 
 const STATE={running:'chal rahi hai',done:'poori',stopped:'ruki',paused:'thami (seema / AITS pehle)'};
 const KIND={sample:'100 ka namoona',full:'poora database',retry:'ruke card dobara',some:'ek upload ke card'};
@@ -35,11 +37,12 @@ export default function YaadPadhai({onChanged}){
  const load=useCallback(()=>api('/admin/matched/yaad/padhai').then(x=>{setD(x);setError('');}).catch(e=>setError(e.message)),[]);
  useEffect(()=>{load();},[load]);
  useEffect(()=>{if(!d?.busy)return undefined;const t=setInterval(load,5000);return()=>clearInterval(t);},[d?.busy,load]);
- const act=async(path,body)=>{try{const r=await post(path,body);setD(r);toast.success(r.message);onChanged&&onChanged();}catch(e){toast.error(e.message);}};
+ const act=async(path,body)=>{try{const r=await post(path,body);setD(r);toast.success(r.message);onChanged&&onChanged();load();}catch(e){toast.error(e.message);}};
  if(!d)return <p className="ch-muted" data-testid="padhai-loading">{error||<><Loader2 size={14} className="spin"/>Load ho raha hai…</>}</p>;
  const s=d.estimate.sample,f=d.estimate.full,running=d.busy;
  return <section style={{marginTop:18}} data-testid="padhai">
-  <h3 className="ch-h2" style={{fontSize:16}}>Database ki padhai · paisa lagta hai, sirf aapke kehne par</h3>
+  <h3 className="ch-h2" style={{fontSize:16}}>Database ki padhai · apne aap, machine ki jaanch ke saath (paisa lagta hai)</h3>
+  <YaadAuto a={d.auto}/>
   <p className="ch-muted" data-testid="padhai-rate">Padhne wala: {d.model} · ek card ~{money(d.rate.cost)} aur ~{d.rate.seconds} s ({d.rate.from==='measured'?`${d.rate.read} padhe card ki asli ginti se`:'1 sawaal ki jaanch se — andaaza, naap nahi'}) · roz ki seema {d.a_day} calls (aaj {d.today.taken||d.today.calls||0} lage)</p>
   <p className="ch-muted" data-testid="padhai-todo">Khaane baaki wale card: {d.todo} · ruke: {d.failed} nahi padh saka, {d.held} picture nahi mili</p>
   <div className="mt-row" data-testid="padhai-sample">

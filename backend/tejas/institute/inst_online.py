@@ -719,7 +719,20 @@ async def _today_hook(iid, u, m):
     live = [{'class_id': r['id'], **_link_out(got[r['id']], r, True)} for r in rows if r['id'] in got]
     ids = await lectures.distinct('id', {'institute_id': iid, 'status': 'active', 'batch_ids': {'$in': mine}, 'created_at': {'$gte': now() - 7 * 86400}})
     seen = await views.count_documents({'lecture_id': {'$in': ids}, 'user_id': u['id']}) if ids else 0
-    return {'online': {'live': [x for x in live if not x['over']], 'new_lectures': len(ids) - seen, 'server_now': now()}}
+    return {'online': {'live': [x for x in live if not x['over']], 'new_lectures': len(ids) - seen, 'week_lectures': len(ids), 'server_now': now()}}
+
+
+async def _week(iid, sid, mine):
+    """The child's last 7 days: lectures given and watched, and the ones he has not opened at all (newest first, up to 20 named)."""
+    rows = await lectures.find({'institute_id': iid, 'status': 'active', 'batch_ids': {'$in': mine}, 'created_at': {'$gte': now() - 7 * 86400}},
+                               {'_id': 0, 'id': 1, 'title': 1, 'chapter': 1, 'subject_id': 1, 'created_at': 1}).sort('created_at', -1).to_list(LECTURES_MAX)
+    got = {v['lecture_id']: v async for v in views.find({'lecture_id': {'$in': [r['id'] for r in rows]}, 'user_id': sid}, {'_id': 0, 'lecture_id': 1, 'watched_at': 1})}
+    shut = [r for r in rows if r['id'] not in got]
+    sids = list({r['subject_id'] for r in shut[:20] if r.get('subject_id')})
+    subs = {s['id']: s['name'] for s in await T.subjects.find({'institute_id': iid, 'id': {'$in': sids}}, {'_id': 0, 'id': 1, 'name': 1}).to_list(len(sids) or 1)}
+    return {'given': len(rows), 'watched': sum(1 for v in got.values() if v.get('watched_at')), 'unopened': len(shut),
+            'list': [{'id': r['id'], 'title': r['title'], 'chapter': r.get('chapter') or '', 'subject': subs.get(r.get('subject_id'), ''), 'at': r['created_at']}
+                     for r in shut[:20]]}
 
 
 async def _child_hook(iid, sid):
@@ -728,7 +741,7 @@ async def _child_hook(iid, sid):
     mine = await PE.enrol.distinct('batch_id', {'institute_id': iid, 'user_id': sid, 'status': 'active'})
     ids = await lectures.distinct('id', {'institute_id': iid, 'status': 'active', 'batch_ids': {'$in': mine}, 'created_at': {'$gte': now() - 30 * 86400}})
     seen = await views.count_documents({'lecture_id': {'$in': ids}, 'user_id': sid, 'watched_at': {'$ne': None}}) if ids else 0
-    return {'lectures': {'given': len(ids), 'watched': seen, 'days': 30}}
+    return {'lectures': {'given': len(ids), 'watched': seen, 'days': 30, 'week': await _week(iid, sid, mine)}}
 
 
 TD.EXTRA.append(_today_hook)

@@ -62,6 +62,14 @@
 .yc-item-text { font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
 .yc-ok { color:hsl(142 60% 38%); } .yc-todo { color:hsl(32 90% 42%); }
 .yc-view { border:1px solid var(--line); border-radius:10px; padding:10px 12px; display:grid; gap:6px; min-width:0; overflow-wrap:anywhere; }
+.ya-auto { margin-bottom:10px; }
+.ya-boxes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.ya-box { border:1px solid var(--line); border-radius:8px; padding:6px 8px; display:grid; min-width:0; }
+.ya-box b { font-size:18px; font-variant-numeric:tabular-nums; } .ya-box span { font-size:12px; color:hsl(var(--muted-foreground)); }
+.ya-checks { list-style:none; margin:0; padding:0; display:grid; gap:4px; font-size:13px; }
+.ya-checks li { display:flex; gap:6px; align-items:flex-start; min-width:0; } .ya-checks li svg { flex:none; margin-top:2px; }
+.ya-checks li.ok svg { color:hsl(142 60% 38%); } .ya-checks li.no svg { color:hsl(0 70% 48%); }
+@media (max-width:380px) { .ya-boxes { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .yc-text { white-space:pre-wrap; font-size:14px; margin:0; max-height:220px; overflow:auto; }
 .yc-opts { margin:0; padding-left:4px; list-style:none; font-size:13.5px; }
 .yc-edit { display:grid; gap:6px; min-width:0; }

@@ -10,7 +10,9 @@ import json
 import logging
 import time
 from collections import deque
+from datetime import UTC, date, datetime
 from functools import partial
+from zoneinfo import ZoneInfo
 
 from . import astra
 from . import exam_pack as EP
@@ -19,7 +21,7 @@ from . import matched_store as S
 from . import yaad_fill as YF
 from . import yaad_read as YR
 from . import yaad_sync as YS
-from .db import db, now, uid
+from .db import attempts, db, now, sets, uid
 
 cards = db.tejas_yaad_cards
 runs = db.tejas_yaad_runs
@@ -32,6 +34,11 @@ CAP = 1.5
 PREFLIGHT = {'cost': 0.12, 'seconds': 20}   # one real picture question read on 8 Dec 2026 (one question: an estimate, not a measure)
 NEED_OK = 10
 TODO = {'gone': {'$ne': True}, 'card.state': 'needs_ai', 'ai_read': {'$exists': False}}
+TARGET = date(2026, 12, 20)   # a paced run reads each day the share that finishes by this day (after it: as fast as the daily limit lets)
+BUSY = 20                     # students writing the day's AITS at once that pause every reading (their test first)
+IST = ZoneInfo('Asia/Kolkata')
+CARE = """CARE This is a second, careful reading. Look at every printed figure and every option before you answer. Take the chapter family,
+topic and subtopic family exactly as the list writes them. Fill every one of F1 to F10 and all six ratings; never leave one empty."""
 READ = f"""ROLE You read one JEE Main practice question from the website's own database and fill its card, so it can later be compared with
 real JEE Main questions.
 INPUT subject; answer format; the question as images and/or text; its options; its key; the chapter families of the subject with their
@@ -54,7 +61,11 @@ OUTPUT JSON {{"stem": "", "options": [], "visual": {{"type": "None|Graph|Circuit
 
 
 class Stop(RuntimeError):
-    """The run stops here with this reason (a guard, the owner, the limit); what was read is kept."""
+    """The run stops here with this reason (a guard, the owner, the limit); what was read is kept. code: owner, cap or streak."""
+
+    def __init__(self, message, code):
+        super().__init__(message)
+        self.code = code
 
 
 SPENT = [0.0]   # dollars of every call this reader made (a failed reply's money too); one run at a time
@@ -71,12 +82,13 @@ def call_db(system, text, images):
         A._state['cost'] += spent
 
 
-async def ask(text, images):
+async def ask(text, images, care=False):
     await YR.gate()
     await A._reserve()
     f = YR.CALLS.get('db') or call_db
-    value, meta = await asyncio.get_running_loop().run_in_executor(A._POOL, partial(f, READ, text, list(images)))
-    await YR.count('db', len(READ) + len(text) + len(json.dumps(value, default=str)))
+    system = READ + '\n' + CARE if care else READ
+    value, meta = await asyncio.get_running_loop().run_in_executor(A._POOL, partial(f, system, text, list(images)))
+    await YR.count('db', len(system) + len(text) + len(json.dumps(value, default=str)))
     if not isinstance(value, dict):
         raise TypeError('reply')
     return value, meta or {}
@@ -113,15 +125,46 @@ async def rates():
     return {**PREFLIGHT, 'from': 'preflight', 'read': t['read']}
 
 
-def estimate(n, rate, a_day):
+def estimate(n, rate, a_day, x=CAP):
     days = -(-n // a_day) if n else 0
-    return {'cards': n, 'cost': round(n * rate['cost'], 2), 'cap': round(n * rate['cost'] * CAP, 2), 'minutes': round(n * rate['seconds'] / 60), 'days': days,
+    return {'cards': n, 'cost': round(n * rate['cost'], 2), 'cap': round(n * rate['cost'] * x, 2), 'minutes': round(n * rate['seconds'] / 60), 'days': days,
             'from': rate['from']}
+
+
+_seen = {'at': -1e9, 'n': 0}
+
+
+async def aits_writing():
+    """Students in the middle of today's AITS paper right now (looked at once a minute; started in the last 4 hours, not yet submitted)."""
+    if time.monotonic() - _seen['at'] < 60:
+        return _seen['n']
+    day = datetime.now(IST).date().isoformat()
+    ids = [s['id'] async for s in sets.find({'series_date': day, 'series_id': {'$exists': True}}, {'id': 1})]
+    n = await attempts.count_documents({'set_id': {'$in': ids}, 'status': 'active', 'started_at': {'$gt': now() - 4 * 3600}}) if ids else 0
+    _seen.update(at=time.monotonic(), n=n)
+    return n
+
+
+async def share_today():
+    """(read today, today's share): the share is what is left, spread evenly over the days to TARGET (UTC days, like the daily limit)."""
+    done = int((await YR.today()).get('db') or 0)
+    days = max(1, (TARGET - datetime.now(UTC).date()).days + 1)
+    return done, -(-(await cards.count_documents(TODO) + done) // days)
+
+
+async def _may_read(r):
+    """Before each card: students writing the AITS go first (every run); a paced run stops for the day once its share is read."""
+    if (n := await aits_writing()) >= BUSY:
+        raise A.Paused(f'AITS abhi {n} students de rahe hain: unka test pehle. Bheed kam hote hi padhai apne aap aage chalegi.')
+    if r.get('pace'):
+        done, share = await share_today()
+        if done >= share:
+            raise A.Paused(f'Aaj ka hissa ({share} card) poora: {TARGET:%d %b} tak ki raftaar se. Kal apne aap aage chalegi.')
 
 
 # ---------- one card ----------
 
-async def read_one(c, pack, alias):
+async def read_one(c, pack, alias, care=False):
     """Reads one card. Returns 'done', 'held' (no call: its picture cannot come) or raises (a useless reply: ValueError/TypeError/KeyError)."""
     q = await YR.home_question(c)
     images = await A._images(q) if q else []
@@ -131,7 +174,7 @@ async def read_one(c, pack, alias):
     lines, _ = await A._topics(c['subject'])
     text = json.dumps({'subject': c['subject'], 'answer_format': 'NUM' if c.get('type') == 'integer' else 'MCQ', 'question_text': A._text(c.get('text'), 6000),
                        'options': c.get('options') or [], 'key': c.get('answer'), 'families': lines}, ensure_ascii=False)
-    value, meta = await ask(text, images)
+    value, meta = await ask(text, images, care)
     fp = A.fingerprint(value.get('fingerprint'))
     paths = A._paths(value, c['subject'], alias)
     rated = value.get('ratings') if isinstance(value.get('ratings'), dict) else {}
@@ -190,11 +233,13 @@ async def view():
             'estimate': {'sample': estimate(min(SAMPLE, todo), rate, a_day), 'full': estimate(todo, rate, a_day)}, 'model': astra.MODEL}
 
 
-async def start(kind, actor, ids=None):
+async def start(kind, actor, ids=None, auto=None):
     """kind: 'sample' (100 mixed), 'full' (every card still to read, after an approved sample), 'retry' (cards put aside: given ones or all),
-    'resume' (the last stopped run, its own cards only), 'some' (the given cards still to read, e.g. one upload's, after an approved sample)."""
+    'resume' (the last stopped run, its own cards only), 'some' (the given cards still to read, e.g. one upload's, after an approved sample).
+    auto (the no-hands reading, yaad_auto): {'cap_x', 'pace', 'care'}; its 'full' needs its own machine check passed instead of 10 "Theek"."""
     v = await view()
-    if kind == 'full' and not v['can']['full']:
+    passed = bool((await db.tejas_yaad_settings.find_one({'_id': 'auto'}, {'passed': 1}) or {}).get('passed')) if auto else False
+    if kind == 'full' and not v['can']['full'] and not (passed and v['todo'] > 0):
         raise S.StateError(v['why_not_full'])
     if kind == 'some' and not (v['sample']['state'] == 'done' and v['sample']['ok'] >= NEED_OK):
         raise S.StateError(f'Pehle 100 ka namoona padh kar kam se kam {NEED_OK} card "Theek" kijiye; tab upload ke card padhe jayenge.')
@@ -210,8 +255,8 @@ async def start(kind, actor, ids=None):
                 raise S.StateError('Aage chalane ko koi ruki hui padhai nahi.')
             rid, todo = last['_id'], last['ids']
             left = await cards.count_documents({'_id': {'$in': todo}, 'ai_read': {'$exists': False}, 'card.state': {'$ne': 'full'}})
-            cap = round(float(last.get('cost') or 0) + estimate(left, await rates(), await YS.a_day())['cap'], 2)
-            await runs.update_one({'_id': rid}, {'$set': {'state': 'running', 'note': '', 'resumed_at': now(), 'stop': False, 'estimate.cap': cap}})
+            cap = round(float(last.get('cost') or 0) + estimate(left, await rates(), await YS.a_day(), last.get('cap_x') or CAP)['cap'], 2)
+            await runs.update_one({'_id': rid}, {'$set': {'state': 'running', 'note': '', 'why': '', 'resumed_at': now(), 'stop': False, 'estimate.cap': cap}})
         else:
             if kind == 'retry':
                 f = {'gone': {'$ne': True}, 'ai_read.state': {'$in': ['failed', 'held']}, **({'_id': {'$in': ids}} if ids else {})}
@@ -223,11 +268,13 @@ async def start(kind, actor, ids=None):
                 todo = await sample_ids() if kind == 'sample' else [c['_id'] async for c in cards.find(pick, {'_id': 1}).sort([('order', 1), ('_id', 1)])]
             if not todo:
                 raise S.StateError('Padhne ko koi card nahi.')
-            est = estimate(len(todo), await rates(), await YS.a_day())
+            a = auto or {}
+            est = estimate(len(todo), await rates(), await YS.a_day(), a.get('cap_x') or CAP)
             rid = uid()
             await db.tejas_yaad_settings.update_one({'_id': 'yaad'}, {'$set': {'reader': 'db'}})   # from now on only this reader reads cards
             await runs.insert_one({'_id': rid, 'kind': kind, 'ids': todo, 'state': 'running', 'by': actor, 'started_at': now(), 'cards': len(todo),
-                                   'read': 0, 'held': 0, 'failed': 0, 'calls': 0, 'cost': 0.0, 'seconds': 0, 'note': '', 'estimate': est, 'stop': False})
+                                   'read': 0, 'held': 0, 'failed': 0, 'calls': 0, 'cost': 0.0, 'seconds': 0, 'note': '', 'estimate': est, 'stop': False,
+                                   'cap_x': a.get('cap_x') or CAP, 'pace': bool(a.get('pace')), 'care': bool(a.get('care')), 'auto': bool(auto)})
     except BaseException:
         await S.release(LOCK, token)
         raise
@@ -246,7 +293,7 @@ async def _run(rid, token):
     r = await runs.find_one({'_id': rid})
     t0, spent0, sec0, base = time.monotonic(), float(r.get('cost') or 0), int(r.get('seconds') or 0), SPENT[0]
     got = {k: int(r.get(k) or 0) for k in ('read', 'held', 'failed', 'calls')}
-    state, say = 'done', ''
+    state, say, why = 'done', '', ''
 
     def cost():
         return spent0 + SPENT[0] - base
@@ -258,14 +305,19 @@ async def _run(rid, token):
         queue, streak, n = deque(r['ids']), 0, 0
         while queue:
             if (await runs.find_one({'_id': rid}, {'stop': 1}) or {}).get('stop'):
-                raise Stop('Aapne roka. Jo padh liye, woh save hain.')
+                raise Stop('Aapne roka. Jo padh liye, woh save hain.', 'owner')
             if cost() >= r['estimate']['cap'] > 0:
-                raise Stop(f"Kharcha andaaze ke {CAP} guna (${r['estimate']['cap']}) tak pahuncha, isliye ruka. Dekh kar \"Aage chalao\" dabaiye.")
+                raise Stop(f"Kharcha andaaze ke {r.get('cap_x') or CAP} guna (${r['estimate']['cap']}) tak pahuncha, isliye ruka. Dekh kar \"Aage chalao\" dabaiye.", 'cap')
             c = await cards.find_one({'_id': queue.popleft()})
             if not c or c.get('gone') or c.get('ai_read') or (c.get('card') or {}).get('state') == 'full':
                 continue
             try:
-                out = await read_one(c, pack, alias)
+                await _may_read(r)
+            except A.Paused:
+                queue.appendleft(c['_id'])
+                raise
+            try:
+                out = await read_one(c, pack, alias, r.get('care'))
                 got['read' if out == 'done' else 'held'] += 1
                 got['calls'] += out == 'done'
                 streak = 0 if out == 'done' else streak
@@ -278,28 +330,29 @@ async def _run(rid, token):
                 got['failed'] += not again
                 streak += 1
             if streak >= STREAK:
-                raise Stop('AI ke 3 jawab lagatar kaam ke nahi aaye, isliye padhai rok di (paise bachane ke liye). Thodi der baad "Aage chalao" dabaiye.')
+                raise Stop('AI ke 3 jawab lagatar kaam ke nahi aaye, isliye padhai rok di (paise bachane ke liye). Thodi der baad "Aage chalao" dabaiye.', 'streak')
             n += 1
             await S.renew(LOCK, token, LEASE)
             await save()
             if n % 20 == 0:
                 await YF.fill()
     except A.Paused as e:
-        state, say = 'paused', str(e)
+        state, say, why = 'paused', str(e), 'paused'
     except Stop as e:
-        state, say = 'stopped', str(e)
+        state, say, why = 'stopped', str(e), e.code
     except astra.AstraUnavailable as e:
-        state, say = 'stopped', 'AI ruk gaya: ' + str(e)[:200]
+        low = str(e).lower()
+        state, say, why = 'stopped', 'AI ruk gaya: ' + str(e)[:200], 'balance' if 'balance' in low or 'spending allowance' in low else 'provider'
     except Exception:
         log.exception('Yaad database reading')
-        state, say = 'stopped', 'Padhai ruk gayi (andar ki gadbad). "Aage chalao" dabaiye.'
+        state, say, why = 'stopped', 'Padhai ruk gayi (andar ki gadbad). "Aage chalao" dabaiye.', 'error'
     finally:
         try:
             await YF.fill()
         except Exception:  # noqa: BLE001  the counts follow at the next "Card banao"
             log.exception('Yaad fill after reading')
         try:
-            await save(state=state, note=say, finished_at=now())
+            await save(state=state, note=say, why=why, finished_at=now())
         finally:
             await S.release(LOCK, token)
 
