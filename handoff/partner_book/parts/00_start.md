@@ -6,7 +6,8 @@
 - **Students ka sharing** (ek hi phone + PIN dono apps mein) bana hua hai par **dono taraf se band** hai, jab tak dono teams shared tests pass nahi kar letin. Feed bhi band hai. Dono aap "Partner app" page (`/api/owner/partner`) se on karenge.
 - Kisi student ka data kabhi bulk mein nahi jaata. Student sirf apne pehle sign-in par doosre app mein aata hai. PIN kabhi save, log ya dikhaya nahi jaata.
 - Database se kuch delete nahi hota: koi card hata to woh "retired" ban kar rehta hai.
-- Aapka kaam: (1) kitaab aur package ka 7 din wala link naye team ko dena (Part 8.5), (2) unka staging address aur keys "Partner app" page par daalna, (3) shared tests pass hone ke baad switches on karna, (4) Publish karna.
+- **GitHub poora mat dena.** Usme aur uski history mein JEELIVE ke tests aur notes hain, jinme asli jeelive.ai accounts ke phone + PIN hain (aapka apna QA account bhi). Naye team ko **code pack** do: usme sirf teen features ka saaf code hai, har file ke saath TAKE / CHANGE, aur woh check kiya hua hai ki koi key, PIN ya phone number na ho.
+- Aapka kaam: (1) mission, kitaab, code pack aur package ke 7 din wale link naye team ko dena (Part 8.5), (2) unka staging address aur keys "Partner app" page par daalna, (3) shared tests pass hone ke baad switches on karna, (4) Publish karna.
 
 ### Who this book is for
 
@@ -18,16 +19,18 @@ It was written on {{TODAY}} by JEELIVE's app side. A large part of it is **copie
 
 | What | Where | What is in it |
 | --- | --- | --- |
+| The mission | `JEELIVE_Partner_App_Mission.pdf`, and `MISSION.md` | The work in short: what to build, what "done" means, where everything is, what to take from JEELIVE's code. Read it first |
 | This book | `{{BOOK}}.pdf`, and the same text in one plain file `BOOK.md` | How every screen works, every rule and number, the contracts, the NEET brief, the finish list. Appendices A–E: everything on screen and in the data, copied from the code |
 | Pictures | `shots/` in the book's ZIP | JEELIVE's screens at 390 × 844 (a normal phone) and 340 × 720 (a small phone), taken from JEELIVE's web preview with a guest and a TEST account |
 | Examples | `examples/` in the book's ZIP | JSON of real cards, a day of All India Rapid, every Rapid Fire table, the Rank files' index, the feed's and the sharing door's requests and answers, the Stories content file with 13 checked items |
 | Data package | `JEELIVE_Partner_Package.zip` | Every dataset as JSON and CSV, every Rank file, every picture, sound and font, with `manifest.json` and `SHA256SUMS` (Part 5.9). Built from the live data when the owner asks |
+| Code pack | `JEELIVE_Partner_Code.zip` | JEELIVE's own code for the three features, and nothing else: every file marked TAKE or CHANGE (`FILES.md`), and the seams to write yourself (`SEAMS.md`: sign-in, API client, analytics, the owner's sign-in) |
 | Live data feed | `/api/partner/v1/feed/…` on JEELIVE's server | The same data, kept up to date: versions, changes, signed messages (Part 5) |
 | Shared students | `/api/partner/v1/students/verify`, and the same door on the new app's server | One phone and PIN in both apps, at a student's first sign-in (Part 6) |
 
 The book and the package reach the new team by a **link that works for 7 days**, made by the owner on the "Partner app" page (Part 8.5). Nothing here is a password, a key or a student's data.
 
-**This book is not JEELIVE's code.** The new team writes its own app and server. Everything it must match is in this book or in the package. Paths, file names and route names of JEELIVE are given so that anything can be checked, not so that they are copied: the new app may name its own files freely.
+**JEELIVE's code comes as the code pack**: only the three features' code, at JEELIVE's paths. Take a file as it is where its `FILES.md` says TAKE; change it where it says CHANGE; write the seams of `SEAMS.md` yourself. The book stays the measure: whatever the new app is built from, it must match the book. Paths, file names and route names of JEELIVE are given so that anything can be checked; the new app may name its own files freely. If you also have JEELIVE's GitHub, take from it only the files in the code pack's `FILES.md` (the mission says why).
 
 ## 0.2 The rules for the new app
 

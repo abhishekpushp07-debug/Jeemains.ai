@@ -1678,3 +1678,4 @@ partner_app_phase1_10dec:
 - Book rebuilt with Stories (Part 9): 94 pages, 66,437 words; links check: package, book_pdf, book_md, book_zip 200 + revoked 404.
 - Full regression tests/regress_all.sh (390 + 340) running: /tmp/regress.log. Then backend restart (partner fixes) + partner group + legal tests rerun.
 - iteration_203 (independent retest, backend + book, no browser): 8/8 fixes confirmed; 1 minor (deliver lease counted from batch start) + book ZIP missing the Stories scripts. Fixed: lease from claim time (_now()), ZIP now has stories_example.py / stories_source.json / tex2svg.js next to examples/. Partner + tester break suites 43/43, lint 0. Book 94 pages, 66,560 words.
+- 10 Dec (d): mission PDF + code pack. partner_links_check 12/12 PASS (6 links + revoke), partner + break suites 43/43, lint 0, code pack secret scan clean (9 test phones, 6 env values: 0 hits). Owner page shows "Mission (PDF) link" and "Code pack (ZIP) link".

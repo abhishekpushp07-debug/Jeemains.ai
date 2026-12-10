@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JEELIVE.AI: Mission</title><link rel="stylesheet" href="book.css"><style>h1{break-before:auto}</style></head><body><h1>Mission: the new app</h1>
+<p><strong>For the new app's team, from JEELIVE.AI's owner, 10 Dec 2026.</strong> Read this first, then the book's Part 0.</p>
+<h2>The mission</h2>
+<p>Build the best app in India for JEE students to practise fast and to know where they stand. It has three features of JEELIVE.AI, made <strong>exactly</strong> as JEELIVE makes them, under your own name:</p>
+<ol>
+<li><strong>Rapid Fire</strong>, the Crimson Arena: 20-second cards alone, against practice rivals, friends and gangs, in knockout cups, and in one All India round a day. Anybody can play without signing in.</li>
+<li><strong>Rank</strong>: marks to rank, cut-offs, target marks, College World, College compare and Dream college, for JEE Main, JEE Advanced, WBJEE, BITSAT and COMEDK, from official 2026 data.</li>
+<li><strong>Stories</strong>: JEELIVE's Stories exactly (the rings, the full screen, tap, hold, swipe, the cube turn), with <strong>your own fixed content</strong>: the top 200 formulae and the top 200 concepts of Class 11 and of Class 12, every item checked by two teachers.</li>
+</ol>
+<p>The same screens, words, numbers, look, sounds and motion as JEELIVE. Your own name, logo, servers, keys, accounts and Rapid Fire world.</p>
+<h2>Done means</h2>
+<ul>
+<li>Every screen of the book's Part 1 works on a normal phone (390 × 844) and a small one (340 × 720), with nothing cut and nothing overlapping.</li>
+<li>Every text matches the book's Appendix A word for word; only the texts naming JEELIVE carry your name.</li>
+<li>The finish list of Part 8.1 and Stories' list of Part 9.8 are all ticked.</li>
+<li>Your server keeps JEELIVE's data current through the live feed (Part 5).</li>
+<li>Your sign-in door passes the shared tests with JEELIVE (Part 6.7), and JEELIVE's owner has switched the feed and the sharing on.</li>
+</ul>
+<h2>What you get, and where</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This mission</td>
+<td><code>JEELIVE_Partner_App_Mission.pdf</code>, and <code>MISSION.md</code></td>
+<td>The work, in short</td>
+</tr>
+<tr>
+<td>The book</td>
+<td><code>JEELIVE_Rank_RapidFire_Stories_Build_Guide.pdf</code>, or <code>BOOK.md</code> (the same text)</td>
+<td>How everything works, rule by rule and number by number</td>
+</tr>
+<tr>
+<td>Pictures and examples</td>
+<td>The book's ZIP: <code>shots/</code>, <code>examples/</code>, the Stories scripts</td>
+<td>JEELIVE's screens at both sizes, every request and answer, the Stories content file</td>
+</tr>
+<tr>
+<td>Data package</td>
+<td><code>JEELIVE_Partner_Package.zip</code></td>
+<td>Every card, Rank file, picture, sound and font, with checksums</td>
+</tr>
+<tr>
+<td>Code pack</td>
+<td><code>JEELIVE_Partner_Code.zip</code></td>
+<td>JEELIVE's own code for the three features, and nothing else</td>
+</tr>
+<tr>
+<td>Live data feed</td>
+<td>JEELIVE's server, <code>/api/partner/v1/feed/…</code>, with the key the owner gives you</td>
+<td>The same data, kept up to date (Part 5)</td>
+</tr>
+<tr>
+<td>Answers</td>
+<td>JEELIVE's owner</td>
+<td>He passes every question to JEELIVE's app side</td>
+</tr>
+</tbody>
+</table>
+<p>The owner sends each file by a link that works for 7 days. Ask him for a new link at any time.</p>
+<h2>Your work, in order</h2>
+<ol>
+<li>Read this, then the book's Part 0 and Part 1.</li>
+<li>Start your Expo (React Native) app and your FastAPI + MongoDB server. The code pack is written for exactly these. Another stack works too, as long as the result matches the book.</li>
+<li>Put in the code pack, then write its seams (<code>SEAMS.md</code>): your sign-in, your API client, your analytics (or none), your owner's sign-in.</li>
+<li>Load the data package into your database, then build the feed client of Part 5 so that it stays current.</li>
+<li>Rapid Fire (Part 2), then Rank (Part 3), then Stories (Part 9): the mechanism from the code pack, with your 800 checked items.</li>
+<li>Your look (Part 7): JEELIVE's colours, fonts, sounds and motion, with your name and logo.</li>
+<li>Your sign-in door (Part 6.3). Run the shared tests with JEELIVE (Part 6.7) on JEELIVE's preview and your staging, with TEST accounts only.</li>
+<li>Check every screen against the pictures at both sizes, then tick Part 8.1 and Part 9.8.</li>
+<li>Give the owner your message address, your door's address and your key. He switches the feed and the sharing on.</li>
+</ol>
+<h2>JEELIVE's code: take, change, leave</h2>
+<p><strong>Take the code pack, not the repo.</strong> It holds only the three features' code, at the same paths as in JEELIVE's app.</p>
+<ul>
+<li><strong>Take</strong> every file marked TAKE in <code>FILES.md</code>, as it is. That is the Rapid Fire, Rank and Stories screens and parts (<code>frontend/app/rapid/</code>, <code>app/(tabs)/rapid.tsx</code>, <code>app/(tabs)/rank.tsx</code>, <code>src/rapid/</code>, <code>src/rank/</code>, and the Stories mechanism in <code>src/stories/</code>), the shared pieces they use (theme, motion, sounds, buttons), their pictures and sounds, and the server modules for Rapid Fire and Rank, with Rank's official data.</li>
+<li><strong>Change</strong> every file marked CHANGE; <code>FILES.md</code> says what and why. Mostly: JEELIVE's own Stories content becomes your fixed content, the card bank fills from the feed, and the browser arena serves your own build.</li>
+<li><strong>Write your own</strong> for every seam in <code>SEAMS.md</code>. They are not in the pack: JEELIVE's sign-in and its jeelive.ai website connection, its API client, its analytics and its owner's sign-in. <code>SEAMS.md</code> lists exactly which names the pack uses from each.</li>
+<li><strong>Leave everything else of JEELIVE.</strong> That means the website connection, the CEO dashboard, contacts, account deletion, notifications and JEELIVE's Firebase file, JEELIVE's papers and mocks, Matched, Choice, Score 200, Mission, the NEET archive, and JEELIVE's side of the feed and of the sharing (you build the other side). It also means JEELIVE's tests and test reports, notes, plans and handoffs, marketing files, JEELIVE's name, logo and icons, and every <code>.env</code> file.</li>
+</ul>
+<p><strong>If you also have JEELIVE's GitHub:</strong> take from it only the files listed in the code pack's <code>FILES.md</code>. The repo and its history also hold JEELIVE's tests and notes, with the sign-in details of real jeelive.ai accounts. <strong>Never use a phone number, PIN, key or address you find there, and never sign in to jeelive.ai with one.</strong> For the shared tests, the owner gives you TEST accounts.</p>
+<h2>Never</h2>
+<ul>
+<li>A list or an export of students. A student comes over only at their own first sign-in (Part 6).</li>
+<li>A PIN stored in plain form, logged or shown.</li>
+<li>A key in the app, in a browser or in a log. Keys live only on your server.</li>
+<li>Deleting a card, a row or a file. Retire it instead (Part 5.4).</li>
+<li>JEELIVE's servers, databases, storage, Firebase, notification keys, name or logo inside your app.</li>
+<li>NEET Rank from anything but official data (Part 4).</li>
+<li>A sign-in before somebody can play Rapid Fire.</li>
+<li>A change to JEELIVE's code or repo. Both are read-only for you.</li>
+</ul>
+<h2>A short guide to the book</h2>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Look in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A screen and its route</td>
+<td>Part 1, Appendix C</td>
+</tr>
+<tr>
+<td>A word on screen</td>
+<td>Appendix A (word for word, Hinglish as it is)</td>
+</tr>
+<tr>
+<td>A number: a timer, a reward, a limit, a level</td>
+<td>Part 2, Appendix B</td>
+</tr>
+<tr>
+<td>A Rank rule or its data</td>
+<td>Part 3, Appendix D</td>
+</tr>
+<tr>
+<td>Colours, fonts, pictures, sounds, motion</td>
+<td>Part 7, Appendix E</td>
+</tr>
+<tr>
+<td>Stories: the mechanism and your content</td>
+<td>Part 9, and <code>examples/stories_examples.json</code></td>
+</tr>
+<tr>
+<td>Data updates</td>
+<td>Part 5</td>
+</tr>
+<tr>
+<td>One phone and PIN in both apps</td>
+<td>Part 6</td>
+</tr>
+<tr>
+<td>What "finished" means</td>
+<td>Part 8.1, Part 9.8</td>
+</tr>
+</tbody>
+</table>
+<p>If the book and JEELIVE's app ever disagree, the app is right: tell the owner. When something is not answered anywhere, ask; do not guess.</p></body></html>

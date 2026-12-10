@@ -34,7 +34,7 @@
 
 ## 8.4 The message for the new app's team
 
-> Welcome. Everything you need to rebuild Rank, Rapid Fire and Stories exactly is in the book (PDF, or `BOOK.md` with the same text) and the data package; both come by a link that works for 7 days. Start with Part 0. The rules that matter most: the same words (Appendix A) and numbers (Part 2), your own Rapid Fire world, keys only on your server, nothing deleted (retired instead), NEET Rank only from official data (Part 4).
+> Welcome. Start with the mission (`JEELIVE_Partner_App_Mission.pdf`, short). Everything you need to rebuild Rank, Rapid Fire and Stories exactly is in the book (PDF, or `BOOK.md` with the same text), the data package and the code pack (JEELIVE's own code for the three features, and nothing else); each comes by a link that works for 7 days. Then the book's Part 0. The rules that matter most: the same words (Appendix A) and numbers (Part 2), your own Rapid Fire world, keys only on your server, nothing deleted (retired instead), NEET Rank only from official data (Part 4).
 >
 > Stories keep our mechanism exactly, with your own fixed content: the top 200 formulae and concepts of Class 11 and Class 12, checked by two teachers each (Part 9; the content file's shape and 13 checked items are in `examples/stories_examples.json`).
 >
@@ -44,7 +44,7 @@
 
 ## 8.5 For JEELIVE's owner: the 7-day links
 
-On the "Partner app" page (`/api/owner/partner`): under "Build guide", the buttons "Book (PDF) link", "Book text (.md) link" and "Pictures + example data (ZIP) link"; under "Data package", "Build the package now" (a minute or two, from the live data at that moment), then "Make a 7-day download link". Each link works for **7 days** and is shown once; a new one can be made at any time. Send the links to the new team; they are not passwords, but anybody with a link can download until it ends.
+On the "Partner app" page (`/api/owner/partner`): under "Build guide", the buttons "Mission (PDF) link", "Book (PDF) link", "Book text (.md) link", "Pictures + example data (ZIP) link" and "Code pack (ZIP) link"; under "Data package", "Build the package now" (a minute or two, from the live data at that moment), then "Make a 7-day download link". Each link works for **7 days** and is shown once; a new one can be made at any time. Send the links to the new team; they are not passwords, but anybody with a link can download until it ends. Give them the code pack, **not JEELIVE's GitHub**: the repo and its history hold JEELIVE's tests and notes with the sign-in details of real accounts.
 
 ## 8.6 The privacy paragraph (both apps)
 

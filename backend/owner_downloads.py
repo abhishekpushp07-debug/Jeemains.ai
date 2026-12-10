@@ -31,6 +31,10 @@ PARTNER_BOOK_PDF_TYPE = "partner-book-pdf"
 PARTNER_BOOK_MD_TYPE = "partner-book-md"
 PARTNER_BOOK_ZIP_TYPE = "partner-book-zip"
 PARTNER_BOOK = "JEELIVE_Rank_RapidFire_Stories_Build_Guide"
+PARTNER_MISSION_TYPE = "partner-mission-pdf"
+PARTNER_CODE_TYPE = "partner-code-zip"
+PARTNER_MISSION = "JEELIVE_Partner_App_Mission"
+PARTNER_CODE = "JEELIVE_Partner_Code"
 BOOK = "JEELIVE_Student_Choice_and_Matched_Book"
 # .md goes out as plain bytes so a browser saves the file instead of opening it as a page.
 MEDIA_TYPES = {".pdf": "application/pdf", ".zip": "application/zip", ".md": "application/octet-stream"}
@@ -57,6 +61,8 @@ ARTIFACTS = {
     PARTNER_BOOK_PDF_TYPE: (ROOT / "handoff" / "partner_book" / f"{PARTNER_BOOK}.pdf", f"{PARTNER_BOOK}.pdf", 168),
     PARTNER_BOOK_MD_TYPE: (ROOT / "handoff" / "partner_book" / "BOOK.md", f"{PARTNER_BOOK}.md", 168),
     PARTNER_BOOK_ZIP_TYPE: (ROOT / "handoff" / f"{PARTNER_BOOK}.zip", f"{PARTNER_BOOK}.zip", 168),
+    PARTNER_MISSION_TYPE: (ROOT / "handoff" / "partner_book" / f"{PARTNER_MISSION}.pdf", f"{PARTNER_MISSION}.pdf", 168),
+    PARTNER_CODE_TYPE: (ROOT / "handoff" / f"{PARTNER_CODE}.zip", f"{PARTNER_CODE}.zip", 168),
 }
 DOWNLOAD_HEADERS = {"Cache-Control": "private, no-store", "Pragma": "no-cache",
                     "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff"}

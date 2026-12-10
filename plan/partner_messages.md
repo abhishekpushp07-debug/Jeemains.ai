@@ -13,7 +13,7 @@ The same text as the book's Part 8.3 and 8.4 (/app/handoff/partner_book/parts/80
 
 ## 8.4 The message for the new app's team
 
-> Welcome. Everything you need to rebuild Rank, Rapid Fire and Stories exactly is in the book (PDF, or `BOOK.md` with the same text) and the data package; both come by a link that works for 7 days. Start with Part 0. The rules that matter most: the same words (Appendix A) and numbers (Part 2), your own Rapid Fire world, keys only on your server, nothing deleted (retired instead), NEET Rank only from official data (Part 4).
+> Welcome. Start with the mission (`JEELIVE_Partner_App_Mission.pdf`, short). Everything you need to rebuild Rank, Rapid Fire and Stories exactly is in the book (PDF, or `BOOK.md` with the same text), the data package and the code pack (JEELIVE's own code for the three features, and nothing else); each comes by a link that works for 7 days. Then the book's Part 0. The rules that matter most: the same words (Appendix A) and numbers (Part 2), your own Rapid Fire world, keys only on your server, nothing deleted (retired instead), NEET Rank only from official data (Part 4).
 >
 > Stories keep our mechanism exactly, with your own fixed content: the top 200 formulae and concepts of Class 11 and Class 12, checked by two teachers each (Part 9; the content file's shape and 13 checked items are in `examples/stories_examples.json`).
 >

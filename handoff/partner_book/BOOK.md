@@ -14,7 +14,8 @@ How to rebuild JEELIVE's Rank and Rapid Fire in the new app, exactly: every scre
 - **Students ka sharing** (ek hi phone + PIN dono apps mein) bana hua hai par **dono taraf se band** hai, jab tak dono teams shared tests pass nahi kar letin. Feed bhi band hai. Dono aap "Partner app" page (`/api/owner/partner`) se on karenge.
 - Kisi student ka data kabhi bulk mein nahi jaata. Student sirf apne pehle sign-in par doosre app mein aata hai. PIN kabhi save, log ya dikhaya nahi jaata.
 - Database se kuch delete nahi hota: koi card hata to woh "retired" ban kar rehta hai.
-- Aapka kaam: (1) kitaab aur package ka 7 din wala link naye team ko dena (Part 8.5), (2) unka staging address aur keys "Partner app" page par daalna, (3) shared tests pass hone ke baad switches on karna, (4) Publish karna.
+- **GitHub poora mat dena.** Usme aur uski history mein JEELIVE ke tests aur notes hain, jinme asli jeelive.ai accounts ke phone + PIN hain (aapka apna QA account bhi). Naye team ko **code pack** do: usme sirf teen features ka saaf code hai, har file ke saath TAKE / CHANGE, aur woh check kiya hua hai ki koi key, PIN ya phone number na ho.
+- Aapka kaam: (1) mission, kitaab, code pack aur package ke 7 din wale link naye team ko dena (Part 8.5), (2) unka staging address aur keys "Partner app" page par daalna, (3) shared tests pass hone ke baad switches on karna, (4) Publish karna.
 
 ### Who this book is for
 
@@ -26,16 +27,18 @@ It was written on 10 Dec 2026 by JEELIVE's app side. A large part of it is **cop
 
 | What | Where | What is in it |
 | --- | --- | --- |
+| The mission | `JEELIVE_Partner_App_Mission.pdf`, and `MISSION.md` | The work in short: what to build, what "done" means, where everything is, what to take from JEELIVE's code. Read it first |
 | This book | `JEELIVE_Rank_RapidFire_Stories_Build_Guide.pdf`, and the same text in one plain file `BOOK.md` | How every screen works, every rule and number, the contracts, the NEET brief, the finish list. Appendices A–E: everything on screen and in the data, copied from the code |
 | Pictures | `shots/` in the book's ZIP | JEELIVE's screens at 390 × 844 (a normal phone) and 340 × 720 (a small phone), taken from JEELIVE's web preview with a guest and a TEST account |
 | Examples | `examples/` in the book's ZIP | JSON of real cards, a day of All India Rapid, every Rapid Fire table, the Rank files' index, the feed's and the sharing door's requests and answers, the Stories content file with 13 checked items |
 | Data package | `JEELIVE_Partner_Package.zip` | Every dataset as JSON and CSV, every Rank file, every picture, sound and font, with `manifest.json` and `SHA256SUMS` (Part 5.9). Built from the live data when the owner asks |
+| Code pack | `JEELIVE_Partner_Code.zip` | JEELIVE's own code for the three features, and nothing else: every file marked TAKE or CHANGE (`FILES.md`), and the seams to write yourself (`SEAMS.md`: sign-in, API client, analytics, the owner's sign-in) |
 | Live data feed | `/api/partner/v1/feed/…` on JEELIVE's server | The same data, kept up to date: versions, changes, signed messages (Part 5) |
 | Shared students | `/api/partner/v1/students/verify`, and the same door on the new app's server | One phone and PIN in both apps, at a student's first sign-in (Part 6) |
 
 The book and the package reach the new team by a **link that works for 7 days**, made by the owner on the "Partner app" page (Part 8.5). Nothing here is a password, a key or a student's data.
 
-**This book is not JEELIVE's code.** The new team writes its own app and server. Everything it must match is in this book or in the package. Paths, file names and route names of JEELIVE are given so that anything can be checked, not so that they are copied: the new app may name its own files freely.
+**JEELIVE's code comes as the code pack**: only the three features' code, at JEELIVE's paths. Take a file as it is where its `FILES.md` says TAKE; change it where it says CHANGE; write the seams of `SEAMS.md` yourself. The book stays the measure: whatever the new app is built from, it must match the book. Paths, file names and route names of JEELIVE are given so that anything can be checked; the new app may name its own files freely. If you also have JEELIVE's GitHub, take from it only the files in the code pack's `FILES.md` (the mission says why).
 
 ## 0.2 The rules for the new app
 
@@ -644,7 +647,7 @@ The ring's five colours, each story's world, lights and jewel, and every motion 
 
 ## 8.4 The message for the new app's team
 
-> Welcome. Everything you need to rebuild Rank, Rapid Fire and Stories exactly is in the book (PDF, or `BOOK.md` with the same text) and the data package; both come by a link that works for 7 days. Start with Part 0. The rules that matter most: the same words (Appendix A) and numbers (Part 2), your own Rapid Fire world, keys only on your server, nothing deleted (retired instead), NEET Rank only from official data (Part 4).
+> Welcome. Start with the mission (`JEELIVE_Partner_App_Mission.pdf`, short). Everything you need to rebuild Rank, Rapid Fire and Stories exactly is in the book (PDF, or `BOOK.md` with the same text), the data package and the code pack (JEELIVE's own code for the three features, and nothing else); each comes by a link that works for 7 days. Then the book's Part 0. The rules that matter most: the same words (Appendix A) and numbers (Part 2), your own Rapid Fire world, keys only on your server, nothing deleted (retired instead), NEET Rank only from official data (Part 4).
 >
 > Stories keep our mechanism exactly, with your own fixed content: the top 200 formulae and concepts of Class 11 and Class 12, checked by two teachers each (Part 9; the content file's shape and 13 checked items are in `examples/stories_examples.json`).
 >
@@ -654,7 +657,7 @@ The ring's five colours, each story's world, lights and jewel, and every motion 
 
 ## 8.5 For JEELIVE's owner: the 7-day links
 
-On the "Partner app" page (`/api/owner/partner`): under "Build guide", the buttons "Book (PDF) link", "Book text (.md) link" and "Pictures + example data (ZIP) link"; under "Data package", "Build the package now" (a minute or two, from the live data at that moment), then "Make a 7-day download link". Each link works for **7 days** and is shown once; a new one can be made at any time. Send the links to the new team; they are not passwords, but anybody with a link can download until it ends.
+On the "Partner app" page (`/api/owner/partner`): under "Build guide", the buttons "Mission (PDF) link", "Book (PDF) link", "Book text (.md) link", "Pictures + example data (ZIP) link" and "Code pack (ZIP) link"; under "Data package", "Build the package now" (a minute or two, from the live data at that moment), then "Make a 7-day download link". Each link works for **7 days** and is shown once; a new one can be made at any time. Send the links to the new team; they are not passwords, but anybody with a link can download until it ends. Give them the code pack, **not JEELIVE's GitHub**: the repo and its history hold JEELIVE's tests and notes with the sign-in details of real accounts.
 
 ## 8.6 The privacy paragraph (both apps)
 

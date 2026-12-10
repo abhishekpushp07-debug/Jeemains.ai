@@ -209,6 +209,7 @@ README = f"""# {TITLE} (v{VERSION}, {TODAY})
 For the team that builds the new app (Rank, Rapid Fire and Stories), and for JEELIVE's owner.
 Nothing in this ZIP is a password, a key or a student's data.
 
+- `{owner_downloads.PARTNER_MISSION}.pdf` and `MISSION.md`: the mission. Read it first.
 - `{NAME}.pdf`: the book, with the screens. Start with Part 0.
 - `BOOK.md`: the same text in one plain file.
 - `shots/`: JEELIVE's screens from its web preview, at 390 x 844 and (names ending `_340`) at 340 x 720, with a guest and a TEST account.
@@ -223,6 +224,26 @@ The data itself (every card, every Rank file, every picture, sound and font) is 
 
 
 STORIES_TOOLS = ("stories_example.py", "stories_source.json", "tex2svg.js")
+MISSION_MD = HERE / "MISSION.md"
+MISSION_PDF = HERE / f"{owner_downloads.PARTNER_MISSION}.pdf"
+MISSION_FOOT = ('<div style="width:100%;font-family:Figtree,Arial,sans-serif;font-size:8px;color:#8C8C96;padding:0 48px;display:flex;justify-content:space-between">'
+                f'<span>JEELIVE.AI &middot; Mission: the new app &middot; {TODAY}</span>'
+                '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
+
+
+async def mission_pdf(browser):
+    """The mission (MISSION.md) as its own short PDF, in the book's look; the first heading does not start a new page."""
+    page_html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JEELIVE.AI: Mission</title>'
+                 '<link rel="stylesheet" href="book.css"><style>h1{break-before:auto}</style></head><body>'
+                 + markdown.markdown(MISSION_MD.read_text(), extensions=["tables", "sane_lists"]) + "</body></html>")
+    (HERE / "mission.html").write_text(page_html)
+    page = await browser.new_page(viewport={"width": 794, "height": 1123})
+    await page.emulate_media(media="print")
+    await page.goto((HERE / "mission.html").as_uri(), wait_until="load")
+    await page.evaluate("document.fonts.ready")
+    await page.pdf(path=str(MISSION_PDF), width="210mm", height="297mm", print_background=True, display_header_footer=True,
+                   header_template="<span></span>", footer_template=MISSION_FOOT, margin={"top": "12mm", "bottom": "14mm", "left": "0", "right": "0"})
+    await page.close()
 
 
 async def build():
@@ -246,9 +267,12 @@ async def build():
         assert not broken and not dead, (broken, dead[:5])
         await page.pdf(path=str(PDF), width="210mm", height="297mm", print_background=True, display_header_footer=True,
                        header_template="<span></span>", footer_template=FOOT, margin={"top": "12mm", "bottom": "14mm", "left": "0", "right": "0"})
+        await mission_pdf(browser)
         await browser.close()
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(f"{NAME}/README.md", README)
+        z.write(MISSION_PDF, f"{NAME}/{MISSION_PDF.name}")
+        z.write(MISSION_MD, f"{NAME}/MISSION.md")
         z.write(PDF, f"{NAME}/{PDF.name}")
         z.write(MD, f"{NAME}/BOOK.md")
         for folder in ("examples", "shots"):

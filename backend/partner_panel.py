@@ -21,12 +21,14 @@ from pydantic import BaseModel, ConfigDict, Field
 import partner_feed as pf
 import partner_package
 import partner_share
-from owner_downloads import ARTIFACTS, PARTNER_BOOK_MD_TYPE, PARTNER_BOOK_PDF_TYPE, PARTNER_BOOK_ZIP_TYPE, PARTNER_PACKAGE_TYPE
+from owner_downloads import (ARTIFACTS, PARTNER_BOOK_MD_TYPE, PARTNER_BOOK_PDF_TYPE, PARTNER_BOOK_ZIP_TYPE, PARTNER_CODE_TYPE,
+                             PARTNER_MISSION_TYPE, PARTNER_PACKAGE_TYPE)
 from owner_panel import NO_STORE, owner_session
 
 BEHIND = 3600  # seconds: the partner is "behind" once a version they have not applied is older than this
 KEY_OVERLAP = 24 * 3600  # an old partner key keeps working this long after a new one is made, so their server can switch
-LINKS = {"package": PARTNER_PACKAGE_TYPE, "book_pdf": PARTNER_BOOK_PDF_TYPE, "book_md": PARTNER_BOOK_MD_TYPE, "book_zip": PARTNER_BOOK_ZIP_TYPE}
+LINKS = {"package": PARTNER_PACKAGE_TYPE, "mission_pdf": PARTNER_MISSION_TYPE, "book_pdf": PARTNER_BOOK_PDF_TYPE, "book_md": PARTNER_BOOK_MD_TYPE,
+         "book_zip": PARTNER_BOOK_ZIP_TYPE, "code_zip": PARTNER_CODE_TYPE}
 
 
 class FeedSettings(BaseModel):
@@ -293,7 +295,7 @@ $("feed-keys").textContent="Partner key: "+(f.key_set?"made "+when(f.key_made_at
 $("datasets").replaceChildren(...b.datasets.map(d=>{const s=STATE[d.state];return el("tr",{"data-testid":"partner-dataset-"+d.dataset},el("td",{},el("b",{text:d.dataset}),el("div",{class:"muted",text:d.about})),el("td",{class:"num",text:Number(d.items).toLocaleString()}),el("td",{class:"num",text:"v"+d.version}),el("td",{class:"num",text:d.applied?"v"+d.applied:"—"}),el("td",{class:s[0],text:s[1]}),el("td",{class:"muted",text:d.message?("v"+d.message.version+": "+MSG[d.message.state]+(d.message.last?" ("+d.message.last+")":"")):"—"}))}));
 const p=b.package;$("pkg").textContent=p.state==="never"?"Not built yet.":p.state==="building"?"Building… (a minute or two)":p.state==="failed"?"The last build failed: "+(p.error||""):"Built "+when(p.built_at)+" · "+(p.bytes/1e6).toFixed(1)+" MB · "+p.files+" files · checksum "+String(p.sha256).slice(0,12)+"…";
 $("pkg-link").disabled=p.state!=="ready";$("build").disabled=p.state==="building";
-$("book").replaceChildren(...[["book_pdf","Book (PDF) link"],["book_md","Book text (.md) link"],["book_zip","Pictures + example data (ZIP) link"]].map(([k,t])=>{const x=el("button",{class:"ghost","data-testid":"partner-link-"+k,text:b.book[k]?t:t+" (not made yet)"});x.disabled=!b.book[k];x.addEventListener("click",()=>link(k,"book-shown"));return x}));
+$("book").replaceChildren(...[["mission_pdf","Mission (PDF) link"],["book_pdf","Book (PDF) link"],["book_md","Book text (.md) link"],["book_zip","Pictures + example data (ZIP) link"],["code_zip","Code pack (ZIP) link"]].map(([k,t])=>{const x=el("button",{class:"ghost","data-testid":"partner-link-"+k,text:b.book[k]?t:t+" (not made yet)"});x.disabled=!b.book[k];x.addEventListener("click",()=>link(k,"book-shown"));return x}));
 const sh=b.share;$("share-state").replaceChildren(el("span",{text:"Their app asks JEELIVE: "}),el("b",{class:sh.inbound_on?"g":"a",text:sh.inbound_on?"On":"Off"}),el("span",{text:" · JEELIVE asks their app: "}),el("b",{class:sh.outbound_on?"g":"a",text:sh.outbound_on?"On":"Off"}),el("div",{class:"muted",text:"Our sharing key: "+(sh.inbound_key_set?"made "+when(sh.inbound_key_made_at):"not made yet")+" · Their key: "+(sh.outbound_key_set?"saved":"not saved")}));
 $("share-in").textContent=sh.inbound_on?"Stop: their app asking JEELIVE":"Start: their app asking JEELIVE";$("share-out").textContent=sh.outbound_on?"Stop: JEELIVE asking their app":"Start: JEELIVE asking their app";
 if(document.activeElement!==$("out-url"))$("out-url").value=sh.outbound_url||"";
