@@ -16,7 +16,7 @@ from owner_panel import NO_STORE, owner_session
 
 GROUPS = (("answers", "Rapid Fire answers"), ("rapid_fire", "Rapid Fire (everything else)"), ("sign_in", "Sign-in"),
           ("website", "Tests and results (website calls)"), ("all", "Whole app"))
-JOBS = {"cup_night_tick": ("Cup Night clock", 3), "card_sync": ("Question bank check", 60), "sweep": ("Closing old matches", 330),
+JOBS = {"cup_night_tick": ("Cup Night clock", 3), "card_sync": ("Question bank check", 60), "sweep": ("Closing old matches", 330), "partner_feed": ("Partner app data feed", 30),
         "database_setup": ("Database setup (each release)", None), "warm_up": ("Warm-up after start", None)}
 STATE_RANK = {"closed": 0, "half": 1, "open": 2}
 

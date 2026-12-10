@@ -13,6 +13,7 @@ from fastapi.responses import Response
 
 import account_deletion
 import login_guard
+import partner_share
 import review_accounts
 import student_numbers
 from client_ip import client_ip
@@ -172,6 +173,9 @@ async def forward_jeelive(path: str, request: Request, x_jl_sid: str):
         return Response(json.dumps({"data": None, "error": {"code": "upstream_unreachable",
                         "message": "Connection interrupted. Your last saved work is safe. Please try again."},
                         "meta": {"api_version": "1"}}), status_code=503, media_type="application/json", headers={'Cache-Control': 'no-store', 'Vary': 'X-JL-Sid'})
+    if path == login_guard.SIGN_IN and request.method == "POST" and r.status_code == 401:
+        # A partner app student new to JEELIVE (partner_share.py; switched off until both sides pass the shared tests).
+        r = await partner_share.join(db, http, body, headers) or r
     if guard:
         await login_guard.record(db, guard, r.status_code)
     sets, gone = cookie_changes(cookies, r.headers)

@@ -26,6 +26,11 @@ SHUFFLE_TYPE = "random-sawaal-handoff-md"
 SHIFT_NOTE_TYPE = "jan-attempt-note-md"
 HIGH_CHANCE_TYPE = "high-chance-handoff-md"
 RAPID_LOOK_TYPE = "rapid-fire-look-zip"
+PARTNER_PACKAGE_TYPE = "partner-data-package-zip"
+PARTNER_BOOK_PDF_TYPE = "partner-book-pdf"
+PARTNER_BOOK_MD_TYPE = "partner-book-md"
+PARTNER_BOOK_ZIP_TYPE = "partner-book-zip"
+PARTNER_BOOK = "JEELIVE_Rank_RapidFire_Stories_Build_Guide"
 BOOK = "JEELIVE_Student_Choice_and_Matched_Book"
 # .md goes out as plain bytes so a browser saves the file instead of opening it as a page.
 MEDIA_TYPES = {".pdf": "application/pdf", ".zip": "application/zip", ".md": "application/octet-stream"}
@@ -46,6 +51,12 @@ ARTIFACTS = {
     HIGH_CHANCE_TYPE: (ROOT / "handoff" / "website_work" / "JEELIVE_High_Chance_Handoff.md", "JEELIVE_High_Chance_Handoff.md", 168),
     # Rapid Fire's look for the website (guide + screenshots + the app's own pictures), from handoff/website_work/rapid_fire_look/.
     RAPID_LOOK_TYPE: (ROOT / "handoff" / "website_work" / "JEELIVE_RapidFire_Look.zip", "JEELIVE_RapidFire_Look.zip", 168),
+    # The partner app (plan.md): the data package is built on the server from the live data (partner_package.py; each
+    # rebuild needs a new link), the build guide is made in the workspace (handoff/partner_book/).
+    PARTNER_PACKAGE_TYPE: (ROOT / "backend" / "partner_out" / "JEELIVE_Partner_Package.zip", "JEELIVE_Partner_Package.zip", 168),
+    PARTNER_BOOK_PDF_TYPE: (ROOT / "handoff" / "partner_book" / f"{PARTNER_BOOK}.pdf", f"{PARTNER_BOOK}.pdf", 168),
+    PARTNER_BOOK_MD_TYPE: (ROOT / "handoff" / "partner_book" / "BOOK.md", f"{PARTNER_BOOK}.md", 168),
+    PARTNER_BOOK_ZIP_TYPE: (ROOT / "handoff" / f"{PARTNER_BOOK}.zip", f"{PARTNER_BOOK}.zip", 168),
 }
 DOWNLOAD_HEADERS = {"Cache-Control": "private, no-store", "Pragma": "no-cache",
                     "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff"}

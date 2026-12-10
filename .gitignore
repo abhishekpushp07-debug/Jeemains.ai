@@ -86,3 +86,8 @@ credentials.json
 .env
 .env.*
 *.env
+
+# Partner app data package: built on the server from live data (partner_package.py)
+backend/partner_out/
+# The partner book ZIP goes out with Publish (the owner hands it over by a 7-day link from production)
+!handoff/JEELIVE_Rank_RapidFire_Stories_Build_Guide.zip

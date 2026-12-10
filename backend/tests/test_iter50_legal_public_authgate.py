@@ -82,7 +82,7 @@ def test_iter50_legal_information_json_shape(api_client: requests.Session):
     response = api_client.get(f"{BASE_URL}/api/legal/information", timeout=20)
     assert response.status_code == 200
     payload = response.json()
-    assert payload.get("version") == "2026-12-08"  # 8 Dec 2026: Contacts ("Dost dhundo") section added (contacts.py)
+    assert payload.get("version") == "2026-12-10"  # 8 Dec: Contacts ("Dost dhundo"); 10 Dec: shared sign-in with the partner app
     assert payload.get("supportEmail") == "Abhishek@billpe.com"
     assert isinstance(payload.get("sections"), list) and len(payload["sections"]) == 9
     deletion = payload.get("deletion") or {}

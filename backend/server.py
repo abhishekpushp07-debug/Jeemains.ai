@@ -53,6 +53,9 @@ import rf_numbers
 import contacts
 import contacts_ceo
 import ceo_rf_v2
+import partner_feed
+import partner_panel
+import partner_share
 from arena_web import router as arena_web_router
 from branding import router as branding_router
 from cors_config import allowed_origins
@@ -151,6 +154,9 @@ api.include_router(stories.make_router(db))  # Home's Stories row: /api/app/stor
 api.include_router(rf_numbers.make_router(db))  # Rapid Fire guests and players: owner page /api/owner/rapid + CEO /api/ceo/rapid/guests
 api.include_router(contacts_ceo.make_router(db))  # "Dost dhundo" for the CEO dashboard: GET /api/ceo/contacts (CEO bearer token)
 api.include_router(ceo_rf_v2.make_router(db))  # CEO data pipeline: GET /api/ceo/v2/rapid-fire/summary + /compare (CEO bearer token)
+api.include_router(partner_panel.make_router(db))  # the owner's "Partner app" page: /api/owner/partner
+api.include_router(partner_share.make_router(db, jl_proxy.client))  # shared students: /api/partner/v1/students/verify (off until switched on)
+api.include_router(partner_feed.make_router(db))  # the partner app's live data feed: /api/partner/v1/feed/* (partner key; off until switched on)
 api.include_router(push_panel.make_router(db))  # notifications: the owner's page /api/owner/notify
 api.include_router(preview_shots.make_router())  # the owner's preview only: screenshots for the website (/api/preview/shots)
 app.include_router(api)
@@ -189,6 +195,9 @@ async def startup():
     asyncio.create_task(matched.watch_series(db, jl_proxy.client))
     asyncio.create_task(matched.watch_site(db, jl_proxy.client))
     asyncio.create_task(shift_papers.watch_site(db, jl_proxy.client))
+    await partner_feed.ensure_indexes(db)
+    await partner_share.ensure_indexes(db)
+    asyncio.create_task(partner_feed.loop(db))  # scans + signed messages only while the owner has the feed on
     asyncio.create_task(warm_up())
 
 

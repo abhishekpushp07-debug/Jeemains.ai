@@ -1995,3 +1995,30 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - Iteration 199 (independent Stories QA) fixes: squeezed story card on web after the first story (rise animation only on the story in front); browser Back after a story's Rank/Rapid Fire button returns Home (web: close then open the tab); unknown /stories/<id> -> Home; picture 304 also for weak/list ETags; gold pill "IT'S TODAY" on exam day, none after.
 - Iteration 200 (full-platform audit) fixes: web fit for one-line texts asking adjustsFontSizeToFit (ui.tsx T → WebFit; Friend Code readable at 340); Home 2x2 descriptions shrink to fit; arena top name readable at 340; My Tests Compare only offers the same paper/version after the first pick. No crashes / dead buttons found; backend smoke 15/15.
 - 10 Dec final gate: full regression 139/139 at 390x844 + 340x720 (+884 foldable checks).
+
+## 10 Dec 2026 (b) — Partner app, Phase 1 (plan/plan.md; preview only, NOT published)
+- New app = only Rank + Rapid Fire, same screens/words/numbers, own brand and own Rapid Fire world. JEELIVE side built, everything partner-facing OFF until the owner switches it on.
+- Live data feed (backend/partner_feed.py): GET /api/partner/v1/feed/versions | {dataset}/changes | {dataset}/file | log; POST applied | failed. Contract jeelive.partner.feed.v1.
+  Datasets rf_cards, rf_chapters, rf_daily, rf_rules, rank_tables, assets (173 files incl. website-2026-10-26 fonts/tokens). Scan every 4 min (lease), version +1 per change,
+  nothing deleted (retired), signed data.changed messages (X-JEELIVE-Signature t=,v1= HMAC-SHA256) retried 1/2/5/10/30 min then hourly up to 24 h; 503 while writing, 409 when a paged version moved on.
+- Data package (backend/partner_package.py): JEELIVE_Partner_Package.zip in backend/partner_out (git-ignored, built on the server), manifest.json + SHA256SUMS + JSON/CSV + Rank files + assets.
+- Owner page /api/owner/partner (backend/partner_panel.py, owner cookie): datasets JEELIVE vs applied, behind > 1 h warning, Send now, feed switch, partner key (old works 24 h), signing secret,
+  package build, 7-day links (book PDF / .md / ZIP, package), shared-students switches + their address/key + our sharing key + daily counts.
+- Shared students (backend/partner_share.py + one hook in jl_proxy after a sign-in 401): in = POST /api/partner/v1/students/verify (Bearer, X-Request-Id once, timestamp ±2 min,
+  website checks the PIN with a throwaway session); out = only when the website says the number has no account (GET app-relay/phone-status: website team's step), then partner yes ->
+  website signup with X-JL-Channel partner + display name. 5 wrong in 15 min -> 429 (also counts in login_fails). PIN never stored/logged. Both directions OFF.
+  Nothing deleted: wrong tries marked cleared, no expiry indexes (two TTL indexes removed from the preview DB while both collections were empty).
+- Privacy policy version 2026-12-10: shared sign-in paragraph in "Account and sign-in".
+- Book: /app/handoff/partner_book (inventory.py from code + live data, take_shots.py guest + TEST A at 390 and 340, parts/, build_book.py checks every quoted number against the code)
+  -> JEELIVE_Rank_and_RapidFire_Build_Guide.pdf (82 pages) + BOOK.md + /app/handoff/JEELIVE_Rank_and_RapidFire_Build_Guide.zip (gitignore exception so it ships). NEET Rank brief = Part 4.
+- Checks: backend tests partner feed 5 + panel 5 + share 3; tests/partner_package_check.py 15/15; tests/partner_links_check.py 8/8 (links made, downloaded, revoked).
+- Owner-only next: send the 7-day links; put in the new team's addresses/keys; shared tests (book Part 6.7); switch on; Publish.
+
+## 10 Dec 2026 (c) — Partner book now has Stories (owner request; preview only, not published)
+- Owner: the new app gets a third feature, Stories, with JEELIVE's mechanism exactly but FIXED content (top 200 formulae / concepts of Class 11 / 12; subject-wise possible). JEELIVE's own Stories are unchanged.
+- Book Part 9 (handoff/partner_book/parts/90_stories.md) + examples/stories_examples.json (row answer, 16 story definitions in two layouts, 13 checked items, 7 MathJax SVGs, checksums). Files renamed JEELIVE_Rank_RapidFire_Stories_Build_Guide.{pdf,zip}; owner_downloads PARTNER_BOOK updated; 4 owner 7-day links pass + revoke 404.
+- Privacy account paragraph says "an app with Rank, Rapid Fire and Stories" (same unpublished version 2026-12-10). plan/partner_messages.md copied from book 8.3/8.4.
+- Fixes after independent review iteration_202: partner_feed stale `scanning` flag cleared on a no-change scan; requeue() under the dataset lock; queue() never replaces a newer pending message; deliver() claims each message (no double send); partner_share paused_for counts earlier places in one query (8 wrong at once -> exactly 5 counted, rest 429 retry 10 s). Partner tests 32/32.
+- iteration_203: deliver() lease counted from the moment each message is taken; book ZIP carries the Stories example scripts. 43/43 partner + break tests.
+- Full regression 10 Dec (c): tests/regress_all.sh 140 groups (390 + 340), 0 failed. Backend restarted with all partner fixes; feed off -> 503; partner + break + secret-scan suites pass. iter50 native_launch still 503 (same known cause: old job's object storage unreadable since 27 Nov; excluded in the runner, not caused by this work).
+- Not done (Phase 2, owner/teams): new app's keys and addresses, the shared tests of Part 6.7, the website's two items (8.3), owner Publish. Both sharing directions and the feed stay OFF.

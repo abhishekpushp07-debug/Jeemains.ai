@@ -15,6 +15,7 @@ run() {  # name, command...   (the full output of each suite: /tmp/regress_logs/
   echo "SUITE $name exit=$code :: $line"
 }
 run "node solution_state" node tests/solution_state_check.js
+run "backend partner app (feed + panel + shared students, 10 Dec)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_partner_feed.py backend/tests/test_partner_panel.py backend/tests/test_partner_share.py
 run "node ready_clock" node tests/ready_clock_check.js
 run "node my_tests_kinds" node tests/my_tests_kinds_check.js
 run "backend matched+tags+namune+shots" python3 -m pytest -q backend/tests/test_matched.py backend/tests/test_matched_pipeline_ready.py backend/tests/test_matched_sync.py backend/tests/test_matched_whole_bank.py backend/tests/test_matched_v7.py backend/tests/test_question_tags.py backend/tests/test_question_tags_t1_extra.py backend/tests/test_website_namune.py backend/tests/test_preview_shots.py backend/tests/test_t1_phase1_edges.py

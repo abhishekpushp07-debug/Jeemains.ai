@@ -1,223 +1,293 @@
-# JEELIVE.AI app: the CEO data pipeline, app side (plan, 10 Dec 2026)
+# A new app with Rank, Rapid Fire and Stories: the complete build guide, the live data feed and shared students (plan, 10 Dec 2026; Stories added the same day)
 
-The app's server becomes a trusted source for the owner's CEO dashboard on two things: Rapid Fire numbers and the friend contacts students chose to share. Both follow the rulebook all three projects share (`jeelive.ceo.execution.v1`), so every game, player and contact is counted once.
-The Android app is also checked against the website on AITS, regular mocks, sign-up and the Analysis PDF, so the website, the app and the dashboard always show the same facts.
+A complete, picture-by-picture guide lets another team build a new app, under its own name and logo, with exactly JEELIVE.AI's Rank and Rapid Fire: the same screens, rules, words, icons, sounds and data, NEET included.
+JEELIVE keeps that app's data up to date through a live feed, and the two apps share students: a student of either app signs in to the other with the same phone and PIN, with no sign-up form.
+
+(The CEO pipeline plan that was here before is done. It is kept in `/app/plan/plan_ceo_pipeline_10dec.md`.)
 
 ## Who it's for
-- **Owner / CEO:** reads the dashboard every morning and decides from it.
-- **CEO dashboard team:** a separate project. Its server reads:
-  - Rapid Fire and friend contacts from the app's server
-  - everything academic from the website
-- **Website team:** owns accounts, AITS, mocks, ranks and the Analysis PDF, and builds its own data provider.
-- **Students:** nothing changes for them. They see the same AITS card, the same tests, the same Download button and the same "Dost dhundo".
+- **The new app's team:** builds the app from the guide without guessing, loads the data and connects to the feed and to student sharing.
+- **Owner:**
+  - approves the plan and hands the package and the keys to the team
+  - keeps updating data in JEELIVE only, as today
+  - sees on JEELIVE's owner page that the new app has received each update
+- **Students of either app:** one phone and PIN works in both apps.
+- **JEELIVE students:** nothing changes on their screens.
 
 ## Core features and experience
 
-### 1. Rapid Fire numbers that are right
-**What is wrong today:**
-- The current daily numbers are built from reward payments.
-- All India Rapid pays every player of a day under one shared label, so many students' runs on one day collapse into "one game".
-- Players are only counted per day, so a week's players cannot be found by adding days.
+### 1. The guide: one book, nothing left out
+**Form:**
+- a PDF with pictures
+- the same text as one Markdown file, for pasting into the new project's chat
+- a folder of all pictures
+- a folder of example data
 
-**What comes instead:** one read-only summary, built exactly in the shape the dashboard asked for:
-- **Request:** `GET /api/ceo/v2/rapid-fire/summary?from=YYYY-MM-DD&to=YYYY-MM-DD`
-  - The dates are IST, and both days are included.
-  - It uses the same CEO bearer key as today.
-  - Answers are never stored by browsers or caches.
-- **Answer:**
-  - `contract_version` = `jeelive.ceo.execution.v1`
-  - `source` = `jlive_app`
-  - `generated_at_utc`, `data_as_of_utc` and `coverage_start`
-  - `evidence_state`: live, stale, partial or unavailable
-  - `data`, which holds:
-    - `from` and `to`
-    - `unique_signed_in_players` and `completed_games`
-    - `unique_guest_identities` (null when not known)
-    - `by_day`: a list of rows with `date`, `players` and `games`
-    - `by_mode`: `solo`, `duel` and `daily`
-- **The three modes add up** to the total games:
-  - `solo` covers online and offline sprints.
-  - `duel` covers every match with two or more sides: friend duel, quick match, practice vs bot, cup and gang.
-  - `daily` is All India Rapid.
-- **Extra detail:** a finer split by mode, and guest identities per day, are added alongside. Nothing the dashboard asked for is renamed or left out.
+The style is that of the earlier JEELIVE books: plain, exact, with a picture beside every description. Every sentence a student reads is written exactly as in the app, in Hinglish.
 
-**Counting rules (the shared rulebook):**
-| Mode | Counts as one game | Counts as people |
-|---|---|---|
-| Solo sprint, offline sprint | Each finished sprint. An offline sprint counts once the server accepts it, and an upload repeated never counts twice | The student who played |
-| Friend duel, quick match, practice vs bot, cup round, gang | Each finished match once, however many played and from whichever surface | Each real student in it; bots never |
-| All India Rapid | One completed run per player, per exam, per day | The student who played |
-| Guest games | The finished game counts | Never a person. Counted only as a "guest identity" |
+**Part 0, read this first:**
+- what the app is and who does what
+- the things nobody may get wrong
+- the words used in the book
+- how the owner will check their app
 
-More rules:
-- **Forfeits (owner's choice):** a game counts if the server finished it with a final result, even if someone left. These never count:
-  - games nobody finished
-  - lobbies
-  - watched rounds
-  - rewards on their own
-- **People in a range:** the distinct signed-in accounts across the whole range, never a sum of days.
-  - Android plus the browser arena is still one person.
-  - A duel between the arena and the app is one game.
-- **Left out of people:** practice bots, TEST accounts, staff and owner accounts.
-- **Deleted accounts:** their past games stay counted, and they stay one anonymous person. No name or number is shown.
-- **Days:** IST midnight to IST midnight.
+**Part 1, Rapid Fire, every screen and every rule:**
+- **The arena:**
+  - the tabs: Lobby, Gang, Store and Trophies
+  - the top strip with profile, level, diamonds and coins
+  - the daily popup
+  - settings and sounds
+- **Ways to play:**
+  - Solo sprint, including the offline sprint
+  - Weak sprint
+  - Practice vs bot
+  - Quick match and friend duel, with friend codes and challenges
+  - rooms and watching a match
+  - Cups and Cup Night
+  - Gangs and squads
+  - All India Rapid, the daily run, with its Misfires
+- **Progress and rewards:**
+  - XP and levels
+  - coins and diamonds, and the Diamond Vault
+  - the streak gem
+  - the Store, its items and prices
+  - leagues, the Champions wall and the crown celebration
+  - the cheer squad
+  - share cards
+  - the night reminder
+- **Other:**
+  - guest play
+  - the browser version of Rapid Fire
+  - player profiles, avatars and frames
+- **For every screen:**
+  - the layout, colours, fonts and sizes
+  - motion, sounds and phone vibration
+  - every message
+  - the empty, loading, waiting, error, win, lose and result states
+- **For every rule:**
+  - scores and timers
+  - fair matching
+  - bots, which never count as people
+  - what the server checks so nobody can cheat
+- **Slow phones:** the "Smooth Mode" steps, which drop the gloss first, then the motion, then the cheer effects.
 
-**How much to trust each answer:**
-- Days before the server kept finished-game records are outside `coverage_start` and show "unavailable", never 0.
-- A source that cannot be read gives "partial" or "unavailable", never a silent 0.
-- A saved copy that is a little old is labelled "stale".
+**Part 2, Rank, every tool for JEE Main, BITSAT and COMEDK:**
+- **The tools:**
+  - Rank World (marks to rank)
+  - College World (college chances)
+  - Cut off and Cut off lists
+  - Target marks
+  - Percentile chart
+  - Compare colleges
+  - Rounds
+  - Seat list
+  - Shortlist
+  - college search, college sheet and branches
+- **Around the tools:**
+  - the "Meri details" bar
+  - the PDF downloads and share cards
+- **For every number:** how it is worked out, the tables it comes from, and how it is rounded.
+- **For every screen:** the same detail as in Rapid Fire.
 
-**Safe roll-out:**
-- The current Rapid Fire numbers stay exactly as they are, side by side, until the dashboard has checked the new ones.
-- A day-by-day comparison report shows where old and new differ and why.
-- The new summary can be switched off on the server without a new app build.
-- Reading the numbers never slows a game.
+**Part 3, NEET Rank brief (JEELIVE has not built it; their team builds it to the same level):**
+- **The tools mapped from JEE to NEET:**
+  - NEET Rank World (marks or percentile to All India Rank)
+  - NEET College World (MBBS and BDS chances in the All India Quota, the state quotas and the central institutes)
+  - cut offs by round, category and quota
+  - target marks, compare, PDFs and share cards
+- **Same look:** the same metal and jewel cards.
+- **The data they must collect themselves:** from official sources, which are NTA for results and MCC and the state counselling bodies for seats and allotments. Every table they need is spelled out field by field.
+- **A finish list** to check it against.
 
-### 2. Friend contacts for the dashboard
-**Where the data is:**
-- The contacts students share through "Dost dhundo" are kept on the **app's server**, not the website.
-- That is why the website's own feed shows 0.
-- The app's server already gives the dashboard their totals, daily rows and the numbers most students have (`GET /api/ceo/contacts`).
+**Part 4, every dataset:** each field, its meaning and an example.
 
-**New: the full list of shared contacts for the owner,** newest first, page by page, under the same bearer key. The fields use the names the dashboard asked for:
-- `phone`: the shared number, in full
-- `shared_at`
-- `shared_by`: the student who shared it, by account id, plus that student's name
-- `already_student`
-- `name`: the JEELIVE student's name only when the number already belongs to a student. Otherwise it is empty. The name a student saved in their phone is never given out, as the published privacy policy promises.
+**Part 5, the contracts:** the exact requests, answers, errors, retries and keys for:
+- the live data feed (section 3)
+- student sharing (section 4)
 
-**What is in the list:**
-- Only contacts students chose to share, after the "Dost dhundo" explanation and their own yes.
-- Nothing is read quietly or in the background.
-- A student who taps "Contacts band karo", or deletes their account, drops out of the list at once.
+**Part 6, every asset:** each icon, avatar, frame, gem, crown, badge, picture, sound and font, with its name, size and where it is used. The files themselves are in the package.
 
-### 3. AITS, regular mocks and the Analysis PDF agree with the website
-- **Same records:** the app's AITS card is traced to the website's exact series, day, paper and attempt, through:
-  - start
-  - answer saving
-  - submit
-  - result
-  - rank
-  - PDF
+**Part 7, the finish list:**
+- a screen-by-screen check against the pictures, on a normal phone (390 wide) and a small phone (340 wide)
+- how the owner reviews their builds
 
-  An attempt started on the website and finished in the app stays one attempt.
-- **Same PDF:**
-  - The app keeps downloading the website's own Analysis PDF for that attempt, byte for byte.
-  - The proof is the same SHA-256 fingerprint from the website and from the app for the same TEST attempt.
-  - The app never builds a PDF itself and never swaps in the Solutions PDF.
-  - Any report details the website sends (report id, version, fingerprint) pass through untouched.
-- **Never a second attempt:**
-  - If a submit's answer is lost on the way back, the retry re-sends the same submission and gets the same receipt.
-  - Drafts, offline copies and screen visits never become attempts or numbers.
-  - This is checked as it works today and changed only if a real gap is found.
-- **Same student messages:** a pending report, an expired link and an expired sign-in keep the existing student messages.
+**The pictures:**
+- every Rapid Fire and Rank screen and each of its states, at phone size
+- a small-phone picture wherever the layout changes
+- taken on JEELIVE's preview with TEST and guest accounts
 
-### 4. Sign-ups and "which surface" labels
-- **Sign-up:** stays one account, made by the website.
-- **Today's gap:** 148 of 176 sign-ups reach the dashboard as channel "other".
-- **The fix on the app's side:**
-  - The app's server adds a trusted surface label to every sign-up, test start and submit it passes to the website: `android`, `ios` or `web`.
-  - The website can then store sign-up channel "app" for sign-ups made in the app.
-  - Older records stay "unknown".
-- **"First seen" count:** the app's own count also includes browser-arena students. It is therefore described to the dashboard as "first seen in app or arena", never as sign-ups or downloads. Sign-ups come from the website.
-- **Nothing new is collected:** no new tracking and no new name field.
+**Name and logo:** the new app's name and logo appear as placeholders. Every JEELIVE word on screens and in share texts is listed for replacement.
 
-### 5. Handoff to the website and dashboard teams
-**When each route is live,** the dashboard gets:
-- one sample response with no keys and no real phones
-- the coverage start date
-- the exact route list
-- failure examples
-- the switch, and how to roll back
+### 2. The data package (files)
+**What is in it:**
+- **Rapid Fire:**
+  - every question card JEELIVE holds, for JEE Main and NEET (and any other exam it has), with subject, chapter, answer, explanation, diagrams and pictures
+  - the chapter lists
+  - the All India Rapid daily sets
+  - the reward tables, store catalogue, cup rules, bot players, avatars and frames
+- **Rank:**
+  - JEE Main marks-to-percentile-to-rank tables
+  - colleges, branches and seats
+  - cut offs by year, round, category, quota and gender
+  - the BITSAT and COMEDK tables
 
-**The website gets** the surface-label proposal (a header name it may accept or rename).
+**Format:**
+- the complete data as JSON, with tables also as CSV
+- one manifest listing every file with its version and checksum, so nothing can arrive broken unnoticed
 
-**Shared test cases** all three projects must agree on:
-- Two signed-in students play one cross-surface duel and one All India Rapid run each, and a guest plays one solo: 4 games, 2 players, 1 guest identity.
-- Two All India Rapid finishers on one day: 2 games.
-- A player seen again the next day counts once in the range.
-- Website start → app resume → lost submit answer → retry: one student, one attempt, one receipt.
-- The same Analysis PDF from the website, the app and the owner: one fingerprint.
+**Never in it:** any student's data (names, phones, scores, contacts), keys or passwords.
 
-**Security between the projects:**
-- **Dashboard → app server:** the existing CEO bearer key, server to server only.
-  - Never in the app, a browser or any handoff text.
-  - The owner keeps it in the dashboard's secret store.
-- **App server → website:** the existing relay key, unchanged.
-- **Dashboard → website:** the website's own dashboard key (`X-CEO-Key`). The app is not involved.
-- **Links:** names and numbers never appear in them.
-- **Answers:** never stored by browsers or shared caches.
+**Delivery:** a download link on the owner page, valid 7 days. Each rebuild is made from the live data at that moment and needs a new link.
 
-Ready-to-send messages for both teams are in `/app/plan/handoff_messages.md`.
+### 3. The live data feed: how updates reach the new app
+**Who can read it:**
+- The new app's server reads JEELIVE's feed with its own partner key, server to server only. The key is never inside an app.
+- The feed is read-only.
+
+**Versions:** every dataset carries a version number. Any change in JEELIVE raises it within about 5 minutes. That includes:
+- an owner edit
+- new questions
+- new cut offs
+- a new avatar or sound
+
+**How they are told:**
+- **A message straight away:** JEELIVE sends a signed "data changed" message to their server. It is repeated for 24 hours until their server confirms it.
+- **A back-up check:** their server also asks every 15 minutes, in case a message is lost.
+
+**How they update:**
+1. Their server takes only what changed since its version: what was added, changed or retired. Nothing is ever deleted; a removed item is marked "retired".
+2. It checks the checksums.
+3. It applies the update all at once, never half.
+4. It reports back "applied version N".
+5. On any failure it keeps the old version and tries again.
+
+**A change log people can read:** what changed, when, and how many items.
+
+**Big format changes:** announced as a new contract version. The old one keeps working alongside for 30 days.
+
+**On JEELIVE's owner page, a new "Partner app" panel:**
+- for each dataset, JEELIVE's version and when it was sent
+- the version the new app has applied, and when
+- any failures
+- a "Send now" button
+- a warning when the new app is more than 1 hour behind
+
+**Switches:** the feed can be switched off, and its key replaced, without a new build.
+
+### 4. Shared students: automatic sign-up in both directions
+**In the new app:**
+1. A student signs in with a phone that app does not know.
+2. The new app asks JEELIVE whether this phone and PIN are right.
+3. If JEELIVE confirms, the new app makes the account at once with the same phone, PIN, name, exam and class. The student is in, with no sign-up form.
+
+**In JEELIVE (the app and the browser Rapid Fire):**
+1. A student signs in with a phone JEELIVE does not know.
+2. JEELIVE asks the new app.
+3. If the new app confirms, JEELIVE makes a normal website account automatically and signs the student in. Its sign-up channel is "partner app".
+
+**After the first sign-in, each app keeps its own account:**
+- A PIN change, a forgotten PIN or an account deletion in one app does not touch the other.
+- Each app has its own Rapid Fire world: coins, levels, leaderboards, friends and gangs.
+
+**Safety:**
+- Wrong PINs count on both sides, with a wait after 5 tries, so nobody can guess PINs through the other app.
+- Only "yes" or "no", plus the profile basics on a "yes", ever cross between the apps.
+- The PIN itself is never sent on, never stored in plain form and never shown.
+
+**Told to students:**
+- One line at sign-in in the new app: "Aapka JEELIVE.AI account yahan bhi chalega".
+- A paragraph in both apps' privacy policies.
+
+**Switches:** one switch per direction. Both stay off until the two sides pass the shared test cases.
+
+**The jeelive.ai website's own sign-in page:** it joins only if the website team adds the same check. A ready message for them is included.
+
+### 5. Stories: the third feature (owner, 10 Dec 2026)
+
+- Owner: "Guide me stories mechanism bi daal do lekin stories ka content tumse different hoga" — top 200 formulae of Class 11, of Class 12, top 200 concepts of Class 11, of Class 12 ("maybe subject-wise also"); "Mechanism lekin tumhara wala hi rahe"; "roz woh story badalti nahi, static ho"; first finish Rank and Rapid Fire, then add this, don't rush.
+- Done in the book as Part 9: JEELIVE's mechanism number by number (checked against the code at every build), the four stories (and the owner's 12-story subject-wise row from the same items), one slide (formula / concept on the jewel card), the content file contract `newapp.stories.content.v1` (examples/stories_examples.json, 13 checked items), read + resume (2 s = read, phone only, ring moves while anything is unread), buttons "Is chapter ka Rapid Fire" and "Agla chapter", 7 s / 9 s slides, the owner's page, the done-when list. Pictures of JEELIVE's Stories at 390 and 340 (TEST account, taps not counted).
+- CTO decisions: no editions, no daily spotlight, no owner cards; content authored and double-checked by the new team's teachers (selection: JEE Main 2019–2026 frequency, then NCERT weight); formulae as LaTeX drawn once to SVG on their server.
 
 ## User flow
 - **Owner:**
-  - Opens the CEO dashboard and sees the morning tile.
-  - Picks a date range and sees Rapid Fire players, games, guest identities, modes and daily rows, each with how fresh it is.
-  - Opens Friend contacts and sees every shared number in full, who shared it, and whether it is already a student. They can export it on the dashboard.
-  - Reads AITS, mocks and registrations from the website's side, and opens a student's exact Analysis PDF through the website.
-- **Dashboard team:**
-  - Reads the new routes with the bearer key.
-  - Checks them against the current numbers using the comparison report.
-  - Switches its new views on only after the shared test cases pass.
-- **Website team:**
-  - Builds its own provider.
-  - Stores "app" as the sign-up channel for app sign-ups, using the surface label.
-- **Student:** nothing changes.
+  1. Approves this plan.
+  2. JEELIVE builds the book, the pictures, the data package, the feed and its half of sharing.
+  3. Downloads the package from the owner page and sends it to the team. Hands over the partner key through their secret store.
+  4. Keeps editing data in JEELIVE as today. Within minutes the "Partner app" panel shows that the new app has applied the update.
+  5. Switches student sharing on when both sides pass the shared tests.
+- **The new team:**
+  1. Reads Part 0.
+  2. Builds every screen to match the pictures, loads the data package and connects to the feed.
+  3. Builds their half of sharing.
+  4. Builds NEET Rank from the brief.
+  5. Runs the finish list and sends builds or screenshots for the owner's review.
+- **A JEELIVE student in the new app:**
+  1. Installs it and signs in with their JEELIVE phone and PIN.
+  2. Is in at once, with their name.
+  3. Plays Rapid Fire or opens Rank.
+- **A new-app student in JEELIVE:** the same flow, the other way round.
 
 ## UI/UX feel
-- No app screen changes in this work.
-- The handoff texts are plain, exact and complete, so another team can build without guessing.
-- On the dashboard, every number carries how fresh and complete it is. Missing is shown as missing, never as zero.
+- **The new app:**
+  - identical to JEELIVE's Rank and Rapid Fire: the dark arena with gold, teal and jewel colours, the metal and jewel cards of Rank, and the same motion, sounds and Hinglish words
+  - only the name and logo differ
+- **The book:** calm and exact, one topic per page, a picture next to every description, nothing to guess.
+- **JEELIVE's own screens:** they do not change, apart from:
+  - the owner page's "Partner app" panel
+  - the privacy policy paragraph
 
 ## Implementation phases
-- **Phase 1 (now, the app's side, MVP):**
-  1. The Rapid Fire summary in the dashboard's exact shape, with the counting rules, coverage, freshness, the switch and the comparison report.
-  2. The Friend contacts list for the owner.
-  3. The AITS, mocks and PDF agreement check on the preview with TEST accounts. Only real gaps are fixed.
-  4. Surface labels on the sign-up, start and submit calls passed to the website.
-  5. The handoff to both teams, with live samples and coverage dates.
-  6. Then, as already agreed: the separate Stories tester and the final deep check.
-- **Phase 2 (with the owner's build, the website and the dashboard):**
-  - **Proof on a real signed Android build:**
-    - an AITS run on a TEST account
-    - the PDF fingerprint matching between the website, the app and the owner
-    - screenshots and version numbers
-  - **The shared test cases on staging across all three projects:**
-    - The data providers go first, the dashboard's readers next, and the dashboard's switch last, after everything matches.
-  - **The Phase 2 items already planned stay:**
-    - the live browser-arena check
-    - the native Contacts check
-    - "Continue with JEELIVE.AI" after the website delivers W1–W6
-- **Phase 3 (later):**
-  - Give Contacts and stored student numbers their own secret lock. Today they share the CEO key, so that key cannot be changed until this is done. Afterwards the CEO key can be renewed or split into narrower keys.
-  - Stored daily summaries rebuilt from finished games, if volumes grow.
-  - Retire the current Rapid Fire daily numbers once the dashboard no longer reads them.
-  - The existing backlog, unchanged.
+- **Phase 1 (now, the MVP):**
+  1. A full inventory of every Rapid Fire and Rank screen, state, rule, message, asset and dataset, including NEET's Rapid Fire content.
+  2. Pictures of every screen and state.
+  3. The book (PDF and Markdown), including the NEET Rank brief.
+  4. The data package with its manifest and checksums, and the owner-page download.
+  5. **The live data feed:**
+     - versions, change messages, the change log and the "Partner app" panel
+     - tested on the preview against a stand-in partner server
+  6. **JEELIVE's half of student sharing, both directions:**
+     - switched off
+     - tested on the preview against the stand-in partner
+  7. The privacy paragraph for both apps, and ready messages for the new team and for the website team.
+  8. A full check that nothing existing in JEELIVE has changed.
+- **Phase 2 (with the new team):**
+  - **Connecting their staging server:** the first full copy, then live updates, then the shared test cases for sharing. After that the owner switches sharing on.
+  - **Screen-by-screen review of their Android and iPhone builds** against the pictures. Every difference is listed for them to fix.
+  - **Their NEET Rank** is reviewed against the brief.
+  - **JEELIVE's server is published,** because the feed and sharing need the live server.
+- **Phase 3 (later, the owner's decision then):**
+  - one Rapid Fire world across both apps: shared leaderboards, friends and duels between the apps
+  - the jeelive.ai website's own sign-in joins sharing
+  - NEET Rank inside JEELIVE, using the new team's NEET data
+  - the same feed for further partner apps
 
 ## Assumptions (decisions taken without asking)
-- **The interrupted full check:** it had passed every group it reached when the publish stopped it.
-  - The Phase 1 work only adds read-only server answers and touches no screen, so it starts now.
-  - The full check runs once at the end of Phase 1, and after any pocket that changes a screen.
-  - Any failure still stops the work until its real cause is fixed.
-- **The dashboard's request is the contract:** field names and shape exactly as the dashboard sent them. Extra detail is only added alongside.
-- **Mode groups:** practice vs bot, cup and gang go under `duel`, so `solo + duel + daily` always equals the total games. The finer split shows each one separately.
-- **Practice vs bot:** a finished game against a practice bot counts as a game, because a real student finished it. Bots are never people.
-- **Guest identities:** one per guest browser or install. The same guest on two browsers is two identities.
-- **Leaving out tests and staff:**
-  - Only real website account ids count. TEST names and ids made by tests are left out, as today.
-  - The app's server cannot tell staff by itself. It leaves out accounts the website marks as staff or owner, plus a server-side list of the owner's own accounts.
-- **Range length:** up to one year per request. People are always distinct across the whole range.
-- **History:** counts start at the oldest finished-game records the server still has. Earlier days are "unavailable".
-- **Friend contacts:**
-  - Full numbers and who shared them go to the owner only, through the dashboard's server.
-  - The names students saved in their phones are never given out, because the published privacy policy promises the team sees the numbers "without the names you saved".
-  - Export is the dashboard's feature, and stays behind the owner's password there.
-- **"Dost dhundo" and Google Play:** it is not a quiet address-book pull. Students see a full explanation and tap yes before the phone's own permission, which is the approved, disclosed kind. The owner already accepted the store risk, and the feature can be switched off on either phone without a build.
-- **Builds:**
-  - Phase 1 needs only a server update, not a new app build.
-  - The PDF proof on a real Android phone needs the owner's build (Phase 2).
-- **PDF details:** if the website does not yet send a report id, version or fingerprint, the proof reports the fingerprint of the bytes received. No ids are invented.
-- **Website and dashboard routes:** their own routes are theirs to confirm. Nothing is invented beyond the shared PDF and the dashboard's message.
-- **Secrets:** never written into any handoff. The owner moves them between the projects' secret stores.
-- **No new analytics kit:** no new mobile analytics kit and no new tracking in the app.
+- **"100% same":**
+  - same screens, rules, words, motion, sounds, icons and data
+  - only the name, logo and brand words change
+  - the name and logo come from the owner later
+- **Their technology is theirs:** the book describes behaviour, look, data and contracts, and says how JEELIVE does each thing, for reference.
+- **Pictures:**
+  - taken from JEELIVE's preview at phone size, 390 wide, plus 340 wide where the layout changes
+  - effects only a real phone shows are described in words, with the files included: vibration, sounds, the share sheet, reminders
+- **Accounts for the pictures:**
+  - TEST and guest accounts only
+  - the QA learner is used read-only
+  - nothing in the database is deleted
+  - games are played only on TEST accounts, and only where a screen needs a finished game
+- **NEET:**
+  - Rapid Fire's NEET content goes in exactly as JEELIVE holds it today, and nothing is invented
+  - NEET Rank is a brief only; its data comes from official sources, collected by the new team
+- **Never handed over:** student data, keys and passwords.
+- **Keys:** the feed uses a new partner key, separate from the CEO and website keys. Sharing uses its own keys, one each way. All can be replaced without a build.
+- **Timing:**
+  - a change is seen within about 5 minutes, with the message sent at once
+  - their 15-minute check is the back-up
+  - "behind" warnings start after 1 hour
+- **Sharing copies a student only when they first sign in to the other app.** Whole student lists are never copied across, so neither app shows sign-ups for people who never used it.
+- **After the first sign-in, the two accounts are independent:** PIN, deletion and Rapid Fire progress are each app's own.
+- **On JEELIVE's side,** an automatic sign-up is a normal website account made through the website's usual sign-up, marked "partner app".
+- **The browser Rapid Fire** is part of the guide, as Rapid Fire's web version.
+- **Download links:** valid 7 days, and re-issued after each rebuild.
+- **Language:** the book is in English; screen words stay exactly as in the app.
+- **Builds:** nothing in Phase 1 needs a new JEELIVE app build. The feed and sharing reach production when the owner publishes.

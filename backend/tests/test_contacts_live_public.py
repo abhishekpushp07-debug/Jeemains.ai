@@ -111,10 +111,11 @@ def test_ceo_contacts_shape():
 # --- privacy
 def test_privacy_html_and_json():
     h = S.get(f"{BASE}/legal/privacy", timeout=30)
-    assert h.status_code == 200 and "Dost dhundo" in h.text and "2026-12-08" in h.text
+    assert h.status_code == 200 and "Dost dhundo" in h.text and "2026-12-10" in h.text
     print("HTML h2 count", h.text.count("<h2"))
     assert 'data-testid="public-privacy-contacts"' in h.text and h.text.count("<section") == 9
     j = S.get(f"{BASE}/legal/information", timeout=30).json()
-    assert j["version"] == "2026-12-08" and len(j["sections"]) == 9
+    assert j["version"] == "2026-12-10" and len(j["sections"]) == 9
+    assert "partner app" in j["sections"][0]["body"]  # 10 Dec 2026: shared sign-in with the partner app (partner_share.py)
     c = next(s for s in j["sections"] if s["id"] == "contacts")
     assert "5,000" in c["body"] and "500" in c["body"] and "Contacts band karo" in c["body"]

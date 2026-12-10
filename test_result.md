@@ -1653,3 +1653,28 @@ iteration_200_fixes:
     change: "After one pick, only the same set_id + version keeps its Compare button."
   - not_changed: "Contacts card hidden on web by design (no address book); privacy page 10 sections (9 + Usage analytics) is correct; /health outside /api and CEO_API_TOKEN as an injected secret are as intended."
 gate_10dec_final: "tests/regress_all.sh 139 suites, 139 exit 0 (after iteration 198/199/200 fixes)."
+partner_app_phase1_10dec:
+  - task: "Partner live data feed"
+    file: "backend/partner_feed.py, backend/tests/test_partner_feed.py"
+    verified: "5/5; off = 503; rf_rules labels match gamify (correct_in_a_row, diamonds_today)."
+    needs_retesting: true
+  - task: "Owner 'Partner app' page"
+    file: "backend/partner_panel.py, backend/tests/test_partner_panel.py"
+    verified: "5/5; /api/owner/partner 200 HTML, /data 401 without the owner cookie; 7-day links 8/8 (tests/partner_links_check.py)."
+    needs_retesting: true
+  - task: "Shared students (both directions OFF)"
+    file: "backend/partner_share.py, backend/jl_proxy.py (one hook after a sign-in 401), backend/tests/test_partner_share.py"
+    verified: "3/3 with a stand-in website and partner: replay 409, stale 400, 5 wrong -> 429, PIN never stored, JEELIVE student's wrong PIN never reaches the partner."
+    needs_retesting: true
+  - task: "Data package"
+    file: "backend/partner_package.py, backend/tests/partner_package_check.py"
+    verified: "15/15 on the preview's live data: 225 checksums, retired kept, no student/key fields."
+  - task: "Build guide book + privacy paragraph"
+    file: "handoff/partner_book/*, frontend/src/legal/content.json (version 2026-12-10)"
+    verified: "build_book.py number checks pass; 82-page PDF; 49 pictures (guest + TEST A, 390 and 340), nothing sent to the website."
+
+## Partner app (10 Dec 2026, c) — main agent
+- iteration_202 (independent, backend + book, no browser): 31/31; 4 new small issues + Part 9 gaps. All fixed: partner tests 32/32 (feed 8, panel 5, share 4 incl. burst, public doors), lint 0; burst repro 6/6 runs exactly 5 counted.
+- Book rebuilt with Stories (Part 9): 94 pages, 66,437 words; links check: package, book_pdf, book_md, book_zip 200 + revoked 404.
+- Full regression tests/regress_all.sh (390 + 340) running: /tmp/regress.log. Then backend restart (partner fixes) + partner group + legal tests rerun.
+- iteration_203 (independent retest, backend + book, no browser): 8/8 fixes confirmed; 1 minor (deliver lease counted from batch start) + book ZIP missing the Stories scripts. Fixed: lease from claim time (_now()), ZIP now has stories_example.py / stories_source.json / tex2svg.js next to examples/. Partner + tester break suites 43/43, lint 0. Book 94 pages, 66,560 words.
