@@ -122,8 +122,9 @@ def organise(qraw, sraw=None):
     if ss is not None:
         for s in ss:
             if s['_row'] not in used: issue('Solutions', s['_row'], 'question_no', 'Unmatched solution row.')
-    exam = next(iter(exams), 'JEE Main')
-    if len(exams) != 1 or exam not in ('JEE Main', 'BITSAT'): issue('Questions', 1, 'exam', 'Use one exam per workbook: JEE Main or BITSAT.')
+    allowed = tuple(os.environ.get('SITE_EXAMS', 'JEE Main|BITSAT').split('|'))   # set by sandbox from structure.form_exams()
+    exam = next(iter(exams), allowed[0])
+    if len(exams) != 1 or exam not in allowed: issue('Questions', 1, 'exam', 'Use one exam per workbook: ' + ' or '.join(allowed) + '.')
     if exam == 'BITSAT' and any(q['type'] != 'mcq' for q in output): issue('Questions', 1, 'type', 'BITSAT supports single-correct MCQs only.')
     duration = next(iter(durations), '180')
     if len(durations) != 1 or not duration.isdigit() or not 1 <= int(duration) <= 360:

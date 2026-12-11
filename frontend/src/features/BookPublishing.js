@@ -15,7 +15,7 @@ import {HeldFixer} from '../components/books/HeldFixer';
 import {toast} from 'sonner';
 import '../book-publishing.css';
 
-const RULE_EXAMS=['JEE Main','BITSAT','COMEDK'];
+const RULE_EXAMS=['JEE Main','BITSAT','COMEDK','NEET UG'];   // mirrors backend structure.RULE_EXAMS
 
 const FILTER_NAMES={detected:'detected',complete:'complete',held:'held',published:'published',scheduled:'scheduled'};
 const KEEP={detected:()=>true,complete:m=>['ready','published','scheduled'].includes(m.state),held:m=>m.state==='held',published:m=>m.state==='published',scheduled:m=>m.state==='scheduled'};

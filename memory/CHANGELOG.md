@@ -1160,3 +1160,23 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - Phase 28 (Dec 2026): choice.rates() for chapter books / Misfire (home settings) / HC / HC chapter-wise / Matched mocks / Score 650 fresh; analysis par by subject rates (NEET); Super Admin sum line; tests/chapter_time_iso28.py, ledger_p28.py, p28_walk.py, APP note.
 - Phase 29 (Dec 2026): LOCAL NEET High Chance units (hc_syllabus NEET_UNITS_MAP: NMC P20 / C20 / B8 / Z8), PHY-/CHE-/BOT-/ZOO- labels with holds, unit coverage; MACHINE: 13 High Chance screens call HOME_EXAM (no hard-coded jee-main), set page names PROFILE.key; tests/hc_units_iso29.py, ledger_p29.py, p29_walk.py.
 - Phase 30 (Dec 2026): MACHINE — series constant made per-exam (backend tejas/series_const.py + alias(), frontend lib/exams SERIES / SERIES_PATH / OLD_SERIES_SLUG; old JEE routes kept, old addresses redirect); live_series paper rule from the profile; hidden series = coming soon; ExamSection direct-address states; series path line in Master. LOCAL — site.json / exam-site.json "series": all-india-neet, all-india-neet-2026-27, PLACEHOLDER dates 1 Feb 2027 × 50. Tests: series_neet_iso30.py; master_jee_series_iso181 fixed clock; speed probe on the home catalogue; ledger_p30.py, p30_walk.py.
+- Phase 31 (Dec 2026): LOCAL — SEO pages / hubs / guides in NEET words, landing tagline "Crack NEET with Live Power.", Mission / Invite / Competitions / Info / Matched words, site.json + exam-site.json profile.percentile_words=false. MACHINE — percentile behind PCT_WORDS (frontend) / profile percentile_words (analysis PDF, analytics registry view), Rank → NeetRank + JeeRank.js, Home PracticeGrid per home exam, OLD_SEO redirects, backend student messages per profile (Matched 404, "mein aaya" tag, attempt newer-paper, solution label, guides fallback). Tools: word_ledger_p31.py, hinglish_diff_p31.py, words_iso31.py, p31_walk.py.
+- Phase 32 (Dec 2026): G3 closed — LOCAL health service name (site.json service=neetlive.ai; MACHINE default kept); openapi production cause = platform routing (recorded); results '· not a percentile' and analytics disclaimers behind percentile words; re-proof walk (p32_walk.py), g3_proof_iso32.py; G3_GATE.md, G3_OWNER_SUMMARY.md, FIX_P32.csv.
+
+## 2026-12 Phase 32 follow-up (root G3 iteration 3)
+- Studio set create/edit, exam preference, sign-up default and Excel reader take the site's exams (form_exams); NEET UG accepted on NeetLive, MACHINE JEE Main/BITSAT unchanged; publish hold ON. New suite studio_exams_iso32 (16/16). Preview TEST fixture TEST_NEET_FIXTURE_MOCK_1 seeded. FIX_P32 P32-10..19.
+
+## 2026-12 Phase 33 — the reader on a NEET book (G4 part 1)
+- MACHINE: book reader splits tight key cells, reads "(2)" key cells, gives key tables their subject, lets a body "Solutions" heading name the page role; Hindi pages classed other_language and skipped, Hindi lines on English pages left out and held; NEET (1)–(4) become A–D (printed_labels for the cutter); new books upload in 6 MB sha-checked parts; book view shows reader_version; book_pdf.WORKER_ENV.
+- LOCAL: site.json auto_reread false (no automatic re-read on a reader version change).
+- TEST: neet_pdf_maker33, reader_neet_iso33 (78/78), READER_MEASURE_P33.json, NEET_READER_NOTES.md.
+
+## 2026-12 Phase 34 — the cutter, checks and Fix list (G4 part 2)
+- MACHINE: cutter v4 holds a tall figure touching an option label; the crop-boundary reason is precise; cutter_version is on the book; tejas_storage refuses requests while STORAGE_ROOT differs from the site's storage_root.
+- LOCAL: site.json storage_root "neetlive".
+- TEST: cutter_neet_iso34 (39), storage_root_iso34 (11), p34_walk, bridge BRIDGE_BOOKS=1, maker variants crossing / touching, p34_eye contact sheets, CUT_MEASURE_P34.json, LEDGER_P34 (23 done), CUT_FAILURES_P34.
+
+## 2026-12 Phase 35 — publish, picture proof, status menu, key corrections (G4 part 3)
+- MACHINE: key-correction picker API + Super Admin page; a re-grade now moves rank and class stats (original_summary kept); the result names the changed questions; safety.released() reads site released_holds; /api/health storage_root_ok.
+- LOCAL: site.json released_holds ["publication","regrade"] (lifted after the proofs; content_hold.py on puts the hold back).
+- TEST: publish_neet_iso35 (31), p35_walk, bridge BRIDGE_LIVE, p35_preview_measure, PUBLISH_MEASURE_P35.json, LEDGER_P35 (23 done), p35_eye.

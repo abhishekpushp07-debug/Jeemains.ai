@@ -22,6 +22,7 @@ export function DuplicateAlert({mockId}){
  return <div className="dup-alert" role="alert" data-testid="fix-duplicate-alert"><AlertTriangle size={18} aria-hidden="true"/><div>
   <strong>{list.length} sawaal is section mein pehle se maujood hain</strong>
   <small>Sirf warning hai: mock waise hi banega. Same section aur same subject mein mile sawaal hi gine gaye hain.</small>
-  <ul>{list.map(d=><li key={d.question_id} data-testid={'fix-duplicate-'+d.question_id}>{line(d)}</li>)}</ul>
+  <ul>{list.slice(0,5).map(d=><li key={d.question_id} data-testid={'fix-duplicate-'+d.question_id}>{line(d)}</li>)}</ul>
+  {list.length>5&&<details data-testid="fix-duplicate-more"><summary>Aur {list.length-5} dekho</summary><ul>{list.slice(5).map(d=><li key={d.question_id} data-testid={'fix-duplicate-'+d.question_id}>{line(d)}</li>)}</ul></details>}
  </div></div>;
 }

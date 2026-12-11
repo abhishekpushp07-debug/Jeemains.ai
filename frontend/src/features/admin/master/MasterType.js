@@ -66,7 +66,7 @@ function TypePage({sid}){
   {section.hidden&&<p className="admin-note warn" data-testid="type-hidden-note">Yeh mock type students se chhupa hai.</p>}
   <Uploads items={data.uploads} onChanged={()=>setReload(n=>n+1)}/>
   {series?<SeriesDays section={section} reloadKey={reload} onChanged={refresh}/>:<section className="admin-panel" data-testid="type-mocks-panel">
-   <div className="admin-panel-head"><h2>Mocks</h2>{busy&&<small className="master-live-note"><Loader2 size={13} className="spin"/>Apne aap update ho raha hai</small>}</div>
+   <div className="admin-panel-head"><h2 data-testid="master-type-panel-heading">{section.kind==='pyq'||String(section.id||'').endsWith(':pyq')?'PYQ Papers':'Mocks'}</h2>{busy&&<small className="master-live-note"><Loader2 size={13} className="spin"/>Apne aap update ho raha hai</small>}</div>
    <MockList items={data.items} onChanged={refresh} onReplace={ids=>setDialog({upload:ids})}/>
   </section>}
   {series&&<QuestionLinks exam={exam} reloadKey={reload}/>}

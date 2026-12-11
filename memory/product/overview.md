@@ -83,7 +83,59 @@ Pending items live in `/app/memory/neetlive/PENDING_OWNER.md`. None of them may 
 - **The pocket plan:** `/app/memory/product/plan/README.md` (pocket contract, fixed pockets A / Y / Z) and one file per gate with every phase's 26 pockets. A builder reads only the gate file of its phase.
 - **Handback:** status (DONE / DONE_WITH_CONCERNS / NEEDS_CONTEXT / BLOCKED), files changed, how verified (measured / inferred / guessed), concerns, 15 lines or fewer.
 
-## Phases
+## Lean re-plan (decided 10 Dec 2026 by the orchestrator under the owner's delegation: quality first, cost second, both together)
+Measured facts behind the decision:
+- Since the NeetLive work began, about 6,400 app-code lines have been added and about 1,060 removed, out of roughly 79,000. That leaves about 92% of JeeLive's code untouched.
+- 307 of 689 app files were touched, because the JEE rules (3 subjects, 75 questions, 300 marks, numericals, shifts) were spread across them.
+- G3 already converted the student core for NEET: player, result, analysis, PDF, Misfire, High Chance, Score 650, Choice, series path, chapter time, and Level aur Tags. Many later phases in the 100-phase plan would therefore only re-prove unchanged JeeLive behaviour.
+
+**Rule from now on:**
+- **Full-depth phases** only where NEET truly differs, or where student scores, owner data, safety or the 10M scale are at risk.
+- **One quick-check pass** wherever a JeeLive tool works for NEET unchanged. That means one combined suite plus one walk, with no 26-pocket ceremony.
+
+**Unchanged in every phase:** guards, routes, speed, the Hinglish labels and TEST-only data. Builder tests run per phase. The orchestrator runs an independent gate check once per group (G).
+
+**Active remaining phases.** Folders keep the first old number; the pocket lists in `plan/` stay as the reference checklist.
+- **G4:**
+  - Phase 38 (finishing).
+  - Phase 39: big books, robust uploads, the five PDF-opening paths sealed, and the inner "jeelive" storage folder rename for new writes.
+  - Phase 42: proof of content and G4 gate.
+  - Phases 40–41 (owner's real papers) are parked as owner-pending and never block. When the owner uploads, a short verification pass runs.
+- **G5, student core** (12 → 3 phases):
+  - 43 (old 43–45, quick check): sign-up, sign-in, PIN, delete account, privacy, contact, accessibility, landing.
+  - 46 (old 46–53, targeted): the whole student journey, plus every FIX_LIST item aimed at Phases 49 / 50. These are: A to D keys right after Next, the tags 404 → empty list, the iPad tap test timing, subject maximums after a dropped question, info-button target size, and the share-picture host line.
+  - 54: proof and G5 gate. Mobile-app work may begin after this, as decided earlier.
+- **G6, series** (8 → 2):
+  - 55 (old 55–61): series admin, live window, hub, rank join, leaderboard, streak, /my-days, insights, rank journey, test pass, all on NEET.
+  - 62: proof and gate. Series dates stay owner-pending.
+- **G7, engines** (12 → 3):
+  - 63 (old 63–65 and 71–73, quick check): Chapter-wise switch, Student Choice, Misfire settings, solution button, Level aur Tags, Competitions, Book series, and Guides pages.
+  - 66 (old 66–70, targeted): High Chance admin and students, and Score 650 admin with NEET release import (still "coming soon" on the owner side).
+  - 74: proof and gate.
+- **G8, Matched** (8 → 3), genuine NEET work, since 21 numerical rows were deferred to it:
+  - 75: the NEET pack, Yaad cards and the paid-reading guard.
+  - 78: upload, 50 mocks, settings, real papers and the matching pipeline.
+  - 81: Students tak, Poora database, proof and gate.
+- **G9, rank and the app** (4 → 1 + parked):
+  - 83 (old 83–85): relays calm-off, the app contract document and doors ready.
+  - 86 is parked until the app team delivers.
+- **G10, search** (4 → 2):
+  - 87 (old 87–88): PYQ public pages and guides.
+  - 89 (old 89–90): sitemap, robots, titles, IndexNow, proof and gate.
+- **G11, 10,000,000 scale** (7 → 5 + parked). Full depth, because this is new work the owner's goal needs:
+  - 91 (old 91–92): the capacity model, the bottleneck ledger, page weight and first load.
+  - 93: paper delivery at scale.
+  - 94: answer saves at scale.
+  - 95: the submit, grading and leaderboard storm.
+  - 97: the measured load rehearsal.
+  - 96 (owner accounts) stays parked.
+- **G12, launch** (3 → 2):
+  - 98: ops screens and the final sweep.
+  - 99 (old 99–100): launch, JeeLive unchanged, handover.
+
+Result: 23 active phases instead of 62, with the same quality bar.
+
+## Phases (original 100-phase reference plan)
 Each phase has exactly **26 pockets (A–Z)**, listed in `/app/memory/product/plan/`. A pocket is one small, isolated change with its own proof; it never edits a file another open pocket is editing. A phase closes when all 26 pockets are proven (or a pocket is parked as owner-pending with its reason) and the phase's gate record is written in `memory/NEETLIVE_GATES.md`. Gate numbers are the guide's (07_GATES.md).
 
 **G0 · The copy boots**

@@ -115,7 +115,7 @@ def priority(s, t):
 def make_tag(doc):
     s = doc['solution']
     return {'solution_id': doc['id'], 'refs_hash': doc.get('refs_hash'), 'key': doc['key'], 'model': doc.get('model', MODEL),
-            'label': 'AI generated', 'generated_at': doc.get('ready_at') or now(), 'agrees': bool(s['key_agrees']) and s['final_answer'] == doc['key'],
+            'label': 'Generated solution', 'generated_at': doc.get('ready_at') or now(), 'agrees': bool(s['key_agrees']) and s['final_answer'] == doc['key'],
             'solution': s, 'review': doc.get('review')}
 
 

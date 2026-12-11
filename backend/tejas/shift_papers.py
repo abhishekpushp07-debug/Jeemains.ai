@@ -12,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 from . import matched_rubric as R
 from . import matched_sources as MS
 from .attempt_papers import ATTEMPTS, attempt_state
+from .exam_site import SITE
 from .auth import maybe_current, owner
 from .canonical import database_now
 from .choice import MINUTES, minutes_for
@@ -271,14 +272,16 @@ async def listing():
     papers = []
     for r in sorted(rows, key=lambda r: (r.get('pyq_date') or '', r.get('pyq_shift') or 0, r['id'])):
         qs, rules, sheet = r.get('questions') or [], r.get('rules') or {}, got.get(r['id'])
-        p = {'shift': f"{r.get('pyq_date')}-s{r.get('pyq_shift')}", 'set_id': r['id'], 'source': SOURCE.get(r.get('attempt_origin'), 'memory'), 'count': len(qs), 'of': OF,
+        # Phase 37: a site without shifts (NEET, one paper a year) names the row by its paper date, never "shift"
+        p = {**({'shift': f"{r.get('pyq_date')}-s{r.get('pyq_shift')}"} if SITE['shifts'] else {'paper': r.get('pyq_date') or ''}), 'set_id': r['id'], 'source': SOURCE.get(r.get('attempt_origin'), 'memory'), 'count': len(qs), 'of': OF,
              'minutes': rules.get('minutes'), 'maximum': sum((q.get('scoring') or rules).get('correct', 0) for q in qs if q.get('disposition', 'standard') != 'dropped'),
              'title': r.get('display_title') or r.get('title') or '',
              'updated_at': int(max(r.get('published_at') or r.get('created_at') or 0, (sheet or {}).get('at') or 0, cfg.get('shift_at') or 0))}
         if sheet and qs:
             p['levels'] = counts(qs, by_qid(sheet))
         papers.append(p)
-    sec = await sections.find_one({'_id': next(iter(ATTEMPTS))}, {'hidden': 1}) or {}
+    home = next((k for k, a in ATTEMPTS.items() if a['exam'] == SITE['home']), next(iter(ATTEMPTS)))
+    sec = await sections.find_one({'_id': home}, {'hidden': 1}) or {}
     out = {'tile': 'off' if sec.get('hidden') else 'on', 'papers': papers}
     _cache['list'] = (time.monotonic() + TTL, out)
     return out

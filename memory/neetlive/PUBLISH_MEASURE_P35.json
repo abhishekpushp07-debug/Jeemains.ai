@@ -1,0 +1,56 @@
+{
+  "measured_at": "2026-12-10 13:25 UTC",
+  "where": "preview (real Emergent storage under neetlive/)",
+  "questions": 180,
+  "publish_secs_click_to_live": 49.9,
+  "picture_pack": [
+    {
+      "run": "cold",
+      "status": 200,
+      "first_byte_ms": 125,
+      "total_ms": 177,
+      "bytes": 105059
+    },
+    {
+      "run": "warm",
+      "status": 200,
+      "first_byte_ms": 123,
+      "total_ms": 220,
+      "bytes": 105059
+    }
+  ],
+  "book_bytes": 1201555,
+  "one_picture": {
+    "urls_in_paper": 15,
+    "same_picture_cold_then_warm": [
+      [
+        200,
+        133,
+        "application/octet-stream",
+        "no-store, no-cache, must-revalidate"
+      ],
+      [
+        200,
+        172,
+        "application/octet-stream",
+        "no-store, no-cache, must-revalidate"
+      ]
+    ],
+    "two_other_pictures": [
+      [
+        200,
+        161,
+        "application/octet-stream",
+        "no-store, no-cache, must-revalidate"
+      ],
+      [
+        200,
+        146,
+        "application/octet-stream",
+        "no-store, no-cache, must-revalidate"
+      ]
+    ],
+    "note": "first byte through the preview ingress, from /api/media/pack (the student picture links)"
+  },
+  "note": "assets/pack is the paper's picture index (105 KB); pictures load from /api/media/pack links. publish_secs = owner click \u2192 set published (read, picture save, proof)."
+}

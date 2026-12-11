@@ -1,0 +1,59 @@
+{
+ "measured_at": "2026-12-10 14:30 UTC",
+ "split_secs": {
+  "Botany": {
+   "read": 1.87,
+   "pages": 10,
+   "fix_one": 0.06
+  },
+  "Zoology": {
+   "read": 1.83,
+   "pages": 10
+  },
+  "Physics": {
+   "read": 0.77,
+   "pages": 10,
+   "marked_starts": 1.35
+  },
+  "Chemistry": {
+   "read": 1.81,
+   "pages": 10
+  }
+ },
+ "publish_three_secs": 3.27,
+ "organiser": {
+  "script": "chapter_book_organiser_worker.py",
+  "env": [
+   "LANG",
+   "OMP_NUM_THREADS",
+   "OPENBLAS_NUM_THREADS",
+   "PATH",
+   "PYTHONDONTWRITEBYTECODE",
+   "PYTHONIOENCODING",
+   "SITE_EXAMS"
+  ],
+  "error": "Use a searchable BITSAT subject chapter book with explicit Chapter headings and answer-key tables.",
+  "sandbox": null
+ },
+ "organiser_sealed": {
+  "env": [
+   "LANG",
+   "OMP_NUM_THREADS",
+   "OPENBLAS_NUM_THREADS",
+   "PATH",
+   "PYTHONDONTWRITEBYTECODE",
+   "PYTHONIOENCODING",
+   "SITE_EXAMS"
+  ],
+  "network": "refused PermissionError",
+  "socket": "refused PermissionError",
+  "read_env_file": "refused PermissionError",
+  "read_etc": "refused PermissionError",
+  "list_app": "refused PermissionError",
+  "write_file": "refused PermissionError",
+  "spawn": "refused OSError",
+  "uid": 65534
+ },
+ "secs_per_page": 0.157,
+ "note": "Isolated suite on the preview pod (storage mocked in memory). read = upload complete \u2192 every page read and every chapter test made (cut + checked); marked_starts = owner marks the Physics starts \u2192 re-read; fix_one = owner renames one Botany chapter \u2192 re-checked."
+}

@@ -1,0 +1,109 @@
+{
+ "phase": "54 (G5 gate)",
+ "passed": 5,
+ "failed": 4,
+ "retest_needed": true,
+ "bugs": [
+  {
+   "severity": "high",
+   "criterion": "Compare agrees with leaderboard",
+   "title": "9000054054 is missing from 6000000933's leaderboard, so Compare cannot pick them; the board also ranks 364 and 88 both #1",
+   "evidence": "GET /api/attempts/8df58fba.../leaderboard (as 6000000933) -> rows [[rank 1,'Learner A0F1EBAF',364],[rank 1,'TEST G5 Student Done',88]], n=1; 'TEST G5 Student' (9000054054, 364 on the same set d70c0aef) is absent. GET /api/attempts/8df58fba.../analysis?mode=comparative&compare=user:4712ae04cf7b4249&score_version=latest -> available:false, reason 'Yeh student is paper ke leaderboard mein nahi mila.' 9000054054's own board (attempt 5f3f63cf) lists only themselves. UI: the a2-compare-student select only offers '#1 \u00b7 TEST G5 Student Done \u00b7 88'. Compare with 9000054055 does agree (88 on both)."
+  },
+  {
+   "severity": "medium",
+   "criterion": "Signed-out landing and info pages",
+   "title": "Old brand 'JLive' shown on Contact and Accessibility pages (and the signup page)",
+   "evidence": "Body text has 'JLive' on /contact at 340 and 1440 and on /accessibility at 340. The source is the analytics notice 'to understand how JLive is used' in frontend/src/features/Info.js:89 and features/Auth.js:24 ANALYTICS_NOTE (also shown on /signup). No 'JEE', no sideways scroll, no console errors; footer links work."
+  },
+  {
+   "severity": "medium",
+   "criterion": "Full paper journey on NEET",
+   "title": "Console errors in the paper journey: GET /api/mission/me returns 503",
+   "evidence": "Browser: 'RESP 503 /api/mission/me' twice during the journey. curl -b <9000054055 session> localhost:8001/api/mission/me -> 503 {code:http_503,'Abhi load nahi hua...'}. The same 503 happens for 6000000933. Everything else in the journey passed: 180/180/720 line, 4 tabs, A/B keys right after Next, score 20/720, Physics 8, Chemistry/Botany/Zoology 4 out of 180 each, Biology total 8/360, Solutions and Analysis open."
+  }
+ ],
+ "action_items": [
+  {
+   "type": "note",
+   "detail": "9000054055 now has 4 extra completed TEST practice attempts on TEST_NEET_FIXTURE_MOCK_1 from this run (5 completed, 0 in progress, so the C2 condition still holds). One was left active by a failed run and was submitted through the API by its own owning session. The in-progress attempts of 6000000933 (7cf4963a) and 9000054054 are untouched."
+  },
+  {
+   "type": "note",
+   "detail": "TEST signup accounts +916000937461 and +916000988393 were deleted with /api/me/account/delete (30-day purge window)."
+  },
+  {
+   "type": "note",
+   "detail": "The old check neet-fixture-paper-e2e auto-submits 6000000933's active TEST_NEET_FIXTURE_MOCK_1 attempt. Do not re-run it while the G5 fixture needs that attempt in progress. This run used the new check neet-paper-journey-9000054055 instead."
+  },
+  {
+   "type": "note",
+   "detail": "The criterion said 'subject maximums reflect any dropped question'. The original view is also 360/716 (Chemistry /176), because the original grading already used key v4 with Q50 dropped. Only v5 (Q101 bonus) came after submission. This is consistent."
+  }
+ ],
+ "checks": [
+  {
+   "criterion": "Sign-up / sign-in / sign-out",
+   "name": "auth-signup-signin-signout",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "390px. Mismatched PINs -> 'PINs must match.'. Existing phone -> 'This number already has a profile. Sign in instead.' (409). Signup goes to /my-tests, reload keeps the session, full phone never shown, sign out -> '/', sign in -> /home. Account deleted afterwards (200)."
+  },
+  {
+   "criterion": "Signed-out landing and info pages",
+   "name": "signed-out-info-pages",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "All 8 page+width combos: overflow 0, no JEE, no console errors, footer navigation OK. 'JLive' found on /contact (340, 1440) and /accessibility (340)."
+  },
+  {
+   "criterion": "Full paper journey on NEET",
+   "name": "neet-paper-journey-9000054055",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "All journey asserts pass (20/720, subject rows, Biology total 8/360, solutions, analysis). Fails only on 2 console errors from 503 /api/mission/me."
+  },
+  {
+   "criterion": "Corrected key is default score",
+   "name": "corrected-key-default-score",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "Default 'Your score 364/716', one key-change-note, help 'The score shown uses the latest answer key...', Chemistry 176/176. Original -> 360/716. Report POST body {\"score_version\":\"original\"}. No console errors."
+  },
+  {
+   "criterion": "My Tests tabs",
+   "name": "my-tests-default-tab",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "9000054055: tab states seen [none -> completed], never In progress; only Completed filled rgb(35,80,217). 6000000933: In progress active and the only filled pill."
+  },
+  {
+   "criterion": "Compare agrees with leaderboard",
+   "name": "compare-matches-leaderboard",
+   "lane": "browser",
+   "status": "failed",
+   "evidence": "Picker options: ['#1 \u00b7 TEST G5 Student Done \u00b7 88'] only. Board [[1,Learner,364],[1,TEST G5 Student Done,88]]. 9000054054 cannot be chosen."
+  },
+  {
+   "criterion": "Compare agrees with leaderboard",
+   "name": "test_tscheck_g5_compare_board.py",
+   "lane": "backend",
+   "status": "failed",
+   "evidence": "2 failed (confirmed on rerun). test_board_latest_key_and_ranks: 364 and 88 both rank 1. test_compare_with_9000054054_matches_board: available False, 'Yeh student is paper ke leaderboard mein nahi mila.'"
+  },
+  {
+   "criterion": "PYQ, share picture, info buttons",
+   "name": "pyq-share-info-buttons",
+   "lane": "browser",
+   "status": "passed",
+   "evidence": "/exams/neet-ug/pyq H1 'PYQ Papers'. share.png 200 image/png with footer 'Free mock tests + poora analysis: neetlive.ai'. All 7 a2-info buttons (26-30px visual) catch taps 20px from centre on both axes (44px ::after)."
+  },
+  {
+   "criterion": "Backend contract",
+   "name": "test_tscheck_g5_contract.py",
+   "lane": "backend",
+   "status": "passed",
+   "evidence": "GET /api/health 200 service neetlive.ai storage_root_ok true. /api/openapi.json anonymous 401, owner 200, 495 paths."
+  }
+ ]
+}

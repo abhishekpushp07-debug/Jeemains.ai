@@ -38,6 +38,7 @@ class NavigationCatalogue(BaseModel):
     page: int
     pages: int
     section: dict = Field(default_factory=dict)
+    years: list[int] = Field(default_factory=list)
 
 
 class NavigationHistory(BaseModel):
@@ -51,7 +52,8 @@ class NavigationHistory(BaseModel):
 @router.get('/{slug}/catalogue', response_model=NavigationCatalogue)
 async def catalogue(slug: str, kind: Literal['mocks', 'chapters'] = 'chapters', section: str = Query('', max_length=60),
                     subject: str = Query('', max_length=100), q: str = Query('', max_length=100),
-                    page: int = Query(1, ge=1, le=10000), per_page: int = Query(PAGE_SIZE, ge=1, le=100), user=Depends(current)):
+                    page: int = Query(1, ge=1, le=10000), per_page: int = Query(PAGE_SIZE, ge=1, le=100),
+                    year: int | None = Query(None, ge=1990, le=2100), user=Depends(current)):
     await visibility()
     exam = await exam_doc(slug, user)
     found = await section_by_slug(slug, section or kind, user)
@@ -59,6 +61,10 @@ async def catalogue(slug: str, kind: Literal['mocks', 'chapters'] = 'chapters', 
     query = live_query(user, exam, found, q)
     if subject:
         query['$and'].append({'$or': [{'chapter_subject': subject}, {'questions.subject': subject}]})
+    # Phase 37: a PYQ list by year, newest first, with its years for the filter
+    years = sorted((y for y in await sets.distinct('pyq_year', live_query(user, exam, found)) if isinstance(y, int)), reverse=True) if found['kind'] == 'pyq' else []
+    if year and found['kind'] == 'pyq':
+        query['$and'].append({'pyq_year': year})
     total = await sets.count_documents(query)
     rows = await sets.find(query, {**PROJECT, 'test_kind': 1, 'full_length': 1, 'chapter_number': 1, 'chapter_subject': 1, 'chapter_mix': 1}).sort(([('pyq_year', -1)] if found['kind'] == 'pyq' else []) + ORDER).skip((page - 1) * per_page).limit(per_page).to_list(per_page)
     subjects = []
@@ -92,7 +98,7 @@ async def catalogue(slug: str, kind: Literal['mocks', 'chapters'] = 'chapters', 
     classes = await class_levels.for_sets(rows) if kind == 'chapters' and exam.get('key') == class_levels.LIVE['exam'] and rows else {}
     return NavigationCatalogue(exam=exam['name'], kind=kind, section=section_view(found), total=total, page=page,
         pages=max(1, (total + per_page - 1) // per_page),
-        subject_counts={s['_id']: s['count'] for s in subjects if s['_id']},
+        subject_counts={s['_id']: s['count'] for s in subjects if s['_id']}, years=years,
         items=[{**summary(s), 'test_kind': classify_set(s), 'attempt': latest.get(s['id']), 'saved': s['id'] in saved_ids,
                 **({'class_level': classes.get(s['id'])} if kind == 'chapters' else {})} for s in rows])
 

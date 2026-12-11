@@ -48,8 +48,10 @@ async def released(id, u):
 async def class_state(a, u, bg, version):
     """(what the student is told about the class, class id or None)."""
     t, least = a['_database_now'], RULES['compare']['min_finishers']
-    if version != 'original':
-        return {'state': 'original_only'}, None
+    from .corrections import resolve
+    latest = await resolve(a, 'latest')
+    if version != latest:   # Phase 46 T1: class stats and rank are on the latest key (the corrected one once a key is corrected)
+        return {'state': 'latest_only' if latest != 'original' else 'original_only'}, None
     if a.get('mode') not in class_stats.MODES:
         return {'state': 'none'}, None
     if u.get('access_type') != 'unverified_phone':
@@ -81,8 +83,10 @@ def class_subjects(groups, n, least):
              'average_accuracy': by['average'][name]['accuracy'] if wide and name in by['average'] else None} for name, top in by['topper'].items()]
 
 
-async def load(a, u, bg, version='original'):
+async def load(a, u, bg, version='latest'):
     """(analysis, class id, cache key): built once and kept until the key, the class statistics, the time record or the display name change."""
+    from .corrections import resolve
+    version = await resolve(a, version)   # Phase 46 T1: the latest key version is the default
     klass, cid = await class_state(a, u, bg, version)
     tl = await timelines.find_one({'_id': a['id']}, {'_id': 0, 'count': 1}) or {}
     name = u.get('display_name') or ''
@@ -235,7 +239,7 @@ async def notes_for(a, u):
 
 @router.get('/attempts/{id}/analysis')
 async def read_analysis(id: str, bg: BackgroundTasks, mode: str = Query('personal', pattern='^(personal|comparative)$'),
-                        compare: str = Query('topper', pattern=TARGET), score_version: str = Query('original', pattern=VERSION_NAME), u=Depends(current)):
+                        compare: str = Query('topper', pattern=TARGET), score_version: str = Query('latest', pattern=VERSION_NAME), u=Depends(current)):
     a = await released(id, u)
     analysis, cid, _ = await load(a, u, bg, score_version)
     if mode == 'comparative':
@@ -245,7 +249,7 @@ async def read_analysis(id: str, bg: BackgroundTasks, mode: str = Query('persona
 
 @router.get('/attempts/{id}/analysis/questions')
 async def analysis_questions(id: str, bg: BackgroundTasks, filter: str = Query('all', pattern='^(all|' + '|'.join(FILTERS) + ')$'),
-                             score_version: str = Query('original', pattern=VERSION_NAME), u=Depends(current)):
+                             score_version: str = Query('latest', pattern=VERSION_NAME), u=Depends(current)):
     analysis, _, _ = await load(await released(id, u), u, bg, score_version)
     rows = [q for q in analysis['questions'] if filter == 'all' or FILTERS[filter](q)]
     return {'filter': filter, 'total': len(rows), 'time_data': analysis['time_data'], 'items': rows}
@@ -264,11 +268,14 @@ async def save_learnings(id: str, data: LearningsPayload, u=Depends(current)):
     return {'items': items}
 
 
-def board_row(e, names, stats, me, hidden=()):
+def board_row(e, names, stats, me, hidden=(), shown=()):
     o = e['entry']['o']
     right, wrong = o.count('c'), o.count('w')
     name = names.get(e['user_id'])
-    return {'rank': rank_at(stats, e['score']).get('rank') - sum(1 for s in hidden if s > e['score']), 'name': name or class_stats.learner(e['handle']), 'named': bool(name), 'handle': e['handle'],
+    rank = rank_at(stats, e['score']).get('rank')   # None when the class has no counted students yet
+    # hidden: test accounts the class still counts (taken out); shown: the viewer, a test account the class leaves out (put back on his own board)
+    rank = None if rank is None else rank - sum(1 for s in hidden if s > e['score']) + sum(1 for s in shown if s > e['score'])
+    return {'rank': rank, 'name': name or class_stats.learner(e['handle']), 'named': bool(name), 'handle': e['handle'],
             'score': e['score'], 'attempted': right + wrong, 'accuracy': pct(right, right + wrong), 'time': e['entry'].get('secs'), 'is_you': e['user_id'] == me}
 
 
@@ -304,8 +311,9 @@ async def leaderboard(id: str, bg: BackgroundTasks, q: str = Query('', max_lengt
         if named:
             found += await E.find({'cohort_id': cid, 'user_id': {'$in': named[:500]}}, ROW).sort(ORDER).limit(20).to_list(20)
     names = await names_for([e['user_id'] for e in top + around + found])
-    view = lambda items: [board_row(e, names, stats, u['id'], hidden) for e in items]
-    return {'state': 'ready', 'n': stats['n'] - len(hidden), 'title': analysis['title'], 'rows': view(top), 'around': view(around), 'found': view(found), 'query': term,
+    shown = [mine['score']] if mine and u['id'] in await test_accounts.ids() and u['id'] in (stats.get('left_out') or ()) else []
+    view = lambda items: [board_row(e, names, stats, u['id'], hidden, shown if e['user_id'] != u['id'] else ()) for e in items]
+    return {'state': 'ready', 'n': stats['n'] - len(hidden) + len(shown), 'title': analysis['title'], 'rows': view(top), 'around': view(around), 'found': view(found), 'query': term,
             'you': board_row(mine, names, stats, u['id'], hidden) if mine else None, 'min_finishers': klass['min_finishers']}
 
 
@@ -321,7 +329,7 @@ async def stored(key, field, make):
 
 
 @router.get('/attempts/{id}/analysis/report.pdf')
-async def report_pdf(id: str, bg: BackgroundTasks, score_version: str = Query('original', pattern=VERSION_NAME), u=Depends(current)):
+async def report_pdf(id: str, bg: BackgroundTasks, score_version: str = Query('latest', pattern=VERSION_NAME), u=Depends(current)):
     from .analysis_pdf import render, file_name
     a = await released(id, u)
     analysis, _, key = await load(a, u, bg, score_version)
@@ -331,9 +339,9 @@ async def report_pdf(id: str, bg: BackgroundTasks, score_version: str = Query('o
 
 
 @router.get('/attempts/{id}/analysis/share.png')
-async def share_image(id: str, bg: BackgroundTasks, u=Depends(current)):
+async def share_image(id: str, bg: BackgroundTasks, score_version: str = Query('latest', pattern=VERSION_NAME), u=Depends(current)):
     from .analysis_pdf import share_png, file_name
-    analysis, _, key = await load(await released(id, u), u, bg)
+    analysis, _, key = await load(await released(id, u), u, bg, score_version)
     png = await stored(key, 'png', lambda: share_png(analysis))
     return Response(png, media_type='image/png', headers={'Content-Disposition': f'inline; filename="{file_name(analysis)}.png"', 'Cache-Control': 'private, no-store'})
 

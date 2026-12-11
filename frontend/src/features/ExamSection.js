@@ -14,17 +14,17 @@ import {Skeleton} from '../components/ui/skeleton';
 
 export default function ExamSection({kind='chapters'}){
  const {examSlug,sectionSlug}=useParams();const slug=sectionSlug||kind;const [params,setParams]=useSearchParams();
- const subject=params.get('subject')||'',q=params.get('q')||'',page=Math.max(1,Math.min(10000,Number(params.get('page'))||1)),cls=['11','12'].includes(params.get('class'))?params.get('class'):'';
+ const subject=params.get('subject')||'',q=params.get('q')||'',page=Math.max(1,Math.min(10000,Number(params.get('page'))||1)),cls=['11','12'].includes(params.get('class'))?params.get('class'):'',year=/^\d{4}$/.test(params.get('year')||'')?params.get('year'):'';
  const whole=examSlug===HOME_EXAM&&slug==='chapters'&&!!subject;   // one subject's chapters on one page, so the Class tabs count all of them
  const [data,setData]=useState(null),[error,setError]=useState(''),[reload,setReload]=useState(0);
  const [search,setSearch]=useState(q);
  useEffect(()=>setSearch(q),[q]);
  useEffect(()=>{
   const controller=new AbortController();setData(null);setError('');
-  const query=new URLSearchParams({section:slug,subject,q,page,...(whole?{per_page:100}:{})});
+  const query=new URLSearchParams({section:slug,subject,q,page,...(whole?{per_page:100}:{}),...(year?{year}:{})});
   api(`/exam-navigation/${examSlug}/catalogue?${query}`,{signal:controller.signal}).then(d=>{if(!controller.signal.aborted)setData(d)}).catch(e=>{if(!controller.signal.aborted)setError(e.message)});
   return()=>controller.abort();
- },[examSlug,slug,subject,q,page,reload,whole]);
+ },[examSlug,slug,subject,q,page,reload,whole,year]);
  const exam=examBySlug(examSlug)||(data&&{slug:examSlug,name:data.exam,custom:true});
  if(error&&!data&&/not available/i.test(error))return <div className="container page"><Empty title="This section is not available." action={<Button asChild><Link to={'/exams/'+examSlug} data-testid="catalogue-invalid-exam-home">Back to the exam</Link></Button>}>Choose another section from the exam page.</Empty></div>;
  if(examSlug==='jee-main'&&slug==='mocks'&&data&&!data.total&&!q)return <Navigate to="/exams/jee-main/pyq" replace/>;
@@ -48,6 +48,7 @@ export default function ExamSection({kind='chapters'}){
    {data&&!subjects.length&&<Empty title="Tests here are not live yet." action={<Button asChild variant="outline"><Link to={'/exams/'+examSlug} data-testid="chapters-empty-back">Back to {examName}</Link></Button>}>Reviewed {examName} tests will appear here when published. Tests from other exams are kept separate.</Empty>}
   </>:<>
    <form className="exam-section-search" onSubmit={e=>{e.preventDefault();update({q:search.trim(),page:null})}} data-testid="exam-section-search-form"><Search size={18}/><Input value={search} onChange={e=>setSearch(e.target.value)} maxLength={100} placeholder={chapters?'Find a chapter…':'Find a test…'} aria-label="Search available tests" data-testid="exams-search-input"/><Button type="submit" variant="outline" data-testid="exam-section-search-submit">Search</Button>{q&&<Button type="button" variant="ghost" onClick={()=>update({q:null,page:null})} data-testid="exam-section-clear-search">Clear</Button>}</form>
+   {data?.years?.length>0&&<div className="exam-year-filter" role="group" aria-label="Filter by year" data-testid="exam-year-filter"><Button size="sm" variant={year?'outline':'default'} onClick={()=>update({year:null,page:null})} data-testid="exam-year-all">All years</Button>{data.years.map(y=><Button key={y} size="sm" variant={String(y)===year?'default':'outline'} onClick={()=>update({year:String(y),page:null})} data-testid={'exam-year-'+y}>{y}</Button>)}</div>}
    {!data&&!error&&<div className="exam-library-list" data-testid="exam-section-loading">{[1,2,3].map(n=><Skeleton key={n} className="h-28"/>)}</div>}
    {chapters&&data?.items.length>0&&<ClassTabs items={data.items} value={cls} onChange={v=>update({class:v,page:null})}/>}
    {data?.items.length>0&&<><div className="exam-library-count"><p aria-live="polite" data-testid="exam-result-count">{shown.length===data.items.length?data.total:shown.length} live {chapters?'chapter tests':'tests'}</p>{chapters&&<Button asChild variant="ghost"><Link to={base} data-testid="chapters-change-subject"><ArrowLeft size={16}/>Subjects</Link></Button>}</div>{shown.length?<div className={chapters?'exam-library-list':'set-grid'} data-testid={chapters?'chapters-chapter-list':'mocks-list'}>{shown.map(s=>chapters?<SetRow key={s.id} s={s}/>:<SetCard key={s.id} s={s}/>)}</div>:<p className="class-tabs-empty" data-testid="chapters-class-empty">Is class ka koi chapter test abhi live nahi hai.</p>}</>}

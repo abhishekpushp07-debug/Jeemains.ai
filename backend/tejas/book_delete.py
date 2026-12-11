@@ -100,7 +100,24 @@ def clear_storage(id, half_sent):
     if not store.supabase_on():
         raise store.StorageError('Supabase abhi jawab nahi de raha; safai uske lautne par hogi.')
     store.sb_end_upload(half_sent)
-    return store.sb_empty(f'jeelive/books/{id}/')
+    return sum(store.delete_folder(store.own_folder('books', id, old))['removed'] for old in {False, True})   # Phase 39 S2: old and new keys
+
+
+async def leave_emergent(id, p):
+    """Phase 38 S1: Emergent storage has no delete API. The upload's own objects there (and only those: asserted by delete_folder) are recorded,
+    so they can be removed when the platform allows it; nothing in the app points at them after this."""
+    paths = [f['path'] async for f in files.find({'book_import_id': id, 'path': {'$exists': True}}, {'_id': 0, 'path': 1})] + [x for x in (p.get('source_path'),) if x]
+    out = {'left': []}; folder = store._rooted(store.own_folder('books', id))
+    for old in (True, False):   # Phase 39 S2: objects written before sit in the old inner folder, new ones in this site's own
+        mine = store._rooted(store.own_folder('books', id, old))
+        got = store.delete_folder(store.own_folder('books', id, old), [x for x in paths if not x.startswith(store.SB) and store._rooted(x).startswith(mine)])   # a shared picture elsewhere stays
+        out['left'] += got['left']
+        if got['left']:
+            folder = mine
+    if out['left']:
+        await db.tejas_storage_left.update_one({'_id': id}, {'$set': {'folder': folder, 'paths': out['left'], 'at': now(),
+                                                                       'why': 'Emergent object storage has no delete API'}}, upsert=True)
+    return len(out['left'])
 
 
 async def drop_records(row):
@@ -160,6 +177,7 @@ async def work(row):
         await db.tejas_books.update_one({'_id': id, **MARK}, [{'$set': {'deleting.storage_removed': {'$add': [{'$ifNull': ['$deleting.storage_removed', 0]}, gone]},
                                                                       'deleting.lease_until': {'$add': [EPOCH_NOW, LEASE]}}}])
         d['storage_removed'] = d.get('storage_removed', 0) + gone
+    d['storage_left'] = await leave_emergent(id, p)
     # 2. Its records. 3. Last of all the upload's own record: until then an unfinished clean-up can always be found and finished.
     await drop_records(row)
     await db.tejas_books.delete_one({'_id': id, 'removed': True, **MARK})

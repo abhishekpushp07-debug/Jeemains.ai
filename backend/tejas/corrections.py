@@ -53,6 +53,14 @@ async def freeze_ledger(a):
     return stored
 
 
+async def resolve(a, version):
+    """Phase 46 T1: no version asked (or 'latest') = the latest key version this attempt has, else the original."""
+    if version not in (None, '', 'latest'):
+        return version
+    v = await db.tejas_score_versions.find_one({'attempt_id': a['id'], 'user_id': a['user_id']}, {'_id': 0, 'id': 1}, sort=[('key_version', -1), ('created_at', -1)])
+    return v['id'] if v else 'original'
+
+
 async def with_grade(a, version=None):
     if not version or version == "original":
         return a
@@ -127,7 +135,7 @@ async def run_regrade(job):
         graded = copy.deepcopy(a)
         graded["questions"] = qs
         graded.pop("ledger", None)
-        graded["key_version"] = s["version"]
+        graded["key_version"] = graded["graded_version"] = s["version"]
         result = await run_in_threadpool(score_attempt, graded)
         pack_id = await seal(qs)
         gid = f"{a['id']}-key-{s['version']}"
@@ -154,6 +162,8 @@ async def run_regrade(job):
             "engine_version": 1,
         }
         await require_lease(job)
+        before = await freeze_ledger(a)   # the attempt's original ledger (kept as it was)
+        changed = [r['id'] for r, o in zip(ledger['rows'], before.get('rows', [])) if r.get('marks') != o.get('marks')]
         await db.tejas_score_versions.update_one(
             {"id": gid},
             {
@@ -167,10 +177,20 @@ async def run_regrade(job):
                     "note": job["payload"]["note"],
                     "created_at": now(),
                     "ledger": ledger,
+                    "score_changed": (result["summary"].get("score"), result["summary"].get("maximum")) != (before["summary"].get("score"), before["summary"].get("maximum")),
+                    "changed_questions": changed,
                 }
             },
             upsert=True,
         )
+        # Phase 35 K2: rank and class stats follow the corrected score; the original ledger stays on the attempt, untouched.
+        await attempts.update_one({"id": a["id"]}, {"$set": {"summary": result["summary"], "current_score_version": gid, "graded_version": s["version"],
+                                                             "original_summary": a.get("original_summary") or before["summary"]}})
+        from .class_stats import record, entries
+        await entries.update_one({"attempt_id": a["id"]}, {"$set": {"stale": True}})   # lets record() replace this attempt's own row
+        await record({**graded, "ledger": ledger, "questions": qs, "summary": result["summary"]})
+        from .cohorts import record as cohort_record   # Phase 54 C1: Compare follows the latest key too (the cohort itself stays the paper's)
+        await cohort_record({**a, "questions": qs, "key_version": s["version"], "graded_version": s["version"]}, ledger, replace=True)
         created += 1
     return f"Correction versions created for {created} completed attempts. {skipped} incompatible content/rule snapshots were left unchanged. Original scores and reports are preserved."
 
@@ -200,3 +220,79 @@ async def regrade(id: str, data: dict, bg: BackgroundTasks, u=Depends(owner)):
     bg.add_task(run_job, j["id"])
     await audit(u["id"], "Score correction requested", id, note)
     return j
+
+
+# ---- Phase 35 K1–K3: the Super Admin key-correction picker (NEET wording) -------------------------------------------------------
+POLICY_WORDS = {'standard': 'naya sahi option {answer}', 'bonus_all': 'sabko +4 (bonus)', 'multiple_accepted': '{accepted} sab sahi maane gaye',
+                'dropped': 'paper se hata diya (maximum ghat gaya)'}
+
+
+def _label(q):
+    return f"{q.get('subject') or 'Q'} Q{q.get('original_number') or q['number']}"
+
+
+@router.get("/admin/key-corrections/{id}")
+async def key_picker(id: str, u=Depends(owner)):
+    s = await get(sets, id)
+    versions = await db.tejas_set_versions.find({'set_id': id}, {'_id': 0, 'questions': 0}).sort('version', -1).to_list(20)
+    return {'id': id, 'title': s.get('title'), 'exam': s.get('exam'), 'version': s.get('version', 1), 'status': s.get('status'), 'versions': versions,
+            'questions': [{'id': q['id'], 'label': _label(q), 'number': q['number'], 'type': q.get('type'), 'options': sorted(q.get('options') or {}),
+                           'answer': q.get('answer'), 'disposition': q.get('disposition', 'standard'), 'accepted_answers': q.get('accepted_answers', [])}
+                          for q in s.get('questions', [])]}
+
+
+@router.post("/admin/key-corrections/{id}")
+async def save_key_corrections(id: str, data: dict, bg: BackgroundTasks, u=Depends(owner)):
+    """Saves the picked keys as a new paper version beside the old one, then re-grades every completed attempt (Phase 25 ledger versions)."""
+    require_capability(Capability.PUBLICATION); require_capability(Capability.REGRADE)
+    s = await get(sets, id)
+    if s.get('status') != 'published':
+        raise HTTPException(400, 'Sirf Live (published) paper ki key sudhaari ja sakti hai.')
+    changes = data.get('changes') or []
+    if not isinstance(changes, list) or not 1 <= len(changes) <= 50:
+        raise HTTPException(422, 'Kam se kam ek sawaal ki key chuno.')
+    by = {q['id']: q for q in s['questions']}
+    new = copy.deepcopy(s); qs = {q['id']: q for q in new['questions']}; said, warnings = [], []
+    for c in changes:
+        q = qs.get(str(c.get('question_id')))
+        policy = c.get('disposition')
+        if not q or policy not in POLICY_WORDS:
+            raise HTTPException(422, 'Har sawaal ke liye ek sahi choice chuno.')
+        letters = sorted(q.get('options') or {})
+        if policy == 'standard':
+            if c.get('answer') not in letters:
+                raise HTTPException(422, f"{_label(q)}: naya sahi option {', '.join(letters)} me se chuno.")
+            q.update(answer=c['answer'], disposition='standard', accepted_answers=[])
+        elif policy == 'multiple_accepted':
+            acc = sorted({str(x) for x in c.get('accepted_answers') or []})
+            if len(acc) < 2 or any(x not in letters for x in acc):
+                raise HTTPException(422, f'{_label(q)}: kam se kam do sahi option chuno.')
+            q.update(disposition='multiple_accepted', accepted_answers=acc)
+        else:
+            q.update(disposition=policy, accepted_answers=[])
+            if policy == 'dropped' and s.get('exam') == 'NEET UG':
+                warnings.append(_label(q))
+        norm = lambda x: (x.get('answer'), x.get('disposition') or 'standard', sorted(x.get('accepted_answers') or []))   # older questions lack the last two
+        if norm(q) != norm(by[q['id']]):
+            said.append(f"{_label(q)}: " + POLICY_WORDS[policy].format(answer=q.get('answer'), accepted=' / '.join(q.get('accepted_answers') or [])))
+    if not said:
+        raise HTTPException(422, 'Koi key nahi badli.')
+    if warnings and s.get('exam') == 'NEET UG':   # worked out on the new paper, so several drops in one save add up
+        mx = lambda qs: sum((x.get('scoring') or s['rules'])['correct'] for x in qs if (x.get('disposition') or 'standard') != 'dropped')
+        warnings = [f"NEET: {', '.join(warnings)} paper se hat jayenge, maximum {mx(s['questions']):g} → {mx(new['questions']):g}. NTA dropped sawaal par sabko +4 deta hai: uske liye 'Sabko +4 (bonus)' chuno."]
+    from .scoring import check_policies
+    check_policies(new['questions'])
+    owner_note = str(data.get('note') or '').strip()[:300]
+    note = 'Answer key update: ' + '; '.join(said) + '.' + (f' {owner_note}' if owner_note else '')
+    old_version = s.get('version', 1)
+    new['version'] = old_version + 1; new['revision'] = s.get('revision', 0) + 1; new['key_note'] = note; new.pop('_id', None)
+    done = await sets.update_one({'id': id, 'version': old_version}, {'$set': {'questions': new['questions'], 'version': new['version'], 'revision': new['revision'], 'key_note': note}})
+    if not done.modified_count:
+        raise HTTPException(409, 'Paper abhi badla hai. Reload karke phir save karo.')
+    await db.tejas_set_versions.update_one({'id': f'{id}-v{old_version}'}, {'$setOnInsert': {'id': f'{id}-v{old_version}', 'set_id': id, 'version': old_version,
+                                            'questions': s['questions'], 'saved_at': now(), 'replaced_by': old_version + 1}}, upsert=True)
+    from .jobs import enqueue, run_job
+    j = await enqueue('regrade', u['id'], id, {'set_snapshot': new, 'note': note, 'key': f"{id}-v{new['version']}"})
+    bg.add_task(run_job, j['id'])
+    await audit(u['id'], 'Key correction saved', id, note)
+    return {'version': new['version'], 'previous_version': old_version, 'note': note, 'warnings': warnings, 'job': j}

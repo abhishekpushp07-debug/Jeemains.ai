@@ -4,8 +4,8 @@ import {api} from './api';
 const memo=new Map(),asked=new Map();
 // The tags door (public), one read a paper: {map: {question id: {tags, notes, matched}}, cards: [...]}, or null while it has none to show (404).
 function load(setId){
- if(!asked.has(setId))asked.set(setId,api('/question-tags/'+encodeURIComponent(setId))
-  .then(x=>({map:Object.fromEntries((x?.questions||[]).map(q=>[q.question_id,q])),cards:Array.isArray(x?.cards)?x.cards.slice(0,2):[]}))
+ if(!asked.has(setId))asked.set(setId,api('/question-tags/'+encodeURIComponent(setId)+'?soft=1')
+  .then(x=>x?.none?null:({map:Object.fromEntries((x?.questions||[]).map(q=>[q.question_id,q])),cards:Array.isArray(x?.cards)?x.cards.slice(0,2):[]}))
   .catch(()=>null).then(v=>{memo.set(setId,v);return v;}));
  return asked.get(setId);
 }

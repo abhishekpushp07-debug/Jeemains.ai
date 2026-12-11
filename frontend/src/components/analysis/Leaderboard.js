@@ -28,7 +28,7 @@ function Rows({ rows, value, onPick, testId }) {
       <thead><tr><th>Rank</th><th>Student</th><th>Score</th><th>Attempted</th><th>Accuracy</th><th>Time</th><th /></tr></thead>
       <tbody>{rows.map(r => (
         <tr key={r.handle} className={r.is_you ? 'you' : ''} data-testid={'a2-board-row-' + r.handle}>
-          <td><b>#{r.rank}</b></td><td>{r.is_you ? <b>Aap{r.named ? ' · ' + r.name : ''}</b> : r.name}</td><td><b>{r.score}</b></td><td>{r.attempted}</td><td>{pc(r.accuracy)}</td><td>{mmss(r.time)}</td>
+          <td><b>{r.rank == null ? "—" : "#" + r.rank}</b></td><td>{r.is_you ? <b>Aap{r.named ? ' · ' + r.name : ''}</b> : r.name}</td><td><b>{r.score}</b></td><td>{r.attempted}</td><td>{pc(r.accuracy)}</td><td>{mmss(r.time)}</td>
           <td>{!r.is_you && <button type="button" className={'a2-chipbtn' + (value === 'user:' + r.handle ? ' on' : '')} data-testid={'a2-board-compare-' + r.handle} onClick={() => onPick('user:' + r.handle)}>Compare</button>}</td>
         </tr>
       ))}</tbody>

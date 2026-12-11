@@ -29,3 +29,12 @@ Notes the app build must honour. Each note names the phase that set it and the e
 - NeetLive's All India series: page `/series/all-india-neet`, id `all-india-neet-2026-27`, title "All India NEET Test Series", API `/api/series/all-india-neet` (+ `/history`, `/streak`, `/my-days`, `/compare`, `/insights`, `/leaderboard`). The same contracts as the old routes (same endpoints, `series_const.alias`).
 - The app reads the address from one constant per exam (back `tejas/series_const.py`, front `lib/exams.js` SERIES; LOCAL values in site.json / exam-site.json) — never hard-code `all-india-jee`. The old `/api/series/all-india-jee…` routes stay in code (JeeLive) and are not used by NeetLive screens; old web addresses redirect to the NEET path.
 - While the series is hidden the catalogue answers `coming_soon: true` (no `set_id`, nothing startable) and `placeholder_dates: true`: show a calm "Series coming soon", never the placeholder dates as real ones. Papers: 180 questions / 180 min / +4 −1, exam "NEET UG".
+
+## Phase 31 — words
+
+- The app must use the same word map: NEET UG, Physics / Chemistry / Botany / Zoology, marks out of 720 and rank; never "JEE", "Maths", "numerical", "shift", "BITSAT", "COMEDK", "JoSAA", "IIT / NIT", "teeno subjects", or "AI" on a student screen. Percentile only when quoting NTA ("not an official percentile").
+- `profile.percentile_words` (false on NeetLive) — hide percentile tiles; `GET /api/attempts/{id}/analysis` already omits the percentile metrics there. Solution label from the API: "Generated solution".
+
+## Phase 32 — collected (G3 closed)
+
+For the app (Phase 84), in one place: exam profile NEET UG (180 = 45 × P / C / B / Z, MCQ A–D, +4 / −1, 720, Biology total) — Phase 23 / 26; Score 650 — Phase 26; chapter time rates — Phase 28; High Chance 4 subjects and NMC units — Phase 29; series address /series/all-india-neet + coming soon — Phase 30; words and percentile_words — Phase 31. Health names the service from site settings (neetlive.ai). /api/openapi.json is owner-only (401 signed out, 403 student, 200 owner) and is never needed by the app.

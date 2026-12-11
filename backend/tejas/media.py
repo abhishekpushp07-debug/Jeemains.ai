@@ -13,7 +13,7 @@ from .pictures import etag_of, webp_of, epoch, number, on_replaced
 from tejas_storage import StorageError
 
 router = APIRouter(prefix="/api")
-PART, DAY = 12, 86400
+PART, DAY, YEAR = 12, 86400, 31536000
 # What a part link holds. 0-3 are the links every app build knows; the rest are handed out only with the new picture answers.
 TAGGED, SOLUTION, WEBP = 4, 8, 16
 CDN = os.environ.get("MEDIA_CDN_URL", "").rstrip("/")
@@ -21,7 +21,8 @@ _KEY = hashlib.sha256(b"tejas-media-v1:" + os.environ["JWT_SECRET"].encode()).di
 _PACK = re.compile(r"[0-9a-f]{64}")
 # "v<number>-" is there only after saved pictures were replaced (pictures.epoch): the link's address is new, so a CDN or a browser
 # never answers it with a part it kept from before. Until then a link is named exactly as it always was.
-_NAME = re.compile(r"(\d{1,4})-(\d{1,2})-(\d{1,2})-(\d{10})-(?:v(\d{1,9})-)?([A-Za-z0-9_-]{22})\.bin")
+# Phase 38: with the picture number comes "<10 hex>-", the hash of the paper's current picture bytes: new pictures → a new name.
+_NAME = re.compile(r"(\d{1,4})-(\d{1,2})-(\d{1,2})-(\d{10})-(?:v(\d{1,9})-([0-9a-f]{10})-)?([A-Za-z0-9_-]{22})\.bin")
 _parts = ByteCache(64 * 1024 * 1024)
 on_replaced.append(_parts.clear)  # saved pictures were replaced: the parts built from the old ones are forgotten
 _flights = {}
@@ -51,10 +52,26 @@ def assemble(total, found, tagged=False):
     return len(head).to_bytes(4, "big") + head + b"".join(b for _, _, b, _ in found)
 
 
-def sign(pack_id, offset, limit, bonus, exp, v=0):
-    """v: the picture number the link is made under (pictures.epoch). 0, as long as no saved picture was ever replaced, signs as it always did."""
-    raw = hmac.new(_KEY, (f"{pack_id}.{offset}.{limit}.{bonus}.{exp}" + (f".{v}" if v else "")).encode(), hashlib.sha256).digest()
+def sign(pack_id, offset, limit, bonus, exp, v=0, content=""):
+    """v: the picture number the link is made under (pictures.epoch). 0, as long as no saved picture was ever replaced, signs as it always did.
+    content: the hash of the paper's picture bytes (Phase 38), signed with v."""
+    raw = hmac.new(_KEY, (f"{pack_id}.{offset}.{limit}.{bonus}.{exp}" + (f".{v}" if v else "") + (f".{content}" if content else "")).encode(), hashlib.sha256).digest()
     return base64.urlsafe_b64encode(raw[:16]).decode().rstrip("=")
+
+
+_content = {}
+
+
+async def content_of(pack_id, v):
+    """The hash of every picture's bytes in a paper (their saved sha256), kept per picture number: a switch bumps the number, so it is read again."""
+    key = (pack_id, v)
+    if key not in _content:
+        ids = sorted({r["file_id"] for q in (await entry_for(pack_id)).questions for k in ("q_refs", "c_refs", "s_refs") for r in q.get(k, []) if r.get("file_id")})
+        shas = {f["id"]: f.get("sha256", "") async for f in files.find({"id": {"$in": ids}}, {"_id": 0, "id": 1, "sha256": 1})}
+        if len(_content) > 4096:
+            _content.clear()
+        _content[key] = hashlib.sha256("|".join(f"{i}:{shas.get(i, '')}" for i in ids).encode()).hexdigest()[:10]
+    return _content[key]
 
 
 async def pack_links(a, cut=False, pack_id=None, extra=0):
@@ -67,9 +84,10 @@ async def pack_links(a, cut=False, pack_id=None, extra=0):
     base = f"{CDN}/api/media/pack/{pack_id}"
     stats["links"] += 1
     v = await epoch()
-    mark = f"v{v}-" if v else ""
+    c = await content_of(pack_id, v) if v else ""
+    mark = f"v{v}-{c}-" if v else ""
     return {"total": total, "limit": PART, "cdn": bool(CDN), "expires_at": exp,
-            "parts": [f"{base}/{o}-{PART}-{bonus}-{exp}-{mark}{sign(pack_id, o, PART, bonus, exp, v)}.bin" for o in range(0, total, PART)]}
+            "parts": [f"{base}/{o}-{PART}-{bonus}-{exp}-{mark}{sign(pack_id, o, PART, bonus, exp, v, c)}.bin" for o in range(0, total, PART)]}
 
 
 def _one(sources, item, webp=False):
@@ -172,18 +190,24 @@ async def media_pack(pack_id: str, name: str):
     if not _PACK.fullmatch(pack_id) or not m:
         stats["rejected"] += 1
         raise HTTPException(404, "Picture not found.")
-    offset, limit, bonus, exp, v, sig = int(m[1]), int(m[2]), int(m[3]), int(m[4]), int(m[5] or 0), m[6]
-    if not hmac.compare_digest(sig, sign(pack_id, offset, limit, bonus, exp, v)) or not 1 <= limit <= 16 or bonus > 31 or not t < exp <= t + 3 * DAY:
+    offset, limit, bonus, exp, v, c, sig = int(m[1]), int(m[2]), int(m[3]), int(m[4]), int(m[5] or 0), m[6] or "", m[7]
+    if not hmac.compare_digest(sig, sign(pack_id, offset, limit, bonus, exp, v, c)) or not 1 <= limit <= 16 or bonus > 31 or not t < exp <= t + 3 * DAY:
         stats["rejected"] += 1
         raise HTTPException(404, "This picture link is not valid. Reload the paper to get fresh links.")
     await epoch(v)  # the signed link itself proves its number: a server that has not heard of it yet forgets its old parts first
+    if v < await epoch() or (v and c != await content_of(pack_id, v)):
+        # Phase 38: a link made before a picture switch is gone: its name no longer matches the paper's pictures
+        stats["rejected"] += 1
+        raise HTTPException(404, "This picture was changed. Reload the paper to get fresh links.")
     body, complete = await part_bytes(pack_id, offset, limit, bonus)
     if body is None:
         raise HTTPException(404, "Picture not found.")
     stats["served"] += 1
     age = min(DAY, int(exp - t))
     # A part with a picture that could not render is never cached, so a CDN never keeps a broken copy.
-    cache = f"public, max-age={age}, s-maxage={age}, immutable" if complete else "no-store"
+    # Phase 36 S1: the name is the paper's content hash (+ picture number), so a browser keeps a complete part for a year;
+    # a shared cache (CDN) only while the signed link lives.
+    cache = f"public, max-age={YEAR}, s-maxage={age}, immutable" if complete else "no-store"
     return Response(body, media_type="application/octet-stream", headers={
         "Cache-Control": cache, "ETag": f'"{sig}"', "Access-Control-Allow-Origin": "*",
         "Cross-Origin-Resource-Policy": "cross-origin"})

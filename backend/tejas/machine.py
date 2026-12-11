@@ -11,6 +11,15 @@ WORKING = ('received', 'reading', 'matching')
 FIELDS = {'state': 1, 'revision': 1, 'updated_at': 1, 'payload.title': 1, 'payload.pages': 1, 'payload.read_pages': 1, 'payload.message': 1, 'payload.storage_wait': 1}
 
 
+async def upload_row(b):
+    """Phase 39: a half-sent upload with no part for 15 minutes, in plain words: how much came, and how it carries on."""
+    p = b.get('payload') or {}
+    total = -(-p.get('size', 0) // (p.get('chunk_size') or 512 * 1024)) or 1
+    got = await db.tejas_book_parts.count_documents({'book_id': b['_id']})
+    return {'id': b['_id'], 'title': p.get('title', ''), 'parts': got, 'total': total, 'since': p.get('last_part_at') or b.get('updated_at'),
+            'reason': f'Aadha bheja gaya ({got} / {total} hisse). Wahi file dobara chuniye: bacha hissa wahin se jayega.'}
+
+
 def book_row(b, t):
     p = b.get('payload') or {}
     w = p.get('storage_wait') or {}
@@ -55,6 +64,9 @@ async def status(response: Response, u=Depends(owner)):
     stuck = [book_row(b, t) async for b in db.tejas_books.find({**open_books, 'paused': {'$ne': True}, 'state': {'$in': WORKING}, 'updated_at': {'$lt': t - STUCK_SECONDS},
                                                                 '$or': [{'payload.storage_wait': {'$exists': False}}, {'payload.storage_wait.retrying': True}]},
                                                               FIELDS).sort('updated_at', 1).limit(20)]
+    stalled = [await upload_row(b) async for b in db.tejas_books.find({**open_books, 'state': 'uploading', '$or': [{'payload.last_part_at': {'$lt': t - STUCK_SECONDS}},
+                                                                     {'payload.last_part_at': {'$exists': False}, 'updated_at': {'$lt': t - STUCK_SECONDS}}]},
+                                                               {'payload.title': 1, 'payload.size': 1, 'payload.chunk_size': 1, 'payload.last_part_at': 1, 'updated_at': 1}).limit(20)]
     failed_books = [book_row(b, t) async for b in db.tejas_books.find({**open_books, 'state': 'failed'}, FIELDS).sort('updated_at', -1).limit(20)]
     failed_jobs = {row['_id']: row['n'] async for row in jobs.aggregate([{'$match': {'status': 'failed', 'created_at': {'$gte': t - DAY}}},
                                                                          {'$group': {'_id': '$kind', 'n': {'$sum': 1}}}])}
@@ -62,9 +74,9 @@ async def status(response: Response, u=Depends(owner)):
     deletes = await pending()   # uploads deleted for good whose clean-up is still open
     disk = shutil.disk_usage(tempfile.gettempdir())
     failed_total = sum(failed_jobs.values())
-    attention = bool(stuck or stuck_files or hung or failed_books or failed_total or cron['late'] or cron['failed'] or waiting or store['mode'] in ('down', 'waiting') or store['backup']['alert'] or deletes['late'])
+    attention = bool(stuck or stalled or stuck_files or hung or failed_books or failed_total or cron['late'] or cron['failed'] or waiting or store['mode'] in ('down', 'waiting') or store['backup']['alert'] or deletes['late'])
     return {'attention': attention, 'storage_mode': store['mode'], 'cron': cron, 'failed_jobs': failed_jobs, 'failed_total': failed_total,
             'storage_waiting': waiting, 'storage_waiting_jobs': waiting_jobs, 'storage_stuck': stuck_files,
             'hung_books': hung, 'step_hangs': {'day': day_hangs, 'last': last_hang}, 'delete_pending': deletes, 'storage_errors': await storage_health.errors(),
-            'failed_books': failed_books, 'stuck': stuck, 'disk': {'free': disk.free, 'total': disk.total},
+            'failed_books': failed_books, 'stuck': stuck, 'stalled_uploads': stalled, 'disk': {'free': disk.free, 'total': disk.total},
             'files_saved': await files.estimated_document_count(), 'checked_at': t}

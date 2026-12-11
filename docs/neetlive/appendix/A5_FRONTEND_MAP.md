@@ -18,11 +18,12 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `features/ExamHub.js` 
 - `features/ExamSection.js` 
 - `features/Exams.js` 
-- `features/Guides.js` JEE Guides (owner, 5 Dec): /guides and /guides/:slug for everyone, signed out too. The owner uploads the articles in
-- `features/HighChance.js` High chance questions (JEE Main): the big button (all three subjects) and one page per subject (?subject=physics) with
+- `features/Guides.js` NEET Guides (was JEE Guides, owner 5 Dec): /guides and /guides/:slug for everyone, signed out too. The owner uploads the articles in
+- `features/HighChance.js` High chance questions (the home exam): the big button (all the home exam's subjects) and one page per subject (?subject=physics) with
 - `features/Home.js` 
 - `features/Info.js` 
 - `features/JeeMainHub.js` JEE Main's page, as the app draws it (5 Dec shot): back, EXAM / JEE Main, the pink High chance banner, a two-column grid
+- `features/JeeRank.js` JeeLive rank tools (JoSAA / CSAB / JAC Delhi / BITSAT / COMEDK, 2026 cutoffs). NeetLive renders NeetRank instead (features/Rank.js).
 - `features/Landing.js` 
 - `features/LiveSeries.js` 
 - `features/Matched.js` Matched (public): the JEE Main shifts in which our All India questions came, and the mocks made of them. Only what the owner published.
@@ -32,7 +33,7 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `features/Profile.js` 
 - `features/PyqCatalogue.js` 
 - `features/PyqPublic.js` JEE Main PYQ Google pages inside the app (SEO Phase 1 · pocket 3, owner, 6 Dec 2026): /jee-main/pyq/<year>, /<paper>, /<paper>/q<n>.
-- `features/Rank.js` Rank: six jewel tools on the app's black page, open to everyone (no sign-in). Built on official 2026 counselling data.
+- `features/Rank.js` 
 - `features/RapidFireContinue.js` Rapid Fire "Sign in on JEELIVE.AI" return trip (owner's plan, 7 Dec 2026): after the website's own sign-in / sign-up the student
 - `features/Results.js` 
 - `features/SavedDrafts.js` 
@@ -44,6 +45,7 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `features/StudentChoice.js` Student Choice (JEE Main): make your own paper from the live chapter-wise questions. ?step= chapters | questions | tests.
 - `features/StudioImport.js` 
 - `features/TestPass.js` Owner's test account only (/test-pass): every All India day; an upcoming one is taken as this account's private "TEST" copy.
+- `features/admin/AdminBrand.js` Super Admin › Brand (owner only, read-only): the colour board, the logos and the side-by-side sheet (before = JeeLive look, after = NeetLive), with a PDF download.
 - `features/admin/AdminChoice.js` Super Admin › Student Choice: the two switches (both Off by default), the paper's limits and each subject's minutes,
 - `features/admin/AdminGuides.js` Super Admin › Guides (owner, 5 Dec): upload JEE Guides articles yourself (.md / .txt / .docx, many at once, or paste), then
 - `features/admin/AdminHighChance.js` Super Admin › High chance (JEE Main): each subject's "open" switch (Off as it starts) and each subject's list. No daily limit (owner, 30 Nov).
@@ -57,6 +59,7 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `features/admin/levels/ClassLevels.js` Level aur Tags › Class 11 / 12: every Live JEE Main chapter-wise test with its class, by the app's list; the owner can change one.
 - `features/admin/levels/LevelAurTags.js` Super Admin › Level aur Tags (JEE Main): where a question's level comes from, one row for each home. Every switch starts Off; a press is written with who and when.
 - `features/admin/levels/LevelRows.js` Level aur Tags: one row for each home of a question. A home with a switch shows its counts and, on a press, the questions that show "Medium" and why.
+- `features/admin/levels/SyllabusCard.js` Level aur Tags › the home exam's syllabus from its pack: four subjects, each chapter with its Class 11 / 12 (NEET UG: 82 chapters).
 - `features/admin/master/ChapterSplit.js` 
 - `features/admin/master/FixList.js` 
 - `features/admin/master/FixMock.js` 
@@ -117,6 +120,7 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `components/AppleRapidDialog.js` The Apple card for a Google Play link (moved out of AppFirst.js; it loads the first time it opens, speed plan 5 Dec). Since
 - `components/BottomTabs.js` 
 - `components/ChangePin.js` 
+- `components/ComingSoon.js` 
 - `components/Crumbs.js` Breadcrumbs on every public page (seo2.pdf phase 4): real links, the same trail as the page's BreadcrumbList JSON-LD.
 - `components/DisplayName.js` 
 - `components/LevelChip.js` The four levels a question's card gives (Difficulty 0–37, 38–50, 51–59, 60–100). The server decides the level; this only draws it.
@@ -176,7 +180,7 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `components/choice/ChapterTests.js` Student Choice, step 2 while choosing questions is closed: the ticked chapters' whole tests, one after another.
 - `components/choice/ChoiceParts.js` The small parts of Student Choice's screens: the red top card, subject tabs, a tick, a listed question (never its
 - `components/choice/ChoiceStart.js` Student Choice, the first screen: the open ways (choose questions, a random mock, or the chapters' own tests),
-- `components/choice/ChooseChapters.js` Student Choice, step 1 of 2: the chapters. A subject at a time, or by name in all three subjects at once.
+- `components/choice/ChooseChapters.js` Student Choice, step 1 of 2: the chapters. A subject at a time, or by name in all the subjects at once.
 - `components/choice/ChooseQuestions.js` Student Choice, step 2 of 2: the questions of the ticked chapters, listed WITHOUT options (they come in the paper).
 - `components/choice/RandomDialog.js` The random mock: only the number of questions is asked. jeelive.ai draws them, equal over the subjects.
 - `components/choice/ShuffleCounts.js` Student Choice, "Random sawaal": the student ticks chapters and only says how many questions (a total, or so many of each
@@ -193,12 +197,12 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `components/highchance/HcSwitch.js` Super Admin › High chance: the chapter-wise switch, three states (Off as it starts / only the owner's test account / all students),
 - `components/highchance/HcTagBank.js` Super Admin › High chance, one subject: the owner's Tag Bank (.xlsx) on the questions cut with their printed label. Dry run, then "Lagao".
 - `components/highchance/HighChanceStrip.js` JEE Main's page: the big "High chance questions" button and the PHY 100 / CHEM 100 / MATHS 100 boxes. Until the owner opens a
-- `components/highchance/PickList.js` High chance, one subject's "Sawaal khud chuno": the list without options, each under its chapter's name; a tap ticks it (75 at most).
-- `components/highchance/cw/CwChapters.js` High chance chapter-wise, step 1 of 2: tick chapters. A subject at a time, or by name in all three subjects; "Sab chuno" for what is shown.
+- `components/highchance/PickList.js` High chance, one subject's "Sawaal khud chuno": the list without options, each under its chapter's name; a tap ticks it (the paper size at most).
+- `components/highchance/cw/CwChapters.js` High chance chapter-wise, step 1 of 2: tick chapters. A subject at a time, or by name in all the subjects; "Sab chuno" for what is shown.
 - `components/highchance/cw/CwCount.js` High chance chapter-wise, Weightage mock, step 2 of 2: only the count, for the whole paper or subject by subject. Each ticked
 - `components/highchance/cw/CwDoors.js` High chance page: the two big chapter-wise buttons. Only a student the chapter-wise switch lets in sees them; for everyone else
 - `components/highchance/cw/CwPage.js` High chance chapter-wise page (?cw=weightage|pick, &step=next after the ticks). Only for a student the switch lets in; a chapter
-- `components/highchance/cw/CwPick.js` High chance chapter-wise, "Sawaal khud chuno", step 2 of 2: the questions of the ticked chapters (from all three subjects), without
+- `components/highchance/cw/CwPick.js` High chance chapter-wise, "Sawaal khud chuno", step 2 of 2: the questions of the ticked chapters (from all the subjects), without
 - `components/highchance/cw/CwReview.js` High chance chapter-wise: the review box before a mock is made. jeelive.ai says chapter by chapter how many, how many new and how
 - `components/home/ChoiceCard.js` 
 - `components/home/FaqStub.js` Landing's FAQ list drawn closed exactly as Radix draws it (same classes, data-state and testids), shown for the moment before
@@ -222,6 +226,7 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `components/master/MasterShared.js` 
 - `components/master/MockList.js` 
 - `components/master/PaperIdentity.js` 
+- `components/master/PyqYearNote.js` 
 - `components/master/QuestionForm.js` 
 - `components/master/QuestionLinks.js` 
 - `components/master/ScheduleDialog.js` 
@@ -247,6 +252,7 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `components/mission/MissionPopup.js` Once per attempt, when the student opens Analysis: the Mission card with "Share karo" and "Abhi nahi, Analysis dikhao".
 - `components/mission/gate.js` Mission popup: due once per fresh submission (this browser). The marks open at once; the popup shows when the student opens
 - `components/mission/missionApi.js` Mission share stats (the student's own link) and the words of the Mission card, in one place.
+- `components/mission/missionApi.test.js` TEST-ONLY NeetLive Phase 5: with no share link from the app server, the share text points at this site, never at JeeLive.
 - `components/mytests/AttemptComparison.js` 
 - `components/mytests/TestCards.js` 
 - `components/offline/DraftRecoveryPanel.js` 
@@ -256,6 +262,7 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `components/player/SolutionButton.js` 
 - `components/player/SolutionRuleCard.js` 
 - `components/player/SolutionSheet.js` 
+- `components/player/SubjectTabs.js` 
 - `components/profile/AccountDelete.js` 
 - `components/profile/InviteFriends.js` 
 - `components/profile/ProfileSettings.js` 
@@ -291,6 +298,7 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `components/results/ResultsReflectionStrip.js` 
 - `components/results/SeriesRankCard.js` 
 - `components/results/SolutionNavigator.js` 
+- `components/results/SubjectSplit.js` 
 - `components/results/useResultExtras.js` 
 - `components/series/DayCards.js` 
 - `components/series/DayStrip.js` 
@@ -322,6 +330,8 @@ Every screen and component file of `frontend/src`, with its own first comment li
 ## src/seo
 
 - `seo/Head.js` SEO (seo2.pdf phase 1): the page's head tags in the browser, from the same list the build writes into each page's HTML.
+- `seo/origin.js` The site's own address (NeetLive Phase 6): from the build's REACT_APP_BACKEND_URL (site and API share one host), never a fixed host.
+- `seo/origin.test.js` TEST-ONLY NeetLive Phase 6: SEO links and outside app doors come from configuration, never a fixed JeeLive host.
 - `seo/pyqMarkup.js` SEO Phase 1 · pocket 3 (owner, 6 Dec 2026): the JEE Main PYQ Google pages, one markup for the build (scripts/prerender.js) and the app
 - `seo/pyqPrint.js` SEO Phase 1 · pocket 11 (7 Dec 2026): "Save as PDF" of a PYQ paper after the free sign-in. The browser's own print-to-PDF of the
 - `seo/pyqTry.js` Try It Free (SEO Phase 1 · pocket 6, owner 6 Dec 2026): on a PYQ question page a student taps an option (or types a number) and sees
@@ -330,13 +340,16 @@ Every screen and component file of `frontend/src`, with its own first comment li
 
 - `lib/api.js` 
 - `lib/appFirst.js` App-first (owner, 2 Dec): which device this is, the owner's switch (read once per load) and whether this visit is a signed-out
+- `lib/appLinks.js` Outside app addresses (NeetLive Phase 6): from the build's configuration; empty = that door is off, never a fixed JeeLive address.
 - `lib/auth.js` 
 - `lib/catalog.js` 
 - `lib/choice.js` Student Choice (JEE Main): the website's own copy of the app's rules (app book Part 1.4 to 1.6). The website makes the
 - `lib/choiceSearch.js` Student Choice's chapter search, the same as the app's (src/choice/search.ts): a chapter by its name, in all three
+- `lib/colours.js` The one way JS reads a colour (NeetLive Phase 18). Colours live in CSS variables (app-theme.css), so light / dark is decided there.
 - `lib/deepInsights.js` 
 - `lib/drafts.js` 
-- `lib/exams.js` 
+- `lib/examProfile.js` MACHINE: the home exam's subject profile (JeeLive JEE Main default); a site's own values are LOCAL under "profile" in exam-site.json.
+- `lib/exams.js` MACHINE: the exams the code knows; the site's own list and home exam are LOCAL in exam-site.json (JeeLive default when a key is missing).
 - `lib/hcChapterwise.js` High chance chapter-wise (JEE Main, Phase 4): the website's doors and this student's own choice. Ticked chapters, "Zyada ×2" and
 - `lib/highChance.js` High chance questions (JEE Main): the three doors as the website's own pages use them (memory/APP_HIGH_CHANCE_HANDOFF_2026-11-29.md).
 - `lib/matched.js` 
@@ -346,6 +359,7 @@ Every screen and component file of `frontend/src`, with its own first comment li
 - `lib/privateResources.js` 
 - `lib/questionTags.js` 
 - `lib/rapidFire.js` Rapid Fire on the website (owner, 5 Dec 2026): on a laptop, desktop, iPhone or iPad every Rapid Fire link opens the app's own
+- `lib/rapidFire.test.js` TEST-ONLY NeetLive Phase 6: with no Rapid Fire arena / Play Store address configured, no link points at a JeeLive host.
 - `lib/signOutHome.js` Sign-out (owner, 6 Dec): a student who signs out on a page that needs sign-in lands on the public home page ('/'), not on the
 - `lib/theme.js` 
 - `lib/timeCapture.js` Time capture for one attempt: on-screen stretches, answer changes and mark toggles.
@@ -354,4 +368,4 @@ Every screen and component file of `frontend/src`, with its own first comment li
 
 ## src/*.css (look)
 
-`App.css`, `admin.css`, `analysis2.css`, `app-theme.css`, `appfirst.css`, `bitsat-branches.css`, `bitsat-look.css`, `book-publishing.css`, `celebrate.css`, `choice.css`, `cut-tool.css`, `dream.css`, `exam-light.css`, `exam-refinement.css`, `final-check.css`, `full-mocks.css`, `glow.css`, `guides.css`, `highchance.css`, `index.css`, `jee-hub.css`, `learning-workspace.css`, `levels.css`, `live-series.css`, `master.css`, `matched-student.css`, `matched.css`, `misfire.css`, `mission.css`, `mytests-look.css`, `pyq.css`, `rank.css`, `rapidfire.css`, `replace-picture.css`, `result-analysis.css`, `result-look.css`, `score200.css`, `seo.css`, `series-app.css`, `series-streak.css`, `simple-navigation.css`, `testpass.css`, `vibrant-ui.css`
+`App.css`, `admin.css`, `analysis2.css`, `app-theme.css`, `appfirst.css`, `bitsat-branches.css`, `bitsat-look.css`, `book-publishing.css`, `brand-page.css`, `celebrate.css`, `choice.css`, `cut-tool.css`, `dream.css`, `exam-light.css`, `exam-refinement.css`, `final-check.css`, `full-mocks.css`, `glow.css`, `guides.css`, `highchance.css`, `index.css`, `jee-hub.css`, `learning-workspace.css`, `levels.css`, `live-series.css`, `master.css`, `matched-student.css`, `matched.css`, `misfire.css`, `mission.css`, `mytests-look.css`, `neet-subjects.css`, `pyq.css`, `rank.css`, `rapidfire.css`, `replace-picture.css`, `result-analysis.css`, `result-look.css`, `score200.css`, `seo.css`, `series-app.css`, `series-streak.css`, `simple-navigation.css`, `testpass.css`, `vibrant-ui.css`

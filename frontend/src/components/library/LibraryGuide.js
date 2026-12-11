@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
 import {ChevronDown,LifeBuoy,ShieldCheck,Upload} from 'lucide-react';
-import {EXAMS} from '../../lib/exams';
+import {EXAMS,HOME_EXAM} from '../../lib/exams';
 
 const when=t=>t?new Date(t*1000).toLocaleDateString('en-IN',{dateStyle:'medium'}):'';
 const ALL_NEXT=[
@@ -31,7 +31,7 @@ export function LibraryGuide({fresh}){
     <li>All India paper apne din par wapas jata hai agar woh din abhi khali hai; warna bina din ke wapas aata hai.</li>
    </ul></div>
    <div className="library-guide-card" data-testid="library-next-steps"><h3><Upload size={16}/>{fresh?`Fresh start ho gaya ${when(fresh.finished_at)}`:'Naye tests jodna'}</h3>
-    {fresh&&<p data-testid="library-fresh-summary">{(c.tests||0)+((c.series||{}).papers||0)} test yahan aaye. Students ko ab sirf {c.kept||0} JEE Main PYQ paper dikhte hain. Rapid Fire ko chhua nahi gaya.</p>}
+    {fresh&&HOME_EXAM==='jee-main'&&<p data-testid="library-fresh-summary">{(c.tests||0)+((c.series||{}).papers||0)} test yahan aaye. Students ko ab sirf {c.kept||0} JEE Main PYQ paper dikhte hain. Rapid Fire ko chhua nahi gaya.</p>}
     <ol>{NEXT.map(([t,to,h],i)=><li key={to}><Link to={to} data-testid={'library-next-'+i}>{t}</Link><small>{h}</small></li>)}</ol>
    </div>
   </div>}

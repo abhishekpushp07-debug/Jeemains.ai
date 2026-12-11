@@ -1,0 +1,27 @@
+{
+  "summary": "Phase 43 quick-check (JRN-326..331). Isolated suite tests/g5_accounts_iso43.py via solo.sh: TOTAL 117 PASS 117 FAIL 0. e1_tests: 22 passed. p43_walk.py: 'P43 WALK OK 0' (build metrics 390px LCP ~5.75s, CLS 0.015, TBT ~670ms; dev LCP 6.7s). New preview API suite tests/test_p43_accounts_preview.py 9/9 pass: bad phone 4xx, mismatched PIN 422 (the 'PINs must match.' text comes from the UI), existing number 409 'This number already has a profile. Sign in instead.', second browser gets the same student id, wrong PIN 401 'Mobile number or PIN is incorrect. 9 tries left...' and 429 on the 10th, cookies HttpOnly+Secure+SameSite, delete: free-text reason 422, wrong PIN 403, success signs out both sessions (401), sign-in after delete 403, reason stored only when chosen (checked in DB: 'privacy' / 'exam_done' stored, absent when not chosen), openapi signed out 401. UI at 340px: mismatch message, bad-phone message, sign-up to /home, greeting 'good night, learner.' then 'good night, test.' after display name 'TEST Asha Kumari', phone not on home/menu/profile, session survives reload, Change PIN (mismatch + success toast), delete dialog with 5 reasons incl 'Batana nahi hai', wrong PIN 'PIN galat hai. 9 try bache hain.', success -> /delete-account?done=1 and /auth/me 401; sign-out via app-header-profile-menu -> logout lands on '/'; /forgot-pin loads 'Set a new PIN.'. Public pages /, /privacy, /contact, /accessibility at 340/390/1920 light+dark: no sideways scroll, no JEE/BITSAT/COMEDK/JeeLive text, no page errors, no header/footer tap target under 44px; all 14 footer links open real pages; footer logo loading=lazy; series card COMING SOON with 180/180/+4/−1 and 'Series coming soon'; signin-pop appears after 5s; contact shows the email. Built HTML (index/privacy/contact/accessibility) has og:title + twitter:card and NEET content. No real bugs found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Signed-out header at 340px", "issues": ["'Start free' button right edge at 337px (3px from the screen edge) while the logo has 20px left padding; header actions push past the container's right padding. No sideways scroll, just tight and uneven."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_p43_accounts_preview.py", "/app/backend/tests/p43_cleanup_students.py", "/app/test_reports/pytest/p43_accounts.xml"],
+  "action_items": [
+    "Optional (owner call): the Change PIN dialog shows the student's full phone number (+91XXXXXXXXXX, read-only field change-pin-phone). It is the student's own number in a dialog he opens himself, but JRN-326 says the phone number is never shown after sign-in. Decide whether to hide or mask it.",
+    "Optional: 340px signed-out header right padding (see design_issues)."
+  ],
+  "critical_code_review_comments": [
+    "account_delete.py: wrong-PIN check runs before the running-test 409 check, so a student with a running test and a wrong PIN gets 403, not 409. That's fine, just noting the order.",
+    "Built index.html/privacy.html inline route script still names legacy paths (/series/all-india-jee, /jee-main/pyq). These are redirects, not visible copy, but a source scan for 'JEE' will find them.",
+    "On the preview the ingress rewrites cookies to SameSite=None; Partitioned (the backend sets lax). delete_cookie uses samesite=lax with no Partitioned attribute, so on the preview a browser may keep the partitioned cookie after delete/logout. The session is revoked on the server anyway (verified: /auth/me 401), so this is harmless."
+  ],
+  "updated_files": ["/app/backend/tests/test_p43_accounts_preview.py", "/app/backend/tests/p43_cleanup_students.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "TEST students made on the preview (90/91/93 numbers): 6 by my tests plus 3 by p43_walk. All were deleted with PIN and purged by the owner (POST /api/admin/students/{id}/purge -> 200). One (+919147770516, id 1a6ebc8d-929b-43b5-9477-9f8587aedb4f) was in its 15-minute wrong-PIN lock and was cleaned up at 01:34 UTC once the lock ended (purge 200). A DB check afterwards shows no 90/91/93 profiles left. The static server on 5055 was stopped.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Preview API answers are wrapped as {data, error, meta}. Display name: PUT /api/profile/display-name {name}. Wrong-PIN limit is 10 per number, then a 15-minute lock that also blocks /me/account/delete. To clean up, run: cd /app/backend && set -a && . ./.env && . ../frontend/.env && set +a && python tests/p43_cleanup_students.py <phone10>|:<id>. Run pytest with -n 0 (pytest.ini adds xdist)."
+}

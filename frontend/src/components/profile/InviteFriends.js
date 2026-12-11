@@ -8,10 +8,10 @@ import {PROFILE} from '../../lib/examProfile';
 
 const MESSAGE=`NeetLive par ${PROFILE.key} ki free practice karo, mere saath:`;
 
-/** His own invite link (from JLive Command, stable): copy it or share it on WhatsApp. */
+/** His own invite link (from the Command server, stable): copy it or share it on WhatsApp. */
 export function InviteFriends(){
  const [d,setD]=useState(null),[error,setError]=useState('');
- useEffect(()=>{const c=new AbortController();api('/me/referral',{signal:c.signal}).then(setD).catch(e=>{if(!c.signal.aborted)setError(e.message);});return()=>c.abort();},[]);
+ useEffect(()=>{const c=new AbortController();api('/me/referral?soft=1',{signal:c.signal}).then(x=>x?.off?setError(x.message):setD(x)).catch(e=>{if(!c.signal.aborted)setError(e.message);});return()=>c.abort();},[]);
  async function copy(){try{await navigator.clipboard.writeText(d.link);toast.success('Link copy ho gaya.');}catch{toast.error('Copy nahi ho paaya. Link khud select karke copy karo.');}}
  return <section className="profile-setting" data-testid="invite-friends">
   <h2>Invite friends</h2>

@@ -107,7 +107,8 @@ def judge(row, crop):
 
 def keep(row, png, suffix='clean'):
     """The new picture goes beside the old one, into the same store, and is read back. Returns its reference."""
-    folder, old = f"jeelive/books/{row['book_import_id']}/crops/", row['path']
+    old = row['path']   # Phase 39 S2: beside the old picture, in whichever inner folder it sits (old jeelive/ or this site's own)
+    folder = next((f for f in (f"{i}/books/{row['book_import_id']}/crops/" for i in store.inners()) if f in old), f"jeelive/books/{row['book_import_id']}/crops/")
     name = f"{folder}{row['id']}.{suffix}.png"
     if folder not in old:
         raise ValueError(OTHER_PLACE)   # the new picture must lie beside the old one, in the upload's own folder

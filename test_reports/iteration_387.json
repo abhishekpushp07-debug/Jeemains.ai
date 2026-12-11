@@ -1,0 +1,18 @@
+{
+  "summary": "Iteration 387, Phase 31 (JRN-253..260, words students see). I checked it myself and found no open issues. Re-ran: words_iso31 24/24 PASS; p31_walk via bridge at 390 and 1440, guest and student including instructions (/sets/TEST_S173_NM1_*) and the player: 0 banned words, 0 sideways scroll, 0 page errors, tagline at both widths; hinglish_diff_p31 'HINGLISH DIFF 0' (1288/1288 frontend, 1004/1004 backend); word_ledger_p31 1464 rows, open 0; guides_iso 49/49; analysis_iso195 62/62; routes 492/534 (owner openapi). My own Playwright on the preview URL: landing at 390 and 1440 shows landing-hero-heading 'Crack NEET with Live Power.' and footer-guides 'NEET Guides'. With header menus opened there are no JEE, BITSAT, COMEDK or 'AI' words, no sideways scroll and no page errors. 11 SEO and public pages (free-mock-tests, pyq, 2027, 4 chapter-wise, guides, about, how-we-check, rank) have NEET titles and 0 banned words. Old /jee-main/{free-mock-tests,pyq,2027,chapter-wise/physics} and /bitsat/free-mock-tests redirect to their NEET pages. /rank shows rank-coming-soon. As the existing TEST student (6000000933): Home, /exams/neet-ug, Mission, Rank, Profile (/my-tests redirects there), a missing-attempt page and a Matched 404 all show 0 banned words and no 'AI'. A wrong PIN gives a neutral 401 message. The SEO JSON files contain 'ai' only inside the NeetLive.ai brand name. On NeetLive, percentile_words=false in both site.json files, and the analytics registry drops A31, A32 and A36 (57 metrics left; the only 'percentile' left is in the 'not a percentile' disclaimers). Leftover tejas_isolated DBs: 0.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/words_iso31.py", "/app/scripts/neetlive/p31_walk.py", "/app/scripts/neetlive/hinglish_diff_p31.py", "/app/scripts/neetlive/word_ledger_p31.py", "/app/backend/tests/guides_iso.py", "/app/backend/tests/analysis_iso195.py"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Unmapped old addresses (for example /comedk/free-mock-tests) and the misspelled /jee-main/chapter-wise/maths (the redirect covers /mathematics) show the generic NeetLive landing title, not a redirect. Neither was ever in the production sitemap, so this is not a broken JEE page. A catch-all /jee-main/* redirect could be added later.",
+    "JeeRank.js / rankApi.js / BitsatPanel keep JEE, BITSAT and COMEDK words. They are not mounted on NeetLive, and the ledger gives the reason.",
+    "explain.js 'Teeno kaam' / 'teeno step' means the three next steps, not subjects. They are owner Hinglish labels, so they correctly stay unchanged."
+  ],
+  "updated_files": ["/app/test_reports/iteration_387.json"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None in the preview DB. The bridge and isolated suites used disposable tejas_isolated_* DBs, and every one was dropped. One wrong-PIN try was made on the TEST student 6000000933, then a successful sign-in.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "The preview DB has no papers or guides, so student paper flows need the bridge: cd /app/backend && bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh scripts/neetlive/p31_walk.py (takes about 3 min). Routes are counted from owner /api/openapi.json (492 paths / 534 ops). OLD_SEO redirects are in App.js line 180. Not re-run by me: speed median and the REGRESSION_SET suites beyond guides_iso and analysis_iso195 (the main agent reports them green). Production was only read (GET sitemap.xml)."
+}

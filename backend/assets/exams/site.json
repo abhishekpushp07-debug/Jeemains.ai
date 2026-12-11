@@ -1,73 +1,88 @@
 {
- "builtin": [
-  "neet-ug"
- ],
- "home": "neet-ug",
- "sections": {
-  "pyq": [
-   "PYQ Papers",
-   "Choose a year. Start the full paper or revisit your results."
+  "builtin": [
+    "neet-ug"
   ],
-  "aits": [
-   "All India NEET Test Series",
-   "One paper a day with an all-India rank."
-  ]
- },
- "hub_order": [
-  "mocks",
-  "chapters",
-  "pyq",
-  "aits",
-  "neet-2027"
- ],
- "attempt_in_hub": true,
- "pyq_title": "{exam} PYQ · {year}",
- "shifts": false,
- "profile": {
-  "slug": "neet-ug",
-  "key": "NEET UG",
-  "subjects": [
-   "Physics",
-   "Chemistry",
-   "Botany",
-   "Zoology"
+  "home": "neet-ug",
+  "sections": {
+    "pyq": [
+      "PYQ Papers",
+      "Choose a year. Start the full paper or revisit your results."
+    ],
+    "aits": [
+      "All India NEET Test Series",
+      "One paper a day with an all-India rank."
+    ]
+  },
+  "hub_order": [
+    "mocks",
+    "chapters",
+    "pyq",
+    "aits",
+    "neet-2027"
   ],
-  "short": {
-   "Physics": "Physics",
-   "Chemistry": "Chemistry",
-   "Botany": "Botany",
-   "Zoology": "Zoology"
+  "attempt_in_hub": true,
+  "pyq_title": "{exam} PYQ · {year}",
+  "shifts": false,
+  "profile": {
+    "slug": "neet-ug",
+    "key": "NEET UG",
+    "subjects": [
+      "Physics",
+      "Chemistry",
+      "Botany",
+      "Zoology"
+    ],
+    "short": {
+      "Physics": "Physics",
+      "Chemistry": "Chemistry",
+      "Botany": "Botany",
+      "Zoology": "Zoology"
+    },
+    "code": {
+      "Physics": "phy",
+      "Chemistry": "chem",
+      "Botany": "bot",
+      "Zoology": "zoo"
+    },
+    "minutes": {
+      "Physics": 1.4,
+      "Chemistry": 1.0,
+      "Botany": 0.8,
+      "Zoology": 0.8
+    },
+    "paper": 180,
+    "per_subject": 45,
+    "numerical": false,
+    "score_name": "Score 650",
+    "score_target": 650,
+    "score_max": 720,
+    "hc_per_subject": 45,
+    "papers_a_year": 1,
+    "score_figures": null,
+    "par_by_subject": true,
+    "percentile_words": false
   },
-  "code": {
-   "Physics": "phy",
-   "Chemistry": "chem",
-   "Botany": "bot",
-   "Zoology": "zoo"
+  "series": {
+    "slug": "all-india-neet",
+    "id": "all-india-neet-2026-27",
+    "title": "All India NEET Test Series",
+    "short": "All India NEET",
+    "first_date": "2027-02-01",
+    "days": 50,
+    "placeholder": true,
+    "placeholder_note": "PLACEHOLDER dates (LOCAL): the NEET series dates are not confirmed by the owner; the series stays hidden until the owner sets it Live (PENDING_OWNER.md)."
   },
-  "minutes": {
-   "Physics": 1.4,
-   "Chemistry": 1.0,
-   "Botany": 0.8,
-   "Zoology": 0.8
-  },
-  "paper": 180,
-  "per_subject": 45,
-  "numerical": false,
-  "score_name": "Score 650",
-  "score_target": 650,
-  "score_max": 720,
-  "hc_per_subject": 45,
-  "score_figures": null,
-  "par_by_subject": true
- },
- "series": {
-  "slug": "all-india-neet",
-  "id": "all-india-neet-2026-27",
-  "title": "All India NEET Test Series",
-  "short": "All India NEET",
-  "first_date": "2027-02-01",
-  "days": 50,
-  "placeholder": true,
-  "placeholder_note": "PLACEHOLDER dates (LOCAL): the NEET series dates are not confirmed by the owner; the series stays hidden until the owner sets it Live (PENDING_OWNER.md)."
- }
+  "service": "neetlive.ai",
+  "public_host": "neetlive.ai",
+  "auto_reread": false,
+  "storage_root": "neetlive",
+  "inner_folder": "neetlive",
+  "released_holds": [
+    "publication",
+    "regrade"
+  ],
+  "off_at_start": [
+    "chapters"
+  ],
+  "unique_pictures": true
 }

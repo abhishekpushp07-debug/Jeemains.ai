@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import shutil
 import sys
+from .structure import form_exams
 
 BASE=Path('/app/backend/.processing-private')
 MAX_PDF=100*1024*1024
@@ -23,7 +24,7 @@ async def organise_pdfs(questions_path,solutions_path=None,format='pdf',chapter_
             if Path(source).stat().st_size>MAX_PDF: raise ValueError('File exceeds 100 MB')
             shutil.copyfile(source,directory/name)
         env={'PATH':os.environ.get('PATH','/usr/bin:/bin'),'LANG':'C.UTF-8','PYTHONIOENCODING':'utf-8',
-             'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','PYTHONDONTWRITEBYTECODE':'1'}
+             'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','PYTHONDONTWRITEBYTECODE':'1','SITE_EXAMS':'|'.join(form_exams())}
         script=Path(__file__).with_name('chapter_book_organiser_worker.py' if chapter_book else 'excel_organiser_worker.py' if format=='xlsx' else 'pdf_organiser_worker.py')
         process=await asyncio.create_subprocess_exec(sys.executable,str(script),str(directory),
             stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL,

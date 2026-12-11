@@ -13,6 +13,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Path, Response
 from pydantic import Field
 
+from .exam_profile import mcq_only
 from . import matched_pairs as MP
 from . import matched_store as S
 from .auth import owner
@@ -486,7 +487,7 @@ async def matched_list():
 async def matched_shift(sid: str = Path(pattern=SID)):
     d = await shifts.find_one({'_id': sid, 'published': True}, {'asked': 1, 'updated_at': 1, 'paper_id': 1, 'items': 1, 'headline': 1, 'engine': 1, 'origin': 1, 'sections': 1})
     if not d:
-        raise HTTPException(404, 'Yeh shift abhi Matched mein nahi hai.')
+        raise HTTPException(404, f"Yeh {'paper' if mcq_only() else 'shift'} abhi Matched mein nahi hai.")   # NEET: one paper, no shifts
     return {'id': sid, **({'asked': d['asked']} if d.get('asked') else {}), 'updated_at': d['updated_at'],
             **({'paper_id': d['paper_id']} if d.get('paper_id') else {}), **({'headline': d['headline'], 'engine': d.get('engine')} if d.get('headline') else {}),
             **({'origin': d['origin']} if d.get('origin') else {}), **({'sections': d['sections']} if d.get('sections') else {}),

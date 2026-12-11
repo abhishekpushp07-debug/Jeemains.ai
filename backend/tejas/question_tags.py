@@ -10,9 +10,10 @@ Reads only; writes nothing."""
 import re
 import time
 
-from fastapi import APIRouter, HTTPException, Path
+from fastapi import APIRouter, HTTPException, Path, Query
 
 from . import levels as L
+from .exam_profile import key as exam_key
 from . import matched_cards as C
 from . import matched_store as S
 from .db import db, now, sets
@@ -142,12 +143,12 @@ async def made_paper(set_id, with_tags=True):
 def shift_words(sid):
     """'2027-01-25-s1' -> ('2027', '25 Jan · Shift 1')."""
     m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})-s(\d)', sid or '')
-    return (m[1], f'{int(m[3])} {MONTHS[int(m[2]) - 1]} · Shift {m[4]}') if m and 1 <= int(m[2]) <= 12 else ('', sid or '')
+    return (m[1], f'{int(m[3])} {MONTHS[int(m[2]) - 1]} · Shift {m[4]}') if m and 1 <= int(m[2]) <= 12 else ('', sid or '')   # JEE shift ids only (YYYY-MM-DD-Sn)
 
 
 def highlight(year, n, place, ids):
     one = n == 1
-    return {'title': f"JEE Main{' ' + year if year else ''} mein {'aaya' if one else 'aaye'}",
+    return {'title': f"{exam_key()}{' ' + year if year else ''} mein {'aaya' if one else 'aaye'}",
             'text': f"Is test {'ka' if one else 'ke'} {n} {place} mein {'aaya' if one else 'aaye'}"[:120], 'question_ids': ids}
 
 
@@ -233,7 +234,7 @@ def forget():
 
 
 @router.get('/question-tags/{set_id}')
-async def tags_of(set_id: str = Path(pattern=r'^[A-Za-z0-9_-]{3,80}$')):
+async def tags_of(set_id: str = Path(pattern=r'^[A-Za-z0-9_-]{3,80}$'), soft: bool = Query(False)):
     st = await L.state()
     key = (set_id, bool(st.get('tags')))   # the switch is part of the answer: a cached "Off" never outlives it
     hit = _cache.get(key)
@@ -250,5 +251,7 @@ async def tags_of(set_id: str = Path(pattern=r'^[A-Za-z0-9_-]{3,80}$')):
             _cache.clear()
         _cache[key] = hit
     if not hit[1]:
+        if soft:   # Phase 46 T5: the student screens ask softly — "no tags" is an answer, not an error (the 404 contract stays for everyone else)
+            return {'questions': [], 'cards': [], 'none': True}
         raise HTTPException(404, 'Is paper ke tags abhi nahi hain.')
     return hit[1]

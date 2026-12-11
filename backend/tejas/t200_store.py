@@ -1,6 +1,7 @@
 """Score 200 store: owner uploads (4 MB sha-checked parts), the private originals, the dry run, "Lagao" (a numbered bank version),
 the crop job (every item's question block, option pieces and worked-solution picture saved once in storage) and the item states.
 Writes only tejas_t200_* and new tejas_files picture records; never a set, attempt or another feature's record."""
+from types import SimpleNamespace
 import asyncio
 import hashlib
 import io
@@ -9,7 +10,6 @@ import math
 import time
 import uuid
 
-import fitz
 from bson import Binary
 from pymongo import ReturnDocument, UpdateOne
 from starlette.concurrency import run_in_threadpool
@@ -18,7 +18,9 @@ from .db import db, files, now
 from .t200_check import reconcile, skill_of
 from .t200_machine import machine_cuts
 from .t200_meta import MetaError, read_meta, tag
-from .t200_read import NAME, read_pdf
+from .t200_read import NAME, read_pdf  # noqa: F401  (read_pdf kept importable; it runs only in the sealed worker)
+from . import pdf_seal
+from .t200_pdf import SCALE, _crops  # noqa: F401
 from .exam_profile import profile as _exam_profile
 SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
@@ -26,7 +28,6 @@ CHUNK, LEASE = 4 * 2**20, 600
 MAX = 100 * 2**20   # the main upload machine's own limit (book_pdf.LIMIT): it makes the second cut, so a bigger PDF could never be checked
 SERIES = ('bloodline', 'wingfire')
 ROLES = {'pdf': ('.pdf', 'Question bank PDF'), 'text': ('.txt', 'Wing Fire source text'), 'xlsx': ('.xlsx', 'Bloodline DNA workbook')}
-SCALE = 2.0
 _tasks = set()
 
 
@@ -102,8 +103,8 @@ async def complete(fid):
     if digest(raw) != f['sha256']:
         raise ValueError('Jodi hui file ka sha256 nahi mila. Dobara bhejiye.')
     extra = await run_in_threadpool(_check, f, raw)
-    from tejas_storage import put_object
-    path = await run_in_threadpool(put_object, f"jeelive/score200/{f['series']}/source/{f['sha256']}{ROLES[f['role']][0]}", raw,
+    from tejas_storage import put_object, inner
+    path = await run_in_threadpool(put_object, inner(f"score200/{f['series']}/source/{f['sha256']}{ROLES[f['role']][0]}"), raw,
                                    'application/pdf' if f['role'] == 'pdf' else 'application/octet-stream')
     await col('files').update_one({'_id': fid}, {'$set': {'state': 'kept', 'path': path, 'kept_at': now(), **extra}})
     await col('parts').update_many({'file_id': fid}, {'$unset': {'data': ''}})
@@ -112,16 +113,18 @@ async def complete(fid):
 
 def _check(f, raw):
     if f['role'] == 'pdf':
-        try:
-            with fitz.open(stream=raw, filetype='pdf') as d:
-                title = (d.metadata or {}).get('title', '').lower()
-                if not title.startswith(NAME[f['series']].lower()):
-                    raise ValueError(f"Yeh {NAME[f['series']]} ka PDF nahi lagta (title: {(d.metadata or {}).get('title', '')}).")
-                return {'pages': d.page_count}
-        except ValueError:
-            raise
+        try:   # Phase 39 S1 (L1): opened only in the sealed worker
+            m = pdf_seal.call(raw, 'meta')
+        except ValueError as e:
+            if str(e) in pdf_seal.MACHINE_FAULTS:
+                raise
+            raise ValueError('PDF khul nahi saka.') from None
         except Exception:  # noqa: BLE001
             raise ValueError('PDF khul nahi saka.') from None
+        d = SimpleNamespace(metadata={'title': m.get('title') or ''})   # the sealed worker's answer, shaped like the old fitz doc (label unchanged)
+        if not (d.metadata or {}).get('title', '').lower().startswith(NAME[f['series']].lower()):
+            raise ValueError(f"Yeh {NAME[f['series']]} ka PDF nahi lagta (title: {(d.metadata or {}).get('title', '')}).")
+        return {'pages': m['pages']}
     try:
         meta = read_meta(raw, f['filename'])
     except MetaError as e:
@@ -171,7 +174,7 @@ async def run_import(iid):
         def step(kind, done, total):
             asyncio.run_coroutine_threadsafe(mark(f'{kind} {done}/{total}'), loop)
         loop = asyncio.get_running_loop()
-        pdf = await run_in_threadpool(read_pdf, raw, step)
+        pdf = await run_in_threadpool(lambda: pdf_seal.call(raw, 'read_release', step))   # Phase 39 S1 (L3): the sealed worker reads it
         if pdf['series'] != imp['series']:
             raise ValueError('PDF doosri series ka hai.')
         try:
@@ -242,32 +245,17 @@ async def apply(iid, actor):
 
 # ------------------------------------------------------------------ the crop job
 
-def _crops(doc, it, scale=SCALE):
-    """[(role, part, page, rect, png)] for one item: the question piece, each option piece, the worked solution (smaller scale)."""
-    out, page, c = [], doc[it['pages']['q'] - 1], it['crops']
-    pieces = [('c', 'q', fitz.Rect(c['q']))] + [('c', 'ABCD'[k], fitz.Rect(r)) for k, r in enumerate(c['options'])]
-    for role, part, rect in pieces:
-        pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=rect, alpha=False)
-        out.append((role, part, it['pages']['q'], rect, pix.tobytes('png')))
-    s = it['solution']
-    if s.get('page') and s.get('rect'):
-        rect = fitz.Rect(s['rect'])
-        pix = doc[s['page'] - 1].get_pixmap(matrix=fitz.Matrix(min(scale, 1.6), min(scale, 1.6)), clip=rect, alpha=False)
-        out.append(('s', 'solution', s['page'], rect, pix.tobytes('png')))
-    return out
-
-
 def render_many(raw, items, scale=SCALE):
-    doc = fitz.open(stream=raw, filetype='pdf')
-    try:
-        return [(it['qid'], _crops(doc, it, scale)) for it in items]
-    finally:
-        doc.close()
+    """Phase 39 S1 (L2): [(qid, [(role, part, page, rect, png)])], rendered in the sealed worker."""
+    import base64
+    keep = [{k: it.get(k) for k in ('qid', 'pages', 'crops', 'solution')} for it in items]
+    return [(qid, [(role, part, page, rect, base64.b64decode(png)) for role, part, page, rect, png in crops])
+            for qid, crops in pdf_seal.call(raw, 'render_many', items=keep, scale=scale)]
 
 
 async def crop_job(series, batch=24, scale=None):
     """Saves every item's pictures that are not saved for the bank's current PDF. Resumable: a stopped job goes on from where it was."""
-    from tejas_storage import put_object
+    from tejas_storage import put_object, inner
     t = now()
     bank = await col('banks').find_one_and_update({'_id': series, '$or': [{'crop.state': {'$in': ['queued', 'done', 'failed']}}, {'crop.until': {'$lt': t}}]},
                                                   {'$set': {'crop.state': 'running', 'crop.until': t + LEASE, 'crop.started_at': t}},
@@ -287,7 +275,7 @@ async def crop_job(series, batch=24, scale=None):
             fid = str(uuid.uuid5(uuid.NAMESPACE_URL, f'score200:{series}:{sha}:{qid}:{role}:{part}:{digest(png)[:16]}'))
             if not await files.find_one({'id': fid}, {'_id': 1}):
                 async with sem:
-                    path = await run_in_threadpool(put_object, f'jeelive/score200/{series}/crops/{sha[:12]}/{fid}.png', png, 'image/png')
+                    path = await run_in_threadpool(put_object, inner(f'score200/{series}/crops/{sha[:12]}/{fid}.png'), png, 'image/png')
                 await files.update_one({'id': fid}, {'$setOnInsert': {'id': fid, 'path': path, 'kind': 'rendered_png', 'sha256': digest(png), 'size': len(png),
                                                                        'source_sha256': sha, 'score200': {'series': series, 'qid': qid, 'part': part},
                                                                        'original_page': page, 'original_rect': [round(v, 2) for v in rect], 'created_at': now()}},
@@ -350,10 +338,9 @@ def state(it, bank_sha):
 
 
 def page_png(raw, page, scale=1.4):
-    with fitz.open(stream=raw, filetype='pdf') as d:
-        if not 1 <= page <= d.page_count:
-            raise ValueError('Page nahi hai.')
-        return d[page - 1].get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False).tobytes('png')
+    """Phase 39 S1 (L2): rendered in the sealed worker."""
+    import base64
+    return base64.b64decode(pdf_seal.call(raw, 'page_png', page=page, scale=scale))
 
 
 def png_size(png):

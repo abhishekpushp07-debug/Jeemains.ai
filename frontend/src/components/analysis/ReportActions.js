@@ -25,13 +25,13 @@ export function useReportFiles(id, an) {
     setBusy(kind);
     try { await work(); } catch (e) { if (e.name !== 'AbortError') toast.error(e.message); } finally { setBusy(''); }
   };
+  const shown = '?score_version=' + encodeURIComponent(an?.score_version || 'latest');   // Phase 46 T1: the version on screen, always named (the server default is the latest key)
   const report = () => run('pdf', async () => {
-    const query = an.score_version && an.score_version !== 'original' ? '?score_version=' + encodeURIComponent(an.score_version) : '';
-    save(await fetchFile(`/attempts/${id}/analysis/report.pdf${query}`), named() + '.pdf');
+    save(await fetchFile(`/attempts/${id}/analysis/report.pdf${shown}`), named() + '.pdf');
   });
   const share = () => run('png', async () => {
     const name = named();
-    const file = new File([await fetchFile(`/attempts/${id}/analysis/share.png`)], name + '.png', { type: 'image/png' });
+    const file = new File([await fetchFile(`/attempts/${id}/analysis/share.png${shown}`)], name + '.png', { type: 'image/png' });
     const o = an.overview;
     if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: an.title, text: `Mera Score ${o.score}/${o.maximum} · NeetLive.ai` });
     else { save(file, file.name); toast.success('Scorecard download ho gaya. Ab WhatsApp par bhej sakte ho.'); }

@@ -6,7 +6,7 @@ from .auth import owner, current, staff
 from .db import db, sets, now, audit
 from .canonical import database_now
 from .book_models import UploadInput, PageRepair, RuleRepair, Control, Allowance, RangeMap, QuestionFix, MockConfirm, CutFix, Book, BookPage, BookMock, UploadPart, BookAllowance
-from .book_store import CHUNK, normalized, identity, digest, load_book, book_view, lock_book, save_book, unlock, fence, original, enqueue_book, mocks_for, save_mock
+from .book_store import PART, part_size, normalized, identity, digest, load_book, book_view, lock_book, save_book, unlock, fence, original, enqueue_book, mocks_for, save_mock
 from .book_pdf import inspect, inspect_many
 from .book_cuts import slot
 from .book_replace import replaced_bytes
@@ -93,7 +93,7 @@ async def create(body:UploadInput,bg:BackgroundTasks,u=Depends(owner)):
         extra={'chapters':True,'subject':match_subject(subject,allowed)}
         if subject and not extra['subject']:raise HTTPException(422,'Choose one of this exam’s subjects, or Read from the PDF.')
     elif subject:raise HTTPException(422,'A subject is chosen only for chapter-wise PDFs.')
-    book=Book(id=id,owner_id=u['id'],created_at=now(),updated_at=now(),payload=body.model_dump(exclude={'replace_ids','replace_all','year','subject','paper','high_chance','hc_whole','hc_reader'})|{'auto_publish':bool(hc),'destination':dest,'rights_attested_at':now(),'rights_attested_by':u['id'],'cut_engine':True}|extra|({'again':True} if again else {})|({'hc_whole':True} if body.hc_whole else {})|({'hc_reader':'machine'} if body.hc_reader=='machine' else {}))
+    book=Book(id=id,owner_id=u['id'],created_at=now(),updated_at=now(),payload=body.model_dump(exclude={'replace_ids','replace_all','year','subject','paper','high_chance','hc_whole','hc_reader'})|{'auto_publish':bool(hc),'chunk_size':PART,'destination':dest,'rights_attested_at':now(),'rights_attested_by':u['id'],'cut_engine':True}|extra|({'again':True} if again else {})|({'hc_whole':True} if body.hc_whole else {})|({'hc_reader':'machine'} if body.hc_reader=='machine' else {}))
     try:await db.tejas_books.insert_one(book.to_mongo())
     except DuplicateKeyError:return await book_view(await load_book(id,u))
     await mark_replacing(dest,body.title)
@@ -110,16 +110,16 @@ async def read(id:str,u=Depends(owner)):
 async def part(id:str,number:int,request:Request,sha256:str=Query(...,pattern=r'^[a-f0-9]{64}$'),u=Depends(owner)):
     book=await load_book(id,u)
     if book.state!='uploading':raise HTTPException(409,'Upload is already complete; open its progress.')
-    total=math.ceil(book.payload['size']/CHUNK)
+    part_bytes=part_size(book.payload);total=math.ceil(book.payload['size']/part_bytes)
     if not 0<=number<total:raise HTTPException(422,'Part number is outside this file.')
     if request.headers.get('content-type','').split(';')[0]!='application/octet-stream':raise HTTPException(415,'Use binary upload parts.')
     if request.headers.get('content-encoding','identity')!='identity':raise HTTPException(415,'Encoded parts are not accepted.')
-    expected=min(CHUNK,book.payload['size']-number*CHUNK);data=bytearray()
+    expected=min(part_bytes,book.payload['size']-number*part_bytes);data=bytearray()
     async def receive():
         async for chunk in request.stream():
             data.extend(chunk)
             if len(data)>expected:raise HTTPException(413,'Upload part exceeds its declared size.')
-    try:await asyncio.wait_for(receive(),30)
+    try:await asyncio.wait_for(receive(),30 if part_bytes<PART else 180)   # a 6 MB part gets 3 minutes on a slow line (the browser waits as long)
     except asyncio.TimeoutError:raise HTTPException(408,'Upload part interrupted. Retry this part.') from None
     if len(data)!=expected:raise HTTPException(422,'Upload part is incomplete.')
     raw=bytes(data)
@@ -133,6 +133,7 @@ async def part(id:str,number:int,request:Request,sha256:str=Query(...,pattern=r'
     except DuplicateKeyError:
         old=UploadPart.from_mongo(await db.tejas_book_parts.find_one({'_id':pid}))
         if old.sha256!=value.sha256:raise HTTPException(409,'This part belongs to different bytes. Reselect the exact original file.')
+    await db.tejas_books.update_one({'_id':id,'state':'uploading'},{'$set':{'payload.last_part_at':now()}})   # Phase 39: the Machine screen sees a half-sent upload that went quiet
     return {'number':number,'received_bytes':expected}
 
 
@@ -142,7 +143,7 @@ async def complete(id:str,bg:BackgroundTasks,u=Depends(owner)):
     try:
         if book.state=='uploading':
             count=await db.tejas_book_parts.count_documents({'book_id':id})
-            if count!=math.ceil(book.payload['size']/CHUNK):raise HTTPException(409,'Some parts are missing. Reselect the same file to resume.')
+            if count!=math.ceil(book.payload['size']/part_size(book.payload)):raise HTTPException(409,'Some parts are missing. Reselect the same file to resume.')
             book.state='received';book.payload['message']='Transfer complete. Validating the original PDF.';await save_book(book,token)
     finally:await unlock(book,token)
     if book.state in ('received','reading','matching'):await dispatch(book,bg)
@@ -153,7 +154,7 @@ async def complete(id:str,bg:BackgroundTasks,u=Depends(owner)):
 async def page_list(id:str,page:int=Query(1,ge=1),u=Depends(owner)):
     book=await load_book(id,u)
     rows=await db.tejas_book_pages.find({'book_id':id}).sort('number',1).skip((page-1)*25).limit(25).to_list(25)
-    return {'items':[BookPage.from_mongo(r).model_dump(exclude={'text','context','regions'}) | {'region_count':len(r.get('regions',[]))} for r in rows],'total':book.payload.get('pages',0),'page':page}
+    return {'items':[BookPage.from_mongo(r).model_dump(exclude={'text','context','regions'}) | {'region_count':len(r.get('regions',[])),'reason':(r.get('regions') or [{}])[0].get('text','') if r.get('classification')=='other_language' else ''} for r in rows],'total':book.payload.get('pages',0),'page':page}
 
 
 @router.get('/admin/books/{id}/pages/{number}')
@@ -475,6 +476,7 @@ async def fix_question(id:str,mid:str,body:QuestionFix,bg:BackgroundTasks,u=Depe
         if mcq_only(mock.rules.get('exam') if isinstance(mock.rules,dict) else getattr(mock.rules,'exam',None)):
             if not mcq:raise HTTPException(422,'NEET UG is MCQ only: tick its printed options (A)–(D) and choose the correct one.')
             if answer and answer not in ('A','B','C','D'):raise HTTPException(422,key_reason(answer))
+            if mcq and set(labels)-{'A','B','C','D'}:raise HTTPException(422,'NEET UG mein sirf chaar option hote hain, (A) se (D). Option E hata dijiye.')
         if mcq and (len(labels)<2 or answer not in labels):raise HTTPException(422,'Tick at least two printed options and choose the correct one among them.')
         if not mcq and not re.fullmatch(r'[+-]?\d{1,20}',answer):raise HTTPException(422,'A numerical answer must be a whole number, for example 12 or -3.')
         texts={k:v.strip() for k,v in body.option_texts.items() if mcq and k in labels and v.strip()}

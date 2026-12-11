@@ -1,0 +1,25 @@
+{
+  "summary": "Phase 54 (G5 gate) independent check on the preview. Backend: new pytest tests/test_p54_g5_iter404.py 15/15 pass (results default = latest key v5 364/716, ?score_version=original 356, latest==default, unknown version 404, other student 403/404, cohort default state 'available' compared_score 364, cohort ?score_version=original 'unavailable' with 'latest key' reason, My Tests counts for the 3 fixtures, 6000000933 fixture latest 364/716 original 360, records + creds section). Isolated key_latest_iso46.py via solo.sh: TOTAL 22 PASS 22. Frontend (Playwright): real UI login as 9000054055 -> /profile redirects to ?tab=completed, Completed tab data-state=active, order Completed/In progress/Saved with labels unchanged; clicking In progress and explicit ?tab=saved / ?tab=progress respected. 9000054054 and 6000000933 open on In progress (URL has no tab param, completed tab clickable). Results /results/5f3f63cf...: split 180+176+8+0 = 364/716, Chemistry 176/176, key-change note shown, Original score -> Botany 0 => 356. 6000000933 attempt 8df58fba...: latest 364, original 360. No JEE/BITSAT/AITS/Rapid Fire/High Chance text on /, /home, /profile, /results, /rank, /mission; no sideways scroll at 340/390 in light and dark. iOS WebKit walk (C3) not re-run by me (relied on main agent's evidence).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "My Tests tabs", "issues": ["The inactive 'In progress' pill is solid bright orange and looks more selected than the active 'Completed' pill (pale mint with purple ring). This is the existing pill styling, not new in Phase 54, but now that Completed can be the default, students may think In progress is open."]},
+      {"screen": "Results scoring-correction box", "issues": ["The key note line is shown twice (key-change-note, then change_note again in the next paragraph).", "Copy still says 'Select a version explicitly.' even though the latest key is now picked by default. Consider wording like 'Showing the latest key; pick Original score to see the score as submitted.'"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_p54_g5_iter404.py", "/app/test_reports/pytest/p54_iter404.xml", "/app/backend/tests/key_latest_iso46.py"],
+  "action_items": ["Optional: remove the duplicated key note line and update the 'Select a version explicitly' copy on Results (Hinglish labels untouched).", "Optional: make the active My Tests pill clearly stronger than inactive ones."],
+  "critical_code_review_comments": [
+    "Profile.js C2 effect: the first fetch always runs with tab=progress and then switches, so a 'no in-progress' student briefly sees In progress and two /my/tests calls are made. Acceptable, but the API could return the default tab, or the effect could run before the first render.",
+    "attempts.results(): versions read once and the latest picked by (key_version, created_at). Fine. Unknown id -> 404 confirmed.",
+    "counts in /my/tests ignore the q/exam filters (checked), so the C2 switch can't be fooled by a search."
+  ],
+  "updated_files": ["/app/backend/tests/test_p54_g5_iter404.py"],
+  "success_rate": {"backend": "100% (15/15 + iso 22/22)", "frontend": "100% of tested flows"},
+  "seed_data_creation": "None. Read-only use of the Phase 54 fixtures. No key corrections applied, no attempts started.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Student auth uses cookies: POST /api/auth/phone {phone,pin}. Responses are wrapped as {data,error,meta}. The score max field is summary.maximum. The UI login form uses student-login-phone-input, the password input, and student-login-continue-button. Fixture versions for 5f3f63cf: key-5/4/3 (latest = key-5)."
+}

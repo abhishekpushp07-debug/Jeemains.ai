@@ -199,7 +199,9 @@ def _remember_mocks(uid: str, entry: tuple):
 
 
 @router.get("/mission/me")
-async def mission_me(request: Request, u=Depends(current)):
+async def mission_me(request: Request, soft: bool = False, u=Depends(current)):
+    if soft and not APP_API:   # root G5 check: no app server here — a calm "off" like Dream and invite (the plain 503 stays)
+        return JSONResponse({'off': True, 'message': BUSY_ACCOUNT}, headers=NO_STORE)
     res = await _as_student(request, "GET", "/rf/mission/me")
     if res.status_code != 200:
         return _relay(res, private=True)
@@ -214,7 +216,9 @@ async def mission_me(request: Request, u=Depends(current)):
 
 
 @router.get("/dream")
-async def dream_read(request: Request, u=Depends(current)):
+async def dream_read(request: Request, soft: bool = False, u=Depends(current)):
+    if soft and not APP_API:   # Phase 46c: no app server here — an answer, not an error (the plain 503 stays)
+        return JSONResponse({'off': True, 'message': BUSY_ACCOUNT}, headers=NO_STORE)
     try:
         await _send_website_mocks(request, u["id"])
     except HTTPException:

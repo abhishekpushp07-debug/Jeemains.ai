@@ -1,0 +1,39 @@
+{
+  "summary": "Phase 37 (JRN-300..306) retest. Isolated suites through /root/p2/solo.sh, one at a time: pyq_write_iso37 31/31 PASS and pyq_live_iso37 23/23 PASS. I read every check: they cover JRN-300 (E row refused, agreeing rows unchanged, mismatch report, owner decides, 422 for a question not in the report, reviewer 403), JRN-301 (one_a_year + duplicate warnings, still saved), JRN-302 (list newest year first, year filter, +4/-1 = 670/720, attached + manual solutions), JRN-303 (one-at-a-time write with a picture under neetlive/, private no-store for the owner, public immutable part for students, Draft→Live, TEST student scores 12/12), JRN-304 (deterministic split, two option sets / 3 options held, AI_CALLS 0) and JRN-305 (one NEET 2027 paper, written or PDF second → 409, attempt/shift papers list of one with no shift). One gap: no isolated check sends key-import to a Live paper (409). Bridge walk BRIDGE_PYQ=1 p37_walk.py: 'P37 WALK OK []', exit 0. All 12 p37_eye screenshots were fresh and I inspected them. New preview pytest tests/test_p37_preview.py: 7/8 pass. Routes 495/538, signed-out openapi 401. Paste holds, warnings and key import work on preview. Decide 'imported' persists. NEET 2027: second written paper and PDF both → 409 'ek hi paper aata hai'. The fixture is still Live with 180 questions. Preview /exams/neet-ug/pyq has no sideways scroll at 390 or 1440 and Chapter-wise stays hidden. One real bug: decide with a duplicate number → 500.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/master/written/{id}/key-import/decide", "issue": "Sending the same question number twice in choices, e.g. [{number:2,use:'printed'},{number:2,use:'imported'}], returns 500. key_import.py:99 checks membership before any pop, so both pass. The second open_.pop(2) at line 105 then raises KeyError: 2 (backend err log). Fix: reject duplicate numbers with 422 (dedupe or check len(set)). Nothing is saved, so data is unharmed."},
+      {"endpoint": "POST /api/admin/master/types/neet-ug:neet-2027/written", "issue": "The owner's title is replaced by the paper name. 'TEST p37 preview 2027' was saved as title '2 May 2027 · NTA', so the TEST prefix is lost and test data is harder to spot. Probably by design (written_fields), but worth confirming."},
+      {"endpoint": "attempt_papers.one_paper / create_written", "issue": "The one-paper check is find-then-insert with no unique guard. Two creates at the same moment could both pass. Low risk with a single owner."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Student PYQ list vs player/result (bridge)", "issues": ["The list card shows 'NEET UG PYQ · 2025' (display_title). The player header and result page show the raw owner title 'TEST NEET UG PYQ 2025'. The naming is inconsistent."]},
+      {"screen": "Preview /exams/neet-ug/pyq (no Live PYQ)", "issues": ["The section tab bar shows only 'Mock Tests' and 'My results'. The current 'PYQ Papers' tab is missing, so there is no active tab, while the bridge shows it active. Likely because the empty section is hidden from the tabs."]},
+      {"screen": "Key import (key_decided_1440)", "issues": ["A second toast outline peeks out under the 'Your choices are saved.' toast (stacked toast border)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_p37_preview.py", "/app/backend/tests/pyq_write_iso37.py", "/app/backend/tests/pyq_live_iso37.py", "/app/scripts/neetlive/p37_walk.py", "/app/test_reports/pytest/p37_preview.xml"],
+  "action_items": [
+    "key_import.decide: return 422 for duplicate numbers in choices instead of a 500 KeyError (key_import.py:99-105)",
+    "Optional: add an isolated check that key-import and decide on a Live paper return 409 with 'Key sudhaaro'",
+    "Optional: use display_title in the player/result header for PYQs, and keep the current section tab visible when the section is empty"
+  ],
+  "critical_code_review_comments": [
+    "key_import.decide: duplicate choices → KeyError 500 (confirmed on preview)",
+    "key_import.draft only blocks status 'published'. Check whether scheduled or other non-draft statuses should also be blocked.",
+    "import_key overwrites any earlier report, so undecided mismatches from a previous import are silently dropped. Acceptable, but the UI should say so.",
+    "one_paper(): no atomic/unique guard against two creates at once"
+  ],
+  "updated_files": ["/app/backend/tests/test_p37_preview.py (new)"],
+  "success_rate": {"backend": "iso 54/54, preview 7/8 (87.5%)", "frontend": "100% (walk OK, preview sanity OK)"},
+  "seed_data_creation": "Preview: TEST drafts (TEST p37 preview PYQ 1991 x2, mock key, paste holds, one NEET 2027 draft titled '2 May 2027 · NTA') were created and then removed by id via Library archive+delete (12 total over the runs). I checked that 0 remain and that the neet-2027 section is empty again. Fixture TEST_NEET_FIXTURE_MOCK_1 is untouched (published, 180).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "API responses use the {data,error,meta} envelope. Library delete needs confirm:'DELETE'. Preview has no Live PYQ, so the catalogue returns years []. test_p37_preview.py cleans up through Library archive+delete; P37_LEFTOVER env can pass leftover ids. Run it with -n 0 (pytest.ini uses xdist). The guard chain was not re-run this iteration.",
+  "rca of the issue": "decide(): bad = [c.number for c in choices if c.number not in open_] runs before the loop. With a number repeated, both entries pass. In the loop the first open_.pop(n) removes it and the second raises KeyError → unhandled → 500."
+}

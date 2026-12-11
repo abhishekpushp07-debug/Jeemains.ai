@@ -11,6 +11,7 @@ from fastapi import (
     Response,
 )
 from pydantic import BaseModel, Field
+from .structure import form_exams
 from starlette.concurrency import run_in_threadpool
 from .db import db, sets, files, audits, jobs, uid, now, get, clean, audit
 from .auth import staff, owner
@@ -24,7 +25,7 @@ router = APIRouter(prefix="/api", tags=["Content"])
 
 class SetInput(BaseModel):
     title: str = Field(min_length=3, max_length=160)
-    exam: str = "JEE Main"
+    exam: str = Field(default_factory=lambda: form_exams()[0])
     year: str = Field(default="", max_length=10)
     source: str = Field(default="", max_length=500)
     attribution: str = Field(default="", max_length=300)
@@ -188,8 +189,8 @@ async def studio_sets(u=Depends(owner)):
 async def create_set(data: SetInput, u=Depends(owner)):
     if data.audience not in ('all', 'restricted'):
         raise HTTPException(400, 'Select a supported audience.')
-    if data.exam not in ["JEE Main", "BITSAT"]:
-        raise HTTPException(400, "Choose JEE Main or BITSAT.")
+    if data.exam not in form_exams():
+        raise HTTPException(400, "Choose " + " or ".join(form_exams()) + ".")
     if data.profile_mode != "practice":
         raise HTTPException(
             400,
@@ -242,7 +243,7 @@ async def studio_set(id: str, u=Depends(staff)):
 @router.put("/studio/sets/{id}")
 async def update_set(id: str, data: SetInput, u=Depends(owner)):
     s = await get(sets, id)
-    if data.exam not in ["JEE Main", "BITSAT"] or data.audience not in [
+    if data.exam not in form_exams() or data.audience not in [
         "all",
         "restricted",
     ]:

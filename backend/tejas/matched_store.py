@@ -190,10 +190,13 @@ def _check(role, raw):
     if ext == '.zip':
         P.read(raw)
         return {}
-    import fitz
-    try:
-        with fitz.open(stream=raw, filetype='pdf') as doc:
-            return {'pages': doc.page_count}
+    from . import pdf_seal
+    try:   # Phase 39 S1 (L5): opened only in the sealed worker
+        return {'pages': pdf_seal.call(raw, 'meta')['pages']}
+    except ValueError as e:
+        if str(e) in pdf_seal.MACHINE_FAULTS:   # the machine's fault, not the PDF's: said as it is
+            raise S.SourceError('machine', str(e)) from None
+        raise S.SourceError('not_pdf', 'PDF khul nahi saka. Sahi PDF bhejiye.') from None
     except Exception:  # noqa: BLE001  a damaged PDF is the owner's to replace, never a crash
         raise S.SourceError('not_pdf', 'PDF khul nahi saka. Sahi PDF bhejiye.') from None
 

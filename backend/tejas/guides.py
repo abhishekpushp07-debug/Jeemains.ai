@@ -31,8 +31,8 @@ _OWN = ('owner_only_guides', 'control', 'idempotent_set_audited')
 CONTRACTS = {'guides.public_list': _READ, 'guides.public_sitemap': _READ, 'guides.public_one': _READ,
              'guides.owner_list': _OWN, 'guides.owner_one': _OWN, 'guides.save': _OWN, 'guides.set_status': _OWN,
              'guides.remove': _OWN, 'guides.docx_text': _OWN}
-DEFAULT_PRACTICE = [{'text': 'Free JEE Main mock tests', 'href': '/jee-main/free-mock-tests'},
-                    {'text': 'JEE Main PYQ papers with solutions', 'href': '/jee-main/pyq'}]
+DEFAULT_PRACTICE = [{'text': 'Free NEET UG mock tests', 'href': '/neet-ug/free-mock-tests'},   # Phase 31: NeetLive's public pages
+                    {'text': 'NEET UG previous year papers', 'href': '/neet-ug/pyq'}]
 LIVE = {'status': 'published', 'deleted_at': None}
 _cache = {}
 
@@ -138,7 +138,7 @@ def parse(text):
         raise HTTPException(422, f'"{h1[:60]}": heading ke neeche kam se kam ek paragraph chahiye.')
     slug = slugify(meta.get('slug') or h1)
     if not re.match(SLUG_RE, slug):
-        raise HTTPException(422, f'"{h1[:60]}": slug nahi ban paya. Upar "slug: jee-main-xyz" likh do (a-z, 0-9, -).')
+        raise HTTPException(422, f'"{h1[:60]}": slug nahi ban paya. Upar "slug: neet-ug-xyz" likh do (a-z, 0-9, -).')
     first = next(plain(b['x']) for b in blocks if b['t'] == 'p')
     desc = meta.get('description') or (first if len(first) <= 155 else first[:152].rsplit(' ', 1)[0] + '…')
     title = meta.get('title') or h1
@@ -151,7 +151,7 @@ def parse(text):
         if href and href.startswith('/') and text_.strip():
             links.append({'text': text_.strip()[:80], 'href': href[:200]})
     words = len(re.findall(r'\w+', ' '.join([h1] + [plain(b['x']) if 'x' in b else ' '.join(plain(it) for it in b['items']) for b in blocks])))
-    return {'slug': slug, 'h1': h1[:200], 'title': title[:120], 'description': desc[:300], 'kicker': (meta.get('kicker') or 'JEE GUIDES')[:60],
+    return {'slug': slug, 'h1': h1[:200], 'title': title[:120], 'description': desc[:300], 'kicker': (meta.get('kicker') or 'NEET GUIDES')[:60],
             'practice': links[:4] or DEFAULT_PRACTICE, 'words': words}, blocks
 
 

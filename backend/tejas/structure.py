@@ -51,6 +51,14 @@ def builtin():
     return tuple(e for e in KNOWN_EXAMS if e[0] in SITE['builtin'])
 
 
+STUDIO_EXAMS = ('JEE Main', 'BITSAT', 'NEET UG')   # exams a Studio set / sign-in preference may name (COMEDK has no Studio form)
+
+
+def form_exams():
+    """The exams this site's forms accept, from its seeded exams (MACHINE: JEE Main, BITSAT; LOCAL NeetLive: NEET UG)."""
+    return tuple(e[1] for e in builtin() if e[1] in STUDIO_EXAMS)
+
+
 def listed():
     """A built-in exam this site no longer seeds is not listed (students or Super Admin); custom exams always are."""
     return {'$or': [{'builtin': {'$ne': True}}, {'_id': {'$in': [e[0] for e in builtin()]}}]}
@@ -207,6 +215,7 @@ async def seed():
     if gone.modified_count:
         await audit('system', 'Built-in exams hidden (not seeded on this site)', ','.join(sorted(set(e[0] for e in KNOWN_EXAMS) - set(slugs))), str(gone.modified_count))
     await site_defaults(slugs)
+    await off_at_start()
     for e in await exams.find({'_id': {'$in': slugs}, 'key': {'$in': list(EXAM_RULES)}}, {'_id': 0, 'slug': 1, 'key': 1}).to_list(10):
         async for s in sections.find({'exam_slug': e['slug'], 'defaults': {'$exists': False}}, {'_id': 1, 'kind': 1}):
             await sections.update_one({'_id': s['_id'], 'defaults': {'$exists': False}}, {'$set': {'defaults': default_rules(e['key'], s['kind'])}})
@@ -232,10 +241,29 @@ async def site_defaults(slugs):
     await base.tejas_migrations.update_one({'_id': SITE_DEFAULTS_ID}, {'$setOnInsert': {'state': 'done', 'finished_at': now()}}, upsert=True)
 
 
+OFF_AT_START_ID = 'site-off-at-start-p36'
+
+
+async def off_at_start():
+    """Once: the home exam's switch-Off sections (NeetLive: Chapter-wise Tests) start hidden; one already showing a Live test stays as it is."""
+    from .db import db as base
+    if not SITE['off_at_start'] or await base.tejas_migrations.find_one({'_id': OFF_AT_START_ID}):
+        return
+    for kind in SITE['off_at_start']:
+        sid = f"{SITE['home']}:{kind}"
+        if not await sets.find_one({'catalog_section_id': sid, 'status': 'published'}, {'_id': 1}):
+            done = await sections.update_one({'_id': sid, 'hidden': False}, {'$set': {'hidden': True}})
+            if done.modified_count:
+                await audit('system', 'Section switched Off at start (owner turns it On)', sid, kind)
+    await base.tejas_migrations.update_one({'_id': OFF_AT_START_ID}, {'$setOnInsert': {'state': 'done', 'finished_at': now()}}, upsert=True)
+
+
 async def visibility(force=False):
     if force or time.monotonic() - _seen['at'] > 5:
         hidden = await exams.find({'shown': False}, {'_id': 0, 'slug': 1, 'key': 1}).to_list(500)
         ids = await sections.distinct('id', {'exam_slug': {'$in': [e['slug'] for e in hidden]}}) if hidden else []
+        # Phase 36: a switch-Off section (NeetLive's Chapter-wise Tests) hides its tests everywhere, not only its hub card
+        ids += await sections.distinct('id', {'_id': {'$in': [f"{SITE['home']}:{k}" for k in SITE['off_at_start']]}, 'hidden': True}) if SITE['off_at_start'] else []
         names = {e['key']: (e['slug'], e.get('name') or e['key']) for e in await exams.find({}, {'_id': 0, 'slug': 1, 'key': 1, 'name': 1}).to_list(500)}
         places = {s['id']: s['name'] for s in await sections.find({}, {'_id': 0, 'id': 1, 'name': 1}).to_list(2000)}
         from .attempt_papers import resolve
@@ -262,7 +290,7 @@ def place_line(s):
 def hidden_clause(user):
     if (user or {}).get('role') == 'owner':
         return None
-    clause = {'exam': {'$nin': sorted(_seen['keys'])}, 'catalog_section_id': {'$nin': sorted(_seen['sections'])}} if _seen['keys'] else {}
+    clause = {'exam': {'$nin': sorted(_seen['keys'])}, 'catalog_section_id': {'$nin': sorted(_seen['sections'])}} if _seen['keys'] or _seen['sections'] else {}
     if _seen['attempt_hidden']:
         clause['id'] = {'$nin': sorted(_seen['attempt_hidden'])}  # an attempt paper another paper of its shift stands in for
     return clause or None
@@ -337,8 +365,11 @@ async def destination(section_id, layouts=('list', 'chapters'), replace=None, ye
             raise HTTPException(422, 'Enter the year of this PYQ paper.')
         dest.update(pyq=True, year=int(year))
     if s['kind'] == 'attempt':
-        from .attempt_papers import ATTEMPTS, checked
+        from .attempt_papers import ATTEMPTS, checked, one_paper
         dest.update(pyq=True, year=ATTEMPTS[s['id']]['year'], attempt=checked(s['id'], paper))
+        if not replace:
+            dest['one_paper_lock'] = 'book-' + str(uuid.uuid4())
+            await one_paper(s['id'], dest['one_paper_lock'])
     if replace:
         present = [x['id'] for x in await section_tests(s, e['key']) if not locked(x)]
         ids = present if list(replace) == ['all'] else list(dict.fromkeys(replace))

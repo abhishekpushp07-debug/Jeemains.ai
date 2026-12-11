@@ -1,0 +1,55 @@
+{
+  "summary": "Phase 39 (JRN-315..322) independent verification, isolated DBs only (solo.sh lock, EMERGENT_LLM_KEY=TEST_STUB_NO_SPEND, no AI calls, preview DB untouched). Re-ran main-agent suites: pdf_seal_iso39 18/18, upload_neet_iso39 25/25, big_neet_iso39 16/16, p39_machine_walk 'P39 MACHINE WALK OK []' at 1440 and 390. Wrote 3 new isolated checks plus 1 bridge walk: t1_upload_iso39 24/25 (1 real bug: recover() starves a book after 20 working books), t1_pdf_seal_probe_iso39 20/20 (fitz.Document blocked in the API process on all 6 paths, plus 12 extra probes from inside the seal), t1_pdf_seal_wall_iso39 0/1 (real bug: the WALL time limit in pdf_seal.call is never applied to a worker that hangs without using CPU), t1_p39_machine_walk OK (exact stalled text, row not covered, popover inside the viewport, Dobara chalao -> /control 200, state received, job ran). JRN-322: 495 paths / 538 operations, signed-out /api/openapi.json 401, yarn build exit 0. JRN-318 numbers match BIG_READ_P39.json and are plausible, with small mismatches in the docs.",
+  "backend_issues": {
+    "critical": [],
+    "major": [
+      {"endpoint": "tejas/pdf_seal.py call() (all sealed PDF paths: t200_store check/pictures/release read, t200_machine cuts, matched_store check)", "issue": "The WALL limit (meta 60 s, read_release 300 s, render_many/verdicts 150 s) is never applied. `for line in p.stderr` blocks until the worker closes stderr, and p.wait(timeout=WALL) only runs after that. A worker that hangs without using CPU (for example a deadlock or sleep in the PDF parser) is not stopped by RLIMIT_CPU, so the API thread waits until the worker exits, possibly forever. Repro tests/t1_pdf_seal_wall_iso39.py: a stand-in worker sleeps 20 s, WALL['meta']=3, and call() returns after 20.0 s instead of about 3 s. UPLOAD_LIMITS.md says '300 s wall', which is not true today.", "priority": "HIGH"},
+      {"endpoint": "tejas/book_worker.py recover() (called from /api/cron/maintenance)", "issue": "The query is find({...state in received/reading/matching}).limit(20) with no sort, and it does not skip books that already have a queued or running job. With more than 20 working books, the same first 20 come back on every run, enqueue() de-duplicates them, and a book after them that lost its job is never queued again. Repro tests/t1_upload_iso39.py R1: 21 books with real queued jobs plus a 22nd with none -> no job for the 22nd. Control R3: when it is the only working book it is queued. This breaks the JRN-317 claim 'queues every book that lost its job'.", "priority": "MEDIUM"}
+    ],
+    "minor": [
+      {"endpoint": "tejas/t200_store._check / tejas/matched_store._check", "issue": "Every pdf_seal ValueError is turned into 'PDF khul nahi saka.', including problems on our side ('Parser isolation unavailable.', 'exceeded its safe time'). The owner is told the PDF is bad when the machine is at fault. Consider passing infra reasons through or logging them (labels unchanged)."},
+      {"endpoint": "tejas/machine.py stalled_uploads", "issue": "A book left in 'uploading' long ago (no last_part_at, old updated_at) stays in the stalled list forever and keeps attention=true. There is no age cap or dismiss; the owner has to remove the book."},
+      {"endpoint": "tejas/jobs.py maintain()", "issue": "Jobs stuck 'running' with an expired lease and attempts >= JOB_ATTEMPTS are marked failed (line 457), and the book stays in 'reading'. recover() cannot re-queue it because enqueue() returns the existing failed job with the same id. It does show on the Machine screen ('15 min se atki PDF' + Fail kaam) with Dobara chalao, verified by R4. This looks intended; noting it."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Super Admin storage-badge popover -> Machine panel (1440 and 390)", "issues": ["The stalled-upload rows (machine-stalled-<id>) use the larger body font: title about 16 px and the reason in a <span> at body size. The failed/stuck rows use <small> at about 13 px. The two lists next to each other look inconsistent.", "The popover's bottom edge has no shadow or border. When the list scrolls (scrollHeight 1164 vs clientHeight 588 at 1440), the cut-off last row seems to blend into the page text behind it (screenshot p39_eye/machine_1440.jpeg). Cosmetic only: elementFromPoint confirms the row is on top."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/t1_upload_iso39.py",
+    "/app/backend/tests/t1_pdf_seal_probe_iso39.py",
+    "/app/backend/tests/t1_pdf_seal_wall_iso39.py",
+    "/app/scripts/neetlive/t1_p39_machine_walk.py",
+    "/app/backend/tests/pdf_seal_iso39.py",
+    "/app/backend/tests/upload_neet_iso39.py",
+    "/app/backend/tests/big_neet_iso39.py"
+  ],
+  "action_items": [
+    "pdf_seal.call: enforce WALL even while stderr is open. For example, start a watchdog threading.Timer(WALL[verb], p.kill) before the stderr loop, or read stderr in a thread and wait with p.wait(timeout). Then re-run tests/t1_pdf_seal_wall_iso39.py (expect it to stop in under 8 s).",
+    "book_worker.recover(): skip books that already have a queued or running book_step job (for example $lookup, or filter in Python before the limit), or page through all working books / sort by updated_at. Then re-run tests/t1_upload_iso39.py R1.",
+    "Docs: CAPACITY_P39.md idle p95 column (10.5 / 17.6 / 9.6 ms) and the '457 MB' app peak do not match BIG_READ_P39.json (idle 11.1 / 17.4 / 9.7 ms, app_mb 439.9). The during-read and during-publish columns match exactly. Either refresh the JSON or note that the doc combines two runs. LEDGER_P39.csv row '39b,S-T' still says upload_neet_iso39 'TOTAL 23 PASS 23'; it is 25/25 now.",
+    "Optional: make the font size of the Machine panel stalled rows match the failed/stuck rows (<small>), without changing the label text."
+  ],
+  "critical_code_review_comments": [
+    "pdf_seal.py: the stderr loop runs before p.wait(timeout), so the wall clock does nothing for a hung worker. The worker's CPU rlimit covers only busy loops.",
+    "book_worker.recover(): limit(20) with no sort and no filter for books that already have a job means starvation once more than 20 books are working.",
+    "pdf_organiser_worker.seal() uses a deny-list seccomp (default allow). My probes found io_uring_setup, memfd_create, kill, setuid, chroot, ptrace, socketpair, open, dir listing and spawn all refused in this pod; io_uring is refused here, but that may come from the container's own seccomp profile. Consider adding io_uring_setup/io_uring_enter to the denied list so it does not depend on the runtime.",
+    "machine.upload_row runs one count_documents per stalled row (up to 20). Acceptable."
+  ],
+  "updated_files": [
+    "/app/backend/tests/t1_upload_iso39.py (new)",
+    "/app/backend/tests/t1_pdf_seal_probe_iso39.py (new)",
+    "/app/backend/tests/t1_pdf_seal_wall_iso39.py (new)",
+    "/app/scripts/neetlive/t1_p39_machine_walk.py (new; writes p39_eye/t1_machine_*.jpeg)",
+    "/app/frontend/build (yarn build output regenerated, no source change)"
+  ],
+  "success_rate": {"backend": "main-agent suites 59/59; T1 suites 44/46 (2 real bugs)", "frontend": "Machine walk 100% (both walks OK at 1440 and 390; 2 cosmetic notes)"},
+  "seed_data_creation": "None on the preview DB. All TEST data lived in disposable tejas_isolated_* DBs, which were dropped at the end of each run.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run everything through `cd /app/backend && EMERGENT_LLM_KEY=TEST_STUB_NO_SPEND bash /root/p2/solo.sh ...`. Regression checks: tests/t1_pdf_seal_wall_iso39.py (expect PASS after the WALL fix), tests/t1_upload_iso39.py (expect 25/25 after the recover fix; R2/R3/R4 are guards), tests/t1_pdf_seal_probe_iso39.py (20/20). t1_p39_machine_walk.py imports p39_machine_walk, which runs that walk first (it has no __main__ guard), so expect both OK lines. I did not re-run p39_big_read (optional, about 5 min). I did not restart the real backend; G in upload_neet_iso39 simulates the restart."
+}

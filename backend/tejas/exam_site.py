@@ -9,7 +9,15 @@ JEELIVE = {'builtin': ['jee-main', 'bitsat', 'comedk'], 'home': 'jee-main',
            'pyq_title': '',
            'shifts': True,
            'profile': {},            # the home exam's subject profile (exam_profile.JEE when empty)
-           'series': {}}             # the home exam's All India series constant (series_const.JEE when empty)            # the home exam's subject profile (exam_profile.JEE when empty)           # papers carry a shift (JEE); False = one paper a year, the name leaves the shift out          # e.g. '{exam} PYQ · {year}'; empty = the PYQ keeps the title it was given
+           'series': {},             # the home exam's All India series constant (series_const.JEE when empty)
+           'released_holds': [],    # Phase 35 K4: content holds this site has lifted ('publication', 'regrade'); MACHINE none
+           'public_host': None,   # Phase 46 T8: the public site address on the share picture (None = this server's own FRONTEND_URL host)
+           'inner_folder': None,   # Phase 39 S2 — MACHINE JeeLive: new objects under jeelive/…; LOCAL NeetLive: 'neetlive' (old keys stay readable)
+           'storage_root': None,    # LOCAL NeetLive: 'neetlive' — storage refuses any request while STORAGE_ROOT differs
+           'unique_pictures': False,  # Phase 38: a picture byte for byte on another question is refused (409) by Picture badlo (LOCAL NeetLive: True)
+           'off_at_start': [],      # Phase 36: home-exam section kinds that start switched Off (hidden) until the owner turns them On (LOCAL NeetLive: chapters)
+           'auto_reread': True,     # a book read by an older reader version is re-read by itself (LOCAL NeetLive: False, the owner chooses)
+           'service': 'jeemains.ai'}   # the name /api/health reports (LOCAL: NeetLive neetlive.ai)            # the home exam's subject profile (exam_profile.JEE when empty)           # papers carry a shift (JEE); False = one paper a year, the name leaves the shift out          # e.g. '{exam} PYQ · {year}'; empty = the PYQ keeps the title it was given
 FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'exams', 'site.json')
 
 
@@ -22,3 +30,19 @@ def load(path=FILE):
 
 
 SITE = load()
+_SEEN = {'mtime': os.path.getmtime(FILE) if os.path.exists(FILE) else 0}
+
+
+def released_holds():
+    """Phase 35 K4: the site file's released_holds, re-read when the file changes (no restart: content_hold.py takes effect at once).
+    Only while SITE is this file's site; a suite that swapped in the JeeLive default keeps its own value."""
+    try:
+        m = os.path.getmtime(FILE)
+    except OSError:
+        return SITE.get('released_holds') or []
+    if m != _SEEN['mtime']:
+        _SEEN['mtime'] = m
+        fresh = load()
+        if fresh.get('service') == SITE.get('service'):
+            SITE['released_holds'] = fresh.get('released_holds') or []
+    return SITE.get('released_holds') or []

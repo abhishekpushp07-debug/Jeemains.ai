@@ -53,7 +53,7 @@ async def website_mocks(uid):
 
 
 def pct_of(a):
-    s = a['summary']
+    s = a.get('original_summary') or a['summary']   # as submitted (a later key correction never changes the celebration)
     return round(100 * s['score'] / s['maximum'], 1)
 
 
@@ -70,8 +70,8 @@ async def celebration(id: str, u=Depends(current)):
     best = max(before, key=pct_of, default=None)
     beat = bool(best) and pct > pct_of(best)
     good = pct >= GOOD_PCT
-    s = a['summary']
+    s = a.get('original_summary') or a['summary']   # the celebration is for the score as submitted (Original view)
     return {'exam': a['exam'], 'dream_exam': exam, 'title': a.get('title'), 'score': s['score'], 'maximum': s['maximum'], 'pct': pct,
             'full': full, 'scaled': scaled(exam, s['score'], s['maximum']) if full else None,
-            'best_before': {'score': best['summary']['score'], 'maximum': best['summary']['maximum'], 'pct': pct_of(best)} if best else None,
+            'best_before': {'score': (best.get('original_summary') or best['summary'])['score'], 'maximum': (best.get('original_summary') or best['summary'])['maximum'], 'pct': pct_of(best)} if best else None,
             'previous': len(before), 'beat_best': beat, 'good': good, 'celebrate': s['score'] > 0 and (beat or good)}

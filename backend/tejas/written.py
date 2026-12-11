@@ -7,9 +7,9 @@ from starlette.concurrency import run_in_threadpool
 from .auth import owner, staff
 from .db import db, sets, files, now, uid, audit
 from .canonical import database_now
-from .exam_profile import mcq_only, MCQ_ONLY_REASON, key_reason
+from .exam_profile import mcq_only, MCQ_ONLY_REASON, key_reason, SUBJECTS as SUBJECT_NAMES
 from . import syllabus as SY
-from tejas_storage import put_object, get_object
+from tejas_storage import put_object, get_object, inner
 
 router = APIRouter(prefix='/api/admin/master', tags=['Written mocks'])
 LETTERS = 'ABCDE'
@@ -242,7 +242,7 @@ async def owned_images(s, body):
 def view(s, extra=None):
     from .structure import test_state
     return {**{k: s.get(k) for k in ('id', 'title', 'exam', 'status', 'rules', 'catalog_section_id', 'chapter_subject', 'chapter_title',
-                                     'pyq_year', 'pyq_date', 'pyq_shift', 'series_date', 'revision', 'version', 'test_kind')},
+                                     'pyq_year', 'pyq_date', 'pyq_shift', 'series_date', 'revision', 'version', 'test_kind', 'key_import')},
             'questions': [{k: q.get(k) for k in ('id', 'number', 'subject', 'chapter', 'type', 'text', 'options', 'answer', 'solution', 'flag', 'input', 'q_refs', 's_refs')} for q in s.get('questions', [])],
             'problems': problems(s), 'state': test_state(s, now()), **(extra or {})}
 
@@ -277,11 +277,28 @@ async def create_written(sid: str, body: WrittenInput, u=Depends(owner)):
         if pyq_title(e['name'], body.year):
             doc['display_title'] = pyq_title(e['name'], body.year)
     if s['kind'] == 'attempt':
-        from .attempt_papers import written_fields
+        from .attempt_papers import written_fields, one_paper
         doc.update(written_fields(s, body))
+        await one_paper(sid, doc['id'])
+    warnings = await pyq_warnings(sid, e, doc) if s['kind'] == 'pyq' else []
     await sets.insert_one(dict(doc))
     await audit(u['id'], 'Written mock created (draft)', doc['id'], f"{e['name']} › {s['name']}")
-    return {'id': doc['id']}
+    return {'id': doc['id'], 'warnings': warnings}
+
+
+async def pyq_warnings(sid, e, doc):
+    """Phase 37: shown, never blocking — a second paper for a one-paper-a-year exam, and a paper that looks like one already there."""
+    from .exam_profile import one_paper_a_year
+    same = await sets.find({'catalog_section_id': sid, 'pyq_year': doc['pyq_year'], 'archived': {'$ne': True}}, {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1}).to_list(20)
+    out = []
+    if same and one_paper_a_year(e['key']):
+        out.append({'kind': 'one_a_year', 'message': f"{e['name']} has one paper a year and {doc['pyq_year']} already has {len(same)}. Saved anyway: keep the right one Live.",
+                    'ids': [x['id'] for x in same]})
+    title = (doc.get('display_title') or doc['title']).casefold()
+    dup = [x['id'] for x in same if (x.get('display_title') or x['title']).casefold() == title]
+    if dup:
+        out.append({'kind': 'duplicate', 'message': f"A PYQ named '{doc.get('display_title') or doc['title']}' is already here. Saved anyway: check it is not the same paper twice.", 'ids': dup})
+    return out
 
 
 @router.get('/written/{id}')
@@ -326,6 +343,8 @@ async def save_question(id: str, body: QuestionInput, u=Depends(staff)):
     s = await written_doc(id, u)
     await guard_series(s)
     check_input(body, s['exam'])
+    if mcq_only(s['exam']) and body.subject.strip() not in SUBJECT_NAMES:
+        raise HTTPException(422, f"Choose one of the {s['exam']} subjects: {', '.join(SUBJECT_NAMES)}.")
     await owned_images(s, body)
     if not await math_ok(body.text, body.solution, *(o.text for o in body.options)):
         raise HTTPException(422, 'The maths between $ signs could not be read. Check the $ signs and brackets.')
@@ -386,7 +405,7 @@ async def upload_image(id: str, file: UploadFile = File(...), u=Depends(staff)):
     png = (await run_in_threadpool(shrink_many, [png]))[0]
     digest = hashlib.sha256(png).hexdigest()
     fid = uid()
-    path = await run_in_threadpool(put_object, f'jeelive/written/{id}/{fid}.png', png, 'image/png')
+    path = await run_in_threadpool(put_object, inner(f'written/{id}/{fid}.png'), png, 'image/png')
     await files.insert_one({'id': fid, 'set_id': id, 'path': path, 'kind': 'rendered_png', 'sha256': digest, 'width': w, 'height': h,
                             'filename': (file.filename or 'photo')[:120], 'created_at': now(), 'created_by': u['id']})
     return {'id': fid, 'width': w, 'height': h}
@@ -468,12 +487,14 @@ def parse_paper(text, fallback=''):
                 cur['text'].append(parts[0].strip())
             for i in range(1, len(parts) - 1, 2):
                 cur['numeric'] = cur.get('numeric') or parts[i] in LABEL
+                cur['repeat'] = cur.get('repeat') or LABEL.get(parts[i], parts[i].upper()) in cur['options']
                 cur['options'][LABEL.get(parts[i], parts[i].upper())] = parts[i + 1].strip()
             field = 'option'
         elif field != 'solution' and OPTION.match(line):
             o = OPTION.match(line)
             label = o.group(1) or o.group(2)
             cur['numeric'] = cur.get('numeric') or label in LABEL
+            cur['repeat'] = cur.get('repeat') or LABEL.get(label, label.upper()) in cur['options']
             cur['last'] = LABEL.get(label, label.upper())
             cur['options'][cur['last']] = o.group(3).strip()
             field = 'option'
@@ -500,6 +521,8 @@ def parse_paper(text, fallback=''):
         flag = ''
         if not ' '.join(q['text']).strip():
             flag = 'The question text was not found.'
+        elif q.get('repeat'):   # Phase 37: never guess where one question ends and the next begins
+            flag = 'Two sets of options are in one block: it may be two questions run together. Split it by hand.'
         elif not q['subject']:
             flag = 'Choose the subject.'
         elif not answer:
@@ -534,10 +557,15 @@ async def paste(id: str, body: PasteInput, u=Depends(owner)):
         if s['exam'] == 'BITSAT' and p['type'] == 'integer' and not p['flag']:
             p['flag'] = 'BITSAT questions need options.'
         if mcq_only(s['exam']):
+            if p['subject'] not in SUBJECT_NAMES:
+                p['flag'] = p['flag'] or f"Choose the subject: {', '.join(SUBJECT_NAMES)}."
             if p['type'] == 'integer':
                 p['flag'] = MCQ_ONLY_REASON if NUMBER.fullmatch(p['answer']) else 'NEET UG is MCQ only: options (A)–(D) were not found.'
             elif p['answer'] not in ('A', 'B', 'C', 'D', '?'):
                 p['flag'] = key_reason(p['answer'])
+            elif not p['flag'] and len(p['options']) != 4:
+                p['flag'] = f"NEET UG questions have four options (A)–(D); this block has {len(p['options'])}."
+
         if not p['flag'] and not await math_ok(p['text'], p['solution'], *(o['text'] for o in p['options'])):
             p['flag'] = 'The maths between $ signs could not be read.'
         body_in = QuestionInput.model_construct(id='', subject=p['subject'], chapter=s.get('chapter_title', ''), text=p['text'], image='',

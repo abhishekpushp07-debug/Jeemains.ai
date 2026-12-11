@@ -19,9 +19,9 @@ ID = 'state'
 CHECK_FILE, BIG_FILE = 'Jaanch file', 'Badi test file (7 MB)'
 NOT_SET = 'Supabase set nahi hai. Nayi files Emergent storage mein save ho rahi hain.'
 GREEN = 'Supabase ke dono raaste theek hain aur koi file ruki nahi hai.'
-BOOK = re.compile(r'(?:^|/)jeelive/books/([0-9a-f-]{36})/(.+)$')
+BOOK = re.compile(r'(?:^|/)(?:jeelive|neetlive)/books/([0-9a-f-]{36})/(.+)$')   # Phase 39 S2: old and new inner folder
 KINDS = (('tejas/reports/', 'Report PDF'), ('tejas/imports/', 'Paper upload ki file'), ('tejas/chapter-books/', 'Chapter book PDF'), ('tejas/sources/', 'Source PDF'),
-         ('jeelive/written/', 'Likhe hue sawaal ki picture'), ('jeemains/smart/', 'Smart import ki file'))
+         ('jeelive/written/', 'Likhe hue sawaal ki picture'), ('neetlive/written/', 'Likhe hue sawaal ki picture'), ('jeemains/smart/', 'Smart import ki file'))
 _running = {'check': None, 'flush': None}
 _tasks = set()
 _mem = {'ok_at': 0.0, 'loop': None}

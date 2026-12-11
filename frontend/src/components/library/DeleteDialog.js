@@ -20,7 +20,7 @@ export function DeleteDialog({target,onClose,onConfirm,busy}){
     {attempts>0&&<li data-testid="library-delete-attempts">{plural(attempts,'student attempt')} keep{attempts===1?'s':''} the score line. Students can no longer open those questions or solutions.</li>}
     {tests.length>0&&<li>The PDF a test came from is deleted too once no other test uses it.</li>}
     {uploads.length>0&&<li>Every Library test made from {uploads.length===1?'this upload':'these uploads'} is deleted with it.</li>}
-    <li>Want a copy? Close this and use Download all as ZIP first.</li>
+    <li>Want a copy? Close this and use “Sab ZIP mein download karo” first.</li>
    </ul>
    <label className="book-check library-delete-sure"><input type="checkbox" checked={sure} onChange={e=>setSure(e.target.checked)} disabled={busy} data-testid="library-delete-sure"/><span>I understand. Delete {what} for good.</span></label>
    <DialogFooter><Button variant="outline" onClick={onClose} disabled={busy} data-testid="library-delete-cancel">Cancel</Button><Button variant="destructive" onClick={onConfirm} disabled={busy||!sure} data-testid="library-delete-confirm">{busy?<Loader2 size={16} className="spin"/>:<Trash2 size={16}/>}Delete for good</Button></DialogFooter>

@@ -85,7 +85,7 @@ function MockRow({m,i,checked,onCheck,busy,onPick,onRename,onRetry,onChanged}){
    <PicturesWait m={m} busy={busy} onRetry={onRetry}/>
    {m.replace_pending&&<small className="admin-replacing">“{m.replace_pending}” isko replace karega. Woh Live hote hi yeh Library mein chala jayega.</small>}<DuplicateNote m={m}/></div>
   <div className="master-row-status"><LiveSwitch m={m} busy={busy} onPick={onPick}/><StatusMenu m={m} busy={busy} onPick={onPick}/></div>
-  <div className="admin-test-actions">{m.status==='draft'&&m.count>0&&!m.rereading&&<TryAsStudent m={m}/>}<MainAction m={m}/>{m.paper&&<PaperEdit m={m} onDone={onChanged}/>}{m.paper&&m.kind==='set'&&<ShiftSheet m={m} onDone={onChanged}/>}{m.kind==='set'&&!m.locked&&!m.paper&&<Button size="icon" variant="ghost" aria-label={'Naam badlo: '+m.title} disabled={busy} onClick={()=>onRename(m)} data-testid={'mock-rename-'+m.id}><Pencil size={15}/></Button>}</div>
+  <div className="admin-test-actions">{m.status==='draft'&&m.count>0&&!m.rereading&&<TryAsStudent m={m}/>}<MainAction m={m}/>{m.paper&&<PaperEdit m={m} onDone={onChanged}/>}{m.kind==='set'&&m.status==='live'&&<Button asChild size="sm" variant="ghost"><Link to={'/super-admin/key/'+m.id} data-testid={'mock-key-'+m.id}>Key sudhaaro</Link></Button>}{m.paper&&m.kind==='set'&&<ShiftSheet m={m} onDone={onChanged}/>}{m.kind==='set'&&!m.locked&&!m.paper&&<Button size="icon" variant="ghost" aria-label={'Naam badlo: '+m.title} disabled={busy} onClick={()=>onRename(m)} data-testid={'mock-rename-'+m.id}><Pencil size={15}/></Button>}</div>
  </li>;
 }
 

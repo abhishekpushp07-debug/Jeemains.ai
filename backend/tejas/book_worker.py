@@ -5,11 +5,13 @@ from .book_models import BookPage, UploadPart, BookAllowance
 from .book_store import lock_book, unlock, save_book, fence, renew, original, remember, digest, identity, enqueue_book, mocks_for, save_mock
 from .book_pdf import inspect, inspect_many
 from .book_reader import read_page, READER_VERSION
+from .exam_site import SITE
+from .book_cutter import CUT_VERSION
 from .book_publish import rebuild, publish_ready
 from .chapter_reader import plan_start, bookmark_plan
 from anyio import from_thread
 from .step_guard import beat, holds
-from tejas_storage import put_object, StorageError, StorageWaiting, StorageStuck, SupabaseRefused
+from tejas_storage import put_object, inner, StorageError, StorageWaiting, StorageStuck, SupabaseRefused
 
 PAGES_PER_STEP=100
 MOCKS_PER_STEP=5
@@ -154,9 +156,9 @@ async def receive(book, token):
         await db.tejas_books.update_one({'_id':book.id},{'$set':{'payload.transfer':info}})
     def progress(info):  # every 6 MB piece: the owner sees the %, and a later try carries on from Supabase's own offset
         beat(book.id,'piece sent');p['transfer']=info;from_thread.run(keep,info)
-    p['source_path']=await run_in_threadpool(put_object,f'jeelive/books/{book.id}/original.pdf',raw,'application/pdf',p.get('transfer'),progress)
+    p['source_path']=await run_in_threadpool(put_object,inner(f'books/{book.id}/original.pdf'),raw,'application/pdf',p.get('transfer'),progress)
     p.pop('transfer',None)
-    p.update(pages=info['pages'],read_pages=0,scanned_pages=0,reader_version=READER_VERSION,message='Original received privately. Reading pages in recoverable batches.')
+    p.update(pages=info['pages'],read_pages=0,scanned_pages=0,reader_version=READER_VERSION,cutter_version=CUT_VERSION,message='Original received privately. Reading pages in recoverable batches.')
     use_bookmark_parts(p)
     book.state='reading';await save_book(book,token)
     await db.tejas_book_parts.delete_many({'book_id':book.id})
@@ -182,7 +184,7 @@ async def step(job):
         if p.get('hc_whole'):
             from .hc_whole import step as whole
             raise WholeDone(await whole(book,token,source))
-        if p.get('reader_version')!=READER_VERSION:
+        if p.get('reader_version')!=READER_VERSION and SITE['auto_reread']:
             # Books read by an older page reader are re-read automatically; owner repairs, AI-approved pages and pages of published mocks are kept.
             published=sorted({n for m in await mocks_for(book) if m.published_generation for numbers in m.pages.values() for n in numbers})
             await db.tejas_book_pages.delete_many({'book_id':id,'number':{'$nin':published},'provenance.kind':{'$nin':['owner_repair','ai_proposal']},'provenance.reader':{'$ne':READER_VERSION}})
@@ -277,8 +279,9 @@ async def step(job):
 
 
 async def recover():
-    rows=await db.tejas_books.find({'removed':False,'paused':False,'$or':[{'state':{'$in':['received','reading','matching']}},
-        {'state':{'$in':['attention_needed','ready']},'payload.reader_version':{'$ne':READER_VERSION}}]}).limit(20).to_list(20)
+    busy=await db.tejas_jobs.distinct('payload.book_id',{'kind':'book_step','status':{'$in':['queued','running']}})   # Phase 39: books with a live job are skipped, so the 20 slots go to books that lost theirs
+    rows=await db.tejas_books.find({'_id':{'$nin':busy},'removed':False,'paused':False,'$or':[{'state':{'$in':['received','reading','matching']}},
+        *([{'state':{'$in':['attention_needed','ready']},'payload.reader_version':{'$ne':READER_VERSION}}] if SITE['auto_reread'] else [])]}).sort('updated_at',1).limit(20).to_list(20)
     from .book_models import Book
     for row in rows:
         # A book that waits for Supabase, or whose file is stuck, already has its own waiting job: a second one would only try it more often.

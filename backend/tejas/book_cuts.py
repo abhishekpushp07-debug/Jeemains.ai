@@ -23,9 +23,12 @@ def cut_key(sha, item):
 def requests(q, regions, over):
     """Worker requests for one question. regions: [(page, rect, prints options)] in reading order."""
     mcq = q['type'] == 'mcq'
-    options = list(q.get('options', {})) if mcq else []
+    letters = list(q.get('options', {})) if mcq else []
+    printed = q.get('printed_labels') if mcq else None   # NEET (1)–(4): the cutter looks for the printed digits
+    options = printed or letters
     # An option the owner typed needs no picture, so it needs no box.
-    drawn = [x for x in options if x not in q.get('typed_options', {})]
+    typed = {printed[letters.index(x)] if printed else x for x in q.get('typed_options', {}) if x in letters}
+    drawn = [x for x in options if x not in typed]
     marked = [i for i, r in enumerate(regions) if r[2]] if mcq else []
     at = marked[-1] if marked else len(regions) - 1
     items = []
@@ -99,6 +102,10 @@ async def cut_mock(book, mock, questions, targets, source, deadline, keep_alive)
     for q in questions:
         items, at, drawn, over = plans[q['id']]
         q['cut'] = assemble(sha, targets[q['id']], items, at, drawn, over, found)
+        if q.get('printed_labels'):   # pieces cut by the printed (1)–(4) are the paper's A–D
+            letter = dict(zip(q['printed_labels'], q['options']))
+            for part in q['cut']['parts']:
+                part['part'] = letter.get(part['part'], part['part'])
     return True
 
 

@@ -1,0 +1,24 @@
+pocket,name,status,what,proof
+B,Synthetic TEST NEET PDF maker,done,"backend/tests/neet_pdf_maker33.py: base, two_column, diagrams, formulas, bilingual, mixed_bilingual, options_1234, restart, columns4, big (99 MiB); test-only, every page says TEST",reader_neet_iso33
+C,Two-column variant,done,"180/180 found, keys = printed; held with 'Two-column layout' reason (JeeLive rule kept, DECISIONS)",JRN-271
+D,Diagrams and tables,done,"every diagram/table rect inside its own question region; 180 cut ok, ready",JRN-271
+E,Formulas sub/superscripts,done,H₂SO₄ / Fe³⁺ / x² / SO₄²⁻ kept exactly in question text,JRN-271
+F,Hindi + English pages,done,new page class other_language (reason) for ≥50% Devanagari; Hindi lines on English pages left out + page held,JRN-272
+G,6 MB sha-checked parts,done,"book_store.PART=6 MB for new books (old in-flight books keep 512 KB); bad sha 422, nothing saved; 100 MB = 17 parts; part timeout 180 s server + browser",JRN-269/275; book_scale_iso171 expectation 200→17 parts
+H,Original private in own storage,done,"original byte-exact under STORAGE_ROOT neetlive (key neetlive/jeelive/books/{id}/original.pdf, folder name only); never in views; signed-out 401",JRN-269
+I,Sealed worker asserted,done,book_pdf.WORKER_ENV (no secrets); seal refuses network/socket/.env/etc/listdir/write; uid 65534; NEET path already sealed; L1–L5 remain for Phase 39 (FIX_LIST),JRN-273
+J,180 questions found,done,base/diagrams/formulas/bilingual/(1)-(4)/restart/two-column/mixed/columns4/big: 180 each,"JRN-270..272,275"
+K,Subject boundaries,done,P/C/B/Z 45 each in order on every variant,core checks
+L,Numbering 1–180 and restarts,done,continuous 1–180; restart 1–45 ×4 with per_section rules; keys/solutions bound by subject (key tables now carry their subject heading),JRN-272
+M,Options A–D and (1)–(4),done,"(1)–(4) → A–D on options, keys and cut pieces; printed_labels kept; '(2)' key cells read",JRN-272
+N,Answer-key pages,done,grid key: tight '100 (D)' line split into two cells (root cause of 81 missing keys),JRN-270
+O,Solution pages,done,'Solutions' heading in the body now names the page role (root cause of 20 lost solutions on the first solutions page),JRN-270
+P,Page-by-page read record,done,"every page: classification, issues, provenance.reader via GET /api/admin/books/{id}/pages",JRN-270
+Q,Held pages with reasons,done,"two-column, mixed Hindi, four-column key, picture-only pages: held with reasons; no key guessed",JRN-271/272/275
+R,"Reader version, no auto re-read",done,"book view shows reader_version; LOCAL site.json auto_reread false (MACHINE true); version bump → pages and version kept, no job queued",JRN-274
+S,Time per page,done,"full pipeline 0.06 s/page (100 MB), worker text 0.014 s/page, base 0.065 s/page",READER_MEASURE_P33.json
+T,100 MB memory peak,done,sealed worker VmHWM 184.5 MB text / 187.6 MB page picture (limit 1 GB); API process 262→480 MB incl. mocked storage,READER_MEASURE_P33.json
+U,Isolated suite on each variant,done,reader_neet_iso33 78/78,run log
+V,Failures root-caused,done,maker overflowed two-column text (maker fixed); joined key cells; body 'Solutions' heading; per-subject key subject; (1)–(4) NEET key reason; Hindi numbers resetting the sequence,this ledger
+W,NEET reader notes,done,memory/neetlive/NEET_READER_NOTES.md,file
+X,Owner pending: real NEET PDF,done,PENDING_OWNER.md Phase 33 (non-blocking) + Phase 39 production part-size check,file

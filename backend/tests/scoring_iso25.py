@@ -147,6 +147,7 @@ async def job_done(kind, set_id):
 async def main():
     check('no customer DB handles', not H.leftover_real_handles(), H.leftover_real_handles())
     H.use_neet()
+    from tejas.exam_site import SITE as _S; _S['released_holds'] = []   # Phase 35 K4: these checks prove the hold while it is ON (the switch puts it back)
     await H.tdbmod.indexes(); await structure.seed()
     unit()
     own, _ = await mkstaff('owner', 'own25')
@@ -237,7 +238,7 @@ async def main():
         got = (v or {}).get('ledger', {}).get('summary', {})
         d = await result(c, aid, v['id']) if v else {}
         s = d.get('summary') or {}
-        orig = await result(c, aid)
+        orig = await result(c, aid, 'original')   # Phase 46 T1: no version = the latest key; the original is asked by name
         OUT['v_' + kind] = (got.get('score'), s.get('score'), tot, (orig.get('summary') or {}).get('score'))
         check(f'L/M {kind}: a new version beside the old (key v{(v or {}).get("key_version")}); the re-grade follows the new key = {tot}, maximum 720',
               v and got.get('score') == tot and got.get('maximum') == 720 and s.get('score') == tot and per_subject(s) == per, OUT['v_' + kind])

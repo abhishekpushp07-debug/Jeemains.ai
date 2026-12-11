@@ -1,0 +1,24 @@
+pocket,name,status,what,proof
+B,TEST PYQ "NEET UG PYQ · 2025" with its answer key,done,"pasted 180 questions (45 a subject), printed (1)–(4) key → A–D; Q100 printed without a key is marked to fix",pyq_write_iso37 B
+C,Answer-key import A–D,done,"NEW tejas/key_import.py POST /api/admin/master/written/{id}/key-import: per row A–D; 'E', a number outside the paper, a repeated row and a line with no key refused with reasons; agreeing rows change nothing; a missing key is filled; owner only (reviewer 403); Draft only (Live → Key sudhaaro, 409)",pyq_write_iso37 C
+D,Key mismatch report,done,"report lists number, subject, printed, imported; nothing changes until the owner picks (POST …/key-import/decide, printed or imported per question; others 422); saved with who / when + audit; answer-key-only solution follows. UI: WriteEditor › Answer key (components/master/KeyImport.js)",pyq_write_iso37 D
+E,Verified PYQ kind,done,"the paper is the PYQ kind (test_kind pyq, master_pyq, NEET UG › PYQ, title NEET UG PYQ · 2025). Owner-made, so it stays editable; the locked 'verified source' state is the official-bundle import only (DECISIONS)",pyq_write_iso37 E
+F,One paper a year rule (warning),done,"site profile papers_a_year 1 (MACHINE none): a second PYQ of a year warns 'NEET UG has one paper a year…' and still saves; Master toast",pyq_write_iso37 F
+G,Write a mock: one question at a time,done,"3 questions saved one by one (Q1–Q3); a subject outside NEET UG now refused (422; FIX: was accepted); numerical refused",pyq_write_iso37 G
+H,Pictures in a written question,done,"PNG with sha256, stored under neetlive/ (rooted), owner view private, no-store; carried as q_refs (delivery to students = the hash-named public parts, Phase 36 rules)",pyq_write_iso37 H
+I,Pasted paper split into questions,done,"deterministic (no AI): 10 clear questions split; FIX: a block with two option sets is held ('Two sets of options are in one block…'); a NEET block without four options is held",pyq_write_iso37 I
+J,Written mock Draft → Live,done,"3-question written mock (Q1 with a picture) Draft → Live; a TEST student takes it: 12 / 12",pyq_live_iso37 J
+K,NEET 2027 paper section accepts one paper,done,"NEW attempt_papers.one_paper(): first paper accepted ('2 May 2027 · NTA', no shift); a second refused 409 with its reason, by Write and by PDF upload; Replace still allowed; nothing saved",pyq_live_iso37 K
+L,attempt_papers / shift_papers as a list of one,done,"FIX: /api/attempt-papers/{slug} read only 'JEE Main' papers (NEET list was always empty) → the section's own exam; no 'shift' field on a no-shift site. /api/shift-papers: the home exam's section tile, rows keyed 'paper' (date) instead of 'shift' when the site has no shifts",pyq_live_iso37 L
+M,Isolated suite: PYQ import,done,tests/pyq_write_iso37.py (PYQ part),31/31
+N,Isolated suite: written mock,done,tests/pyq_write_iso37.py (written + paste part),31/31
+O,Walk WriteEditor,done,"p37_walk (bridge BRIDGE_PYQ=1): Answer key tab — E row refused, Q5 / Q77 listed, picks saved; One question — 2 written, the first with a picture shown to the owner; 390 + 1440",P37 WALK OK
+P,Walk student PYQ list by year,done,"list newest year first; year chips All years / 2025 / 2024 (390 + 1440)",P37 WALK OK; pyq_live_iso37 P
+Q,PYQ paper start → submit (TEST),done,"170 right 10 wrong = 670 / 720; walk start → player → submit → result",pyq_live_iso37 Q; P37 WALK
+R,Solutions attached to PYQ,done,pasted Solutions part attached to Q1–Q3 (supplied_worked) and shown in the result,pyq_live_iso37 R
+S,Owner's own solution (manual) attach,done,owner writes Q4's solution in One question; shown in the result,pyq_live_iso37 S
+T,Duplicate PYQ warning,done early (37a),"same title in the same year warns, names the first paper, still saves",pyq_write_iso37 T
+U,Year filters,done,"NEW year= on /api/exam-navigation/{slug}/catalogue (PYQ sections) + years list; chips in ExamSection (?year=2025 in the address)",pyq_live_iso37 U; P37 WALK
+V,SEO PYQ data readiness for Phase 87,done,memory/neetlive/SEO_PYQ_READINESS_P37.md (ready fields; seo_pyq.py is JEE-only: year slug + no shift needed),
+W,Pending: owner's real PYQs and keys,done,PENDING_OWNER.md Phase 37,
+X,Records ledger,done,this file,

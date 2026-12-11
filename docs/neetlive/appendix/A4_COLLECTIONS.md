@@ -47,7 +47,7 @@ NeetLive starts with an EMPTY database of its own; never copy JeeLive students, 
 | `tejas_cohort_snapshots` | cohorts |
 | `tejas_cohorts` | cohorts, integrity, qa_cleanup |
 | `tejas_content_transfers` | jee_transfer, pyq_import |
-| `tejas_cron_receipts` | jobs, seo_indexnow |
+| `tejas_cron_receipts` | jobs, machine, seo_indexnow |
 | `tejas_draft_previews` | book_delete, draft_preview |
 | `tejas_events` | activity, ceo, db |
 | `tejas_exam_cards` | exam_cards |

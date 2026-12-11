@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="8" time="4.325" timestamp="2026-12-10T16:59:31.355753+00:00" hostname="agent-env-2801d880-dd4f-47b1-b3f1-aa522becb9c4"><testcase classname="tests.test_p37_preview" name="test_routes" time="1.241" /><testcase classname="tests.test_p37_preview" name="test_openapi_signed_out" time="0.245" /><testcase classname="tests.test_p37_preview" name="test_pyq_warnings_and_key_import" time="0.678"><failure message="AssertionError: duplicate choice -&gt; 500&#10;assert 500 in (409, 422)&#10; +  where 500 = &lt;Response [500]&gt;.status_code">own = &lt;requests.sessions.Session object at 0xfe0b031e2590&gt;
+
+    def test_pyq_warnings_and_key_import(own):
+        r1 = mk(own, 'neet-ug:pyq', title='TEST p37 preview PYQ 1991', year=1991)
+        assert r1.status_code == 200 and J(r1)['warnings'] == [], r1.text
+        r2 = mk(own, 'neet-ug:pyq', title='TEST p37 preview PYQ 1991', year=1991)
+        kinds = {w['kind'] for w in J(r2).get('warnings', [])}
+        assert r2.status_code == 200 and kinds == {'one_a_year', 'duplicate'}, r2.text
+        pid = J(r1)['id']
+        p = own.post(f'{BASE}/api/admin/master/written/{pid}/paste', json={'text': paper_text(4), 'subject': 'Botany'})
+        assert p.status_code == 200, p.text
+        # printed keys: 1 B, 2 C, 3 D, 4 A ; import: agree 1, differ 2, E on 3, numeric on 4
+        r = own.post(f'{BASE}/api/admin/master/written/{pid}/key-import', json={'text': '1, B\n2, A\n3, E\n4. (1)'})
+        rep = J(r)
+        print(json.dumps(rep)[:600])
+        assert r.status_code == 200 and rep['same'] == 1 and rep['filled'] == []
+        assert [(m['number'], m['printed'], m['imported']) for m in rep['mismatches']] == [(2, 'C', 'A')]
+        rej = {x.get('number'): x['reason'] for x in rep['rejected']}
+        assert "Key 'E' is not A–D" in rej[3]
+        w = J(own.get(f'{BASE}/api/admin/master/written/{pid}'))
+        assert [q['answer'] for q in w['questions']][:2] == ['B', 'C'], 'auto-picked!'
+        bad = own.post(f'{BASE}/api/admin/master/written/{pid}/key-import/decide', json={'choices': [{'number': 1, 'use': 'imported'}]})
+        assert bad.status_code == 422, bad.text
+        junk = own.post(f'{BASE}/api/admin/master/written/{pid}/key-import/decide', json={'choices': [{'number': 2, 'use': 'other'}]})
+        assert junk.status_code == 422
+        dup = own.post(f'{BASE}/api/admin/master/written/{pid}/key-import/decide', json={'choices': [{'number': 2, 'use': 'printed'}, {'number': 2, 'use': 'imported'}]})
+        print('duplicate choice', dup.status_code, dup.text[:200])
+&gt;       assert dup.status_code in (409, 422), f'duplicate choice -&gt; {dup.status_code}'
+E       AssertionError: duplicate choice -&gt; 500
+E       assert 500 in (409, 422)
+E        +  where 500 = &lt;Response [500]&gt;.status_code
+
+tests/test_p37_preview.py:95: AssertionError</failure></testcase><testcase classname="tests.test_p37_preview" name="test_decide_imported" time="0.501" /><testcase classname="tests.test_p37_preview" name="test_paste_holds" time="0.248" /><testcase classname="tests.test_p37_preview" name="test_live_key_import_409" time="0.073" /><testcase classname="tests.test_p37_preview" name="test_neet2027" time="0.693" /><testcase classname="tests.test_p37_preview" name="test_catalogue" time="0.517" /></testsuite></testsuites>

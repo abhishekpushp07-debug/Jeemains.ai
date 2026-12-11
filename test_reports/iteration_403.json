@@ -1,0 +1,18 @@
+{
+  "summary": "Phase 46 short retest of the iteration_402 fix (original-score PDF/share files). The fix is confirmed. (1) tests/key_latest_iso46.py: TOTAL 19 PASS 19 FAIL 0, including 'T1 the A4 PDF asked for the original shows 351 / 720 (and not 716)' and 'T1 the share picture follows the version asked (original != latest picture)'; no AI call; no customer DB handles. (2) P46_QUICK journey walk: 'P46 JOURNEY OK 0' on the second run. The JRN-334 line had original_files_named True with share.png?score_version=original and report.pdf?score_version=original, plus max716, original_720, chem176 and my_tests_716 all True. The first walk run crashed before reaching JRN-334, at a Playwright networkidle timeout (30s) on /super-admin/team in owner_pages(1440) inside corrected(). The same page loaded fine earlier in that run at 390px, and curl returned it in 0.39s. This was a harness flake, not an app failure.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "flaky_tests": ["scripts/neetlive/p46_journey_walk.py owner_pages(): page.goto('/super-admin/team', wait_until='networkidle') timed out once in 2 runs (50%). Suggest wait_until='domcontentloaded' plus waiting for a data-testid, or check whether the team page keeps a polling request open that stops networkidle from settling."],
+  "test_report_links": ["/app/backend/tests/key_latest_iso46.py", "/app/scripts/neetlive/p46_journey_walk.py"],
+  "action_items": ["Optional: harden owner_pages() in p46_journey_walk.py against the networkidle flake on /super-admin/team"],
+  "critical_code_review_comments": [
+    "ReportActions.js line 28: shown = '?score_version=' + encodeURIComponent(an?.score_version || 'latest') is used for both report.pdf (l.30) and share.png (l.34). Correct.",
+    "analysis_api.py report_pdf (l.329) and share_image (l.339) both take score_version Query('latest', pattern=VERSION_NAME) and pass it to load(). load() resolves the version, and the cache key is a['id'] + ':' + resolved version, so the original and latest files cannot collide in stored(). Correct."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (19/19)", "frontend": "100% (journey OK 0 on retry; 1 flaky harness timeout)"},
+  "seed_data_creation": "None. Only isolated solo.sh bridge DBs, which were dropped automatically.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "The original-score file fix is verified. The full 8-combo walk and the guards were not run, as instructed. Logs: /tmp/p46walk.log (flaky run), /tmp/p46walk2.log (pass)."
+}

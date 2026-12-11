@@ -39,20 +39,20 @@ export function LibraryGroup({g,startOpen,picked,onCheck,onRestore,onDelete,busy
  const [open,setOpen]=useState(startOpen),[zipping,setZipping]=useState(false);
  useEffect(()=>{if(startOpen)setOpen(true);},[startOpen]);
  const key=g.sid||'none-'+g.exam;
- const all=g.items.every(t=>picked.has(t.id)),attempts=g.items.reduce((n,t)=>n+t.attempts,0);
+ const all=g.items.every(t=>picked.has(t.id)),attempts=g.items.reduce((n,t)=>n+t.attempts,0),onceLive=g.items.filter(t=>t.ever_live).length;
  const parts=g.kind==='chapters'?bySubject(g.items):[['',g.items]];
  async function zip(){setZipping(true);try{await downloadFile('/admin/library/export?section_id='+encodeURIComponent(g.sid),`library-${g.exam}-${g.section}.zip`);}catch(e){toast.error(e.message);}finally{setZipping(false);}}
  return <section className="library-group" data-testid={'library-group-'+key}>
   <div className="library-group-head">
    <input type="checkbox" className="admin-row-check" checked={all} onChange={e=>onCheck(g.items.map(t=>t.id),e.target.checked)} aria-label={`Select all of ${g.exam} ${g.section}`} data-testid={'library-select-group-'+key}/>
    <button type="button" className="library-group-title" onClick={()=>setOpen(o=>!o)} aria-expanded={open} data-testid={'library-group-toggle-'+key}>
-    <span><strong>{g.exam} › {g.section}</strong><small>{plural(g.items.length,'test')}{attempts?` · ${plural(attempts,'student attempt')} kept`:''}</small></span>
+    <span><strong>{g.exam} › {g.section}</strong><small>{plural(g.items.length,'test')}{attempts?` · ${plural(attempts,'student attempt')} kept`:''}{onceLive>0&&<span className="library-once-live" data-testid={'library-once-live-'+key}> · {plural(onceLive,'paper')} Live ho chuke, Delete all band</span>}</small></span>
     <ChevronDown size={18} className={open?'is-open':''} aria-hidden="true"/>
    </button>
    <div className="library-group-actions">
     <Button variant="ghost" size="sm" disabled={!g.sid||zipping} onClick={zip} data-testid={'library-zip-'+key}><Download size={15}/>{zipping?'Preparing…':'ZIP'}</Button>
     <Button variant="outline" size="sm" disabled={busy} onClick={()=>onRestore(g.items)} data-testid={'library-restore-group-'+key}><RotateCcw size={15}/>Restore all</Button>
-    <Button variant="ghost" size="sm" className="library-delete" disabled={busy} onClick={()=>onDelete({tests:g.items,uploads:[]})} data-testid={'library-delete-group-'+key}><Trash2 size={15}/>Delete all</Button>
+    <Button variant="ghost" size="sm" className="library-delete" disabled={busy||onceLive>0} title={onceLive?`${plural(onceLive,'paper')} Live ho chuke: ek-ek karke delete kariye`:undefined} onClick={()=>onDelete({tests:g.items,uploads:[],group:true})} data-testid={'library-delete-group-'+key}><Trash2 size={15}/>Delete all</Button>
    </div>
   </div>
   {open&&parts.map(([subject,items])=><div key={subject||'all'} className="library-subgroup">

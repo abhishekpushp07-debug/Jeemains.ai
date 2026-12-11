@@ -63,11 +63,27 @@ class AIRResponse(BaseModel):
     limitation:str='Illustrative rank range, not an official AIR or calibrated mock-score prediction. Ties, shifts, best-session normalization and current-year participation can change actual rank. Platform percentile is never substituted for NTA percentile.'
 
 
+def basis(a):
+    """The paper version an attempt is scored on: the latest key version it was regraded to, else the version it was sat on."""
+    return a.get('graded_version') or a.get('key_version') or a.get('version')
+
+def same_basis(v):
+    return {'$or':[{'graded_version':v},{'graded_version':{'$exists':False},'version':v}]}
+
 def identity(a):
-    data={k:a.get(k) for k in ('set_id','version','pack_id','rules')}
+    # One class per paper and scoring basis: attempts sat on an older key join the latest key's class once regraded (root G5 check, iteration_6).
+    data={'set_id':a.get('set_id'),'version':basis(a),'rules':a.get('rules'),'basis':2}
     return str(uuid.uuid5(uuid.NAMESPACE_URL,'jeemains-cohort:'+json.dumps(data,sort_keys=True,default=str)))
 
-async def record(a,ledger):
+async def on_latest_key(a):
+    """A regraded attempt is counted on its latest key version; its original ledger stays untouched."""
+    if not a.get('current_score_version') or a.get('key_version'):return a
+    g=await db.tejas_score_versions.find_one({'id':a['current_score_version'],'attempt_id':a['id']},{'_id':0,'ledger':1,'key_version':1})
+    return {**a,'ledger':g['ledger'],'key_version':g['key_version'],'graded_version':g['key_version']} if g else a
+
+async def record(a,ledger,replace=False):
+    if a.get('current_score_version') and not a.get('key_version'):
+        a=await on_latest_key(a);ledger=a.get('ledger') or ledger
     if a.get('mode')!='practice' or a.get('status')!='completed' or not ledger or a.get('test_kind') in ('choice','misfire','high_chance','matched','score200'):return False
     # Owner and reviewer practice runs are checks, not students: they never enter student statistics.
     if await db.tejas_users.find_one({'id':a['user_id']},{'_id':1}):return False
@@ -89,7 +105,13 @@ async def record(a,ledger):
     except DuplicateKeyError:pass
     await db.tejas_cohort_entries.update_one({**match,'$or':[{'submitted_at':{'$gt':doc['submitted_at']}},
         {'submitted_at':doc['submitted_at'],'attempt_id':{'$gt':a['id']}}]}, {'$set':doc})
-    await db.tejas_cohorts.update_one({'id':cohort},{'$set':{'dirty':True,'generation':str(uuid.uuid4()),'set_id':a['set_id'],'version':a['version'],'rules':a['rules'],'pack_id':a.get('pack_id')},'$setOnInsert':{'created_at':now()}},upsert=True)
+    if replace:   # Phase 54 C1: a key correction re-scores this attempt's own row (same basis as rank and the board)
+        await db.tejas_cohort_entries.update_one({**match,'attempt_id':a['id']},{'$set':doc})
+    moved=await db.tejas_cohort_entries.distinct('cohort_id',{'attempt_id':a['id'],'cohort_id':{'$ne':cohort}})
+    if moved:   # regraded onto the latest key: this attempt leaves its old class
+        await db.tejas_cohort_entries.delete_many({'attempt_id':a['id'],'cohort_id':{'$in':moved}})
+        await db.tejas_cohorts.update_many({'id':{'$in':moved}},{'$set':{'dirty':True,'generation':str(uuid.uuid4())}})
+    await db.tejas_cohorts.update_one({'id':cohort},{'$set':{'dirty':True,'generation':str(uuid.uuid4()),'set_id':a['set_id'],'version':basis(a),'rules':a['rules'],'pack_id':a.get('pack_id')},'$setOnInsert':{'created_at':now()}},upsert=True)
     await attempts.update_one({'id':a['id']},{'$set':{'cohort_indexed':True}})
     return True
 
@@ -107,7 +129,7 @@ async def refresh(job):
     from .packs import hydrate
     cid=job['payload']['cohort_id'];scope=job['payload']['scope']
     # Bounded, resumable legacy backfill. Never scans all content or other exams.
-    match={'set_id':scope['set_id'],'version':scope['version'],'status':'completed','mode':'practice','cohort_indexed':{'$ne':True}}
+    match={'set_id':scope['set_id'],**same_basis(scope['version']),'status':'completed','mode':'practice','cohort_indexed':{'$ne':True}}
     legacy=await attempts.find(match,{'_id':0,'command_receipts':0,'response_schema':0}).sort([('submitted_at',1),('id',1)]).limit(200).to_list(200)
     for a in legacy:
         await require_lease(job)
@@ -166,9 +188,10 @@ async def _released(id,u):
     return a
 
 @router.get('/{id}/cohort',response_model=CohortResponse)
-async def read(id:str,bg:BackgroundTasks,score_version:str='original',u=Depends(current)):
+async def read(id:str,bg:BackgroundTasks,score_version:str='latest',u=Depends(current)):
     a=await _released(id,u)
-    if score_version!='original':return CohortResponse(state='unavailable',reason='This comparison uses the original frozen key. Select Original result; corrections are not mixed into its cohort.')
+    from .corrections import resolve
+    if await resolve(a,score_version)!=await resolve(a,'latest'):return CohortResponse(state='unavailable',reason='This comparison uses the latest key, the same as rank and the leaderboard. Select the latest key version.')
     retry=a.get('mode')=='retry'
     if retry:
         a=await owned(a['parent_attempt'],u)
@@ -182,7 +205,7 @@ async def read(id:str,bg:BackgroundTasks,score_version:str='original',u=Depends(
     first=await db.tejas_cohort_entries.find_one({'cohort_id':cid,'user_id':u['id']},{'_id':0,'items':0})
     if not snap or state.get('dirty') or first and first.get('updated_at',0)>snap.get('computed_at',0):
         from .jobs import enqueue,run_job
-        job=await enqueue('cohort',u['id'],a['set_id'],{'cohort_id':cid,'scope':{'set_id':a['set_id'],'version':a['version']},'key':cid+'-'+str(int(now()//30))})
+        job=await enqueue('cohort',u['id'],a['set_id'],{'cohort_id':cid,'scope':{'set_id':a['set_id'],'version':basis(a)},'key':cid+'-'+str(int(now()//30))})
         if job['status'] in ('queued','running'):bg.add_task(run_job,job['id'])
         if not snap:return CohortResponse(state='preparing',reason='Preparing comparable first-attempt statistics. Your score is already sealed.')
     n=snap['sample_size'];common={'sample_size':n,'computed_at':snap['computed_at'],'viewing_retry':retry,
@@ -201,7 +224,7 @@ async def read(id:str,bg:BackgroundTasks,score_version:str='original',u=Depends(
 @router.post('/{id}/air-scenario',response_model=AIRResponse)
 async def air_scenario(id:str,body:RankScenario,u=Depends(current)):
     a=await _released(id,u)
-    if a.get('exam')!='JEE Main' or a.get('test_kind')!='mock':raise HTTPException(409,'National rank scenarios are not meaningful for chapter, non-JEE or unclassified practice tests.')
+    if a.get('exam')!='JEE Main' or a.get('test_kind')!='mock':raise HTTPException(409,'National rank scenarios are only for full mock tests of this exam.')
     if body.percentile_low>body.percentile_high:raise HTTPException(400,'Lower percentile must not exceed upper percentile.')
     total=NTA_REFERENCE['unique_appeared']
     rank=lambda p:max(1,min(total,math.ceil((100-p)*total/100)))

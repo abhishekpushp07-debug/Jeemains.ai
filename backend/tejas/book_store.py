@@ -10,7 +10,11 @@ from .auth import owner, staff
 from tejas_storage import get_object
 from .step_guard import beat
 
-CHUNK=512*1024
+CHUNK=512*1024   # parts of books whose upload began before Phase 33 (their record names no part size)
+PART=6*1024*1024   # Phase 33: a new book goes up in 6 MB sha-checked parts
+
+
+def part_size(payload):return payload.get('chunk_size',CHUNK)
 CACHE=Path(tempfile.gettempdir())/'jeelive-book-originals'
 
 
@@ -166,8 +170,8 @@ async def book_view(book, detail=True):
     linked={s['id']:s for s in await db.tejas_sets.find({'book_import_id':book.id},{'_id':0,'id':1,'archived':1,'series_date':1}).to_list(None)} if detail else {}
     if series:from .live_series import series_problem
     return {'id':book.id,'title':p['title'],'filename':p.get('filename',''),'state':book.state,'revision':book.revision,
-        'size':p['size'],'sha256':p['sha256'],'edition':p.get('edition',''),'chunk_size':CHUNK,'received_parts':sorted(r['number'] for r in parts),
-        'pages':p.get('pages',0),'read_pages':p.get('read_pages',0),'scanned_pages':p.get('scanned_pages',0),
+        'size':p['size'],'sha256':p['sha256'],'edition':p.get('edition',''),'chunk_size':part_size(p),'received_parts':sorted(r['number'] for r in parts),
+        'pages':p.get('pages',0),'read_pages':p.get('read_pages',0),'scanned_pages':p.get('scanned_pages',0),'reader_version':p.get('reader_version'),'cutter_version':p.get('cutter_version'),
         'message':p.get('message',''),'auto_publish':p['auto_publish'],'paused':book.paused,'destination':p.get('destination'),
         'release_at':p.get('release_at'),'competitive':p.get('competitive',False),'closes_at':p.get('closes_at'),
         'counts':{'detected':len(items),**counts,'complete':counts['ready']+counts['published']+counts['scheduled'],

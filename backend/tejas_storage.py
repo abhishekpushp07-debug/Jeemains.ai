@@ -161,16 +161,23 @@ HEALTH_PATH = os.environ.get('STORAGE_HEALTH_PATH', '').strip() or 'neetlive/hea
 
 
 def _rooted(path):
+    # Phase 34: a site that names its own storage root never writes or reads outside it (an unset STORAGE_ROOT would reach the shared top level).
+    from tejas.exam_site import SITE
+    want = SITE.get('storage_root')
+    if want and STORAGE_ROOT != want:
+        text = f'Storage is closed: this site keeps its files under {want}/ but STORAGE_ROOT is not set to it.'
+        raise _error(text, said=text)
     return path if not STORAGE_ROOT or path.startswith(STORAGE_ROOT + '/') else f'{STORAGE_ROOT}/{path}'
 
 
 def request(method, path, data=None, content_type=None):
     """Emergent storage. A hiccup (5xx) is retried with growing waits instead of failing on the first try."""
     tries = 2 if getattr(_quick, 'on', False) else 4   # the health check gives up quickly
+    target = _rooted(path)   # a wrong root is refused at once, never retried
     for attempt in range(tries):
         last = attempt == tries - 1
         try:
-            r = _session().request(method, URL + "/objects/" + _rooted(path), headers={"X-Storage-Key": init_storage(), "Content-Type": content_type or "application/octet-stream"},
+            r = _session().request(method, URL + "/objects/" + target, headers={"X-Storage-Key": init_storage(), "Content-Type": content_type or "application/octet-stream"},
                                    data=data, timeout=120)
         except (requests.RequestException, StorageError):
             if last:
@@ -528,7 +535,7 @@ def sb_get(bucket, path, tries=4):
 
 
 # ---------- Removing files from Supabase: only the files of one upload's own folder. Any other path is refused here, whoever asks. ----------
-_OWN_FOLDER = re.compile(r'^jeelive/books/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/$')
+_OWN_FOLDER = re.compile(r'^(?:jeelive|neetlive)/books/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/$')
 
 
 def _removable(folder, names=()):
@@ -586,6 +593,58 @@ def sb_empty(folder):
     if left or inner:
         raise _error(f'Supabase still lists {len(left)} files and {len(inner)} folders there after removing.', scope='file')
     return removed
+
+
+_ITEM = re.compile(r'^(?:jeelive|neetlive)/(books|written)/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/$')
+
+
+def inner(rest):
+    """Phase 39 S2: the key of a NEW object: this site's inner folder (MACHINE 'jeelive'; NeetLive site.json inner_folder 'neetlive',
+    so a new book is neetlive/books/<id>/...). Objects written before keep their old keys: stored paths are read back exactly as written."""
+    from tejas.exam_site import SITE
+    return f"{SITE.get('inner_folder') or 'jeelive'}/{rest}"
+
+
+def inners():
+    """Every inner folder an item's objects may sit in: the old 'jeelive' and this site's own (readers by prefix accept both)."""
+    from tejas.exam_site import SITE
+    return tuple(dict.fromkeys(('jeelive', SITE.get('inner_folder') or 'jeelive')))
+
+
+def own_folder(kind, item_id, old=False):
+    """Phase 38 S1: the one folder an item's files live in, under this site's root. Phase 39 S2: new objects sit in this site's inner
+    folder (NeetLive: neetlive/books/<id>/); old=True gives the folder of objects written before (neetlive/jeelive/books/<id>/)."""
+    folder = f'jeelive/{kind}/{item_id}/' if old else inner(f'{kind}/{item_id}/')
+    if not _ITEM.match(folder):
+        raise ValueError('Refused: storage delete takes only a book or written item\'s own folder.')
+    return folder
+
+
+def delete_folder(folder, paths=()):
+    """Phase 38 S1: removes one item's own folder and refuses anything else: a path outside the folder, outside this site's root
+    (neetlive/), with '..' or '//', or a folder that is not an item's own. Supabase: listed, removed, listed again (must be empty).
+    Emergent object storage has no delete API, so its objects there are returned as `left` for the caller to record; the app keeps no
+    reference to them. Returns {'removed': n, 'left': [rooted paths]}."""
+    from tejas.exam_site import SITE
+    root = SITE.get('storage_root') or STORAGE_ROOT
+    if not _ITEM.match(folder or ''):
+        raise ValueError('Refused: storage delete takes only a book or written item\'s own folder.')
+    rooted = _rooted(folder)
+    if root and not rooted.startswith(root + '/'):
+        raise ValueError(f'Refused: {rooted} is outside this site\'s storage root {root}/.')
+    left = []
+    for p in paths:
+        r = _rooted(p) if not p.startswith(SB) else p
+        if r.startswith(SB):   # a Supabase object: checked the same way, emptied by sb_empty(folder) below
+            k = r[len(SB):]
+            if '..' in k or '//' in k or not (k.startswith(folder) or k.startswith(rooted)):
+                raise ValueError(f'Refused: {r[:120]} is not inside {rooted}.')
+            continue
+        if '..' in r or '//' in r or not r.startswith(rooted):
+            raise ValueError(f'Refused: {r[:120]} is not inside {rooted}.')
+        left.append(r)
+    removed = sb_empty(folder) if supabase_on() else 0
+    return {'removed': removed, 'left': sorted(set(left))}
 
 
 def sb_end_upload(url):

@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useState} from 'react';
-import {RotateCw,Loader2} from 'lucide-react';
+import {RotateCw,Loader2,Archive} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post} from '../../lib/api';
 import {RetryStorageButton,STORAGE_EVENT} from './UploadProgress';
@@ -73,6 +73,12 @@ export function MachinePanel({data,onReload}){
   catch(e){toast.error(e.message);}
   finally{setBusy('');onReload();}
  }
+ async function remove(u){   // the half-sent upload goes to the Library (restorable there; delete for good stays in the Library, own folder only)
+  setBusy(u.id);
+  try{await post(`/admin/master/uploads/book/${u.id}/dismiss`,{});toast.success('Upload Library mein chala gaya. Wahan se wapas la sakte hain.');}
+  catch(e){toast.error(e.message);}
+  finally{setBusy('');onReload();}
+ }
  const c=data.cron,books=[...data.stuck.map(b=>[b,true]),...data.failed_books.map(b=>[b,false])],returned=data.storage_stuck||[];
  const hung=data.hung_books||[],hangs=data.step_hangs||{day:0},lastHang=hangs.last;
  const errs=data.storage_errors||[],errDay=errs.length>0&&Date.now()/1000-errs[0].at<86400;
@@ -90,6 +96,8 @@ export function MachinePanel({data,onReload}){
   <Line ok={!data.stuck.length} label="15 min se atki PDF" value={String(data.stuck.length)} testId="machine-stuck"/>
   <Line ok={!hangs.day&&!hung.length} label="Latke kadam (24 ghante)" value={String(hangs.day||0)} testId="machine-step-hangs"/>
   <Line ok={!data.failed_books.length} label="Fail PDF" value={String(data.failed_books.length)} testId="machine-failed"/>
+  <Line ok={!(data.stalled_uploads||[]).length} label="15 min se ruke upload" value={String((data.stalled_uploads||[]).length)} testId="machine-stalled-uploads"/>
+  {(data.stalled_uploads||[]).length>0&&<ul className="machine-books" data-testid="machine-stalled-list">{data.stalled_uploads.map(u=><li key={u.id} className="machine-book" data-testid={'machine-stalled-'+u.id}><div className="machine-book-main"><strong>{u.title}</strong><small>{u.reason}</small></div><button type="button" className="machine-retry" disabled={busy===u.id} onClick={()=>remove(u)} data-testid={'machine-remove-'+u.id}>{busy===u.id?<Loader2 size={14} className="spin" aria-hidden="true"/>:<Archive size={14} aria-hidden="true"/>}Library mein bhejo</button></li>)}</ul>}
   <Line ok={!data.delete_pending?.count} label="Delete ki safai baaki" value={String(data.delete_pending?.count||0)} testId="machine-delete-pending"/>
   {(data.delete_pending?.items||[]).filter(x=>x.error).slice(0,1).map(x=><p key={x.title} className="storage-meta" data-testid="machine-delete-note">Safai ruki hai: {x.title} · {x.error} Har 15 minute mein apne aap phir koshish hoti hai; row list se hat chuki hai.</p>)}
   <Line ok={!errDay} label="Storage ki galtiyan (aakhri 20)" value={errs.length?`${errs.length} · aakhri ${ago(errs[0].at)}`:'0'} testId="machine-storage-errors-count"/>

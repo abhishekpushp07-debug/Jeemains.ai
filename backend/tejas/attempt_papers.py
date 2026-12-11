@@ -1,6 +1,7 @@
 """JEE Main attempt papers (2027 Jan): the real papers of one attempt, memory-based or NTA, in their own JEE Main mock type.
 Students reach them only through their Home card. Per date + shift one paper is shown: the NTA paper once one is Live, else the
 newest memory-based one; a hidden paper keeps every attempt and result. Only the owner's identity edits are written here."""
+import time
 from datetime import date as Date
 from typing import Literal
 
@@ -15,7 +16,7 @@ from .exam_site import SITE
 router = APIRouter(prefix='/api', tags=['Attempt papers'])
 ATTEMPTS = {'jee-main:jan-2027': {'exam': 'jee-main', 'slug': 'jan-2027', 'name': '2027 Jan Attempt', 'year': 2027,
                                   'description': 'Real JEE Main 2027 January papers, shift by shift.'},
-            'neet-ug:neet-2027': {'exam': 'neet-ug', 'slug': 'neet-2027', 'name': 'NEET 2027 paper', 'year': 2027,
+            'neet-ug:neet-2027': {'exam': 'neet-ug', 'slug': 'neet-2027', 'name': 'NEET 2027 paper', 'year': 2027, 'one_paper': True,
                                   'description': 'The real NEET UG 2027 paper.'}}
 BY_SLUG = {a['slug']: sid for sid, a in ATTEMPTS.items()}
 ORIGIN = {'memory': 'Memory-based', 'nta': 'NTA'}
@@ -54,6 +55,41 @@ def checked(section_id, p):
     if p.get('shift') not in (1, 2) or p.get('origin') not in ORIGIN:
         raise HTTPException(422, 'Shift 1 ya 2, aur kism Memory-based ya NTA chuniye.')
     return {'date': p['date'], 'shift': p['shift'], 'origin': p['origin']}
+
+
+async def holder_alive(h):
+    return bool(await sets.find_one({'id': h, 'archived': {'$ne': True}}, {'_id': 1}) or
+                await db.tejas_books.find_one({'payload.destination.one_paper_lock': h, 'removed': False, 'archived': {'$ne': True}}, {'_id': 1}))
+
+
+async def one_paper(section_id, holder=None):
+    """Phase 37: a one-paper section (NEET 2027) takes exactly one paper; a second is refused with its reason (replace the first instead).
+    Phase 38 S2: also a database lock — one row a section (unique _id) names the paper holding it; a stale holder (archived, deleted, never
+    saved) is taken over by one caller only (compare-and-set), so two papers sent at the same moment never both get in."""
+    if not ATTEMPTS.get(section_id, {}).get('one_paper'):
+        return
+    await taken_by_paper(section_id)
+    if holder:
+        from pymongo.errors import DuplicateKeyError
+        try:
+            await db.tejas_one_paper.insert_one({'_id': section_id, 'holder': holder, 'at': time.time()})
+            return
+        except DuplicateKeyError:
+            row = await db.tejas_one_paper.find_one({'_id': section_id}) or {}
+            if row.get('holder') != holder and time.time() - row.get('at', 0) > 120 and not await holder_alive(row.get('holder')):   # a holder still being saved (2 min) counts as alive
+                if await db.tejas_one_paper.find_one_and_update({'_id': section_id, 'holder': row.get('holder')}, {'$set': {'holder': holder, 'at': time.time()}}):
+                    return
+            if row.get('holder') == holder:
+                return
+        raise HTTPException(409, f"{ATTEMPTS[section_id]['name']} mein ek hi paper aata hai. Abhi doosra paper isi waqt daala gaya: Refresh karke dekhiye.")
+
+
+async def taken_by_paper(section_id):
+    s = await sets.find_one({'catalog_section_id': section_id, 'archived': {'$ne': True}}, {'_id': 0, 'title': 1, 'display_title': 1})
+    b = None if s else await db.tejas_books.find_one({'payload.destination.section_id': section_id, 'removed': False, 'archived': {'$ne': True}}, {'payload.title': 1})
+    if s or b:
+        name = (s.get('display_title') or s['title']) if s else b['payload'].get('title', 'paper')
+        raise HTTPException(409, f"{ATTEMPTS[section_id]['name']} mein ek hi paper aata hai. \"{name}\" pehle se hai: use badalna ho to usi ki jagah naya daaliye (Replace), ya pehle use Library mein bhejiye.")
 
 
 def set_fields(p):
@@ -167,13 +203,14 @@ async def papers(slug: str, response: Response, u=Depends(current)):
     sid = section_of(slug)
     sec = await section_doc(sid)
     ids = [i for i, s in (await visibility())['attempt_shown'].items() if s == sid]
-    query = {**available(u, 'JEE Main'), 'id': {'$in': ids}, 'catalog_section_id': sid}
+    exam = (await db.tejas_catalog_exams.find_one({'_id': ATTEMPTS[sid]['exam']}, {'key': 1}) or {}).get('key', 'JEE Main')
+    query = {**available(u, exam), 'id': {'$in': ids}, 'catalog_section_id': sid}
     rows = await sets.find(query, {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1, 'pyq_date': 1, 'pyq_shift': 1, 'attempt_origin': 1,
                                    'rules.minutes': 1, 'rules.correct': 1, 'rules.wrong': 1, 'count': {'$size': '$questions'}}
                            ).sort([('pyq_date', -1), ('pyq_shift', 1), ('id', 1)]).limit(500).to_list(500) if ids else []
     stamp = await database_now()
     latest, results = await attempt_state(u['id'], [r['id'] for r in rows], stamp) if rows else ({}, {})
-    items = [{'id': r['id'], 'title': r.get('display_title') or r['title'], 'date': r.get('pyq_date') or '', 'shift': r.get('pyq_shift') or 0,
+    items = [{'id': r['id'], 'title': r.get('display_title') or r['title'], 'date': r.get('pyq_date') or '', **({'shift': r.get('pyq_shift') or 0} if SITE['shifts'] else {}),
               'origin': r.get('attempt_origin') or 'memory', 'count': r['count'], 'minutes': r['rules']['minutes'], 'correct': r['rules']['correct'],
               'wrong': r['rules']['wrong'], 'attempt': (latest.get(r['id']) or {}).get('attempt'), 'attempt_count': (latest.get(r['id']) or {}).get('count', 0),
               'latest_result_id': results.get(r['id'])} for r in rows]

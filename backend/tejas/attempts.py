@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 from starlette.concurrency import run_in_threadpool
+from .exam_profile import mcq_only
 from .db import attempts, sets, files, db, uid, now, get, audit, clean
 from .auth import current
 from .packs import hydrate, insert_attempt
@@ -286,7 +287,7 @@ async def start(id: str, data: Start, u=Depends(current)):
     if not preview and (s["status"] != "published" or not permitted(s, u, at=started_at) or await hidden_from(s, u)):
         from .structure import visibility
         newer = id in (await visibility())['attempt_hidden_why'] and u['role'] != 'owner'
-        raise HTTPException(404, "Is shift ka naya paper aa gaya hai, list se naya paper kholiye." if newer else "This set is not available to start.")
+        raise HTTPException(404, f"Is {'paper' if mcq_only(s.get('exam')) else 'shift'} ka naya paper aa gaya hai, list se naya paper kholiye." if newer else "This set is not available to start.")
     entry = chosen or await paper(s)
     if not preview:
         guard_start(s, started_at, early=u['role'] == 'owner')
@@ -308,7 +309,7 @@ async def start(id: str, data: Start, u=Depends(current)):
         "start_fingerprint": fingerprint({"operation": "start", "set_id": id, **data.model_dump(exclude={"start_key"})}),
         "server_seq": 0,
         "command_count": 0,
-        "title": s["title"],
+        "title": s.get("display_title") or s["title"],   # Phase 37: the name students see in the list (e.g. "NEET UG PYQ · 2025")
         "exam": s["exam"],
         "version": s["version"],
         "rules": copy.deepcopy(s["rules"]),
@@ -627,7 +628,7 @@ async def submit(id: str, bg: BackgroundTasks, response: Response, data: SubmitB
 
 
 @router.get("/attempts/{id}/results")
-async def results(id: str, bg: BackgroundTasks, score_version: str = "original", u=Depends(current), confidence_threshold: float = 0.2):
+async def results(id: str, bg: BackgroundTasks, score_version: str = "latest", u=Depends(current), confidence_threshold: float = 0.2):
     if not 0 <= confidence_threshold <= 1:
         raise HTTPException(422, 'Confidence threshold must be between 0 and 1.')
     from .corrections import with_grade
@@ -652,6 +653,9 @@ async def results(id: str, bg: BackgroundTasks, score_version: str = "original",
             job = await ensure_grade(a, bg)
             key_fix = (job or {}).get("status") == "failed" and any(x in (job or {}).get("error", "") for x in ("scoring policy", "no accepted keys", "accepted-answer policy"))
             return EnvelopeResponse({"id": id, "receipt": a.get("receipt"), "status": "grading", "grading_status": (job or {}).get("status", "queued"), **({"grading_reason": "answer_key"} if key_fix else {}), "job_id": (job or {}).get("id"), "retry_after_ms": 2000}, status_code=202, headers={"Retry-After": "2"})
+        versions = await db.tejas_score_versions.find({"attempt_id": id, "user_id": u["id"]}, {"_id": 0, "ledger": 0, "pack_id": 0}).sort("created_at", -1).to_list(50)
+        if score_version in ('', 'latest'):   # Phase 46 T1: the latest key is the default (corrections.resolve, from the list read once)
+            score_version = max(versions, key=lambda v: (v.get('key_version') or 0, v.get('created_at') or ''))['id'] if versions else 'original'
         a = await with_grade(a, score_version)
     if a["status"] != "completed":
         raise HTTPException(403, "Solutions are released only after submission.")
@@ -691,12 +695,7 @@ async def results(id: str, bg: BackgroundTasks, score_version: str = "original",
         'analytics': build_analytics(a, result, confidence_threshold),
         'review': review_summary(a, result['questions']),
         'insights': insights(result),
-        "grade_versions": await db.tejas_score_versions.find(
-            {"attempt_id": id, "user_id": u["id"]},
-            {"_id": 0, "ledger": 0, "pack_id": 0},
-        )
-        .sort("created_at", -1)
-        .to_list(50),
+        "grade_versions": versions,
         "score_version": a.get("score_version", "original"),
         "change_note": a.get(
             "change_note", "Original scoring, preserved as submitted."
@@ -910,7 +909,8 @@ async def report(id: str, bg: BackgroundTasks, data: dict, u=Depends(current)):
     a = await expire(await owned(id, u))
     if answers_sealed(a, a.get('_database_now', now())):
         raise HTTPException(403, 'Reports unlock when the competition window closes.')
-    version = str(data.get("score_version", "original"))
+    from .corrections import resolve
+    version = await resolve(a, str(data.get("score_version") or "latest"))
     if a["status"] == "completed" and not a.get("ledger"):
         await ensure_grade(a, bg)
         raise HTTPException(409, "Your answers are sealed. The report becomes available after grading.", headers={"Retry-After": "2"})

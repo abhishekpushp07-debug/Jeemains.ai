@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path('/app')
-BAN = re.compile(r"JeeLive|\bJEE\b|jee-main|\bMaths\b|Mathematics|\bnumerical\b|\bshifts?\b|\bIITs?\b|\bNITs?\b|JoSAA|BITSAT|COMEDK|percentile|"
+BAN = re.compile(r"JeeLive|Jee[ -]Live|\bJ[ -]?Live\b|JEE[ -]?Live|\bJEE\b|jee-main|\bMaths\b|Mathematics|\bnumerical\b|\bshifts?\b|\bIITs?\b|\bNITs?\b|JoSAA|BITSAT|COMEDK|percentile|"
                  r"\bteeno?n? subjects?|three subjects|3 subjects", re.I)
 AI = re.compile(r"(?<![.\w])AI\b")   # the word "AI" (case-sensitive; the .ai in NeetLive.ai is the brand domain)
 STR = re.compile(r"`(?:[^`\\]|\\.)*`|'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\"")
@@ -75,7 +75,7 @@ def key_like(line, m):
             pre = line[:a].rstrip()
             if re.search(r"(label|title|text|sub|heading|name|placeholder|alt|aria-label)\s*[=:]\s*\{?$", pre):
                 return False
-            return bool(re.fullmatch(r"\s*[\w./:@#?=&{}$-]+\s*", v)) and (bool(re.search(r"[-/._:]", v)) or v.strip() == v.strip().lower())
+            return bool(re.fullmatch(r"\s*[\w./:@#?=&{}$*-]+\s*", v)) and (bool(re.search(r"[-/._:]", v)) or v.strip() == v.strip().lower())
     return False
 
 
@@ -123,9 +123,59 @@ def rows_for(files, base):
     return out
 
 
+OWNER_DEP = re.compile(r"Depends\((owner|staff|super|reviewer|admin|content_staff|require_owner|owner_only|studio)", re.I)
+MSG = re.compile(r"HTTPException\(|'(message|reason|why|hint|detail|text|label|title)':|raise .*Error\(")
+
+
+def backend_rows():
+    """Backend messages a student can read: HTTPException texts and message fields in routes without an owner / staff dependency."""
+    out = []
+    for f in sorted((ROOT / 'backend/tejas').glob('*.py')):
+        rel, sig = str(f.relative_to(ROOT)), ''
+        for i, line in enumerate(f.read_text().splitlines(), 1):
+            if re.match(r"\s*(async )?def ", line) or re.match(r"@router\.", line):
+                sig = line if re.match(r"@router\.", line) else sig + line
+            if re.match(r"(async )?def ", line):
+                sig = line
+            if not MSG.search(line):
+                continue
+            for m in [*BAN.finditer(line), *AI.finditer(line)]:
+                if not any(a <= m.start() < b for a, b in (x.span() for x in STR.finditer(line))):
+                    continue
+                mod = rel.split('/')[-1][:-3]
+                if key_like(line, m):
+                    st, w = 'explained', 'code-only key / field name in a string'
+                elif mod in B_JEE:
+                    st, w = 'explained', B_JEE[mod]
+                elif mod.startswith(B_OWNER):
+                    st, w = 'explained', 'owner / staff message (Studio, Matched desk, Bank, imports, checks)'
+                elif OWNER_DEP.search(sig) or re.search(r"/(admin|studio|owner|master)", sig):
+                    st, w = 'explained', 'owner / staff route message (not a student word)'
+                elif re.search(r"mcq_only\(|exam_key\(|profile\(", line):
+                    st, w = 'explained', 'profile switch: NEET reads the other branch'
+                else:
+                    st, w = BACKEND_KEEP.get((rel.split('/')[-1], m.group(0).lower()), ('open', 'check'))
+                out.append({'file': rel, 'line': i, 'word': m.group(0), 'status': st, 'why': w, 'text': line.strip()[:150]})
+    return out
+
+
+BACKEND_KEEP = {}
+# Modules whose messages only the owner / staff read (Studio, Matched desk, Bank, imports, books, Score check, guides upload).
+B_OWNER = ('bank_', 'chapter_book', 'chapter_books', 'matched_ai', 'matched_engine', 'matched_intake', 'matched_pairs', 'matched_publish',
+           'matched_review', 'smart_imports', 'manual_solutions', 'written', 'pyq_import', 'hc_fix', 'high_chance', 't200_engine', 't200_papers',
+           'exam_cards', 'jee_chapter_parser', 'abhyaas')
+# JeeLive-only data (JEE / BITSAT rank tables and the JEE series constant default): never read on NeetLive.
+B_JEE = {'historical_rank': 'JEE Main / BITSAT historical rank sources (JeeLive rank tools; NeetLive Rank shows NeetRank)',
+         'bitsat_branches': 'BITSAT branch cut-offs (bitsat exam not seeded on NeetLive)',
+         'series_const': 'MACHINE JEE series default (NeetLive reads site.json series)',
+         'series_admin': 'MACHINE JEE series seed (seeded only when jee-main is built in: JeeLive)',
+         'cohorts': 'JEE national-rank scenario (409 for every NEET attempt before any of these words)',
+         'attempt_papers': "JEE Jan attempt shift words (SITE['shifts'] off on NeetLive; NEET 2027 asks no shift)"}
+
+
 def main():
     fe = ROOT / 'frontend/src'
-    rows = rows_for([*fe.rglob('*.js'), *fe.rglob('*.json')], ROOT)
+    rows = rows_for([*fe.rglob('*.js'), *fe.rglob('*.json')], ROOT) + backend_rows()
     out = ROOT / 'memory/neetlive/WORD_LEDGER_P31.csv'
     with out.open('w', newline='') as fh:
         wr = csv.DictWriter(fh, fieldnames=['file', 'line', 'word', 'status', 'why', 'text'])

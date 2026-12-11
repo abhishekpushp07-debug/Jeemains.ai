@@ -8,6 +8,7 @@ from datetime import datetime, timezone, timedelta
 import phonenumbers
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
+from . import exam_profile as EP
 from starlette.concurrency import run_in_threadpool
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError, PyMongoError
@@ -29,7 +30,7 @@ class PhoneProfile(BaseDocument):
     phone: str
     name: str = 'Learner'
     role: str = 'student'
-    exam: str = 'JEE Main'
+    exam: str = Field(default_factory=EP.key)   # the site's home exam (MACHINE JEE Main)
     access_type: str = 'unverified_phone'
     pin_hash: str
     pin_version: int = 1
@@ -207,7 +208,7 @@ async def signup(data: PhoneSignupPayload, request: Request, response: Response)
         await db.tejas_phone_profiles.insert_one(profile.to_mongo())
     except DuplicateKeyError:
         raise HTTPException(409, 'This number already has a profile. Sign in instead.')
-    track_server('account_created', pid, {'method': 'phone', 'exam': 'jee', 'ref': ref}, key=pid)
+    track_server('account_created', pid, {'method': 'phone', 'exam': EP.slug().split('-')[0], 'ref': ref}, key=pid)
     result = await new_session(profile.model_dump(by_alias=True, exclude={'id', 'pin_hash'}), response)
     await end_previous(request)
     return result

@@ -11,9 +11,13 @@ BAD = re.compile(r'\b(shift|session|JEE|BITSAT|COMEDK|Mathematics)\b', re.I)
 SIDE = 'document.documentElement.scrollWidth > document.documentElement.clientWidth + 1'
 
 
-async def context(pw, width, dark=False):
-    br = await pw.chromium.launch()
-    ctx = await br.new_context(viewport={'width': width, 'height': 900 if width > 500 else 800})
+async def context(pw, width, dark=False, device=None):
+    if device:   # Phase 54 C3: the NeetLive iOS walk — WebKit with the real device profile (touch, Safari user agent)
+        br = await pw.webkit.launch()
+        ctx = await br.new_context(**pw.devices[device])
+    else:
+        br = await pw.chromium.launch()
+        ctx = await br.new_context(viewport={'width': width, 'height': 900 if width > 500 else 800})
     await ctx.add_init_script(f"try{{localStorage.setItem('jeelive-theme','{'dark' if dark else 'light'}')}}catch(e){{}}")
 
     async def to_bridge(route):
@@ -23,7 +27,7 @@ async def context(pw, width, dark=False):
         hd = {k: v for k, v in req.headers.items() if k.lower() not in ('cookie', 'host', 'origin', 'referer')}
         hd['cookie'] = '; '.join(f"{c['name']}={c['value']}" for c in await ctx.cookies(BASE)); hd['origin'] = BASE
         try:
-            resp = await route.fetch(url=req.url.replace(BASE, API), headers=hd)
+            resp = await route.fetch(url=req.url.replace(BASE, API), headers=hd, **({'post_data': req.post_data_buffer} if req.post_data_buffer else {}))   # binary bodies (photos) byte for byte
             for h in resp.headers_array:
                 if h['name'].lower() == 'set-cookie':
                     n, _, rest = h['value'].partition('='); v = rest.split(';', 1)[0]

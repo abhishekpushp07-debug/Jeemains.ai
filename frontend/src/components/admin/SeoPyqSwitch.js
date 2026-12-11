@@ -5,6 +5,7 @@ import {toast} from 'sonner';
 import {api,put} from '../../lib/api';
 import {Switch} from '../ui/switch';
 import {SeoIndexNow} from './SeoIndexNow';
+import {PROFILE} from '../../lib/examProfile';
 import '../../appfirst.css';
 
 function Toggle({label,on,busy,onChange,testId}){
@@ -17,9 +18,9 @@ export function SeoPyqSwitch(){
  const load=()=>api('/admin/seo',{cache:'no-store'}).then(setD).catch(e=>toast.error(e.message));
  useEffect(()=>{load();},[]);
  async function flip(key,v){setBusy(true);try{const r=await put('/admin/seo',{google_pages:d.google_pages,pyq:d.pyq,[key]:v});toast.success(r.message);await load();}catch(e){toast.error(e.message);}finally{setBusy(false);}}
- if(!d)return <section className="admin-panel" data-testid="seo-pyq-switch"><h2>Google pages: JEE Main PYQ</h2><p className="admin-note">…</p></section>;
+ if(!d)return <section className="admin-panel" data-testid="seo-pyq-switch"><h2>Google pages: {PROFILE.key} PYQ</h2><p className="admin-note">…</p></section>;
  return <section className="admin-panel seo-pyq-switch" data-testid="seo-pyq-switch">
-  <div><h2>Google pages: JEE Main PYQ</h2>
+  <div><h2>Google pages: {PROFILE.key} PYQ</h2>
    <p className="admin-note">On: agle publish par har jaancha hua PYQ sawaal apne public page par aayega (sawaal, options, answer key, step-by-step solution), Google ke liye. Sawaal ka text Matched › Real papers ki AI padhai se aata hai: wahan jitne padhe jaayenge, utne pages banenge. Off: koi PYQ page nahi banega. Off karne ke baad turant publish karein: tab tak pehle bane pages dikhte rahenge, par unki tasveerein nahi.</p>
    <p className="admin-note" data-testid="seo-pyq-counts"><b>{d.ready}</b> of {d.total} sawaal taiyaar · {d.papers} papers</p></div>
   <div className="seo-pyq-toggles">

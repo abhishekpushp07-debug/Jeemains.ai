@@ -1,7 +1,7 @@
 # A3. API endpoints (generated)
 
 Every route in `backend/tejas/*.py` (method, full path, module, function).
-**522 routes.**
+**527 routes.**
 All are registered in `server.py` and must have a row in `tejas/route_contracts.py` (the app refuses to start otherwise).
 
 | Method | Path | Module | Function |
@@ -123,6 +123,9 @@ All are registered in `server.py` and must have a row in `tejas/route_contracts.
 | POST | `/api/admin/books/{id}/mocks/{mid}/replace` | `book_replace` | `replace` |
 | POST | `/api/admin/books/{id}/mocks/{mid}/replace/undo` | `book_replace` | `undo` |
 | GET | `/api/admin/books/{id}/mocks/{mid}/questions/{qid}/replaced/{target}` | `book_replace` | `replaced_image` |
+| GET | `/api/admin/brand` | `brand_page` | `board` |
+| GET | `/api/admin/brand/picture/{side}/{name}` | `brand_page` | `picture` |
+| GET | `/api/admin/brand/sheet.pdf` | `brand_page` | `sheet_pdf` |
 | GET | `/api/admin/matched/card/{yid}/edit` | `card_api` | `card_options` |
 | PUT | `/api/admin/matched/card/{yid}/edit` | `card_api` | `card_edit` |
 | GET | `/api/admin/matched/card-sheet.xlsx` | `card_api` | `sheet_out` |
@@ -173,6 +176,8 @@ All are registered in `server.py` and must have a row in `tejas/route_contracts.
 | PUT | `/api/admin/choice/{exam}` | `choice` | `owner_save` |
 | GET | `/api/admin/levels/jee-main/classes` | `class_levels` | `listing` |
 | PUT | `/api/admin/levels/jee-main/classes/{set_id}` | `class_levels` | `change` |
+| GET | `/api/admin/levels/{slug}/classes` | `class_levels` | `home_listing` |
+| PUT | `/api/admin/levels/{slug}/classes/{set_id}` | `class_levels` | `home_change` |
 | GET | `/api/attempts/{id}/cohort` | `cohorts` | `read` |
 | POST | `/api/attempts/{id}/air-scenario` | `cohorts` | `air_scenario` |
 | GET | `/api/competitions` | `competitions` | `catalogue` |

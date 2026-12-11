@@ -63,13 +63,15 @@ async def marketing_consent(data: MarketingConsentPayload, u=Depends(current)):
 
 
 @router.get('/referral')
-async def referral(u=Depends(current)):
+async def referral(soft: bool = False, u=Depends(current)):
     """His stable invite link from JLive Command, kept on his profile after the first read."""
     p = await own(u, {'referral': 1})
     if (p.get('referral') or {}).get('link'):
         return p['referral']
     secret = os.environ.get('JLIVE_TRACKING_SECRET_KEY')
     if not secret:
+        if soft:   # Phase 46c: feature not set up here — the page asks softly (no console error); the plain 503 stays
+            return {'off': True, 'message': NO_LINK}
         raise HTTPException(503, NO_LINK)
     from .jl_track import post
     try:

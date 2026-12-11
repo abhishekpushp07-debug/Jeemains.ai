@@ -9,7 +9,7 @@ const wait=ms=>new Promise(done=>setTimeout(done,ms));
 
 // One part, with a time limit so a part lost on the way is sent again instead of waiting for ever.
 async function putPart(path,chunk){
- const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),90000);
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),chunk.size>1024*1024?180000:90000);   // a 6 MB part (Phase 33) gets 3 minutes
  try{return await fetchWithSession(path,{method:'PUT',headers:{'Content-Type':'application/octet-stream'},body:chunk,signal:ctl.signal});}
  catch{return null;}
  finally{clearTimeout(timer);}

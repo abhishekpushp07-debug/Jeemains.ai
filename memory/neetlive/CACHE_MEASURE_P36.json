@@ -1,0 +1,114 @@
+{
+ "before": {
+  "measured_at": "2026-12-10 14:40 UTC",
+  "where": "preview ingress + real storage",
+  "paper": "TEST NEET p35 measure (180 questions, 5 pictures each)",
+  "parts": 15,
+  "public_part_twice": [
+   {
+    "status": 200,
+    "cache_control": "no-store, no-cache, must-revalidate",
+    "first_byte_ms": 144,
+    "total_ms": 171,
+    "bytes": 105059
+   },
+   {
+    "status": 200,
+    "cache_control": "no-store, no-cache, must-revalidate",
+    "first_byte_ms": 70,
+    "total_ms": 76,
+    "bytes": 105059
+   }
+  ],
+  "private": {
+   "pack": {
+    "status": 200,
+    "cache_control": "no-store, no-cache, must-revalidate",
+    "first_byte_ms": 74,
+    "total_ms": 98,
+    "bytes": 105059
+   },
+   "question_picture": {
+    "status": 200,
+    "cache_control": "no-store, no-cache, must-revalidate",
+    "first_byte_ms": 84,
+    "total_ms": 84,
+    "bytes": 8368
+   }
+  },
+  "browser_loads": [
+   {
+    "load": 1,
+    "parts_seen": 14,
+    "from_disk_cache": 0,
+    "from_network": 14,
+    "ms_to_idle": 9412
+   },
+   {
+    "load": 2,
+    "parts_seen": 14,
+    "from_disk_cache": 0,
+    "from_network": 14,
+    "ms_to_idle": 9339
+   }
+  ],
+  "live_status": 200,
+  "back_to_library": 200
+ },
+ "after": {
+  "measured_at": "2026-12-10 14:43 UTC",
+  "where": "preview ingress + real storage",
+  "paper": "TEST NEET p35 measure (180 questions, 5 pictures each)",
+  "parts": 15,
+  "public_part_twice": [
+   {
+    "status": 200,
+    "cache_control": "no-store, no-cache, must-revalidate",
+    "first_byte_ms": 543,
+    "total_ms": 570,
+    "bytes": 105059
+   },
+   {
+    "status": 200,
+    "cache_control": "no-store, no-cache, must-revalidate",
+    "first_byte_ms": 80,
+    "total_ms": 86,
+    "bytes": 105059
+   }
+  ],
+  "private": {
+   "pack": {
+    "status": 200,
+    "cache_control": "no-store, no-cache, must-revalidate",
+    "first_byte_ms": 119,
+    "total_ms": 133,
+    "bytes": 105059
+   },
+   "question_picture": {
+    "status": 200,
+    "cache_control": "no-store, no-cache, must-revalidate",
+    "first_byte_ms": 94,
+    "total_ms": 94,
+    "bytes": 8368
+   }
+  },
+  "browser_loads": [
+   {
+    "load": 1,
+    "parts_seen": 14,
+    "from_disk_cache": 0,
+    "from_network": 14,
+    "ms_to_idle": 9405
+   },
+   {
+    "load": 2,
+    "parts_seen": 14,
+    "from_disk_cache": 0,
+    "from_network": 14,
+    "ms_to_idle": 9664
+   }
+  ],
+  "live_status": 200,
+  "back_to_library": 200
+ }
+}

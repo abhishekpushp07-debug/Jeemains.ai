@@ -4,6 +4,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 import fitz
 
+from .exam_profile import profile
 from . import site
 from . import brand_palette as palette
 
@@ -17,6 +18,9 @@ INK, MUTE, ACTION, WRONG, GREEN, AMBER, BLUE, LINE, SOFT, WHITE = (palette.pdf(k
 RESULT = {'correct': 'Sahi', 'incorrect': 'Galat', 'skipped': 'Chhoda', 'dropped': 'Dropped', 'bonus': 'Bonus'}
 TONE = {'correct': GREEN, 'incorrect': WRONG, 'skipped': MUTE, 'dropped': MUTE, 'bonus': GREEN}
 SOURCE = {'students': 'students ke result se', 'early': 'shuruaati result se', 'paper': 'paper ke tag se', 'none': 'Not rated'}
+
+# Percentile words (JeeLive): a site turns them off in its profile (NeetLive: marks and rank lead, Phase 31).
+PCT = profile().get('percentile_words', True)
 
 
 def plain(v):
@@ -293,7 +297,7 @@ def render(an, notes=None):
     s.text((120 - 8.6 * len(score), cy + 6), score, 30, INK, True)
     s.text((120 - 2.6 * len(f"/ {o['maximum']}"), cy + 24), f"/ {o['maximum']}", 10, MUTE)
     s.y = cy - 62
-    s.tiles([('Rank', f"#{o['rank']} / {o['of']}" if o.get('rank') else '-'), ('Percentile', o.get('percentile', '-'))], 220)
+    s.tiles([('Rank', f"#{o['rank']} / {o['of']}" if o.get('rank') else '-')] + ([('Percentile', o.get('percentile', '-'))] if PCT else []), 220)
     s.tiles([('Accuracy', pc(o['accuracy'])), ('Time', mmss(o['time_used']))], 220)
     s.y = cy + 92
     s.box(40, s.y, 555, s.y + 3, ACTION)
@@ -392,7 +396,7 @@ def render(an, notes=None):
     ranked = list({x['score']: x for x in pot['at'] if x.get('rank')}.values())
     if ranked:
         s.h2('Itne marks par Rank lagbhag')
-        s.table(['Score', 'Rank', 'Percentile'], [[x['score'], f"#{x['rank']} / {x['of']}", x['percentile']] for x in ranked], [120, 120, 120])
+        s.table(['Score', 'Rank'] + (['Percentile'] if PCT else []), [[x['score'], f"#{x['rank']} / {x['of']}"] + ([x['percentile']] if PCT else []) for x in ranked], [120, 120, 120][:3 if PCT else 2])
     g = pot['guess']
     s.h2('Guess ka niyam')
     s.para(f"Is paper mein sahi par +{g['pos']} aur galat par {g['neg']}. Jab aapko {g['break_even']}% se zyada yakeen ho tabhi jawab do. "
@@ -595,7 +599,7 @@ def share_png(an):
             if part:
                 d.rounded_rectangle((x, y + 80, x + max(12, (w - 24) * part), y + 92), 6, fill=palette.subject(g.get('subject') or g['name']))
     d.text((72, 1160), f"{when(an):%d %b %Y}", font=font(28, False), fill=palette.hex_('share_muted'))
-    size, line = address_line(d, font, 'Free mock tests + poora analysis: ', site.host(), 936)
+    size, line = address_line(d, font, 'Free mock tests + poora analysis: ', site.public_host(), 936)
     d.text((72, 1215 + (30 - size) // 2), line, font=font(size), fill=palette.hex_('share_text'))
     out = io.BytesIO()
     img.save(out, 'PNG', optimize=True)

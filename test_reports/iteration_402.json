@@ -1,0 +1,30 @@
+{
+  "summary": "Phase 46 (46a/46b/46c) re-verified with isolated runs only (solo.sh lock, NEET bridge on disposable DBs that were dropped afterwards). g5_journey_iso46 TOTAL 55 PASS 55 (includes key_latest 17/17). p46_keys_walk 'P46 KEYS OK []'. p46b_walk 'P46B WALK OK []'. p46_journey_walk with P46_QUICK=1 'P46 JOURNEY OK 0' (JRN-334: 716 by default, Original score button, Chemistry /176, My Tests '4 / 716'). On the preview: openapi signed-out 401; question-tags plain 404 and ?soft=1 gives 200 {none:true}; owner /api/dream plain 503 and ?soft=1 gives 200 {off:true,message}; /api/me/referral gives 403 to the owner (a student-only route, as expected). site.json public_host is 'neetlive.ai'. My own bridge walk (scripts/neetlive/t1_p46_original_files.py) found one real T1 consistency bug: on the 'Original score' view the PDF download and the share picture are still the LATEST key version.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "T1: result page on the 'Original score' view (?score_version=original), then Report download / Scorecard share",
+       "issue": "ReportActions.js sends ?score_version= only when an.score_version is not 'original' (line 29), and share.png never sends it (line 34). Before Phase 46 the server default was original, so leaving it out was harmless. Now the server default is 'latest', so in the Original view the UI asks for /analysis/report.pdf and /analysis/share.png with no query and gets the corrected-key files. Measured on the bridge: after the correction (bonus Q2, drop Q50), the Original view showed /720, and the UI's requests were '.../analysis/report.pdf' and '.../analysis/share.png' with no version. The no-query PDF text has 716 and no 720, while ?score_version=original has 720 and no 716. The share text also says 'Mera Score {o.score}/{o.maximum}' from the original analysis (720) while the picture is the latest (716).",
+       "affected_selectors": ["[data-testid=a2-download-report]", "[data-testid=a2-share-scorecard]"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/g5_journey_iso46.py", "/app/backend/tests/key_latest_iso46.py", "/app/scripts/neetlive/p46_keys_walk.py", "/app/scripts/neetlive/p46b_walk.py", "/app/scripts/neetlive/p46_journey_walk.py", "/app/scripts/neetlive/t1_p46_original_files.py"],
+  "action_items": [
+    "frontend/src/components/analysis/ReportActions.js: always send the shown version, e.g. '?score_version=' + encodeURIComponent(an.score_version || 'latest') for report.pdf. This includes 'original', because the server default is now latest.",
+    "backend analysis_api.share_image: accept score_version (Query 'latest', VERSION_NAME) and pass it to load(). In ReportActions.share, send the same version so the picture matches the share text. Or, if the share picture should stay on latest on purpose, write that in DECISIONS and build the share text from the same version.",
+    "Add a check to key_latest_iso46 / p46_journey_walk: on the Original view, the UI's PDF and share requests carry score_version=original and the PDF text shows /720."
+  ],
+  "critical_code_review_comments": [
+    "Every place that used to leave out score_version to mean 'original' is now 'latest'. ReportActions (PDF and share) is the one student-facing caller still relying on the old default. attempts.asset/picture endpoints still default to 'original', but QuestionContent/QuestionPieces pass the version shown, so they are fine.",
+    "p46_journey_walk 'original_720' only checks that '720' appears anywhere in the body, which is weak. It could check the score tile (e.g. results summary maximum) instead."
+  ],
+  "updated_files": ["/app/scripts/neetlive/t1_p46_original_files.py (new, TEST-only bridge walk)"],
+  "success_rate": {"backend": "100% (55/55 combined suite, preview soft/plain contracts as specified)", "frontend": "~95% (keys, info buttons, journey walk green; 1 T1 bug: Original-view PDF/share use latest)"},
+  "seed_data_creation": "None on the preview (only an owner login + GETs). All attempts and corrections were made in disposable bridge DBs, which were dropped (logs show 'dropped tejas_isolated_book170_*'). One bridge run of my walk hit an asyncio timeout. Its bridge process was stopped by hand with SIGINT and the DB was dropped.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run the walk: cd /app/backend && bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh scripts/neetlive/t1_p46_original_files.py. It prints a JSON with ui_file_urls; after a fix, both URLs should carry score_version=original on the Original view. Use evaluate('e=>e.click()') for a2-download-report: a force click at 390 lands on the bottom nav (My Tests). The final pdftotext fetch in that script can hang (asyncio wait_for 200 s), but the URL evidence prints before that. Not re-run here: full 8-combo journey walk, the iPad WebKit walk, p46_guards.sh, route count 495/538.",
+  "rca of the issue": "Phase 46 T1 changed the server default for missing score_version from 'original' to 'latest' (corrections.resolve). ReportActions.report() was written for the old default and leaves the query out when an.score_version == 'original', and share() never sends a version. So in the Original view both files come back from the latest key. Repro: bridge, student submits, owner posts a key correction (bonus Q2, drop Q50), student opens /results/{id}, taps 'Original score', taps Report download, and the PDF shows /716. Fix: send the shown version explicitly, and add score_version to share.png."
+}

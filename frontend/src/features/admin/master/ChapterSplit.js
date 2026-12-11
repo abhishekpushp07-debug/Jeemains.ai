@@ -48,16 +48,16 @@ function pagesText(c){
  return [c.question_page&&`Questions p.${c.question_page}`,c.key_page&&`Key p.${c.key_page}`,c.solution_page&&`Solutions p.${c.solution_page}`].filter(Boolean).join(' · ');
 }
 
-function ChapterRow({c,row,subjects,onChange}){
+function ChapterRow({c,n,row,subjects,onChange}){
  const locked=c.state==='live'||c.state==='library',[tone,label]=CHIP[c.state]||['held','Draft'];
- return <li className="chapter-row" data-testid={'chapter-row-'+c.number}>
-  <span className="admin-test-index" aria-hidden="true">{String(c.number).padStart(2,'0')}</span>
+ return <li className="chapter-row" data-testid={'chapter-row-'+n}>
+  <span className="admin-test-index" aria-hidden="true">{String(n).padStart(2,'0')}</span>
   <div className="chapter-row-main">
-   <Input value={row.title} list={'syllabus-'+(row.subject||c.subject||'')} maxLength={120} disabled={locked} onChange={e=>onChange({...row,title:e.target.value})} aria-label={'Name of chapter '+c.number} data-testid={'chapter-title-'+c.number}/>
+   <Input value={row.title} list={'syllabus-'+(row.subject||c.subject||'')} maxLength={120} disabled={locked} onChange={e=>onChange({...row,title:e.target.value})} aria-label={'Name of chapter '+c.number} data-testid={'chapter-title-'+n}/>
    <small>{[pagesText(c),plural(c.count,'question'),c.subject_from&&row.subject===c.subject?'Subject: '+c.subject_from.toLowerCase():null].filter(Boolean).join(' · ')}</small>
   </div>
-  <SubjectPick value={row.subject} subjects={subjects} disabled={locked} onChange={subject=>onChange({...row,subject})} testId={'chapter-subject-'+c.number}/>
-  <StatusChip state={tone} label={c.to_fix&&!locked?`Draft · ${c.to_fix} to fix`:label} testId={'chapter-state-'+c.number}/>
+  <SubjectPick value={row.subject} subjects={subjects} disabled={locked} onChange={subject=>onChange({...row,subject})} testId={'chapter-subject-'+n}/>
+  <StatusChip state={tone} label={c.to_fix&&!locked?`Draft · ${c.to_fix} to fix`:label} testId={'chapter-state-'+n}/>
  </li>;
 }
 
@@ -72,7 +72,7 @@ function ChapterTable({data,onSaved}){
  return <section className="admin-panel" data-testid="chapter-table">
   <div className="admin-panel-head"><h2>{plural(data.chapters.length,'chapter test')}</h2><small>Names and subjects are what students see.</small></div>
   {unsure>0&&<p className="admin-note warn" data-testid="chapter-subject-ask">The PDF did not make the subject clear for {plural(unsure,'chapter')}. Choose it below; those chapters cannot go Live until you do.</p>}
-  <ol className="chapter-rows" data-testid="chapter-rows">{data.chapters.map((c,i)=>rows[i]&&<ChapterRow key={c.id} c={c} row={rows[i]} subjects={data.subjects} onChange={r=>setRows(all=>all.map((x,j)=>j===i?r:x))}/>)}</ol>
+  <ol className="chapter-rows" data-testid="chapter-rows">{data.chapters.map((c,i)=>rows[i]&&<ChapterRow key={c.id} c={c} n={i+1} row={rows[i]} subjects={data.subjects} onChange={r=>setRows(all=>all.map((x,j)=>j===i?r:x))}/>)}</ol>
   <div className="button-row"><Button disabled={!changed.length||busy||changed.some(r=>r.title.trim().length<2)} onClick={save} data-testid="chapter-details-save">{busy?<Loader2 size={16} className="spin"/>:<Save size={16}/>}Save {changed.length?plural(changed.length,'change'):'changes'}</Button></div>
  </section>;
 }

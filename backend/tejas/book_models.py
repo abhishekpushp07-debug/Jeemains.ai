@@ -77,7 +77,7 @@ class Region(Input):
 
 
 class PageMap(Input):
-    classification: Literal['cover','contents','instructions','questions','answer_key','solutions','mixed','unresolved'] = 'unresolved'
+    classification: Literal['cover','contents','instructions','questions','answer_key','solutions','mixed','unresolved','other_language'] = 'unresolved'
     regions: list[Region] = Field(default_factory=list, max_length=400)
     issues: list[str] = Field(default_factory=list, max_length=30)
 

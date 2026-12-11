@@ -184,8 +184,9 @@
 .play-badge { display:inline-block; line-height:0; border-radius:10px; transition:transform .15s ease, opacity .15s ease; }
 .play-badge:hover { transform:translateY(-1px); opacity:.92; }
 .play-badge img { width:168px; height:auto; }
-.footer-hubs { display:flex; flex-wrap:wrap; gap:8px 18px; list-style:none; padding:0; margin:14px 0 0; font-size:var(--text-sm); }
+.footer-hubs { display:flex; flex-wrap:wrap; gap:0 18px; list-style:none; padding:0; margin:14px 0 0; font-size:var(--text-sm); }
 .footer-hubs a { color:inherit; opacity:.85; text-decoration:none; }
+.footer-hubs a, .simple-footer-bottom a, .simple-footer-top a, .header-hubs a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; }   /* Phase 43: tap targets ≥ 44 px */
 .footer-hubs a:hover { opacity:1; text-decoration:underline; }
 .simple-footer-top .play-badge { margin-top:12px; }
 .footer-hubs + .play-badge { margin-top:14px; }
@@ -440,6 +441,7 @@
 .account-delete-facts li{display:grid;gap:2px;font-size:.9rem;line-height:1.45}
 .account-delete-facts b{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
 .account-delete-pin{font-size:.85rem;font-weight:600}
+.account-delete-reason{min-height:44px;width:100%;border:1px solid hsl(var(--border));border-radius:.5rem;padding:0 .75rem;background:hsl(var(--background));color:hsl(var(--foreground));font:inherit}
 .account-delete-error{color:hsl(var(--destructive));font-size:.85rem}
 .delete-account-page{max-width:680px}
 .delete-account-page header{display:grid;gap:10px;margin-bottom:20px}

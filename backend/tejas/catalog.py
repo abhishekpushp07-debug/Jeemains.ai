@@ -29,7 +29,7 @@ PROJECT = {
     "questions.approved": 1,
     'questions.scoring': 1,
     'test_kind': 1, 'full_length': 1, 'mock_number': 1,
-    'display_title': 1, 'catalog_section_id': 1, 'catalog_order': 1,
+    'display_title': 1, 'catalog_section_id': 1, 'catalog_order': 1, 'pyq_year': 1,
     "questions.disposition": 1,
 }
 

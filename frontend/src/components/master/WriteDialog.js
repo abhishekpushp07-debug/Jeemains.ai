@@ -22,6 +22,7 @@ export function WriteDialog({open,onClose,section,exam,onCreated,years}){
  async function save(){setBusy(true);try{
   const r=await post(`/admin/master/types/${section.id}/written`,{title:attempt?paperName(paper):(v.title.trim()||autoTitle),...(attempt?{exam_date:paper.date,shift:paper.shift,origin:paper.origin}:{}),...(series?{}:{minutes:Math.round(Number(v.minutes)),correct:Number(v.correct),wrong:Number(v.wrong)}),
    ...(chapters?{subject:v.subject,chapter:v.chapter.trim()}:{}),...(pyq?{year:Number(v.year),exam_date:v.exam_date,...(v.shift?{shift:Number(v.shift)}:{})}:{})});
+  (r.warnings||[]).forEach(w=>toast.warning(w.message,{duration:9000}));
   onCreated(r.id);
  }catch(e){toast.error(e.message);}finally{setBusy(false);}}
  return <Dialog open={open} onOpenChange={x=>!x&&onClose()}><DialogContent className="tejas-dialog admin-dialog master-dialog" data-testid="write-dialog">

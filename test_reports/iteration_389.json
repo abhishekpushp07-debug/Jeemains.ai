@@ -1,0 +1,42 @@
+{
+  "iteration": 389,
+  "summary": "I retested the Phase 32 follow-up. Items (1) and (3) pass. Item (2), the full paper on the preview fixture, is BLOCKED: no answer can be saved. Isolated suite studio_exams_iso32.py: 16/16 PASS (solo.sh; its disposable DB was dropped). New pytest on the public preview URL (tests/test_iter389_neet_exams.py): 9/10 PASS. Owner create with 'NEET UG' gives 200; with no exam it defaults to NEET UG; 'JEE Main', 'BITSAT' and 'COMEDK' each give 422 validation_error. PUT with NEET UG gives 200; PUT with JEE Main gives 422 and the stored set is unchanged. Publish gives 503 capability_held, so the hold is still ON. A new phone signup (6000036258, made up) is stored with exam NEET UG. PATCH preferences gives 200 for NEET UG and 422 for BITSAT. The catalogue (kind=mocks) lists TEST_NEET_FIXTURE_MOCK_1: 180 questions, max 720, Physics/Chemistry/Botany/Zoology. The UI shows it under NEET UG -> Mock Tests at 390px. /my-tests redirects to /profile. The player at 390px shows the 4 subject tabs with 45 each. FAILURE: the fixture's question ids look like 'TEST_NEET_FIXTURE_MOCK_1_q001', which are not UUIDs. Saving an answer (PUT /api/attempts/{id}/answers/{qid}) gives 404 'Question not found.' through the API and 422 through the UI (the UI shows 'Request fields or values do not match this operation's contract.' and '1 pending - not yet acknowledged'). POST /visit also gives 422, because question_id must be 36 characters. So the planned answer pattern and the 4*correct - wrong check could not be run on preview. I submitted the attempt with 0 answers: result 0/720, all subjects 0/180, Biology 0/360, NEET wording, no JEE/BITSAT words, no sideways scroll at 390 or 1920. The results page also gets a 500 from GET /attempts/{id}/leaderboard.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "PUT /api/attempts/{id}/answers/{qid} and POST /api/attempts/{id}/visit on TEST_NEET_FIXTURE_MOCK_1", "issue": "The fixture seeds question ids as f'{ID}_q{n:03d}' (scripts/neetlive/seed_preview_neet_mock.py line 25). answers.py:57 requires UUID(qid), so it returns 404, and the UI's body form gets 422. VisitPayload.question_id needs 36 characters, so it returns 422. Nobody can answer a question in the preview fixture. That blocks the full-paper scoring check and breaks the documented answer key.", "priority": "CRITICAL"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/attempts/{id}/leaderboard", "issue": "500 TypeError in analysis_api.board_row line 271. analysis.rank_at() returns {} when stats['n'] is 0, so .get('rank') is None and the code then subtracts an int from it. Seen on the fixture attempt. Guard it: when n is 0, return state 'empty' or treat rank as None."},
+      {"endpoint": "GET /api/dream, GET /api/me/referral", "issue": "503 'Abhi load nahi hua…' / 'Invite link abhi nahi mil paaya…' on preview: the external rank/app_connect service is not reachable. Probably environmental, not part of this change."},
+      {"endpoint": "POST /api/auth/phone (TEST student 6000000933)", "issue": "This account still returns exam 'JEE Main' (legacy). New signups are NEET UG. A migration or one-off PATCH for old phone students may be wanted."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Exam player (fixture mock)", "issue": "Picking an option shows an error banner, 'Request fields or values do not match this operation's contract.', and the save stays at '1 pending - not yet acknowledged'. The cause is the backend fixture ids above.", "selector": "[data-testid=player-save-state-indicator]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/rank at 390px", "issues": ["The text starts at x=0 with no side padding, and the heading/body look unstyled (seen in passing after a mis-click)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iter389_neet_exams.py", "/app/backend/tests/studio_exams_iso32.py", "/app/test_reports/pytest/iter389.xml"],
+  "action_items": [
+    "Fix scripts/neetlive/seed_preview_neet_mock.py so question ids are UUIDs (for example uuid5 of the old id, so they stay stable). Regenerate TEST_FIXTURE_NEET_MOCK_KEY.csv and re-seed the fixture. Then re-run the 180-question scoring check: test_iter389_neet_exams.py::TestFixturePaper::test_full_paper (pattern: n%3==1 correct, n%3==2 wrong, n%3==0 skipped; expected 60 correct, 60 wrong, score 180).",
+    "Guard analysis_api.board_row against rank_at() returning {} (stats n is 0), which causes the leaderboard 500.",
+    "Optional: move old phone students with exam 'JEE Main' (for example the TEST student 6000000933) to 'NEET UG'."
+  ],
+  "critical_code_review_comments": [
+    "structure.form_exams() filters builtin() by STUDIO_EXAMS. It is correct, but it re-reads builtin() on every validator call; caching is fine because the profile is fixed for the process.",
+    "content.create_set/update_set still check form_exams() again after the pydantic SiteExam check. This is redundant but harmless (it is a 400 path that can no longer be reached).",
+    "There is no DELETE for studio sets, so the TEST drafts stay behind (titled TEST iter389*).",
+    "BookPublishing.js RULE_EXAMS and BookMockDesk still list JEE Main/BITSAT/COMEDK as book rule choices. These are printed-rule presets, not the Studio exam, but the owner can see them on NeetLive."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter389_neet_exams.py", "/app/backend/tests/probe_neet_fixture.py"],
+  "success_rate": {"backend": "90% (9/10 preview, 16/16 isolated)", "frontend": "80% (catalogue, redirect, player render and result render pass; answer save fails)"},
+  "seed_data_creation": "Preview: 2 TEST-titled Studio drafts (f86bf3cf-18c5-4d9a-8167-c2afbe8b9d82 'TEST iter389 neet edited', a4642d97-744e-4076-b2f0-7880d61d7f0e 'TEST iter389 default'); there is no delete endpoint. New TEST phone student 6000036258 / PIN 4821 (id 4f859f01-7d18-47c1-9168-f9560bb6c649). The TEST student 6000000933 now has a submitted 0-answer fixture attempt a989c1d0-48f9-44f7-a4e9-aca2176ba40d. The fixture itself was not touched or re-seeded.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Once the fixture ids are UUIDs, run: cd /app/backend && python -m pytest tests/test_iter389_neet_exams.py -v -s -p no:xdist -o addopts=''. test_full_paper starts a new attempt and checks subject order and score. Also check per-subject scores (Physics etc.) against the EXPECTED dict it prints. Login in the UI: [data-testid=student-login-phone-input], second input = PIN, button 'Sign in'. The mock card's resume button sits under the bottom tab bar at 390px, so scroll before clicking and do not use force.",
+  "rca of the issue": "The seed script builds question ids as human-readable strings. The attempt engine's per-question endpoints (answers PUT, visit) require UUID question ids, and the isolated suites use UUIDs, so this only appears with the preview fixture. Repro: sign in as 6000000933, open NEET UG -> Mock Tests -> fixture, pick Option A on Q1, and the save gives 422 with an error banner. Fix: seed with uuid ids, update the CSV key, re-seed."
+}

@@ -1,0 +1,21 @@
+half,pocket,what (file / function),evidence
+39a,S1 L1,tejas/t200_store.py _check -> pdf_seal.call(raw 'meta') (title + pages in the sealed worker),pdf_seal_iso39: right with fitz.open blocked in the API process; other title refused; broken PDF 'PDF khul nahi saka.'; probe all refused
+39a,S1 L2,tejas/t200_store.py render_many + page_png -> pdf_seal.call('render_many' / 'page_png'); pictures code moved unchanged to tejas/t200_pdf.py,pdf_seal_iso39: q + A-D + solution PNG; page PNG; probe all refused
+39a,S1 L3,tejas/t200_store.py release read -> pdf_seal.call(raw 'read_release' step) (t200_read.read_pdf inside the seal; progress over stderr),pdf_seal_iso39: plain reason raised inside the seal; no in-process read_pdf call; probe all refused
+39a,S1 L4,tejas/t200_machine.py machine_cuts: page sizes + verdicts from pdf_seal ('page_sizes' / 'verdicts'); the cut itself already book_pdf.run,pdf_seal_iso39: verdict with fitz.open blocked; probe all refused
+39a,S1 L5,tejas/matched_store.py _check -> pdf_seal.call(raw 'meta')['pages'],pdf_seal_iso39: 3 pages with fitz.open blocked; broken PDF plain reason; probe all refused
+39a,S1 worker,tejas/pdf_seal_worker.py + tejas/pdf_seal.py: warm then seal (chroot uid 65534 seccomp; CPU 35 s / read 270 s; 1 GB; 32 files; no writes) then open; 150 MB cap (Matched Atlas); env = reader worker env + site name,pdf_seal_iso39 18/18; red-before on the morning tree: L1 fails + import error
+39a,B-E,existing 6 MB sha parts / resume / re-send (book_imports.part / complete / create),upload_neet_iso39: 100 MB in 17 parts; dropped part 409 then the 16 named; wrong sha 422 nothing saved; two tabs both complete; originals byte-identical
+39a,F-H,existing leases (jobs.run_job) + maintenance pick-up + book_worker.recover (15-min cron),upload_neet_iso39: dead lease let go (attempts 2); restart mid-read carries on with every page once; lost job re-queued
+39a,I-J,existing seal limits (1 GB address space; CPU 35 s) + book_pdf 90 s wall,upload_neet_iso39: 1.5 GB refused MemoryError; endless page killed in 30-60 s; plain 'safe processing time'
+39a,K,existing book progress (state / read_pages / pages / message),upload_neet_iso39: 'Read 20 of 62 pages' mid-read; owner view the same
+39b,L,tejas/machine.py failed_books (state failed + its plain message) + MachinePanel 'Fail PDF' list with Dobara chalao,big_neet_iso39 L (a broken TEST PDF fails with a plain reason on the Machine screen); p39_machine_walk 1440 + 390 OK
+39b,M,existing StorageWaiting in book_worker (book waits then carries on),big_neet_iso39 M: storage down -> book waits with its note; storage back -> read completes
+39b,N,existing same-store rule (a paper's original + pictures in one store and one own folder),big_neet_iso39 N: every path of the book in neetlive/books/<id>/ in one store
+39b,O-R,scripts/neetlive/p39_big_read.py (TEST 3800 pages on the NEET bridge) -> BIG_READ_P39.json + CAPACITY_P39.md,read 3800 pages in 63 s; 1260 pictures in 11.9 s; app 440 MB / worker 163 MB peak; student p95 save 12.8 ms start 28.1 ms result 318 ms
+39b,S-T,tests/upload_neet_iso39.py (resume + restart recovery),TOTAL 25 PASS 25 FAIL 0
+39b,U,tejas/machine.py stalled_uploads (uploading + last part > 15 min) + book_imports.part stamps payload.last_part_at; MachinePanel '15 min se ruke upload',big_neet_iso39 U; p39_machine_walk 'Aadha bheja gaya (1 / 2 hisse)' at 1440 + 390
+39b,V,existing MachinePanel failed work (Fail PDF + Fail kaam 24 ghante),p39_machine_walk OK
+39b,W,memory/neetlive/UPLOAD_LIMITS.md,present
+39b,X,memory/neetlive/CAPACITY_P39.md,present
+39b,S2,tejas_storage.inner() (SITE inner_folder 'neetlive'; JeeLive default 'jeelive') for every new write; five prefix readers accept both (storage_health BOOK + prefixes / tejas_storage _OWN_FOLDER + _ITEM / source_repaint folder); book_delete leaves both folders; nothing copied or moved,big_neet_iso39 S2: new keys neetlive/books/<id>/...; old neetlive/jeelive/... object still readable + deleted in scope; JEE default jeelive/...

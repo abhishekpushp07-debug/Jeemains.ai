@@ -88,6 +88,11 @@ def mcq_only(exam=None):
 MCQ_ONLY_REASON = 'NEET UG is MCQ only: four options (A)–(D), one correct. This row reads as a numerical answer, so it is held.'
 
 
+def one_paper_a_year(exam):
+    """True when `exam` is the home exam and it sits one paper a year (NEET UG): a second PYQ of a year is warned, not refused."""
+    return profile().get('papers_a_year') == 1 and exam in (key(), slug())
+
+
 def key_reason(answer):
     return f"Key '{answer}' is not A–D. NEET UG answer keys are A, B, C or D."
 

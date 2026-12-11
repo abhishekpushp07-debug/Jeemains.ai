@@ -32,14 +32,14 @@ def rect_of(box):
 
 async def picture(book, source, page, box):
     """One crop of the original page as a private picture file (same kind as the main machine's), as a question ref; None if unusable."""
-    from tejas_storage import put_object
+    from tejas_storage import put_object, inner
     rect = rect_of(box)
     if not rect:
         return None
     png = (await run_in_threadpool(inspect, source, 'crop', page, rect))['image_bytes']
     fid = identity(book.id, digest(png), 'hc-whole')
     if not await files.find_one({'id': fid}, {'_id': 1}):
-        path = await run_in_threadpool(put_object, f'jeelive/books/{book.id}/hc/{fid}.png', png, 'image/png')
+        path = await run_in_threadpool(put_object, inner(f'books/{book.id}/hc/{fid}.png'), png, 'image/png')
         await files.update_one({'id': fid}, {'$setOnInsert': {'id': fid, 'path': path, 'sha256': digest(png), 'size': len(png), 'kind': 'rendered_png',
                                                               'source_sha256': book.payload['sha256'], 'original_page': page, 'original_rect': rect,
                                                               'book_import_id': book.id, 'created_at': now()}}, upsert=True)

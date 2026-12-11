@@ -7,6 +7,27 @@ from .scoring import canonical
 
 REGISTRY=json.loads(Path(__file__).with_name('analytics_registry.json').read_text())
 
+
+def _site_words(reg):
+    """Phase 31: a site with percentile words off (NeetLive) does not list the three percentile metrics (A31, A32, A36) and reads the
+    question-type and cohort wording without JEE terms; the kept "not an official percentile" disclaimers (A01, A09) quote NTA's term."""
+    from .exam_profile import profile
+    if profile().get('percentile_words', True):
+        return reg
+    fix = {'separately for single-choice, numerical and supported multiselect': 'separately for each question type',
+           "question-wise ability percentile": 'question-wise ability rank', 'an ability-percentile interpretation': 'an ability-rank interpretation',
+           'first-exposure cohort percentiles': 'first-exposure cohort ranks',
+           'do not indicate national rank or percentile': 'do not indicate national rank', 'is not a cohort percentile or an official normalized': 'is not an official normalized'}
+
+    def words(v):
+        for a, b in fix.items():
+            v = v.replace(a, b) if isinstance(v, str) else v
+        return v
+    return {**reg, 'metrics': [{k: words(v) for k, v in m.items()} for m in reg['metrics'] if m['metric_id'] not in ('A31', 'A32', 'A36')]}
+
+
+REGISTRY = _site_words(REGISTRY)
+
 class Metric(BaseModel):
     metric_id:str
     name:str
@@ -41,7 +62,9 @@ def build_analytics(attempt,result,confidence_threshold=0.2):
     attempted=[q for q in eligible if q['outcome'] in ('correct','incorrect')]
     wrong=[q for q in eligible if q['outcome']=='incorrect']
     def put(n,value,items=eligible,unit='',reason='',state='available'):
-        m=metrics[f'A{n:02d}'];m.value=value;m.state=state;m.reason=reason;m.unit=unit
+        m=metrics.get(f'A{n:02d}')
+        if m is None:return   # a metric this site does not list (NeetLive: the percentile metrics)
+        m.value=value;m.state=state;m.reason=reason;m.unit=unit
         m.sample_size=len(items);m.question_ids=[q['id'] for q in items]
     def missing(n,reason,state='not_collected',items=eligible):put(n,None,items,reason=reason,state=state)
     pct=lambda a,b:round(100*a/b,2) if b else None

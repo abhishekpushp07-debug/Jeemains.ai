@@ -87,3 +87,31 @@ Full list (37 suites, content kind → NeetLive phase): memory/neetlive/NEEDS_CO
 - DECIDED: G4 (root, Phase 26 start) — hold stays ON; lifted with the Super Admin key-correction picker in G4. Was: Phase 25 (not blocking): NTA final keys usually change a few NEET questions (2026: one dropped → +4 to all, one with two keys). Applying such a correction to students who already sat a paper needs studio publish + re-grade, which the Packet-1 safety hold keeps off (503). Owner choice: lift the REGRADE / PUBLICATION hold (and then a Super Admin key-correction picker with NEET wording, plus re-ranking on the corrected version), or keep corrections for papers nobody has sat yet. The engine is already proven behind the hold (tests/scoring_iso25.py).
 
 - (Phase 30, not blocking) All India NEET Test Series dates: LOCAL PLACEHOLDER 1 Feb 2027, 50 days (to 22 Mar 2027), times 12:01 AM / 8:59 PM / 11:59 PM IST. The series stays hidden ("Series coming soon") until the owner sends the real dates and sets it Live in Master › NEET UG › All India Test Series. The dates live in one place (backend/assets/exams/site.json + frontend/src/exam-site.json "series"), so hub, streak and insights agree.
+
+- (Phase 31, not blocking) Final landing words (defaults now: "Crack NEET with Live Power." + "Free NEET UG mock tests.") and the Mission story line (default "NeetLive.ai: 100% free NEET UG prep. Abhishek Pushp ne ise apne kharche par banaya hai.").
+- (Phase 31, not blocking) NEET UG marks → rank data and MBBS / BDS college data (NTA / MCC, owner-approved) for the Rank tools; until then Rank shows "jald aa rahe hain".
+
+## Production (P31-PROD, measured 10 Dec 2026 on https://neet-mock-live.emergent.host, read-only, signed out)
+- Health 200. Landing shows NeetLive and "Crack NEET with Live Power." at 390 and 1440; no JEE / BITSAT / COMEDK words; 0 requests to tribeapp.pro or any JeeLive host (hosts: the app, assets.emergent.sh, ap.emergent.sh, static.cloudflareinsights.com).
+- PLATFORM: the old JeeLive IndexNow key path /a32d1aaef965f4a45233cd0c11928cf1.txt and /downloads/… answer HTTP 200 with the app shell, which shows the app's "Page not found" (the files are gone from the build; the key text is not served). A true HTTP 404 needs the host's static fallback to exclude these paths — platform setting.
+- PLATFORM (Phase 32, cause found from the outside): production blocks every path ending in openapi.json before the app (even /api/sets/openapi.json, which the app itself answers with its own enveloped 404 on preview) with a bare 404, while /api/health/ reaches the app (307). In code the owner-only route is unconditional (401 signed out / 403 student / 200 owner, never in the schema). Nothing to change in code; if the owner wants the route on production, it is a platform routing setting.
+- /exams → /exams/neet-ug (client side; signed out lands on /login?next=%2Fexams%2Fneet-ug).
+- Owner / platform: live secrets (live slots), the own domain, the live IndexNow key + file (INDEXNOW_SITE_URL / INDEXNOW_KEY), production's own Super Admin credentials, and the G2 after-pictures to retake on the real domain.
+
+## Phase 33 (recorded; never blocks)
+- PENDING (owner, non-blocking): one real NEET book PDF (any coaching mock book the owner has the rights to) to confirm the print styles the reader was proven on with synthetic TEST books only (NEET_READER_NOTES.md): option style (A)–(D) or (1)–(4), key table shape, "Solution N" headings, Hindi pages, two-column pages. Upload it through Super Admin → Books when ready; nothing waits for it.
+- Platform (Phase 39): 6 MB upload parts are proven on the preview's isolated suite; the production proxy's request-size limit for a 6 MB part is not measured yet (read-only production rules) — checked in Phase 39 B with the 100 MB upload.
+
+## Phase 34 (recorded)
+- Production (owner check before the next deploy, never in chat): the live slot STORAGE_ROOT must be exactly `neetlive`. From Phase 34, NeetLive storage refuses every request while it differs (so no file can ever land at the shared top level). If the value is something else, the next deploy shows "Storage is closed…" in Super Admin until it is corrected on the Secrets screen.
+
+## Phase 36 (recorded; never blocks)
+- PENDING (owner, non-blocking): one real chapter-wise NEET book (any subject, rights held) to confirm the ChapterSplit on a true print. Upload it through Master › NEET UG › Chapter-wise Tests › Upload when ready, then check its split in ChapterSplit. The Chapter-wise switch (that section's Show / Hide) stays Off until the owner turns it On.
+- PENDING (owner, non-blocking, after the next deploy): check that production keeps the app's own Cache-Control on /api/media/pack/… (expected `public, max-age=31536000, s-maxage=…, immutable`). The preview proxy rewrites it to no-store (Cloudflare DYNAMIC), so the browser picture cache can only work where the platform passes it through.
+
+## Phase 37 (recorded)
+- PENDING (owner, non-blocking): the real NEET UG PYQ papers (2016 onward, one a year) and their official answer keys. Paste or write each into Master › NEET UG › PYQ, import the official key in the Answer key tab and decide every difference shown. Only TEST papers are used until then.
+
+## Phase 38 (recorded)
+- PENDING (owner / platform): Emergent object storage cannot delete objects (no delete API). The TEST clean-up found 1262 TEST objects (1261 in the one TEST book's own folder, 1 probe) and recorded them in tejas_storage_left. They can be removed when the platform offers delete, or by moving originals to Supabase (where delete works).
+- Phase 39: production capacity (pictures an hour with real storage, memory with two owners uploading) to be re-measured in Phase 91; preview numbers are in CAPACITY_P39.md.

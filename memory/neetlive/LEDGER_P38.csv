@@ -1,0 +1,49 @@
+pocket,name,status,what,proof
+B,Picture badlo: question picture (Draft),done,"NEET base book Q1: a 15 MB PDF source, crop, preview (nothing saved), Replace → 'Badli hui'",replace_neet_iso38 B; P38 WALK
+C,Picture badlo: an option piece,done,piece:A replaced from an image,replace_neet_iso38 C
+D,Picture badlo: a solution picture,done,solution:0 replaced from an image,replace_neet_iso38 D
+E,Upload up to 20 MB in chunks (image or PDF),done,"15.0 MB PDF in 512 KB sha-checked parts (0.47 s on the ASGI app); 21 MB refused",replace_neet_iso38 E
+F,Crop / preview / Replace,done,"page render owner-only private, no-store; preview is a data PNG, revision unchanged; save writes",replace_neet_iso38 F; P38 WALK
+G,Machine wala wapas,done,"Draft: piece A back, the other two stay. Live: also a switch (epoch again, new names, last link 404)",replace_neet_iso38 G / H
+H,Live switch in place,done,"same refs, file record holds the new bytes; epoch +1; pack id unchanged; every part renamed with v<epoch>-<10-hex content hash> (NEW media.content_of); the old link 404 'This picture was changed. Reload' (NEW stale check), in no list; the student gets the new bytes. UI: Fix list now has 'Sab sawaal dikhao (Picture badlo ke liye)' so a Live paper (no problems listed) can be reached (FIX)",replace_neet_iso38 H; P38 WALK
+I,409 when byte-identical elsewhere,done,"NEW book_replace.not_elsewhere (site switch unique_pictures: LOCAL NeetLive true, MACHINE false): the same picture on another question (Live refs or a Draft replacement still in use) → 409 with its reason, nothing changed",replace_neet_iso38 I
+Q,Isolated suite: replace,done,tests/replace_neet_iso38.py 24/24,
+U,Walk Picture badlo,done,"scripts/neetlive/p38_walk.py (bridge BRIDGE_BOOKS=1 BRIDGE_LIVE=1): Draft at 1440 + 390, Live switch at 1440 with a student's player open: links all changed, old 404, new 200, every part the reloaded player loaded is a new name",P38 WALK OK
+S1,Storage delete,done (limit recorded),"NEW tejas_storage.own_folder / delete_folder: only an item's own folder under neetlive/ (books or written + uuid); refuses outside paths, other roots, '..', the top folder, the root, other kinds (asserted). Supabase: real delete (sb_empty). Emergent object storage has NO delete API (DELETE answers 405, confirmed by the integration playbook): its objects are recorded in tejas_storage_left. book_delete uses it.",replace_neet_iso38 S1; CLEANUP_P38.json
+J,Library: archive / restore / delete for good,38b,,
+K,Delete for good: owner confirm phrase,38b,,
+L,Unused-only delete,38b,,
+M,Delete removes objects from storage,38b,,
+N,Library list filters,38b,,
+O,Attempt history kept after delete,38b,,
+P,Picture badlo audit trail,38b,,
+R,Isolated suite: Library + delete,38b,,
+S,Walk Library at 390px,38b,,
+T,Restore after archive (TEST),38b,,
+V,PYQ verified rule (cannot delete),38b,,
+W,Pending: owner cleanup of old TEST files,38b,,
+X,Records ledger,38b,,
+S2,2027 one-paper database lock + concurrent test,38b,,
+S3,Fixed clock for series_dates_iso187,38b,,
+38b,S2,attempt_papers.one_paper + tejas_one_paper (unique _id) + structure/written holders,one_paper_lock_iso38 8/8 x3 runs; red-before: 5 of 6 concurrent papers got in
+38b,S3,series_dates_iso187 clocked_one fixed (FIXED_NOW),47/47 at 23:20 IST (outside the start window)
+38b,J/T/N/S,Library archive/restore/again; exam tabs + search; 390 no overflow,library_neet_iso38 21/21; screenshot 390 scrollWidth 390
+38b,K/L,DELETE phrase exact; owner only; in-use upload 409; student writing 409,library_neet_iso38
+38b,M,library.drop_source -> book_delete.leave_emergent (S1 own folder) + unused file records removed,library_neet_iso38
+38b,O,score line kept (set_deleted) + result 200; analysis clear 410,library_neet_iso38
+38b,V,Verified PYQ never to Library (409),library_neet_iso38
+38b,guards,library_aits_iso180 125/125; pyq_live 25/25; pyq_write 32/32; replace_neet_iso38 24/24; sections_neet_iso22 27/27; picture_cache_iso36 13/13; publish_neet_iso35 33/33; replace_iso300 49/49; routes 495/538; yarn build 0
+38b,J/K,Library counts + exam tabs + type filter + search (existing UI; walked),p38_library_walk: 7 counted at 390 and 1440; PYQ filter 1 group; search 2019 one row
+38b,L,Restore one + Restore all (existing; walked),p38_library_walk: restore one 7->6; Restore all -> library-empty
+38b,M,ZIP per group + Sab ZIP mein download karo (existing; walked),p38_library_walk: group ZIP 4 PYQ tests; all ZIP 6 tests (+manifest + README)
+38b,N,library.ever_live + DeleteInput.group; LibraryGroups Delete all off with reason,library_neet_iso38 24/24 (group with once-Live 409; never-Live group 200); walk
+38b,V/W,royal red #B0121B destructive words + confirm; Delete off until the tick,p38_library_walk rgb(176 18 27) / rgb(175 18 26); confirm disabled before tick
+38b,T/U,walks Library + Picture badlo,P38 LIBRARY WALK OK; P38 WALK OK (A-D only on the fix form at 1440 and 390)
+38b,option E,HeldFixer LETTERS from MCQ_ONLY; book_imports.fix_question refuses E on NEET,option_e_neet_iso38 4/4 (red-before 200)
+38b,guards,scripts/neetlive/p38_guards.sh,all green except pre-existing iter135 / iter105 / matched_iso246 (same in P37); library_aits_iso180 + master_jee_series_iso181 date time-bomb fixed (125/125; 17/17)
+38b,fixture,tests/test_iter390_neet_fixture.py,5 passed (test_studio expectation follows the Phase 35 hold switch); TEST_NEET_FIXTURE_MOCK_1 Live 180
+38b,iter397 HIGH,library.one_paper_back in restore_sets + restore_uploads (same tejas_one_paper lock; locks released on refusal),one_paper_restore_t1_iso38 5/5; t1_one_paper_restore2_iso398 13/13; one_paper_lock_iso38 11/11 (red-before upload restore 200 -> 409)
+38b,iter397 minor,batch Chune hue delete karo = Delete all (off + reason; group:true for >1); group check covers uploads; delete_folder checks sb:// paths,p38_library_walk batch check; t1_storage_scope_iso397 17/17
+38b,iter397 walk,p38_walk listeners before reload; plain + cut links; asked_old 0 and player_requests > 0,P38 WALK OK (0 old of 75)
+38b,speed,interleaved A/B x3 (A = morning tree; B = now),health -9.1% catalogue -27.9% start -1.2% save +3.6% submit +1.5% result +1.1% (all <= +5%)
+38b,independent,testing agent iteration_397 (1 HIGH + minors) then iteration_398,iteration_398: 0 issues; backend 100% frontend 100%

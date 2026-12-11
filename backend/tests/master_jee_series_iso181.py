@@ -25,6 +25,18 @@ async def _fixed_now():
 for _m in list(sys.modules.values()):
     if getattr(_m, '__name__', '').startswith('tejas') and hasattr(_m, 'database_now'):
         _m.database_now = _fixed_now
+live_series.now = lambda: FIXED_NOW
+# Phase 38 S3: a start reads the database's own clock ($$NOW through clocked_one); fix that too, so the suite passes at any hour
+from tejas import attempts as _attempts  # noqa: E402
+_real_clocked = _attempts.clocked_one
+
+
+async def _fixed_clocked(*a, **k):
+    d = await _real_clocked(*a, **k)
+    if d and '_database_now' in d:
+        d['_database_now'] = FIXED_NOW
+    return d
+_attempts.clocked_one = _fixed_clocked
 
 
 def J(r):

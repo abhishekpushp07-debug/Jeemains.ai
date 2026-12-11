@@ -5,7 +5,7 @@ from array import array
 from collections import Counter
 from pymongo.errors import DuplicateKeyError
 from .db import db, attempts, sets, get, now
-from .cohorts import identity
+from .cohorts import identity, on_latest_key, basis, same_basis
 from .analysis import Group, entry_of, frame_for, stretches, clock
 from .analysis_rules import VERSION
 from tejas_core import score_attempt
@@ -48,6 +48,7 @@ async def record(a, t=None, touch=True):
     # Owner and reviewer runs are checks, not students.
     if await db.tejas_users.find_one({'id': a['user_id']}, {'_id': 1}):
         return None
+    a = await on_latest_key(a)   # a regraded attempt is counted on its latest key, in the latest key's class
     cid = class_id(a)
     result = score_attempt(a)
     by = {q['id']: q for q in result['questions']}
@@ -63,6 +64,10 @@ async def record(a, t=None, touch=True):
         pass
     # An earlier attempt of the same student, or a late time record of this one, replaces what is stored.
     await entries.update_one({'_id': key, '$or': [{'submitted_at': {'$gt': a['submitted_at']}}, {'attempt_id': a['id'], 'stale': True}]}, {'$set': row})
+    moved = await entries.distinct('cohort_id', {'attempt_id': a['id'], 'cohort_id': {'$ne': cid}})
+    if moved:   # regraded onto the latest key: this attempt leaves its old class
+        await entries.delete_many({'attempt_id': a['id'], 'cohort_id': {'$in': moved}})
+        await stats.update_many({'_id': {'$in': moved}}, {'$set': {'dirty': True, 'generation': str(uuid.uuid4())}})
     change = {'set_id': a['set_id'], 'sample': a['id']}
     if touch:
         change.update(dirty=True, generation=str(uuid.uuid4()))
@@ -94,6 +99,20 @@ async def left_out_once():
     await db.tejas_migrations.update_one({'_id': 'class-left-out-v1'}, {'$set': {'state': 'done', 'finished_at': time.time()}}, upsert=True)
 
 
+async def basis_once():
+    """Server start, the first time only (root G5 check, iteration_6): classes are now one per paper on its latest key. Regraded attempts get
+    their basis written, and every attempt is counted again on its next read in its new class (old class rows are left, unread)."""
+    if await db.tejas_migrations.find_one({'_id': 'class-basis-latest-key-v1', 'state': 'done'}, {'_id': 1}):
+        return
+    async for g in attempts.find({'current_score_version': {'$exists': True}, 'graded_version': {'$exists': False}}, {'_id': 0, 'id': 1, 'current_score_version': 1}):
+        v = await db.tejas_score_versions.find_one({'id': g['current_score_version'], 'attempt_id': g['id']}, {'_id': 0, 'key_version': 1})
+        if v:
+            await attempts.update_one({'id': g['id']}, {'$set': {'graded_version': v['key_version']}})
+    await attempts.update_many({'$or': [{'class_indexed': {'$exists': True}}, {'class_skipped': {'$exists': True}}, {'cohort_indexed': True}]},
+                               {'$unset': {'class_indexed': '', 'class_skipped': '', 'cohort_indexed': ''}})
+    await db.tejas_migrations.update_one({'_id': 'class-basis-latest-key-v1'}, {'$set': {'state': 'done', 'finished_at': time.time()}}, upsert=True)
+
+
 async def forget(attempt_id):
     """A late time record arrived: the saved analysis and this student's class entry are rebuilt on the next read."""
     await cache.delete_many({'attempt_id': attempt_id})
@@ -119,7 +138,7 @@ async def ensure(cid, user_id, set_id, bg=None):
 async def backfill(job, a, cid, stop):
     """Released attempts of this paper that are not counted yet: live papers are counted only after their window closes."""
     from .jobs import require_lease
-    match = {'set_id': a['set_id'], 'version': a['version'], 'status': 'completed', 'grading_status': 'ready', 'mode': a['mode'],
+    match = {'set_id': a['set_id'], **same_basis(basis(a)), 'status': 'completed', 'grading_status': 'ready', 'mode': a['mode'],
              'class_indexed': {'$exists': False}, 'class_skipped': {'$ne': cid}}
     while time.monotonic() < stop:
         batch = await attempts.find(match, {'_id': 0, 'id': 1}).limit(200).to_list(200)

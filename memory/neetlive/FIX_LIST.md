@@ -18,6 +18,8 @@ Uploaded PDFs are meant to be opened only inside the sealed worker (tejas/sandbo
 | L3 | tejas/t200_read.py:293 (`read_pdf`) | whole Score 200 release PDF (TOC, text, keys) | owner upload job |
 | L4 | tejas/t200_machine.py:80 | Score 200 source written to a temp file and opened in-process (the cut itself goes through book_pdf.run's sandbox) | owner "machine" job |
 | L5 | tejas/matched_store.py:195 | Matched upload: page count check | owner upload |
+
+**CLOSED (Phase 39 S1, accepted iteration 399):** L1–L5 now open the PDF only in the sealed worker `tejas/pdf_seal_worker.py` (via `tejas/pdf_seal.py`; chroot, uid 65534, seccomp, CPU / memory / wall limits). Proof: tests/pdf_seal_iso39.py 18/18 with fitz.open blocked in the API process; tests/t1_pdf_seal_probe_iso39.py 20/20; tests/t1_pdf_seal_wall_iso39.py 1/1.
 Not leads: analysis_pdf.py:53/530, reports.py:50, book_replace.py:117 create new PDFs (`fitz.open()` empty). Test-side: tests/cut_scan209.py and tests/repro_book_rebuild.py read a real book with fitz directly (developer tools; need a PDF argument, not run).
 
 ## Candidates recorded (not counted as defects; listed so Phase 4 decides)
@@ -94,3 +96,26 @@ G0-blocking defects found in Phase 4: none, so no application code changed (REQ-
 - FIXED Phase 24: draft-aware one-PYQ-a-year warning.
 - C4 root cause (Phase 24): app tap path works on Chromium + WebKit iPad touch (c4_ipad_tap.py); the iOS walk's tap timing is at fault → Phase 49 corrects the walk.
 - OPEN → Phase 31 (Phase 24): footer 'JEE Guides' and other JEE exam words on Choice / Score pages' footer.
+
+- OPEN → Phase 32 (P31-PROD): /api/health says "service": "jeemains.ai" (server.py title / health; also report template_version "jeemains-ai-v1") — rename to NeetLive with the app-contract check (Phase 84 note).
+- OPEN → Phase 32 (P31-PROD): production /api/openapi.json 404 instead of the owner-only 401; unknown /api paths answer a bare {"detail":"Not Found"} (no envelope) — investigate with production access.
+- OPEN → platform (P31-PROD): /a32d1aaef965f4a45233cd0c11928cf1.txt and /downloads/* answer 200 + app "Page not found" on production instead of HTTP 404 (SPA fallback).
+
+- OPEN → Phase 49 (G3 gate iteration_4, low): player A–D keys do not register right after clicking "Next question" while focus stays on that button; they work once the question has focus.
+- OPEN → Phase 49 (G3 gate iteration_4, low): results / analysis log expected 503s (held capabilities, by design) and one 404. The 404 is measured: GET /api/question-tags/{set_id} → 404 "Is paper ke tags abhi nahi hain." for a paper with no tag file (seen on TEST_NEET_FIXTURE_MOCK_1; frontend lib/questionTags.js asks once per paper). Page renders fine; Phase 49 to answer an empty tag list instead of 404.
+- OPEN → Phase 39 (iteration_391, cosmetic): book originals are stored as neetlive/jeelive/books/{id}/original.pdf — private and rooted under NeetLive, but the inner folder still says jeelive; renaming needs a copy of existing objects.
+- OPEN → Phase 49 (iteration_393, low): after a 'dropped' key correction the subject cards under the key version keep their old subject maximum (Physics 92 / 180); the total is right (716).
+
+## Phase 42 (G4 close)
+- Stuck uploads: the one-tap action was trivial and isolated, so it is built (not deferred): "Library mein bhejo" on a stalled row moves only that upload to the Library (the existing dismiss route; restorable). Delete for good stays in the Library and touches only the item's own folder. Proof: p39_machine_walk 'removed' step.
+- Open: none from G4.
+- Cosmetic (iteration 400): the panel heading on PYQ Papers reads "Mocks" (MasterType.js line 69, a shared MACHINE label). Left as is under the label rule; a section-aware heading needs an owner word first.
+
+## Phase 43 (iteration 401 review notes, not bugs)
+- Built HTML inline route script names the legacy redirect paths (/series/all-india-jee, /jee-main/pyq): redirects only, never shown; a raw source scan for "JEE" will find them.
+- Preview ingress rewrites cookies to SameSite=None; Partitioned while delete_cookie uses lax without Partitioned: on the preview a browser may keep a dead partitioned cookie after sign-out / delete; the server session is revoked (auth/me 401). Production check in Phase 91.
+- Delete account checks the PIN before the running-test 409 (a wrong PIN during a test gets 403): order kept.
+
+## Phase 46 notes
+- The old iOS journey walk (tests/ui_ios_journeys.py) still checks JeeLive-era words (AITS / Rapid Fire / High Chance) that NeetLive does not show; only its iPad answer-tap checks are NEET checks (3 / 3 green after T4). Retire or re-word in Phase 91 (walk clean-up).
+- My Tests opens on "In progress" by default; a student who just finished sees 0 there and his paper under Completed (unchanged; owner may prefer Completed first).

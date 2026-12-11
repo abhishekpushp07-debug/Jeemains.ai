@@ -6600,3 +6600,9 @@ input, textarea { color: var(--ink); }
 .import-detail a:not(.btn-primary), .import-hub a:not(.import-recent-item) { color: var(--brand-text); }
 .import-hub [role=tab][data-state=active], .import-detail [role=tab][data-state=active], .competitions-page [role=tab][data-state=active] { background: var(--surface-card); color: var(--brand-text); box-shadow: inset 0 -2px var(--brand-text); }
 [data-sonner-toast] [data-close-button] { color: var(--ink); background: var(--surface-card); border-color: var(--brand-line); }
+
+/* Phase 43: at 340 px the signed-out header actions stay inside the container's right padding */
+@media (max-width: 360px) {
+  header .container.header-inner { gap: 8px; }
+  header .header-actions .public-login-link { padding-left: 4px; padding-right: 4px; }
+}

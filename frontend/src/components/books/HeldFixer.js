@@ -11,7 +11,7 @@ import {plain} from '../master/MasterShared';
 import {toast} from 'sonner';
 import {MCQ_ONLY} from '../../lib/examProfile';
 
-const LETTERS=['A','B','C','D','E'];
+const LETTERS=MCQ_ONLY?['A','B','C','D']:['A','B','C','D','E'];   // NEET UG: (A)–(D) only
 const pagesIn=text=>[...new Set([...text.matchAll(/Page (\d+)/g)].map(m=>Number(m[1])))].slice(0,4);
 const rulesIssue=text=>/rules|count|mechanic|marking|instructions|duration/i.test(text);
 
@@ -89,11 +89,12 @@ function StorageRetry({bookId,onDone}){
 
 export function HeldFixer({bookId,mockId,onClose,onOpenPage,onOpenRules,onSaved}){
  const {user}=useAuth();
- const [data,setData]=useState(null),[error,setError]=useState(''),[reload,setReload]=useState(0);
- useEffect(()=>{api(`/admin/books/${bookId}/mocks/${mockId}/problems`).then(d=>{setData(d);setError('');}).catch(e=>setError(e.message));},[bookId,mockId,reload]);
+ const [data,setData]=useState(null),[error,setError]=useState(''),[reload,setReload]=useState(0),[every,setEvery]=useState(false);
+ useEffect(()=>{api(`/admin/books/${bookId}/mocks/${mockId}/problems${every?'?all=true':''}`).then(d=>{setData(d);setError('');}).catch(e=>setError(e.message));},[bookId,mockId,reload,every]);
  // The mock is rechecked in the background; a big book takes a little longer, so the list is read again twice.
  function saved(){onSaved?.();[4000,11000].forEach(ms=>setTimeout(()=>setReload(n=>n+1),ms));}
  return <section className="held-fixer" data-testid="held-fixer">
+  {user?.role==='owner'&&<div className="button-row"><Button size="sm" variant="outline" onClick={()=>setEvery(v=>!v)} data-testid="held-fixer-every" aria-pressed={every}>{every?'Sirf dikkat wale sawaal':'Sab sawaal dikhao (Picture badlo ke liye)'}</Button></div>}
   <header className="book-section-heading"><div><span className="eyebrow">IS MOCK KO THEEK KARO</span><h2 data-testid="held-fixer-title">{data?.label||(error?'Mock nahi mila':'Khul raha hai…')}</h2><p className="book-note">Har card ek sawaal hai jise engine pakke se nahi padh paya. Box hila kar cut theek karo, ya option khud type karo, phir neeche ke sawaalon ka jawab dekar save karo. Mock apne aap dobara check hota hai. Koi AI nahi lagta.</p><CutSummary cut={data?.cut_summary} testId="held-cut-summary"/></div><div className="book-actions"><Button variant="outline" onClick={()=>setReload(n=>n+1)} data-testid="held-fixer-refresh">Refresh</Button>{onClose&&<Button variant="outline" onClick={onClose} data-testid="held-fixer-close">Band karo</Button>}</div></header>
   <BookError error={error}/>
   {data&&<>

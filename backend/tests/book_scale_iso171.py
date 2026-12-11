@@ -89,7 +89,8 @@ async def g_size(own):
                                                    'section_id': 'jee-main:mocks'}   # today an upload names its exam and mock type
     r = await own.post('/api/admin/books', json={**base, 'size': 100 * 1024 * 1024})
     check('exactly 100 MiB accepted (200)', r.status_code == 200, (r.status_code, r.text[:200]))
-    if r.status_code == 200: check('100 MiB book exposes 200 expected parts via chunk_size', math.ceil(100 * 1024 * 1024 / r.json()['chunk_size']) == 200, r.json().get('chunk_size'))
+    # Phase 33: a new book goes up in 6 MB parts (was 512 KB → 200 parts): 100 MiB → 17 parts.
+    if r.status_code == 200: check('100 MiB book exposes 17 expected 6 MB parts via chunk_size', math.ceil(100 * 1024 * 1024 / r.json()['chunk_size']) == 17, r.json().get('chunk_size'))
     r = await own.post('/api/admin/books', json={**base, 'sha256': hashlib.sha256(b'y').hexdigest(), 'size': 100 * 1024 * 1024 + 1})
     check('100 MiB + 1 rejected 422', r.status_code == 422, (r.status_code, r.text[:200]))
     r = await own.post('/api/admin/books', json={**base, 'sha256': hashlib.sha256(b'z').hexdigest(), 'size': 60 * 1024 * 1024})

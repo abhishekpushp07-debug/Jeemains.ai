@@ -7,6 +7,7 @@ from .book_models import BookMock, MockRules
 from .book_store import identity, normalized, save_mock, pages_for, mocks_for, fence, renew, digest, principal
 from .book_reader import infer_rules, extra_subjects
 from .book_pdf import inspect_many
+from .book_cutter import CUT_VERSION
 from .book_cuts import cut_mock, cut_summary, SECONDS, SHOWN, slot
 from .book_replace import swap_in
 from .png_small import shrink_many
@@ -14,9 +15,10 @@ from .step_guard import beat
 from .content import valid_rules, question_issues, publish_validated
 from .exam_profile import mcq_only, MCQ_ONLY_REASON, key_reason
 from . import syllabus as SY
+DEFAULT_NOTE='Default time and marks'   # rules from the mock type, not the PDF (the chapter rates apply only to these)
 from .chapter_reader import book_subjects, match_subject, syllabus_subject, resolve_subject, bookmark_title
 from .picture_proof import checked, unproven, remember
-from tejas_storage import put_object, configured
+from tejas_storage import put_object, configured, inner
 from tejas_core import without_source, printed_address
 from .chapter_name import own_chapters
 
@@ -169,8 +171,8 @@ async def rebuild(book, token, source=None):
                 d=defaults;nums=[k[2] for k in question_groups]
                 mock.rules=MockRules.model_validate({'exam':'Custom','minutes':d['minutes'],'expected_questions':len(question_groups),'correct':d['correct'],'wrong':d['wrong'],
                     'mechanic':'all_compulsory','numbering':'per_section' if len(set(nums))<len(nums) else 'continuous','first_number':max(1,min(nums)),
-                    'solution_policy':'mixed','source_pages':[relevant[0][0].number],'note':'Default time and marks of this mock type; the PDF prints none.'}).model_dump()
-        if mock.rules and mock.rules.get('note','').startswith('Default time and marks') and question_groups:
+                    'solution_policy':'mixed','source_pages':[relevant[0][0].number],'note':DEFAULT_NOTE+' of this mock type; the PDF prints none.'}).model_dump()
+        if mock.rules and mock.rules.get('note','').startswith(DEFAULT_NOTE) and question_groups:
             nums=[k[2] for k in question_groups]
             mock.rules.update(expected_questions=len(nums),numbering='per_section' if len(set(nums))<len(nums) else 'continuous',first_number=max(1,min(nums)))
         # Asked only when the paper has questions and neither the PDF nor its mock type gives the time and marks.
@@ -222,6 +224,11 @@ async def rebuild(book, token, source=None):
             typed={x:t for _,r in entries for x,t in r.option_texts.items() if x in labels_for_options and t}
             kind=first.response_type if first.response_type!='unresolved' or len(labels_for_options)<2 else 'mcq'
             neet=mcq_only(rules.get('exam'))
+            # NEET prints options (1)–(4): they are A–D (Phase 26 MCQ rule); the printed labels stay for the cutter.
+            digits=neet and labels_for_options==['1','2','3','4']
+            if digits:
+                letter=dict(zip('1234','ABCD'));labels_for_options=list('ABCD');typed={letter[x]:t for x,t in typed.items()};answer=letter.get(answer,answer)
+                if kind=='integer' and answer in labels_for_options:kind='mcq'
             if neet and kind=='unresolved' and re.fullmatch(r'[+-]?\d+(?:\.\d+)?',answer):kind='integer'   # no options and a number for its key: a numerical row
             if kind=='unresolved':issues.append(f'{first.subject} Q{first.number}: response type is unresolved.')
             if neet and kind=='integer':issues.append(f'{first.subject} Q{first.number}: {MCQ_ONLY_REASON}')
@@ -239,7 +246,7 @@ async def rebuild(book, token, source=None):
             qid=identity(mock.id,mock.generation,*key)
             targets[qid]=[(p.number,r.rect,bool(r.option_labels)) for p,r in shared+entries]
             questions.append({'id':qid,'number':position,'original_number':first.number,'subject':first.subject,'section':first.section or first.subject,
-                'type':kind,'answer':answer,'options':{x:'Original option '+x for x in labels_for_options},**({'typed_options':typed} if typed and kind=='mcq' else {}),
+                'type':kind,'answer':answer,'options':{x:'Original option '+x for x in labels_for_options},**({'printed_labels':list('1234')} if digits else {}),**({'typed_options':typed} if typed and kind=='mcq' else {}),
                 'text':'\n'.join(r.text for _,r in entries) or f'Original question {first.number}; image transcription unavailable.',
                 'solution_kind':'supplied_worked' if solutions else 'answer_key_only',
                 'solution':'Original book worked solution.' if solutions else f'Supplied answer key: {answer}. This book does not contain a worked solution.',
@@ -253,6 +260,7 @@ async def rebuild(book, token, source=None):
             if not await cut_mock(book,mock,questions,targets,source,deadline,lambda:renew(book,token)):
                 cutting=True;continue
             issues.extend(f"{q['subject']} Q{q['original_number']}: options saaf nahi kate. {q['cut']['reason']}" for q in questions if q['cut']['status']=='held')
+            book.payload['cutter_version']=CUT_VERSION   # the cutter that cut this book's latest mocks (a later re-cut moves it)
         # Holds placed at publication time must survive the next rebuild; only an owner action clears them.
         if mock.missed_release and not mock.release_override:issues.append('Missed scheduled release. Choose a new release decision; it will not launch late automatically.')
         if mock.publish_hold:issues.append(mock.publish_hold)
@@ -273,6 +281,11 @@ async def rebuild(book, token, source=None):
                 hit=SY.resolve(mock.chapter['title'],mock.chapter['subject'])
                 if hit:mock.chapter.update(title=hit['name'],number=hit['number'],syllabus=hit['key'])
                 else:issues.append(SY.held_reason(mock.chapter['title'],mock.chapter['subject']))
+                # Phase 28 / 36: a chapter without a printed time takes the rates a question (P 1.4 / C 1.0 / B 0.8 / Z 0.8), not the type's flat 60
+                if hit and mock.rules and mock.rules.get('note','').startswith(DEFAULT_NOTE):
+                    from .chapter_time import chapter_minutes
+                    from .choice import rates
+                    mock.rules['minutes']=chapter_minutes(hit['subject'],len(questions),await rates()) or mock.rules['minutes']
         mock.pages={role:sorted({p.number for p,r in relevant if r.role==role}) for role in ('question','key','solution','instructions')}
         mock.questions=questions;mock.issues=list(dict.fromkeys(issues))[:500]
         mock.cut_summary=cut_summary(questions,set(mock.confirmed)) if engine else {}
@@ -307,7 +320,7 @@ async def crop_ref(book,mock,crop,region,role,again=None):
     if redo:again.discard(fid)  # saved once more, once: a picture used twice in the mock is not sent twice
     known=await files.find_one({'id':fid},{'_id':1})
     if redo or not known:
-        path=await run_in_threadpool(put_object,f'jeelive/books/{book.id}/crops/{fid}.png',png,'image/png')
+        path=await run_in_threadpool(put_object,inner(f'books/{book.id}/crops/{fid}.png'),png,'image/png')
         held={'path':path,'sha256':digest(png),'size':len(png)}  # the size is what the picture proof compares with Supabase's own list
         if known:
             await files.update_one({'id':fid},{'$set':held})  # the record says what storage holds now

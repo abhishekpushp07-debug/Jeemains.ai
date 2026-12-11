@@ -63,3 +63,4 @@ Per-item switches (paths with an id) have no item in the preview DB yet, so none
 | CEO API / signups | Off: CEO_DASHBOARD_KEY / WEBSITE_CEO_TOKEN empty → 503 | Off | backend/.env | owner |
 | Student automatic AI solving | Off: `AI_SOLVING_PAUSED = True` (tejas/mock_solutions.py:34) → 410 / 409 | Off | code constant | code change only |
 | Picture pilot phones | unset → code default `*` (every student, as JeeLive) | `*` | backend env | owner |
+| Chapter-wise Tests (NEET UG) | Off: site.json off_at_start ['chapters'] hides neet-ug:chapters once (Phase 36); its tests hidden everywhere while Off | Off | site.json + Master section Show / Hide | owner |

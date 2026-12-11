@@ -232,13 +232,13 @@ async def save_picture(book, mock, png, key, target):
         fid, row = identity(book.id, mock.id, key, target, digest(png), 'replace', now()), None
     if not row:
         try:
-            path = await run_in_threadpool(store.put_object, f'jeelive/books/{book.id}/crops/{fid}.png', png, 'image/png')
+            path = await run_in_threadpool(store.put_object, store.inner(f'books/{book.id}/crops/{fid}.png'), png, 'image/png')
         except store.StorageError:
             raise HTTPException(503, 'Storage ne nayi picture abhi nahi li. Thodi der baad "Replace karo" dobara dabao. Kuch nahi badla.') from None
         try:
             await files.update_one({'id': fid}, {'$setOnInsert': {'id': fid, 'set_id': mock.set_id or identity(mock.id, mock.generation), 'path': path,
                 'sha256': digest(png), 'size': len(png), 'kind': 'rendered_png', 'source_sha256': book.payload['sha256'], 'book_import_id': book.id,
-                'source_mask': {'state': 'none', 'at': now(), 'reason': 'owner replacement'}, 'replacement': True, 'created_at': now()}}, upsert=True)
+                'source_mask': {'state': 'none', 'at': now(), 'reason': 'owner replacement'}, 'replacement': True, 'mock_id': mock.id, 'slot': key, 'target': target, 'created_at': now()}}, upsert=True)
         except DuplicateKeyError:
             pass
     return fid
@@ -258,6 +258,32 @@ async def only_here(fid, q):
             uses = max(uses, n)
     if uses > 1:
         raise HTTPException(409, 'Yeh picture is sawaal me ek se zyada jagah lagi hai, isliye seedha nahi badli. Kuch nahi badla.')
+
+
+async def not_elsewhere(sha, q, mock, key):
+    """Phase 38: a picture byte for byte the same as one another question already uses is refused, so one switch never changes two questions."""
+    from .exam_site import SITE
+    if not SITE['unique_pictures']:
+        return
+    rows = await files.find({'sha256': sha}, {'_id': 0, 'id': 1, 'mock_id': 1, 'slot': 1, 'target': 1}).to_list(200)
+    ids = [f['id'] for f in rows]
+    if not ids:
+        return
+    for f in rows:   # a Draft replacement still in use in another question's slot
+        if f.get('mock_id') and (f['mock_id'], f.get('slot')) != (mock.id, key):
+            m = await db.tejas_book_mocks.find_one({'_id': f['mock_id']}, {'_id': 0, 'label': 1, f"replaced.{f.get('slot')}": 1, 'questions.coverage_key': 1, 'questions.number': 1})
+            if m and ((m.get('replaced') or {}).get(f.get('slot')) or {}).get(f.get('target'), {}).get('file_id') == f['id']:
+                n = next((x.get('number') for x in m.get('questions', []) if slot(x.get('coverage_key')) == f.get('slot')), '?')
+                raise HTTPException(409, f'Bilkul yahi picture "{(m.get("label") or "")[:80]}" ke Q{n} me pehle se lagi hai. Ek hi picture do sawaalon me nahi lagti; doosri picture chuno. Kuch nahi badla.')
+    own = {q['id'], q.get('source_question_id')} - {None}
+    match = {'$or': [{f'questions.{k}.file_id': {'$in': ids}} for k in ('q_refs', 's_refs', 'c_refs')]}
+    for coll in (sets, db.tejas_book_mocks):
+        async for s in coll.find(match, {'_id': 0, 'title': 1, 'label': 1, **{f'questions.{k}': 1 for k in ('id', 'number', 'original_number', 'source_question_id', 'q_refs', 's_refs', 'c_refs')}}):
+            for x in s.get('questions', []):
+                if own & {x.get('id'), x.get('source_question_id')}:
+                    continue
+                if any(r.get('file_id') in ids for k in ('q_refs', 's_refs', 'c_refs') for r in x.get(k, [])):
+                    raise HTTPException(409, f'Bilkul yahi picture "{(s.get("title") or s.get("label") or "")[:80]}" ke Q{x.get("number") or x.get("original_number") or "?"} me pehle se lagi hai. Ek hi picture do sawaalon me nahi lagti; doosri picture chuno. Kuch nahi badla.')
 
 
 async def switch_live(book, mock, q, target, png, u, machine=None):
@@ -356,7 +382,7 @@ async def source_complete(id: str, mid: str, sid: str, u=Depends(owner)):
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
         try:
-            ref = await run_in_threadpool(store.put_object, f'jeelive/books/{id}/replace-sources/{sid}.pdf', path.read_bytes(), 'application/pdf')
+            ref = await run_in_threadpool(store.put_object, store.inner(f'books/{id}/replace-sources/{sid}.pdf'), path.read_bytes(), 'application/pdf')
         except store.StorageError:
             raise HTTPException(503, 'Storage abhi file nahi le raha. Thodi der baad wahi file dobara chuno; bheje hue hisse rakhe gaye hain.') from None
         await sources.update_one({'_id': sid}, {'$set': {'state': 'ready', 'pages': info['pages'], 'kind': 'pdf' if raw.startswith(b'%PDF-') else 'image', 'path': ref}})
@@ -403,6 +429,7 @@ async def replace(id: str, mid: str, body: ReplacePicture, u=Depends(owner)):
         mock, q = await mock_question(id, mid, body.question_id)
         if mock.revision != body.revision or frozen(mock) != live:
             raise HTTPException(409, 'Yeh mock abhi dobara check hua. Refresh karke dobara karo.')
+        await not_elsewhere(digest(png), q, mock, slot(q['coverage_key']))
         fid = await save_picture(book, mock, png, slot(q['coverage_key']), body.target)
         old = (mock.replaced.get(slot(q['coverage_key'])) or {}).get(body.target) or {}
         entry = {'file_id': fid, 'width': w, 'height': h, 'by': u['id'], 'at': now(), 'source': src['filename'][:120], 'page': body.page,

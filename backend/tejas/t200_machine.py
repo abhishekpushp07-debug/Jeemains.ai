@@ -73,24 +73,30 @@ def verdict(it, cut, page):
 
 def machine_cuts(raw, items, progress=None):
     """{qid: '' (both cuts agree) or why} for every item the Score 200 reader found its boxes for."""
+    from . import pdf_seal   # Phase 39 S1 (L4): page sizes and the verdicts come from the sealed worker; this process never opens the PDF
     rows = [it for it in items.values() if it.get('blocks') and it.get('page')]
     out = {}
     with tempfile.TemporaryDirectory(prefix='t200-machine-') as tmp:
         path = os.path.join(tmp, 'source.pdf')
         with open(path, 'wb') as f:
             f.write(raw)
-        doc = fitz.open(path)
-        try:
-            for k in range(0, len(rows), BATCH):
-                group = rows[k:k + BATCH]
-                try:
-                    got = run(path, [_request(doc[it['page'] - 1], it) for it in group])
-                except ValueError as e:
-                    got = [{'error': str(e)}] * len(group)
-                for it, r in zip(group, got):
-                    out[it['id']] = f"machine ne nahi kaata ({r['error'][:100]})" if r.get('error') else verdict(it, r.get('cut'), doc[it['page'] - 1])
-                if progress:
-                    progress('original machine cut', k + len(group), len(rows))
-        finally:
-            doc.close()
+        sizes = pdf_seal.call(raw, 'page_sizes', pages=sorted({it['page'] for it in rows})) if rows else {}
+        for k in range(0, len(rows), BATCH):
+            group = rows[k:k + BATCH]
+            try:
+                got = run(path, [_request(_Size(*sizes[str(it['page'])]), it) for it in group])
+            except ValueError as e:
+                got = [{'error': str(e)}] * len(group)
+            ask = [(it, r.get('cut')) for it, r in zip(group, got) if not r.get('error')]
+            said = iter(pdf_seal.call(raw, 'verdicts', rows=ask) if ask else [])
+            for it, r in zip(group, got):
+                out[it['id']] = f"machine ne nahi kaata ({r['error'][:100]})" if r.get('error') else next(said)
+            if progress:
+                progress('original machine cut', k + len(group), len(rows))
     return out
+
+
+class _Size:
+    """Just a page's size, for _request (the page itself stays in the sealed worker)."""
+    def __init__(self, w, h):
+        self.rect = type('R', (), {'width': w, 'height': h})()

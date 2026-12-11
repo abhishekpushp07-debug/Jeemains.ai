@@ -51,7 +51,15 @@ import { MissionPopup } from '../components/mission/MissionPopup';
 import { isMissionDue, clearMissionDue } from '../components/mission/gate';
 import { ResultSparkle } from '../components/results/ResultSparkle';
 import '../choice.css';
-import {PROFILE} from '../lib/examProfile';
+import {PROFILE,PCT_WORDS} from '../lib/examProfile';
+// Phase 54: one plain helper line under the key note (which version the score shown uses)
+const versionHelp = (versions, shown) => {
+  const latest = versions.reduce((m, g) => ((g.key_version || 0) > (m.key_version || 0) ? g : m), versions[0]);
+  if (shown === 'original') return 'This is your original score, as submitted. The latest answer key is one tap away.';
+  if (shown === 'latest' || shown === latest.id) return 'The score shown uses the latest answer key. “Original score” is one tap away.';
+  return 'The score shown uses an earlier answer key version. “Original score” is one tap away.';
+};
+
 export default function Results() {
   const { id } = useParams();
   return <ResultsView key={id} />;
@@ -77,12 +85,13 @@ function ResultsView() {
   }
   function changeScoreVersion(version) {
     const next = new URLSearchParams(params);
-    if (version === 'original') next.delete('score_version'); else next.set('score_version', version);
+    next.set('score_version', version);   // Phase 46 T1: no version in the address = the latest key; "Original score" is asked by name
     setParams(next, {state:location.state});
   }
-  const scoreVersion = params.get("score_version") || "original";
+  const asked = params.get("score_version") || "latest";
   const nav = useNavigate();
   const [r, setR] = useState(null);
+  const scoreVersion = asked === 'latest' ? (r?.score_version || 'latest') : asked;
   const [error, setError] = useState("");
   const filter = ['all','marked','bonus-section','incorrect','skipped','correct','dropped','bonus','careless','overtime','confused','solution-seen'].includes(params.get('filter')) ? params.get('filter') : 'all';
   function setFilter(value) {
@@ -137,7 +146,7 @@ function ResultsView() {
     }
   }, [id, view, activeQuestion, resultAttemptId, recordSolution]);
   async function refreshAnalytics(threshold = confidenceThreshold) {
-    const result=await api('/attempts/'+id+'/results?score_version='+encodeURIComponent(scoreVersion)+'&confidence_threshold='+threshold);
+    const result=await api('/attempts/'+id+'/results?score_version='+encodeURIComponent(asked)+'&confidence_threshold='+threshold);
     if(result.analytics) { setR(result); setConfidenceThreshold(threshold); }
     return result;
   }
@@ -164,7 +173,7 @@ function ResultsView() {
     setR(null); setPending(null); setError('');
     const load = async () => {
       try {
-        const result = await api('/attempts/' + id + '/results?score_version=' + encodeURIComponent(scoreVersion), { signal: controller.signal });
+        const result = await api('/attempts/' + id + '/results?score_version=' + encodeURIComponent(asked), { signal: controller.signal });
         if (controller.signal.aborted) return;
         if (result.status === 'deleted') setPending(result);
         else if (result.status === 'embargoed') {
@@ -181,7 +190,7 @@ function ResultsView() {
     };
     load();
     return () => { controller.abort(); clearTimeout(timer); };
-  }, [id, scoreVersion, refresh]);
+  }, [id, asked, refresh]);
   async function retry() {
     setBusy(true);
     try {
@@ -273,10 +282,8 @@ function ResultsView() {
       {r.grade_versions?.length > 0 && (
         <section className="grade-history">
           <h3>A reviewed scoring correction is available.</h3>
-          <p>
-            {r.change_note} Your original result and report remain unchanged.
-            Select a version explicitly.
-          </p>
+          {r.grade_versions.find(g=>g.score_changed)&&<p className="key-change-note" data-testid="key-change-note">{r.grade_versions.find(g=>g.score_changed).note}</p>}
+          <p data-testid="score-version-help">{versionHelp(r.grade_versions, scoreVersion)}</p>
           <div className="button-row">
             <button
               className="btn btn-secondary score-version-button"
@@ -317,8 +324,8 @@ function ResultsView() {
           <span className="score-percentage">
             {s.percentage === null
               ? "Percentage unavailable"
-              : s.percentage + "%"}{" "}
-            · not a percentile
+              : s.percentage < 0 ? "Below zero (negative marks)" : s.percentage + "%"}
+            {PCT_WORDS && " · not a percentile"}
           </span>
           <p>
             +{r.rules.correct} correct · {r.rules.wrong} wrong · 0 skipped

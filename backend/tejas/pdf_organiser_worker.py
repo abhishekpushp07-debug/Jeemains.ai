@@ -24,7 +24,7 @@ SUBJECT = re.compile(r'^(Physics|Chemistry|Mathematics|Maths|English|Logical Rea
 KEY = re.compile(r'(?:\bAnswer|\bAns\.?|\bCorrect\s+(?:option|answer))\s*(?:is\s*)?[:=\-]?\s*[\[(]?\s*([A-D](?![A-Za-z])|[+\-]?\d+(?![\d.]))\s*[\])]?', re.I)
 
 
-def seal(directory):
+def seal(directory, cpu=35):
     lib = ctypes.CDLL(ctypes.util.find_library('seccomp') or '')
     lib.seccomp_init.argtypes = [ctypes.c_uint32]; lib.seccomp_init.restype = ctypes.c_void_p
     lib.seccomp_rule_add.argtypes = [ctypes.c_void_p,ctypes.c_uint32,ctypes.c_int,ctypes.c_uint]
@@ -32,7 +32,7 @@ def seal(directory):
     lib.seccomp_load.argtypes = [ctypes.c_void_p]; lib.seccomp_release.argtypes = [ctypes.c_void_p]
     if os.geteuid() != 0:
         raise RuntimeError('Required parser isolation unavailable')
-    resource.setrlimit(resource.RLIMIT_CPU,(35,35))
+    resource.setrlimit(resource.RLIMIT_CPU,(cpu,cpu))
     resource.setrlimit(resource.RLIMIT_AS,(1024*1024*1024,1024*1024*1024))
     resource.setrlimit(resource.RLIMIT_NOFILE,(32,32))
     resource.setrlimit(resource.RLIMIT_FSIZE,(0,0))
@@ -45,7 +45,7 @@ def seal(directory):
     ctx=lib.seccomp_init(0x7fff0000)
     if not ctx:
         raise RuntimeError('Required parser isolation unavailable')
-    denied='open openat openat2 creat mkdir mkdirat unlink unlinkat rename renameat renameat2 link linkat symlink symlinkat socket socketpair connect bind listen accept accept4 sendto recvfrom ptrace execve execveat fork vfork clone clone3 mount umount2 chroot pivot_root unshare setns kill tgkill'.split()
+    denied='open openat openat2 creat mkdir mkdirat unlink unlinkat rename renameat renameat2 link linkat symlink symlinkat socket socketpair connect bind listen accept accept4 sendto recvfrom ptrace execve execveat fork vfork clone clone3 mount umount2 chroot pivot_root unshare setns kill tgkill io_uring_setup io_uring_enter io_uring_register'.split()   # io_uring: denied here, not left to the container's profile
     for name in denied:
         number=lib.seccomp_syscall_resolve_name(name.encode())
         if number >= 0 and lib.seccomp_rule_add(ctx,0x00050000|1,number,0) != 0:

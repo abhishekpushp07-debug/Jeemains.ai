@@ -6,7 +6,7 @@ import fitz
 import numpy as np
 from pymupdf import mupdf
 
-CUT_VERSION = 3
+CUT_VERSION = 4   # 4 (Phase 34): a tall figure touching an option label is held, not given to the option
 SCALE = 2.0      # pixels per PDF point used to look at the ink
 FINE = 4         # where no blank pixel row parts two lines, that strip is looked at this many times closer
 HAIR = .125      # points a mark may reach past a cut line that the closer look shows blank
@@ -756,6 +756,11 @@ def cut_region(page, rect, labels, typed=()):
                         pick -= 1
                     elif above_gap * 2 > below_gap:
                         raise Held(f'{cap(name(row))} ke theek upar ek chhota nishaan chhapa hai; yeh saaf nahi ki woh kis hisse ka hai.')
+            # A tall figure or table that runs into these labels with no blank line before them (printed from the label's own left side)
+            # may belong to the question above as well: never given to the option silently.
+            touch = box_of(mask, x0, under[pick][1], x1, top)
+            if touch and touch[3] >= top - 1 and touch[3] - touch[1] > 1.5 * size and touch[0] <= min(inked[i][2] for i in row):
+                raise Held(f'{cap(name(row))} ke label se ek bada chitra ya table juda hua chhapa hai; yeh saaf nahi ki woh sawaal ka hai ya {name(row)} ka.')
             return (under[pick][0] + under[pick][1]) // 2
 
         def gutter(ya, yb, lefts, rights):

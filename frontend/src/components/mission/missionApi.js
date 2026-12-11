@@ -46,7 +46,7 @@ export function useMissionStats() {
   const [loading, setLoading] = useState(!!uid && !hit);
   const reload = useCallback(() => {
     if (!uid) return;
-    api('/mission/me').then(d => { cache = { uid, data: d }; setStats(d); }).catch(() => {}).finally(() => setLoading(false));
+    api('/mission/me?soft=1').then(d => { const v = d?.off ? null : d; cache = { uid, data: v }; setStats(v); })   // off: no app server, the card stays quiet.catch(() => {}).finally(() => setLoading(false));
   }, [uid]);
   useEffect(() => { reload(); }, [reload]);
   const link = linkOf(stats);

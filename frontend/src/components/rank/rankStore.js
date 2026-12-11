@@ -61,8 +61,9 @@ const dread = () => dream;
 export function reloadDreams(uid = dream.owner) {
   if (!uid) return Promise.resolve();
   if (dream.owner !== uid) { dream = { ...EMPTY, owner: uid }; base = []; }
-  loading = api('/dream').then(d => {
+  loading = api('/dream?soft=1').then(d => {
     if (dream.owner !== uid) return;
+    if (d?.off) { setDream({ loaded: true }); return; }   // no app server on this site: the calm empty state, as on a 503
     base = d.dreams.map(x => x.id);
     setDream({ dreams: d.dreams, mocks: d.mocks, cheered: d.cheered, loaded: true });
   }).catch(() => setDream({ loaded: true })).finally(() => { loading = null; });

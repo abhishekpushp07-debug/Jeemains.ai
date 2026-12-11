@@ -303,6 +303,7 @@ function Shell() {
             <Route path="/guides" element={<GuideIndex />} />
             <Route path="/guides/:slug" element={<GuideArticle />} />
             {Object.entries(OLD_SEO).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
+            {HOME_EXAM !== 'jee-main' && ['/jee-main/*', '/bitsat/*', '/comedk/*'].map(p => <Route key={p} path={p} element={<Navigate to="/neet-ug/free-mock-tests" replace />} />)}
             <Route path="*" element={<NotFound />} />
           </Routes>
           </AppFirstGate>

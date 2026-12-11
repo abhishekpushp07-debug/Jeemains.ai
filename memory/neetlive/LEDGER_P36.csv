@@ -1,0 +1,26 @@
+pocket,name,status,what,proof
+B,Chapter-wise TEST PDF (Botany),done,"tests/chapter_pdf_maker36.py: The Living World; Animal Kingdom printed by mistake (wrong chapter); TEST Imaginary Chapter (unknown)",JRN-292 / JRN-293
+C,Zoology chapters,done,"Animal Kingdom, Structural Organisation in Animals, Biomolecules (also a Chemistry name)",JRN-292
+D,Physics chapters,done,no headings: the owner marks the starts and names the chapters,JRN-292 I
+E,Chemistry chapters,done,'Atomic Structure' matched to the syllabus name 'Structure of Atom' (alias),JRN-292 G
+F,ChapterSplit: split into chapters,done,Botany / Zoology / Chemistry split by headings into 3 tests of 10; keys checked against the maker's truth,chapter_neet_iso36
+G,Rename to the 82-chapter names,done,ChapterSplit offers the 82 names by subject (29 / 21 / 17 / 15); fix flow renames,JRN-292 G / JRN-293 V
+H,Pick subject per chapter,done,only the 4 NEET subjects (422 otherwise); Biomolecules moved to Chemistry (chosen by you) and back,JRN-293 H
+I,Mark starts,done,PUT /api/admin/master/chapters/{id}/starts: 3 chapters × question + key start; reviewer 403,JRN-292 I
+J,Chapter tests under Chapter-wise Tests,done,12 Drafts under NEET UG › Chapter-wise Tests with subjects,J
+K,Chapter minutes from Phase 28,done,"FIX: ChapterSplit tests took the section's flat 60 min; now chapter_minutes(rates): P 14 / C 10 / B 8 / Z 8 for 10 questions (red before: 7 fails)",K
+L,Draft → Live,done,three chapter tests published (test_kind chapter; NEET UG; +4 / −1; minutes kept),L
+M,Chapter-wise switch Off by default,done,"site.json off_at_start ['chapters']: once-migration hides neet-ug:chapters (none Live); a switch-Off section now hides its tests everywhere (hub, list 404, My sets, direct open 404, start 404). MACHINE []",M / JRN-295
+N,Unknown chapter → held,done,held with 'not in the NEET UG syllabus for Botany. Closest: …'; stays held after a save; cannot go Live,JRN-293 N
+O,Isolated suite,done,tests/chapter_neet_iso36.py 57/57 (disposable DB),chapter_neet_iso36
+P,Walk Super Admin chapter split,done,"p36_walk (bridge, TEST DB): owner marks the Physics starts by clicks, names + subject, 3 ready; Botany Animal Kingdom renamed Plant Kingdom → ready, unknown still to fix; 1440 + 390 no sideways",P36 WALK OK
+Q,Walk student chapter list (switch On in TEST),done,"switch Off: no card, address not available; owner eye → On; 390 + 1440 hub card, subjects Physics / Chemistry / Botany / Zoology with counts, Botany list",P36 WALK OK
+R,Chapter test start and submit (TEST),done,player timer 00:08:00; 9 right 1 wrong = 35 / 40 on the API and the result page,JRN-296 R / P36 WALK OK
+S,chapter_books records,done,"tejas_books chapter-wise record per book (destination, pages, chapter_plan for marked starts) + one tejas_book_mocks chapter record each (title, number, subject, syllabus); legacy tejas_chapter_books untouched (see DECISIONS)",S
+T,Organiser worker sealed,done,"chapter_book_organiser_worker: env only PATH / LANG / threads / SITE_EXAMS; seal before parsing; refuses network, socket, .env, /etc, /app, write, spawn; uid 65534",JRN-297 T
+U,Time per split measured,done,memory/neetlive/SPLIT_MEASURE_P36.json (≈0.18 s a page read + cut; marked starts 1.35 s; one fix 0.06 s),U
+V,Fix flow for a wrong chapter,done,Animal Kingdom (in the Botany book) → Plant Kingdom: ready with its syllabus place and 8 min,JRN-293 V
+W,Library for chapter tests,done,status → library: archived and listed in the Library under Chapter-wise Tests; not in the student list,W
+X,Pending: owner's real chapter-wise book,done,PENDING_OWNER.md Phase 36,X
+S1,Picture caching,done,"media pack parts (name = paper content hash + picture number + signature): public max-age 86400 → 31536000, s-maxage = link life (≤ 1 day), immutable; incomplete part no-store; private pack / question picture / links / owner original page: private, no-store. App direct: 2nd load 0 parts from network (disk cache). Preview ingress rewrites every /api answer to no-store (Cloudflare DYNAMIC): preview part first byte 144/70 ms before, 543/80 ms after; browser 2nd load 14/14 from network both (owner production check)",picture_cache_iso36 13/13 (red before 12/13); CACHE_MEASURE_P36.json; P36 WALK
+S2,Speed re-check,done,"median of 5 (bridge): health 0.9 / catalogue 5.7 / start 7.4 / save 4.6 / submit 5.7 / result 8.1 ms; start ≤ Phase 34 (7.6), submit = Phase 34 (5.7): within +5 %, no A/B needed",p36_speed5

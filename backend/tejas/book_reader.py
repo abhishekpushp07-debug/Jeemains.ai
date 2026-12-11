@@ -15,7 +15,7 @@ NUMERIC=re.compile(r'\b(?:numerical|integer[- ]type|integer\s+answers?|numeric(?
 PRINTED=re.compile(r'^\s*(?i:answer|ans\.?|correct\s+(?:option|answer))\s*[:=]\s*[\[(]?\s*([A-D]|[+\-\u2212]?\d{1,20})\b',re.M)
 INTRO_OK=re.compile(r'\b(?:instructions?|duration|time\s*:|marking|bonus\s+section|answer\s+keys?|questions?\s+only)\b',re.I)
 CELL_NUMBER=re.compile(r'\d{1,3}')
-CELL_KEY=re.compile(r'\(?[A-D]\)?|[+\-\u2212]?\d{1,20}')
+CELL_KEY=re.compile(r'\(?[A-D]\)?|\([1-4]\)|[+\-\u2212]?\d{1,20}')   # '(2)': a printed option number (NEET (1)–(4))
 # A printed key needs 'is', ':' or a bracket after the cue, so prose such as 'could then answer a different' is not a key.
 ANSWER_NEAR=re.compile(r'\b(?:[Aa]nswer|ANSWER|Ans\.?|[Cc]orrect[ \t]+(?:option|answer))[ \t]*(?:(?:is[ \t]+|[:=\-][ \t]*)[\[(]?|[\[(])[ \t]*([A-D](?![A-Za-z])|[+\-]?\d+(?![\d.]))')
 # An answer-entry line printed under a numerical question ('Numerical response ____'); it is not a section heading.
@@ -105,9 +105,24 @@ def cell_pair(q, k):
     return (cell_no(q['text']),k['text'].strip().strip('()').replace('\u2212','-').upper(),[q['rect'][0],min(q['rect'][1],k['rect'][1]),k['rect'][2],max(q['rect'][3],k['rect'][3])])
 
 
+JOINED_CELL=re.compile(r'(\d{1,3})(\s*)(\(?[A-D]\)?|\([1-4]\))')
+
+
+def split_cells(body):
+    """A tight key table prints '100' and '(D)' so close that the PDF gives them as one line '100 (D)': two cells again."""
+    out=[]
+    for x in body:
+        m=JOINED_CELL.fullmatch(x['text'].strip())
+        if not m:out.append(x);continue
+        x0,y0,x1,y1=x['rect'];cut=x0+(x1-x0)*len(m[1])/len(x['text'].strip())
+        out+=[{**x,'text':m[1],'rect':[x0,y0,cut,y1]},{**x,'text':m[3],'rect':[cut+(x1-x0)*len(m[2])/len(x['text'].strip()),y0,x1,y1]}]
+    return out
+
+
 def key_cells(body,least=10,ruled=False):
     """Answer-key tables printed as Q | Key cell pairs (a source column may sit between them), read row by row.
     ruled=True also reads ruled tables whose numbers ('12' or 'Q12') sit far from their keys; ruled='only' reads nothing else."""
+    body=split_cells(body)
     number=lambda t:CELL_NUMBER.fullmatch(t) or (ruled and QCELL.fullmatch(t))
     cells=sorted((x for x in body if number(x['text'].strip()) or CELL_KEY.fullmatch(x['text'].strip())),key=lambda x:(x['rect'][1]+x['rect'][3])/2)
     rows=[]
@@ -219,9 +234,12 @@ def read_keys(lines, body, pairs, context):
     else:
         titles=sorted((x['rect'][1],'Mock '+str(int(m[1]))) for x in lines for m in [mock_title(x['text'].strip())] if m)
     regions=[]
+    # A key printed per subject ('Physics' over its own 1–45 table) names the subject of the keys under it.
+    subjects=sorted((x['rect'][1],subject_of(x['text'].strip())) for x in body if subject_of(x['text'].strip()))
     for number,answer,rect in pairs:
         label=next((t[1] for t in reversed(titles) if t[0]<=rect[1]),context.get('mock',''))
-        regions.append(Region(role='key',mock=label,number=number,rect=pad(rect),text=f'{number} {answer}',answer=answer,
+        subject=next((t[1] for t in reversed(subjects) if t[0]<=rect[1]),'')
+        regions.append(Region(role='key',mock=label,subject=subject,number=number,rect=pad(rect),text=f'{number} {answer}',answer=answer,
             response_type='integer' if answer[-1].isdigit() else 'mcq',checked=bool(label)))
     issues=[] if all(r.mock for r in regions) else ['Answer key table has no mock title; map it to its mock.']
     if titles:context['mock']=titles[-1][1]
@@ -312,7 +330,24 @@ def printed_keys(value, role):
     return explicit if explicit and role in ('key','solution') else {m[1].upper() for m in ANSWER_NEAR.finditer(value)}
 
 
+DEVANAGARI=re.compile(r'[\u0900-\u097F]')
+HINDI_PAGE='Hindi page: the English print is the one read, so this page is skipped and never mixed into an English question.'
+
+
+def hindi_share(text):
+    letters=sum(ch.isalpha() for ch in text)
+    return len(DEVANAGARI.findall(text))/letters if letters else 0
+
+
 def read_page(lines, previous, geometry=(), images=()):
+    if lines and hindi_share(' '.join(x['text'] for x in lines if not band(x)))>=.5:
+        # A bilingual book's Hindi page: recognised and skipped with its reason; its numbers never touch the English sequence.
+        return PageMap(classification='other_language',regions=[Region(role='ignore',rect=[.01,.01,.99,.99],text=HINDI_PAGE,checked=True)]),dict(previous)
+    hindi=[x for x in lines if hindi_share(x['text'])>=.5]
+    if hindi:
+        # Hindi lines on an English page are left out of every question; the page is held so the owner checks its pictures.
+        mapped,context=read_page([x for x in lines if x not in hindi],previous,geometry,images)
+        return mapped.model_copy(update={'issues':mapped.issues+[f'{len(hindi)} Hindi line(s) on this English page were left out of the questions; confirm no picture shows them.']}),context
     context=dict(previous); regions=[]; issues=[]
     # A tall page prints its first 'Question N' heading inside the top margin: that heading, and what is printed beside or under it, is the page's body and not a running header.
     high=[x['rect'][1] for x in lines if x['rect'][3]<=TOP+.02 and (anchor_of(x) or solution_head(x) or (0,False))[1]]
@@ -347,7 +382,9 @@ def read_page(lines, previous, geometry=(), images=()):
         pairs=key_cells(body,5,ruled='only') or (key_cells(body,1) if not any(anchor_of(x) for x in body) else [])
         if pairs:return read_keys(lines,body,pairs,context)
     headers,anchors,heads=scan_headers(lines,text,context,issues)
-    page_role=next((v for y,k,v in headers if k=='role' and y<0),context.get('role'))
+    # A section heading printed in the body above every start on the page ('Solutions' over 'Solution 1') names this page's role too.
+    first_start=min([a[0]['rect'][1] for a in anchors]+[h[0]['rect'][1] for h in heads]+[2])
+    page_role=next((v for y,k,v in headers if k=='role' and y<0),None) or next((v for y,k,v in reversed(headers) if k=='role' and 0<=y<first_start),None) or context.get('role')
     if any(k=='mock' and v!=context.get('mock') for _,k,v in headers):page_role='question'
     if heads and page_role=='solution':
         # A 'Solution N' heading starts a solution like 'Question N'; the numbered steps under it are not new solutions.
@@ -484,7 +521,10 @@ def read_page(lines, previous, geometry=(), images=()):
             # Text printed inside an image's box beyond this region means that part of the image is blank margin.
             blank=box in pictures and any(not (top<=x['rect'][1]<end) and min(box[2],x['rect'][2])-max(box[0],x['rect'][0])>.002 and min(box[3],x['rect'][3])-max(box[1],x['rect'][1])>.002 for x in lines)
             if intersects and not inside and not blank:
-                issues.append(f'Q{number}: crop boundary crosses text or a diagram; adjust the region.')
+                # Precise: what was crossed and where, so the owner knows which edge of the hissa to move.
+                what='a picture' if box in pictures else 'a line of text' if tuple(box) in {tuple(x['rect']) for x in body} else 'a diagram or table'
+                edge='bottom' if box[3]>rect[3]+.004 else 'top' if box[1]<rect[1]-.004 else 'side'
+                issues.append(f'Q{number}: crop boundary crosses text or a diagram ({what} at the {edge} edge, {box[1]*100:.0f}–{box[3]*100:.0f}% down the page); adjust the region.')
                 break
         role=local.get('role','question')
         family,ambiguous=option_family(value,region_lines)

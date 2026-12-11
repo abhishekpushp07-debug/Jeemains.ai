@@ -155,15 +155,19 @@ def score(attempt):
         for r in rows:
             name = r.get(category) or "Unlabelled"
             g = groups.setdefault(
-                name, {"count": 0, "correct": 0, "attempted": 0, "score": Fraction(0)}
+                name, {"count": 0, "correct": 0, "attempted": 0, "score": Fraction(0), "maximum": Fraction(0)}
             )
             g["count"] += 1
+            if r["outcome"] != "dropped":   # Phase 46 T2: a dropped question leaves this subject's maximum too (Physics 176 / 180 → 176)
+                g["maximum"] += Fraction(str((r.get("scoring") or rules)["correct"]))
             g["correct"] += int(r["outcome"] == "correct")
             g["attempted"] += int(r["outcome"] in ["correct", "incorrect"])
             g["score"] += Fraction(r["marks_exact"])
         for g in groups.values():
             g["score_exact"] = fraction(g["score"])
             g["score"] = number(g["score"])
+            g["maximum_exact"] = fraction(g["maximum"])
+            g["maximum"] = number(g["maximum"])
         summary[category + "s"] = groups
     if any(r.get("bonus") for r in rows):
         def block(items):

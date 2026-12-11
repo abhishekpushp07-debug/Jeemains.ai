@@ -10,6 +10,7 @@ import {Tabs,TabsList,TabsTrigger} from '../../../components/ui/tabs';
 import {ErrorBox} from '../../../components/Shared';
 import {AdminCrumbs,AdminHeading} from '../../../components/admin/AdminShared';
 import {QuestionForm} from '../../../components/master/QuestionForm';
+import {KeyImport} from '../../../components/master/KeyImport';
 import {STATUS,plural} from '../../../components/master/MasterShared';
 import {toast} from 'sonner';
 
@@ -44,8 +45,8 @@ export default function WriteEditor(){
    action={<Button asChild variant="outline"><Link to={back} data-testid="write-back"><ArrowLeft size={16}/>Back to the list</Link></Button>}/>
   {data.problems.length>0&&<p className="admin-note warn" data-testid="write-problems">{data.problems[0]} It stays a Draft until then.</p>}
   {live&&<p className="admin-note" data-testid="write-live-note">This mock is Live. Each saved change becomes a new version; students who already took it keep their old paper and score.</p>}
-  {owner&&<Tabs value={tab} onValueChange={setTab}><TabsList className="admin-tabs"><TabsTrigger value="one" data-testid="write-tab-one">One question</TabsTrigger><TabsTrigger value="paste" data-testid="write-tab-paste">Paste whole paper</TabsTrigger></TabsList></Tabs>}
-  {tab==='paste'?<PasteBox mock={data} disabled={live} onDone={()=>{setTab('one');setReload(n=>n+1);}}/>:<div className="master-write">
+  {owner&&<Tabs value={tab} onValueChange={setTab}><TabsList className="admin-tabs"><TabsTrigger value="one" data-testid="write-tab-one">One question</TabsTrigger><TabsTrigger value="paste" data-testid="write-tab-paste">Paste whole paper</TabsTrigger><TabsTrigger value="key" data-testid="write-tab-key">Answer key</TabsTrigger></TabsList></Tabs>}
+  {tab==='key'?<KeyImport mock={data} disabled={live} onDone={()=>setReload(n=>n+1)}/>:tab==='paste'?<PasteBox mock={data} disabled={live} onDone={()=>{setTab('one');setReload(n=>n+1);}}/>:<div className="master-write">
    <aside className="master-qlist" data-testid="question-list">
     {owner&&<Button variant={pick==='new'?'default':'outline'} size="sm" onClick={()=>setPick('new')} data-testid="question-new"><Plus size={15}/>New question</Button>}
     {flagged>0&&<small className="master-flag-count" data-testid="question-flag-count">{flagged} to fix</small>}

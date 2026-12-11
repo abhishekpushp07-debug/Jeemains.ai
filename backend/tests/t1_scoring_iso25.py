@@ -130,6 +130,7 @@ async def take(sid, qs, ans):
 async def main():
     check('no customer DB handles', not H.leftover_real_handles(), H.leftover_real_handles())
     H.use_neet()
+    from tejas.exam_site import SITE as _S; _S['released_holds'] = []   # Phase 35 K4: these checks prove the hold while it is ON (the switch puts it back)
     await H.tdbmod.indexes(); await structure.seed()
     engine()
     own, _ = await mkstaff('owner', 't1own25')
@@ -298,7 +299,7 @@ async def main():
             v = await DB.tejas_score_versions.find_one({'attempt_id': aid}, {'_id': 0})
             tot = oracle(new, a)[0]
             dv = await result(c, aid, v['id']) if v else {}
-            do = await result(c, aid)
+            do = await result(c, aid, 'original')   # Phase 46 T1: no version = the latest key; the original is asked by name
             got = ((v or {}).get('ledger') or {}).get('summary', {}).get('score'), (dv.get('summary') or {}).get('score'), (do.get('summary') or {}).get('score')
             OUT['v_' + name] = (got, tot, old)
             if got != (tot, tot, old) or ((v or {}).get('ledger') or {}).get('summary', {}).get('maximum') != 720:

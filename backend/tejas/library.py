@@ -9,7 +9,7 @@ from pymongo.errors import DuplicateKeyError
 from starlette.background import BackgroundTask
 from starlette.concurrency import run_in_threadpool
 from .auth import owner
-from .db import db, sets, attempts, now, audit
+from .db import db, sets, attempts, files, now, audit
 from tejas_storage import get_object
 
 router = APIRouter(prefix='/api', tags=['Library'])
@@ -51,6 +51,12 @@ class RestoreInput(Payload):
 
 class DeleteInput(RestoreInput):
     confirm: Literal['DELETE']
+    group: bool = False   # Phase 38: "Delete all" on a group — only papers that were never Live
+
+
+def ever_live(r, taken=0):
+    """Phase 38: once published (or any student attempt) counts as once-Live; only a never-published, never-attempted Draft is never-Live."""
+    return r.get('status') != 'draft' or bool(r.get('published_at')) or taken > 0
 
 
 UPLOADS = {'book': ('tejas_books', '_id'), 'chapter_book': ('tejas_chapter_books', 'id'), 'import': ('tejas_imports', 'id')}
@@ -106,6 +112,10 @@ async def archive_section(section_id, actor, reason):
 
 
 async def restore_uploads(refs):
+    books = [r.id for r in refs if r.kind == 'book']
+    if books:   # Phase 38: a book upload headed for a one-paper section (NEET 2027) comes back only through the same lock
+        rows = await db.tejas_books.find({'_id': {'$in': books}, 'archived': True}, {'payload.destination': 1}).to_list(500)
+        await one_paper_back([{'id': (b['payload'].get('destination') or {}).get('one_paper_lock') or b['_id'], 'catalog_section_id': (b['payload'].get('destination') or {}).get('section_id')} for b in rows])
     mocks = [r.id for r in refs if r.kind == 'book_mock']
     n = (await db.tejas_book_mocks.update_many({'_id': {'$in': mocks}, 'archived': True}, {'$set': {'archived': False}})).modified_count if mocks else 0
     for kind, (name, key) in UPLOADS.items():
@@ -141,14 +151,32 @@ async def archived_uploads(rows):
     return out
 
 
+async def one_paper_back(rows):
+    """Phase 38: a one-paper section (NEET 2027) takes back only one paper, and only when no other paper holds it (the same lock as create)."""
+    from .attempt_papers import ATTEMPTS, one_paper
+    mine = [r for r in rows if ATTEMPTS.get(r.get('catalog_section_id'), {}).get('one_paper')]
+    secs = [r['catalog_section_id'] for r in mine]
+    if len(secs) != len(set(secs)):
+        raise HTTPException(409, f"{ATTEMPTS[secs[0]]['name']} mein ek hi paper aata hai: ek hi paper wapas laaiye. Kuch restore nahi hua.")
+    taken = []
+    try:
+        for r in mine:
+            await one_paper(r['catalog_section_id'], r['id']); taken.append(r)
+    except HTTPException:
+        for r in taken:   # nothing is restored, so the locks this restore took go back
+            await db.tejas_one_paper.delete_one({'_id': r['catalog_section_id'], 'holder': r['id']})
+        raise
+
+
 async def restore_sets(ids, by='system'):
     """Back where they were; a series paper goes back on its day if that day is still free, otherwise without a day.
     A test that students would see again comes back Off until its pictures are proven in storage: (tests, without a day, {id: proof token})."""
     if not ids:
         return 0, 0, {}
-    rows = await sets.find({'id': {'$in': ids}, 'archived': True}, {'_id': 0, 'id': 1, 'library_series': 1, **{f: 1 for f, _, _ in SOURCES}}).to_list(2000)
+    rows = await sets.find({'id': {'$in': ids}, 'archived': True}, {'_id': 0, 'id': 1, 'library_series': 1, 'catalog_section_id': 1, **{f: 1 for f, _, _ in SOURCES}}).to_list(2000)
     if not rows:
         return 0, 0, {}
+    await one_paper_back(rows)
     dayless = 0
     from .series_admin import dates
     ranges = {c['_id']: set(dates(c)) for c in await db.tejas_series.find({}, {'first_date': 1, 'days': 1}).to_list(200)}
@@ -210,7 +238,7 @@ async def library(u=Depends(owner)):
     for r, (sid, sname, eslug) in zip(rows, await placed(rows)):
         items.append({**test_view(r, t), 'section_id': sid, 'section_name': sname, 'section_kind': kinds.get(sid, 'other'), 'exam_slug': eslug,
                       'exam_name': exam_names.get(eslug, r.get('exam') or ''), 'archived_at': r.get('archived_at'), 'reason': r.get('archived_reason', ''),
-                      'attempts': taken.get(r['id'], 0), 'series_date': (r.get('library_series') or {}).get('series_date')})
+                      'attempts': taken.get(r['id'], 0), 'ever_live': ever_live(r, taken.get(r['id'], 0)), 'series_date': (r.get('library_series') or {}).get('series_date')})
     fresh = await db.tejas_migrations.find_one({'_id': FRESH_ID, 'state': 'done'}, {'_id': 0, 'finished_at': 1, 'counts': 1})
     from .structure import listed, builtin as structure_builtin
     offered = {e['slug'] for e in await exams.find(listed(), {'_id': 0, 'slug': 1}).to_list(500)} | {x['exam_slug'] for x in items}
@@ -260,6 +288,16 @@ async def delete(body: DeleteInput, u=Depends(owner)):
     if not body.ids and not body.uploads:
         raise HTTPException(422, 'Choose what to delete.')
     await check_uploads(body.uploads)
+    if body.group:
+        look = list(body.ids)
+        for x in body.uploads:   # tests reached through an upload count too
+            if x.kind in FIELD:
+                look += await sets.distinct('id', {FIELD[x.kind]: x.id})
+        rows = await sets.find({'id': {'$in': look}}, {'_id': 0, 'id': 1, 'title': 1, 'status': 1, 'published_at': 1}).to_list(2000)
+        used = set(await attempts.distinct('set_id', {'set_id': {'$in': look}, 'mode': {'$ne': 'preview'}}))
+        once = [r for r in rows if ever_live(r, 1 if r['id'] in used else 0)]
+        if once:
+            raise HTTPException(409, f"\"Delete all\" sirf un papers ke liye hai jo kabhi Live nahi hue. {len(once)} paper Live ho chuke hain (jaise \"{once[0].get('title', '')[:80]}\"): unhe ek-ek karke delete kariye. Kuch delete nahi hua.")
     n, gone = await delete_sets(body.ids)
     k = await delete_uploads(body.uploads) + gone
     await audit(u['id'], 'Deleted from Library', ','.join(body.ids[:20] + [r.id for r in body.uploads[:20]]), f'{n} tests, {k} uploads')
@@ -271,10 +309,23 @@ async def delete(body: DeleteInput, u=Depends(owner)):
 async def drop_source(name, key, sid):
     """An upload's records leave the database. The platform file store keeps the original file bytes (it has no delete)."""
     if name == 'tejas_books':
+        row = await db.tejas_books.find_one({'_id': sid}, {'payload': 1})
+        if row:   # Phase 38 S1 / M: its own storage folder (delete_folder: Supabase removed; Emergent has no delete API, recorded), then its file records
+            from .book_delete import leave_emergent
+            await leave_emergent(sid, row.get('payload') or {})
+            await files.delete_many({'book_import_id': sid, 'id': {'$nin': await used_files()}})
         for part in BOOK_PARTS:
             await db[part].delete_many({'book_id': sid})
         await db.tejas_jobs.delete_many({'set_id': sid, 'kind': 'book_step', 'status': {'$ne': 'running'}})
     await db[name].delete_one({key: sid})
+
+
+async def used_files():
+    """File ids any remaining test still points at (a shared picture stays)."""
+    out = set()
+    async for s in sets.find({}, {'_id': 0, 'questions.q_refs.file_id': 1, 'questions.c_refs.file_id': 1, 'questions.s_refs.file_id': 1}):
+        out |= {r.get('file_id') for q in s.get('questions', []) for k in ('q_refs', 'c_refs', 's_refs') for r in q.get(k, [])}
+    return sorted(out - {None})
 
 
 async def delete_sets(ids):

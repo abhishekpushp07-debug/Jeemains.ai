@@ -6,7 +6,7 @@ No coercion of booleans, numbers or unknown fields is permitted.
 import math
 from datetime import date
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 from .timeline_models import Batch as TimeBatch
 
 Text = Annotated[str, Field(max_length=30000)]
@@ -175,12 +175,27 @@ class OwnerPinResetPayload(PinChangePayload):
     expected_pin_version: int = Field(ge=0, le=2**63 - 2)
 
 
+def _site_exam(value):
+    from .structure import form_exams
+    if value not in form_exams():
+        raise ValueError('Use one of this site\'s exams: ' + ', '.join(form_exams()))
+    return value
+
+
+def _home_exam():
+    from .structure import form_exams
+    return form_exams()[0]
+
+
+SiteExam = Annotated[str, Field(max_length=30), AfterValidator(_site_exam)]
+
+
 class LoginPayload(Payload):
     email: EmailStr
     password: str = Field(min_length=8, max_length=64)
     # Explicitly accepted legacy form fields; never role/privilege inputs.
     name: str = Field(default='Reviewer', min_length=1, max_length=80)
-    exam: Literal['JEE Main', 'BITSAT'] = 'JEE Main'
+    exam: SiteExam = Field(default_factory=_home_exam)
     consent: bool = False
 
     @field_validator('password')
@@ -192,7 +207,7 @@ class LoginPayload(Payload):
 
 
 class PreferencePayload(Payload):
-    exam: Literal['JEE Main', 'BITSAT']
+    exam: SiteExam
 
 
 class RulesPayload(Payload):
@@ -216,7 +231,7 @@ class RulesPayload(Payload):
 class SetPayload(Payload):
     expected_revision: int | None = Field(default=None, ge=1)
     title: str = Field(min_length=3, max_length=160)
-    exam: Literal['JEE Main', 'BITSAT'] = 'JEE Main'
+    exam: SiteExam = Field(default_factory=_home_exam)
     year: str = Field(default='', max_length=10)
     source: str = Field(default='', max_length=500)
     attribution: Short = ''
@@ -365,6 +380,18 @@ class RegradePayload(Payload):
     note: str = Field(min_length=8, max_length=2000)
 
 
+class KeyChange(Payload):
+    question_id: str = Field(min_length=1, max_length=120)
+    disposition: Literal['standard', 'bonus_all', 'multiple_accepted', 'dropped']
+    answer: str | None = Field(default=None, max_length=4)
+    accepted_answers: list[str] = Field(default_factory=list, max_length=6)
+
+
+class KeyCorrectionPayload(Payload):
+    changes: list[KeyChange] = Field(min_length=1, max_length=50)
+    note: str = Field(default='', max_length=300)
+
+
 from .import_models import ScheduleInput, LiveInput
 
 from .reviews import ReviewWrite, ProbabilityInput
@@ -387,6 +414,7 @@ from .structure import ExamInput, ExamPatch, SectionInput, SectionPatch, OrderIn
 from .library import ArchiveInput, RestoreInput, DeleteInput
 from .master import StatusInput
 from .written import WrittenInput, WrittenPatch, QuestionInput, PasteInput
+from .key_import import KeyInput, DecideInput
 from .series_admin import SeriesConfig, SeriesAssign, SeriesUnassign, SeriesLive
 from .chapter_split import ChapterNames, Starts
 from .qa_cleanup import TestAccounts
@@ -411,6 +439,7 @@ MODELS = {
     'master.change_status': StatusInput,
     'written.create_written': WrittenInput, 'written.update_written': WrittenPatch,
     'written.save_question': QuestionInput, 'written.paste': PasteInput, 'written.delete_question': EmptyPayload,
+    'key_import.import_key': KeyInput, 'key_import.decide': DecideInput,
     'series_admin.update_config': SeriesConfig, 'series_admin.assign': SeriesAssign, 'series_admin.unassign': SeriesUnassign, 'series_admin.paper_live': SeriesLive,
     'series_admin.fill': EmptyPayload, 'series_admin.clear': EmptyPayload,
     'chapter_split.save_details': ChapterNames, 'chapter_split.save_starts': Starts, 'chapter_split.clear_starts': EmptyPayload,
@@ -445,7 +474,7 @@ MODELS = {
     'attempts.preflight': PreflightPayload, 'attempts.start': StartPayload,
     'attempts.visit_question': VisitPayload, 'answers.save_answer': AnswerPayload,
     'attempts.retry': RetryPayload, 'attempts.report': ReportPayload,
-    'reviewers.update_access': ReviewerPayload, 'corrections.regrade': RegradePayload,
+    'reviewers.update_access': ReviewerPayload, 'corrections.regrade': RegradePayload, 'corrections.save_key_corrections': KeyCorrectionPayload,
 }
 
 

@@ -52,6 +52,7 @@ from tejas import (
     library,
     master,
     written,
+    key_import,
     series_admin,
     chapter_split,
     draft_preview,
@@ -126,8 +127,9 @@ async def lifespan(app):
         import logging
         logging.getLogger('tejas').warning('2027 Jan Attempt time by ratio not applied this start')
     try:
-        from tejas.class_stats import left_out_once
+        from tejas.class_stats import left_out_once, basis_once
         await left_out_once()
+        await basis_once()
     except Exception:  # noqa: BLE001  never stops the server from starting; tried again at the next start
         import logging
         logging.getLogger('tejas').warning('class recount for test accounts not done this start')
@@ -306,7 +308,12 @@ async def ready():
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "service": "jeemains.ai", "version": "1.0.0"}
+    from tejas.exam_site import SITE
+    import tejas_storage
+    want = SITE.get("storage_root")
+    # Phase 35: true/false only — whether STORAGE_ROOT equals this site's own root; never the value (a read-only production probe reads it).
+    return {"status": "ok", "service": SITE["service"], "version": "1.0.0",   # LOCAL name (site.json)
+            **({"storage_root_ok": tejas_storage.STORAGE_ROOT == want} if want else {})}
 
 
 @app.get('/api/openapi.json', include_in_schema=False)
@@ -357,6 +364,7 @@ for module in [
     library,
     master,
     written,
+    key_import,
     series_admin,
     chapter_split,
     draft_preview,

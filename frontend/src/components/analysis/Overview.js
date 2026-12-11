@@ -9,7 +9,7 @@ import {PCT_WORDS} from '../../lib/examProfile';
 
 export const RANK_NOTE = {
   sealed: 'Rank sabka time khatam hone par aayega', preparing: 'Class ka data ban raha hai…', staff: 'Staff attempt par Rank nahi banta',
-  original_only: 'Rank sirf original Score par banta hai', none: 'Is test par Rank nahi banta', ready: 'Rank jald aayega',
+  original_only: 'Rank sirf original Score par banta hai', latest_only: 'Rank naye key wale Score par banta hai', none: 'Is test par Rank nahi banta', ready: 'Rank jald aayega',
 };
 const GO = { overview: 'Overview', performance: 'Performance', potential: 'Score Potential', quality: 'Attempt Quality', time: 'Time', difficulty: 'Difficulty', journey: 'Question Journey', qs: 'Qs by Qs' };
 

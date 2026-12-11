@@ -101,7 +101,8 @@ export default function Player() {
     if (!a || !q || readying) return;
     function shortcut(e) {
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || confirm || bonusConfirm || navOpen || document.querySelector('[role="dialog"]')) return;
-      if (e.target.closest('input, textarea, select, button, a, canvas, [contenteditable="true"], [role="slider"], [role="radio"], [role="tab"]')) return;
+      const held=e.target.closest('input, textarea, select, button, a, canvas, [contenteditable="true"], [role="slider"], [role="radio"], [role="tab"]');
+      if (held && !held.matches('[data-player-nav]')) return;   // Phase 46 T3: right after Previous / Next the letter keys answer (Enter / Space still press the button)
       const key=e.key.toUpperCase();
       if (MCQ_ONLY && /^[0-9]$/.test(key)) return;   // NEET: digit keys do nothing
       if (key==='ARROWRIGHT' || key==='ARROWLEFT') {
@@ -505,6 +506,7 @@ export default function Player() {
               <Button variant="ghost"
                 className="btn btn-secondary"
                 data-testid="player-previous"
+                data-player-nav=""
                 disabled={index === 0}
                 onClick={() => setIndex(index - 1)}
               >
@@ -517,6 +519,7 @@ export default function Player() {
                 <Button variant="ghost"
                   className="btn btn-primary"
                   data-testid="player-next"
+                  data-player-nav=""
                   onClick={() => setIndex(index + 1)}
                 >
                   Next question <ArrowRight size={17} />

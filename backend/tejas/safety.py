@@ -13,7 +13,7 @@ class Capability(str, Enum):
     REGRADE = 'regrade'
 
 
-# No runtime/browser/env opt-out. Change via reviewed code + owning packet evidence.
+# No runtime/browser/env opt-out. Change via reviewed code + owning packet evidence (Phase 35: the site file may release publication / regrade only).
 HELD_CAPABILITIES = frozenset(Capability)
 HOLD_MESSAGE = 'This content operation is temporarily held for safety verification. Existing saved exam answers are unchanged. Contact the operator before retrying.'
 RETRY_SECONDS = '3600'
@@ -21,6 +21,7 @@ JOB_CAPABILITIES = {'extract': Capability.EXTRACTION, 'regrade': Capability.REGR
 ROUTES = (
     ('POST', re.compile(r'^/api/studio/sets/[^/]+/files/?$'), Capability.SOURCE_UPLOAD),
     ('POST', re.compile(r'^/api/studio/sets/[^/]+/publish/?$'), Capability.PUBLICATION),
+    ('POST', re.compile(r'^/api/admin/key-corrections/[^/]+/?$'), Capability.REGRADE),   # Phase 35 K1 picker: same 503 capability_held contract
     ('POST', re.compile(r'^/api/studio/sets/[^/]+/extract/?$'), Capability.EXTRACTION),
     ('POST', re.compile(r'^/api/studio/sets/[^/]+/regrade/?$'), Capability.REGRADE),
     ('GET', re.compile(r'^/api/studio/files/[^/]+/(?:page|text)/[^/]+/?$'), Capability.SOURCE_PARSE),
@@ -28,11 +29,19 @@ ROUTES = (
 )
 
 
+def released():
+    """Phase 35 K4: the holds this site has lifted (MACHINE: none). Read on every call, so editing the site file (and the reload it
+    triggers) puts a hold back at once: scripts/neetlive/content_hold.py on|off."""
+    from .exam_site import released_holds
+    return {c for c in released_holds() if c in ('publication', 'regrade')}
+
+
 def held(capability):
     try:
-        return Capability(capability) in HELD_CAPABILITIES
+        cap = Capability(capability)
     except ValueError:
         return True  # Unknown protected capability is never an allow.
+    return cap in HELD_CAPABILITIES and cap.value not in released()
 
 
 def require_capability(capability):

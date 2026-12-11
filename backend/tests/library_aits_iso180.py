@@ -10,6 +10,10 @@ from book_publishing_iso170 import H, mkstaff, client, build_pdf, q3, upload, co
 from structure_iso173 import mkset, start  # noqa: E402
 from tejas import structure, library, live_series  # noqa: E402
 
+# Phase 38 S3: the series day of the replace tests is 3 days after today (IST), never a fixed date that turns into today.
+from datetime import datetime as _dt, timedelta as _td  # noqa: E402
+DAY = min((_dt.now(live_series.IST) + _td(days=3)).strftime('%Y-%m-%d'), str(live_series.LAST))
+
 SETS = H.TDB.tejas_sets
 BM = H.TDB.tejas_book_mocks
 K3 = [(1, 'B'), (2, 'B'), (3, 'C')]
@@ -356,19 +360,19 @@ async def _aits_tests(own, stu):
     if not ready:
         await H.TDB.tejas_book_mocks.update_many({'book_id': good['id']}, {'$set': {}}); return
     # existing paper on a day for replace tests
-    pid = await mkset('APAPER', exam='JEE Main', series_id=live_series.SERIES_ID, series_date='2026-12-11', test_kind='mock', series_import=True)
-    r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': ready[0]['id'], 'date': '2026-12-11', 'expected_revision': 0, 'kind': 'book_mock'})
+    pid = await mkset('APAPER', exam='JEE Main', series_id=live_series.SERIES_ID, series_date=DAY, test_kind='mock', series_import=True)
+    r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': ready[0]['id'], 'date': DAY, 'expected_revision': 0, 'kind': 'book_mock'})
     check('assign to day with paper refused 409', r.status_code == 409, (r.status_code, r.text[:150]))
     r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': ready[0]['id'], 'date': '2026-11-01', 'expected_revision': 0, 'kind': 'book_mock'})
     check('assign outside series range 422', r.status_code == 422, r.status_code)
-    r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': ready[0]['id'], 'date': '2026-12-11', 'expected_revision': 0, 'kind': 'book_mock', 'replace': True}); await drain()
+    r = await own.post('/api/studio/all-india-jee/assign', json={'set_id': ready[0]['id'], 'date': DAY, 'expected_revision': 0, 'kind': 'book_mock', 'replace': True}); await drain()
     check('assign with replace 200', r.status_code == 200, r.text[:200])
     p = await SETS.find_one({'id': pid}); check('replaced old paper unassigned not deleted', p and not p.get('series_date'), p and p.get('series_date'))
     m = await BM.find_one({'_id': ready[0]['id']}); s = await SETS.find_one({'id': m.get('set_id')}) if m.get('set_id') else None
     print('assigned mock', m.get('state'), m.get('series_date'), m.get('set_id'))
-    check('worker built series set for day with start_at = day 00:01 IST', s and s.get('series_date') == '2026-12-11' and s.get('start_at') == live_series.window('2026-12-11')['opens_at'], s and (s.get('series_date'), s.get('start_at')))
+    check('worker built series set for day with start_at = day 00:01 IST', s and s.get('series_date') == DAY and s.get('start_at') == live_series.window(DAY)['opens_at'], s and (s.get('series_date'), s.get('start_at')))
     if s:
-        sd = env(await stu.get('/api/series/all-india-jee')); sl = next(x for x in sd['slots'] if x['date'] == '2026-12-11')
+        sd = env(await stu.get('/api/series/all-india-jee')); sl = next(x for x in sd['slots'] if x['date'] == DAY)
         check('student cannot see/open the paper before its day', sl['set_id'] is None and not sl['can_start'], sl)
         r = await start(stu, s['id']); check('student start before day refused', r.status_code in (403, 404, 409), r.status_code)
         ids, _ = await nav_ids(stu, 'jee-main', 'mocks'); check('series paper not in jee mocks list', s['id'] not in ids)

@@ -73,6 +73,8 @@ async def main():
     await mkset('A22', exam='NEET UG', test_kind='pyq', master_pyq=True, catalog_section_id='neet-ug:neet-2027', pyq_year=2027, pyq_date='2027-05-02', pyq_shift=0,
                 attempt_origin='nta', live_enabled=True)
     structure._seen['at'] = -1e9
+    check('Phase 36: the Chapter-wise switch starts Off, so its Live chapter test shows nothing: mocks, pyq, neet-2027', await hub(stu) == ['mocks', 'pyq', 'neet-2027'], await hub(stu))
+    await H.TDB.tejas_catalog_sections.update_one({'_id': 'neet-ug:chapters'}, {'$set': {'hidden': False}}); structure._seen['at'] = -1e9   # the owner turns it On
     check('with a Live chapter test and the Live NEET 2027 paper: mocks, chapters, pyq, neet-2027 (series off)', await hub(stu) == ['mocks', 'chapters', 'pyq', 'neet-2027'], await hub(stu))
     d = (await stu.get('/api/catalog/exams/neet-ug')).json()
     check('the NEET 2027 paper section: a list with one paper', [(x['slug'], x.get('live_count'), x['layout']) for x in d['sections'] if x['slug'] == 'neet-2027'] == [('neet-2027', 1, 'list')], d['sections'])
@@ -98,8 +100,9 @@ async def main():
     r = await own.post('/api/admin/master/types/neet-ug:mocks/written', json={'title': 'TEST Mock 22'})
     check('a mock keeps the title the owner typed', r.status_code == 200 and (await DB.tejas_sets.find_one({'id': r.json().get('id')}) or {}).get('display_title') is None, r.text[:150])
     r = await own.post('/api/admin/master/types/neet-ug:neet-2027/written', json={'title': '2 May 2027 · NTA', 'exam_date': '2027-05-02', 'shift': 1, 'origin': 'nta'})
-    w = await DB.tejas_sets.find_one({'id': r.json().get('id')}) or {}
-    check('NEET 2027 paper written by the owner: its name has no shift ("2 May 2027 · NTA")', r.status_code == 200 and w.get('display_title') == '2 May 2027 · NTA' and w.get('title') == '2 May 2027 · NTA', (r.status_code, r.text[:150], w.get('display_title')))
+    # Phase 37: the NEET 2027 section takes one paper and this suite already has its Live one, so a second is refused with its reason
+    # (the written paper's shift-free name "2 May 2027 · NTA" is proven in pyq_live_iso37)
+    check('NEET 2027 paper: a second paper is refused (409, one paper only)', r.status_code == 409 and 'ek hi paper aata hai' in r.text, (r.status_code, r.text[:150]))
     lib = (await own.get('/api/admin/library')).json()
     check('Library filters offer NEET UG (first)', [x['slug'] for x in lib.get('exams', [])][:1] == ['neet-ug'], lib.get('exams'))
     check('JeeLive default unchanged: no NEET overrides without the site file', exam_site.load('/nonexistent.json')['sections'] == {} and exam_site.load('/nonexistent.json')['pyq_title'] == '')

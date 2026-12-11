@@ -1,0 +1,45 @@
+{
+  "summary": "Iteration 397 - independent Phase 38 test (JRN-307..314 plus S1/S2/S3 follow-ups). Isolated suites, each run on its own through /root/p2/solo.sh with the TEST stub key: replace_neet_iso38 24/24, library_neet_iso38 24/24, one_paper_lock_iso38 8/8 three times in a row (exactly one 200 when creates run at the same time), option_e_neet_iso38 4/4, series_dates_iso187 47/47, master_jee_series_iso181 17/17, library_aits_iso180 125/125. The S3 clock suites were run at 02:08 IST; the traceback in iso180 is its own planned 'QA180 forced failure' check. Bridge run (BRIDGE_BOOKS/LIVE/PYQ): P38 LIBRARY WALK OK (counts, type filter and search, once-Live groups have Delete all switched off with the reason, Restore one, Restore all, group ZIP holds 4 and Sab ZIP holds 6, royal red buttons, confirm stays off until the tick, never-Live group delete, API group delete with a once-Live paper refused, no sideways scroll, no page errors) and P38 WALK OK (Draft Picture badlo at 1440 and 390, Live warning, every player link changes, old link 404 and new link 200, fix form shows A-D only), EXIT 0. New T1 storage unit check t1_storage_scope_iso397: 14/14 (own_folder and delete_folder refuse other kinds, bad ids, the root, '..', '//', another item's folder, and paths outside the root). Preview API pytest: 12 passed, 1 skipped. openapi.json gives 401 signed out and 200 for the owner with 495 paths / 538 operations. Library list and delete need sign-in. A delete phrase that is not exactly 'DELETE' gets 422 (5 variants), an empty choice gets 422, and an unknown id is a no-op 200. The group-409 test was skipped because the only preview Library paper ('Mock 1') is not a TEST item. Preview UI (local Playwright, read-only, never confirmed a delete) at 1440 and 390: page loads, ZIP all button shows, Delete is rgb(176,18,27)=#B0121B, the confirm button is off until the tick, Cancel closes the dialog, Delete all on the once-Live group is off with the library-once-live note, search with no match shows library-no-match, no sideways scroll, no page errors. FOUND 1 bug (one-paper rule bypassed by Library Restore) and 1 design gap (batch delete gets around the Delete all rule).",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/admin/library/restore", "issue": "NEET 2027 one-paper section can end up with 2 papers. Restoring an old paper from the Library while a newer paper holds the section returns 200 'restored 1', and the section then has 2 papers. restore_sets (library.py:150-185) never calls attempt_papers.one_paper / taken_by_paper and never takes the tejas_one_paper lock. Reproduced with tests/one_paper_restore_t1_iso38.py: 4 checks pass, then the PROBE fails with (200, 'papers', 2).", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/admin/library/delete (group:false batch)", "issue": "Design gap: 'Delete all' on a group with a once-Live paper is refused, but ticking the group checkbox (library-select-group-<section>) and pressing 'Chune hue delete karo' (library-delete-selected) sends group:false. That deletes every once-Live paper in one go, so the restriction is easy to get around. Either send group:true from the batch bar when any chosen paper is ever_live, or say clearly that this is by design."},
+      {"endpoint": "tejas_storage.delete_folder", "issue": "Paths that start with the Supabase prefix (SB) are skipped before the inside-the-folder check (`if r.startswith(SB): continue`). Not harmful today because sb_empty only empties `folder`, but those paths are never checked."},
+      {"endpoint": "scripts/neetlive/p38_walk.py live_switch", "issue": "The walk check is weaker than it looks. l1 and l2 are read from /assets/links without ?look=cut, but the player asks with look=cut. After the reload the player still made 1 request to an old (l1) pack URL (asked_old=1) and no response was recorded for it (old_answers=[]). The 'every old link is gone' check passes only because no non-404 answer was seen. The student still gets the right picture, because a failed link falls back to the private pack. Suggest comparing the cut-look links and asserting asked_old==0, or that each old request was answered 404."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Library batch delete", "issue": "Batch delete of a whole group gets around the Delete all once-Live rule (see backend minor)", "affected_selectors": ["library-select-group-<section>", "library-delete-selected"]}
+    ],
+    "design_issues": [
+      {"screen": "Delete dialog", "issues": ["The copy says 'use Download all as ZIP first', but the button is labelled 'Sab ZIP mein download karo'. Use the same words."]},
+      {"screen": "Library guide (1440)", "issues": ["The first bold guide line ('Recycle bin jaisa: jab tak aap Delete na dabayein, kuch nahi jata') renders with almost no space between words in the bridge screenshot library_1440.png."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/t1_storage_scope_iso397.py", "/app/backend/tests/t1_p38_preview_api_iter397.py", "/app/backend/tests/t1_p38_preview_ui_iter397.py", "/app/backend/tests/one_paper_restore_t1_iso38.py", "/app/test_reports/pytest/iter397_preview.xml"],
+  "action_items": [
+    "HIGH: in library.restore_sets / restore, enforce the one-paper rule. For each restored set in a one_paper section (ATTEMPTS[sid].one_paper), call taken_by_paper and take the tejas_one_paper lock with the set id as holder. Refuse with 409 (nothing restored) when another live paper holds it. Then rerun tests/one_paper_restore_t1_iso38.py; it must go green.",
+    "Decide whether the batch 'Chune hue delete karo' over once-Live papers should follow the Delete all rule. If yes, send group:true when the chosen papers fill a whole group, or when more than one is ever_live.",
+    "Optional: tighten the p38_walk live_switch check (use cut-look links, assert asked_old==0 or the old URL answered 404).",
+    "Optional copy: make 'Download all as ZIP' in DeleteDialog match the 'Sab ZIP mein download karo' button."
+  ],
+  "critical_code_review_comments": [
+    "library.restore_sets skips the Phase 37/38 one-paper guard. That guard is only in structure.py (PDF create) and written.py (written create).",
+    "library.delete: the group guard only looks at body.ids. Tests reached through body.uploads (delete_uploads -> delete_sets) are not checked for ever_live. This is fine for the current UI, because group sends uploads:[], but the API would allow group:true with uploads.",
+    "library.used_files scans every set's questions on each book drop. That is fine at today's size but O(all sets).",
+    "delete_sets: there is a small gap between the active-attempt check and delete_many. A start in that gap would be marked set_deleted. Low risk.",
+    "tejas_storage.delete_folder skips checks for paths that start with SB."
+  ],
+  "updated_files": ["/app/backend/tests/t1_storage_scope_iso397.py", "/app/backend/tests/t1_p38_preview_api_iter397.py", "/app/backend/tests/t1_p38_preview_ui_iter397.py"],
+  "success_rate": {"backend": "~99% (all main-agent suites green; 1 of 5 checks fails in the T1 restore probe)", "frontend": "100% of executed checks (bridge walks and preview read-only UI)"},
+  "seed_data_creation": "None on the real preview. The bridge and isolated suites used disposable tejas_isolated_* DBs; the bridge dropped its own. Three tejas_isolated_book170_* DBs (0b9874c1, 8641dd38, 8810d4a4) are still there; I did not confirm they were mine, so I left them. On preview I only made read-only calls plus delete calls that were refused or matched nothing (an all-zero id). TEST_NEET_FIXTURE_MOCK_1 is still published (Live).",
+  "test_credentials": "Owner from backend/.env ADMIN_EMAIL/ADMIN_PASSWORD (preview-owner@neetlive.ai); login works (200). The API uses a {data,error,meta} envelope.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run suites only through /root/p2/solo.sh, one at a time. The preview Library holds only 'Mock 1' (once-Live, not TEST, with 4 attempts): never delete or restore it. To retest the restore fix: tests/one_paper_restore_t1_iso38.py (isolated). The preview UI check is local Playwright: python3 /app/backend/tests/t1_p38_preview_ui_iter397.py (read-only, it only presses Cancel). The bridge takes about 2 minutes here, not 8.",
+  "rca of the issue": "One-paper restore: Phase 38 S2 put the tejas_one_paper lock on the create paths only (structure.py:368-372 book create, written.py:280-282 written create). Library restore (library.py restore_sets) un-archives sets without asking attempt_papers.one_paper. Repro: (1) create NEET 2027 paper A; (2) move A to the Library, so holder_alive(A) is false; (3) after 2 minutes create paper B, which takes the stale lock; (4) restore A, which gives 200 and leaves 2 papers in the section. Fix: in restore, for one-paper sections, refuse with 409 when taken_by_paper finds another live paper, or take the lock with compare-and-set for the restored set id."
+}

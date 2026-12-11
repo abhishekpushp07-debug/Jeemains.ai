@@ -15,10 +15,10 @@ PROCESSING = ('uploading', 'received', 'reading', 'matching', 'paused', 'failed'
 
 async def upload_progress(b):
     """How far a PDF has gone: parts on this server, the original into Supabase, and whether it waits for Supabase."""
-    from .book_store import CHUNK
+    from .book_store import part_size
     p, out = b['payload'], {}
     if b['state'] == 'uploading' and p.get('size'):
-        out['parts'] = {'got': await db.tejas_book_parts.count_documents({'book_id': b['_id']}), 'total': math.ceil(p['size'] / CHUNK)}
+        out['parts'] = {'got': await db.tejas_book_parts.count_documents({'book_id': b['_id']}), 'total': math.ceil(p['size'] / part_size(p))}
     if b['state'] == 'received' and p.get('transfer'):
         out['transfer'] = {'sent': p['transfer'].get('sent', 0), 'size': p['transfer'].get('size') or p.get('size', 0)}
     if p.get('storage_wait'):
@@ -49,13 +49,14 @@ class StatusInput(Payload):
 async def rereading_books(where=None):
     """PDFs being read again (or waiting for it after a reader update). Their old 'to fix' counts are not shown until the new reading is in."""
     from .book_reader import READER_VERSION
+    from .exam_site import SITE
     out = {}
     async for b in db.tejas_books.find({**(where or {}), 'removed': False, 'archived': {'$ne': True}, 'paused': {'$ne': True}, '$or': [
             {'payload.rereading': True, 'state': {'$in': ['received', 'reading', 'matching']}},
-            {'state': {'$in': ['attention_needed', 'ready']}, 'payload.reader_version': {'$ne': READER_VERSION}}]},
+            *([{'state': {'$in': ['attention_needed', 'ready']}, 'payload.reader_version': {'$ne': READER_VERSION}}] if SITE['auto_reread'] else [])]},
             {'state': 1, 'payload.title': 1, 'payload.pages': 1, 'payload.read_pages': 1, 'payload.reader_version': 1}).limit(100):
         p = b['payload']
-        waiting = p.get('reader_version') != READER_VERSION
+        waiting = p.get('reader_version') != READER_VERSION and SITE['auto_reread']
         out[b['_id']] = {'book_id': b['_id'], 'title': p.get('title', ''), 'read_pages': 0 if waiting else p.get('read_pages', 0), 'pages': p.get('pages', 0)}
     return out
 

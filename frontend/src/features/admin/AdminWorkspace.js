@@ -8,6 +8,7 @@ import MasterType from './master/MasterType';
 import WriteEditor from './master/WriteEditor';
 import FixList from './master/FixList';
 import FixMock from './master/FixMock';
+import KeyPicker from './master/KeyPicker';
 import ReportsPage from './master/ReportsPage';
 import ChapterSplit from './master/ChapterSplit';
 import AdminStudents from './AdminStudents';
@@ -59,6 +60,7 @@ export default function AdminWorkspace(){
     <Route path="write/:id" element={<WriteEditor/>}/>
     <Route path="fix" element={<FixList/>}/>
     <Route path="fix/:bookId/:mockId" element={<FixMock/>}/>
+    <Route path="key/:setId" element={<KeyPicker/>}/>
     <Route path="reports" element={<ReportsPage/>}/>
     <Route path="chapters/:id" element={gate(<ChapterSplit/>)}/>
     <Route path="upload" element={gate(<BookRepair/>)}/>

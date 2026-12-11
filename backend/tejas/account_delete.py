@@ -7,6 +7,7 @@ and ranks. Within the 30 days the owner can bring the account back (Super Admin 
 can make a new account and nothing old joins it. The request's record keeps only the dates and the account id, never the number."""
 from datetime import timedelta
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from typing import Literal, Optional
 from pydantic import Field
 from starlette.concurrency import run_in_threadpool
 from .auth import current, forget_student, owner, verify, sessions
@@ -22,8 +23,12 @@ CONTRACTS = {'account_delete.delete_me': ('own_student_account_pin_checked', 'co
              'account_delete.restore': (_OWN, 'control', 'idempotent_audited'), 'account_delete.purge_now': (_OWN, 'control', 'idempotent_audited')}
 
 
+REASONS = ('exam_done', 'not_useful', 'privacy', 'other')   # Phase 43: an optional reason from a fixed list (never free text, so nothing personal is kept)
+
+
 class DeletePayload(Payload):
     pin: str = Field(pattern=r'^[0-9]{4}$')
+    reason: Optional[Literal[REASONS]] = None
 
 
 MODELS = {'account_delete.delete_me': DeletePayload}
@@ -58,7 +63,8 @@ async def delete_me(data: DeletePayload, request: Request, response: Response, u
     if kept:
         await audit(u['id'], 'review_account_delete_kept', u['id'])
     elif done.modified_count:   # a new request, also after a "Wapas lao": the record starts again
-        await asks.update_one({'_id': u['id']}, {'$set': {'requested_at': t, 'purge_after': t + KEEP, 'state': 'waiting'}, '$unset': {'restored_at': '', 'removed_at': ''}}, upsert=True)
+        await asks.update_one({'_id': u['id']}, {'$set': {'requested_at': t, 'purge_after': t + KEEP, 'state': 'waiting', **({'reason': data.reason} if data.reason else {})},
+                                                '$unset': {'restored_at': '', 'removed_at': '', **({} if data.reason else {'reason': ''})}}, upsert=True)
         await audit(u['id'], 'student_account_delete_requested', u['id'])
     for cookie in ('access_token', 'refresh_token'):
         response.delete_cookie(cookie, path='/', secure=True, httponly=True, samesite='lax')

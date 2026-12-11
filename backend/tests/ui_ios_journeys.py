@@ -15,6 +15,8 @@ BASE = [l.split('=', 1)[1].strip() for l in open('/app/frontend/.env') if l.star
 API = 'http://127.0.0.1:' + os.environ.get('BRIDGE_PORT', '8806')
 SS = '/app/.screenshots/ios_journeys'; os.makedirs(SS, exist_ok=True)
 ARENA = 'https://jeelive-mobile.emergent.host/api/arena'
+# Phase 54 C3: on a NEET site the JeeLive-only checks (AITS, Rapid Fire, High Chance) are stripped; the iPad tap checks stay
+NEET = 'NEET' in json.load(open('/app/frontend/src/exam-site.json')).get('profile', {}).get('key', '')
 IOS17 = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
 MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15'
 NOISE = ('/dream', '/mission/me', '/collect/', '/question-tags/')
@@ -74,9 +76,21 @@ async def press(dev, loc, force=False):
 async def tap_answer(page, dev, letter):
     """A real touch (or mouse click) in the middle of the visible answer tile, as a student does (the radio inside is 1 px)."""
     tile = page.get_by_test_id(f'player-option-{letter}').locator('xpath=..')
-    await tile.evaluate("e => e.scrollIntoView({block: 'center'})"); await page.wait_for_timeout(400)
-    b = await tile.bounding_box(); x, y = b['x'] + b['width'] / 2, b['y'] + b['height'] / 2
+    await tile.evaluate("e => e.scrollIntoView({block: 'center'})")
+    # Phase 46 T4 (C4): on this slow engine the tile is still moving 400 ms after the scroll (iPad layout); tap only once its box holds still
+    b, last = None, None
+    for _ in range(40):
+        await page.wait_for_timeout(150)
+        b = await tile.bounding_box()
+        if b and last and all(abs(b[k] - last[k]) < 0.5 for k in ('x', 'y', 'width', 'height')):
+            break
+        last = b
+    x, y = b['x'] + b['width'] / 2, b['y'] + b['height'] / 2
     await (page.touchscreen.tap(x, y) if dev in TOUCH else page.mouse.click(x, y))
+    try:   # the answer is checked when the app says so, not after a fixed sleep
+        await page.wait_for_function(f"() => document.querySelector('[data-testid=player-option-{letter}]')?.checked === true", timeout=20000)
+    except Exception:  # noqa: BLE001  the check that follows reports it
+        pass
 
 
 async def snap(page, name):
@@ -89,7 +103,7 @@ async def no_overflow(page, tag):
 
 
 def clean(dev, tag, bad, errs):
-    real = [b for b in bad if not any(n in b[1] for n in NOISE)]
+    real = [b for b in bad if not any(n in b[1] for n in NOISE) and not (NEET and b[0] == 404 and '/series/all-india-neet' in b[1])]   # this JEE-era bridge seeds no NEET series
     say(f'{dev} {tag}: no page errors, no failing website calls', not errs and not real, (errs, real))
 
 
@@ -105,7 +119,7 @@ async def signed_out(br, dev):
     ctx, page, bad, errs = await open_dev(br, dev, None)
     T = page.get_by_test_id
     try:
-        await visit(page, dev, '/', '[data-testid=landing-play]', 'landing')
+        await visit(page, dev, '/', '[data-testid=public-header-logo]' if NEET else '[data-testid=landing-play]', 'landing')
         await visit(page, dev, '/login', '[data-testid=student-login-phone-input]', 'login')
         ph, pin = T('student-login-phone-input'), T('student-pin-input')
         kp = (await ph.get_attribute('type'), await ph.get_attribute('inputmode'), await pin.get_attribute('type'), await pin.get_attribute('inputmode'))
@@ -114,9 +128,10 @@ async def signed_out(br, dev):
         say(f'{dev} login: typing works in both fields (nothing sent)', await ph.input_value() != '' and await pin.input_value() == '12')
         await snap(page, f'{dev}_login')
         await visit(page, dev, '/signup', '[data-testid=student-confirm-pin-input]', 'sign-up')
-        await visit(page, dev, '/jee-main/free-mock-tests', 'h1', 'free mock tests')
-        await visit(page, dev, '/series/all-india-jee', 'h1', 'AITS')
-        await snap(page, f'{dev}_aits')
+        await visit(page, dev, '/neet-ug/free-mock-tests' if NEET else '/jee-main/free-mock-tests', 'h1', 'free mock tests')
+        if not NEET:
+            await visit(page, dev, '/series/all-india-jee', 'h1', 'AITS')
+            await snap(page, f'{dev}_aits')
         clean(dev, 'signed out', bad, errs)
     finally:
         await ctx.close()
@@ -127,7 +142,8 @@ async def paper(br, dev):
     T = page.get_by_test_id
     try:
         await page.goto(BASE + '/home'); await T('home-greeting').wait_for(timeout=45000)
-        await page.goto(BASE + '/high-chance'); await page.wait_for_timeout(1500)
+        if not NEET:
+            await page.goto(BASE + '/high-chance'); await page.wait_for_timeout(1500)
         sid = await page.evaluate(JS_SET)
         await page.goto(BASE + '/sets/' + sid); await T('set-preflight-start-button').wait_for(timeout=45000)
         await press(dev, T('set-preflight-start-button'))
@@ -146,7 +162,11 @@ async def paper(br, dev):
         if await T('get-ready-begin').count():
             await page.wait_for_function("() => { const b = document.querySelector('[data-testid=get-ready-begin]'); return b && !b.disabled; }", timeout=90000)
             await press(dev, T('get-ready-begin'))
-        await T('player-option-A').wait_for(state='attached', timeout=45000); await page.wait_for_timeout(800)
+        await T('player-option-A').wait_for(state='attached', timeout=45000)
+        try:   # Phase 46 T4: the saved answer arrives with the attempt; wait for it instead of 800 ms
+            await page.wait_for_function("() => document.querySelector('[data-testid=player-option-A]')?.checked === true", timeout=20000)
+        except Exception:  # noqa: BLE001
+            pass
         say(f'{dev} paper: after a reload the answer is still A (saved by the server)', await T('player-option-A').is_checked())
         if dev in PHONES:  # on a phone the navigator (with its submit) is folded: Next to the last question, then its Review & submit
             for _ in range(5):
@@ -162,7 +182,8 @@ async def paper(br, dev):
         score = (await T('results-score-total').inner_text()).strip()
         say(f'{dev} paper: submit -> result with a score', aid in page.url and score != '', (page.url, score))
         rf = T('results-rapid-fire')
-        say(f'{dev} result: "Revise in Rapid Fire" is there', await rf.count() == 1 and await rf.get_attribute('href') == ARENA)
+        if not NEET:
+            say(f'{dev} result: "Revise in Rapid Fire" is there', await rf.count() == 1 and await rf.get_attribute('href') == ARENA)
         if dev in PHONES:
             await no_overflow(page, f'{dev} result')
         await snap(page, f'{dev}_result')

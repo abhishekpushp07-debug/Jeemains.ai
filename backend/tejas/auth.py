@@ -4,6 +4,7 @@ from datetime import datetime, timezone, timedelta
 import bcrypt, jwt
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field, EmailStr, field_validator
+from . import exam_profile as EP
 from starlette.concurrency import run_in_threadpool
 from pymongo.errors import DuplicateKeyError, PyMongoError
 from pymongo import ReturnDocument
@@ -18,7 +19,7 @@ class Credentials(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=64)
     name: str = Field(default="Reviewer", min_length=1, max_length=80)
-    exam: str = "JEE Main"
+    exam: str = Field(default_factory=EP.key)
     consent: bool = False
 
     @field_validator("password")
@@ -381,8 +382,9 @@ async def logout(request: Request, response: Response):
 
 @router.patch("/preferences")
 async def preferences(data: dict, u=Depends(current)):
+    from .structure import form_exams
     exam = data.get("exam")
-    if exam not in ["JEE Main", "BITSAT"]:
+    if exam not in form_exams():
         raise HTTPException(400, "Choose a supported exam.")
     coll = (
         db.tejas_phone_profiles if u.get("access_type") == "unverified_phone" else users
@@ -401,7 +403,7 @@ async def seed_owner():
                     "email": email,
                     "name": "Tejas Owner",
                     "role": "owner",
-                    "exam": "JEE Main",
+                    "exam": EP.key(),
                     "access_type": "staff_password",
                     "password_hash": await run_in_threadpool(
                         hashpw, os.environ["ADMIN_PASSWORD"]
