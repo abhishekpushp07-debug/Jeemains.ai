@@ -46,7 +46,8 @@ def account():
 
 
 def guest(http, played=True):
-    g = http.post("/guest", json={}, headers=WC).json()
+    from _guest_maker import new_guest
+    g = new_guest(http, WC)
     if played:  # what the server itself would have paid for real rounds (sprints.finish / daily / duels)
         def play():
             today, week = ist_day(), ist_week()
@@ -131,3 +132,17 @@ def test_guest_cannot_take_a_guest_and_bad_secret_is_nothing(http):
     uid, h = account()
     assert http.post("/guest/move", json={"secret": "x" * 43}, headers={**h, **WC}).json() == {"moved": False, "why": "unknown"}
     assert http.post("/guest/move", json={"secret": g["secret"]}).status_code == 401  # no grant
+
+
+def test_past_league_weeks_and_freezes_stay_inside_the_rules(http):
+    """Iteration 210: a finished league week is never re-ranked with the guest's play, and streak freezes count inside
+    the coin cap (120 coins each)."""
+    uid, h = account()
+    g = guest(http)
+    db().rf_profiles.update_one({"uid": g["user_id"]}, {"$set": {"coins": 1800, "freezes": 5, "league_weeks.NEET.2026-W01": {"xp": 900, "wins": 3}}})
+    out = http.post("/guest/move", json={"secret": g["secret"]}, headers={**h, **WC}).json()
+    assert out["moved"] is True and out["gives"]["freezes"] == 5 and out["gives"]["coins"] == 2000 - 5 * 120  # 5 freezes + 1,400 coins
+    assert out["gives"]["coins_kept_with_guest"] == 400
+    p = db().rf_profiles.find_one({"uid": uid})
+    assert "2026-W01" not in (p.get("league_weeks") or {}).get("NEET", {})
+    assert p.get("freezes", 0) == 5 and p["coins"] == 100 + 1400

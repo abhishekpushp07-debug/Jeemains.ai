@@ -10,6 +10,8 @@ import uuid
 import pytest
 import requests
 
+from _guest_maker import post_guest
+
 from test_t1_wc_v6p2_cards import BASE_URL, DB, UA, WC, held_now
 
 HELD = held_now()
@@ -31,7 +33,7 @@ def pick_chapter():
 
 
 def guest_with(cards, rounds=2):
-    g = requests.post(BASE_URL + '/api/rf/guest', json={}, headers=UA, timeout=30).json()
+    g = post_guest(BASE_URL, UA).json()
     h = {**WC, 'Authorization': 'Bearer ' + g['token'], 'X-RF-User': g['user_id']}
     now = dt.datetime.now(dt.timezone.utc)
     for k in range(rounds):

@@ -61,6 +61,7 @@ import wc_neet
 import wc_rank
 import wc_control
 import wc_cards
+import wc_factory
 from arena_web import router as arena_web_router
 from branding import router as branding_router
 from cors_config import allowed_origins
@@ -171,6 +172,7 @@ api.include_router(wc_neet.make_router(db))  # Witcircle part 4: the owner appro
 api.include_router(wc_rank.make_router(db))  # Witcircle part 5: NEET Rank's official tables (/api/rank/neet) and their checks
 api.include_router(wc_control.make_router())
 api.include_router(wc_cards.make_router(db, rf_user))  # Witcircle v6 part 2: card reports, holds, fixes, review  # Witcircle part 8: the owner's control room (/api/owner/witcircle)
+api.include_router(wc_factory.make_router(db))  # Witcircle V8 card factory: card pictures (/api/rf/pictures) + the owner's batch and source switches
 app.include_router(api)
 install_access_guard(app, db)
 app.add_middleware(AssetAwareCompression, minimum_size=1024, compresslevel=4)
@@ -214,6 +216,11 @@ async def startup():
     await wc_neet.ensure_indexes(db)
     await wc_cards.ensure_indexes(db)
     await wc_guest_move.ensure_indexes(db)
+    await wc_factory.ensure_indexes(db)
+    try:  # V8 card factory: the released sourced cards (held until the owner approves their batch); never stops a start
+        await wc_factory.apply_sourced(db)
+    except Exception:  # noqa: BLE001
+        logging.getLogger("jeelive").exception("V8 sourced cards did not load")
     for fixes in (wc_cards.FIXES, wc_cards.FIXES_NCERT, wc_cards.FIXES_ART):  # the repair, the third check against NCERT's text, the figure check
         try:  # the held NEET cards' one-time repair, before the warm-up reads any card; trouble here never stops a start
             await wc_cards.apply_fixes(db, fixes)

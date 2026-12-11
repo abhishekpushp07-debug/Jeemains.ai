@@ -5,9 +5,10 @@
     cd /app/backend && python3 tools/wc_bio_check.py --export  (wc_card_fixes_art.json: held figure cards that passed)
 
 Each of three models (Claude, GPT and Gemini) is shown the picture exactly as students see it and asked, on its own and
-without the options, what the highlighted letter points to; then to pick the option. A card passes only if all three
-name the keyed part and pick the key. A held figure card that passes is released (applied at every server start, like
-the repair); a live one that fails is reported here so its letter can be moved before anything ships. Every answer is
+without the options, what the highlighted letter points to; then to pick the option. That is done twice, as a single
+answer from a model can change from one asking to the next. A card passes only if at least five of the six namings are
+the keyed part, all six picks are the key and no answer calls the figure unclear. A held figure card that passes is released, and a live one that fails is held until its letter is
+placed more clearly (both applied at every server start, like the repair). Every answer is
 kept in wc_bio_check. Nothing is deleted and no expiry is added."""
 import asyncio
 import json
@@ -41,7 +42,7 @@ def same(name: str, part: str) -> bool:
     n, p = norm(name), norm(part)
     syn = {"pct": "proximal convoluted tubule", "dct": "distal convoluted tubule", "proximal tubule": "proximal convoluted tubule",
            "distal tubule": "distal convoluted tubule", "bowmans capsule": "bowmans capsule", "glomerular capsule": "bowmans capsule",
-           "henle loop": "loop henle", "loop henle": "loop henle", "pulmonary trunk": "pulmonary artery"}
+           "henle loop": "loop henle", "henles loop": "loop henle", "loop henle": "loop henle", "pulmonary trunk": "pulmonary artery"}
     n, p = syn.get(n, n), syn.get(p, p)
     return n == p or (len(p) > 4 and p in n) or (len(n) > 4 and n in p)
 
@@ -65,13 +66,14 @@ async def check_card(c: dict, spec: dict) -> dict:
     key = F.LETTERS[int(c["answer"])]
     opts = "; ".join(f"{F.LETTERS[i]}. {o}" for i, o in enumerate(c["options"]))
     said = []
-    for model in MODELS:
+    for model in (*MODELS, *MODELS):
         named = await ask(model, NAME_ASK.format(title=spec["title"], target=d["target"]), image)
         picked = await ask(model, PICK_ASK.format(question=c["prompt"], options=opts), image)
         said.append({"model": "/".join(model), "named": named.get("name"), "sure": named.get("sure"), "answer": picked.get("answer"),
                      "clear": picked.get("clear"), "why": picked.get("why"), "name_ok": same(str(named.get("name") or ""), part),
                      "answer_ok": picked.get("answer") == key})
-    ok = c["options"][int(c["answer"])].lower() == part.lower() and all(s["name_ok"] and s["answer_ok"] and s["clear"] is True for s in said)
+    ok = (c["options"][int(c["answer"])].lower() == part.lower() and sum(s["name_ok"] for s in said) >= len(said) - 1
+          and all(s["answer_ok"] and s["clear"] is True for s in said))
     return {"passed": ok, "part": part, "key": key, "said": said}
 
 
@@ -90,16 +92,21 @@ async def run(db):
 
 async def export(db):
     out = []
-    async for d in db.wc_bio_check.find({"passed": True, "held": True}).sort("_id", 1):
+    async for d in db.wc_bio_check.find({"$or": [{"passed": True, "held": True}, {"passed": False, "held": False}]}).sort("_id", 1):
         c = await db.rf_cards.find_one({"id": d["_id"]}, {"_id": 0})
-        if c and F.fingerprint(c) == d["fp"]:
-            out.append({"id": d["_id"], "was": d["fp"], "action": "kept", "set": {},
-                        "why": f"held while its figure was a rough drawing; on the new textbook picture all three models name {d['part']} at {d['target']}",
-                        "checked_by": [s["model"] for s in d["said"]]})
+        if not c or F.fingerprint(c) != d["fp"]:
+            continue
+        right = sum(s["name_ok"] for s in d["said"])
+        if d["passed"]:
+            why = f"held while its figure was a rough drawing; on the new textbook picture three models (asked twice) name {d['part']} at {d['target']}"
+        else:  # a live card whose letter is not yet clear enough on the new picture waits, unchanged, until it is
+            why = f"on the new picture only {right} of {len(d['said'])} namings say {d['part']} at {d['target']}; held until its letter is placed more clearly"
+        out.append({"id": d["_id"], "was": d["fp"], "action": "kept" if d["passed"] else "held", "set": {}, "why": why,
+                    "checked_by": sorted({s["model"] for s in d["said"]})})
     data = {"ref": REF, "made": str(datetime.now(timezone.utc).date()), "editor": "figure check on the new pictures",
-            "checkers": ["/".join(m) for m in MODELS], "counts": {"kept": len(out)}, "cards": out}
+            "checkers": ["/".join(m) for m in MODELS], "counts": {a: sum(1 for x in out if x["action"] == a) for a in ("kept", "held")}, "cards": out}
     (F.ROOT / "wc_card_fixes_art.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
-    print("exported", len(out), "| live cards failing:", await db.wc_bio_check.count_documents({"passed": False, "held": False}))
+    print("exported", data["counts"])
 
 
 async def main():

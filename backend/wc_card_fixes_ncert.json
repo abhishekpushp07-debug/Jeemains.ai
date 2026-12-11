@@ -1,0 +1,205 @@
+{
+ "ref": "ncert-2026-12-12",
+ "made": "2026-12-11",
+ "editor": "anthropic/claude-sonnet-5-5 with NCERT text",
+ "checkers": [
+  "openai/gpt-5.4",
+  "gemini/gemini-3.1-pro-preview"
+ ],
+ "counts": {
+  "fixed": 8,
+  "kept": 1,
+  "retired": 6
+ },
+ "still_held": 12,
+ "cards": [
+  {
+   "id": "1fd6e706-3438-4114-818f-494cb5475aec",
+   "was": "50878191f986cf040f20",
+   "action": "fixed",
+   "set": {
+    "prompt": "Net gain of ATP from complete aerobic oxidation of one glucose molecule, as calculated in NCERT's respiratory balance sheet, is:",
+    "options": [
+     "30 ATP",
+     "24 ATP",
+     "38 ATP",
+     "40 ATP"
+    ],
+    "answer": 2,
+    "explain": "NCERT's respiratory balance sheet gives a theoretical net gain of 38 ATP molecules per glucose molecule in aerobic respiration. Fermentation gives only 2 ATP."
+   },
+   "why": "Key moved from A to C; option C changed from '36–38 ATP' to NCERT's '38 ATP'; explanation aligned. NCERT: \"Hence, there can be a net gain of 38 ATP molecules during aerobic respiration of one molecule of glucose.\"",
+   "checked_by": [
+    "openai/gpt-5.4",
+    "gemini/gemini-3.1-pro-preview"
+   ]
+  },
+  {
+   "id": "314a55fa-f300-4eef-9747-850f9c285522",
+   "was": "856e197042afe82b7019",
+   "action": "fixed",
+   "set": {
+    "prompt": "According to NCERT, the calculated length of the DNA double helix in a typical mammalian (human diploid, 6.6 × 10⁹ bp) cell is approximately:",
+    "explain": "The human diploid cell has 6.6 × 10⁹ bp. Length = 6.6 × 10⁹ × 0.34 × 10⁻⁹ m ≈ 2.2 m, which is far longer than the nucleus (~10⁻⁶ m).",
+    "formula": "6.6 × 10⁹ bp × 0.34 × 10⁻⁹ m/bp ≈ 2.2 m"
+   },
+   "why": "Key B was right; the explanation wrongly called 2.2 m haploid and 6.6 m total, so it was corrected. NCERT: \"Taken the distance between two consecutive base pairs as 0.34 nm (0.34×10–9 m), if the length of DNA double helix in a typical mammalian cell is calculated (simply by multiplying the total number of b\"",
+   "checked_by": [
+    "openai/gpt-5.4",
+    "gemini/gemini-3.1-pro-preview"
+   ]
+  },
+  {
+   "id": "726e3bc2-8f01-48c3-8d7b-3ec615c571f5",
+   "was": "faedd90ea8d1d4ef1dae",
+   "action": "fixed",
+   "set": {
+    "answer": 0,
+    "explain": "NCERT expands GEAC as Genetic Engineering Approval Committee, so 'E' stands for Engineering. It decides on the validity of GM research and the safety of introducing GM organisms."
+   },
+   "why": "Key changed from C to A to match NCERT's expansion of GEAC. NCERT: \"Therefore, the Indian Government has set up organisations such as GEAC (Genetic Engineering Approval Committee), which will make decisions regarding the validity of GM research and the safety of intro\"",
+   "checked_by": [
+    "openai/gpt-5.4",
+    "gemini/gemini-3.1-pro-preview"
+   ]
+  },
+  {
+   "id": "94cdb286-a9ca-4c72-bd60-b56843396512",
+   "was": "9ee51fa35c40e9d35974",
+   "action": "fixed",
+   "set": {
+    "prompt": "The total thickness of the diffusion membrane in the alveolus is:",
+    "options": [
+     "Much less than 1 mm",
+     "About 2 mm",
+     "About 5 mm",
+     "More than 1 cm"
+    ],
+    "explain": "NCERT describes the diffusion membrane as three thin layers: squamous epithelium of alveoli, endothelium of capillaries and the basement substance between them. Its total thickness is much less than a millimetre, so diffusion is easy."
+   },
+   "why": "NCERT gives 'much less than a millimetre', not a micrometre value; options rewritten so only that one is correct and the explanation corrected. NCERT: \"However, its total thickness is much less than a millimetre.\"",
+   "checked_by": [
+    "openai/gpt-5.4",
+    "gemini/gemini-3.1-pro-preview"
+   ]
+  },
+  {
+   "id": "a731b340-40f4-4b39-8da7-1f131e2716ba",
+   "was": "b078a865774b6c23b6c5",
+   "action": "retired",
+   "set": {},
+   "why": "The supplied NCERT passages cover only the frog and say nothing on earthworm hearts, so the count cannot be settled from them.",
+   "checked_by": []
+  },
+  {
+   "id": "b2363d67-1b5a-4c20-96b5-b0260a444a95",
+   "was": "0ff550e287d098ba8553",
+   "action": "fixed",
+   "set": {
+    "prompt": "Which of the following phyla shows organ-system level of organisation?",
+    "answer": 2,
+    "explain": "NCERT says Platyhelminthes show only organ level, while Annelida exhibit organ-system level of body organisation. Coelenterata show tissue level and Porifera cellular level."
+   },
+   "why": "'First' was ambiguous because Aschelminthes (not listed) also has organ-system level, so the question was reworded and the key changed to C (Annelida). NCERT: \"They exhibit organ-system level of body organisation and bilateral symmetry.\"",
+   "checked_by": [
+    "openai/gpt-5.4",
+    "gemini/gemini-3.1-pro-preview"
+   ]
+  },
+  {
+   "id": "d3b7043e-a8f6-493e-9d74-6ecc68695b38",
+   "was": "f0f079829a4dbb4ae304",
+   "action": "fixed",
+   "set": {
+    "prompt": "Number of ATP used for phosphorylation to regenerate RuBP in the Calvin cycle (regeneration step)?",
+    "answer": 2,
+    "explain": "In the regeneration stage, one ATP is used for phosphorylation to form RuBP. The figure of 3 ATP is the total per CO2 fixed: 2 in reduction plus 1 in regeneration."
+   },
+   "why": "Key changed from B to C because NCERT gives 1 ATP for RuBP regeneration, and 3 ATP is the total per CO2; question reworded slightly. NCERT: \"The regeneration steps require one ATP for phosphorylation to form RuBP.\"",
+   "checked_by": [
+    "openai/gpt-5.4",
+    "gemini/gemini-3.1-pro-preview"
+   ]
+  },
+  {
+   "id": "neet-4128457b-6269-4a69-bcbf-5dd05e09a867",
+   "was": "ed08a9f5eeb9bbe525c5",
+   "action": "kept",
+   "set": {},
+   "why": "NCERT says a parallel ray in a concave lens appears to diverge from the first principal focus, so D is correct as written. NCERT: \"(i) A ray emanating from the object parallel to the principal axis of the lens after refraction passes through the second principal focus F¢ (in a convex lens) or appears to diverge (in a concave lens\"",
+   "checked_by": [
+    "openai/gpt-5.4",
+    "gemini/gemini-3.1-pro-preview"
+   ]
+  },
+  {
+   "id": "neet-5905de58-c365-40a2-9b00-5dfa2c3d473c",
+   "was": "fa277b3bfbdc6795df27",
+   "action": "retired",
+   "set": {},
+   "why": "The given passages do not contain the distance-in-nth-second relation, and the marked key was wrong (u = 2 m/s is not among the options), so the card cannot be settled from this NCERT text.",
+   "checked_by": []
+  },
+  {
+   "id": "neet-617a0979-c87b-42ad-9ac0-408a35303094",
+   "was": "fec3201177a9c13580cf",
+   "action": "fixed",
+   "set": {
+    "prompt": "Among the following 3d metals, which has the highest second ionisation enthalpy?",
+    "explain": "NCERT notes unusually high second ionisation enthalpy for Cu because the M⁺ ion has a stable d¹⁰ configuration. Among Fe, Sc, Cu and Zn, Cu therefore has the highest value."
+   },
+   "why": "The stem did not say which ionisation enthalpy; Zn is highest for the first, so the question now asks about the second, where NCERT supports Cu. NCERT: \"The dominant term is the second ionisation enthalpy which shows unusually high values for Cr and Cu where M+ ions have the d5 and d10 configurations respectively.\"",
+   "checked_by": [
+    "openai/gpt-5.4",
+    "gemini/gemini-3.1-pro-preview"
+   ]
+  },
+  {
+   "id": "neet-73a37e6c-a075-4c37-9e88-2e095b387b24",
+   "was": "65aec370e68129b2116d",
+   "action": "fixed",
+   "set": {
+    "prompt": "For sparingly soluble Ag₃PO₄ with molar solubility s, the solubility product Ksp in terms of s is:",
+    "explain": "Ag₃PO₄ ⇌ 3Ag⁺ + PO₄³⁻, so [Ag⁺] = 3s and [PO₄³⁻] = s. Ksp = (3s)³(s) = 27s⁴.",
+    "formula": "Ksp = (3s)³(s) = 27s⁴"
+   },
+   "why": "The stem wrongly gave Ksp = 108s⁴, which contradicted the key; the stem is now a clean question and the key D stays. NCERT: \"K = [Mp+]x[Xq– ]y = (xS)x(yS)y (6.44)\"",
+   "checked_by": [
+    "openai/gpt-5.4",
+    "gemini/gemini-3.1-pro-preview"
+   ]
+  },
+  {
+   "id": "neet-91e5c25d-a5a8-4eed-a047-c168c392f8da",
+   "was": "83e2b751f849e0feaad9",
+   "action": "retired",
+   "set": {},
+   "why": "N₃⁻, CO₂ and O₃ all have 22 electrons, so two options are correct, and the supplied NCERT passages say nothing about isoelectronic species.",
+   "checked_by": []
+  },
+  {
+   "id": "neet-a945e12c-2b8b-449d-a444-42290a123deb",
+   "was": "72e7ce2f4d1dba6f9472",
+   "action": "retired",
+   "set": {},
+   "why": "The NCERT passages give no bond angles for PF₃, PCl₃, PBr₃ or PI₃, so the answer cannot be settled from NCERT; the explanation also argued for PF₃ while the key was PI₃.",
+   "checked_by": []
+  },
+  {
+   "id": "neet-cc823677-9228-4fc9-b689-a7465d491f50",
+   "was": "1d862799f7622e1b9ced",
+   "action": "retired",
+   "set": {},
+   "why": "The key D is wrong chemistry for DMSO, a polar aprotic solvent where F⁻ is the strongest nucleophile, and the NCERT passages give no nucleophilicity order for aprotic solvents.",
+   "checked_by": []
+  },
+  {
+   "id": "neet-ea6e5632-632a-40ba-b0d1-510b2fefa3cd",
+   "was": "5436b299d444e810fe00",
+   "action": "retired",
+   "set": {},
+   "why": "The key B is wrong for polar aprotic solvents, where the order is F⁻ > Cl⁻ > Br⁻ > I⁻. The I⁻ > Br⁻ > Cl⁻ > F⁻ order holds only in protic solvents. NCERT's passages never give a halide nucleophilicity order for aprotic solvents, so no NCERT-based fix is possible and the card is retired.",
+   "checked_by": []
+  }
+ ]
+}

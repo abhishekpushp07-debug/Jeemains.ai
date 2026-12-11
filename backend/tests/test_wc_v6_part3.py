@@ -142,3 +142,30 @@ def test_league_week_per_exam():
     assert leagues.exam_week(split, "NEET", "2026-W50")["xp"] == 40
     assert leagues.exam_week(split, "JEE", "2026-W50")["xp"] == 0  # NEET play never counts in the JEE league
     assert leagues.claim_key("JEE", "2026-W49") == "f:2026-W49" and leagues.claim_key("NEET", "2026-W49") == "f:NEET:2026-W49"
+
+
+
+def test_practice_against_the_bot_is_neet(http, people):
+    """Part 3 pocket 9: a NEET student's practice match against the bot deals NEET cards of the part chosen."""
+    me = {**people[2]["h"], **NEET}
+    d = http.post("/duels", json={"subject": "Botany", "mode": "invite", "name": "TEST bot", "request_id": uuid.uuid4().hex, "exam": "NEET", "count": 30}, headers=me)
+    assert d.status_code == 200, d.text
+    did = d.json()["id"]
+    b = http.post(f"/duels/{did}/bot", headers=me)
+    assert b.status_code == 200, b.text
+    v = b.json()
+    assert v["vs_bot"] is True and len(v["players"]) == 2 and any(p["bot"] for p in v["players"])
+    cards = asyncio.run(_duel_cards(did))
+    assert len(cards) == 30 and {c["exam"] for c in cards} == {"NEET"} and {c["subject"] for c in cards} == {"Biology"}
+    assert all(c["chapter"] in BOTANY for c in cards)
+    http.post(f"/duels/{did}/forfeit", headers=me)  # the player leaves, like a student would; the record stays
+
+
+async def _duel_cards(did):
+    db = AsyncIOMotorClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    d = await db.rf_duels.find_one({"id": did}, {"card_ids": 1})
+    return await db.rf_cards.find({"id": {"$in": d["card_ids"]}}, {"_id": 0, "exam": 1, "subject": 1, "chapter": 1}).to_list(None)
+
+
+import wc_neet  # noqa: E402
+BOTANY = {ch for ch, part in wc_neet.PART.items() if part == "Botany"}

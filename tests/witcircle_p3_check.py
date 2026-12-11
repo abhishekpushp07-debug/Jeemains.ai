@@ -50,6 +50,12 @@ def kept_type(exam, cls):
     return json.dumps(json.dumps(json.dumps({"exam": exam, "cls": cls, "at": int(time.time() * 1000)})))
 
 
+
+def shut(ctx):
+    """Close a context whose routes may still be fetching (Playwright: "Route.fetch: Request context disposed")."""
+    ctx.unroute_all(behavior="ignoreErrors")
+    ctx.close()
+
 def context(browser, w, h, flags, paint=None, exam=None):
     ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, locale="en-IN")
 
@@ -103,7 +109,7 @@ def run(browser, w, h):
     check(f"{w} A: the website's red shield kept", n["shield"] > 0, n)
     page.wait_for_timeout(3000)
     check(f"{w} A: no restart, nothing kept", page.evaluate("localStorage.getItem('wc.paint.v1')") is None)
-    ctx.close()
+    shut(ctx)
 
     # B
     ctx = context(browser, w, h, {"neet": True}, paint="NEET", exam="NEET")
@@ -131,7 +137,7 @@ def run(browser, w, h):
             n = colours(page)
             check(f"{w} B: {name} blue", n["jee"] == 0, n)
             shot(page, f"{name}_neet")
-    ctx.close()
+    shut(ctx)
 
     # C
     ctx = context(browser, w, h, {}, paint="NEET", exam="NEET")
@@ -143,7 +149,7 @@ def run(browser, w, h):
         check(f"{w} C: NEET off: restarted in JEE's crimson", n["jee"] > 0 and n["neet"] == 0, n)
     except Exception as e:  # noqa: BLE001
         check(f"{w} C: NEET off: restarted in JEE's crimson", False, str(e).splitlines()[0][:150])
-    ctx.close()
+    shut(ctx)
 
     # D
     ctx = context(browser, w, h, {"neet": True}, exam="NEET")
@@ -155,7 +161,7 @@ def run(browser, w, h):
         check(f"{w} D: NEET chosen and on: restarted in NEET Blue", n["neet"] > 0 and n["jee"] == 0, n)
     except Exception as e:  # noqa: BLE001
         check(f"{w} D: NEET chosen and on: restarted in NEET Blue", False, str(e).splitlines()[0][:150])
-    ctx.close()
+    shut(ctx)
 
     # E
     ctx = context(browser, w, h, {"neet": True, "safe": True}, paint="NEET", exam="NEET")
@@ -167,7 +173,7 @@ def run(browser, w, h):
         check(f"{w} E: safe mode: back to JEE's crimson", n["jee"] > 0 and n["neet"] == 0, n)
     except Exception as e:  # noqa: BLE001
         check(f"{w} E: safe mode: back to JEE's crimson", False, str(e).splitlines()[0][:150])
-    ctx.close()
+    shut(ctx)
 
 
 def main():

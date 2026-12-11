@@ -60,6 +60,12 @@ def set_open(chapters):
                                        [{"subject": s, "chapter": c, "on": True} for s, c in sorted(keep)] + ["every other chapter closed"], "by": BY, "at": now})
 
 
+
+def shut(ctx):
+    """Close a context whose routes may still be fetching (Playwright: "Route.fetch: Request context disposed")."""
+    ctx.unroute_all(behavior="ignoreErrors")
+    ctx.close()
+
 def context(browser, w, h, neet):
     ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, locale="en-IN")
 
@@ -113,7 +119,7 @@ def phase_one(browser, w, h):
     tid(page, "rf-scope-tabs").wait_for(timeout=20000)
     tabs = page.locator('[data-testid^="rf-scope-tab-"]').evaluate_all("els => els.map(e => e.dataset.testid)")
     check(f"{w} C: JEE tabs as always (PCM, Maths)", "rf-scope-tab-pcm" in tabs and "rf-scope-tab-mathematics" in tabs and "rf-scope-tab-botany" not in tabs, tabs)
-    ctx.close()
+    shut(ctx)
     # A
     ctx = context(browser, w, h, neet=True)
     page = ctx.new_page()
@@ -126,7 +132,7 @@ def phase_one(browser, w, h):
     check(f"{w} A: painted NEET", page.evaluate("localStorage.getItem('wc.paint.v1')") == "NEET")
     tid(page, "rf-neet-soon").scroll_into_view_if_needed()
     shot(page, "lobby_neet_shut")
-    ctx.close()
+    shut(ctx)
 
 
 def phase_two(browser, w, h):
@@ -171,11 +177,19 @@ def phase_two(browser, w, h):
         check(f"{w} B: only Plant Kingdom's cards dealt", bool(cards) and chapters == {"Plant Kingdom"}, chapters or list(reply)[:8])
         head = tid(page, "rf-session-exam").inner_text()
         check(f"{w} B: the round says NEET · Botany · Plant Kingdom (not Biology)", "Botany" in head and "Plant Kingdom" in head and "Biology" not in head, head)
-        held = {c["id"] for c in json.loads(Path("/app/backend/wc_neet_held.json").read_text())["cards"]}
-        check(f"{w} B: no held card dealt", not ({c.get("id") for c in cards} & held))
+        check(f"{w} B: no held card dealt", not ({c.get("id") for c in cards} & held_now()))
     except Exception as e:  # noqa: BLE001
         check(f"{w} B: a Solo Sprint on Plant Kingdom starts", False, f"{str(e).splitlines()[0][:120]} {dealt[-1][:2] if dealt else ''}")
-    ctx.close()
+    shut(ctx)
+
+
+def held_now() -> set:
+    """The cards held right now, read as wc_neet.held reads them (the first list, the checks' holds, then
+    wc_card_holds, where a repaired card is released): not the first list alone, which still has repaired cards."""
+    out = set(wc_neet.HELD) | set(wc_neet.FINDING_HOLDS)
+    for h in DB.wc_card_holds.find({}, {"held": 1}):
+        (out.add if h.get("held") else out.discard)(h["_id"])
+    return out
 
 
 def main():
@@ -192,7 +206,7 @@ def main():
         if got.status_code == 200 and not got.json().get("subjects"):
             break
         time.sleep(5)
-    held = {c["id"] for c in json.loads(Path("/app/backend/wc_neet_held.json").read_text())["cards"]}
+    held = held_now()
 
     def public_cards():
         got = requests.get(URL + "/api/rf/cards?exam=NEET&limit=200", headers={"X-WC-Build": "1"}, timeout=30)

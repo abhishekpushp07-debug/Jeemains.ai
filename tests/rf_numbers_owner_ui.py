@@ -14,7 +14,8 @@ TODAY = date(2026, 12, 8)
 DAYS = [(TODAY - timedelta(days=i)).isoformat() for i in range(13, -1, -1)]
 BODY = {"who": "ow***@test", "from": DAYS[0], "to": DAYS[-1],
         "totals": {"guests": 304, "seen_1d": 12, "seen_7d": 57, "seen_30d": 190, "guests_played": 88},
-        "rows": [{"date": d, "new_guests": i, "guest_players": i * 2, "guest_matches": i * 3, "student_players": 100 + i} for i, d in enumerate(DAYS)]}
+        "rows": [{"date": d, "new_guests": i, "guest_players": i * 2, "guest_matches": i * 3, "student_players": 100 + i,
+                  "jee_players": 90 + i, "neet_players": 10 + i} for i, d in enumerate(DAYS)]}
 ok = bad = 0
 
 
@@ -80,11 +81,11 @@ async def main():
         check("five tiles with the numbers", all(str(BODY["totals"][k]) in t for k, t in tiles.items()) and len(tiles) == 5, tiles)
         check("tile words", "Guests ever" in tiles["guests"] and "Guests who played a match" in tiles["guests_played"] and "last 24 h" in tiles["seen_1d"])
         heads = await page.locator("#days th").all_inner_texts()
-        check("table heads", heads == ["Date", "New guests", "Guests played", "Guest matches", "Students played"], heads)
+        check("table heads", heads == ["Date", "New guests", "Guests played", "Guest matches", "Students played", "JEE players", "NEET players"], heads)
         dates = await page.locator("#days tbody tr td:first-child").all_inner_texts()
         check("14 days, newest first", dates == DAYS[::-1], dates[:3])
         cells = await tid(f"rapid-day-{DAYS[-1]}").locator("td").all_inner_texts()
-        check("today's row", cells == [DAYS[-1], "13", "26", "39", "113"], cells)
+        check("today's row", cells == [DAYS[-1], "13", "26", "39", "113", "103", "23"], cells)
         sw = await page.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
         check("no sideways scroll", sw[0] <= sw[1], sw)
         tall = await page.evaluate("Math.min(...[...document.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.getBoundingClientRect().height))")
@@ -116,3 +117,4 @@ async def main():
 
 
 asyncio.run(main())
+sys.exit(1 if bad else 0)  # a failed check must fail the suite (it printed failures with exit 0 before)

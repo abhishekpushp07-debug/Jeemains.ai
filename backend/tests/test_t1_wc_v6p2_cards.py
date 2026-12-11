@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pytest
 import requests
+
+from _guest_maker import post_guest
 from dotenv import dotenv_values, load_dotenv
 from pymongo import MongoClient
 
@@ -31,11 +33,21 @@ FINDINGS = json.loads((B / 'wc_card_findings.json').read_text())['cards']
 FILE_HELD = {c['id'] for c in json.loads((B / 'wc_neet_held.json').read_text())['cards']}
 
 
+def factory_waiting():
+    """V8 card factory: sourced cards of a batch not approved (or a source switched off), and older twins of dealt ones."""
+    approved = {b['_id'] for b in DB.wc_factory_batches.find({'approved': True}, {'_id': 1})}
+    off = set((DB.wc_settings.find_one({'_id': 'factory_sources'}) or {}).get('off') or [])
+    out, live = set(), []
+    for c in DB.rf_cards.find({'batch': {'$exists': True}}, {'_id': 0, 'id': 1, 'batch': 1, 'source.id': 1}):
+        (live.append if c['batch'] in approved and (c.get('source') or {}).get('id') not in off else out.add)(c['id'])
+    return out | {c['id'] for c in DB.rf_cards.find({'twin_of': {'$in': live}}, {'_id': 0, 'id': 1})}
+
+
 def held_now():
     out = set(FILE_HELD) | {k for k, fs in FINDINGS.items() if any(f['check'] != 'formula' for f in fs)}
     for h in DB.wc_card_holds.find({}, {'held': 1}):
         (out.add if h.get('held') else out.discard)(h['_id'])
-    return out
+    return out | factory_waiting()
 
 
 HELD = held_now()
@@ -43,7 +55,7 @@ HELD = held_now()
 
 @pytest.fixture(scope='module')
 def guest():
-    r = requests.post(BASE_URL + '/api/rf/guest', json={}, headers=UA, timeout=30)
+    r = post_guest(BASE_URL, UA)
     if r.status_code != 200:
         pytest.skip(f'guest pass failed {r.status_code} {r.text[:120]}')
     g = r.json()

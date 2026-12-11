@@ -37,6 +37,12 @@ def tid(page, t):
     return page.locator(f'[data-testid="{t}"]:visible').first
 
 
+
+def shut(ctx):
+    """Close a context whose routes may still be fetching (Playwright: "Route.fetch: Request context disposed")."""
+    ctx.unroute_all(behavior="ignoreErrors")
+    ctx.close()
+
 def context(browser, w, h, flags=None, neet_paint=False):
     ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, locale="en-IN")
     flags = flags or {}
@@ -131,7 +137,7 @@ def default(browser):
         tid(page, "rf-scope-tabs").wait_for(timeout=20000)
         tabs = page.locator('[data-testid^="rf-scope-tab-"]:visible').evaluate_all("els => els.map(e => e.dataset.testid)")
         check(f"{w} D: tabs PCM/Physics/Chemistry/Mathematics", all(f"rf-scope-tab-{t}" in tabs for t in ("pcm", "physics", "chemistry", "mathematics")) and not any("botany" in t or "zoology" in t for t in tabs), tabs)
-        ctx.close()
+        shut(ctx)
 
 
 def brand(browser):
@@ -158,7 +164,7 @@ def brand(browser):
             if neet:
                 check(f"{w} B NEET: painted NEET kept", page.evaluate("localStorage.getItem('wc.paint.v1')") == "NEET")
             page.screenshot(path=str(SHOTS / f"brand_{tag}_{w}.jpg"), type="jpeg", quality=40)
-            ctx.close()
+            shut(ctx)
 
 
 def paint(browser):
@@ -181,7 +187,7 @@ def paint(browser):
         o = overflow(page)
         check(f"{w} P: NEET lobby no overflow", not o["doc"] and not o["els"], o)
         page.screenshot(path=str(SHOTS / f"neet_lobby_{w}.jpg"), type="jpeg", quality=40)
-        ctx.close()
+        shut(ctx)
     for label, flags in (("neet off", {}), ("safe on", {"neet": True, "safe": True})):
         ctx = context(browser, 390, 844, flags=flags, neet_paint=True)
         page = ctx.new_page()
@@ -191,7 +197,7 @@ def paint(browser):
         p = page.evaluate("localStorage.getItem('wc.paint.v1')")
         n, _ = crimson_count(page)
         check(f"390 P ({label}): restarts into JEE (paint JEE, crimson back)", p == "JEE" and n > 0, (p, n))
-        ctx.close()
+        shut(ctx)
 
 
 def sign_in(page):
@@ -226,7 +232,7 @@ def signed(browser):
             o = overflow(page)
             check(f"{w} S: {name} no overflow", not o["doc"] and not o["els"], o)
             page.screenshot(path=str(SHOTS / f"jee_{name}_{w}.jpg"), type="jpeg", quality=40)
-        ctx.close()
+        shut(ctx)
 
 
 def choose(browser):
@@ -276,7 +282,7 @@ def choose(browser):
         page.wait_for_timeout(5000)
         check(f"{w} C: Account has Meri taiyari", tid(page, "account-taiyari").count() == 1 and "taiyari" in tid(page, "account-group-taiyari").inner_text().lower())
         check(f"{w} C: PUTs to /api/rf/wc/type answered in browser only", all("JEE" in (p or "") for p in puts), puts)
-        ctx.close()
+        shut(ctx)
     # signed in, no type on phone or account, confirm on -> one-time class question
     ctx = context(browser, 390, 844, flags={"confirm": True})
     puts = []
@@ -298,7 +304,7 @@ def choose(browser):
         tid(page, "home-screen").wait_for(timeout=90000)
         page.wait_for_timeout(5000)
         check("390 F: not asked again after reload", page.locator('[data-testid="wc-confirm-11"]:visible').count() == 0)
-    ctx.close()
+    shut(ctx)
 
 
 def jeesolo(browser):
@@ -334,7 +340,7 @@ def jeesolo(browser):
         o = overflow(page)
         check(f"{w} J: round no overflow", not o["doc"] and not o["els"], o)
         page.screenshot(path=str(SHOTS / f"jee_round_{w}.jpg"), type="jpeg", quality=40)
-        ctx.close()
+        shut(ctx)
 
 
 def control(browser):
@@ -347,7 +353,7 @@ def control(browser):
     check("K: 'Sign in first' visible", page.locator('[data-testid="wc-control-signin"]').is_visible())
     check("K: no switches shown", not page.locator('[data-testid="wc-control-switches"]').is_visible() and page.locator('[data-testid^="wc-switch-"]').count() == 0)
     check("K: no CSP violation in console", not any("Content Security Policy" in e for e in errs), errs)
-    ctx.close()
+    shut(ctx)
 
 
 if __name__ == "__main__":
@@ -362,3 +368,4 @@ if __name__ == "__main__":
         b.close()
     bad = [n for n, ok in results if not ok]
     print(f"RESULT {len(results) - len(bad)}/{len(results)} passed; failed: {bad}")
+    sys.exit(1 if bad else 0)  # a failed check must fail the suite (it printed failures with exit 0 before)

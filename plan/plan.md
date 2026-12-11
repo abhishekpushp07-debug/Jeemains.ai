@@ -1,9 +1,15 @@
-# Witcircle NEET: the complete NEET app, with the neetlive.ai pipeline built and waiting (plan version 6, 11 Dec 2026)
+# Witcircle NEET: the complete NEET app, with trusted real-source cards made at the lowest cost (plan version 8, 12 Dec 2026)
 
 Witcircle becomes a complete NEET app as well as today's JEE app. NEET gets quiz, practice, the test player and analysis, rank, the full counselling journey, stories and its own Home, all in NEET Blue.
-NEET's tests and NEET students' accounts will come from neetlive.ai, the same way JEE's come from jeelive.ai. The connection (the "pipeline") is built and proven now, and is connected in Phase 2.
+NEET cards come from real sources, each with its source on it, and about every second Biology card a student sees has a proper textbook picture. NEET tests and accounts come from neetlive.ai.
 
-Version 6 replaces Version 5. The one change: no tests are made inside Witcircle from question papers. NEET tests and NEET accounts come from neetlive.ai. Version 4's Phase 1 is built and stays: exam and class choice, NEET Blue, NEET Quiz with chapter approval, the first NEET Rank, Home and Stories pages, the Witcircle logo, the control room. Nothing built so far is removed or redone.
+Version 8 replaces Version 7 and keeps everything in it. It adds a fixed quality-and-cost system for making cards and pictures:
+- a "card factory" where free tools do almost all the work;
+- AI only where a tool cannot decide, cheapest first;
+- quality gates no card can skip;
+- one pilot that measures quality and cost before anything is scaled.
+
+All work stays paused until this plan is approved. Nothing built so far is removed.
 
 ## Who it's for
 
@@ -12,248 +18,316 @@ Version 6 replaces Version 5. The one change: no tests are made inside Witcircle
 | **NEET** (blue) | NCERT chapters from day one; NEET in 2028 | Boards and NEET together; NEET in 2027 | Full syllabus, practice, rank, colleges and counselling all year |
 | **JEE** (crimson) | Unchanged | Unchanged | Unchanged |
 
-- **NEET students:** everything NEET needs in one app: quiz, practice, tests, rank, colleges, counselling, stories.
+- **NEET students:** questions they can trust, because every card shows where it comes from. Everything else NEET needs is in one app.
 - **JEE students:** today's app, unchanged apart from the Witcircle name and logo.
 - **Students who study for both:** one profile; they switch exams at any time.
-- **Guests:** pick an exam and play Quiz or practice without signing in. Their play moves to their account when they sign in.
-- **The owner:** one control room for every switch, chapter, card, table and story.
+- **Guests:** play Quiz or practice without signing in. Their play moves to their account at sign-in.
+- **The owner:**
+  - one control room for every switch, chapter, card, source, picture, table and story;
+  - a short report after every batch: what was made, what was held, and what it cost.
 - **neetlive.ai's team (and later the Witcircle website):** a written contract to build to, and a checklist for going live.
 
 ## Core features and experience
 
 ### 1. Everything on by default
-- **On from the first release:**
-  - the exam and class choice;
-  - the existing students' question;
-  - the Witcircle logo;
-  - NEET.
-- **Turning off:** the owner turns parts off in the control room.
-- **Safe mode** stays off. It is the emergency button that sends every student back to JEE.
-- **Chapters:** every NEET chapter is open by default, except cards held for checking.
+- **On from the first release:** the exam and class choice, the existing students' question, the Witcircle logo, and NEET.
+- **Turning parts off:** the owner turns parts off in the control room. Safe mode, the emergency button that sends every student back to JEE, stays off.
+- **Chapters:** every NEET chapter is open by default; held cards are never dealt.
 - **Official tables:** each opens as soon as its numbers match their source document.
-- **Control room:**
-  - one web page with its own sign-in (the jeelive.ai owner/admin email and password);
-  - a "Control room" row in Account, seen only by the owner's account;
-  - it works on a phone browser.
-- **Witcircle identity in the store build:**
-  - the name Witcircle and the package `com.witcircle.app`;
-  - the owner's logo as icon and splash;
-  - share texts that say Witcircle.
+- **Control room:** one web page with its own sign-in (the jeelive.ai owner/admin email and password). It is reached from a "Control room" row in Account that only the owner sees, and it works on a phone browser.
+- **Witcircle identity in the store build:** the name Witcircle, the package `com.witcircle.app`, the owner's logo as icon and splash, and share texts that say Witcircle.
 
-### 2. NEET cards a student can trust
-- **Automatic checks on every one of the 8,083 cards:**
-  - the answer key against the explanation;
-  - options and duplicates;
-  - the NCERT chapter;
-  - the Botany/Zoology split;
-  - the Class 11/12 tag.
-- **Review:** cards that fail are held, never deleted. A review screen lets the owner or an expert fix and release them, and every version is kept.
-- **Student reports:** a "Report this card" button in Quiz and practice. A card that gets enough reports is held until someone checks it.
+### 2. The card factory: real-source cards, quality first, cost second
+Cards are made in ten fixed steps. Free tools do steps 1–5 and 8. AI is used only in steps 6 and 7, and later for picture labels, always the low-cost model first. A strong model is called only when the cheap one disagrees, and the owner only when both disagree. Every card is processed once; its result is stored and never paid for again.
 
-### 3. NEET Quiz, complete
-- Chapter worlds and levels, ordered by class.
+1. **Collect (free):**
+   - Sources, most trusted first:
+     - **A:** NTA's NEET papers and final answer keys for every year available, plus NCERT Exemplar with the answers printed in the books.
+     - **B:** open question sets released on the internet under open licences.
+     - **C:** coaching websites and Pinterest, used only for chapters A and B leave thin.
+   - The link of every item is saved.
+2. **Read (free):** tools take out the question, four options, the key and any figure, plus the Hindi wherever the source has it.
+3. **Clean (free):** automatic rules. A card failing any rule is set aside (kept, never dealt). A card must have:
+   - four different options and exactly one key;
+   - the figure, if the question mentions one;
+   - no broken symbols;
+   - no other brand's logo or watermark.
+4. **Merge the same question (free):** across all sources and against today's 8,083 cards, keeping the most trusted source.
+5. **Tag (mostly free):**
+   - NEET chapter, Physics/Chemistry/Botany/Zoology and Class 11/12, by matching words to the NCERT chapters;
+   - the low-cost AI only for the few a tool cannot place.
+   - Speed: "quick" questions go to timed Quiz; long ones (long match-the-columns, long statements) go to practice sets.
+6. **Check the key (low-cost AI):** one low-cost model solves each card without seeing the key.
+   - **It agrees:** done.
+   - **It disagrees:** a strong model solves it.
+   - **The strong model also disagrees:** the card waits for the owner in the review screen.
+   - Source A keys win unless the strong model shows the card was read wrongly from the paper. Source C cards need the first two answers to agree.
+   - Questions NTA dropped, or accepted two answers for, are not used.
+7. **Explain (low-cost AI, once):**
+   - **Source has an explanation:** it is kept.
+   - **No explanation:**
+     - a low-cost model writes one to three sentences from the NCERT chapter's own text;
+     - a second low-cost model confirms the explanation leads to the key;
+     - if it doesn't, the strong model writes it;
+     - if that also fails, the card plays with its NCERT chapter and no explanation.
+8. **Source line and credit (free):** for example "NEET 2024 · NTA", "NCERT Exemplar · Class 11 · Ch 5", or the website's name.
+9. **Owner sample:**
+   - before a chapter goes live, the owner sees a few random cards from it on the phone, in the control room, and can hold any;
+   - if any wrong key is found, the whole chapter's AI-checked cards go to the strong model once.
+10. **Release:** sourced cards are dealt first in every chapter. Today's checked cards fill gaps, so no chapter is ever empty. Nothing is deleted.
+
+**After release:**
+- **Reports:** "Report this card" stays. Three reports hold a card until it is checked.
+- **One-tap source switch:** the owner can hide all cards from any one source at once, for example if a complaint arrives.
+- **Built once:** the factory is built once and reused for every new NTA paper each year, and later for JEE.
+
+**Today's 8,083 cards:**
+- They were made by the app's earlier build: Physics and Chemistry copied from the JEE bank, Biology written new.
+- They passed one automatic check. The 396 held cards were repaired, and a third check against NCERT's text releases 8 more and retires 6 with wrong keys.
+- They stay as gap-fillers.
+
+### 3. Biology pictures: half of what a student sees, mostly free
+- **Target:** in Biology rounds, about every second card shows a picture. The bank is built toward half of all Biology cards having one.
+- **Figure questions (free):**
+  - a previous-year or Exemplar question about a figure carries the figure, cut from the source;
+  - a question that names an NCERT figure gets that figure from the NCERT book.
+- **Label cards (no AI writing):**
+  - tools cut each labelled NCERT figure from the book and read its printed labels;
+  - the labels are covered and letters A–F are put in their place. "Which part is C?" is answered by the book's own label.
+  - One figure makes several cards, and many hundreds of NCERT Biology figures are available.
+- **Other pictures:**
+  - Wikimedia Commons and OpenStax where NCERT's figure is unclear;
+  - Pinterest only when no other source has the figure;
+  - never a picture with another brand's logo or watermark.
+  - The source is written under every picture.
+- **Picture check (low-cost AI):** one low-cost model names each marked part. If it differs from the book's label, a strong model looks; if that still differs, the card is held.
+- **Fairness:** a picture that would show the answer appears only after the answer, with the explanation.
+- **Light on data:** pictures load when a card needs them and are kept on the phone. Offline download can include the chosen chapters' pictures. The app itself stays small.
+- **Already done:**
+  - The heart, nephron and flower are redrawn on professional Wikimedia pictures.
+  - 12 of their 18 letters pass, and clearer points are found for 4 more. The last 2 are placed in Part 3.
+
+### 4. The pilot: measure before spending
+- **Four chapters first:** one Botany (Morphology of Flowering Plants), one Zoology (Breathing and Exchange of Gases), one Physics and one Chemistry.
+- **The pilot report shows:**
+  - cards made per source;
+  - cards held and why;
+  - wrong keys found in the owner's sample;
+  - the share of Biology cards with a picture;
+  - the real AI cost per 100 cards;
+  - the projected cost for all 84 chapters.
+- **Gate:** the rest of the factory runs only after the owner's OK on this report. That is the one stop in the card work.
+- **Pass mark:**
+  - no wrong key in the owner's sample;
+  - every picture card's letter on the right part;
+  - no card without a source line.
+
+### 5. NEET Quiz, complete
+- **Chapter order:** ordered by class: Class 11 first, Class 12 first, or all.
 - **Played among NEET students only:**
-  - quests and revision cards;
-  - the weak-topic sprint;
+  - quests and revision cards, and the weak-topic sprint;
   - duels, quick match and practice against the bot;
-  - cups, gangs, leagues and the trophy room.
-- **All India Rapid:** 45 cards a day (11 Physics, 11 Chemistry, 12 Botany, 11 Zoology), the same for everyone.
-- **Downloads and guests:** offline download; guest play moves to the account at sign-in.
-- **Rewards:** coins and diamonds work exactly as in JEE.
+  - cups, Cup Night ("PCB Mixed"), gangs, leagues and the trophy room.
+- **All India Rapid:** 45 cards a day (11 Physics, 11 Chemistry, 12 Botany, 11 Zoology), the same for everyone, with sourced cards first.
+- **Downloads and guests:** offline download, and a guest's play moves to the account at sign-in.
+- **Rewards:** coins and diamonds work as in JEE. A guest move is protected:
+  - once per guest, and into only one account;
+  - at most 2,000 coins and 20 diamonds of each colour;
+  - claimed quests are never paid twice.
 
-### 4. NEET tests: the player, results and My Tests, ready for neetlive.ai
-- **Test player (NEET pattern by default; each test brings its own rules):**
-  - 180 compulsory questions, 180 minutes, +4 / −1, 720 marks;
-  - Physics, Chemistry, Botany and Zoology tabs;
-  - a question palette and mark for review;
-  - an OMR bubble-sheet practice mode, because NEET is pen-and-paper.
-- **Answers are never lost:** saved on every tap and resumed after a network drop. A submit is never counted twice.
-- **Results and analysis:**
-  - marks by subject and chapter, time per question, mistakes;
-  - solutions;
+### 6. NEET tests: the player, results and My Tests, ready for neetlive.ai
+- **Test player:** the NEET pattern by default (180 compulsory questions, 180 minutes, +4 / −1, 720 marks); each test brings its own rules. Physics, Chemistry, Botany and Zoology tabs, a palette and mark for review.
+- **OMR mode, optional:** the test is always online. A student can switch on an NTA-style bubble sheet under the questions. Normal online mode is the default.
+- **Answers are never lost:** saved on every tap, resumed after a network drop, and a submit never counted twice.
+- **Results and analysis, kept forever:**
+  - marks by subject and chapter, time per question, mistakes and solutions;
   - a projected marks and rank band;
   - an Analysis PDF in NEET Blue with the Witcircle logo.
-  - Results are kept forever.
-- **NEET practice, live now:**
-  - chapter, subject and mixed practice sets made from the approved Quiz cards;
-  - played in the same player with NEET marking, with results and analysis;
-  - always called "practice", never a paper or a mock.
+- **NEET practice, live now:** chapter, subject and mixed sets from approved cards, the long sourced questions included. Always called "practice", never a paper or a mock.
 - **My Tests for NEET:**
-  - practice now;
-  - shelves ready for neetlive.ai's PYQs by year, full mocks, chapter tests and the NEET All India series with daily leaderboards;
-  - each test labelled with where it comes from.
-  - Until neetlive.ai is connected, the shelves say "NEET tests neetlive.ai se aa rahe hain", with a way into practice.
+  - practice now, with shelves ready for neetlive.ai's full PYQ papers, mocks, chapter tests and the All India series, each labelled with its source;
+  - until neetlive.ai is connected: "NEET tests neetlive.ai se aa rahe hain", with a way into practice.
 
-### 5. NEET Rank
+### 7. NEET Rank
 - **Official numbers:**
-  - NTA's 2024–2026 results: candidates, qualified, cut-off marks and percentiles by category, toppers, tie-break rules.
-  - The source document and page are shown on every number.
-  - Public marks-to-rank analyses are shown under their own names, never mixed with official numbers.
-- **Estimators:** marks to rank, rank to marks, percentile to rank, and category rank, each clearly marked as an estimate.
-- **My rank:**
-  - an expected marks and rank band from the student's tests and practice (practice marked as practice);
-  - target marks for a dream college, and the gap by subject;
-  - the chapters to fix;
-  - Rank World and College World.
+  - NTA's 2024–2026 results: candidates, qualified, cut-offs and percentiles by category, toppers, tie-break rules;
+  - the source document and page shown on every number;
+  - public analyses shown under their own names.
+- **Estimators:** marks to rank, rank to marks, percentile to rank and category rank, each marked as an estimate.
+- **My rank:** an expected band from tests and practice, target marks for a dream college, the gap by subject, the chapters to fix, Rank World and College World.
 
-### 6. Counselling, complete
+### 8. Counselling, complete
 - **MCC:**
   - who counsels which seats (15% All India Quota, AIIMS, JIPMER, deemed and central universities, ESIC, AFMC, BHU/AMU);
-  - the full journey: registration, fees, choice filling, locking, Rounds 1–3 and the Stray Vacancy round;
-  - upgrade and exit rules, documents, common mistakes;
-  - the official calendar and notices.
+  - registration, fees, choice filling, locking, Rounds 1–3 and Stray Vacancy;
+  - upgrade and exit rules, documents, mistakes, the official calendar and notices.
 - **Seats and closing ranks:**
-  - MCC seat matrix and round-wise opening and closing ranks, 2024–2026;
-  - college pages (type, seats, fees, bond, trends);
-  - comparing colleges side by side;
+  - the MCC seat matrix and round-wise ranks, 2024–2026;
+  - college pages (type, seats, fees, bond, trends) and comparison;
   - MBBS and BDS.
-- **All 36 states and UTs (85% state quota):**
-  - authority, portal, domicile rules, rounds, documents, fees, bond;
-  - state closing ranks where officially published;
-  - "Which states can I apply in?" from the student's profile.
+- **All 36 states and UTs (85% quota):**
+  - authority, portal, domicile, rounds, documents, fees, bond;
+  - state closing ranks where published;
+  - "Which states can I apply in?"
 - **College predictor:**
-  - inputs: rank (or marks), category, PwD, domicile, course;
+  - inputs: rank or marks, category, PwD, domicile, course;
   - each college shown as safe, possible or reach, with chances by round, fees and bond;
-  - a choice-filling order the student can export or print;
+  - a choice-filling order to export;
   - honest limits: it is based on past years.
-- **Beyond MBBS:**
-  - AYUSH (AACCC and states), BVSc (VCI and states), BSc Nursing via NEET;
-  - a course chooser, a scam-agent warning, and NMC rules for MBBS abroad.
+- **Beyond MBBS:** AYUSH (AACCC and states), BVSc (VCI and states), BSc Nursing; a course chooser, a scam-agent warning, and NMC rules for MBBS abroad.
 
-### 7. NEET Stories and Home
+### 9. NEET Stories and Home
 - **Stories:**
-  - topper journeys, Biology wonders from NCERT, an exam-day guide, counselling steps, mistakes to avoid;
+  - topper journeys, Biology wonders from NCERT (with the same sourced pictures), an exam-day guide, counselling steps, mistakes to avoid;
   - a daily story from yesterday's hardest card;
-  - editions for each class, edited by the owner in the existing stories editor.
+  - editions per class, edited by the owner.
 - **Home:**
-  - a countdown to NEET 2027 (the official date once NTA announces it);
-  - today's plan (quiz, practice, revision) and, once connected, today's series test;
-  - a rank snapshot;
-  - a counselling card in season;
-  - weak chapters and the streak;
-  - the NMC syllabus with an NCERT chapter tracker.
+  - a countdown to NEET 2027, today's plan (quiz, practice, revision) and, once connected, today's series test;
+  - a rank snapshot and a counselling card in season;
+  - weak chapters, the streak, and the NMC syllabus with an NCERT chapter tracker.
 
-### 8. Accounts and the neetlive.ai pipeline
-- **Accounts now:**
-  - a jeelive.ai account (phone and PIN) signs in to Witcircle for JEE and NEET;
+### 10. Accounts and the neetlive.ai pipeline
+- **Now:**
+  - a jeelive.ai account (phone and PIN) signs in for JEE and NEET;
   - each exam keeps its own progress;
   - coins, diamonds, store items, avatar, streak and friends are shared.
-- **Accounts once neetlive.ai is connected:**
-  - NEET students sign in with their neetlive.ai account;
-  - JEE students keep jeelive.ai;
-  - a student who already played NEET on a jeelive.ai account moves that progress to their neetlive.ai account once, by signing in to both.
-- **The pipeline is a copy of today's jeelive.ai pipeline:**
-  - **Two sources:** the app's server has a JEE source (jeelive.ai) and a NEET source (neetlive.ai), picked by the student's exam. Phones never talk to the websites directly, and keys stay on the server.
-  - **What it carries:** sign-in, sign-up, tests, series, start, answers, submit, results, the Analysis PDF byte for byte, PYQs and rank, with the same rules as JEE (never a second attempt on a lost submit, the website's own sign-out).
-- **Proven before neetlive.ai is ready:** in the preview, the NEET source is pointed at jeelive.ai itself, and every flow, sign-in included, runs end to end against a real website. No made-up answers.
+- **Once neetlive.ai is connected:**
+  - NEET students sign in with neetlive.ai, and JEE students keep jeelive.ai;
+  - earlier NEET progress on a jeelive.ai account moves over once, by signing in to both.
+- **The pipeline:**
+  - two sources on the app's server: jeelive.ai for JEE, neetlive.ai for NEET;
+  - phones never talk to the websites directly, and keys stay on the server;
+  - it carries sign-in, sign-up, tests, series, answers, submit, results, the Analysis PDF byte for byte, PYQ papers and rank, with the same rules as JEE.
+- **Proven before neetlive.ai is ready:** the NEET source is pointed at jeelive.ai itself, and every flow is run end to end.
 - **Connecting later:**
   - neetlive.ai's address and key go into a secure card;
-  - a switch "NEET from neetlive.ai" turns it on;
-  - no new app build is needed.
-  - If a source is down, only its tests show "back soon".
-- **The Witcircle website later:** when it comes, the sources are re-pointed to it, again without a new build. This works whether neetlive.ai and jeelive.ai stay as two servers or merge into one.
-- **Handoff for neetlive.ai's team:**
-  - the exact contract and the test cases both sides run;
-  - how keys are issued;
-  - NEET sign-in and sign-up through Witcircle;
-  - a go-live checklist;
-  - a one-page note for the owner on the merge choices.
+  - one switch turns it on, with no new build;
+  - if a source is down, only its tests say "back soon".
+  - The Witcircle website later plugs into the same two sources.
+- **Handoff for neetlive.ai's team:** the contract and test cases, how keys are issued, NEET sign-in and sign-up through Witcircle, a go-live checklist, and a note on the merge choices.
 
 ## User flow
 
-1. **First open:** pick the exam (JEE or NEET), then the class (11, 12 or Dropper). Two taps, no typing.
-2. **Sign in or play:** play Quiz or practice as a guest, or sign in. Today that's the jeelive.ai phone and PIN for both exams; after Phase 2, NEET students use their neetlive.ai account. Existing JEELIVE students sign in with the same details and their progress returns.
+1. **First open:** pick the exam, then the class. Two taps.
+2. **Play or sign in:** play as a guest, or sign in. A guest's play comes along at sign-in.
 3. **NEET Home:** today's plan, the rank snapshot and Stories.
-4. **Practise:** Quiz by chapter, All India Rapid, cups and duels against NEET students, and practice sets in the test player.
-5. **Test** (once neetlive.ai is connected): pick a PYQ, mock, chapter test or series day, then play it in NTA mode or OMR mode. Submit, see the analysis and solutions, download the PDF, and jump straight to weak chapters in Quiz.
-6. **Rank:** expected rank band, target marks and the official numbers with their sources.
-7. **Counselling:** the MCC journey or the student's state, colleges and closing ranks, the predictor, then a choice list to export.
-8. **Switch exam at any time** from the Home chip or Account → "Meri taiyari". A running test or match finishes first.
-9. **The owner** signs in to the control room to turn parts on and off, approve chapters, review held cards, check tables and edit stories.
+4. **Practise:** Quiz by chapter, with sourced cards first, each showing its source and, in Biology, often a picture. Then All India Rapid, cups and duels against NEET students, and practice sets.
+5. **After each answer:** right or wrong, the short explanation, the NCERT chapter and the source; "Report this card" if it looks wrong.
+6. **Test** (once neetlive.ai is connected): pick a PYQ paper, mock, chapter test or series day, in normal mode or with OMR on. Submit, see the analysis and solutions, download the PDF, jump to weak chapters.
+7. **Rank:** expected band, target marks and official numbers with sources.
+8. **Counselling:** MCC or the student's state, colleges and closing ranks, the predictor, a choice list to export.
+9. **Switch exam** from the Home chip or Account → "Meri taiyari"; a running test or match finishes first.
+10. **The owner:**
+    - turns parts on and off;
+    - sees cards by source and decides doubtful keys;
+    - samples each chapter before release and hides a source in one tap if needed;
+    - reviews pictures, checks tables and edits stories;
+    - reads the batch reports with their cost.
 
 ## UI/UX feel
 
-- **NEET Blue:** navy and sapphire with an icy glow and silver-blue metal. The same game-like world as JEE, not a different app.
-- **Colours with fixed meanings:** gold for rewards, green for right, red for wrong. Botany is green and Zoology a warmer green.
-- **Built for phones:** thumb-friendly, glanceable, fast on low-end phones, light on data, working offline wherever possible.
-- **Words:** Hinglish, short and friendly: "medical college" and "AIR", never JEE words on NEET screens.
-- **Honest:**
-  - every official number shows its source;
-  - estimates are called estimates;
-  - practice is called practice;
-  - nothing on screen is a dead end.
+- **NEET Blue:** navy and sapphire with an icy glow and silver-blue metal. The same game-like world as JEE.
+- **Colours with fixed meanings:** gold for rewards, green for right, red for wrong; Botany green, Zoology a warmer green.
+- **Cards:** the question first, a small grey source line under it. Pictures sit on a white panel with their credit, sharp on small phones; no rough drawings anywhere.
+- **Built for phones:** thumb-friendly, glanceable, fast on low-end phones, light on data, offline wherever possible.
+- **Words:** Hinglish, short and friendly; "medical college" and "AIR", never JEE words on NEET screens.
+- **Honest:** every number and card shows its source, estimates are called estimates, practice is called practice, and nothing is a dead end.
 - Checked at 390 × 844 and 340 × 720, in both exam colours.
 
 ## Implementation phases
 
-### Phase 1 (MVP, built now): twenty parts, 26 pockets each
-The pockets are listed in `/app/plan/witcircle/neet_pockets.md`. Each pocket is small and changes nothing outside itself. Each part ends with a regression of the whole app, JEE and NEET.
+### Phase 1 (MVP, built now): twenty-two parts, in small pockets
+Every pocket has one written goal and one "done" check before it starts, changes nothing outside itself, and is checked once. Each part ends with one regression of the whole app and a short report to the owner: what was finished and what it cost. A part is not "done" until its report is given.
 
-1. Everything on by default; a control room you can reach; Witcircle identity in the build.
-2. NEET cards a student can trust: automatic checks, held cards, review screen, student reports.
-3. NEET Quiz complete: worlds, quests, revision, duels, cups, gangs, leagues, offline.
-4. NEET test player: NTA mode, OMR mode, saving, resuming, offline-safe submit.
-5. Results and analysis: subject and chapter analysis, solutions, projected band, Analysis PDF.
-6. My Tests for NEET: practice now, shelves ready for neetlive.ai's PYQs, mocks, chapter tests and series.
-7. NEET practice sets from the approved Quiz cards.
-8. NEET Rank I: official NTA numbers 2024–2026, estimators, sources.
-9. NEET Rank II: my expected rank, target marks, gap plan, Rank World and College World.
-10. Counselling I: the full MCC journey, rules, documents, calendar, notices.
-11. Counselling II: MCC seat matrix, round-wise closing ranks, college pages, comparisons.
-12. Counselling III: every state and UT, the 85% quota: rules, seats, fees, bonds, closing ranks.
-13. College predictor and choice-filling order.
-14. Beyond MBBS: BDS, AYUSH, BVSc, Nursing; course chooser; scam warnings.
-15. NEET Stories: editions, topper journeys, Biology wonders, counselling and exam-day stories.
-16. NEET Home complete: countdown, today's plan, syllabus and NCERT tracker, share cards, PDFs.
-17. Accounts: one profile for both exams, switching, shared rewards, per-exam progress, deletion, store-review account; moving NEET progress to a neetlive.ai account.
-18. The neetlive.ai pipeline: two sources, the same contract, NEET sign-in and tests, proven against jeelive.ai, one switch.
-19. Handoff for neetlive.ai's team and the Witcircle website path: contract, NEET accounts, test cases, merge note.
-20. Ready to publish: full regression, a real-phone internal build, store and policy readiness, rollback plan, go/no-go report.
+**Where things stand:**
+- **Done:** Parts 1 and 2.
+- **Checked and working (iteration 211):** the guest move (fraud-safe, 2,000-coin and 20-diamond caps), the new heart, nephron and flower pictures, and the NCERT third check (13 cards still held, 7,509 playable).
+- **12 Dec:** full regression run (161 suites); the few failures were test-side (dates, an old mock, route teardown, exit codes) and are fixed and re-run. Parts 4–6 pilot built and run: 461 sourced cards held for the owner's approval (`plan/witcircle/v8/pilot/REPORT.md`).
+
+1. **Everything on by default; control room; Witcircle identity.** Done, including Firebase for `com.witcircle.app`.
+2. **NEET cards a student can trust:** checks, held cards, review screen, reports, the 396-card repair. Done. The NCERT third check is applied with Part 3.
+3. **NEET Quiz complete.**
+   - Built: NEET-only cups, Cup Night, challenges, leagues and gangs; class order and NEET words; per-exam owner numbers; the guest move.
+   - Also done: picture letters (nephron C held), practice against the bot, the NEET Blue share card, both colours at both sizes.
+   - Left: the Part 3 report (after the re-run of the regression's failed suites).
+4. **The card factory and the pilot:** steps 1–10 built once. The four pilot chapters are run through it, then the pilot report, then the owner's OK.
+   - Built and run (12 Dec): `plan/witcircle/v8/factory/` (collect, read, clean, dedupe, key check, explanations, sample, release), `backend/wc_factory.py`, control room *Card factory (V8)*. 461 ready, 78 held with reasons, US$4.40 (≈ $0.95 per 100 cards). Sample keys 0 wrong, every picture letter right, every card shows its source; Biology pictures 33% (target ~50%: hand crop boxes planned).
+   - Waiting: the owner's approval of the pilot report.
+5. **The card factory at full scale:** Biology chapters first, then Chemistry, then Physics, in batches, with a report after each batch.
+6. **Biology pictures:** NCERT figure cutting, label cards, figure questions, Wikimedia and OpenStax, the picture check, pictures kept on the phone. Built alongside Parts 4–5, chapter by chapter.
+7. **NEET test player:** normal online mode, optional OMR mode, saving, resuming, offline-safe submit.
+8. **Results and analysis:** subject and chapter analysis, solutions, projected band, Analysis PDF.
+9. **My Tests for NEET:** practice now; shelves ready for neetlive.ai.
+10. **NEET practice sets** from approved cards, the long sourced questions included.
+11. **NEET Rank I:** official NTA numbers 2024–2026, estimators, sources.
+12. **NEET Rank II:** my expected rank, target marks, gap plan, Rank World and College World.
+13. **Counselling I:** the MCC journey, rules, documents, calendar, notices.
+14. **Counselling II:** MCC seat matrix, round-wise ranks, college pages, comparisons.
+15. **Counselling III:** every state and UT, the 85% quota.
+16. **College predictor** and choice-filling order.
+17. **Beyond MBBS:** BDS, AYUSH, BVSc, Nursing, course chooser, scam warnings.
+18. **NEET Stories:** editions, topper journeys, Biology wonders, counselling and exam-day stories.
+19. **NEET Home complete:** countdown, today's plan, syllabus tracker, share cards, PDFs.
+20. **Accounts:** one profile for both exams, shared rewards, per-exam progress, deletion, store-review account, moving NEET progress to neetlive.ai.
+21. **The neetlive.ai pipeline and handoff:** two sources, the contract, NEET sign-in and tests proven against jeelive.ai, one switch, and the handoff pack and website path.
+22. **Ready to publish:** full regression, one real-phone internal build, store and policy readiness, rollback plan, go/no-go report.
 
 ### Phase 2: connect neetlive.ai, then publish Witcircle
-1. **Connect:** neetlive.ai's address and key go into a secure card, and every NEET flow is run live against it.
-2. **Check:** NEET students sign in with neetlive.ai accounts, earlier NEET progress moves over, and neetlive.ai's PYQs, mocks and series fill My Tests.
-3. **Store:** the owner creates the new company's Google Play account (and Apple account) and publishes Witcircle as a new app, `com.witcircle.app`.
-4. **JEELIVE:** the JEELIVE app stays live alongside. A "Witcircle aa gaya" note in it is ready, off until Witcircle is in the store.
+1. **Connect:** neetlive.ai's address and key go into a secure card, and every NEET flow runs live against it.
+2. **Check:** NEET students sign in with neetlive.ai, earlier NEET progress moves over, and neetlive.ai's PYQ papers, mocks and series fill My Tests.
+3. **Store:** the owner publishes Witcircle as a new app, `com.witcircle.app`, from the new company's Google Play (and Apple) account.
+4. **JEELIVE:** the JEELIVE app stays live. A "Witcircle aa gaya" note in it is ready, off until Witcircle is in the store.
 
 ### Phase 3: later
-- The Witcircle website: re-point the sources, and the merge of neetlive.ai and jeelive.ai if the owner chooses it.
-- Seasons, an editable rulebook, exam-specific notifications, more languages, and later enhancements.
+- The Witcircle website, with the sources re-pointed to it, and the neetlive.ai/jeelive.ai merge if chosen.
+- Each new NTA paper through the same card factory every year; JEE cards from real sources the same way.
+- Seasons, an editable rulebook, exam-specific notifications, more languages.
 
 ## Assumptions
 
-- **Defaults on:** every Witcircle part is on by default, as the owner asked, and is turned off in the control room. Safe mode is off.
-- **Chapters:** all 84 NEET chapters are open by default. Cards that fail the checks are held until reviewed; none is deleted.
-- **Official tables:** each opens by default once every number matches its official document. The owner can close any table. This replaces Version 4's "two people check, then the owner turns it on".
-- **NEET tests:**
-  - come only from neetlive.ai, through the pipeline, from Phase 2;
-  - Witcircle makes no tests from question papers;
-  - until then, NEET students get practice sets built from approved Quiz cards, labelled as practice.
+- **Quality is never traded for cost:**
+  - no card skips a gate;
+  - where a cheap check is unsure, the strong check runs;
+  - where both are unsure, the card waits for the owner instead of being dealt.
+- **Where money is saved:**
+  - free tools do the reading, cleaning, merging, tagging, figure cutting and label cards;
+  - AI writes no questions;
+  - each AI step runs once per card, cheapest model first, and results are stored;
+  - no AI cost per student, and no new paid services.
+- **Build effort:** the card factory is built once and reused for every source, every new paper and later JEE. Each pocket's work is planned before it starts; there is no unplanned exploring or random testing.
+- **Pilot first:** spending beyond the four pilot chapters waits for the owner's OK on the pilot report, with its real cost per 100 cards.
+- **Sources and credit:**
+  - every card and picture names its source;
+  - the owner takes responsibility for using NCERT, coaching-site and Pinterest material with that credit, as he asked;
+  - coaching-site text becomes the app's own card text, and pictures with another brand's logo or watermark are never used;
+  - any one source can be hidden in one tap.
+- **Previous-year questions:** single NTA questions are Quiz cards tagged with their year. Full PYQ papers and mocks come only from neetlive.ai.
+- **Today's cards:** all 8,083 stay as gap-fillers, behind sourced cards. Nothing is deleted.
+- **Pictures:**
+  - "every second Biology card a student sees" is reached by dealing, as the bank grows toward half;
+  - label cards are new cards made from NCERT's own labels;
+  - pictures are fetched when needed, not built into the app.
+- **OMR:** optional inside the online test. Normal mode is the default.
+- **Language:** English first, with Hindi wherever the source has it.
+- **Defaults and switches:**
+  - every Witcircle part is on by default, and safe mode is off;
+  - all 84 NEET chapters are open; failing cards are held, never deleted;
+  - official tables open once their numbers match their documents.
+- **NEET tests:** come only from neetlive.ai, from Phase 2. Until then, NEET students get practice sets labelled as practice.
 - **Accounts:**
   - until neetlive.ai is connected, a jeelive.ai account works for both exams;
-  - after that, NEET students sign in with neetlive.ai accounts and JEE students with jeelive.ai;
-  - neetlive.ai answers sign-in the same way jeelive.ai does.
-- **The neetlive.ai pipeline:**
-  - built now and proven against jeelive.ai, and connected in Phase 2;
-  - waiting for the Witcircle website is not needed, because the website will plug into the same two sources.
+  - after that, NEET students use neetlive.ai, which answers sign-in the same way jeelive.ai does.
+  - A guest's play moves at sign-in only in the Witcircle app; the old JEELIVE app keeps its fresh start.
 - **The store:**
-  - Witcircle is a new store app: package `com.witcircle.app`, name Witcircle, the owner's logo;
-  - it is published from the new company's account, after Phase 2;
-  - the JEELIVE app stays live, and students sign in to Witcircle with the same details.
-- **Real phone:** one private internal test build is made at the end of Phase 1 to check what the web preview cannot (NEET Blue restart, icon, splash, offline).
-- **The company:** its legal name is shown as "Witcircle" until the owner gives the registered name.
-- **Test pattern and language:**
-  - the default NEET pattern follows NTA's bulletin: 180 compulsory questions, 180 minutes, +4 / −1, pen-and-paper;
-  - each neetlive.ai test can bring its own pattern;
-  - questions are in English first, with Hindi wherever the source has it.
-- **Counselling scope:** MCC plus all 36 states and UTs, MBBS and BDS, with AYUSH (AACCC), BVSc (VCI) and Nursing as guides. Data is 2024–2026 and updated each year.
-- **Numbers:** official numbers come only from official documents. Public analyses are shown under their own names.
-- **Cost:**
-  - AI is used once per item (card checks, story pictures), and its results are stored;
-  - no AI cost is paid each time a student uses the app;
-  - no new paid services.
+  - Witcircle is a new app (`com.witcircle.app`, name Witcircle, the owner's logo), published from the new company's account after Phase 2;
+  - JEELIVE stays live, and students sign in with the same details;
+  - one private internal build at the end of Phase 1 checks what the preview cannot.
+- **The company:** shown as "Witcircle" until the owner gives the registered name.
+- **Test pattern:** NTA's bulletin by default (180 compulsory questions, 180 minutes, +4 / −1); each neetlive.ai test can bring its own.
+- **Counselling scope:** MCC plus all 36 states and UTs, MBBS and BDS, with AYUSH, BVSc and Nursing as guides; data 2024–2026, updated each year.
+- **Numbers:** official numbers only from official documents; public analyses under their own names.
 - **Not in Phase 1:** push notifications. Home shows reminders instead.
 - **Fixed rules:**
-  - nothing is deleted from the database and no expiry is added;
-  - JEE students' app stays as it is today;
+  - nothing is deleted from the database, and no expiry is added;
+  - JEE students' app stays as it is;
   - only the owner publishes and makes store builds.

@@ -1,0 +1,55 @@
+{
+  "summary": "Retest of iteration 210 (Part 3, plan v8). Backend 20/20 passed: test_wc_guest_move.py (6), test_wc_guest_move_fraud.py (9) and a new test_wc_guest_move_iter211.py (5) over the public URL. Both HIGH fraud gaps are closed. With 2000 coins + 50 freezes the account gets 16 freezes + 80 coins (2000 worth). Shop items use up the cap first, then freezes, then coins. Only the current IST league week moves; the guest's past weeks and the account's own past week are untouched. The record keeps credited:true. A replayed half-done move (state set back to moving) pays nothing twice. Guest grants end and the guest token gets 401. Old builds without X-WC-Build get old_build. Counts match: NEET 8083 total / 7522 live / 13 held / 7509 playable, catalog diagram_count 17, nephron-c held, the 6 retired NCERT cards are really retired, no held or retired card in the bank or in 500 sprint cards. UI 130/136 checks passed. Lobby card: correct plurals ('1 store item', '3 streak freezes'), close button 44 px, shown once, at 390 NEET and 340 JEE. A live end-to-end move also passed: browser guest, faked sign-in, the real backend move held until the lobby was open, and rf-guest-moved appeared without a remount (so the listener path works) while coins updated to 2400. Daily footer says PCB in NEET and PCM in JEE. NEET share glow is a RadialGradient (stops 0.6/0.18/0); JEE has no glow. Figure cards: picture is 172 px at 720 high and 205 px at 844; letters line up in the card and in the large view; the -note text is gone and the one-line credit is right; tap opens rf-card-diagram-big and tapping anywhere closes it. At 390x844 all 4 options sit above the Skip bar with 25-37 px to spare. Still failing at 340x720: only 2 of 4 options are fully visible, and option D's bottom is 81 px below the Skip/Next bar top (y=613). Letter circles are 8.4 px (heart) and 7.9 px (nephron) at 340, not the promised 9 px or more. No deprecated expo packages found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/rf/guest/move", "issue": "After the move the guest profile keeps its 'freezes'. The zero set in move() is built from COUNTERS, which no longer holds 'freezes', so the docstring's 'the guest's own counters go to zero' no longer holds for freezes. It is harmless (the guest is stopped and cannot be resumed) but inconsistent. Freezes left over the cap are also not reported in gives (there is coins_kept_with_guest but no freezes_kept_with_guest). Ref: backend/wc_guest_move.py:207-212, 121-122."},
+      {"endpoint": "POST /api/rf/guest", "issue": "Test artefact, not an app bug: the 60 guests per network per hour limit was hit by the test runs (429). Tests now make guests on the internal port with their own forwarded address when they get 429 (backend/tests/_guest_maker.py). Spoofing the forwarded address over the public URL does not get past the limit (TRUSTED_PROXY_HOPS=2), which is correct."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BiologyDiagram ArtPicture letter radius", "issue": "The letter circle radius on screen is below the promised 9 px minimum at 340x720: 8.4 px on heart and 7.9 px on nephron (flower is 9). Cause: r = min(max(spec.r, MIN_LETTER*bw/width), spec.r*1.25). The 1.25x cap wins when the picture is 172 px high. Ref: frontend/src/components/BiologyDiagram.tsx:24", "testID": "rf-card-diagram-label-*", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Rapid Fire card with a figure, 340x720 (NEET and JEE)", "issues": ["Picture is 172 px (top y=233, bottom y=405). Option A and B are fully visible. Option C is cut and option D's bottom is at y=694 while the Skip/Next bar top is at y=613, an overlap of 81 px. That is better than iteration 210 (only A visible), but not all four. Scrolling still reaches D above the bar. To fit all four, about 81 px is needed: for example the picture at about 120 px when height < 760 (saves 52), plus one-line credit/heading or option rows of 46 px instead of 52 (saves about 24), or tighter panel padding."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_wc_guest_move.py",
+    "/app/backend/tests/test_wc_guest_move_fraud.py",
+    "/app/backend/tests/test_wc_guest_move_iter211.py",
+    "/app/backend/tests/_guest_maker.py",
+    "/app/tests/t1_iter211_ui.py",
+    "/app/tests/t1_iter211_share.py",
+    "/app/tests/t1_iter211_counts.py",
+    "/app/tests/t1_iter211_moved_live.py",
+    "/app/test_reports/pytest/pytest_iter211_move.xml",
+    "/app/test_reports/shots211/"
+  ],
+  "action_items": [
+    "LOW/design: on a 340x720 figure card, option D's bottom is still 81 px under the Skip/Next bar top (2 of 4 options fully visible). Find about 81 px: make artMaxH about 120 when screenH < 760 and trim the credit line, heading and padding, or shorten option rows on short screens. BiologyDiagram.tsx:18",
+    "LOW: letter radius at least 9 px is not met at 340 (7.9-8.4 px) because of the spec.r*1.25 cap. Raise or remove the cap, or apply MIN_LETTER after the cap. BiologyDiagram.tsx:24",
+    "LOW: wc_guest_move.move(): also zero 'freezes' on the guest profile, or update the docstring. Optionally add freezes_kept_with_guest to gives."
+  ],
+  "critical_code_review_comments": [
+    "credit(): freezes are now inside COIN_CAP after the shop items and before coins, and past league weeks are skipped. Both are verified by exact-value tests.",
+    "move(): _stop_guest runs right after the claim insert and before crediting. Crediting is guarded twice (pay_once ref plus credited:true), which holds up when replayed in 'moving' state.",
+    "GuestMoved.tsx: the listener is subscribed in an effect that depends on onShown. If the parent passes an inline onShown, it re-subscribes and re-reads every render (harmless, but a useCallback in the parent would avoid it).",
+    "client_ip.py: TRUSTED_PROXY_HOPS has a default of '2' in os.environ.get (env defaults are discouraged; this predates this iteration)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_wc_guest_move.py (guest() uses _guest_maker fallback on 429)",
+    "/app/backend/tests/test_wc_guest_move_fraud.py (guest() uses _guest_maker fallback on 429)",
+    "/app/backend/tests/_guest_maker.py (new)",
+    "/app/backend/tests/test_wc_guest_move_iter211.py (new)",
+    "/app/tests/t1_iter211_ui.py, t1_iter211_share.py, t1_iter211_counts.py, t1_iter211_moved_live.py (new, iteration 211 versions)"
+  ],
+  "success_rate": {"backend": "100% (20/20)", "frontend": "95.6% (130/136 checks; the 6 failures are all 340x720 figure-card layout: 4 x 'all options visible', 2 x 'letter radius >= 9')"},
+  "seed_data_creation": "TEST-wc211-*, TEST-wcgm-*, TEST-wcgmf-* and TEST-iter210ui-* accounts (rf_access and rf_profiles), plus the guests they moved (wc_guest_moves records). Nothing was deleted, in line with the golden rules.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The 60 guests per network per hour limit is hit easily: backend/tests/_guest_maker.py and t1_iter211_ui.ctx_for make guests on localhost:8001 with X-Forwarded-For '<random ip>, 2.2.2.2, 3.3.3.3' (HOPS=2, so chain[-3] is the counted IP). t1_iter211_moved_live.py holds the real /rf/guest/move answer until the lobby is open, to test the onGuestMoved listener. Usage: python3 tests/t1_iter211_ui.py [moved|fig]. A JEE run that shows 'Physics' on a biology figure card is a test-injection artefact."
+}

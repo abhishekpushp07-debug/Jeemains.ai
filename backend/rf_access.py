@@ -183,7 +183,8 @@ class RFAccessGuard:
         # /api/rf/web/* follow the browser's jeelive.ai sign-in by its own httpOnly cookie, and the website's sign-out
         # notice carries APP_SERVER_KEY (rf_website.py).
         public = path in ('/api/rf/catalog', '/api/rf/cards', '/api/rf/access', '/api/rf/guest', '/api/rf/web/session', '/api/rf/web/status',
-                          '/api/rf/web/signout', '/api/rf/website-signout') or path.startswith(('/api/rf/invite/', '/api/rf/c/', '/api/rf/g/', '/api/rf/art/'))
+                          '/api/rf/web/signout', '/api/rf/website-signout') or path.startswith(('/api/rf/invite/', '/api/rf/c/', '/api/rf/g/', '/api/rf/art/',
+                                                                                                  '/api/rf/pictures/'))  # V8: public NCERT figures
         if not public and scope['method'] != 'OPTIONS':
             try:
                 grant = await verified_grant(self.db, Headers(scope=scope).get('authorization', '').removeprefix('Bearer '))
@@ -213,7 +214,7 @@ class RFAccessGuard:
 
         async def private_send(message):
             # /access issues a token and is uncached too, despite not requiring a grant.
-            if message['type'] == 'http.response.start' and path not in ('/api/rf/catalog', '/api/rf/cards') and not path.startswith('/api/rf/art/'):
+            if message['type'] == 'http.response.start' and path not in ('/api/rf/catalog', '/api/rf/cards') and not path.startswith(('/api/rf/art/', '/api/rf/pictures/')):
                 MutableHeaders(scope=message)['Cache-Control'] = 'no-store'
             await send(message)
 

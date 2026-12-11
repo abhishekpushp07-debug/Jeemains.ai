@@ -10,7 +10,8 @@ import wc_neet
 # Figures the app draws (frontend src/rapid/Diagram.tsx): physics pictures and NCERT biology pictures (Witcircle v6:
 # the flower, heart and nephron cards, checked with their figure). A card with any other figure is never dealt.
 KINDS = {'ydse', 'ellipse', 'charged_ring', 'plant_cell', 'animal_cell', 'neuron', 'human_heart', 'heart', 'flower', 'dna',
-         'chloroplast', 'mitochondrion', 'nephron', 'leaf_section'}
+         'chloroplast', 'mitochondrion', 'nephron', 'leaf_section',
+         'picture'}  # V8 card factory: a real source figure (src/components/CardPicture.tsx), fetched when the card is shown
 
 
 def fingerprint(prompt):
@@ -25,9 +26,10 @@ async def selection_pool(db, exam, subject):
     async def load():
         groups = {}
         async for c in db.rf_cards.find({'exam': exam, 'subject': real, 'retired': {'$ne': True}},
-                                        {'_id': 0, 'id': 1, 'chapter': 1, 'prompt': 1, 'diagram.kind': 1}).batch_size(2000):
+                                        {'_id': 0, 'id': 1, 'chapter': 1, 'prompt': 1, 'diagram.kind': 1, 'batch': 1}).batch_size(2000):
             if not c.get('diagram') or c['diagram'].get('kind') in KINDS:
-                groups.setdefault(c['chapter'], []).append([c['id'], fingerprint(c['prompt'])[:16]])
+                # V8: a third item (1) marks a card from the card factory (real sources), dealt before the older cards
+                groups.setdefault(c['chapter'], []).append([c['id'], fingerprint(c['prompt'])[:16]] + ([1] if c.get('batch') else []))
         return groups
     pool = (await metadata_cache.get_or_load(f'{db.name}:pool:{exam}:{real}', load, ttl=120))[0]
     on = await wc_neet.open_chapters(db, exam, subject)  # None for JEE: every chapter, as always
@@ -61,11 +63,13 @@ def choose(pools, picks, count, avoid=frozenset()):
         random.shuffle(lanes)
 
     def draw(lane, key):
-        """One more card of this chapter, in random order, unseen cards first. None once the chapter is used up."""
+        """One more card of this chapter, in random order, unseen cards first (and among them the factory's sourced cards
+        first). None once the chapter is used up."""
         left = lane['left'].get(key)
         if left is None:  # first card wanted from this chapter: split it once (the shared pool itself is never changed)
             rows = lane['groups'][key]
-            left = lane['left'][key] = ([r for r in rows if r[0] not in avoid], [r for r in rows if r[0] in avoid])
+            left = lane['left'][key] = tuple([r for r in rows if (r[0] in avoid) == seen_part and (len(r) > 2) == sourced]
+                                             for seen_part in (False, True) for sourced in (True, False))
         for rows in left:
             if rows:
                 i = random.randrange(len(rows))

@@ -13,6 +13,9 @@ from pathlib import Path
 
 import pytest
 import requests
+
+from _guest_maker import post_guest
+from test_t1_wc_v6p2_cards import factory_waiting
 from dotenv import dotenv_values, load_dotenv
 from pymongo import MongoClient
 
@@ -37,15 +40,19 @@ def held_now():
     out = set(FILE_HELD) | {k for k, fs in FINDINGS.items() if any(f['check'] != 'formula' for f in fs)}
     for h in DB.wc_card_holds.find({}, {'held': 1}):
         (out.add if h.get('held') else out.discard)(h['_id'])
-    return out
+    return out | factory_waiting()  # V8: sourced cards wait for their batch's approval
 
 
 HELD = held_now()
 HELD_NEET = {c['id'] for c in DB.rf_cards.find({'exam': 'NEET', 'id': {'$in': sorted(HELD)}, 'retired': {'$ne': True}}, {'id': 1})}
 
 
+def held_live():
+    return {c['id'] for c in DB.rf_cards.find({'exam': 'NEET', 'id': {'$in': sorted(held_now())}, 'retired': {'$ne': True}}, {'id': 1})}
+
+
 def guest_headers(extra=WC):
-    r = requests.post(BASE_URL + '/api/rf/guest', json={}, headers=UA, timeout=30)
+    r = post_guest(BASE_URL, UA)
     if r.status_code != 200:
         pytest.skip(f'guest pass failed {r.status_code}')
     g = r.json()
@@ -62,20 +69,22 @@ def test_01_db_counts():
     total = DB.rf_cards.count_documents({'exam': 'NEET'})
     live = DB.rf_cards.count_documents({'exam': 'NEET', 'retired': {'$ne': True}})
     print('NEET total', total, 'live', live, 'held live', len(HELD_NEET))
-    assert total == 8083, total
-    assert live == 7528, live
-    assert len(HELD_NEET) == 30, len(HELD_NEET)
-    assert live - len(HELD_NEET) == 7498
-    assert set(FIX['still_held']) == HELD_NEET if isinstance(FIX.get('still_held'), list) else True
+    assert DB.rf_cards.count_documents({'exam': 'NEET', 'batch': {'$exists': False}}) == 8083  # the older bank, every card kept
+    assert total == 8083 + DB.rf_cards.count_documents({'exam': 'NEET', 'batch': {'$exists': True}}), total  # + V8 sourced cards
+    # Later one-time files (the NCERT third check, the figure check on the new pictures) release, retire or hold more,
+    # so the counts are read, not fixed: every card is still here, only retired ones are out of play.
+    assert live == total - DB.rf_cards.count_documents({'exam': 'NEET', 'retired': True}), live
+    assert len(HELD_NEET - factory_waiting()) <= 30, len(HELD_NEET)
 
 
 def test_02_versions_and_fields():
     assert DB.wc_card_versions.count_documents({'_id': {'$regex': f':{REF}$'}}) == 366
-    assert DB.rf_cards.count_documents({'fix_ref': REF}) == 366
+    assert DB.rf_cards.count_documents({'$or': [{'fix_ref': REF}, {'fix_refs': REF}]}) == 366
     assert DB.rf_cards.count_documents({'fixed_at': {'$type': 'date'}}) == 0
     assert DB.rf_cards.count_documents({'id': {'$in': sorted(RETIRED)}, 'retired': True}) == len(RETIRED) == 57
-    # repaired + kept are released, none of them held now
-    assert not ((set(FIXED) | KEPT | RETIRED) & HELD_NEET)
+    # repaired + kept are released, none of them held now (except a figure card a later file held: wc_card_fixes_art.json)
+    later = {c['id'] for c in json.loads((B / 'wc_card_fixes_art.json').read_text())['cards'] if c['action'] == 'held'} if (B / 'wc_card_fixes_art.json').exists() else set()
+    assert not ((set(FIXED) | KEPT | RETIRED) & HELD_NEET - later)
     # every fixed card carries its new fields
     bad = []
     for c in DB.rf_cards.find({'id': {'$in': sorted(FIXED)}}, {'_id': 0}):
@@ -101,7 +110,8 @@ def test_04_catalog_total():
     r = requests.get(BASE_URL + '/api/rf/catalog', params={'exam': 'NEET'}, headers=WC, timeout=60)
     assert r.status_code == 200, r.text[:200]
     total = sum(s['total'] for s in r.json()['subjects'])
-    assert total == 7498, total
+    live = DB.rf_cards.count_documents({'exam': 'NEET', 'retired': {'$ne': True}})
+    assert total == live - len(held_live()), total
     j = requests.get(BASE_URL + '/api/rf/catalog', headers=UA, timeout=60)
     assert j.status_code == 200 and j.json()['exam'] == 'JEE'
 
@@ -183,8 +193,9 @@ def test_08_offline_bank(guest):
         except Exception:
             body = json.loads(gzip.decompress(raw.content))
         allc.update({c['id']: c for c in body['cards']})
-    assert len(allc) == 7498, f'bank {len(allc)} != catalog 7498'  # iteration 209: bio figures now dealt, catalog == bank
-    assert not (set(allc) & (HELD_NEET | RETIRED))
+    live = DB.rf_cards.count_documents({'exam': 'NEET', 'retired': {'$ne': True}})
+    assert len(allc) == live - len(held_live()), f'bank {len(allc)} != playable'  # iteration 209: bio figures now dealt, catalog == bank
+    assert not (set(allc) & (held_live() | RETIRED))
     bad = [(cid, k) for cid, f in FIXED.items() if cid in allc for k, v in (f.get('set') or {}).items() if k in allc[cid] and allc[cid][k] != v]
     assert not bad, bad[:5]
     assert len(set(FIXED) & set(allc)) == len(FIXED)

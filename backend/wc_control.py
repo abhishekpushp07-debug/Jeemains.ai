@@ -51,6 +51,7 @@ li.key{color:#7CF0A8;font-weight:600}.scroll{overflow-x:auto}
 <section class="card" data-testid="wc-control-chapters"><h2>NEET chapters</h2><p class="muted" id="chapters-sum"></p><div id="chapters"></div></section>
 <section class="card" data-testid="wc-control-rank"><h2>NEET Rank tables</h2><p class="muted">Each table opens by itself once every number in it is found in its source document (the page is shown beside each number). You can turn any table off.</p><button id="rank-match" type="button" data-testid="wc-rank-match">Match with the sources again</button><div id="rank"></div></section>
 <section class="card" data-testid="wc-control-cards"><h2>NEET cards</h2><p class="muted">A held card is in no deck, daily or offline bank until you release it. A fix keeps the old card; nothing is deleted.</p><div><button data-testid="wc-cards-held" data-what="held">Held</button> <button data-testid="wc-cards-reported" data-what="reported">Reported</button> <button data-testid="wc-cards-check" data-what="check">To check</button> <button data-testid="wc-cards-health" data-what="health">Chapter health</button></div><div id="cards"></div></section>
+<section class="card" data-testid="wc-control-factory"><h2>Card factory (V8)</h2><p class="muted">Cards made from real sources: NCERT Exemplar, NCERT's own figures, past NEET papers. A batch is held until you approve it after reading its pilot report; any source can be switched off at once. Nothing is deleted.</p><div id="factory"></div><div id="factory-cards"></div></section>
 <section class="card" data-testid="wc-control-company"><h2>Company name</h2><p class="muted">Shown on the privacy page while the Witcircle name is on.</p>
 <label for="company">Company</label><input id="company" maxlength="80" data-testid="wc-control-company-input"><button id="company-save" class="wide" type="button" data-testid="wc-control-company-save">Save company name</button><p id="company-note" class="muted"></p></section>
 <section class="card" data-testid="wc-control-history"><h2>Change history</h2><p class="muted">Every change made here: what, who and when. Newest first.</p><div id="history"></div></section>
@@ -103,6 +104,28 @@ function drawCards(cards,head){const box=$("cards");box.replaceChildren(el("p",{
    el("button",{"data-testid":"wc-card-hold-"+c.id,on:guard(async()=>{await call("witcircle/cards/"+c.id+"/hold",{method:"POST",body:JSON.stringify({why:"kept held in the control room"})});await loadCards(CARDS);await loadHistory()})},"Keep held")," ",
    el("button",{"data-testid":"wc-card-fix-"+c.id,on:fix},"Fix key / explanation")]:[el("p",{cls:"muted"},"A JEE card: corrected in its card file.")])))}}
 for(const b of document.querySelectorAll("[data-what]"))b.addEventListener("click",guard(()=>loadCards(b.dataset.what)));
+async function loadFactory(){drawFactory(await call("witcircle/factory"))}
+function drawFactory(d){const box=$("factory");box.replaceChildren();
+ if(!d.batches.length)box.append(el("p",{cls:"muted"},"No batch released yet."));
+ for(const b of d.batches)box.append(el("div",{cls:"row"},el("div",{cls:"grow"},el("b",{},b.title),el("div",{cls:"muted","data-testid":"wc-factory-batch-"+b.id},b.cards+" cards · "+b.pictures+" with a picture · "+b.sample+" in the sample · "+(b.approved?"approved: "+b.dealt+" dealt":"held until you approve"))),
+  el("button",{"data-testid":"wc-factory-sample-"+b.id,on:guard(async()=>drawFactoryCards((await call("witcircle/factory?batch="+encodeURIComponent(b.id))).cards))},"Sample")," ",
+  el("button",{cls:b.approved?"on":"","data-testid":"wc-factory-approve-"+b.id,on:guard(async()=>{if(!confirm(b.approved?"Hold this batch again?":"Approve this batch? Its cards reach students, before the older cards of their chapters."))return;drawFactory(await call("witcircle/factory/batch",{method:"POST",body:JSON.stringify({id:b.id,approved:!b.approved})}));await loadHistory()})},b.approved?"Hold again":"Approve")));
+ if(d.sources.length)box.append(el("h3",{},"Sources"));
+ for(const s of d.sources)box.append(el("div",{cls:"row"},el("div",{cls:"grow"},s.name,el("div",{cls:"muted"},s.cards+" cards")),
+  el("button",{cls:s.on?"on":"","data-testid":"wc-factory-source-"+s.id,on:guard(async()=>{if(!confirm((s.on?"Switch off ":"Switch on ")+s.name+"?"))return;drawFactory(await call("witcircle/factory/source",{method:"POST",body:JSON.stringify({id:s.id,on:!s.on})}));await loadHistory()})},s.on?"On":"Off")))}
+function lettered(p,target){const NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg"),put=(e,a)=>{for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));return e};
+ put(s,{viewBox:"0 0 "+p.w+" "+p.h,style:"width:100%;max-width:420px;background:#fff;border-radius:8px;display:block"});
+ s.append(put(document.createElementNS(NS,"image"),{href:"/api/rf/pictures/"+encodeURIComponent(p.id)+"?v="+encodeURIComponent(p.sha),width:p.w,height:p.h}));
+ const r=Math.max(p.w/34,12);for(const m of p.marks||[]){const on=m.letter===target;
+  s.append(put(document.createElementNS(NS,"circle"),{cx:m.x,cy:m.y,r,fill:on?"#B45309":"#fff",stroke:"#374151","stroke-width":r*0.16}));
+  const t=put(document.createElementNS(NS,"text"),{x:m.x,y:m.y+r*0.4,"text-anchor":"middle","font-size":r*1.15,"font-weight":"bold",fill:on?"#fff":"#111827"});t.textContent=m.letter;s.append(t)}return s}
+function drawFactoryCards(cards){const box=$("factory-cards");box.replaceChildren(el("p",{cls:"muted","data-testid":"wc-factory-cards-head"},cards.length+" sample cards: check each key, picture letter and source."));
+ for(const c of cards){const opts=el("ol",{type:"A"});(c.options||[]).forEach((o,i)=>opts.append(el("li",{cls:String(i)===String(c.answer)?"key":""},o)));
+  const dg=c.diagram&&c.diagram.picture?c.diagram:null;
+  box.append(el("div",{cls:"card","data-testid":"wc-factory-card-"+c.id},el("div",{cls:"muted"},c.chapter+" · "+((c.source||{}).credit||"")),el("b",{},c.prompt),
+   ...(dg?[lettered(dg.picture,dg.target),el("div",{cls:"muted"},(dg.target?"Label "+dg.target+" · ":"")+dg.credit)]:[]),opts,el("p",{cls:"muted"},"Explanation: "+(c.explain||"(the chapter only)")),
+   ...(c.reveal?[el("div",{cls:"muted"},"Shown after answering: "+c.reveal.title),lettered(c.reveal,"")]:[]),
+   el("button",{"data-testid":"wc-factory-hold-"+c.id,on:guard(async()=>{const why=prompt("Why hold this card? (kept with it)","wrong key");if(!why)return;await call("witcircle/cards/"+c.id+"/hold",{method:"POST",body:JSON.stringify({why})});await loadHistory()})},"Hold this card")))}}
 function few(list){const out=list.slice(0,6).join(", ");return list.length>6?out+" … and "+(list.length-6)+" more":out}
 function said(h){const c=h.change||{};
  if(h.what==="switches")return few(Object.entries(c.changes||{}).map(([k,v])=>k==="company"?"Company name: "+v:(WORDS[k]?WORDS[k][0]:k)+(v?" on":" off")));
@@ -114,7 +137,7 @@ async function loadHistory(){const d=await call("witcircle/history");const box=$
 async function loadCompany(){const r=await fetch("/api/app/company",{cache:"no-store"});if(r.ok)$("company").value=(await r.json()).name}
 $("company-save").addEventListener("click",guard(async()=>{const j=await call("witcircle/company",{method:"POST",body:JSON.stringify({name:$("company").value})});$("company").value=j.name;$("company-note").textContent="Saved. Phones show it within 5 minutes.";await loadHistory()}));
 $("rank-match").addEventListener("click",guard(async()=>{drawRank(await call("witcircle/rank/match",{method:"POST",body:"{}"}));await loadHistory()}));
-async function start(){try{drawSwitches((await call("witcircle/switches")).switches);$("signin").hidden=true;$("panel").hidden=false;drawSeeAs();await loadStudents();await loadChapters();await loadRank();await loadCompany();await loadHistory();await loadCards("held")}catch(e){if(!$("signin").hidden){$("email").focus();return}$("err").textContent=e.message}}
+async function start(){try{drawSwitches((await call("witcircle/switches")).switches);$("signin").hidden=true;$("panel").hidden=false;drawSeeAs();await loadStudents();await loadChapters();await loadRank();await loadCompany();await loadHistory();await loadCards("held");await loadFactory()}catch(e){if(!$("signin").hidden){$("email").focus();return}$("err").textContent=e.message}}
 $("signin-form").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("signin-go");b.disabled=true;b.textContent="Signing in…";$("err").textContent="";
  try{const r=await fetch("/api/owner/session",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value.trim(),password:$("password").value})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof j.detail==="string"?j.detail:"Please enter your email and password.");$("password").value="";await start()}

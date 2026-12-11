@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pytest
 import requests
+
+from _guest_maker import post_guest
 from dotenv import dotenv_values, load_dotenv
 from pymongo import MongoClient
 import sys
@@ -66,7 +68,7 @@ def reopen_all():
 
 @pytest.fixture(scope='module')
 def auth():
-    g = requests.post(BASE_URL + '/api/rf/guest', json={}).json()
+    g = post_guest(BASE_URL).json()
     return {'Authorization': 'Bearer ' + g['token'], 'X-RF-User': g['user_id']}
 
 

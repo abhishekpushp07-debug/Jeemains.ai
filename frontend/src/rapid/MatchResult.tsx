@@ -9,6 +9,7 @@ import { arena, rapidColors as colors } from "@/src/theme";
 import { GameIcon, PhoenixDiamond } from "./Art";
 import { GoldTitle, Panel, RaisedButton, SectionTitle } from "./arena";
 import { RapidDiagram } from "./Diagram";
+import { AfterAnswer } from "@/src/components/CardPicture";
 import { Confetti, Jelly, Twinkles } from "./juice";
 import { MatchPlayer, Podium, TeamBar, shownName } from "./MatchParts";
 import { Note, PersonRow } from "./parts";
@@ -117,6 +118,7 @@ export function MatchResult({ d, uid, historical, onDone }: { d: any; uid: strin
         <RapidText testID={`duel-review-correct-${k}`} size={12} w="bold" color={colors.success} text={`Correct: ${c.options[c.answer]}`} />
         {c.explain ? <RapidText testID={`duel-review-explain-${k}`} size={11} w="regular" color={arena.muted} text={c.explain} /> : null}
         {ncertOf(c) ? <T testID={`duel-review-ncert-${k}`} size={11} color={arena.muted}>{ncertOf(c)}</T> : null}
+        <AfterAnswer card={c} testID={`duel-review-${k}`} />
         {c.id ? <ReportCard cardId={c.id} uid={uid} testID={`duel-review-report-${k}`} /> : null}
       </View>) : null}
       <Note testID="duel-practice-note">Practice match. It never changes exam marks, ranks or your series streak.</Note>

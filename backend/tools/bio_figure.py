@@ -25,7 +25,7 @@ def markers(labels: dict, r: float, target: str | None) -> str:
         (ax, ay), (tx, ty) = p["at"], p["to"]
         out.append(f'<line x1="{ax}" y1="{ay}" x2="{tx}" y2="{ty}" stroke="{PAPER}" stroke-width="{r * 0.36}" stroke-linecap="round"/>')
         out.append(f'<line x1="{ax}" y1="{ay}" x2="{tx}" y2="{ty}" stroke="{ink}" stroke-width="{r * (0.2 if on else 0.13)}" stroke-linecap="round"/>')
-        out.append(f'<circle cx="{tx}" cy="{ty}" r="{r * 0.28}" fill="{ink}" stroke="{PAPER}" stroke-width="{r * 0.1}"/>')
+        out.append(f'<circle cx="{tx}" cy="{ty}" r="{r * 0.18}" fill="{ink}" stroke="{PAPER}" stroke-width="{r * 0.1}"/>')
         out.append(f'<circle cx="{ax}" cy="{ay}" r="{r}" fill="{ink if on else PAPER}" stroke="{ink}" stroke-width="{r * 0.14}"/>')
         out.append(f'<text x="{ax}" y="{ay + r * 0.38}" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="bold" '
                    f'font-size="{r * 1.12}" fill="{PAPER if on else "#111827"}">{letter}</text>')

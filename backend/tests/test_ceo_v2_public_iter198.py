@@ -56,11 +56,12 @@ def test_summary_modes_key_is_by_mode():
 
 
 def test_summary_before_coverage_null():
-    r = g("/ceo/v2/rapid-fire/summary", **{"from": "2025-12-11", "to": TO})
+    start = (TODAY - timedelta(days=365)).strftime("%Y-%m-%d")  # the longest range allowed, ending today (was a fixed date)
+    r = g("/ceo/v2/rapid-fire/summary", **{"from": start, "to": TO})
     assert r.status_code == 200, r.text
     b = r.json()
     cov = b["coverage_start"]
-    assert cov and cov > "2025-12-11"
+    assert cov and cov > start
     assert b["evidence_state"] == "partial"
     before = [x for x in b["data"]["by_day"] if x["date"] < cov]
     after = [x for x in b["data"]["by_day"] if x["date"] >= cov]

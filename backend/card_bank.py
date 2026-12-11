@@ -40,10 +40,17 @@ class Card(BaseDocument):
     diagram: Optional[dict] = None
     source_card_id: Optional[str] = None
     provenance: str = ""
+    # V8 card factory (wc_factory.py): where the card is from, its year, and the book figure shown after answering
+    source: Optional[dict] = None
+    year: Optional[str] = None
+    reveal: Optional[dict] = None
 
 
 def public_card(c: Card) -> dict:
     d = c.model_dump(exclude={"mongo_id", "syllabus"})
+    for k in ("source", "year", "reveal"):  # only the factory's cards have them
+        if d.get(k) is None:
+            d.pop(k, None)
     # Witcircle part 4: NEET students see Biology as Botany and Zoology; each Biology card says which half it is.
     part = wc_neet.part_of(c.subject, c.chapter) if c.exam == "NEET" else None
     if part:

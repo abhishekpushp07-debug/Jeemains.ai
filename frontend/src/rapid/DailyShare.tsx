@@ -5,6 +5,7 @@ import React, { useRef, useState } from "react";
 import { Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
+import Svg, { Defs, Ellipse, RadialGradient, Stop } from "react-native-svg";
 import { useAuth } from "@/src/auth";
 import { shareCard } from "@/src/shareCard";
 import { T } from "@/src/components/ui";
@@ -14,18 +15,31 @@ import { allIndia, arena } from "@/src/theme";
 import { GoldTitle, RaisedButton } from "./arena";
 import { DailyResult, grouped, secs } from "./daily";
 import { prettyCode, sendWhatsApp, useFriendCode } from "./social";
-import { appName } from "@/src/witcircle/brand";
+import { appName, branded, brandedFile } from "@/src/witcircle/brand";
+import { PAINT } from "@/src/witcircle/paint";
 
 // Champion Share Card: today's All India rank and score in the fire world (the student's battleground under the cup).
 const ART = { fire: require("../../assets/arena/th_fire_bg.webp"), battle: require("../../assets/arena/battleground.webp"), trophy: require("../../assets/arena/daily_trophy.webp") };
 type Me = { name: string; avatar?: string | null; frame?: string | null };
 
-/** The card friends see on WhatsApp: 4:5, drawn in units of the card width so it looks the same on every phone. */
+/** The card friends see on WhatsApp: 4:5, drawn in units of the card width so it looks the same on every phone. A NEET
+ * run (src/witcircle/paint.ts) shows it in NEET Blue: a sapphire-to-navy stage with an icy glow behind the trophy instead
+ * of JEE's fire and battlefield. */
 function ChampionCard({ r, me, code, width }: { r: DailyResult; me: Me; code?: string; width: number }) {
   const u = width / 320;
   return <View style={[styles.card, { width, height: width * 1.25, borderRadius: 22 * u }]} collapsable={false}>
-    <Image source={ART.fire} style={[styles.abs, { left: -30 * u, top: -60 * u, width: 380 * u, height: 380 * u }]} contentFit="cover" />
-    <Image source={ART.battle} style={[styles.abs, { left: -16 * u, top: 40 * u, width: 352 * u, height: 123 * u }]} contentFit="fill" />
+    {PAINT === "NEET" ? <>
+      <LinearGradient testID="rf-daily-share-neet" colors={[arena.bgTop, arena.bg, arena.bgDeep]} locations={[0, 0.42, 1]} style={StyleSheet.absoluteFill} />
+      <Svg style={[styles.abs, { left: 40 * u, top: -14 * u }]} width={240 * u} height={200 * u} viewBox="0 0 240 200">
+        <Defs><RadialGradient id="neetGlow" cx="50%" cy="50%" r="50%">
+          <Stop offset="0" stopColor={arena.glow} stopOpacity={0.6} /><Stop offset="0.55" stopColor={arena.glow} stopOpacity={0.18} /><Stop offset="1" stopColor={arena.glow} stopOpacity={0} />
+        </RadialGradient></Defs>
+        <Ellipse cx={120} cy={100} rx={120} ry={100} fill="url(#neetGlow)" />
+      </Svg>
+    </> : <>
+      <Image source={ART.fire} style={[styles.abs, { left: -30 * u, top: -60 * u, width: 380 * u, height: 380 * u }]} contentFit="cover" />
+      <Image source={ART.battle} style={[styles.abs, { left: -16 * u, top: 40 * u, width: 352 * u, height: 123 * u }]} contentFit="fill" />
+    </>}
     <Image source={ART.trophy} style={[styles.abs, { left: 114 * u, top: 30 * u, width: 92 * u, height: 92 * u }]} contentFit="contain" />
     <LinearGradient colors={[arena.clear, arena.scrim]} locations={[0.3, 0.46]} style={StyleSheet.absoluteFill} />
     <T w="heavy" size={10.5 * u} color={allIndia.hot} style={[styles.kicker, { top: 12 * u }]}>{appName().toUpperCase()} · ALL INDIA RAPID FIRE</T>
@@ -54,12 +68,12 @@ export function DailyShare({ result, onBack }: { result: DailyResult; onBack: ()
   const me: Me = { name: p?.name || "Me", avatar: p?.avatar, frame: p?.equipped?.frame };
   const card = useRef<any>(null), W = useWindowDimensions().width; // the card View, captured as a picture
   const [busy, setBusy] = useState(false), [note, setNote] = useState("");
-  const caption = `🔥 ${result.rank ? `I'm #${grouped(result.rank)} in India` : "I finished"} in today's JEELIVE.AI All India Rapid Fire!\n`
+  const caption = branded(`🔥 ${result.rank ? `I'm #${grouped(result.rank)} in India` : "I finished"} in today's JEELIVE.AI All India Rapid Fire!\n`
     + `${result.correct}/${result.total} cards right in ${secs(result.ms)} · ${grouped(result.players)} player${result.players === 1 ? "" : "s"} today.\n`
-    + `Same ${result.total} ${MIX} cards for every ${WC_EXAM} student. Can you beat me?${code ? `\nMy Friend Code: ${prettyCode(code)}` : ""}\nhttps://jeelive.ai`;
+    + `Same ${result.total} ${MIX} cards for every ${WC_EXAM} student. Can you beat me?${code ? `\nMy Friend Code: ${prettyCode(code)}` : ""}\nhttps://jeelive.ai`);
   const send = async () => {
     setBusy(true); setNote("");
-    try { setNote((await shareCard(card, { caption, filename: "JEELIVE-All-India.png" })).note); }
+    try { setNote((await shareCard(card, { caption, filename: brandedFile("JEELIVE-All-India.png") })).note); }
     catch { setNote("Sharing could not open. Try again, or send the message only."); }
     finally { setBusy(false); }
   };

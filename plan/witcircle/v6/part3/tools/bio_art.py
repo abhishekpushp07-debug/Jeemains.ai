@@ -52,8 +52,8 @@ ART = {
         "title": "Human heart · front view, cut open", "note": "The heart's right side is on your left.",
         "credit": "Picture: Wapcaplet, Stenemo · Wikimedia Commons · CC BY-SA 4.0",
         "parts": {"A": "Right atrium", "B": "Right ventricle", "C": "Left atrium", "D": "Left ventricle", "E": "Aorta", "F": "Pulmonary artery"},
-        "labels": {"A": {"at": [-40, 330], "to": [135, 345]}, "B": {"at": [-40, 560], "to": [275, 505]},
-                   "C": {"at": [573, 330], "to": [352, 268]}, "D": {"at": [573, 500], "to": [410, 430]},
+        "labels": {"A": {"at": [-40, 330], "to": [135, 345]}, "B": {"at": [-40, 560], "to": [215, 525]},
+                   "C": {"at": [573, 330], "to": [330, 285]}, "D": {"at": [573, 500], "to": [440, 520]},
                    "E": {"at": [-40, 60], "to": [238, 118]}, "F": {"at": [573, 150], "to": [390, 176]}},
     },
     "nephron": {
@@ -61,10 +61,11 @@ ART = {
         "title": "Nephron with its blood vessels", "note": "Not to scale.",
         "credit": "Picture: Burton Radons · Wikimedia Commons · CC0",
         "parts": {"A": "Glomerulus", "B": "Bowman's capsule", "C": "Proximal convoluted tubule", "D": "Loop of Henle", "E": "Distal convoluted tubule", "F": "Collecting duct"},
-        # Where the picture's own lines for 1, 3, 4, 7, 6 and 8 pointed (its description names each number).
+        # Started from where the picture's own lines for 1, 3, 4, 7, 6 and 8 pointed; C, D and E were moved to points that
+        # all three checking models name the same way (tools/wc_bio_check.py), clear of the blood vessels around the tubule.
         "labels": {"A": {"at": [28, 22], "to": [143.4, 122.9]}, "B": {"at": [226, 22], "to": [179.0, 98.8]},
-                   "C": {"at": [414, 22], "to": [347.9, 93.0]}, "D": {"at": [526, 352], "to": [345.6, 390.7]},
-                   "E": {"at": [526, 208], "to": [323.8, 181.5]}, "F": {"at": [526, 470], "to": [476.6, 426.3]}},
+                   "C": {"at": [22, 200], "to": [58, 140]}, "D": {"at": [526, 352], "to": [305, 515]},
+                   "E": {"at": [526, 208], "to": [345, 85]}, "F": {"at": [526, 470], "to": [476.6, 426.3]}},
     },
     "flower": {
         "file": "Mature_flower_diagram.svg", "box": [130, 40, 440, 360],
@@ -76,8 +77,8 @@ ART = {
         "credit": "Picture: Mariana Ruiz (LadyofHats) · Wikimedia Commons · public domain",
         "parts": {"A": "Stigma", "B": "Style", "C": "Ovary", "D": "Anther", "E": "Filament", "F": "Sepal"},
         "labels": {"A": {"at": [455, 70], "to": [362.0, 135.0]}, "B": {"at": [160, 120], "to": [353.6, 172.2]},
-                   "C": {"at": [160, 245], "to": [336.4, 245.0]}, "D": {"at": [545, 150], "to": [393.0, 166.0]},
-                   "E": {"at": [545, 240], "to": [383.0, 205.0]}, "F": {"at": [160, 330], "to": [287.7, 264.0]}},
+                   "C": {"at": [160, 245], "to": [330, 266]}, "D": {"at": [545, 150], "to": [393.0, 166.0]},
+                   "E": {"at": [160, 185], "to": [297, 210]}, "F": {"at": [545, 330], "to": [385, 275]}},
     },
 }
 R = {"heart": 25, "nephron": 21, "flower": 16}  # the letter circle's radius in each picture's units (about 3.7% of the width)

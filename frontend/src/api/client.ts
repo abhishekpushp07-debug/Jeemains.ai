@@ -434,14 +434,23 @@ export function guestPass(): Promise<GuestPass> {
 }
 // A guest's play moves to the account at sign-in (backend/wc_guest_move.py): this phone's guest secret, sent once with
 // the student's own grant. The server moves a guest once, into one account, within its caps; asking again is harmless.
-export type GuestMove = { moved: boolean; why?: string; already?: boolean; gives?: { xp: number; coins: number; coins_kept_with_guest: number; diamonds: Record<string, number>; items: string[] } };
+export type GuestMove = { moved: boolean; why?: string; already?: boolean; gives?: { xp: number; coins: number; coins_kept_with_guest: number; diamonds: Record<string, number>; items: string[]; freezes?: number } };
 export const GUEST_MOVED = "wc_guest_moved"; // what came across, for the lobby's one-time note (src/rapid/GuestMoved.tsx)
+const movedListeners = new Set<() => void>();
+/** Called when a move has just been written for the lobby note (an open lobby reads it at once). */
+export function onGuestMoved(cb: () => void): () => void {
+  movedListeners.add(cb);
+  return () => { movedListeners.delete(cb); };
+}
 export async function moveGuest(userId: string): Promise<GuestMove | null> {
   if (ARENA || !userId || isGuestId(userId)) return null; // the browser arena is jeelive.ai's own, as before
   const secret = await keptGuest();
   if (!secret) return null;
   const out = await rf<GuestMove>("/guest/move", userId, { method: "POST", body: { secret } });
-  if (out?.moved && !out.already && out.gives) await storage.setItem(GUEST_MOVED, JSON.stringify(out.gives));
+  if (out?.moved && !out.already && out.gives) {
+    await storage.setItem(GUEST_MOVED, JSON.stringify(out.gives));
+    movedListeners.forEach((cb) => cb());
+  }
   return out;
 }
 // The browser arena follows the jeelive.ai sign-in (backend/rf_website.py; website contract docs/app_reply_rf_v2). At most

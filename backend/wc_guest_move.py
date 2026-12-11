@@ -9,8 +9,9 @@ Against fraud:
   from the answer key (rf_guest.py), so there is nothing else to trust.
 - A guest moves once, into one account; and an account takes one guest, ever (two unique keys in wc_guest_moves). Many
   guests made on one phone can never be poured into one account.
-- What moves is capped: COIN_CAP coins (counting the price of any shop item the guest bought, so coins cannot be
-  laundered through the shop) and GEM_CAP diamonds of each colour. A guest's day's quests already claimed stay claimed
+- What moves is capped: COIN_CAP coins (counting the price of any shop item and streak freeze the guest bought, so
+  coins cannot be laundered through the shop) and GEM_CAP diamonds of each colour. Of the league only this week moves:
+  a finished week is never re-ranked. A guest's day's quests already claimed stay claimed
   on the account, so no quest pays twice. The account's own reward refs make the credit itself happen once.
 - The guest stops: its secret no longer brings it back (the phone gets a new guest after a sign-out) and its grants end.
 
@@ -35,7 +36,8 @@ from shop import SHOP_BY_ID, AVATAR_BY_ID
 
 COIN_CAP = 2000  # a strong guest earns a few hundred; the most any guest here ever held was 184 (12 Dec 2026)
 GEM_CAP = 20  # per colour
-COUNTERS = ("xp", "cards_correct", "wins", "duels", "sessions", "rival_games", "freezes")
+COUNTERS = ("xp", "cards_correct", "wins", "duels", "sessions", "rival_games")
+FREEZE = "streak_freeze"  # bought again and again for coins: moved inside the coin cap, like any shop item (iteration 210)
 MOVED = "Guest ka khel aapke account mein aa gaya."
 logger = logging.getLogger("jeelive")
 
@@ -61,11 +63,12 @@ def credit(guest: dict, account: dict, today: str, week: str) -> tuple:
         for k, v in stats.items():
             if isinstance(v, (int, float)) and v > 0:
                 inc[f"exam_stats.{exam}.{k}"] = v
+    # Only this week's league play: a finished week is already ranked (and may be claimed), so it is never re-ranked
+    # with play the account did not do (iteration 210).
     for exam, weeks in (guest.get("league_weeks") or {}).items():
-        for w, stats in weeks.items():
-            for k, v in stats.items():
-                if isinstance(v, (int, float)) and v > 0:
-                    inc[f"league_weeks.{exam}.{w}.{k}"] = v
+        for k, v in (weeks.get(week) or {}).items():
+            if isinstance(v, (int, float)) and v > 0:
+                inc[f"league_weeks.{exam}.{week}.{k}"] = v
     if (guest.get("week_stats") or {}).get("week") == week:
         for k in ("xp", "wins", "correct", "matches"):
             if guest["week_stats"].get(k, 0) > 0:
@@ -85,6 +88,11 @@ def credit(guest: dict, account: dict, today: str, week: str) -> tuple:
             coins_left -= price
             for c, n in gems.items():
                 gems_left[c] = gems_left.get(c, 0) + n
+    price = (SHOP_BY_ID.get(FREEZE) or {}).get("price", 0) or 1
+    freezes = min(max(int(guest.get("freezes", 0) or 0), 0), coins_left // price)
+    if freezes:
+        inc["freezes"] = freezes
+        coins_left -= freezes * price
     coins = min(max(guest.get("coins", 0), 0), coins_left)
     if coins:
         inc["coins"] = coins
@@ -110,9 +118,17 @@ def credit(guest: dict, account: dict, today: str, week: str) -> tuple:
     maxes = {k: guest[k] for k in ("best_streak", "best_phoenix") if guest.get(k, 0) > 0}
     if maxes:
         update["$max"] = maxes
-    gives = {"xp": guest.get("xp", 0), "coins": coins, "coins_kept_with_guest": max(guest.get("coins", 0), 0) - coins,
-             "diamonds": diamonds, "items": items}
+    gives = {"xp": max(guest.get("xp", 0), 0), "coins": coins, "coins_kept_with_guest": max(guest.get("coins", 0), 0) - coins,
+             "diamonds": diamonds, "items": items, "freezes": freezes, "freezes_kept_with_guest": max(int(guest.get("freezes", 0) or 0), 0) - freezes,
+             "badges": len(guest.get("badges") or [])}
     return update, gives
+
+
+async def _stop_guest(db, gid: str):
+    """The guest's grants end now (they would have ended within 15 minutes anyway); its secret brings it back no more."""
+    now = datetime.now(timezone.utc)
+    await db.rf_access.update_many({"uid": gid, "expires_at": {"$gt": now}}, {"$set": {"expires_at": now}})
+    forget_grants(gid)
 
 
 def worth_moving(guest: dict) -> bool:
@@ -176,6 +192,7 @@ async def move(db, uid: str, secret: str) -> dict:
                 return {"moved": False, "why": "account_has_one" if not again else "moved_elsewhere"}
             done = again
         await db.rf_guests.update_one({"_id": gid, "moved_to": {"$exists": False}}, {"$set": {"moved_to": uid, "moved_at": now}})
+        await _stop_guest(db, gid)  # at once, so the guest earns nothing more while its play is being moved
     elif done["to"] != uid:
         return {"moved": False, "why": "moved_elsewhere"}
     record = await db.wc_guest_moves.find_one({"_id": gid})
@@ -183,10 +200,12 @@ async def move(db, uid: str, secret: str) -> dict:
     today, week, yday = ist_day(), ist_week(), ist_day(time.time() - 86400)
     update, gives = credit(guest, account, today, week)
     await _roll(db, uid, today, week)
-    if update:
-        await pay_once(db, uid, f"guest-move:{gid}", update)  # once, also after a crash half-way
+    if update and not record.get("credited"):
+        # Once: the account's reward ref (paid in the same write) and this record's mark, also after a crash half-way.
+        await pay_once(db, uid, f"guest-move:{gid}", update)
+        await db.wc_guest_moves.update_one({"_id": gid}, {"$set": {"credited": True}})
     await _streak(db, uid, guest, account, today, yday)
-    zero = {k: 0 for k in ("xp", "coins", *COUNTERS)}
+    zero = {k: 0 for k in ("xp", "coins", "freezes", *COUNTERS)}
     await db.rf_profiles.update_one({"uid": gid, "moved_to": {"$exists": False}}, {"$set": {
         **zero, "diamonds": {}, "exam_stats": {}, "league_weeks": {}, "owned": [], "badges": [], "streak": 0,
         "week_stats": {"week": week, "xp": 0, "wins": 0, "correct": 0, "matches": 0},
@@ -202,9 +221,7 @@ async def move(db, uid: str, secret: str) -> dict:
                 await db.wc_types.insert_one({**t, "_id": uid, "moved_from": gid})
             except DuplicateKeyError:
                 pass
-    # The guest's grants end now (they would have ended within 15 minutes anyway); the secret brings it back no more.
-    await db.rf_access.update_many({"uid": gid, "expires_at": {"$gt": now}}, {"$set": {"expires_at": now}})
-    forget_grants(gid)
+    await _stop_guest(db, gid)
     await db.wc_guest_moves.update_one({"_id": gid}, {"$set": {"state": "done", "done_at": datetime.now(timezone.utc), "gives": gives,
                                                                "records": {k: {"moved": m, "kept_with_guest": k_} for k, (m, k_) in records.items()}}})
     logger.info("guest %s moved to an account: %s", g.get("n"), gives)

@@ -14,4 +14,5 @@ APP = Path(__file__).resolve().parents[2] / "frontend" / "src" / "rapid" / "Diag
 def test_server_deals_exactly_the_figures_the_app_draws():
     lists = re.findall(r"\[([^\]]*)\]\.includes\(diagram\.kind\)", APP.read_text())
     drawn = {k for part in lists for k in re.findall(r'"([a-z_]+)"', part)}
+    drawn |= set(re.findall(r'diagram\.kind === "([a-z_]+)"', APP.read_text()))  # V8: "picture" (CardPicture.tsx)
     assert lists and drawn == KINDS, (sorted(drawn - KINDS), sorted(KINDS - drawn))

@@ -6,11 +6,13 @@ import uuid
 
 import requests
 
+from _guest_maker import post_guest
+
 from test_t1_wc_v6p2_cards import BASE_URL, DB, HELD, UA, WC  # noqa: F401
 
 
 def test_repeat_missed_neet_skips_held():
-    g = requests.post(BASE_URL + '/api/rf/guest', json={}, headers=UA, timeout=30).json()
+    g = post_guest(BASE_URL, UA).json()
     h = {**WC, 'Authorization': 'Bearer ' + g['token'], 'X-RF-User': g['user_id']}
     for subject in ('Physics', 'Chemistry', 'Biology', 'Botany'):
         q = {'exam': 'NEET', 'id': {'$in': sorted(HELD)}, 'retired': {'$ne': True}, 'subject': 'Biology' if subject == 'Botany' else subject}

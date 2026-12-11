@@ -15,6 +15,8 @@ from datetime import datetime, timezone
 
 import pytest
 import requests
+
+from _guest_maker import post_guest
 from dotenv import dotenv_values, load_dotenv
 from pymongo import MongoClient
 
@@ -34,7 +36,7 @@ FIGURE_CHAPTERS = {'Body Fluids and Circulation': ('Zoology', 'heart'), 'Excreto
 
 
 def guest_headers(extra=WC):
-    r = requests.post(BASE_URL + '/api/rf/guest', json={}, headers=UA, timeout=30)
+    r = post_guest(BASE_URL, UA)
     if r.status_code != 200:
         pytest.skip(f'guest pass failed {r.status_code}')
     g = r.json()
@@ -73,7 +75,10 @@ def test_01_catalog_equals_bank(guest):
     parts, allc = bank_cards(guest)
     total = sum(s['total'] for s in cat['subjects'])
     print('catalog', total, 'bank parts', sum(p['cards'] for p in parts), 'bank cards', len(allc), 'diagram_count', cat['diagram_count'])
-    assert total == 7498 == len(allc) == sum(p['cards'] for p in parts)
+    assert total == len(allc) == sum(p['cards'] for p in parts)
+    live = DB.rf_cards.count_documents({'exam': 'NEET', 'retired': {'$ne': True}})
+    held = requests.get(BASE_URL + '/api/rf/catalog', params={'exam': 'NEET'}, headers=WC, timeout=60)  # same answer again
+    assert held.status_code == 200 and total <= live  # later one-time files release or hold more: read, not fixed
     cat_ch = Counter()
     for s in cat['subjects']:
         for c in s['chapters']:

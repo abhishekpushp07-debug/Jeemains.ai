@@ -23,6 +23,7 @@ run "backend witcircle part 1 (type, old builds, switches)" python3 -m pytest -q
 run "witcircle part 1 in the app 390+340 (build mark, type to account)" python3 tests/witcircle_p1_check.py
 run "backend witcircle parts 4-8 (NEET quiz, rank tables, control room)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_wc_neet.py backend/tests/test_wc_rank.py backend/tests/test_wc_control.py
 run "backend witcircle v6 part 2 (card reports, holds, fixes, review)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_wc_cards.py backend/tests/test_t1_wc_v6p2_cards.py backend/tests/test_t1_wc_v6p2_history.py backend/tests/test_t1_wc_v6p2_repeat.py backend/tests/test_t1_wc_v6p2_weak.py
+run "backend V8 card factory (pilot held, pictures, owner routes, sourced first)" python3 -m pytest -n 0 -q -p no:cacheprovider backend/tests/test_wc_factory_v8.py backend/tests/test_t1_wc_factory_v8_iter212.py
 run "witcircle part 2 in the app 390+340 (exam and class choice)" env -u WC_OFF python3 tests/witcircle_p2_check.py
 run "witcircle part 3 in the app 390+340 (NEET Blue, restarts, safe mode)" env -u WC_OFF python3 tests/witcircle_p3_check.py
 run "witcircle part 4 in the app 390+340 (NEET quiz, preview switch for the run)" env -u WC_OFF python3 tests/witcircle_p4_check.py
@@ -30,6 +31,8 @@ run "witcircle parts 5+6 in the app 390+340 (NEET rank, home, tests, stories)" e
 run "witcircle parts 7+8 in the app 390+340 (logo, control room)" env -u WC_OFF python3 tests/witcircle_p78_check.py
 run "backend witcircle gates (iteration 204: switches, 410s, owner routes, control page)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_witcircle_gates.py
 run "t1 witcircle iteration 204 390+340 (default, brand, paint, signed)" env -u WC_OFF python3 tests/t1_witcircle_iter204.py
+run "t1 V8 card factory in the app 390+340 (iteration 212: picture cards, source, reveal)" env -u WC_OFF python3 tests/t1_iter212_factory_ui.py
+run "t1 V8 control room card factory (iteration 212, owner calls mocked)" env -u WC_OFF python3 tests/t1_iter212_control_factory_ui.py
 run "witcircle v6 part 1 in the app 390+340 (everything on, control room, name, arena)" env -u WC_OFF python3 tests/witcircle_v6_p1_check.py
 run "witcircle v6 part 2 in the app 390+340 (report a card, NCERT line, control room cards)" env -u WC_OFF python3 tests/witcircle_v6_p2_check.py
 run "witcircle v6 part 2 sprint review 390+340 (iteration 207)" env -u WC_OFF python3 tests/t1_wc_v6p2_review_ui.py
@@ -38,6 +41,8 @@ run "backend witcircle v6 part 3 (NEET cups, Cup Night, challenges, leagues per 
 run "witcircle v6 part 3 in the app 390+340 (class order, PCB, NEET Cup Night, league calls)" env -u WC_OFF python3 tests/witcircle_v6_p3_check.py
 run "backend held NEET card repair (iterations 208-209) + figure kinds" env -u WC_OFF python3 -m pytest -q -p no:cacheprovider backend/tests/test_t1_wc_v6p3_repair.py backend/tests/test_t1_wc_v6p3_retest.py backend/tests/test_t1_wc_fix_recovery.py backend/tests/test_diagram_kinds_match_app.py
 run "witcircle v6 NEET figure cards in a sprint 390 (iteration 209)" env -u WC_OFF python3 tests/t1_iter209_figure_ui.py
+run "backend witcircle v6 part 3: guest play moves at sign-in, bot practice, card files in order" env -u WC_OFF bash -c "cd backend && python3 -m pytest -q -n 0 -p no:cacheprovider tests/test_wc_guest_move.py tests/test_wc_guest_move_fraud.py tests/test_wc_guest_move_iter211.py tests/test_wc_fix_files_order.py"
+run "witcircle v8 part 3 in the app 390+340 (guest moved card, figure pictures, NEET share card; iterations 210-211)" env -u WC_OFF bash -c "python3 tests/t1_iter211_ui.py && python3 tests/t1_iter211_share.py && python3 tests/t1_iter211_counts.py"
 run "node ready_clock" node tests/ready_clock_check.js
 run "node my_tests_kinds" node tests/my_tests_kinds_check.js
 run "backend matched+tags+namune+shots" python3 -m pytest -q backend/tests/test_matched.py backend/tests/test_matched_pipeline_ready.py backend/tests/test_matched_sync.py backend/tests/test_matched_whole_bank.py backend/tests/test_matched_v7.py backend/tests/test_question_tags.py backend/tests/test_question_tags_t1_extra.py backend/tests/test_website_namune.py backend/tests/test_preview_shots.py backend/tests/test_t1_phase1_edges.py

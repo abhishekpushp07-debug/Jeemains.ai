@@ -1731,3 +1731,24 @@ witcircle_v6_11dec:
     file: "frontend/app.json, frontend/google-services.json, backend/push_send.py"
     verified: "npx expo config shows com.witcircle.app; test_push_notifications + test_app_switches_stores 9/9"
     needs_retesting: false
+  - task: "Version 8 part 3: a guest's play moves to the account at sign-in (Witcircle build only; once per guest, one guest per account, 2,000 coins / 20 diamonds per colour cap, claimed quests stay claimed, guest zeroed + snapshot kept in wc_guest_moves); lobby note 'Guest ka khel aapke account mein aa gaya'"
+    file: "backend/wc_guest_move.py (POST /api/rf/guest/move), rf_guest.py (moved guest not brought back), account_deletion.py, server.py; frontend/src/api/client.ts (moveGuest), src/auth.tsx (after sign-in), src/rapid/GuestMoved.tsx, src/rapid/LobbyTab.tsx, src/rapid/GuestDoor.tsx"
+    verified: "backend/tests/test_wc_guest_move.py 5/5 (old build, empty guest, caps + concurrency x3, one per account, guest grant 403)"
+    needs_retesting: true
+  - task: "Version 8 part 3: NEET figure cards on professional Wikimedia pictures (heart CC BY-SA 4.0, nephron CC0, flower public domain), letters drawn over the picture, credit line; checked by Claude+GPT+Gemini twice: 17/18 pass, nephron-c held until clearer"
+    file: "plan/witcircle/v6/part3/tools/bio_art.py, frontend/assets/images/bio/*.webp, frontend/src/components/{bioArt.json,bioArt.ts,BiologyDiagram.tsx}, backend/tools/{bio_figure.py,wc_bio_check.py}, backend/wc_card_fixes_art.json"
+    verified: "wc_bio_check 17/18; catalog NEET diagrams 17"
+    needs_retesting: true
+  - task: "Version 8 part 3: NCERT third check of the 30 still-held cards (tools/wc_card_ncert.py, NCERT chapter text, quote verified word for word, GPT+Gemini blind): fixed 8, kept 1, retired 6 (wrong keys), still held 12 (10 failed + 2 p-Block not in today's NCERT). Card files keep every ref (fix_refs) so an earlier file never undoes a later one"
+    file: "backend/tools/wc_card_ncert.py, backend/wc_card_fixes_ncert.json, backend/wc_cards.py (FIXES_NCERT, FIXES_ART, fix_refs, action held), backend/server.py"
+    verified: "held 13, live 7,522, playable 7,509 = catalog = offline bank; test_wc_fix_files_order 2/2; card suites 81 pass after count tests read live numbers"
+    needs_retesting: true
+  - task: "Version 8 part 3: NEET Blue All India share card (sapphire stage + icy glow instead of JEE fire), Witcircle caption/file name; NEET practice vs bot"
+    file: "frontend/src/rapid/DailyShare.tsx; backend/tests/test_wc_v6_part3.py::test_practice_against_the_bot_is_neet"
+    verified: "bot test passes; lint clean"
+    needs_retesting: true
+
+  - task: "Version 8 parts 4-6: card factory + four-chapter pilot (461 sourced cards, batch pilot-1 HELD until the owner approves); picture cards (lettered NCERT figures), book figure + Source line after answering; sourced cards dealt first; owner control room Card factory section"
+    file: "backend/wc_factory.py, backend/wc_cards_sourced.json, backend/wc_neet.py (held + waiting_now), backend/rapid_deck.py (KINDS picture, sourced first), backend/card_bank.py (source/year/reveal), backend/rf_bank.py (no picture cards offline), backend/rf_access.py (/api/rf/pictures public), backend/wc_control.py (Card factory section), backend/server.py; frontend/src/components/CardPicture.tsx, src/rapid/Diagram.tsx, app/rapid/session.tsx, app/rapid/duel.tsx, src/offline/PlainRound.tsx, src/rapid/MatchResult.tsx; plan/witcircle/v8/factory/*, plan/witcircle/v8/pilot/REPORT.md"
+    verified: "backend/tests/test_wc_factory_v8.py 6/6; card/neet suites 51+ pass; full regression 161 suites with test-side failures fixed and re-run (p3 24/24, p4 35/35, iter204 60/60, rf numbers 16/16 x2, CEO v2 47/47)"
+    needs_retesting: true

@@ -12,7 +12,7 @@ import { playSfx } from "@/src/sfx";
 import { arena, rapidColors as colors, radius, space, rapidSubjectColor as subjectColor } from "@/src/theme";
 import { GameIcon, GemColor } from "@/src/rapid/Art";
 import { ArenaBg, CloseButton, GoldTitle, RaisedButton } from "@/src/rapid/arena";
-import { RapidDiagram } from "@/src/rapid/Diagram";
+import { RapidDiagram, figureOptions, twoByTwo } from "@/src/rapid/Diagram";
 import { Radar } from "@/src/rapid/juice";
 import { Lineup, MatchPlayer, ScoreStrip, TeamBar, shownName } from "@/src/rapid/MatchParts";
 import { MatchResult } from "@/src/rapid/MatchResult";
@@ -273,14 +273,14 @@ function Match() {
           <RapidText text={card.prompt} size={20} testID="duel-card-prompt" />
           <RapidDiagram diagram={card.diagram} testID="duel-card-diagram" />
           {verdict?.formula ? <View style={styles.formula}><RapidText text={verdict.formula} size={20} testID="duel-card-formula" /></View> : null}
-          <View style={styles.options}>
+          <View style={[styles.options, twoByTwo(card.diagram) ? figureOptions.grid : null]}>
             {card.options.map((o: string, k: number) => {
               const isAns = verdict && k === verdict.answer, picked = k === choice;
               const bg = isAns ? colors.custom_successSoft : verdict && picked ? colors.custom_errorSoft : picked ? colors.custom_infoSoft : colors.surfaceSecondary;
               const bd = isAns ? colors.success : verdict && picked ? colors.error : picked ? colors.brandPrimary : colors.border;
-              return <Press key={k} testID={"duel-option-" + k} disabled={locked} haptic={false} onPress={() => { tap("medium"); setChoice(k); send("answer", k); }} accessibilityLabel={o} style={[styles.option, { borderColor: bd, backgroundColor: bg }]}>
+              return <Press key={k} testID={"duel-option-" + k} disabled={locked} haptic={false} onPress={() => { tap("medium"); setChoice(k); send("answer", k); }} accessibilityLabel={o} style={[styles.option, twoByTwo(card.diagram) ? figureOptions.half : null, { borderColor: bd, backgroundColor: bg }]}>
                 <T w="heavy" size={13} color={colors.muted}>{"ABCD"[k]}</T>
-                <View style={styles.optionText}><RapidText text={o} size={16} testID={`duel-option-text-${k}`} /></View>
+                <View style={[styles.optionText, twoByTwo(card.diagram) ? figureOptions.text : null]}><RapidText text={o} size={twoByTwo(card.diagram) ? 14 : 16} testID={`duel-option-text-${k}`} /></View>
                 {isAns ? <Icon name="check-circle" size={20} color={colors.success} /> : verdict && picked ? <Icon name="close-circle" size={20} color={colors.error} /> : null}
               </Press>;
             })}

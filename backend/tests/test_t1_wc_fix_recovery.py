@@ -60,5 +60,5 @@ def test_bad_file_raises_but_server_wraps_it(tmp_path):
     with pytest.raises(Exception):
         run(p)
     src = open('/app/backend/server.py').read()
-    i = src.index('await wc_cards.apply_fixes(db)')
+    i = src.index('await wc_cards.apply_fixes(db, fixes)')
     assert 'try:' in src[i - 200:i] and 'except Exception' in src[i:i + 200]

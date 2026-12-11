@@ -1,0 +1,55 @@
+{
+  "summary": "Iteration 210 (Witcircle v6 Part 3 finish). BACKEND: the existing suites test_wc_guest_move (5), test_wc_fix_files_order and test_wc_v6_part3 (bot practice is NEET Botany, 30 cards) all pass (15/15). A new fraud suite test_wc_guest_move_fraud.py ran 9 tests over the public URL: 8 pass and 1 FAILS. The failure: streak freezes get around the 2000-coin cap. Passing probes: negative values are ignored; shop items count inside the cap; 4 different guests poured into one account at once credit exactly 1; one guest sent to 4 accounts at once credits exactly 1; a clashing daily play stays with the guest while a free one moves with moved_from; Pydantic 422 for bad bodies, 'unknown' for a bad secret; after a move the guest's grant and secret give 401 and its counters are 0; an old build gets 'old_build'. Code review found one more fraud path: past-week league_weeks are moved but league_claims are not. Counts are the same before and after a backend restart: NEET 8083 total / 7522 live / 13 held / 7509 playable; NEET catalog 7509 with diagram_count 17; offline bank parts 7509 (2584+2060+2865); no held or ncert-retired card is in the bank or in 500 sprint cards dealt (Excretory, Body Fluids, Morphology, Botany, Chemistry); a card_ids request made only of held/retired ids gets 404; all 15 cards in wc_card_fixes_ncert.json have their fix_ref and their 'set' fields in the DB (0 mismatches); the 6 retired cards are retired and the 9 released ones are live; nephron-c is held. Old build: JEE catalog 200, NEET catalog 410, guest creation OK. FRONTEND (Playwright, 390x844 and 340x720): the rf-guest-moved card was checked with a signed-in student faked in the browser (website /auth/session and /rf/access answered with a TEST grant, wc_guest_moved seeded). It renders, the close button is 44x44, it closes, it clears storage and it is one-time: 12/12 in NEET and JEE paint. Figure cards (heart C, nephron D, flower A in NEET paint at 390 and 340, plus heart E and flower F in JEE paint): the picture loads, is at most 250 high and stays inside the screen; all 6 letters sit within 4-5 px of their bioArt.json spots; the asked letter is amber; title, note and credit are exact. 54/58 checks pass. The 4 'options visible' fails are a design point, not breakage: at 340x720 only option A is visible under a figure, and B-D need a scroll (the scroll works). An overlay of the leader tips on the source pictures confirms each letter points at its named part (heart, flower). The NEET share card shows the sapphire/navy gradient (rf-daily-share-neet) and 'Same 45 PCB cards for every NEET student'; the JEE share card is unchanged (fire and battleground) and both say WITCIRCLE. BUG: the daily result footer says 'PCM' in a NEET run.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/rf/guest/move", "issue": "Coin-cap bypass through streak freezes. 'freezes' is in COUNTERS (wc_guest_move.py:38), so it moves with no cap and its value is not counted in COIN_CAP. A freeze is a consumable that can be bought any number of times for 120 coins each (gamify.py buy). Reproduced: a guest with coins=2000 and freezes=50 gave the account +2000 coins AND +50 freezes (6000 coins of value; gives does not even list the freezes). Fix: remove 'freezes' from COUNTERS, or count freezes*price inside coins_left the way shop items are counted, and report them in gives.", "priority": "HIGH"},
+      {"endpoint": "POST /api/rf/guest/move", "issue": "Past league weeks get credited twice (found in code review, not run live). credit() adds the guest's league_weeks for EVERY week (wc_guest_move.py:64-68), but the guest's league_claims are never merged. leagues.py friend_result/claim ranks last week from league_weeks and pays when the key is not in the account's league_claims (leagues.py:101-102). So a guest that grinds (and maybe claims) last week can move on Monday, and the account then claims last week's friends-league prize in its own circle with play it never did. Moving the guest's past weeks also changes last week's finished board after the fact. Fix: move only the current week's league_weeks (as week_stats already does), or also $addToSet the guest's league_claims and never re-rank finished weeks.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/rf/guest/move", "issue": "gives does not report freezes or badges, so the lobby card cannot show them. Also, play the guest earns between the snapshot (line 162/171) and the zeroing (line 190) is lost (it stays on the dead guest). That is not fraud, but a few coins can go missing."},
+      {"endpoint": "POST /api/rf/guest/move", "issue": "The pay_once ref 'guest-move:<gid>' lives in paid_refs with $slice -40. The 'done' state guards it, but a move that crashed in state 'moving' and is retried after the account earned 40 more refs would pay a second time. Consider keeping the credit marker on the wc_guest_moves record ($set credited:true checked atomically) instead of relying only on paid_refs."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "DailyResultView footer", "issue": "Hardcoded '45 new PCM cards at midnight' shows in a NEET run (should be PCB, use MIX from scope.ts). Reference: /app/frontend/src/rapid/DailyParts.tsx:79", "testID": "rf-daily-result", "priority": "MEDIUM"},
+      {"component": "GuestMoved", "issue": "'1 store items' has the wrong plural. Use 'item' when there is 1. Reference: /app/frontend/src/rapid/GuestMoved.tsx:25", "testID": "rf-guest-moved-what", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "sign-in -> lobby one-time card", "issue": "Likely race (from code, not reproducible in preview because sign-in goes to the live website). auth.tsx:245 fires moveGuest without awaiting it, right after acceptUser flips guest=false. If the Quiz lobby is already mounted (a guest signs in from Quiz and the tabs stay mounted), <GuestMoved/> mounts at once and reads wc_guest_moved before the move response has written it. Its effect runs only once (deps [onShown]), so the card is not shown until the lobby remounts later. Fix: have moveGuest notify GuestMoved through a listener/store, or re-read storage on focus.", "affected_testIDs": ["rf-guest-moved"]}
+    ],
+    "design_issues": [
+      {"screen": "Session figure card (rf-card-diagram)", "issues": ["At 340x720, a figure card (picture up to ~250 px plus title, note and credit) leaves only option A above the Skip/Next bar, and B-D need a scroll inside a 20 s card. At 390x844, option D sits under the bar. Consider a smaller ART_MAX_H on short screens (e.g. ~200 when height < 760) or a more compact note/credit block."]},
+      {"screen": "NEET share card", "issues": ["The 'icy glow' is a flat opaque disc (opacity 0.28, sharp edge) behind the trophy and reads as a plain circle, not a glow. A radial gradient or blur would match the JEE card's polish."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_wc_guest_move_fraud.py",
+    "/app/tests/t1_iter210_counts.py",
+    "/app/tests/t1_iter210_ui.py",
+    "/app/tests/t1_iter210_share.py",
+    "/app/test_reports/pytest/iter210.xml",
+    "/app/test_reports/shots210/"
+  ],
+  "action_items": [
+    "HIGH: wc_guest_move.credit: stop moving 'freezes' uncapped. Count freezes x 120 inside COIN_CAP (or drop them) and list them in gives. Then run backend/tests/test_wc_guest_move_fraud.py::test_freezes_bypass_coin_cap.",
+    "HIGH: wc_guest_move.credit: move only the current IST week's league_weeks (or merge league_claims and leave finished weeks alone) so last week's friends-league prize cannot be claimed again by the account.",
+    "MEDIUM: DailyParts.tsx:79: replace 'PCM' with MIX.",
+    "MEDIUM: make the rf-guest-moved card appear even when the lobby is already mounted at sign-in (listener or re-read on focus/after moveGuest resolves).",
+    "LOW: GuestMoved plural ('1 store item'); include freezes/badges in gives if they move.",
+    "LOW/design: on short screens, shrink the figure (ART_MAX_H) so at least 2-4 options show without scrolling; soften the NEET share-card glow."
+  ],
+  "critical_code_review_comments": [
+    "wc_guest_move.py: unique 'to' index plus _id=gid insert makes the one-guest-one-account rules hold under races (verified with 4 parallel calls each way).",
+    "GuestMoved.tsx stores JSON.stringify(gives) through storage, which already JSON-serialises, so the value is encoded twice. It works because the reader parses once, but it goes against the storage/index.ts contract.",
+    "Concurrent duplicate calls all run _rekey/_streak/the log line (3 'moved' log lines for one guest) and all return moved:true without 'already'. Credit happens once (pay_once), but the logs and analytics see three moves."
+  ],
+  "updated_files": ["/app/backend/tests/test_wc_guest_move_fraud.py (new)", "/app/tests/t1_iter210_counts.py (new)", "/app/tests/t1_iter210_ui.py (new)", "/app/tests/t1_iter210_share.py (new)"],
+  "success_rate": {"backend": "96% (23/24 pytest; the 1 fail is a real cap bypass) + count/deal checks all pass", "frontend": "90% (79/87 checks; the fails are 4 figure option-visibility design points, 2 NEET 'PCM' footer and 2 setup re-runs)"},
+  "seed_data_creation": "TEST-wcgmf-* and TEST-iter210ui-* rf_profiles with rf_access grants; guests from POST /api/rf/guest (some moved into the TEST accounts); rf_daily_plays rows with day 'TEST-xxxxxx' (status TEST) for the clash test; 15+ guest sprint sessions (abandoned). Nothing deleted. One backend restart (supervisorctl) to check that counts stay the same.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Real phone sign-in goes to the live website, so to test the lobby card fake it in the browser: localStorage jl_user and wc_guest_moved as double-JSON strings, and answer **/api/jl/auth/session with {user} and **/api/rf/access with {token,user_id,expires_at} for a TEST rf_access grant (see tests/t1_iter210_ui.py moved_card). The signed-in app lands on the Home tab: tap tab-rapid. Figure cards: inject a bank card that has a diagram into the first card of the POST /api/rf/sessions response (/tmp/figs.json is built from /api/rf/bank/part Biology). All India share: answer POST /api/rf/daily/start with {status:'done', result} and tap rf-all-india in the lobby (a direct goto /rapid/daily loses guest mode). The paint follows the wc type, so a JEE colour run needs wc.type exam JEE.",
+  "rca_of_issue": "Freeze bypass: COUNTERS mixes progress counters (xp, wins) with a purchasable consumable (freezes). League double-claim: credit() copies every league_weeks entry while claim state (league_claims) stays on the guest."
+}

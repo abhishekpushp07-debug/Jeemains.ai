@@ -73,8 +73,16 @@ async def held(db, fresh: bool = False) -> frozenset:
         out = set(HELD) | set(FINDING_HOLDS)
         async for h in db.wc_card_holds.find({}, {"held": 1}):
             (out.add if h.get("held") else out.discard)(h["_id"])
-        _held.update(at=now, value=frozenset(out))
+        import wc_factory  # V8: sourced cards wait for their batch's approval; their older twins step aside once dealt
+        waiting = await wc_factory.waiting(db)
+        _held.update(at=now, value=frozenset(out | waiting), waiting=waiting)
     return _held["value"]
+
+
+def waiting_now() -> frozenset:
+    """The card factory's share of held() (read with it): sourced cards whose batch is not approved yet, or whose source
+    is off, and older twins of dealt sourced cards. The owner's held lists leave them out."""
+    return _held.get("waiting") or frozenset()
 
 
 def forget_held():

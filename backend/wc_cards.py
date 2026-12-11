@@ -101,6 +101,10 @@ async def apply_fixes(db, path: Path = FIXES) -> int:
     await db.rf_cards.update_many({"fixed_at": {"$type": "date"}}, [{"$set": {"fixed_at": {"$dateToString": {"date": "$fixed_at", "format": "%Y-%m-%dT%H:%M:%S.%LZ"}}}}])
     data = json.loads(path.read_text())
     ref, done = data["ref"], 0
+    # Every card keeps each file's ref it was done by (fix_refs): an older repair wrote only fix_ref, which a later file
+    # overwrote; without this, a start would do the earlier file's card again (and, say, release what a later file held).
+    await db.rf_cards.update_many({"fix_ref": {"$exists": True}, "$expr": {"$not": {"$in": ["$fix_ref", {"$ifNull": ["$fix_refs", []]}]}}},
+                                  [{"$set": {"fix_refs": {"$setUnion": [{"$ifNull": ["$fix_refs", []]}, ["$fix_ref"]]}}}])
     by = f"one-time repair ({data['editor']}, checked by {' + '.join(data['checkers'])})"
     for f in data["cards"]:
         try:
@@ -115,8 +119,10 @@ async def apply_fixes(db, path: Path = FIXES) -> int:
 
 
 async def _apply_one(db, f: dict, ref: str, by: str) -> int:
+    """Each file's ref is kept on the card (fix_refs), so a card in two files is done once by each, never again.
+    "held" (a figure card whose letter is not yet clear on its new picture) holds the card without changing it."""
     card = await db.rf_cards.find_one({"id": f["id"], "exam": "NEET"}, {"_id": 0})
-    if not card or card.get("fix_ref") == ref or fingerprint(card) != f["was"]:
+    if not card or card.get("fix_ref") == ref or ref in (card.get("fix_refs") or []) or fingerprint(card) != f["was"]:
         return 0
     now = _now()
     try:  # the card as it was, first
@@ -125,11 +131,12 @@ async def _apply_one(db, f: dict, ref: str, by: str) -> int:
     except DuplicateKeyError:
         pass  # kept already: another server at the same moment, or a start that stopped before the card was changed
     change = {"retired": True, "retired_why": f["why"]} if f["action"] == "retired" else dict(f.get("set") or {})
-    res = await db.rf_cards.update_one({"id": f["id"], "fix_ref": {"$ne": ref}}, {"$set": {**change, "fix_ref": ref, "fixed_at": now.isoformat(), "fixed_by": by}})
+    res = await db.rf_cards.update_one({"id": f["id"], "fix_ref": {"$ne": ref}, "fix_refs": {"$ne": ref}},
+                                       {"$set": {**change, "fix_ref": ref, "fixed_at": now.isoformat(), "fixed_by": by}, "$addToSet": {"fix_refs": ref}})
     if not res.modified_count:
         return 0  # another server changed it first
     await db.wc_card_log.insert_one({"card": f["id"], "did": f["action"], "change": change, "why": f["why"], "by": by, "at": now})
-    await set_held(db, f["id"], False, f"{f['action']}: {f['why']}"[:300], by, refresh=False)
+    await set_held(db, f["id"], f["action"] == "held", f"{f['action']}: {f['why']}"[:300], by, refresh=False)
     return 1
 
 
@@ -190,7 +197,7 @@ def make_router(db, rf_user):
         """held: NEET cards held now. reported: cards students reported (NEET and JEE). check: review-only findings."""
         await owner(request)
         if what == "held":
-            ids = sorted(await wc_neet.held(db))
+            ids = sorted(await wc_neet.held(db) - wc_neet.waiting_now())  # V8 factory cards wait in the Card factory section
         elif what == "reported":
             ids = [r["_id"] async for r in await db.wc_card_reports.aggregate([{"$group": {"_id": "$card", "n": {"$sum": 1}}}, {"$sort": {"n": -1}}, {"$limit": 200}])]
         else:
@@ -244,7 +251,7 @@ def make_router(db, rf_user):
     async def health(request: Request):
         """Every NEET chapter: live cards, held cards, reported cards and reports."""
         await owner(request)
-        held = await wc_neet.held(db)
+        held = await wc_neet.held(db) - wc_neet.waiting_now()  # V8 factory cards not approved yet are counted in Card factory
         live, gone = {}, {}
         async for c in db.rf_cards.find({"exam": "NEET", "retired": {"$ne": True}}, {"_id": 0, "id": 1, "subject": 1, "chapter": 1}):
             k = (c["subject"], c["chapter"])

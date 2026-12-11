@@ -5,7 +5,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { FadeIn, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { CardClock } from "@/src/rapid/CardClock";
-import { RapidDiagram as BiologyDiagram, RapidDiagramSpec as Diagram } from "@/src/rapid/Diagram";
+import { RapidDiagram as BiologyDiagram, RapidDiagramSpec as Diagram, figureOptions, twoByTwo } from "@/src/rapid/Diagram";
+import { AfterAnswer, Reveal } from "@/src/components/CardPicture";
 import { RewardPanel } from "@/src/components/game";
 import { useAuth } from "@/src/auth";
 import { ApiError, rf, uuid } from "@/src/api/client";
@@ -32,7 +33,8 @@ const mono = () => (globalThis.performance?.now ? globalThis.performance.now() :
 // The server was not heard at all: no line, or a line too slow (not an answer of its own, such as "the arena is full").
 const noLine = (e: any) => !(e instanceof ApiError) || e.status === 0;
 const SLOW_MS = 4000; // a fresh sprint the server has not dealt by then is dealt from the phone's own cards
-type RCard = { id: string; exam?: string; subject: string; part?: string; chapter: string; topic: string; prompt: string; formula: string; options: string[]; answer: number; explain: string; diagram?: Diagram };
+type RCard = { id: string; exam?: string; subject: string; part?: string; chapter: string; topic: string; prompt: string; formula: string; options: string[]; answer: number; explain: string; diagram?: Diagram;
+  reveal?: Reveal | null; source?: { credit?: string } | null };  // V8 factory cards: the book figure after answering, the source
 type Res = { card_id: string; outcome: "correct" | "incorrect" | "skipped" | "timed_out"; choice: number | null; ms: number };
 
 function Summary({ s, cards, uid, onRepeat, onAgain, onExit, historical }: { s: any; cards: RCard[]; uid: string; onRepeat: (ids: string[]) => void; onAgain: () => void; onExit: () => void; historical?: boolean }) {
@@ -81,6 +83,7 @@ function Summary({ s, cards, uid, onRepeat, onAgain, onExit, historical }: { s: 
             <RapidText testID={`rf-review-correct-${c.id}`} size={13} w="bold" color={colors.success} text={`✓ Correct: ${c.options[c.answer]}`} />
             {c.explain ? <RapidText testID={`rf-review-explain-${c.id}`} size={12} w="regular" color={colors.muted} text={c.explain} /> : null}
             {ncertOf(c) ? <T testID={`rf-review-ncert-${c.id}`} size={12} color={colors.muted}>{ncertOf(c)}</T> : null}
+            <AfterAnswer card={c} testID={`rf-review-${c.id}`} />
             <ReportCard cardId={c.id} uid={uid} testID={`rf-review-report-${c.id}`} />
           </Card>
         );
@@ -217,8 +220,8 @@ function RapidSessionRound() {
   // Auto-advance shortly after an answer locks (Next / swipe stay available); never while a report is being written.
   useEffect(() => {
     if (choice === null || timedOut || done || reporting) return;
-    // Wrong answers stay longer so the explanation can actually be read.
-    const t = setTimeout(() => fly(1), card && choice !== card.answer ? 2400 : 1000);
+    // Wrong answers stay longer so the explanation can actually be read; a card with the book's figure (V8) longer still.
+    const t = setTimeout(() => fly(1), card?.reveal ? 5000 : card && choice !== card.answer ? 2400 : 1000);
     return () => clearTimeout(t);
   }, [choice, card?.id, reporting]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -316,7 +319,7 @@ function RapidSessionRound() {
                 <RapidText text={card.prompt} size={20} testID="rf-card-prompt" />
                 <BiologyDiagram diagram={card.diagram} testID="rf-card-diagram" />
                 {locked && card.formula ? <View style={styles.formula}><RapidText text={card.formula} size={21} testID="rf-card-formula" /></View> : null}
-                <View style={{ gap: space.sm }}>
+                <View style={[{ gap: space.sm }, twoByTwo(card.diagram) ? figureOptions.grid : null]}>
                   {card.options.map((o, k) => {
                     const isAns = k === card.answer, picked = k === choice;
                     const show = locked;
@@ -324,9 +327,9 @@ function RapidSessionRound() {
                     const bd = show && isAns ? colors.success : show && picked ? colors.error : colors.border;
                     return (
                       <Press key={k} testID={"rf-option-" + k} disabled={locked} onPress={() => answer(k)} haptic={false} accessibilityLabel={`${o}${show && isAns ? ", correct answer" : show && picked ? ", your choice, incorrect" : ""}`}
-                        style={{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: bd, backgroundColor: bg, flexDirection: "row", alignItems: "center", paddingHorizontal: space.md, gap: space.sm }}>
+                        style={[{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: bd, backgroundColor: bg, flexDirection: "row", alignItems: "center", paddingHorizontal: space.md, gap: space.sm }, twoByTwo(card.diagram) ? figureOptions.half : null]}>
                         <T w="heavy" size={13} color={colors.muted}>{"ABCD"[k]}</T>
-                        <View style={styles.optionText}><RapidText text={o} size={16} testID={`rf-option-text-${k}`} /></View>
+                        <View style={[styles.optionText, twoByTwo(card.diagram) ? figureOptions.text : null]}><RapidText text={o} size={twoByTwo(card.diagram) ? 14 : 16} testID={`rf-option-text-${k}`} /></View>
                         {show && isAns ? <Icon name="check-circle" size={20} color={colors.success} /> : show && picked ? <Icon name="close-circle" size={20} color={colors.error} /> : null}
                       </Press>
                     );
@@ -337,6 +340,7 @@ function RapidSessionRound() {
                     <T w="heavy" size={15} color={timedOut ? colors.warning : choice === card.answer ? colors.success : colors.error}>{timedOut ? "⏱ Timed out" : choice === card.answer ? "✓ Correct" : "✗ Incorrect"}</T>
                     {card.explain ? <RapidText text={card.explain} size={14} testID="rf-feedback-explanation" /> : null}
                     {ncertOf(card) ? <T testID="rf-feedback-ncert" size={12} color={colors.muted}>{ncertOf(card)}</T> : null}
+                    <AfterAnswer card={card} testID="rf-feedback" />
                     <ReportCard key={card.id} cardId={card.id} uid={uid} onOpen={setReporting} />
                   </View>
                 ) : null}
