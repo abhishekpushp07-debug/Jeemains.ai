@@ -39,7 +39,7 @@ function CupHub() {
   const router = useRouter(), uid = useAuth().user?.id || "";
   const inbox = useInbox(), friends = useFriends(uid), gangs = useGangs(uid), picks = useScope();
   const cat = useCached<any>(`rf.catalog.${WC_EXAM}.portrait`, () => rf(`/catalog?exam=${WC_EXAM}`, uid));
-  const mine = useCached<any>(uid ? `u.${uid}.rfcups` : null, () => rf("/cups", uid), false);
+  const mine = useCached<any>(uid ? `u.${uid}.rfcups.${WC_EXAM}` : null, () => rf(`/cups?exam=${WC_EXAM}`, uid), false);
   const [kind, setKind] = useState<"open" | "private">("open"), [size, setSize] = useState<Size>(4);
   const guest = useGuestMode(); // a guest starts Open Cups (a Friends Cup needs friends or a gang)
   const [picked, setPicked] = useState<string[]>([]), [gang, setGang] = useState("");
@@ -57,7 +57,7 @@ function CupHub() {
     catch (e: any) { fail(e.message); }
     finally { setBusy(""); }
   };
-  const create = () => run("create", () => rf("/cups", uid, { method: "POST", body: { kind, size, picks, ...(kind === "private" ? (gang ? { gang_id: gang } : { pids: picked }) : {}) } }));
+  const create = () => run("create", () => rf("/cups", uid, { method: "POST", body: { kind, size, picks, exam: WC_EXAM, ...(kind === "private" ? (gang ? { gang_id: gang } : { pids: picked }) : {}) } }));
   const ready = enough && (kind === "open" || !!gang || picked.length > 0);
   const label = scopeLabel(picks);
 
@@ -89,7 +89,7 @@ function CupHub() {
           <T w="heavy" size={14} color={arena.text} numberOfLines={1}>{c.from.name} invited you</T>
           <T w="bold" size={12} color={arena.aqua} numberOfLines={1}>{c.label} · {c.joined}/{c.size} in · {clock(left)}</T>
         </View>
-        <RaisedButton testID={`cup-invite-join-${c.id}`} label="Join" height={42} busy={busy === c.id} disabled={!!busy} onPress={() => run(c.id, () => rf(`/cups/${c.id}/join`, uid, { method: "POST", body: {} }))} style={styles.small} />
+        <RaisedButton testID={`cup-invite-join-${c.id}`} label="Join" height={42} busy={busy === c.id} disabled={!!busy} onPress={() => run(c.id, () => rf(`/cups/${c.id}/join?exam=${WC_EXAM}`, uid, { method: "POST", body: {} }))} style={styles.small} />
       </Panel></Pop>;
     })}
 

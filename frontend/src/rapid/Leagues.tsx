@@ -13,6 +13,7 @@ import { Confetti } from "./juice";
 import { Face, NameLine, Note, crownText } from "./parts";
 import { ErrorBox } from "./ui";
 import { Crown as CrownT, go, setArenaTab } from "./social";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 const MEDAL = [arena.gold, "#D8DEE9", "#E0A36B"];
 type Row = { rank: number; pid?: string | null; name: string; avatar?: string | null; frame?: string | null; level: number; you: boolean; xp?: number; wins: number; score?: number; matches?: number; crown?: CrownT | null };
@@ -34,7 +35,7 @@ export function BoardRow({ row, value, sub, testID }: { row: Row; value: string;
 
 /** Friends League: you and your friends, ranked by this week's XP (Monday to Sunday). Last week's top 3 collect coins. */
 export function FriendsLeague({ uid }: { uid: string }) {
-  const q = useCached<any>(uid ? `u.${uid}.rfleague.friends` : null, () => rf("/league/friends", uid), false);
+  const q = useCached<any>(uid ? `u.${uid}.rfleague.friends.${WC_EXAM}` : null, () => rf(`/league/friends?exam=${WC_EXAM}`, uid), false);
   const prof = useGameProfile(uid);
   const [when, setWhen] = useState<"week" | "all">("week"), [busy, setBusy] = useState(false), [error, setError] = useState(""), [won, setWon] = useState(0);
   const reload = q.reload;
@@ -42,7 +43,7 @@ export function FriendsLeague({ uid }: { uid: string }) {
   const d = q.data;
   const claim = async () => {
     setBusy(true); setError("");
-    try { const r = await rf<any>("/league/friends/claim", uid, { method: "POST", body: {} }); setWon(r.coins); playSfx("coin"); q.reload(); prof.reload(); }
+    try { const r = await rf<any>(`/league/friends/claim?exam=${WC_EXAM}`, uid, { method: "POST", body: {} }); setWon(r.coins); playSfx("coin"); q.reload(); prof.reload(); }
     catch (e: any) { setError(e.message); }
     finally { setBusy(false); }
   };
@@ -81,7 +82,7 @@ export function FriendsLeague({ uid }: { uid: string }) {
 
 /** Gang War board: the top 100 scorers of every Gang vs Gang battle, all time. */
 export function GangWarBoard({ uid }: { uid: string }) {
-  const q = useCached<any>(uid ? `u.${uid}.rfleague.gangwar` : null, () => rf("/league/gangwar", uid), false);
+  const q = useCached<any>(uid ? `u.${uid}.rfleague.gangwar.${WC_EXAM}` : null, () => rf(`/league/gangwar?exam=${WC_EXAM}`, uid), false);
   const reload = q.reload;
   useFocusEffect(useCallback(() => { reload(); }, [reload]));
   const d = q.data;

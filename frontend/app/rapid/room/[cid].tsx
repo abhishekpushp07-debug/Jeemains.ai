@@ -14,6 +14,7 @@ import { Face, PersonRow } from "@/src/rapid/parts";
 import { ErrorBox, withRapid } from "@/src/rapid/ui";
 import { clock, go, refreshInbox, roomLink, shareRoom, shortSubject } from "@/src/rapid/social";
 import { encodePicks } from "@/src/rapid/scope";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 const STATUS: Record<string, [string, string]> = {
   sent: ["Sent", arena.faint], seen: ["Seen", arena.aqua], joined: ["Joined ✓", arena.online], declined: ["Declined", arena.danger], left: ["Left", arena.danger],
@@ -56,7 +57,7 @@ function Room() {
 
   const act = async (what: "accept" | "decline" | "leave" | "start" | "cancel") => {
     setBusy(what); setError("");
-    try { stamp(await rf(`/challenges/${cid}/${what}`, uid, { method: "POST", body: {} })); }
+    try { stamp(await rf(`/challenges/${cid}/${what}${what === "accept" ? `?exam=${WC_EXAM}` : ""}`, uid, { method: "POST", body: {} })); }
     catch (e: any) { setError(e.message); }
     finally { setBusy(""); refreshInbox(uid); }
   };

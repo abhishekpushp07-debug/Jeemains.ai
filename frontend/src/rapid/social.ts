@@ -7,6 +7,7 @@ import { useCached } from "@/src/useCached";
 import { studentId } from "@/src/guestMode";
 import { getCardCount, type Pick } from "./scope";
 import { branded } from "@/src/witcircle/brand";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 // Rapid Fire social data shared by the arena screens: the inbox (presence, challenge banner, notices), friends and gangs.
 export type Crown = { won: number; real: number };
@@ -122,7 +123,7 @@ export const go = {
 /** Send a challenge to one friend, several friends, a whole gang, a rival gang (Gang War), or everyone from a finished match (rematch, Badla).
  *  `link` also opens the room to anyone with its WhatsApp link. The round size is the arena's card choice (the server deals fewer if the picks are small). */
 export const sendChallenge = (uid: string, body: { pids?: string[]; gang_id?: string; rival_gang_id?: string; rematch_of?: string; picks?: Pick[]; link?: boolean; count?: number }) =>
-  rf<any>("/challenges", uid, { method: "POST", body: { count: getCardCount(), ...body } });
+  rf<any>("/challenges", uid, { method: "POST", body: { count: getCardCount(), exam: WC_EXAM, ...body } });
 
 // Matches your friends and gang mates are playing right now, to watch live.
 export type LiveMatch = { id: string; label: string; cup: boolean; started: boolean; total: number; teams: string[] | null; players: { name: string; avatar?: string | null; frame?: string | null; score: number; answered: number }[] };
@@ -138,7 +139,7 @@ export type NightCup = { id: string; no: number; size: number; status: string; c
 export type CupNight = { day: string; now: number; start_ts: number; doors_ts: number; next_ts: number; phase: "soon" | "doors" | "live"; status: string; time_label: string; doors_label: string;
   joined: boolean; missed?: boolean; count: number; friends: PlayerCard[]; my_cup: string | null; cups: NightCup[]; cups_total?: number; label: string; cards: number; seats: number; local: number };
 /** `local` is the phone's clock when the answer came, so countdowns follow the server's clock, not the phone's. */
-export const useCupNight = (uid?: string) => useCached<CupNight>(uid ? `u.${uid}.rfnight` : null, () => rf<CupNight>("/cups/night", uid!).then((d) => ({ ...d, local: Date.now() / 1000 })), false);
+export const useCupNight = (uid?: string) => useCached<CupNight>(uid ? `u.${uid}.rfnight.${WC_EXAM}` : null, () => rf<CupNight>(`/cups/night?exam=${WC_EXAM}`, uid!).then((d) => ({ ...d, local: Date.now() / 1000 })), false);
 /** Notices that belong in the Gang tab list (the Cup Night reminder has its own banner). */
 export const gangNotices = (i?: Inbox | null) => (i?.notices || []).filter((n) => n.kind !== "cup_night");
 /** Dismiss a notice (seen, or acted on). */
@@ -146,7 +147,7 @@ export const dismissNotice = (uid: string, id: string) => (studentId(uid) ? rf(`
 
 // Champions Wall: the last Cup Night's champions, in the lobby until the next night's doors open.
 export type Champion = PlayerCard & { cup_id: string; no: number; size: number; real_players: number; title_no: number; you: boolean };
-export const useChampions = (uid?: string) => useCached<{ day: string | null; tonight?: boolean; items: Champion[]; until_ts: number; time_label: string }>(uid ? `u.${uid}.rfchamps` : null, () => rf("/cups/champions", uid!), false);
+export const useChampions = (uid?: string) => useCached<{ day: string | null; tonight?: boolean; items: Champion[]; until_ts: number; time_label: string }>(uid ? `u.${uid}.rfchamps.${WC_EXAM}` : null, () => rf(`/cups/champions?exam=${WC_EXAM}`, uid!), false);
 
 // Cheer Squads: levels open with cup wins, or buy one early with diamonds. More wins, a more glamorous squad.
 export type SquadItem = { id: string; level: number; title: string; body: string; wins: number; gems: Record<string, number> | null; unlocked: boolean; bought: boolean; need: number };

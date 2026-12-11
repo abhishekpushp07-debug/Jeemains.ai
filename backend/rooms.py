@@ -18,7 +18,7 @@ from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 from client_ip import client_ip
-from exam_groups import resolve_exam
+from exam_groups import Exam, resolve_exam
 from load_guard import arena_gate, busy
 from mission_links import BOTS
 from scope import CARD_SECONDS, MAX_PICKS, Pick, label_for, normalise, scope_fields, scope_of
@@ -36,7 +36,7 @@ class RoomCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     pids: List[str] = Field(default_factory=list, max_length=SEATS - 1)
     gang_id: Optional[str] = Field(default=None, max_length=16)
-    subject: Literal["Physics", "Chemistry", "Mathematics", "English", "Logical Reasoning"] = "Physics"
+    subject: Literal["Physics", "Chemistry", "Mathematics", "English", "Logical Reasoning", "Botany", "Zoology"] = "Physics"
     chapter: Optional[str] = Field(default=None, max_length=80)
     picks: Optional[List[Pick]] = Field(default=None, max_length=MAX_PICKS)  # whole subjects or chapters; wins over subject and chapter
     count: Literal[30, 50, 100] = 30  # cards in the match (rule R2)
@@ -45,6 +45,7 @@ class RoomCreate(BaseModel):
     rival_gang_id: Optional[str] = Field(default=None, max_length=16)
     # Match link (WhatsApp): anyone with the link can take one of the open seats and becomes the host's friend.
     link: bool = False
+    exam: Optional[Exam] = None  # the arena's exam (Witcircle v6 part 3); an older app is JEE
 
 
 def make_router(db, rf_user, seat_duel):
@@ -199,11 +200,13 @@ def make_router(db, rf_user, seat_duel):
         picks = normalise(data.picks, data.subject, data.chapter)
         now, gang_id, hidden = time.time(), None, await blocked_uids(db, uid)
         vs, team_of, revenge = None, {}, False
+        wanted = data.exam or "JEE"
         if data.rematch_of:
             duel = await db.rf_duels.find_one({"id": data.rematch_of, "players.uid": uid, "status": "finished"},
-                                              {"players.uid": 1, "players.bot": 1, "players.team": 1, "gang_id": 1, "team_mode": 1, "teams": 1, "subject": 1, "chapter": 1, "picks": 1, "winner": 1})
+                                              {"players.uid": 1, "players.bot": 1, "players.team": 1, "gang_id": 1, "team_mode": 1, "teams": 1, "subject": 1, "chapter": 1, "picks": 1, "winner": 1, "exam": 1})
             if not duel:
                 raise HTTPException(404, "Match not found.")
+            wanted = duel.get("exam") or "JEE"  # a rematch is in the match's own exam
             # A rematch is on the same subjects and chapters, unless the player chose a new battleground (Badla lo).
             picks = normalise(data.picks) if data.picks else scope_of(duel)
             waiting = await db.rf_challenges.find_one({"rematch_of": data.rematch_of, "status": "open", "expires_ts": {"$gt": now}, "invites.uid": uid})
@@ -245,7 +248,7 @@ def make_router(db, rf_user, seat_duel):
         if not targets and not link:
             raise HTTPException(400, "There’s nobody to challenge here yet.")
         await free(uid)
-        exam = resolve_exam("JEE", picks[0]["subject"])
+        exam = resolve_exam(wanted, picks[0]["subject"])
         c = {"id": str(uuid.uuid4()), "from_uid": uid, "exam": exam, **scope_fields(picks), "cards_n": data.count, "revenge": revenge, "status": "open", "created_ts": now,
              "expires_ts": now + ROOM_SECONDS, "rematch_of": data.rematch_of, "gang_id": gang_id, "single": len(targets) == 1 and not data.gang_id and not vs and not link, "joined": 0,
              **({"team_mode": True, "vs": vs} if vs else {}), **({"link": True} if link else {}),
@@ -261,8 +264,12 @@ def make_router(db, rf_user, seat_duel):
         return await view(await owned(cid, uid, link=True), uid)
 
     @r.post("/challenges/{cid}/accept", dependencies=[Depends(arena_gate)])
-    async def accept(cid: str, x_rf_user: Optional[str] = Header(None)):
-        return await join(cid, rf_user(x_rf_user))
+    async def accept(cid: str, exam: Optional[Exam] = None, x_rf_user: Optional[str] = Header(None)):
+        uid = rf_user(x_rf_user)
+        c = await db.rf_challenges.find_one({"id": cid}, {"_id": 0, "exam": 1})
+        if c and c.get("exam", "JEE") != (exam or "JEE"):  # NEET against NEET, JEE against JEE (an older app is JEE)
+            raise HTTPException(409, f"This is a {c.get('exam')} challenge. Switch your exam to {c.get('exam')} to join.")
+        return await join(cid, uid)
 
     async def change(cid, uid, query, update):
         await owned(cid, uid)

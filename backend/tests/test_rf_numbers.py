@@ -69,7 +69,7 @@ def test_owner_14_days_today_last(app):
     assert b["who"] == "te***@test" and len(b["rows"]) == 14
     assert b["to"] == datetime.now(IST).date().isoformat() == b["rows"][-1]["date"] and b["from"] == b["rows"][0]["date"]
     assert set(b["totals"]) == {"guests", "seen_1d", "seen_7d", "seen_30d", "guests_played"}
-    assert set(b["rows"][0]) == {"date", "new_guests", "guest_players", "guest_matches", "student_players"}
+    assert set(b["rows"][0]) == {"date", "new_guests", "guest_players", "guest_matches", "student_players", "jee_players", "neet_players"}
 
 
 def test_counts_change_by_exactly_what_was_added(app):
@@ -94,15 +94,18 @@ def test_counts_change_by_exactly_what_was_added(app):
         {"uid": gb, "ref": f"m3-{run}", "ts": now},  # not paid: not counted
         {"uid": gc, "ref": f"m4-{run}", "ts": now - 86400, "reward": {"coins": 5}},
         {"uid": real, "ref": f"m1-{run}", "ts": now, "reward": {"coins": 5}},
+        {"uid": real, "ref": f"m5-{run}", "ts": now, "reward": {"coins": 5}, "exam": "NEET"},  # the same student, in NEET too
         {"uid": tester, "ref": f"m1-{run}", "ts": now, "reward": {"coins": 5}},  # TEST name: left out by default
     ])
     after = client.get("/api/owner/rapid/data", headers=cookie).json()
     delta = {k: after["totals"][k] - before["totals"][k] for k in after["totals"]}
     assert delta == {"guests": 3, "seen_1d": 2, "seen_7d": 3, "seen_30d": 3, "guests_played": 2}, delta
     t0, t1 = row(before, today), row(after, today)
-    assert {k: t1[k] - t0[k] for k in t1 if k != "date"} == {"new_guests": 2, "guest_players": 1, "guest_matches": 2, "student_players": 1}
+    assert {k: t1[k] - t0[k] for k in t1 if k != "date"} == {"new_guests": 2, "guest_players": 1, "guest_matches": 2, "student_players": 1,
+                                                          "jee_players": 2, "neet_players": 1}
     y0, y1 = row(before, yesterday), row(after, yesterday)
-    assert {k: y1[k] - y0[k] for k in y1 if k != "date"} == {"new_guests": 0, "guest_players": 1, "guest_matches": 1, "student_players": 0}
+    assert {k: y1[k] - y0[k] for k in y1 if k != "date"} == {"new_guests": 0, "guest_players": 1, "guest_matches": 1, "student_players": 0,
+                                                          "jee_players": 1, "neet_players": 0}
     assert run not in str(after) and "digest" not in str(after)  # counts only: no guest id or secret
 
     if not TOKEN:

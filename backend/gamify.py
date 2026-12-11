@@ -269,6 +269,8 @@ def make_router(db, rf_user):
         inc[f"exam_stats.{exam}.xp"] = xp
         inc[f"exam_stats.{exam}.wins"] = 1 if won else 0
         inc[f"exam_stats.{exam}.cards_correct"] = correct
+        inc[f"league_weeks.{exam}.{week}.xp"] = xp  # Witcircle v6 part 3: the Friends League week of each exam
+        inc[f"league_weeks.{exam}.{week}.wins"] = 1 if won else 0
         for colour, n in diamonds.items():
             inc[f"diamonds.{colour}"] = n
         if kind == "solo":

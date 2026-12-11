@@ -19,12 +19,13 @@ from pydantic import BaseModel, ConfigDict, Field
 from pymongo import ReturnDocument, UpdateOne
 from pymongo.errors import DuplicateKeyError
 
-from exam_groups import resolve_exam
+from exam_groups import Exam, require_active_exam, resolve_exam
 from load_guard import arena_gate
 from gamify import crown_of, pay_once
 from scope import MAX_PICKS, Pick, normalise, scope_fields, scope_of
 from shop import rival_profile
 from social import blocked_uids, card, find_player
+import witcircle
 
 CUP_CARDS = 15
 log = logging.getLogger("cups")
@@ -44,6 +45,10 @@ NIGHT_LEAD = 30  # seconds between the 8 pm draw and round 1, so everybody can g
 NIGHT_GUARD = 900  # in the last 15 minutes before the start, a player with a seat cannot begin another cup
 NIGHT_REMIND = 300  # 7:55 pm: every seat holder gets an in-app reminder
 NIGHT_PICKS = [{"subject": s, "chapter": None} for s in ("Physics", "Chemistry", "Mathematics")]
+# Witcircle v6 part 3: NEET has its own Cup Night, an hour after JEE's (9 pm IST), on PCB; RF_CUP_NIGHT_NEET_AT moves it for QA only.
+NEET_NIGHT_HOUR, NEET_NIGHT_MINUTE = (int(x) for x in os.environ.get("RF_CUP_NIGHT_NEET_AT", "21:00").split(":"))
+NIGHT_PICKS_BY = {"JEE": NIGHT_PICKS, "NEET": [{"subject": s, "chapter": None} for s in ("Physics", "Chemistry", "Botany", "Zoology")]}
+NIGHT_LABEL = {"JEE": "PCM Mixed", "NEET": "PCB Mixed"}
 # Diamonds for the champion and the runner-up, straight into the Vault. Real-player cups pay the most, Cup Night most of all.
 CUP_GEMS = {4: ({"red": 3}, {"red": 1}), 8: ({"red": 3, "blue": 2}, {"red": 2}), 16: ({"blue": 3, "emerald": 1}, {"blue": 1, "red": 2})}
 
@@ -61,10 +66,17 @@ def cup_gems(c: dict, humans: int, place: int) -> dict:
 
 
 
-def night_of(ts: float):
-    """Today's Cup Night (IST date) and the moment it starts."""
+def night_of(ts: float, exam: str = "JEE"):
+    """Today's Cup Night of this exam: its key and the moment it starts. JEE's key is the IST date, as always; NEET's
+    night is its own ("NEET-" + the date: its own seats, cups and champions)."""
     d = datetime.fromtimestamp(ts, IST)
-    return d.strftime("%Y-%m-%d"), d.replace(hour=NIGHT_HOUR, minute=NIGHT_MINUTE, second=0, microsecond=0).timestamp()
+    hour, minute = (NEET_NIGHT_HOUR, NEET_NIGHT_MINUTE) if exam == "NEET" else (NIGHT_HOUR, NIGHT_MINUTE)
+    day = d.strftime("%Y-%m-%d")
+    return (f"NEET-{day}" if exam == "NEET" else day), d.replace(hour=hour, minute=minute, second=0, microsecond=0).timestamp()
+
+
+def exam_of_night(key: str) -> str:
+    return "NEET" if key.startswith("NEET-") else "JEE"
 
 
 def ist_time(ts: float) -> str:
@@ -80,6 +92,7 @@ class CupCreate(BaseModel):
     picks: Optional[List[Pick]] = Field(default=None, max_length=MAX_PICKS)
     pids: List[str] = Field(default_factory=list, max_length=15)
     gang_id: Optional[str] = Field(default=None, max_length=16)
+    exam: Optional[Exam] = None  # the arena's exam (Witcircle v6 part 3); an older app is JEE
 
 
 class CupWatch(BaseModel):
@@ -292,10 +305,10 @@ def make_router(db, rf_user, duels):
         raise HTTPException(503, "Could not open the cup. Please try again.")
 
     @r.get("")
-    async def mine(x_rf_user: Optional[str] = Header(None)):
-        """Your last 10 cups, newest first."""
-        uid = rf_user(x_rf_user)
-        docs = await db.rf_cups.find({"players.uid": uid, "status": {"$in": ["open", "live", "finished"]}}, {"_id": 0, "id": 1, "label": 1, "size": 1, "status": 1, "kind": 1, "champion": 1, "night": 1,
+    async def mine(exam: Optional[Exam] = None, x_rf_user: Optional[str] = Header(None)):
+        """Your last 10 cups of this exam, newest first."""
+        uid, exam = rf_user(x_rf_user), require_active_exam(exam)
+        docs = await db.rf_cups.find({"players.uid": uid, "exam": exam, "status": {"$in": ["open", "live", "finished"]}}, {"_id": 0, "id": 1, "label": 1, "size": 1, "status": 1, "kind": 1, "champion": 1, "night": 1,
                                                                                                                 "players.uid": 1, "players.name": 1, "prizes": 1, "gems": 1, "created_ts": 1}).sort("created_ts", -1).limit(10).to_list(10)
         name = lambda c, u: next((p["name"] for p in c["players"] if p["uid"] == u), None)  # noqa: E731
         return {"items": [{"id": c["id"], "label": c["label"], "size": c["size"], "status": c["status"], "kind": c["kind"], "players": len(c["players"]), "won": c.get("champion") == uid,
@@ -357,8 +370,8 @@ def make_router(db, rf_user, duels):
             for i in range(0, len(ops), 1000):
                 await db.rf_night_seats.bulk_write(ops[i:i + 1000], ordered=False)
             n = await db.rf_cup_nights.find_one_and_update({"_id": day}, {"$set": {"groups_ready": True, "groups": k, "seated": len(drawn)}}, projection={"uids": 0}, return_document=after)
-        picks = normalise(NIGHT_PICKS)
-        exam, scope = resolve_exam("JEE", picks[0]["subject"]), scope_fields(picks)
+        picks = normalise(NIGHT_PICKS_BY[exam_of_night(day)])
+        exam, scope = exam_of_night(day), scope_fields(picks)  # set by the night itself (the draw may run outside a request)
 
         async def open_cup(no):
             cid = f"night-{day}-{no}"
@@ -386,9 +399,9 @@ def make_router(db, rf_user, duels):
 
     drawing = {}  # day -> the draw task this process is running
 
-    async def night_now():
+    async def night_now(exam="JEE"):
         now = time.time()
-        day, start = night_of(now)
+        day, start = night_of(now, exam)
         n = await night_doc(day, start)
         start = n.get("start_ts", start)  # a night keeps the start it was opened with
         if now >= start and n.get("status") == "open" and not n.get("new"):
@@ -396,7 +409,7 @@ def make_router(db, rf_user, duels):
             # so a small night is drawn before this answer. A huge one keeps drawing in the background ("seating").
             task = drawing.get(day)
             if not task or task.done():
-                task = drawing[day] = asyncio.create_task(night_tick())
+                task = drawing[day] = asyncio.create_task(night_tick(exam))
             try:
                 await asyncio.wait_for(asyncio.shield(task), timeout=3)
             except Exception:  # noqa: BLE001  (still drawing, or failed: the tick loop finishes it)
@@ -404,10 +417,22 @@ def make_router(db, rf_user, duels):
             n = await night_doc(day, start, fresh_=True)
         return n, now, day, n.get("start_ts", start)
 
-    async def night_tick():
-        """Called every few seconds by every server: the 7:55 pm reminder, then the 8 pm draw (one server does it), even if nobody has the app open."""
+    async def night_tick(exam=None):
+        """Called every few seconds by every server: the 7:55 pm reminder, then the 8 pm draw (one server does it), even if nobody has the app open.
+        Without an exam: JEE's night, then NEET's while the owner has NEET on and safe mode off (outside a request this acts as a
+        Witcircle build for NEET, like jobs.sweep)."""
+        if exam is None:
+            await night_tick("JEE")
+            sw = await witcircle.switches(db)
+            if sw.get("neet") and not sw.get("safe"):
+                token = witcircle._marked.set(True)
+                try:
+                    await night_tick("NEET")
+                finally:
+                    witcircle._marked.reset(token)
+            return
         now = time.time()
-        day, start = night_of(now)
+        day, start = night_of(now, exam)
         n = await night_doc(day, start, fresh_=True)
         if n.get("new"):
             return
@@ -417,7 +442,7 @@ def make_router(db, rf_user, duels):
                 batch = []  # once per night, to everybody holding a seat at that moment
                 async for s in db.rf_night_seats.find({"day": day}, {"_id": 0, "uid": 1}):
                     batch.append({"id": str(uuid.uuid4()), "uid": s["uid"], "from_uid": s["uid"], "kind": "cup_night", "ts": now, "done": False, "expires_ts": start + 120,
-                                  "night": {"day": day, "start_ts": start, "time_label": ist_time(start)}})
+                                  "night": {"day": day, "start_ts": start, "time_label": ist_time(start), "exam": exam}})
                     if len(batch) == 1000:
                         await db.rf_notices.insert_many(batch)
                         batch = []
@@ -447,10 +472,10 @@ def make_router(db, rf_user, duels):
     r.migrate_nights = migrate_nights
 
     @r.get("/night")
-    async def night(x_rf_user: Optional[str] = Header(None)):
-        """Tonight's Cup Night: the countdown, who has joined (your friends first), and after 8 pm the cups with their champions."""
-        uid = rf_user(x_rf_user)
-        n, now, day, start = await night_now()
+    async def night(exam: Optional[Exam] = None, x_rf_user: Optional[str] = Header(None)):
+        """Tonight's Cup Night of this exam: the countdown, who has joined (your friends first), and after the start the cups with their champions."""
+        uid, exam = rf_user(x_rf_user), require_active_exam(exam)
+        n, now, day, start = await night_now(exam)
         # "_id" stays in the answer: a seat taken before the draw has no cup yet, and an empty answer would read as "no seat".
         mine_seat = await db.rf_night_seats.find_one({"_id": seat_key(day, uid)}, {"cup": 1, "missed": 1})
         fids = [e["fid"] for e in await db.rf_friends.find({"uid": uid}, {"_id": 0, "fid": 1}).batch_size(500).to_list(500)]
@@ -474,26 +499,27 @@ def make_router(db, rf_user, duels):
         return {"day": day, "now": now, "start_ts": start, "doors_ts": start - DOORS_SECONDS, "next_ts": start + 86400, "phase": phase, "status": n["status"],
                 "time_label": ist_time(start), "doors_label": ist_time(start - DOORS_SECONDS), "joined": bool(mine_seat), "missed": bool((mine_seat or {}).get("missed")),
                 "count": count, "friends": friends, "my_cup": my_cup, "cups": cups, "cups_total": max(n.get("cups_n") or n.get("groups") or 0, len(cups)),
-                "label": "PCM Mixed", "cards": CUP_CARDS, "seats": NIGHT_SEATS}
+                "label": NIGHT_LABEL[exam], "exam": exam, "cards": CUP_CARDS, "seats": NIGHT_SEATS}
 
     async def night_start(day, start):
         """The start of today's night: the one it was opened with, else the daily time."""
         return (await night_doc(day, start)).get("start_ts", start)
 
     async def night_guard(uid):
-        """In the last 15 minutes before Cup Night, a player with a seat stays free for it."""
+        """In the last 15 minutes before a Cup Night (JEE's or NEET's), a player with a seat stays free for it."""
         now = time.time()
-        day, start = night_of(now)
-        n = await night_doc(day, start)
-        start = n.get("start_ts", start)
-        if n.get("status") == "open" and 0 < start - now <= NIGHT_GUARD and await db.rf_night_seats.find_one({"_id": seat_key(day, uid)}, {"_id": 1}):
-            raise HTTPException(409, f"Cup Night starts at {ist_time(start)} and your seat is waiting. Leave Cup Night first to play another cup now.")
+        for exam in ("JEE", "NEET"):
+            day, start = night_of(now, exam)
+            n = await night_doc(day, start)
+            start = n.get("start_ts", start)
+            if n.get("status") == "open" and 0 < start - now <= NIGHT_GUARD and await db.rf_night_seats.find_one({"_id": seat_key(day, uid)}, {"_id": 1}):
+                raise HTTPException(409, f"Cup Night starts at {ist_time(start)} and your seat is waiting. Leave Cup Night first to play another cup now.")
 
     @r.post("/night/join", dependencies=[Depends(arena_gate)])
-    async def night_join(x_rf_user: Optional[str] = Header(None)):
-        uid = rf_user(x_rf_user)
+    async def night_join(exam: Optional[Exam] = None, x_rf_user: Optional[str] = Header(None)):
+        uid, exam = rf_user(x_rf_user), require_active_exam(exam)
         now = time.time()
-        day, start = night_of(now)
+        day, start = night_of(now, exam)
         start = await night_start(day, start)
         if now >= start:
             raise HTTPException(409, f"Tonight's Cup Night has started. The next one is tomorrow at {ist_time(start)}.")
@@ -505,31 +531,31 @@ def make_router(db, rf_user, duels):
         await db.rf_night_seats.update_one({"_id": seat_key(day, uid)}, {"$setOnInsert": {"day": day, "uid": uid, "ts": now}}, upsert=True)
         nights.pop(day, None)
         counts.pop(day, None)
-        return await night(x_rf_user)
+        return await night(exam=exam, x_rf_user=x_rf_user)
 
     @r.post("/night/leave")
-    async def night_leave(x_rf_user: Optional[str] = Header(None)):
-        uid = rf_user(x_rf_user)
-        day, start = night_of(time.time())
+    async def night_leave(exam: Optional[Exam] = None, x_rf_user: Optional[str] = Header(None)):
+        uid, exam = rf_user(x_rf_user), require_active_exam(exam)
+        day, start = night_of(time.time(), exam)
         if time.time() >= await night_start(day, start):
             raise HTTPException(409, "Cup Night has started. Leaving a match now counts as a loss.")
         if await db.rf_cup_nights.find_one({"_id": day, "status": "open"}, {"_id": 1}):
             await db.rf_night_seats.delete_one({"_id": seat_key(day, uid)})
             counts.pop(day, None)
-        await db.rf_notices.update_many({"uid": uid, "kind": "cup_night", "done": False}, {"$set": {"done": True}})  # no seat, no reminder
-        return await night(x_rf_user)
+        await db.rf_notices.update_many({"uid": uid, "kind": "cup_night", "done": False, "night.day": day}, {"$set": {"done": True}})  # no seat, no reminder
+        return await night(exam=exam, x_rf_user=x_rf_user)
 
     @r.get("/champions")
-    async def champions(x_rf_user: Optional[str] = Header(None)):
-        """Champions Wall: the last Cup Night's champions (real players only), shown until the next night's doors open."""
-        uid = rf_user(x_rf_user)
+    async def champions(exam: Optional[Exam] = None, x_rf_user: Optional[str] = Header(None)):
+        """Champions Wall: the last Cup Night's champions of this exam (real players only), shown until the next night's doors open."""
+        uid, exam = rf_user(x_rf_user), require_active_exam(exam)
         now = time.time()
-        day, start = night_of(now)
+        day, start = night_of(now, exam)
         start = await night_start(day, start)
         if now >= start:  # tonight's cups, as their champions are crowned
-            show, until = day, night_of(now + 86400)[1] - DOORS_SECONDS
+            show, until = day, night_of(now + 86400, exam)[1] - DOORS_SECONDS
         elif now < start - DOORS_SECONDS:  # last night's, until tonight's doors open
-            show, until = night_of(now - 86400)[0], start - DOORS_SECONDS
+            show, until = night_of(now - 86400, exam)[0], start - DOORS_SECONDS
         else:
             return {"day": None, "tonight": False, "items": [], "until_ts": start, "time_label": ist_time(start)}
         docs = await db.rf_cups.find({"night": show, "status": "finished"}, {"_id": 0, "id": 1, "night_no": 1, "size": 1, "champion": 1, "title_no": 1,
@@ -572,10 +598,10 @@ def make_router(db, rf_user, duels):
             return await view(mine, uid)
         await night_guard(uid)
         picks = normalise(data.picks)
-        exam, scope, me = resolve_exam("JEE", picks[0]["subject"]), scope_fields(picks), await seat(uid)
+        exam, scope, me = resolve_exam(data.exam or "JEE", picks[0]["subject"]), scope_fields(picks), await seat(uid)
         invites, gang_id, size = [], None, data.size
         if data.kind == "open":
-            c = await db.rf_cups.find_one_and_update({"kind": "open", "status": "open", "size": size, "scope_key": scope["scope_key"], "expires_ts": {"$gt": now + 3}, "players.uid": {"$ne": uid}, f"players.{size - 1}": {"$exists": False}},
+            c = await db.rf_cups.find_one_and_update({"kind": "open", "status": "open", "size": size, "exam": exam, "scope_key": scope["scope_key"], "expires_ts": {"$gt": now + 3}, "players.uid": {"$ne": uid}, f"players.{size - 1}": {"$exists": False}},
                                                      {"$push": {"players": me}}, sort=[("created_ts", 1)], return_document=after)
             if c:
                 return await view(c, uid)
@@ -604,11 +630,13 @@ def make_router(db, rf_user, duels):
         return await view(await open_for(cid, uid), uid)
 
     @r.post("/{cid}/join", dependencies=[Depends(arena_gate)])
-    async def join(cid: str, x_rf_user: Optional[str] = Header(None)):
+    async def join(cid: str, exam: Optional[Exam] = None, x_rf_user: Optional[str] = Header(None)):
         uid = rf_user(x_rf_user)
         c = await fresh(cid)
         if not c or (c["kind"] == "private" and uid not in c["invites"] and uid != c["host_uid"]):
             raise HTTPException(404, "This cup is for invited friends.")
+        if c.get("exam", "JEE") != (exam or "JEE"):  # NEET against NEET, JEE against JEE (an older app is JEE)
+            raise HTTPException(409, f"This is a {c.get('exam')} cup. Switch your exam to {c.get('exam')} to join.")
         if await db.rf_cups.find_one({"players.uid": uid, "status": {"$in": ACTIVE}, "id": {"$ne": cid}}, {"_id": 1}):
             raise HTTPException(409, "Finish the cup you are in first.")
         await night_guard(uid)

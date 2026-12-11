@@ -7,7 +7,8 @@ our own records, never from a student's device:
   guests played    guests who finished at least one paid match, ever (db.rf_awards, the paid-match ledger)
   per India day    new_guests (Guest numbers given that day), guest_players and guest_matches (paid matches a guest
                    finished that day), student_players (real students who finished one; TEST names left out, as on
-                   the CEO dashboard's /rapid/daily)
+                   the CEO dashboard's /rapid/daily); jee_players / neet_players: everyone (guests and students) who
+                   finished a paid match of that exam that day (Witcircle v6 part 3)
 Only counts leave this file: no guest secret, no name, no address. Preview numbers include test guests.
 
 Doors: the owner page GET /api/owner/rapid (owner sign-in, last 14 days) and the CEO dashboard GET /api/ceo/rapid/guests
@@ -54,6 +55,10 @@ async def numbers(db, days: list[str], who: dict) -> dict:
     guest_players = await per_day({**paid, "uid": {"$regex": GUEST}}, "$uid")
     guest_matches = await per_day({**paid, "uid": {"$regex": GUEST}}, "$ref")
     student_players = await per_day({**paid, "uid": who}, "$uid")
+    # Witcircle v6 part 3: players by exam, the same people as above (guests and real students); matches from before
+    # the exam mark were all JEE.
+    people = {"$or": [{"uid": {"$regex": GUEST}}, {"uid": who}]}
+    by_exam = {e: await per_day({**paid, **people, "exam": "NEET" if e == "NEET" else {"$ne": "NEET"}}, "$uid") for e in ("JEE", "NEET")}
     lo, hi = datetime.fromtimestamp(start, timezone.utc), datetime.fromtimestamp(end, timezone.utc)
     new = {r["_id"]: r["n"] async for r in await db.rf_guests.aggregate([
         {"$match": {"created_at": {"$gte": lo, "$lt": hi}}},
@@ -64,7 +69,7 @@ async def numbers(db, days: list[str], who: dict) -> dict:
                                                              {"$group": {"_id": "$uid"}}, {"$count": "n"}], allowDiskUse=True)]
     totals = {"guests": await db.rf_guests.count_documents({}), **seen, "guests_played": played[0]["n"] if played else 0}
     rows = [{"date": d, "new_guests": new.get(d, 0), "guest_players": guest_players.get(d, 0), "guest_matches": guest_matches.get(d, 0),
-             "student_players": student_players.get(d, 0)} for d in days]
+             "student_players": student_players.get(d, 0), "jee_players": by_exam["JEE"].get(d, 0), "neet_players": by_exam["NEET"].get(d, 0)} for d in days]
     return {"from": days[0], "to": days[-1], "totals": totals, "rows": rows}
 
 
@@ -133,8 +138,8 @@ function show(signedIn){$("login").hidden=signedIn;$("panel").hidden=!signedIn}
 const TILES=[["guests","Guests ever"],["seen_1d","Opened Rapid Fire, last 24 h"],["seen_7d","Last 7 days"],["seen_30d","Last 30 days"],["guests_played","Guests who played a match"]];
 function render(b){$("who").textContent="Signed in as "+b.who+" · "+b.from+" to "+b.to;
 $("tiles").replaceChildren(...TILES.map(([k,t])=>el("div",{class:"tile","data-testid":"rapid-tile-"+k},el("b",{text:String(b.totals[k])}),el("span",{text:t}))));
-const head=el("tr",{},...["Date","New guests","Guests played","Guest matches","Students played"].map(t=>el("th",{text:t})));
-const rows=[...b.rows].reverse().map(r=>el("tr",{"data-testid":"rapid-day-"+r.date},...[r.date,r.new_guests,r.guest_players,r.guest_matches,r.student_players].map(v=>el("td",{text:String(v)}))));
+const head=el("tr",{},...["Date","New guests","Guests played","Guest matches","Students played","JEE players","NEET players"].map(t=>el("th",{text:t})));
+const rows=[...b.rows].reverse().map(r=>el("tr",{"data-testid":"rapid-day-"+r.date},...[r.date,r.new_guests,r.guest_players,r.guest_matches,r.student_players,r.jee_players,r.neet_players].map(v=>el("td",{text:String(v)}))));
 $("days").replaceChildren(el("div",{class:"scroll"},el("table",{},el("thead",{},head),el("tbody",{},...rows))))}
 async function load(){$("note").textContent="";try{render(await call("rapid/data",{method:"GET",headers:{}}));show(true)}catch(x){if(x.status===401)show(false);else{show(true);$("note").textContent=x.message}}}
 $("refresh").addEventListener("click",load);

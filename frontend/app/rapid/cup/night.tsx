@@ -14,6 +14,7 @@ import { STANDS, nightState, useServerNow } from "@/src/rapid/CupNight";
 import { LiveDot, Pop } from "@/src/rapid/juice";
 import { Face, InnerScreen, Note } from "@/src/rapid/parts";
 import { ErrorBox, withRapid } from "@/src/rapid/ui";
+import { WC_EXAM } from "@/src/witcircle/shown";
 import { NightCup, countdown, dismissNotice, go, refreshInbox, useCupNight, useInbox } from "@/src/rapid/social";
 
 const STEPS: [GameIconName, string, string][] = [
@@ -63,7 +64,7 @@ function Night() {
 
   const act = async (what: "join" | "leave") => {
     setBusy(what); setError("");
-    try { await rf(`/cups/night/${what}`, uid, { method: "POST", body: {} }); reload(); refreshInbox(uid); }
+    try { await rf(`/cups/night/${what}?exam=${WC_EXAM}`, uid, { method: "POST", body: {} }); reload(); refreshInbox(uid); }
     catch (e: any) { setError(e.message); }
     finally { setBusy(""); }
   };

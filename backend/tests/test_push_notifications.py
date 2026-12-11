@@ -135,7 +135,7 @@ def test_apns_shape_sandbox_and_answers(monkeypatch):
     assert run(push_send.send_apns(IOS.upper(), NOTE)) == ("ok", "", "production")
     r = seen[0]
     assert str(r.url) == f"https://api.push.apple.com/3/device/{IOS}"
-    assert r.headers["apns-topic"] == "com.emergent.jeelivemobile.kt2g15" and r.headers["apns-push-type"] == "alert" and r.headers["apns-priority"] == "10"
+    assert r.headers["apns-topic"] == "com.witcircle.app" and r.headers["apns-push-type"] == "alert" and r.headers["apns-priority"] == "10"
     claims = jwt.decode(r.headers["authorization"].removeprefix("bearer "), options={"verify_signature": False})
     assert claims["iss"] == "TEAM123456" and jwt.get_unverified_header(r.headers["authorization"][7:])["kid"] == "KEY1234567"
     body = json.loads(r.content)

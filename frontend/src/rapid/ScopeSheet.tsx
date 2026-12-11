@@ -19,9 +19,13 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const ALL_PCM = MIX, PCM_NAMES = PCM.map((p) => p.subject), TABS = [ALL_PCM, ...SUBJECTS];
 const firstTab = (picks: Pick[]) => (picks.length && !picks.some((p) => PCM_NAMES.includes(p.subject)) ? picks[0].subject : ALL_PCM);
 const chaptersText = (n: number) => `${n} chapter${n === 1 ? "" : "s"}`;
-/** Rapid Fire's Physics, Chemistry and Maths chapters are the JEE ones: that list says which class each belongs to
- * (src/classLevels.json has no NEET list yet, so NEET's chapters show no class tag). */
+/** Which class each chapter belongs to: src/classLevels.json, JEE Main's list or NEET's (Witcircle v6 part 3). */
 const CLASS_EXAM = WC_EXAM === "NEET" ? "neet" : "jee-main";
+const MIX_WORDS = WC_EXAM === "NEET" ? "Physics, Chemistry and Biology" : "Physics, Chemistry and Maths";
+/** Class 11 first, Class 12 first, or every chapter in one list: the student's choice, kept while the app is open. */
+type ClassOrder = "11" | "12" | "all";
+let classOrder: ClassOrder = "11";
+const ORDERS: [ClassOrder, string][] = [["11", "Class 11 pehle"], ["12", "Class 12 pehle"], ["all", "Sab ek saath"]];
 /** One line of the list: a heading (no `name`; `label` = its words) or one chapter. */
 type Line = { key: string; subject: string; name?: string; count: number; label?: string };
 
@@ -53,6 +57,7 @@ export function ScopeSheet({ visible, onClose, subjects, value, onDone, onPlay, 
   const insets = useSafeAreaInsets(), reduced = useReducedMotion(), list = useRef<FlatList<Line>>(null);
   const [draft, setDraft] = useState<Pick[]>(value), [tab, setTab] = useState(firstTab(value));
   const [q, setQ] = useState("");
+  const [order, setOrder] = useState<ClassOrder>(classOrder);
   const [was, setWas] = useState(false), [count, setCount] = useState<CardCount>(getCardCount()); // the 30/50/100 choice is kept on SAVE / PLAY only
   if (visible !== was) { setWas(visible); if (visible) { setDraft(value); setTab(firstTab(value)); setQ(""); setCount(getCardCount()); } }
   const query = q.trim().toLowerCase(), book = useClassBook();
@@ -66,12 +71,14 @@ export function ScopeSheet({ visible, onClose, subjects, value, onDone, onPlay, 
     if (!levels.some((level) => level !== null)) return shown.flatMap((s) => [{ key: s.name, subject: s.name, count: s.chapters.length, label: `${SHORT[s.name].toUpperCase()} · ${s.chapters.length} CHAPTERS${isBitsat(s.name) ? " · BITSAT 2026" : ""}` }, ...chapters(s)]);
     // Physics, Chemistry, Maths: Class 11 first, then Class 12; a chapter whose class is not known comes last. Only the order
     // and the two headings: every tick, Select all and Clear work on the whole tab exactly as before.
-    const where = tab === ALL_PCM ? "PCM" : SHORT[tab].toUpperCase();
-    return ([11, 12, null] as const).flatMap((level) => {
+    const where = tab === ALL_PCM ? MIX : SHORT[tab].toUpperCase();
+    if (order === "all") return [{ key: "class:all", subject: "", count: all.length, label: `${where} · ${all.length} CHAPTERS` }, ...all];
+    return (order === "12" ? [12, 11, null] as const : [11, 12, null] as const).flatMap((level) => {
       const part = all.filter((_, i) => levels[i] === level);
       return part.length ? [{ key: `class:${level}`, subject: "", count: part.length, label: `${level ? `CLASS ${level}` : "MORE"} · ${where} · ${part.length} CHAPTERS` }, ...part] : [];
     });
-  }, [query, subjects, shown, tab, book]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [query, subjects, shown, tab, book, order]); // eslint-disable-line react-hooks/exhaustive-deps
+  const classed = !query && shown.some((s) => s.chapters.some((c) => classOf(CLASS_EXAM, s.name, c.name) !== null));
   useSearchTrack("rapid_chapters", query, subjects.length ? lines.length : null);
   const ticked = useMemo(() => new Set(subjects.flatMap((s) => tickedOf(draft, s).map((c) => `${s.name}:${c}`))), [draft, subjects]);
   // What SAVE / PLAY hands over: see picksToPlay (whole subjects share evenly; with single chapters, every ticked chapter does).
@@ -90,16 +97,22 @@ export function ScopeSheet({ visible, onClose, subjects, value, onDone, onPlay, 
   // Above the chapters of a tab: the round's size, then Select all and Clear for exactly the chapters listed below.
   const head = <View style={styles.top}>
     <CardCountPicker available={some ? cards : undefined} value={count} onChange={setCount} testID="rf-scope-count" />
+    {classed ? <View style={styles.order} accessibilityRole="radiogroup" testID="rf-scope-order">
+      {ORDERS.map(([k, words]) => <Pressable key={k} testID={`rf-scope-order-${k}`} accessibilityRole="radio" accessibilityState={{ selected: order === k }} aria-checked={order === k}
+        accessibilityLabel={words} onPress={() => { tap(); classOrder = k; setOrder(k); }} style={[styles.orderKey, order === k && styles.orderOn]}>
+        <T w="heavy" size={12} color={order === k ? arena.badgeInk : arena.muted}>{words}</T>
+      </Pressable>)}
+    </View> : null}
     <View style={styles.bulk}>
-      <Pressable testID="rf-scope-select-all" accessibilityRole="checkbox" accessibilityState={{ checked: all }} aria-checked={all} accessibilityLabel={`Select all chapters of ${tab === ALL_PCM ? "Physics, Chemistry and Maths" : SHORT[tab]}`}
+      <Pressable testID="rf-scope-select-all" accessibilityRole="checkbox" accessibilityState={{ checked: all }} aria-checked={all} accessibilityLabel={`Select all chapters of ${tab === ALL_PCM ? MIX_WORDS : SHORT[tab]}`}
         onPress={() => { tap(); setDraft((d) => tickAll(d, shown, !all)); }} style={[styles.bulkKey, styles.flex, all && styles.bulkOn]}>
         <Check on={all} />
         <View style={styles.flex}>
           <T w="heavy" size={14} color={arena.text} numberOfLines={1}>{all ? "All selected" : "Select all"}</T>
-          <T w="bold" size={11} color={arena.muted} numberOfLines={1}>{`${tab === ALL_PCM ? "PCM" : SHORT[tab]} · ${chaptersText(shown.reduce((n, s) => n + s.chapters.length, 0))}`}</T>
+          <T w="bold" size={11} color={arena.muted} numberOfLines={1}>{`${tab === ALL_PCM ? MIX : SHORT[tab]} · ${chaptersText(shown.reduce((n, s) => n + s.chapters.length, 0))}`}</T>
         </View>
       </Pressable>
-      <Pressable testID="rf-scope-clear-all" disabled={!any} accessibilityRole="button" accessibilityState={{ disabled: !any }} accessibilityLabel={`Clear ${tab === ALL_PCM ? "Physics, Chemistry and Maths" : SHORT[tab]}`}
+      <Pressable testID="rf-scope-clear-all" disabled={!any} accessibilityRole="button" accessibilityState={{ disabled: !any }} accessibilityLabel={`Clear ${tab === ALL_PCM ? MIX_WORDS : SHORT[tab]}`}
         onPress={() => { tap(); setDraft((d) => tickAll(d, shown, false)); }} style={[styles.bulkKey, styles.clear, !any && styles.off]}>
         <Icon name="close" size={16} color={arena.text} />
         <T w="heavy" size={13} color={arena.text}>Clear</T>
@@ -131,7 +144,7 @@ export function ScopeSheet({ visible, onClose, subjects, value, onDone, onPlay, 
             const n = subjects.reduce((k, s) => k + ((t === ALL_PCM ? PCM_NAMES.includes(s.name) : s.name === t) ? tickedOf(draft, s).length : 0), 0);
             return <Pressable key={t} testID={`rf-scope-tab-${slug(t)}`} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} onPress={() => open(t)} style={[styles.tab, on && { backgroundColor: tint }]}>
               <Icon name={t === ALL_PCM ? "shuffle-variant" : ICON[t]} size={15} color={on ? arena.badgeInk : arena.muted} />
-              <T w="heavy" size={12} color={on ? arena.badgeInk : arena.muted}>{t === ALL_PCM ? "PCM" : SHORT[t]}</T>
+              <T w="heavy" size={12} color={on ? arena.badgeInk : arena.muted}>{t === ALL_PCM ? MIX : SHORT[t]}</T>
               {n ? <View style={[styles.count, { backgroundColor: on ? arena.badgeInk : tint }]}><T w="heavy" size={10} color={on ? arena.text : arena.badgeInk}>{n}</T></View> : null}
             </Pressable>;
           })}
@@ -179,6 +192,9 @@ const styles = StyleSheet.create({
   input: { flex: 1, color: arena.text, fontFamily: fonts.bold, fontSize: 16 },
   body: { paddingHorizontal: 18, paddingBottom: 12, gap: 8 },
   top: { gap: 8 },
+  order: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  orderKey: { minHeight: 44, paddingHorizontal: 14, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: arena.panelHi },
+  orderOn: { backgroundColor: arena.gold },
   // Select all and Clear: two keys side by side, each tall enough for a thumb.
   bulk: { flexDirection: "row", gap: 8 },
   bulkKey: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, paddingHorizontal: 12, borderRadius: 16, backgroundColor: arena.panelEdge, borderWidth: 1.5, borderColor: arena.rim },

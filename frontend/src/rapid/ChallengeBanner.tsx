@@ -13,6 +13,7 @@ import { Emblem } from "./Art";
 import { Panel, RaisedButton } from "./arena";
 import { NightReminder } from "./NightReminder";
 import { clock, go, inboxAge, refreshInbox, shortSubject, useInbox } from "./social";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 /** Incoming challenge with Accept / Decline and the time left. `floating` pins it under the status bar (Home and inner arena screens). */
 export function ChallengeBanner({ floating }: { floating?: boolean }) {
@@ -35,7 +36,7 @@ export function ChallengeBanner({ floating }: { floating?: boolean }) {
   const act = async (what: "accept" | "decline") => {
     setBusy(what);
     try {
-      const room = await rf<any>(`/challenges/${c.id}/${what}`, user.id, { method: "POST", body: {} });
+      const room = await rf<any>(`/challenges/${c.id}/${what}${what === "accept" ? `?exam=${WC_EXAM}` : ""}`, user.id, { method: "POST", body: {} });
       if (what === "accept") router.push(go.room({ id: c.id, duel_id: room.duel_id }));
     } catch { /* closed or full: the refreshed inbox removes the banner */ }
     await refreshInbox(user.id);
