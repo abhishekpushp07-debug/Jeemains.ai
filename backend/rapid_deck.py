@@ -30,7 +30,8 @@ async def selection_pool(db, exam, subject):
     on = await wc_neet.open_chapters(db, exam, subject)  # None for JEE: every chapter, as always
     if on is None:
         return pool
-    return {ch: [r for r in rows if r[0] not in wc_neet.HELD] for ch, rows in pool.items() if ch in on}  # NEET: held cards stay out
+    held = await wc_neet.held(db)
+    return {ch: [r for r in rows if r[0] not in held] for ch, rows in pool.items() if ch in on}  # NEET: held cards stay out
 
 
 async def seen_cards(db, uid, exam):

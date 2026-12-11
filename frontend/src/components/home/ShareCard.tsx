@@ -8,6 +8,7 @@ import { Pill } from "@/src/components/design";
 import { Glyph } from "@/src/components/Glyph";
 import { colors, space } from "@/src/theme";
 import { shareAppAnywhere, shareAppWhatsApp } from "@/src/shareApp";
+import { appName } from "@/src/witcircle/brand";
 
 const PERKS: { icon: IconName; title: string; line: string }[] = [
   { icon: "lightning-bolt", title: "Rapid Fire", line: "revise in 20-second cards" },
@@ -70,7 +71,7 @@ export function ShareCard() {
 
     <View style={styles.actions}>
       <Pill testID="home-share-whatsapp" icon="whatsapp" label={narrow ? "Share" : "Share on WhatsApp"} bg={colors.onSurfaceInverse} ink={colors.custom_royalDeep}
-        style={styles.cta} onPress={shareAppWhatsApp} accessibilityLabel="Share JEELIVE.AI with friends on WhatsApp" />
+        style={styles.cta} onPress={shareAppWhatsApp} accessibilityLabel={`Share ${appName()} with friends on WhatsApp`} />
       <Press testID="home-share-more" onPress={shareAppAnywhere} accessibilityLabel="Share JEELIVE.AI in another app" scaleTo={0.94} style={styles.more}>
         <Glyph name="share-variant" size={20} color={colors.onSurfaceInverse} />
       </Press>

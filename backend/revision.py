@@ -10,6 +10,7 @@ from fastapi import APIRouter, Header
 from exam_groups import SUBJECTS, Exam, require_active_exam
 from metadata_cache import metadata_cache
 from scope import CARD_SECONDS
+import wc_neet
 
 
 async def record_learning(db, uid, ref, exam, rows, cards, completed_at):
@@ -129,8 +130,9 @@ async def weak_chapters(db, uid, exam):
     """Chapters with cards still missed (wrong or timed out, and not answered right since), most missed first."""
     missed = [m for m in await card_marks(db, uid, exam) if m.latest != "correct" and m.misses > 0]
     live = await live_cards(db, exam) if missed else {}
+    held = await wc_neet.held(db) if missed and exam == "NEET" else frozenset()  # v6 part 2: held NEET cards are in no revision list
     chapters = {}
-    for m in sorted((m for m in missed if m.card in live), key=lambda m: (-m.misses, m.card)):
+    for m in sorted((m for m in missed if m.card in live and m.card not in held), key=lambda m: (-m.misses, m.card)):
         row = chapters.setdefault((m.subject, m.chapter), {"subject": m.subject, "chapter": m.chapter, "misses": 0, "card_ids": []})
         row["misses"] += m.misses
         row["card_ids"].append(m.card)
@@ -147,10 +149,11 @@ async def weak_topics(db, uid, exam):
     subtopics reach that, the next most-missed ones fill in so a new student still gets a sprint."""
     by_card = {m.card: m for m in await card_marks(db, uid, exam)}
     live = await live_cards(db, exam) if by_card else {}
+    held = await wc_neet.held(db) if by_card and exam == "NEET" else frozenset()
     topics = {}
     for cid, m in by_card.items():
         card = live.get(cid)
-        if not card:
+        if not card or cid in held:
             continue
         key = (card[0], card[1], card[2] or card[1])
         t = topics.setdefault(key, {"subject": key[0], "chapter": key[1], "topic": key[2], "misses": 0, "tries": 0, "weak_ids": []})
@@ -164,9 +167,9 @@ async def weak_topics(db, uid, exam):
     return (often if len(often) >= 3 else ranked)[:MAX_TOPICS]
 
 
-def topic_filter(exam, topics):
-    # Cards with no subtopic of their own stand under their chapter's name.
-    return {"exam": exam, "retired": {"$ne": True}, "$or": [{"subject": t["subject"], "chapter": t["chapter"],
+def topic_filter(exam, topics, held=()):
+    # Cards with no subtopic of their own stand under their chapter's name. Held NEET cards (v6 part 2) stay out.
+    return {"exam": exam, "retired": {"$ne": True}, **({"id": {"$nin": sorted(held)}} if held else {}), "$or": [{"subject": t["subject"], "chapter": t["chapter"],
             "topic": t["topic"] if t["topic"] != t["chapter"] else {"$in": ["", None, t["chapter"]]}} for t in topics]}
 
 
@@ -179,7 +182,8 @@ async def weak_topic_deck(db, uid, exam, count, seen):
         return [], []
     lanes = {(t["subject"], t["chapter"], t["topic"]): [] for t in topics}
     weak = {cid for t in topics for cid in t["weak_ids"]}
-    async for c in db.rf_cards.find(topic_filter(exam, topics), {"_id": 0}):
+    held = await wc_neet.held(db) if exam == "NEET" else frozenset()
+    async for c in db.rf_cards.find(topic_filter(exam, topics, held), {"_id": 0}):
         if c.get("diagram") and c["diagram"].get("kind") not in KINDS:
             continue
         lane = lanes.get((c["subject"], c["chapter"], c.get("topic") or c["chapter"]))

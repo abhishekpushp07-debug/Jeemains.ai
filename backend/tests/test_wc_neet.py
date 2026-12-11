@@ -70,6 +70,15 @@ def approve(*chapters, on=True):
     wc_neet._cache["value"] = None
 
 
+def only(*chapters):
+    """Exactly these NEET chapters open, every other one closed (every chapter is open until the owner closes it)."""
+    keep = set(chapters)
+    for s, chs in wc_neet.ORDER.items():
+        for ch in chs:
+            sync.wc_neet_chapters.update_one({"_id": wc_neet.key_of(s, ch)}, {"$set": {"subject": s, "chapter": ch, "on": (s, ch) in keep}}, upsert=True)
+    wc_neet._cache["value"] = None
+
+
 def owner(**h):
     return {"Cookie": f"jl_owner={TOKEN}", **h}
 
@@ -124,11 +133,12 @@ def test_lists_and_labels():
 
 
 def test_pools_keep_neet_to_approved_chapters(db):
-    approve(("Physics", "Kinematics"), ("Biology", "Ecosystem"), on=False)
+    assert "Plant Kingdom" in run(lambda d: rapid_deck.selection_pool(d, "NEET", "Botany"))  # every chapter open by default
+    only()
     jee = run(lambda d: rapid_deck.selection_pool(d, "JEE", "Physics"))
     assert sorted(jee) == ["Kinematics", "Optics"] and len(jee["Kinematics"]) == 40  # JEE: every chapter, as always
-    assert run(lambda d: rapid_deck.selection_pool(d, "NEET", "Physics")) == {}  # nothing approved yet
-    approve(("Physics", "Kinematics"), ("Biology", "Ecosystem"))
+    assert run(lambda d: rapid_deck.selection_pool(d, "NEET", "Physics")) == {}  # every chapter closed by the owner
+    only(("Physics", "Kinematics"), ("Biology", "Ecosystem"))
     assert sorted(run(lambda d: rapid_deck.selection_pool(d, "NEET", "Physics"))) == ["Kinematics"]
     assert sorted(run(lambda d: rapid_deck.selection_pool(d, "NEET", "Botany"))) == ["Ecosystem"]
     assert run(lambda d: rapid_deck.selection_pool(d, "NEET", "Zoology")) == {}  # Animal Kingdom not approved
@@ -145,7 +155,7 @@ def test_catalog(c):
     switches(neet=False)
     assert c.get("/api/rf/catalog?exam=NEET", headers=MARK).status_code == 410  # NEET off
     switches(neet=True)
-    approve(("Physics", "Kinematics"), ("Biology", "Ecosystem"), ("Biology", "Animal Kingdom"))
+    only(("Physics", "Kinematics"), ("Biology", "Ecosystem"), ("Biology", "Animal Kingdom"))
     got = c.get("/api/rf/catalog?exam=NEET", headers=MARK).json()
     assert got["exam"] == "NEET" and got["review_status"] == "pilot_review_pending"
     shown = {s["name"]: [(ch["name"], ch["count"]) for ch in s["chapters"]] for s in got["subjects"]}
@@ -193,10 +203,10 @@ def test_neet_biology_cards_say_their_half():
 def test_held_cards_stay_out_and_open_scope(db, monkeypatch):
     # Cards whose answer key and explanation disagree are held out of NEET decks and lists until checked (wc_neet_held.json).
     assert len(wc_neet.HELD) == 59
-    sync.wc_neet_chapters.update_many({}, {"$set": {"on": False}})
-    approve(("Biology", "Plant Kingdom"))
+    only(("Biology", "Plant Kingdom"))
     held = card("NEET", "Biology", "Plant Kingdom", 3)["id"]
     monkeypatch.setattr(wc_neet, "HELD", frozenset({held}))
+    wc_neet.forget_held()  # v6 part 2: the held list is read again within 30 s; this test changes it now
     pool = run(lambda d: rapid_deck.selection_pool(d, "NEET", "Botany"))
     ids = {r[0] for rows in pool.values() for r in rows}
     assert held not in ids and len(ids) == 39 and set(pool) == {"Plant Kingdom"}

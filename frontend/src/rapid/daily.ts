@@ -18,7 +18,7 @@ export const useDaily = (uid?: string) => useCached<DailyStatus>(uid ? `u.${uid}
 export const useDailyBoard = (uid?: string) => useCached<DailyBoard>(uid ? `u.${uid}.rfdailyboard.${WC_EXAM}` : null, () => rf(`/daily/board?exam=${WC_EXAM}`, uid!), false);
 // The result's Misfires tab: the cards of a finished round that were not answered right (only cards that were shown;
 // `sealed` = how many were never reached). Asked only once the tab is opened (`on`), and kept in memory only.
-export type DailyMiss = { i: number; subject: string; chapter: string; prompt: string; options: string[]; outcome: "incorrect" | "timed_out" | "skipped"; choice: number | null; answer: number; explain: string; formula: string };
+export type DailyMiss = { i: number; subject: string; chapter: string; prompt: string; options: string[]; outcome: "incorrect" | "timed_out" | "skipped"; choice: number | null; answer: number; explain: string; formula: string; card_id?: string };
 export type DailyMisses = { day: string; total: number; correct: number; items: DailyMiss[]; sealed: number };
 export const useDailyMisses = (uid: string | undefined, day: string, on: boolean) =>
   useCached<DailyMisses>(on && uid ? `u.${uid}.rfdailymisses.${WC_EXAM}.${day}` : null, () => rf(`/daily/misses?exam=${WC_EXAM}&day=${day}`, uid!), false);

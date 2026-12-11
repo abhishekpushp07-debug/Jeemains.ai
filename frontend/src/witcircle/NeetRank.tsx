@@ -13,7 +13,7 @@ import { colors, space } from "@/src/theme";
 import { wcHeaders } from "./build";
 import { NeetSoon } from "./NeetSoon";
 
-type Table = { id: string; title: string; rows: [string, string][]; source: { name: string; url: string; pages: string } };
+type Table = { id: string; title: string; rows: [string, string][]; source: { name: string; url: string; pages: string }; row_pages?: (number | null)[] };
 
 const read = (signal?: AbortSignal) =>
   fetch(`${BACKEND}/api/rank/neet`, { signal, headers: wcHeaders() }).then(r => (r.ok ? r.json() : Promise.reject(r.status))) as Promise<{ tables: Table[] }>;
@@ -23,7 +23,7 @@ export function NeetRank() {
   const res = useCached<{ tables: Table[] }>("wc.neet.rank", read);
   const tables = res.data?.tables;
   if (tables && !tables.length) {
-    return <NeetSoon testID="neet-rank-soon" title="NEET Rank" line="NTA aur MCC ke official numbers, do logon ki jaanch ke baad, yahan aayenge. Andaaze nahi, sirf official." />;
+    return <NeetSoon testID="neet-rank-soon" title="NEET Rank" line="NTA aur MCC ke official numbers, unke source document se mila kar, yahan aayenge. Andaaze nahi, sirf official." />;
   }
   return (
     <ScrollView testID="neet-rank" style={st.root} refreshControl={<RefreshControl refreshing={false} onRefresh={res.reload} />}
@@ -35,10 +35,11 @@ export function NeetRank() {
       {(tables ?? []).map(t => (
         <DCard key={t.id} testID={`neet-rank-${t.id}`} style={st.card}>
           <T w="heavy" size={17}>{t.title}</T>
-          {t.rows.map(([a, b]) => (
+          {t.rows.map(([a, b], i) => (
             <View key={a} style={st.row}>
               <T size={14} color={colors.muted} style={{ flex: 1 }}>{a}</T>
               <T w="bold" size={14} style={st.value}>{b}</T>
+              {t.row_pages?.[i] ? <T testID={`neet-rank-${t.id}-page-${i}`} size={11} color={colors.muted} style={st.page}>{`p. ${t.row_pages[i]}`}</T> : null}
             </View>
           ))}
           <Press testID={`neet-rank-${t.id}-source`} onPress={() => { void Linking.openURL(t.source.url); }} accessibilityLabel={`Source: ${t.source.name}`} style={st.source}>
@@ -57,5 +58,6 @@ const st = StyleSheet.create({
   card: { gap: space.sm, padding: space.lg },
   row: { flexDirection: "row", gap: space.md, paddingVertical: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   value: { textAlign: "right", flexShrink: 1 },
+  page: { minWidth: 28, textAlign: "right", paddingTop: 2 },
   source: { flexDirection: "row", gap: space.xs, alignItems: "flex-start", paddingTop: space.sm, minHeight: 44 },
 });

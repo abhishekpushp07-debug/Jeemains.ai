@@ -5,6 +5,8 @@ const KEY = "wc.paint.v1";
 
 export function readPaint(): Paint {
   try {
+    // The browser arena (/api/arena) is jeelive.ai's own Rapid Fire: always JEE's colours, whatever this browser kept.
+    if (/^\/api\/arena(\/|$)/.test(globalThis.location?.pathname ?? "")) return "JEE";
     return globalThis.localStorage?.getItem(KEY) === "NEET" ? "NEET" : "JEE";
   } catch {
     return "JEE";

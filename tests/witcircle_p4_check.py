@@ -21,6 +21,9 @@ from dotenv import dotenv_values
 from playwright.sync_api import sync_playwright
 from pymongo import MongoClient
 
+sys.path.insert(0, "/app/backend")
+import wc_neet  # noqa: E402  (the 84 NEET chapters)
+
 ENV = dict(line.split("=", 1) for line in Path("/app/frontend/.env").read_text().splitlines() if "=" in line and not line.startswith("#"))
 URL = ENV["EXPO_PUBLIC_BACKEND_URL"].strip().strip('"').rstrip("/")
 BENV = dotenv_values("/app/backend/.env")
@@ -45,15 +48,27 @@ def switch_neet(on):
     DB.wc_switch_log.insert_one({"changes": {"neet": on}, "at": datetime.now(timezone.utc), "by": BY})
 
 
-def open_chapters(on):
+def set_open(chapters):
+    """Exactly these NEET chapters open, every other one closed; None: every chapter open (the owner's default).
+    Set, never deleted, each time logged with this check's name."""
     now = datetime.now(timezone.utc)
-    for s, c in OPEN:
-        DB.wc_neet_chapters.update_one({"_id": f"{s}|{c}"}, {"$set": {"subject": s, "chapter": c, "on": on, "by": BY, "at": now}}, upsert=True)
-    DB.wc_neet_chapter_log.insert_one({"changes": [{"subject": s, "chapter": c, "on": on} for s, c in OPEN], "by": BY, "at": now})
+    keep = None if chapters is None else set(chapters)
+    for s, chs in wc_neet.ORDER.items():
+        for c in chs:
+            DB.wc_neet_chapters.update_one({"_id": f"{s}|{c}"}, {"$set": {"subject": s, "chapter": c, "on": keep is None or (s, c) in keep, "by": BY, "at": now}}, upsert=True)
+    DB.wc_neet_chapter_log.insert_one({"changes": "every chapter open (default)" if keep is None else
+                                       [{"subject": s, "chapter": c, "on": True} for s, c in sorted(keep)] + ["every other chapter closed"], "by": BY, "at": now})
 
 
 def context(browser, w, h, neet):
     ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, locale="en-IN")
+
+    def wc_switches(route):  # exactly the switches this check asks for: NEET (the server's NEET is on for the run), nothing else
+        resp = route.fetch()
+        data = resp.json()
+        data["witcircle"] = {"safe": False, "neet": bool(neet), "choose": False, "confirm": False, "brand": False}
+        route.fulfill(response=resp, json=data)
+    ctx.route("**/api/app/switches*", wc_switches)
     if neet:
         kept = json.dumps(json.dumps(json.dumps({"exam": "NEET", "cls": "12", "at": int(time.time() * 1000)})))
         ctx.add_init_script("if (!sessionStorage.getItem('wc_seeded')) { localStorage.setItem('wc.paint.v1', 'NEET'); "
@@ -167,8 +182,16 @@ def main():
     SHOTS.mkdir(parents=True, exist_ok=True)
     before = (DB.wc_settings.find_one({"_id": "switches"}) or {}).get("neet", False)
     switch_neet(True)
-    time.sleep(32)  # the server reads the switches again within 30 s
+    set_open([])  # every NEET chapter closed for phase one
+    time.sleep(32)  # the server reads the switches and chapters again within 30 s
     import requests
+    # Version 6: every chapter starts open, so the server's catalog copy may still list them a little longer: wait until
+    # the very call the app makes lists none (with the Witcircle build mark), at most three minutes.
+    for _ in range(36):
+        got = requests.get(URL + "/api/rf/catalog?exam=NEET", headers={"X-WC-Build": "1"}, timeout=20)
+        if got.status_code == 200 and not got.json().get("subjects"):
+            break
+        time.sleep(5)
     held = {c["id"] for c in json.loads(Path("/app/backend/wc_neet_held.json").read_text())["cards"]}
 
     def public_cards():
@@ -184,7 +207,7 @@ def main():
                     phase_one(browser, w, h)
                 except Exception as e:  # noqa: BLE001
                     check(f"{w}: phase one ran", False, f"{type(e).__name__}: {str(e).splitlines()[0][:160]}")
-            open_chapters(True)
+            set_open(OPEN)
             # The server reads the opened chapters again within 30 s, and its catalog copy may be older: wait until the
             # very call the app makes lists them (with the Witcircle build mark), at most three minutes.
             for _ in range(36):
@@ -205,7 +228,7 @@ def main():
                     check(f"{w}: phase two ran", False, f"{type(e).__name__}: {str(e).splitlines()[0][:160]}")
             browser.close()
     finally:
-        open_chapters(False)
+        set_open(None)  # back to the owner's default: every chapter open
         switch_neet(before)
     bad = [n for n, ok in results if not ok]
     print(f"RESULT {len(results) - len(bad)}/{len(results)} passed; failed: {bad}")

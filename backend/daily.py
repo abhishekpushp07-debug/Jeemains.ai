@@ -114,7 +114,7 @@ def make_router(db, rf_user, award):
         plan = [(s, None, PER_SUBJECT) for s in SUBJECTS] if exam != "NEET" else await wc_neet.daily_lanes(db)
         for subject, only, per in plan:
             rows = await db.rf_cards.find({"exam": exam, "subject": subject, "retired": {"$ne": True}, "diagram": None, **({} if only is None else {"chapter": {"$in": only}}),
-                                           **({"id": {"$nin": sorted(wc_neet.HELD)}} if exam == "NEET" else {})},
+                                           **({"id": {"$nin": sorted(await wc_neet.held(db))}} if exam == "NEET" else {})},
                                           {"_id": 0, "id": 1, "chapter": 1, "prompt": 1}).to_list(20000)
             rows.sort(key=lambda c: c["id"])  # same order on every server before the seeded shuffle
             rng.shuffle(rows)
@@ -400,7 +400,7 @@ def make_router(db, rf_user, award):
             if not card or (row["outcome"] == "skipped" and not row["ms"]):  # filled in by Finish: it was never on screen
                 sealed += 1
                 continue
-            items.append({**public(card, i), "outcome": row["outcome"], "choice": row["choice"], "answer": card["answer"],
+            items.append({**public(card, i), "card_id": card["id"], "outcome": row["outcome"], "choice": row["choice"], "answer": card["answer"],
                           "explain": card.get("explain", ""), "formula": card.get("formula", "")})
         return {"day": p["day"], "total": len(p["rows"]), "correct": p["correct"], "items": items, "sealed": sealed}
 

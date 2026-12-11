@@ -1,5 +1,6 @@
 import { Linking } from "react-native";
 import { BACKEND } from "@/src/api/client";
+import { branded } from "@/src/witcircle/brand";
 import content from "./content.json";
 
 export const privacyContact = content.supportEmail;
@@ -11,5 +12,5 @@ export const legalUrl = (page: "privacy" | "delete-account") => {
 };
 export async function openLegal(page: "privacy" | "delete-account") { await Linking.openURL(legalUrl(page)); }
 export async function contactPrivacy() {
-  await Linking.openURL(`mailto:${privacyContact}?subject=${encodeURIComponent("JEELIVE.AI privacy support")}`);
+  await Linking.openURL(`mailto:${privacyContact}?subject=${encodeURIComponent(branded("JEELIVE.AI privacy support"))}`);
 }

@@ -4,6 +4,9 @@
 #   bash tests/regress_all.sh > /tmp/regress.log 2>&1 &      then: grep -E "^(==|SUITE)" /tmp/regress.log
 cd /app
 mkdir -p /tmp/regress_logs
+# The older checks see the owner's Witcircle switches off (tests/_wc_harness/sitecustomize.py); the Witcircle checks
+# (env -u WC_OFF) set the switches they test themselves.
+export WC_OFF=1 PYTHONPATH=/app/tests/_wc_harness${PYTHONPATH:+:$PYTHONPATH}
 run() {  # name, command...   (the full output of each suite: /tmp/regress_logs/<name>.log)
   local name="$1"; shift
   echo "== $name"
@@ -19,13 +22,18 @@ run "backend partner app (feed + panel + shared students, 10 Dec)" python3 -m py
 run "backend witcircle part 1 (type, old builds, switches)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_witcircle_base.py
 run "witcircle part 1 in the app 390+340 (build mark, type to account)" python3 tests/witcircle_p1_check.py
 run "backend witcircle parts 4-8 (NEET quiz, rank tables, control room)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_wc_neet.py backend/tests/test_wc_rank.py backend/tests/test_wc_control.py
-run "witcircle part 2 in the app 390+340 (exam and class choice)" python3 tests/witcircle_p2_check.py
-run "witcircle part 3 in the app 390+340 (NEET Blue, restarts, safe mode)" python3 tests/witcircle_p3_check.py
-run "witcircle part 4 in the app 390+340 (NEET quiz, preview switch for the run)" python3 tests/witcircle_p4_check.py
-run "witcircle parts 5+6 in the app 390+340 (NEET rank, home, tests, stories)" python3 tests/witcircle_p56_check.py
-run "witcircle parts 7+8 in the app 390+340 (logo, control room)" python3 tests/witcircle_p78_check.py
+run "backend witcircle v6 part 2 (card reports, holds, fixes, review)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_wc_cards.py backend/tests/test_t1_wc_v6p2_cards.py backend/tests/test_t1_wc_v6p2_history.py backend/tests/test_t1_wc_v6p2_repeat.py backend/tests/test_t1_wc_v6p2_weak.py
+run "witcircle part 2 in the app 390+340 (exam and class choice)" env -u WC_OFF python3 tests/witcircle_p2_check.py
+run "witcircle part 3 in the app 390+340 (NEET Blue, restarts, safe mode)" env -u WC_OFF python3 tests/witcircle_p3_check.py
+run "witcircle part 4 in the app 390+340 (NEET quiz, preview switch for the run)" env -u WC_OFF python3 tests/witcircle_p4_check.py
+run "witcircle parts 5+6 in the app 390+340 (NEET rank, home, tests, stories)" env -u WC_OFF python3 tests/witcircle_p56_check.py
+run "witcircle parts 7+8 in the app 390+340 (logo, control room)" env -u WC_OFF python3 tests/witcircle_p78_check.py
 run "backend witcircle gates (iteration 204: switches, 410s, owner routes, control page)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_witcircle_gates.py
-run "t1 witcircle iteration 204 390+340 (default, brand, paint, signed)" python3 tests/t1_witcircle_iter204.py
+run "t1 witcircle iteration 204 390+340 (default, brand, paint, signed)" env -u WC_OFF python3 tests/t1_witcircle_iter204.py
+run "witcircle v6 part 1 in the app 390+340 (everything on, control room, name, arena)" env -u WC_OFF python3 tests/witcircle_v6_p1_check.py
+run "witcircle v6 part 2 in the app 390+340 (report a card, NCERT line, control room cards)" env -u WC_OFF python3 tests/witcircle_v6_p2_check.py
+run "witcircle v6 part 2 sprint review 390+340 (iteration 207)" env -u WC_OFF python3 tests/t1_wc_v6p2_review_ui.py
+run "witcircle v6 part 2 match review 390+340 (iteration 207)" env -u WC_OFF python3 tests/t1_wc_v6p2_duel_ui.py
 run "node ready_clock" node tests/ready_clock_check.js
 run "node my_tests_kinds" node tests/my_tests_kinds_check.js
 run "backend matched+tags+namune+shots" python3 -m pytest -q backend/tests/test_matched.py backend/tests/test_matched_pipeline_ready.py backend/tests/test_matched_sync.py backend/tests/test_matched_whole_bank.py backend/tests/test_matched_v7.py backend/tests/test_question_tags.py backend/tests/test_question_tags_t1_extra.py backend/tests/test_website_namune.py backend/tests/test_preview_shots.py backend/tests/test_t1_phase1_edges.py

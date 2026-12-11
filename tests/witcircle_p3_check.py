@@ -64,7 +64,7 @@ def context(browser, w, h, flags, paint=None, exam=None):
     def switches(route):
         resp = route.fetch()
         data = resp.json()
-        data["witcircle"] = {**data.get("witcircle", {}), **flags}
+        data["witcircle"] = {"safe": False, "neet": False, "choose": False, "confirm": False, "brand": False, **flags}  # exactly the switches this check asks for
         route.fulfill(response=resp, json=data)
     ctx.route("**/api/app/switches*", switches)
     ctx.route("**/api/rf/wc/type*", lambda route: route.fulfill(status=200, json={"type": json.loads(route.request.post_data) if route.request.method == "PUT" else None}))

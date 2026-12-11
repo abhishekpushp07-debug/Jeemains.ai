@@ -28,14 +28,25 @@ const look = (e: Exam | null) => e === "NEET"
 export default function Choose() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { edit, next } = useLocalSearchParams<{ edit?: string; next?: string }>();
+  const { edit, next, as } = useLocalSearchParams<{ edit?: string; next?: string; as?: string }>();
   const editing = edit === "1";
   const { user } = useAuth();
   const sw = useWcSwitches();
   const kept = useStudentType();
-  const [exam, setExam] = useState<Exam | null>(editing ? kept?.exam ?? null : null);
-  const [cls, setCls] = useState<Klass | null>(editing ? kept?.cls ?? null : null);
-  const [step, setStep] = useState<1 | 2>(1);
+  // "See the app as" (the owner's control room): ?as=neet.12 arrives with that exam and class already picked.
+  const preset = typeof as === "string" ? /^(jee|neet)\.(11|12|dropper)$/.exec(as) : null;
+  const given = preset && (preset[1] === "jee" || sw.neet) ? { exam: preset[1].toUpperCase() as Exam, cls: preset[2] as Klass } : null;
+  const [exam, setExam] = useState<Exam | null>(given ? given.exam : editing ? kept?.exam ?? null : null);
+  const [cls, setCls] = useState<Klass | null>(given ? given.cls : editing ? kept?.cls ?? null : null);
+  const [step, setStep] = useState<1 | 2>(given ? 2 : 1);
+  // The switches can arrive after the first paint: a NEET preset is applied once NEET is known to be open.
+  const presetExam = given?.exam, presetCls = given?.cls;
+  useEffect(() => {
+    if (!presetExam || !presetCls) return;
+    setExam(e => e ?? presetExam);
+    setCls(c => c ?? presetCls);
+    setStep(2);
+  }, [presetExam, presetCls]);
   const moves = useShineLevel() === FULL;
 
   const jee = useSharedValue(exam === "JEE" ? 1 : 0);

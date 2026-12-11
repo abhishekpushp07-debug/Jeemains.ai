@@ -6,13 +6,14 @@ import * as Sharing from "expo-sharing";
 import { apiBytes } from "@/src/api/client";
 import { sendFileToWhatsApp } from "@/src/whatsappFile";
 import type { An } from "./format";
+import { appName, brandOn } from "@/src/witcircle/brand";
 
 const IST = 19800; // the date in the file name is the Indian date, on every phone
 
 export function reportName(an: An) {
   const day = new Date(((an.submitted_at || 0) + IST) * 1000).toISOString().slice(0, 10);
   const title = String(an.title || "Mock").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 60) || "Mock";
-  return `JEELIVE_${title}_${day}`;
+  return `${brandOn() ? "Witcircle" : "JEELIVE"}_${title}_${day}`;
 }
 
 function webSave(bytes: Uint8Array, name: string, type: string) {
@@ -45,7 +46,7 @@ export async function downloadReport(id: string, an: An): Promise<string> {
 export async function shareScorecard(id: string, an: An): Promise<string> {
   const bytes = await apiBytes(`/attempts/${id}/analysis/share.png`);
   const name = reportName(an) + ".png", o = an.overview;
-  const text = `Mera Score ${o.score}/${o.maximum} · JEELIVE.AI`;
+  const text = `Mera Score ${o.score}/${o.maximum} · ${appName()}`;
   if (Platform.OS === "web") {
     const nav = (globalThis as any).navigator, WebFile = (globalThis as any).File;
     const file = WebFile ? new WebFile([bytes], name, { type: "image/png" }) : null;

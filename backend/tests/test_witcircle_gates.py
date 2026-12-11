@@ -26,7 +26,7 @@ class TestSwitches:
 
     def test_preview_defaults_off(self, s):
         wc = s.get(f"{BASE_URL}/api/app/switches").json()["witcircle"]
-        assert wc == {"safe": False, "neet": False, "choose": False, "confirm": False, "brand": False}
+        assert wc == {"safe": False, "neet": True, "choose": True, "confirm": True, "brand": True}  # the owner's default: everything on
 
 
 # NEET gates (server neet off): unmarked and marked NEET requests get 410; JEE works
@@ -44,8 +44,9 @@ class TestNeetGates:
         assert r.status_code == 410
         assert "archived" in r.json()["detail"]
 
-    def test_catalog_neet_marked_but_switch_off_410(self, s):
-        assert s.get(f"{BASE_URL}/api/rf/catalog", params={"exam": "NEET"}, headers=WC).status_code == 410
+    def test_catalog_neet_marked_switch_on_200(self, s):  # NEET is on by default (owner, 11 Dec 2026)
+        r = s.get(f"{BASE_URL}/api/rf/catalog", params={"exam": "NEET"}, headers=WC)
+        assert r.status_code == 200 and r.json()["exam"] == "NEET" and r.json()["subjects"]
 
     def test_cards_biology_unmarked_410(self, s):
         assert s.get(f"{BASE_URL}/api/rf/cards", params={"subject": "Biology"}).status_code == 410
@@ -57,8 +58,8 @@ class TestNeetGates:
     def test_rank_neet_unmarked_410(self, s):
         assert s.get(f"{BASE_URL}/api/rank/neet").status_code == 410
 
-    def test_rank_neet_marked_switch_off_410(self, s):
-        assert s.get(f"{BASE_URL}/api/rank/neet", headers=WC).status_code == 410
+    def test_rank_neet_marked_switch_on_200(self, s):  # NEET is on by default
+        assert s.get(f"{BASE_URL}/api/rank/neet", headers=WC).status_code == 200
 
     def test_bad_build_mark_treated_old(self, s):
         assert s.get(f"{BASE_URL}/api/rf/catalog", params={"exam": "NEET"}, headers={"X-WC-Build": "abc", "X-WC-Type": "neet.12"}).status_code == 410
@@ -82,7 +83,7 @@ class TestOwnerRefused:
 
     def test_switches_unchanged_after_refused_writes(self, s):
         wc = s.get(f"{BASE_URL}/api/app/switches").json()["witcircle"]
-        assert wc["neet"] is False
+        assert wc["neet"] is True and wc["safe"] is False  # the owner's default, untouched by refused writes
 
 
 # Control room page headers

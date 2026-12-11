@@ -12,6 +12,7 @@ import { Pop } from "./juice";
 import { Crown } from "./parts";
 import { CrownArt } from "./CrownArt";
 import { ordinal, prettyCode, sendWhatsApp, useFriendCode } from "./social";
+import { appName } from "@/src/witcircle/brand";
 
 const ARENA = require("../../assets/arena/bg_colosseum.webp");
 export type CrownShareInfo = { name: string; avatar?: string | null; frame?: string | null; no: number; crown: { won: number; real: number }; label: string; size: number; night?: boolean; cabinet?: boolean };
@@ -23,7 +24,7 @@ function CrownCard({ s, code, width }: { s: CrownShareInfo; code?: string; width
     <Image source={ARENA} style={StyleSheet.absoluteFill} contentFit="cover" />
     <LinearGradient colors={[arena.shade, arena.scrim]} locations={[0, 0.75]} style={StyleSheet.absoluteFill} />
     <View style={[styles.cardBody, { padding: 18 * u, gap: 6 * u }]}>
-      <T w="heavy" size={11 * u} color={arena.aqua} style={styles.spaced}>JEELIVE.AI · RAPID FIRE</T>
+      <T w="heavy" size={11 * u} color={arena.aqua} style={styles.spaced}>{appName().toUpperCase()} · RAPID FIRE</T>
       <CrownArt size={150 * u} gold={gold} />
       <GoldTitle size={30 * u} center>CUP CHAMPION</GoldTitle>
       <View style={[styles.inline, { gap: 10 * u }]}><Avatar icon={s.avatar} frame={s.frame} size={44 * u} /><T w="heavy" size={20 * u} color={arena.text} numberOfLines={1} style={styles.shrink}>{s.name}</T></View>

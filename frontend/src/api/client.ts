@@ -78,6 +78,16 @@ async function sessionHandle() {
   })().finally(() => { sidFlight = null; });
   return sidFlight;
 }
+// Whether this phone's signed-in account may open the Witcircle control room (the website's own admin check, asked by
+// the server with this phone's website session; backend/wc_control.py). Any trouble reads as "no".
+export async function mayOpenControlRoom(): Promise<boolean> {
+  try {
+    const r = await fetch(`${BACKEND}/api/owner/witcircle/me`, { headers: { "X-JL-Sid": await sessionHandle() } });
+    return r.ok && (await r.json())?.owner === true;
+  } catch {
+    return false;
+  }
+}
 export async function resetSessionHandle() {
   sid = null;
   if (!WEB) await storage.secureRemove(SID_KEY);

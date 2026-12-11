@@ -9,6 +9,8 @@ import { GameIcon } from "./Art";
 import { GoldTitle } from "./arena";
 import { Note } from "./parts";
 import { RapidText } from "./RapidText";
+import { ReportCard } from "./ReportCard";
+import { ncertOf } from "@/src/witcircle/ncert";
 import { SHORT } from "./scope";
 import { DailyMiss, DailyResult, useDailyMisses } from "./daily";
 
@@ -18,7 +20,7 @@ const OUTCOME: Record<DailyMiss["outcome"], [string, string]> = {
 const short = (s: string) => SHORT[s] || s;
 const cards = (n: number) => `${n} card${n === 1 ? "" : "s"}`;
 
-const MissCard = React.memo(function MissCard({ c }: { c: DailyMiss }) {
+const MissCard = React.memo(function MissCard({ c, uid }: { c: DailyMiss; uid: string }) {
   const [label, ink] = OUTCOME[c.outcome], id = `rf-daily-miss-${c.i}`;
   return <View testID={id} style={styles.card}>
     <View style={styles.cardTop}>
@@ -31,6 +33,8 @@ const MissCard = React.memo(function MissCard({ c }: { c: DailyMiss }) {
     {c.outcome === "incorrect" && c.choice != null ? <RapidText testID={`${id}-chosen`} size={12} w="regular" color={colors.error} text={`You chose: ${c.options[c.choice]}`} /> : null}
     <RapidText testID={`${id}-correct`} size={12} w="bold" color={colors.success} text={`Correct: ${c.options[c.answer]}`} />
     {c.explain ? <RapidText testID={`${id}-explain`} size={11} w="regular" color={arena.muted} text={c.explain} /> : null}
+    {ncertOf(c) ? <T testID={`${id}-ncert`} size={11} color={arena.muted}>{ncertOf(c)}</T> : null}
+    {c.card_id ? <ReportCard cardId={c.card_id} uid={uid} testID={`${id}-report`} /> : null}
   </View>;
 });
 
@@ -55,7 +59,7 @@ export function DailyMisses({ result, uid }: { result: DailyResult; uid: string 
 
   const of = (o: DailyMiss["outcome"]) => (items || []).filter((c) => c.outcome === o).length;
   const wrong = of("incorrect"), timed = of("timed_out"), skipped = of("skipped"), sealed = q.data?.sealed || 0;
-  return <FlatList testID="rf-daily-misses" data={shown} keyExtractor={(c) => String(c.i)} renderItem={({ item }) => <MissCard c={item} />}
+  return <FlatList testID="rf-daily-misses" data={shown} keyExtractor={(c) => String(c.i)} renderItem={({ item }) => <MissCard c={item} uid={uid} />}
     // Each card may hold typeset maths, so only the few near the screen are kept drawn.
     initialNumToRender={4} maxToRenderPerBatch={4} windowSize={5} showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}
     ListHeaderComponent={<View style={styles.head}>

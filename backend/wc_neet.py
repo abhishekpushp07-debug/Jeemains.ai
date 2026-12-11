@@ -51,7 +51,43 @@ _cache: dict = {"at": 0.0, "value": None}
 # Cards held out of every NEET deck, daily, offline bank and public list until a person checks them: their answer key
 # and explanation name different things (wc_neet_held.json, 59 on 11 Dec 2026). Nothing is deleted; a card is released
 # by taking it out of that file once checked.
-HELD = frozenset(c["id"] for c in json.loads((Path(__file__).resolve().parent / "wc_neet_held.json").read_text())["cards"])
+_HELD_FILE = json.loads((Path(__file__).resolve().parent / "wc_neet_held.json").read_text())["cards"]
+HELD = frozenset(c["id"] for c in _HELD_FILE)
+FILE_REASONS = {c["id"]: [c.get("why", "")] for c in _HELD_FILE}
+# Version 6 Part 2: the automatic checks of every NEET card (tools/wc_card_audit.py, development), each with its
+# reason. Duplicates, near-duplicates and missing figures are held; a formula's spelling is for review only.
+_FINDINGS_FILE = Path(__file__).resolve().parent / "wc_card_findings.json"
+FINDINGS = json.loads(_FINDINGS_FILE.read_text())["cards"] if _FINDINGS_FILE.exists() else {}
+REVIEW_ONLY = frozenset({"formula"})
+FINDING_HOLDS = frozenset(cid for cid, fs in FINDINGS.items() if any(f["check"] not in REVIEW_ONLY for f in fs))
+CLASS_OF = {"Units & Measurements": "11", "Kinematics": "11", "Laws of Motion": "11", "Work Energy Power": "11", "Circular Motion": "11", "Centre of Mass & Collisions": "11", "Rotational Motion": "11", "Gravitation": "11", "Elasticity": "11", "Fluid Mechanics": "11", "Thermal Properties": "11", "Thermodynamics": "11", "Kinetic Theory": "11", "Oscillations": "11", "Waves": "11", "Electrostatics": "12", "Capacitance": "12", "Current Electricity": "12", "Magnetic Effects of Current": "12", "Magnetism & Matter": "12", "Electromagnetic Induction": "12", "Alternating Current": "12", "Electromagnetic Waves": "12", "Ray Optics": "12", "Wave Optics": "12", "Dual Nature": "12", "Atoms": "12", "Nuclei": "12", "Semiconductors": "12", "Mole Concept": "11", "Atomic Structure": "11", "Periodic Properties": "11", "Chemical Bonding": "11", "Chemical Thermodynamics": "11", "Chemical Equilibrium": "11", "Ionic Equilibrium": "11", "Redox Reactions": "11", "General Organic Chemistry": "11", "Hydrocarbons": "11", "Purification & Characterisation": "11", "Solutions": "12", "Electrochemistry": "12", "Chemical Kinetics": "12", "d & f Block": "12", "Coordination Compounds": "12", "Haloalkanes & Haloarenes": "12", "Alcohols Phenols & Ethers": "12", "Aldehydes Ketones & Carboxylic Acids": "12", "Amines": "12", "p-Block": "11 & 12", "Practical Chemistry": "11 & 12", "Biomolecules": "11 · 12", "The Living World": "11", "Biological Classification": "11", "Plant Kingdom": "11", "Animal Kingdom": "11", "Morphology of Flowering Plants": "11", "Anatomy of Flowering Plants": "11", "Structural Organisation in Animals": "11", "Cell: The Unit of Life": "11", "Cell Cycle and Cell Division": "11", "Photosynthesis in Higher Plants": "11", "Respiration in Plants": "11", "Plant Growth and Development": "11", "Breathing and Exchange of Gases": "11", "Body Fluids and Circulation": "11", "Excretory Products and their Elimination": "11", "Locomotion and Movement": "11", "Neural Control and Coordination": "11", "Chemical Coordination and Integration": "11", "Sexual Reproduction in Flowering Plants": "12", "Human Reproduction": "12", "Reproductive Health": "12", "Principles of Inheritance and Variation": "12", "Molecular Basis of Inheritance": "12", "Evolution": "12", "Human Health and Disease": "12", "Microbes in Human Welfare": "12", "Biotechnology: Principles and Processes": "12", "Biotechnology and its Applications": "12", "Organisms and Populations": "12", "Ecosystem": "12", "Biodiversity and Conservation": "12"}
+CLASS_BY_SUBJECT = {("Chemistry", "Biomolecules"): "12", ("Biology", "Biomolecules"): "11"}
+_held: dict = {"at": 0.0, "value": None}
+
+
+async def held(db, fresh: bool = False) -> frozenset:
+    """Every NEET card held now: the reviewed list, the checks' holds, and the holds kept in wc_card_holds (a card the
+    owner released there is out of every list). Read again within 30 seconds on every copy of the server."""
+    now = time.monotonic()
+    if fresh or _held["value"] is None or now - _held["at"] > CACHE_S:
+        out = set(HELD) | set(FINDING_HOLDS)
+        async for h in db.wc_card_holds.find({}, {"held": 1}):
+            (out.add if h.get("held") else out.discard)(h["_id"])
+        _held.update(at=now, value=frozenset(out))
+    return _held["value"]
+
+
+def forget_held():
+    _held["value"] = None
+
+
+def class_of(subject: str, chapter: str) -> str:
+    return CLASS_BY_SUBJECT.get((subject, chapter)) or CLASS_OF.get(chapter, "")
+
+
+def options_of(card: dict) -> list:
+    o = card.get("options")
+    return list(o) if isinstance(o, list) else []
 
 
 def key_of(subject: str, chapter: str) -> str:
@@ -69,12 +105,13 @@ def real_subject(subject: str) -> str:
 
 
 async def approved(db, fresh: bool = False) -> dict:
-    """{subject: set of chapters the owner has approved}. Every copy of this server reads it again within 30 seconds."""
+    """{subject: set of NEET chapters open to play}. Every chapter is open by default (owner, 11 Dec 2026: everything on);
+    a chapter the owner closes (on: false) stays closed until opened again. Every copy re-reads it within 30 seconds."""
     now = time.monotonic()
     if fresh or _cache["value"] is None or now - _cache["at"] > CACHE_S:
-        on: dict = {}
-        async for d in db.wc_neet_chapters.find({"on": True}, {"_id": 0, "subject": 1, "chapter": 1}):
-            on.setdefault(d["subject"], set()).add(d["chapter"])
+        on: dict = {s: set(chs) for s, chs in ORDER.items()}
+        async for d in db.wc_neet_chapters.find({"on": False}, {"_id": 0, "subject": 1, "chapter": 1}):
+            on.get(d["subject"], set()).discard(d["chapter"])
         _cache.update(at=now, value=on)
     return _cache["value"]
 
@@ -109,7 +146,7 @@ async def catalog(db, rows: list) -> dict:
             subjects.append({"name": name, "total": sum(c["count"] for c in listed), "chapters": listed})
     return {"exam": "NEET", "diagram_count": pictures, "subjects": subjects, "exams": {"NEET": [s for s, _ in SHOWN]},
             "review_status": "pilot_review_pending",
-            "note": "NEET chapters open one by one as the owner approves them. Answer time is an editorial estimate, not a student timing guarantee."}
+            "note": "Every NEET chapter is open unless the owner closes it; cards held for checking are left out. Answer time is an editorial estimate, not a student timing guarantee."}
 
 
 async def chapter_scope(db, exam: str, subject: str) -> dict:
@@ -123,7 +160,7 @@ async def open_scope(db, exam: str, subject: str | None = None) -> dict:
     being Biology's halves, or of all), held cards left out. {} for JEE. Use it inside "$and" (it sets "id")."""
     if exam != "NEET":
         return {}
-    not_held = {"id": {"$nin": sorted(HELD)}}
+    not_held = {"id": {"$nin": sorted(await held(db))}}
     if subject:
         return {"subject": real_subject(subject), "chapter": {"$in": sorted(await open_chapters(db, exam, subject))}, **not_held}
     either = [{"subject": s, "chapter": {"$in": sorted(chs)}} for s, chs in sorted((await approved(db)).items()) if chs]
@@ -153,7 +190,7 @@ def make_router(db):
 
         def row(s, c):
             k = kept.get(key_of(s, c), {})
-            return {"subject": s, "part": part_of(s, c), "chapter": c, "cards": counts.get((s, c), 0), "on": bool(k.get("on")),
+            return {"subject": s, "part": part_of(s, c), "chapter": c, "cards": counts.get((s, c), 0), "on": k.get("on") is not False,
                     "by": k.get("by"), "at": k["at"].isoformat() if k.get("at") else None}
         rows = [row(s, c) for s, chs in ORDER.items() for c in chs]
         return JSONResponse({"chapters": rows, "on": sum(r["on"] for r in rows), "total": len(rows)}, headers=NO_STORE)

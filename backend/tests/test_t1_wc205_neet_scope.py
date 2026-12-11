@@ -16,6 +16,9 @@ import pytest
 import requests
 from dotenv import dotenv_values, load_dotenv
 from pymongo import MongoClient
+import sys
+sys.path.insert(0, '/app/backend')
+import wc_neet  # noqa: E402  (the 84 NEET chapters)
 
 load_dotenv('/app/frontend/.env')
 BASE_URL = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/')
@@ -35,9 +38,21 @@ def switch(on):
 
 
 def approve(on):
+    """on: only Plant Kingdom open (every other NEET chapter closed); off: every chapter closed."""
     now = datetime.now(timezone.utc)
-    DB.wc_neet_chapters.update_one({'_id': f'{PK[0]}|{PK[1]}'}, {'$set': {'subject': PK[0], 'chapter': PK[1], 'on': on, 'by': BY, 'at': now}}, upsert=True)
-    DB.wc_neet_chapter_log.insert_one({'changes': [{'subject': PK[0], 'chapter': PK[1], 'on': on}], 'by': BY, 'at': now})
+    for s, chs in wc_neet.ORDER.items():
+        for ch in chs:
+            DB.wc_neet_chapters.update_one({'_id': f'{s}|{ch}'}, {'$set': {'subject': s, 'chapter': ch, 'on': on and (s, ch) == PK, 'by': BY, 'at': now}}, upsert=True)
+    DB.wc_neet_chapter_log.insert_one({'changes': [{'subject': PK[0], 'chapter': PK[1], 'on': on}, 'every other chapter closed'], 'by': BY, 'at': now})
+
+
+def reopen_all():
+    """Every NEET chapter open again: the owner's default (11 Dec 2026, everything on)."""
+    now = datetime.now(timezone.utc)
+    for s, chs in wc_neet.ORDER.items():
+        for ch in chs:
+            DB.wc_neet_chapters.update_one({'_id': f'{s}|{ch}'}, {'$set': {'subject': s, 'chapter': ch, 'on': True, 'by': BY, 'at': now}}, upsert=True)
+    DB.wc_neet_chapter_log.insert_one({'changes': 'every chapter open (default)', 'by': BY, 'at': now})
 
 
 @pytest.fixture(scope='module')
@@ -62,9 +77,11 @@ def all_cards(params, auth):
         page += 1
 
 
-# --- Phase 0: neet off (preview default) ---
+# --- Phase 0: neet off (set for this phase; the owner's default is on) ---
 def test_00_off_gates(auth):
-    assert DB.wc_settings.find_one({'_id': 'switches'}).get('neet') is False
+    switch(False)
+    STATE['on'] = True  # put back on at the end
+    time.sleep(WAIT)
     assert cards({'exam': 'NEET'}, auth).status_code == 410
     assert requests.get(BASE_URL + '/api/rf/leaderboard', params={'exam': 'NEET'}, headers={**auth, **WC}).status_code == 410
     j = cards({'exam': 'JEE', 'limit': 50}, auth)
@@ -73,10 +90,12 @@ def test_00_off_gates(auth):
     assert requests.get(BASE_URL + '/api/rf/leaderboard', params={'exam': 'JEE'}, headers=auth).status_code == 200
 
 
-# --- Phase A: neet on, 0 chapters approved ---
+# --- Phase A: neet on, 0 chapters open ---
 def test_10_neet_on_zero_approved(auth):
     switch(True)
+    approve(False)
     STATE['on'] = True
+    STATE['pk'] = True  # reopen every chapter at the end
     time.sleep(WAIT)
     for p in ({'exam': 'NEET'}, {'exam': 'NEET', 'subject': 'Biology'}, {'exam': 'NEET', 'subject': 'Botany'},
               {'exam': 'NEET', 'subject': 'Zoology'}, {'exam': 'NEET', 'subject': 'Physics'}, {'subject': 'Biology'}):
@@ -188,15 +207,16 @@ def test_25_daily_deck_respects_approvals(auth):
     assert got <= {PK}, f'daily deck has unapproved chapters: {sorted(got - {PK})}'
 
 
-# --- Phase C: back off ---
+# --- Phase C: back to the owner's default (NEET on, every chapter open) ---
 def test_90_back_off(auth):
-    approve(False)
+    reopen_all()
     STATE['pk'] = False
-    switch(False)
+    switch(True)
     STATE['on'] = False
     time.sleep(WAIT)
-    assert cards({'exam': 'NEET'}, auth).status_code == 410
-    assert requests.get(BASE_URL + '/api/rf/leaderboard', params={'exam': 'NEET'}, headers={**auth, **WC}).status_code == 410
+    r = cards({'exam': 'NEET'}, auth)
+    assert r.status_code == 200 and r.json()['total'] > 0
+    assert requests.get(BASE_URL + '/api/rf/leaderboard', params={'exam': 'NEET'}, headers={**auth, **WC}).status_code == 200
     assert requests.get(BASE_URL + '/api/rf/leaderboard', params={'exam': 'JEE'}, headers=auth).status_code == 200
 
 
@@ -204,6 +224,6 @@ def test_90_back_off(auth):
 def restore():
     yield
     if STATE.get('pk'):
-        approve(False)
+        reopen_all()
     if STATE.get('on'):
-        switch(False)
+        switch(True)

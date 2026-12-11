@@ -1,0 +1,50 @@
+{
+  "summary": "Iteration 207 retest of v6 Part 2 fixes (held NEET cards on every road, guest reports, Galti batao in review lists, JEE copy). Backend 47/47 pass (incl. new history probe: a guest whose own missed history contains held cards gets /rf/revision remaining=3 of 6, /rf/weak-topics missed=3, revision/weak_topics/card_ids sprints deal 0 held; held-only history -> empty lists and 404 on all three roads). Frontend: NEET 30-card Solo Sprint at 390x844 & 340x720 -> 'Review N missed cards' shows NCERT line + 'Galti batao' (44px, inside screen) on EVERY missed card (25/25, 21/21), NEET hold wording, report POST intercepted, 500 error path shows 'Report nahi gaya' (20/20). JEE practice match vs AI -> duel-review-report-<k> on every missed card (22/22, 19/19), JEE sheet text without hold promise, intercepted POST (16/16). Regression tests/witcircle_v6_p2_check.py 24/25 (1 check not reached) - fails twice in a row at '340 A': ROOT CAUSE is a real UX bug - the in-sprint 'Galti batao' sheet is killed by the 1.0 s / 2.4 s auto-advance. No deprecated Expo packages.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/rf/cards/report (wc_cards.py:110)", "issue": "Hold count excludes guests via guest:{$ne:true} only. Reports saved before the fix have no 'guest' field (2 JEE guest-* rows exist now), so an old NEET guest report would still count. Also filter on uid not starting with 'guest-'. No NEET impact today: every stored report is JEE."},
+      {"endpoint": "rf_bank._mark (rf_bank.py:53)", "issue": "Counts every wc_card_versions row, JEE rows too, so a JEE fix also rebuilds the NEET bank. Harmless; could filter on exam."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "app/rapid/session.tsx:220 + ReportCard in live feedback (line 337)", "issue": "In a live Solo Sprint the 'Galti batao' under the explanation can only be used for 1.0 s (right answer) or 2.4 s (wrong answer). Opening the report sheet does not stop the auto-advance timer, so the sprint moves to the next card, ReportCard (key=card.id) unmounts, the sheet disappears mid-report and the next card's 20 s clock runs behind it. Reproduced at 340x720: sheet open at +0.9 s, gone after that, screen on card 2/30 with 1 s left (screenshot test_reports/t1_wc207/dbg_340_sheet_20s.jpg). This is why witcircle_v6_p2_check.py '340 A' fails (rf-report-wrong_answer bounding_box timeout).", "testID": "rf-report", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Match result missed cards (MatchResult.tsx:110-118) / Daily Misfires (DailyMisses.tsx:22-36)", "issues": ["On NEET there is no NCERT class line here, but the sprint review has one (rf-review-ncert-<id>). Inconsistent for NEET students."]},
+      {"screen": "ReportCard error", "issues": ["A server 500 also shows 'Internet check karke dobara try karo', which blames the internet. Minor wording."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_t1_wc_v6p2_history.py",
+    "/app/backend/tests/test_t1_wc_v6p2_cards.py",
+    "/app/backend/tests/test_t1_wc_v6p2_repeat.py",
+    "/app/backend/tests/test_t1_wc_v6p2_weak.py",
+    "/app/tests/t1_wc_v6p2_review_ui.py",
+    "/app/tests/t1_wc_v6p2_duel_ui.py",
+    "/app/test_reports/pytest/pytest_iter207.xml",
+    "/app/test_reports/t1_wc207/"
+  ],
+  "action_items": [
+    "HIGH: Keep the in-sprint report sheet usable. Either (a) pause the auto-advance (session.tsx:217-222 and the 2.4 s timed-out advance) while the ReportCard sheet is open: add an onOpenChange prop to ReportCard, keep a 'reporting' flag in session.tsx, skip or clear the setTimeout while it is true, and do not start the next card's clock until the sheet closes; or (b) take ReportCard out of the live feedback, since the end-of-sprint review now has it. Then rerun tests/witcircle_v6_p2_check.py at 340 (it should go back to 26/26).",
+    "MINOR: In wc_cards.report, leave out legacy guest reports when counting toward a hold: add {'uid': {'$not': {'$regex': '^guest-'}}} or backfill guest:true on rows whose uid starts with guest-.",
+    "MINOR: Add the NCERT line (ncertOf) to NEET cards in MatchResult missed review and in DailyMisses, to match the sprint review.",
+    "MINOR: Give the ReportCard error a neutral text for server errors."
+  ],
+  "critical_code_review_comments": [
+    "sprints.py:98-117: held $nin is correct for revision and card_ids. An idempotent replay of an existing request_id (line 93-95) still returns that session's cards even if one was held later. Acceptable (same round replayed).",
+    "revision.py: weak_chapters, weak_topics and weak_topic_deck all leave out held cards. The /revision and /weak-topics lists are memoised per learning-event count for 60 s, so a card held just now can still show in a list for up to 60 s. Deals are always recomputed, so this does not leak.",
+    "rf_bank: selection_pool leaves out held cards, so the bank mark changes when holds change. Fixes are now part of the mark.",
+    "daily.py misses: card_id is returned only after status == done; cards never reached stay sealed."
+  ],
+  "updated_files": ["/app/backend/tests/test_t1_wc_v6p2_history.py (new)", "/app/tests/t1_wc_v6p2_review_ui.py (new)", "/app/tests/t1_wc_v6p2_duel_ui.py (new)"],
+  "success_rate": {"backend": "100% (47/47)", "frontend": "60/61 checks (review UI 20/20, duel UI 16/16, v6_p2 check 24/25 + 1 not reached because of the auto-advance bug)"},
+  "seed_data_creation": "Fresh guest passes plus their sprint sessions and practice duels. 4 TEST_t1probe:* rf_learning_events rows, only for 2 fresh guest uids (history probe). No real card reports: every report POST in the browser was answered by page.route. Nothing deleted (owner rule). Switches, chapters and holds not touched.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Rerun: cd /app/backend && python3 -m pytest -n 0 tests/test_t1_wc_v6p2_*.py tests/test_wc_cards.py tests/test_rf_daily_misses.py tests/test_rf_weak_topics.py -q; UI: python3 tests/t1_wc_v6p2_review_ui.py (about 5 min, 30-card sprint at 2 sizes), python3 tests/t1_wc_v6p2_duel_ui.py (practice match, Physics/Kinematics), python3 tests/witcircle_v6_p2_check.py. The Daily Misfires 'Galti batao' (rf-daily-miss-<i>-report) was NOT exercised in the browser: that would write a real daily play. It is covered only by code review and by the backend card_id field test.",
+  "rca_of_issue": "witcircle_v6_p2_check '340 A' failure: answer_first() waits 800 ms after the feedback, then taps rf-report. The session's auto-advance effect (session.tsx:217-222) fires 1000 or 2400 ms after the answer locks and is not cancelled by the open sheet. fly(1) moves to the next card, ReportCard (key=card.id) unmounts with its Modal, and rf-report-<reason> never becomes visible again, so bounding_box times out. At 390 the race happened to be won. Mitigation: gate the auto-advance on the sheet being closed (see action item 1)."
+}

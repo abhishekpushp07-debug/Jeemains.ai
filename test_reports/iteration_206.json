@@ -1,0 +1,44 @@
+{
+  "summary": "Witcircle v6 Part 2 (NEET cards you can trust) + Part 1 regression on the PREVIEW (public URL). Backend: main agent's suites test_wc_cards/test_wc_neet/test_wc_control/test_witcircle_base 31/31 pass. New T1 suite test_t1_wc_v6p2_cards.py 25/25 pass: switches default {safe:false, neet/choose/confirm/brand:true}; no X-WC-Build -> NEET catalog/rank 410, JEE catalog 200 (old app safe); NEET catalog 4 subjects (Physics 2502, Chemistry 1962, Botany 1439, Zoology 1286 = 7189), every chapter count == DB live non-held count; guest fresh Solo Sprints on 8 chapters across Botany/Zoology/Physics/Chemistry + whole Botany/Zoology rounds never deal a held card; NEET daily 45 = 11/11/12/11, none held; offline bank 7189 cards, none held; /api/rf/cards lists no held card; report: 401 without pass, 404 unknown card, 422 bad reason/extra field/301-char note, second report by same student replaces (1 doc), JEE report never holds; all owner card routes 401 without cookie (also with student X-RF-User), POST without X-Owner-Panel 403, with header but no cookie 401. TWO HELD-CARD LEAKS FOUND (HIGH): (1) Weak Topic Sprint (POST /api/rf/sessions weak_topics:true, count 100) dealt all 7 held Plant Kingdom cards to a NEET guest (reproduced, test_t1_wc_v6p2_weak.py fails); (2) 'Repeat missed as a fresh session' (POST /api/rf/sessions with card_ids) deals held NEET cards (reproduced with 3 held Physics ids, test_t1_wc_v6p2_repeat.py fails); revision (weak_chapters/live_cards) path has the same missing filter by code review. Frontend (own Playwright, 390x844 + 340x720, guest via real first-open choose flow): NEET Botany>Plant Kingdom round -> explanation, 'NCERT Class 11 · Biology', 'Galti batao' 94x44 inside screen, sheet with 4 reasons 52px tall inside screen, choosing one sends {card_id, reason} (intercepted) and shows 'Shukriya!'; JEE round: rf-report present, no NCERT line. Control room without sign-in shows only sign-in form (no switches/cards), 340px fits. Signed-in TEST student (9000004290, type intercepted as NEET 12): NEET Home, NEET Rank shows both NTA tables with per-row page numbers and source link (44px), Account has no control-room row; privacy page says Witcircle. Main agent's tests/witcircle_v6_p2_check.py 26/26 and tests/witcircle_v6_p1_check.py 60/60 re-run green.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/rf/sessions (weak_topics: true) -> revision.weak_topic_deck", "issue": "Weak Topic Sprint deals HELD NEET cards. topic_filter() (revision.py:167) has no wc_neet.held exclusion, so every card of a weak subtopic, held ones included, is dealt. Reproduced: NEET guest, 2 Plant Kingdom rounds all wrong, weak_topics count 100 -> 90 cards incl. all 7 held Plant Kingdom cards. Also GET /api/rf/weak-topics 'cards' count includes held cards.", "priority": "HIGH"},
+      {"endpoint": "POST /api/rf/sessions (card_ids = Repeat missed) and (revision: true)", "issue": "sprints.py:115 (repeat_missed) and sprints.py:109 (weak_revision, ids from revision.weak_chapters/live_cards which has no held filter) fetch cards by id with no held exclusion. Reproduced: 3 held NEET Physics ids sent as card_ids -> 200 with all 3 held cards dealt. Real path: student misses a card, card gets held (3 reports / owner), student taps 'Repeat missed' or Revision cards -> held card shown again.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/rf/bank (offline parts)", "issue": "rf_bank._mark hashes card files (JEE) + selection-pool ids only; an owner 'Fix' of a NEET card's answer/explanation keeps the same ids, so offline parts keep the OLD answer until REBUILD_SECONDS (30 min). Consider invalidating _built['NEET'] from wc_cards.fix (and set_held already changes ids)."},
+      {"endpoint": "NEET daily (daily.deal)", "issue": "A NEET day already played keeps its deck even if one of its cards becomes held later that day (re-deal only when nobody has played). Probably intended for board fairness; note it."},
+      {"endpoint": "POST /api/rf/cards/report", "issue": "Any 3 guest passes (GUESTS_PER_HOUR per network) can hold any live NEET card; low-cost abuse vector. Owner can release; consider counting only signed-in students or students who were actually dealt the card (check rf_sessions/daily for uid+card)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Session summary review (app/rapid/session.tsx:71-85)", "issue": "ReportCard.tsx header says 'Galti batao' is also in the end-of-round review, but the missed-card review list renders no ReportCard (and no NCERT line). Only the in-round feedback has it. Daily (All India Rapid) and duel feedback also have no report button.", "testID": "rf-review-<id>", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Report sheet on a JEE card", "issues": ["Copy says 'Kai students ek hi card batayein to woh card check hone tak band ho jata hai' but JEE reports never hold a card (review only) - copy is inaccurate for JEE."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_t1_wc_v6p2_cards.py", "/app/backend/tests/test_t1_wc_v6p2_repeat.py", "/app/backend/tests/test_t1_wc_v6p2_weak.py", "/app/test_reports/pytest/t1_wc_v6p2_cards.xml"],
+  "action_items": [
+    "HIGH: exclude wc_neet.held(db) in revision.topic_filter/weak_topic_deck (and the /weak-topics card count) for NEET.",
+    "HIGH: exclude held ids in sprints.py rf_create repeat_missed (card_ids) and weak_revision paths, and in revision.weak_chapters/live_cards for NEET; if all are held answer 404 like offline does. Add regression tests (test_t1_wc_v6p2_repeat.py / test_t1_wc_v6p2_weak.py reproduce).",
+    "MINOR: drop rf_bank._built['NEET'] (or fold fixed_at into _mark) after an owner Fix so offline phones get the corrected key quickly.",
+    "MINOR: add ReportCard to the end-of-round missed-card review (as its header comment promises) and consider daily/duel feedback.",
+    "MINOR: JEE report sheet copy should not promise the card gets closed."
+  ],
+  "critical_code_review_comments": [
+    "Held filtering is applied per call site (rapid_deck, daily, rf_bank, sprints offline, gamify, catalog) instead of one central NEET card query helper, which is how the repeat/revision/weak-topic paths were missed. A single wc_neet.live_query(db) used by every rf_cards read for NEET dealing would prevent future leaks.",
+    "wc_cards.report: concurrent 3rd/4th reports can both call set_held (duplicate history entry) - harmless.",
+    "Backend runs uvicorn with WatchFiles over backend/tests - creating/editing test files reloads the server (seen in backend.err.log)."
+  ],
+  "updated_files": ["/app/backend/tests/test_t1_wc_v6p2_cards.py (new)", "/app/backend/tests/test_t1_wc_v6p2_repeat.py (new, fails = bug repro)", "/app/backend/tests/test_t1_wc_v6p2_weak.py (new, fails = bug repro)"],
+  "success_rate": {"backend": "90% (25/25 T1 + 31/31 existing pass; 2 held-card leak repro tests fail)", "frontend": "100% of executed UI checks (own runs + p2 26/26 + p1 60/60)"},
+  "seed_data_creation": "Created via public API only, nothing deleted: ~5 guest passes, TEST_ request_id sprint sessions (2 completed Plant Kingdom rounds answered wrong for one guest), ONE real card report: JEE card 51e7d6bf-171e-4a1e-af9c-faeae7bd4421 by guest-65e52373e00b0b58 (reason updated to 'unclear', note 'TEST_ t1 report again'); no NEET report, no hold changes, no switch/chapter changes. UI reports were intercepted in the browser. TEST account 9000004290 signed in on the preview (type answered in browser, not written).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Send UA 'Mozilla/5.0' and X-WC-Build: 1. Fresh single-chapter NEET sprints need count<=50 (~80 live cards/chapter). Guest pass: POST /api/rf/guest {} -> Bearer token + X-RF-User. Rank/Home need sign-in (guest = Quiz only). After fixes rerun: cd /app/backend && python3 -m pytest -n 0 tests/test_t1_wc_v6p2_cards.py tests/test_t1_wc_v6p2_repeat.py tests/test_t1_wc_v6p2_weak.py -v.",
+  "rca_of_issue": "Held exclusion was added in rapid_deck.selection_pool/fresh_deck, daily, bank, offline, catalog, /rf/cards, but sprints.rf_create's non-fresh branches (card_ids, revision, weak_topics) query rf_cards directly by id/topic. Repro: python3 -m pytest -n 0 tests/test_t1_wc_v6p2_weak.py -s (weak_topics 100 -> 7 held dealt) and tests/test_t1_wc_v6p2_repeat.py (3 held ids -> 3 dealt). Mitigation: add {'id': {'$nin': held}} for exam NEET in those queries and in revision.live_cards."
+}

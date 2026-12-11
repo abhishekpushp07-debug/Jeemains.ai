@@ -12,6 +12,7 @@ import { captureRef } from "react-native-view-shot";
 import { sendWhatsApp } from "@/src/rapid/social";
 import { sendFileToWhatsApp } from "@/src/whatsappFile";
 import { track } from "@/src/jlTracker";
+import { branded, brandedFile } from "@/src/witcircle/brand";
 
 export type CardRef = React.RefObject<React.ComponentRef<typeof View> | null>;
 /** shared = false only when the student closed the share sheet without sending (where the phone tells us).
@@ -37,9 +38,11 @@ export async function cardWebFile(card: CardRef, filename: string): Promise<any 
   } catch { return null; }
 }
 
-export async function shareCard(card: CardRef, o: CardShare): Promise<ShareOutcome> {
+export async function shareCard(card: CardRef, given: CardShare): Promise<ShareOutcome> {
+  // The app's name as it is now, in the caption and the file name (src/witcircle/brand.ts).
+  const o: CardShare = { ...given, caption: branded(given.caption), fallback: given.fallback === undefined ? undefined : branded(given.fallback), filename: brandedFile(given.filename) };
   // "JEELIVE-Mission.png" -> from "Mission": which card was shared.
-  track("share_sheet_opened", { target: o.toWhatsApp === false ? "share_sheet" : "whatsapp", from: o.filename.replace(/\.png$/i, "").replace(/^JEELIVE-/i, "").slice(0, 60) });
+  track("share_sheet_opened", { target: o.toWhatsApp === false ? "share_sheet" : "whatsapp", from: o.filename.replace(/\.png$/i, "").replace(/^(JEELIVE|Witcircle)-/i, "").slice(0, 60) });
   const text = o.fallback ?? o.caption;
   if (Platform.OS === "web") {
     const nav = (globalThis as any).navigator;

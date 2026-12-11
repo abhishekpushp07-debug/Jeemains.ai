@@ -102,3 +102,48 @@ def test_phones_see_only_checked_tables_that_are_on(c):
     neet(on=True, safe=True)
     assert tc.get("/api/rank/neet?x=1", headers=MARK).status_code == 410
     neet(on=False)
+
+
+
+def run_match(fetch, force=False):
+    async def go():
+        client = AsyncMongoClient(ENV["MONGO_URL"])
+        try:
+            return await wc_rank.match_sources(client[NAME], fetch=fetch, force=force)
+        finally:
+            await client.close()
+    return asyncio.run(go())
+
+
+def test_a_table_opens_once_its_source_is_confirmed(c, monkeypatch):
+    tc, _ = c
+    C = "nta_qualified_by_category_2026"
+    doc = b"%PDF the official press note"
+    evidence = {t["_id"]: {"url": t["source"]["url"], "sha256": hashlib.sha256(doc).hexdigest(), "rows": [2] * len(t["rows"]), "ok": True}
+                for t in wc_rank.TABLES}
+    monkeypatch.setattr(wc_rank, "EVIDENCE", evidence)
+
+    async def changed(url):
+        return b"%PDF a different document"
+    assert run_match(changed) == [{"id": T, "ok": False}, {"id": C, "ok": False}]
+    assert sync.wc_rank_tables.find_one({"_id": C})["match"]["note"].startswith("The source document has changed")
+    neet(on=True)
+    assert [t["id"] for t in tc.get("/api/rank/neet", headers=MARK).json()["tables"]] == [T]  # only the two-person table
+
+    async def down(url):
+        raise OSError("the site is down")
+    assert run_match(down, force=True) == []  # nothing stored: tried again at the next start
+
+    async def same(url):
+        return doc
+    assert run_match(same) == []  # already matched against this evidence: not read again
+    assert run_match(same, force=True) == [{"id": T, "ok": True}, {"id": C, "ok": True}]
+    got = tc.get("/api/rank/neet", headers=MARK).json()["tables"]
+    assert [t["id"] for t in got] == [T, C] and got[1]["row_pages"] == [2] * 7 and got[1]["source"]["pages"] == "2"
+    view = {t["id"]: t for t in tc.get("/api/owner/witcircle/rank", headers=owner("a")).json()["tables"]}
+    assert view[C]["shown"] and view[C]["match"]["ok"] and view[C]["can_turn_on"] and not view[C]["on"]
+    assert tc.post("/api/owner/witcircle/rank/switch", json={"id": C, "on": False}, headers=owner("a", **WRITE)).json()["shown"] is False  # the owner turns it off
+    assert [t["id"] for t in tc.get("/api/rank/neet", headers=MARK).json()["tables"]] == [T]
+    assert tc.post("/api/owner/witcircle/rank/switch", json={"id": C, "on": True}, headers=owner("a", **WRITE)).json()["shown"] is True  # and on again
+    assert [d["did"] for d in sync.wc_rank_log.find({"table": C}, {"_id": 0}).sort("at", 1)] == ["not matched", "matched", "off", "on"]
+    neet(on=False)

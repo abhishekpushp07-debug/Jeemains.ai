@@ -17,6 +17,7 @@ import { ScopeSheet } from "@/src/rapid/ScopeSheet";
 import { CARD_SECONDS, Pick, SHORT, cardCount, encodePicks, fitCount, getCardCount } from "@/src/rapid/scope";
 import { Button, Card, Icon, Press, T } from "@/src/rapid/ui";
 import { arena, rapidColors as colors, space } from "@/src/theme";
+import { useWcSwitches } from "@/src/witcircle/exam";
 
 const NONE: Pick[] = [];
 
@@ -30,6 +31,7 @@ function Home() {
   const [who, setWho] = useState<Who | null | undefined>(undefined);
   const [sheet, setSheet] = useState(false), [checking, setChecking] = useState(false);
   const waiting = useKeptRounds(who?.uid);
+  const named = useWcSwitches().brand; // the Witcircle name is on: say why this new app's phone has no downloads yet
   useEffect(() => {
     let alive = true;
     void openBank();
@@ -66,6 +68,7 @@ function Home() {
       </Card> : who && !bank.ready ? <Card testID="offline-no-cards" style={styles.card}>
         <T w="heavy" size={16}>Cards abhi phone par nahi aaye</T>
         <T size={13} color={colors.muted}>Ek baar internet ke saath app kholo: cards apne aap phone par aa jayenge.</T>
+        {named ? <T testID="offline-new-app-note" size={13} color={colors.muted}>Naya Witcircle app? JEELIVE app ke offline downloads usi app mein rehte hain, isliye yahan ek baar dobara aayenge. Tumhara progress server par safe hai.</T> : null}
       </Card> : who ? <Card testID="offline-rapid" style={styles.card}>
         <T testID="offline-cards-count" w="heavy" size={18}>{bank.cards.toLocaleString("en-IN")} cards phone par</T>
         <View style={styles.chips}>

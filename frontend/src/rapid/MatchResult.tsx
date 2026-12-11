@@ -20,6 +20,8 @@ import { encodePicks } from "./scope";
 import { useBadla } from "./HeadToHead";
 import { GetTheApp } from "./GetTheApp";
 import { GuestNudge } from "./GuestDoor";
+import { ReportCard } from "./ReportCard";
+import { ncertOf } from "@/src/witcircle/ncert";
 
 const MISS: Record<string, string> = { timed_out: "Timed out", skipped: "Skipped" };
 
@@ -114,6 +116,8 @@ export function MatchResult({ d, uid, historical, onDone }: { d: any; uid: strin
         <RapidText testID={`duel-review-chosen-${k}`} size={12} w="regular" color={colors.error} text={!a ? "Not reached" : a.outcome === "incorrect" ? `You chose: ${c.options[a.choice ?? 0]}` : MISS[a.outcome] || "Missed"} />
         <RapidText testID={`duel-review-correct-${k}`} size={12} w="bold" color={colors.success} text={`Correct: ${c.options[c.answer]}`} />
         {c.explain ? <RapidText testID={`duel-review-explain-${k}`} size={11} w="regular" color={arena.muted} text={c.explain} /> : null}
+        {ncertOf(c) ? <T testID={`duel-review-ncert-${k}`} size={11} color={arena.muted}>{ncertOf(c)}</T> : null}
+        {c.id ? <ReportCard cardId={c.id} uid={uid} testID={`duel-review-report-${k}`} /> : null}
       </View>) : null}
       <Note testID="duel-practice-note">Practice match. It never changes exam marks, ranks or your series streak.</Note>
       <GuestNudge testID="duel-guest-nudge" />

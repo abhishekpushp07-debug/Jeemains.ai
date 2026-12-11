@@ -24,6 +24,8 @@ import { track } from "@/src/jlTracker";
 import { DiamondsWon, GemFlare, StreakGem, gemAt } from "@/src/rapid/StreakGem";
 import { rapidColors as colors, radius, space, rapidSubjectColor as subjectColor } from "@/src/theme";
 import { WC_EXAM } from "@/src/witcircle/shown";
+import { ReportCard } from "@/src/rapid/ReportCard";
+import { ncertOf } from "@/src/witcircle/ncert";
 
 const LIMIT = CARD_SECONDS * 1000;
 const mono = () => (globalThis.performance?.now ? globalThis.performance.now() : Date.now());
@@ -33,7 +35,7 @@ const SLOW_MS = 4000; // a fresh sprint the server has not dealt by then is deal
 type RCard = { id: string; exam?: string; subject: string; part?: string; chapter: string; topic: string; prompt: string; formula: string; options: string[]; answer: number; explain: string; diagram?: Diagram };
 type Res = { card_id: string; outcome: "correct" | "incorrect" | "skipped" | "timed_out"; choice: number | null; ms: number };
 
-function Summary({ s, cards, onRepeat, onAgain, onExit, historical }: { s: any; cards: RCard[]; onRepeat: (ids: string[]) => void; onAgain: () => void; onExit: () => void; historical?: boolean }) {
+function Summary({ s, cards, uid, onRepeat, onAgain, onExit, historical }: { s: any; cards: RCard[]; uid: string; onRepeat: (ids: string[]) => void; onAgain: () => void; onExit: () => void; historical?: boolean }) {
   const [review, setReview] = useState(false);
   const sum = s.summary;
   const byId = Object.fromEntries(cards.map((c) => [c.id, c]));
@@ -78,6 +80,8 @@ function Summary({ s, cards, onRepeat, onAgain, onExit, historical }: { s: any; 
             <RapidText testID={`rf-review-chosen-${c.id}`} size={13} w="regular" color={colors.error} text={m.outcome === "timed_out" ? "⏱ Timed out" : m.outcome === "skipped" ? "↷ Skipped" : `✗ You chose: ${c.options[m.choice]}`} />
             <RapidText testID={`rf-review-correct-${c.id}`} size={13} w="bold" color={colors.success} text={`✓ Correct: ${c.options[c.answer]}`} />
             {c.explain ? <RapidText testID={`rf-review-explain-${c.id}`} size={12} w="regular" color={colors.muted} text={c.explain} /> : null}
+            {ncertOf(c) ? <T testID={`rf-review-ncert-${c.id}`} size={12} color={colors.muted}>{ncertOf(c)}</T> : null}
+            <ReportCard cardId={c.id} uid={uid} testID={`rf-review-report-${c.id}`} />
           </Card>
         );
       }) : null}
@@ -122,6 +126,7 @@ function RapidSessionRound() {
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const x = useSharedValue(0);
   const uid = user?.id || "";
+  const [reporting, setReporting] = useState(false); // "Galti batao" is open: the card waits for the student
   // After a page reload (browser arena) there is no screen behind this one: leave to the lobby instead of doing nothing.
   const back = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/rapid"));
   const card = cards[i];
@@ -209,21 +214,23 @@ function RapidSessionRound() {
     setExpired(card.id);
   };
 
-  // Auto-advance shortly after an answer locks (Next / swipe stay available).
+  // Auto-advance shortly after an answer locks (Next / swipe stay available); never while a report is being written.
   useEffect(() => {
-    if (choice === null || timedOut || done) return;
+    if (choice === null || timedOut || done || reporting) return;
     // Wrong answers stay longer so the explanation can actually be read.
     const t = setTimeout(() => fly(1), card && choice !== card.answer ? 2400 : 1000);
     return () => clearTimeout(t);
-  }, [choice, card?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [choice, card?.id, reporting]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (timedOut) { playSfx("wrong", 0.6); buzz("warning"); }
-    if (!timedOut) return;
+  }, [timedOut]);
+  useEffect(() => {
+    if (!timedOut || reporting) return;
     // Same reading time as a wrong answer: the right option and the short note stay on screen.
     const t = setTimeout(advance, 2400);
     return () => clearTimeout(t);
-  }, [timedOut, advance]);
+  }, [timedOut, advance, reporting]);
 
   // Once a card locks, bring the explanation into view on short screens (it sits under the options).
   useEffect(() => {
@@ -299,7 +306,7 @@ function RapidSessionRound() {
       {empty ? <View style={{ padding: space.lg }}><Card testID="rf-empty"><Empty icon="cards-outline" title={p.weak ? "No weak subtopics yet" : p.revision ? "No missed cards waiting" : "No reviewed cards here yet"} body={p.weak ? "Play a few sprints or matches first. The subtopics you keep missing will build your Weak Topic Sprint." : p.revision ? "These cards may already be cleared or retired. Return to the arena for your latest revision list." : "Only short formula and concept cards appear in Rapid Fire. Try mixed mode or another chapter."} action={<Button testID="rf-empty-back" kind="secondary" label="Back to arena" onPress={back} />} /></Card></View> : null}
       {!card && !error && !empty && !done && !seat.waiting ? <View style={{ padding: space.lg }}><Skeleton h={380} /></View> : null}
 
-      {done ? <Summary s={done} cards={cards} historical={!!p.review} onExit={back} onAgain={onAgain} onRepeat={(ids) => router.replace({ pathname: "/rapid/session", params: { exam: done.exam || p.exam, subject: cards[0]?.subject, ids: ids.join(",") } })} /> : card ? (
+      {done ? <Summary s={done} cards={cards} uid={uid} historical={!!p.review} onExit={back} onAgain={onAgain} onRepeat={(ids) => router.replace({ pathname: "/rapid/session", params: { exam: done.exam || p.exam, subject: cards[0]?.subject, ids: ids.join(",") } })} /> : card ? (
         <View style={{ flex: 1, paddingHorizontal: space.lg }}>
           <ScrollView ref={scrollRef} testID="rf-card-scroll" style={styles.scroll} contentContainerStyle={styles.cardArea} showsVerticalScrollIndicator={false}>
             {cards[i + 1] ? <View pointerEvents="none" style={{ position: "absolute", left: 14, right: 14, top: 30, bottom: 6, borderRadius: radius.lg, backgroundColor: tint + "33", borderWidth: 1, borderColor: tint + "88", transform: [{ scale: 0.95 }] }} /> : null}
@@ -329,6 +336,8 @@ function RapidSessionRound() {
                   <View testID="rf-feedback" accessibilityLiveRegion="polite" style={{ gap: 2 }}>
                     <T w="heavy" size={15} color={timedOut ? colors.warning : choice === card.answer ? colors.success : colors.error}>{timedOut ? "⏱ Timed out" : choice === card.answer ? "✓ Correct" : "✗ Incorrect"}</T>
                     {card.explain ? <RapidText text={card.explain} size={14} testID="rf-feedback-explanation" /> : null}
+                    {ncertOf(card) ? <T testID="rf-feedback-ncert" size={12} color={colors.muted}>{ncertOf(card)}</T> : null}
+                    <ReportCard key={card.id} cardId={card.id} uid={uid} onOpen={setReporting} />
                   </View>
                 ) : null}
               </Animated.View>

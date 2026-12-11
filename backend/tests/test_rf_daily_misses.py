@@ -11,7 +11,7 @@ from pymongo import MongoClient
 BASE = os.environ["EXPO_BACKEND_URL"].rstrip("/") + "/api"
 db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
 s = requests.Session()
-FIELDS = {"i", "subject", "chapter", "prompt", "options", "outcome", "choice", "answer", "explain", "formula"}
+FIELDS = {"i", "subject", "chapter", "prompt", "options", "outcome", "choice", "answer", "explain", "formula", "card_id"}  # card_id: v6 part 2 (report a card), only after the round
 
 
 def user():

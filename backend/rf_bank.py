@@ -49,6 +49,8 @@ def pack(exam: str, subject: str, cards: list, order: list) -> dict:
 async def _mark(db, exam: str) -> str:
     files = (await db.rf_meta.find_one({"_id": "card_files"}, {"_id": 0, "files": 1}) or {}).get("files") or {}
     mark = hashlib.sha1(json.dumps(files, sort_keys=True).encode())
+    if exam == "NEET":  # v6 part 2: an owner's fix changes a card's answer or explanation, not its id
+        mark.update(f"\nfixes {await db.wc_card_versions.count_documents({})}".encode())
     for subject in SUBJECTS[exam]:
         pool = await selection_pool(db, exam, subject)
         for chapter in sorted(pool):
@@ -72,11 +74,12 @@ async def parts(db, exam: str) -> dict:
         made = {}
         for subject in SUBJECTS[exam]:
             on = await wc_neet.open_chapters(db, exam, subject)  # None for JEE; NEET: the approved chapters only
+            held = await wc_neet.held(db) if on is not None else frozenset()
             cards = []
             async for c in db.rf_cards.find({"exam": exam, "subject": subject, "retired": {"$ne": True}}, {"_id": 0, "diagram": 1, **{k: 1 for k in KEEP}}).batch_size(2000):
                 if c.get("diagram") and c["diagram"].get("kind") not in KINDS:
                     continue  # the same cards a sprint leaves out (rapid_deck.selection_pool)
-                if on is not None and (c["chapter"] not in on or c["id"] in wc_neet.HELD):
+                if on is not None and (c["chapter"] not in on or c["id"] in held):
                     continue  # NEET: approved chapters only, held cards left out
                 row = {"id": c["id"], "chapter": c["chapter"], "topic": c.get("topic") or "", "prompt": c["prompt"], "formula": c.get("formula") or "",
                        "options": c["options"], "answer": c["answer"], "explain": c.get("explain") or ""}

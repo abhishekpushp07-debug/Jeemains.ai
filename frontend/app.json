@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "JEELIVE.AI",
+    "name": "Witcircle",
     "slug": "frontend",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/jeelive-icon.png",
-    "scheme": "frontend",
+    "icon": "./assets/images/witcircle-icon.png",
+    "scheme": ["witcircle", "frontend"],
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
@@ -16,9 +16,9 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/jeelive-adaptive.png",
-        "monochromeImage": "./assets/images/jeelive-monochrome.png",
-        "backgroundColor": "#08080A"
+        "foregroundImage": "./assets/images/witcircle-adaptive.png",
+        "monochromeImage": "./assets/images/witcircle-monochrome.png",
+        "backgroundColor": "#5B1436"
       },
       "package": "com.emergent.jeelivemobile.kt2g15",
       "blockedPermissions": [
@@ -36,6 +36,8 @@
     "web": {
       "bundler": "metro",
       "output": "single",
+      "name": "JEELIVE.AI",
+      "shortName": "JEELIVE.AI",
       "favicon": "./assets/images/jeelive-favicon.png"
     },
     "plugins": [
@@ -43,7 +45,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/jeelive-splash.png",
+          "image": "./assets/images/witcircle-splash.png",
           "imageWidth": 280,
           "resizeMode": "contain",
           "backgroundColor": "#FFFFFF"

@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import { Linking, ScrollView, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { nameOf, useAuth } from "@/src/auth";
@@ -17,6 +17,7 @@ import { PushGroup } from "@/src/push/PushGroup";
 import { useWcSwitches } from "@/src/witcircle/exam";
 import { useStudentType } from "@/src/witcircle/type";
 import { typeWords } from "@/src/witcircle/words";
+import { BACKEND, mayOpenControlRoom } from "@/src/api/client";
 
 export default function Account() {
   const insets = useSafeAreaInsets();
@@ -33,6 +34,14 @@ export default function Account() {
   const keptRows = useKeptResults(); // finished papers kept on this phone (src/offline/papers.ts)
   const wcOn = useWcSwitches();
   const myType = useStudentType();
+  // The control room's row is shown only to the owner / admin team (the website's own admin check).
+  const [owner, setOwner] = useState(false);
+  useEffect(() => {
+    if (!user || expired || ARENA) return;
+    let live = true;
+    void mayOpenControlRoom().then(ok => { if (live) setOwner(ok); });
+    return () => { live = false; };
+  }, [user, expired]);
 
   async function begin() {
     const n = await pendingDraftCount();
@@ -94,6 +103,8 @@ export default function Account() {
           {ARENA ? null : <ListRow testID="account-loading-performance" icon="speedometer" label="Loading performance" sub="Check how fast papers and images load" onPress={() => router.push("/performance")} />}
         </GroupList>
         <GroupList title="Account" testID="account-group-account">
+          {owner && !ARENA ? <ListRow testID="account-control-room" icon="tune-variant" label="Witcircle control room"
+            sub="Switches, NEET chapters, Rank tables · opens in your browser" onPress={() => void Linking.openURL(`${BACKEND}/api/owner/witcircle`)} /> : null}
           {ARENA ? null : <ListRow testID="account-deletion" icon="account-remove-outline" label="Delete account" sub="Erase your account and game data" onPress={() => router.push("/delete-account")} />}
           <ListRow testID="account-signout-button" icon="logout" label="Sign out" danger busy={busy} onPress={begin} />
         </GroupList>

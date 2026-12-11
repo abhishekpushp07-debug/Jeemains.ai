@@ -94,13 +94,13 @@ def test_same_choice_again_only_moves_its_time(c):
 
 def test_old_builds_and_switches(c):
     neet = {"X-WC-Build": "1", "X-WC-Type": "neet.12"}
-    assert c.get("/api/probe").json() == {"exam": "JEE", "witcircle": False, "public": {"safe": False, "neet": False, "choose": False, "confirm": False, "brand": False}}
-    assert c.get("/api/probe", headers=neet).json()["exam"] == "JEE"  # NEET is off (the default)
+    assert c.get("/api/probe").json() == {"exam": "JEE", "witcircle": False, "public": {"safe": False, "neet": True, "choose": True, "confirm": True, "brand": True}}  # everything on by default
+    assert c.get("/api/probe", headers=neet).json()["exam"] == "NEET"  # NEET is on (the default)
     assert c.get("/api/owner/witcircle/switches").status_code == 401
     assert c.post("/api/owner/witcircle/switches", json={"neet": True}, headers=owner()).status_code == 403  # not from the page
     for bad in ({"neet": "yes"}, {"colour": True}, {}, {"neet": True, "x": 1}):
         assert c.post("/api/owner/witcircle/switches", json=bad, headers=owner(**WRITE)).status_code == 422
-    assert c.post("/api/owner/witcircle/switches", json={"neet": True}, headers=owner(**WRITE)).json()["switches"] == {"safe": False, "neet": True, "choose": False, "confirm": False, "brand": False}
+    assert c.post("/api/owner/witcircle/switches", json={"neet": True}, headers=owner(**WRITE)).json()["switches"] == {"safe": False, "neet": True, "choose": True, "confirm": True, "brand": True}
     assert c.get("/api/probe", headers=neet).json()["exam"] == "NEET"
     assert c.get("/api/probe", headers={"X-WC-Type": "neet.12"}).json()["exam"] == "JEE"  # no build mark: an old build, today's answers
     assert c.get("/api/probe", headers={"X-WC-Build": "x", "X-WC-Type": "neet.12"}).json()["exam"] == "JEE"  # a mark it cannot read
@@ -118,6 +118,26 @@ def test_nothing_is_deleted(c):
     assert sync.wc_type_changes.count_documents({}) == 2 and sync.wc_types.count_documents({}) == 1 and sync.wc_switch_log.count_documents({}) == 3
     for idx in list(sync.wc_type_changes.index_information().values()) + list(sync.wc_switch_log.index_information().values()):
         assert "expireAfterSeconds" not in idx
+
+
+def test_control_room_history_students_company(c):
+    for path in ("/api/owner/witcircle/history", "/api/owner/witcircle/students"):
+        assert c.get(path).status_code == 401  # the owner's sign-in only
+    got = c.get("/api/owner/witcircle/students", headers=owner()).json()
+    assert sum(got["counts"].values()) == got["total"] == 1  # the one student who chose, in their exam and class
+    assert len(got["counts"]) == 6
+    assert c.get("/api/app/company").json() == {"name": "Witcircle"}  # until the owner writes the real one
+    assert c.post("/api/owner/witcircle/company", json={"name": "Acme Learning Pvt Ltd"}, headers=owner()).status_code == 403  # not from the page
+    assert c.post("/api/owner/witcircle/company", json={"name": " "}, headers=owner(**WRITE)).status_code == 422
+    assert c.post("/api/owner/witcircle/company", json={"name": "x", "y": 1}, headers=owner(**WRITE)).status_code == 422
+    assert c.post("/api/owner/witcircle/company", json={"name": "  Acme   Learning Pvt Ltd "}, headers=owner(**WRITE)).json() == {"name": "Acme Learning Pvt Ltd"}
+    assert c.get("/api/app/company").json() == {"name": "Acme Learning Pvt Ltd"}
+    sync.wc_neet_chapter_log.insert_one({"changes": [{"subject": "Biology", "chapter": "Ecosystem", "on": False}], "by": "ow***@test", "at": datetime.now(timezone.utc)})
+    hist = c.get("/api/owner/witcircle/history", headers=owner()).json()["history"]
+    assert [h["what"] for h in hist[:2]] == ["chapters", "switches"] and hist[1]["change"]["changes"] == {"company": "Acme Learning Pvt Ltd"}
+    assert all(h["at"] and h["by"] for h in hist) and len(hist) == 5  # the three switch changes, the company, the chapter
+    assert sync.wc_switch_log.count_documents({}) == 4  # every change kept
+
 
 
 def test_app_switches_keeps_every_old_key():

@@ -7,9 +7,13 @@
   GET / PUT /api/rf/wc/type. The newer choice wins, by the time the phone made it; every change is added to
   wc_type_changes. Nothing is overwritten without a record of it, nothing is deleted (only the student's own account
   deletion takes it away, with the rest of their account: account_deletion.py).
-- The owner's switches (wc_settings, one record): everything new is off until the owner turns it on, and safe mode turns
-  every Witcircle change off at once. Phones read them in GET /api/app/switches ("witcircle"); every copy of this server
-  reads them again within 30 seconds. Every change is written to wc_switch_log.
+- The owner's switches (wc_settings, one record): everything is on by default (owner, 11 Dec 2026) and stays as the
+  owner saved it; safe mode, the emergency button (off by default), turns every Witcircle change off at once. Phones
+  read them in GET /api/app/switches ("witcircle"); every copy of this server reads them again within 30 seconds.
+  Every change is written to wc_switch_log.
+- The control room also reads every change in one list (GET /api/owner/witcircle/history), how many students chose
+  each exam and class (GET /api/owner/witcircle/students), and keeps the company name the About / privacy pages show
+  (GET /api/app/company, POST /api/owner/witcircle/company; every change in wc_switch_log).
 No record is deleted here and no expiry (TTL) index is made."""
 import re
 import time
@@ -18,7 +22,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 from pymongo.errors import DuplicateKeyError
 
 # owner_panel is imported inside the two owner routes: app_switches imports this module, and owner_panel's own imports
@@ -34,7 +38,7 @@ BUILD_RX = re.compile(r"^\d{1,4}$")
 # question, Home's exam chip and Account → "Meri taiyari" (part 2). confirm: an existing student without a type is asked
 # their class once on Home (part 2). Every one starts off; the owner turns them on.
 # brand: the Witcircle name and placeholder mark in the app (part 7); JEELIVE's while off.
-DEFAULTS = {"safe": False, "neet": False, "choose": False, "confirm": False, "brand": False}
+DEFAULTS = {"safe": False, "neet": True, "choose": True, "confirm": True, "brand": True}  # everything on (owner, 11 Dec 2026)
 CACHE_S = 30
 _cache: dict = {"at": 0.0, "value": None}
 
@@ -117,6 +121,20 @@ class TypeIn(BaseModel):
     at: int  # when the phone made this choice (ms since 1970): the newer choice wins
 
 
+COMPANY = "Witcircle"  # the company name the About / privacy pages show until the owner writes the real one
+HISTORY = 60
+
+
+class CompanyIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=2, max_length=80)
+
+
+def _plain(d: dict) -> dict:
+    """A log entry made readable for the page: dates as text, nothing else changed."""
+    return {k: (v.isoformat() if isinstance(v, datetime) else v) for k, v in d.items()}
+
+
 def _out(doc: dict | None):
     return {k: doc[k] for k in ("exam", "cls", "at")} if doc else None
 
@@ -169,6 +187,49 @@ def make_router(db, rf_user):
         await db.wc_settings.update_one({"_id": "switches"}, {"$set": {**changes, "updated_at": now, "by": who}}, upsert=True)
         await db.wc_switch_log.insert_one({"changes": changes, "at": now, "by": who})
         return JSONResponse({"switches": await switches(db, fresh=True)}, headers=NO_STORE)
+
+    @router.get("/owner/witcircle/history")
+    async def owner_history(request: Request):
+        """Every change the control room made, newest first: switches and the company name, NEET chapters, Rank tables."""
+        from owner_panel import owner_session
+        await owner_session(db, request)
+        rows = []
+        for coll, what in (("wc_switch_log", "switches"), ("wc_neet_chapter_log", "chapters"), ("wc_rank_log", "rank"), ("wc_card_log", "cards")):
+            async for d in db[coll].find({}, {"_id": 0}).sort("at", -1).limit(HISTORY):
+                at = d.pop("at", None)
+                rows.append({"what": what, "by": d.pop("by", "") or "", "at": at.isoformat() if isinstance(at, datetime) else None,
+                             "change": _plain(d)})
+        rows.sort(key=lambda r: r["at"] or "", reverse=True)
+        return JSONResponse({"history": rows[:HISTORY]}, headers=NO_STORE)
+
+    @router.get("/owner/witcircle/students")
+    async def owner_students(request: Request):
+        """How many students have chosen each exam and class (a student who never chose counts as JEE in the app)."""
+        from owner_panel import owner_session
+        await owner_session(db, request)
+        counts = {f"{e}.{c}": 0 for e in EXAMS for c in CLASSES}
+        async for g in await db.wc_types.aggregate([{"$group": {"_id": {"exam": "$exam", "cls": "$cls"}, "n": {"$sum": 1}}}]):
+            key = f"{g['_id'].get('exam')}.{g['_id'].get('cls')}"
+            if key in counts:
+                counts[key] = g["n"]
+        return JSONResponse({"counts": counts, "total": sum(counts.values())}, headers=NO_STORE)
+
+    @router.get("/app/company")
+    async def company():
+        doc = await db.wc_settings.find_one({"_id": "company"}) or {}
+        return JSONResponse({"name": doc.get("name") or COMPANY}, headers={"Cache-Control": "public, max-age=300"})
+
+    @router.post("/owner/witcircle/company")
+    async def owner_company(body: CompanyIn, request: Request):
+        from owner_panel import owner_session
+        who = (await owner_session(db, request, write=True)).get("who", "")
+        name = " ".join(body.name.split())
+        if len(name) < 2:
+            raise HTTPException(422, "Please write the company name.")
+        now = datetime.now(timezone.utc)
+        await db.wc_settings.update_one({"_id": "company"}, {"$set": {"name": name, "updated_at": now, "by": who}}, upsert=True)
+        await db.wc_switch_log.insert_one({"changes": {"company": name}, "at": now, "by": who})
+        return JSONResponse({"name": name}, headers=NO_STORE)
 
     return router
 

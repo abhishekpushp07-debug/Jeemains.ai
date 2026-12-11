@@ -1705,3 +1705,17 @@ witcircle_mvp_11dec:
     needs_retesting: true
 - 11 Dec iteration 204 (testing agent): 22 gate tests + 101 browser checks pass; fixed by agent: NEET leaderboard 500 (gamify board_locks for every exam). Fixed by main: /api/rf/cards NEET = approved chapters only (wc_neet.open_scope); offline rounds same; jobs.sweep settles NEET while on; 59 suspect cards held (backend/wc_neet_held.json, plan/witcircle/part4/HELD_CARDS.md) out of decks/daily/offline bank/public list; NEET lobby shows rf-neet-soon on 410; /choose soon pill readable (plain card, aria-disabled kept). test_wc_neet 8/8, base/rank/control/gates all pass; witcircle_p4_check 35/35 (public cards + header + held), p2 42/42.
 - 11 Dec iteration 205 retest: 5/7 passed; fixed after: lobby 410 match on message (useCached keeps text), jobs.sweep reads witcircle.switches and marks itself for NEET settles, NEET daily re-dealt in place when unplayed and a card's chapter is off/held. test_t1_wc205_sweep + test_t1_wc205_neet_scope 16/16 (test_25 now asks for the day first), t1_wc205_ui lobby410 10/10. NEET centre tile: pcb-tile.webp (owner's PCM picture with DNA + leaf, made once by plan/witcircle/part4/tools/pcb_tile.py). Final: p4 35/35, p3 24/24, p56 20/20, p78 12/12, t1_witcircle_iter204 60/60.
+- 11 Dec Version 6 part 1: full regression 151 suites (148 + 3 investigated, passing alone: witcircle_p1 16/16, witcircle_p4 35/35, stories_rail 390 21/21). tests/witcircle_v6_p1_check.py 60/60.
+- 11 Dec Version 6 part 2 (NEET cards): backend/tests/test_wc_cards.py 10/10, related backend 64/64, tests/witcircle_v6_p2_check.py 26/26 (390+340). AI check stored for 7,585 cards (318 held).
+
+witcircle_v6_11dec:
+  - task: "Version 6 part 1: everything on by default (safe off), all 84 NEET chapters open, control room reachable (own sign-in, owner-only Account row), Witcircle name/icon/splash, matched official Rank tables"
+    file: "backend/witcircle.py, wc_neet.py, wc_control.py, wc_rank.py, tools/wc_rank_match.py; frontend/app.json, app/account.tsx, src/witcircle/{brand,company}.ts, src/legal/*"
+    verified: "tests/witcircle_v6_p1_check.py 60/60; full regression 151 suites"
+    needs_retesting: true
+  - task: "Version 6 part 2: held NEET cards (reviewed list + automatic checks + one-time AI check + student reports) kept out of every deck/daily/offline bank/catalog count; 'Galti batao' report; NCERT class line; control room NEET cards (held / reported / to check / chapter health / sample; release, keep held, fix with old version kept)"
+    file: "backend/wc_cards.py, wc_neet.py (held, class_of), wc_card_findings.json, card_bank.py, daily.py, rapid_deck.py, rf_bank.py, wc_control.py; frontend/src/rapid/ReportCard.tsx, src/witcircle/ncert.ts, app/rapid/session.tsx"
+    verified: "backend/tests/test_wc_cards.py 10/10; tests/witcircle_v6_p2_check.py 26/26"
+    needs_retesting: true
+- 11 Dec iteration 206 fixes (held cards in Weak Topic Sprint / Repeat missed / revision, offline bank fix mark, guest reports, report in review lists, JEE sheet words): tests/test_t1_wc_v6p2_{weak,repeat,cards}.py pass, test_wc_cards 11/11, weak topics/daily/bank suites pass (test_rf_daily_misses FIELDS + card_id), witcircle_v6_p2_check 26/26.
+- 11 Dec iteration 207 fixes: sheet keeps the round waiting, guest-prefix reports never hold, NCERT line in match/daily reviews: witcircle_v6_p2_check 28/28, t1_wc_v6p2_review_ui 20/20, t1_wc_v6p2_duel_ui 16/16, backend v6 part 2 suites 40/40. Version 6 Parts 1 and 2 done.

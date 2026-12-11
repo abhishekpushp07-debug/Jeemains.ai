@@ -6,6 +6,7 @@ import { useAuth } from "@/src/auth";
 import { useCached } from "@/src/useCached";
 import { studentId } from "@/src/guestMode";
 import { getCardCount, type Pick } from "./scope";
+import { branded } from "@/src/witcircle/brand";
 
 // Rapid Fire social data shared by the arena screens: the inbox (presence, challenge banner, notices), friends and gangs.
 export type Crown = { won: number; real: number };
@@ -40,6 +41,7 @@ export const shareFriendCode = (code: string) =>
   sendWhatsApp(`Add me on JEELIVE.AI Rapid Fire and let’s see who is faster!\nMy Friend Code: ${prettyCode(code)}\nIn the app: Rapid Fire → Gang → Enter a friend’s code.`);
 
 export async function sendWhatsApp(text: string) {
+  text = branded(text); // the app's name as it is now (Witcircle while the name switch is on)
   // api.whatsapp.com directly: the wa.me redirect breaks emoji such as ⚔️ in the message.
   const web = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
   if (Platform.OS === "web") { await Linking.openURL(web).catch(() => {}); return; } // a computer may have no WhatsApp app

@@ -14,6 +14,7 @@ import { allIndia, arena } from "@/src/theme";
 import { GoldTitle, RaisedButton } from "./arena";
 import { DailyResult, grouped, secs } from "./daily";
 import { prettyCode, sendWhatsApp, useFriendCode } from "./social";
+import { appName } from "@/src/witcircle/brand";
 
 // Champion Share Card: today's All India rank and score in the fire world (the student's battleground under the cup).
 const ART = { fire: require("../../assets/arena/th_fire_bg.webp"), battle: require("../../assets/arena/battleground.webp"), trophy: require("../../assets/arena/daily_trophy.webp") };
@@ -27,7 +28,7 @@ function ChampionCard({ r, me, code, width }: { r: DailyResult; me: Me; code?: s
     <Image source={ART.battle} style={[styles.abs, { left: -16 * u, top: 40 * u, width: 352 * u, height: 123 * u }]} contentFit="fill" />
     <Image source={ART.trophy} style={[styles.abs, { left: 114 * u, top: 30 * u, width: 92 * u, height: 92 * u }]} contentFit="contain" />
     <LinearGradient colors={[arena.clear, arena.scrim]} locations={[0.3, 0.46]} style={StyleSheet.absoluteFill} />
-    <T w="heavy" size={10.5 * u} color={allIndia.hot} style={[styles.kicker, { top: 12 * u }]}>JEELIVE.AI · ALL INDIA RAPID FIRE</T>
+    <T w="heavy" size={10.5 * u} color={allIndia.hot} style={[styles.kicker, { top: 12 * u }]}>{appName().toUpperCase()} · ALL INDIA RAPID FIRE</T>
     <View style={[styles.body, { paddingHorizontal: 16 * u, paddingBottom: 14 * u, gap: 5 * u }]}>
       <GoldTitle size={32 * u} center>{r.rank ? `#${grouped(r.rank)} IN INDIA` : "ROUND DONE"}</GoldTitle>
       <T w="bold" size={12 * u} color={arena.text} style={styles.center}>of {grouped(r.players)} player{r.players === 1 ? "" : "s"} · {r.day}</T>

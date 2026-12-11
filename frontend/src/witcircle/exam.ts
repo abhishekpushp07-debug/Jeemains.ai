@@ -3,6 +3,7 @@
 // today's app. Safe mode wins over every other switch.
 import { useSyncExternalStore } from "react";
 import { appSwitches, onAppSwitches } from "@/src/api/client";
+import { ARENA } from "@/src/arenaMode";
 import { type Exam, useStudentType } from "./type";
 
 // neet: NEET can be chosen and shown. choose: the first-open question, Home's exam chip, Account → "Meri taiyari".
@@ -12,7 +13,8 @@ export type WcSwitches = { safe: boolean; neet: boolean; choose: boolean; confir
 
 export function wcSwitchesOf(all: Record<string, unknown> | null): WcSwitches {
   const w = (all?.witcircle ?? null) as Partial<WcSwitches> | null;
-  const safe = w?.safe === true;
+  // The browser arena (/api/arena) is jeelive.ai's own Rapid Fire: always today's JEELIVE, whatever the switches say.
+  const safe = ARENA || w?.safe === true;
   return { safe, neet: !safe && w?.neet === true, choose: !safe && w?.choose === true, confirm: !safe && w?.confirm === true, brand: !safe && w?.brand === true };
 }
 

@@ -2,6 +2,7 @@
 import { Share } from "react-native";
 import { sendWhatsApp } from "@/src/rapid/social";
 import { track } from "@/src/jlTracker";
+import { branded } from "@/src/witcircle/brand";
 
 export const APP_LINK = "https://jeelive.ai";
 
@@ -20,5 +21,5 @@ export const APP_SHARE_TEXT = [
   `100% free, forever. Join me 👉 ${APP_LINK}`,
 ].join("\n");
 
-export const shareAppWhatsApp = () => { track("share_sheet_opened", { target: "whatsapp", from: "app_invite" }); return sendWhatsApp(APP_SHARE_TEXT); };
-export const shareAppAnywhere = () => { track("share_sheet_opened", { target: "share_sheet", from: "app_invite" }); Share.share({ message: APP_SHARE_TEXT }).catch(() => {}); };
+export const shareAppWhatsApp = () => { track("share_sheet_opened", { target: "whatsapp", from: "app_invite" }); return sendWhatsApp(APP_SHARE_TEXT); }; // sendWhatsApp says the name as it is now
+export const shareAppAnywhere = () => { track("share_sheet_opened", { target: "share_sheet", from: "app_invite" }); Share.share({ message: branded(APP_SHARE_TEXT) }).catch(() => {}); };

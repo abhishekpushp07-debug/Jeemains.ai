@@ -130,7 +130,7 @@ def make_router(db):
         exam = require_active_exam(exam)
 
         async def load():
-            scope = {"exam": exam}
+            scope = {"exam": exam, **({"id": {"$nin": sorted(await wc_neet.held(db))}} if exam == "NEET" else {})}  # v6 part 2: honest counts, held cards left out
             rows = await (await db.rf_cards.aggregate([{"$match": {"retired": {"$ne": True}, **scope}}, {"$group": {"_id": {"s": "$subject", "c": "$chapter"}, "n": {"$sum": 1}, "diagrams": {"$sum": {"$cond": [{"$ifNull": ["$diagram", False]}, 1, 0]}}}}])).to_list(1000)
             if exam == "NEET":  # Witcircle part 4: Physics, Chemistry, Botany, Zoology, the approved chapters only (wc_neet.py)
                 return await wc_neet.catalog(db, rows)

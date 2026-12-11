@@ -61,7 +61,7 @@ def context(browser, w, h, flags=None, account=None, puts=None):
     def switches(route):
         resp = route.fetch()
         data = resp.json()
-        data["witcircle"] = {**data.get("witcircle", {}), **flags}
+        data["witcircle"] = {"safe": False, "neet": False, "choose": False, "confirm": False, "brand": False, **flags}  # exactly the switches this check asks for
         route.fulfill(response=resp, json=data)
     flags = {} if flags is None else flags  # the same dict: a check may turn switches on later
     ctx.route("**/api/app/switches*", switches)

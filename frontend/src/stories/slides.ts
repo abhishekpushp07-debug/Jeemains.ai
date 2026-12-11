@@ -9,6 +9,7 @@ import { serverNow } from "./edition";
 import { dateState, type DateState } from "./examDate";
 import { PARTS } from "./parts";
 import { EXAM_NAME, EXAM_OF, rankAction, rankSlide, rankTool, soonTools } from "./rankSlide";
+import { brandOn } from "@/src/witcircle/brand";
 
 // What a story shows (Stories 2.0, plan/plan.md §2–3): up to four slides — its hero; "tumhara agla kadam" when
 // something is left half-done (always before the rest); one spotlight from the story's own pool, a different one each
@@ -47,7 +48,7 @@ export const soonSlide = (story: Story, edition: number, pos: number, extras: St
 
 /** The plain hero, before the numbers arrive or when they cannot be read: it still opens the story's feature. */
 const plainHero = (story: Story): Slide => ({
-  key: "open", kind: "hero", eyebrow: "JEELIVE", title: story.name, subtitle: "Ek tap mein seedha wahin.", action: HOME_ACTION[story.id] ?? undefined,
+  key: "open", kind: "hero", eyebrow: brandOn() ? "WITCIRCLE" : "JEELIVE", title: story.name, subtitle: "Ek tap mein seedha wahin.", action: HOME_ACTION[story.id] ?? undefined,
 });
 
 /** The slides in order, both buttons on each. The owner's card for this edition, if any, is the spotlight. */
@@ -68,7 +69,7 @@ export function ownerCard(cards: OwnerCard[], story: Story, edition: number, now
   const mine = cards.filter(c => c.story === story.id && (c.when === "all" || c.when === half) && (!c.start || c.start <= day) && (!c.end || day <= c.end));
   if (!mine.length) return null;
   const c = mine[mod(edition, mine.length)];
-  return { key: `card-${c.id}`, kind: "spot", eyebrow: "JEELIVE SE", title: c.title, subtitle: c.line || undefined, action: cardAction(c) ?? undefined };
+  return { key: `card-${c.id}`, kind: "spot", eyebrow: brandOn() ? "WITCIRCLE SE" : "JEELIVE SE", title: c.title, subtitle: c.line || undefined, action: cardAction(c) ?? undefined };
 }
 
 /** A story's slides from live data (src/stories/parts.ts) for this edition and its place in the row. Until they

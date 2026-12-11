@@ -51,6 +51,12 @@ def switch_neet(on):
 def context(browser, w, h, neet):
     ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, locale="en-IN")
 
+    def wc_switches(route):  # exactly the switches this check asks for: NEET (the server's NEET is on for the run), nothing else
+        resp = route.fetch()
+        data = resp.json()
+        data["witcircle"] = {"safe": False, "neet": bool(neet), "choose": False, "confirm": False, "brand": False}
+        route.fulfill(response=resp, json=data)
+
     def guard(route):
         req = route.request
         if req.method in ("GET", "HEAD", "OPTIONS") or any(p in req.url for p in PASS):
@@ -58,6 +64,7 @@ def context(browser, w, h, neet):
         route.fulfill(status=200, content_type="application/json",
                       body='{"data": {}, "error": null, "meta": {"api_version": "1"}}' if "/api/jl/" in req.url else "{}")
     ctx.route("**/api/**", guard)
+    ctx.route("**/api/app/switches*", wc_switches)  # after the guard: the last route added answers first
     ctx.route("**/api/rf/wc/type*", lambda route: route.fulfill(status=200, json={"type": json.loads(route.request.post_data) if route.request.method == "PUT" else None}))
     if neet:
         kept = json.dumps(json.dumps(json.dumps({"exam": "NEET", "cls": "12", "at": int(time.time() * 1000)})))
@@ -104,8 +111,14 @@ def run(browser, w, h):
     check(f"{w} N: Stories: only Friends", got == ["story-ring-friends"], got)
     shot(page, "home_neet")
     tid(page, "home-neet-rank").click()
-    page.wait_for_timeout(3500)
-    check(f"{w} N: Rank says its official numbers are coming", tid(page, "neet-rank-soon").count() == 1 and page.get_by_text("JoSAA").count() == 0)
+    tid(page, "neet-rank-nta_result_2026").wait_for(timeout=30000)  # the tables arrive just after the screen
+    tables = [tid(page, f"neet-rank-{t}") for t in ("nta_result_2026", "nta_qualified_by_category_2026")]
+    check(f"{w} N: Rank shows NTA's two official tables, matched with their source", all(t.count() == 1 for t in tables)
+          and page.get_by_text("JoSAA").count() == 0 and page.locator('[data-testid="neet-rank-soon"]').count() == 0)
+    check(f"{w} N: every number shows its page in the source", page.locator('[data-testid^="neet-rank-nta_"][data-testid*="-page-"]').count() == 13
+          and tid(page, "neet-rank-nta_qualified_by_category_2026-page-6").inner_text() == "p. 3")
+    src = tid(page, "neet-rank-nta_result_2026-source")
+    check(f"{w} N: the source line names the NTA press note and fits", "NTA press note" in src.inner_text() and (src.bounding_box() or {}).get("width", 9e9) <= w)
     shot(page, "rank_neet")
     open_tab(page, "tests", "/tests")
     check(f"{w} N: My Tests says NEET's tests are coming", tid(page, "neet-tests-soon").count() == 1)

@@ -9,6 +9,7 @@ import { SERIF } from "@/src/rank/tones";
 import { colors, seriesEdge } from "@/src/theme";
 import { grouped } from "./Board";
 import { SeriesBackdrop } from "./looks";
+import { appName } from "@/src/witcircle/brand";
 
 /** `when` = the day in words (for the message); `kicker` = the same in capitals (for the card); `stats` = three label + value pairs; `name` = the leaderboard name, if one is written. */
 export type RankFacts = { when: string; kicker: string; label: string; rank: number; n: number; stats: [string, string][]; name?: string };
@@ -41,7 +42,7 @@ export function RankCard({ f, message, width }: { f: RankFacts; message: string;
       <SeriesBackdrop />
       <View style={{ gap: 3 * u }}>
         <View style={styles.between}>
-          <C w="heavy" size={12 * u} color={colors.custom_medalGold} style={{ letterSpacing: 2.2 * u }}>JEELIVE.AI</C>
+          <C w="heavy" size={12 * u} color={colors.custom_medalGold} style={{ letterSpacing: 2.2 * u }}>{appName().toUpperCase()}</C>
           <C w="bold" size={8.5 * u} color={colors.custom_whiteA70} style={{ letterSpacing: 1.4 * u }}>ALL INDIA TEST SERIES</C>
         </View>
         <C w="heavy" size={9.5 * u} color={colors.onSurfaceInverse} style={{ letterSpacing: 1.6 * u }}>{f.kicker}</C>

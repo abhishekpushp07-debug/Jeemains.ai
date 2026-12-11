@@ -10,6 +10,7 @@ import { Icon, T } from "@/src/components/ui";
 import { SERIF } from "@/src/rank/tones";
 import { colors, fireEdge } from "@/src/theme";
 import { DayInfo, Streak } from "@/src/series";
+import { appName } from "@/src/witcircle/brand";
 
 type Mark = "done" | "missed" | "today" | "ahead";
 /** `count` = days in a row now; `best` = the longest run; `done` of `total` days handed in; `week` = the last seven series days up to today. */
@@ -63,7 +64,7 @@ export function StreakCard({ f, message, width }: { f: StreakFacts; message: str
         <Rect x={0} y={0} width={width - 6 * u} height={width * 1.25 - 6 * u} fill={`url(#${glow})`} />
       </Svg>
       <View style={styles.between}>
-        <C w="heavy" size={12 * u} color={colors.custom_fireInk} style={{ letterSpacing: 2.2 * u }}>JEELIVE.AI</C>
+        <C w="heavy" size={12 * u} color={colors.custom_fireInk} style={{ letterSpacing: 2.2 * u }}>{appName().toUpperCase()}</C>
         <C w="bold" size={8.5 * u} color={colors.custom_fireInk} style={{ letterSpacing: 1.4 * u }}>ALL INDIA TEST SERIES</C>
       </View>
       <View style={styles.middle}>

@@ -95,6 +95,7 @@ def make_router(db, rf_user, award):
             cards = [Card.from_mongo(d) for d in await db.rf_cards.find({"id": {"$in": existing.card_ids}}).to_list(MAX_ROUND)]
         else:
             label = None
+            held = sorted(await wc_neet.held(db)) if exam == "NEET" else []  # v6 part 2: a held NEET card is dealt by no road
             if data.weak_topics:
                 docs, topics = await weak_topic_deck(db, uid, exam, data.count, await seen_cards(db, uid, exam))
                 if not docs:
@@ -106,13 +107,13 @@ def make_router(db, rf_user, award):
                 selected = next((row for row in weak if row["subject"] == data.subject and (not data.chapter or row["chapter"] == data.chapter)), None)
                 if not selected:
                     raise HTTPException(404, "No missed cards left here. Play a sprint to build your revision list.")
-                docs = await db.rf_cards.find({"id": {"$in": selected["card_ids"]}, "exam": exam, "retired": {"$ne": True}}, {"_id": 0}).to_list(30)
+                docs = await db.rf_cards.find({"id": {"$in": selected["card_ids"], "$nin": held}, "exam": exam, "retired": {"$ne": True}}, {"_id": 0}).to_list(30)
                 docs.sort(key=lambda c: selected["card_ids"].index(c["id"]))
                 docs = docs[:min(30, data.count)]
                 data.chapter = selected["chapter"]
                 mode = "weak_revision"
             elif data.card_ids:
-                docs = await db.rf_cards.find({"id": {"$in": data.card_ids}, "exam": exam, "subject": data.subject, "retired": {"$ne": True}}, {"_id": 0}).to_list(MAX_ROUND)
+                docs = await db.rf_cards.find({"id": {"$in": data.card_ids, "$nin": held}, "exam": exam, "subject": data.subject, "retired": {"$ne": True}}, {"_id": 0}).to_list(MAX_ROUND)
                 mode = "repeat_missed"
             else:
                 docs = await fresh_deck(db, exam, data.subject, data.chapter, data.count, picks=scope["picks"], uid=uid)

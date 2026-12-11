@@ -15,6 +15,7 @@ import { studentId } from "@/src/guestMode";
 import { go } from "@/src/rapid/social";
 import { INVITE, SHEET } from "./copy";
 import { type AccessState, type ContactsState, type Found, type Sent, SUPPORTED, accessState, addFriend, askAccess, readState, recordYes, sendContacts, stopContacts, weekDue } from "./contacts";
+import { branded } from "@/src/witcircle/brand";
 
 const SHOWN = 5;
 const n = (x: number) => x.toLocaleString("en-IN");
@@ -184,7 +185,7 @@ export function FindFriendsCard() {
       <T w="semibold" size={13.5} color={colors.custom_mBlueMid}>{all ? "Kam dikhao" : `Sab ${n(friends.length)} dikhao`}</T>
     </Press> : null}
     {note ? <T testID="contacts-note" w="semibold" size={13} color={colors.custom_softText}>{note}</T> : null}
-    <Pill testID="contacts-invite" label="Dost ko bulao" kind="outline" icon="share-variant" onPress={() => { void Share.share({ message: INVITE }).catch(() => {}); }} />
+    <Pill testID="contacts-invite" label="Dost ko bulao" kind="outline" icon="share-variant" onPress={() => { void Share.share({ message: branded(INVITE) }).catch(() => {}); }} />
     <Press testID="contacts-stop" onPress={() => setStopping(true)} style={styles.link} accessibilityLabel="Contacts band karo">
       <T w="semibold" size={13} color={colors.muted}>Contacts band karo</T>
     </Press>
