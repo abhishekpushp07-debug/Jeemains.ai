@@ -84,6 +84,8 @@ def fingerprint(c: dict) -> str:
 
 
 FIXES = Path(__file__).resolve().parent / "wc_card_fixes.json"
+FIXES_NCERT = Path(__file__).resolve().parent / "wc_card_fixes_ncert.json"  # the third check against NCERT's text (tools/wc_card_ncert.py)
+FIXES_ART = Path(__file__).resolve().parent / "wc_card_fixes_art.json"  # figure cards checked on their new pictures (tools/wc_bio_check.py)
 
 
 async def apply_fixes(db, path: Path = FIXES) -> int:

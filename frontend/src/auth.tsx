@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AppState } from "react-native";
-import { advanceAuthEpoch, ApiError, api, backFromBounce, clearAssetCache, clearRapidAccess, guestPass, post, resetSessionHandle, setAssetAccount, setAuthLostHandler,
+import { advanceAuthEpoch, ApiError, api, backFromBounce, clearAssetCache, clearRapidAccess, guestPass, moveGuest, post, resetSessionHandle, setAssetAccount, setAuthLostHandler,
   setWebLostHandler, setWebStudent, webSession, webSignOut, webStatus, websiteSignIn, type WebPass } from "@/src/api/client";
 import { ARENA } from "@/src/arenaMode";
 import { setGuestMode } from "@/src/guestMode";
@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (ended.current) { ended.current = false; await storage.removeItem(ENDED); }
     if (version !== generation.current) return u;
     signedIn.current = true;
-    if (guest.current) { guest.current = false; setGuestMode(false); } // signing in or up is a fresh start as a student
+    if (guest.current) { guest.current = false; setGuestMode(false); } // signing in or up: the student's own account (the guest's play moves over, below)
     setAssetAccount(u.id); setDreamAccount(u.id);
     setUser(u); setExpired(false); setSessionError(""); setSignOutWarning(""); setReady(true);
     if (identified !== u.id) { identified = u.id; identify(u.id); } // the website's user id only, never the number
@@ -240,6 +240,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const accepted = await acceptUser(u, generation.current, true);
     const phone = shownPhone(body.phone);
     if (phone) { setLastPhone(phone); await storage.setItem(LAST_PHONE, phone); }
+    // This phone's guest play comes along (backend/wc_guest_move.py); a sign-in never waits for it, and a failed try
+    // (no line) is tried again at the next sign-in.
+    void moveGuest(accepted.id).catch(() => {});
     return accepted;
   }, [acceptUser]);
   const signIn = useCallback((phone: string, pin: string) => authenticate("/auth/phone", { phone, pin }), [authenticate]);

@@ -83,7 +83,7 @@ def make_router(db):
         now = datetime.now(timezone.utc)
         if data.secret is not None:
             g = await db.rf_guests.find_one({"digest": token_digest(data.secret)}) if _SECRET.match(data.secret) else None
-            if not g:
+            if not g or g.get("moved_to"):  # a guest whose play moved to an account (wc_guest_move.py) is not brought back
                 raise HTTPException(401, UNKNOWN)
             await db.rf_guests.update_one({"_id": g["_id"]}, {"$set": {"seen_at": now}})
             return await grant(g)

@@ -88,6 +88,7 @@ from revision import live_cards, make_router as make_revision
 import rf_bank
 from rf_access import install_access_guard, make_access_router, rf_user
 import rf_guest
+import wc_guest_move
 import rf_website
 from rooms import make_router as make_rooms
 from social import make_router as make_social
@@ -140,6 +141,7 @@ api.include_router(make_mission_links(db, rf_user))
 api.include_router(make_dream(db, rf_user))
 api.include_router(make_access_router(db, jl_proxy.client))
 api.include_router(rf_guest.make_router(db))  # Rapid Fire guests: POST /api/rf/guest ("Guest N", no account)
+api.include_router(wc_guest_move.make_router(db, rf_user))  # Witcircle v6 part 3: a guest's play moves to the account at sign-in (POST /api/rf/guest/move)
 api.include_router(account_deletion.make_router(db, jl_proxy.client))
 api.include_router(owner_panel.make_router(db, jl_proxy.client))
 api.include_router(health_panel.make_router(db))
@@ -211,10 +213,12 @@ async def startup():
     await witcircle.ensure_indexes(db)
     await wc_neet.ensure_indexes(db)
     await wc_cards.ensure_indexes(db)
-    try:  # the held NEET cards' one-time repair, before the warm-up reads any card; trouble here never stops a start
-        await wc_cards.apply_fixes(db)
-    except Exception:  # noqa: BLE001
-        logging.getLogger("jeelive").exception("NEET card repair did not run")
+    await wc_guest_move.ensure_indexes(db)
+    for fixes in (wc_cards.FIXES, wc_cards.FIXES_NCERT, wc_cards.FIXES_ART):  # the repair, the third check against NCERT's text, the figure check
+        try:  # the held NEET cards' one-time repair, before the warm-up reads any card; trouble here never stops a start
+            await wc_cards.apply_fixes(db, fixes)
+        except Exception:  # noqa: BLE001
+            logging.getLogger("jeelive").exception("NEET card repair did not run (%s)", fixes.name)
     await wc_rank.ensure(db)
     asyncio.create_task(wc_rank.match_sources(db))  # NEET Rank: each table opens once its source document is confirmed
     asyncio.create_task(partner_feed.loop(db))  # scans + signed messages only while the owner has the feed on

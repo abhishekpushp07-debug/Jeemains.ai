@@ -432,6 +432,18 @@ export function guestPass(): Promise<GuestPass> {
     return { token: pass.token, user_id: pass.user_id, expires_at: pass.expires_at, guest: pass.guest };
   }).finally(() => { guestFlight = null; });
 }
+// A guest's play moves to the account at sign-in (backend/wc_guest_move.py): this phone's guest secret, sent once with
+// the student's own grant. The server moves a guest once, into one account, within its caps; asking again is harmless.
+export type GuestMove = { moved: boolean; why?: string; already?: boolean; gives?: { xp: number; coins: number; coins_kept_with_guest: number; diamonds: Record<string, number>; items: string[] } };
+export const GUEST_MOVED = "wc_guest_moved"; // what came across, for the lobby's one-time note (src/rapid/GuestMoved.tsx)
+export async function moveGuest(userId: string): Promise<GuestMove | null> {
+  if (ARENA || !userId || isGuestId(userId)) return null; // the browser arena is jeelive.ai's own, as before
+  const secret = await keptGuest();
+  if (!secret) return null;
+  const out = await rf<GuestMove>("/guest/move", userId, { method: "POST", body: { secret } });
+  if (out?.moved && !out.already && out.gives) await storage.setItem(GUEST_MOVED, JSON.stringify(out.gives));
+  return out;
+}
 // The browser arena follows the jeelive.ai sign-in (backend/rf_website.py; website contract docs/app_reply_rf_v2). At most
 // one top-level visit to the website (a "bounce") per arena load: a signed-in student comes back as themselves, anybody
 // else plays as their guest. This page never sees the website's code or link id; only our server does, and the browser

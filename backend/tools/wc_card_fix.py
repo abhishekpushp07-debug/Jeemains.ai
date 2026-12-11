@@ -91,7 +91,12 @@ def ink(token):
 
 
 def figure_png(d: dict) -> str:
-    """The card's figure as the app draws it (frontend src/components/BiologyDiagram.tsx), as base64 PNG."""
+    """The card's figure as the app draws it (frontend src/components/BiologyDiagram.tsx), as base64 PNG: its
+    professional picture with the letters (tools/bio_figure.py), or else the card's own vector drawing."""
+    import bio_figure  # tools/bio_figure.py
+    art = bio_figure.figure_png(d.get("kind", ""), d.get("target"))
+    if art:
+        return art
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 -18 320 220">',
            '<rect x="0" y="-18" width="320" height="220" fill="#FFFFFF"/>',
            f'<text x="4" y="-5" font-size="9" font-family="sans-serif" fill="#0F0F12">{d.get("title", "")}  ·  LABEL {d.get("target", "")}</text>']

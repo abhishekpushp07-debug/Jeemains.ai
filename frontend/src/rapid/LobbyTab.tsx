@@ -29,6 +29,7 @@ import { WeakChapters, WeakSheet } from "./WeakSheet";
 import { useArenaFrameWatch, useStill } from "@/src/motion";
 import { useGuestMode } from "@/src/guestMode";
 import { StudentsOnly } from "./GuestDoor";
+import { GuestMoved } from "./GuestMoved";
 import Animated, { css } from "react-native-reanimated";
 import { WC_EXAM } from "@/src/witcircle/shown";
 import { NeetQuizSoon } from "@/src/witcircle/NeetQuizSoon";
@@ -150,6 +151,7 @@ export function LobbyTab() {
         {/* Quick Play: a teal key like the first PLAY button. Subjects, chapters and the 30/50/100 cards are chosen on the next screen, and PLAY starts there. */}
         <Ribbon testID="rf-chapter-picker" label="Quick Play" tone="teal" onPress={() => setSheet("chapters")} />
       </View>
+      {guest ? null : <GuestMoved />}
       <ErrorBox testID="rf-catalog-error" error={(gone(cat.error) ? undefined : cat.error) || (gone(prof.error) ? undefined : prof.error)} retry={() => { cat.reload(); prof.reload(); }} />
 
       <View style={styles.tiles}>

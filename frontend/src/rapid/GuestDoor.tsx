@@ -10,7 +10,7 @@ import { arena } from "@/src/theme";
 import { GoldTitle, Panel, RaisedButton } from "./arena";
 
 // A guest (src/guestMode.ts) plays all of Rapid Fire except what needs an account: friends, gangs and a name of its
-// own. Signing in or up is offered, never forced, and is a fresh start: the guest's games stay with its Guest number.
+// own. Signing in or up is offered, never forced; the guest's play then moves to the account (backend/wc_guest_move.py).
 type Router = ReturnType<typeof useRouter>;
 // In the browser arena signing in and up happen on jeelive.ai itself, and the student comes straight back (contract v2).
 export const signInFromGuest = (router: Router, signup = false) => (ARENA ? websiteSignIn(signup ? "signup" : "login")
@@ -34,7 +34,7 @@ export function GuestNudge({ testID = "rf-guest-nudge" }: { testID?: string }) {
   if (!guest) return null;
   return <Panel flat testID={testID} style={styles.card}>
     <T testID={`${testID}-title`} w="heavy" size={15} color={arena.gold} style={styles.center}>Sign up to put your own name on the leaderboard</T>
-    <T testID={`${testID}-note`} size={12} color={arena.muted} style={styles.center}>Abhi aap {nameOf(user)} ho. Sign up karne par aapka apna naya account shuru hota hai.</T>
+    <T testID={`${testID}-note`} size={12} color={arena.muted} style={styles.center}>Abhi aap {nameOf(user)} ho. Sign in ya sign up karte hi yeh khel (XP, coins, revision cards) aapke account mein aa jaata hai.</T>
     <RaisedButton testID={`${testID}-signup`} label="SIGN UP" height={48} onPress={() => signInFromGuest(router, true)} style={styles.stretch} />
   </Panel>;
 }
