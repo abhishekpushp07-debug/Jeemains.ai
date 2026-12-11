@@ -1,28 +1,31 @@
 {
-  "summary": "Quick visual retest at 360x800 of the iteration-27 items after the black and blood-red theme change. All 5 requested items pass. (1) Palette tiles are 44x44. Column 6 (Q6, Q12) ends at x=328 inside the 336px content edge at a 360px viewport, so nothing is clipped, and all 7 states render. (2) The English Proficiency and Logical Reasoning chips are #8A0F24 with white text (about 9:1) and Maths is #74747F with white text (about 4.6:1), both legible on the result Solutions tab. The Maths chip in the catalogue is legible. The chapter attempt has only 1 subject, so the attempt subject chips are hidden; the Q-pill uses the same subjectColor. (3) custom_amber #7D5F1E with white text is about 6:1, and 'Use · Free' and Rapid 'Next' are legible. (4) The import is now expo-router/native-tabs. After the restart the Metro log has no deprecation warning, the bundle compiles, and the web tab bar navigates Home, JEE, Tests, Mission and Rapid. (5) Smoke check passed: login → Home (continue-attempt banner) → Rapid lobby → store → solo session (cards load) → result Solutions, with no console errors. New minor regression: because amber is darker, amber used as TEXT on black is now about 3.1-3.4:1.",
-  "backend_issues": {"critical": [], "minor": []},
+  "summary": "Retest of the 4 Phase 16 owner fixes. (1) Gang-name filter: all 8 obfuscated names return 400 'Please pick a different gang name.' through POST /api/rf/gangs as test-3. clean_name allows all 7 good names and blocks more variants (FUUUCK, Madarch0d, B.C. Squad, Ch_tiya, Bh0sdi). (2) Gang War at 390x844 dark as test-4 with picks removed: CHALLENGE GANG opens scope-sheet with ALL PCM preselected (13,830 cards). No 'Pick chapters' toast. scope-play goes to the /rapid/room Gang War room (Wit Toppers vs Formula Force). Room was cancelled. (3) Last-card skip: duel-wait-text 'Waiting for Test Esha to finish…' appears 0.2 s after duel-skip on card 30. Skip during a reveal moves on, and the server records those cards as answers, not skips. Pick then Skip on the last card also reaches the wait screen. (4) tests/test_phase16.py 6 passed; e1_tests/test_tscheck_acc_create_signin.py 1 passed (free_phone 6000002000-6000009999). NEW BUG: a race in duel.tsx shows a card's reveal on the next card.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "features.duels.gangs.clean_name", "issue": "False positive: 'Fukuoka' is blocked by the 'fuk' prefix (place name). Low priority; noted only."}
+    ]
+  },
   "frontend_issues": {
     "ui_bugs": [
-      {"component": "Amber used as small text on dark", "issue": "custom_amber #7D5F1E as foreground text on #070707 or #121214 is about 3.1-3.4:1, below 4.5:1. Seen on the store 'Selected ✓' and 'Equipped ✓' secondary buttons (shop.tsx:86, :117), the focused 'RAPID' tab label at 11px ((tabs)/_layout.tsx:40), the quest progress text in rapid.tsx:235, the catalogue 'Saved' badge at 11px (catalogue.tsx:37), and the live.tsx trophy text and icons. Use custom_neonAmber #E8C46A for amber text and icons, and keep #7D5F1E only for fills.", "testID": "shop-avatar-use-av_robo / tab-rapid", "priority": "LOW"},
-      {"component": "Chemistry chip", "issue": "Not changed in this pass: white text on custom_subjectChemistry #A8812F is about 3.6:1 (12-13px bold labels on the result Solutions tab and the catalogue). Darken it to about #8A6A22 or use dark text.", "testID": "solution-subject-chemistry", "priority": "LOW"},
-      {"component": "Outcome badge", "issue": "Still open from iteration 27: 'SKIPPED · 0' is white text on muted #9A938C (about 2.9:1). Reference: result/[id].tsx:16/165.", "testID": "solution-card", "priority": "LOW"}
+      {"component": "app/rapid/duel.tsx line 94 (idx sync effect)", "issue": "Race: after a pick, the WebSocket push with me.answered=N+1 can arrive before the POST /answer reply. The effect `if (me && me.answered > idx && !shown) setIdx(me.answered)` runs while shown is still null and jumps to the next card. setShown(reply) then lands on that next card, so the player sees the NEXT question with the old choice marked wrong (red X on the same letter) and the PREVIOUS card's explanation. The correct answer is never shown (answer is -1 because shown.index != idx). Reproduced in 2 of 2 duels (e.g. card 28→29, screenshots c_reveal_1 and reveal.png). Server data is correct; this is display only.", "testID": "rf-option-*, duel-skip", "priority": "MEDIUM"}
     ],
     "integration_issues": [],
     "design_issues": [],
     "react_native_issues": []
   },
-  "test_report_links": ["/tmp/s_pal.png", "/tmp/s_home.png", "/tmp/s_rapid.png", "/tmp/s_solution-subject-english-proficiency.png", "/tmp/s_solution-subject-mathematics.png", "/tmp/s_shop.png", "/tmp/s_cat.png", "/tmp/s_sess.png"],
+  "test_report_links": ["/app/backend/tests/test_iter28_gang_filter.py", "/app/backend/tests/iter28_duel_setup.py", "/app/backend/tests/iter28_duel_inspect.py", "/app/backend/tests/test_phase16.py", "/app/backend/e1_tests/test_tscheck_acc_create_signin.py"],
   "action_items": [
-    "LOW: Replace custom_amber with custom_neonAmber wherever amber is a text or icon colour on dark backgrounds (shop selected/equipped labels, RAPID tab label, rapid quest progress, catalogue 'Saved', live.tsx).",
-    "LOW: Make Chemistry #A8812F darker, or give its chips dark text.",
-    "LOW (carry-over): Outcome badges should use on* text colours; fix the store Buy label wrap and the nested <button> on My Tests (not retested)."
+    "duel.tsx line 94: skip the idx sync while an answer is in flight, e.g. `if (me && me.answered > idx && !shown && !busy.current) setIdx(me.answered)`. Or apply the WS answered count only after the reveal clears. Then retest: pick a wrong option and check the same card shows the red X, green correct answer and its own explanation.",
+    "Optional: on the last card the reveal is cut short at once (the wait screen replaces it because me.done makes playing false). Fine for the skip requirement, but the player never sees the final card's answer."
   ],
-  "critical_code_review_comments": ["A theme-level pair such as amberFill/amberText (and the onSubjectColor idea from iteration 27) would stop one token being used both as a fill and as a foreground."],
-  "updated_files": [],
-  "success_rate": {"backend": "N/A", "frontend": "5/5 requested items pass; 1 new LOW regression (amber as text)"},
-  "seed_data_creation": "Opened 1 more Rapid solo session (answered card 1, left mid-way). Attempt 50fa2a17 was viewed only, not submitted. No JEELIVE attempts were submitted.",
+  "critical_code_review_comments": [
+    "e1_tests/acc_helpers.drop() calls POST /account/delete on throwaway accounts the test created. This is the app's own delete flow on TEST accounts, not a DB delete, but check it fits the owner's 'never delete accounts' rule."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter28_gang_filter.py", "/app/backend/tests/iter28_duel_setup.py", "/app/backend/tests/iter28_duel_inspect.py"],
+  "success_rate": {"backend": "100% (28/28 iter28 + 6/6 phase16 + 1/1 account)", "frontend": "90% (all requested flows pass; 1 new reveal-race display bug)"},
+  "seed_data_creation": "3 invite duels test-4 vs test-5 (5d860f40…, 746f5227…, ad8194b5…), all finished by test-5 forfeit. 1 Gang War room 64fa6d47… cancelled. No gangs created (the bad names were rejected).",
   "retest_needed": false,
   "should_main_agent_self_test": true,
-  "context_for_next_testing_agent": "Login: entry-phone-input 9000000001 -> entry-continue-button. Palette: /attempt/50fa2a17-f8d2-4a92-9fbd-a8219906d934 -> player-palette-button (single subject, so no player-subject chips). Result with 5 subjects: /result/8501cf9c-6ade-4d3c-b06c-75c6b488a1c0 -> 'Solutions' -> solution-subject-*. Store: /rapid/shop. Solo: /rapid -> rf-start-button.",
-  "rca_of_issue": "When custom_amber was darkened to #7D5F1E for white-on-fill contrast, the places that use it as a text colour on black became low contrast."
+  "context_for_next_testing_agent": "Use `python tests/iter28_duel_setup.py <n>` to make an invite duel test-4 vs test-5 with n cards answered (JSON with id and tokens on stdout). `python tests/iter28_duel_inspect.py file.json forfeit` reads the answer log and has test-5 forfeit. Option testIDs are rf-option-0..3."
 }

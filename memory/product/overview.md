@@ -1,0 +1,190 @@
+# Requirements: Wit Cards
+
+## Core Value
+Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIVE.AI's three best features: **Rank**, **Rapid Fire (Quiz)** and **Stories**. Each one works for **JEE and NEET**. Everything runs on Wit Cards' own server and database, so JEELIVE never gets heavier. The UX matches JEELIVE's, but the look is new: frosted and glossy glass, calm and sophisticated, never kid-style.
+
+## Personas & Roles
+- **Student (guest):** a JEE or NEET aspirant who opens the app without an account. Every feature works with no sign-in.
+- **Student (signed in):** has a phone number and a 4-digit PIN. Progress, coins and friends are kept in the account.
+- **Owner:** runs the app. Approves the Home look, controls Stories order and switches from the owner page, sees simple numbers.
+
+## Diamond rules (owner's, binding on every phase)
+1. **The CTO decides.** The owner is asked only for things only the owner can do (approvals they asked for, accounts or keys that only they hold, Publish). Work never stops for a question the CTO can answer.
+2. **Small, perfect, isolated pockets.** Each phase is split into pockets (up to 26, a–z). A pocket never disturbs another: separate modules, separate collections, separate routes.
+3. **Be very sensitive to what is built.** Never delete data or code. Tests never delete or drop anything in MongoDB: they use fixed TEST- records reset by update. JEELIVE's original code stays as a read-only reference.
+4. **Priorities: 1) quality, 2) expense.** Build in the most efficient way. The app must be ultra light, fast, advanced, capable, perfect and, most of all, aesthetic.
+5. **Don't rush.** Every phase is tested before the next one starts.
+6. **Never crash. Always fast. Smooth on small and slow Android phones.**
+7. **Answers to the owner are short and to the point.**
+
+## Features
+| id | Feature | Persona | Phase |
+| --- | --- | --- | --- |
+| F-1 | Lean Wit Cards app, its own server and database, no runtime calls to jeelive.ai or any JEELIVE server | all | 1 ✅ |
+| F-2 | Two glass themes, **dark smoked glass** and **light pearl glass**. Follows the phone's setting, with a manual choice in Me | student | 1 ✅ |
+| F-3 | Elegant design system: thin line icons, luminous background, lucid glass, Geist type, motion, Smooth Mode. Text in royal red (dark) or royal blue (light) | student | 1 ✅ |
+| F-4 | Wit Cards logo and wordmark | all | 1 ✅ |
+| F-5 | Exam preference JEE / NEET: one tap at first open, changeable in Me. All features follow it | student | 1 ✅ |
+| F-6 | **Home (passed by the owner, 10 Dec 2026), in JEELIVE's placement:** header, greeting, Stories row, 2×2 grid (Physics, Chemistry, Mathematics / Biology, Colleges), three big Rank cards (Cut off, Rank World, Target marks) | student, owner | 1 ✅ |
+| F-42 | Bottom bar: Home, Rank, the raised **Phoenix "Quiz"** (contrasting disc, flapping wings, turning circle), Battles (warrior-on-horse icon), Mission | student | 1 ✅ |
+| F-43 | Me (account) screen from Home's profile button | student | 1 ✅ |
+| F-7 | Copy all content into Wit Cards' own database: JEE and NEET Rapid Fire cards, BITSAT cards, Rapid Fire tables, JEELIVE's Rank files. All checksummed, nothing fetched from JEELIVE at runtime | all | 2 |
+| F-47 | **Syllabus backbone:** for JEE and NEET, every subject → Class 11 / Class 12 → chapters (official syllabus, NCERT order) → subtopics. Every card, story and Rapid Fire question hangs on it | all | 2 |
+| F-48 | Stories row config: JEE 6 rings (Physics, Chemistry, Maths × Class 11, 12), NEET 8 rings (Physics, Chemistry, Botany, Zoology × Class 11, 12), still "soon" | student | 2 |
+| F-8 | Accounts: phone + 4-digit PIN sign up and sign in, change PIN, forgot PIN (no SMS), name, sign out, delete account | student | 3 |
+| F-9 | Guest use of every feature. A guest's progress (and favourites) carries into their account | student | 3 |
+| F-10 | When a guest finishes a game, a pop-up invites them to sign up or sign in (skippable) | student | 3 (wired into every game as it lands) |
+| F-40 | **Subject feature (Physics, Chemistry, Mathematics / Biology), one shared design:** two tabs, **Class 11 / Class 12**. Choose a chapter, see its **subtopics** listed for easy navigation, and **mark favourites** (cards, chapters). Each chapter has its **Wit Cards**: beautiful cards with a **diagram**, an **exam shortcut / trick** and an **exam insight**, each one a hook that makes a student feel "okay, this was very helpful" | student | 4 (design, pipeline, pilot) |
+| F-44 | **Wit Cards content:** at least **120 cards per chapter**, more for bigger chapters, and Biology up to about **300 per chapter**. Every card is checked before it ships, and no fact is invented | student | 5–12 |
+| F-49 | **NEET Rapid Fire bank to match NEET's weight** (owner, 10 Dec 2026: "NEET should have 10k Bio questions logically"):<br>(1) **Now, free:** JEE Physics / Chemistry questions whose chapter is in the NEET syllabus are also served for NEET (shared tag, the question itself unchanged).<br>(2) **At the content stage:** new NEET Biology questions until Biology reaches about **10,000** (Botany about 5,000, Zoology about 5,000), each one checked | student | 2 (sharing), end (Biology writing) |
+| F-11 | Rapid Fire arena shell (behind the Phoenix), chapter picker (Class 11 / 12), Solo Sprint incl. offline sprint, results. JEE and NEET | student | 13 |
+| F-39 | **Battles tab:** every Rapid Fire game played, newest first, each opening its result | student | 13 (then each RF phase) |
+| F-12 | Weak sprint and Practice vs bot | student | 14 |
+| F-13 | XP, levels, coins, diamonds, streak gem | student | 14 |
+| F-50 | **Celebrations, kept light (owner, Dec 2026: "all of the above" + "cheerleaders in skirt"):** Phoenix flies with sparks on streaks and high scores; an illustrated cheer squad (our own art: fully clothed, classic cheer uniform with skirt, never sexualised, no real people) cheers on great results; crowd-cheer sound; combo meter / "x5 streak!" glow. Off under Reduce Motion / Smooth Mode | student | 14 |
+| F-14 | Quick match, friend duel, friend codes, challenges, fair bots that never count as people | student | 15 |
+| F-15 | Rooms and watching a match | student | 16 |
+| F-16 | Gangs and squads | student | 17 |
+| F-17 | Cups and Cup Night | student | 18 |
+| F-18 | All India Rapid, the daily run, with its Misfires | student | 19 |
+| F-19 | Store, Diamond Vault, avatars, frames, player profiles | student | 20 |
+| F-20 | Leagues, Champions wall, crown celebration, trophies, cheer squad, share cards | student | 21 |
+| F-21 | Rank shell, "Meri details" bar, JEE Main Rank World, Percentile chart | student | 22 |
+| F-22 | JEE College World, Cut off, Cut off lists, Rounds, Seat list | student | 23 |
+| F-23 | Target marks, Compare colleges, Shortlist, college search, college sheet, branches | student | 24 |
+| F-24 | BITSAT, COMEDK and every other Rank exam in JEELIVE's Rank files. Rank PDFs and share cards | student | 25 |
+| F-37 | **Colleges for JEE** (from the Home grid): a beautiful page for every college, connected to Rank (cut offs, seats, branches, fees). One fixed set of screens; only the data changes | student | 26 |
+| F-25 | NEET central data from official sources (NTA result, marks → rank as named analyses, MCC round-wise allotments for every MCC quota, seat matrix, fees), each with a named source | student | 27 |
+| F-26 | NEET state data: every state and UT counselling, from each state's official body | student | 28–30 |
+| F-27 | NEET Rank World, Percentile chart, Target marks | student | 31 |
+| F-28 | NEET College World (MBBS and BDS, MCC and state quotas), Cut offs, Rounds, Seat list, Compare, Fees, Shortlist, PDFs, share cards | student | 32 |
+| F-38 | **Colleges for NEET:** the same screens as F-37 for every medical and dental college | student | 33 |
+| F-29 | Stories with JEELIVE's mechanism exactly (rings, viewer, cube turn, tap / hold / swipe, seen state), fixed content, opens at the first unread slide | student | 34 |
+| F-30 | **Stories content, owner's model (10 Dec 2026):** each story is the **top 200 formulae of one subject and class**. JEE: Physics 11, Physics 12, Chemistry 11, Chemistry 12, Maths 11, Maths 12. NEET: Physics 11 and 12, Chemistry 11 and 12, **Botany 11 and 12, Zoology 11 and 12** (top 200 key facts, for Biology). **The CTO decides which 200 matter most**, by exam weight and how often they decide a question | student | 35–37 |
+| F-32 | Owner page: owner sign-in, Stories order / names / live-soon-hidden, content fixes, simple numbers | owner | 38 |
+| F-33 | Content quality pass: Rapid Fire cards (NEET marked "pilot, review pending") and a sampling audit of Wit Cards | student | 39 |
+| F-34 | Speed and lightness pass: start time, bundle size, server speed, caching, Smooth Mode on slow phones, 340-wide phones | student | 40 |
+| F-35 | Security and fairness (PIN limits, anti-cheat, guest abuse), privacy policy, terms, account deletion page, night reminder | student | 41 |
+| F-41 | **Mission tab**, built last (owner: "last me banayenge") | student | 42 |
+| F-36 | App icon, splash, store pictures, full regression, store readiness | owner | 43 |
+| F-46 | **Android APK** for the owner (owner: "I directly want my APK"): Publish → Publish to Play store → Generate new build → download the APK. **Only the owner can press Publish**, and the package name is fixed at the first build | owner | 43 |
+
+## Phases
+43 phases, decided by the CTO. It grew from 33 when the owner added the Wit Cards subject feature (10 Dec 2026). Each phase has up to 26 pockets (a–z), each one small, isolated and tested. A phase that turns out bigger is split. The owner is away and sees the result at the end: **the CTO decides everything and never stops to ask**, except for things only the owner can do.
+
+**Execution order (owner, 10 Dec 2026: "do not use the Universal Key for Wit Cards now, keep it at last"):**
+1, 2, 3, 4, then 13–34, then 38–42, then **all AI-written content at the end: 5–12 (Wit Cards), 35–37 (Stories content) and the NEET Biology Rapid Fire expansion to about 10,000 (F-49)**, then 43.
+- Phase 4 builds the subject feature with a **small hand-written sample** of cards (no Universal Key).
+- Phase 34 builds the Stories viewer with a small hand-written sample.
+- At the content stage the owner may supply cards from **his own ChatGPT** using our prompts and file format, or use the Universal Key, or a mix. Every file is checked automatically on upload.
+
+- **Phase 1** ✅ (Home passed 10 Dec 2026) → Foundation, Home, Phoenix bar → F-1 to F-6, F-42, F-43 → [requirement](phase1/requirement.md), [journeys](phase1/journeys.md)
+- Phase 2 → Content copy + syllabus backbone + Stories row config → F-7, F-47, F-48
+- Phase 3 → Accounts, guest mode, sign-in pop-up → F-8, F-9, F-10
+- Phase 4 → Subject feature: Class 11 / 12 tabs, chapters, subtopics, favourites, the Wit Card design and viewer, the content format and its automatic checker, and a small hand-written sample (no Universal Key) → F-40
+- Phase 5 → Wit Cards: Physics Class 11 → F-44
+- Phase 6 → Wit Cards: Physics Class 12 → F-44
+- Phase 7 → Wit Cards: Chemistry Class 11 → F-44
+- Phase 8 → Wit Cards: Chemistry Class 12 → F-44
+- Phase 9 → Wit Cards: Mathematics Class 11 → F-44
+- Phase 10 → Wit Cards: Mathematics Class 12 → F-44
+- Phase 11 → Wit Cards: Botany (Class 11 and 12) → F-44
+- Phase 12 → Wit Cards: Zoology (Class 11 and 12) → F-44
+- Phase 13 → Rapid Fire: arena (sophisticated colour), chapter picker, Solo Sprint, offline, results, Battles list → F-11, F-39
+- Phase 14 → Weak sprint, Practice vs bot, XP / levels / coins / diamonds / streak, celebrations → F-12, F-13, F-50 ([requirement](phase14/requirement.md), [journeys](phase14/journeys.md))
+- Phase 15 → Quick match, friend duel, friend codes, challenges, bots → F-14 ([requirement](phase15/requirement.md), [journeys](phase15/journeys.md))
+- Phase 16 → Rooms, watching a match + (merged) Gangs → F-15, F-16 ([requirement](phase16/requirement.md), [journeys](phase16/journeys.md))
+- Phase 17 → merged into Phase 16 (gangs); squads = Cheer Squad levels, built with Cups / Leagues
+- Phase 18 → Cups, Cup Night + crown celebration and Cheer Squad levels (brought forward from 21) → F-17, part of F-20 ([requirement](phase18/requirement.md), [journeys](phase18/journeys.md))
+- Phase 19 → All India Rapid daily run + Misfires → F-18 ([requirement](phase19/requirement.md), [journeys](phase19/journeys.md))
+- Phase 20 → Store, Diamond Vault, avatars, frames, profiles (+ Diamond Rush, daily quests) → F-19 ([requirement](phase20/requirement.md), [journeys](phase20/journeys.md))
+- Phase 21 → Leagues, Champions wall, crown share, Trophy Room (crown + cheer squad levels done in 18) → F-20 ([requirement](phase21/requirement.md), [journeys](phase21/journeys.md))
+- Phase 22 → Rank (inverted theme), Meri details, JEE Main Rank World, Percentile chart → F-21 ([requirement](phase22/requirement.md), [journeys](phase22/journeys.md))
+- **Rapid Fire rebuild in JEELIVE's exact look (owner, Dec 2026), inserted before the Rank phases:**
+  - Phase 23 → Rapid Fire look, pocket A: arena world tokens + art + top strip + illustrated arena bar + arena Home (lobby) in JEELIVE's exact order, every lobby section present → F-11..F-20 ([requirement](phase23/requirement.md), [journeys](phase23/journeys.md))
+  - Phase 24 → Rapid Fire look, pocket B: every play screen (scope sheet, card, VS / entry show, waiting, duel, room, watch, daily play, results, victory, crown, review, Misfires, weak / revision, rival)
+  - Phase 25 → Rapid Fire look, pocket C: Trophy Room, Gang & Friends, gang pages, Store, Vault, Cheer Squads, cups, Cup Night, player profiles, daily styles
+  - Phase 26 → Look polish: dark mode in three depths (Midnight Navy default, Deep Maroon, Graphite) for all non-Rapid-Fire, non-Rank screens; light-theme text clarity (no text shadows on Physics / Chemistry / … labels and titles); light layout otherwise untouched
+- Phase 27 → **Rank look re-port (owner):** Phase 22's Rank shell, tool grid, Meri details, Rank World, Percentile chart and share re-ported from JEELIVE's own Rank UI code, exact sizes and look; tested maths and sync unchanged
+- Phases below keep their content; their numbers move by +5 (old 23 → 28 … old 43 → 48). Every remaining Rank / Colleges phase ports JEELIVE's Rank UI code exactly.
+- Phase 28 (was 23) → JEE College World, Cut off, lists, Rounds, Seat list → F-22
+- Phase 24 → Target marks, Compare, Shortlist, search, college sheet, branches → F-23
+- Phase 25 → BITSAT, COMEDK and the other Rank exams, PDFs, share cards → F-24
+- Phase 26 → Colleges for JEE → F-37
+- Phase 27 → NEET central data (NTA + MCC), with sources → F-25
+- Phase 28 → NEET state data, batch 1 → F-26
+- Phase 29 → NEET state data, batch 2 → F-26
+- Phase 30 → NEET state data, batch 3 (all remaining states and UTs) → F-26
+- Phase 31 → NEET Rank World, Percentile chart, Target marks → F-27
+- Phase 32 → NEET College World, cut offs, rounds, seats, compare, fees, shortlist, PDFs, share → F-28
+- Phase 33 → Colleges for NEET → F-38
+- Phase 34 → Stories mechanism → F-29
+- Phase 35 → Stories content: Physics 11 / 12 (JEE and NEET selections), Maths 11 / 12 → F-30
+- Phase 36 → Stories content: Chemistry 11 / 12 (JEE and NEET selections) → F-30
+- Phase 37 → Stories content: Botany 11 / 12, Zoology 11 / 12 → F-30
+- Phase 38 → Owner page → F-32
+- Phase 39 → Content quality pass → F-33
+- Phase 40 → Speed and lightness pass → F-34
+- Phase 41 → Security, fairness, policies, night reminder → F-35
+- Phase 42 → Mission → F-41
+- Phase 43 → Icon, splash, store pictures, final regression, APK readiness → F-36, F-46
+
+## UI/UX Rules
+- **Placement = JEELIVE's** (owner, 10 Dec 2026): every screen keeps JEELIVE's layout and order of things. **Only the look and feel change.**
+- **UX = JEELIVE's.** Same flows, rules, numbers and screen words (JEELIVE's Hinglish kept as written). Words that name JEELIVE become "Wit Cards". JEELIVE's original code and screens are in the project as a read-only reference.
+- **Look = new.** Frosted and glossy glass surfaces on calm, deep backgrounds. Hairline rims, soft inner highlights and soft shadows. References: `/app/memory/product/design_refs/` (owner's 5 pictures): soft skeuomorphic glass blocks, glossy glass rings and orbs, glass OTP/picker controls, a glass segmented tab bar.
+- **Two themes:** dark smoked glass and light pearl glass. Default follows the phone, with a manual choice in Me (opened from Home's profile button).
+- **Elegance over play:** near-monochrome with **at most one quiet accent per theme** (ice periwinkle). The owner's one exception, on the Home 2×2 grid tiles' glass only: **a very faint baby-pink blush in light pearl glass, and a very faint blood-red (deep crimson) glow in dark smoked glass**. Thin line icons from one family. Gaming icons (trophies, swords, flames, cartoon coins) only where a feature truly needs one, and then drawn in the same refined line or glass style.
+- **Theme families** (owner, 10 Dec 2026):
+  - **Rank is inverted against Home:** Home light → Rank dark, Home dark → Rank light. Colleges is connected to Rank, so it takes Rank's inverted theme too (CTO).
+  - Subject pages, Battles, Stories and Me align with Home.
+  - ~~Quiz aligns with Home; Rapid Fire sophisticated and not vibrant~~ **SUPERSEDED (owner, Dec 2026: "the quiz of both is the worst… 10 out of 100… you dumbed it down"; chose "JEELIVE's look exactly, same art and layout").**
+- **Rapid Fire = JEELIVE's look exactly (owner, Dec 2026):** the whole Rapid Fire world (arena, all five arena tabs, every play / match / result / cup / gang / store / trophy / profile screen) is a faithful port of JEELIVE's Rapid Fire UI: its "Blood Red Arena" tokens, Figtree font, illustrated art (winged diamond, 3D icons, scenes, emblems, gems, avatars, squads), glitter borders, layout and motion. One fixed look in both app themes, as in JEELIVE. Mechanics stay as built (already JEELIVE's). Only allowed differences: the word "Wit Cards" instead of JEELIVE, NEET support, features we added that JEELIVE lacks (drawn in JEELIVE's style), and replacing any art that copies someone else's character (e.g. "Kung-Fu Panda") with an original in the same style. The glass interaction kit and Phoenix-key rules above do not apply inside Rapid Fire. Home's bottom-bar Phoenix "Quiz" key stays as approved.
+- **Dark mode = three depths (owner asked for 3 references: deep navy-bluish, deep maroonish, deep greyish; CTO decides):** every non-Rapid-Fire screen's dark theme is rebuilt with three selectable depths in Me → Look: **Midnight Navy (default), Deep Maroon, Graphite**. Light theme and the approved light Home stay exactly as they are.
+- **Light theme text clarity (owner, Dec 2026: "the words like Physics, Chemistry have a shadow, so there is no clarity… should become clearer without any shadows"):** in the light theme, labels and titles (Home grid names Physics / Chemistry / Mathematics / Biology / Colleges, Rank card titles, subject and chapter titles, every similar label) get **no text shadow / glow**; crisp, solid, high-clarity text. Layout, colours and glass of light Home otherwise unchanged. Done in Phase 26.
+- **Rank = JEELIVE's look exactly (owner, Dec 2026: "Rank bhi exactly JEE app jaisa hi banana hai, no changes in size of rank, everything… woh kuch zyada hi achha bana hai"):** the whole Rank tab (shell, tool grid, Meri details, Rank World, Percentile chart, Cut off, Target marks, College World, Compare, Dream college, Rounds, seat lists, sheets, share cards, other exams, and NEET Rank built in the same style) is a faithful port of JEELIVE's Rank UI code (`frontend/app/(tabs)/rank.tsx`, `src/rank/**`, `src/dream/**`, `rankColors` in `src/theme.ts`): same sizes, spacing, fonts, colours, art, copy and motion. JEELIVE's Rank is one fixed look, so **the "Rank inverted against Home" rule is SUPERSEDED**; Rank keeps JEELIVE's own look in both app themes. Colleges follows Rank (JEELIVE's Rank look). Only allowed differences: "Wit Cards" wording, NEET, data calls to our own server. Phase 22's tested maths and account sync stay; only its look is re-ported.
+- **Wit Card design:** each card is a small masterpiece:
+  - a clear title
+  - a theme-aware vector diagram (light, crisp, never a heavy picture)
+  - the exam shortcut / trick
+  - the exam insight (the hook)
+  - formulas rendered beautifully
+- **Glass interaction kit** (owner's 3 videos, 11 Dec 2026, "use all of these"): `design_refs/videos/MOTION_GUIDE.md` maps every pattern to where it's used. Built once as shared components and reused in every phase (PIN digit boxes, glossy segmented lens, toggles, stepper, chips, drum picker, skeleton shimmer, toasts, star bounce, radar matchmaking, cover flow, swipe actions …).
+- **Phoenix key:** the raised middle key of the bottom bar, named "Quiz". It's a refined emblem in our glass look, never a fire-coloured game picture. The whole key contrasts with its bar: **a light pearl disc with a graphite phoenix on dark smoked glass, and a dark smoked disc with a pearl phoenix on light pearl glass**. The wings flap slowly and the circle turns slowly, and both stay still under Reduce Motion or Smooth Mode.
+- **Text colour** (owner): never black or white. Dark theme: royal red for titles and labels, soft rose-pearl for small lines. Light theme: royal blue for titles and labels, softer blue-slate for small lines. Contrast at least 4.5:1.
+- **Stories boundary:** an Instagram-style gradient ring, slowly turning (JEELIVE's moving ring), drawn in our palette. Dark: periwinkle → violet → deep crimson. Light: periwinkle → lavender → baby pink → peach.
+- **Colleges:** one fixed set of screens. Only the data changes per college.
+- **Owner gate:** Home is passed by the owner first. Only then does any other screen's UI go ahead.
+- **Speed:** heavy live blur only on a few large surfaces (tab bar, sheets). Cards use cheap translucent fills and highlights. Smooth Mode drops live blur first, then motion, then celebration effects on phones that can't keep up. Reduce Motion keeps everything still.
+- **Phone sizes:** every screen fits at 390 × 844 and 340 × 720 in both themes, with nothing cut and nothing overlapping.
+
+## Integrations
+| Need | Choice | Note |
+| --- | --- | --- |
+| Accounts | Own phone + 4-digit PIN accounts on Wit Cards' server (PIN hashed, never logged or shown) | Owner's choice. Forgot PIN = number + new PIN, like JEELIVE. OTP after launch (owner) |
+| JEELIVE | **None at runtime.** Content is copied once from the JEELIVE code in this project into Wit Cards' own database | Owner: "don't make JEELIVE heavier" |
+| NEET official data | NTA (result), MCC (mcc.nic.in) and each state's counselling body, collected by us into data files with a `sources` table | Public documents. No keys |
+| Wit Cards and Stories content | Made at **build time, at the very end** (owner's order): by the owner's own ChatGPT from our prompts and file format, and/or a pipeline on the **Emergent LLM key** (writer model + an independent checker model). Then fixed into content files and the database. Until then, only small hand-written samples exist | No AI service runs inside the app. Cost is watched per chapter. If the key's balance runs low, only the owner can top it up (Profile → Manage plan → Universal Key → Add Balance) |
+| Pictures and files | Bundled with the app, or server-made (PDFs). Emergent Object Storage only if a later phase lets the owner upload pictures | — |
+| GitHub | This project is linked to JEELIVE's repo `Jeemains.ai`, branch `App` | **Never save Wit Cards onto JEELIVE's `App` branch.** Use a new repo or a new branch |
+
+## Edge Cases
+- **First open with no internet:** Home still draws from built-in copies (Stories row, grid). Never a blank screen.
+- **A new app has no players:** duels and boards use fair bots that are clearly bots and never counted as people.
+- **Guest → account:** a guest's progress merges into the new account exactly once. Signing in on a second phone never duplicates coins.
+- **Forgot PIN** (owner, 10 Dec 2026): simple, like JEELIVE. Enter the number and a new PIN twice. Anyone can change any PIN for now, and that's accepted: it's a free study app with nothing to steal, and **OTP comes after launch**. PINs are still stored hashed.
+- **The exam switch mid-session:** a game in progress stays on its exam. Switching changes only new screens.
+- **NEET data not published:** a round, state or year that isn't out shows "not published yet". It's never guessed. Last year's data is labelled as last year's.
+- **Unofficial marks → rank:** shown as named analyses side by side, never blended into one number, never called official.
+- **NEET cards marked pilot:** served as they are, but checked in Phase 27. A wrong-answer report is possible from the card.
+- **Slow / small phones:** Smooth Mode and 340-wide layouts, as in the UI rules.
+- **Two copies of the server:** background jobs take a lease, so work is never done twice.
+
+- **AI-made content could be wrong:** every Wit Card and Story slide passes an independent check (facts, formulas, units, diagram labels) before it ships. Anything unsure is held back, never shipped as a guess. Cards never claim PYQ counts or stats we can't source.
+- **Content budget runs out mid-way:** the pipeline stops cleanly, resumes where it stopped, and other phases go on meanwhile.
+
+## Seed Data
+- **Content (Phase 2):** everything JEELIVE has in this project: JEE Rapid Fire cards (`backend/rapidfire/cards/`, 142 chapter files), NEET cards (`neetlive/content/`, 7,585 cards: Physics 2,610, Chemistry 2,095, Biology 2,880), chapter lists, Rapid Fire tables (store, avatars, rewards, bots), and the Rank files in `backend/rank_data/`. Counts are checked after the copy.
+- **Bots:** JEELIVE's bot players (part of the design, clearly marked as bots).
+- **Test accounts:** fixed `TEST-` accounts created by the build team and listed in `/app/memory/test_credentials.md`. **Never JEELIVE's real accounts.** The imported repo holds real JEELIVE logins in its tests and notes, and they must never be used.
+- **No demo students, fake scores or fake NEET numbers.**

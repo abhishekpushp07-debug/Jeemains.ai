@@ -3,20 +3,20 @@ import { ActivityIndicator, BackHandler, ScrollView, StyleSheet, View } from "re
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Clipboard from "expo-clipboard";
-import { rf } from "@/src/api/client";
-import { useAuth } from "@/src/auth";
-import { invalidate } from "@/src/useCached";
-import { Icon, T } from "@/src/components/ui";
-import { Avatar } from "@/src/components/Entry";
-import { arena } from "@/src/theme";
-import { Alive, GEM_ORDER, GameIcon, Gem } from "@/src/rapid/Art";
-import { ArenaBg, CloseButton, GoldTitle, Panel, RaisedButton, SectionTitle } from "@/src/rapid/arena";
-import { Confetti, Jelly, LiveDot, Pop, Twinkles } from "@/src/rapid/juice";
-import { Face, PersonRow } from "@/src/rapid/parts";
-import { ErrorBox, Sheet, withRapid } from "@/src/rapid/ui";
-import { CrownCelebration } from "@/src/rapid/CrownCelebration";
+import { rf } from "@/src/jl/api/client";
+import { useAuth } from "@/src/jl/auth";
+import { invalidate } from "@/src/jl/useCached";
+import { Icon, T } from "@/src/jl/components/ui";
+import { Avatar } from "@/src/jl/components/Entry";
+import { arena } from "@/src/jl/theme";
+import { Alive, GEM_ORDER, GameIcon, Gem } from "@/src/jl/rapid/Art";
+import { ArenaBg, CloseButton, GoldTitle, Panel, RaisedButton, SectionTitle } from "@/src/jl/rapid/arena";
+import { Confetti, Jelly, LiveDot, Pop, Twinkles } from "@/src/jl/rapid/juice";
+import { Face, PersonRow } from "@/src/jl/rapid/parts";
+import { ErrorBox, Sheet, withRapid } from "@/src/jl/rapid/ui";
+import { CrownCelebration } from "@/src/jl/rapid/CrownCelebration";
 import { storage } from "@/src/utils/storage";
-import { clock, go, refreshInbox, sendWhatsApp } from "@/src/rapid/social";
+import { clock, go, refreshInbox, sendWhatsApp } from "@/src/jl/rapid/social";
 
 type Seat = { pid?: string | null; name: string; avatar?: string | null; frame?: string | null; level?: number; bot: boolean; you: boolean; out: boolean };
 type Match = { a: number | null; b: number | null; winner: number | null; score: number[] | null; duel_id: string | null; live: boolean; starts_in: number; mine: boolean };
@@ -117,7 +117,7 @@ function Cup() {
     catch (e: any) { setError(e.message); }
     finally { setBusy(""); refreshInbox(uid); }
   };
-  const back = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/rapid"));
+  const back = () => (router.canGoBack() ? router.back() : router.replace("/quiz"));
   useFocusEffect(useCallback(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => { back(); return true; });
     return () => sub.remove();
@@ -137,8 +137,8 @@ function Cup() {
     return () => { live = false; };
   }, [won, isFocused, cid]);
   const closeCrown = () => { setCrowned(false); storage.setItem(`rf.crown.${cid}`, true); };
-  const share = () => sendWhatsApp(`🏆 Watch my Rapid Fire Knockout Cup live on JEELIVE.AI!\n${cup.size} players · ${cup.label}\nWatch code: ${cup.code}\nApp → Rapid Fire → Knockout Cup → Watch with a code.`);
-  const remind = () => sendWhatsApp(`🏆 Join my Rapid Fire Knockout Cup on JEELIVE.AI!\n${cup.size} players · ${cup.label} · ${cup.cards} cards a match\nOpen the app → Rapid Fire → Knockout Cup and press Join before the timer runs out.`);
+  const share = () => sendWhatsApp(`🏆 Watch my Rapid Fire Knockout Cup live on Wit Cards!\n${cup.size} players · ${cup.label}\nWatch code: ${cup.code}\nApp → Rapid Fire → Knockout Cup → Watch with a code.`);
+  const remind = () => sendWhatsApp(`🏆 Join my Rapid Fire Knockout Cup on Wit Cards!\n${cup.size} players · ${cup.label} · ${cup.cards} cards a match\nOpen the app → Rapid Fire → Knockout Cup and press Join before the timer runs out.`);
   const [confirm, setConfirm] = useState(false);
   const watch = (did: string) => router.push(go.watch(did));
   const roundName = cup?.rounds?.[cup.round]?.name;

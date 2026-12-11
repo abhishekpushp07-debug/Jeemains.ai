@@ -1,0 +1,127 @@
+// Me (pockets n + v, Revision 2: a screen opened from Home's profile button, not a tab): Guest, Look, Exam, back.
+// Phase 3 (pockets r, s): a guest sees "Sign in / Create account"; signed in, the name, the masked number and the account rows.
+import { useRouter } from "expo-router";
+import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { useAccount } from "@/src/account/AccountProvider";
+import { PrimaryButton } from "@/src/account/ui";
+import { LogoMark } from "@/src/brand/Logo";
+import { EXAM_OPTIONS } from "@/src/exam/examCopy";
+import { GlassCard, PressScale, RoundButton, Segmented } from "@/src/glass/Glass";
+import { Icon, IconName } from "@/src/icons/Icon";
+import { Screen } from "@/src/layout/Screen";
+import { Look, usePrefs } from "@/src/prefs/PrefsProvider";
+import { useTheme } from "@/src/theme";
+import { T } from "@/src/type/Text";
+
+const LOOKS: { value: Look; label: string; icon: "system" | "moon" | "sun"; testID: string }[] = [
+  { value: "system", label: "System", icon: "system", testID: "look-system" },
+  { value: "dark", label: "Dark", icon: "moon", testID: "look-dark" },
+  { value: "light", label: "Light", icon: "sun", testID: "look-light" },
+];
+
+export default function Me() {
+  const insets = useSafeAreaInsets();
+  const { width, height } = useWindowDimensions();
+  const router = useRouter();
+  const back = () => (router.canGoBack() ? router.back() : router.replace("/home"));
+  const { colors } = useTheme();
+  const { exam, setExam, look, setLook } = usePrefs();
+  const compact = width < 370 || height < 760;
+  const { account, signOut } = useAccount();
+
+  return (
+    <Screen testID="me-screen" opaque>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 28, paddingHorizontal: compact ? 18 : 20 }}>
+        <View style={styles.backRow}>
+          <RoundButton testID="me-back" accessibilityLabel="Back" icon="chevronLeft" size={40} onPress={back} />
+        </View>
+        <T testID="me-title" variant="display" accessibilityRole="header">Me</T>
+
+        <GlassCard testID="me-profile-card" style={[styles.profile, compact && styles.profileCompact]}>
+          <View style={[styles.avatar, { borderColor: colors.hairline, backgroundColor: colors.surfaceTertiary }]}>
+            <Icon name="me" size={26} color={colors.onSurface} />
+          </View>
+          <View style={styles.profileWords}>
+            <T testID="me-name" variant="section" numberOfLines={1}>{account?.name ?? "Guest"}</T>
+            {account ? <T testID="me-phone" variant="callout" tone="secondary">{account.phone_masked}</T> : null}
+            <T testID="me-exam-line" variant="callout" tone="secondary">{exam ?? "JEE"} aspirant</T>
+          </View>
+        </GlassCard>
+
+        {account ? (
+          <GlassCard testID="me-account-card" style={styles.rows}>
+            <Row testID="me-change-name" icon="me" label="Change name" onPress={() => router.push("/rapid/player/me")} />
+            <Row testID="me-change-pin" icon="lock" label="Change PIN" onPress={() => router.push("/change-pin")} />
+            <Row testID="me-sign-out" icon="logout" label="Sign out" onPress={() => void signOut()} />
+            <Row testID="me-delete-account" icon="trash" label="Delete account" onPress={() => router.push("/delete-account")} last />
+          </GlassCard>
+        ) : (
+          <View style={styles.guestCta}>
+            <PrimaryButton testID="me-sign-in-button" label="Sign in / Create account" onPress={() => router.push("/entry")} />
+            <T testID="me-guest-note" variant="caption" tone="tertiary" style={styles.center}>Everything works as a guest. An account keeps your progress on any phone.</T>
+          </View>
+        )}
+
+        <Section title="Look" hint="System follows your phone.">
+          <Segmented testID="me-look-switch" accessibilityLabel="Look" options={LOOKS} value={look} onChange={setLook} />
+        </Section>
+
+        <Section title="Exam" hint="Home, Rank and Quiz follow it.">
+          <Segmented testID="me-exam-switch" accessibilityLabel="Exam" options={EXAM_OPTIONS} value={exam} onChange={setExam} />
+        </Section>
+
+        <PressScale testID="me-privacy-link" accessibilityRole="link" accessibilityLabel="Privacy policy & account deletion" onPress={() => router.push("/privacy")} style={styles.privacy}>
+          <T variant="callout" tone="secondary">Privacy policy & account deletion</T>
+        </PressScale>
+
+        <View style={styles.footer}>
+          <LogoMark size={20} />
+          <T variant="caption" tone="tertiary">Wit Cards · 1.0.0</T>
+        </View>
+      </ScrollView>
+    </Screen>
+  );
+}
+
+function Row({ testID, icon, label, onPress, last }: { testID: string; icon: IconName; label: string; onPress: () => void; last?: boolean }) {
+  const { colors } = useTheme();
+  return (
+    <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
+      style={[styles.row, !last && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.hairline }]}>
+      <Icon name={icon} size={19} color={colors.iconMuted} />
+      <T variant="label" style={{ flex: 1 }}>{label}</T>
+      <Icon name="chevronRight" size={16} color={colors.iconMuted} />
+    </PressScale>
+  );
+}
+
+function Section({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) {
+  return (
+    <View style={styles.section}>
+      <View style={styles.sectionHead}>
+        <T variant="eyebrow" tone="tertiary">{title.toUpperCase()}</T>
+        <T variant="caption" tone="tertiary" style={styles.hint}>{hint}</T>
+      </View>
+      {children}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  backRow: { marginBottom: 14, alignSelf: "flex-start" },
+  profile: { marginTop: 20, flexDirection: "row", alignItems: "center", gap: 14, padding: 18 },
+  profileCompact: { padding: 16 },
+  rows: { marginTop: 14, paddingHorizontal: 16, paddingVertical: 2 },
+  row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52 },
+  guestCta: { marginTop: 14, gap: 8 },
+  center: { textAlign: "center" },
+  privacy: { marginTop: 18, minHeight: 44, alignItems: "center", justifyContent: "center" },
+  avatar: { width: 52, height: 52, borderRadius: 26, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  profileWords: { flex: 1, gap: 2 },
+  section: { marginTop: 28, gap: 12 },
+  sectionHead: { gap: 4 },
+  hint: { fontFamily: "Geist-400" },
+  footer: { marginTop: 36, flexDirection: "row", alignItems: "center", gap: 8, opacity: 0.9 },
+});

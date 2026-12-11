@@ -1,33 +1,53 @@
 {
-  "summary": "Iteration 11 retested the 3 fixes from iteration 10 and ran a smoke test. All 3 fixes are verified. (1) Backend: gamify.award counters. A new file, test_rf_iter11.py, has 5 tests; together with test_rf_iter10.py, 11 of 11 pass. An all-skip solo run changes none of sessions, duels, wins or rival_games, and 3 all-skip runs give duels=0 with no duelist_10 badge. A solo run with answers adds 1 to sessions only. An AI Rival duel adds 1 to rival_games only. A human invite duel between two TEST users adds 1 to duels for both players and 1 to wins for the winner. (2) Attempt player, tested on a 375x667 viewport. Picking option B on Q4 sent PUT {value:'B', revision:1}. Tapping the 'Guess' chip then sent PUT {value:'B', confidence:0.25, revision:2}, and the status showed 'All saved'. After a reload, GET /api/jl/attempts/{id} returned answers[Q4].confidence=0.25. (3) Rapid hub, using a mocked 409 on /quests/claim. Inline red text (rgb 251,113,133) appeared with testID rf-quest-claim-error, showing the server detail. The real claim then returned 200 {coins:40}. The error cleared, the row shows 'Claimed', and coins went from 1715 to 1755. Smoke tests: a solo Physics sprint (3 answered, then Finish) showed 'Sprint complete! Loot earned' with correct counts. The AI Rival duel ended 'You won!' 3-2, with live lead banners and a reward of +40 XP and +3 coins. On the real user, sessions went 42→43, rival_games went up by 1, and duels stayed at 20. No console errors.",
+  "summary": "Phase 4 (Subject / Chapter / Wit Cards deck / Favourites / offline cache / guest merge) and Phase 3 Revision 2 (no recovery code; Forgot PIN = number + new PIN twice) tested at 390x844 in both light and dark themes, with a quick backend check (5/5 pytest pass). Most flows work. Three defects found: (1) REQ-202 is not met. A chapter that was never opened shows 'Wit Cards jald aa rahe hain' when offline, and its deck is blank, instead of 'Connect once to load this chapter'. (2) Stars a guest adds after signing out are lost at the next sign-in on the same phone. (3) On web the deck does not snap to a card.",
   "backend_issues": {
     "critical": [],
     "minor": [
-      {"endpoint": "data (rf_profiles)", "issue": "The real test user db0c62b8 still has duels=20 although wins=0. These were inflated by all-skip runs before the fix. Old counts were not corrected, and any duelist_10 badge already granted stays."}
+      {"endpoint": "POST /api/account/forgot-pin", "issue": "With recovery codes switched off (owner decision), anyone who knows a number can reset its PIN, with no limit. This matches the owner's choice and is noted only as a security trade-off."}
     ]
   },
   "frontend_issues": {
-    "ui_bugs": [],
-    "integration_issues": [
-      {"flow": "Attempt confidence saved after the answer", "issue": "Minor, comes from the upstream jeelive API. The late confidence is stored on answers[qid].confidence=0.25. However, confidence_observations[qid] was written by the first PUT and still shows probability=None. Calibration analytics that read confidence_observations will not see the late confidence. In the same session the chips also stay visible after saving; they hide only after a reload.", "affected_testIDs": ["player-confidence", "confidence-0.25"]}
+    "ui_bugs": [
+      {"component": "app/chapter/[id].tsx + app/cards/[id].tsx", "issue": "REQ-202 not met. Offline, a chapter that was never opened (for example jee-math-12-integrals, which has 10 cards) shows 'Wit Cards jald aa rahe hain' with Start disabled. /cards/<id> shows only an 'All' chip and an empty deck. Root cause: loadChapterCards returns null on failure and the screens treat null like an empty card list []. The Subject row for the same chapter still says '10 Wit Cards' from the cached counts, so the two screens disagree.", "testID": "chapter-seen, cards-deck", "priority": "HIGH"},
+      {"component": "app/cards/[id].tsx FlatList", "issue": "On web, snapToInterval has no effect: the scroll container's scroll-snap-type is 'none', so a partial swipe leaves the deck stopped between two cards. Native is probably fine. Fix: on web, set scrollSnapType 'x mandatory' on the list and scrollSnapAlign 'start' on each item, or use pagingEnabled.", "testID": "cards-deck", "priority": "MEDIUM"}
     ],
-    "design_issues": [],
+    "integration_issues": [
+      {"flow": "Guest -> sign in -> sign out -> guest stars more -> sign in again (same phone)", "issue": "witcards.guest_id stays the same after sign-out. The server merges once per guest id (guest_merges is unique), so the second sign-in merges nothing. MarksProvider then replaces the local marks with the result of GET /me/witcards, so the new guest star is lost. Reproduced with a chapter star on neet-bio-11-cell-the-unit-of-life for account 6000000102. Fix: make a new guest_id on sign-out, or after sign-in PUT the union of local and account favourites.", "affected_testIDs": ["chapter-star", "witcard-star"]}
+    ],
+    "design_issues": [
+      {"screen": "Subject / Chapter (light theme)", "issues": ["The chevron-right icon on chapter rows is almost invisible (iconMuted on glass).", "The chapter-star on/off state is hard to tell apart in the header (outline only)."]}
+    ],
     "react_native_issues": []
   },
-  "test_report_links": ["/app/backend/tests/test_rf_iter11.py", "/app/backend/tests/test_rf_iter10.py", "/app/test_reports/pytest/pytest_results_iter11.xml"],
+  "passed": [
+    "Subject /subject/physics (JEE): Class 11/12 tabs work, and the chosen tab is remembered after leaving and returning (witcards.tab.physics). Laws of Motion row reads '10 subtopics · 10 Wit Cards'; other rows read 'Soon'.",
+    "/subject/biology (NEET): BOTANY and ZOOLOGY groups; Cell row reads '10 Wit Cards'; Plant Kingdom reads 'Soon'. subject-favourites-button opens /favourites/biology (empty state shown).",
+    "Chapter page: 'Seen 0 / 10'. Subtopic rows show counts (s03..s10) or 'Soon' (s01, s02). chapter-star toggles and the chapter appears in favourites. Start opens the deck.",
+    "Deck: header n / N updates on swipe forward and back. Filter chips sit in one row (all at the same top, 36px high). cards-filter-s03 shows 1 / 1. Card star toggles and the card appears in favourites. Reopening the deck starts at the first unseen card (5 / 10).",
+    "All 40 sample cards across 4 chapters, dark theme: no element overflows its card, document width is 390, and title, formula SVG, diagram, shortcut, insight, trap and NCERT ref all render.",
+    "Offline with the API blocked: a chapter opened before loads its cards from cache, both on the chapter page (Seen 1 / 10) and in the deck.",
+    "Revision 2: create account (6000000269) goes straight back to Me signed in, with no recovery screen. Me shows Change PIN, Sign out and Delete account, and no 'New recovery code'. Forgot PIN with unknown number 6000000299 shows 'No account with this number. Create one instead.' Mismatched PINs show 'PINs don't match'. A valid reset shows 'Your new PIN is set.' and 'Go to sign in', and signing in with the new PIN works.",
+    "Guest merge on first sign-in (6000000102): the guest's star and seen card appear in GET /api/me/witcards and on the favourites page.",
+    "Backend: chapter returns gzip with an ETag and answers 304 to If-None-Match; an unknown chapter returns 404; counts per exam are correct and a bad exam returns 400; favourites PUT and seen POST persist; signed-out PUT returns 401; forgot-pin returns 404, 400 and 200 as expected."
+  ],
+  "test_report_links": ["/app/backend/tests/test_iter11_quick.py", "/app/test_reports/pytest/iter11.xml"],
   "action_items": [
-    "Optional: run a one-off script to recompute rf_profiles.duels from rf_duels (non-bot, finished) for users inflated by all-skip runs, such as db0c62b8 with duels=20.",
-    "Optional: check whether the jeelive API updates confidence_observations when confidence is added in a later PUT. If it does not, consider sending the observation again, or note that calibration uses only the first answer."
+    "Meet REQ-202: in loadChapterCards callers, tell 'fetch failed and no cache' (null) apart from 'zero cards'. Show 'Connect once to load this chapter' on the chapter page and in the deck.",
+    "Fix the lost guest marks after sign-out then sign-in: make a new guest_id on sign-out, or after sign-in PUT /me/favourites and POST /me/seen with the union of local and server marks before replacing local state.",
+    "Web deck snapping: add CSS scroll-snap on web (or pagingEnabled) so the deck always rests on one card.",
+    "Optional: make the row chevrons in light theme and the starred state of chapter-star easier to see."
   ],
   "critical_code_review_comments": [
-    "gamify.py:97-103: the counter branch is now correctly split into solo / bot / human; a solo run never falls through to duels.",
-    "attempt/[id].tsx:194-198: the chip onPress now calls A.edit with the current value and the confidence when an answer exists. Tapping the same chip again (nv undefined) only clears the local state, so a confidence that was already sent cannot be cleared."
+    "data.tsx cached(): null from a failed fetch with no cache gets turned into [] by callers (r?.cards ?? []), so 'offline' looks the same as 'no cards'.",
+    "data.tsx markSeen: pendingSeen is pushed then emptied straight away, so it batches nothing. Harmless, but if POST /me/seen fails while offline, that seen card is never synced.",
+    "cards/[id].tsx startAt is memoised on 'shown' only (eslint-disable). If the marks load after the cards, the deck may open at card 1 instead of the first unseen card. It worked in this test.",
+    "After sign-out, the account's marks stay on the device as guest marks. This may be intended, but note it."
   ],
-  "updated_files": ["/app/backend/tests/test_rf_iter11.py (new)"],
-  "success_rate": {"backend": "100% (11/11)", "frontend": "100% (3 fixes + 2 smoke flows)"},
-  "seed_data_creation": "TEST- profiles, sessions and duels were created and cleaned up. On real user db0c62b8: Q4 of attempt e689d751 answered B with confidence 0.25, q_correct quest claimed (+40), 1 solo Physics sprint (1/30) and 1 AI Rival duel (won 3-2).",
-  "retest_needed": false,
-  "should_main_agent_self_test": false,
-  "context_for_next_testing_agent": "Run pytest with -n0 -p no:randomly. A human duel can be run with two TEST- uids via invite code then /duels/join. On the duel result screen, duel-my-score and duel-opp-score are not rendered; read duel-outcome instead. Network capture of PUT /api/jl/attempts/{id}/answers/{qid} shows the confidence field.",
-  "rca_of_issue": "All 3 iteration-10 bugs are fixed: the gamify counter if/elif/else now nests the played check under the solo branch; the confidence chip now calls A.edit when an answer exists; the quest claim shows inline claimErr text instead of Alert.alert."
+  "updated_files": ["/app/backend/tests/test_iter11_quick.py (new)"],
+  "success_rate": {"backend": "100% (5/5)", "frontend": "~85% (REQ-202 offline message, re-merge after sign-out and web snapping fail)"},
+  "seed_data_creation": "Throwaway account 6000000269 ('Test Revtwo', PIN now 1212) created through the UI and marked is_test:true; not deleted. The favourites of test account 6000000102 were set back to empty. Side effects that could not be undone: seen card 'wc-bio11-cell-01' on 6000000102 and seen card 'wc-phy11-lom-02' on 6000000103, since the API cannot remove seen cards. seed_test was re-run afterwards, so all fixed PINs match the credentials file.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Set localStorage witcards.exam and witcards.look as JSON strings. Account names must be letters and spaces only, since 'TEST_' is rejected. To test offline, route-abort **/api/witcards/** and **/api/content/**. The deck pages with mouse.wheel(370,0) at 390 wide.",
+  "rca_of_issue": "REQ-202: the cached() helper returns null when the fetch fails and nothing is cached, and the chapter and cards screens fall back to an empty card list ([]), so they show the SOON text or a blank deck. Re-merge: merge_guest claims each guest_id once in guest_merges and the client keeps the same guest_id after sign-out, so guest marks added after sign-out are skipped at the next sign-in and then overwritten when MarksProvider loads GET /me/witcards."
 }

@@ -1,0 +1,207 @@
+# Phase 1 journeys
+
+- **JRN-1**
+  - steps: Open the app for the first time (no saved data).
+  - expected: The exam chooser shows two choices, "JEE" and "NEET". No tab bar shows until one is tapped.
+- **JRN-2**
+  - steps: On the chooser, tap "JEE".
+  - expected: Home opens in this order: logo with "Wit Cards", the greeting, four story rings ("Class 11 Formulae", "Class 12 Formulae", "Class 11 Concepts", "Class 12 Concepts"), the Rapid Fire card with "Physics · Chemistry · Maths", and the Rank card with "JEE Main · BITSAT · COMEDK".
+- **JRN-3**
+  - steps: On a fresh start, tap "NEET" on the chooser.
+  - expected: Home shows the Rapid Fire card with "Physics · Chemistry · Biology" and the Rank card with "NEET UG · MCC · State quotas". The same four story rings show.
+- **JRN-4**
+  - steps: Choose JEE, reload the app.
+  - expected: Home opens straight on JEE, with no chooser.
+- **JRN-5**
+  - steps: On Home (JEE), tap the exam switch.
+  - expected: Within 300 ms Home shows the NEET subtitles. Tap again and the JEE subtitles return.
+- **JRN-6**
+  - steps: Break the saved exam value (clear it or set it to garbage), then reload.
+  - expected: The exam chooser shows. No crash, no blank screen.
+- **JRN-7**
+  - steps: With the Look on "System" and the browser/phone set to dark, open Home.
+  - expected: Dark smoked glass theme: dark calm background, translucent glass cards with hairline rims.
+- **JRN-8**
+  - steps: With the Look on "System" and the browser/phone set to light, open Home.
+  - expected: Light pearl glass theme: pale pearl background, white frosted glass cards.
+- **JRN-9**
+  - steps: Me → Look → tap "Light" while the phone is dark. Then tap "Dark". Reload.
+  - expected: "Light" switches every screen to light pearl glass. "Dark" switches back to dark smoked glass. After the reload, "Dark" is still chosen and shown.
+- **JRN-10**
+  - steps: On Home, check the greeting at a morning, an afternoon and an evening phone time.
+  - expected: It reads "Good morning" (before 12:00), "Good afternoon" (12:00–16:59) or "Good evening" (17:00 on), with "Guest" on the second line.
+- **JRN-11**
+  - steps: Tap each of the four story rings.
+  - expected: Each tap shows the note "Stories jald aa rahi hain". Nothing opens, and nothing breaks.
+- **JRN-12**
+  - steps: Tap the Rapid Fire card.
+  - expected: The Quiz tab opens with the title "Rapid Fire" and the note "Jald aa raha hai".
+- **JRN-13**
+  - steps: Tap the Rank card.
+  - expected: The Rank tab opens with the title "Rank" and the note "Jald aa raha hai".
+- **JRN-14**
+  - steps: Use the tab bar: Home → Rank → Quiz → Me → Home.
+  - expected: Exactly four tabs, labelled "Home", "Rank", "Quiz", "Me". Each opens its screen, and the chosen tab is clearly marked on the glass tab bar.
+- **JRN-15**
+  - steps: Open Me.
+  - expected: Shows "Guest", the Look choice with "System", "Dark" and "Light", and the exam choice with "JEE" and "NEET". Changing the exam here and going to Home shows that exam's subtitles.
+- **JRN-16**
+  - steps: Click through every screen in both exams and both themes while watching network requests and page text.
+  - expected: Zero requests to any jeelive host. The word "JEELIVE" appears nowhere.
+- **JRN-17**
+  - steps: Visit `/api/openapi.json`, `/api/health` and `/api/app/home`.
+  - expected: All three answer 200 with JSON. `/api/app/home` lists the four stories.
+- **JRN-18**
+  - steps: Stop the server's answers (block `/api/app/home`), then open Home.
+  - expected: Home still draws fully from its built-in copy. No error screen, no endless spinner.
+- **JRN-19**
+  - steps: Open the chooser, Home, Quiz, Rank and Me at 390×844 and at 340×720, in both themes.
+  - expected: Nothing is cut, overlapping or off-screen. Body text is readable on the glass (contrast at least 4.5:1).
+- **JRN-20**
+  - steps: Turn on the phone's/browser's reduced motion, then open Home.
+  - expected: Story rings and every decorative motion stay still. The screen works fully.
+- **JRN-21**
+  - steps: Look at every icon on Home, the tab bar and Me.
+  - expected: All thin line icons from one family. No cartoon or game-style icons. At most one accent colour per theme.
+- **JRN-22** (human, owner)
+  - steps: The owner opens Home on the preview in both themes (screenshots at 390 and 340 are given too).
+  - expected: The owner passes Home ("pass"). Until then, no other screen's UI goes ahead.
+
+---
+
+## Revision 2 journeys (JEELIVE's placement, owner 10 Dec 2026)
+- **JRN-23**
+  - steps: Fresh start, choose "JEE", look at Home top to bottom.
+  - expected: Header with the logo and "Wit Cards" on the left and the round profile button on the right. Below it: the greeting, the four story rings, the label "Explore", and a 2×2 grid "Physics", "Chemistry", "Mathematics", "Colleges". Each subject tile reads "Class 11 · Class 12". Colleges reads "IIT · NIT · IIIT". There's no exam switch, no Rapid Fire card and no Rank card.
+  - superseded: [JRN-2, JRN-5]
+- **JRN-24**
+  - steps: Fresh start, choose "NEET".
+  - expected: The grid shows "Physics", "Chemistry", "Biology", "Colleges". Colleges reads "AIIMS · MBBS · BDS".
+  - superseded: [JRN-3]
+- **JRN-25**
+  - steps: Look at the bottom bar, then tap each place in turn.
+  - expected: Five places in order: "Home", "Rank", the raised Phoenix "Quiz", "Battles", "Mission". Each opens its screen, and the active place is clearly marked.
+  - superseded: [JRN-14]
+- **JRN-26**
+  - steps: Tap the Phoenix.
+  - expected: The Quiz tab opens with "Rapid Fire" and "Jald aa raha hai".
+  - superseded: [JRN-12]
+- **JRN-27**
+  - steps: View the bar in dark smoked glass, then in light pearl glass.
+  - expected: The Phoenix is light on the dark theme and dark on the light theme. It's a refined line or glass emblem with no fire colours.
+- **JRN-28**
+  - steps: Tap "Rank" in the bar.
+  - expected: The Rank tab opens with "Rank" and "Jald aa raha hai".
+  - superseded: [JRN-13]
+- **JRN-29**
+  - steps: On Home tap "Physics", go back. Do the same with "Chemistry" and "Mathematics", and on NEET with "Biology".
+  - expected: Each opens a page titled with that subject and the note "Jald aa raha hai". Back returns to Home.
+- **JRN-30**
+  - steps: Tap "Colleges", then back.
+  - expected: A page titled "Colleges" with "Jald aa raha hai". Back returns to Home.
+- **JRN-31**
+  - steps: Tap "Battles", then tap "Quiz kholo".
+  - expected: Battles shows "Tumhari sab Rapid Fire battles yahan dikhengi". "Quiz kholo" opens the Quiz tab ("Rapid Fire").
+- **JRN-32**
+  - steps: Tap "Mission".
+  - expected: "Mission" with "Jald aa raha hai".
+- **JRN-33**
+  - steps: On Home tap the round profile button. Change the exam from JEE to NEET, tap back. Then open it again and change Look to "Light".
+  - expected: The Me screen shows "Guest", Look (System / Dark / Light) and Exam (JEE / NEET). Back returns to Home, whose grid now shows "Biology". Light switches every screen, including the bar and the Phoenix.
+  - superseded: [JRN-15]
+- **JRN-34**
+  - steps: Open Home, subject page, Colleges, Rank, Quiz, Battles, Mission and Me at 390×844 and at 340×720, in both themes.
+  - expected: Nothing is cut, overlapping or off-screen. All 5 bar labels are fully visible. Body text contrast is at least 4.5:1.
+- **JRN-35** (human, owner)
+  - steps: The owner opens the revised Home on the preview in both themes.
+  - expected: The owner passes Home. Until then, no other screen's UI goes ahead.
+  - superseded: [JRN-22]
+
+---
+
+## Revision 3 journeys (owner, 10 Dec 2026)
+- **JRN-36**
+  - steps: Look at the Phoenix key in dark and in light at 390 and 340 wide.
+  - expected: A clearly recognisable phoenix bird (raised wings, crested head, curled tail), pearl on dark and graphite on light, filling a raised glass disc. No fire colours.
+  - superseded: [JRN-27]
+- **JRN-37**
+  - steps: Look at the Battles key in both themes.
+  - expected: A thin line warrior riding a horse, in the same style as the other bar icons, recognisable at bar size. The label "Battles" is unchanged.
+- **JRN-38**
+  - steps: On Home (JEE), scroll down past the grid.
+  - expected: Three big glass cards in order: the countdown card, the "Dream college" card and the share card. The bottom bar stays in view, and Home scrolls smoothly.
+- **JRN-39**
+  - steps: Read the countdown card on JEE.
+  - expected: "JEE Main 2027 · Session 1", "20 Jan 2027", the whole days left from today (IST) to 20 Jan 2027, and "Source: NTA notice, 24 Oct 2026".
+- **JRN-40**
+  - steps: Switch the exam to NEET in Me, go back to Home and scroll down.
+  - expected: The countdown card reads "NEET UG 2027" and "Date abhi announce nahi hui". No number of days is shown.
+- **JRN-41**
+  - steps: Set the phone/browser clock to 20 Jan 2027 or later (or serve a past date from the config), open Home on JEE.
+  - expected: The countdown card reads "Exam shuru ho gaya. All the best!" with no negative day count.
+- **JRN-42**
+  - steps: Tap the Dream college card.
+  - expected: It shows "Dream college" and "Apne 5 dream colleges chuno". The tap opens the Colleges page, and back returns to Home.
+- **JRN-43**
+  - steps: Tap "Share" on the share card ("Share it with your friends.").
+  - expected: The share sheet opens with the invite message and link. Where there's no share sheet (e.g. a desktop browser), the message is copied and "Link copied" shows.
+- **JRN-44**
+  - steps: With reduced motion on, scroll Home. Then turn it off and scroll again.
+  - expected: With reduced motion the cards simply appear. Without it they fade and rise in softly once each.
+- **JRN-45**
+  - steps: Open Home (both exams) at 390×844 and 340×720 in both themes and scroll to the end.
+  - expected: Nothing is cut or overlapping on the grid, cards or bar. Body text contrast is at least 4.5:1 on the lucid glass.
+- **JRN-46**
+  - steps: Block `/api/app/home`, open Home and scroll.
+  - expected: The countdown card still shows the built-in JEE date, days and source (or the NEET line). There's no error and no spinner.
+- **JRN-47** (human, owner)
+  - steps: The owner opens the revised Home on the preview and on a phone, in both themes.
+  - expected: The owner passes Home: the Phoenix is clear, Battles has a warrior on a horse, the glass is lucid and Home scrolls beautifully.
+  - superseded: [JRN-35]
+- **JRN-48**
+  - steps: Look at the 2×2 grid in dark and in light.
+  - expected: Each tile has a very faint baby-pink blush in its glass, prettier but barely there. The tiles still read as clear, see-through glass, not pink cards. Nothing else on Home turns pink.
+- **JRN-49**
+  - steps: Look at the 2×2 grid in light pearl glass, then in dark smoked glass.
+  - expected: Light: a very faint baby-pink blush in the tiles' glass. Dark: a very faint blood-red (deep crimson) glow in the tiles' glass. Both are barely there, and the tiles still read as clear glass. Nothing else on Home takes either tint.
+  - superseded: [JRN-48]
+- **JRN-50**
+  - steps: On Home (JEE), scroll down past the grid.
+  - expected: Three big lucid glass cards in order: "Cut off" ("college / branch"), "Rank World" ("marks se rank"), "Target marks" ("college ke liye"). There's no countdown, Dream college or share card. The bottom bar stays in view, and Home scrolls smoothly.
+  - superseded: [JRN-38, JRN-39, JRN-40, JRN-41, JRN-42, JRN-43, JRN-46]
+- **JRN-51**
+  - steps: Switch the exam to NEET in Me, back to Home, scroll down.
+  - expected: The same three cards in the same order. "Cut off" reads "college / course". The other two lines are unchanged.
+- **JRN-52**
+  - steps: Tap "Cut off", go back to Home, tap "Rank World", go back, tap "Target marks".
+  - expected: Each tap opens the Rank tab ("Rank" + "Jald aa raha hai" for now). Nothing breaks, and Home keeps its scroll place on return.
+- **JRN-53**
+  - steps: Block `/api/app/home`, open Home and scroll to the end.
+  - expected: The grid and the three Rank cards all draw from the built-in copy. There's no error and no spinner.
+
+---
+
+## Revision 4 journeys (owner, 10 Dec 2026)
+- **JRN-54**
+  - steps: Look at the bottom bar in dark smoked glass, then in light pearl glass.
+  - expected: Dark: the Phoenix key is a light pearl glass disc with a graphite phoenix, standing out from the dark bar. Light: it's a dark smoked glass disc with a pearl phoenix, standing out from the light bar. It's still the same clear phoenix bird.
+  - superseded: [JRN-36]
+- **JRN-55**
+  - steps: Watch the Phoenix key for a few seconds (or take two screenshots about 1 s apart).
+  - expected: The wings flap slowly and gracefully while the body and tail stay steady. The circle's rim light or ring turns slowly. The motion is smooth, with no jank.
+- **JRN-56**
+  - steps: Turn on reduced motion (or Smooth Mode), then watch the bar and the story row.
+  - expected: The Phoenix wings, its circle and the story boundaries all stay still. Everything still works.
+- **JRN-57**
+  - steps: Look at the four story rings in dark, then in light.
+  - expected: Each ring has an Instagram-style gradient boundary with a thin gap around the glass bubble. Dark runs ice periwinkle → violet → deep crimson; light runs periwinkle → lavender → baby pink → soft peach. It's elegant and in keeping with the glass, not loud. The boundary turns slowly. The labels and "Soon" tags are unchanged, and tapping a ring still shows "Stories jald aa rahi hain".
+- **JRN-58**
+  - steps: Stay on Home for 10 s with motion on, then scroll top → bottom → top.
+  - expected: Smooth throughout, with at most 1 long task idle and at most 3 while scrolling. Nothing at 390×844 or 340×720 is cut or overlapping.
+- **JRN-59** (human, owner)
+  - steps: The owner opens Home in both themes and watches the Phoenix and the stories.
+  - expected: The owner passes Home.
+  - superseded: [JRN-47]
+- **JRN-60**
+  - steps: Read every screen (chooser, Home top to bottom, Rank, Quiz, Battles, Mission, Me, subject and Colleges pages) in dark, then in light.
+  - expected: Dark: titles and labels are royal red, and small lines are a soft rose-pearl. Light: titles and labels are royal blue, and small lines are a softer blue-slate. No black or white text anywhere. Every text has at least 4.5:1 contrast.

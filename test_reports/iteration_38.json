@@ -1,66 +1,42 @@
 {
-  "summary": "Iteration38 testing executed for live PIN auth + mobile entry flows. Public entry/forgot/local validation checks passed at 390/320. Backend read-only auth suite was blocked because secure credential login returned 401 on both canonical and proxy paths; authenticated parity/history/home/session-restoration checks could not be completed.",
+  "summary": "Phase 23 pocket A (Rapid Fire arena in the old app's look) tested end-to-end. BACKEND: test_phase23.py 7/7 pass; new public-URL suite test_phase23_public_api.py 9/9 (Badla 401 for guest/no auth, signed-in {items,max:5}; arena art bg_colosseum/battleground served as real WEBP). The backend sends Cache-Control 'public, max-age=31536000, immutable' locally; the preview ingress rewrites it to no-store (environment only). Full suite: 246 passed, 5 failed only when run alongside the UI tests (phase16 x4 got 401 because test tokens were revoked mid-run; phase15 quick pairing was order-dependent; phase21 champions is a known order-dependent test). All of them pass when run alone. FRONTEND at 390x844 and 340x720, as guest, JEE (Test Asha) and NEET (Test Bharat): the arena loads with the red stage rgb(124,9,19), the same in light and dark look. The daily popup shows and EXIT dismisses it; it does not come back on re-entry. Top strip: profile -> /rapid/player/<pid>, settings sheet (Card sounds/Game sounds; Game sounds writes witcards.sound false/true), gems -> /rapid/vault, coins -> Store tab. Lobby order is correct. Quests -> Trophy Rewards segment. Revision sheet works with Chapters/Topic Sprint, close, and REPLAY -> revision session. Quick Play sheet: select all -> PLAY -> /rapid/duel kind=quick, and a bot was found (Pranav G.). Play Friends: guest gets the students-only door, signed-in goes to the Gang tab. Picture tile -> PLAY PRACTICE RIVAL -> session mode=rival. Solo Sprint -> picker -> /rapid/session; a full 30-card round finished with the results screen. Style chip -> /rapid/daily-styles, Knockout -> /rapid/cup, Vault strip -> /rapid/vault, Champions Cheer -> cheer-squad overlay, friend tap -> quick sheet with CHALLENGE/View profile. Arena bar: all 5 tabs work, HOME -> /home and the normal tab bar comes back. NEET: tile 'PHY CHEM BIO', '45 PCB cards', first scope tab 'PCB', Biology tab exists, no PCM/Maths text. No 'JEELIVE' in UI text or non-comment source. No cut text found by the overflow scan in the arena, top strip or scope sheet at 340. No page errors.",
   "backend_issues": {
-    "critical": [
-      {
-        "endpoint": "POST /auth/phone (canonical) and POST /api/jl/auth/phone (proxy)",
-        "issue": "Secure JEELIVE_TEST_PHONE/PIN credential verification returned 401; per scope, auth-dependent tests were stopped and no credential guessing/retries were performed.",
-        "priority": "CRITICAL"
-      }
-    ],
-    "minor": []
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/rf/badla?exam=XYZ", "issue": "An unknown exam is silently ignored (200, all exams) instead of 422. Harmless for a read-only endpoint."},
+      {"endpoint": "POST /api/account/signin", "issue": "The lock starts on the 5th wrong PIN: 4x401 then 429. So only 4 wrong tries come back as 'wrong PIN', not 5. Confirm this is intended."},
+      {"endpoint": "GET /api/rf/art/arena/{name}.webp", "issue": "Through the preview ingress, Cache-Control is replaced by 'no-store, no-cache'. The backend itself sends max-age=31536000 immutable. Environment only; verify on production."}
+    ]
   },
   "frontend_issues": {
     "ui_bugs": [],
     "integration_issues": [
-      {
-        "flow": "Existing-account positive login -> home -> reload/session restore -> account/history parity",
-        "issue": "Blocked by auth 401 from secure credential verification; browser runtime also did not expose secure env vars for direct credential entry automation.",
-        "affected_testIDs": [
-          "entry-phone-input",
-          "entry-pin-input",
-          "entry-continue-button"
-        ]
-      }
+      {"flow": "Solo Sprint finish while test accounts are signed in elsewhere", "issue": "While the backend pytest suite was running at the same time (it signs Test Asha in many times), the browser's token stopped working mid-round. /complete then returned 404 and the screen showed 'Session not found.' The session exists in Mongo with user_id of Test Asha. Retested with nothing else running: the round finishes correctly. Not a Phase 23 bug, but the message is misleading. When the token expires mid-round, consider showing 'Sign in again' instead of 'Session not found'.", "affected_testIDs": ["rf-session"]}
     ],
-    "design_issues": [],
-    "react_native_issues": []
+    "design_issues": [
+      {"screen": "Arena Home 340x720", "issues": ["The Champions Wall spotlight sub-line '2 crowns · Cup 1 · 8' wraps mid-phrase ('Cup 1 ·' / '8')"]}
+    ],
+    "react_native_issues": [
+      {"component": "SoundSettings switches (rf-settings-game-sound-switch / rf-settings-card-sound-switch)", "issue": "No aria-checked / accessibilityState.checked on the web, so screen readers and tests can't read the on/off state."}
+    ]
   },
-  "test_report_links": [
-    "/app/backend/tests/test_iter38_pin_auth_readonly.py",
-    "/app/test_reports/pytest/iter38_pin_auth_readonly.xml",
-    "/app/test_reports/artifacts_iter38/load_smoke/entry-load.jpeg",
-    "/app/test_reports/artifacts_iter38/ui_public_flows/entry-320.jpeg",
-    "/app/test_reports/artifacts_iter38/ui_route_guard/final_20261026_213303.jpeg"
-  ],
+  "test_report_links": ["/app/backend/tests/test_phase23.py", "/app/backend/tests/test_phase23_public_api.py", "/app/test_reports/pytest/phase23_public.xml", "/app/test_reports/pytest/full_iter38.xml"],
   "action_items": [
-    "Owner/Main agent to validate JEELIVE_TEST_PHONE/PIN mapping in live canonical auth and confirm account is allowed for student PIN login.",
-    "Expose secure creds safely to browser automation runtime (or provide pre-authenticated session) for one in-browser positive login verification.",
-    "After auth unblocks, rerun authenticated checks: /auth/me parity direct-vs-proxy, home reload session restore, account/help/change-pin cancel flow, signout + private route guard + relogin, read-only existing history/result fingerprints.",
-    "Changed auth files now pass project ESLint and TypeScript after main follow-up. Unrelated pre-existing repository-wide lint debt is outside this PIN scope; Rapid Fire files intentionally untouched."
+    "Optional: add accessibilityState={{checked}} to the two sound switches",
+    "Optional: when /sessions/{id}/complete gets a 401 or a user mismatch, show a sign-in message instead of 'Session not found.'",
+    "Optional: give the Champions Wall spotlight line at 340 numberOfLines/no-wrap so 'Cup 1 · 8' stays together",
+    "Note: the testIDs in the review request differ from the code (arena-top-avatar=arena-top-profile, arena-top-gems=arena-top-diamonds, rf-hero-diamond=rf-phoenix, rf-duel-friends=rf-play-friends, rf-scope-sheet-play=rf-scope-play). Update the docs/regression ids"
   ],
   "critical_code_review_comments": [
-    "Auth UI implementation for this scope appears contract-aligned: 4-digit PIN validation, leading-zero retention, signup confirm mismatch handling, forgot-PIN truthful messaging, and testIDs on key auth controls.",
-    "Auth gate/session boundary behavior is correct for unauth access: private route deep-link redirects to entry and verification overlay appears during session check.",
-    "Main follow-up fixed introduced auth lint violations (lazy clock initializer, async session bootstrap effect, escaped text, stable cleanup callback). Project eslint over everychangedauthfile and tsc pass. Repository-wide pre-existing violations in untouched files are not claimed fixed."
+    "quiz.tsx: the daily-popup 'shownOn' is a module-level variable, so it is per JS session only. A reload shows the popup again the same day. Acceptable if intended.",
+    "LobbyTab.tsx is 277 lines with many inline styles. OK under the size limit.",
+    "CORS is allow-origin * with Bearer tokens (no cookies). Acceptable because the auth is token-based, not cookie-based."
   ],
-  "updated_files": [
-    "/app/backend/tests/test_iter38_pin_auth_readonly.py",
-    "/app/test_reports/iteration_38.json"
-  ],
-  "success_rate": {
-    "backend": "0% executed (7/7 skipped intentionally after credential HTTP401 stop condition)",
-    "frontend": "Unauth mobile auth-screen checks passed; authenticated coverage blocked by credential/auth access"
-  },
-  "seed_data_creation": "None. No signup success, no PIN change success, no attempt creation, no Rapid Fire mutation.",
-  "retest_needed": true,
-  "should_main_agent_self_test": false,
-  "context_for_next_testing_agent": "Start with secure credential verification only once per channel. If 401/429 persists, stop auth-dependent tests and report immediately. Reuse /app/backend/tests/test_iter38_pin_auth_readonly.py and junit output path. Browser auth automation cannot currently read secure env vars in this harness; use approved secure injection or pre-auth session.",
-  "rca_of_issue": "Canonical+proxy reject suppliedcredential pairHTTP401; runtimeenv matches savedenvironment, noPINtruncation/numericconversion. No guessing/reset/additionalattempts. Correctworkinglivecredentials needed via securecard. Authscreens/typechecks pass but positive identity/history/sessionrestore remains unverified. Android/iOSrestart/device-cookiepersistence remainspending.",
-  "main_followup": {
-    "lint": "PASS: project eslint all10changedauthfiles and yarn tsc --noEmit",
-    "public_ui": "PASS320px afterchanges:Login/Signup/4digitforms,Forgotguidance dismissTo returns exactlyoneentryscreen,sessionbootstrap noerrors; no credentials sent",
-    "test_safety": "Removed inventedrandomsignup phone from negative test; uses already-suppliedexistingphone+PINmismatch only. Noaccountcreation/PINchangewrites authorized or performed.",
-    "authenticated_status": "Blocked401 awaitingsecurecredentialupdate; no success claim"
-  }
+  "updated_files": ["/app/backend/tests/test_phase23_public_api.py (new)"],
+  "success_rate": {"backend": "100% of Phase 23 tests (16/16); full suite 246/251 when run alongside the UI tests, all failures pass when run alone", "frontend": "~97% (all requested flows pass; minor a11y/design notes only)"},
+  "seed_data_creation": "Throwaway account 6000000299 'Tscheck User' (set is_test:true; locked by the lockout test). Test Asha played several Solo Sprints/rival/quick rounds (XP/coins changed on that test account).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Set localStorage witcards.exam='\"JEE\"' to skip the chooser. Web sign-in: fetch POST /api/account/signin, then localStorage wc_session_token=JSON token. The daily popup appears on the first arena entry per JS session: dismiss with rf-daily-popup-exit. Actual ids: arena-top-profile, arena-top-settings, arena-top-diamonds, arena-top-coins, rf-phoenix, rf-play-friends, rf-duel-ai, rf-start-button, rf-scope-select-all, rf-scope-play (Quick Play) / rf-scope-done (solo/rival), rf-weak-chapter-N, rf-settings-game-sound-switch. Do NOT run the backend suite at the same time as UI sign-in tests (test tokens get revoked -> 401/404). Answering a 30-card sprint needs ~70 s (click rf-option-0 every 500 ms).",
+  "rca_of_issue": "'Session not found' at the end of a sprint: POST /rf/sessions/{id}/complete got 404 because the uid sent with the call no longer matched the session's user. The test account's token had been revoked by backend tests signing in at the same time. The session document was intact (status active, user a:6b1afc29...). Not reproducible when the suite is not running."
 }

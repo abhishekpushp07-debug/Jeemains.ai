@@ -1,39 +1,46 @@
 {
-  "summary": "Retest of the iteration 21 fixes at 360x800 (Expo web, pilot user 9000000001). HIGH-1 fixed: hub -> Challenge friend -> 'Quick match instead' lands on /rapid/duel?mode=random with 'Finding a Physics opponent…'. The exit X returns to the hub (no duel screen left, no GO_BACK errors). 'Invite instead' -> X and 'Play solo instead' -> back also return to the hub. HIGH-2 fixed: a UI PLAY win (3-2) showed 'You won!', +90 XP, +56 coins (3x2 + 50 win bonus), the First Blood badge and the daily quest. The hub record went 0W·5T·5L -> 1W·4T·5L and coins went 2819 -> 2875. In the API, a 30/30 win pays 140 coins (60 + 50 + 30), wins and duels each go up by 1, and GET /duels lists the duel with won=true. Sharpshooter is not awarded after 1 correct + forfeit, but is awarded at 25/30. The waiting screen redesign (arena stage, LIVE 1v1 ARENA badge, You vs '?', VS, spinner, text) is readable at 360 px with no overlap, and the invite code card shows below it. Regression OK: hub layout, chapter sheet (search, subject tabs, Mixed, Jump back in), PLAY auto-seat at 7.5 s, 4 s entry show (card 1 at 12.4 s), Neon Spark shows FREE / Equipped, and no AI/bot/Rival wording in the UI. Backend: 39/39 pass (4 requested suites + new test_rf_iter22_bot_rewards.py). Not fixed: the hub '?' silhouette is still invisible. Its tint is custom_gameLine #26325E on custom_gameCardHi #1A2450, not grey. New concern: seated-opponent wins now pay full rewards, so they can be farmed.",
+  "summary": "Phase 15 live multiplayer tested end to end through the public URL. Backend: tests/test_phase15.py 8/8 pass, and the new tests/test_phase15_public.py 7/7 pass. It covers code duels and their errors, masked cards, in-order answers, duplicates, late answers, forfeit with no diamonds, tie-break, pay once, Battles, Badla, non-friend rematch 403, rooms (accept, start, all accepted auto-start, all declined) and Quick Match scope pairing. UI with two real browser contexts (test-4 + test-5): Quick Match radar, practice rival, VS, FIGHT!, card 1 and leave sheet. Human pairing works and the first cards appear 117 ms apart (Q-83). Live sync strip latency is 69-107 ms over the socket and 0.4-2.1 s with the duel socket blocked (polling). Also tested: opponent-left banner, the result with left-0 and tiebreak lines, the Friends page, the room host START and banner, accept, both landing in the match, place '1st of 3 · 0 correct', guest gating, Battles rows reopening the result, and dark/light layouts at 340x720. Light regression is OK (Solo Sprint, Practice Rival, Home, PIN sign-in). 2 real UI bugs found.",
   "backend_issues": {
     "critical": [],
     "minor": [
-      {"endpoint": "duels.py winner()/reward_for + gamify.award (economy)", "issue": "Side effect of HIGH-2, needs a product decision. The seated opponent is capped at me.score-1, so 1 correct + 29 skips is a guaranteed win paying +52 coins, +70 XP and wins+1, with no daily cap. Verified in the API: 3 correct + 27 skips = win, 56 coins. A student can farm coins and XP, and therefore leaderboard rank and the champion_10 badge, every ~15 s. An all-skip game is a tie but still adds duels+1 and +20 XP, so duelist_10 can be farmed too. Suggest: no win bonus below a minimum score (e.g. 10 correct), a daily cap on seated-opponent win bonuses, or letting the opponent win sometimes. Reference: duels.py:181,202-203,226; gamify.py:76-77,104-105"},
-      {"endpoint": "duels.py tie_break()", "issue": "Still there (known): a 0-score game against the seated opponent returns winner='tie' with tie_break=True, so the result shows 'It's a tie' plus 'decided on total answer time'. Reference: duels.py:190-192"},
-      {"endpoint": "GET /api/rf/duels/{id}", "issue": "Still there (known): players[].bot, vs_bot and the 'bot-' winner uid are exposed."}
+      {"endpoint": "GET /api/rf/inbox, GET /api/rf/challenges/{id}", "issue": "'seats' is 5 for any multi-invite room, so with 2 invites the room and banner show '1/5 joined' when only 3 seats can ever fill. Consider min(5, invites+1)."},
+      {"endpoint": "simulate_bot (duels.py:133)", "issue": "When the human is done or forfeits, the practice rival jumps to all cards at once. Leaving at card 1 shows 'You 0 · Rival 23' about 2 s into the match, which looks fake."},
+      {"endpoint": "POST /api/account/signin", "issue": "The lockout comes on the 5th wrong PIN (401,401,401,401,429), so it is 4 fails then a lock, not 5 then a lock. Check the off-by-one against the requirement."},
+      {"endpoint": "tests/test_phase15.py::test_block_and_remove", "issue": "TEST DATA DEFECT: this test leaves test-5 blocking test-6 and test-4 unfriended from test-6, and never restores them. That contradicts the note that all five are friends. I restored it by update (unblock + re-add); all five are friends again."}
     ]
   },
   "frontend_issues": {
     "ui_bugs": [
-      {"component": "BattleHero Mystery silhouette", "issue": "Not fixed. expo-image tintColor is colors.custom_gameLine (#26325E) on a custom_gameCardHi (#1A2450) circle, about 1.2:1 contrast. In the DOM the av_thunder image loads (feFlood #26325E), but in screenshots the seat is a flat navy circle with '?', with no visible silhouette and no grey tint. Use a lighter tint, e.g. custom_gameMuted #94A3C7 at ~35-50% opacity. Reference: src/components/BattleHero.tsx:28", "testID": "rf-battle-hero", "priority": "LOW"}
+      {"component": "app/rapid/room.tsx", "issue": "Opening /rapid/room?id=… on a cold load or refresh while signed in shows 'Sign in or open the app as a guest first.' (room-error) and never recovers. The useEffect deps are only [id], so the first call goes out before the account token is ready, and the interval keeps reusing the stale `who` closure. In-app navigation works only because the token is already loaded. Fix: wait for who.token/guestId (as useDuel does), add them to the deps or use a whoRef, and clear the error on success.", "testID": "room-error", "priority": "HIGH"},
+      {"component": "app/rapid/duel.tsx (leaver view)", "issue": "After 'Leave match' the leaver lands on duel-wait-finish 'Waiting for {name} to finish…' with a radar. Tapping duel-exit opens the 'Leave the match?' sheet again, and confirming keeps them on the same screen. The leaver is stuck until the opponent finishes (could be many minutes). They should get their result (GOOD FIGHT, 'You left the match.') or go back to the arena right away.", "testID": "duel-wait-finish / duel-exit", "priority": "MEDIUM"}
     ],
     "integration_issues": [],
     "design_issues": [
-      {"screen": "Duel waiting (random/invite)", "issues": ["The 'Entry effect ready' chip from the hub also shows on the waiting stage. Not wrong, but it is extra clutter under 'Finding…'. Optional: hide it with a prop."]}
+      {"screen": "Duel leave sheet", "issues": ["'Leave match' and 'Keep playing' are plain text rows with no button styling (48px tall, so the size is OK), which makes them weak to read as actions."]},
+      {"screen": "Friends (dark)", "issues": ["The Find/Join and 'Create a duel code' buttons use muted rose-on-maroon in dark mode, which is low contrast compared with light mode."]},
+      {"screen": "GlossyCTA", "issues": ["A hidden 'Done' label is in the DOM text of the CTAs ('Challenge 2 friends Done', 'START | Done', 'Rematch | Done'). Screen readers may read it; hide it from accessibility when not shown."]}
     ],
     "react_native_issues": []
   },
-  "test_report_links": ["/app/backend/tests/test_rf_iter22_bot_rewards.py", "/app/backend/tests/test_rf_shop_bot.py", "/app/test_reports/pytest/iter22.xml"],
+  "test_report_links": ["/app/backend/tests/test_phase15_public.py", "/app/backend/tests/test_phase15.py", "/app/test_reports/pytest/phase15_public.xml", "/app/test_reports/pytest/phase15.xml"],
   "action_items": [
-    "Make the hub '?' silhouette visible: BattleHero.tsx:28 still uses tintColor=custom_gameLine (#26325E). Use a lighter grey, e.g. custom_gameMuted with opacity.",
-    "Decide on anti-farming for seated-opponent wins: 1 correct = guaranteed +50 coins / +60 XP / wins+1. Add a minimum score for the win bonus, a daily cap, or occasional opponent wins.",
-    "Optional (still open from iter21): tie_break False on a 0-0 tie, hide the bot flags in view(), forfeit when leaving during the entry show."
+    "Fix room.tsx loading on a direct link or refresh when signed in (stale `who`; wait for the account to be ready).",
+    "Leaver after 'Leave match': show their result or navigate back instead of the 'Waiting for … to finish' screen with no way out.",
+    "Make tests/test_phase15.py::test_block_and_remove restore test-5 ↔ test-6 (unblock + re-add) and test-4 ↔ test-6 at the end.",
+    "Optional: room seats = invites+1; bot pacing after the human finishes or leaves; check the off-by-one in the PIN lockout; Q-85 is 10.3 s / 11.2 s against a 12 s Must, so consider a shorter bot wait (e.g. 4–6 s) to keep a margin on slow networks.",
+    "Optional: duel.tsx treats network status 0 as 503, so going offline shows 'The arena is packed!'."
   ],
   "critical_code_review_comments": [
-    "duels.py:195 docstring still says 'AI Rival: clearly labelled', which no longer matches the product.",
-    "duel.tsx:77-80 mode=ai branch is dead code.",
-    "Invite-instead / Play-solo still use leave() (router.back) + router.push. They work on web now (verified), but chaining back+push is fragile. router.replace would be cleaner."
+    "duels.py answer(): order, duplicate, late and forfeit checks are atomic in find_one_and_update. Good. Masking removes answer/explain/formula/id until finished (verified).",
+    "The 503 'The arena is packed!' path exists (PACKED_AT=40 in-flight, Retry-After 3). The frontend countdown retries 3–5 s. Reviewed only, not triggered.",
+    "useDuel: the WebSocket constructor is wrapped in try/catch and polling every 2.5–3.5 s runs while the socket is not live. Verified the fallback works.",
+    "winner() for bot matches has no time tie-break (equal score = tie), which matches tie_break() returning False for bots."
   ],
-  "updated_files": ["/app/backend/tests/test_rf_iter22_bot_rewards.py (new)", "/app/backend/tests/test_rf_shop_bot.py (bot-win reward assertion updated to coins >= my*2+50)"],
-  "success_rate": {"backend": "100% (39/39)", "frontend": "~95% (all requested flows pass; hub silhouette still invisible)"},
-  "seed_data_creation": "None. TEST- users are created and deleted by the tests. On pilot user 9000000001: 1 PLAY duel played to the result screen (won 3-2, +56 coins), plus a few invite/random duels opened and cancelled.",
-  "retest_needed": false,
+  "updated_files": ["/app/backend/tests/test_phase15_public.py (new)", "/app/tests/ui_two_player.py (placeholder note)"],
+  "success_rate": {"backend": "100% (15/15 tests across both files)", "frontend": "~90% (all journeys pass except deep-linked room load and the stuck leaver screen)"},
+  "seed_data_creation": "Throwaway accounts marked is_test: 'TEST Stranger' on 60000006xx (x2, one from a 409 retry), 'TEST Fresh A' 6000000678 (PIN 4826, now locked for 15 min by the lockout test) and 'TEST Fresh B' 6000000653 (blocked by Fresh A). Several finished duels and cancelled rooms between test-4/5/6. Restored test-5↔test-6 unblock + friendships and test-4↔test-6 friendship, which test_phase15.py had changed.",
+  "retest_needed": true,
   "should_main_agent_self_test": true,
-  "context_for_next_testing_agent": "Login: /entry, click entry-phone-input and keyboard.type the phone (page.fill doesn't register), then wait for the URL to leave /entry before going to /rapid. Store entry tab: /rapid/shop?tab=entry. The profile badges list has an {id, earned} shape. Filter on earned. Run pytest with -n 0 -s to see prints.",
-  "rca_of_issue": "Silhouette: BattleHero.tsx:28 tintColor=colors.custom_gameLine (#26325E) is almost the same as the circle background #1A2450 (custom_gameCardHi), so the tinted image can't be seen."
+  "context_for_next_testing_agent": "Two-player UI: use page.context.browser.new_context() and set localStorage wc_session_token (JSON string), plus witcards.rf.picks.JEE (JSON-encoded JSON string of picks) so Friends challenge and duel-code creation work. Click chooser-jee first. To block only the duel socket, override window.WebSocket for URLs that contain '/rf/duels' (a global throw breaks the app). Swipe rows with a mouse drag, then click Remove/Block by their coordinates. A force-click on hidden actions does not register. The challenge banner polls every 8 s and may show a stale room for up to 8 s.",
+  "rca_of_issue": "Room deep link: room.tsx useEffect([id]) builds `look` with the `who` from the first render (token null before AccountProvider hydrates). The rf() call raises 401 'Sign in…', setError is set and never cleared, and later polls reuse the same stale closure. Repro: sign in, POST /api/rf/challenges, then page.goto('/rapid/room?id=<id>'). Mitigation: gate on ready && (who.token||who.guestId), use a ref for who, and setError('') on success."
 }

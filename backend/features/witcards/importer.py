@@ -1,0 +1,238 @@
+"""Phase 4 Wit Cards: checker + idempotent import (CLI and function), chapter payload, favourites, seen.
+Import:  cd /app/backend && python -m features.witcards.importer /app/content_kit/samples/sample_phase4.json
+"""
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+
+from fastapi import APIRouter, Header
+from fastapi.responses import JSONResponse, Response
+from pydantic import BaseModel
+
+from core.db import get_db
+from features.accounts import merge as merge_registry
+from features.accounts.router import current
+from features.content.service import chapter_index
+
+router = APIRouter(tags=["witcards"])
+TEX = Path("/app/content_kit/tools/tex2svg.mjs")
+SHAPES = {"line", "vector", "circle", "rect", "path", "arc", "angle", "label", "axes", "plot"}
+TONES = {None, "ink", "accent", "muted"}
+LIMITS = {"title": 70, "core": 60, "shortcut": 220, "insight": 220, "trap": 160}  # core in words, others in characters
+REQUIRED = ("id", "exams", "chapter_id", "subtopic_id", "title", "core", "shortcut", "insight", "ncert")
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", s.lower())
+
+
+def check_card(c: dict, idx: dict) -> list[str]:
+    errs = [f"missing {k}" for k in REQUIRED if not c.get(k)]
+    if errs:
+        return errs
+    if not re.fullmatch(r"[a-z0-9-]{4,60}", c["id"]):
+        errs.append("bad id")
+    ch = idx.get(c["chapter_id"])
+    if not ch:
+        return errs + ["unknown chapter_id"]
+    if c["subtopic_id"] not in {t["id"] for t in ch["subtopics"]}:
+        errs.append("unknown subtopic_id")
+    if not set(c["exams"]) <= {"JEE", "NEET"} or ch["exam"] not in c["exams"]:
+        errs.append("exams must include the chapter's exam")
+    if len(c["core"].split()) > LIMITS["core"]:
+        errs.append("core idea over 60 words")
+    for k in ("title", "shortcut", "insight", "trap"):
+        if c.get(k) and len(c[k]) > LIMITS[k]:
+            errs.append(f"{k} too long")
+    if re.search(r"\bPYQ|\d+\s*(times|%)\s*(in|asked)", " ".join(str(c.get(k, "")) for k in ("shortcut", "insight", "trap")), re.I):
+        errs.append("no PYQ counts or statistics")
+    d = c.get("diagram")
+    if d is not None:
+        w, h, items = d.get("w"), d.get("h"), d.get("items")
+        if not (isinstance(w, (int, float)) and isinstance(h, (int, float)) and 40 <= w <= 400 and 40 <= h <= 300 and isinstance(items, list) and 1 <= len(items) <= 40):
+            errs.append("diagram size or item count out of bounds")
+        else:
+            for i, it in enumerate(items):
+                if it.get("t") not in SHAPES or it.get("tone") not in TONES:
+                    errs.append(f"diagram item {i}: shape or tone not allowed")
+                nums = [v for k, v in it.items() if k in ("x", "y", "x1", "y1", "x2", "y2", "cx", "cy")]
+                nums += [p for pt in it.get("pts", []) for p in pt]
+                if any(not isinstance(v, (int, float)) or v < -2 or v > max(w, h) + 2 for v in nums):
+                    errs.append(f"diagram item {i}: outside the plate")
+                if it.get("t") == "label" and len(str(it.get("text", ""))) > 40:
+                    errs.append(f"diagram item {i}: label too long")
+    return errs
+
+
+def tex_to_svg(formulas: dict) -> dict:
+    if not formulas:
+        return {}
+    out = subprocess.run(["node", str(TEX)], input=json.dumps(formulas), capture_output=True, text=True, timeout=120)
+    return json.loads(out.stdout or "{}")
+
+
+_NUM = re.compile(r"-?\d+\.\d{2,}")
+
+
+def shrink_svg(svg: str) -> tuple[str, dict]:
+    """Q-31: lift MathJax glyph <defs> into a glyph table (shared per chapter), drop ids/metadata, round to 1 decimal.
+    Returns (svg without defs, {glyph_id: path d})."""
+    glyphs = {m.group(1): m.group(2) for m in re.finditer(r'<path id="MJX-\d+-(TEX-[^"]+)" d="([^"]*)"', svg)}
+    svg = re.sub(r"<defs>.*?</defs>", "", svg, flags=re.S)
+    svg = re.sub(r'xlink:href="#MJX-\d+-', 'href="#', svg)
+    svg = re.sub(r'\s(?:data-[\w-]+|xmlns:xlink|role|focusable|style)="[^"]*"', "", svg)
+    svg = re.sub(r'\s(?:stroke-width="0"|stroke="currentColor")', "", svg)
+    svg = _NUM.sub(lambda m: f"{float(m.group()):.1f}".rstrip("0").rstrip("."), svg)
+    return svg, {k: _NUM.sub(lambda m: f"{float(m.group()):.1f}", d) for k, d in glyphs.items()}
+
+
+def import_cards(db_sync, cards: list[dict]) -> dict:
+    """Validates every card; imports the good ones by id (idempotent); returns each failure with id and reason."""
+    idx = chapter_index()
+    failures, good = [], []
+    seen_ids, seen_titles = set(), set()
+    existing = {(d["chapter_id"], _norm(d["title"])): d["id"] for d in db_sync["witcards"].find({}, {"id": 1, "chapter_id": 1, "title": 1})}
+    for c in cards:
+        cid = c.get("id") or "(no id)"
+        errs = check_card(c, idx)
+        key = (c.get("chapter_id"), _norm(c.get("title", "")))
+        if cid in seen_ids or key in seen_titles:
+            errs.append("duplicate within the file")
+        if existing.get(key) not in (None, cid):
+            errs.append(f"duplicate of existing card {existing[key]}")
+        seen_ids.add(cid)
+        seen_titles.add(key)
+        (failures.append({"id": cid, "reasons": errs}) if errs else good.append(c))
+    svgs = tex_to_svg({c["id"]: c["formula"] for c in good if c.get("formula")})
+    added = updated = 0
+    ok = []
+    for c in good:
+        f = svgs.get(c["id"]) if c.get("formula") else None
+        if f and f.get("error"):
+            failures.append({"id": c["id"], "reasons": [f"LaTeX does not compile: {f['error']}"]})
+            continue
+        wx = float((re.search(r'width="([\d.]+)ex"', f["svg"]) or [0, 0])[1]) if f else 0
+        if wx > 64:  # beyond this the formula would shrink below a readable size on a phone card
+            failures.append({"id": c["id"], "reasons": [f"formula too wide ({wx:.0f}ex > 64ex): split it or shorten it"]})
+            continue
+        svg, glyphs = shrink_svg(f["svg"]) if f else (None, {})
+        doc = {**c, "format": "witcard.v1", "formula_svg": svg, "glyphs": glyphs,
+               "links": [c["chapter_id"]] + (["neet-" + c["chapter_id"][4:]] if c["chapter_id"].startswith("jee-") and "NEET" in c["exams"] else [])}
+        doc["hash"] = hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()[:16]
+        r = db_sync["witcards"].update_one({"id": c["id"]}, {"$set": doc, "$setOnInsert": {"created_at": datetime.now(timezone.utc)}}, upsert=True)
+        added += 1 if r.upserted_id else 0
+        updated += 1 if (r.modified_count and not r.upserted_id) else 0
+        ok.append(c["id"])
+    return {"checked": len(cards), "imported": len(ok), "added": added, "updated": updated, "failures": failures}
+
+
+# ---------- API ----------
+_cache: dict = {}
+
+
+async def _chapter_payload(chapter_id: str):
+    db = get_db()
+    docs = await db["witcards"].find({"links": chapter_id}, {"_id": 0, "created_at": 0, "links": 0, "formula": 0, "format": 0}).to_list(None)
+    order = {t["id"].rsplit("-", 1)[1]: i for i, t in enumerate(chapter_index()[chapter_id]["subtopics"])}
+    docs.sort(key=lambda d: (order.get(d["subtopic_id"].rsplit("-", 1)[1], 99), d["id"]))
+    glyphs: dict = {}
+    for d in docs:
+        d["subtopic_key"] = d["subtopic_id"].rsplit("-", 1)[1]
+        glyphs.update(d.pop("glyphs", None) or {})
+    sig = hashlib.sha256("".join(d["hash"] for d in docs).encode()).hexdigest()[:24]
+    if _cache.get(chapter_id, (None,))[0] != sig:
+        body = chapter_body(chapter_id, docs, glyphs)
+        _cache[chapter_id] = (sig, body, f'W/"{sig}"')
+    return _cache[chapter_id]
+
+
+def chapter_body(chapter_id: str, docs: list, glyphs: dict) -> bytes:
+    return json.dumps({"chapter_id": chapter_id, "cards": docs, "glyphs": glyphs}, ensure_ascii=False, separators=(",", ":")).encode()
+
+
+@router.get("/witcards/chapter/{chapter_id}")
+async def chapter_cards(chapter_id: str, if_none_match: Optional[str] = Header(None)):
+    if chapter_id not in chapter_index():
+        return JSONResponse(status_code=404, content={"detail": "chapter not found"})
+    _, body, etag = await _chapter_payload(chapter_id)
+    headers = {"ETag": etag, "Cache-Control": "public, max-age=120"}
+    if if_none_match == etag:
+        return Response(status_code=304, headers=headers)
+    return Response(content=body, media_type="application/json", headers=headers)
+
+
+@router.get("/witcards/counts")
+async def counts(exam: str = ""):
+    if exam not in ("JEE", "NEET"):
+        return JSONResponse(status_code=400, content={"detail": "exam must be JEE or NEET"})
+    rows = await get_db()["witcards"].aggregate([{"$unwind": "$links"}, {"$match": {"links": {"$regex": f"^{exam.lower()}-"}}},
+                                                  {"$group": {"_id": "$links", "n": {"$sum": 1}}}]).to_list(None)
+    return {r["_id"]: r["n"] for r in rows}
+
+
+class Marks(BaseModel):
+    cards: list[str] = []
+    chapters: list[str] = []
+
+
+class SeenIn(BaseModel):
+    ids: list[str]
+
+
+@router.get("/me/witcards")
+async def my_marks(authorization: Optional[str] = Header(None)):
+    db = get_db()
+    acc, _ = await current(db, authorization)
+    if not acc:
+        return JSONResponse(status_code=401, content={"detail": "Session ended"})
+    doc = await db["witcard_marks"].find_one({"account_id": acc["_id"]}) or {}
+    return {"fav_cards": doc.get("fav_cards", []), "fav_chapters": doc.get("fav_chapters", []), "seen": doc.get("seen", [])}
+
+
+@router.put("/me/favourites")
+async def set_favourites(body: Marks, authorization: Optional[str] = Header(None)):
+    db = get_db()
+    acc, _ = await current(db, authorization)
+    if not acc:
+        return JSONResponse(status_code=401, content={"detail": "Session ended"})
+    await db["witcard_marks"].update_one({"account_id": acc["_id"]}, {"$set": {"fav_cards": body.cards[:5000], "fav_chapters": body.chapters[:1000]}}, upsert=True)
+    return {"ok": True}
+
+
+@router.post("/me/seen")
+async def add_seen(body: SeenIn, authorization: Optional[str] = Header(None)):
+    db = get_db()
+    acc, _ = await current(db, authorization)
+    if not acc:
+        return JSONResponse(status_code=401, content={"detail": "Session ended"})
+    await db["witcard_marks"].update_one({"account_id": acc["_id"]}, {"$addToSet": {"seen": {"$each": body.ids[:500]}}}, upsert=True)
+    return {"ok": True}
+
+
+async def merge_marks(db, account: dict, guest_id: str, payload: dict) -> dict:
+    """Merge registry plug-in (REQ-194): the guest's favourites and seen cards join the account's, once."""
+    fc, fch, seen = (list(payload.get(k) or [])[:5000] for k in ("fav_cards", "fav_chapters", "seen"))
+    await db["witcard_marks"].update_one({"account_id": account["_id"]}, {"$addToSet": {"fav_cards": {"$each": fc}, "fav_chapters": {"$each": fch}, "seen": {"$each": seen}}}, upsert=True)
+    return {"fav_cards": len(fc), "fav_chapters": len(fch), "seen": len(seen)}
+
+
+merge_registry.register("witcards", merge_marks)
+
+
+if __name__ == "__main__":
+    from pymongo import MongoClient
+
+    from core.config import DB_NAME, MONGO_URL
+    sdb = MongoClient(MONGO_URL)[DB_NAME]
+    sdb["witcards"].create_index("id", unique=True)
+    sdb["witcards"].create_index("links")
+    sdb["witcard_marks"].create_index("account_id", unique=True)
+    data = json.loads(Path(sys.argv[1]).read_text())
+    if data.get("format") != "witcard.v1":
+        sys.exit("file format must be witcard.v1")
+    print(json.dumps(import_cards(sdb, data["cards"]), indent=1))

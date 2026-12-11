@@ -1,17 +1,17 @@
 import React, { useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { rf } from "@/src/api/client";
-import { useAuth } from "@/src/auth";
-import { invalidate } from "@/src/useCached";
-import { T } from "@/src/components/ui";
-import { arena } from "@/src/theme";
-import { EMBLEM_IDS, Emblem } from "@/src/rapid/Art";
-import { RaisedButton, SectionTitle, Segment, arenaInput } from "@/src/rapid/arena";
-import { Jelly } from "@/src/rapid/juice";
-import { Check, InnerScreen, Note, PersonRow } from "@/src/rapid/parts";
-import { ErrorBox, withRapid } from "@/src/rapid/ui";
-import { go, seenText, useFriends } from "@/src/rapid/social";
+import { rf } from "@/src/jl/api/client";
+import { useAuth } from "@/src/jl/auth";
+import { invalidate } from "@/src/jl/useCached";
+import { T } from "@/src/jl/components/ui";
+import { arena } from "@/src/jl/theme";
+import { EMBLEM_IDS, Emblem } from "@/src/jl/rapid/Art";
+import { RaisedButton, SectionTitle, Segment, arenaInput } from "@/src/jl/rapid/arena";
+import { Jelly } from "@/src/jl/rapid/juice";
+import { Check, InnerScreen, Note, PersonRow } from "@/src/jl/rapid/parts";
+import { ErrorBox, withRapid } from "@/src/jl/rapid/ui";
+import { go, seenText, useFriends } from "@/src/jl/rapid/social";
 
 /** Start a gang (name, emblem, friends), or change the name and emblem of one you lead (`gid` given). */
 function GangForm() {

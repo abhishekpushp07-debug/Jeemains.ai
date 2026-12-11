@@ -1,39 +1,41 @@
 {
-  "summary": "Final owner-download verification: 10/10 passed. The initial 9/10 result was an over-strict cache-header assertion: ingress returns no-store, no-cache, must-revalidate, which still forbids storage in private and shared caches. The test now requires no-store semantics and rejects public/max-age caching. No application authorization or caching protection was weakened.",
+  "summary": "Phase 19 All India Rapid. Backend: tests/test_phase19.py 4/4 passed (179 s, QA clock switched off afterwards and checked: on=false). New real-day spot test tests/test_phase19_spot_t1.py 4/4 passed using t19 guests: start twice gives the same card, the card has no answer/explain/id, an answer before show_in_ms is ignored, i+3 gets 409 'Answer the card on screen first.', a replay is safe, /misses before finishing gets 404 'Finish this All India Rapid round first.', finishing early marks the rest skipped (43 sealed), restarting returns done, and the real board has no t19 rows (DB check: 0). Today's decks for JEE and NEET: 45 unique cards, 15 per subject from 15 chapters each, interleaved, no diagram or retired cards, 45 unique prompts. UI tested at 390x844 dark and 340x720 light as fresh t19 guests: the popup shows once per session and both EXIT and the backdrop close it; the All India card (LIVE · N, ticking HH:MM:SS, Play for #1 in India, PLAY NOW) works; the styles screen has 5 looks with USE THIS STYLE / IN USE ✓, the choice is saved and the arena card changes; the intro, 3-2-1, 'Card 1 of 45 · 0 right', clock and 45 segments, pick → reveal + explanation → next card by itself, Skip, the leave sheet (3 actions) and resume all work. Finish shows the result and the board. Share shows a 4:5 card (0.800) 'WIT CARDS · ALL INDIA RAPID FIRE' with 'Message only'. Misfires shows the summary, subject chips in one row, You chose/Correct/explanation and the sealed note. Knockout Cup tile and Cup Night banner are present, Home has no daily code, and JEELIVE appears nowhere. One real timing bug was found: the next card appears late.",
   "backend_issues": {
     "critical": [],
-    "minor": []
+    "minor": [
+      {"endpoint": "deal() / tests/test_phase19.py", "issue": "QA decks for 2020 days were dealt after today's real deck, so 4 JEE and 5 NEET cards of today's deck also appear in 2020 test decks. This does not affect production, but each test run permanently takes about 45 cards per QA day out of all future real decks (15 JEE and 10 NEET decks from 2020 exist so far)."},
+      {"endpoint": "daily.py is_test()", "issue": "The _tests cache grows without limit, one entry per uid."}
+    ]
   },
   "frontend_issues": {
-    "ui_bugs": [],
+    "ui_bugs": [
+      {"component": "app/rapid/daily.tsx send()/show()", "issue": "The reveal delay happens twice. The server serves the next card at answer + REVEAL. The client waits show_in_ms with setTimeout, then show() adds show_in_ms again to shownAt. So the card appears about REVEAL seconds (1.0/2.4/0.3 s) after the server's clock has started. Measured: the next card appeared 5.0 s after a wrong answer, and a Skip tapped right when the card appeared was recorded as 2584 ms. Board times are inflated, the real time to answer shrinks to about 20.1 s, and the client clock runs behind the server. Fix: in the setTimeout callback call show({...r, show_in_ms: 0}).", "testID": "daily-card-clock", "priority": "HIGH"},
+      {"component": "daily.tsx countdown", "issue": "The first 3-2-1 briefly shows '4' because the 'now' state can be up to 200 ms stale. Clamp it to 3.", "testID": "daily-countdown-n", "priority": "LOW"}
+    ],
     "integration_issues": [],
-    "design_issues": [],
+    "design_issues": [
+      {"screen": "Arena All India card", "issues": ["The 'Change style' link is 84x36 (minHeight 36 < 44)."]},
+      {"screen": "Daily result tabs", "issues": ["The label 'Misfires · N' counts sealed cards: it reads 'Misfires · 45' while the list shows 4 cards, or 'Nothing to show here' when all are sealed."]}
+    ],
     "react_native_issues": []
   },
-  "test_report_links": [
-    "/app/backend/tests/test_owner_download_iter31.py",
-    "/app/test_reports/pytest/iter31_owner.xml",
-    "/app/test_reports/pytest/iter31_owner_final.xml"
-  ],
+  "test_report_links": ["/app/backend/tests/test_phase19.py", "/app/backend/tests/test_phase19_spot_t1.py", "/app/test_reports/pytest/phase19.xml", "/app/test_reports/pytest/phase19_spot.xml"],
   "action_items": [
-    "Issue the owner-requested 24h download URL only after tests; present it to the owner, never store the bearer URL in source, test reports or memory files.",
-    "Keep the download link private; possession grants download until expiry/revocation. Upstream infrastructure logging is not controlled by the app."
+    "HIGH: Fix the double reveal delay in app/rapid/daily.tsx (the send() timer and show() both add show_in_ms).",
+    "LOW: Clamp the countdown so it never shows 4.",
+    "LOW: Make the 'Change style' link at least 44 px tall.",
+    "LOW: Make the Misfires tab count only the misses that can be seen.",
+    "LOW: Keep QA-day decks out of the real 'used' pool, and trim the _tests cache."
   ],
   "critical_code_review_comments": [
-    "owner_downloads.py correctly sets private headers and validates token/type/hash/expiry/revocation; observed cache header mismatch likely occurs after app response generation.",
-    "Access-log redaction filter is active in uvicorn access logs for both valid and invalid owner-download requests."
+    "Server rules are solid: masking, the 409 for out-of-order answers, the early-answer guard, idempotent move(), a unique play per day, settle only once, the test board kept apart, and the QA clock off by default.",
+    "The card on screen at Finish is stored as skipped with ms 0, so it is sealed even though the player saw it.",
+    "The auth playbook is not in Phase 19's scope and was not retested."
   ],
-  "updated_files": [
-    "/app/backend/tests/test_owner_download_iter31.py",
-    "/app/test_reports/iteration_31.json"
-  ],
-  "success_rate": {
-    "backend": "100% (10/10 after correcting the strict cache-header assertion)",
-    "frontend": "N/A (backend-only scope)"
-  },
-  "seed_data_creation": "Created only ephemeral TEST_iter31 owner grant documents; cleanup fixture removes test grant ids. No student records modified.",
-  "retest_needed": false,
+  "updated_files": ["/app/backend/tests/test_phase19_spot_t1.py (new)"],
+  "success_rate": {"backend": "100% (8/8)", "frontend": "~92% (1 HIGH timing bug)"},
+  "seed_data_creation": "t19 guests only, all on the test board. QA clock left off.",
+  "retest_needed": true,
   "should_main_agent_self_test": true,
-  "context_for_next_testing_agent": "Use configured frontend/backend env. Never print bearer URLs in reports. Test now correctly requires no-store and forbids public/max-age directives instead of exact byte-for-byte Cache-Control spelling.",
-  "rca_of_issue": "False-positive header contract test: app sends private, no-store while ingress normalizes to no-store, no-cache, must-revalidate. no-store prohibits private AND shared cache storage, so the missing redundant private directive is not a caching exposure. Corrected assertion and reran foreground suite: 10 passed in8.83s."
+  "context_for_next_testing_agent": "Use t19* guest ids (localStorage witcards.guest_id as a JSON string). To check the timing fix, tap Skip right after the next card appears and read rf_daily_plays.rows[k].ms; it should be under about 500 ms. Always run python -m features.daily.qa_clock off after QA clock use."
 }

@@ -1,53 +1,36 @@
 {
-  "summary": "Tested Offline Maths and Multi-Server Duels. Offline maths: the real tex()/html() from AiSolution.tsx was run in node with the bundled katex 0.19.1 over all 142 live AI solutions of attempt 8501cf9c. Results: 142/142 rendered, 0 throws, 131 contain katex spans (4771 in total; the other 11 have no delimited maths), 0 http(s) URLs in the HTML, KATEX_CSS has 20 @font-face rules all using woff2 data: URIs and no external url(). $..$, $$..$$, \\(..\\) and \\[..\\] all render. The one katex-error span (q 049a1ade) comes from NUL (\\u0000) characters in the upstream data ('2\\!-\\u00003\\!-...'), not from \\! parsing; that body renders fine in strict mode once the NULs are removed. throwOnError:false keeps it from crashing. Web regression: login 9000000001, then /result/8501cf9c, then the Solutions tab shows the AI block (ai-solution-1) as plain-text maths with no $ or \\, no katex/CDN network requests, no console errors. Multi-server: started a 2nd uvicorn on :8002. Cross-server push, measured from the HTTP response to arrival on the other server's socket: join B→A 0.6 ms, answer A→B 0.9-1.3 ms, answer B→A 0.9-1.0 ms (3.5-5.5 ms from request start), forfeit B→A 1.1 ms. All far under 200 ms. The finished state matched on both sockets (same winner, rewards set, key revealed), and GET from the other server agreed. No errors in backend.err.log or the 8002 log, and the 8002 process was killed. Regression: test_rf_duels.py, test_rf_shop_bot.py and test_rf_duels_ws.py, 22/22 pass on the external URL (includes AI Rival over WSS). Found 1 real robustness bug: if rf_events is first created by notify()'s insert, it is not capped and the bus dies silently.",
-  "backend_issues": {
-    "critical": [
-      {"endpoint": "duels.py shared bus (tail/notify)", "issue": "Confirmed on a temp DB: on a fresh DB (e.g. production), if notify() runs before any WebSocket has started tail(), for example a join/answer/bot/forfeit while the client is on polling fallback, insert_one auto-creates rf_events as a normal, uncapped collection. tail() then sees the name exists and skips create_collection. The TAILABLE_AWAIT cursor fails with 'tailable cursor requested on non capped collection'. The except block sleeps 1 s and retries forever, and nothing is logged. Cross-server push silently falls back to the 1-2 s ticker, and rf_events grows without limit.", "priority": "HIGH"}
-    ],
-    "minor": [
-      {"endpoint": "duels.py tail()", "issue": "The cursor filter {_id: {$gt: last._id}} applies to every tailed document, not just the start position. ObjectIds from other processes made in the same second as `last` but with a lower random/process part are silently skipped at each cursor (re)open. Use a ts-based start or skip by natural order instead."},
-      {"endpoint": "duels.py notify()", "issue": "asyncio.ensure_future(insert_one) has no error handling. A Mongo hiccup gives 'Task exception was never retrieved' and silently drops the cross-server event."},
-      {"endpoint": "duels.py tail()", "issue": "The broad except sleeps without logging, so a dead bus is invisible in logs. Add logger.warning."},
-      {"endpoint": "upstream data /attempts/8501cf9c.../ai-solutions", "issue": "q 049a1ade step 1 has NUL chars ('2\\!-\\u00003\\!-\\u00001\\!-\\u00006'). On native, KaTeX shows it as a red katex-error source span. Stripping \\u0000 in tex() before rendering makes it typeset correctly."}
-    ]
-  },
+  "summary": "Mobile-only pass on the Phase 13 glass interaction kit and its retrofit, run on the Expo web preview at 390x844 and 340x720 in light and dark themes, plus a Reduce Motion check. Everything in the request worked except one design bug: the Battles swipe action pills were 40 px tall on an 84 px row. I fixed that with a one-line change (flex:1 on the action style) and checked it again.",
+  "backend_issues": {"critical": [], "minor": []},
   "frontend_issues": {
-    "ui_bugs": [],
+    "ui_bugs": [
+      {"component": "SwipeRow actions (Battles)", "issue": "Review and Repeat pills were drawn 40 px tall on an 84 px row. Cause: PressScale applies its style to the inner Animated.View, so alignItems:stretch only stretched the outer Pressable. FIXED: added flex:1 to styles.action in src/kit/SwipeRow.tsx. Checked again: the pills are now 84 px.", "testID": "battle-row-0-review / battle-row-0-repeat", "priority": "MEDIUM (fixed)"}
+    ],
     "integration_issues": [],
-    "design_issues": [],
+    "design_issues": [
+      {"screen": "/cards/<chapter> loading", "issues": ["cards-loading-skeleton bones run edge to edge (x 0 to 340), with no 16 px side padding. The header and chips above them are padded."]},
+      {"screen": "PIN boxes (entry/forgot/change)", "issues": ["Boxes have maxWidth 64, so at 390 width the row is left-aligned and leaves about 58 px empty on the right. Minor visual imbalance; could be centred or the cap raised."]},
+      {"screen": "Exit sheet morph (light)", "issues": ["While the morph runs, the emerald '✓ Done' sits on the sapphire CTA fill and is fairly low contrast for about 300 ms. Minor."]}
+    ],
     "react_native_issues": [
-      {"component": "expo-router/unstable-native-tabs", "issue": "Metro warns that `expo-router/unstable-native-tabs` is deprecated; use `expo-router/native-tabs`. Reference: /var/log/supervisor/expo.out.log (tabs layout under /app/frontend/app/(tabs))"},
-      {"component": "AiSolution web bundle", "issue": "katex (~270 KB) and KATEX_CSS (369 KB string) are imported at module level, so they also ship in the web bundle where only the plainMath fallback is used. Consider a Platform-specific file (AiSolution.native.tsx / .web.tsx). Reference: /app/frontend/src/components/AiSolution.tsx:4-5"}
+      {"component": "StepTrack / PlanPicker a11y", "issue": "On web, rf-step-track has no aria-valuenow and scope-count-N has no aria-selected (accessibilityValue/selected are not mapped for these roles). Minor a11y issue; visuals are fine."}
     ]
   },
-  "test_report_links": [
-    "/app/backend/tests/test_rf_duels_multiserver.py",
-    "/app/backend/tests/katex_offline_check.js",
-    "/app/backend/tests/fetch_ai_items.py",
-    "/app/test_reports/pytest/iter15_multiserver.xml",
-    "/app/test_reports/pytest/iter15_regression.xml"
-  ],
+  "test_report_links": [".screenshots/i15_entry_light.jpg", ".screenshots/i15_signup_dark340.jpg", ".screenshots/i15_change_dark340.jpg", ".screenshots/i15_forgot_light340.jpg", ".screenshots/i15_scope_light.jpg", ".screenshots/i15_scope_dark340.jpg", ".screenshots/i15_session_light.jpg", ".screenshots/i15_session_dark340.jpg", ".screenshots/i15_exit_done.jpg", ".screenshots/i15_offline_toast.jpg", ".screenshots/i15_result_dark.jpg", ".screenshots/i15_battles_swipe_light.jpg", ".screenshots/i15_battles_dark340.jpg", ".screenshots/i15_battles_fix_dark.jpg", ".screenshots/i15_breath.jpg", ".screenshots/i15_home_light.jpg", ".screenshots/i15_home_dark340.jpg", ".screenshots/i15_home_toast.jpg", ".screenshots/i15_skeleton.jpg", ".screenshots/i15_chapter_star.jpg"],
   "action_items": [
-    "HIGH: Create rf_events as capped at app startup (server.py startup, before any notify can run), not lazily in tail(). If it exists but options().capped is false, run convertToCapped (or drop and recreate). Log failures in tail().",
-    "Minor: in tail(), don't keep the `_id > last._id` filter for the cursor's lifetime; start from a ts field or natural order so events from other processes in the same second aren't skipped.",
-    "Minor: wrap the notify() insert in a task with exception logging.",
-    "Minor: strip \\u0000 (and other control chars) in tex()/plainMath before KaTeX rendering.",
-    "Optional: split AiSolution into .native/.web so katex and the 369 KB CSS aren't in the web bundle; migrate unstable-native-tabs to expo-router/native-tabs."
+    "Pad the /cards loading skeleton to 16 px on each side, like the header and chips.",
+    "Optional: centre the PIN boxes or raise their maxWidth so the row fills the width.",
+    "Optional: map StepTrack progress (aria-valuenow) and PlanPicker selection (aria-selected) for web a11y."
   ],
   "critical_code_review_comments": [
-    "Behaviour note, not a bug: in PvP, forfeit only marks the leaver done; the duel stays 'ready' until the other player finishes or ends_at passes. The forfeiter can never win. Verified cross-server.",
-    "Every process receives every rf_events doc and filters in Python (did in sockets). That's fine now, but at lakhs of concurrent duels each server handles the global event rate. A change-stream with $match or sharding by did may be needed later.",
-    "html() escapes non-maths text and KaTeX runs with trust:false, so there are no injection concerns. The native WebView can't be exercised on web; only the HTML generation was verified."
+    "SwipeRow: the actions sit behind the row with opacity 0 and are covered while closed, so they cannot be tapped by accident. Tapping the visible part of an open row closes it and does not navigate (checked).",
+    "PressScale puts its style on the inner view. Any caller that relies on stretch/flex from its parent needs flex:1 in its style (this caused the SwipeRow bug).",
+    "Home source files (app/(tabs)/home.tsx, src/home/*) were last modified before the kit work. Home only picks up the new toast (Note.tsx), which is an overlay. Home rendered the same as before at 390 light and 340 dark."
   ],
-  "updated_files": [
-    "/app/backend/tests/test_rf_duels_multiserver.py (new)",
-    "/app/backend/tests/katex_offline_check.js (new)",
-    "/app/backend/tests/fetch_ai_items.py (new)"
-  ],
-  "success_rate": {"backend": "100% (26/26 tests; 1 HIGH robustness bug found by code review + repro)", "frontend": "100% (web regression)"},
-  "seed_data_creation": "TEST-ms-* duel players and TEST-ws-* uids created by tests in rf_duels/rf_profiles; no live jeelive attempts submitted",
-  "retest_needed": true,
+  "updated_files": ["/app/frontend/src/kit/SwipeRow.tsx"],
+  "success_rate": {"backend": "skipped (mobile only)", "frontend": "95% (1 design bug found and fixed; 3 minor design/a11y notes)"},
+  "seed_data_creation": "Throwaway account 6000000531 (name 'Test Kit', PIN 4826, now is_test:true). Its PIN was changed to 5937, then put back to 4826 through Forgot PIN. Guest sprints were created by test guests. The fixed accounts were only signed in to; test-1's hash still starts with $2b$.",
+  "retest_needed": false,
   "should_main_agent_self_test": true,
-  "context_for_next_testing_agent": "Multi-server test: start `cd /app/backend && nohup uvicorn server:app --host 127.0.0.1 --port 8002 &`, then `RF_NODE_A=http://127.0.0.1:8001 RF_NODE_B=http://127.0.0.1:8002 python -m pytest test_rf_duels_multiserver.py -s -p no:xdist -o addopts=''`, then kill 8002. KaTeX check: `python fetch_ai_items.py && node katex_offline_check.js` (needs EXPO_PUBLIC_BACKEND_URL exported). To verify the capped fix: drop rf_events, insert a doc via a join before any WS opens, then confirm options().capped is true and cross-server latency stays under 200 ms.",
-  "rca_of_issue": "Uncapped bus: tail() only creates the capped collection when it isn't listed, and tail() starts lazily on the first WS connect. Meanwhile notify() does insert_one from any HTTP handler. MongoDB auto-creates a missing collection on insert as uncapped. Reproduced with /tmp/capped_check.py on DB tmp_rf_bus_check: capped False, tail error 'tailable cursor requested on non capped collection'. Fix: create it as capped (and check it is capped) at startup."
+  "context_for_next_testing_agent": "PIN boxes: click <id>-box-0, then keyboard.type the digits; the hidden input keeps the old testID. Wait about 1.2 s after opening the picker (its slide-in animation) before clicking chapters. Swipe a Battles row with page.mouse down, a move of about 180 px left in steps, then up. While a row is open, tap its visible part (left part is off screen). Skeleton testIDs are chapter-loading-skeleton, cards-loading-skeleton and subject-loading-skeleton; to see them, delay /api with page.route. Offline toast: context.set_offline(True) after the cards are dealt, then rf-exit-finish. Long tasks: 0 over a 30-card sprint (option then rf-skip). Breath ring: opacity above 0 only at 15–20 s. Reduce Motion: emulate_media(reduced_motion='reduce') and everything still works without the glides.",
+  "rca_of_issue": "Swipe action height: SwipeRow passes styles.action to PressScale, which applies it to an inner Animated.View inside a Pressable. The actions row stretches the Pressable to 84 px, but the inner view is sized by its content (about 40 px). Fix: flex:1 on styles.action."
 }

@@ -1,12 +1,11 @@
 import { Redirect } from "expo-router";
-import { View } from "react-native";
-import { useAuth } from "@/src/auth";
-import { colors } from "@/src/theme";
-import { HOME_ROUTE } from "@/src/arenaMode";
-import { GUEST_HOME, isGuestId } from "@/src/guestMode";
 
+import { Screen } from "@/src/layout/Screen";
+import { usePrefs } from "@/src/prefs/PrefsProvider";
+
+// Start: the saved exam opens Home; none (or unreadable) opens the chooser.
 export default function Index() {
-  const { user, ready } = useAuth();
-  if (!ready) return <View style={{ flex: 1, backgroundColor: colors.surface }} />;
-  return <Redirect href={user ? (isGuestId(user.id) ? GUEST_HOME : HOME_ROUTE) : "/entry"} />;
+  const { ready, exam } = usePrefs();
+  if (!ready) return <Screen testID="start-screen" />;
+  return <Redirect href={exam ? "/home" : "/choose"} />;
 }

@@ -1,51 +1,39 @@
 {
-  "summary": "Executed backend-only read-only parity verification for canonical jeelive.ai direct API vs app /api/jl proxy using approved phone 9000000001. Verified same canonical UID, PYQ catalogue parity, JEE chapter catalogue parity, completed My Tests parity, and one completed result identity/score/question-reference signature parity. Confirmed known remaining gaps: canonical RF /rf/catalog still 404 while companion /api/rf/catalog exists, and protected PYQ import status remains access-controlled.",
+  "summary": "Retest of Phase 20 after the iteration_33 fixes. Backend: test_phase20_t1_public.py now has 24 tests, 7 of them new for iter34 (5-way parallel rush+quest claims, quest and old-rid once-only after 42 paid refs, parallel same rid, a failed buy frees its rid, Shiitake/Scunthorpe/Harshit allowed, every board row has a pid) and all 24 pass. test_phase20 + test_phase16 + test_phase19 pass 16/16. QA clock switched off afterwards. The iter33 CRITICAL double pay is fixed: claims sit in rf_claims (unique _id) and no longer pay twice. Frontend at 390x844 and 340x720, light and dark: a double tap on Streak Freeze BUY sends 1 POST and charges once; a deliberate second buy gets a new rid. All REQ copy is present: Store wallet, YOUR DIAMONDS panel and note, Cheer Squads banner, the 5 sub-tab names, 2-column grid, rarity chips, NEED n more, purchase sheet, Earn sheet, Vault, own/friend/stranger profiles, Watch entry modal (tap anywhere closes), Remove or block sheet. Diamond prices wrap instead of being cut (no overflow on any sub-tab). Snowflake icon. Rush/quest claims show '+N coins'. Me shows 'Change name' and it opens /rapid/player/me. Friend rows, the preview and gang members render avatar-{pid}, and tapping one opens /rapid/player/{pid}. Regression: Home loads; Arena daily pop-up dismiss → Solo Sprint Laws of Motion first card. One fix did not work: the name input text is still faint.",
   "backend_issues": {
-    "critical": [
-      {
-        "endpoint": "GET https://jeelive.ai/api/rf/catalog",
-        "issue": "Returns 404 on canonical backend; Rapid Fire catalogue is not yet available on canonical website backend while companion RF endpoint exists.",
-        "priority": "CRITICAL"
-      }
-    ],
+    "critical": [],
     "minor": [
-      {
-        "endpoint": "GET https://jeelive.ai/api/studio/pyq-import/status",
-        "issue": "401 anonymous and 403 learner are expected protected-owner behaviors; not an app connectivity defect."
-      }
+      {"endpoint": "POST /api/rf/rush/claim, /api/rf/quests/claim", "issue": "A duplicate claim still returns 200 with no 'already claimed' flag. The client always shows '+N coins' after a 200. Claimed chests are disabled in the UI, so only a stale screen (for example a second device) shows a false '+N coins'. Low priority."}
     ]
   },
   "frontend_issues": {
-    "ui_bugs": [],
+    "ui_bugs": [
+      {"component": "app/rapid/player/[pid].tsx name input", "issue": "The name text and border still look faint or invisible in light and dark, even though the computed colour is correct (light rgb(35,65,176)). RCA: on react-native-web a TextInput is position:static. GlassCard's absolute sheen layers are positioned, so they paint OVER the static input. Verified: setting position:'relative' on the input makes the text and border crisp. Fix: add position:'relative' to styles.input, or wrap the TextInput in a <View>. Other TextInputs placed directly inside GlassCard may have the same problem.", "testID": "player-name-input", "priority": "MEDIUM"}
+    ],
     "integration_issues": [],
-    "design_issues": [],
+    "design_issues": [
+      {"screen": "Gang & Friends (web)", "issues": ["The avatar-{pid} Pressable is nested inside the friend-pick-{pid} Pressable. React DOM warns '<button> cannot contain a nested <button>' (dev LogBox toast; this is invalid HTML on web). Tapping still works: the avatar opens the profile and the row is not selected. Use a non-button wrapper (for example role none on the row, or the avatar outside the row's Pressable)."]}
+    ],
     "react_native_issues": []
   },
-  "test_report_links": [
-    "/app/backend/tests/test_iter34_canonical_parity_readonly.py",
-    "/app/test_reports/pytest/iter34_canonical_parity.xml"
-  ],
+  "test_report_links": ["/app/backend/tests/test_phase20_t1_public.py", "/app/test_reports/pytest/p20_t1_iter34.xml", "/app/test_reports/pytest/p20_regress_iter34.xml", "/app/tests/ui_p20_iter34_setup.py"],
   "action_items": [
-    "Main agent: do not mark full 100% shared backend complete until canonical website-side RF migration/integration is delivered (current canonical /rf/catalog is 404).",
-    "Main agent: owner-authorized canonical PYQ sync remains pending by design; protected studio route lock is expected without owner session.",
-    "Main agent: continue using canonical env sources (EXPO_PUBLIC_JEELIVE_API=https://jeelive.ai/api, app proxy to same host) and keep parity tests as regression after owner sync/migration work."
+    "MEDIUM: player/[pid].tsx: add position:'relative' to styles.input, or wrap the TextInput in a View, so GlassCard's absolute layers stop covering the name text.",
+    "LOW: remove the nested <button> in FriendsPage rows on web (avatar Pressable inside the row Pressable).",
+    "LOW (optional): return an 'already' flag from duplicate rush/quest claims so the client does not show '+N coins'."
   ],
   "critical_code_review_comments": [
-    "backend/server.py Rapid Fire auth still authorizes by caller-supplied X-RF-User header (rf_user), not canonical authenticated learner identity binding.",
-    "backend/server.py CORS uses allow_credentials=True with allow_origins=['*']; this is a security/standards concern for credentialed cross-origin usage.",
-    "Frontend env sources remain canonical and consistent with owner decision: EXPO_PUBLIC_JEELIVE_API points to jeelive.ai and web proxy forwards to JEELIVE_API."
+    "store.py pay_ref: insert into rf_claims first, then $inc. Idempotent and race-safe; verified 5-way parallel and after 42 other refs. If the process dies between the insert and the $inc, the payout is lost (it can never be paid twice). This is acceptable.",
+    "buy(): a rid claim is deleted again when the conditional charge fails, so the same rid can be retried after topping up (verified).",
+    "rewards/service.py and cups.py still push to paid_refs with $slice -40. Round awards are also guarded by the unique rf_awards insert, so there is no double pay there. cups pay_once relies on paid_refs alone; check that cup refs cannot be replayed after 40 later refs.",
+    "watch payload now includes frame, entry and pid (bots get pid null). It was not exercised in the UI because no live match was running.",
+    "Auth playbook: PIN hashes are $2b$ bcrypt. Auth was not otherwise retested this iteration (not in scope)."
   ],
-  "updated_files": [
-    "/app/backend/tests/test_iter34_canonical_parity_readonly.py",
-    "/app/test_reports/iteration_34.json"
-  ],
-  "success_rate": {
-    "backend": "100% (5/5 passed)",
-    "frontend": "Not run (backend-only request)"
-  },
-  "seed_data_creation": "None. Read-only verification only, except idempotent existing-phone auth login.",
-  "retest_needed": true,
+  "updated_files": ["/app/backend/tests/test_phase20_t1_public.py (7 new iter34 tests appended)", "/app/tests/ui_p20_iter34_setup.py (new UI setup helper)"],
+  "success_rate": {"backend": "100% (24/24 T1 public, 16/16 regression)", "frontend": "~95% (1 medium visual bug, 1 web warning)"},
+  "seed_data_creation": "Throwaway is_test guests t20t1* / t19t1* with rf_day_stats and rf_claims rows, plus 600000xxxx is_test throwaway accounts (from test_friends_look_and_block). UI guest t20t1uib1e0b22b. The test-4 (Test Dev) name was saved unchanged once through the UI. No accounts deleted, no friend links removed (the Remove/Block sheet was opened and closed with Keep).",
+  "retest_needed": false,
   "should_main_agent_self_test": true,
-  "context_for_next_testing_agent": "Use independent sessions for direct canonical API and app /api/jl proxy; do not mix cookie jars or introduce source-project hosts. Iteration 34 validates parity without asserting PYQ total fixed value (0 or 30): compare equality across paths. Completed result parity validated via stable signatures only (attempt id, summary score/maximum, hashed question/solution reference signatures) without dumping full question/answer content.",
-  "rca_of_issue": "Root cause of remaining non-100%-sync status is architectural/data migration incompleteness, not current proxy/account mismatch: canonical RF endpoints are not yet present (404), while companion RF service still serves app RF data; owner-protected PYQ import route is intentionally restricted to owner role (401/403 for anon/learner)."
+  "context_for_next_testing_agent": "Run: pytest tests/test_phase20_t1_public.py (about 16 s); test_phase19 moves the daily QA clock, so run `python -m features.daily.qa_clock off` after it. UI: set localStorage witcards.guest_id/exam/look (JSON-encoded strings) or wc_session_token, open /quiz, dismiss daily-popup-exit, then tap arena-tab-store or arena-tab-gang. Stranger pid for test-4: test-7 = P32D49E05; friend Test Esha = P2B296B0E.",
+  "rca_of_issue": "Faint name input: RN-web renders TextInput as <input> with position static. GlassCard puts its sheen/highlight layers in position:absolute children before the content. CSS paints positioned elements above non-positioned in-flow ones, so the sheen covers the input whatever its colour. Other RN-web Views are position:relative and paint in DOM order, which is why only the input looks faded."
 }

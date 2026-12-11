@@ -1,0 +1,38 @@
+# Phase 24 journeys
+
+- **JRN-275**
+  - steps: As test-4 with a pending Badla, tap "BADLA LO" on the lobby strip; pick chapters; SEND BADLA. Repeat from a friend's profile.
+  - expected: The sheet lists the exam's subjects and chapters, the card count updates, SEND BADLA works and the rematch room opens; same from the profile.
+- **JRN-276**
+  - steps: Start a 30-card Solo Sprint and play it through (right, wrong, timeout, skip, a 3-in-a-row streak).
+  - expected: JEELIVE's card screen: same card, clock, card count, Rush track, streak gem and feedback look and sounds; formulas that give the answer stay hidden until answered; combo and Phoenix flight in JEELIVE style; first card ≤ 0.6 s.
+- **JRN-277**
+  - steps: Finish it with ≥ 80% (signed in, then as a guest).
+  - expected: JEELIVE's result screen and reward panel, then the cheer squad, then level-up, then (guest) Save your progress; numbers exactly as before (Phase 14 rules).
+- **JRN-278**
+  - steps: Open review / Misfires for the missed cards; open a card with a diagram.
+  - expected: JEELIVE's review look with "You chose", "Correct", explanation and diagrams drawn by JEELIVE's diagram code.
+- **JRN-279**
+  - steps: Tap "Play Friends".
+  - expected: JEELIVE's friend-challenge screen opens (friends / gang picker, code duel, room), not the Gang tab; each path starts its match.
+- **JRN-280**
+  - steps: Quick Match alone, and two players together (two browsers).
+  - expected: JEELIVE's search / ArenaWait, then the VS / entry show with both players' equipped frames and entry effects, then the live duel with the opponent's score updating; JEELIVE's MatchResult / BattleVictory at the end; payouts unchanged.
+- **JRN-281**
+  - steps: Play a Practice Rival match and a Weak Topic Sprint and a Revision round.
+  - expected: All in JEELIVE's play look; rules and labels as in Phase 14.
+- **JRN-282**
+  - steps: Challenge 2 friends to a room; a friend watches a live match; a Gang War is watched.
+  - expected: JEELIVE's room screen and challenge banner, spectator duo / list / gang-team layouts with no cards; results with ranks.
+- **JRN-283**
+  - steps: Open the All India popup, play the daily run, close mid-run and resume, finish, open Misfires, share.
+  - expected: JEELIVE's daily popup, play, resume, result, board, Misfires and share card (Wit Cards wording); rules as Phase 19.
+- **JRN-284**
+  - steps: Win a cup (QA clock or open cup with bots).
+  - expected: JEELIVE's crown celebration and cheer squad, then the result.
+- **JRN-285**
+  - steps: Turn on Reduce Motion and mute; play a sprint with a diamond and a level-up.
+  - expected: Still versions and no sound, in JEELIVE's look.
+- **JRN-286**
+  - steps: View every play screen at 390×844 and 340×720 (both app themes); run a sprint with CPU slowed 4×.
+  - expected: Nothing cut or overlapping, same look in both app themes, smooth. Backend suite (run alone) and the Phase 13–21 checks pass; Home, Rank, subjects, Me unchanged.

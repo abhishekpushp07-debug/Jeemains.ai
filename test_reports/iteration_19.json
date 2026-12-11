@@ -1,33 +1,40 @@
 {
-  "summary": "Iteration 19 focused on the soft-retire change and the dependency pin. Backend: 12/12 pass in the new test_rf_iter19_soft_retire.py, run on the public URL. (1) No delete_many, delete_one or drop on rf_cards remains in server.py, duels.py, gamify.py or shop.py. (2) httpx 0.28.1, httpcore, anyio, certifi, idna, sniffio and h11 are pinned and match the installed versions. 'pip install -r requirements.txt --dry-run' resolves and httpx imports. (3) The catalog total of 11086 (Physics 4204, Chemistry 3158, Maths 3724) equals the non-retired count in the DB. (4) A solo sprint returns 30 unique non-retired cards. (5) A card in Chemistry/p-Block (94 cards) was set to retired=True in MongoDB. It was absent from 15 fresh chapter sessions and 10 chapter duels. Repeat-missed with [X, Y] returned only Y, and with [X] alone it returned 404. GET /api/rf/cards total dropped by one and excluded it. The catalog count dropped by one after the 60 s cache clear. The older session containing it still loads (30 cards, X included) and completes. (6) sync_cards() was run in-process against a temp CARDS_DIR with one card removed from the p-Block file. That card became retired=True and the total document count was unchanged, so nothing was deleted. Restoring the file set it back to retired=False. (7) Duel quick match to AI Rival returns ready with vs_bot, 30 cards and start_at - server_now within 4.3-4.7 s; card 1 accepts an answer. The backend restarts cleanly, the DB ends with 11086 cards and 0 retired. Frontend at 390x844: logged in with phone 9000000001; the Rapid Fire hub renders; START SOLO SPRINT opens 'Card 1 of 30' (then discarded). In the UI, Quick match to AI Rival showed the entry show at 0.26 s and card 1 at 5.06 s. No page errors. Deprecated packages: none found in this scope.",
+  "summary": "Retest of the Phase 14 fixes for Practice Rival, the Weak Topic Sprint card and the Revision copy. Backend: a new pytest file, 4/4 passed. Mobile web: Playwright at 390x844 and 340x740, light and dark, 6 fresh guests. Every functional point in the request PASSES. RIVAL(a): on a fresh guest, rf-rival-button opens the picker; Laws of Motion + Play sends a POST with mode 'rival' in one flow. With picks saved, one tap starts mode=rival. Solo Sprint and Quick Play still send mode=fresh. RIVAL(b): with no answers, the rival rose 0→1→1→2→2 over 20 s (pace 4.18). In a full 30-correct match it never went down, and the rubber band held it behind (no point where me>=5 and rival>=me). RIVAL(c): rf-rival-bar shows 'Your rival / Practice rival / You x · Rival y'. The result shows VICTORY and rf-rival-score 'You 30 · Rival 18'. A forfeit shows DEFEAT and 'Practice rival · you left the match', but the text is cut off on screen. WEAK: the kicker, title, line '8 subtopics · 21 cards · 20 s' (21 = sum of the weak counts), the names with '+6 more', and START are all right, and a tap starts mode=weak. The empty state shows 'Builds itself from the cards you miss', SOON and aria-disabled=true. The session empty title and body match the spec exactly. REVISION: the tile and the page show '30 cards to recover · 1 chapter' and 'Nothing to recover right now' when empty. The page title is 'Revision cards' and the row reads '30 cards to recover · 30 misses'. The row starts mode=revision with 30 ids. The header, the result eyebrow and the backend label all say 'Weak chapter revision'. There is no horizontal overflow anywhere, but some text is cut off (see design issues).",
   "backend_issues": {
     "critical": [],
     "minor": [
-      {"endpoint": "sync_cards (server.py:189-207)", "issue": "Retirement only happens per file that still has cards. If the verifier removes a chapter file or leaves it empty (ops == []), its cards are never retired and keep being served. This gap existed before the change too."},
-      {"endpoint": "sync_cards (server.py:201)", "issue": "Every restart re-upserts all cards with retired=False, because CARD_MTIMES starts empty. A manual retirement in the DB (owner pulling a bad card) is silently undone on the next restart. Only removal from the JSON file is durable."}
+      {"endpoint": "POST /api/rf/sessions/{id}/complete (rival)", "issue": "The server scores the rival with bot_scores over the cards the student reached. The live bar uses elapsed time divided by pace. The two disagree: the full match ended with the live bar at Rival 13 and the result at Rival 18 (it jumps up). In a forfeit after 12 s idle, the bar showed Rival 1 and the result showed Rival 0, so it looks like the score went down. The backend comment says the two should agree."}
     ]
   },
   "frontend_issues": {
-    "ui_bugs": [],
-    "integration_issues": [],
-    "design_issues": [],
+    "ui_bugs": [
+      {"component": "RivalCard on the result (forfeit)", "issue": "'Practice rival · you left the match' is cut off with an ellipsis ('Practice rival · you l…' at 340, '…you left the …' at 390). The name text has numberOfLines=1 and loses space to the score 'You n · Rival m'. The forfeit message cannot be read.", "testID": "rf-rival-score-name", "priority": "MEDIUM"},
+      {"component": "Weak Topic Sprint card at 340", "issue": "rf-weak-line '8 subtopics · 23 cards · 20 s' is cut off at 340 px, in both themes. The key info line does not fit.", "testID": "rf-weak-line", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Battles row for a revision round", "issue": "The row reads 'Solo Sprint · Weak chapter revision'. battles.tsx only special-cases rival and weak, so revision falls through to 'Solo Sprint · {label}'. It should probably read just 'Weak chapter revision'.", "affected_testIDs": ["battle-row-0-label"]}
+    ],
+    "design_issues": [
+      {"screen": "Arena weak card", "issues": ["rf-weak-names is always cut off at 390 and at 340 with real topic names, so the ' +K more' suffix is never visible.", "The empty line 'Builds itself from the cards you miss' is cut off even at 390 ('…cards y…').", "Consider a smaller narrow-width font (JEELIVE uses size 10–10.5 when narrow) or let these lines wrap to 2 lines."]},
+      {"screen": "Weak card vs session", "issues": ["The card says '21 cards' (sum of the weak counts), but the session deals 30 (1 / 30), because weak_deck tops up from the weak subtopics. This follows the spec formula, but the student is told one number and gets another."]}
+    ],
     "react_native_issues": []
   },
-  "test_report_links": ["/app/backend/tests/test_rf_iter19_soft_retire.py", "/app/test_reports/pytest/pytest_iter19.xml"],
+  "test_report_links": ["/app/backend/tests/test_iter19_weak_revision_rival.py", "/app/test_reports/pytest/iter19.xml"],
   "action_items": [
-    "Optional: in sync_cards, retire cards of chapters whose file is missing or empty (e.g. update_many on {subject, chapter} not present in any file).",
-    "Optional: if owners must be able to pull cards by hand, use a separate flag (e.g. blocked=True) that sync never overwrites, or document that a card is retired only by removing it from the JSON file.",
-    "Nit: startup() in server.py sets http.cookies.jar.set_policy twice (lines 344 and 346). Also, @app.on_event is deprecated in favour of lifespan."
+    "Rival result card: stop the forfeit note being cut off. Let rf-rival-score-name wrap to 2 lines, or put the note on its own line under the name.",
+    "Weak card at 340: make rf-weak-line fit, with a smaller font when narrow or a 2-line wrap. The names line and the empty line are also cut off at 390.",
+    "Battles: label revision rows 'Weak chapter revision', not 'Solo Sprint · Weak chapter revision'.",
+    "Optional: make the live rival bar and the result's rival score agree. For example, cap the live value at the cards the student reached, or have the server use the elapsed time, so the score never seems to drop or jump at the result."
   ],
   "critical_code_review_comments": [
-    "Every card-selection path excludes retired cards: solo fresh $sample, repeat-missed find, duel pick_cards, /rf/cards and the catalog aggregate. Lookups of existing sessions and duels by id (rf_get, rf_complete, idempotent rf_create, duels get_cards) deliberately include retired cards, so old sessions keep working. This is correct.",
-    "Card files map one-to-one to (subject, chapter): no multi-chapter files, no chapter spread across files and no duplicate ids. So the per-file update_many on cards[0].subject/chapter with $nin cannot retire another file's cards."
+    "session.tsx liveBot is time-based while the backend bot_scores is card-based (reached cards). They differ by design, which causes the visible score jump or drop on the result.",
+    "The Round key in session.tsx leaves out p.mode. This is harmless today because r changes on every start, but worth noting."
   ],
-  "updated_files": ["/app/backend/tests/test_rf_iter19_soft_retire.py"],
-  "success_rate": {"backend": "100%", "frontend": "100%"},
-  "seed_data_creation": "TEST_ request_id sessions and duels for X-RF-User db0c62b8-eeaf-41be-b8b1-05f5f34ac1d8; test duels were cancelled or forfeited. The retired flag was restored (0 retired cards at the end).",
+  "updated_files": ["/app/backend/tests/test_iter19_weak_revision_rival.py"],
+  "success_rate": {"backend": "100%", "frontend": "90% (all functional checks pass; 2 text-truncation UI bugs, 1 Battles label nit)"},
+  "seed_data_creation": "Throwaway guests only (rf-test-* via the API and g-* browser guests). Sessions were created on them. No seeded or real data was changed.",
   "retest_needed": false,
   "should_main_agent_self_test": true,
-  "context_for_next_testing_agent": "A card retired by hand in MongoDB stays retired until the next backend restart; sync re-upserts with retired=False. So for catalog checks, wait for the 60 s sync loop (it clears CATALOG_CACHE) instead of restarting. test_sync_cards_soft_retire_roundtrip imports server and calls sync_cards with a temp CARDS_DIR, and it restores the state itself.",
-  "rca_of_issue": ""
+  "context_for_next_testing_agent": "Set localStorage witcards.exam='\"JEE\"' before loading /quiz, or the exam chooser shows. The theme is set with witcards.look. To make weak/revision data: use fetch with the X-Guest-Id header from localStorage witcards.guest_id, then POST /api/rf/sessions and /complete with every answer wrong (Laws of Motion gives 8 weak topics and 30 revision cards). Battles history is GET /api/rf/history?exam=JEE. Picker chapter testID: scope-chapter-jee-phy-11-laws-of-motion. The rival score text is rf-rival-bar-score in the match and rf-rival-score-name / rf-rival-score-score on the result."
 }

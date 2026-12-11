@@ -1,54 +1,35 @@
 {
-  "summary": "Iteration37 implemented: NEET removed from current RapidFire UI/live APIs, original NEET records and separate ZIP preserved byte-for-byte. Final main follow-up suite17/17PASS (initial tester14/14). JEE solo/duel answer/reward/history works. Live authenticated frontend remains blocked by external canonical PINcutover, not anRF regression; no auth changes made.",
-  "backend_issues": {
-    "critical": [],
-    "minor": []
-  },
+  "summary": "Phase 22 Rank tab tested end-to-end. Backend: E1's accuracy and details tests pass (4/4), plus my new public-URL suite tests/test_phase22_rank_api.py (21/21): chart anchors 1,537/15,282/1,47,301/2,96,056, 187 Normal = 10,980–11,980 (mid 11,480), 422 checks, newest-save-wins, removal can't be undone, Hinglish 422 messages, guest→account merge, /api/health/content ok. Frontend at 390x844 and 340x720: the inverted theme works (light→dark, dark→light, the Rank screen never shows the wrong theme), the details form passes all checks, Rank World, the paper rows, the chart (50 rows, category chips, row tap), the share card (4:5, api.whatsapp.com, correct text, no JEELIVE), deep links, NEET and Arena tabs all work. Found and FIXED one critical bug: after visiting Rank, the Rank screen stayed visible behind Home and the other tabs.",
+  "backend_issues": {"critical": [], "minor": []},
   "frontend_issues": {
-    "ui_bugs": [],
-    "integration_issues": [
-      {
-        "flow": "Live authenticated Rapid Fire UI validation",
-        "issue": "Blocked at phone auth screen (external auth cutover context: phone+pin/422 behavior). Rapid tab and authenticated testIDs cannot be reached in live UI session during this run.",
-        "affected_testIDs": [
-          "rf-exam-label",
-          "rf-subject-physics",
-          "rf-subject-chemistry",
-          "rf-subject-mathematics"
-        ]
-      }
+    "ui_bugs": [
+      {"component": "Screen (opaque) on Rank tab", "issue": "FIXED by T1. Rank used <Screen opaque>, and Screen only hid unfocused screens when they were not opaque. On web, inactive tabs stay in the page, so after Rank -> Home the Rank screen (re-themed to Home's theme) kept painting under see-through Home, Quiz and other tabs, and stayed there.", "testID": "rank-screen", "priority": "CRITICAL (fixed)"},
+      {"component": "RankWorld paper rows at 340px", "issue": "The left label column (flex:1, minWidth:0) is squeezed by two minWidth:74 number columns. 'Normal paper' / 'aapka paper' / 'Easy paper' wrap letter by letter ('Nor/mal/pap/er'), which makes the rows tall and hard to read.", "testID": "rw-level-row-normal", "priority": "MEDIUM"}
     ],
-    "design_issues": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Rank grid 340px", "issues": ["'COLLEGE COMPARE' is cut off as 'COLLEGE COMP…' (numberOfLines=1)"]},
+      {"screen": "Rank World", "issues": ["At 390px the Predict button can sit under the floating Phoenix/Quiz tab button before scrolling. Tapping there opens Quiz, but a real user scrolls first. The scroll area's bottom padding is fine."]}
+    ],
     "react_native_issues": []
   },
-  "test_report_links": [
-    "/app/backend/tests/test_iter37_neet_archive_and_jee_regression.py",
-    "/app/test_reports/pytest/iter37_neet_archive.xml",
-    "/app/test_reports/pytest/iter37_neet_archive_final.xml",
-    "/app/test_reports/iter37_archive_baseline.json",
-    "/app/test_reports/artifacts_iter37/frontend_load/mobile_load.jpeg",
-    "/app/test_reports/artifacts_iter37/ui_isolated/rapid_auth_gate.jpeg"
-  ],
+  "test_report_links": ["/app/backend/tests/test_phase22_rank_api.py", "/app/backend/tests/test_phase22_accuracy.py", "/app/backend/tests/test_phase22_details.py", "/app/test_reports/pytest/phase22_api.xml", "/app/test_reports/pytest/phase22.xml"],
   "action_items": [
-    "Unblock canonical auth session path (external blocker) to enable real authenticated mobile UI Rapid regression verification.",
-    "After auth unblocks, run live UI checks for absence of NEET selector/Biology shortcuts and archived deep-link guard UX messaging.",
-    "Keep archive baseline file immutable; current DB/ZIP fingerprints match iter37 baseline expectations."
+    "Fix the 340px paper-row layout in RankWorld.tsx. For example, stack the two number columns, cut the right minWidth, or put the label on its own line.",
+    "Optional: shorten 'COLLEGE COMPARE' or allow 2 lines on small phones.",
+    "Note: the chart row testIDs are rw-chart-row-95, rw-chart-row-99 and rw-chart-row-90 (JS number to string), not rw-chart-row-95.0. Update docs or the testID if '95.0' is wanted.",
+    "Review T1's Screen.tsx change (new `tab` prop): an opaque tab screen now hides when unfocused."
   ],
   "critical_code_review_comments": [
-    "No backend regressions detected for archive guards: NEET replay/get/complete/duel actions/websocket are blocked and archived fixtures remained unchanged.",
-    "Frontend source shows JEE-only lobby with 3 subjects and deep-link guards in rapid/session.tsx + rapid/duel.tsx; live interaction remains auth-blocked this run."
+    "Screen.tsx: `hidden = !opaque && !focused` assumed opaque screens are only pushed pages; the Rank tab broke this assumption (fixed with the `tab` prop).",
+    "RankWorld prefill uses only marks from the details (j.marks || v.marks); a saved percentile or rank alone does not prefill Rank World (it has no percentile/rank input). This is acceptable but worth knowing.",
+    "put_details: when the stored copy is newer, the insert fails with a duplicate key and that error is silently ignored. This works, but a broad `except Exception` also hides real DB errors."
   ],
-  "updated_files": [
-    "/app/backend/tests/test_iter37_neet_archive_and_jee_regression.py",
-    "/app/test_reports/iteration_37.json"
-  ],
-  "success_rate": {
-    "backend": "100% final17/17 (no skips). Added explicitNEET/legacyBiology newplay prevention, default archivedhistory exclusion, final after-all-requests preservation check; JEEanswer must200, not409.",
-    "frontend": "Isolated load check pass; live authenticated Rapid UI coverage blocked by auth"
-  },
-  "seed_data_creation": "Created transient TEST37-prefixed RF test users/sessions/duels only; cleaned up after run. No existing NEET/archive/JEE learner data deleted or reset.",
-  "retest_needed": true,
-  "should_main_agent_self_test": false,
-  "context_for_next_testing_agent": "Use same iter37 backend pytest file with -n0 and env from backend/.env + frontend/.env (EXPO_BACKEND_URL=EXPO_PUBLIC_BACKEND_URL). Do authenticated frontend-only retest once auth blocker is resolved.",
-  "rca_of_issue": "Frontend live coverage blocker RCA: Public preview opens auth gate but no approved active session available in this run; canonical phone auth behavior requires path that currently returns 422 in provided context. This is external to RF archive/JEE boundary changes and prevented authenticated UI traversal."
+  "updated_files": ["/app/frontend/src/layout/Screen.tsx", "/app/frontend/app/(tabs)/rank.tsx", "/app/backend/tests/test_phase22_rank_api.py"],
+  "success_rate": {"backend": "100% (25/25)", "frontend": "95% (all flows pass after fix; 1 layout bug at 340px)"},
+  "seed_data_creation": "TEST guests t22… (rank_details docs removed by id). One throwaway account (phone 600000xxxx, is_test=true, name 'Tscheck User') created by test_guest_merge_on_signup; not deleted, per E1's note.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Set localStorage witcards.exam='\"JEE\"' or onboarding /choose appears. Tabs: tab-home/rank/quiz/battles/mission. Quiz opens the Arena with arena-tab-*; arena-tab-home goes back to /home. Before force-clicking Rank World buttons, scroll them to the centre (el.scrollIntoView({block:'center'})), or the click lands on the floating Phoenix and opens Quiz. Chart row ids have no '.0'. Account create needs a name with letters only (e.g. 'Tscheck User').",
+  "rca_of_issue": "Rank bleeding over Home: app/(tabs)/_layout uses transparent sceneStyle and animation none. On web, inactive tab scenes stay mounted. Screen hides unfocused scenes with opacity 0 only when !opaque. Rank passed opaque, so it was never hidden and kept its own Backdrop and content (re-themed to Home's colours because the path changed). Repro: open /home, tap Rank, tap Home, and Rank content shows behind Home. Fix: Screen gets a `tab` prop, `hidden = (!opaque || tab) && !focused`, and rank.tsx uses <Screen opaque tab>. Verified: Rank opacity is 0 on Home and Quiz and 1 on Rank, with the correct theme at 30 ms."
 }

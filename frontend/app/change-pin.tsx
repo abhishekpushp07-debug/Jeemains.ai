@@ -1,45 +1,48 @@
-import React, { useState } from "react";
-import { StyleSheet, View } from "react-native";
+// Change PIN (pocket p): current PIN + new PIN twice. Every other session of the account is signed out.
 import { useRouter } from "expo-router";
-import { useAuth } from "@/src/auth";
-import { cleanPhone, pinFormError, useAuthSubmit, validPhone, validPin } from "@/src/authPin";
-import { AuthShell } from "@/src/components/auth/AuthShell";
-import { PhoneField, PinField } from "@/src/components/auth/Fields";
-import { ErrorBox, Icon, Notice, T } from "@/src/components/ui";
-import { Pill, ScreenHeader } from "@/src/components/design";
-import { colors, space } from "@/src/theme";
+import { useEffect, useState } from "react";
+import { View } from "react-native";
+
+import { formError } from "@/src/account/api";
+import { useAccount } from "@/src/account/AccountProvider";
+import { AuthShell, ErrorLine, PinField, PrimaryButton, useCountdown } from "@/src/account/ui";
+import { useNote } from "@/src/note/Note";
 
 export default function ChangePin() {
-  const { user, changePin } = useAuth();
   const router = useRouter();
-  const [phone, setPhone] = useState("");
+  const note = useNote();
+  const { account, ready, changePin } = useAccount();
+  const [cur, setCur] = useState("");
   const [pin, setPin] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [done, setDone] = useState(false);
-  const submit = useAuthSubmit();
-  const back = () => router.canGoBack() ? router.back() : router.replace("/account");
-  const go = () => submit.run(() => pinFormError(phone, pin, confirm), async () => {
-    await changePin(cleanPhone(phone), pin, confirm);
-    setPin(""); setConfirm(""); setPhone(""); setDone(true);
-  });
-  return <AuthShell testID="change-pin-screen">
-    <View style={{ marginHorizontal: -space.lg }}><ScreenHeader testID="change-pin-header" backTestID="change-pin-back" title="Change PIN" eyebrow="Security" onBack={submit.busy ? undefined : back} /></View>
-    {done ? <View testID="change-pin-success" style={styles.section}>
-      <Icon name="shield-check-outline" size={44} color={colors.success} />
-      <T testID="change-pin-success-title" size={26} w="heavy">Your PIN is updated.</T>
-      <T testID="change-pin-success-description" size={15} color={colors.muted}>Your account, attempts and results are unchanged. Use your new PIN when signing in on other devices.</T>
-      <Pill testID="change-pin-done-button" size="lg" label="Back to account" onPress={() => router.dismissTo("/account")} />
-    </View> : <View style={styles.section}>
-      <T testID="change-pin-description" size={15} color={colors.muted}>Confirm your registered mobile number and choose a new PIN. This changes only the account you’re signed into.</T>
-      <PhoneField testID="change-pin-phone-input" label="Confirm registered mobile number" value={phone} onChange={setPhone} disabled={submit.busy} />
-      <PinField testID="change-pin-new-input" label="New 4-digit PIN" value={pin} onChange={setPin} disabled={submit.busy} />
-      <PinField testID="change-pin-confirm-input" label="Confirm new PIN" value={confirm} onChange={setConfirm} disabled={submit.busy} onSubmit={go} />
-      <Notice testID="change-pin-session-warning" tone="warning">Changing your PIN signs out your other sessions. This device stays signed in; saved work is preserved.</Notice>
-      <ErrorBox testID="change-pin-error" error={submit.error} />
-      {submit.retrySeconds > 0 ? <T testID="change-pin-rate-limit" size={13} color={colors.warning}>Please wait {submit.retrySeconds}s before trying again.</T> : null}
-      <Pill testID="change-pin-submit" size="lg" label="Update PIN" icon="lock-reset" busy={submit.busy} disabled={!user || !validPhone(phone) || !validPin(pin) || !validPin(confirm) || submit.retrySeconds > 0} onPress={go} />
-      <Pill testID="change-pin-cancel" label="Cancel" kind="outline" disabled={submit.busy} onPress={back} />
-    </View>}
-  </AuthShell>;
+  const [pin2, setPin2] = useState("");
+  const [error, setError] = useState("");
+  const [wait, setWait] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const left = useCountdown(wait);
+  useEffect(() => { if (ready && !account) router.replace("/me"); }, [ready, account, router]);
+
+  const go = async () => {
+    if (busy || left > 0) return;
+    const problem = formError({ pin: cur }) || formError({ pin, pin2 });
+    setError(problem);
+    if (problem) return;
+    setBusy(true);
+    const r = await changePin({ current_pin: cur, pin, pin2 });
+    setBusy(false);
+    if (!r.ok) { setError(r.detail); setWait(r.status === 429 ? r.retryAfter || 900 : 0); if (r.status === 401) setCur(""); return; }
+    router.back();
+    setTimeout(() => note("PIN changed"), 450); // after the screen change, so the note belongs to Me
+  };
+
+  return (
+    <AuthShell testID="change-pin-screen" title="Change PIN" subtitle="Other phones signed in to this account will be signed out.">
+      <View style={{ gap: 14 }}>
+        <PinField testID="change-current-pin-input" label="Current PIN" value={cur} onChangeText={setCur} />
+        <PinField testID="change-pin-input" label="New 4-digit PIN" value={pin} onChangeText={setPin} />
+        <PinField testID="change-confirm-pin-input" label="Confirm new PIN" value={pin2} onChangeText={setPin2} onSubmitEditing={() => void go()} />
+        <ErrorLine testID="change-error" text={error} />
+        <PrimaryButton testID="change-submit" label="Change PIN" onPress={() => void go()} busy={busy} disabled={left > 0} />
+      </View>
+    </AuthShell>
+  );
 }
-const styles = StyleSheet.create({ section: { gap: space.lg } });

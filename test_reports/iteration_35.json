@@ -1,54 +1,45 @@
 {
-  "summary": "Iteration35 completed with main-agent follow-up: academic native theme mapping and real canonical PYQ flow verified. Canonical jeelive.ai now returns30 papers; direct-vs-proxy parity9/9 passed. Real UI Start/save/Continue sameID/submit/result/supplied solution zoom/Re-attempt newID/old result preservation passed. Rapid Fire remains separate and unchanged.",
-  "backend_issues": {"critical": [], "minor": []},
-  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
-  "initial_run_history": [
-    "Initial tester run was partial: test helpers logged in for each parameter, triggering canonical phone429. Fixed test-only session setup to authenticate once per module/session and reuse identity. Upstream policy/auth/app configuration unchanged. Cooldown elapsed; later single browser logins returned200 and final backend suite passed.",
-    "Initial parity compared volatile server_now; test normalization fixed. No app content changed.",
-    "Main follow-up found missing web aria-selected/checked despite native accessibilityState; added corresponding RN-supported aria props to shared Press, then verified tabs/switch.",
-    "Main follow-up found existing nested Press buttons in My Tests compare cards. Split main open action and comparison selection into siblings. Verified compare does not navigate, no nested button elements, final console clean apart from expected canceled read on navigation."
-  ],
-  "success_rate": {
-    "backend": "9/9 passed, 0 failures, 0 skips: final pytest XML",
-    "frontend": "Main follow-up passed at390/320 phone-sized Expo web preview; physical devices not tested"
+  "summary": "Phase 21 tested end to end. Backend: the 44 tests the request named (phase21/20/20_t1_public/16) pass, 6 new T1 extra tests pass (league shape and ends_in, 2nd/3rd/4th prizes paid 100/50/0, NEET board, 422 on an unknown exam, real viewers never see test players, gangwar/champions shapes) and the phase18/19 regression passes (19). Frontend (390x844 and 340x720, light and dark): Trophy Room shows Ranks/Rewards/My matches with no 'Jald aa raha hai'. All India/Friends/Gang War chips work (a guest sees All India only) and rows open profiles. The Friends League podium, COLLECT, '+150 coins added!', 'Prize collected ✓' and confetti all work, and the coins were credited (0 to 150). The empty-league copy and Add friends (opens the Gang tab) work. Rewards are in the right order and the 10 badges sit 3 per row. The Vault card opens /rapid/vault. My matches shows its empty copies. The Champions Wall on arena home shows its copy, the TOP CHAMPION spotlight and Cheer, which opens the cheer squad; Diamond Rush and quests are gone from the arena home. The crown share card works from the Trophy Cabinet and from the crown celebration: 4:5 ratio, the right copy, Friend Code, 'Message only', the error fallback text, no JEELIVE. Profile shows 'Rapid Fire Player · Level 32'. Equipping the ocean theme tints the arena at once (arena-theme-tint). Home, Solo Sprint and Quick Match smoke tests pass (they open the scope sheet).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/rf/league/friends/claim", "issue": "The podium is worked out from the CURRENT friend list when you claim, not from a snapshot taken when the week ended. A player who unfriends (or blocks) a friend who beat them last week moves up and can collect a higher prize. Adding friends who scored also turns a 2-player circle into a paying 3-player league."},
+      {"endpoint": "GET /api/rf/league/gangwar", "issue": "TOTALS counts a forfeiting player on the winning team as a win (no players.forfeit check), unlike duels.py:211. The board is also not split into test and real: real viewers see 'Test Asha', 'Test Dev' etc. Isolation was required only for the XP board and the Champions Wall, but it is inconsistent."},
+      {"endpoint": "GET /api/rf/trophy/board", "issue": "After blocked players are removed the remaining rows keep their original rank numbers, so there are gaps (e.g. #1, #3). This may be on purpose, but please confirm."},
+      {"endpoint": "GET /api/rf/league/friends", "issue": "An account with no rf_profiles document yet shows as 'Guest XXXX' instead of its account name (the circle() fallback is {uid}). It fixes itself after any /rf call creates the profile."},
+      {"endpoint": "GET /api/rf/cups/{cid}", "issue": "view() reads c['host_uid'] unguarded, so the shots_phase21.py synthetic cups (t21shotA…, which have no host_uid/kind/exam/picks/expires_ts) return 500 'Something went wrong' when opened from Latest titles or the crown flow. T1 patched t21shotA (a throwaway test cup) to test the celebration. Fix the shots script, or guard the read."}
+    ]
   },
-  "verified": [
-    "Exact academic home background tokens JEE#B00000/BITSAT#FF9933/COMEDK#101115; all3 native hubs; responsive wrapping, Figtree theme",
-    "Pause/Play sheen with correct accessible switch state; static decoration retained; code respects reduced-motion and foreground/focus",
-    "30 canonical PYQ rows, year filter, direct action states; new native card spacing and labelled status borders",
-    "Real canonical pilot UI started untouched21Jan2026 shift1, loaded original question image, saved optionA, left and Continued same attempt, submitted and received score-1/300",
-    "All5 result tabs, maroon score, learning segment highlights, actual supplied question/solution image and settled zoom; canonical unavailable progress/rank reasons preserved",
-    "Re-attempt created distinctID, original completed result remained200; My Tests shows completed result and fresh in-progress attempt",
-    "My Tests completed/progress/saved tabs, accessible selection, nonnested comparison action without accidental navigation",
-    "Canonical direct vs preview proxy: approved identity, all30 PYQ metadata, JEE chapters, BITSAT mocks/chapters, COMEDK mocks/chapters, live-series payloads excluding volatile timestamps",
-    "New completed result summary and75 question/answer/solution signatures match; sampled original question AND supplied solution binary SHA256 match direct/proxy",
-    "Read-only standalone Rapid Fire JEE/NEET leaderboard switch and chapter picker smoke; no RF sessions, duels or migrations performed"
-  ],
-  "canonical_test_records": {
-    "paper_id": "jee-main-pyq-2026-01-21-s1",
-    "completed_attempt_id": "a1a9bc7f-1d51-48f1-aef5-cbc4d4388e78",
-    "reattempt_id": "185b73e3-b7a7-438d-92e1-e39dc1d7a2f2"
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "CrownShare / all WhatsApp shares", "issue": "The https://wa.me/?text= redirect corrupts the leading 👑 emoji into U+FFFD (the popup URL showed api.whatsapp.com/send/?text=%EF%BF%BD+I'm a 1× ...). Use https://api.whatsapp.com/send?text= (or whatsapp://send?text= on native) directly. The same pattern is in FriendsPage, DailyShare, cup/[cid], duel and gang/[gid].", "testID": "crown-share-message", "priority": "MEDIUM"},
+      {"component": "Boards rows", "issue": "Wrong plural: 'Level 9 · 1 wins' should read '1 win' (All India, Friends, This week/All time rows).", "testID": "board-row-*, league-row-*", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Arena home / Champions Wall", "issues": ["The small card's 'Cheer' button is 72x38, below the 44px touch target (champ-{pid}-cheer, styles.small minHeight 36)."]},
+      {"screen": "Friends League", "issues": ["A league of one with 0 XP still shows the gold rank-1 medal on your row. Consider showing a medal only when xp > 0."]}
+    ],
+    "react_native_issues": []
   },
-  "test_report_links": [
-    "/app/test_reports/pytest/iter35_parity_final.xml",
-    "/app/test_reports/artifacts_iter35/followup/",
-    "/app/reference/NATIVE_THEME_MAPPING.md",
-    "/app/backend/tests/test_iter35_canonical_parity_and_pyq_e2e.py",
-    "/app/backend/tests/test_iter35_pyq_canonical_e2e_optin.py"
+  "test_report_links": ["/app/backend/tests/test_phase21.py", "/app/backend/tests/test_phase21_t1_extra.py", "/app/test_reports/pytest/phase21_regression.xml", "/app/test_reports/pytest/phase21_t1_extra.xml", "/app/test_reports/pytest/phase18_19_regression.xml"],
+  "action_items": [
+    "Switch the WhatsApp share URLs from wa.me to api.whatsapp.com/send?text= so the 👑 and other emoji survive.",
+    "Friends League claim: take the podium from a snapshot when the week ends (or from the friends who were in the circle during that week), so unfriending or adding friends cannot change the prize.",
+    "Gang War TOTALS: do not count a forfeit as a win. Decide whether test players should be hidden from real viewers, as on the XP board.",
+    "Fix the '1 wins' plural on board rows.",
+    "Make the Champions Wall small Cheer button at least 44px tall.",
+    "shots_phase21.py synthetic cups: add host_uid/kind/exam/picks/expires_ts/rounds (or guard view()) so /rapid/cup/t21shot* opens."
   ],
-  "test_scope_notes": [
-    "Opt-in backend write script was authored but NOT run; equivalent canonical write flow was tested through real app UI, creating only the two recorded pilot attempts.",
-    "No fixture responses, source-project redirects, admin imports or academic data replication. Existing learner history unchanged except explicitly created pilot QA attempts.",
-    "COMEDK canonical mock catalogue currently returns0 in BOTH clients. App preserves true empty state; no substitute content added.",
-    "No claim of pixel-identical desktop/native layouts, exhaustive every-question asset comparison, new-account signup testing, physical-device QA or concurrent-scale validation. Existing unverified-phone/OTP backlog remains separate.",
-    "Avoid repeated auth test runs. Run this live parity suite sequentially with -n0 to minimize upstream phone logins."
+  "critical_code_review_comments": [
+    "champions(): calls is_test(u) once per cup in a loop. It is cached, so this is fine, but a bulk accounts lookup would be cleaner.",
+    "CrownShare on web: Linking.openURL rarely rejects, so on web the error fallback appears only when window.open throws. T1 checked it by stubbing window.open."
   ],
-  "action_items": ["Owner visual verification", "Physical Android/iOS device QA for native cookies, maths, source-image zoom and safe areas", "Coordinate verified identity/OTP separately with canonical backend"],
-  "updated_files": [
-    "frontend/src/theme.ts", "frontend/src/components/ui.tsx", "frontend/src/components/ExamCardFinish.tsx", "frontend/src/components/ExamTile.tsx", "frontend/src/components/ExamHub.tsx", "frontend/src/components/LearningTheme.tsx", "frontend/src/components/PyqPaperCard.tsx", "frontend/app/(tabs)/index.tsx", "frontend/app/(tabs)/tests.tsx", "frontend/app/result/[id].tsx", "backend/tests/test_iter35_canonical_parity_and_pyq_e2e.py", "backend/tests/test_iter35_pyq_canonical_e2e_optin.py"
-  ],
+  "updated_files": ["/app/backend/tests/test_phase21_t1_extra.py (new)"],
+  "success_rate": {"backend": "100% (69/69 tests: 44 phase21/20/16 + 6 T1 extra + 19 phase18/19)", "frontend": "~95% (all requested flows work; minor copy, emoji and touch-target issues)"},
+  "seed_data_creation": "Ran tests/shots_phase21.py (4 new is_test accounts; Aarav uid a:6b1b958ed39df71f2001591c, collected his 150-coin podium in the UI). Added theme_ocean to Aarav's owned list (equipped, then unequipped). Patched the throwaway cup t21shotA with host_uid/kind/exam/picks/expires_ts/rounds. Created the is_test account 6000000700 'Test Solo' (PIN 4826) for the no-friends state. pytest made throwaway t21… guests. QA clock confirmed off.",
   "retest_needed": false,
-  "should_main_agent_self_test": false,
-  "mocked_apis": [],
-  "seed_data_creation": "No seeds. Two real academic QA attempts on approved existing pilot via UI; IDs above. No RF data writes."
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use the web login: localStorage wc_session_token=JSON token, witcards.exam='\"JEE\"', witcards.look='\"dark\"|\"light\"'. Guest: witcards.guest_id=JSON 't21…'. Arena tabs: arena-tab-{home,trophy,arena,gang,store}; Trophy segs trophy-seg-{ranks,rewards,matches}; chips ranks-{india,friends,wars}. All 60000002xx numbers are used; use 60000007xx for throwaway accounts. Always run qa_clock off after the monday tests.",
+  "rca_of_issue": "Emoji corruption: the source bytes are correct (F0 9F 91 91) and encodeURIComponent is right; the wa.me to api.whatsapp.com redirect re-encodes the text and turns the 4-byte emoji into U+FFFD. Going straight to api.whatsapp.com avoids the redirect."
 }

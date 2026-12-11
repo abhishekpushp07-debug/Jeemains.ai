@@ -1,14 +1,10 @@
 {
-  "summary": "Executed backend+frontend validation for Iteration 32. Real live flow (pilot login -> home tile -> JEE hub -> PYQ) and proxy/API parity checks passed. Upstream student PYQ catalogue remains empty (total=0), which is an external live data blocker, not an app routing/auth/proxy failure.",
+  "summary": "Retest of the iteration_31 fixes (Phase 19 All India Rapid). Backend: tests/test_phase19.py + tests/test_phase19_spot_t1.py 8/8 passed (187 s); QA clock switched off afterwards (rf_qa daily_clock on:false). UI at 390x844 as fresh guest t19ret586273 (test board): the first 3-2-1 showed only 3,2,1 (no 4); 'Change style' is 84x44; the next card appeared 2.59 s after wrong, 1.19 s after correct and 0.59 s after skip (that is the reveal pause plus about 0.2 s for the network and polling, no longer twice the pause); each new card's clock reads 20s and 19s about 1 s later. Skips tapped right as the card appeared were saved as 199 ms and 193 ms in rf_daily_plays (answers 191-313 ms). After 5 cards and Finish: the result JSON has misses:4, the tab reads 'Misfires · 4', and /misses returns 4 items with 40 sealed. DB: all 27 QA decks (2020-xx) have qa:true, today's real decks have no qa flag, the real 'used' query (qa != true) gives exactly today's 45 cards per exam, and the real board has 0 t19 rows.",
   "backend_issues": {
-    "critical": [
-      {
-        "endpoint": "GET /api/jl/pyq/jee-main (and direct https://jeelive.ai/api/pyq/jee-main)",
-        "issue": "Authenticated live response is 200 with items=[], years=[], total=0. Real published PYQ rows unavailable to student scope, so real start/submit/solution mapping cannot be verified against live papers.",
-        "priority": "CRITICAL"
-      }
-    ],
-    "minor": []
+    "critical": [],
+    "minor": [
+      {"endpoint": "deal() qa flag", "issue": "Edge case: if the QA clock is set to today's real date (e.g. qa_clock 23:59:30) before today's real deck is dealt, the real deck for today gets qa:true, and the next real day may then reuse its cards. This can only happen in the preview because production has no QA row."}
+    ]
   },
   "frontend_issues": {
     "ui_bugs": [],
@@ -16,37 +12,20 @@
     "design_issues": [],
     "react_native_issues": []
   },
-  "test_report_links": [
-    "/app/backend/tests/test_iter32_pyq_live.py",
-    "/app/test_reports/pytest/iter32_backend.xml",
-    "/app/test_reports/artifacts_iter32/quick_load_mobile.jpeg",
-    "/app/test_reports/artifacts_iter32/hub_390.jpeg",
-    "/app/test_reports/artifacts_iter32/pyq_390.jpeg",
-    "/app/test_reports/artifacts_iter32/pyq_320.jpeg",
-    "/app/test_reports/artifacts_iter32/fixture_invalid_schema.jpeg",
-    "/app/test_reports/artifacts_iter32/rapid_smoke_390.jpeg"
-  ],
+  "test_report_links": ["/app/backend/tests/test_phase19.py", "/app/backend/tests/test_phase19_spot_t1.py", "/app/test_reports/pytest/phase19_retest.xml"],
   "action_items": [
-    "Owner/backend publishing team must publish PYQ rows to student-visible scope; current live data is empty despite successful auth+proxy.",
-    "After live rows appear, retest real PYQ start/continue/result/re-attempt and supplied solution asset mapping end-to-end.",
-    "Grading-row UX fixed and self-tested: waiting hint always shown; no unreleased Result or new Start unless an explicitly released earlier result exists."
+    "Optional: mark a deck qa:true only when its day differs from the real IST day (or when the QA offset is not 0), so a QA clock set to today cannot flag the real deck."
   ],
   "critical_code_review_comments": [
-    "Frontend redirect logic is correct: /catalogue?slug=jee-main&kind=mocks and kind=pyq route to /pyq; chapters remain unaffected.",
-    "Backend proxy session isolation and direct parity are working: /api/jl/pyq/jee-main matched direct upstream structure/values during this run.",
-    "No hardcoded fake PYQ data found in app flow; empty state messaging remains honest for live zero-catalogue response."
+    "send() now waits show_in_ms once and calls show({...r, show_in_ms: 0}). As a result the card shows at server serve time plus the network time (about 0.2 s), and the local 20 s deadline runs slightly behind the server. That is acceptable.",
+    "result().misses and /misses use the same 'sealed' rule (skipped with ms 0). Real skips are stored with ms of at least 1, so they are never sealed.",
+    "Still open (known): the card on screen when Finish is tapped is stored as skipped with ms 0, so it is counted as sealed.",
+    "The _tests cache is now cleared at 5000 entries."
   ],
-  "updated_files": [
-    "/app/backend/tests/test_iter32_pyq_live.py",
-    "/app/test_reports/iteration_32.json"
-  ],
-  "success_rate": {
-    "backend": "100% (4/4 in iter32 backend suite)",
-    "frontend": "Implemented navigation/action contract checks passed including grading follow-up; real PYQ E2E remains blocked by empty upstream data."
-  },
-  "seed_data_creation": "No real seed data created. MOCKED browser network fixtures were used only in isolated UI-contract tests and were not persisted/shipped.",
-  "retest_needed": true,
-  "should_main_agent_self_test": true,
-  "context_for_next_testing_agent": "Keep real and MOCKED outcomes separate. Real endpoint currently returns total=0. Fixture-based checks validated one-tap start sequencing, continue non-start behavior, redirects, error rendering for invalid schema, and no 320/390 horizontal overflow. Main follow-up confirmed new acknowledged reattempt uses a different key, grading hint/no premature Result, and single-line Re-attempt at320px. Test-only fixtures were removed. New Back IDs: pyq-back-button and exam-hub-back-{slug}.",
-  "rca_of_issue": "RCA (live blocker): Reproduced with both proxy and direct JEELIVE API using authenticated pilot account; both returned HTTP 200 with empty catalogue. Since auth/session and proxy parity are healthy, root cause is upstream publication/visibility state for student PYQ catalogue. Mitigation: backend owner must publish/associate rows correctly; then rerun real end-to-end PYQ attempt/result validation."
+  "updated_files": [],
+  "success_rate": {"backend": "100% (8/8)", "frontend": "100% (all 5 retested fixes pass)"},
+  "seed_data_creation": "One test-board guest t19ret586273 (JEE daily play, done). A few earlier t19ret guests were created by page loads but did not play. QA clock left off.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Fresh guest: on the first load set localStorage witcards.guest_id to the JSON string 't19…', reload, tap 'JEE' on /choose, then go to /quiz or /rapid/daily. The pytest suite uses the QA clock, so do not run UI tests while it runs, and run 'python -m features.daily.qa_clock off' when it ends."
 }

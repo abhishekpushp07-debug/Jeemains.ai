@@ -1,57 +1,132 @@
 {
-  "app_name": "JEELIVE.AI",
-  "personality": "6 Glass / Luxe",
-  "personality_one_liner": "An elegant, cinematic royal theme using deep jewel tones, rich gold accents, and layered glass to make every achievement feel prestigious without being gaudy.",
+  "app_name": "Wit Cards",
+  "personality": "1 iOS-Native Clean structure with 6 Glass / Luxe surfaces",
+  "personality_one_liner": "An ultra-light, premium, and calm glassmorphic experience that feels cinematic yet focused for exam preparation.",
   "color": {
-    "surface": "#04070D",
-    "onSurface": "#FFFFFF",
-    "surfaceSecondary": "#080C16",
-    "onSurfaceSecondary": "#FFFFFF",
-    "surfaceTertiary": "#101624",
-    "onSurfaceTertiary": "#8E9BB0",
-    "surfaceInverse": "#D4AF37",
-    "onSurfaceInverse": "#04070D",
-    "brand": "#060B18",
-    "brandPrimary": "#D4AF37",
-    "onBrandPrimary": "#04070D",
-    "brandSecondary": "#11254D",
-    "onBrandSecondary": "#4A8BFF",
-    "brandTertiary": "#1E0A10",
-    "onBrandTertiary": "#E63956",
-    "success": "#20C997",
-    "onSuccess": "#000000",
-    "warning": "#F5A623",
-    "onWarning": "#000000",
-    "error": "#E63956",
-    "onError": "#FFFFFF",
-    "info": "#4AD5FF",
-    "onInfo": "#000000",
-    "border": "rgba(255,255,255,0.08)",
-    "borderStrong": "#D4AF37",
-    "divider": "rgba(255,255,255,0.04)",
-    "muted": "#8E9BB0",
-    "onBrand": "#FFFFFF"
+    "light": {
+      "surface": "#F5F6F8",
+      "onSurface": "#1A1A24",
+      "surfaceSecondary": "rgba(255, 255, 255, 0.6)",
+      "onSurfaceSecondary": "#1A1A24",
+      "surfaceTertiary": "rgba(255, 255, 255, 0.8)",
+      "onSurfaceTertiary": "#1A1A24",
+      "surfaceInverse": "#14151A",
+      "onSurfaceInverse": "#FFFFFF",
+      "brand": "#6B8AFF",
+      "brandPrimary": "#6B8AFF",
+      "onBrandPrimary": "#FFFFFF",
+      "brandSecondary": "#8CA8FF",
+      "onBrandSecondary": "#1A1A24",
+      "brandTertiary": "rgba(107, 138, 255, 0.1)",
+      "onBrandTertiary": "#6B8AFF",
+      "success": "#34C759",
+      "onSuccess": "#FFFFFF",
+      "warning": "#FF9500",
+      "onWarning": "#FFFFFF",
+      "error": "#FF3B30",
+      "onError": "#FFFFFF",
+      "info": "#6B8AFF",
+      "onInfo": "#FFFFFF",
+      "border": "rgba(255, 255, 255, 0.5)",
+      "borderStrong": "rgba(255, 255, 255, 0.8)",
+      "divider": "rgba(0, 0, 0, 0.05)",
+      "muted": "#7A7A85",
+      "onBrand": "#FFFFFF"
+    },
+    "dark": {
+      "surface": "#0C0D12",
+      "onSurface": "#F5F6F8",
+      "surfaceSecondary": "rgba(255, 255, 255, 0.04)",
+      "onSurfaceSecondary": "#F5F6F8",
+      "surfaceTertiary": "rgba(255, 255, 255, 0.08)",
+      "onSurfaceTertiary": "#F5F6F8",
+      "surfaceInverse": "#F5F6F8",
+      "onSurfaceInverse": "#0C0D12",
+      "brand": "#8CA8FF",
+      "brandPrimary": "#8CA8FF",
+      "onBrandPrimary": "#0C0D12",
+      "brandSecondary": "#A6C8FF",
+      "onBrandSecondary": "#0C0D12",
+      "brandTertiary": "rgba(140, 168, 255, 0.12)",
+      "onBrandTertiary": "#8CA8FF",
+      "success": "#30D158",
+      "onSuccess": "#0C0D12",
+      "warning": "#FF9F0A",
+      "onWarning": "#0C0D12",
+      "error": "#FF453A",
+      "onError": "#FFFFFF",
+      "info": "#8CA8FF",
+      "onInfo": "#0C0D12",
+      "border": "rgba(255, 255, 255, 0.08)",
+      "borderStrong": "rgba(255, 255, 255, 0.16)",
+      "divider": "rgba(255, 255, 255, 0.06)",
+      "muted": "#8A8A96",
+      "onBrand": "#0C0D12"
+    }
   },
   "typography": {
-    "displayFontFamily": "Georgia",
-    "textFontFamily": "Figtree",
-    "scale": { "sm": 12, "base": 14, "lg": 16, "xl": 20, "2xl": 24 }
+    "displayFontFamily": "Geist",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
   },
-  "spacing": { "rule": "Handle spacing correctly dont have extra spaces where its not required, handle padding and margin corectly and subtle for buttons and components", "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32, "3xl": 48 },
-  "radius_tokens": { "sm": 6, "md": 12, "lg": 20, "pill": 999 },
-  "shadow_tier": "2",
-  "navigation": "stack_only",
-  "icon_set": "Ionicons",
+  "spacing": {
+    "rule": "Generous touch targets and relaxed rhythm. Cards use padding lg/xl. Tappable elements min 44x44. Screen horizontal padding lg (16).",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
   "glassmorphism": {
     "enabled": "true",
-    "do's": ["Use on hero rank card", "Use on input panels"],
-    "dont's": ["Don't overuse on standard list rows"]
+    "do's": [
+      "Use intense blur (20-30) for floating components like the tab bar and sheets.",
+      "Add a hairline bright 0.5pt rim (borderStrong) to define glass edges.",
+      "Ensure body text maintains 4.5:1 contrast over glass fills.",
+      "Use cheap translucent fills (soft linear gradients) for cards to save GPU overhead."
+    ],
+    "dont's": [
+      "Don't stack more than 2 blurred layers.",
+      "Don't blur full-screen content areas.",
+      "Don't use glass for small inputs or dense form fields."
+    ]
+  },
+  "glass_kit": {
+    "card": "Solid base container or minimal blur. Background: linear gradient from rgba(255,255,255,0.08) to rgba(255,255,255,0.02) [dark theme] or rgba(255,255,255,0.8) to rgba(255,255,255,0.4) [light theme]. Border: 0.5pt at top/left, transparent at bottom/right for highlight.",
+    "bar": "Floating capsule tab bar. Height 64pt. Blur intensity 30. Background: surfaceSecondary. Border: 0.5pt border. Shadow: tier 1.",
+    "sheet": "Bottom sheet. Blur intensity 25. Top-left and top-right radius: 2xl. Drag handle: Pill shaped, muted color.",
+    "segmented_with_lens": "Capsule track (radius pill) with surfaceTertiary. Lens (thumb): absolute positioned pill that slides over the selected tab. The lens has a subtle drop shadow, a 0.5pt rim, and a slightly higher opacity fill. Text inside lens becomes active color.",
+    "round_icon_button": "Circular. Background: surfaceTertiary. Border: border. Backdrop filter if performance allows, otherwise cheap gradient fill.",
+    "ring": "Glossy glass ring (for Stories). Drawn via SVG/gradient stroke. 0.5pt bright inner rim, soft 2px drop shadow.",
+    "orb": "Drawn in SVG/code using a radial gradient with an offset focal point for highlight, a sharp inner crescent for rim reflection, and a soft outer glow in the brandPrimary (cool periwinkle) color.",
+    "dial": "SVG/code segmented glass ring. Overlapping translucent arcs with thin bright rims and a soft inner shadow."
+  },
+  "motion": {
+    "smooth_mode": "Standard react-native-reanimated springs (e.g., damping 20, stiffness 200). Smooth slide for the segmented lens. Tab bar lens glides to active index. Card press scales to 0.98.",
+    "reduce_motion": "All blurs disabled (fallback to solid surfaceSecondary with 95% opacity). Sliding lens instantly jumps to selected index. Press scales disabled; use instant opacity change (0.7)."
   },
   "platform_libraries": {
     "glass": {
-      "ios": "expo-glass-effect",
+      "ios": "expo-blur",
       "android": "expo-blur",
-      "low_end_android_fallback": "solid surfaceSecondary"
+      "low_end_android_fallback": "solid surfaceSecondary with elevated shadow"
     },
     "image": "expo-image",
     "blur": "expo-blur",
@@ -61,22 +136,68 @@
   },
   "screens": [
     {
-      "name": "Rank Tab",
-      "purpose": "Exam rank & college predictor tools",
-      "states": { 
-        "loading": "Gold spinner on dark void background", 
-        "empty": "Gold frame card with 'Enter marks' prompt", 
-        "error": "Red jewel tone card with retry button" 
+      "name": "ExamChooser",
+      "purpose": "First open experience. Elegant calm screen with logo to choose between JEE and NEET.",
+      "states": {
+        "loading": "Subtle pulsing logo",
+        "empty": "N/A",
+        "error": "N/A"
       },
-      "layout": "The page consists of a dark void background with Sapphire and Amethyst glow blobs. The top features a segmented switch (pill style). Below is the input panel (glassmorphism), followed by a 2x2 + 1 grid of 5 tool tiles, each utilizing a distinct jewel-tone gradient (Ruby, Sapphire, Emerald, Amethyst, Topaz). The selected tile is highlighted with a gold frame and brighter gradient. The Hero Rank Card features a layered gradient with a gold border and Georgia serif typography for the rank number. The list panel displays rows with top 3 items receiving gold, silver, and bronze gradient washes."
+      "layout": "Centered logo (SVG mark + wordmark). Below it, two large glass cards (JEE and NEET) stacked vertically. Spacing 2xl. Bottom safe area reserved."
+    },
+    {
+      "name": "Home",
+      "purpose": "Primary dashboard greeting the user, showing stories and quick entry points to Rapid Fire and Rank.",
+      "states": {
+        "loading": "Skeleton cards with subtle shimmer",
+        "empty": "N/A",
+        "error": "Standard error overlay with retry button"
+      },
+      "layout": "Header: Left-aligned Wit Cards logo + wordmark. Right-aligned segmented exam switch (JEE | NEET) and a round glass profile button. Below header: Generous spacing (xl). Greeting text ('Good morning') in xl, weight 400. Second line 'Guest' in muted base. Spacing xl. Stories row: horizontal ScrollView, 4 glossy glass rings, fixed height, text max 2 lines below each. Spacing xl. Rapid Fire card (full width minus padding lg, contains SVG orb, subtitle 'Physics · Chemistry · Maths'). Rank card (similar format, contains SVG dial). Scrollable. Padding bottom enough to clear the floating tab bar."
+    },
+    {
+      "name": "Quiz",
+      "purpose": "Rapid Fire quiz entry point.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Title 'Rapid Fire' (xl). Centered toast/note 'Jald aa raha hai' with a subtle glass pill background."
+    },
+    {
+      "name": "Rank",
+      "purpose": "Rank tracking features.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Title 'Rank' (xl). Centered toast/note 'Jald aa raha hai' with a subtle glass pill background."
+    },
+    {
+      "name": "Me",
+      "purpose": "Profile and Settings (Look & Exam preference).",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Header title 'Guest' (xl). Two main sections: 'Look' (segmented control: System / Dark / Light) and 'Exam' (segmented control: JEE / NEET). Spacing xl between sections. Controls use the capsule + sliding lens pattern."
     }
   ],
-  "images": {},
+  "haptics": {
+    "tab_press": "light",
+    "segmented_switch": "medium",
+    "card_press": "light"
+  },
   "instructions_to_main_agent": [
-    "Refer to /app/design_guidelines_rank_royal_v2.md for the exact hex, rgba, and gradient stops requested by the user.",
-    "Implement the 5 tool tiles with distinct jewel-tone backgrounds to avoid the previous monotonous navy theme.",
-    "Ensure top 3 list rows get the Gold/Silver/Bronze tinted washes.",
-    "Use Georgia for the primary Rank numbers and Figtree for everything else.",
-    "Strictly follow the user's constraints: no images, no new fonts, just raw Views, SVGs, and expo-linear-gradient."
+    "Design constraint: Target resolutions are 390x844 (standard) and 340x720 (small). Use relative sizing or safe flex wrappers. Ensure text on glass rings never overflows 2 lines even on 340 width.",
+    "Implement two distinct themes: 'dark smoked glass' (deep graphite with translucent rimmed layers) and 'light pearl glass' (pale pearl with white frosted layers). Tie this into Expo's useColorScheme.",
+    "All icons must use Phosphor line/thin variant. Keep it premium, absolutely no gaming/childish aesthetics.",
+    "The 'Stories' rings, 'Rapid Fire' orb, and 'Rank' dial MUST be coded in SVG (react-native-svg) using gradients, inner shadows (or multiple stops), and rim highlights to simulate 3D glass objects. Do NOT use heavy raster images for these.",
+    "The Segmented Switch and Tab Bar must implement the 'lens' pattern: a sliding capsule overlay (with drop shadow and bright 0.5pt border) that glides over the active item via Reanimated.",
+    "Tab bar is a floating capsule (not edge-to-edge). Set bottom margin to respect safe area.",
+    "Use Geist font with tabularNums enabled in text style properties where numbers are displayed."
   ]
 }

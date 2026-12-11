@@ -2,20 +2,20 @@ import React, { useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import { rf } from "@/src/api/client";
-import { useAuth } from "@/src/auth";
-import { T } from "@/src/components/ui";
-import { useGameProfile } from "@/src/components/game";
-import { playSfx } from "@/src/sfx";
-import { arena, gemColors } from "@/src/theme";
-import { GoldTitle, Panel, RaisedButton } from "@/src/rapid/arena";
-import { CheerSquad } from "@/src/rapid/CheerSquad";
-import { Pop } from "@/src/rapid/juice";
-import { GemStrip, InnerScreen } from "@/src/rapid/parts";
-import { PriceButton, ShortNote, canAfford, costText, haveText } from "@/src/rapid/StoreParts";
-import { SquadItem, useInbox, useSquads } from "@/src/rapid/social";
-import { squadFrames } from "@/src/rapid/squadArt";
-import { ErrorBox, Sheet, withRapid } from "@/src/rapid/ui";
+import { rf } from "@/src/jl/api/client";
+import { useAuth } from "@/src/jl/auth";
+import { T } from "@/src/jl/components/ui";
+import { useGameProfile } from "@/src/jl/components/game";
+import { playSfx } from "@/src/jl/sfx";
+import { arena, gemColors } from "@/src/jl/theme";
+import { GoldTitle, Panel, RaisedButton } from "@/src/jl/rapid/arena";
+import { CheerSquad } from "@/src/jl/rapid/CheerSquad";
+import { Pop } from "@/src/jl/rapid/juice";
+import { GemStrip, InnerScreen } from "@/src/jl/rapid/parts";
+import { PriceButton, ShortNote, canAfford, costText, haveText } from "@/src/jl/rapid/StoreParts";
+import { SquadItem, useInbox, useSquads } from "@/src/jl/rapid/social";
+import { squadFrames } from "@/src/jl/rapid/squadArt";
+import { ErrorBox, Sheet, withRapid } from "@/src/jl/rapid/ui";
 
 const TINT: Record<number, string> = { 1: arena.goldSoft, 2: `${gemColors.gold}33`, 3: `${gemColors.blue}33`, 4: `${gemColors.kohinoor}26` };
 
@@ -53,8 +53,8 @@ function SquadCard({ s, on, diamonds, busy, onPreview, onUse, onBuy }: { s: Squa
 
 /** Cheer Squads: every level opens with more Knockout Cup wins, or buy one early with diamonds. Pick the one that dances in your Trophy Cabinet. */
 function Squads() {
-  const uid = useAuth().user?.id || "";
-  const q = useSquads(uid), d = q.data, me = useInbox()?.me;
+  const user = useAuth().user, uid = user?.id || "";
+  const q = useSquads(uid), d = q.data, gp = useGameProfile(uid).data, me = useInbox()?.me ?? (gp && { name: user?.name, avatar: gp.avatar, frame: gp.equipped?.frame, crown: (gp as any).crown }); // adapter: our inbox has no `me`
   const reloadProfile = useGameProfile(uid).reload; // the diamonds at the top of the arena follow a purchase
   const [busy, setBusy] = useState(""), [error, setError] = useState(""), [preview, setPreview] = useState<SquadItem | null>(null), [buying, setBuying] = useState<SquadItem | null>(null);
   const act = async (s: SquadItem, path: "buy" | "equip") => {

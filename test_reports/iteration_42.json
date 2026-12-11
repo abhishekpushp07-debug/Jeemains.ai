@@ -1,85 +1,24 @@
 {
-  "summary": "Iteration 42 completed for both backend and frontend. Backend RF access/privacy/cleanup/shop regression passed (11/11). Frontend canonical login/lobby/history/shop checks ran on web preview with screenshots, but login still intermittently fails due upstream /api/jl auth 503 and full solo/duel fixture flow could not be completed end-to-end.",
-  "backend_issues": {
-    "critical": [],
-    "minor": []
-  },
+  "summary": "Retest of the gang page 'Last gang matches' rows and the View button only (the full suite was not run, as asked). Backend: GET /api/rf/gangs/G7E5700000B recent rows have all the old fields (id, label, rival, emblem, us, them, result, finished_at) plus battle{won,us,them,rival}, subject, chapter and you_played. The battle values match the old fields and chapter equals label. Asha played neither match (you_played false for both). Farhan, the leader and the only gang player on the board, played both (true for both). From the rival side (Dev, Wit Toppers) the rows read won 13–4 and lost 6–12. UI at 390x844: as Asha the rows read 'LOST 4–13 vs Wit Toppers' / 'WON 12–6 vs Wit Toppers' with 'Physics · Laws of Motion · 11 Dec', no 'undefined' and no View buttons. As Farhan both rows show View (92x45). Tapping it opens /rapid/duel?id=<match id>, the GANG WAR · Laws of Motion review (Formula Force 4 – Wit Toppers 13, 'Your gang lost this war'). The HIGH finding from iteration 42 is fixed.",
+  "backend_issues": {"critical": [], "minor": []},
   "frontend_issues": {
     "ui_bugs": [
-      {
-        "component": "Rapid mode sheet",
-        "issue": "Rules text shows '+1 per correct' while backend reward logic grants +2 coins/correct.",
-        "testID": "rf-mode-rules",
-        "priority": "HIGH"
-      }
+      {"component": "gang/[gid].tsx match row subtitle", "issue": "The subject reads 'Physics', not 'PHY' as the review request expected. shortSubject() only shortens Mathematics to Maths. This is cosmetic: change it only if the JEELIVE look needs PHY/CHEM/MATH.", "testID": "gang-match-{id}", "priority": "LOW"}
     ],
-    "integration_issues": [
-      {
-        "flow": "Canonical PIN login on entry screen",
-        "issue": "Intermittent 'Connection interrupted' on sign-in; backend log shows transient 503 on POST /api/jl/auth/phone.",
-        "affected_testIDs": [
-          "entry-phone-input",
-          "entry-pin-input",
-          "entry-continue-button",
-          "entry-error"
-        ]
-      },
-      {
-        "flow": "Rapid lobby/profile/shop/history data hydration",
-        "issue": "Coins/profile/histories sometimes remain in loading state ('—'/spinner) in web run despite page render success.",
-        "affected_testIDs": [
-          "game-hud-coins",
-          "rf-friends-history",
-          "shop-balance"
-        ]
-      },
-      {
-        "flow": "Fixture-only mutating UI run for solo/duel",
-        "issue": "Fixture run reached Rapid lobby and verified test wallet coins, but Play Now modal did not reliably open before timeout in first run; retry run aborted due browser process crash.",
-        "affected_testIDs": [
-          "rf-play-now",
-          "rf-play-sheet",
-          "rf-start-button",
-          "duel-screen"
-        ]
-      }
-    ],
+    "integration_issues": [],
     "design_issues": [],
     "react_native_issues": []
   },
-  "test_report_links": [
-    "/app/backend/tests/test_iter42_rf_access_privacy_and_assets.py",
-    "/app/test_reports/pytest/iter42_backend.xml",
-    "/app/test_reports/artifacts/iter42_ui_canonical_login/canonical_login_error.jpeg",
-    "/app/test_reports/artifacts/iter42_ui_canonical_followup/friends_history_390.jpeg",
-    "/app/test_reports/artifacts/iter42_ui_canonical_followup/shop_390.jpeg",
-    "/app/test_reports/artifacts/iter42_ui_360/layout_360_error.jpeg",
-    "/app/test_reports/artifacts/iter42_ui_fixture/rapid_lobby_fixture_390.jpeg",
-    "/app/test_reports/artifacts/iter42_ui_fixture/fixture_ui_error.jpeg"
-  ],
-  "action_items": [
-    "Fix transient upstream/proxy auth instability (503 on /api/jl/auth/phone) and re-run mobile web login regression at 390x844 and 360x800.",
-    "Align Rapid mode sheet reward copy with actual reward logic (+2 per correct).",
-    "Re-run full UI mutating flows (solo full/partial finish, duel completion/history, shop purchase confirmation + single deduction) after auth stability is restored.",
-    "Validate full Rapid UI on physical Android separately (not executed in this environment)."
-  ],
+  "test_report_links": ["/app/backend/tests/test_iter43_gang_recent.py", "/app/test_reports/pytest/iter42_gang_recent.xml"],
+  "action_items": ["Optional: decide whether the gang match subtitle should say 'PHY' (JEELIVE short code) or 'Physics' (current)."],
   "critical_code_review_comments": [
-    "Access guard and websocket token-first auth are correctly enforced; spoofed X-RF-User cannot bypass ownership in tested flows.",
-    "Public RF cards endpoint correctly omits answer/explain/formula and cleanup report/migration marker match approved counts.",
-    "Frontend reward copy drift detected at rf-mode-rules: UI says +1 but backend gamify awards +2 per correct.",
-    "Frontend env uses EXPO_PUBLIC_BACKEND_URL/EXPO_PUBLIC_JEELIVE_API; keep production env mapping aligned with expected EXPO_BACKEND_URL contract."
+    "gangs.py detail(): you_played checks every player in the match, not only this gang's side. Today that is harmless because the viewer is a member of this gang, but a player who sat on the other side and later joined this gang would also get View. That is fine and arguably correct.",
+    "The new fields are added by recent[-1].update(...) right after the append. It works but reads awkwardly; one dict literal would be cleaner."
   ],
-  "updated_files": [
-    "/app/backend/tests/test_iter42_rf_access_privacy_and_assets.py",
-    "/app/test_reports/iteration_42.json"
-  ],
-  "success_rate": {
-    "backend": "100% (11/11 pass)",
-    "frontend": "Partial (~45% of requested UI scope executed; blocked by intermittent canonical auth 503 and incomplete fixture run)"
-  },
-  "seed_data_creation": "Created transient TEST-RF-portrait-* grants/profiles only; cleanup fixture removes these records by prefix after test suite.",
-  "retest_needed": true,
-  "should_main_agent_self_test": false,
-  "context_for_next_testing_agent": "Canonical login succeeded in some runs and failed in others with 503. Backend regression file is stable and should be reused. UI fixture used MOCKED auth/session + auth/me + rf/access only (all gameplay endpoints remained real).",
-  "rca_of_issue": "Primary blocker is intermittent canonical proxy auth availability: repeated web UI runs showed POST /api/jl/auth/phone sometimes returning 503, causing entry error and preventing consistent authenticated tab navigation. Secondary UI issue is rules-text drift (+1 displayed vs +2 backend). Repro: open entry, submit approved phone/PIN, repeat several runs; observe alternating success/failure with corresponding backend 503 logs."
+  "updated_files": ["/app/backend/tests/test_iter43_gang_recent.py (new test file only)"],
+  "success_rate": {"backend": "100% (4/4)", "frontend": "100% (Asha rows, Farhan rows + View, review opens)"},
+  "seed_data_creation": "None. Read only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Formula Force G7E5700000B has 2 finished Gang Wars vs Wit Toppers on 11 Dec, both played by Test Farhan (6000000106/6148). Asha (6000000101/1357) played neither, so she sees no View button. Web sign-in: put the token from POST /api/account/signin in localStorage 'wc_session_token' (JSON string)."
 }

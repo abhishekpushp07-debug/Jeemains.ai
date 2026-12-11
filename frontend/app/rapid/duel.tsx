@@ -1,350 +1,298 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, BackHandler, ScrollView, StyleSheet, View } from "react-native";
-import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+// A live match (Phase 15): Quick Match, a friend duel by code, or a room's match. Waiting with the radar sweep, the
+// entry show on the server's start_at, the same cards for everyone with server-timed answers, live scores, leave,
+// "Waiting for {name} to finish…", then the result paid by the Phase 14 rules.
+import * as Clipboard from "expo-clipboard";
+import { StatusBar } from "expo-status-bar";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Linking, ScrollView, StyleSheet, View } from "react-native";
+import Animated, { FadeIn, useReducedMotion, ZoomIn } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Animated, { FadeIn, ZoomIn, useReducedMotion } from "react-native-reanimated";
-import { RF_BASE, rapidAccess, rf, uuid } from "@/src/api/client";
-import { nameOf, useAuth } from "@/src/auth";
-import { invalidate } from "@/src/useCached";
-import { CardClock } from "@/src/rapid/CardClock";
-import { Avatar, EntryShow } from "@/src/components/Entry";
-import { playSfx } from "@/src/sfx";
-import { arena, rapidColors as colors, radius, space, rapidSubjectColor as subjectColor } from "@/src/theme";
-import { GameIcon, GemColor } from "@/src/rapid/Art";
-import { ArenaBg, CloseButton, GoldTitle, RaisedButton } from "@/src/rapid/arena";
-import { RapidDiagram } from "@/src/rapid/Diagram";
-import { Radar } from "@/src/rapid/juice";
-import { Lineup, MatchPlayer, ScoreStrip, TeamBar, shownName } from "@/src/rapid/MatchParts";
-import { MatchResult } from "@/src/rapid/MatchResult";
-import { RapidText } from "@/src/rapid/RapidText";
-import { GemFlare, gemAt, trailingStreak } from "@/src/rapid/StreakGem";
-import { ErrorBox, Icon, Press, Sheet, T, buzz, tap, withRapid } from "@/src/rapid/ui";
-import { go } from "@/src/rapid/social";
-import { CARD_COUNTS, CARD_SECONDS, encodePicks, getCardCount, isBitsat, picksFrom, scopeLabel } from "@/src/rapid/scope";
-import { ArenaWait, useArenaWait } from "@/src/rapid/ArenaWait";
-import { track } from "@/src/jlTracker";
 
-const mono = () => (globalThis.performance?.now ? globalThis.performance.now() : Date.now());
-type Params = { mode?: "random" | "ai"; subject?: string; chapter?: string; picks?: string; review?: string; did?: string; n?: string };
+import { useAccount } from "@/src/account/AccountProvider";
+import { SaveProgressPrompt, useSaveProgressPrompt } from "@/src/account/SaveProgressPrompt";
+import { Duel, duelShareText, useDuel, useWho } from "@/src/duel/api";
+import { useNote } from "@/src/note/Note";
+import { decodePicks, Exam, rf, RfCard, RfError, uuid } from "@/src/rapid/api";
+import { playSfx } from "@/src/rapid/sfx";
+import { Avatar, EntryShow } from "@/src/jl/components/Entry";
+import { ArenaWait } from "@/src/jl/rapid/ArenaWait";
+import { ArenaBg, CloseButton, GoldTitle, RaisedButton } from "@/src/jl/rapid/arena";
+import { CardClock } from "@/src/jl/rapid/CardClock";
+import { RapidDiagram } from "@/src/jl/rapid/Diagram";
+import { Radar } from "@/src/jl/rapid/juice";
+import { Lineup, ScoreStrip } from "@/src/jl/rapid/MatchParts";
+import { MatchResult } from "@/src/jl/rapid/MatchResult";
+import { RapidText } from "@/src/jl/rapid/RapidText";
+import { ErrorBox, Icon, Press, Sheet, T } from "@/src/jl/rapid/ui";
+import { ScreenMotion } from "@/src/jl/motion";
+import { useAuth } from "@/src/jl/auth";
+import { arena, PaletteContext, rapidColors as colors, radius, space, rapidSubjectColor as subjectColor } from "@/src/jl/theme";
 
-function Duel() {
-  const p = useLocalSearchParams();
-  return <Match key={JSON.stringify([p.r, p.did, p.review, p.mode, p.subject, p.chapter, p.picks])} />;
+type Params = { kind?: "quick" | "code" | "join"; exam?: Exam; picks?: string; n?: string; r?: string; code?: string; id?: string };
+type Reply = { index: number; outcome: string; answer: number; explain: string; score: number };
+
+export default function DuelRoute() {
+  return <ScreenMotion><PaletteContext.Provider value={colors}><DuelScreen /></PaletteContext.Provider></ScreenMotion>;
 }
 
-/** The wait before the entry show, ticking down every second on the server clock (a Cup Night lead-in is 30 s). */
-function Soon({ at, now }: { at: number; now: () => number }) {
-  const [t, setT] = useState(now);
-  useEffect(() => {
-    const iv = setInterval(() => setT(now()), 250);
-    return () => clearInterval(iv);
-  }, [now]);
-  const left = Math.ceil(at - t);
-  return left > 0 ? <T testID="duel-countdown-left" w="heavy" size={48} color={arena.gold}>{left}</T> : null;
-}
-
-
-/**
- * One match from start to finish: finding a rival (or waiting on a code), the entry show in step with the server clock,
- * 30, 50 or 100 cards against 1 to 4 rivals with the Phoenix streak, then the result. `did` opens a match seated by a Match Room, `review` an old one.
- */
-function Match() {
+function DuelScreen() {
   const p = useLocalSearchParams<Params>();
-  const insets = useSafeAreaInsets(), router = useRouter(), reduced = useReducedMotion();
-  const { user } = useAuth();
-  const uid = user?.id || "", name = nameOf(user).slice(0, 24);
-  const [d, setD] = useState<any>(null);
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const reduced = useReducedMotion();
+  const uid = useAuth().user?.id || "";
+  const note = useNote();
+  const who = useWho();
+  const { account, ready } = useAccount();
+  const prompt = useSaveProgressPrompt();
+  const [id, setId] = useState<string | null>(p.id || null);
   const [error, setError] = useState("");
+  const [packed, setPacked] = useState(0);
+  const [noLine, setNoLine] = useState(false);
+  const { d, apply, serverNow } = useDuel(id, who);
+  const [now, setNow] = useState(() => Date.now() / 1000);
   const [idx, setIdx] = useState(0);
   const [choice, setChoice] = useState<number | null>(null);
-  const [fb, setFb] = useState<any>(null);
-  const [clock, setClock] = useState(0);
-  const [streak, setStreak] = useState(0);
-  const [flare, setFlare] = useState<GemColor | null>(null);
-  const [exit, setExit] = useState(false), [n, setN] = useState(0);
-  const reqId = useRef(uuid());
-  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const anchor = useRef({ server: 0, mono: 0 });
-  const startedAt = useRef(0), hold = useRef(0), sending = useRef(false), outcomes = useRef<string[]>([]);
-  const serverNow = () => anchor.current.server + (mono() - anchor.current.mono) / 1000;
-  // Live pushes leave out the cards once this phone has them ("lite"): keep the ones we already hold.
-  const apply = useCallback((v: any) => { anchor.current = { server: v.server_now, mono: mono() }; setD((prev: any) => (v.cards === undefined && prev?.id === v.id ? { ...v, cards: prev.cards } : v)); }, []);
-  const seat = useArenaWait(() => setN((x) => x + 1));
+  const [shown, setShown] = useState<Reply | null>(null);
+  const [leave, setLeave] = useState(false);
+  const [badla] = useState<{ busy: boolean; note: string }>({ busy: false, note: "" }); // Badla now lives in the result itself
+  const busy = useRef(false);
+  const reveal = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const advance = useRef<(() => void) | undefined>(undefined);
+  useEffect(() => () => clearTimeout(reveal.current), []);
+  const asked = useRef(false);
 
-  // Open, create or join once per intent (request_id makes retries safe).
+  // start: create (Quick Match or a code duel) or join by code; "The arena is packed!" retries by itself
+  const began = useRef(false);
   useEffect(() => {
-    let alive = true;
-    if (!uid) return; // wait for sign-in to settle (a cold link would get a 401)
-    const picks = picksFrom(p);
-    const count = (CARD_COUNTS as readonly number[]).includes(Number(p.n)) ? Number(p.n) : getCardCount();
-    const create = (mode: "random" | "invite") => rf<any>("/duels", uid, { method: "POST", body: { exam: "JEE", subject: picks[0].subject, picks, mode, name, count, request_id: reqId.current } });
-    const run = p.review || p.did ? rf<any>(`/duels/${p.review || p.did}`, uid)
-      // Practice Rival: open a private match and seat the rival at once, no waiting.
-      : p.mode === "ai" ? create("invite").then((v) => (v.status === "waiting" ? rf<any>(`/duels/${v.id}/bot`, uid, { method: "POST", body: {} }) : v))
-      : create("random");
-    run.then((v) => alive && apply(v)).catch((e) => { if (alive && !seat.hold(e)) setError(e.message); });
-    return () => { alive = false; };
-  }, [p.mode, p.subject, p.chapter, p.picks, p.review, p.did, uid, name, apply, n]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Quick Match never leaves a student waiting alone: after a short search a practice rival takes the seat.
-  useEffect(() => {
-    if (d?.status !== "waiting" || d.mode !== "random") return;
-    const t = setTimeout(() => { rf(`/duels/${d.id}/bot`, uid, { method: "POST", body: {} }).then(apply).catch(() => {}); }, 5000 + Math.random() * 2000);
-    return () => clearTimeout(t);
-  }, [d?.id, d?.status, d?.mode, uid, apply]);
-
-  // Live connection: the server pushes joins and score changes at once. If the socket drops, a slow poll keeps the match going.
-  const over = !d?.id || d.status === "finished" || d.status === "cancelled" || d.status === "expired";
-  useEffect(() => {
-    if (over) return;
-    let ws: WebSocket | null = null, live = false, stop = false, tries = 0;
-    let retry: ReturnType<typeof setTimeout> | undefined;
-    const connect = () => {
-      ws = new WebSocket(`${RF_BASE.replace(/^http/, "ws")}/duels/${d.id}/ws`);
-      ws.onopen = () => { rapidAccess(uid).then((token) => { if (!stop && ws?.readyState === WebSocket.OPEN) { ws.send(JSON.stringify({ token, lite: 1 })); live = true; tries = 0; } }).catch(() => ws?.close()); };
-      ws.onmessage = (e) => { try { apply(JSON.parse(e.data)); } catch { /* not a state frame */ } };
-      // Back off with a random spread: after a server restart, thousands of phones must not reconnect in the same instant.
-      ws.onclose = () => { live = false; if (!stop) retry = setTimeout(connect, Math.min(15000, 1500 * 2 ** tries++) * (0.6 + Math.random() * 0.8)); };
-      ws.onerror = () => ws?.close();
+    if (id || !p.kind || began.current || !ready || (!who.token && !who.guestId)) return;
+    began.current = true;
+    let stop = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const go = async () => {
+      try {
+        const v = p.kind === "join" ? await rf<Duel>("/duels/join", who, { method: "POST", body: { code: String(p.code || "").toUpperCase(), exam: p.exam } })
+          : await rf<Duel>("/duels", who, { method: "POST", body: { exam: p.exam, picks: decodePicks(p.picks) || [], mode: p.kind === "quick" ? "random" : "invite", count: Number(p.n) || 30, request_id: p.r || uuid() } });
+        if (!stop) { apply(v); setId(v.id); setPacked(0); }
+      } catch (e) {
+        if (stop) return;
+        if (e instanceof RfError && (e.status === 503 || e.status === 0)) {
+          let n = 3 + Math.floor(Math.random() * 3);
+          setNoLine(e.status === 0);
+          setPacked(n);
+          const tick = () => { n -= 1; setPacked(Math.max(1, n)); timer = setTimeout(n > 0 ? tick : go, 1000); };
+          timer = setTimeout(tick, 1000);
+        } else setError(e instanceof Error ? e.message : "Something went wrong.");
+      }
     };
-    connect();
-    const ping = setInterval(() => { if (live) ws?.send("p"); }, 20000);
-    const poll = setInterval(() => { if (!live) rf(`/duels/${d.id}`, uid).then(apply).catch(() => {}); }, 2500 + Math.random() * 1000);
-    return () => { stop = true; clearTimeout(retry); clearInterval(ping); clearInterval(poll); ws?.close(); };
-  }, [d?.id, over, uid, apply]);
+    void go();
+    return () => { stop = true; clearTimeout(timer); };
+  }, [ready, who.token, who.guestId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const players: MatchPlayer[] = d?.players || [];
-  const me = players.find((x) => x.you), opp = players.find((x) => !x.you);
-  const total = d?.total || 30, limit = (d?.seconds_per_card || CARD_SECONDS) * 1000;
-  const ready = d?.status === "ready";
-  // The entry show runs on the server clock and ends exactly when card 1 opens, on every phone.
-  const showStart = ready ? d.start_at - d.entry_seconds : 0;
-  useEffect(() => {
-    if (!ready) return;
-    const now = serverNow();
-    setClock(now);
-    const timers = [showStart, d.start_at].filter((at) => at > now).map((at) => setTimeout(() => setClock(serverNow() + 0.05), (at - now) * 1000));
-    return () => timers.forEach(clearTimeout);
-  }, [ready, d?.id, d?.start_at]); // eslint-disable-line react-hooks/exhaustive-deps
-  const started = ready && clock >= d.start_at;
-  const showing = ready && !started && clock >= showStart;
-  const card = started ? d.cards?.[idx] : null;
-  const verdict = fb && fb.index === idx ? fb : null;
-  const playing = started && !!card;
-  // Analytics: once per match, when card 1 opens (an old match opened for review is not a start).
-  const told = useRef("");
-  useEffect(() => {
-    if (!started || !d?.id || p.review || told.current === d.id) return;
-    told.current = d.id;
-    track("rapid_fire_started", { mode: d.cup_id ? "cup" : d.team_mode ? "gang" : p.mode === "ai" ? "rival" : d.mode === "random" ? "quick" : "duel" });
-  }, [started, d?.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    // After a reconnect: pick up where the server says we are, without cutting a visible verdict short.
-    const mine = me?.answers || [];
-    if (mine.length > outcomes.current.length) { outcomes.current = mine.map((a) => a.outcome); setStreak(trailingStreak(mine)); }
-    if (me && me.answered > idx && !fb && choice === null && !sending.current) setIdx(me.answered);
-  }, [me?.answered, fb, choice]); // eslint-disable-line react-hooks/exhaustive-deps
+  // a clock for the entry show and the wait
+  useEffect(() => { const t = setInterval(() => setNow(serverNow()), 250); return () => clearInterval(t); }, [serverNow]);
 
+  // Quick Match: nobody in 5–7 s → a practice rival takes the seat (REQ-292)
   useEffect(() => {
-    if (!card) return;
-    startedAt.current = mono();
-    setChoice(null);
-    setFb(null);
-    scroll.current?.scrollTo({ y: 0, animated: false });
-  }, [card?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!d || d.status !== "waiting" || d.mode !== "random") return;
+    const t = setTimeout(() => { void rf<Duel>(`/duels/${d.id}/bot`, who, { method: "POST", body: {} }).then(apply).catch(() => {}); }, 5000 + Math.random() * 2000);
+    return () => clearTimeout(t);
+  }, [d?.id, d?.status]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const send = useCallback(async (kind: "answer" | "skipped" | "timed_out", c: number | null) => {
-    if (!d || sending.current || !card) return;
-    sending.current = true;
-    const ms = Math.min(limit, Math.round(mono() - startedAt.current));
+  const me = d?.players.find((x) => x.you);
+  useEffect(() => { if (me && me.answered > idx && !shown && !busy.current) setIdx(me.answered); /* never while an answer is out: the reveal belongs to that card */ }, [me?.answered]); // eslint-disable-line react-hooks/exhaustive-deps
+  const finished = d?.status === "finished";
+  useEffect(() => {
+    if (!finished || asked.current) return;
+    asked.current = true;
+    playSfx(d?.you_won ? "win" : "wrong");
+    if (!account && !d?.cup_id) setTimeout(() => prompt.onGameFinished(), 1200); // a cup match goes straight back to the cup
+  }, [finished]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const playing = d?.status === "ready" && d.start_at != null && now >= d.start_at && !!me && (!me.done || !!shown) && !me.forfeit; // the last reveal stays up
+  const raw: RfCard | undefined = playing ? d?.cards?.[idx] : undefined;
+  const card = useMemo(() => (raw ? { ...raw, answer: shown && shown.index === idx ? shown.answer : -1, explain: shown?.explain || "" } : undefined), [raw, shown, idx]);
+
+  const send = useCallback(async (body: { choice?: number; outcome: "answer" | "skipped" | "timed_out" }) => {
+    if (!d || busy.current) return;
+    busy.current = true;
+    const i = idx;
     try {
-      const r = await rf<any>(`/duels/${d.id}/answer`, uid, { method: "POST", body: { index: idx, choice: c, outcome: kind, ms } });
-      outcomes.current[r.index] = r.outcome;
-      const run = trailingStreak(outcomes.current.slice(0, r.index + 1).map((outcome) => ({ outcome })));
-      setStreak(run);
-      setFb(r);
-      const ok = r.outcome === "correct", gem = ok ? gemAt(run) : null;
-      // A diamond is won in the gap before the next card, never on top of a question.
-      if (gem) setFlare(gem);
-      else if (kind === "answer") { playSfx(ok ? "correct" : "wrong", 0.8); buzz(ok ? "success" : "error"); }
-      else if (kind === "timed_out") { playSfx("wrong", 0.6); buzz("warning"); }
-      setTimeout(() => { setChoice(null); setFb(null); setIdx((i) => Math.max(i, r.index + 1)); }, kind === "answer" ? 1100 : 700);
-    } catch (e: any) {
-      // Unlock the card so the student can tap again (the timer waits a moment before it retries a time-out).
-      hold.current = mono() + 1500;
+      const r = await rf<Reply>(`/duels/${d.id}/answer`, who, { method: "POST", body: { index: i, choice: body.choice ?? null, outcome: body.outcome } });
+      setShown(r);
+      playSfx(r.outcome === "correct" ? "correct" : r.outcome === "timed_out" ? "timeout" : "wrong");
+      const last = i + 1 >= d.total;
+      const next = () => {
+        clearTimeout(reveal.current); reveal.current = undefined; setShown(null); setChoice(null); setIdx((k) => Math.max(k, i + 1)); busy.current = false;
+        if (last) void rf<Duel>(`/duels/${d.id}`, who).then(apply).catch(() => {}); // after the last reveal: the wait / result at once, not after the next push
+      };
+      advance.current = next;
+      reveal.current = setTimeout(next, r.outcome === "correct" ? 1000 : body.outcome === "skipped" ? 600 : 2400);
+    } catch (e) {
+      busy.current = false;
+      if (e instanceof RfError && e.status === 409) { void rf<Duel>(`/duels/${d.id}`, who).then(apply).catch(() => {}); note(e.message); }
+      else note("No line right now. Trying again…");
       setChoice(null);
-      setError(e.message + " Tap again to retry.");
-      setTimeout(() => setError(""), 3000);
-    } finally { sending.current = false; }
-  }, [d, card, idx, uid, limit]);
+    }
+  }, [d, idx, who, apply, note]);
 
-  // Time is up on the card in view. The ring keeps its own seconds (CardClock), so a tick never redraws the card.
-  // After a failed send the time-out waits a moment before it is sent again (the clock asks again every 100 ms).
-  const expire = () => {
-    if (mono() < hold.current) return false;
-    setChoice(-1);
-    send("timed_out", null);
+  const skip = () => { if (shown) advance.current?.(); else void send({ outcome: "skipped" }); }; // during a reveal, Skip just moves on
+  const pick = (k: number) => { if (shown || busy.current) return; setChoice(k); void send({ choice: k, outcome: "answer" }); };
+  const back = () => (d?.cup_id ? router.replace({ pathname: "/rapid/cup/[cid]", params: { cid: d.cup_id } }) : router.canGoBack() ? router.back() : router.replace("/quiz"));
+  const again = () => router.replace({ pathname: "/rapid/duel", params: { kind: "quick", exam: d?.exam || p.exam, picks: JSON.stringify(d?.picks || decodePicks(p.picks) || []), n: String(d?.total || p.n || 30), r: uuid() } });
+  const leaveNow = async () => {
+    setLeave(false);
+    if (d && d.status === "waiting") { await rf(`/duels/${d.id}/cancel`, who, { method: "POST", body: {} }).catch(() => {}); back(); return; }
+    if (d) await rf(`/duels/${d.id}/forfeit`, who, { method: "POST", body: {} }).then(() => rf<Duel>(`/duels/${d.id}`, who).then(apply)).catch(() => {});
   };
 
-  const won = d?.winner === d?.you;
-  useEffect(() => {
-    if (d?.status !== "finished" || p.review) return;
-    ["rfduels", "rfprofile", "rfboard", "revision", "rfplayer", "rfgang", "rfh2h"].forEach((k) => invalidate(`u.${uid}.${k}`));
-    playSfx(won ? "win" : d.winner === "tie" ? "go" : "lose");
-    buzz(won ? "success" : "warning");
-  }, [d?.status, uid]); // eslint-disable-line react-hooks/exhaustive-deps
+  const others = d?.players.filter((x) => !x.you) || [];
+  const goneNow = others.find((x) => x.forfeit);
+  const slow = others.find((x) => !x.done);
+  const human = others.some((x) => !x.bot);
+  const leftEntry = d?.start_at ? d.start_at - now : 0;
 
-  // A cup match opened from a link has nothing behind it: go to its bracket, not the lobby.
-  const back = () => (router.canGoBack() ? router.back() : router.replace(d?.cup_id ? go.cup(d.cup_id) : "/(tabs)/rapid"));
-  const leave = () => {
-    if (d?.status === "waiting") rf(`/duels/${d.id}/cancel`, uid, { method: "POST", body: {} }).catch(() => {});
-    back();
-  };
-  const inMatch = ready && !me?.done;
-  const close = () => (inMatch ? setExit(true) : leave());
-  useFocusEffect(useCallback(() => {
-    const sub = BackHandler.addEventListener("hardwareBackPress", () => { close(); return true; });
-    return () => sub.remove();
-  }, [inMatch, d?.status])); // eslint-disable-line react-hooks/exhaustive-deps
+  const startedAt = useRef(0);
+  useEffect(() => { startedAt.current = globalThis.performance?.now ? globalThis.performance.now() : Date.now(); }, [card?.id]); // the ported clock's time base
+  const entrants = me && d ? [me, ...d.players.filter((x) => !x.you)] : d?.players || [];
+  const mine = (d?.players.find((x) => x.you) as any)?.streak ?? null;
+  const edge = shown ? (shown.outcome === "correct" ? colors.success : shown.outcome === "timed_out" ? colors.warning : colors.error) : subjectColor(card?.subject) + "66";
+  const inMatch = !!d && !finished && d.status !== "expired" && d.status !== "cancelled" && !me?.forfeit && !me?.done && !error;
+  const close = () => (inMatch ? setLeave(true) : back());
+  const showing = !!d && !finished && !!d.start_at && now < d.start_at && d.status === "ready";
 
-  const subject = d?.subject || p.subject || "Physics";
-  const picks = d?.picks || picksFrom(p), label = d?.label || scopeLabel(picks);
-  const tint = subjectColor(card?.subject || subject);
-  const quick = () => router.replace(go.duel({ mode: "random", picks: encodePicks(picks), r: uuid() }));
-  // On your own phone you enter first, then the others in the order they joined.
-  const entrants = me ? [me, ...players.filter((x) => !x.you)] : players;
-
-  let body: React.ReactNode = null;
-  if (!d) {
-    body = seat.waiting ? <ArenaWait testID="duel-arena-wait" left={seat.left} onCancel={() => { seat.cancel(); back(); }} />
-      : error ? <View style={styles.middle}><ErrorBox testID="duel-error" error={error} retry={() => { setError(""); setN((x) => x + 1); }} /><RaisedButton testID="duel-back" tone="wine" label="Back to the Arena" onPress={back} style={styles.stretch} /></View>
-      : <View style={styles.middle} testID="duel-loading"><ActivityIndicator color={arena.aqua} size="large" /><T w="bold" color={arena.muted}>Setting up your match…</T></View>;
-  } else if (d.status === "waiting" && d.mode === "random") {
-    body = <View style={styles.middle} testID="duel-waiting">
-      <Radar size={250}><Avatar icon={me?.avatar} frame={me?.frame} size={104} /></Radar>
-      <GoldTitle size={26} center testID="duel-searching">Finding a rival…</GoldTitle>
-      <T w="bold" size={13} color={arena.aqua} style={styles.center}>{label}</T>
-      <T size={12} color={arena.muted} style={styles.center}>A practice rival steps in if nobody is free.</T>
-      <RaisedButton testID="duel-cancel-search" tone="wine" label="Cancel" onPress={leave} style={styles.stretch} />
-    </View>;
-  } else if (d.status === "waiting") {
-    // A Practice Rival match whose rival has not sat down yet (a slow network): seat it again.
-    body = <View style={styles.middle} testID="duel-waiting">
-      <Radar size={220}><Avatar icon={me?.avatar} frame={me?.frame} size={96} /></Radar>
-      <GoldTitle size={24} center>Calling your rival…</GoldTitle>
-      <RaisedButton testID="duel-seat-rival" icon="rival" label="Start now" onPress={() => rf(`/duels/${d.id}/bot`, uid, { method: "POST", body: {} }).then(apply).catch((e) => setError(e.message))} style={styles.stretch} />
-      <ErrorBox testID="duel-error" error={error} />
-      <RaisedButton testID="duel-cancel-search" tone="wine" label="Cancel" onPress={leave} style={styles.stretch} />
-    </View>;
-  } else if (d.status === "expired" || d.status === "cancelled") {
-    body = <View style={styles.middle} testID="duel-closed">
-      <GameIcon name="rival" size={92} />
-      <GoldTitle size={26} center>Nobody joined this time</GoldTitle>
-      <T size={13} color={arena.muted} style={styles.center}>A rival is always ready in Quick Match.</T>
-      <RaisedButton testID="duel-quick-match" icon="swords" height={60} label="Quick Match" onPress={quick} style={styles.stretch} />
+  let body: React.ReactNode;
+  if (error) body = <View style={styles.middle}><ErrorBox testID="duel-error" error={error} /><RaisedButton testID="duel-error-back" tone="wine" label="Back to the Arena" onPress={back} style={styles.stretch} /></View>;
+  else if (packed && !noLine) body = <ArenaWait testID="duel-packed" left={packed} onCancel={back} />;
+  else if (packed) body = (
+    <View testID="duel-packed" style={styles.middle}>
+      <Radar size={200}><Avatar icon={(me as any)?.avatar} size={84} /></Radar>
+      <GoldTitle size={24} center testID="duel-packed-title">{noLine ? "No internet right now" : "The arena is packed!"}</GoldTitle>
+      <T testID="duel-packed-retry" w="bold" size={13} color={arena.aqua} style={styles.center}>{noLine ? `Trying again in ${packed} s…` : `Getting you a seat in ${packed} s…`}</T>
+    </View>);
+  else if (!d) body = <View style={styles.middle} testID="duel-loading"><Radar size={200}><Icon name="sword-cross" size={56} color={arena.gold} /></Radar><T w="bold" color={arena.muted}>Setting up your match…</T></View>;
+  else if (d.status === "waiting" && d.mode === "random") body = (
+    <View style={styles.middle} testID="duel-waiting">
+      <Radar size={250}><Avatar icon={(me as any)?.avatar} frame={(me as any)?.frame} size={104} /></Radar>
+      <GoldTitle size={26} center testID="duel-finding">Finding a rival…</GoldTitle>
+      <T w="bold" size={13} color={arena.aqua} style={styles.center} numberOfLines={2}>{d.label} · {d.total} cards</T>
+      <T testID="duel-finding-sub" size={12} color={arena.muted} style={styles.center}>A practice rival steps in if nobody is free.</T>
+      <RaisedButton testID="duel-cancel-search" tone="wine" label="Cancel" onPress={() => setLeave(true)} style={styles.stretch} />
+    </View>);
+  else if (d.status === "waiting") body = (
+    <View testID="duel-code-wait" style={styles.middle}>
+      <Radar size={200}><Avatar icon={(me as any)?.avatar} frame={(me as any)?.frame} size={84} /></Radar>
+      <T w="bold" size={13} color={arena.muted}>Your duel code</T>
+      <GoldTitle size={34} center testID="duel-code">{d.code || ""}</GoldTitle>
+      <T size={12} color={arena.muted} style={styles.center}>Valid for 30 minutes · friends only · {d.total} cards</T>
+      <View style={styles.row2}>
+        <RaisedButton testID="duel-code-copy" tone="wine" glyph="content-copy" label="Copy" onPress={() => { void Clipboard.setStringAsync(d.code || ""); note("Code copied"); }} style={styles.flex} />
+        <RaisedButton testID="duel-code-share" glyph="whatsapp" label="WhatsApp" onPress={() => void Linking.openURL(`https://api.whatsapp.com/send?text=${encodeURIComponent(duelShareText(d.code || ""))}`)} style={styles.flex} />
+      </View>
+      <RaisedButton testID="duel-start-now" icon="rival" height={58} streak label="Start now" sub="Calls a practice rival" onPress={() => void rf<Duel>(`/duels/${d.id}/bot`, who, { method: "POST", body: {} }).then(apply).catch((e) => note(e.message))} style={styles.stretch} />
+    </View>);
+  else if (d.status === "expired" || d.status === "cancelled") body = (
+    <View style={styles.middle} testID="duel-expired">
+      <GoldTitle size={24} center>Nobody joined this time</GoldTitle>
+      <RaisedButton testID="duel-expired-again" icon="swords" height={60} label="Quick Match" onPress={again} style={styles.stretch} />
       <RaisedButton testID="duel-back" tone="wine" label="Back to the Arena" onPress={back} style={styles.stretch} />
-    </View>;
-  } else if (ready && !started) {
-    body = <View style={styles.middle} testID="duel-countdown">
-      <Lineup players={entrants} />
-      <GoldTitle size={26} center>Get ready…</GoldTitle>
-      <Soon at={showStart} now={serverNow} />
-      <T testID="duel-countdown-rules" size={13} color={arena.muted} style={styles.center}>Same {total} cards for everyone · {limit / 1000} s each · +1 per correct</T>
-    </View>;
-  } else if (playing) {
-    const locked = choice !== null;
-    const edge = verdict ? (verdict.outcome === "correct" ? colors.success : verdict.outcome === "incorrect" ? colors.error : colors.warning) : tint + "66";
-    body = <View style={styles.flex} testID="duel-play">
-      <View style={styles.strip}>
-        {d.team_mode ? <TeamBar teams={d.teams} mine={d.my_team} /> : null}
-        <ScoreStrip players={players} total={total} streak={streak} />
-        {opp?.forfeit && players.length === 2 ? <View testID="duel-opponent-left" style={styles.leftNote}><T w="heavy" size={12} color={arena.badgeInk} style={styles.center}>{shownName(opp)} left. Finish your cards to take the win!</T></View> : null}
-      </View>
-      <ScrollView ref={scroll} style={styles.flex} contentContainerStyle={styles.cardArea} showsVerticalScrollIndicator={false}>
-        <Animated.View key={card.id} entering={reduced ? undefined : FadeIn.duration(160)} testID="duel-card" style={[styles.questionCard, { borderColor: edge }]}>
-          <View style={styles.cardTop}>
-            <T w="bold" size={11} color={colors.muted} numberOfLines={1} style={styles.flex}>{card.chapter}</T>
-            {verdict ? <Animated.View entering={reduced ? undefined : ZoomIn.duration(200)} testID="duel-verdict" style={[styles.verdict, { backgroundColor: edge }]}>
-              <Icon name={verdict.outcome === "correct" ? "check-bold" : verdict.outcome === "incorrect" ? "close-thick" : "timer-sand-complete"} size={16} color={arena.badgeInk} />
-              <T w="heavy" size={13} color={arena.badgeInk}>{verdict.outcome === "correct" ? "RIGHT +1" : verdict.outcome === "incorrect" ? "WRONG" : verdict.outcome === "timed_out" ? "TIME UP" : "SKIPPED"}</T>
-            </Animated.View> : null}
-          </View>
-          <RapidText text={card.prompt} size={20} testID="duel-card-prompt" />
-          <RapidDiagram diagram={card.diagram} testID="duel-card-diagram" />
-          {verdict?.formula ? <View style={styles.formula}><RapidText text={verdict.formula} size={20} testID="duel-card-formula" /></View> : null}
-          <View style={styles.options}>
-            {card.options.map((o: string, k: number) => {
-              const isAns = verdict && k === verdict.answer, picked = k === choice;
-              const bg = isAns ? colors.custom_successSoft : verdict && picked ? colors.custom_errorSoft : picked ? colors.custom_infoSoft : colors.surfaceSecondary;
-              const bd = isAns ? colors.success : verdict && picked ? colors.error : picked ? colors.brandPrimary : colors.border;
-              return <Press key={k} testID={"duel-option-" + k} disabled={locked} haptic={false} onPress={() => { tap("medium"); setChoice(k); send("answer", k); }} accessibilityLabel={o} style={[styles.option, { borderColor: bd, backgroundColor: bg }]}>
-                <T w="heavy" size={13} color={colors.muted}>{"ABCD"[k]}</T>
-                <View style={styles.optionText}><RapidText text={o} size={16} testID={`duel-option-text-${k}`} /></View>
-                {isAns ? <Icon name="check-circle" size={20} color={colors.success} /> : verdict && picked ? <Icon name="close-circle" size={20} color={colors.error} /> : null}
-              </Press>;
-            })}
-          </View>
-          {verdict?.explain ? <RapidText testID="duel-feedback-explanation" text={verdict.explain} size={14} /> : null}
-        </Animated.View>
-      </ScrollView>
-      <View style={styles.dock}>
-        <ErrorBox testID="duel-answer-error" error={error} />
-        <RaisedButton testID="duel-skip" tone="wine" glyph="skip-next-outline" label="Skip this card" disabled={locked} onPress={() => { setChoice(-1); send("skipped", null); }} />
-      </View>
-    </View>;
-  } else if (ready) {
-    body = <View style={styles.middle} testID="duel-wait-opponent">
-      <ScoreStrip players={players} total={total} />
-      <ActivityIndicator color={arena.aqua} size="large" />
-      <GoldTitle size={24} center>You’re done!</GoldTitle>
-      <T w="bold" size={13} color={arena.muted} style={styles.center}>{players.length > 2 ? "Waiting for the others to finish…" : `Waiting for ${shownName(opp)} to finish…`}</T>
-    </View>;
-  } else if (d.status === "finished") {
-    body = <MatchResult d={d} uid={uid} historical={!!p.review} onDone={d.cup_id && !p.review ? () => router.replace(go.cup(d.cup_id)) : back} />;
-  }
-
-  return <ArenaBg dim={playing} testID="duel-screen">
-    <View style={[styles.frame, { paddingTop: insets.top + 6, paddingBottom: insets.bottom + 10 }]}>
-      <View style={styles.top}>
-        <CloseButton testID="duel-exit-button" label={inMatch ? "Leave match" : "Close"} onPress={close} />
-        <View style={styles.flex}>
-          <T testID="duel-exam-group" w="heavy" size={12} color={arena.aqua} numberOfLines={1}>{(d?.cup_id ? "KNOCKOUT CUP · " : d?.team_mode ? "GANG WAR · " : "") + (picks.length && picks.every((x: { subject: string }) => isBitsat(x.subject)) ? "BITSAT · " : "") + label.toUpperCase()}</T>
-          <T testID="duel-card-counter" w="heavy" size={17} color={arena.text} numberOfLines={1}>{playing ? `Card ${idx + 1} / ${total}` : d?.status === "finished" ? (p.review ? "Match review" : "Match result") : d?.team_mode ? "Gang vs Gang" : players.length > 2 ? `${players.length}-player match` : "1 v 1 match"}</T>
+    </View>);
+  else if (finished) body = (
+    <View>
+      <MatchResult d={d} uid={uid} onDone={back} />
+      {human && account ? null : null /* Badla, rematch and play again live in the result itself (the reference's own buttons) */}
+      {badla.note ? <T testID="duel-badla-note" size={12} color={arena.danger}>{badla.note}</T> : null}
+    </View>);
+  else if (d.start_at && now < d.start_at) body = (
+    <View style={styles.middle} testID="duel-countdown">
+      <Lineup players={entrants as any} />
+      <T testID="duel-countdown-left" w="heavy" size={48} color={arena.gold}>{Math.max(1, Math.ceil(leftEntry))}</T>
+      <T testID="duel-countdown-rules" size={13} color={arena.muted} style={styles.center}>Same {d.total} cards for everyone · 20 s each · +1 per correct</T>
+    </View>);
+  else if (me?.forfeit) body = (
+    <View style={styles.middle} testID="duel-you-left">
+      <GoldTitle size={24} center>You left the match</GoldTitle>
+      <T size={13} color={arena.muted} style={styles.center}>It counts as a loss, with no diamonds. Your result comes to Battles when the match ends.</T>
+      <RaisedButton testID="duel-you-left-back" tone="wine" label="Back to the Arena" onPress={back} style={styles.stretch} />
+    </View>);
+  else if (me && (me.done || idx >= d.total) && !shown) body = (
+    <View style={styles.middle} testID="duel-wait-finish">
+      <ScoreStrip players={d.players as any} total={d.total} />
+      <Radar size={200}><Avatar icon={(slow as any)?.avatar} frame={(slow as any)?.frame} size={84} /></Radar>
+      <GoldTitle size={22} center testID="duel-wait-text">Waiting for {slow?.name || "your rival"} to finish…</GoldTitle>
+    </View>);
+  else if (card) body = (
+    <View style={styles.flex} testID="duel-play">
+      <ScoreStrip players={d.players as any} total={d.total} streak={mine} />
+      {goneNow ? <View testID="duel-opponent-left" style={styles.leftNote}><T w="heavy" size={12} color={arena.badgeInk} style={styles.center}>{goneNow.name} left. Finish your cards to take the win!</T></View> : null}
+      <Animated.View key={card.id} entering={reduced ? undefined : FadeIn.duration(160)} testID="duel-card" style={[styles.questionCard, { borderColor: edge }]}>
+        <View style={styles.cardTop}>
+          <View style={[styles.tick, { backgroundColor: subjectColor(card.subject) }]} />
+          {shown ? <Animated.View entering={reduced ? undefined : ZoomIn.duration(200)} testID="duel-verdict" style={[styles.verdict, { backgroundColor: edge }]}>
+            <T w="heavy" size={12} color={colors.custom_gameBg}>{shown.outcome === "correct" ? "✓ CORRECT" : shown.outcome === "timed_out" ? "⏱ TIME UP" : shown.outcome === "skipped" ? "↷ SKIPPED" : "✗ WRONG"}</T>
+          </Animated.View> : null}
         </View>
-        {d?.watchers && d.status === "ready" ? <View testID="duel-watchers" style={styles.watchers}><Icon name="eye" size={14} color={arena.aqua} /><T w="heavy" size={11} color={arena.aqua}>{d.watchers}</T></View> : null}
-        {playing ? <CardClock key={card.id} startedAt={startedAt} limit={limit} running={choice === null && !fb} color={tint} onExpire={expire} /> : <GameIcon name="swords" size={42} />}
+        <RapidText text={card.prompt} size={20} testID="duel-card-prompt" />
+        <RapidDiagram diagram={(card as any).diagram} testID="duel-card-diagram" />
+        {card.formula && (!card.formula_after || shown) ? <View style={styles.formula}><RapidText text={card.formula} size={20} testID="duel-card-formula" /></View> : null}
+        <View style={{ gap: space.sm }}>
+          {card.options.map((o, k) => {
+            const isAns = !!shown && k === card.answer, picked = k === choice;
+            const bg = isAns ? colors.custom_successSoft : shown && picked ? colors.custom_errorSoft : picked ? colors.surface : colors.surfaceSecondary;
+            const bd = isAns ? colors.success : shown && picked ? colors.error : picked ? arena.gold : colors.border;
+            return <Press key={k} testID={"duel-option-" + k} disabled={!!shown || choice !== null} onPress={() => pick(k)} haptic={false} style={[styles.option, { borderColor: bd, backgroundColor: bg }]}>
+              <T w="heavy" size={13} color={colors.muted}>{"ABCD"[k]}</T>
+              <View style={styles.optionText}><RapidText text={o} size={16} testID={`duel-option-text-${k}`} /></View>
+              {isAns ? <Icon name="check-circle" size={20} color={colors.success} /> : shown && picked ? <Icon name="close-circle" size={20} color={colors.error} /> : null}
+            </Press>;
+          })}
+        </View>
+        {shown?.explain ? <RapidText testID="duel-explain" text={shown.explain} size={14} /> : null}
+      </Animated.View>
+      <RaisedButton testID="duel-skip" tone="wine" glyph="skip-next-outline" label={shown ? "Next card" : "Skip this card"} onPress={skip} style={styles.skipBtn} />
+    </View>);
+  else body = <View style={styles.middle} testID="duel-loading"><Radar size={200}><Icon name="sword-cross" size={56} color={arena.gold} /></Radar></View>;
+
+  return (
+    <ArenaBg dim={!!card} testID="duel-screen" style={{ paddingTop: insets.top + space.sm, paddingBottom: insets.bottom }}>
+      <StatusBar style="light" />
+      <View style={styles.top}>
+        <CloseButton testID="duel-exit" label={inMatch ? "Leave match" : "Close"} onPress={close} />
+        <View style={styles.flex}>
+          <T testID="duel-head" w="heavy" size={12} color={arena.aqua} numberOfLines={2}>{d ? `${d.team_mode ? "GANG WAR · " : d.cup_id ? "KNOCKOUT CUP · " : ""}${d.team_mode || d.cup_id ? "" : d.mode === "random" ? "Quick Match" : d.players.length > 2 ? "Match room" : "Friend duel"}${d.team_mode || d.cup_id ? "" : " · "}${d.label}` : "Live match"}</T>
+          <T testID="duel-count" w="heavy" size={17} color={arena.text} numberOfLines={1}>{card ? `Card ${idx + 1} / ${d?.total}` : finished ? "Match over" : "Rapid Fire"}</T>
+        </View>
+        {card ? <CardClock key={card.id} startedAt={startedAt} limit={20000} running={!shown && !leave} expired={false} color={subjectColor(card.subject)} onExpire={() => void send({ outcome: "timed_out" })} /> : null}
       </View>
-      {body}
-    </View>
-    {showing ? <EntryShow key={d.id} testID="duel-entry-show" players={entrants} elapsed={Math.max(0, clock - showStart)} /> : null}
-    {flare ? <GemFlare key={`${idx}-${flare}`} color={flare} onDone={() => setFlare(null)} /> : null}
-    <Sheet visible={exit} onClose={() => setExit(false)} testID="duel-exit-sheet">
-      <GoldTitle size={22}>Leave the match?</GoldTitle>
-      <T size={13} color={arena.muted}>Unanswered cards score 0, you finish last, and this match’s diamonds are lost. The others keep playing.</T>
-      <RaisedButton testID="duel-exit-stay" label="Keep playing" height={56} onPress={() => setExit(false)} />
-      <RaisedButton testID="duel-exit-confirm" tone="danger" label="Leave match" onPress={() => { setExit(false); if (d?.id) rf(`/duels/${d.id}/forfeit`, uid, { method: "POST", body: {} }).catch(() => {}); back(); }} />
-    </Sheet>
-  </ArenaBg>;
+      <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>{body}</ScrollView>
+      {showing && d ? <EntryShow key={d.id} testID="duel-entry-show" players={entrants as any} elapsed={Math.max(0, now - (d.start_at! - ((d as any).entry_seconds ?? 3)))} /> : null}
+      <Sheet visible={leave} onClose={() => setLeave(false)} testID="duel-leave-sheet">
+        <T w="heavy" size={19}>{d?.status === "waiting" ? "Stop looking for a rival?" : "Leave the match?"}</T>
+        {d?.status !== "waiting" ? <T size={13} color={arena.muted}>Leaving counts as a loss, with no diamonds.</T> : null}
+        <RaisedButton testID="duel-leave-stay" label="Keep playing" height={56} onPress={() => setLeave(false)} />
+        <RaisedButton testID="duel-leave-confirm" tone="danger" label={d?.status === "waiting" ? "Stop" : "Leave match"} onPress={() => void leaveNow()} />
+      </Sheet>
+      <SaveProgressPrompt {...prompt} solid />
+    </ArenaBg>
+  );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1, minWidth: 0 }, stretch: { alignSelf: "stretch" }, center: { textAlign: "center" }, spaced: { letterSpacing: 3 },
-  frame: { flex: 1, width: "100%", maxWidth: 560, alignSelf: "center" },
-  top: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, minHeight: 58 },
-  middle: { flex: 1, alignItems: "center", justifyContent: "center", gap: 14, paddingHorizontal: 20 },
-  content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, gap: 12 },
-  watchers: { flexDirection: "row", alignItems: "center", gap: 3, paddingHorizontal: 8, height: 26, borderRadius: 13, backgroundColor: arena.panelEdge, borderWidth: 1, borderColor: arena.rim },
-  strip: { paddingHorizontal: 16, paddingTop: 4, gap: 6 },
-  leftNote: { padding: space.sm, borderRadius: radius.md, backgroundColor: arena.online },
-  cardArea: { flexGrow: 1, justifyContent: "center", paddingHorizontal: 16, paddingVertical: space.md },
-  questionCard: { backgroundColor: colors.custom_reading, borderRadius: 26, padding: 18, gap: 14, borderWidth: 1.5, shadowColor: arena.black, shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 5 },
-  cardTop: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 28 },
-  verdict: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, height: 28, borderRadius: 14 },
+  flex: { flex: 1, minWidth: 0 },
+  top: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, minHeight: 56 },
+  body: { flexGrow: 1, paddingHorizontal: space.lg, paddingTop: space.sm, paddingBottom: space.xl, maxWidth: 600, width: "100%", alignSelf: "center", gap: space.md },
+  middle: { flexGrow: 1, alignItems: "center", justifyContent: "center", gap: space.md, paddingVertical: space.lg },
+  center: { textAlign: "center" },
+  stretch: { alignSelf: "stretch" },
+  row2: { flexDirection: "row", gap: space.sm, alignSelf: "stretch" },
+  leftNote: { backgroundColor: arena.gold, borderRadius: radius.md, padding: space.sm, marginTop: space.sm },
+  questionCard: { backgroundColor: colors.custom_reading, borderRadius: 26, padding: 20, gap: 16, borderWidth: 2, marginTop: space.md },
+  cardTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 24 },
+  tick: { height: 4, width: 48, borderRadius: 2 },
+  verdict: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill },
   formula: { padding: 14, backgroundColor: colors.surface, borderRadius: 14 },
-  options: { gap: space.sm },
   option: { minHeight: 52, borderRadius: radius.md, borderWidth: 2, flexDirection: "row", alignItems: "center", paddingHorizontal: space.md, gap: space.sm },
   optionText: { flex: 1, paddingVertical: 12 },
-  dock: { paddingHorizontal: 16, paddingTop: 6, gap: 8 },
+  skipBtn: { marginTop: space.md },
 });
-
-export default withRapid(Duel, { banner: false });

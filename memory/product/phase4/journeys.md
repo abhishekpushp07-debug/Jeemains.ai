@@ -1,0 +1,59 @@
+# Phase 4 journeys
+
+- **JRN-94**
+  - steps: On Home (JEE), tap "Physics".
+  - expected: The Physics page opens with the tabs "Class 11" and "Class 12", and Class 11 is selected. Chapters are listed in NCERT order, each with its subtopic count and its Wit Card count ("10" for Laws of Motion, "Soon" for the others).
+  - superseded: [JRN-29]
+- **JRN-95**
+  - steps: Switch to "Class 12", then go back to Home and open Physics again.
+  - expected: Class 12's chapters show. When Physics is reopened, Class 12 is still selected.
+- **JRN-96**
+  - steps: On NEET, tap "Biology".
+  - expected: Both tabs group the chapters under "Botany" and "Zoology". "Cell: The Unit of Life" shows 10 cards.
+- **JRN-97**
+  - steps: Open Physics → Class 11 → "Laws of Motion".
+  - expected: The chapter page lists all of its subtopics, with "Start Wit Cards" and "seen 0 / 10".
+- **JRN-98**
+  - steps: Open a chapter with no cards (e.g. Physics "Gravitation").
+  - expected: Its subtopics are listed, with the note "Wit Cards jald aa rahe hain". Nothing breaks.
+- **JRN-99**
+  - steps: Tap "Start Wit Cards", read the first card, swipe through all 10, then go back.
+  - expected: Each card shows its title, subtopic, core idea, a crisp diagram on a glass plate, a typeset formula where relevant, "Exam shortcut" and "Exam insight". The counter shows "1 / 10" … "10 / 10". Back on the chapter page it reads "seen 10 / 10".
+- **JRN-100**
+  - steps: Leave a chapter after 3 cards, then tap "Start Wit Cards" again.
+  - expected: The viewer opens at card 4, the first unseen one.
+- **JRN-101**
+  - steps: On the chapter page, tap a subtopic that has cards.
+  - expected: The viewer opens with only that subtopic's cards, and the counter counts only them.
+- **JRN-102**
+  - steps: Star a card and a chapter, then open "Favourites" on the subject page. Unstar both.
+  - expected: Both appear in Favourites. After unstarring, Favourites shows "Star a card or chapter to keep it here".
+- **JRN-103**
+  - steps: As a guest, star 2 cards and read 3. Then create an account (or sign in as a TEST account). Repeat the merge.
+  - expected: The account has the 2 favourites and 3 seen cards. A repeated merge adds nothing.
+- **JRN-104**
+  - steps: Open the four sample chapters in both themes and read all 40 cards.
+  - expected: The facts, formulas and diagram labels are correct (checked against NCERT). The cards are beautiful, uncluttered and legible. Formulas are royal red on dark and royal blue on light. There are no claims of PYQ counts or statistics.
+- **JRN-105**
+  - steps: Run the checker on a file containing:
+    - 1 good card
+    - 1 card with an unknown chapter id
+    - 1 card with broken LaTeX
+    - 1 card with an out-of-bounds diagram
+    - 1 duplicate card
+  - expected: Only the good card is imported. The other 4 are listed with their card id and a clear reason. Importing again adds 0.
+- **JRN-106**
+  - steps: Open the prompt kit folder.
+  - expected: One ready prompt per chapter for both exams, the `witcard.v1` format, and 3 example cards.
+- **JRN-107**
+  - steps: Open "Laws of Motion" once, go offline, open it again, then open an unopened chapter.
+  - expected: The opened chapter shows from cache. The unopened one shows "Connect once to load this chapter".
+- **JRN-108**
+  - steps: Time 10 chapter opens and 3 rounds of swiping 10 cards. Measure the sample chapter payload.
+  - expected: Chapter open under 600 ms, at most 3 long tasks while swiping, and the projected 120-card payload under 250 KB gzip.
+- **JRN-109**
+  - steps: Send 40 wrong PINs, each with a different forged X-Forwarded-For header.
+  - expected: The per-IP limit still counts them as one client and locks at 30.
+- **JRN-110**
+  - steps: Open every Phase 4 screen at 390×844 and 340×720 in both themes, plus a light regression of Phases 1–3.
+  - expected: Nothing is cut or overlapping. Home, the bar, Stories and accounts all still work. No requests to any jeelive host.

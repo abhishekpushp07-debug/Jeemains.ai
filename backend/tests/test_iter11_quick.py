@@ -1,0 +1,83 @@
+# Iteration 11 quick checks: Wit Cards API (ETag/gzip, counts, favourites, seen) + Revision 2 forgot-pin
+import os
+import subprocess
+import pytest
+import requests
+from dotenv import load_dotenv
+
+from features.accounts.test_accounts import T, seed_env  # TEST phones/PINs: untracked file, never in code
+load_dotenv('/app/frontend/.env')
+BASE = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/') + '/api'
+CH = "jee-phy-11-laws-of-motion"
+
+
+@pytest.fixture(scope="module")
+def token():
+    r = requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)})
+    if r.status_code != 200:
+        pytest.skip(f"signin failed {r.status_code} {r.text}")
+    return r.json()["token"]
+
+
+# Wit Cards chapter: ETag + 304 + gzip
+def test_chapter_etag_gzip():
+    r = requests.get(f"{BASE}/witcards/chapter/{CH}", headers={"Accept-Encoding": "gzip"})
+    assert r.status_code == 200
+    d = r.json()
+    assert d["chapter_id"] == CH and len(d["cards"]) == 10
+    c = d["cards"][0]
+    for k in ("id", "title", "shortcut", "insight", "ncert", "subtopic_key"):
+        assert c.get(k), k
+    assert r.headers.get("Content-Encoding") == "gzip"
+    et = r.headers.get("ETag")
+    assert et
+    r2 = requests.get(f"{BASE}/witcards/chapter/{CH}", headers={"If-None-Match": et})
+    assert r2.status_code == 304
+
+
+def test_chapter_unknown():
+    r = requests.get(f"{BASE}/witcards/chapter/nope-xyz")
+    print(r.status_code, r.text[:200])
+    assert r.status_code in (200, 404)
+
+
+# counts
+def test_counts():
+    j = requests.get(f"{BASE}/witcards/counts?exam=JEE").json()
+    assert j.get(CH) == 10 and j.get("jee-math-12-integrals") == 10
+    n = requests.get(f"{BASE}/witcards/counts?exam=NEET").json()
+    assert n.get("neet-bio-11-cell-the-unit-of-life") == 10
+    assert not n.get("neet-bio-11-plant-kingdom")
+    bad = requests.get(f"{BASE}/witcards/counts?exam=XYZ")
+    print("bad exam", bad.status_code)
+    assert bad.status_code in (400, 422)
+
+
+# favourites PUT + seen POST + GET /me/witcards
+def test_favourites_and_seen(token):
+    h = {"Authorization": f"Bearer {token}"}
+    before = requests.get(f"{BASE}/me/witcards", headers=h).json()
+    cid = requests.get(f"{BASE}/witcards/chapter/{CH}").json()["cards"][1]["id"]
+    r = requests.put(f"{BASE}/me/favourites", headers=h, json={"cards": before["fav_cards"] + [cid], "chapters": before["fav_chapters"]})
+    assert r.status_code == 200
+    after = requests.get(f"{BASE}/me/witcards", headers=h).json()
+    assert cid in after["fav_cards"]
+    s = requests.post(f"{BASE}/me/seen", headers=h, json={"ids": [cid]})
+    assert s.status_code == 200
+    assert cid in requests.get(f"{BASE}/me/witcards", headers=h).json()["seen"]
+    # restore favourites
+    requests.put(f"{BASE}/me/favourites", headers=h, json={"cards": before["fav_cards"], "chapters": before["fav_chapters"]})
+    assert requests.put(f"{BASE}/me/favourites", json={"cards": [], "chapters": []}).status_code == 401
+
+
+# Revision 2 forgot-pin
+def test_forgot_pin():
+    r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": "6000000299", "pin": "1111", "pin2": "1111"})
+    assert r.status_code == 404 and "No account with this number" in r.text
+    r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": T.phone(3), "pin": "1111", "pin2": "2222"})
+    assert r.status_code == 400
+    r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": T.phone(3), "pin": "4321", "pin2": "4321"})
+    assert r.status_code == 200 and r.json()["message"] == "Your new PIN is set."
+    assert requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": "4321"}).status_code == 200
+    subprocess.run(["python3", "-m", "features.accounts.seed_test"], cwd="/app/backend", env=seed_env(), check=True, capture_output=True)
+    assert requests.post(f"{BASE}/account/signin", json={"phone": T.phone(3), "pin": T.pin(3)}).status_code == 200

@@ -91,3 +91,26 @@ credentials.json
 backend/partner_out/
 # The partner book ZIP goes out with Publish (the owner hands it over by a 7-day link from production)
 !handoff/JEELIVE_Rank_RapidFire_Stories_Build_Guide.zip
+
+# Read-only reference material: never committed, deployed or bundled (tests read it locally only)
+/jeelive_reference/
+
+# Preview-only TEST accounts (phones, PINs, recovery codes): never committed (features/accounts/test_accounts.py)
+backend/.test_accounts.json
+.test_accounts.json
+
+# Test and measurement output (the test code itself stays tracked)
+test_reports/
+e1_test_reports/
+.cmp_tmp/
+.pytest_cache/
+**/.pytest_cache/
+.screenshots/
+**/test-results/
+**/playwright-report/
+*.junit.xml
+backend/tests/out*/
+tests/out*/
+/perf/
+**/perf_out/
+frontend/dist/

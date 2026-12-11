@@ -1,192 +1,149 @@
-import React, { useCallback, useMemo, useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
+// Scope picker (pocket d, REQ-213): "Choose your battleground". JEE: ALL PCM / English / Logical Reasoning; NEET: ALL PCB.
+// Whole subjects or single chapters, Class 11 first then Class 12 (Biology under Botany and Zoology), 30 / 50 / 100 cards.
+import { useEffect, useMemo, useState } from "react";
+import { Modal, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useReducedMotion } from "react-native-reanimated";
-import { Icon, IconName, T, tap } from "@/src/components/ui";
-import { arena, fonts, rapidSubjectColor as subjectColor } from "@/src/theme";
-import { GoldTitle, RaisedButton } from "./arena";
-import { Check } from "./parts";
-import { CardCountPicker } from "./CardCount";
-import { CardCount, CatalogSubject, PCM, Pick, SHORT, SUBJECTS, allTicked, cardCount, fitCount, getCardCount, isBitsat, picksToPlay, scopeLabel, setCardCount, tickAll, tickChapter, tickedOf } from "./scope";
-import { classOf, useClassBook } from "@/src/classLevel";
-import { useSearchTrack } from "@/src/searchTrack";
 
-const ICON: Record<string, IconName> = { Physics: "atom", Chemistry: "flask-outline", Mathematics: "function-variant", English: "alphabetical-variant", "Logical Reasoning": "puzzle-outline" };
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-/** The first tab, and the one the picker opens on: the chapters of Physics, Chemistry and Maths in one list. */
-const ALL_PCM = "PCM", PCM_NAMES = PCM.map((p) => p.subject), TABS = [ALL_PCM, ...SUBJECTS];
-const firstTab = (picks: Pick[]) => (picks.length && !picks.some((p) => PCM_NAMES.includes(p.subject)) ? picks[0].subject : ALL_PCM);
-const chaptersText = (n: number) => `${n} chapter${n === 1 ? "" : "s"}`;
-/** Rapid Fire's Physics, Chemistry and Maths chapters are the JEE ones: that list says which class each belongs to. */
-const CLASS_EXAM = "jee-main";
-/** One line of the list: a heading (no `name`; `label` = its words) or one chapter. */
-type Line = { key: string; subject: string; name?: string; count: number; label?: string };
+import { PressScale, RoundButton } from "@/src/glass/Glass";
+import { PlanPicker, TagChip } from "@/src/kit/controls";
+import { GlossyCTA } from "@/src/kit/feedback";
+import { Icon } from "@/src/icons/Icon";
+import { Backdrop } from "@/src/background/Backdrop";
+import { CARD_COUNTS, CARD_SECONDS, Catalog, EMPTY_SCOPE, Pick } from "@/src/rapid/api";
+import { useTheme } from "@/src/theme";
+import { T } from "@/src/type/Text";
 
-/** One chapter with its tick. Kept apart so that a tick redraws that one row, not the whole list. */
-const ChapterRow = React.memo(function ChapterRow({ subject, name, count, on, tag, onToggle }: { subject: string; name: string; count: number; on: boolean; tag: boolean; onToggle: (subject: string, name: string) => void }) {
-  const tint = subjectColor(subject);
-  return <Pressable testID={`rf-scope-chapter-${slug(name)}`} disabled={!count} accessibilityRole="checkbox" accessibilityState={{ checked: on, disabled: !count }} aria-checked={on}
-    onPress={() => { tap(); onToggle(subject, name); }} style={[styles.row, on && { borderColor: tint, backgroundColor: arena.panelHi }, !count && styles.off]}>
-    <View style={[styles.bar, { backgroundColor: tint }]} />
-    <View style={styles.flex}>
-      <T w="bold" size={15} color={arena.text} numberOfLines={2}>{name}</T>
-      <T size={11} color={arena.muted}>{!count ? "Cards coming soon" : tag ? `${SHORT[subject]} · ${count} cards` : `${count} cards`}</T>
-    </View>
-    <Check on={on} />
-  </Pressable>;
-});
+type Subject = Catalog["tabs"][number]["subjects"][number];
+const playable = (s: Subject) => s.blocks.flatMap((b) => b.chapters).filter((c) => c.count > 0).map((c) => c.id);
+const tickedOf = (picks: Pick[], s: Subject) => (picks.some((p) => p.subject === s.name && !p.chapter) ? playable(s) : picks.filter((p) => p.subject === s.name && p.chapter).map((p) => p.chapter as string));
 
-/**
- * Battleground picker. Nothing is ever ticked for the student: the picker opens on the PCM tab with every chapter unticked.
- * Tabs: PCM, then each subject. Under them "Select all" and "Clear" for the tab in view, then that tab's chapters:
- * for Physics, Chemistry and Maths the Class 11 chapters first, then the Class 12 ones, each under a small heading.
- * Any number of chapters may be ticked, across subjects; a ticked chapter is unticked with one tap, also after Select all.
- */
-export function ScopeSheet({ visible, onClose, subjects, value, onDone, onPlay, min = 30, title = "Choose your battleground", hint, action, testID = "rf-scope-sheet" }: {
-  visible: boolean; onClose: () => void; subjects: CatalogSubject[]; value: Pick[]; onDone: (picks: Pick[]) => void; min?: number; title?: string; hint?: string; action?: string; testID?: string;
-  /** Lobby: PLAY right here starts a Quick Match on what is picked (saved as the lobby's choice too). */
-  onPlay?: (picks: Pick[]) => void;
+/** Ticks one chapter; a subject whose every chapter is ticked is kept as one whole subject (the old app's rule). */
+function tick(picks: Pick[], s: Subject, id: string): Pick[] {
+  const now = tickedOf(picks, s), next = now.includes(id) ? now.filter((c) => c !== id) : [...now, id];
+  const all = playable(s), whole = all.length > 0 && all.every((c) => next.includes(c));
+  return [...picks.filter((p) => p.subject !== s.name), ...(whole ? [{ subject: s.name, chapter: null }] : next.map((c) => ({ subject: s.name, chapter: c })))];
+}
+
+export function ScopeSheet({ open, catalog, picks, count, onClose, onPlay, cup }: {
+  open: boolean; catalog: Catalog | null; picks: Pick[]; count: number; onClose: () => void; onPlay: (picks: Pick[], count: number) => void; cup?: boolean;
 }) {
-  const insets = useSafeAreaInsets(), reduced = useReducedMotion(), list = useRef<FlatList<Line>>(null);
-  const [draft, setDraft] = useState<Pick[]>(value), [tab, setTab] = useState(firstTab(value));
-  const [q, setQ] = useState("");
-  const [was, setWas] = useState(false), [count, setCount] = useState<CardCount>(getCardCount()); // the 30/50/100 choice is kept on SAVE / PLAY only
-  if (visible !== was) { setWas(visible); if (visible) { setDraft(value); setTab(firstTab(value)); setQ(""); setCount(getCardCount()); } }
-  const query = q.trim().toLowerCase(), book = useClassBook();
-  // The subjects of the tab in view, and the lines under it (with a search: the chapters of every subject that match).
-  const shown = useMemo(() => subjects.filter((s) => (tab === ALL_PCM ? PCM_NAMES.includes(s.name) : s.name === tab)), [subjects, tab]);
-  const lines = useMemo<Line[]>(() => {
-    const chapters = (s: CatalogSubject) => s.chapters.map((c) => ({ key: `${s.name}:${c.name}`, subject: s.name, name: c.name, count: c.count }));
-    if (query) return subjects.flatMap((s) => chapters(s).filter((c) => c.name.toLowerCase().includes(query)));
-    const all = shown.flatMap(chapters), levels = all.map((c) => classOf(CLASS_EXAM, c.subject, c.name));
-    // A tab whose chapters have no class (English, Reasoning): each subject under its own heading, as it comes.
-    if (!levels.some((level) => level !== null)) return shown.flatMap((s) => [{ key: s.name, subject: s.name, count: s.chapters.length, label: `${SHORT[s.name].toUpperCase()} · ${s.chapters.length} CHAPTERS${isBitsat(s.name) ? " · BITSAT 2026" : ""}` }, ...chapters(s)]);
-    // Physics, Chemistry, Maths: Class 11 first, then Class 12; a chapter whose class is not known comes last. Only the order
-    // and the two headings: every tick, Select all and Clear work on the whole tab exactly as before.
-    const where = tab === ALL_PCM ? "PCM" : SHORT[tab].toUpperCase();
-    return ([11, 12, null] as const).flatMap((level) => {
-      const part = all.filter((_, i) => levels[i] === level);
-      return part.length ? [{ key: `class:${level}`, subject: "", count: part.length, label: `${level ? `CLASS ${level}` : "MORE"} · ${where} · ${part.length} CHAPTERS` }, ...part] : [];
-    });
-  }, [query, subjects, shown, tab, book]); // eslint-disable-line react-hooks/exhaustive-deps
-  useSearchTrack("rapid_chapters", query, subjects.length ? lines.length : null);
-  const ticked = useMemo(() => new Set(subjects.flatMap((s) => tickedOf(draft, s).map((c) => `${s.name}:${c}`))), [draft, subjects]);
-  // What SAVE / PLAY hands over: see picksToPlay (whole subjects share evenly; with single chapters, every ticked chapter does).
-  const out = useMemo(() => picksToPlay(draft, subjects), [draft, subjects]);
-  const cards = cardCount(out, subjects), size = fitCount(count, cards), some = draft.length > 0;
-  const all = shown.length > 0 && shown.every((s) => allTicked(draft, s)), any = shown.some((s) => tickedOf(draft, s).length > 0);
-  const done = () => { setCardCount(count); onDone(out); onClose(); return out; };
-  const toggle = useCallback((subject: string, name: string) => { const s = subjects.find((x) => x.name === subject); if (s) setDraft((d) => tickChapter(d, s, name)); }, [subjects]);
-  const open = (t: string) => { tap(); setTab(t); list.current?.scrollToOffset({ offset: 0, animated: false }); };
-  // On the PCM tab the three subjects' chapters stand together under each class, so every row says its subject.
-  const tagged = !!query || tab === ALL_PCM;
-  const line = useCallback(({ item }: { item: Line }) => (item.name === undefined
-    ? <T testID={`rf-scope-head-${slug(item.key)}`} w="heavy" size={11} color={arena.muted} style={styles.label}>{item.label}</T>
-    : <ChapterRow subject={item.subject} name={item.name} count={item.count} on={ticked.has(item.key)} tag={tagged} onToggle={toggle} />), [ticked, tagged, toggle]);
+  const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
+  const [tab, setTab] = useState(0);
+  const [draft, setDraft] = useState<Pick[]>(picks);
+  const [n, setN] = useState(count);
+  const [note, setNote] = useState("");
+  useEffect(() => { if (open) { setDraft(picks); setN(count); setNote(""); } }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  const t = catalog?.tabs[tab];
+  const names = useMemo(() => Object.fromEntries((catalog?.tabs ?? []).flatMap((x) => x.subjects.flatMap((s) => s.blocks.flatMap((b) => b.chapters.map((c) => [c.id, c.name]))))), [catalog]);
+  const total = useMemo(() => (catalog?.tabs ?? []).flatMap((x) => x.subjects).reduce((sum, s) => sum + (draft.some((p) => p.subject === s.name && !p.chapter) ? s.total
+    : s.blocks.flatMap((b) => b.chapters).filter((c) => draft.some((p) => p.chapter === c.id)).reduce((a, c) => a + c.count, 0)), 0), [catalog, draft]);
+  const play = () => {
+    if (!draft.length) { setNote("Tick chapters, or tap Select all"); return; }
+    if (!total) { setNote(EMPTY_SCOPE); return; } // REQ-235: the picker stays open
+    onPlay(draft, n);
+  };
+  const allOn = !!t && t.subjects.every((s) => playable(s).length && draft.some((p) => p.subject === s.name && !p.chapter));
+  const toggleAll = () => t && setDraft((d) => [...d.filter((p) => !t.subjects.some((s) => s.name === p.subject)), ...(allOn ? [] : t.subjects.filter((s) => playable(s).length).map((s) => ({ subject: s.name, chapter: null })))]);
 
-  // Above the chapters of a tab: the round's size, then Select all and Clear for exactly the chapters listed below.
-  const head = <View style={styles.top}>
-    <CardCountPicker available={some ? cards : undefined} value={count} onChange={setCount} testID="rf-scope-count" />
-    <View style={styles.bulk}>
-      <Pressable testID="rf-scope-select-all" accessibilityRole="checkbox" accessibilityState={{ checked: all }} aria-checked={all} accessibilityLabel={`Select all chapters of ${tab === ALL_PCM ? "Physics, Chemistry and Maths" : SHORT[tab]}`}
-        onPress={() => { tap(); setDraft((d) => tickAll(d, shown, !all)); }} style={[styles.bulkKey, styles.flex, all && styles.bulkOn]}>
-        <Check on={all} />
-        <View style={styles.flex}>
-          <T w="heavy" size={14} color={arena.text} numberOfLines={1}>{all ? "All selected" : "Select all"}</T>
-          <T w="bold" size={11} color={arena.muted} numberOfLines={1}>{`${tab === ALL_PCM ? "PCM" : SHORT[tab]} · ${chaptersText(shown.reduce((n, s) => n + s.chapters.length, 0))}`}</T>
-        </View>
-      </Pressable>
-      <Pressable testID="rf-scope-clear-all" disabled={!any} accessibilityRole="button" accessibilityState={{ disabled: !any }} accessibilityLabel={`Clear ${tab === ALL_PCM ? "Physics, Chemistry and Maths" : SHORT[tab]}`}
-        onPress={() => { tap(); setDraft((d) => tickAll(d, shown, false)); }} style={[styles.bulkKey, styles.clear, !any && styles.off]}>
-        <Icon name="close" size={16} color={arena.text} />
-        <T w="heavy" size={13} color={arena.text}>Clear</T>
-      </Pressable>
-    </View>
-  </View>;
-
-  return <Modal visible={visible} transparent animationType={reduced ? "none" : "slide"} onRequestClose={onClose} statusBarTranslucent>
-    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.flex}>
-      <Pressable testID={`${testID}-backdrop`} onPress={onClose} style={styles.backdrop} accessibilityLabel="Close picker" />
-      <View testID={testID} style={[styles.sheet, { paddingBottom: insets.bottom + 12 }]}>
-        <View style={styles.handle} />
-        <View style={styles.head}>
-          <View style={styles.flex}>
-            <GoldTitle size={20} testID={`${testID}-title`}>{title}</GoldTitle>
-            <T w="bold" size={12} color={arena.aqua}>{hint || "Any subjects, any chapters"}</T>
+  return (
+    <Modal visible={open} animationType="slide" onRequestClose={onClose} transparent={false}>
+      <View testID="scope-sheet" style={[styles.root, { backgroundColor: colors.surface }]}>
+        <Backdrop />
+        <View style={[styles.head, { paddingTop: insets.top + 12 }]}>
+          <View style={{ flex: 1 }}>
+            <T variant="eyebrow" style={{ color: colors.gold }}>{cup ? "KNOCKOUT CUP" : "QUICK PLAY"}</T>
+            <T testID="scope-title" variant="title">Choose your battleground</T>
           </View>
-          <Pressable testID={`${testID}-close`} onPress={onClose} accessibilityLabel="Close" style={styles.close}><Icon name="close" size={24} color={arena.muted} /></Pressable>
+          <RoundButton testID="scope-close" accessibilityLabel="Close picker" icon="close" size={40} onPress={onClose} />
         </View>
-        <View style={[styles.search, q ? styles.searchOn : null]}>
-          <Icon name="magnify" size={20} color={q ? arena.aqua : arena.muted} />
-          <TextInput testID="rf-scope-search" value={q} onChangeText={setQ} placeholder="Search chapters…" placeholderTextColor={arena.faint} style={styles.input} />
-          {q ? <Pressable testID="rf-scope-clear" onPress={() => setQ("")} accessibilityLabel="Clear search" style={styles.close}><Icon name="close-circle" size={18} color={arena.muted} /></Pressable> : null}
-        </View>
-
-        {query ? null : <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabBar} contentContainerStyle={styles.tabs} testID="rf-scope-tabs">
-          {TABS.map((t) => {
-            const on = tab === t, tint = t === ALL_PCM ? arena.gold : subjectColor(t);
-            const n = subjects.reduce((k, s) => k + ((t === ALL_PCM ? PCM_NAMES.includes(s.name) : s.name === t) ? tickedOf(draft, s).length : 0), 0);
-            return <Pressable key={t} testID={`rf-scope-tab-${slug(t)}`} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} onPress={() => open(t)} style={[styles.tab, on && { backgroundColor: tint }]}>
-              <Icon name={t === ALL_PCM ? "shuffle-variant" : ICON[t]} size={15} color={on ? arena.badgeInk : arena.muted} />
-              <T w="heavy" size={12} color={on ? arena.badgeInk : arena.muted}>{t === ALL_PCM ? "PCM" : SHORT[t]}</T>
-              {n ? <View style={[styles.count, { backgroundColor: on ? arena.badgeInk : tint }]}><T w="heavy" size={10} color={on ? arena.text : arena.badgeInk}>{n}</T></View> : null}
-            </Pressable>;
-          })}
-        </ScrollView>}
-
-        <FlatList ref={list} data={lines} keyExtractor={(x) => x.key} renderItem={line} ListHeaderComponent={query ? undefined : head} keyboardShouldPersistTaps="handled"
-          contentContainerStyle={styles.body} showsVerticalScrollIndicator={false} initialNumToRender={12} windowSize={9}
-          ListEmptyComponent={<T testID="rf-scope-none" size={14} color={arena.muted} style={styles.center}>{query ? `No chapter matches “${q}”.` : subjects.length ? "No chapters here yet." : "Loading chapters…"}</T>} />
-
-        <View style={styles.tray} testID="rf-scope-tray">
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.trayRow}>
-            {subjects.map((s) => {
-              const n = tickedOf(draft, s).length;
-              return n ? <Pressable key={s.name} testID={`rf-scope-picked-${slug(s.name)}`} accessibilityLabel={`Clear ${SHORT[s.name]}`}
-                onPress={() => { tap(); setDraft((d) => tickAll(d, [s], false)); }} style={[styles.picked, { borderColor: subjectColor(s.name) }]}>
-                <T w="heavy" size={12} color={arena.text} numberOfLines={1} style={styles.pickedText}>{`${SHORT[s.name]} · ${allTicked(draft, s) ? "all" : n}`}</T>
-                <Icon name="close" size={14} color={arena.muted} />
-              </Pressable> : null;
-            })}
-            {!some ? <T testID="rf-scope-empty" size={12} color={arena.muted}>Nothing picked yet</T> : null}
+        {catalog && catalog.tabs.length > 1 ? (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chips} contentContainerStyle={styles.chipRow} testID="scope-tabs">
+            {catalog.tabs.map((x, i) => (
+              <PressScale key={x.name} testID={`scope-tab-${x.name.toLowerCase().replace(/\s+/g, "-")}`} accessibilityRole="tab" accessibilityState={{ selected: tab === i }} onPress={() => setTab(i)}
+                style={[styles.chip, { borderColor: tab === i ? colors.sapphire : colors.hairline, backgroundColor: tab === i ? colors.sapphireFill : colors.glassTop }]}>
+                <T variant="label" numberOfLines={1} style={{ color: tab === i ? colors.text : colors.textSecondary }}>{x.name}</T>
+              </PressScale>
+            ))}
           </ScrollView>
-          {some && cards < min ? <T testID="rf-scope-short" w="bold" size={12} color={arena.danger} style={styles.center}>{cards} cards. Add a chapter for a full {min}-card round.</T> : null}
-          {onPlay ? <View style={styles.playRow}>
-            <RaisedButton testID="rf-scope-done" height={58} tone="wine" label="SAVE" sub={some ? chaptersText(ticked.size) : "Nothing picked"} disabled={!some || cards < min} onPress={done} style={styles.save} />
-            <RaisedButton testID="rf-scope-play" height={58} streak icon="swords" label="PLAY" sub={!some ? "Tick chapters first" : `Quick Match · ${size} cards`}
-              disabled={!some || cards < min || !size} onPress={() => onPlay(done())} style={styles.play} />
-          </View> : <RaisedButton testID="rf-scope-done" height={58} streak icon={action ? "flame" : undefined} label={action || (some ? scopeLabel(out).toUpperCase() : "PICK CHAPTERS")}
-            sub={some ? `${action ? scopeLabel(out) + " · " : ""}${chaptersText(ticked.size)} · ${cards} cards` : "Tick chapters, or tap Select all"}
-            disabled={!some || cards < min} onPress={done} />}
+        ) : catalog ? <T testID={`scope-tab-${catalog.tabs[0].name.toLowerCase().replace(/\s+/g, "-")}`} variant="label" tone="secondary" style={styles.single}>{catalog.tabs[0].name}</T> : null}
+        <View style={[styles.pad, styles.allRow]}>
+          <T variant="caption" tone="tertiary">{draft.length ? `${total.toLocaleString("en-IN")} cards picked` : "Nothing picked"}</T>
+          <PressScale testID="scope-select-all" accessibilityRole="button" onPress={toggleAll} style={styles.allBtn}>
+            <T variant="label" style={{ color: colors.sapphire }}>{allOn ? "Clear" : "Select all"}</T>
+          </PressScale>
+        </View>
+        {draft.length ? (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chips} contentContainerStyle={styles.chipRow} testID="scope-picked">
+            {draft.map((p) => (
+              <TagChip key={`${p.subject}:${p.chapter ?? "*"}`} on testID={`scope-picked-${p.chapter ?? p.subject.toLowerCase().replace(/\s+/g, "-")}`}
+                label={p.chapter ? names[p.chapter] ?? p.chapter : `All ${p.subject}`} onPress={() => setDraft((d) => d.filter((x) => x !== p))} />
+            ))}
+          </ScrollView>
+        ) : null}
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.pad, { paddingBottom: 24, gap: 8 }]} showsVerticalScrollIndicator={false}>
+          {!catalog ? <T variant="callout" tone="secondary">Loading chapters…</T> : t?.subjects.map((s) => {
+            const whole = draft.some((p) => p.subject === s.name && !p.chapter);
+            const on = tickedOf(draft, s);
+            return (
+              <View key={s.name} style={styles.subject}>
+                <PressScale testID={`scope-subject-${s.name.toLowerCase().replace(/\s+/g, "-")}`} accessibilityRole="checkbox" accessibilityState={{ checked: whole }}
+                  onPress={() => setDraft((d) => [...d.filter((p) => p.subject !== s.name), ...(whole ? [] : [{ subject: s.name, chapter: null }])])} style={styles.subjectRow}>
+                  <Tick on={whole} />
+                  <T variant="headline" style={{ flex: 1 }}>{s.name}</T>
+                  <T variant="caption" tone="tertiary">{s.total ? `${s.total.toLocaleString("en-IN")} cards` : "Cards coming soon"}</T>
+                </PressScale>
+                {s.blocks.map((b) => (
+                  <View key={b.heading}>
+                    <T variant="eyebrow" tone="tertiary" style={styles.heading}>{b.heading.toUpperCase()}</T>
+                    {b.chapters.map((c) => (
+                      <PressScale key={c.id} testID={`scope-chapter-${c.id}`} accessibilityRole="checkbox" accessibilityState={{ checked: on.includes(c.id), disabled: !c.count }} disabled={!c.count}
+                        onPress={() => setDraft((d) => tick(d, s, c.id))} style={[styles.chapter, { borderBottomColor: colors.hairline, opacity: c.count ? 1 : 0.5 }]}>
+                        <Tick on={on.includes(c.id)} small />
+                        <T variant="label" style={{ flex: 1 }} numberOfLines={2}>{c.name}</T>
+                        <T variant="caption" tone="tertiary">{c.count || "Soon"}</T>
+                      </PressScale>
+                    ))}
+                  </View>
+                ))}
+              </View>
+            );
+          })}
+        </ScrollView>
+        <View style={[styles.foot, { paddingBottom: insets.bottom + 12, borderTopColor: colors.hairline }]}>
+          {note ? <T testID="scope-note" variant="callout" style={{ color: colors.ruby }}>{note}</T> : null}
+          {cup ? null : <PlanPicker testID="scope-count" value={n} onChange={setN} options={CARD_COUNTS.map((c) => ({ value: c, title: String(c), sub: `cards · ${CARD_SECONDS} s` }))} />}
+          <GlossyCTA testID="scope-play" icon="bolt" label={cup ? "USE THESE CHAPTERS · 15 cards a match" : `PLAY · ${n} cards · ${CARD_SECONDS} s`} onPress={play} />
         </View>
       </View>
-    </KeyboardAvoidingView>
-  </Modal>;
+    </Modal>
+  );
+}
+
+function Tick({ on, small }: { on: boolean; small?: boolean }) {
+  const { colors } = useTheme();
+  const s = small ? 20 : 22;
+  return (
+    <View style={[styles.tick, { width: s, height: s, borderColor: on ? colors.sapphire : colors.hairline, backgroundColor: on ? colors.sapphireFill : "transparent" }]}>
+      {on ? <Icon name="check" size={s - 6} color={colors.sapphire} strokeWidth={2.2} /> : null}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1, minWidth: 0 }, center: { textAlign: "center" }, label: { letterSpacing: 1.5, marginTop: 4 },
-  backdrop: { flex: 1, backgroundColor: arena.scrim },
-  sheet: { height: "90%", backgroundColor: arena.panel, borderTopLeftRadius: 28, borderTopRightRadius: 28, borderTopWidth: 1.5, borderColor: arena.rim, paddingTop: 8, gap: 10 },
-  handle: { alignSelf: "center", width: 44, height: 5, borderRadius: 3, backgroundColor: arena.rim },
-  head: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 18 },
-  close: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
-  search: { flexDirection: "row", alignItems: "center", gap: 8, height: 50, marginHorizontal: 18, paddingLeft: 14, borderRadius: 16, backgroundColor: arena.panelEdge, borderWidth: 1.5, borderColor: arena.rim },
-  searchOn: { borderColor: arena.aqua },
-  input: { flex: 1, color: arena.text, fontFamily: fonts.bold, fontSize: 16 },
-  body: { paddingHorizontal: 18, paddingBottom: 12, gap: 8 },
-  top: { gap: 8 },
-  // Select all and Clear: two keys side by side, each tall enough for a thumb.
-  bulk: { flexDirection: "row", gap: 8 },
-  bulkKey: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, paddingHorizontal: 12, borderRadius: 16, backgroundColor: arena.panelEdge, borderWidth: 1.5, borderColor: arena.rim },
-  bulkOn: { borderColor: arena.gold, backgroundColor: arena.panelHi }, clear: { gap: 6, paddingHorizontal: 16 },
-  tabBar: { flexGrow: 0, flexShrink: 0 }, tabs: { flexDirection: "row", gap: 6, paddingHorizontal: 18 },
-  tab: { height: 44, paddingHorizontal: 14, borderRadius: 22, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4, backgroundColor: arena.panelHi },
-  count: { minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, alignItems: "center", justifyContent: "center" },
-  row: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 58, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16, backgroundColor: arena.panelEdge, borderWidth: 1.5, borderColor: arena.rim },
-  off: { opacity: 0.45 }, bar: { width: 5, height: 30, borderRadius: 3 },
-  tray: { paddingHorizontal: 18, paddingTop: 10, gap: 8, borderTopWidth: 1, borderTopColor: arena.rim },
-  trayRow: { gap: 6, alignItems: "center", minHeight: 36 },
-  picked: { flexDirection: "row", alignItems: "center", gap: 4, height: 34, paddingHorizontal: 10, borderRadius: 17, borderWidth: 1.5, backgroundColor: arena.panelHi, maxWidth: 220 },
-  pickedText: { flexShrink: 1 }, playRow: { flexDirection: "row", gap: 10 }, save: { flex: 1 }, play: { flex: 1.7 },
+  root: { flex: 1 },
+  head: { flexDirection: "row", alignItems: "flex-start", gap: 12, paddingHorizontal: 20, paddingBottom: 12 },
+  pad: { paddingHorizontal: 20 },
+  chips: { flexGrow: 0, height: 56 },
+  chipRow: { gap: 8, paddingHorizontal: 20, alignItems: "center" },
+  chip: { height: 36, flexShrink: 0, borderRadius: 18, borderWidth: 1, paddingHorizontal: 16, justifyContent: "center" },
+  single: { paddingHorizontal: 20 },
+  allRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 44 },
+  allBtn: { minHeight: 44, justifyContent: "center", paddingHorizontal: 4 },
+  subject: { gap: 2, marginTop: 8 },
+  subjectRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48 },
+  heading: { marginTop: 10, marginBottom: 2 },
+  chapter: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 46, borderBottomWidth: StyleSheet.hairlineWidth },
+  tick: { borderRadius: 7, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
+  foot: { paddingHorizontal: 20, paddingTop: 12, gap: 10, borderTopWidth: StyleSheet.hairlineWidth },
 });

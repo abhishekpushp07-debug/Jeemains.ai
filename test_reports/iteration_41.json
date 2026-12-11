@@ -1,78 +1,36 @@
 {
-  "summary": "Iteration 41 live QA executed for both backend and frontend using env-based live PIN flow. Backend auth/session parity and readonly history checks passed, but proxy image passthrough had intermittent upstream 503. Frontend login and result navigation worked intermittently; multiple runs hit transient /api/jl 503 causing auth or navigation disruption, so full cache-performance proof is incomplete.",
+  "summary": "Phase 25 retest of the iteration-41 findings (backend + Expo web at 390x844 and 340x720). Passed: 1 cup hub (30 chapters listed, PCM select all, open cup of 4 auto-jumps to the duel after about 39 s, header 'KNOCKOUT CUP · Mixed', PLAY YOUR MATCH shows), 2a Trophy › My matches row opens the review (/rapid/duel?id=...), 2b profile head-to-head sheet row opens the match, 3 Cup Night UI JOIN and LEAVE work with the QA clock at 19:10 (no red screen, no page errors), backend: join and leave after the draw both return 409 'Tonight's Cup Night has started…' / 'Cup Night has started…' and the seat is kept, 4 deep links /rapid/gang/G7E5700000B and /rapid/cup/{cid} as Test Asha (no 'Not signed in' flash, 0 4xx), 5 squads preview shows 'Test Asha', not 'Champion', 6 at 340x720 'Formula Force' wraps to 2 lines and the cabinet lines '11 Dec · 2 players · Friends' wrap, nothing cut. Smoke checks passed: Trophy, Gang and Store tabs with the top strip, Store purchase sheet opened then 'Keep browsing' (balance stays 766, nothing bought), Esha's profile BADLA LO opens the preselected sheet (Laws of Motion · 1 chapter, closed without sending), Friend activity shows. FAILED: 2c the gang page 'Last gang matches' rows read 'undefined won · undefined players' and have no View button.",
   "backend_issues": {
-    "critical": [
-      {
-        "endpoint": "GET /api/jl/attempts/{id}/questions/{qid}/asset/question/0",
-        "issue": "Intermittent 503 from proxy path during live run (canonical direct same path returned 200 in same test context). Breaks validator/header parity verification and can interrupt image loading.",
-        "priority": "CRITICAL"
-      },
-      {
-        "endpoint": "POST /api/jl/auth/phone and GET /api/jl/auth/me",
-        "issue": "Intermittent 503 observed in runtime logs; frontend sign-in can show 'Connection interrupted' despite valid credentials.",
-        "priority": "HIGH"
-      }
-    ],
-    "minor": []
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/rf/gangs/{gid}", "issue": "The 'recent' rows are {id,label,rival,emblem,us,them,result,finished_at}. They have no 'you_played', and no field the ported gang screen reads (battle, winner, players, subject, chapter). This is the root cause of the gang page bug below."}
+    ]
   },
   "frontend_issues": {
-    "ui_bugs": [],
-    "integration_issues": [
-      {
-        "flow": "Entry login -> authenticated tabs",
-        "issue": "Live login is flaky due transient proxy 503; same credentials alternated between success and failure across runs.",
-        "affected_testIDs": [
-          "entry-phone-input",
-          "entry-pin-input",
-          "entry-continue-button",
-          "entry-error"
-        ]
-      },
-      {
-        "flow": "JEE/PYQ/cache-validation end-to-end",
-        "issue": "Could not complete stable measurement for first-image timing + reload-cache GET pattern because /api/jl upstream intermittently failed during scripted run.",
-        "affected_testIDs": [
-          "tab-jee",
-          "exam-destination-pyq",
-          "pyq-screen",
-          "player-screen",
-          "result-screen"
-        ]
-      }
+    "ui_bugs": [
+      {"component": "app/rapid/gang/[gid].tsx 'Last gang matches'", "issue": "Each row reads 'undefined won · undefined players' and ' · Mixed · 11 Dec'. The ported JEELIVE row expects m.battle / m.winner / m.players / m.subject / m.chapter / m.you_played, and src/jl/api/client.ts has no adapter for /gangs/{gid}. m.you_played is never set, so the 'View' button (gang-match-open-*) never shows and requirement 2 ('the gang page View opens the match') cannot work. Seen on G7E5700000B as Test Asha: 2 rows, 0 View buttons.", "testID": "gang-match-{id}, gang-match-open-{id}", "priority": "HIGH"}
     ],
-    "design_issues": [],
+    "integration_issues": [
+      {"flow": "Gang page › Last gang matches › View", "issue": "Our recent rows have no adapter and no you_played (see above)", "affected_testIDs": ["gang-match-open-{id}"]}
+    ],
+    "design_issues": [
+      {"screen": "Friend activity / match review", "issues": ["Minor wording: 'Test Chitra beat Test Esha 8–8'. A win on a tied score (decided on time) reads like a contradiction. Consider saying it was on time, if JEELIVE allows it.", "Minor: a match room where everyone scored 0 shows 'IT'S A TIE' next to '3rd of 3' and a 1st/2nd/3rd podium."]}
+    ],
     "react_native_issues": []
   },
-  "test_report_links": [
-    "/app/backend/tests/test_iter41_live_pin_readonly_and_cache_headers.py",
-    "/app/test_reports/pytest/iter41_backend.xml",
-    "/app/test_reports/pytest/iter41_backend_retry.xml",
-    "/app/test_reports/artifacts/iter41_smoke/preview_smoke.jpeg",
-    "/app/test_reports/artifacts/iter41_ui/ui_error.jpeg",
-    "/app/test_reports/artifacts/iter41_ui_run3/final_20261027_062329.jpeg"
-  ],
+  "test_report_links": ["/app/backend/tests/test_phase25_night_guard.py", "/app/test_reports/pytest/phase25_night_guard.xml", "/app/test_reports/pytest/phase25.xml"],
   "action_items": [
-    "Main agent: investigate intermittent proxy upstream failures (503) on /api/jl auth and asset routes; add resilient retry/backoff only where safe.",
-    "Main agent: retest requested cache-validator contract (304/206 one-byte checks + ETag/Last-Modified passthrough) after proxy stability fix.",
-    "Main agent: re-run mobile E2E for direct Start/Continue, subject-grid persistence, and post-submit solution warm timing once backend proxy is stable.",
-    "APK <20MB remains NOT VERIFIED in this environment (no native artifact build/measurement done here)."
+    "HIGH: map the /rf/gangs/{gid} 'recent' rows into the JEELIVE shape the gang screen draws: battle {won: result==='won', us, them, rival}, chapter: label, finished_at. Add 'you_played' (or the duel players list) to the backend recent rows: the query already loads players.uid, so this stays a read-only addition. Then the 'View' button (go.duel({review: id})) appears and opens the match."
   ],
   "critical_code_review_comments": [
-    "Proxy passthrough implementation includes validator/range headers in code, but live reliability (503 intermittency) currently blocks dependable behavior.",
-    "Auth/session model correctly uses per-SID cookie jars; one-login-per-session behavior validated in backend test fixture.",
-    "Frontend env key usage is EXPO_PUBLIC_* based; verify production env alignment with required EXPO_BACKEND_URL contract to avoid config drift."
+    "src/jl/auth.tsx: user is null until 'ready', so deep links wait. Verified: no 401 on gang and cup deep links.",
+    "features/cups/night.py: the drawn-night guards for join and leave are correct and leave the seat intact. Verified with the QA clock."
   ],
-  "updated_files": [
-    "/app/backend/tests/test_iter41_live_pin_readonly_and_cache_headers.py",
-    "/app/test_reports/iteration_41.json"
-  ],
-  "success_rate": {
-    "backend": "80% (4/5 pass; 1 fail due intermittent proxy 503 on asset parity)",
-    "frontend": "Partial (~40% of requested live checks verified; blocked by intermittent proxy 503 and run-time instability during metrics capture)"
-  },
-  "seed_data_creation": "None (read-only testing only)",
+  "updated_files": ["/app/backend/tests/test_phase25_night_guard.py (new, test only)"],
+  "success_rate": {"backend": "100% (test_phase25_night_guard.py 3/3, test_phase25.py 2/2; the full suite was not run, as asked)", "frontend": "about 93% (13 of 14 checks; the gang page View/rows failed)"},
+  "seed_data_creation": "Throwaway guests t18ui* (2 open cups of 4 with practice rivals; 1 Cup Night seat, joined then left) and t18qa*/t18qb* (seat on a QA-clock fresh night, epoch 37). The QA clock was set to 19:10 --fresh (epoch 38) for the UI and switched OFF afterwards (rf_qa.cup_clock on:false). Nothing was bought, and no BADLA was sent.",
   "retest_needed": true,
-  "should_main_agent_self_test": false,
-  "context_for_next_testing_agent": "Valid env credentials do work intermittently. Reuse backend pytest file above with -n0. Check supervisor backend logs for /api/jl 503 bursts. UI runs confirmed JEE tab present, NEET absent, and result screen reachable; full cache-validation metrics need stable proxy window.",
-  "rca_of_issue": "Primary blocker is upstream/proxy instability rather than deterministic app logic: backend logs show occasional /api/jl 503 on auth/me, auth/phone, and question asset paths; frontend then surfaces 'Connection interrupted' on login and navigation-dependent flows. Reproduction: run live login + JEE navigation multiple times; observe alternating pass/fail with 503 in backend logs. Mitigation: stabilize proxy upstream call reliability and re-run full performance/cache contract checks."
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Web sign-in: POST /api/account/signin, then localStorage wc_session_token=JSON string and witcards.exam='\"JEE\"' (or the exam picker shows). The Arena daily pop-up testID is rf-daily-popup-exit (not daily-popup-exit); wait up to 8 s. Use a normal click for arena-tab-*. Cup Night drawn guard test: tests/test_phase25_night_guard.py (about 75 s, it switches the clock off in finally).",
+  "rca_of_issue": "Gang page rows: JEELIVE's gang API returned recent matches as {battle, winner, players, subject, chapter, you_played}. Ours (features/duels/gangs.py lines 235-240) returns {label, rival, us, them, result}, and the port has no adapter for this route. Reproduce: sign in as Test Asha, open /rapid/gang/G7E5700000B and scroll to 'Last gang matches'."
 }

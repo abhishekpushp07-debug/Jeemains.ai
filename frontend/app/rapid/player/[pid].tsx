@@ -1,25 +1,25 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Modal, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
-import { rf } from "@/src/api/client";
-import { useAuth } from "@/src/auth";
-import { invalidate, useCached } from "@/src/useCached";
-import { Icon, T } from "@/src/components/ui";
-import { EntryShow, effectOf } from "@/src/components/Entry";
-import { BADGE_ICON } from "@/src/components/game";
-import { arena } from "@/src/theme";
-import { ARENA } from "@/src/arenaMode";
-import { useGuestMode } from "@/src/guestMode";
-import { Emblem } from "@/src/rapid/Art";
-import { GoldTitle, Panel, RaisedButton, SectionTitle } from "@/src/rapid/arena";
-import { HeadToHeadCard } from "@/src/rapid/HeadToHead";
-import { CupShowcase } from "@/src/rapid/CupShowcase";
-import { CheerSquad } from "@/src/rapid/CheerSquad";
-import { CrownShare } from "@/src/rapid/CrownShare";
-import { prefetchSquad } from "@/src/rapid/squadArt";
-import { Crown, GemStrip, InnerScreen, Note, WingedFace } from "@/src/rapid/parts";
-import { ErrorBox, Sheet, withRapid } from "@/src/rapid/ui";
-import { day, go, prettyCode, seenText, setArenaTab, shareFriendCode, shortSubject, useGangs } from "@/src/rapid/social";
+import { rf } from "@/src/jl/api/client";
+import { useAuth } from "@/src/jl/auth";
+import { invalidate, useCached } from "@/src/jl/useCached";
+import { Icon, T } from "@/src/jl/components/ui";
+import { EntryShow, effectOf } from "@/src/jl/components/Entry";
+import { BADGE_ICON } from "@/src/jl/components/game";
+import { arena } from "@/src/jl/theme";
+import { ARENA } from "@/src/jl/arenaMode";
+import { useGuestMode } from "@/src/jl/guestMode";
+import { Emblem } from "@/src/jl/rapid/Art";
+import { GoldTitle, Panel, RaisedButton, SectionTitle } from "@/src/jl/rapid/arena";
+import { HeadToHeadCard } from "@/src/jl/rapid/HeadToHead";
+import { CupShowcase } from "@/src/jl/rapid/CupShowcase";
+import { CheerSquad } from "@/src/jl/rapid/CheerSquad";
+import { CrownShare } from "@/src/jl/rapid/CrownShare";
+import { prefetchSquad } from "@/src/jl/rapid/squadArt";
+import { Crown, GemStrip, InnerScreen, Note, WingedFace } from "@/src/jl/rapid/parts";
+import { ErrorBox, Sheet, withRapid } from "@/src/jl/rapid/ui";
+import { day, go, prettyCode, seenText, setArenaTab, shareFriendCode, shortSubject, useGangs } from "@/src/jl/rapid/social";
 
 function Tile({ label, value, testID }: { label: string; value: string | number; testID: string }) {
   return <View testID={testID} style={styles.tile}><T w="heavy" size={20} color={arena.gold}>{value}</T><T w="bold" size={10} color={arena.muted} style={styles.center}>{label}</T></View>;
@@ -37,7 +37,7 @@ function Player() {
   const [show, setShow] = useState(false), [pick, setPick] = useState(false), [more, setMore] = useState(false);
   const reload = q.reload;
   useFocusEffect(useCallback(() => { reload(); }, [reload]));
-  const p = q.data, rel = p?.relation, s = p?.stats;
+  const p = q.data && { ...q.data, trophies: q.data.trophy_list || [] }, rel = p?.relation, s = p?.stats; // adapter: our profile names its badge list trophy_list
   const guest = useGuestMode(); // a guest has no Friend Code, friends or blocks (src/guestMode.ts)
   useEffect(() => { prefetchSquad(p?.squad?.level); }, [p?.squad?.level]); // the squad's poses are ready before Cheer is tapped
   // The wings are 2.5 portraits wide; shrink the portrait on narrow phones so they stay inside the card.
@@ -54,7 +54,7 @@ function Player() {
     setPick(false); invalidate(`u.${uid}.rfgangs`);
     setNote(r.added ? `${p.name} is now in ${name}.` : r.skipped[0] || `${p.name} is already in ${name}.`);
   });
-  const arenaTab = (tab: "store" | "gang", part = "") => { setArenaTab(tab, part); router.navigate("/(tabs)/rapid"); };
+  const arenaTab = (tab: "store" | "gang", part = "") => { setArenaTab(tab, part); router.navigate("/quiz"); };
 
   return <InnerScreen testID="player-screen" title={p?.is_me ? "Your profile" : "Player"} sub={p?.title}>
     {!p ? (q.error ? <ErrorBox testID="player-error" error={q.error} retry={q.reload} /> : <ActivityIndicator testID="player-loading" color={arena.aqua} size="large" />) : <>
@@ -91,7 +91,7 @@ function Player() {
         <Tile testID="player-stat-matches" label="MATCHES" value={s.matches} />
         <Tile testID="player-stat-wins" label="WINS" value={s.wins} />
         <Tile testID="player-stat-winrate" label="WIN %" value={`${s.win_rate}%`} />
-        <Tile testID="player-stat-streak" label="BEST WIN RUN" value={s.best_streak} />
+        <Tile testID="player-stat-streak" label="BEST WIN RUN" value={s.best_streak ?? s.best_run} />
         <Tile testID="player-stat-accuracy" label="ACCURACY" value={s.accuracy == null ? "—" : `${s.accuracy}%`} />
       </View>
       {p.head_to_head ? <HeadToHeadCard uid={uid} pid={p.pid} name={p.name} h2h={p.head_to_head} /> : null}
@@ -122,7 +122,7 @@ function Player() {
 
       {!p.is_me && !rel?.blocked && !guest ? <RaisedButton testID="player-more" tone="wine" label="Remove or block" onPress={() => setMore(true)} /> : null}
       {/* Browser arena: a shared computer needs a way to sign out (the app does this from Home → Account). */}
-      {p.is_me && ARENA ? <RaisedButton testID="player-account" tone="wine" glyph="account" label="Account & sign out" onPress={() => router.push("/account")} /> : null}
+      {p.is_me && ARENA ? <RaisedButton testID="player-account" tone="wine" glyph="account" label="Account & sign out" onPress={() => router.push("/entry")} /> : null}
     </>}
 
     <Sheet visible={pick} onClose={() => setPick(false)} testID="player-gang-sheet">

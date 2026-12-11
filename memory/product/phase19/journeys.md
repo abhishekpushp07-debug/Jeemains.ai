@@ -1,0 +1,41 @@
+# Phase 19 journeys
+
+- **JRN-200**
+  - steps: Open the arena as a JEE student who hasn't played today.
+  - expected: Popup "TODAY'S BIG MATCH" / "All India Rapid is live!" with EXIT / ENTER; the All India card shows "ALL INDIA RAPID FIRE · TODAY", "LIVE · N", a countdown to midnight IST, "Play for #1 in India", "45 PCM cards · 20 s each · {n} played" (or "be the first!"), "PLAY NOW", and the champion line.
+- **JRN-201**
+  - steps: Tap PLAY NOW and play the whole run.
+  - expected: "SAME 45 PCM CARDS · ALL OF INDIA" / "20 seconds a card. Pen down. Go!", 3 s countdown, "Card i of 45 · c right", 45-segment bar, header "ALL INDIA RAPID · subject · chapter"; cards interleave Physics, Chemistry, Maths; 20 s each; answer revealed only after answering.
+- **JRN-202**
+  - steps: Close the app at card 10 for 60 s, reopen.
+  - expected: Card shows "Your round is on" / "Card N of 45 · the clock is running" / "CONTINUE"; cards left past 22.5 s count timed out; the run resumes; no second run can be started that day.
+- **JRN-203**
+  - steps: Finish the run.
+  - expected: Result "#N in India" / "of N players today", "c/45 cards right", "x.x s total time", reward panel ("Top 10 in India!" / "Top 100 in India!" / "All India round done"), XP and coins by Phase 14 rules, Phoenix diamonds, streak; board "All India board · today"; footer "45 new PCM cards at midnight. Same cards for everyone, one try."; the arena card now says "#N in India" and "SEE ALL INDIA BOARD".
+- **JRN-204**
+  - steps: Open "Misfires · {n}".
+  - expected: Summary "x wrong · y timed out · z skipped", subject filter pills, each card with "CARD n · SUBJECT", tag, chapter, prompt, formula, "You chose", "Correct", explanation; footnote about Revision cards. A flawless run shows "No misfires. Flawless!" / "Every card right today.".
+- **JRN-205**
+  - steps: A second student starts, answers 2 cards and taps "Leave All India Rapid"; opens Misfires; via API asks Misfires before finishing.
+  - expected: Unreached cards are sealed: "43 cards you did not reach are not shown. All of India plays the same cards today, so their answers stay sealed."; before finishing: "Finish this All India Rapid round first.".
+- **JRN-206**
+  - steps: Two students on JEE compare their decks; a NEET student opens theirs.
+  - expected: Both JEE students get the same 45 cards in the same order; NEET gets "SAME 45 PCB CARDS · ALL OF INDIA" with Physics, Chemistry, Biology, and its own board titled with "NEET Aspirant" defaults.
+- **JRN-207**
+  - steps: Three students finish: A 30 right in 400 s, B 30 right in 380 s, C 31 right in 500 s.
+  - expected: Board order C, B, A; each sees their exact place immediately; places beyond 100 show correctly; test accounts never appear on the real board.
+- **JRN-208**
+  - steps: With a controlled clock, play across 23:59:30 → 00:00:30 IST; check the next day's deck.
+  - expected: The in-progress run can still finish; at midnight a new deck opens with no card from earlier days; the countdown resets; yesterday's champion line shows.
+- **JRN-209**
+  - steps: Through the API, start twice in parallel, replay an answer, answer early, answer card 5 when on card 3.
+  - expected: One run only; replay safe (counted once); early answer ignored; out-of-order refused; paid exactly once.
+- **JRN-210**
+  - steps: Turn off the internet and open All India; go back online mid-run after a failed answer.
+  - expected: Offline: a clear message that All India needs the internet; mid-run failure: "… Your answer is safe — tap Retry." and the retry counts once.
+- **JRN-211**
+  - steps: Tap "SHARE MY RANK".
+  - expected: A 4:5 champion card "WIT CARDS · ALL INDIA RAPID FIRE", "#N IN INDIA", players, day, c/45, time, avatar, name, "Beat me!" line and Friend Code; WhatsApp caption names Wit Cards, never JEELIVE.
+- **JRN-212**
+  - steps: Choose each card look (Space Race, World Cup, Lion Clash, Cavalry Race, Bullseye); view the card, popup, play, result, board, Misfires and share at 390×844 and 340×720 in both themes.
+  - expected: Each look restyles the All India card on this phone only; nothing cut or overlapping; elegant glass look. Light regression: Solo Sprint, Quick Match, cups, Cup Night page, gangs, rewards, Battles, Home still work.

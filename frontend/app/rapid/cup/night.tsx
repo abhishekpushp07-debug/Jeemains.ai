@@ -1,20 +1,21 @@
+import { EXAM } from "@/src/jl/exam";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import { rf } from "@/src/api/client";
-import { useAuth } from "@/src/auth";
-import { T } from "@/src/components/ui";
-import { Avatar } from "@/src/components/Entry";
-import { arena } from "@/src/theme";
-import { Alive, GameIcon, GameIconName } from "@/src/rapid/Art";
-import { GoldTitle, Panel, RaisedButton, SectionTitle } from "@/src/rapid/arena";
-import { STANDS, nightState, useServerNow } from "@/src/rapid/CupNight";
-import { LiveDot, Pop } from "@/src/rapid/juice";
-import { Face, InnerScreen, Note } from "@/src/rapid/parts";
-import { ErrorBox, withRapid } from "@/src/rapid/ui";
-import { NightCup, countdown, dismissNotice, go, refreshInbox, useCupNight, useInbox } from "@/src/rapid/social";
+import { rf } from "@/src/jl/api/client";
+import { useAuth } from "@/src/jl/auth";
+import { T } from "@/src/jl/components/ui";
+import { Avatar } from "@/src/jl/components/Entry";
+import { arena } from "@/src/jl/theme";
+import { Alive, GameIcon, GameIconName } from "@/src/jl/rapid/Art";
+import { GoldTitle, Panel, RaisedButton, SectionTitle } from "@/src/jl/rapid/arena";
+import { STANDS, nightState, useServerNow } from "@/src/jl/rapid/CupNight";
+import { LiveDot, Pop } from "@/src/jl/rapid/juice";
+import { Face, InnerScreen, Note } from "@/src/jl/rapid/parts";
+import { ErrorBox, withRapid } from "@/src/jl/rapid/ui";
+import { NightCup, countdown, dismissNotice, go, refreshInbox, useCupNight, useInbox } from "@/src/jl/rapid/social";
 
 const STEPS: [GameIconName, string, string][] = [
   ["chest", "Doors open", "Take your seat any time in the hour before the start."],
@@ -55,7 +56,7 @@ function Night() {
   const sent = useRef("");
   const mine = n?.cups.find((c) => c.mine);
   // On this screen the 7:55 pm reminder has done its job.
-  const reminder = useInbox()?.notices.find((x) => x.kind === "cup_night")?.id;
+  const reminder = useInbox()?.notices?.find((x) => x.kind === "cup_night")?.id;
   useEffect(() => { if (reminder && uid) dismissNotice(uid, reminder).then(() => refreshInbox(uid)).catch(() => {}); }, [reminder, uid]);
   useEffect(() => {
     if (key === "mine" && mine && sent.current !== mine.id) { sent.current = mine.id; router.push(go.cup(mine.id)); }
@@ -63,7 +64,7 @@ function Night() {
 
   const act = async (what: "join" | "leave") => {
     setBusy(what); setError("");
-    try { await rf(`/cups/night/${what}`, uid, { method: "POST", body: {} }); reload(); refreshInbox(uid); }
+    try { await rf(`/cups/night/${what}`, uid, { method: "POST", body: { exam: EXAM() } }); reload(); refreshInbox(uid); }
     catch (e: any) { setError(e.message); }
     finally { setBusy(""); }
   };

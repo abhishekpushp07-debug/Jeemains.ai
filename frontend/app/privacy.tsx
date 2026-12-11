@@ -1,27 +1,33 @@
-import React from "react";
-import { View } from "react-native";
+// Privacy (pocket v, REQ-173): short and honest. The full policy comes in Phase 41.
 import { useRouter } from "expo-router";
-import { T } from "@/src/components/ui";
-import { Pill } from "@/src/components/design";
-import { useTheme } from "@/src/theme";
-import content from "@/src/legal/content.json";
-import { LegalLayout, legalStyles } from "@/src/legal/LegalLayout";
-import { ANALYTICS_NOTICE } from "@/src/AnalyticsSwitch";
+import { View } from "react-native";
+
+import { useAccount } from "@/src/account/AccountProvider";
+import { AuthShell, Card, LinkButton } from "@/src/account/ui";
+import { T } from "@/src/type/Text";
+
+const POINTS: { id: string; title: string; text: string }[] = [
+  { id: "stored", title: "What we store", text: "Your name, your mobile number, a hash of your PIN (never the PIN itself), a hash of your recovery code, your exam choice and your progress in the app." },
+  { id: "otp", title: "No SMS, no OTP", text: "Wit Cards never sends an SMS or OTP. Your PIN protects sign-in, and your recovery code is the only way to reset it. We don't verify that the number is yours." },
+  { id: "use", title: "How it's used", text: "Only to sign you in and keep your progress on any phone. We don't sell or share it." },
+  { id: "guest", title: "Guest use", text: "You can use everything as a guest. A guest is a random id on this phone, with no name or number." },
+  { id: "delete", title: "Deleting your account", text: "Signed in, open Me → Delete account, enter your PIN and type DELETE. Your name, number, PIN and recovery code are erased at once and every session ends. The number can then make a new account." },
+];
 
 export default function Privacy() {
   const router = useRouter();
-  const { colors } = useTheme();
-  return <LegalLayout page="privacy" title={content.privacyTitle}>
-    <T testID="privacy-version" size={12} color={colors.muted}>Updated {content.version} · Available without signing in</T>
-    <T testID="privacy-intro" size={16} style={legalStyles.body}>{content.intro}</T>
-    {content.sections.map(section => <View key={section.id} testID={`privacy-section-${section.id}`} style={legalStyles.block}>
-      <T testID={`privacy-heading-${section.id}`} w="heavy" size={11} color={colors.custom_eyebrow} style={{ letterSpacing: 2.2 }}>{section.title.toUpperCase()}</T>
-      <T testID={`privacy-body-${section.id}`} size={15} color={colors.muted} style={legalStyles.body}>{section.body}</T>
-    </View>)}
-    <View testID="privacy-section-analytics" style={legalStyles.block}>
-      <T testID="privacy-heading-analytics" w="heavy" size={11} color={colors.custom_eyebrow} style={{ letterSpacing: 2.2 }}>USAGE ANALYTICS</T>
-      <T testID="privacy-body-analytics" size={15} color={colors.muted} style={legalStyles.body}>{ANALYTICS_NOTICE}</T>
-    </View>
-    <Pill testID="privacy-account-deletion" label="Delete account" kind="outline" icon="account-remove-outline" onPress={() => router.push("/delete-account")} />
-  </LegalLayout>;
+  const { account } = useAccount();
+  return (
+    <AuthShell testID="privacy-screen" title="Privacy & account deletion">
+      {POINTS.map((p) => (
+        <Card key={p.id} testID={`privacy-${p.id}`}>
+          <T variant="headline">{p.title}</T>
+          <T variant="callout" tone="secondary">{p.text}</T>
+        </Card>
+      ))}
+      <View>
+        {account ? <LinkButton testID="privacy-delete-link" label="Delete my account" onPress={() => router.push("/delete-account")} /> : null}
+      </View>
+    </AuthShell>
+  );
 }

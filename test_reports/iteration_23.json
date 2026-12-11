@@ -1,38 +1,36 @@
 {
-  "summary": "Retest of the iteration 22 findings. Anti-farming in gamify.award() works as specified. 1 correct + 29 skips pays +2 coins / +30 XP with no win bonus, wins stay the same and first_win is not awarded. All skips leaves duels and wins unchanged (played=False, 0 coins). 10 correct pays +70 coins (20+50) and +185 XP, with wins+1 and duels+1. Backend: 43/43 pass (the 5 requested suites + new test_rf_iter23_anti_farming.py). Hub '?' silhouette: NOT fixed. The tint is now #94A3C7 (feFlood confirmed), but av_thunder.webp is fully opaque (0% transparent pixels, 320x320). Tinting it fills the whole circle with flat grey-lavender, so there is still no hero shape. New gaps: the anti-farming rule leaves the UI and the record inconsistent, and 1 correct + 9 wrong taps still farms the full win.",
+  "summary": "Phase 15 retest after iteration 22. All 3 fixes and all 4 minor fixes pass on the public URL. FIX 1: opening /rapid/room?id= directly as test-4, and after a refresh, shows '1/3 joined · 2:59 left' with no room-error. FIX 2: in a human match (test-4 vs test-5), the leaver sees duel-you-left with the right text and 'Back to arena'. The header exit goes back to /quiz with no sheet. The opponent sees 'Test Esha left. Finish your cards to take the win!', can skip in the UI, and gets VICTORY. FIX 3: test_phase15.py + test_phase15_public.py pass 15/15. Afterwards test-4/5/6/1 are all friends and the only block is TEST Fresh A -> TEST Fresh B (throwaway accounts). Minor fixes: 2 invites give seats 3 in the API, room and banner; a practice rival froze at 2 when the player left, and the match finished in 0.2 s; going offline shows 'No internet right now / Trying again in 3 s…' and recovers when back online; dark Find/Join have a visible border. All 20 screenshots are saved in /app/memory/product/phase15/shots/. 1 new medium issue: a player who has finished can still forfeit.",
   "backend_issues": {
     "critical": [],
     "minor": [
-      {"endpoint": "gamify.award / duels.reward_for (economy)", "issue": "Loophole: 'answered' counts wrong answers, so 1 correct + 9 random wrong taps is still a paid win (+52 coins, +70 XP, wins+1). Verified in the API. Farming now costs about 10 taps instead of 1. If the goal is real effort, gate on correct >= N, or on margin/accuracy. Reference: gamify.py:77, duels.py:224"},
-      {"endpoint": "GET /api/rf/duels (list) + duel view winner", "issue": "Inconsistency: with fewer than 10 answered, award() sets won=False, but d.winner is still the student. GET /duels returns won=true, and the hub record (rapid.tsx:65) counts it as a W while profile.wins is unchanged. The result screen shows 'You won!' and 'Victory! Champion's prize' with only +2 coins. Fix: apply the same rule in winner() for seated games, e.g. a tie or a loss below the threshold, or add an 'unrated' flag to the list and result. Reference: duels.py:181, duels.py:398, app/rapid/duel.tsx:279-292"},
-      {"endpoint": "gamify.award", "issue": "An all-skip duel still pays +20 XP (participation) even with played=False. Small, but XP drives the leaderboard. Reference: gamify.py:79"}
+      {"endpoint": "POST /api/rf/duels/{id}/forfeit", "issue": "MEDIUM. A player who has already finished all cards can still forfeit and lose. Repro (tests/check_phase15_done_forfeit.py): test-5 answers 30/30 (score 9), calls forfeit (200), test-6 skips all → winner test-6 (score 0) and test-5 is forfeit. In the UI, duel-wait-finish still shows the X; tapping it opens 'Leave the match? Leaving counts as a loss' and confirming takes away a finished, winning result. Fix: in forfeit, filter on players.done != true (or treat it as a plain exit), and on the wait-finish screen make duel-exit call back() instead of opening the sheet."}
     ]
   },
   "frontend_issues": {
     "ui_bugs": [
-      {"component": "BattleHero Mystery silhouette", "issue": "Still no visible silhouette. tintColor=custom_gameMuted (#94A3C7) is applied (feFlood #94A3C7), but av_thunder.webp has no transparent pixels, so the tint turns the whole circle into a flat grey-lavender disc with a red '?'. There is no hero outline. Fix: use an avatar asset with a transparent background, or show the untinted av_thunder at about 0.2-0.3 opacity / dark overlay, or use a grey 'account' icon. Reference: src/components/BattleHero.tsx:28", "testID": "rf-battle-hero", "priority": "LOW"}
+      {"component": "ScoreStrip on duel-wait-finish", "issue": "On the waiting screen the chips shrink to fit their content, so 'You 0 · 30/30' is cut to '0 · 30/…' at 390 px (see waiting_finish_*_390.jpg). During the match the chips stretch and it looks fine.", "testID": "duel-score-you", "priority": "LOW"}
     ],
-    "integration_issues": [
-      {"flow": "PLAY result with fewer than 10 answered", "issue": "The UI says 'You won!' / 'Victory! Champion's prize' and the hub record adds a W, but there is no win bonus and profile.wins is unchanged (see backend minor #2).", "affected_testIDs": ["duel-outcome", "duel-reward", "rf-duel-record"]}
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Match room", "issues": ["The caption says 'up to 5 players' while the status says '1/3 joined' (seats 3). Use the seats count in the caption."]},
+      {"screen": "Duel (opponent left, light)", "issues": ["The gold 'X left. Finish your cards…' text on a pale card is a bit low in contrast."]}
     ],
-    "design_issues": [],
     "react_native_issues": []
   },
-  "test_report_links": ["/app/backend/tests/test_rf_iter23_anti_farming.py", "/app/test_reports/pytest/iter23.xml"],
+  "test_report_links": ["/app/backend/tests/test_phase15.py", "/app/backend/tests/test_phase15_public.py", "/app/backend/tests/check_phase15_friends.py", "/app/backend/tests/check_phase15_done_forfeit.py", "/app/test_reports/pytest/phase15_iter23.xml"],
   "action_items": [
-    "BattleHero.tsx:28: av_thunder.webp is opaque, so tintColor fills the whole circle. Use a transparent-bg silhouette asset, or show the untinted image at low opacity, or a grey account icon.",
-    "Make the outcome match the reward when fewer than 10 are answered vs the seated opponent: winner() / GET /duels won flag / result-screen copy should not say 'You won!' and the record should not add a W when award() denies the win.",
-    "Optional: gate the win bonus on correct answers (or accuracy) rather than answered, since 1 correct + 9 wrong still farms +52 coins."
+    "Do not let a player forfeit after they have finished (backend forfeit filter + duel-exit on duel-wait-finish goes back).",
+    "Optional: let the ScoreStrip chips stretch on the wait-finish screen; room caption should use seats; check the opponent-left banner contrast in light mode."
   ],
   "critical_code_review_comments": [
-    "The anti-farming rule also applies to human-vs-human duels (fewer than 10 answered = no win bonus). That's probably fine, but it's a product decision.",
-    "duels.py:195 docstring still says 'AI Rival: clearly labelled'."
+    "room.tsx: gating on ready && deps [id, ready, who.token] works on a cold open. If a guest id loads before the token, a first 401 may flash room-error until the token arrives and the error clears. Not seen in testing.",
+    "duel.tsx: duel-exit now calls back() when me.forfeit is set. The same rule should cover me.done (see the forfeit issue)."
   ],
-  "updated_files": ["/app/backend/tests/test_rf_iter23_anti_farming.py (new)"],
-  "success_rate": {"backend": "100% (43/43)", "frontend": "Silhouette still not visible (1 of 1 UI item failed)"},
-  "seed_data_creation": "None. TEST- users are created and cleaned up by the tests. Pilot user 9000000001 was only used to view /rapid (no duels played).",
-  "retest_needed": true,
+  "updated_files": ["/app/backend/tests/check_phase15_friends.py (new, read-only check)", "/app/backend/tests/check_phase15_done_forfeit.py (new probe)", "/app/tests/ui_phase15_human_shots.py (placeholder note)"],
+  "success_rate": {"backend": "100% (15/15) + 1 new medium issue found by a probe", "frontend": "100% of the fixes retested; 20/20 screenshots taken"},
+  "seed_data_creation": "Finished duels between test-4/test-5 and test-5/test-6, plus practice-rival matches for test-6. Code duels and Quick Match searches were stopped or cancelled. Three rooms were made by test-4 and cancelled. Nothing was deleted, and no friend or block links were changed.",
+  "retest_needed": false,
   "should_main_agent_self_test": true,
-  "context_for_next_testing_agent": "Duel answer body: {index, choice:int, outcome:'answer'|'skipped', ms}. A wrong choice is (answer+1)%len(options). Run the backend suites in the foreground with -n 6 (~150 s). Background nohup runs get killed. Login: /entry, click entry-phone-input + keyboard.type, then press Enter.",
-  "rca_of_issue": "Silhouette: av_thunder.webp is a 320x320 fully opaque image. expo-image tintColor recolours every non-transparent pixel, so the result is a solid #94A3C7 square clipped to the circle."
+  "context_for_next_testing_agent": "Set localStorage witcards.exam='\"JEE\"' (plus wc_session_token and witcards.rf.picks.JEE) so a fresh context skips the exam chooser. Human pairing: open the Quick Match URL in context A, wait for duel-finding, then open it in context B within ~3 s. Capture the duel id from the POST /api/rf/duels response. A reward panel only shows when the player answered at least one card (send outcome:'answer' with a choice).",
+  "rca_of_issue": "Forfeit after done: forfeit() runs find_one_and_update on {status:'ready', players.uid} and sets done+forfeit without checking players.done, and winner() ranks forfeit players last. Front end: the duel-exit onPress opens the sheet for any state except finished/error/expired/cancelled/forfeit, which includes me.done."
 }

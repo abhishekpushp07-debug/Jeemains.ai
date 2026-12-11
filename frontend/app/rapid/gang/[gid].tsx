@@ -1,18 +1,18 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, TextInput, View } from "react-native";
+import { ActivityIndicator, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
-import { RF_BASE, rf } from "@/src/api/client";
-import { useAuth } from "@/src/auth";
-import { invalidate, useCached } from "@/src/useCached";
-import { T } from "@/src/components/ui";
-import { arena } from "@/src/theme";
-import { Emblem } from "@/src/rapid/Art";
-import { GoldTitle, Panel, RaisedButton, SectionTitle, arenaInput } from "@/src/rapid/arena";
-import { InnerScreen, Note, PersonRow } from "@/src/rapid/parts";
-import { ErrorBox, Sheet, withRapid } from "@/src/rapid/ui";
-import { scopeLabel, useScope } from "@/src/rapid/scope";
-import { go, sendChallenge, sendWhatsApp, seenText, shortSubject, useFriends } from "@/src/rapid/social";
-import { useSearchTrack } from "@/src/searchTrack";
+import { RF_BASE, rf } from "@/src/jl/api/client";
+import { useAuth } from "@/src/jl/auth";
+import { invalidate, useCached } from "@/src/jl/useCached";
+import { T } from "@/src/jl/components/ui";
+import { arena } from "@/src/jl/theme";
+import { Emblem } from "@/src/jl/rapid/Art";
+import { GoldTitle, Panel, RaisedButton, SectionTitle, arenaInput } from "@/src/jl/rapid/arena";
+import { InnerScreen, Note, PersonRow } from "@/src/jl/rapid/parts";
+import { ErrorBox, Sheet, withRapid } from "@/src/jl/rapid/ui";
+import { scopeLabel, useScope } from "@/src/jl/rapid/scope";
+import { go, sendChallenge, sendWhatsApp, seenText, shortSubject, useFriends } from "@/src/jl/rapid/social";
+import { useSearchTrack } from "@/src/jl/searchTrack";
 
 type Rival = { id: string; name: string; emblem: string; kind: string; members: number; wins: number; losses: number; ties: number };
 
@@ -57,6 +57,7 @@ const day = (iso?: string) => (iso ? new Date(iso).toLocaleDateString("en-IN", {
 
 /** A gang's own screen: who is in it, one button to challenge everybody, its last matches, and the leader's controls. */
 function Gang() {
+  const narrow = useWindowDimensions().width < 360;
   const { gid } = useLocalSearchParams<{ gid: string }>();
   const router = useRouter(), uid = useAuth().user?.id || "";
   const q = useCached<any>(uid && gid ? `u.${uid}.rfgang.${gid}` : null, () => rf(`/gangs/${gid}`, uid), false);
@@ -94,10 +95,11 @@ function Gang() {
         </View>
         <T testID="gang-code" w="bold" size={11} color={arena.aqua}>Gang code {g.id} · rivals use it to find you</T>
       </Panel>
-      <View style={styles.row}>
-        <RaisedButton testID="gang-war" icon="gang" label="GANG WAR" sub="vs another gang" height={56} onPress={() => setSheet("war")} style={styles.flex} />
+      {/* A small phone stacks these two, so their lines stay whole (Q-175). */}
+      <View style={[styles.row, narrow && styles.stack]}>
+        <RaisedButton testID="gang-war" icon="gang" label="GANG WAR" sub="vs another gang" height={56} onPress={() => setSheet("war")} style={narrow ? undefined : styles.flex} />
         <RaisedButton testID="gang-invite-link" tone="wine" glyph="whatsapp" label="Invite link" sub={g.kind === "batch" ? "anyone can join" : "for friends of members"} height={56}
-          onPress={() => sendWhatsApp(`Join ${g.name} on JEELIVE.AI Rapid Fire and battle other gangs with us!\n${RF_BASE}/g/${g.id}/${g.invite_code}`)} style={styles.flex} />
+          onPress={() => sendWhatsApp(`Join ${g.name} on Wit Cards Rapid Fire and battle other gangs with us!\n${RF_BASE}/g/${g.id}/${g.invite_code}`)} style={narrow ? undefined : styles.flex} />
       </View>
       <View style={styles.row}>
         <RaisedButton testID="gang-add-friends" label="Add friends" icon="friends" disabled={g.members.length >= g.max} onPress={() => { setNote(""); setSheet("add"); }} style={styles.flex} />
@@ -144,6 +146,7 @@ function Gang() {
 }
 
 const styles = StyleSheet.create({
+  stack: { flexDirection: "column", alignItems: "stretch" },
   flex: { flex: 1, minWidth: 0 }, row: { flexDirection: "row", gap: 10 }, small: { width: 92 },
   card: { alignItems: "center", gap: 4, padding: 18 },
   record: { flexDirection: "row", gap: 8, marginTop: 6 }, stat: { width: 76, alignItems: "center", paddingVertical: 6, borderRadius: 14, backgroundColor: arena.panelEdge, borderWidth: 1, borderColor: arena.rim },

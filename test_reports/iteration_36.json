@@ -1,8 +1,11 @@
 {
-  "summary": "Iteration36 complete with main follow-up: original4 artworks restored/verified, JEELIVE global theme preserved, read-only canonical30paper/2250question and old-record checks passed FIRST, then exactlyONE previously approved fresh pilot completed through real UI. Autosave/independent session/same-ID Continue/result/source-solution hashes pass; old result and active answers unchanged.",
+  "summary": "Retest of the 9 fixes from iteration_35, plus regression. Backend: test_phase21, test_phase21_t1_extra, test_phase20 and test_phase16 pass (27/27), and test_phase20_t1_public plus the new tests/test_phase21_t1_fixes.py pass 29 of 30. Verified: the frozen podium survives a block or unfriend after the first read; a friend added after the week ends does not count (2-player league stays at prize 0, claim returns 409); a Gang War forfeiter on the winning team gets 0 wins (the teammate gets 1); real viewers never see test players on Gang War; ranks stay contiguous after a block (XP board and Gang War); an account with an unnamed profile shows its account name in the league; /api/rf/cups/t21shotA, t21shot0 and t21shot1 return 200. One failure: unfriending the winner AFTER the week ends but BEFORE your first read of the league still moves you up (rank 2/100 coins becomes rank 1/150 coins). Frontend (390x844): the crown share 'Message only' opens https://api.whatsapp.com/send?text=%F0%9F%91%91... (👑 intact, no U+FFFD). The Friend Code WhatsApp button opens api.whatsapp.com/send?text=. Rows read '1 win' and '0 wins'. The Champions Wall small Cheer button is 72x46. A 0-XP solo row shows '#1', not a medal. The Trophy Room chips, Store and Home load.",
   "backend_issues": {
     "critical": [],
-    "minor": []
+    "minor": [
+      {"endpoint": "GET /api/rf/league/friends, POST /api/rf/league/friends/claim", "issue": "Fix 2 only half works. final_of() freezes the result lazily, on the player's FIRST read, using the CURRENT rf_friends and rf_blocks. Unfriending or blocking deletes the rf_friends rows. So if a player unfriends or blocks the winner after Sunday 23:59 but before opening the league, the winner is dropped from the snapshot and the player moves up. Reproduced: rank 2 with prize 100 became rank 1 with prize 150 and can_claim true. The dropped winner's own league can also shrink below 3 scorers and lose their prize. Reproduce with test_phase21_t1_fixes.py::test_unfriend_winner_before_first_read. Fix: keep removed friendships (soft-delete with removed_ts, or a tombstone) and count links where ts < week_start and (no removed_ts or removed_ts >= week_start). Apply blocks only when block ts < week_start. Or freeze every circle when the week turns."},
+      {"endpoint": "tests/shots_phase21.py", "issue": "The script sets rf_friends ts = now, so with Fix 2 none of the 4 screenshot friends count for last week. Aarav's 'last' shows only himself with prize 0, so the screenshot data no longer shows the last-week podium or COLLECT. Set the friendship ts to before last week's start."}
+    ]
   },
   "frontend_issues": {
     "ui_bugs": [],
@@ -10,45 +13,22 @@
     "design_issues": [],
     "react_native_issues": []
   },
-  "test_report_links": [
-    "/app/backend/tests/test_iter36_canonical_readonly_and_safe_optin.py",
-    "/app/backend/tests/test_iter36_brand_assets_parity.py",
-    "/app/backend/tests/test_iter36_existing_records_readonly.py",
-    "/app/test_reports/pytest/iter36_t1_full.xml",
-    "/app/test_reports/pytest/iter36_brand_assets.xml",
-    "/app/test_reports/pytest/iter36_existing_records.xml",
-    "/app/test_reports/artifacts_iter36/t1_ui_flow/home_cards_375.jpeg",
-    "/app/test_reports/artifacts_iter36/t1_ui_flow/home_reduced_motion_375.jpeg"
-  ],
+  "test_report_links": ["/app/backend/tests/test_phase21_t1_fixes.py", "/app/test_reports/pytest/phase21_retest.xml", "/app/test_reports/pytest/phase21_t1_fixes.xml"],
   "action_items": [
-    "User visual review of restored target/diamond/rocket/crown artwork.",
-    "Physical Android/iOS QA remains separate; PIN support/cutover remains intentionally pending."
+    "Friends League freeze: make the last-week snapshot independent of later unfriends and blocks, even when the player first opens the league after the change. Keep friendship history (soft-delete) or snapshot every circle at the week turn. Then make test_phase21_t1_fixes.py::test_unfriend_winner_before_first_read pass.",
+    "shots_phase21.py: set the rf_friends ts to before last week's start, so the screenshot accounts show a paying last-week podium again."
   ],
   "critical_code_review_comments": [
-    "RESOLVED new branding configuration warning: service endpoint is now explicit BRANDING_STORAGE_URL in backend environment, no hardcoded host fallback in module. Missing configuration gives503 for publicbranding only; does not block academics/RF. Restarted backend and all5brand hash checks passed.",
-    "PRE-EXISTING/OUTSIDE THIS VISUAL TASK: wildcard credentialed CORS configuration should be addressed in coordinated auth hardening, not silently altered in this artwork fix.",
-    "PRE-EXISTING/EXPLICITLY OUT OF SCOPE: RF header-trust identity backlog. User repeatedly requiresRF untouched; no RF authentication/data changes performed here."
+    "final_of(): the frozen items can contain a player you blocked later (rows[:3] is stored). The board itself is fine, but the last-week podium can still show a blocked player's name and avatar. Consider filtering hidden_for() when reading the frozen items.",
+    "QA clock 'monday' freezes the real current week (e.g. 2026-W50) under rf_league_final. When the real Monday arrives, the stale doc made mid-week is reused for those test users (preview only; it affects t21 guests and the shots accounts).",
+    "circle(): a friend with no rf_profiles doc is left out of the league entirely, not shown with a name. This is fine because they have 0 XP, but note it.",
+    "xp_board 'you' rank outside the top 100 still counts hidden (blocked) players. This is minor."
   ],
-  "updated_files": [
-    "/app/backend/tests/test_iter36_brand_assets_parity.py",
-    "/app/backend/tests/test_iter36_existing_records_readonly.py",
-    "/app/test_reports/iteration_36.json"
-  ],
-  "success_rate": {
-    "backend": "Initial11/12 passed (opt-in partialwrite test skipped); main final5/5branding env tests passed. Main real UI approved fresh-pilot scenario completed instead of running partial opt-in script.",
-    "frontend": "Passed original4artwork/source checks, all destinations,30PYQs,390/320main+375agent, reduced motion and banner-only shine. Main ONE new pilot: Start/sourcecrop/autosave acknowledged/independent canonical session confirms answer/pre-submit solutionlock/same-ID Continue/submit/results/solutionzoom/hashes/old-record preservation."
-  },
-  "seed_data_creation": "No seeds. Main created exactlyONE new canonical pilot attempt with prior explicit user approval; minimal record in memory/test_credentials.md. No newRF sessions, accounts, migrations or resets.",
-  "retest_needed": false,
-  "should_main_agent_self_test": false,
-  "context_for_next_testing_agent": "Read-only parity and artwork checks are stable. Existing canonical IDs verified: completed a1a9bc7f-1d51-48f1-aef5-cbc4d4388e78 and active 185b73e3-b7a7-438d-92e1-e39dc1d7a2f2 via GET-only routes. Avoid opening old active attempt in player. Keep sequential auth usage to avoid 429.",
-  "rca_of_issue": "Actual visual regression: applying website ZIP symbols was wrongly interpreted as permission to replace user's original artwork. Restored exact JPGs and documented immutable artwork preference. Harness issues: read nestedimg, not expo-image wrapper src; nonexistent evidence filename was test-context typo (real owner evidence/canonical-pyq.json exists, matched30 IDs/2250 counts). First main fresh-pilot browser launch transient SIGSEGV BEFORE any app action; troubleshooter confirmed recovery, retry completed successfully.",
-  "main_followup": {
-    "fresh_pilot_status": "completed, one new attempt only",
-    "old_records_unchanged": true,
-    "canonical_question_solution_hash_match": true,
-    "native_device_qa": "not performed; these are Expo browser checks",
-    "pin_cutover": "not performed",
-    "rf_changes": "none"
-  }
+  "updated_files": ["/app/backend/tests/test_phase21_t1_fixes.py (new)"],
+  "success_rate": {"backend": "97% (56/57; 1 failing edge case for Fix 2)", "frontend": "100% of retested items"},
+  "seed_data_creation": "Re-ran tests/shots_phase21.py (4 new is_test accounts, token in /tmp/t21_token). pytest made throwaway t21… guests, one is_test account 'TEST NoProf Rohan' (600000xxxx, PIN 4826) and one throwaway rf_duels doc (t21t1war…, deleted by id). Blocks made by the tests were removed by id. Signed in as Test Solo 6000000700. QA clock confirmed off.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Web login: localStorage wc_session_token=JSON token. Arena: /quiz, then close daily-popup-exit. Tabs are arena-tab-{home,trophy,arena,gang,store}; chips are ranks-{india,friends,wars}. The Friend Code share needs about 3 s for the code to load before you tap friend-code-share. To capture a WhatsApp URL, use context.expect_page, or stub window.open after load. Always run qa_clock off.",
+  "rca_of_issue": "Fix 2 edge case: rf_league_final is written on the first GET after the week turns, from circle(uid, before=week_start), which reads the live rf_friends and rf_blocks. Unfriend and block hard-delete rf_friends rows (social.py:168, :191), so the snapshot taken after such a change no longer has the winner. Reproduce: 4 friends with XP 900/300/200/100, run qa_clock monday, delete the 900 player's friendship, then GET /league/friends as the 300 player. The result is rank 1 and prize 150 (expected rank 2 and prize 100)."
 }

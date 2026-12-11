@@ -1,0 +1,32 @@
+# Phase 23 journeys
+
+- **JRN-260**
+  - steps: Open `phase23/parity.md`.
+  - expected: Every JEELIVE Rapid Fire screen, section, button, sheet and state is listed with status "same", "differs → pocket A/B/C" or "missing → pocket A/B/C"; nothing missing is left without a pocket.
+- **JRN-261**
+  - steps: With the app in light theme, tap Home's Phoenix "Quiz" key; repeat with the app in dark theme.
+  - expected: The arena opens in JEELIVE's Blood Red Arena look both times (deep red stage, gold title, glitter-bordered panels, Figtree font), the same in both app themes, within about 0.6 s.
+- **JRN-262**
+  - steps: Look at the top of the arena Home.
+  - expected: JEELIVE's top strip: avatar with level badge, name, XP bar, settings button, red gem count and coins pill. Settings opens the sound settings; the gem count opens Diamond Vault; the coins pill opens the Store.
+- **JRN-263**
+  - steps: Look at and tap the arena bar items.
+  - expected: Illustrated HOME, TROPHY, raised winged diamond ARENA, GANG, STORE exactly like JEELIVE; the selected icon jumps / turns; HOME returns to the Wit Cards Home.
+- **JRN-264**
+  - steps: Scroll the arena Home from top to bottom as a JEE student; compare with `look_rapid_390.jpg` and `rapid_home_390.jpeg`.
+  - expected: In order: hero "RAPID FIRE" / "PEN DOWN FIGHT" with the winged diamond between "Quests" and "Revision cards" stickers; "Quick Play"; Play Friends · "PHY CHEM MATHS" tile · Solo Sprint; All India card with "Change style"; Weak Topic Sprint strip; Cup Night banner; Champions Wall (when there are champions); Knockout Cup tile; Live strip (when friends play); Badla strip (when a rematch waits); "Your gang & friends"; Diamond Vault gem strip and practice note. It looks the same as JEELIVE's pictures, except "Wit Cards" wording.
+- **JRN-265**
+  - steps: Switch the exam to NEET and open the arena.
+  - expected: The same lobby, with a "PHY CHEM BIO" picture tile in the same art style, and NEET scopes in Quick Play.
+- **JRN-266**
+  - steps: Tap "Quests", then "Revision cards", then "Quick Play".
+  - expected: Quests opens the daily quests and Diamond Rush; Revision cards opens the revision sheet with "{N} cards to recover · {M} chapters"; Quick Play opens the chapter / subject picker in JEELIVE's look and starts a Quick Match after choosing.
+- **JRN-267**
+  - steps: Tap every other lobby section (Play Friends, Solo Sprint, All India card, Change style, Weak strip, Cup Night, Champions Wall Cheer, Knockout Cup, Live card, Badla, a friend face, gem strip).
+  - expected: Each goes where JEELIVE goes and the feature works (Phases 13–21 rules); nothing is a dead end.
+- **JRN-268**
+  - steps: Look at all avatars on the arena Home and in the people strip.
+  - expected: JEELIVE's avatar art, except originals in the same style replacing any copied character (no "Kung-Fu Panda").
+- **JRN-269**
+  - steps: View the arena Home, top strip, arena bar and the three sheets at 390×844 and 340×720; scroll with CPU slowed 4×.
+  - expected: Nothing cut or overlapping; scrolling smooth. Light regression: Home, Rank, subject decks, Me, a Solo Sprint, a Quick Match, Battles still work; all earlier backend tests pass.

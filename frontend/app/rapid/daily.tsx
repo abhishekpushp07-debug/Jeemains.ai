@@ -1,19 +1,23 @@
+// Today's All India round (Phase 24): the reference app's own screen — the 45 cards, the 20 s ring, the resume, the
+// result with the board, Misfires and the share card — on Wit Cards' /daily rules (one try a day, same cards for all).
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { BackHandler, ScrollView, StyleSheet, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { FadeIn, ZoomIn, useReducedMotion } from "react-native-reanimated";
-import { CardClock } from "@/src/rapid/CardClock";
-import { useAuth } from "@/src/auth";
-import { rf } from "@/src/api/client";
-import { Button, ErrorBox, Icon, Press, Sheet, Skeleton, T, buzz, tap, withRapid } from "@/src/rapid/ui";
-import { RapidText } from "@/src/rapid/RapidText";
-import { playSfx } from "@/src/sfx";
-import { ArenaBg, GoldTitle } from "@/src/rapid/arena";
-import { DailyResultView } from "@/src/rapid/DailyParts";
-import { DAILY_CARDS, DailyResult } from "@/src/rapid/daily";
-import { track } from "@/src/jlTracker";
-import { rapidColors as colors, radius, space, rapidSubjectColor as subjectColor } from "@/src/theme";
+import { CardClock } from "@/src/jl/rapid/CardClock";
+import { useAuth } from "@/src/jl/auth";
+import { rf } from "@/src/jl/api/client";
+import { Button, ErrorBox, Icon, Press, Sheet, Skeleton, T, buzz, tap } from "@/src/jl/rapid/ui";
+import { EXAM } from "@/src/jl/exam";
+import { ScreenMotion } from "@/src/jl/motion";
+import { PaletteContext , rapidColors as colors, radius, space, rapidSubjectColor as subjectColor } from "@/src/jl/theme";
+import { RapidText } from "@/src/jl/rapid/RapidText";
+import { playSfx } from "@/src/jl/sfx";
+import { ArenaBg, GoldTitle } from "@/src/jl/rapid/arena";
+import { DailyResultView } from "@/src/jl/rapid/DailyParts";
+import { DAILY_CARDS, DailyResult } from "@/src/jl/rapid/daily";
+import { track } from "@/src/jl/jlTracker";
 
 // All India Rapid: the server deals one card at a time and keeps the clock (the phone never holds the answer key).
 type PCard = { i: number; subject: string; chapter: string; prompt: string; options: string[] };
@@ -71,14 +75,14 @@ function DailyRound() {
     if (!uid) return;
     let alive = true;
     setError("");
-    rf<Reply>("/daily/start", uid, { method: "POST", body: { exam: "JEE" } }).then((r) => { if (alive) { handle(r, true); track("rapid_fire_started", { mode: "daily" }); } }).catch((e) => { if (alive) setError(e.message); });
+    rf<Reply>("/daily/start", uid, { method: "POST", body: { exam: EXAM() } }).then((r) => { if (alive) { handle(r, true); track("rapid_fire_started", { mode: "daily" }); } }).catch((e) => { if (alive) setError(e.message); });
     return () => { alive = false; };
   }, [uid, n, handle]);
 
   const send = useCallback(async (body: { i: number; choice: number | null; skip: boolean }) => {
     retry.current = body;
     try {
-      const r = await rf<Reply>("/daily/answer", uid, { method: "POST", body: { exam: "JEE", ...body } });
+      const r = await rf<Reply>("/daily/answer", uid, { method: "POST", body: { exam: EXAM(), ...body } });
       retry.current = null; setError("");
       handle(r, r.answer === undefined);
     } catch (e: any) { setError(e.message + " Your answer is safe — tap Retry."); }
@@ -100,10 +104,10 @@ function DailyRound() {
 
   const finish = async () => {
     setExit(false);
-    try { const r = await rf<Reply>("/daily/finish", uid, { method: "POST", body: { exam: "JEE" } }); if (r.status === "done") { setFresh(true); setResult(r.result); } }
+    try { const r = await rf<Reply>("/daily/finish", uid, { method: "POST", body: { exam: EXAM() } }); if (r.status === "done") { setFresh(true); setResult(r.result); } }
     catch (e: any) { setError(e.message); }
   };
-  const back = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/rapid"));
+  const back = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/quiz"));
   const tint = subjectColor(card?.subject);
   const locked = choice !== null;
 
@@ -197,4 +201,6 @@ const styles = StyleSheet.create({
   hint: { textAlign: "center", paddingBottom: space.sm },
 });
 
-export default withRapid(DailyRound, { banner: false });
+export default function DailyRoute() {
+  return <ScreenMotion><PaletteContext.Provider value={colors}><DailyRound /></PaletteContext.Provider></ScreenMotion>;
+}

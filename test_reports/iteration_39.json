@@ -1,64 +1,52 @@
 {
-  "summary": "Iteration39 implementation and isolated verification complete: final17/17 unit/contract checks PASS (initial15 plus mainfollow-up actualnavigationhook, fiveunevensubjects,44pxgridfit, lockedbonus/embargo/versiongates). Publicmobilebundle smokePASS. Real authenticatedpaperlatency/E2E is NOTverified; updatedworkingPIN stillneeded, oldpairnotretried.",
+  "summary": "Phase 24 pocket B (Rapid Fire play screens in the reference look). Backend: test_phase23 + test_phase23_public_api + test_phase3 run on their own: 26/27 passed. The 1 failure is a false positive in the test: test_no_plain_secrets_anywhere matched the PIN '8642' inside a duel UUID in backend.out.log ('/api/rf/duels/955cf429-fd76-4950-8642-...'). Frontend (390x844 and 340x720, light and dark): REQ-600 PASS. The Badla strip's BADLA LO opens rf-badla-sheet with all chapters listed, and SEND BADLA creates /rapid/room. REQ-610 PASS: when the session was signed out mid-sprint, /complete and GET returned 404, then /sessions/offline returned 200 and the summary was shown, with no 'Session not found'. Solo Sprint PASS: card, clock, progress, lock on answer, feedback and explanation, Next, Skip, swipe, timeout, the exit sheet (finish/discard/stay), the summary with reward panel and counts, review missed, repeat missed (3-card round) and start another/done. The guest celebration order was verified: cheer -> level-up-overlay -> 'Save your progress'. Also PASS: Weak Topic Sprint (13 cards), revision replay (mode=revision), Practice rival (rf-rival-bar ScoreStrip; leaving POSTs forfeit:true and the sheet says it counts as a loss), and Quick Match (duel-finding Radar -> practice rival in ~7 s -> entry show -> countdown -> duel-card/options/skip -> MatchResult with Play again; leave sheet stay/confirm). Play Friends: challenge-screen -> friend -> challenge-send -> /rapid/room (reference look; cancel works). The code duel shows duel-code-wait/code/copy ('Copied')/share (opens api.whatsapp.com/send?text=...code...)/start-now (practice rival steps in). Guest Play Friends shows the students-only door (rf-guest-friends-sheet). The challenge banner showed for test-2 (accept/decline) and Accept started the 1v1. Watch screen renders for a live duel. All India daily: resume after reload (card 4 of 45), result with board, Misfires tab, share sheet. No JEELIVE text in UI or source strings. The arena is identical in light and dark (card bg rgb(35,7,13) in both). CRITICAL BUG: MatchResult computes `won = d.winner === d.you`, but /api/rf/duels/{id} returns winner:'you' and you_won:true with no `you` field. So every duel win shows 'GOOD FIGHT' with flame art (verified at 7-0), and the winner of a friend 1v1 is offered BADLA LO.",
   "backend_issues": {
     "critical": [],
-    "minor": []
+    "minor": [
+      {"endpoint": "tests/test_phase3.py::test_no_plain_secrets_anywhere", "issue": "False positive: the regex (?<![0-9A-Za-z])8642(?![0-9A-Za-z]) matches the UUID segment '-8642-' in a /api/rf/duels/<uuid>/bot log line. It will keep failing until the backend logs rotate. Fix the test so a UUID segment is not counted, e.g. also exclude '-' around the match or strip UUIDs from the logs before searching."},
+      {"endpoint": "CORS", "issue": "Access-Control-Allow-Origin: * (no credentials). Acceptable because auth uses Bearer tokens, not cookies; the httpOnly cookie checks do not apply."}
+    ]
   },
   "frontend_issues": {
-    "ui_bugs": [],
-    "integration_issues": [
-      {
-        "flow": "Authenticated attempt/result E2E (real player timing, subject payload with live account)",
-        "issue": "NOT verified in this run due credentials policy block (do not retry previously rejected pair).",
-        "affected_testIDs": [
-          "entry-screen",
-          "set-start-button",
-          "player-screen",
-          "result-screen"
-        ]
-      },
-      {
-        "flow": "Localhost web preview session check",
-        "issue": "localhost:3000 hit CORS credential error against preview host; public preview URL worked.",
-        "affected_testIDs": [
-          "entry-screen"
-        ]
-      }
+    "ui_bugs": [
+      {"component": "src/jl/rapid/MatchResult.tsx line 33", "issue": "`won = d.winner === d.you`: the API has no `you` field, and for the viewer it returns winner:'you' and you_won:true. So `won` is always false: the winner sees 'GOOD FIGHT' with flame art (not VICTORY with the Phoenix), the winner's reward title is wrong, and `badla = callBack && !group && !won && !tie` gives a friend-duel WINNER the 'BADLA LO' button. Fix: `won = d.you_won ?? (d.winner === 'you')`.", "testID": "duel-outcome, duel-rematch", "priority": "CRITICAL"},
+      {"component": "src/rapid/Celebrate.tsx -> src/jl/rapid/CheerSquad.tsx", "issue": "Celebrate passes crown={{won: forced ? 1 : 0}}, so after a normal Solo Sprint cheer-line reads 'The Rookie Squad is dancing for You! A Knockout Cup champion.' The player won no cup. Celebrate's `title` prop ('What a run!'/'VICTORY') is also never passed to the show.", "testID": "cheer-line", "priority": "HIGH"},
+      {"component": "app/rapid/room.tsx line 129", "issue": "The hard-coded copy 'Starts on START, when all 5 seats fill…' is shown in a 3-seat room (header says 1/3 JOINED). Use room.seats.", "testID": "room-countdown", "priority": "LOW"},
+      {"component": "duel code copy", "issue": "The challenge screen says 'Whoever enters it in Rapid Fire plays you 1 v 1', but the code-wait screen says 'Valid for 30 minutes · friends only'. The two texts contradict each other.", "testID": "challenge-share-link / duel-code-wait", "priority": "LOW"}
     ],
-    "design_issues": [],
+    "integration_issues": [
+      {"flow": "Duel win celebration", "issue": "app/rapid/duel.tsx and app/rapid/daily.tsx mount no CheerSquad or LevelUpOverlay. The review asks for the cheer squad 'after a great run / win'. Duels never had it (git history) and the daily shows BattleVictory, so confirm whether this is intended.", "affected_testIDs": ["cheer-close", "level-up-overlay"]},
+      {"flow": "Challenge/Share duel code with no scope", "issue": "With no picks, tapping SEND CHALLENGE or SHARE DUEL CODE opens the scope sheet. After SAVE the user must tap the button again, because the action does not continue. This is a minor UX issue.", "affected_testIDs": ["challenge-send", "challenge-share-link"]}
+    ],
+    "design_issues": [
+      {"screen": "Solo summary + guest save prompt", "issues": ["The 'Save your progress' card is see-through on web. Summary text below it ('New badge · Sharpshooter', gem row, 'JEE · Solo Sprint') shows through and overlaps the prompt's text."]},
+      {"screen": "All India daily card header", "issues": ["The kicker 'ALL INDIA RAPID · Physics · Moving Ch…' is cut short with an ellipsis at 390 and 340. The sprint and duel headers wrap to 2 lines, so this one should too."]},
+      {"screen": "Duel result at 340", "issues": ["The rival row subtitle 'Level 10 · 0 wins · View profile' is cut short."]},
+      {"screen": "Summary header", "issues": ["The header says 'Session complete' and the reward panel says 'Sprint complete': two similar titles."]}
+    ],
     "react_native_issues": []
   },
-  "test_report_links": [
-    "/app/frontend/tests/iter39_frontend_isolated_tests.cjs",
-    "/app/test_reports/artifacts_iter39/ui_smoke/entry_mobile_375.jpeg",
-    "/app/test_reports/artifacts_iter39/ui_public_smoke_retry/public_entry_copy_375.jpeg"
-  ],
+  "test_report_links": ["/app/test_reports/pytest/pytest_phase24.xml", "/app/backend/tests/p24_badla_seed.py", "/app/backend/tests/p24_live_duel.py"],
   "action_items": [
-    "Provide updated working secure PIN credentials to run real authenticated mobile E2E (no old-credential retries).",
-    "Review localhost CORS behavior if local web preview with credentials is expected; public preview path currently works.",
-    "Changediteration39files pass strictprojectESLint andTypeScript. Project-wide pre-existing debt inuntouchedfiles remains separate; do notchangeRF forlintcleanup."
+    "CRITICAL: fix `won` in src/jl/rapid/MatchResult.tsx to use d.you_won (or d.winner === 'you'). Then re-check that the winner sees VICTORY with the Phoenix and that BADLA LO shows only for the loser.",
+    "Fix the CheerSquad copy: no 'A Knockout Cup champion.' unless the player has a crown. Pass Celebrate's title ('What a run!'/'VICTORY') through to the show.",
+    "Room copy: use room.seats instead of the hard-coded '5 seats'.",
+    "Make the code-duel texts agree ('friends only' vs 'whoever enters it').",
+    "Let the All India card kicker wrap to 2 lines, as the sprint and duel headers do. Fix the cut row subtitle on the duel result at 340.",
+    "Make the guest save prompt card opaque, or put a dim backdrop behind it, so summary text does not show through.",
+    "Fix the false positive in test_phase3::test_no_plain_secrets_anywhere (UUID segment in logs).",
+    "Decide whether a duel win should show the cheer squad and level-up overlay as well."
   ],
   "critical_code_review_comments": [
-    "PrivateAssetQueue behavior validated: dedup, reserved focus slot, bounded parallelism, group cancelation, pause/clear abort, memory eviction with pinning, and retry cooldown handling.",
-    "429 handling currently enforces anti-hammer cooldown floor (>=30s) even when smaller retryAfterMs is provided; safe but confirm product expectation.",
-    "ReadyToStart/checkReadiness contract correctly performs storage write/read/delete plus canonical preflight only; no pre-start image readiness claim."
+    "MatchResult.tsx was ported with the reference data shape (d.you), not our API shape (winner:'you', you_won). Check the other ported screens for the same kind of mismatch, e.g. watch.tsx and room.tsx winner fields.",
+    "session.tsx: setTimeout(() => setStage('cheer'), 600) has no cleanup if the screen unmounts.",
+    "REQ-610: after a sign-out mid-sprint, the round went up through /sessions/offline under the guest id, so the rewards went to a guest profile, not the account. This is acceptable, but note it."
   ],
-  "updated_files": [
-    "/app/frontend/tests/iter39_frontend_isolated_tests.cjs",
-    "/app/test_reports/iteration_39.json"
-  ],
-  "success_rate": {
-    "backend": "N/A (frontend-only scope)",
-    "frontend": "17/17 isolatedunit/contractchecks PASS; hostedpublicsmokePASS; authenticatedUI/realnetworktimingsPENDING (noaggregatepercentage claimed)"
-  },
-  "seed_data_creation": "None",
+  "updated_files": ["/app/backend/tests/p24_badla_seed.py (new helper)", "/app/backend/tests/p24_live_duel.py (new helper)"],
+  "success_rate": {"backend": "96% (26/27; the 1 failure is a test false positive)", "frontend": "~88% (all flows work; the duel win verdict is wrong; copy and layout issues are minor)"},
+  "seed_data_creation": "2 finished p24test-* 1v1 duels (test-1 lost to test-2) plus friend links, removed by id afterwards. Real room duels test-1 vs test-2 (1f670cd1…) and test-4 vs test-5 (0a8ed196…) and their challenges were deleted by id. Cancelled rooms 8e42395b/50dc5845/02b32e15 were deleted. Kept: test-5 played today's All India (11/45) and is #1 on today's public board. Practice-rival and Quick Match sessions on test-4 and test-6 are normal records.",
   "retest_needed": true,
-  "should_main_agent_self_test": false,
-  "context_for_next_testing_agent": "Run `node /app/frontend/tests/iter39_frontend_isolated_tests.cjs` for deterministic isolated coverage (SIMULATED timings). Do not use old rejected credentials; wait for updated secure PIN then validate real player/subject-navigation/results E2E on public preview URL.",
-  "rca_of_issue": "Code bottlenecks addressed: next-first-crop-only warmup,no in-flightdedup,allbrowserbase64conversion,solutionsondemand. Liveperformanceimprovement notyetmeasured. Tester-localhost CORSwarning is separate existingnon-hostedorigin issue; requiredhostedpreviewentryworks. Noauth/RFbackend/CORSpolicychanges made.",
-  "main_followup": {
-    "commands": ["node tests/iter39_frontend_isolated_tests.cjs", "yarn tsc --noEmit", "project eslint allchangedfiles"],
-    "added_coverage": ["ActualuseSubjectNavigation withisolateduseStatefixtures rememberslastquestion overfiveunevensubjects", "PrevNext rowsdo notsilentlycrosssubjects", "Metadataorder notmutated", "44pxtargetgridfits320/375/390/768widths", "Lockedbonus excluded", "202+embargoedresults cannotpreload", "original/revisedassetkeys distinct"],
-    "limitations": "Noactualauthenticatedmobileplayer/solutionsscreensorbeforeafterlatencymeasurement yet; noforced30secwait; fullpreclockpaperdownload requirescanonicalprepare/activatecontract. NoPINguessing/newaccount/attemptorRFwrites performed."
-  }
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Sign in: POST /api/account/signin, then localStorage wc_session_token=JSON token and witcards.exam='\"JEE\"'. Theme: witcards.look='\"dark\"'/'\"light\"'. Dismiss the daily popup with rf-daily-popup-exit. Session cards in the POST /api/rf/sessions response include 'answer', so intercept it to answer correctly. A real 1v1 friend duel can be made via API with backend/tests/p24_live_duel.py (test-4 beats test-5), then open /rapid/duel?id=<id> as each player. Badla seed: python3 backend/tests/p24_badla_seed.py seed|clean. Lobby Badla card id: rf-badla-<pid>. Room ids: room-cancel, room-remind. Guest Play Friends door: rf-guest-friends-sheet. test-5 has already played All India today (2026-12-11); use test-6 next.",
+  "rca_of_issue": "Duel verdict: MatchResult.tsx:33 `won = d.winner === d.you`. GET /api/rf/duels/{id} returns {winner:'you', you_won:true} for the winner and has no 'you' key, so `won` is undefined===... and always false. Reproduce: run backend/tests/p24_live_duel.py, sign in as test-4 and open /rapid/duel?id=<id>: it shows 'GOOD FIGHT' at 7-0 and duel-rematch reads BADLA LO. Mitigation: use d.you_won."
 }

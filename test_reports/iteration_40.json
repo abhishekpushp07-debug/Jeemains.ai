@@ -1,63 +1,35 @@
 {
-  "summary": "Iteration40 both-scope testing completed with public-preview-safe isolation. Backend public API guardrails pass (4 pass, 1 routed-skip). Frontend isolated regressions pass (12/12), including updated queue defaults (6 slots + visible reserve), no PIN/start_key behavior, staged warmup dedupe, released-result-only preload, grant-before-disk checks, validator-based freshness flow, and real browser-origin WebCrypto+IndexedDB checks using transpiled store.web/types.",
+  "summary": "RETEST of iteration_39 fixes (Phase 24 pocket B). All 7 requested items PASS. Backend: test_phase3 + test_phase23, run on their own, 18/18 passed. Friend 1v1 (p24_live_duel.py, test-4 9-0 test-5): test-4 sees VICTORY with the phoenix gold panel, the 'A well-earned victory' reward panel and REMATCH (no BADLA LO); test-5 sees GOOD FIGHT and BADLA LO. Quick Match vs the practice rival, won 30-23 by test-6 (new helper p24_quick_win.py), shows VICTORY with 5 diamonds; a lost Quick Match shows GOOD FIGHT. Guest Solo Sprint (30/30 correct): cheer-line reads 'The Rookie Squad is dancing for You! What a run!', then the level-up overlay, then save-prompt, which is opaque (rgb(238,240,244), opacity 1). In a 3-seat room the text reads '1 / 3 JOINED' and 'Starts on START, when all 3 seats fill, or when the timer ends.'. The challenge duel-code panel says 'A friend who enters it in Rapid Fire plays you 1 v 1.' At 340x720 the All India line and champ text are not clipped (scrollHeight == clientHeight), and the duel result rival names are not clipped. NEW BUG, FIXED BY T1: every cheer squad dancer image (/api/rf/art/squadN_a1..c4.webp) returned 404, because the backend ART_NAME regex only allowed squad[2-4]_(up|down). The cheer showed no cheerleaders. After widening the regex, the dancers render.",
   "backend_issues": {
     "critical": [],
     "minor": [
-      {
-        "endpoint": "GET /health via public preview origin",
-        "issue": "Ingress serves frontend content on /health for public host, so backend JSON health is not externally routable from that origin (test skipped after 200 non-JSON)."
-      }
+      {"endpoint": "GET /api/rf/art/{name} (features/cups/squads.py ART_NAME)", "issue": "FIXED by T1: the regex ^squad[2-4]_(up|down)\\.webp$ rejected the dancer frames squad1..4_[abc][1-4].webp that src/jl/rapid/squadArt.ts requests, so they returned 404 and the cheer squad had no dancers. It is now ^squad[1-4]_(up|down|[abc][1-4])\\.webp$. Path traversal still returns 404."}
     ]
   },
   "frontend_issues": {
-    "ui_bugs": [],
-    "integration_issues": [
-      {
-        "flow": "Authenticated player/result live E2E",
-        "issue": "Intentionally not executed (no working PIN provided and policy forbids retrying previously rejected credentials).",
-        "affected_testIDs": ["entry-phone-input", "entry-pin-input", "entry-continue-button", "player-screen", "result-screen"]
-      },
-      {
-        "flow": "Android binary size target (<20MB)",
-        "issue": "Config-level validation passed, but actual APK/AAB size proof is NOT available in this environment (no Java/SDK/Gradle native build).",
-        "affected_testIDs": []
-      }
+    "ui_bugs": [
+      {"component": "app/rapid/squads.tsx preview -> src/rapid/Celebrate.tsx", "issue": "Previewing a squad in the Cheer Squads shop uses the forced (champion) path. The cheer-line reads 'The Rookie Squad is dancing for Rookie Squad! A Knockout Cup champion.' and the banner shows the squad name. The squad's title is being used as the champion name.", "testID": "squad-preview-1 / cheer-line", "priority": "LOW"},
+      {"component": "src/rapid/Celebrate.tsx", "issue": "A forced (Champions Wall) cheer always passes crown {won: 1}. A champion with many cups is still called 'A Knockout Cup champion.', not 'N cups won and counting.' Consider passing the champion's real crown.won.", "testID": "cheer-line", "priority": "LOW"}
     ],
+    "integration_issues": [],
     "design_issues": [],
     "react_native_issues": []
   },
-  "test_report_links": [
-    "/app/backend/tests/test_iter40_backend_surface_and_proxy.py",
-    "/app/test_reports/pytest/iter40_backend.xml",
-    "/app/frontend/tests/iter40_frontend_isolated_tests.cjs",
-    "/app/frontend/tests/build_iter40_store_bundle.cjs",
-    "/app/test_reports/artifacts_iter40/ui_public_smoke/preview_smoke.jpeg",
-    "/app/test_reports/artifacts_iter40/webcrypto_store/webcrypto_isolated.jpeg",
-    "/app/test_reports/artifacts_iter40/webcrypto_transpiled_store/transpiled_store_check.jpeg"
-  ],
+  "test_report_links": ["/app/backend/tests/p24_live_duel.py", "/app/backend/tests/p24_quick_win.py", "/app/test_reports/pytest/p24_retest.xml"],
   "action_items": [
-    "Main agent: run authenticated real-user E2E once valid working PIN/session is provided (without credential retries/guessing).",
-    "Main agent: if 20MB claim is mandatory, run real EAS/Gradle ARM64 build artifact measurement and attach signed size evidence.",
-    "Optional: expose backend health through routed /api path if external monitor needs JSON health from public host."
+    "Keep T1's ART_NAME regex fix in features/cups/squads.py (or serve the dancer frames another way).",
+    "LOW: on the squads shop preview, don't show 'dancing for <squad title>! A Knockout Cup champion.'; show a neutral preview line instead.",
+    "LOW: pass the champion's real crown count from the Champions Wall into the cheer."
   ],
   "critical_code_review_comments": [
-    "Proxy SID validation and RF catalog surfaces are healthy on public endpoint; malformed SID correctly rejected.",
-    "Asset queue/cache orchestration changes appear consistent with new requirements in isolated execution: no readiness-sheet dependency, preload gating by release status, and cache failures remain non-blocking.",
-    "Web cache crypto checks were executed in real secure-origin browser context with transpiled store.web/types (nonextractable AES-GCM key, encrypted-at-rest behavior, tamper->cache miss, owner swap/logout purge)."
+    "The Champions Wall cheer was not exercised in the UI because GET /api/rf/cups/champions returned no items today. The code path (a forced squad gives crown.won 1 and 'A Knockout Cup champion.') was verified through the squads preview, which uses the same forced path.",
+    "The `n` URL param on /rapid/session (n=10) still dealt 30 cards, because the server only accepts COUNTS (30, 50, 100). This is not a regression."
   ],
-  "updated_files": [
-    "/app/backend/tests/test_iter40_backend_surface_and_proxy.py",
-    "/app/frontend/tests/iter40_frontend_isolated_tests.cjs",
-    "/app/frontend/tests/build_iter40_store_bundle.cjs",
-    "/app/test_reports/iteration_40.json"
-  ],
-  "success_rate": {
-    "backend": "80% pass (4/5; 1 expected skip due public ingress health routing)",
-    "frontend": "100% on executed isolated/frontend-browser checks (12/12 isolated + 3 browser isolation/smoke checks)"
-  },
-  "seed_data_creation": "None",
-  "retest_needed": true,
+  "updated_files": ["/app/backend/features/cups/squads.py", "/app/backend/tests/p24_quick_win.py"],
+  "success_rate": {"backend": "100%", "frontend": "100% of requested retests"},
+  "seed_data_creation": "Test-account duels only: friend 1v1 ee50375e (test-4 vs test-5), Quick Matches for test-6 (66d2c81f won; a568b297 and a8bcdb3a lost; b51398db is a waiting duel that will expire), and a 3-seat room 832c401f (cancelled). Also one guest Solo Sprint.",
+  "retest_needed": false,
   "should_main_agent_self_test": true,
-  "context_for_next_testing_agent": "Reuse: `node /app/frontend/tests/iter40_frontend_isolated_tests.cjs` and backend pytest file above. Webdriver crypto evidence uses /tmp transpiled bundle generated by build_iter40_store_bundle.cjs and runs only in isolated browser origin; no live auth/session mutation performed.",
-  "rca_of_issue": "No new functional regressions reproduced in tested scope. Remaining gaps are access/environment constraints: missing working auth PIN blocks live attempt/result E2E, and missing native Android toolchain blocks true APK/AAB size verification."
+  "context_for_next_testing_agent": "Sign in: POST /api/account/signin, then localStorage wc_session_token=JSON token and witcards.exam='\"JEE\"'. Session URL: /rapid/session?exam=JEE&picks=<json>&r=<uuid, at least 8 chars>. The POST /api/rf/sessions response includes answers. Duel GET does NOT include answers. For a guaranteed Quick Match win, run backend/tests/p24_quick_win.py (test-6, it reads answers through cards_of) and open /rapid/duel?id=<id>. A friend 1v1: p24_live_duel.py. Champions Wall is empty unless a Cup Night has champions.",
+  "rca_of_issue": "Cheer dancers 404: squadArt.ts loads `${RF_BASE}/art/squad{L}_{a|b|c}{1-4}.webp`, but the /api/rf/art/{name} route in features/cups/squads.py whitelisted only squad[2-4]_(up|down).webp. The files exist in backend/static/squad/. Mitigation: widen the regex (done)."
 }

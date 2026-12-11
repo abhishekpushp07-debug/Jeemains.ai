@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
-import { useAuth } from "@/src/auth";
-import { T } from "@/src/components/ui";
-import { arena } from "@/src/theme";
-import { withRapid } from "@/src/rapid/ui";
-import { InnerScreen } from "@/src/rapid/parts";
-import { RaisedButton } from "@/src/rapid/arena";
-import { AllIndiaCard, playScene } from "@/src/rapid/AllIndiaCard";
-import { DAILY_STYLES, DailyLook, setDailyLook, useDaily, useDailyLook } from "@/src/rapid/daily";
+import { useAuth } from "@/src/jl/auth";
+import { T } from "@/src/jl/components/ui";
+import { arena } from "@/src/jl/theme";
+import { withRapid } from "@/src/jl/rapid/ui";
+import { InnerScreen } from "@/src/jl/rapid/parts";
+import { RaisedButton } from "@/src/jl/rapid/arena";
+import { AllIndiaCard, playScene } from "@/src/jl/rapid/AllIndiaCard";
+import { DAILY_STYLES, DailyLook, setDailyLook, useDaily, useDailyLook } from "@/src/jl/rapid/daily";
 
 /**
  * The five scenes of the All India Rapid card one below the other, with today's real numbers on each. Only the card in the

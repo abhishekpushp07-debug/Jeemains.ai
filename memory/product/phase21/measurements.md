@@ -1,0 +1,15 @@
+# Phase 21 measurements (Dec 11 2026)
+- **Q-130 League correctness: 0.** In `tests/test_phase21.py` and `tests/test_phase21_t1_extra.py` (15 passed), nothing ranked wrongly, crossed a week boundary wrongly or paid wrongly:
+  - The week turns from Sun 23:59:59 to Mon 00:00 IST, and the daily QA clock jumps to next Monday.
+  - 3-player circle: the winner is paid 150 once under 5 parallel claims, and a repeat claim gets "You already collected this prize.".
+  - 2-player circle: no prize.
+  - 10-player circle: ties on XP are broken by wins; 4th place gets nothing.
+  - 2nd and 3rd place are paid 100 and 50.
+  - Last week's result is frozen the first time it is read. Unfriending the winner afterwards changes nothing, and a friend added after the week ended does not count.
+- **Q-131 Board correctness: 0.** The All India XP board matches the reference sort (XP descending, then uid) on the test board, and a player outside the top 100 gets the right rank. Gang War legends are sorted by score, then wins, with bots excluded and forfeits never counted as wins.
+- **Q-132 Privacy: 0.**
+  - Blocked players are hidden on the league, XP board, Gang War board and Champions Wall.
+  - Test players stay on test phones.
+  - No phone numbers, Friend Codes or uids appear in any board response.
+- **Q-133 Speed:** Trophy Room first open to content, 10 opens in the browser: 370–400 ms, **median 387 ms** (plan 600, must 1500).
+- **Q-134 Layout:** screenshots in shots/ at 390×844 and 340×720, light and dark. They cover all three Trophy Room sections, the podium (collect, then collected with confetti), the Champions Wall with Cheer, the crown share card, badges and My matches. Testing iteration 35 found no cut or overlapping text; the 340-wide crown card and badge grid were tightened.

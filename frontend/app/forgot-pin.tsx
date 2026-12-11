@@ -1,58 +1,54 @@
-import React, { useState } from "react";
-import { StyleSheet, View } from "react-native";
+// Forgot PIN (Revision 2, REQ-205): like the old app. Mobile number + new PIN twice → "Your new PIN is set." → Go to sign in.
+// (The recovery-code version is dormant on the server: RECOVERY_CODE_ENABLED.)
 import { useRouter } from "expo-router";
-import { useAuth } from "@/src/auth";
-import { resetForgottenPin } from "@/src/api/client";
-import { cleanPhone, pinFormError, useAuthSubmit, validPhone, validPin, waitText } from "@/src/authPin";
-import { AuthShell } from "@/src/components/auth/AuthShell";
-import { PhoneField, PinField } from "@/src/components/auth/Fields";
-import { Button, ErrorBox, Header, Icon, T } from "@/src/components/ui";
-import { colors, space } from "@/src/theme";
-import { HOME_ROUTE } from "@/src/arenaMode";
+import { useState } from "react";
+import { View } from "react-native";
 
-/** Forgot PIN: mobile number, new PIN, confirm PIN, done. The student is signed in straight away. */
+import { formError } from "@/src/account/api";
+import { useAccount } from "@/src/account/AccountProvider";
+import { AuthShell, Card, ErrorLine, PhoneField, PinField, PrimaryButton } from "@/src/account/ui";
+import { T } from "@/src/type/Text";
+
 export default function ForgotPin() {
-  const { signIn, lastPhone } = useAuth();
   const router = useRouter();
-  const [typed, setTyped] = useState<string | null>(null); // null: the number kept from the last sign-in is shown
-  const phone = typed ?? lastPhone;
+  const { forgotPin } = useAccount();
+  const [phone, setPhone] = useState("");
   const [pin, setPin] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [saved, setSaved] = useState(false); // new PIN saved, but signing in needs another try
-  const submit = useAuthSubmit();
-  const back = () => router.canGoBack() ? router.back() : router.replace("/entry");
-  const home = () => { if (router.canDismiss()) router.dismissAll(); router.replace(HOME_ROUTE); };
-  const go = () => submit.run(() => pinFormError(phone, pin, confirm), async () => {
-    const number = cleanPhone(phone);
-    await resetForgottenPin(number, pin, confirm);
-    try { await signIn(number, pin); }
-    catch { setSaved(true); setPin(""); setConfirm(""); return; }
-    setPin(""); setConfirm(""); home();
-  });
-  if (saved) return <AuthShell testID="forgot-pin-screen">
-    <View testID="forgot-pin-success" style={styles.section}>
-      <Icon name="shield-check-outline" size={44} color={colors.success} />
-      <T testID="forgot-pin-success-title" size={26} w="heavy">Your new PIN is set.</T>
-      <T testID="forgot-pin-success-description" size={15} color={colors.muted}>Sign in with your mobile number and the new PIN. Your tests and results are unchanged.</T>
-      <Button testID="forgot-pin-signin-button" label="Go to sign in" icon="arrow-right" onPress={() => router.dismissTo("/entry")} />
-    </View>
-  </AuthShell>;
-  return <AuthShell testID="forgot-pin-screen">
-    <Header testID="forgot-pin-header" backTestID="forgot-pin-back" title="Forgot PIN?" eyebrow="Account access" onBack={submit.busy ? undefined : back} />
-    <View style={styles.hero}>
-      <Icon name="lock-reset" size={38} color={colors.brandText} />
-      <T testID="forgot-pin-title" size={26} w="heavy">Set a new PIN.</T>
-      <T testID="forgot-pin-description" size={14} color={colors.muted}>Enter your mobile number and choose a new 4-digit PIN. Your tests and results stay with your account.</T>
-    </View>
-    <View style={styles.section}>
-      <PhoneField testID="forgot-pin-phone-input" value={phone} onChange={setTyped} disabled={submit.busy} />
-      <PinField testID="forgot-pin-new-input" label="New 4-digit PIN" value={pin} onChange={setPin} disabled={submit.busy} />
-      <PinField testID="forgot-pin-confirm-input" label="Confirm new PIN" value={confirm} onChange={setConfirm} disabled={submit.busy} onSubmit={go} />
-      <ErrorBox testID="forgot-pin-error" error={submit.error} />
-      {submit.retrySeconds > 0 ? <T testID="forgot-pin-rate-limit" size={13} color={colors.warning}>Please wait {waitText(submit.retrySeconds)} before trying again.</T> : null}
-      <Button testID="forgot-pin-submit" label="Set new PIN" icon="check" onPress={go} busy={submit.busy}
-        disabled={!validPhone(phone) || !validPin(pin) || !validPin(confirm) || submit.retrySeconds > 0} />
-    </View>
-  </AuthShell>;
+  const [pin2, setPin2] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const go = async () => {
+    if (busy) return;
+    const problem = formError({ phone, pin, pin2 });
+    setError(problem);
+    if (problem) return;
+    setBusy(true);
+    const r = await forgotPin({ phone, pin, pin2 });
+    setBusy(false);
+    if (!r.ok) { setError(r.detail); return; }
+    setPin(""); setPin2(""); setDone(true);
+  };
+
+  const toSignIn = () => (router.canGoBack() ? router.back() : router.replace({ pathname: "/entry", params: { mode: "signin" } }));
+
+  return (
+    <AuthShell testID="forgot-screen" title="Forgot PIN?" subtitle="Enter your mobile number and create a new 4-digit PIN.">
+      {done ? (
+        <View style={{ gap: 14 }}>
+          <Card testID="forgot-done"><T testID="forgot-done-text" variant="headline">Your new PIN is set.</T></Card>
+          <PrimaryButton testID="forgot-goto-signin" label="Go to sign in" onPress={toSignIn} />
+        </View>
+      ) : (
+        <View style={{ gap: 14 }}>
+          <PhoneField testID="forgot-phone-input" label="Mobile number" value={phone} onChangeText={setPhone} />
+          <PinField testID="forgot-pin-input" label="New 4-digit PIN" value={pin} onChangeText={setPin} />
+          <PinField testID="forgot-confirm-pin-input" label="Confirm new PIN" value={pin2} onChangeText={setPin2} onSubmitEditing={() => void go()} />
+          <ErrorLine testID="forgot-error" text={error} />
+          <PrimaryButton testID="forgot-submit" label="Set new PIN" onPress={() => void go()} busy={busy} />
+        </View>
+      )}
+    </AuthShell>
+  );
 }
-const styles = StyleSheet.create({ hero: { gap: space.md }, section: { gap: space.lg } });

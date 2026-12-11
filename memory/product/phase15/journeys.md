@@ -1,0 +1,53 @@
+# Phase 15 journeys
+
+- **JRN-150**
+  - steps: Two signed-in students on JEE pick the same chapter and 30 cards and tap Quick Match within a few seconds of each other.
+  - expected: Both see "Finding a rival…" with a radar sweep, then are paired with each other (not a bot), see the entry show, and get the first card at the same moment (within 1 s).
+- **JRN-151**
+  - steps: Tap Quick Match when nobody else is waiting.
+  - expected: "A practice rival steps in if nobody is free." shows; after 5–7 s a practice rival with a name and avatar is seated and the match starts. Players with a different card count, scope or exam are never paired.
+- **JRN-152**
+  - steps: In a live human match, one student answers.
+  - expected: The other phone shows the new opponent score within about 1 s. With the live connection cut, scores still update within about 3.5 s, and the match finishes and pays normally after reconnecting.
+- **JRN-153**
+  - steps: Through the API, send an answer out of order, a duplicate, one after the match closed, and look at live match cards.
+  - expected: "Answer cards in order." / duplicate ignored / "This duel is not accepting answers."; live cards carry no answer, explanation or formula until the match finishes.
+- **JRN-154**
+  - steps: Two players finish with the same score; one took less total time. Another pair finishes with equal score and equal time.
+  - expected: First: the faster player wins and the result says "Equal score. The faster player takes it.". Second: "IT'S A TIE".
+- **JRN-155**
+  - steps: Mid-match, one student taps back, "Leave the match?" → "Leave match".
+  - expected: The other sees "{name} left. Finish your cards to take the win!"; the leaver gets a loss with no diamonds; results show "{name} left the match.".
+- **JRN-156**
+  - steps: Finish your cards before the opponent; then the opponent finishes.
+  - expected: "Waiting for {name} to finish…", then the result "VICTORY" / "GOOD FIGHT" / "IT'S A TIE", opponent row, review button; both are paid once by Phase 14 rules (win needs ≥ 5 correct); the match appears in both players' Battles. A player who closed the app is still paid.
+- **JRN-157**
+  - steps: Open the arena's Gang tab.
+  - expected: A Friends page shows your Friend Code as "XXXX XXXX" with Copy and WhatsApp share; the share text names Wit Cards; with no friends: "No friends yet. Send your Friend Code on WhatsApp, or enter a friend's code above."
+- **JRN-158**
+  - steps: Enter a friend's code; enter your own code; enter a made-up code.
+  - expected: Friend's code: preview of the owner, then both become friends at once (each sees the other in the list, online friends first). Own code: "That's your own code! Share it with a friend.". Made-up: an error, nobody added.
+- **JRN-159**
+  - steps: Remove a friend; block another.
+  - expected: They leave the list and can no longer join your duel codes or rooms.
+- **JRN-160**
+  - steps: As a guest, open Friends or try a friend duel.
+  - expected: "Save your progress" sign-in is asked for first; Quick Match still works as a guest.
+- **JRN-161**
+  - steps: Create a friend duel; the friend enters the code.
+  - expected: A 6-character code (no O or I) shows with "Start now"; when the friend joins, the duel starts for both. "Start now" instead seats a practice rival.
+- **JRN-162**
+  - steps: Join with a wrong or expired code; join as a non-friend; join with a different exam.
+  - expected: "This code is invalid, already used, or expired." / "Duel codes are only for friends. Add this player with their Friend Code first." / "This is a {exam} duel. Switch your arena exam to join.".
+- **JRN-163**
+  - steps: Challenge 2 friends to a match room.
+  - expected: Each friend sees "{name} challenged you", "{joined}/{seats} joined · {clock} left", "Decline", "ACCEPT". When both accept or the host taps START, the room starts for everyone joined; results show "{n}th of {N} · {score} correct" and each is paid once.
+- **JRN-164**
+  - steps: Challenge a friend who ignores it; challenge friends who all decline.
+  - expected: After 180 s with nobody joined the room is expired; all declining marks it declined; no match is played and nothing is paid.
+- **JRN-165**
+  - steps: Tap rematch ("Badla") on a friend's result; try rematch against a non-friend (via API).
+  - expected: A new room opens with the same players; the non-friend case shows "Rematches are for friends. Add this player with their Friend Code first.".
+- **JRN-166**
+  - steps: Open Friends, waiting, match, room banner and result at 390×844 and 340×720 in both themes.
+  - expected: Nothing cut or overlapping; refined glass look matching the arena. Light regression: Solo Sprint, Weak Topic Sprint, Practice Rival, rewards, Battles, Home and PIN sign-in still work.

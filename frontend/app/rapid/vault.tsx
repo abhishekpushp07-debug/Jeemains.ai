@@ -1,14 +1,14 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
-import { useAuth } from "@/src/auth";
-import { T } from "@/src/components/ui";
-import { useGameProfile } from "@/src/components/game";
-import { arena, gemColors } from "@/src/theme";
-import { GEM_AT, GEM_LABEL, GEM_ORDER, Gem, PhoenixDiamond, topGem } from "@/src/rapid/Art";
-import { Panel } from "@/src/rapid/arena";
-import { Count, Pop, Twinkles } from "@/src/rapid/juice";
-import { InnerScreen, Note } from "@/src/rapid/parts";
-import { ErrorBox, withRapid } from "@/src/rapid/ui";
+import { useAuth } from "@/src/jl/auth";
+import { T } from "@/src/jl/components/ui";
+import { useGameProfile } from "@/src/jl/components/game";
+import { arena, gemColors } from "@/src/jl/theme";
+import { GEM_AT, GEM_LABEL, GEM_ORDER, Gem, PhoenixDiamond, topGem } from "@/src/jl/rapid/Art";
+import { Panel } from "@/src/jl/rapid/arena";
+import { Count, Pop, Twinkles } from "@/src/jl/rapid/juice";
+import { InnerScreen, Note } from "@/src/jl/rapid/parts";
+import { ErrorBox, withRapid } from "@/src/jl/rapid/ui";
 
 /** Diamond Vault: every diamond won with a Phoenix streak, and the longest streak so far. */
 function Vault() {

@@ -1,0 +1,44 @@
+# Phase 20 journeys
+
+- **JRN-215**
+  - steps: Open the arena's Store tab.
+  - expected: Wallet "Your coins · N streak freezes" with "Earn"; "YOUR DIAMONDS" panel and its line; Cheer Squads banner; sub-tabs Avatars, Entry Effects, Frames, Arenas, Power-ups; a 2-column grid with prices matching the catalog.
+- **JRN-216**
+  - steps: Tap "Earn".
+  - expected: "How do I earn coins?" with the five lines, ending "Coins are only earned by playing. No real money.", and "Got it".
+- **JRN-217**
+  - steps: With enough coins, buy the Gold frame; buy it again; buy a 3000-coin item without enough coins.
+  - expected: "Make it yours?" sheet with the no-real-money line, "Buy · 250 coins", "Keep browsing"; coins drop by 250 once; it shows "Equip"; buying again: "You already own this."; short: "Not enough coins — you need 3000. Earn more in sprints and duels." and the card shows "NEED n more".
+- **JRN-218**
+  - steps: With diamonds, buy Ruby Blaze (6 red); try Kohinoor Nova without a kohinoor; send 5 buys of the same item at once via API.
+  - expected: 6 red deducted once and the frame owned; short: "Not enough diamonds. You need 1 Kohinoor. Win them with Phoenix streaks."; parallel buys charge once.
+- **JRN-219**
+  - steps: Buy a Streak Freeze twice.
+  - expected: 240 coins spent, "2 streak freezes" in the wallet; missing one day later keeps the streak and spends one (Phase 14 rule).
+- **JRN-220**
+  - steps: Pick a free avatar, buy a rare one, equip the Gold frame and the Rocket entry; play a Quick Match and look at the board, a friend's watch view and your friends list from another account.
+  - expected: "Selected ✓" / "Equipped ✓"; the new avatar and frame appear on your profile, in the match, in the entry show (Rocket), on All India board rows, in the watch view and in friends lists within 5 s. Equipping an unowned item via API: "Buy this item first." / "Buy this avatar first.".
+- **JRN-221**
+  - steps: Browse all 18 avatars.
+  - expected: 4 COMMON free, 4 RARE, 4 EPIC, 4 LEGENDARY, 2 DIAMOND, with the right prices; all characters and names are our own originals (no existing cartoon or film characters); art loads quickly and only when shown.
+- **JRN-222**
+  - steps: Open Diamond Vault from the Store.
+  - expected: "Diamond Vault" / "Won with Phoenix streaks", total "DIAMONDS" (everything ever collected), "Longest Phoenix streak: N", 5 rows "{Label} Diamond / N correct in a row" with counts held, and the note about streaks restarting.
+- **JRN-223**
+  - steps: Win 1, then 3, then 6 diamonds today; claim each chest; claim Bronze again; next IST day look again.
+  - expected: Bronze 25, Silver 50, Gold 80 + 1 freeze unlock in order and pay once each; a second claim pays nothing; the track resets at midnight IST.
+- **JRN-224**
+  - steps: Finish a Solo Sprint, reach 25 correct cards today, win a duel; claim each quest; claim one twice.
+  - expected: Quests pay 30, 40, 50 once each per day; a repeat claim pays nothing; they reset at midnight IST.
+- **JRN-225**
+  - steps: Tap a friend's name in Battles, then a stranger's name on the All India board; open your own profile.
+  - expected: Friend: avatar with frame, name with crown, "{title} · Level N", five tiles, head-to-head, Diamond Vault total, "Watch entry", trophies, last matches, "Friends ✓", "Challenge", "Add to gang", "Remove or block". Stranger: "Enter code" and the Friend Code note, Challenge disabled. Own: "Your profile", "Avatar & frame", "Entry effect", "Send my Friend Code". No phone number or other player's Friend Code is ever shown.
+- **JRN-226**
+  - steps: A blocked player opens your profile (API).
+  - expected: "Player not found.".
+- **JRN-227**
+  - steps: In Me, set the name "  Riya   Sharma  ", then an empty name, a 30-character name and a rude name.
+  - expected: Saved as "Riya Sharma"; empty "Name required."; 30 characters capped at 24; rude "Please pick a different name.".
+- **JRN-228**
+  - steps: Look at the Store (all sub-tabs), purchase sheet, Vault, Diamond Rush, quests and profiles at 390×844 and 340×720 in both themes.
+  - expected: Nothing cut or overlapping; elegant, premium look; frames and entry effects refined, not loud. Light regression: Solo Sprint, Quick Match, cups, All India Rapid, gangs, rewards, Battles, Home still work.

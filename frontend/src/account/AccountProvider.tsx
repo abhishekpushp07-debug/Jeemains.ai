@@ -1,0 +1,169 @@
+// Accounts state (pockets b, k, l, x): the guest identity, the session token in secure storage (web: local storage),
+// the signed-in account, and the exam kept in step with the account. A dead session falls back quietly to guest.
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+
+import { AccountInfo, call } from "@/src/account/api";
+import { usePrefs } from "@/src/prefs/PrefsProvider";
+import { readGuestMarks } from "@/src/witcards/data";
+import { storage } from "@/src/utils/storage";
+
+const TOKEN_KEY = "wc_session_token"; // secure namespace, plain characters only
+const GUEST_KEY = "witcards.guest_id";
+const NAME_KEY = "witcards.account_name";
+const PHONE_KEY = "witcards.account_phone";
+
+type Result = { ok: true } | { ok: false; detail: string; status: number; retryAfter: number };
+type Session = { token: string; account: AccountInfo; recovery_code?: string };
+
+type Ctx = {
+  ready: boolean;
+  account: AccountInfo | null;
+  token: string | null;
+  guestId: string | null;
+  pendingCode: string | null; // shown once on the recovery code screen, then cleared
+  clearPendingCode: () => void;
+  create: (f: { name: string; phone: string; pin: string; pin2: string }) => Promise<Result>;
+  signIn: (f: { phone: string; pin: string }) => Promise<Result>;
+  forgotPin: (f: { phone: string; pin: string; pin2: string }) => Promise<Result>;
+  changePin: (f: { current_pin: string; pin: string; pin2: string }) => Promise<Result>;
+  newCode: (pin: string) => Promise<Result>;
+  signOut: () => Promise<void>;
+  deleteAccount: (f: { pin: string; confirm: string }) => Promise<Result>;
+};
+
+const AccountContext = createContext<Ctx | null>(null);
+export const useAccount = () => {
+  const ctx = useContext(AccountContext);
+  if (!ctx) throw new Error("useAccount outside AccountProvider");
+  return ctx;
+};
+
+const newGuestId = () => "g-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8);
+
+export function AccountProvider({ children }: { children: React.ReactNode }) {
+  const { exam, setExam, ready: prefsReady } = usePrefs();
+  const [ready, setReady] = useState(false);
+  const [account, setAccount] = useState<AccountInfo | null>(null);
+  const [guestId, setGuestId] = useState<string | null>(null);
+  const [pendingCode, setPendingCode] = useState<string | null>(null);
+  const token = useRef<string | null>(null);
+  const [tokenState, setTokenState] = useState<string | null>(null);
+  const savedExam = useRef<string | null>(null);
+
+  const dropSession = useCallback(async () => {
+    token.current = null;
+    setTokenState(null);
+    savedExam.current = null;
+    setAccount(null);
+    await Promise.all([storage.secureRemove(TOKEN_KEY), storage.removeItem(NAME_KEY), storage.removeItem(PHONE_KEY)]);
+  }, []);
+
+  const keep = useCallback(async (s: Session) => {
+    token.current = s.token;
+    setTokenState(s.token);
+    savedExam.current = s.account.exam;
+    setAccount(s.account);
+    if (s.account.exam) setExam(s.account.exam); // the account's saved exam wins on any phone (REQ-169)
+    await Promise.all([storage.secureSet(TOKEN_KEY, s.token), storage.setItem(NAME_KEY, s.account.name), storage.setItem(PHONE_KEY, s.account.phone_masked)]);
+    if (s.recovery_code) setPendingCode(s.recovery_code);
+  }, [setExam]);
+
+  // First open: make (or read) the guest identity, then check the saved session.
+  useEffect(() => {
+    if (!prefsReady) return;
+    let alive = true;
+    (async () => {
+      const stored = await storage.getItem(GUEST_KEY, "");
+      let gid: string = typeof stored === "string" ? stored : "";
+      if (gid.length < 8) {
+        gid = newGuestId();
+        await storage.setItem(GUEST_KEY, gid);
+      }
+      if (!alive) return;
+      setGuestId(gid);
+      void call("POST", "/guest", { guest_id: gid, ...(exam ? { exam } : {}) });
+      const saved = await storage.secureGet(TOKEN_KEY, "");
+      if (typeof saved === "string" && saved) {
+        token.current = saved;
+        const me = await call<AccountInfo>("GET", "/me", undefined, saved);
+        if (!alive) return;
+        if (me.ok) {
+          setTokenState(saved);
+          savedExam.current = me.data.exam;
+          setAccount(me.data);
+          if (me.data.exam) setExam(me.data.exam);
+        } else if (me.status === 401) {
+          await dropSession(); // REQ-175: quietly a guest again
+        } else {
+          const [name, phone] = await Promise.all([storage.getItem(NAME_KEY, ""), storage.getItem(PHONE_KEY, "")]);
+          if (typeof name === "string" && name && typeof phone === "string" && phone) setAccount({ name, phone_masked: phone, exam: null, created_at: "" });
+        }
+      }
+      if (alive) setReady(true);
+    })();
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefsReady]);
+
+  // A signed-in student's exam is saved to the account (REQ-169).
+  useEffect(() => {
+    if (!account || !exam || !token.current || savedExam.current === exam) return;
+    savedExam.current = exam;
+    void call<AccountInfo>("PUT", "/me/exam", { exam }, token.current).then((r) => { if (!r.ok && r.status === 401) void dropSession(); });
+  }, [account, exam, dropSession]);
+
+  const fail = useCallback(async (r: { status: number; detail: string; retryAfter: number }, authed: boolean): Promise<Result> => {
+    if (authed && r.status === 401 && r.detail === "Session ended") await dropSession();
+    return { ok: false, detail: r.detail, status: r.status, retryAfter: r.retryAfter };
+  }, [dropSession]);
+
+  const create = useCallback<Ctx["create"]>(async (f) => {
+    const r = await call<Session>("POST", "/account/create", { ...f, exam, guest_id: guestId, ...(await readGuestMarks()) });
+    if (!r.ok) return fail(r, false);
+    await keep(r.data);
+    return { ok: true };
+  }, [exam, guestId, keep, fail]);
+
+  const signIn = useCallback<Ctx["signIn"]>(async (f) => {
+    const r = await call<Session>("POST", "/account/signin", { ...f, exam, guest_id: guestId, ...(await readGuestMarks()) });
+    if (!r.ok) return fail(r, false);
+    await keep(r.data);
+    return { ok: true };
+  }, [exam, guestId, keep, fail]);
+
+  const forgotPin = useCallback<Ctx["forgotPin"]>(async (f) => {
+    const r = await call("POST", "/account/forgot-pin", f); // Revision 2: no code, no sign-in; "Go to sign in"
+    return r.ok ? { ok: true } : fail(r, false);
+  }, [fail]);
+
+  const changePin = useCallback<Ctx["changePin"]>(async (f) => {
+    const r = await call("POST", "/account/change-pin", f, token.current);
+    return r.ok ? { ok: true } : fail(r, true);
+  }, [fail]);
+
+  const newCode = useCallback<Ctx["newCode"]>(async (pin) => {
+    const r = await call<{ recovery_code: string }>("POST", "/account/recovery-code", { pin }, token.current);
+    if (!r.ok) return fail(r, true);
+    setPendingCode(r.data.recovery_code);
+    return { ok: true };
+  }, [fail]);
+
+  const signOut = useCallback(async () => {
+    const t = token.current;
+    await dropSession();
+    if (t) void call("POST", "/account/signout", undefined, t);
+  }, [dropSession]);
+
+  const deleteAccount = useCallback<Ctx["deleteAccount"]>(async (f) => {
+    const r = await call("POST", "/account/delete", f, token.current);
+    if (!r.ok) return fail(r, true);
+    await dropSession();
+    return { ok: true };
+  }, [dropSession, fail]);
+
+  const clearPendingCode = useCallback(() => setPendingCode(null), []);
+
+  const value = useMemo(() => ({ ready, account, token: tokenState, guestId, pendingCode, clearPendingCode, create, signIn, forgotPin, changePin, newCode, signOut, deleteAccount }),
+    [ready, account, tokenState, guestId, pendingCode, clearPendingCode, create, signIn, forgotPin, changePin, newCode, signOut, deleteAccount]);
+  return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;
+}

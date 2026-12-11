@@ -1,19 +1,22 @@
+// Play Friends (Phase 24, REQ-607): the reference app's friend-challenge screen on Wit Cards' rooms, gangs and duel codes.
 import React, { useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { rf } from "@/src/api/client";
-import { useAuth } from "@/src/auth";
-import { useCached } from "@/src/useCached";
-import { Icon, T } from "@/src/components/ui";
-import { arena } from "@/src/theme";
-import { Emblem } from "@/src/rapid/Art";
-import { Panel, RaisedButton, Ribbon, SectionTitle } from "@/src/rapid/arena";
-import { Jelly } from "@/src/rapid/juice";
-import { Check, InnerScreen, Note, PersonRow } from "@/src/rapid/parts";
-import { ErrorBox, withRapid } from "@/src/rapid/ui";
-import { ScopeSheet } from "@/src/rapid/ScopeSheet";
-import { scopeLabel, scopeSubjects, setScope, useCardCount, useScope } from "@/src/rapid/scope";
-import { go, seenText, sendChallenge, setArenaTab, shareRoom, useFriends, useGangs } from "@/src/rapid/social";
+import { rf , uuid } from "@/src/jl/api/client";
+import { useAuth } from "@/src/jl/auth";
+import { useCached } from "@/src/jl/useCached";
+import { Icon, T } from "@/src/jl/components/ui";
+import { arena , PaletteContext, rapidColors } from "@/src/jl/theme";
+import { Emblem } from "@/src/jl/rapid/Art";
+import { Panel, RaisedButton, Ribbon, SectionTitle } from "@/src/jl/rapid/arena";
+import { Jelly } from "@/src/jl/rapid/juice";
+import { Check, InnerScreen, Note, PersonRow } from "@/src/jl/rapid/parts";
+import { ErrorBox } from "@/src/jl/rapid/ui";
+import { ScreenMotion } from "@/src/jl/motion";
+import { EXAM } from "@/src/jl/exam";
+import { ScopeSheet } from "@/src/jl/rapid/ScopeSheet";
+import { encodePicks, scopeLabel, scopeSubjects, setScope, subjectsOf, useCardCount, useScope } from "@/src/jl/rapid/scope";
+import { go, seenText, sendChallenge, setArenaTab, useFriends, useGangs } from "@/src/jl/rapid/social";
 
 const MAX_FRIENDS = 4;
 
@@ -22,7 +25,7 @@ function Challenge() {
   const params = useLocalSearchParams<{ pid?: string; gang?: string }>();
   const router = useRouter(), uid = useAuth().user?.id || "";
   const friends = useFriends(uid), gangs = useGangs(uid);
-  const cat = useCached<any>("rf.catalog.JEE.portrait", () => rf("/catalog?exam=JEE", uid));
+  const cat = useCached<any>(`rf.catalog.${EXAM()}.wc`, () => rf(`/catalog?exam=${EXAM()}`, uid));
   const picks = useScope();
   const [picked, setPicked] = useState<string[]>(params.pid ? [params.pid] : []);
   const [gang, setGang] = useState(params.gang || "");
@@ -30,18 +33,18 @@ function Challenge() {
   const myFriends = friends.data?.items || [], myGangs = gangs.data?.items || [];
 
   const toggle = (pid: string) => { setGang(""); setPicked((now) => (now.includes(pid) ? now.filter((x) => x !== pid) : now.length < MAX_FRIENDS ? [...now, pid] : now)); };
-  const send = async (link: boolean) => {
-    setBusy(link ? "link" : "send"); setError("");
-    try {
-      const room = await sendChallenge(uid, { ...(gang ? { gang_id: gang } : { pids: picked }), picks, ...(link ? { link: true } : {}) });
-      router.replace(go.room(room));
-      if (link) shareRoom(room, label);
-    } catch (e: any) { setError(e.message); setBusy(""); }
+  // Wit Cards: friends are challenged into a Match Room; a gang plays its Gang War from the gang's page; anyone else
+  // gets a duel code to share on WhatsApp (the reference's open match link is not part of Wit Cards' rules).
+  const send = async (code: boolean) => {
+    if (code) { router.push(go.duel({ kind: "code", exam: EXAM(), picks: encodePicks(picks), n: String(count), r: uuid() })); return; }
+    if (gang) { router.push(go.gang(gang)); return; }
+    setBusy("send"); setError("");
+    try { router.replace(go.room(await sendChallenge(uid, { pids: picked, picks }))); }
+    catch (e: any) { setError(e.message); setBusy(""); }
   };
   const label = scopeLabel(picks), count = useCardCount();
-  const invites = gang ? "your gang" : picked.length ? `${picked.length} friend${picked.length > 1 ? "s" : ""}` : "";
 
-  return <InnerScreen testID="challenge-screen" title="Play Friends" sub="A WhatsApp link, one gang, or up to 4 friends"
+  return <InnerScreen testID="challenge-screen" title="Play Friends" sub="A duel code, one gang, or up to 4 friends"
     footer={<><ErrorBox testID="challenge-error" error={error} />
       <RaisedButton testID="challenge-send" icon="swords" height={62} streak busy={busy === "send"} disabled={(!gang && !picked.length) || !!busy}
         label={gang ? "CHALLENGE GANG" : picked.length > 1 ? `CHALLENGE ${picked.length} FRIENDS` : "SEND CHALLENGE"} sub={label} onPress={() => (picks.length ? send(false) : setSheet(true))} /></>}>
@@ -51,12 +54,12 @@ function Challenge() {
       <View style={styles.linkTop}>
         <View style={styles.wa}><Icon name="whatsapp" size={26} color={arena.text} /></View>
         <View style={styles.flex}>
-          <T w="heavy" size={15} color={arena.gold}>Share a match link</T>
-          <T w="bold" size={12} color={arena.text}>Anyone with the link takes a seat, in the app or a browser. Whoever joins becomes your friend.</T>
+          <T w="heavy" size={15} color={arena.gold}>Share a duel code</T>
+          <T w="bold" size={12} color={arena.text}>Send your code on WhatsApp. A friend who enters it in Rapid Fire plays you 1 v 1.</T>
         </View>
       </View>
-      <RaisedButton testID="challenge-share-link" glyph="whatsapp" height={54} label="SHARE MATCH LINK" busy={busy === "link"} disabled={!!busy}
-        sub={invites ? `Up to 4 players · ${invites} invited too` : "Up to 4 players join you"} onPress={() => (picks.length ? send(true) : setSheet(true))} />
+      <RaisedButton testID="challenge-share-link" glyph="whatsapp" height={54} label="SHARE DUEL CODE" busy={busy === "link"} disabled={!!busy}
+        sub="Valid for 30 minutes · 1 v 1" onPress={() => (picks.length ? send(true) : setSheet(true))} />
     </Panel>
 
     {myGangs.length ? <SectionTitle title="Your gangs" /> : null}
@@ -77,12 +80,12 @@ function Challenge() {
     {!friends.data && friends.loading ? <ActivityIndicator color={arena.aqua} /> : null}
     {myFriends.map((f) => <PersonRow key={f.pid} testID={`challenge-friend-${f.pid}`} p={f} sub={`Level ${f.level} · ${seenText(f)}`} selected={picked.includes(f.pid)} onPress={() => toggle(f.pid)} right={<Check on={picked.includes(f.pid)} />} />)}
     {friends.data && !myFriends.length ? <>
-      <Note testID="challenge-empty">No friends yet? Share a match link above. Everyone who joins from it becomes your friend.</Note>
-      <RaisedButton testID="challenge-find-friends" label="Find friends" icon="friends" onPress={() => { setArenaTab("gang"); router.navigate("/(tabs)/rapid"); }} />
+      <Note testID="challenge-empty">No friends yet? Share a duel code above, or add friends with a Friend Code in Gang.</Note>
+      <RaisedButton testID="challenge-find-friends" label="Find friends" icon="friends" onPress={() => { setArenaTab("gang"); router.navigate("/(tabs)/quiz"); }} />
     </> : null}
     <ErrorBox testID="challenge-load-error" error={friends.error || gangs.error} retry={() => { friends.reload(); gangs.reload(); }} />
 
-    <ScopeSheet visible={sheet} onClose={() => setSheet(false)} subjects={cat.data?.subjects || []} value={picks} onDone={setScope} />
+    <ScopeSheet visible={sheet} onClose={() => setSheet(false)} subjects={subjectsOf(cat.data) || []} value={picks} onDone={setScope} />
   </InnerScreen>;
 }
 
@@ -94,4 +97,6 @@ const styles = StyleSheet.create({
   on: { borderColor: arena.tealHi, backgroundColor: arena.panelHi },
 });
 
-export default withRapid(Challenge);
+export default function ChallengeRoute() {
+  return <ScreenMotion><PaletteContext.Provider value={rapidColors}><Challenge /></PaletteContext.Provider></ScreenMotion>;
+}

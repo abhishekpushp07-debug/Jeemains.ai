@@ -1,0 +1,83 @@
+// Stories row (pockets q, w, x), soon state: one glass ring per subject and class (JEE 6, NEET 8), scrolling sideways
+// at a fixed height like the reference app's row; a tap shows the note. Labels: subject on line 1, class on line 2.
+import { useIsFocused } from "expo-router";
+import { ScrollView, StyleSheet, View } from "react-native";
+
+import { STORIES_SOON_NOTE } from "@/src/exam/examCopy";
+import { PressScale, tapFeedback } from "@/src/glass/Glass";
+import { StoryItem, StorySubject } from "@/src/home/homeConfig";
+import { Icon, IconName } from "@/src/icons/Icon";
+import { useNote } from "@/src/note/Note";
+import { GlassRing } from "@/src/objects/GlassObjects";
+import { radius, useTheme } from "@/src/theme";
+import { T } from "@/src/type/Text";
+
+const ICON: Record<StorySubject, IconName> = { Physics: "atom", Chemistry: "flask", Maths: "pi", Botany: "leaf", Zoology: "paw" };
+
+/** `bleed` is the screen's side padding: the row scrolls edge to edge while its first ring lines up with the page. */
+export function StoriesRow({ stories, width, bleed }: { stories: StoryItem[]; width: number; bleed: number }) {
+  const note = useNote();
+  const running = useIsFocused(); // the boundaries turn only while Home is on screen
+  const col = width / 4; // the approved ring size; the fifth ring peeks in from the right
+  const ring = Math.min(70, Math.floor(col - 10));
+  return (
+    <ScrollView
+      testID="home-stories-row"
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={[styles.row, { marginHorizontal: -bleed }]}
+      contentContainerStyle={{ paddingHorizontal: bleed - 2 }}
+    >
+      {stories.map((s) => (
+        <PressScale
+          key={s.id}
+          testID={`story-ring-${s.id}`}
+          accessibilityRole="button"
+          accessibilityLabel={`${s.subject}, Class ${s.cls}. ${STORIES_SOON_NOTE}`}
+          onPress={() => { tapFeedback(); note(STORIES_SOON_NOTE); }}
+          style={[styles.item, { width: col }]}
+        >
+          <View>
+            <GlassRing size={ring} running={running}>
+              <RingFace item={s} />
+            </GlassRing>
+            <SoonTag />
+          </View>
+          <T testID={`story-label-${s.id}`} variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{`${s.subject}\nClass ${s.cls}`}</T>
+        </PressScale>
+      ))}
+    </ScrollView>
+  );
+}
+
+function RingFace({ item }: { item: StoryItem }) {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.face}>
+      <Icon name={ICON[item.subject]} size={15} color={colors.iconMuted} />
+      <T variant="caption" style={styles.cls}>{item.cls}</T>
+    </View>
+  );
+}
+
+function SoonTag() {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.tagWrap} pointerEvents="none">
+      <View style={[styles.tag, { backgroundColor: colors.barFillStill, borderColor: colors.hairline }]}>
+        <T variant="caption" tone="secondary" style={styles.tagText}>Soon</T>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexGrow: 0 },
+  item: { alignItems: "center", gap: 10 },
+  face: { alignItems: "center", gap: 1 },
+  cls: { fontSize: 13, lineHeight: 16 },
+  label: { textAlign: "center", height: 32, lineHeight: 16 },
+  tagWrap: { position: "absolute", left: 0, right: 0, bottom: -7, alignItems: "center" },
+  tag: { height: 17, paddingHorizontal: 7, borderRadius: radius.pill, borderWidth: 1, justifyContent: "center" },
+  tagText: { fontSize: 10, lineHeight: 12, letterSpacing: 0.4 },
+});

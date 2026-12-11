@@ -1,0 +1,112 @@
+{
+ "collections": {
+  "content_cards": {
+   "key": "id",
+   "count": 23761,
+   "file": "content_cards.jsonl.gz",
+   "sha256": "82b59eadddac360d6e05310e0af7c617c9209b675e36bff4580d84ed2bf82b08",
+   "indexes": [
+    {
+     "keys": [
+      [
+       "id",
+       1
+      ]
+     ],
+     "unique": true,
+     "name": "id_unique"
+    },
+    {
+     "keys": [
+      [
+       "wc.chapter_id",
+       1
+      ]
+     ],
+     "unique": false,
+     "name": "chapter"
+    },
+    {
+     "keys": [
+      [
+       "wc.links",
+       1
+      ]
+     ],
+     "unique": false,
+     "name": "links"
+    },
+    {
+     "keys": [
+      [
+       "wc.exams",
+       1
+      ],
+      [
+       "subject",
+       1
+      ]
+     ],
+     "unique": false,
+     "name": "exams_subject"
+    },
+    {
+     "keys": [
+      [
+       "wc.exam",
+       1
+      ],
+      [
+       "subject",
+       1
+      ]
+     ],
+     "unique": false,
+     "name": "exam_subject"
+    }
+   ]
+  },
+  "witcards": {
+   "key": "id",
+   "count": 40,
+   "file": "witcards.jsonl.gz",
+   "sha256": "93435dafa2f2beaf69d32ad02326d62d218caf35be490b3ae7eab013264fd055",
+   "indexes": [
+    {
+     "keys": [
+      [
+       "id",
+       1
+      ]
+     ],
+     "unique": true,
+     "name": "id_1"
+    },
+    {
+     "keys": [
+      [
+       "links",
+       1
+      ]
+     ],
+     "unique": false,
+     "name": "links_1"
+    }
+   ]
+  },
+  "content_tables": {
+   "key": "_id",
+   "count": 12,
+   "file": "content_tables.jsonl.gz",
+   "sha256": "5d0fe9e356bf87bf2cc32fe9a27a49c24d5f7319a69591fb12ae15d6f315497a",
+   "indexes": []
+  },
+  "content_meta": {
+   "key": "_id",
+   "count": 2,
+   "file": "content_meta.jsonl.gz",
+   "sha256": "fa8c56fc7d1f869bebfc5f020103f8e3d3879a8d95aea72ac30374a006274c6c",
+   "indexes": []
+  }
+ }
+}

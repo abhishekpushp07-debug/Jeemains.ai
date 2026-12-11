@@ -1,35 +1,49 @@
 {
-  "summary": "Iteration 29: Rapid Fire NEET + Biology, pool audit caps, theme contrast. Backend: new suite test_rf_iter29_neet_catalog.py 13/13 PASS; regression test_rf_duels.py + test_rf_and_proxy.py 14/14 PASS (after updating 3 stale assertions that still expected Biology=422 / 3-subject catalog). Catalog returns Physics/Chemistry/Mathematics/Biology + exams map; Biology has 32 chapters x 90 = 2880; every chapter <=90 (inorganic <=120); totals equal DB active pool (9925) and the card JSON files on disk. Biology sessions (mixed + chapter) return 30 Biology cards; 12 random sessions across all subjects served 0 retired cards (4521 retired in DB); repeat-missed with a retired id -> 404. Biology random duel -> AI fallback seated with 30 Biology non-retired cards; invite+cancel works. Frontend (390x844): JEE MAIN/NEET UG toggle works; NEET shows Physics/Chemistry/Biology, JEE shows Maths; Maths -> NEET auto-selects Mixed Biology (2880 cards); NEET -> JEE from Biology selects Maths; chapter sheet lists only current exam subjects (search also limited); Solo sprint Biology/Human Reproduction played 4 cards with feedback, skip, finish summary; Physics solo regression OK; random Biology duel matched AI opponent 'Keerthi R.'; Result Solutions SKIPPED badge = rgb(7,7,7) on rgb(154,147,140) (~7:1, readable). No page errors. No deprecated Expo packages found.",
+  "summary": "Phase 18 (Knockout Cups, Cup Night, crown, Cheer Squads) tested on backend and UI. Backend: tests/test_phase18.py 6/6 plus the new tests/test_phase18_public.py 5/5, run through the public URL. That is 11/11 on the final run. The first run had 1 failure caused by the environment: test-5 was still in a live cup from another session. UI at 390x844 and 340x720, dark and light: Arena banner and KNOCKOUT CUP tile, cup hub (wrong watch code message shown inline, not over the input), real guest flow (FIND A CUP size 4 with Laws of Motion, 40 s lobby '1/4 in', 3 practice rivals, Semi-finals bracket, PLAY YOUR MATCH, 15-card duel, result with 'Back to the cup'), FIRST CROWN / CROWN #2 / CROWN #3 shown once per cup, then SEE MY CROWN opens the cheer squad with 'LEVEL 2 · GOLDEN GLAM'. Also Cup Night page and the QA clock at 7:56 pm (join, YOU'RE IN banner, 'Your seat is ready!' reminder, leave; clock switched off afterwards), Trophy Cabinet stats, Squads (preview LEVEL 3, buy confirm sheet, short-diamond message), crown icons in the Gang-tab friends list, and light regression (Solo Sprint, Quick Match, Home). All core flows work. The issues found are minor copy and UX problems.",
   "backend_issues": {
     "critical": [],
     "minor": [
-      {"endpoint": "sync_cards (server.py:189-207)", "issue": "CATALOG_CACHE.clear() runs every 60s cycle even when no file changed; and if a whole chapter JSON file is deleted, its cards are never retired (retire query only runs per existing file)."}
+      {"endpoint": "cups.rival_seat / begin", "issue": "Practice rival names come from random.choice with no de-dupe, so one cup can seat the same name twice. Seen in 16-player cup 9ca1aa7e: 'Navya V. vs Navya V.' in the same round-1 match."},
+      {"endpoint": "POST /api/rf/cups/{id}/start", "issue": "Checks only host_uid, not kind. The first player of an OPEN cup with 2 or more players can set go=true and start it early with practice rivals. The spec allows an early start only for the Friends cup host."},
+      {"endpoint": "POST /api/rf/cups/watch", "issue": "A code under 6 characters returns a raw Pydantic 422, so the UI shows 'Something went wrong.' Return a friendly 400 (e.g. the 'No cup has this code...' copy) or validate in the app."}
     ]
   },
   "frontend_issues": {
-    "ui_bugs": [],
+    "ui_bugs": [
+      {"component": "app/rapid/duel.tsx:219 duel-head", "issue": "A cup match header reads 'Friend duel · Laws of Motion' because mode 'cup' falls through to 'Friend duel'. It should name the cup round (e.g. 'Knockout Cup · Semi-finals'). battles.tsx:31 history also labels cup matches 'Friend duel'.", "testID": "duel-head", "priority": "MEDIUM"},
+      {"component": "Cup hub scope picker (ScopeSheet reused)", "issue": "The sheet shows the 'QUICK PLAY' eyebrow, a 30/50/100 cards picker and a 'PLAY · 30 cards · 20 s' CTA, but cup matches are always 15 cards. Hide the count and use cup copy (e.g. 'USE THESE CHAPTERS').", "testID": "scope-count / scope-play", "priority": "LOW"},
+      {"component": "squads.tsx Rookie card for a 0-win player", "issue": "Shows 'Win 1 more cup to open' and 'Dancing for you ✓' at the same time, which contradict each other.", "testID": "squad-in-use-1", "priority": "LOW"},
+      {"component": "Duel result (guest)", "issue": "The guest-only 'Save your progress' sheet covers 'Back to the cup' until the player taps 'Not now'. This prompt already existed, but it now blocks the cup return path.", "testID": "duel-back-cup", "priority": "LOW"}
+    ],
     "integration_issues": [],
     "design_issues": [
-      {"screen": "Rapid session header / review list", "issues": ["Subject-tinted small text (11-12px) on black is below 4.5:1: Biology #1F7A55 ~4.0:1, Chemistry #8A6A22 ~4.2:1, Physics #D7263D ~4.2:1 (rapid/session.tsx:213, :55). Consider a lighter text variant of subject colours for text use."]},
-      {"screen": "ChapterSheet 'JUMP BACK IN'", "issues": ["Recent chips are not filtered by exam: in NEET a Maths recent chip would appear and tapping it silently flips exam to JEE (rapid.tsx:240). Consider filtering recent to current exam subjects."]}
+      {"screen": "Cup hub", "issues": ["cup-kind-open and cup-kind-friends segments are 36 px tall (below the 44 px touch target)."]},
+      {"screen": "Cup page (first title)", "issues": ["A champion's crown is snapshotted on their seat when they join, so in the cup that gave them their first crown their name shows no crown in the bracket or result (cup 98dae519). Cups won later show it."]},
+      {"screen": "Cup Night before doors", "issues": ["JOIN CUP NIGHT can be tapped before 7 pm. It then shows the inline 'Doors open at 7:00 pm...' message. This works, but the button could be disabled or say 'DOORS OPEN AT 7:00 PM'."]}
     ],
     "react_native_issues": []
   },
-  "test_report_links": ["/app/backend/tests/test_rf_iter29_neet_catalog.py", "/app/test_reports/pytest/iter29.xml"],
+  "test_report_links": ["/app/backend/tests/test_phase18.py", "/app/backend/tests/test_phase18_public.py", "/app/test_reports/pytest/phase18_all.xml"],
   "action_items": [
-    "Optional: lighten subject colours when used as small text on the black game background (Biology/Chemistry/Physics < 4.5:1).",
-    "Optional: filter ChapterSheet recent chips to the current exam's subjects.",
-    "Optional: only clear CATALOG_CACHE when a card file actually changed."
+    "Change the duel-head label for mode 'cup' (and the Battles history line) to name the cup and round instead of 'Friend duel'.",
+    "Give practice rivals unique names within a cup (random.sample, or pick again on a clash).",
+    "Limit POST /rf/cups/{id}/start to kind == 'private' (409 or 403 for Open cups).",
+    "Make the watch-code error friendly for short codes (accept min_length 1 and return the 'No cup has this code...' message, or check in the app).",
+    "Hide the 30/50/100 count and the QUICK PLAY copy when ScopeSheet is opened from the cup hub (the gang challenge picker reuses it too).",
+    "Squads: for a 0-win player, don't show 'Dancing for you ✓' next to 'Win 1 more cup to open'.",
+    "Optional: make test_phase18::test_friends_cup_rules_and_byes clear test-3/4/5 live cups too, or skip if they are busy. Today it only leaves open cups, so it fails with a 409 when another session has one of them in a live cup."
   ],
   "critical_code_review_comments": [
-    "Exam choice lives in module-level `pick` (rapid.tsx:19) - persists only for app lifetime, resets to JEE on restart (acceptable, noting).",
-    "Spot-check of 9925 prompts: 128 contain 'how many/calculate'-type wording; sampled ones are mental recall (e.g. ions of [Co(NH3)3Cl3], 5P3) - no pen/paper cards observed."
+    "cups.py is 713 lines, over the 700-line guideline. Consider splitting Cup Night (draw, night_tick, night_view and its routes) into night.py.",
+    "pay_once / squad buy use single conditional writes. Payout once per cup:{id} and the parallel buy charged once were both verified.",
+    "Cup Night uses the QA clock row filtered by on: True, so production stays on the real clock when no row exists. After testing the row is on:false, offset 0.",
+    "decide() tie-break order (forfeit > bot > ms) matches REQ-381."
   ],
-  "updated_files": ["/app/backend/tests/test_rf_iter29_neet_catalog.py (new)", "/app/backend/tests/test_rf_and_proxy.py (stale Biology assertions -> Zoology / 4-subject catalog)", "/app/backend/tests/test_rf_duels.py (stale Biology=422 -> Zoology)"],
-  "success_rate": {"backend": "100%", "frontend": "100%"},
-  "seed_data_creation": "TEST_ request_ids sessions for real user; TEST- prefixed uids for duels (one invite cancelled, one bot duel left to settle). One Biology solo sprint finished via UI for test user.",
+  "updated_files": ["/app/backend/tests/test_phase18_public.py (new)"],
+  "success_rate": {"backend": "100% (11/11 on rerun; first run 5/6 because test-5 was held in another session's live cup)", "frontend": "~92% (all requested flows work; 4 minor UI/copy issues)"},
+  "seed_data_creation": "Throwaway guests only (t18pub*, g-t18ui-qa00000[1-3]); g-t18ui-qa000001 was given 9 red + 2 blue diamonds (is_test) and bought Golden Glam. No test-account data changed. Every Friends cup lobby I made was cancelled. The QA clock was used at 19:56 (epoch 4) and by the pytest run (epoch 5), and switched off both times.",
   "retest_needed": false,
   "should_main_agent_self_test": true,
-  "context_for_next_testing_agent": "Run: set -a; . frontend/.env; . backend/.env; set +a; pytest backend/tests/test_rf_iter29_neet_catalog.py. Login 9000000001 -> /rapid -> rf-exam-neet / rf-subject-biology / rf-chapter-picker -> rf-chapter-human-reproduction -> rf-start-button. Do not run card generation/audit scripts.",
-  "rca_of_issue": ""
+  "context_for_next_testing_agent": "Web sign-in: localStorage wc_session_token=JSON token, witcards.exam='\"JEE\"' (otherwise exam onboarding shows), witcards.look, witcards.guest_id='\"g-...\"' to reuse a guest. The Gang-tab friends list does not scroll with scroll_into_view; use a 390x1500 viewport. A crown icon is an svg sibling of the name (no testID). The crown celebration waits for a tap on 'SEE MY CROWN' before the cheer squad (cheer-level-pill) appears.",
+  "rca_of_issue": "First pytest failure: test_friends_cup_rules_and_byes got 409 'Finish the cup you are in first.' when test-5 joined, because test-5 was in live open cup a13d5451 created by another session about 6 minutes earlier and idle in its final. The test only clears open cups. Once that match timed out, the rerun passed."
 }

@@ -1,22 +1,23 @@
 import React, { useCallback, useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
+import { EXAM } from "@/src/jl/exam";
 import { useFocusEffect, useRouter } from "expo-router";
-import { rf } from "@/src/api/client";
-import { useAuth } from "@/src/auth";
-import { useCached } from "@/src/useCached";
-import { T } from "@/src/components/ui";
-import { arena } from "@/src/theme";
-import { Alive, Emblem, GameIcon, Gem } from "@/src/rapid/Art";
-import { GoldTitle, Panel, RaisedButton, Ribbon, SectionTitle, Segment, arenaInput } from "@/src/rapid/arena";
-import { Jelly, Pop, Twinkles } from "@/src/rapid/juice";
-import { Check, Face, InnerScreen, Note, PersonRow } from "@/src/rapid/parts";
-import { CupNightBanner } from "@/src/rapid/CupNight";
-import { LiveStrip } from "@/src/rapid/LiveStrip";
-import { ScopeSheet } from "@/src/rapid/ScopeSheet";
-import { cardCount, scopeLabel, scopeSubjects, setScope, useScope } from "@/src/rapid/scope";
-import { ErrorBox, withRapid } from "@/src/rapid/ui";
-import { clock, cleanCode, go, inboxAge, refreshInbox, seenText, useFriends, useGangs, useInbox } from "@/src/rapid/social";
-import { useGuestMode } from "@/src/guestMode";
+import { rf } from "@/src/jl/api/client";
+import { useAuth } from "@/src/jl/auth";
+import { useCached } from "@/src/jl/useCached";
+import { T } from "@/src/jl/components/ui";
+import { arena } from "@/src/jl/theme";
+import { Alive, Emblem, GameIcon, Gem } from "@/src/jl/rapid/Art";
+import { GoldTitle, Panel, RaisedButton, Ribbon, SectionTitle, Segment, arenaInput } from "@/src/jl/rapid/arena";
+import { Jelly, Pop, Twinkles } from "@/src/jl/rapid/juice";
+import { Check, Face, InnerScreen, Note, PersonRow } from "@/src/jl/rapid/parts";
+import { CupNightBanner } from "@/src/jl/rapid/CupNight";
+import { LiveStrip } from "@/src/jl/rapid/LiveStrip";
+import { ScopeSheet } from "@/src/jl/rapid/ScopeSheet";
+import { cardCount, scopeLabel, scopeSubjects, setScope, subjectsOf, useScope } from "@/src/jl/rapid/scope";
+import { ErrorBox, withRapid } from "@/src/jl/rapid/ui";
+import { clock, cleanCode, go, inboxAge, refreshInbox, seenText, useFriends, useGangs, useInbox } from "@/src/jl/rapid/social";
+import { useGuestMode } from "@/src/jl/guestMode";
 
 export const CUP_SIZES = [4, 8, 16] as const;
 type Size = (typeof CUP_SIZES)[number];
@@ -37,7 +38,7 @@ function MiniBracket({ size, on }: { size: Size; on: boolean }) {
 function CupHub() {
   const router = useRouter(), uid = useAuth().user?.id || "";
   const inbox = useInbox(), friends = useFriends(uid), gangs = useGangs(uid), picks = useScope();
-  const cat = useCached<any>("rf.catalog.JEE.portrait", () => rf("/catalog?exam=JEE", uid));
+  const cat = useCached<any>(`rf.catalog.${EXAM()}.wc`, () => rf(`/catalog?exam=${EXAM()}`, uid));
   const mine = useCached<any>(uid ? `u.${uid}.rfcups` : null, () => rf("/cups", uid), false);
   const [kind, setKind] = useState<"open" | "private">("open"), [size, setSize] = useState<Size>(4);
   const guest = useGuestMode(); // a guest starts Open Cups (a Friends Cup needs friends or a gang)
@@ -46,7 +47,7 @@ function CupHub() {
   const reload = mine.reload;
   useFocusEffect(useCallback(() => { reload(); if (uid) refreshInbox(uid); }, [reload, uid]));
 
-  const cards = cardCount(picks, cat.data?.subjects), enough = cards >= CUP_CARDS;
+  const cards = cardCount(picks, subjectsOf(cat.data)), enough = cards >= CUP_CARDS;
   const myFriends = friends.data?.items || [], myGangs = gangs.data?.items || [];
   const toggle = (pid: string) => { setGang(""); setPicked((now) => (now.includes(pid) ? now.filter((x) => x !== pid) : now.length < size - 1 ? [...now, pid] : now)); };
   const run = async (key: string, fn: () => Promise<any>) => {
@@ -56,7 +57,7 @@ function CupHub() {
     catch (e: any) { fail(e.message); }
     finally { setBusy(""); }
   };
-  const create = () => run("create", () => rf("/cups", uid, { method: "POST", body: { kind, size, picks, ...(kind === "private" ? (gang ? { gang_id: gang } : { pids: picked }) : {}) } }));
+  const create = () => run("create", () => rf("/cups", uid, { method: "POST", body: { kind, size, exam: EXAM(), picks, ...(kind === "private" ? (gang ? { gang_id: gang } : { pids: picked }) : {}) } }));
   const ready = enough && (kind === "open" || !!gang || picked.length > 0);
   const label = scopeLabel(picks);
 
@@ -151,7 +152,7 @@ function CupHub() {
       </Jelly>)}
     </> : null}
 
-    <ScopeSheet visible={sheet} onClose={() => setSheet(false)} subjects={cat.data?.subjects || []} value={picks} onDone={setScope} min={CUP_CARDS} />
+    <ScopeSheet visible={sheet} onClose={() => setSheet(false)} subjects={subjectsOf(cat.data) || []} value={picks} onDone={setScope} min={CUP_CARDS} />
   </InnerScreen>;
 }
 

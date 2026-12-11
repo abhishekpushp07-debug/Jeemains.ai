@@ -1,0 +1,29 @@
+# Phase 25 journeys
+
+- **JRN-290**
+  - steps: Tap TROPHY on the arena bar; open each segment (Ranks: All India / Friends / Gang War; Rewards; My matches).
+  - expected: JEELIVE's Trophy look with the top strip; every section as in Phase 21 (podium, badges, rush, quests, vault, cabinet) and matching `arena_arena-tab-trophy_340.jpg` style.
+- **JRN-291**
+  - steps: Tap GANG; view Friend Code box, friends list, My gangs; create a gang; open it; search a rival and CHALLENGE GANG.
+  - expected: JEELIVE's Gang look matching `arena_arena-tab-gang_340.jpg`; all Phase 15–16 rules and copy unchanged.
+- **JRN-292**
+  - steps: Tap STORE; browse every sub-tab; buy and equip an item; open the Cheer Squads banner and Diamond Vault.
+  - expected: JEELIVE's Store look matching `arena_arena-tab-store_340.jpg`; JEELIVE squad art for all four levels; one charge per buy; equipped look shows everywhere.
+- **JRN-293**
+  - steps: Open Knockout Cup; play an open cup of 4 with rivals; win; watch a cup by code.
+  - expected: JEELIVE's cup hub, lobby, bracket, crown celebration (FIRST CROWN), cheer squad and crown share card (Wit Cards wording); prizes paid once.
+- **JRN-294**
+  - steps: With the cups QA clock, open Cup Night at 19:10, join, look at 19:55 reminder and the arena banner; afterwards view the Champions Wall and tap Cheer.
+  - expected: JEELIVE's Cup Night page, reminder and banner; Champions Wall with that champion's squad art dancing.
+- **JRN-295**
+  - steps: Open a friend's profile who won the last match against you; open a stranger's and your own.
+  - expected: JEELIVE's profile look; friend shows the HeadToHeadCard with "BADLA LO" that opens the scope sheet and rematch room; stranger and own states as in Phase 20; no phone numbers or others' Friend Codes.
+- **JRN-296**
+  - steps: Open All India "Change style" page and pick each style.
+  - expected: JEELIVE's styles page; the card restyles.
+- **JRN-297**
+  - steps: Open `phase23/parity.md`.
+  - expected: Every item is "same" (or an explained allowed difference); none left "differs" or "missing".
+- **JRN-298**
+  - steps: View every pocket-C screen at 390×844 and 340×720 in both app themes; scroll Store and Trophy with CPU 4× (production export).
+  - expected: Nothing cut or overlapping; identical in both app themes; smooth. Backend suite alone passes; Home, Rank, subjects, Me unchanged; pocket A and B screens still pass.

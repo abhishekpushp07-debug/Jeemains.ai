@@ -1,0 +1,48 @@
+# Phase 2 journeys
+
+- **JRN-61**
+  - steps: Ask `GET /api/content/syllabus?exam=JEE`.
+  - expected: 200 JSON with "Physics", "Chemistry" and "Mathematics". Each has "Class 11" and "Class 12" chapters in NCERT order, each chapter with an id, a name, subtopics, a source and a Rapid Fire card count.
+- **JRN-62**
+  - steps: Ask `GET /api/content/syllabus?exam=NEET`.
+  - expected: "Physics", "Chemistry" and "Biology", with Biology's chapters grouped as "Botany" and "Zoology", each split by Class 11 and Class 12. Chapter lists match the NEET syllabus.
+- **JRN-63**
+  - steps: Ask `GET /api/content/syllabus` with no exam, and with `exam=CAT`.
+  - expected: Both answer 400 with "exam must be JEE or NEET".
+- **JRN-64**
+  - steps: Take a chapter id from JRN-61 and ask `GET /api/content/chapters/{id}`. Then ask with a made-up id.
+  - expected: The real id returns its name, class, subject, subtopics, source and card count. The made-up id returns 404 "chapter not found".
+- **JRN-65**
+  - steps: Compare the backbone against the official syllabus documents and the NCERT chapter lists, subject by subject, class by class, for both exams.
+  - expected: No chapter missing, extra or misnamed. Every chapter names its official source and check date.
+- **JRN-66**
+  - steps: Open `GET /api/content/report` and recount the reference files independently (dedupe by id).
+  - expected: The counts per exam and subject equal the source counts. Every Rank file checksum equals the reference. Unlinked cards are under 1% (listed by id). Brand-flagged texts are listed.
+- **JRN-67**
+  - steps: Pick 500 random card ids and compare every field with the reference source.
+  - expected: 500 out of 500 are identical (apart from the listed brand-word replacement).
+- **JRN-68**
+  - steps: Run the content copy again (the command the builder documents), then reopen the report.
+  - expected: Same totals, and zero duplicates added.
+- **JRN-69**
+  - steps: Ask the syllabus twice, the second time with `If-None-Match` set to the first answer's ETag.
+  - expected: The second answer is 304 with no body.
+- **JRN-70**
+  - steps: On Home with JEE, look at the Stories row and swipe it sideways.
+  - expected: Six rings in order: Physics, Chemistry, Maths, each as "Class 11" then "Class 12". The subject is on the first line and the class on the second. The row scrolls sideways and keeps its height. A tap shows "Stories jald aa rahi hain".
+  - superseded: [JRN-2 rings part, JRN-11, JRN-23 rings part]
+- **JRN-71**
+  - steps: Switch to NEET in Me and go back to Home.
+  - expected: Eight rings: Physics, Chemistry, Botany, Zoology, each as "Class 11" then "Class 12". The Instagram-style boundary, glass and "Soon" tags look as before.
+- **JRN-72**
+  - steps: Block `/api/app/home`, open Home on JEE, then on NEET.
+  - expected: The built-in 6-ring or 8-ring row draws. No error, no spinner.
+- **JRN-73**
+  - steps: Click through Home, the bar, the subject and Colleges pages, Me, and both themes, while watching the network.
+  - expected: Phase 1 still works (the current journeys of Revisions 2–4). Zero requests to any jeelive host. No "JEELIVE" text on any screen or in any content answer.
+- **JRN-74**
+  - steps: Time 50 calls each of the syllabus (JEE, NEET) and one chapter. Measure the gzip size of the syllabus.
+  - expected: p95 under 300 ms and the syllabus gzip under 80 KB.
+- **JRN-75**
+  - steps: Open the report's NEET counts, then ask the NEET syllabus for a shared chapter (e.g. Physics "Laws of Motion").
+  - expected: NEET Physics and Chemistry counts include the shared JEE cards whose chapters are in the NEET syllabus, listed as "shared". A JEE-only chapter's cards are not tagged NEET. Each shared card is otherwise identical to its source.

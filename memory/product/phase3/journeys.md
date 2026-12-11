@@ -1,0 +1,74 @@
+# Phase 3 journeys
+
+- **JRN-76**
+  - steps: As a guest, open Home, the subject pages, Colleges, Rank, Quiz, Battles, Mission and Me.
+  - expected: Everything opens with no sign-in asked. Me shows "Guest" and a "Sign in / Create account" button.
+- **JRN-77**
+  - steps: Me → "Sign in / Create account" → "Create account". Enter the name "Test Student", a fresh valid number, PIN 4826 twice, then submit.
+  - expected: The recovery code screen shows an XXXX-XXXX code with "Copy" and "Save this code. It is the only way to reset your PIN." "I have saved it" goes to Home, whose greeting second line is "Test Student".
+- **JRN-78**
+  - steps: On Create account, try the number 12345, then 5123456789. Try PINs 4826 / 4827, then PIN 12.
+  - expected: "Enter a valid 10-digit mobile number" for both bad numbers, "PINs don't match", then "PIN must be 4 digits". The form keeps its values.
+- **JRN-79**
+  - steps: Create an account with a number that already has one.
+  - expected: "This number already has an account. Sign in instead." Its button opens the "Sign in" tab.
+- **JRN-80**
+  - steps: Sign out from Me. Sign in with the right number and PIN.
+  - expected: Signed in, back where you started. Me shows the name, the masked number (e.g. "98•••••210"), Change PIN, New recovery code, Sign out, Delete account, Look and Exam.
+- **JRN-81**
+  - steps: Sign in with the right number and a wrong PIN, then with an unknown number.
+  - expected: "Wrong mobile number or PIN" both times, without saying which one is wrong.
+- **JRN-82**
+  - steps: Enter 5 wrong PINs for one number, then try the right PIN. Then send 20 wrong PINs at the same moment for another number.
+  - expected: After 5, "Please wait 15 min before trying again — or use Forgot PIN." and even the right PIN is refused. In the parallel burst, at most 5 are counted.
+- **JRN-83**
+  - steps: Forgot PIN? Enter the number, the saved recovery code and a new PIN twice.
+  - expected: The PIN is set and a fresh recovery code is shown once. The old PIN and the old recovery code no longer work. Other signed-in sessions of that account are signed out.
+- **JRN-84**
+  - steps: Forgot PIN with a wrong recovery code, 5 times.
+  - expected: "Wrong mobile number or recovery code", and locked for 15 minutes after 5 tries.
+- **JRN-85**
+  - steps: Signed in: Change PIN with a wrong current PIN, then with the right one and a new PIN twice.
+  - expected: "Current PIN is wrong", then "PIN changed". The new PIN signs in and the old one doesn't. Other sessions are signed out.
+- **JRN-86**
+  - steps: Signed in: Me → New recovery code → enter the PIN.
+  - expected: A new code is shown once. Forgot PIN with the old code fails, and with the new code works.
+- **JRN-87**
+  - steps: Signed in: Delete account → enter the PIN, type "DELETE", confirm. Then create a new account with the same number.
+  - expected: "Your account is deleted", and Me is a guest again. The old PIN no longer signs in. The same number can create a fresh account.
+- **JRN-88**
+  - steps: As a guest choose NEET, then create an account. Sign out, switch the exam to JEE, sign in again. Repeat the merge call 3 times through the API.
+  - expected: After sign-up the account's exam is NEET. After signing in, the account's saved exam (NEET) is restored. The repeated merges add nothing (0 duplicates).
+- **JRN-89**
+  - steps: Sign in, then make the server forget the session (sign out everywhere from another session, or reset the PIN). Reopen the app.
+  - expected: The app quietly shows the guest state, with no crash and no error screen.
+- **JRN-90**
+  - steps: Look at the entry screen, then tap "Privacy policy & account deletion".
+  - expected: It shows "Your PIN protects sign-in. No OTP is sent." The privacy page lists what's stored (name, number, PIN hash, progress), says no SMS or OTP is used, and explains deletion.
+- **JRN-91**
+  - steps: After the whole journey run, search the database, the server logs and every account API answer.
+  - expected: No PIN and no recovery code anywhere in plain text.
+- **JRN-92**
+  - steps: Open every Phase 3 screen at 390×844 and 340×720 in both themes, with the keyboard open on the form screens.
+  - expected: Nothing is cut or overlapping. It's the glass look with royal red / royal blue text. Every action stays reachable above the keyboard.
+- **JRN-93**
+  - steps: A light regression of Phases 1–2: Home, the bar, the Phoenix, the Stories row (6 / 8 rings), the content APIs.
+  - expected: Unchanged and working. No requests to any jeelive host.
+
+---
+
+## Revision 2 journeys (owner, 10 Dec 2026)
+- **JRN-111**
+  - steps: Create an account with a valid name, number and PIN.
+  - expected: Signed in and taken straight back (Home greets by name). No recovery code screen.
+  - superseded: [JRN-77]
+- **JRN-112**
+  - steps: Sign out → Sign in → "Forgot PIN?" → enter the number and a new PIN twice → "Set new PIN".
+  - expected: "Your new PIN is set." with "Go to sign in". The new PIN signs in and the old one doesn't. No recovery code is asked anywhere.
+  - superseded: [JRN-83, JRN-84, JRN-86]
+- **JRN-113**
+  - steps: Forgot PIN with a number that has no account.
+  - expected: "No account with this number. Create one instead."
+- **JRN-114**
+  - steps: Open Me while signed in.
+  - expected: Name, masked number, Change PIN, Sign out, Delete account, Look, Exam. No "New recovery code".
