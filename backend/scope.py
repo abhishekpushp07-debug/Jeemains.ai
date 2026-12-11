@@ -6,11 +6,12 @@ from typing import Literal, Optional
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-ORDER = ("Physics", "Chemistry", "Mathematics", "English", "Logical Reasoning")
-SHORT = {"Physics": "Physics", "Chemistry": "Chemistry", "Mathematics": "Maths", "English": "English", "Logical Reasoning": "Reasoning"}
+ORDER = ("Physics", "Chemistry", "Mathematics", "English", "Logical Reasoning", "Biology", "Botany", "Zoology")
+SHORT = {"Physics": "Physics", "Chemistry": "Chemistry", "Mathematics": "Maths", "English": "English", "Logical Reasoning": "Reasoning",
+         "Biology": "Biology", "Botany": "Botany", "Zoology": "Zoology"}
 CLASSIC_PICKS = 5  # the longest list before chapters could be ticked freely: up to here nothing changed
 MAX_PICKS = 150  # a ceiling on the size of a request (the bank has 110 chapters), not a rule of the game
-Subject = Literal["Physics", "Chemistry", "Mathematics", "English", "Logical Reasoning"]
+Subject = Literal["Physics", "Chemistry", "Mathematics", "English", "Logical Reasoning", "Biology", "Botany", "Zoology"]
 CARD_COUNTS = (30, 50, 100)  # what a student can choose for one round
 CARD_SECONDS = 20  # rule R1: 20 seconds per card in every mode
 
@@ -40,6 +41,8 @@ def label_of(picks: list) -> str:
     whole = [SHORT.get(p["subject"], p["subject"]) for p in picks if not p["chapter"]]
     chapters = [p["chapter"] for p in picks if p["chapter"]]
     if not chapters:
+        if whole == ["Physics", "Chemistry", "Botany", "Zoology"]:  # NEET's four
+            return "PCB Mixed"
         return "PCM Mixed" if whole == ["Physics", "Chemistry", "Maths"] else "Mixed " + " + ".join(whole)
     if not whole:
         if len(chapters) > CLASSIC_PICKS:  # many chapters ticked one by one: "33 chapters · Physics + Chemistry"

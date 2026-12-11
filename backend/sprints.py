@@ -15,13 +15,14 @@ from gamify import phoenix
 from load_guard import arena_gate
 from rapid_deck import fresh_deck, seen_cards
 from revision import record_learning, weak_chapters, weak_topic_deck
-from scope import CARD_SECONDS, MAX_PICKS, Pick, normalise, scope_fields
+from scope import CARD_SECONDS, MAX_PICKS, Pick, Subject, normalise, scope_fields
+import wc_neet
 from jl_track import track_server
 
 
 class SessionCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    subject: Literal["Physics", "Chemistry", "Mathematics", "English", "Logical Reasoning", "Biology"] = "Physics"
+    subject: Subject = "Physics"  # Botany and Zoology: NEET's halves of Biology (Witcircle part 4, scope.Subject)
     chapter: Optional[str] = Field(default=None, max_length=80)
     picks: Optional[List[Pick]] = Field(default=None, max_length=MAX_PICKS)  # whole subjects or chapters for a fresh sprint
     count: int = Field(default=30, ge=1, le=MAX_ROUND)  # a fresh sprint is 30, 50 or 100 cards
@@ -193,7 +194,9 @@ def make_router(db, rf_user, award):
         s = RfSession.from_mongo(await db.rf_sessions.find_one({"user_id": uid, "request_id": data.request_id}))
         if not s:
             ids = list(dict.fromkeys(data.card_ids))
-            found = {c["id"]: c["subject"] for c in await db.rf_cards.find({"id": {"$in": ids}, "exam": exam, "retired": {"$ne": True}}, {"_id": 0, "id": 1, "subject": 1}).to_list(MAX_ROUND)}
+            # NEET (Witcircle part 4): only cards of approved chapters, never a held one, may be written as played.
+            mine = {"$and": [{"id": {"$in": ids}, "exam": exam, "retired": {"$ne": True}}, await wc_neet.open_scope(db, exam)]}
+            found = {c["id"]: c["subject"] for c in await db.rf_cards.find(mine, {"_id": 0, "id": 1, "subject": 1}).to_list(MAX_ROUND)}
             ids = [i for i in ids if i in found]  # a card that left the bank (removed or retired) since the phone fetched it is left out
             if not ids:
                 raise HTTPException(404, "These cards are no longer in the bank.")

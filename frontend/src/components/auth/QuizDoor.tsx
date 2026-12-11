@@ -8,6 +8,9 @@ import { RapidGem } from "@/src/components/RapidGem";
 import { GUEST_HOME } from "@/src/guestMode";
 import { setArenaTab } from "@/src/rapid/social";
 import { arena, colors, fx, radius, space } from "@/src/theme";
+import { WC_EXAM } from "@/src/witcircle/shown";
+
+const SUBJECT_LINE = WC_EXAM === "NEET" ? "Physics, Chemistry and Biology" : "Physics, Chemistry and Mathematics";
 
 /** The sign-in screen's Quiz key (the owner, 7 Dec 2026): the tab bar's turning blue diamond, the same Quiz name, and
  *  the game's line in a teal tab. One tap plays Rapid Fire at once as "Guest N", with no sign-up; signing in stays
@@ -35,7 +38,7 @@ export function QuizDoor() {
   useEffect(() => { if (ready && wanted) void play(); }, [ready, wanted, play]);
   return <View style={styles.wrap}>
     <Press testID="entry-quiz" onPress={play} disabled={busy} accessibilityRole="button" scaleTo={0.96} style={[styles.press, !ready && !wanted && styles.waiting]}
-      accessibilityLabel="Quiz. Challenge yourself in a pen-down fight of Physics, Chemistry and Mathematics concepts. No pen, only brain. Bina sign-in ke khelo.">
+      accessibilityLabel={`Quiz. Challenge yourself in a pen-down fight of ${SUBJECT_LINE} concepts. No pen, only brain. Bina sign-in ke khelo.`}>
       {/* One frosted glass card (the owner, 9 Dec 2026, after the LiquidGlass look): colour behind a frosted pane, a white rim, a soft light on its upper
           half and a wide soft shadow under it. The shadow is on the key itself, whose base is solid (no dark patch through
           the glass on Android); the glass layers are drawn on top and never take a tap. */}
@@ -58,7 +61,7 @@ export function QuizDoor() {
             </View>
           </View>
           <View testID="entry-quiz-tab" style={styles.tab}>
-            <T testID="entry-quiz-line" w="semibold" size={narrow ? 12 : 12.5} color={arena.tealOutline} style={styles.center}>Challenge yourself in a pen-down fight of Physics, Chemistry and Mathematics concepts.</T>
+            <T testID="entry-quiz-line" w="semibold" size={narrow ? 12 : 12.5} color={arena.tealOutline} style={styles.center}>{`Challenge yourself in a pen-down fight of ${SUBJECT_LINE} concepts.`}</T>
             <T testID="entry-quiz-motto" w="heavy" size={narrow ? 12.5 : 13} color={arena.tealOutline} style={[styles.center, styles.motto]}>NO PEN, ONLY BRAIN.</T>
           </View>
           {busy || wanted ? <ActivityIndicator testID="entry-quiz-busy" color={colors.brandPrimary} /> : null}

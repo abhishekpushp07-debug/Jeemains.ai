@@ -12,13 +12,14 @@ import { ApiError, RF_BASE, rapidAccess, rf } from "@/src/api/client";
 import { storage } from "@/src/utils/storage";
 import { CLASSIC_PICKS, CatalogSubject, Pick, SUBJECTS, cardCount } from "@/src/rapid/scope";
 import { shelf } from "./shelf";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 export type BankCard = { id: string; exam: string; subject: string; chapter: string; topic: string; prompt: string; formula: string; options: string[]; answer: number; explain: string; diagram?: any };
 type Part = { subject: string; hash: string; cards: number; bytes: number; chapters: { name: string; count: number }[] };
 type Kept = { parts: Part[]; checked: number };
 export type BankView = { ready: boolean; cards: number; subjects: CatalogSubject[]; busy: boolean };
 
-const EXAM = "JEE", KEY = "kept.bank.JEE.v1", SEEN_KEY = "kept.bank.seen.v1";
+const EXAM = WC_EXAM, KEY = `kept.bank.${WC_EXAM}.v1`, SEEN_KEY = "kept.bank.seen.v1";
 const RECHECK_MS = 6 * 3600 * 1000; // the list is asked for again at most this often
 const SEEN_MAX = 1500; // the cards dealt lately on this phone: dealt again only after the others
 const fileOf = (subject: string) => `bank.jee.${subject.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json`;

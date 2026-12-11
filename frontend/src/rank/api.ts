@@ -1,5 +1,6 @@
 // Rank tab data: everything comes from our server (/api/rank), nothing is bundled in the app.
 import { BACKEND } from "@/src/api/client";
+import { wcHeaders } from "@/src/witcircle/build";
 
 export type Level = "tough" | "normal" | "easy";
 export type Category = "GEN" | "EWS" | "OBC-NCL" | "SC" | "ST";
@@ -49,7 +50,7 @@ export async function call<T>(path: string, body?: unknown): Promise<T> {
   try {
     const res = await fetch(`${BACKEND}/api/rank${path}`, {
       method: body === undefined ? "GET" : "POST", signal: ctrl.signal,
-      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      headers: body === undefined ? wcHeaders() : { "Content-Type": "application/json", ...wcHeaders() },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const data = await res.json().catch(() => null);

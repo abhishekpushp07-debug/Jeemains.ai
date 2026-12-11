@@ -1,11 +1,17 @@
 import { useSyncExternalStore } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 /** What a round is played on: picks, each a whole subject (chapter null) or one chapter. Mirrors backend/scope.py. */
 export type Pick = { subject: string; chapter?: string | null };
 export type CatalogSubject = { name: string; total: number; chapters: { name: string; count: number }[] };
 
-export const SUBJECTS = ["Physics", "Chemistry", "Mathematics", "English", "Logical Reasoning"] as const;
+/** The exam this run plays (Witcircle, src/witcircle/shown.ts): NEET's are Physics, Chemistry, Botany and Zoology
+ * (Botany and Zoology are Biology's cards, backend/wc_neet.py); JEE's as always. */
+export const SUBJECTS: readonly string[] = WC_EXAM === "NEET" ? ["Physics", "Chemistry", "Botany", "Zoology"]
+  : ["Physics", "Chemistry", "Mathematics", "English", "Logical Reasoning"];
+/** The whole exam's short name: "PCM" for JEE, "PCB" for NEET (the server names rounds the same way). */
+export const MIX = WC_EXAM === "NEET" ? "PCB" : "PCM";
 /** BITSAT's two extra sections live in the same arena (cards follow the BITSAT 2026 syllabus). */
 export const BITSAT_SUBJECTS = ["English", "Logical Reasoning"] as const;
 export const isBitsat = (s?: string) => (BITSAT_SUBJECTS as readonly string[]).includes(s || "");
@@ -13,13 +19,14 @@ export const isBitsat = (s?: string) => (BITSAT_SUBJECTS as readonly string[]).i
 export const CLASSIC_PICKS = 5;
 /** A ceiling on one request (the bank has 110 chapters), not a rule of the game. The same number as the server's. */
 export const MAX_PICKS = 150;
-export const PCM: Pick[] = SUBJECTS.slice(0, 3).map((subject) => ({ subject, chapter: null }));
-export const SHORT: Record<string, string> = { Physics: "Physics", Chemistry: "Chemistry", Mathematics: "Maths", English: "English", "Logical Reasoning": "Reasoning" };
-const order = (s: string) => { const i = (SUBJECTS as readonly string[]).indexOf(s); return i < 0 ? 9 : i; };
+export const PCM: Pick[] = SUBJECTS.slice(0, WC_EXAM === "NEET" ? 4 : 3).map((subject) => ({ subject, chapter: null }));
+export const SHORT: Record<string, string> = { Physics: "Physics", Chemistry: "Chemistry", Mathematics: "Maths", English: "English", "Logical Reasoning": "Reasoning", Botany: "Botany", Zoology: "Zoology" };
+const order = (s: string) => { const i = SUBJECTS.indexOf(s); return i < 0 ? 9 : i; };
+const ALL_NAMES = PCM.map((p) => SHORT[p.subject]).join("+");
 
 export const pickKey = (p: Pick) => `${p.subject}:${p.chapter || "*"}`;
 export const isWhole = (picks: Pick[], subject: string) => picks.some((p) => p.subject === subject && !p.chapter);
-export const isPCM = (picks: Pick[]) => picks.length === 3 && PCM.every((s) => isWhole(picks, s.subject));
+export const isPCM = (picks: Pick[]) => picks.length === PCM.length && PCM.every((s) => isWhole(picks, s.subject));
 
 /** One tidy list: no repeats, a whole subject swallows its own chapters, always in the same order. */
 export function normalise(picks: Pick[]): Pick[] {
@@ -38,10 +45,10 @@ export function scopeLabel(picks: Pick[]): string {
   const whole = picks.filter((p) => !p.chapter).map((p) => SHORT[p.subject] || p.subject);
   const chapters = picks.filter((p) => p.chapter).map((p) => p.chapter as string);
   if (!picks.length) return "Pick a subject";
-  if (!chapters.length) return isPCM(picks) ? "PCM Mixed" : `Mixed ${whole.join(" + ")}`;
+  if (!chapters.length) return isPCM(picks) ? `${MIX} Mixed` : `Mixed ${whole.join(" + ")}`;
   if (!whole.length && chapters.length > CLASSIC_PICKS) {
     const names = [...new Set(normalise(picks).map((p) => SHORT[p.subject] || p.subject))];
-    return `${chapters.length} chapters · ${names.join("+") === "Physics+Chemistry+Maths" ? "PCM" : names.join(" + ")}`;
+    return `${chapters.length} chapters · ${names.join("+") === ALL_NAMES ? MIX : names.join(" + ")}`;
   }
   if (!whole.length) return chapters.length === 1 ? chapters[0] : `${chapters[0]} +${chapters.length - 1} more`;
   return `Mixed ${whole[0]} +${picks.length - 1} more`;

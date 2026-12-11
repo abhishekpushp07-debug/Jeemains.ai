@@ -26,6 +26,7 @@ from fastapi.responses import Response
 
 from database import ROOT_DIR
 from exam_groups import SUBJECTS, Exam, require_active_exam
+import wc_neet
 from rapid_deck import KINDS, selection_pool
 from scope import CARD_COUNTS, CARD_SECONDS
 
@@ -70,16 +71,19 @@ async def parts(db, exam: str) -> dict:
         order = json.loads((ROOT_DIR / "rapidfire" / "chapters.json").read_text())
         made = {}
         for subject in SUBJECTS[exam]:
+            on = await wc_neet.open_chapters(db, exam, subject)  # None for JEE; NEET: the approved chapters only
             cards = []
             async for c in db.rf_cards.find({"exam": exam, "subject": subject, "retired": {"$ne": True}}, {"_id": 0, "diagram": 1, **{k: 1 for k in KEEP}}).batch_size(2000):
                 if c.get("diagram") and c["diagram"].get("kind") not in KINDS:
                     continue  # the same cards a sprint leaves out (rapid_deck.selection_pool)
+                if on is not None and (c["chapter"] not in on or c["id"] in wc_neet.HELD):
+                    continue  # NEET: approved chapters only, held cards left out
                 row = {"id": c["id"], "chapter": c["chapter"], "topic": c.get("topic") or "", "prompt": c["prompt"], "formula": c.get("formula") or "",
                        "options": c["options"], "answer": c["answer"], "explain": c.get("explain") or ""}
                 if c.get("diagram"):
                     row["diagram"] = c["diagram"]
                 cards.append(row)
-            made[subject] = await asyncio.to_thread(pack, exam, subject, cards, order.get(subject, []))
+            made[subject] = await asyncio.to_thread(pack, exam, subject, cards, (wc_neet.ORDER if exam == "NEET" else order).get(subject, []))
         _built[exam] = {"mark": mark, "checked": now, "at": now, "parts": made}
         return made
 

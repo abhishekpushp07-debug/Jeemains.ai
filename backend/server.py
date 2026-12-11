@@ -56,6 +56,10 @@ import ceo_rf_v2
 import partner_feed
 import partner_panel
 import partner_share
+import witcircle
+import wc_neet
+import wc_rank
+import wc_control
 from arena_web import router as arena_web_router
 from branding import router as branding_router
 from cors_config import allowed_origins
@@ -159,12 +163,17 @@ api.include_router(partner_share.make_router(db, jl_proxy.client))  # shared stu
 api.include_router(partner_feed.make_router(db))  # the partner app's live data feed: /api/partner/v1/feed/* (partner key; off until switched on)
 api.include_router(push_panel.make_router(db))  # notifications: the owner's page /api/owner/notify
 api.include_router(preview_shots.make_router())  # the owner's preview only: screenshots for the website (/api/preview/shots)
+api.include_router(witcircle.make_router(db, rf_user))  # Witcircle part 1: the student's type (/api/rf/wc/type) + the owner's switches
+api.include_router(wc_neet.make_router(db))  # Witcircle part 4: the owner approves NEET's chapters one by one (/api/owner/witcircle/neet/chapters)
+api.include_router(wc_rank.make_router(db))  # Witcircle part 5: NEET Rank's official tables (/api/rank/neet) and their checks
+api.include_router(wc_control.make_router())  # Witcircle part 8: the owner's control room (/api/owner/witcircle)
 app.include_router(api)
 install_access_guard(app, db)
 app.add_middleware(AssetAwareCompression, minimum_size=1024, compresslevel=4)
 app.add_middleware(ServerTiming)
 app.add_middleware(InflightCounter)
 app.add_middleware(health_stats.RouteStats)
+app.add_middleware(witcircle.Mark, db=db)  # Witcircle part 4: each call's build mark, for the NEET gates (exam_groups.py)
 app.add_exception_handler(ArenaBusy, busy_response)
 app.add_exception_handler(RequestValidationError, log_redact.validation_error)
 app.add_middleware(CORSMiddleware, allow_credentials=True, allow_origins=allowed_origins(), allow_methods=["*"], allow_headers=["*"], expose_headers=['Server-Timing', 'X-Cache', 'Retry-After'])
@@ -197,6 +206,9 @@ async def startup():
     asyncio.create_task(shift_papers.watch_site(db, jl_proxy.client))
     await partner_feed.ensure_indexes(db)
     await partner_share.ensure_indexes(db)
+    await witcircle.ensure_indexes(db)
+    await wc_neet.ensure_indexes(db)
+    await wc_rank.ensure(db)
     asyncio.create_task(partner_feed.loop(db))  # scans + signed messages only while the owner has the feed on
     asyncio.create_task(warm_up())
 

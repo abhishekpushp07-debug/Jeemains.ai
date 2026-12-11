@@ -23,13 +23,14 @@ import { ArenaWait, useArenaWait } from "@/src/rapid/ArenaWait";
 import { track } from "@/src/jlTracker";
 import { DiamondsWon, GemFlare, StreakGem, gemAt } from "@/src/rapid/StreakGem";
 import { rapidColors as colors, radius, space, rapidSubjectColor as subjectColor } from "@/src/theme";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 const LIMIT = CARD_SECONDS * 1000;
 const mono = () => (globalThis.performance?.now ? globalThis.performance.now() : Date.now());
 // The server was not heard at all: no line, or a line too slow (not an answer of its own, such as "the arena is full").
 const noLine = (e: any) => !(e instanceof ApiError) || e.status === 0;
 const SLOW_MS = 4000; // a fresh sprint the server has not dealt by then is dealt from the phone's own cards
-type RCard = { id: string; exam?: string; subject: string; chapter: string; topic: string; prompt: string; formula: string; options: string[]; answer: number; explain: string; diagram?: Diagram };
+type RCard = { id: string; exam?: string; subject: string; part?: string; chapter: string; topic: string; prompt: string; formula: string; options: string[]; answer: number; explain: string; diagram?: Diagram };
 type Res = { card_id: string; outcome: "correct" | "incorrect" | "skipped" | "timed_out"; choice: number | null; ms: number };
 
 function Summary({ s, cards, onRepeat, onAgain, onExit, historical }: { s: any; cards: RCard[]; onRepeat: (ids: string[]) => void; onAgain: () => void; onExit: () => void; historical?: boolean }) {
@@ -103,7 +104,7 @@ function RapidSessionRound() {
   const reduced = useReducedMotion();
   const [session, setSession] = useState<any>(null);
   const [cards, setCards] = useState<RCard[]>([]);
-  const [error, setError] = useState(() => (p.exam && p.exam !== "JEE") || p.subject === "Biology" || p.diagrams === "1" ? "This practice is archived. Return to JEE Main Rapid Fire." : "");
+  const [error, setError] = useState(() => (p.exam && p.exam !== WC_EXAM) || (p.subject === "Biology" && WC_EXAM !== "NEET") || p.diagrams === "1" ? "This practice is archived. Return to JEE Main Rapid Fire." : "");
   const [empty, setEmpty] = useState(false);
   const [i, setI] = useState(0);
   // The answer and the time-out belong to one card, so a new card can never show the last card's lock, not even for a frame.
@@ -132,7 +133,7 @@ function RapidSessionRound() {
   useEffect(() => {
     let alive = true;
     if (!uid) return; // wait for auth hydration (avoids a 401 POST on cold deep-link)
-    if ((p.exam && p.exam !== "JEE") || p.subject === "Biology" || p.diagrams === "1") {
+    if ((p.exam && p.exam !== WC_EXAM) || (p.subject === "Biology" && WC_EXAM !== "NEET") || p.diagrams === "1") {
       return;
     }
     // A fresh sprint on the student's own picks can also be dealt from the cards this phone keeps (src/offline/bank.ts):
@@ -147,7 +148,7 @@ function RapidSessionRound() {
     const slow = own ? setTimeout(() => { void toPhone(); }, SLOW_MS) : undefined;
     const run = p.review
       ? rf(`/sessions/${p.review}`, uid).then((s) => { if (!alive) return; setCards(s.cards); if (s.status === "completed") setDone(s); else setSession(s); })
-      : rf("/sessions", uid, { method: "POST", body: { exam: "JEE", subject: picks?.[0].subject || p.subject || "Physics", chapter: picks ? null : p.chapter || null, count: p.revision === "1" || p.ids ? 30 : size, revision: p.revision === "1", weak_topics: p.weak === "1", request_id: reqId.current,
+      : rf("/sessions", uid, { method: "POST", body: { exam: WC_EXAM, subject: picks?.[0].subject || p.subject || "Physics", chapter: picks ? null : p.chapter || null, count: p.revision === "1" || p.ids ? 30 : size, revision: p.revision === "1", weak_topics: p.weak === "1", request_id: reqId.current,
           ...(picks && !p.ids && p.revision !== "1" && p.weak !== "1" ? { picks } : {}), ...(p.ids ? { card_ids: p.ids.split(",") } : {}) } })
           .then((s) => { clearTimeout(slow); if (!alive) return; setSession(s); setCards(s.cards); track("rapid_fire_started", { mode: "solo" }); });
     run.catch(async (e) => {
@@ -263,7 +264,7 @@ function RapidSessionRound() {
   });
   const cardStyle = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }, { rotate: `${x.value / 25}deg` }] }));
 
-  const tint = subjectColor(card?.subject || p.subject);
+  const tint = subjectColor(card?.part || card?.subject || p.subject);
   const onAgain = () => router.replace({ pathname: "/rapid/session", params: { exam: done?.exam || session?.exam || p.exam, subject: p.subject || cards[0]?.subject || "Physics", chapter: p.chapter || "", picks: p.picks || "", diagrams: p.diagrams || "", weak: p.weak || "", n: String(size), r: uuid() } });
   const examLabel = isBitsat(card?.subject) ? "BITSAT" : session?.exam || done?.exam || p.exam || "";
 
@@ -274,7 +275,7 @@ function RapidSessionRound() {
           <Icon name="close" size={22} color={colors.onSurface} />
         </Press>
         <View style={{ flex: 1 }}>
-          <T testID="rf-session-exam" w="heavy" size={12} color={colors.onSurfaceSecondary} numberOfLines={1}>{card ? p.weak === "1" ? `Weak Topic · ${done ? (done.label?.split(" · ")[1] || "your weak subtopics") : card.topic || card.chapter}` : `${examLabel} · ${card.subject} · ${done ? (done.chapter || "Mixed chapters") : card.chapter}` : "Rapid Fire"}</T>
+          <T testID="rf-session-exam" w="heavy" size={12} color={colors.onSurfaceSecondary} numberOfLines={1}>{card ? p.weak === "1" ? `Weak Topic · ${done ? (done.label?.split(" · ")[1] || "your weak subtopics") : card.topic || card.chapter}` : `${examLabel} · ${card.part || card.subject} · ${done ? (done.chapter || "Mixed chapters") : card.chapter}` : "Rapid Fire"}</T>
           {card && !done ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
               <T w="heavy" size={16} color={colors.onSurfaceInverse} testID="rf-card-counter" numberOfLines={1}>{narrow ? `${i + 1} / ${cards.length}` : `Card ${i + 1} of ${cards.length}`}</T>

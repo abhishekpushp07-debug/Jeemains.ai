@@ -9,6 +9,7 @@ import { ApiError, rf } from "@/src/api/client";
 import { resources } from "@/src/resourceCache";
 import { storage } from "@/src/utils/storage";
 import type { Pick } from "@/src/rapid/scope";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 export type Res = { card_id: string; outcome: "correct" | "incorrect" | "skipped" | "timed_out"; choice: number | null; ms: number };
 export type KeptRound = { request_id: string; session?: string; picks?: Pick[] | null; card_ids: string[]; results: Res[]; played_at: string; repeat?: boolean };
@@ -70,7 +71,7 @@ export function sendRounds(uid: string): Promise<Sent> {
     for (const id of await ids(uid)) {
       let round: (KeptRound & { uid?: string }) | null = null;
       try { round = JSON.parse((await storage.getItem<string | null>(roundKey(id), null)) || "null"); } catch { round = null; }
-      const whole = { request_id: id, exam: "JEE", card_ids: round?.card_ids, results: round?.results, played_at: round?.played_at, repeat: !!round?.repeat, ...(round?.picks?.length ? { picks: round.picks } : {}) };
+      const whole = { request_id: id, exam: WC_EXAM, card_ids: round?.card_ids, results: round?.results, played_at: round?.played_at, repeat: !!round?.repeat, ...(round?.picks?.length ? { picks: round.picks } : {}) };
       try {
         if (round && round.uid === uid && Array.isArray(round.card_ids) && round.card_ids.length) {
           let closed: any;

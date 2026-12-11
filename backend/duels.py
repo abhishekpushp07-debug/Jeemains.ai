@@ -21,7 +21,8 @@ from load_guard import arena_gate, load
 from rapid_deck import fresh_deck
 from gamify import level_of, phoenix
 from social import make_pid, public_name, team_line, team_scores
-from scope import CARD_COUNTS, CARD_SECONDS, MAX_PICKS, Pick, label_for, normalise, scope_fields, scope_of
+from scope import CARD_COUNTS, CARD_SECONDS, MAX_PICKS, Pick, Subject, label_for, normalise, scope_fields, scope_of
+import wc_neet
 from leagues import record_battle
 from jl_track import track_server
 
@@ -51,7 +52,7 @@ def entry_seconds(players: int) -> float:
 
 class DuelCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    subject: Literal["Physics", "Chemistry", "Mathematics", "English", "Logical Reasoning", "Biology"] = "Physics"
+    subject: Subject = "Physics"  # Botany and Zoology: NEET's halves of Biology (Witcircle part 4, scope.Subject)
     chapter: Optional[str] = Field(default=None, max_length=80)
     picks: Optional[List[Pick]] = Field(default=None, max_length=MAX_PICKS)  # whole subjects or chapters; wins over subject and chapter
     mode: Literal["random", "invite"]
@@ -603,7 +604,9 @@ def make_router(db, rf_user, public_card, award):
                              "trail": [a["outcome"] == "correct" for a in p["answers"][-8:]] if not p.get("bot") else []} for p in d["players"]]}
 
     def public_card_dict(c):
-        return {k: c.get(k) for k in ("id", "exam", "subject", "chapter", "topic", "prompt", "formula", "options", "answer", "explain", "diagram")}
+        d = {k: c.get(k) for k in ("id", "exam", "subject", "chapter", "topic", "prompt", "formula", "options", "answer", "explain", "diagram")}
+        part = wc_neet.part_of(c.get("subject"), c.get("chapter")) if c.get("exam") == "NEET" else None
+        return {**d, "part": part} if part else d  # NEET's Biology card says Botany or Zoology (Witcircle part 4)
 
     @r.post("", dependencies=[Depends(arena_gate)])
     async def create(data: DuelCreate, x_rf_user: Optional[str] = Header(None)):

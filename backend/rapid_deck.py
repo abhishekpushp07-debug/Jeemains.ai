@@ -5,6 +5,7 @@ import re
 from fastapi import HTTPException
 from metadata_cache import metadata_cache
 from scope import CLASSIC_PICKS
+import wc_neet
 
 KINDS = {'ydse', 'ellipse', 'charged_ring'}
 
@@ -16,14 +17,20 @@ def fingerprint(prompt):
 async def selection_pool(db, exam, subject):
     """One subject's playable cards, by chapter: {chapter: [[card id, short prompt fingerprint], ...]}.
     Kept small on purpose (a third of the size of one row per card with a full fingerprint) so every subject stays in memory."""
+    real = wc_neet.real_subject(subject)  # Witcircle part 4: Botany and Zoology are Biology's cards
+
     async def load():
         groups = {}
-        async for c in db.rf_cards.find({'exam': exam, 'subject': subject, 'retired': {'$ne': True}},
+        async for c in db.rf_cards.find({'exam': exam, 'subject': real, 'retired': {'$ne': True}},
                                         {'_id': 0, 'id': 1, 'chapter': 1, 'prompt': 1, 'diagram.kind': 1}).batch_size(2000):
             if not c.get('diagram') or c['diagram'].get('kind') in KINDS:
                 groups.setdefault(c['chapter'], []).append([c['id'], fingerprint(c['prompt'])[:16]])
         return groups
-    return (await metadata_cache.get_or_load(f'{db.name}:pool:{exam}:{subject}', load, ttl=120))[0]
+    pool = (await metadata_cache.get_or_load(f'{db.name}:pool:{exam}:{real}', load, ttl=120))[0]
+    on = await wc_neet.open_chapters(db, exam, subject)  # None for JEE: every chapter, as always
+    if on is None:
+        return pool
+    return {ch: [r for r in rows if r[0] not in wc_neet.HELD] for ch, rows in pool.items() if ch in on}  # NEET: held cards stay out
 
 
 async def seen_cards(db, uid, exam):
@@ -94,7 +101,7 @@ async def fresh_deck(db, exam, subject, chapter=None, count=30, picks=None, uid=
 
     async def forget():
         for s in subjects:
-            await metadata_cache.invalidate_prefix(f'{db.name}:pool:{exam}:{s}')
+            await metadata_cache.invalidate_prefix(f'{db.name}:pool:{exam}:{wc_neet.real_subject(s)}')
 
     for attempt in range(2):
         try:
@@ -105,7 +112,7 @@ async def fresh_deck(db, exam, subject, chapter=None, count=30, picks=None, uid=
             # A chapter may have gained cards since the metadata snapshot.
             await forget()
             continue
-        docs = await db.rf_cards.find({'id': {'$in': ids}, 'exam': exam, 'subject': {'$in': subjects},
+        docs = await db.rf_cards.find({'id': {'$in': ids}, 'exam': exam, 'subject': {'$in': list(dict.fromkeys(wc_neet.real_subject(s) for s in subjects))},
                                       'retired': {'$ne': True}}, {'_id': 0}).to_list(count)
         by_id = {c['id']: c for c in docs if not c.get('diagram') or c['diagram'].get('kind') in KINDS}
         if len(by_id) == count and len({fingerprint(c['prompt']) for c in by_id.values()}) == count:

@@ -50,12 +50,18 @@ async def main():
         await page.wait_for_selector(tid("home-screen"), timeout=90000)
         await page.goto(BASE + "/live")
         # Today's AITS day moves every day: read its number from the card (the QA learner has attempted it)
+        # Just after midnight IST the new day is live and not yet attempted (the QA learner never plays): then the Today
+        # card has no button to measure, which is said plainly, and AITS Analysis below is still measured.
+        await page.wait_for_selector('[data-testid^="series-day-"]', timeout=90000)
+        await asyncio.sleep(3)
         btn = page.locator('[data-testid^="series-today-analysis-"]').first
-        await btn.wait_for(state="visible", timeout=60000)
-        n = (await btn.get_attribute("data-testid")).rsplit("-", 1)[1]
-        live = await steady(page, [f"series-day-{n}", f"series-today-analysis-{n}"])
-        ok("Today card: button and card keep one height for 6 s", len({tuple(x) for x in live}) == 1, live)
-        ok("Today card: the button stays a button (at most 64 px tall)", live[-1][1] and live[-1][1] <= 64, live[-1])
+        n = (await btn.get_attribute("data-testid")).rsplit("-", 1)[1] if await btn.count() else ""
+        if not n:
+            print("SKIP Today card: today's AITS paper is not attempted by the QA learner yet (the series day moved), nothing to measure")
+        if n:
+            live = await steady(page, [f"series-day-{n}", f"series-today-analysis-{n}"])
+            ok("Today card: button and card keep one height for 6 s", len({tuple(x) for x in live}) == 1, live)
+            ok("Today card: the button stays a button (at most 64 px tall)", live[-1][1] and live[-1][1] <= 64, live[-1])
         await page.goto(BASE + "/series-analysis")
         await page.wait_for_selector(tid("series-analysis-0-analysis"), timeout=60000)
         ana = await steady(page, ["series-analysis-0", "series-analysis-0-analysis"])

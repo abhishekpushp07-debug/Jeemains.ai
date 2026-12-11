@@ -1,3 +1,6 @@
+import { MIX } from "./scope";
+import { WC_EXAM } from "@/src/witcircle/shown";
+
 import React, { useRef, useState } from "react";
 import { Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
@@ -34,7 +37,7 @@ function ChampionCard({ r, me, code, width }: { r: DailyResult; me: Me; code?: s
       </View>
       <View style={[styles.inline, { gap: 8 * u }]}><Avatar icon={me.avatar} frame={me.frame} size={36 * u} /><T w="heavy" size={17 * u} color={arena.text} numberOfLines={1} style={styles.shrink}>{me.name}</T></View>
       <View style={[styles.cta, { borderRadius: 14 * u, paddingVertical: 7 * u, paddingHorizontal: 10 * u }]}>
-        <T w="heavy" size={11.5 * u} color={arena.gold} style={styles.center}>Same {r.total} PCM cards for every JEE student. Beat me!</T>
+        <T w="heavy" size={11.5 * u} color={arena.gold} style={styles.center}>Same {r.total} {MIX} cards for every {WC_EXAM} student. Beat me!</T>
         {code ? <T w="heavy" size={11.5 * u} color={arena.aqua} style={[styles.center, styles.spaced]}>FRIEND CODE {prettyCode(code)}</T> : null}
       </View>
     </View>
@@ -52,7 +55,7 @@ export function DailyShare({ result, onBack }: { result: DailyResult; onBack: ()
   const [busy, setBusy] = useState(false), [note, setNote] = useState("");
   const caption = `🔥 ${result.rank ? `I'm #${grouped(result.rank)} in India` : "I finished"} in today's JEELIVE.AI All India Rapid Fire!\n`
     + `${result.correct}/${result.total} cards right in ${secs(result.ms)} · ${grouped(result.players)} player${result.players === 1 ? "" : "s"} today.\n`
-    + `Same ${result.total} PCM cards for every JEE student. Can you beat me?${code ? `\nMy Friend Code: ${prettyCode(code)}` : ""}\nhttps://jeelive.ai`;
+    + `Same ${result.total} ${MIX} cards for every ${WC_EXAM} student. Can you beat me?${code ? `\nMy Friend Code: ${prettyCode(code)}` : ""}\nhttps://jeelive.ai`;
   const send = async () => {
     setBusy(true); setNote("");
     try { setNote((await shareCard(card, { caption, filename: "JEELIVE-All-India.png" })).note); }

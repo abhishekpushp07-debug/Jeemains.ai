@@ -17,6 +17,7 @@ import { cardCount, scopeLabel, scopeSubjects, setScope, useScope } from "@/src/
 import { ErrorBox, withRapid } from "@/src/rapid/ui";
 import { clock, cleanCode, go, inboxAge, refreshInbox, seenText, useFriends, useGangs, useInbox } from "@/src/rapid/social";
 import { useGuestMode } from "@/src/guestMode";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 export const CUP_SIZES = [4, 8, 16] as const;
 type Size = (typeof CUP_SIZES)[number];
@@ -37,7 +38,7 @@ function MiniBracket({ size, on }: { size: Size; on: boolean }) {
 function CupHub() {
   const router = useRouter(), uid = useAuth().user?.id || "";
   const inbox = useInbox(), friends = useFriends(uid), gangs = useGangs(uid), picks = useScope();
-  const cat = useCached<any>("rf.catalog.JEE.portrait", () => rf("/catalog?exam=JEE", uid));
+  const cat = useCached<any>(`rf.catalog.${WC_EXAM}.portrait`, () => rf(`/catalog?exam=${WC_EXAM}`, uid));
   const mine = useCached<any>(uid ? `u.${uid}.rfcups` : null, () => rf("/cups", uid), false);
   const [kind, setKind] = useState<"open" | "private">("open"), [size, setSize] = useState<Size>(4);
   const guest = useGuestMode(); // a guest starts Open Cups (a Friends Cup needs friends or a gang)

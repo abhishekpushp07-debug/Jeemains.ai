@@ -14,6 +14,7 @@ import { DailyResultView } from "@/src/rapid/DailyParts";
 import { DAILY_CARDS, DailyResult } from "@/src/rapid/daily";
 import { track } from "@/src/jlTracker";
 import { rapidColors as colors, radius, space, rapidSubjectColor as subjectColor } from "@/src/theme";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 // All India Rapid: the server deals one card at a time and keeps the clock (the phone never holds the answer key).
 type PCard = { i: number; subject: string; chapter: string; prompt: string; options: string[] };
@@ -71,14 +72,14 @@ function DailyRound() {
     if (!uid) return;
     let alive = true;
     setError("");
-    rf<Reply>("/daily/start", uid, { method: "POST", body: { exam: "JEE" } }).then((r) => { if (alive) { handle(r, true); track("rapid_fire_started", { mode: "daily" }); } }).catch((e) => { if (alive) setError(e.message); });
+    rf<Reply>("/daily/start", uid, { method: "POST", body: { exam: WC_EXAM } }).then((r) => { if (alive) { handle(r, true); track("rapid_fire_started", { mode: "daily" }); } }).catch((e) => { if (alive) setError(e.message); });
     return () => { alive = false; };
   }, [uid, n, handle]);
 
   const send = useCallback(async (body: { i: number; choice: number | null; skip: boolean }) => {
     retry.current = body;
     try {
-      const r = await rf<Reply>("/daily/answer", uid, { method: "POST", body: { exam: "JEE", ...body } });
+      const r = await rf<Reply>("/daily/answer", uid, { method: "POST", body: { exam: WC_EXAM, ...body } });
       retry.current = null; setError("");
       handle(r, r.answer === undefined);
     } catch (e: any) { setError(e.message + " Your answer is safe — tap Retry."); }
@@ -100,7 +101,7 @@ function DailyRound() {
 
   const finish = async () => {
     setExit(false);
-    try { const r = await rf<Reply>("/daily/finish", uid, { method: "POST", body: { exam: "JEE" } }); if (r.status === "done") { setFresh(true); setResult(r.result); } }
+    try { const r = await rf<Reply>("/daily/finish", uid, { method: "POST", body: { exam: WC_EXAM } }); if (r.status === "done") { setFresh(true); setResult(r.result); } }
     catch (e: any) { setError(e.message); }
   };
   const back = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/rapid"));

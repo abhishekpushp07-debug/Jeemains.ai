@@ -31,6 +31,10 @@ import { PushCard } from "@/src/push/PushCard";
 import { useTestPass } from "@/src/testpass/data";
 import { TestPassStrip } from "@/src/testpass/HomeStrip";
 import { StoriesRail } from "@/src/stories/StoriesRail";
+import { HomeHeaderEnd } from "@/src/witcircle/ExamChip";
+import { ConfirmType } from "@/src/witcircle/ConfirmType";
+import { WC_EXAM } from "@/src/witcircle/shown";
+import { HomeNeet } from "@/src/witcircle/HomeNeet";
 
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? "good night" : h < 12 ? "good morning" : h < 17 ? "good afternoon" : "good evening"; };
 // The three exams keep their own tile look; the names come from the website.
@@ -45,7 +49,12 @@ const BUILT_IN_TILES = EXAMS.map(e => ({ slug: e.slug, name: e.name }));
 // Explore ("bitsat mocks"). It stays when the owner hides BITSAT on the website.
 const SCORE200: GridItem = { id: "score200", icon: "bullseye-arrow", label: "SCORE 200", value: "wingfire · bloodline", badge: "NEW", to: "/score200" };
 
-export default function Home() {
+// Witcircle part 6: NEET's Home (src/witcircle/HomeNeet.tsx); JEE's is as before.
+export default function HomeTab() {
+  return WC_EXAM === "NEET" ? <HomeNeet /> : <Home />;
+}
+
+function Home() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const share = useShare();
@@ -69,7 +78,7 @@ export default function Home() {
     // requests while the first screen is still loading. Navigation promotes demand.
     const t = setTimeout(() => {
       prefetch(`u.${uid}.pyq.jee-main`, signal => getPyqCatalogue(signal), false);
-      prefetch("rf.catalog.JEE.portrait", () => rf("/catalog?exam=JEE", uid));
+      prefetch(`rf.catalog.${WC_EXAM}.portrait`, () => rf(`/catalog?exam=${WC_EXAM}`, uid));
       // The next screens most opened from Home, read before the tap with their own keys (plan_speed.md, S3); skipped
       // when this phone already holds a copy, one at a time behind the two above.
       const done = testsSearch("completed");
@@ -116,9 +125,12 @@ export default function Home() {
       <View style={{ gap: space.lg }}>
         <View testID="home-header" style={styles.header}>
           <BrandMark testID="home-brand" height={44} />
-          <Press testID="home-account-button" onPress={() => router.push("/account")} accessibilityLabel="Account" style={styles.account}>
-            <Glyph name="account-outline" size={22} color={colors.onSurface} stroke={1.5} />
-          </Press>
+          {/* Witcircle: the exam chip sits beside Account while the owner has "choose" on (src/witcircle/ExamChip.tsx). */}
+          <HomeHeaderEnd>
+            <Press testID="home-account-button" onPress={() => router.push("/account")} accessibilityLabel="Account" style={styles.account}>
+              <Glyph name="account-outline" size={22} color={colors.onSurface} stroke={1.5} />
+            </Press>
+          </HomeHeaderEnd>
         </View>
         <View style={{ gap: 2 }}>
           <T testID="home-greeting" w="heavy" size={26}>{greeting()}{first ? `, ${first.toLowerCase()}` : ""}.</T>
@@ -126,6 +138,7 @@ export default function Home() {
         </View>
         {/* The nine feature stories, in the owner's order (src/stories; order and names from /api/owner/stories). */}
         <StoriesRail />
+        <ConfirmType />
       </View>
 
       {expired ? (

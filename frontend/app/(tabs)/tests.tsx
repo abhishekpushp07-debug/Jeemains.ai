@@ -24,6 +24,8 @@ import { useSearchTrack } from "@/src/searchTrack";
 import { PillRow } from "@/src/misfire/parts";
 import { OFFLINE, kindChips, readKindCounts, siteKind, testsKey, testsSearch, uncountedKinds } from "@/src/mytests/kinds";
 import { DayInfo, SeriesAttempt, dayAttempt, useSeriesData } from "@/src/series";
+import { WC_EXAM } from "@/src/witcircle/shown";
+import { NeetSoon } from "@/src/witcircle/NeetSoon";
 
 type Tab = "progress" | "saved" | "completed";
 const TABS: Tab[] = ["completed", "progress", "saved"];
@@ -138,7 +140,14 @@ function AitsCard({ r, onOpen }: { r: AitsRow; onOpen: (to: string) => void }) {
   );
 }
 
-export default function MyTests() {
+// Witcircle part 6: NEET's tests come with neetlive.ai; until then the tab says so (src/witcircle/NeetSoon.tsx).
+export default function TestsTab() {
+  return WC_EXAM === "NEET"
+    ? <NeetSoon testID="neet-tests-soon" title="NEET tests" line="PYQs, mock tests aur All India series neetlive.ai ke saath aayenge. Tab tak Quiz se roz practice karo." />
+    : <MyTests />;
+}
+
+function MyTests() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { user } = useAuth();

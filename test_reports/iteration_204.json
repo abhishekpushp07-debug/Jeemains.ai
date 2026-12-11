@@ -1,0 +1,55 @@
+{
+  "summary": "Witcircle MVP (plan v4, parts 1-8) tested on the preview at 390x844 and 340x720. Backend: new pytest tests/test_witcircle_gates.py 22/22 (switches shape and defaults, NEET 410 gates for unmarked, bad-mark and switch-off requests, /api/rank/neet 410, owner write/read routes refused 401/403 with and without X-Owner-Panel, control room CSP nonce/no-store/DENY/noindex, PUT /api/rf/wc/type needs a pass). E1's checks rerun: p1 16/16, p2 42/42, p3 24/24, p4 29/29, p56 20/20, p78 12/12. Own independent UI suite tests/t1_witcircle_iter204.py: default 16/16, choose+confirm 28/28, brand 14/14, NEET paint 14/14 (no crimson #D91222/#C1121F, shield has no red fills, neet-off and safe-on restart into JEE), signed-in JEE Home/Rank/My Tests/Stories 16/16 (no overflow at 390/340), JEE guest Solo Sprint 10/10, control room 3/3. NEET-on window (logged by 'qa-preview testing agent', set back to false, 0 chapters left approved, nothing deleted): marked NEET catalog empty with 0 approved, rank/neet 200 []. Found and FIXED one 500: GET /api/rf/leaderboard?exam=NEET raised KeyError 'NEET' (gamify.board_locks only had ACTIVE_EXAMS) whenever NEET was on (26 tracebacks in backend.err.log from today's NEET windows); now 200. Found (not fixed): public /api/rf/cards lists all 2,880 NEET Biology cards (questions+options, no answers) for a marked request while 0 chapters are approved, bypassing the owner's chapter approval; jobs.sweep archives late NEET matches without settling them; 59 NEET cards whose answer key contradicts their own explanation (e.g. Plant Kingdom 'Chara' key Charophyceae vs explanation Chlorophyceae). No deprecated Expo packages (expo-av / expo-barcode-scanner / expo-background-fetch) found.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/rf/leaderboard?exam=NEET (marked, neet on)", "issue": "500 KeyError 'NEET' at gamify.py:343 (board_locks built from ACTIVE_EXAMS=('JEE',)). FIXED by T1: board_locks now built from get_args(Exam). Verified 200 with neet on, 410 with neet off/unmarked, JEE 200.", "priority": "HIGH"},
+      {"endpoint": "GET /api/rf/cards?exam=NEET&subject=Biology (public, X-WC-Build, neet on)", "issue": "Returns total 2880 (e.g. 'Anatomy of Flowering Plants') while wc_neet_chapters on:true = 0. The route (gamify.py:396) does not apply wc_neet.chapter_scope, so unapproved NEET chapters leak (prompts+options) despite the owner rule 'unapproved chapters are left out'. Also /api/rf/cards?subject=Biology with only X-WC-Build.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "jobs.sweep (rf_duels)", "issue": "jobs.py:35 marks late matches whose exam is not in ACTIVE_EXAMS as 'archived' without settle(); with NEET on, an unsettled late NEET match (waiting >30 min or past end) gets no rewards. Should use the NEET-open rule (switch) instead of ACTIVE_EXAMS."},
+      {"endpoint": "POST /api/rf/sessions/offline", "issue": "Accepts any NEET card ids (filters only by exam/retired), not by approved chapters; low risk because the phone's bank is filtered, but /api/rf/cards (above) hands out unapproved ids."},
+      {"endpoint": "rf_cards (exam NEET) content", "issue": "59 of 7,585 live NEET cards have an answer key that contradicts their own explanation (heuristic: explanation names exactly one option and it is not the key). Examples: 'Chara (stonewort) belongs to which algal class?' key Charophyceae, explain Chlorophyceae (Plant Kingdom, one of the chapters QA approves); GEAC 'E' key Evaluation vs Engineering; first peptide hormone structure key Oxytocin vs Insulin. Full list: /app/test_reports/t1_wc204/neet_key_vs_explain_suspects.json. Matters once the owner approves chapters."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "NEET lobby when the browser has neet on but a server copy still answers neet off (switch propagation up to 30 s / cache mismatch)", "issue": "Lobby shows the raw server text 'This exam is archived in this app. Return to JEE Main.' with Retry to a NEET student (seen only by giving neet to the browser alone). Consider a NEET-friendly message (e.g. the rf-neet-soon card) for 410 while painted NEET.", "affected_testIDs": ["rapid-fire-home"]}
+    ],
+    "design_issues": [
+      {"screen": "/choose step 1 (neet off)", "issues": ["The disabled NEET card and its 'Jald aa raha hai' pill are dimmed to grey-on-navy; the pill text has low contrast (hard to read at 340x720)."]},
+      {"screen": "Rank tab at 340x720 (JEE, not Witcircle-specific)", "issues": ["Exam segment 'JEE Main / COMEDK / JEE Adv' wraps 'WBJEE' alone onto a second row."]},
+      {"screen": "Sign-in screen, NEET Blue with brand off", "issues": ["JEELIVE logo shows the JEE tagline 'SCORE 200+ WITH AI' to NEET students (expected per spec while brand is off; note for the owner)."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_witcircle_gates.py",
+    "/app/tests/t1_witcircle_iter204.py",
+    "/app/tests/t1_wc204_neet_session.py",
+    "/app/tests/t1_wc204_neet_board_fix.py",
+    "/app/test_reports/pytest/witcircle_gates.xml",
+    "/app/test_reports/t1_wc204/",
+    "/app/test_reports/t1_wc204/neet_key_vs_explain_suspects.json"
+  ],
+  "action_items": [
+    "Apply wc_neet.chapter_scope (approved chapters only) in public GET /api/rf/cards for NEET (and when subject=Biology defaults to NEET); add a check to witcircle_p4_check.py with 0 and 1 approved chapters.",
+    "jobs.sweep: decide NEET's late matches by the NEET-open rule, not ACTIVE_EXAMS, so they are settled (rewards) instead of archived while NEET is on.",
+    "Review the 59 NEET cards whose key contradicts the explanation (list in test_reports/t1_wc204/neet_key_vs_explain_suspects.json) before the owner approves their chapters; at least fix 'Chara' in Plant Kingdom.",
+    "Keep the gamify.py board_locks fix (NEET leaderboard 500) and add a NEET-on leaderboard check to the witcircle regression.",
+    "Optional: friendlier NEET message for a 410 in the NEET lobby; raise contrast of the 'Jald aa raha hai' pill on /choose."
+  ],
+  "critical_code_review_comments": [
+    "gamify.py:163 (fixed) and jobs.py:35 still key off ACTIVE_EXAMS=('JEE',); grep for other ACTIVE_EXAMS uses whenever NEET is opened behind the switch (card_bank.py:141 'exams' map also lists only JEE).",
+    "tests/witcircle_p1_check.py lets PUT /api/rf/wc/type reach the server (by design: it writes neet.11 then gives back jee.12). Running it adds 4 wc_type_changes records to the TEST account each run (final type stays JEE·12). The review asked for that PUT to be intercepted; p2/p3/p56 do intercept.",
+    "witcircle_p4_check.py does not assert the round header text; T1 verified 'NEET · Botany · Plant Kingdom' from its 340 screenshot only.",
+    "witcircle.py comment still says 'placeholder mark' for brand; the owner's real logo is in use."
+  ],
+  "updated_files": ["/app/backend/gamify.py (board_locks for every Exam; removed unused ACTIVE_EXAMS import)"],
+  "success_rate": {"backend": "95% (22/22 gates; 1 fixed 500; 1 open NEET approval leak)", "frontend": "100% of executed UI checks (E1 143/143, T1 101/101)"},
+  "seed_data_creation": "No seed. Preview wc_settings.neet set true then false 3 times (logged in wc_switch_log by 'qa-preview testing agent' and by E1's p4/p56 scripts); p4 upserted 4 wc_neet_chapters and set them back on:false (logged). Guests were created by guest play (p4/p56/T1 Solo Sprints, one POST /api/rf/guest). E1's p1 script wrote 4 type changes for the TEST account (uid 9c914eba..., final JEE·12 as before). Nothing deleted.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Preview switches all off; neet false; 0 NEET chapters approved. Server switch cache is 30 s: wait ~35 s after changing wc_settings before asserting (tests/test_witcircle_gates.py fails right after a NEET window for that reason). Run browser suites one at a time. T1 suite: python3 tests/t1_witcircle_iter204.py [default|choose|brand|paint|signed|jeesolo|control]. NEET leaderboard check: python3 tests/t1_wc204_neet_board_fix.py (toggles neet, logs, sets back).",
+  "rca_of_issue": "NEET leaderboard 500: gamify.make_router built board_locks = {exam: Lock() for exam in ACTIVE_EXAMS} at a time NEET was archived; Witcircle part 4 opened NEET via require_active_exam + neet_now, so the route passed the gate then indexed board_locks['NEET'] -> KeyError -> 500. Reproduced by marked GET /api/rf/leaderboard?exam=NEET with neet on (26 tracebacks in backend.err.log). Fix: locks for get_args(Exam). NEET cards leak: GET /api/rf/cards builds its query from exam/subject/chapter only and never calls wc_neet.chapter_scope (used by catalog, rf_bank and rapid_deck)."
+}

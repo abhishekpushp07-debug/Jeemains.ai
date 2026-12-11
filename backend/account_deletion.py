@@ -281,7 +281,9 @@ async def erase_companion(db, uid: str) -> dict:
             ("mission_links", db.mission_links, {"uid": uid}),
             ("gang_reports", db.rf_gang_reports, {"uid": uid}),
             ("access", db.rf_access, {"uid": uid}),
-            ("trusted_sessions", db.rf_trust, {"uid": uid})):
+            ("trusted_sessions", db.rf_trust, {"uid": uid}),
+            ("witcircle_type", db.wc_types, {"_id": uid}),  # the student's exam and class, and their changes (witcircle.py)
+            ("witcircle_type_changes", db.wc_type_changes, {"uid": uid})):
         done[key] = (await collection.delete_many(query)).deleted_count
     done["mobile_number"] = await erase_number(db, uid)  # wiped from its row, the row itself stays (student_numbers.py)
     done["contacts"] = await erase_contacts(db, uid, "deleted")  # numbers, names and check values wiped; rows stay (contacts.py)

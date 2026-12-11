@@ -13,6 +13,7 @@ from pymongo import UpdateOne
 import health_stats
 from database import ROOT_DIR, BaseDocument, from_field, to_field
 from exam_groups import ACTIVE_EXAMS, SUBJECTS, Exam, require_active_exam
+import wc_neet
 from metadata_cache import metadata_cache
 from rf_access import maintenance_on
 from scope import CARD_COUNTS
@@ -41,7 +42,12 @@ class Card(BaseDocument):
 
 
 def public_card(c: Card) -> dict:
-    return c.model_dump(exclude={"mongo_id", "syllabus"})
+    d = c.model_dump(exclude={"mongo_id", "syllabus"})
+    # Witcircle part 4: NEET students see Biology as Botany and Zoology; each Biology card says which half it is.
+    part = wc_neet.part_of(c.subject, c.chapter) if c.exam == "NEET" else None
+    if part:
+        d["part"] = part
+    return d
 
 
 CARD_HASHES: dict[str, str] = {}  # card file -> content hash already in Mongo (shared by every process via rf_meta)
@@ -126,6 +132,8 @@ def make_router(db):
         async def load():
             scope = {"exam": exam}
             rows = await (await db.rf_cards.aggregate([{"$match": {"retired": {"$ne": True}, **scope}}, {"$group": {"_id": {"s": "$subject", "c": "$chapter"}, "n": {"$sum": 1}, "diagrams": {"$sum": {"$cond": [{"$ifNull": ["$diagram", False]}, 1, 0]}}}}])).to_list(1000)
+            if exam == "NEET":  # Witcircle part 4: Physics, Chemistry, Botany, Zoology, the approved chapters only (wc_neet.py)
+                return await wc_neet.catalog(db, rows)
             order = {subject: chapters for subject, chapters in json.loads((ROOT_DIR / "rapidfire" / "chapters.json").read_text()).items() if subject in SUBJECTS[exam]}
             counts = {(r["_id"]["s"], r["_id"]["c"]): r["n"] for r in rows}
             return {"exam": exam, "diagram_count": sum(r["diagrams"] for r in rows), "subjects": [{"name": s, "total": sum(counts.get((s, c), 0) for c in chs),

@@ -18,6 +18,7 @@ import { ErrorBox } from "./ui";
 import { Glitter } from "./Glitter";
 import { go, ordinal, takeArenaPart } from "./social";
 import { useGuestMode } from "@/src/guestMode";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 type Part = "ranks" | "rewards" | "matches";
 const MEDAL = [arena.gold, "#D8DEE9", "#E0A36B"];
@@ -35,7 +36,7 @@ function Ranks({ uid }: { uid: string }) {
 
 function AllIndia({ uid }: { uid: string }) {
   const router = useRouter();
-  const board = useCached<any>(uid ? `u.${uid}.rfboard.JEE` : null, () => rf("/leaderboard?exam=JEE", uid), false);
+  const board = useCached<any>(uid ? `u.${uid}.rfboard.${WC_EXAM}` : null, () => rf(`/leaderboard?exam=${WC_EXAM}`, uid), false);
   const reload = board.reload;
   useFocusEffect(useCallback(() => { reload(); }, [reload]));
   const d = board.data;
@@ -113,8 +114,8 @@ function Rewards({ uid }: { uid: string }) {
 function Matches({ uid }: { uid: string }) {
   const router = useRouter();
   const [kind, setKind] = useState<"duels" | "solo">("duels");
-  const duels = useCached<any>(uid ? `u.${uid}.rfduels.JEE` : null, () => rf("/duels?exam=JEE", uid), false);
-  const solo = useCached<any>(uid ? `u.${uid}.rfhist.JEE` : null, () => rf("/history?exam=JEE", uid), false);
+  const duels = useCached<any>(uid ? `u.${uid}.rfduels.${WC_EXAM}` : null, () => rf(`/duels?exam=${WC_EXAM}`, uid), false);
+  const solo = useCached<any>(uid ? `u.${uid}.rfhist.${WC_EXAM}` : null, () => rf(`/history?exam=${WC_EXAM}`, uid), false);
   const { reload: reloadDuels } = duels, { reload: reloadSolo } = solo;
   useFocusEffect(useCallback(() => { reloadDuels(); reloadSolo(); }, [reloadDuels, reloadSolo]));
   const q = kind === "duels" ? duels : solo;

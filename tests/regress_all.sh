@@ -16,6 +16,16 @@ run() {  # name, command...   (the full output of each suite: /tmp/regress_logs/
 }
 run "node solution_state" node tests/solution_state_check.js
 run "backend partner app (feed + panel + shared students, 10 Dec)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_partner_feed.py backend/tests/test_partner_panel.py backend/tests/test_partner_share.py
+run "backend witcircle part 1 (type, old builds, switches)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_witcircle_base.py
+run "witcircle part 1 in the app 390+340 (build mark, type to account)" python3 tests/witcircle_p1_check.py
+run "backend witcircle parts 4-8 (NEET quiz, rank tables, control room)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_wc_neet.py backend/tests/test_wc_rank.py backend/tests/test_wc_control.py
+run "witcircle part 2 in the app 390+340 (exam and class choice)" python3 tests/witcircle_p2_check.py
+run "witcircle part 3 in the app 390+340 (NEET Blue, restarts, safe mode)" python3 tests/witcircle_p3_check.py
+run "witcircle part 4 in the app 390+340 (NEET quiz, preview switch for the run)" python3 tests/witcircle_p4_check.py
+run "witcircle parts 5+6 in the app 390+340 (NEET rank, home, tests, stories)" python3 tests/witcircle_p56_check.py
+run "witcircle parts 7+8 in the app 390+340 (logo, control room)" python3 tests/witcircle_p78_check.py
+run "backend witcircle gates (iteration 204: switches, 410s, owner routes, control page)" python3 -m pytest -q -p no:cacheprovider backend/tests/test_witcircle_gates.py
+run "t1 witcircle iteration 204 390+340 (default, brand, paint, signed)" python3 tests/t1_witcircle_iter204.py
 run "node ready_clock" node tests/ready_clock_check.js
 run "node my_tests_kinds" node tests/my_tests_kinds_check.js
 run "backend matched+tags+namune+shots" python3 -m pytest -q backend/tests/test_matched.py backend/tests/test_matched_pipeline_ready.py backend/tests/test_matched_sync.py backend/tests/test_matched_whole_bank.py backend/tests/test_matched_v7.py backend/tests/test_question_tags.py backend/tests/test_question_tags_t1_extra.py backend/tests/test_website_namune.py backend/tests/test_preview_shots.py backend/tests/test_t1_phase1_edges.py

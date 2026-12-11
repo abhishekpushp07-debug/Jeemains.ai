@@ -1,3 +1,5 @@
+import { MIX } from "./scope";
+
 import React, { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { css } from "react-native-reanimated";
@@ -22,10 +24,10 @@ export const playScene = (look: DailyLook) => playSfx(SCENE_SOUND[look], 0.85);
 
 function copy(d?: DailyStatus | null) {
   const you = d?.you, total = d?.total || DAILY_CARDS;
-  if (!d) return { title: "All India Rapid", line: `Today’s ${DAILY_CARDS} PCM cards are ready`, cta: "PLAY NOW" };
+  if (!d) return { title: "All India Rapid", line: `Today’s ${DAILY_CARDS} ${MIX} cards are ready`, cta: "PLAY NOW" };
   if (you?.status === "done") return { title: you.rank ? `#${grouped(you.rank)} in India` : "Done for today", line: `${you.correct}/${total} · ${grouped(d.players)} played today`, cta: "SEE ALL INDIA BOARD" };
   if (you?.status === "playing") return { title: "Your round is on", line: `Card ${(you.i || 0) + 1} of ${total} · the clock is running`, cta: "CONTINUE" };
-  return { title: "Play for #1 in India", line: `${total} PCM cards · ${d.seconds} s each · ${d.players ? `${grouped(d.players)} played` : "be the first!"}`, cta: "PLAY NOW" };
+  return { title: "Play for #1 in India", line: `${total} ${MIX} cards · ${d.seconds} s each · ${d.players ? `${grouped(d.players)} played` : "be the first!"}`, cta: "PLAY NOW" };
 }
 
 /**

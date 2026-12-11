@@ -1679,3 +1679,29 @@ partner_app_phase1_10dec:
 - Full regression tests/regress_all.sh (390 + 340) running: /tmp/regress.log. Then backend restart (partner fixes) + partner group + legal tests rerun.
 - iteration_203 (independent retest, backend + book, no browser): 8/8 fixes confirmed; 1 minor (deliver lease counted from batch start) + book ZIP missing the Stories scripts. Fixed: lease from claim time (_now()), ZIP now has stories_example.py / stories_source.json / tex2svg.js next to examples/. Partner + tester break suites 43/43, lint 0. Book 94 pages, 66,560 words.
 - 10 Dec (d): mission PDF + code pack. partner_links_check 12/12 PASS (6 links + revoke), partner + break suites 43/43, lint 0, code pack secret scan clean (9 test phones, 6 env values: 0 hits). Owner page shows "Mission (PDF) link" and "Code pack (ZIP) link".
+- 10 Dec (e) Witcircle part 1: test_witcircle_base 7/7; witcircle_p1_check 16/16 (390+340); account deletion/switches/classes/contacts/matched/tags 60+13 passed; db_counts --check 69/69. Full regression (end of part 1) started in background: /tmp/regress_p1.log.
+- 11 Dec Witcircle MVP parts 2-8 applied (all behind owner switches, every switch off; plan/plan.md v4): p2 42/42, p3 24/24, p4 29/29, p5+6 20/20, p7+8 12/12 (390+340); backend test_witcircle_base 7, test_wc_neet 7, test_wc_rank 3, test_wc_control 2 = 19/19. Full regression (148 groups) running: /tmp/regress_p2.log.
+
+witcircle_mvp_11dec:
+  - task: "First open, exam + class choice, Meri taiyari, exam chip, existing students' question (Part 2)"
+    file: "frontend/app/choose.tsx, frontend/src/witcircle/{ExamChip,ConfirmType,words}.tsx, app/account.tsx, app/(tabs)/index.tsx"
+    verified: "tests/witcircle_p2_check.py 42/42 with switches choose/confirm given to the browser only"
+    needs_retesting: true
+  - task: "NEET Blue painted at start, Painter restart, safe mode back to JEE (Part 3)"
+    file: "frontend/src/theme.ts (end), frontend/src/witcircle/{paint,paint.web,Painter,neetPalette}.ts(x), src/components/BrandMark.tsx"
+    verified: "tests/witcircle_p3_check.py 24/24"
+    needs_retesting: true
+  - task: "NEET Quiz: owner-approved chapters, PCB/Botany/Zoology, NEET gate (Part 4)"
+    file: "backend/wc_neet.py, exam_groups.py, rapid_deck.py, card_bank.py, sprints.py, duels.py; frontend/src/rapid/{scope,ScopeSheet,LobbyTab,AllIndiaCard,DailyShare}.ts(x), app/rapid/session.tsx, src/witcircle/NeetQuizSoon.tsx"
+    verified: "backend/tests/test_wc_neet.py 7/7; tests/witcircle_p4_check.py 29/29 (turns preview neet + 4 chapters on for the run, logged, then off)"
+    needs_retesting: true
+  - task: "NEET Rank (official tables, two checks then on), NEET Home / My Tests / Stories (Parts 5, 6)"
+    file: "backend/wc_rank.py, frontend/src/witcircle/{NeetRank,HomeNeet,NeetSoon}.tsx, app/(tabs)/{rank,tests,index}.tsx, src/stories/config.ts"
+    verified: "test_wc_rank 3/3; tests/witcircle_p56_check.py 20/20"
+    needs_retesting: true
+  - task: "Owner's Witcircle logo behind 'brand' + control room (Parts 7, 8)"
+    file: "frontend/src/witcircle/WitcircleMark.tsx, frontend/assets/images/witcircle-logo.png, backend/wc_control.py (GET /api/owner/witcircle)"
+    verified: "test_wc_control 2/2; tests/witcircle_p78_check.py 12/12"
+    needs_retesting: true
+- 11 Dec iteration 204 (testing agent): 22 gate tests + 101 browser checks pass; fixed by agent: NEET leaderboard 500 (gamify board_locks for every exam). Fixed by main: /api/rf/cards NEET = approved chapters only (wc_neet.open_scope); offline rounds same; jobs.sweep settles NEET while on; 59 suspect cards held (backend/wc_neet_held.json, plan/witcircle/part4/HELD_CARDS.md) out of decks/daily/offline bank/public list; NEET lobby shows rf-neet-soon on 410; /choose soon pill readable (plain card, aria-disabled kept). test_wc_neet 8/8, base/rank/control/gates all pass; witcircle_p4_check 35/35 (public cards + header + held), p2 42/42.
+- 11 Dec iteration 205 retest: 5/7 passed; fixed after: lobby 410 match on message (useCached keeps text), jobs.sweep reads witcircle.switches and marks itself for NEET settles, NEET daily re-dealt in place when unplayed and a card's chapter is off/held. test_t1_wc205_sweep + test_t1_wc205_neet_scope 16/16 (test_25 now asks for the day first), t1_wc205_ui lobby410 10/10. NEET centre tile: pcb-tile.webp (owner's PCM picture with DNA + leaf, made once by plan/witcircle/part4/tools/pcb_tile.py). Final: p4 35/35, p3 24/24, p56 20/20, p78 12/12, t1_witcircle_iter204 60/60.

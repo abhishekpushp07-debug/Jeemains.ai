@@ -1,0 +1,50 @@
+{
+  "summary": "RETEST of iteration 204 on the preview at 390x844 and 340x720. Passed: RETEST 1 (/api/rf/cards NEET: 0 approved -> total 0/items [] for no subject and for Biology/Botany/Zoology/Physics; Plant Kingdom approved -> exactly its 89 non-held cards, subject Biology, no answer/explain/formula, no held id; Botany=Biology=PK, Zoology/Physics/Chemistry 0; chapter=Animal Kingdom/Kinematics 0; JEE 16,158 without answers), RETEST 2 (offline round keeps only approved non-held ids; only unapproved/held ids -> 404 'These cards are no longer in the bank.'; 0 approved -> 404), RETEST 4 bank part (/api/rf/bank?exam=NEET: [] with 0 approved, only Biology/Plant Kingdom with PK approved, gz part has no held id; online NEET Solo sprints from witcircle_p4_check: 2 x 30 cards, all Plant Kingdom, 0 held), RETEST 6 (wc-exam-neet aria-disabled=true, click does nothing, pill is white rgb(255,255,255) at full strength on rgb(14,15,20), inside screen at 390 and 340, JEE still opens step 2), RETEST 7 (NEET leaderboard 200 when on, 410 when off, JEE 200). Regression: T1 iter204 suite 101/101, witcircle_p4_check 35/35, main agent pytest (test_wc_neet, test_witcircle_gates, base, rank, control) 42/42, JEE guest Solo 10/10. FAILED: RETEST 5 (the NEET lobby still shows the raw 410 text and no rf-neet-soon), RETEST 3 (sweep still archives late NEET matches in the real background task), and today's kept NEET daily deck holds chapters that are not approved. No deprecated Expo packages were checked for or changed in this retest.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "jobs.sweep (background sweep_loop)", "issue": "The fix uses exam_groups.neet_now(), and neet_now() is only true inside a request that carries the build mark (witcircle._marked ContextVar, set by the Mark middleware). sweep_loop is a startup task, so _marked is always False there. Late NEET matches are therefore still set to status 'archived' while NEET is on. Isolated scratch-DB test: NEET on with the switches cached and no mark -> 'archived', settled=False; it passes only when _marked is forced True. A second problem: duels.settle() calls resolve_exam -> require_active_exam -> neet_now(). In the background that raises 410, so even if the archive step is fixed, the settle fails and sweep logs 'sweep could not close a match'. Also, witcircle._cache is refreshed only by marked requests, so the sweep may read stale switches. Fix: in sweep, read `s = await witcircle.switches(db)` and set live NEET = s['neet'] and not s['safe']. When it is live, run the NEET settles with witcircle._marked set to True (token = _marked.set(True) ... reset), or pass the exam to settle without the gate.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "daily.deal / GET+POST /api/rf/daily?exam=NEET", "issue": "Once a day's deck has 45 cards it is kept and never re-checked against approvals. Today's rf_daily NEET:2026-12-11 (dealt during the 4-chapter window of witcircle_p4_check) holds Biology|Animal Kingdom 11, Physics|Kinematics 11 and Chemistry|Mole Concept 11 cards. While only Plant Kingdom was approved (and after the owner turns those chapters off), All India Rapid for NEET would still deal cards from unapproved chapters. 0 held cards in it. Fix: when nobody has played the day yet, deal again if any card's chapter is no longer approved or is held; or filter at deal-read time."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "LobbyTab NEET 410 (RETEST 5)", "issue": "With a NEET-painted browser (witcircle.neet=true in the browser only) and the server's neet off, /api/rf/catalog?exam=NEET answers 410. The lobby does not show the rf-neet-soon card and rf-catalog-error shows 'This exam is archived in this app. Return to JEE Main.' at both 390 and 340. Root cause: useCached (src/useCached.ts:61) stores the error as a string (setError(e?.message)), so `cat.error instanceof ApiError` in gone() (src/rapid/LobbyTab.tsx:132) is never true. The same applies to prof.error. Fix: have useCached keep the status (e.g. errorStatus or the ApiError itself) and test status===410, or make gone() also match the string. Screenshot: /app/test_reports/t1_wc204/wc205_lobby410_390.jpg", "testID": "rf-catalog-error / rf-neet-soon", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Quiz lobby, NEET-painted", "issues": ["The centre subject tile still shows the pi (maths) symbol in the NEET paint (screenshot wc205_lobby410_390.jpg). This is cosmetic; consider a PCB icon."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_t1_wc205_neet_scope.py",
+    "/app/backend/tests/test_t1_wc205_sweep.py",
+    "/app/tests/t1_wc205_ui.py",
+    "/app/tests/t1_witcircle_iter204.py",
+    "/app/tests/witcircle_p4_check.py",
+    "/app/test_reports/pytest/pytest_wc205_main.xml"
+  ],
+  "action_items": [
+    "HIGH: jobs.sweep: replace neet_now() (always False in the background task) with a direct read of witcircle.switches(db) (neet and not safe). Run settle for NEET duels with witcircle._marked set to True, because duels.settle calls resolve_exam -> require_active_exam, which 410s without the mark. Then make test_t1_wc205_sweep.py::test_neet_on_real_background_context_settled pass.",
+    "HIGH: NEET lobby 410: useCached turns errors into strings, so LobbyTab gone() never matches. Keep the HTTP status in useCached (or match the 410 message) so rf-neet-soon shows and rf-catalog-error stays empty (python3 tests/t1_wc205_ui.py lobby410).",
+    "MEDIUM: daily.deal: re-check a kept NEET deck that nobody has played against the current approvals and HELD before serving it. Today's NEET deck holds Animal Kingdom, Kinematics and Mole Concept cards."
+  ],
+  "critical_code_review_comments": [
+    "The ContextVar-based neet_now() suits request handlers only. Every background or job path (sweep, cups, settle called from jobs) needs an explicit switches read.",
+    "The useCached error contract is a string. Any `instanceof ApiError` check on a useCached/useGameProfile `.error` is dead code; search for others when fixing.",
+    "Backend runs uvicorn with WatchFiles over backend/tests, so creating or editing a test file reloads the preview server (seen in backend.err.log). This is harmless but resets in-memory caches during test windows."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_t1_wc205_neet_scope.py (new)",
+    "/app/backend/tests/test_t1_wc205_sweep.py (new)",
+    "/app/tests/t1_wc205_ui.py (new)"
+  ],
+  "success_rate": {"backend": "15/16 NEET-scope API + 2/3 sweep + 42/42 main agent pytest (RETEST 3 fails in the real background context; daily deck check fails)", "frontend": "RETEST 6 14/14 passed, RETEST 5 4/10 (raw text still shown), regression 101/101 + 35/35"},
+  "seed_data_creation": "No accounts were made. The preview neet switch was set on and back off twice, logged in wc_switch_log by 'qa-preview testing agent' and by witcircle_p4_check. Biology|Plant Kingdom was set on:true and back to on:false, logged in wc_neet_chapter_log. Final state: neet False, 0 chapters approved. One guest offline NEET session (request_id TEST_..., 2 Plant Kingdom cards) and the guest sessions from p4_check are left in rf_sessions (nothing is deleted in the preview DB). The sweep test used the scratch DB <DB_NAME>_t1wc205_sweep, which was dropped.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Preview: neet false, 0 NEET chapters approved. Run serially: `cd /app/backend && python3 -m pytest -n 0 tests/test_t1_wc205_neet_scope.py -v` (about 2.5 min; it toggles neet and Plant Kingdom, logs and restores them; test_25 checks today's NEET rf_daily deck). `python3 -m pytest -n 0 tests/test_t1_wc205_sweep.py` (scratch DB only). UI: `python3 tests/t1_wc205_ui.py lobby410|choose`. Wait about 35 s after a NEET window before running test_witcircle_gates.",
+  "rca_of_issue": "RETEST 5: src/useCached.ts:61 setError(e?.message) loses the ApiError, so LobbyTab.tsx:132 `e instanceof ApiError && e.status === 410` is false for a string and the 410 message reaches ErrorBox. RETEST 3: witcircle.neet_now() requires the _marked ContextVar, which the Mark middleware sets per HTTP request. jobs.sweep runs in an asyncio task created at startup, where _marked defaults to False, so `live` never includes NEET. Reproduced in test_t1_wc205_sweep.py (a fresh contextvars.Context, switches cached with neet=True -> status 'archived')."
+}

@@ -11,16 +11,17 @@ import { GoldTitle } from "./arena";
 import { Glitter } from "./Glitter";
 import { Jelly } from "./juice";
 import { CARD_SECONDS, useCardCount } from "./scope";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 // Weak Topic Sprint: a 20-second sprint dealt only from the subtopics this student keeps missing.
 export type WeakTopic = { subject: string; chapter: string; topic: string; misses: number; tries: number; missed: number };
 export type WeakTopics = { exam: string; cards: number; seconds: number; topics: WeakTopic[]; rule: string };
-export const useWeakTopics = (uid?: string) => useCached<WeakTopics>(uid ? `u.${uid}.rfweaktopics.JEE` : null, () => rf("/weak-topics?exam=JEE", uid!), false);
+export const useWeakTopics = (uid?: string) => useCached<WeakTopics>(uid ? `u.${uid}.rfweaktopics.${WC_EXAM}` : null, () => rf(`/weak-topics?exam=${WC_EXAM}`, uid!), false);
 
 /** Starts the sprint with the student's chosen card count. Shared by the lobby strip and the Weak cards sheet. */
 export function useSprintStart() {
   const router = useRouter(), n = useCardCount();
-  return () => router.push({ pathname: "/rapid/session", params: { exam: "JEE", weak: "1", n: String(n), r: uuid() } });
+  return () => router.push({ pathname: "/rapid/session", params: { exam: WC_EXAM, weak: "1", n: String(n), r: uuid() } });
 }
 const names = (t: WeakTopic[]) => t.slice(0, 2).map((x) => x.topic).join(", ") + (t.length > 2 ? ` +${t.length - 2} more` : "");
 

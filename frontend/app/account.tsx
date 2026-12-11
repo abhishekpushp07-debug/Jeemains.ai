@@ -14,6 +14,9 @@ import { useBank } from "@/src/offline/bank";
 import { useKeptResults } from "@/src/offline/papers";
 import { AnalyticsSwitch } from "@/src/AnalyticsSwitch";
 import { PushGroup } from "@/src/push/PushGroup";
+import { useWcSwitches } from "@/src/witcircle/exam";
+import { useStudentType } from "@/src/witcircle/type";
+import { typeWords } from "@/src/witcircle/words";
 
 export default function Account() {
   const insets = useSafeAreaInsets();
@@ -28,6 +31,8 @@ export default function Account() {
   const mine = kept ?? chosen;
   const bank = useBank(); // Rapid Fire's cards kept on this phone (src/offline/bank.ts)
   const keptRows = useKeptResults(); // finished papers kept on this phone (src/offline/papers.ts)
+  const wcOn = useWcSwitches();
+  const myType = useStudentType();
 
   async function begin() {
     const n = await pendingDraftCount();
@@ -58,6 +63,11 @@ export default function Account() {
         {user && !expired && !ARENA ? <GroupList title="Profile" testID="account-group-profile">
           <ListRow testID="account-name-button" icon="account-edit-outline" label={mine ? "Change your name" : "Add your name"}
             sub={mine ? "Shown on leaderboards and in Rapid Fire" : "Leaderboards and Rapid Fire show “Learner” until you add one"} onPress={() => setNaming(true)} />
+        </GroupList> : null}
+        {/* Witcircle: the exam and class (app/choose.tsx), while the owner has "choose" on. */}
+        {user && !expired && !ARENA && wcOn.choose ? <GroupList title="Meri taiyari" testID="account-group-taiyari">
+          <ListRow testID="account-taiyari" icon="school-outline" label="Meri taiyari"
+            sub={myType ? typeWords(myType) : "JEE · class abhi chuni nahi"} onPress={() => router.push({ pathname: "/choose", params: { edit: "1" } })} />
         </GroupList> : null}
         <PushGroup />
         {/* In the browser arena the PIN and the account itself are looked after on jeelive.ai (website contract v2). */}

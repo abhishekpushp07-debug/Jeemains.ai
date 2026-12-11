@@ -30,10 +30,13 @@ import { useArenaFrameWatch, useStill } from "@/src/motion";
 import { useGuestMode } from "@/src/guestMode";
 import { StudentsOnly } from "./GuestDoor";
 import Animated, { css } from "react-native-reanimated";
+import { WC_EXAM } from "@/src/witcircle/shown";
+import { NeetQuizSoon } from "@/src/witcircle/NeetQuizSoon";
 
 const NONE: Pick[] = [];
 // The owner's PCM picture (π, atom, flask and book in a gold frame), 360 × 363 with its corners cut round (1 Dec 2026).
-const PCM_TILE = require("../../assets/images/pcm-tile.webp");
+// NEET's is the same picture with Biology's DNA and leaf where π stands (plan/witcircle/part4/tools/pcb_tile.py).
+const PCM_TILE = WC_EXAM === "NEET" ? require("../../assets/images/pcb-tile.webp") : require("../../assets/images/pcm-tile.webp");
 // Its gold light (the owner, 1 Dec 2026): three soft round layers just outside the frame, one breath every ~2.2 s
 // (1.1 s brighter, 1.1 s dimmer). With reduced motion, or while another screen is in front, it rests half bright.
 const GLOW = css.keyframes({ from: { opacity: 0.35 }, to: { opacity: 1 } });
@@ -93,9 +96,9 @@ export function LobbyTab() {
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
   // A Rapid Fire guest (src/guestMode.ts): every game here, but friends and gangs come with signing in.
   const guest = useGuestMode(), [friendsDoor, setFriendsDoor] = useState(false);
-  const cat = useCached<any>("rf.catalog.JEE.portrait", () => rf("/catalog?exam=JEE", uid));
+  const cat = useCached<any>(`rf.catalog.${WC_EXAM}.portrait`, () => rf(`/catalog?exam=${WC_EXAM}`, uid));
   const prof = useGameProfile(uid), friends = useFriends(uid), gangs = useGangs(uid);
-  const weak = useCached<WeakChapters>(uid ? `u.${uid}.revision.JEE` : null, () => rf("/revision?exam=JEE", uid), false);
+  const weak = useCached<WeakChapters>(uid ? `u.${uid}.revision.${WC_EXAM}` : null, () => rf(`/revision?exam=${WC_EXAM}`, uid), false);
   const daily = useDaily(uid), look = useDailyLook(), cardSize = Math.min(width, 560) - 32, weakTopics = useWeakTopics(uid);
   const { revalidate } = prof, { reload: reloadFriends } = friends, { reload: reloadGangs } = gangs, { reload: reloadWeak } = weak, { reload: reloadDaily } = daily, { reload: reloadTopics } = weakTopics;
   useFocusEffect(useCallback(() => { revalidate(); reloadFriends(); reloadGangs(); reloadWeak(); reloadDaily(); reloadTopics(); }, [revalidate, reloadFriends, reloadGangs, reloadWeak, reloadDaily, reloadTopics]));
@@ -107,7 +110,7 @@ export function LobbyTab() {
   const can = !!uid;
   const play = (mode: "random" | "ai" | "solo", on: Pick[] = picks) => {
     const p = encodePicks(on), n = String(fitCount(getCardCount(), cardCount(on, subjects)));
-    router.push(mode === "solo" ? { pathname: "/rapid/session", params: { exam: "JEE", picks: p, n, r: uuid() } } : go.duel({ mode, exam: "JEE", picks: p, n, r: uuid() }));
+    router.push(mode === "solo" ? { pathname: "/rapid/session", params: { exam: WC_EXAM, picks: p, n, r: uuid() } } : go.duel({ mode, exam: WC_EXAM, picks: p, n, r: uuid() }));
   };
   // Nothing is ever picked for the student: a mode tile always opens the picker, with every chapter unticked, and the round starts from there.
   const start = (mode: "ai" | "solo") => { setPending(mode); setSheet("chapters"); };
@@ -124,6 +127,11 @@ export function LobbyTab() {
   const online = (friends.data?.items || []).filter((f) => f.online).length;
   const label = scopeLabel(picks);
   const cupLive = !!inbox?.cup, cupInvites = inbox?.cups?.length || 0;
+  // NEET with no chapter opened by the owner yet: an honest card instead of All India Rapid (src/witcircle/NeetQuizSoon.tsx).
+  // The same card while the server has not yet heard that NEET is on (a switch reaches every copy within 30 s): its 410
+  // ("archived", kept by useCached as its message) is not an error a NEET student should read.
+  const gone = (e: unknown) => WC_EXAM === "NEET" && typeof e === "string" && e.includes("archived in this app");
+  const neetShut = WC_EXAM === "NEET" && ((!!cat.data && !cat.data.subjects?.length) || gone(cat.error));
 
   return <View style={styles.flex}>
     <ScrollView testID="rapid-fire-home" showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}
@@ -142,23 +150,23 @@ export function LobbyTab() {
         {/* Quick Play: a teal key like the first PLAY button. Subjects, chapters and the 30/50/100 cards are chosen on the next screen, and PLAY starts there. */}
         <Ribbon testID="rf-chapter-picker" label="Quick Play" tone="teal" onPress={() => setSheet("chapters")} />
       </View>
-      <ErrorBox testID="rf-catalog-error" error={cat.error || prof.error} retry={() => { cat.reload(); prof.reload(); }} />
+      <ErrorBox testID="rf-catalog-error" error={(gone(cat.error) ? undefined : cat.error) || (gone(prof.error) ? undefined : prof.error)} retry={() => { cat.reload(); prof.reload(); }} />
 
       <View style={styles.tiles}>
         <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={guest ? "Sign in karke" : online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => (guest ? setFriendsDoor(true) : router.push(go.challenge()))} />
-        <PictureTile testID="rf-duel-ai" label="PHY CHEM MATHS" sub="Revision" disabled={!can} onPress={() => start("ai")} />
+        <PictureTile testID="rf-duel-ai" label={WC_EXAM === "NEET" ? "PHY CHEM BIO" : "PHY CHEM MATHS"} sub="Revision" disabled={!can} onPress={() => start("ai")} />
         <Tile testID="rf-start-button" icon="bolt" label="Solo Sprint" sub={`${chosen} cards · ${CARD_SECONDS} s`} delay={2300} narrow={narrow} disabled={!can} onPress={() => start("solo")} />
       </View>
 
       {/* All India Rapid: the big square right below the three mode tiles. The whole card opens today’s 45 PCM cards. */}
-      <View style={styles.daily}>
+      {neetShut ? <NeetQuizSoon /> : <View style={styles.daily}>
         <AllIndiaCard d={daily.data} look={look} size={cardSize} sound onPress={() => router.push(go.daily())} onLongPress={() => router.push(go.dailyStyles())} />
         <Jelly testID="rf-all-india-style" accessibilityLabel={`Card style ${dailyStyleName(look)}. Change style`} onPress={() => router.push(go.dailyStyles())} style={styles.stylePill}>
           <Icon name="palette" size={14} color={arena.gold} />
           <T w="heavy" size={11.5} color={arena.text}>{dailyStyleName(look)}</T>
           <T w="bold" size={11.5} color={arena.aqua}>· Change style ›</T>
         </Jelly>
-      </View>
+      </View>}
 
       <WeakSprintStrip uid={uid} narrow={narrow} />
       <CupNightBanner uid={uid} />

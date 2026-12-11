@@ -17,6 +17,7 @@ from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 from exam_groups import Exam, require_active_exam
+import wc_neet
 from gamify import IST, crown_of, ist_day, level_of, phoenix
 from load_guard import arena_gate
 from rapid_deck import fingerprint
@@ -56,7 +57,8 @@ def day_ends(day: str) -> float:
 
 def public(card: dict, i: int) -> dict:
     """What the phone may see before answering: no id, no key, no explanation."""
-    return {"i": i, "subject": card["subject"], "chapter": card["chapter"], "prompt": card["prompt"], "options": card["options"]}
+    part = wc_neet.part_of(card["subject"], card["chapter"]) if card.get("exam") == "NEET" else None  # Botany or Zoology
+    return {"i": i, "subject": card["subject"], "chapter": card["chapter"], "prompt": card["prompt"], "options": card["options"], **({"part": part} if part else {})}
 
 
 def make_router(db, rf_user, award):
@@ -97,13 +99,22 @@ def make_router(db, rf_user, award):
 
     async def deal(exam: str, day: str, key: str) -> list:
         have = await db.rf_daily.find_one({"_id": key})
-        if have and (len(have["card_ids"]) >= TOTAL or await db.rf_daily_plays.find_one({"exam": exam, "day": day}, {"_id": 1})):
+        again = False
+        if have and exam == "NEET" and not await db.rf_daily_plays.find_one({"exam": exam, "day": day}, {"_id": 1}):
+            # Witcircle part 4: a NEET day nobody has played yet, holding a card whose chapter the owner has since turned
+            # off (or a card now held for checking), is dealt again in place (same seed: every server deals the same).
+            still = await db.rf_cards.count_documents({"$and": [{"id": {"$in": have["card_ids"]}}, await wc_neet.open_scope(db, exam)]})
+            again = still < len(have["card_ids"])
+        if have and not again and (len(have["card_ids"]) >= TOTAL or await db.rf_daily_plays.find_one({"exam": exam, "day": day}, {"_id": 1})):
             return (await remember(key, have["card_ids"]))[0]
         used = set(await db.rf_daily.distinct("card_ids", {"exam": exam, "_id": {"$ne": key}}))
         rng = random.Random(hashlib.sha256(key.encode()).hexdigest())
         lanes, prompts = [], set()
-        for subject in SUBJECTS:
-            rows = await db.rf_cards.find({"exam": exam, "subject": subject, "retired": {"$ne": True}, "diagram": None},
+        # JEE: 15 Physics, 15 Chemistry, 15 Maths. NEET (Witcircle part 4): 11 · 11 · 12 Botany · 11 Zoology, approved chapters only.
+        plan = [(s, None, PER_SUBJECT) for s in SUBJECTS] if exam != "NEET" else await wc_neet.daily_lanes(db)
+        for subject, only, per in plan:
+            rows = await db.rf_cards.find({"exam": exam, "subject": subject, "retired": {"$ne": True}, "diagram": None, **({} if only is None else {"chapter": {"$in": only}}),
+                                           **({"id": {"$nin": sorted(wc_neet.HELD)}} if exam == "NEET" else {})},
                                           {"_id": 0, "id": 1, "chapter": 1, "prompt": 1}).to_list(20000)
             rows.sort(key=lambda c: c["id"])  # same order on every server before the seeded shuffle
             rng.shuffle(rows)
@@ -114,16 +125,16 @@ def make_router(db, rf_user, award):
             chapters = sorted(by_chapter)
             rng.shuffle(chapters)
             picked = []
-            while len(picked) < PER_SUBJECT and any(by_chapter.values()):
+            while len(picked) < per and any(by_chapter.values()):
                 for ch in chapters:
-                    while by_chapter[ch] and len(picked) < PER_SUBJECT:
+                    while by_chapter[ch] and len(picked) < per:
                         c = by_chapter[ch].pop()
                         if fingerprint(c["prompt"]) not in prompts:
                             prompts.add(fingerprint(c["prompt"]))
                             picked.append(c["id"])
                             break
             lanes.append(picked)
-        ids = [lane[k] for k in range(PER_SUBJECT) for lane in lanes if k < len(lane)]  # Physics, Chemistry, Maths, ...
+        ids = [lane[k] for k in range(max((len(lane) for lane in lanes), default=0)) for lane in lanes if k < len(lane)]  # Physics, Chemistry, Maths, ...
         doc = {"_id": key, "exam": exam, "day": day, "card_ids": ids, "ts": time.time()}
         if have:  # the unplayed short deck: replaced in place (the same seed gives every server the same new deck)
             await db.rf_daily.replace_one({"_id": key}, doc)

@@ -1,3 +1,5 @@
+import { WC_EXAM } from "@/src/witcircle/shown";
+
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -7,18 +9,19 @@ import { arena, fonts, rapidSubjectColor as subjectColor } from "@/src/theme";
 import { GoldTitle, RaisedButton } from "./arena";
 import { Check } from "./parts";
 import { CardCountPicker } from "./CardCount";
-import { CardCount, CatalogSubject, PCM, Pick, SHORT, SUBJECTS, allTicked, cardCount, fitCount, getCardCount, isBitsat, picksToPlay, scopeLabel, setCardCount, tickAll, tickChapter, tickedOf } from "./scope";
+import { CardCount, CatalogSubject, MIX, PCM, Pick, SHORT, SUBJECTS, allTicked, cardCount, fitCount, getCardCount, isBitsat, picksToPlay, scopeLabel, setCardCount, tickAll, tickChapter, tickedOf } from "./scope";
 import { classOf, useClassBook } from "@/src/classLevel";
 import { useSearchTrack } from "@/src/searchTrack";
 
-const ICON: Record<string, IconName> = { Physics: "atom", Chemistry: "flask-outline", Mathematics: "function-variant", English: "alphabetical-variant", "Logical Reasoning": "puzzle-outline" };
+const ICON: Record<string, IconName> = { Physics: "atom", Chemistry: "flask-outline", Mathematics: "function-variant", English: "alphabetical-variant", "Logical Reasoning": "puzzle-outline", Botany: "leaf", Zoology: "paw" };
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-/** The first tab, and the one the picker opens on: the chapters of Physics, Chemistry and Maths in one list. */
-const ALL_PCM = "PCM", PCM_NAMES = PCM.map((p) => p.subject), TABS = [ALL_PCM, ...SUBJECTS];
+/** The first tab, and the one the picker opens on: the whole exam's chapters in one list (PCM for JEE, PCB for NEET). */
+const ALL_PCM = MIX, PCM_NAMES = PCM.map((p) => p.subject), TABS = [ALL_PCM, ...SUBJECTS];
 const firstTab = (picks: Pick[]) => (picks.length && !picks.some((p) => PCM_NAMES.includes(p.subject)) ? picks[0].subject : ALL_PCM);
 const chaptersText = (n: number) => `${n} chapter${n === 1 ? "" : "s"}`;
-/** Rapid Fire's Physics, Chemistry and Maths chapters are the JEE ones: that list says which class each belongs to. */
-const CLASS_EXAM = "jee-main";
+/** Rapid Fire's Physics, Chemistry and Maths chapters are the JEE ones: that list says which class each belongs to
+ * (src/classLevels.json has no NEET list yet, so NEET's chapters show no class tag). */
+const CLASS_EXAM = WC_EXAM === "NEET" ? "neet" : "jee-main";
 /** One line of the list: a heading (no `name`; `label` = its words) or one chapter. */
 type Line = { key: string; subject: string; name?: string; count: number; label?: string };
 

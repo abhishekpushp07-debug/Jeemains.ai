@@ -2,6 +2,8 @@
 import { createContext, useContext, useMemo } from "react";
 import { Appearance, Platform, StyleSheet, ViewStyle, TextStyle, ImageStyle } from "react-native";
 import { componentStyle } from "./websiteDesign";
+import { PAINT } from "./witcircle/paint";
+import { NEET_PAINT } from "./witcircle/neetPalette";
 
 export type ColorScheme = "light" | "dark";
 
@@ -434,6 +436,16 @@ export const arena = {
   // The shine: a band of light that crosses the stage, and the glassy top of every card.
   shine: "rgba(255,255,255,0.12)", panelGloss: "rgba(255,255,255,0.08)", glint: "rgba(255,255,255,0.78)",
 };
+// Witcircle (plan/plan.md v4): the first-open exam and class question is neutral dark; JEE's card is the arena's own
+// crimson, NEET's the NEET Blue (navy, sapphire, icy glow, silver-blue rim) that part 3 spreads over NEET's screens.
+export const wc = {
+  night: "#0E0F14", nightHi: "#191B23", nightEdge: "#2C2F3B", text: "#FFFFFF", muted: "#B9BDC9", faint: "#7E8394",
+  jeeTop: arena.bgTop, jee: arena.bg, jeeDeep: arena.bgDeep, jeeGlow: arena.rimHi, jeeRim: arena.mark, jeeSoft: "rgba(176,16,30,0.30)",
+  neetTop: "#2F6BFF", neet: "#163FA6", neetDeep: "#0B1A3A", neetGlow: "#7FDBFF", neetRim: "#8FA6D6", neetSoft: "rgba(47,107,255,0.26)",
+  gloss: "rgba(255,255,255,0.14)", soon: "rgba(0,0,0,0.38)", clear: "rgba(14,15,20,0)",
+  // NEET's Biology is Botany and Zoology: two greens (light screens; glows for the dark Quiz world).
+  botany: "#15803D", zoology: "#4D7C0F", botanyGlow: "#4ADE80", zoologyGlow: "#A3E635",
+};
 // The five streak diamonds, and the lights used by entry effects.
 export const gemColors = { red: "#FF4D5E", blue: "#4D7CFF", emerald: "#2FD27A", gold: "#FFD75E", kohinoor: "#F4F8FF" };
 export const fx = { fire: "#FF7A2F", ember: "#FFC24D", bolt: "#7DF9FF", white: "#FFFFFF", smoke: "#C9CED6", gold: "#FFD75E", crimson: "#FF4D5E", sky: "#4D7CFF", ice: "#9EF3E6", night: "#0B1026" };
@@ -518,7 +530,8 @@ export const rapidColors = {
 };
 export const rapidSubjectColor = (s?: string) => s === "Physics" ? rapidColors.custom_subjectPhysics
   : s === "Chemistry" ? rapidColors.custom_subjectChemistry : s === "English" ? rapidColors.custom_subjectEnglish
-  : s === "Logical Reasoning" ? rapidColors.custom_subjectReasoning : rapidColors.custom_subjectMaths;
+  : s === "Logical Reasoning" ? rapidColors.custom_subjectReasoning : s === "Biology" ? rapidColors.custom_subjectBiology
+  : s === "Botany" ? wc.botanyGlow : s === "Zoology" ? wc.zoologyGlow : rapidColors.custom_subjectMaths;
 
 export const fonts = {
   regular: "Figtree-400",
@@ -605,7 +618,7 @@ export const pastelEdges: Record<SeriesTone, readonly [string, string, string, s
   missed: ["#C08552", "#D4728C", "#E0B15C", "#C08552"],
 };
 export const subjectColor = (s?: string) =>
-  s === "Physics" ? light.custom_subjectPhysics : s === "Chemistry" ? light.custom_subjectChemistry : s === "Mathematics" ? light.custom_subjectMaths : s === "Biology" ? light.custom_subjectBiology : light.custom_burgundy;
+  s === "Botany" ? wc.botany : s === "Zoology" ? wc.zoology : s === "Physics" ? light.custom_subjectPhysics : s === "Chemistry" ? light.custom_subjectChemistry : s === "Mathematics" ? light.custom_subjectMaths : s === "Biology" ? light.custom_subjectBiology : light.custom_burgundy;
 
 // Readable labels on both bright semantic colours and the dark primary button.
 export function foregroundOn(background: string): string {
@@ -633,3 +646,25 @@ export function makeStyles<T extends NamedStyles<T> | NamedStyles<any>>(
     return useMemo(() => StyleSheet.create(factory(colors)), [colors]);
   };
 }
+
+// Witcircle part 3: NEET Blue. When this run of the app is painted NEET (src/witcircle/paint.ts), each palette's brand
+// reds are laid over with their sapphire (src/witcircle/neetPalette.ts, made from the palettes above by
+// plan/witcircle/part3/tools/neet_palette.js) before any screen makes its styles. JEE is every palette exactly as above.
+const PAINTABLE: Record<string, object> = { colors, rankColors, arena, tabEdges, seriesEdge, hcEdge, rapidColors, learningTones, pastel, toolEdges, formEdges, chipEdges, dotEdges, pastelEdges };
+if (PAINT === "NEET") {
+  for (const [name, changes] of Object.entries(NEET_PAINT)) {
+    const target = PAINTABLE[name] as Record<string, any> | undefined;
+    for (const [path, value] of Object.entries(changes)) {
+      const keys = path.split(".");
+      let at: Record<string, any> | undefined = target;
+      for (const k of keys.slice(0, -1)) at = at?.[k];
+      const last = keys[keys.length - 1];
+      if (at && typeof at[last] === "string") at[last] = value;
+    }
+  }
+}
+
+// The website's emblem draws its shield in three reds of its own (src/assets/brandLogo.ts); a NEET-painted run inks them
+// in sapphire (src/components/BrandMark.tsx). JEE keeps the emblem exactly as the website has it.
+export const logoInk: Record<string, string> = PAINT === "NEET"
+  ? { "#EF3445": "#3D6FF2", "#E11C35": "#1F58E0", "#B81226": "#123FB0" } : {};

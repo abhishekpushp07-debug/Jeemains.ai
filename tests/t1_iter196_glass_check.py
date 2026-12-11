@@ -79,18 +79,23 @@ async def aits(b):
     page = await ctx.new_page(); page.on("pageerror", lambda e: errs.append(str(e)[:200]))
     await sign(page, PHONE, PIN)
     await page.goto(BASE + "/live")
+    # Just after midnight IST the new AITS day is live and not yet attempted (the QA learner never plays): the Today card
+    # then has no button to measure; that is said plainly and AITS Analysis below is still measured.
+    await page.wait_for_selector('[data-testid^="series-day-"]', timeout=90000); await asyncio.sleep(3)
     btn = page.locator('[data-testid^="series-today-analysis-"]').first  # today's AITS day moves every day
-    await btn.wait_for(state="visible", timeout=60000)
-    n = (await btn.get_attribute("data-testid")).rsplit("-", 1)[1]
+    n = (await btn.get_attribute("data-testid")).rsplit("-", 1)[1] if await btn.count() else ""
+    if not n:
+        print("SKIP live: today's AITS paper is not attempted by the QA learner yet (the series day moved), nothing to measure")
     seen = []
-    for _ in range(11):
+    for _ in range(11 if n else 0):
         seen.append(await heights(page, ids=[f"series-today-analysis-{n}", f"series-day-{n}"])); await asyncio.sleep(1)
-    hs = [s[0][1] for s in seen]; ws = [s[0][2] for s in seen]; cards = [s[1][1] if s[1] else None for s in seen]
-    print("live button heights:", hs, "widths:", ws[-1], "card:", cards)
-    ok("live: today button <= 60 px", max(hs) <= 60, hs)
-    ok("live: button height stable 10 s", max(hs) - min(hs) <= 0.5, hs)
-    ok("live: card height stable 10 s", len(set(cards)) == 1, cards)
-    ok("live: button width < viewport", max(ws) < W, ws)
+    if n:
+        hs = [s[0][1] for s in seen]; ws = [s[0][2] for s in seen]; cards = [s[1][1] if s[1] else None for s in seen]
+        print("live button heights:", hs, "widths:", ws[-1], "card:", cards)
+        ok("live: today button <= 60 px", max(hs) <= 60, hs)
+        ok("live: button height stable 10 s", max(hs) - min(hs) <= 0.5, hs)
+        ok("live: card height stable 10 s", len(set(cards)) == 1, cards)
+        ok("live: button width < viewport", max(ws) < W, ws)
     await page.screenshot(path=f"{OUT}/live.jpg", quality=40, type="jpeg")
     await page.goto(BASE + "/series-analysis"); await page.wait_for_selector(tid("series-analysis-0-analysis"), timeout=60000); await asyncio.sleep(1)
     seen = []

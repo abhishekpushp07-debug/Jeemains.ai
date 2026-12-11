@@ -20,6 +20,7 @@ import { DailyPopup } from "@/src/rapid/DailyPopup";
 import { useDaily, useDailyLook } from "@/src/rapid/daily";
 import { enterFeature } from "@/src/featureTrack";
 import { isGuestId } from "@/src/guestMode";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 // The Crimson Arena: Rapid Fire's own world with its own bottom bar. The app's bar hides while this tab is open.
 /**
@@ -47,7 +48,7 @@ function Arena() {
   // Warm the Trophy and Gang lists while the lobby is open, so those tabs open with their data in one go (no spinner, no jump).
   useEffect(() => {
     if (!uid) return;
-    prefetch(`u.${uid}.rfboard.JEE`, () => rf("/leaderboard?exam=JEE", uid), false);
+    prefetch(`u.${uid}.rfboard.${WC_EXAM}`, () => rf(`/leaderboard?exam=${WC_EXAM}`, uid), false);
     if (isGuestId(uid)) return; // a guest has no friends' news and no Friend Code (src/guestMode.ts)
     prefetch(`u.${uid}.rffeed`, () => rf("/feed", uid), false);
     prefetch(`u.${uid}.rfcode`, () => rf("/friends/code", uid));

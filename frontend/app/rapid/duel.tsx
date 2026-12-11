@@ -23,6 +23,7 @@ import { go } from "@/src/rapid/social";
 import { CARD_COUNTS, CARD_SECONDS, encodePicks, getCardCount, isBitsat, picksFrom, scopeLabel } from "@/src/rapid/scope";
 import { ArenaWait, useArenaWait } from "@/src/rapid/ArenaWait";
 import { track } from "@/src/jlTracker";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 const mono = () => (globalThis.performance?.now ? globalThis.performance.now() : Date.now());
 type Params = { mode?: "random" | "ai"; subject?: string; chapter?: string; picks?: string; review?: string; did?: string; n?: string };
@@ -77,7 +78,7 @@ function Match() {
     if (!uid) return; // wait for sign-in to settle (a cold link would get a 401)
     const picks = picksFrom(p);
     const count = (CARD_COUNTS as readonly number[]).includes(Number(p.n)) ? Number(p.n) : getCardCount();
-    const create = (mode: "random" | "invite") => rf<any>("/duels", uid, { method: "POST", body: { exam: "JEE", subject: picks[0].subject, picks, mode, name, count, request_id: reqId.current } });
+    const create = (mode: "random" | "invite") => rf<any>("/duels", uid, { method: "POST", body: { exam: WC_EXAM, subject: picks[0].subject, picks, mode, name, count, request_id: reqId.current } });
     const run = p.review || p.did ? rf<any>(`/duels/${p.review || p.did}`, uid)
       // Practice Rival: open a private match and seat the rival at once, no waiting.
       : p.mode === "ai" ? create("invite").then((v) => (v.status === "waiting" ? rf<any>(`/duels/${v.id}/bot`, uid, { method: "POST", body: {} }) : v))

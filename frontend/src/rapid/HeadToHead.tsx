@@ -11,6 +11,7 @@ import { ErrorBox, Sheet } from "./ui";
 import { ScopeSheet } from "./ScopeSheet";
 import { Pick, getScope } from "./scope";
 import { day, go, sendChallenge } from "./social";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 type Row = { id: string; subject: string; chapter?: string | null; label?: string; picks?: Pick[]; you: number; them: number; won: boolean; tie: boolean; finished_at: string };
 const verdict = (m: Row) => (m.won ? "WON" : m.tie ? "TIE" : "LOST");
@@ -22,7 +23,7 @@ const lost = (m: Row) => !m.won && !m.tie;
  */
 export function useBadla(uid: string, opts: { replace?: boolean } = {}) {
   const router = useRouter();
-  const cat = useCached<any>("rf.catalog.JEE.portrait", () => rf("/catalog?exam=JEE", uid));
+  const cat = useCached<any>(`rf.catalog.${WC_EXAM}.portrait`, () => rf(`/catalog?exam=${WC_EXAM}`, uid));
   const [busy, setBusy] = useState(""), [error, setError] = useState("");
   const [ask, setAsk] = useState<{ id: string; picks: Pick[]; name?: string; before?: () => void } | null>(null);
   const send = async (picks: Pick[]) => {

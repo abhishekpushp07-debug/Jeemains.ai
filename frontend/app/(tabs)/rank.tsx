@@ -39,6 +39,8 @@ import { ACCENTS, AccentContext } from "@/src/rank/accent";
 import { MotionWhile, ScreenMotion } from "@/src/motion";
 import { X_ITEMS, XExam } from "@/src/rank/xApi";
 import { XColleges } from "@/src/rank/XTools";
+import { WC_EXAM } from "@/src/witcircle/shown";
+import { NeetRank } from "@/src/witcircle/NeetRank";
 
 type Exam = "jee" | "bitsat" | "comedk" | XExam;
 const COLLEGE_EXAMS: Exam[] = ["jee", "bitsat", "comedk", "adv", "wb"];
@@ -50,7 +52,12 @@ function summaryOf(b: FormBody) {
 }
 
 // JEELIVE.AI Rank: one text-only screen on pure black. The tool tiles are coloured metal cards; everything below stays quiet black. All cut-off data stays on our server.
-export default function RankTab() {
+// Witcircle part 5: NEET's Rank tab shows the official tables (src/witcircle/NeetRank.tsx); JEE's is as before.
+export default function RankTabFor() {
+  return WC_EXAM === "NEET" ? <NeetRank /> : <RankTab />;
+}
+
+function RankTab() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const [tool, setTool] = useState<Tool>("rank");

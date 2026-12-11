@@ -11,6 +11,7 @@ import { resources } from "@/src/resourceCache";
 import { requestDeadline, RequestDeadlineError } from "./requestDeadline";
 import { ARENA } from "@/src/arenaMode";
 import { isGuestId } from "@/src/guestMode";
+import { wcHeaders } from "@/src/witcircle/build";
 
 // Every platform talks to jeelive.ai through our thin pass-through proxy: browsers cannot carry jeelive.ai
 // cookies cross-origin, and some phones cannot reach jeelive.ai directly ("Connection interrupted" at sign-in).
@@ -84,7 +85,7 @@ export async function resetSessionHandle() {
 }
 
 async function headers(json: boolean) {
-  const h: Record<string, string> = { Accept: "application/json" };
+  const h: Record<string, string> = { Accept: "application/json", ...wcHeaders() };
   if (json) h["Content-Type"] = "application/json";
   h["X-JL-Sid"] = await sessionHandle();
   h["X-JL-Surface"] = SURFACE; // the server passes it on only for sign-up, test start and submit (jl_proxy.py)
@@ -366,7 +367,7 @@ export const onAppSwitches = (listener: () => void) => { switchListeners.add(lis
 export function askSwitches(again = false): Promise<void> {
   if ((switchesAsked && !again) || !BACKEND) return switchFlight;
   switchesAsked = true;
-  return switchFlight = fetch(`${BACKEND}/api/app/switches`).then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+  return switchFlight = fetch(`${BACKEND}/api/app/switches`, { headers: wcHeaders() }).then(r => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(s => {
       const step = Number(s?.pictures); pictureStep = Number.isInteger(step) && step >= 2 ? step : 0;
       if (s && typeof s === "object") { switches = s; switchListeners.forEach(listener => { try { listener(); } catch { /* a listener's trouble is its own */ } }); }
@@ -401,7 +402,7 @@ let guestFlight: Promise<GuestPass> | null = null;
 const keptGuest = async () => (WEB ? null : await storage.secureGet<string | null>(GUEST_KEY, null)) || await storage.getItem<string | null>(GUEST_KEY, null);
 async function askGuest(body: { secret?: string }) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
-  try { return await fetch(RF_BASE + "/guest", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
+  try { return await fetch(RF_BASE + "/guest", { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", ...wcHeaders() }, body: JSON.stringify(body) }); }
   catch { throw new ApiError(ctl.signal.aborted ? "Rapid Fire is taking too long. Check your connection and retry." : "You're offline. Rapid Fire needs a connection to start.", 0); }
   finally { clearTimeout(timer); }
 }
@@ -485,7 +486,7 @@ export async function rapidAccess(userId: string): Promise<string> {
       if (pass.user_id !== userId) { webLost?.("link_ended"); throw new ApiError("Is browser mein ab koi aur student hai. Rapid Fire dobara kholo.", 401); }
       return pass.token;
     }
-    const h: Record<string, string> = { "Content-Type": "application/json", "X-JL-Sid": await sessionHandle() };
+    const h: Record<string, string> = { "Content-Type": "application/json", "X-JL-Sid": await sessionHandle(), ...wcHeaders() };
     const exchange = () => boundedAuthFetch(RF_BASE + "/access", { method: "POST", headers: h, body: "{}" });
     let res = await exchange();
     if (res.status === 401 && await refresh()) res = await exchange();
@@ -507,7 +508,7 @@ export async function rf<T = any>(path: string, userId: string, opts: { method?:
     res = await fetch(RF_BASE + path, {
       signal: ctl.signal,
       method: opts.method || "GET",
-      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      headers: { "Content-Type": "application/json", ...wcHeaders(), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
     });
   } catch {

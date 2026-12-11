@@ -6,7 +6,7 @@ import logging
 from bisect import bisect_right
 from itertools import accumulate
 from datetime import datetime, timedelta, timezone
-from typing import Optional
+from typing import Optional, get_args
 
 from fastapi import APIRouter, Header, HTTPException, Query
 from fastapi.responses import JSONResponse
@@ -16,7 +16,8 @@ import json
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 from shop import AVATAR_BY_ID, AVATAR_ITEMS, BUYABLE, GEM_SHOP, QUESTS, SHOP, SHOP_BY_ID, equipped_of, owned_of, safe_avatar
-from exam_groups import ACTIVE_EXAMS, Exam, require_active_exam
+from exam_groups import Exam, require_active_exam
+import wc_neet
 from later import later
 from jl_track import track_server, track_wallet
 
@@ -160,7 +161,7 @@ def make_router(db, rf_user):
     r = APIRouter(prefix="/rf")
     board_cache = {}
     rank_cache = {}  # (exam, uid) -> (when, xp, rank)
-    board_locks = {exam: asyncio.Lock() for exam in ACTIVE_EXAMS}
+    board_locks = {exam: asyncio.Lock() for exam in get_args(Exam)}  # every exam: NEET opens behind witcircle's switch
     ladders = {}  # exam -> (XP values in rising order, players at or above each value, QA players as (xp, uid))
     ladder_due = {}  # exam -> when the next pass over the XP index may start (monotonic clock)
     ladder_wait = {}  # exam -> from when a rank waits for the pass in progress instead of reading the ladder already there
@@ -398,12 +399,16 @@ def make_router(db, rf_user):
         exam = require_active_exam(exam or ("NEET" if subject == "Biology" else "JEE"))
         scope = {"exam": exam}
         q = {**scope, **{k: v for k, v in (("subject", subject), ("chapter", chapter)) if v}, "retired": {"$ne": True}}
+        opened = []
+        if exam == "NEET":  # Witcircle part 4: only the owner's approved chapters, held cards left out
+            q = {"$and": [{**q, **({"subject": wc_neet.real_subject(subject)} if subject else {})}, await wc_neet.open_scope(db, exam, subject)]}
+            opened = sorted(f"{s}|{c}" for s, chs in (await wc_neet.approved(db)).items() for c in chs)
         async def load():
             total = await db.rf_cards.count_documents(q)
             # NO answers, explanations or answer-side formulae in Redis/public pages.
             items = await db.rf_cards.find(q, {"_id": 0, "answer": 0, "explain": 0, "formula": 0}).sort([("subject", 1), ("chapter", 1), ("id", 1)]).skip((page - 1) * limit).limit(limit).to_list(limit)
             return {"items": items, "total": total, "page": page, "pages": max(1, math.ceil(total / limit)), "review_status": "quick_recall_reviewed_v1"}
-        variant = hashlib.sha256(json.dumps([exam, subject, chapter, page, limit]).encode()).hexdigest()
+        variant = hashlib.sha256(json.dumps([exam, subject, chapter, page, limit, opened]).encode()).hexdigest()
         data, state = await metadata_cache.get_or_load(f'{db.name}:cards:{variant}', load, ttl=60)
         return JSONResponse(data, headers={'X-Cache': state, 'Cache-Control': 'no-cache'})
 

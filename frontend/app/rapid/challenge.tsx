@@ -14,6 +14,7 @@ import { ErrorBox, withRapid } from "@/src/rapid/ui";
 import { ScopeSheet } from "@/src/rapid/ScopeSheet";
 import { scopeLabel, scopeSubjects, setScope, useCardCount, useScope } from "@/src/rapid/scope";
 import { go, seenText, sendChallenge, setArenaTab, shareRoom, useFriends, useGangs } from "@/src/rapid/social";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 const MAX_FRIENDS = 4;
 
@@ -22,7 +23,7 @@ function Challenge() {
   const params = useLocalSearchParams<{ pid?: string; gang?: string }>();
   const router = useRouter(), uid = useAuth().user?.id || "";
   const friends = useFriends(uid), gangs = useGangs(uid);
-  const cat = useCached<any>("rf.catalog.JEE.portrait", () => rf("/catalog?exam=JEE", uid));
+  const cat = useCached<any>(`rf.catalog.${WC_EXAM}.portrait`, () => rf(`/catalog?exam=${WC_EXAM}`, uid));
   const picks = useScope();
   const [picked, setPicked] = useState<string[]>(params.pid ? [params.pid] : []);
   const [gang, setGang] = useState(params.gang || "");

@@ -6,6 +6,7 @@ from fastapi import APIRouter
 import class_levels
 import matched
 import question_tags
+import witcircle
 from database import db
 
 # How much of the website's new picture way the app uses, in the order of the website's note
@@ -65,5 +66,6 @@ async def switches():
     # asks for the new one (GET /api/app/classes); an app that carries this one asks for nothing.
     # "tags": whether a phone asks for a paper's question tags at all (question_tags.TAGS; the preview is always on).
     # "contacts": the "Dost dhundo" switch per phone (CONTACTS above); the phone's card follows GET /api/rf/contacts.
+    # "witcircle": the owner's Witcircle switches (witcircle.py): safe mode, NEET; all off until the owner turns them on.
     return {"pictures": PICTURES_STEP, "matched": await matched.card_on(db, MATCHED_CARD), "classes": class_levels.VERSION, "keep": KEEP_RESULTS,
-            "background": KEEP_BACKGROUND, "stores": STORES, "tags": question_tags.on(), "contacts": CONTACTS}
+            "background": KEEP_BACKGROUND, "stores": STORES, "tags": question_tags.on(), "contacts": CONTACTS, "witcircle": await witcircle.public(db)}

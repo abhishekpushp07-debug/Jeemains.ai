@@ -9,6 +9,7 @@ import { GoldTitle, RaisedButton, Segment } from "./arena";
 import { Note } from "./parts";
 import { CARD_SECONDS, SHORT, SUBJECTS, useCardCount } from "./scope";
 import { WeakTopics, useSprintStart } from "./WeakSprint";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 // The Weak cards sheet, in two clear parts.
 // Chapters: every chapter with cards still missed, under its subject; subject tabs jump straight to one subject; REPLAY deals that chapter's misses.
@@ -53,7 +54,7 @@ export function WeakSheet({ visible, onClose, chapters, topics }: { visible: boo
   const groups = useMemo(() => sections(list || []), [list]);
 
   // The sheet closes before the round opens, so it never sits on top of the cards.
-  const replay = (c: WeakChapter) => { onClose(); router.push({ pathname: "/rapid/session", params: { exam: "JEE", subject: c.subject, chapter: c.chapter, revision: "1" } }); };
+  const replay = (c: WeakChapter) => { onClose(); router.push({ pathname: "/rapid/session", params: { exam: WC_EXAM, subject: c.subject, chapter: c.chapter, revision: "1" } }); };
   const start = () => { onClose(); sprint(); };
 
   return <Modal visible={visible} transparent animationType={reduced ? "none" : "slide"} onRequestClose={onClose} statusBarTranslucent>

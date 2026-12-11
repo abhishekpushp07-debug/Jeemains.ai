@@ -1,11 +1,13 @@
 import { useMemo } from "react";
 import { BACKEND } from "@/src/api/client";
+import { wcHeaders } from "@/src/witcircle/build";
 import { useCached } from "@/src/useCached";
 import type { IconName } from "@/src/components/ui";
 import { JEWELS } from "@/src/rank/JewelFace";
 import { arena, colors, fx, storyFx } from "@/src/theme";
 import { learnClock } from "./edition";
 import type { SlideAction } from "./slides";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 // Home's Stories row (plan/plan_contacts_stories.md). Our server (GET /api/app/stories, backend/stories.py) orders,
 // names and switches the nine stories; the app knows what each one opens. Until the server has answered once, the
@@ -22,6 +24,7 @@ export const BUILT_IN: Story[] = [
   { id: "advanced", name: "JEE Advanced Mock", state: "soon" },
 ];
 const IDS = new Set<string>(BUILT_IN.map(s => s.id));
+const NEET_STORIES = new Set<StoryId>(["friends"]);
 
 /** A jewel tile's make-up (the Rank tab's tiles are made the same way: src/rank/JewelFace.tsx). */
 export type Tile = { from: string; to: string; ink: string; soft: string; chip: string; line: string; edge: readonly [string, string, ...string[]]; gloss: string; glint: string };
@@ -73,7 +76,7 @@ export const HOME_ACTION: Record<StoryId, SlideAction | null> = {
 const known = (s: any): s is Story => !!s && IDS.has(s.id) && ["live", "soon", "hidden"].includes(s.state) && typeof s.name === "string" && !!s.name.trim();
 const readStories = (signal: AbortSignal) => {
   const sent = Date.now();
-  return fetch(`${BACKEND}/api/app/stories`, { signal })
+  return fetch(`${BACKEND}/api/app/stories`, { signal, headers: wcHeaders() })
     .then(r => (r.ok ? r.json() : Promise.reject(new Error(`stories ${r.status}`))))
     // The same answer carries our server's time and the 12-hour edition (src/stories/edition.ts).
     .then(body => { learnClock(body?.now, body?.edition, sent, Date.now()); return body; });
@@ -85,7 +88,8 @@ export function useStories(): Story[] {
   const items = res.data?.items;
   return useMemo(() => {
     const good = Array.isArray(items) ? items.filter(known) : [];
-    return (good.length ? good : BUILT_IN).filter(s => s.state !== "hidden");
+    // Witcircle part 6: NEET students see the stories that are theirs too (Friends); the JEE tests' stories stay JEE's.
+    return (good.length ? good : BUILT_IN).filter(s => s.state !== "hidden" && (WC_EXAM !== "NEET" || NEET_STORIES.has(s.id)));
   }, [items]);
 }
 
