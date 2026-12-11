@@ -7,7 +7,10 @@ from metadata_cache import metadata_cache
 from scope import CLASSIC_PICKS
 import wc_neet
 
-KINDS = {'ydse', 'ellipse', 'charged_ring'}
+# Figures the app draws (frontend src/rapid/Diagram.tsx): physics pictures and NCERT biology pictures (Witcircle v6:
+# the flower, heart and nephron cards, checked with their figure). A card with any other figure is never dealt.
+KINDS = {'ydse', 'ellipse', 'charged_ring', 'plant_cell', 'animal_cell', 'neuron', 'human_heart', 'heart', 'flower', 'dna',
+         'chloroplast', 'mitochondrion', 'nephron', 'leaf_section'}
 
 
 def fingerprint(prompt):

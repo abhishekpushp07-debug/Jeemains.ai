@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="16" time="7.712" timestamp="2026-12-11T13:45:48.861315+00:00" hostname="agent-env-9ab3b696-28d7-4386-828c-c0fd9d3f24a1"><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_01_db_counts" time="0.009" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_02_versions_and_fields" time="0.025" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_03_second_apply_is_noop" time="0.492" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_04_catalog_total" time="1.090" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_05_sprints_deal_repaired_never_held" time="1.277" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_06_repeat_missed_filters_held_and_retired" time="0.163" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_07_daily_no_held" time="0.300" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_08_offline_bank" time="0.920"><failure message="AssertionError: bank 7483 != catalog 7498 (cards with unsupported diagram kinds counted by catalog, never dealt)&#10;assert 7483 == 7498&#10; +  where 7483 = len({'neet-0a7550dc-260c-458c-bba2-91cd95136048': {'id': 'neet-0a7550dc-260c-458c-bba2-91cd95136048', 'chapter': 'Units &amp; ...nts', 'topic': 'Units &amp; Measurements', 'prompt': 'Percentage error in A²B/C³ if ΔA/A=1%, ΔB/B=2%, ΔC/C=3%?', ...}, ...})">guest = {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36', 'X-WC-Build': '1', 'X-WC-Type': 'neet.12', 'Authorization': 'Bearer 50PqCGi_yOmyKF8d20zEcIlZb1q67PuMr-yl3k5IGO4', ...}
+
+    def test_08_offline_bank(guest):
+        r = requests.get(BASE_URL + '/api/rf/bank', params={'exam': 'NEET'}, headers=guest, timeout=90)
+        assert r.status_code == 200, r.text[:200]
+        allc = {}
+        for p in r.json()['parts']:
+            raw = requests.get(BASE_URL + '/api/rf/bank/part', params={'exam': 'NEET', 'subject': p['subject'], 'h': p['hash']}, headers=guest, timeout=90)
+            assert raw.status_code == 200, (p['subject'], raw.status_code, raw.text[:100])
+            try:
+                body = json.loads(raw.content)
+            except Exception:
+                body = json.loads(gzip.decompress(raw.content))
+            allc.update({c['id']: c for c in body['cards']})
+&gt;       assert len(allc) == 7498, f'bank {len(allc)} != catalog 7498 (cards with unsupported diagram kinds counted by catalog, never dealt)'
+E       AssertionError: bank 7483 != catalog 7498 (cards with unsupported diagram kinds counted by catalog, never dealt)
+E       assert 7483 == 7498
+E        +  where 7483 = len({'neet-0a7550dc-260c-458c-bba2-91cd95136048': {'id': 'neet-0a7550dc-260c-458c-bba2-91cd95136048', 'chapter': 'Units &amp; ...nts', 'topic': 'Units &amp; Measurements', 'prompt': 'Percentage error in A²B/C³ if ΔA/A=1%, ΔB/B=2%, ΔC/C=3%?', ...}, ...})
+
+test_t1_wc_v6p3_repair.py:186: AssertionError</failure></testcase><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_09_cards_route_no_500" time="0.161" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_10_owner_review_locked" time="0.136" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_11_cup_night_per_exam" time="0.415" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_12_leagues_per_exam" time="0.397" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_13_neet_cup_mixed_picks_rejected" time="0.158" /><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_14_old_app_cannot_make_or_join_neet" time="0.784"><failure message="AssertionError: 200&#10;assert 200 in (409, 410)&#10; +  where 200 = &lt;Response [200]&gt;.status_code">people = [{'uid': 'TEST-wcp3-2eaaff-0', 'pid': 'P2A2D4F30', 'h': {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/53... 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36', 'Authorization': 'Bearer xzygCJR0DiePoINlR7-07len0xthAcwB'}}]
+
+    def test_14_old_app_cannot_make_or_join_neet(people):
+        host, friend = people[0], people[1]
+        NEETH = {'X-WC-Build': '1', 'X-WC-Type': 'neet.12'}
+        old = requests.post(BASE_URL + '/api/rf/cups', json={'kind': 'private', 'size': 4, 'picks': [{'subject': 'Botany', 'chapter': None}], 'pids': [friend['pid']], 'exam': 'NEET'}, headers=host['h'], timeout=30)
+        assert old.status_code == 410, (old.status_code, old.text[:120])
+        made = requests.post(BASE_URL + '/api/rf/cups', json={'kind': 'private', 'size': 4, 'picks': [{'subject': 'Botany', 'chapter': None}], 'pids': [friend['pid']], 'exam': 'NEET'}, headers={**host['h'], **NEETH}, timeout=30)
+        assert made.status_code == 200, made.text[:200]
+        cid = made.json()['id']
+        try:
+            j = requests.post(BASE_URL + f'/api/rf/cups/{cid}/join', params={'exam': 'NEET'}, headers=friend['h'], timeout=30)  # no X-WC-Build
+            print('old app join with ?exam=NEET:', j.status_code, j.text[:120])
+&gt;           assert j.status_code in (409, 410), j.status_code
+E           AssertionError: 200
+E           assert 200 in (409, 410)
+E            +  where 200 = &lt;Response [200]&gt;.status_code
+
+test_t1_wc_v6p3_repair.py:262: AssertionError</failure></testcase><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_15_old_app_challenge_accept_with_neet_param" time="0.834"><failure message="AssertionError: 200&#10;assert 200 in (409, 410)&#10; +  where 200 = &lt;Response [200]&gt;.status_code">people = [{'uid': 'TEST-wcp3-2eaaff-0', 'pid': 'P2A2D4F30', 'h': {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/53... 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36', 'Authorization': 'Bearer xzygCJR0DiePoINlR7-07len0xthAcwB'}}]
+
+    def test_15_old_app_challenge_accept_with_neet_param(people):
+        host, friend = people[2], people[3]
+        NEETH = {'X-WC-Build': '1', 'X-WC-Type': 'neet.12'}
+        made = requests.post(BASE_URL + '/api/rf/challenges', json={'pids': [friend['pid']], 'picks': [{'subject': 'Zoology', 'chapter': None}], 'exam': 'NEET'}, headers={**host['h'], **NEETH}, timeout=30)
+        assert made.status_code == 200, made.text[:200]
+        cid = made.json()['id']
+        try:
+            a = requests.post(BASE_URL + f'/api/rf/challenges/{cid}/accept', params={'exam': 'NEET'}, headers=friend['h'], timeout=30)
+            print('old app accept with ?exam=NEET:', a.status_code, a.text[:120])
+&gt;           assert a.status_code in (409, 410), a.status_code
+E           AssertionError: 200
+E           assert 200 in (409, 410)
+E            +  where 200 = &lt;Response [200]&gt;.status_code
+
+test_t1_wc_v6p3_repair.py:277: AssertionError</failure></testcase><testcase classname="tests.test_t1_wc_v6p3_repair" name="test_16_owner_numbers_locked" time="0.428" /></testsuite></testsuites>

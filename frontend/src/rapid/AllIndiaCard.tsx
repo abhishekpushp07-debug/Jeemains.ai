@@ -1,4 +1,5 @@
 import { MIX } from "./scope";
+import { WC_EXAM } from "@/src/witcircle/shown";
 
 import React, { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
@@ -44,7 +45,7 @@ export function AllIndiaCard({ d, look = 2, size, onPress, onLongPress, paused, 
   }, [sound, look]);
   const left = useEndsIn(d?.ends_in), c = copy(d);
   const champ = d?.top?.[0] && d.you.status !== "done" ? `Today’s #1: ${d.top[0].you ? "You" : d.top[0].name} · ${d.top[0].correct}/${d.total}`
-    : d?.yesterday?.[0] ? `Yesterday’s champion: ${d.yesterday[0].you ? "You" : d.yesterday[0].name} · ${d.yesterday[0].correct}/${d.total}` : `Physics · Chemistry · Maths · same ${d?.total || DAILY_CARDS} for all India`;
+    : d?.yesterday?.[0] ? `Yesterday’s champion: ${d.yesterday[0].you ? "You" : d.yesterday[0].name} · ${d.yesterday[0].correct}/${d.total}` : `${WC_EXAM === "NEET" ? "Physics · Chemistry · Biology" : "Physics · Chemistry · Maths"} · same ${d?.total || DAILY_CARDS} for all India`;
   const inner = size - 5, done = d?.you.status === "done";
   return <Jelly testID={testID} onPress={onPress} onLongPress={onLongPress} accessibilityLabel={`All India Rapid. ${c.title}. ${c.line}. ${c.cta}`} style={{ width: size, alignSelf: "center" }}>
     <Glitter radius={28} ring={2.5} sparkles={4} inner={{ width: inner, height: inner, backgroundColor: allIndia.ink }}>

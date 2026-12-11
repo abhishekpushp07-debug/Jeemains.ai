@@ -48,7 +48,7 @@ function Sticker({ icon, label, badge, onPress, testID, delay, narrow }: { icon:
   return <Jelly testID={testID} onPress={onPress} accessibilityLabel={badge ? `${label}, ${badge}` : label} style={[styles.sticker, narrow && styles.stickerNarrow]}>
     <Alive kind="wiggle" delay={delay}><GameIcon name={icon} size={narrow ? 48 : 56} /></Alive>
     {badge ? <Badge n={badge > 99 ? "99+" : badge} testID={`${testID}-badge`} style={styles.stickerBadge} /> : null}
-    <T w="heavy" size={narrow ? 10 : 11} color={arena.aqua} numberOfLines={1}>{label}</T>
+    <T w="heavy" size={narrow ? 10 : 11} color={arena.aqua} numberOfLines={narrow ? 2 : 1} style={styles.center}>{label}</T>{/* small phone: "Revision cards" on two lines, never cut */}
   </Jelly>;
 }
 

@@ -16,12 +16,17 @@ import time
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from pymongo import MongoClient
 
 ENV = dict(line.split("=", 1) for line in Path("/app/frontend/.env").read_text().splitlines() if "=" in line and not line.startswith("#"))
 URL = ENV["EXPO_PUBLIC_BACKEND_URL"].strip().strip('"').rstrip("/")
 B = Path("/app/backend")
 FINDINGS = json.loads((B / "wc_card_findings.json").read_text())["cards"]
 HELD = {c["id"] for c in json.loads((B / "wc_neet_held.json").read_text())["cards"]} | {k for k, fs in FINDINGS.items() if any(f["check"] != "formula" for f in fs)}
+# Less the cards released since (wc_card_holds: the owner, or the one-time repair of 11 Dec 2026), as the server does.
+_env = dict(line.split("=", 1) for line in (B / ".env").read_text().splitlines() if "=" in line and not line.startswith("#"))
+for _h in MongoClient(_env["MONGO_URL"].strip().strip('"'))[_env["DB_NAME"].strip().strip('"')].wc_card_holds.find({}, {"held": 1}):
+    (HELD.add if _h.get("held") else HELD.discard)(_h["_id"])
 SHOTS = Path("/app/plan/witcircle/v6/part2/shots")
 results = []
 

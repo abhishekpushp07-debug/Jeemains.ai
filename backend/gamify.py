@@ -407,8 +407,8 @@ def make_router(db, rf_user):
             opened = sorted(f"{s}|{c}" for s, chs in (await wc_neet.approved(db)).items() for c in chs)
         async def load():
             total = await db.rf_cards.count_documents(q)
-            # NO answers, explanations or answer-side formulae in Redis/public pages.
-            items = await db.rf_cards.find(q, {"_id": 0, "answer": 0, "explain": 0, "formula": 0}).sort([("subject", 1), ("chapter", 1), ("id", 1)]).skip((page - 1) * limit).limit(limit).to_list(limit)
+            # NO answers, explanations or answer-side formulae in Redis/public pages, nor the repair's own notes.
+            items = await db.rf_cards.find(q, {"_id": 0, "answer": 0, "explain": 0, "formula": 0, "fix_ref": 0, "fixed_at": 0, "fixed_by": 0, "retired_why": 0}).sort([("subject", 1), ("chapter", 1), ("id", 1)]).skip((page - 1) * limit).limit(limit).to_list(limit)
             return {"items": items, "total": total, "page": page, "pages": max(1, math.ceil(total / limit)), "review_status": "quick_recall_reviewed_v1"}
         variant = hashlib.sha256(json.dumps([exam, subject, chapter, page, limit, opened]).encode()).hexdigest()
         data, state = await metadata_cache.get_or_load(f'{db.name}:cards:{variant}', load, ttl=60)

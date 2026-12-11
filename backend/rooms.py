@@ -18,7 +18,7 @@ from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 from client_ip import client_ip
-from exam_groups import Exam, resolve_exam
+from exam_groups import Exam, require_active_exam, resolve_exam
 from load_guard import arena_gate, busy
 from mission_links import BOTS
 from scope import CARD_SECONDS, MAX_PICKS, Pick, label_for, normalise, scope_fields, scope_of
@@ -265,9 +265,9 @@ def make_router(db, rf_user, seat_duel):
 
     @r.post("/challenges/{cid}/accept", dependencies=[Depends(arena_gate)])
     async def accept(cid: str, exam: Optional[Exam] = None, x_rf_user: Optional[str] = Header(None)):
-        uid = rf_user(x_rf_user)
+        uid, exam = rf_user(x_rf_user), require_active_exam(exam)  # NEET only for a Witcircle build, as everywhere
         c = await db.rf_challenges.find_one({"id": cid}, {"_id": 0, "exam": 1})
-        if c and c.get("exam", "JEE") != (exam or "JEE"):  # NEET against NEET, JEE against JEE (an older app is JEE)
+        if c and c.get("exam", "JEE") != exam:  # NEET against NEET, JEE against JEE (an older app is JEE)
             raise HTTPException(409, f"This is a {c.get('exam')} challenge. Switch your exam to {c.get('exam')} to join.")
         return await join(cid, uid)
 

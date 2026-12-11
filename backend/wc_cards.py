@@ -11,8 +11,14 @@
   words, it is not counted twice). A NEET card that REPORT_HOLD different students report after its last release is
   held until the owner checks it. JEE reports are collected for review only (JEE cards untouched).
 - The control room's review list, chapter health and spot-check sample (owner sign-in, writes with the panel's mark).
+- The one-time repair of the held cards (apply_fixes, at every start): corrections checked by two models, written into
+  any database the server uses, each card once, its old text kept.
 Every change is written to wc_card_log. No record is deleted and no expiry (TTL) index is made."""
+import hashlib
+import json
+import logging
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Literal, Optional
 
 from fastapi import APIRouter, Header, HTTPException, Query, Request
@@ -60,13 +66,69 @@ def _iso(v):
     return v.isoformat() if isinstance(v, datetime) else v
 
 
-async def set_held(db, cid: str, held: bool, why: str, by: str):
+async def set_held(db, cid: str, held: bool, why: str, by: str, refresh: bool = True):
     now = _now()
     await db.wc_card_holds.update_one({"_id": cid}, {"$set": {"held": held, "at": now, "by": by},
                                                      "$push": {"history": {"held": held, "why": why, "by": by, "at": now}}}, upsert=True)
     await db.wc_card_log.insert_one({"card": cid, "did": "held" if held else "released", "why": why, "by": by, "at": now})
-    wc_neet.forget_held()
-    await metadata_cache.invalidate_prefix(f"{db.name}:")
+    if refresh:
+        wc_neet.forget_held()
+        await metadata_cache.invalidate_prefix(f"{db.name}:")
+        import rf_bank  # this copy's offline bank is made again on the next ask (the others see the hold within a minute)
+        rf_bank._built.pop("NEET", None)
+
+
+def fingerprint(c: dict) -> str:
+    """A card's text (the same as tools/wc_card_ai_check.py and tools/wc_card_fix.py)."""
+    return hashlib.sha256(json.dumps([c.get("prompt"), c.get("options"), c.get("answer"), c.get("explain")], ensure_ascii=False).encode()).hexdigest()[:20]
+
+
+FIXES = Path(__file__).resolve().parent / "wc_card_fixes.json"
+
+
+async def apply_fixes(db, path: Path = FIXES) -> int:
+    """The one-time repair of the held NEET cards (tools/wc_card_fix.py -> wc_card_fixes.json; owner, 11 Dec 2026), on
+    whichever database this server uses. A card still exactly as it was checked is corrected, kept or retired (a
+    duplicate: it stays in the database, out of every deck) and released from its hold; the card as it was is first kept
+    in wc_card_versions. A card changed since is left as it is. Read at every start: a card done before is skipped, and
+    of several servers starting at once only one does each card."""
+    if not path.exists():
+        return 0
+    # A card is sent to the app as it is kept, so its fields stay plain JSON: a date is written as text (an older fix
+    # wrote a date object; turned into text here, nothing removed).
+    await db.rf_cards.update_many({"fixed_at": {"$type": "date"}}, [{"$set": {"fixed_at": {"$dateToString": {"date": "$fixed_at", "format": "%Y-%m-%dT%H:%M:%S.%LZ"}}}}])
+    data = json.loads(path.read_text())
+    ref, done = data["ref"], 0
+    by = f"one-time repair ({data['editor']}, checked by {' + '.join(data['checkers'])})"
+    for f in data["cards"]:
+        try:
+            done += await _apply_one(db, f, ref, by)
+        except Exception:  # noqa: BLE001  (one card's trouble never stops the server; the next start tries it again)
+            logging.getLogger("jeelive").exception("NEET card repair failed for %s", f.get("id"))
+    if done:
+        wc_neet.forget_held()
+        await metadata_cache.invalidate_prefix(f"{db.name}:")
+        logging.getLogger("jeelive").warning("NEET cards repaired: %s", done)
+    return done
+
+
+async def _apply_one(db, f: dict, ref: str, by: str) -> int:
+    card = await db.rf_cards.find_one({"id": f["id"], "exam": "NEET"}, {"_id": 0})
+    if not card or card.get("fix_ref") == ref or fingerprint(card) != f["was"]:
+        return 0
+    now = _now()
+    try:  # the card as it was, first
+        n = await db.wc_card_versions.count_documents({"card": f["id"]})
+        await db.wc_card_versions.insert_one({"_id": f"{f['id']}:{ref}", "card": f["id"], "version": n + 1, "was": card, "why": f["why"], "by": by, "at": now})
+    except DuplicateKeyError:
+        pass  # kept already: another server at the same moment, or a start that stopped before the card was changed
+    change = {"retired": True, "retired_why": f["why"]} if f["action"] == "retired" else dict(f.get("set") or {})
+    res = await db.rf_cards.update_one({"id": f["id"], "fix_ref": {"$ne": ref}}, {"$set": {**change, "fix_ref": ref, "fixed_at": now.isoformat(), "fixed_by": by}})
+    if not res.modified_count:
+        return 0  # another server changed it first
+    await db.wc_card_log.insert_one({"card": f["id"], "did": f["action"], "change": change, "why": f["why"], "by": by, "at": now})
+    await set_held(db, f["id"], False, f"{f['action']}: {f['why']}"[:300], by, refresh=False)
+    return 1
 
 
 async def _reasons(db, cid: str) -> list:
@@ -171,7 +233,7 @@ def make_router(db, rf_user):
         n = await db.wc_card_versions.count_documents({"card": cid})
         await db.wc_card_versions.insert_one({"card": cid, "version": n + 1, "was": card, "why": body.why, "by": who, "at": now})
         change = {k: v for k, v in (("answer", body.answer), ("explain", body.explain)) if v is not None}
-        await db.rf_cards.update_one({"id": cid}, {"$set": {**change, "fixed_at": now, "fixed_by": who}})
+        await db.rf_cards.update_one({"id": cid}, {"$set": {**change, "fixed_at": now.isoformat(), "fixed_by": who}})  # text: a card goes to the app as kept
         await db.wc_card_log.insert_one({"card": cid, "did": "fixed", "change": change, "why": body.why, "by": who, "at": now})
         await metadata_cache.invalidate_prefix(f"{db.name}:")
         return JSONResponse(await _view(db, await db.rf_cards.find_one({"id": cid}, SHOWN)), headers=NO_STORE)

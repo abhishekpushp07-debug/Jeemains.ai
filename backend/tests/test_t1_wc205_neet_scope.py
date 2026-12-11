@@ -26,7 +26,16 @@ BENV = dotenv_values('/app/backend/.env')
 DB = MongoClient(BENV['MONGO_URL'])[BENV['DB_NAME']]
 BY = 'qa-preview testing agent'
 WC = {'X-WC-Build': '1', 'X-WC-Type': 'neet.12'}
-HELD = {c['id'] for c in json.loads(Path('/app/backend/wc_neet_held.json').read_text())['cards']}
+def held_now():
+    """The server's held set (wc_neet.held): the reviewed list, the checks' findings, then the holds and releases kept
+    in wc_card_holds (Part 2; the one-time repair releases cards there)."""
+    out = set(wc_neet.HELD) | set(wc_neet.FINDING_HOLDS)
+    for h in DB.wc_card_holds.find({}, {'held': 1}):
+        (out.add if h.get('held') else out.discard)(h['_id'])
+    return out
+
+
+HELD = held_now()
 PK = ('Biology', 'Plant Kingdom')
 WAIT = 36
 STATE = {}

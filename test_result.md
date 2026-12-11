@@ -1719,3 +1719,15 @@ witcircle_v6_11dec:
     needs_retesting: true
 - 11 Dec iteration 206 fixes (held cards in Weak Topic Sprint / Repeat missed / revision, offline bank fix mark, guest reports, report in review lists, JEE sheet words): tests/test_t1_wc_v6p2_{weak,repeat,cards}.py pass, test_wc_cards 11/11, weak topics/daily/bank suites pass (test_rf_daily_misses FIELDS + card_id), witcircle_v6_p2_check 26/26.
 - 11 Dec iteration 207 fixes: sheet keeps the round waiting, guest-prefix reports never hold, NCERT line in match/daily reviews: witcircle_v6_p2_check 28/28, t1_wc_v6p2_review_ui 20/20, t1_wc_v6p2_duel_ui 16/16, backend v6 part 2 suites 40/40. Version 6 Parts 1 and 2 done.
+  - task: "Version 6 part 3 (in progress): NEET-only competition (cups, Cup Night 9 pm PCB, challenges, Friends League, Gang War per exam), class order chips, NEET class book, CEO numbers by exam"
+    file: "backend/cups.py, rooms.py, leagues.py, gamify.py, rf_numbers.py, scope.py, class_levels.json; frontend/src/rapid/{ScopeSheet,Leagues,ChallengeBanner,social,AllIndiaCard}.ts(x), app/rapid/{cup,room}/*, src/classLevels.json"
+    verified: "backend/tests/test_wc_v6_part3.py 7/7; tests/witcircle_v6_p3_check.py 38/38"
+    needs_retesting: true
+  - task: "Held NEET cards repaired once (Claude edit, GPT + Gemini blind checks): fixed 259, kept 50, retired 57, still held 30; applied at start (wc_cards.apply_fixes, wc_card_fixes.json), old text in wc_card_versions"
+    file: "backend/tools/wc_card_fix.py, backend/wc_card_fixes.json, backend/wc_cards.py (apply_fixes, fixed_at text), backend/server.py"
+    verified: "test_wc_cards 12/12 (repair applies once, keeps old card, skips changed cards, JEE untouched); v6 part 2 suites 55/55; witcircle_v6_p2_check 28/28; test_t1_wc205_neet_scope 16/16"
+    needs_retesting: true
+  - task: "Witcircle package com.witcircle.app (Android + iOS) with owner's google-services.json (both packages)"
+    file: "frontend/app.json, frontend/google-services.json, backend/push_send.py"
+    verified: "npx expo config shows com.witcircle.app; test_push_notifications + test_app_switches_stores 9/9"
+    needs_retesting: false

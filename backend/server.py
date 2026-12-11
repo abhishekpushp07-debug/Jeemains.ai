@@ -211,6 +211,10 @@ async def startup():
     await witcircle.ensure_indexes(db)
     await wc_neet.ensure_indexes(db)
     await wc_cards.ensure_indexes(db)
+    try:  # the held NEET cards' one-time repair, before the warm-up reads any card; trouble here never stops a start
+        await wc_cards.apply_fixes(db)
+    except Exception:  # noqa: BLE001
+        logging.getLogger("jeelive").exception("NEET card repair did not run")
     await wc_rank.ensure(db)
     asyncio.create_task(wc_rank.match_sources(db))  # NEET Rank: each table opens once its source document is confirmed
     asyncio.create_task(partner_feed.loop(db))  # scans + signed messages only while the owner has the feed on

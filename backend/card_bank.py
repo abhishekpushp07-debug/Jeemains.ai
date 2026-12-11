@@ -16,6 +16,7 @@ from exam_groups import ACTIVE_EXAMS, SUBJECTS, Exam, require_active_exam
 import wc_neet
 from metadata_cache import metadata_cache
 from rf_access import maintenance_on
+from rapid_deck import KINDS
 from scope import CARD_COUNTS
 
 CARDS_DIR = ROOT_DIR / 'rapidfire' / 'cards'
@@ -131,6 +132,7 @@ def make_router(db):
 
         async def load():
             scope = {"exam": exam, **({"id": {"$nin": sorted(await wc_neet.held(db))}} if exam == "NEET" else {})}  # v6 part 2: honest counts, held cards left out
+            scope["$or"] = [{"diagram": None}, {"diagram.kind": {"$in": sorted(KINDS)}}]  # only cards a round can deal (rapid_deck.KINDS)
             rows = await (await db.rf_cards.aggregate([{"$match": {"retired": {"$ne": True}, **scope}}, {"$group": {"_id": {"s": "$subject", "c": "$chapter"}, "n": {"$sum": 1}, "diagrams": {"$sum": {"$cond": [{"$ifNull": ["$diagram", False]}, 1, 0]}}}}])).to_list(1000)
             if exam == "NEET":  # Witcircle part 4: Physics, Chemistry, Botany, Zoology, the approved chapters only (wc_neet.py)
                 return await wc_neet.catalog(db, rows)

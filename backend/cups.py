@@ -631,11 +631,11 @@ def make_router(db, rf_user, duels):
 
     @r.post("/{cid}/join", dependencies=[Depends(arena_gate)])
     async def join(cid: str, exam: Optional[Exam] = None, x_rf_user: Optional[str] = Header(None)):
-        uid = rf_user(x_rf_user)
+        uid, exam = rf_user(x_rf_user), require_active_exam(exam)  # NEET only for a Witcircle build, as everywhere
         c = await fresh(cid)
         if not c or (c["kind"] == "private" and uid not in c["invites"] and uid != c["host_uid"]):
             raise HTTPException(404, "This cup is for invited friends.")
-        if c.get("exam", "JEE") != (exam or "JEE"):  # NEET against NEET, JEE against JEE (an older app is JEE)
+        if c.get("exam", "JEE") != exam:  # NEET against NEET, JEE against JEE (an older app is JEE)
             raise HTTPException(409, f"This is a {c.get('exam')} cup. Switch your exam to {c.get('exam')} to join.")
         if await db.rf_cups.find_one({"players.uid": uid, "status": {"$in": ACTIVE}, "id": {"$ne": cid}}, {"_id": 1}):
             raise HTTPException(409, "Finish the cup you are in first.")

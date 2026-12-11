@@ -47,7 +47,8 @@ def label_of(picks: list) -> str:
     if not whole:
         if len(chapters) > CLASSIC_PICKS:  # many chapters ticked one by one: "33 chapters · Physics + Chemistry"
             names = list(dict.fromkeys(SHORT.get(p["subject"], p["subject"]) for p in picks))
-            return f"{len(chapters)} chapters · " + ("PCM" if names == ["Physics", "Chemistry", "Maths"] else " + ".join(names))
+            mix = {"Physics+Chemistry+Maths": "PCM", "Physics+Chemistry+Botany+Zoology": "PCB"}.get("+".join(names))  # the app says the same (src/rapid/scope.ts)
+            return f"{len(chapters)} chapters · " + (mix or " + ".join(names))
         return chapters[0] if len(chapters) == 1 else f"{chapters[0]} +{len(chapters) - 1} more"
     return f"Mixed {whole[0]} +{len(picks) - 1} more"
 

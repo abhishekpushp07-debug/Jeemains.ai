@@ -34,6 +34,10 @@ run "witcircle v6 part 1 in the app 390+340 (everything on, control room, name, 
 run "witcircle v6 part 2 in the app 390+340 (report a card, NCERT line, control room cards)" env -u WC_OFF python3 tests/witcircle_v6_p2_check.py
 run "witcircle v6 part 2 sprint review 390+340 (iteration 207)" env -u WC_OFF python3 tests/t1_wc_v6p2_review_ui.py
 run "witcircle v6 part 2 match review 390+340 (iteration 207)" env -u WC_OFF python3 tests/t1_wc_v6p2_duel_ui.py
+run "backend witcircle v6 part 3 (NEET cups, Cup Night, challenges, leagues per exam)" env -u WC_OFF python3 -m pytest -q -p no:cacheprovider backend/tests/test_wc_v6_part3.py
+run "witcircle v6 part 3 in the app 390+340 (class order, PCB, NEET Cup Night, league calls)" env -u WC_OFF python3 tests/witcircle_v6_p3_check.py
+run "backend held NEET card repair (iterations 208-209) + figure kinds" env -u WC_OFF python3 -m pytest -q -p no:cacheprovider backend/tests/test_t1_wc_v6p3_repair.py backend/tests/test_t1_wc_v6p3_retest.py backend/tests/test_t1_wc_fix_recovery.py backend/tests/test_diagram_kinds_match_app.py
+run "witcircle v6 NEET figure cards in a sprint 390 (iteration 209)" env -u WC_OFF python3 tests/t1_iter209_figure_ui.py
 run "node ready_clock" node tests/ready_clock_check.js
 run "node my_tests_kinds" node tests/my_tests_kinds_check.js
 run "backend matched+tags+namune+shots" python3 -m pytest -q backend/tests/test_matched.py backend/tests/test_matched_pipeline_ready.py backend/tests/test_matched_sync.py backend/tests/test_matched_whole_bank.py backend/tests/test_matched_v7.py backend/tests/test_question_tags.py backend/tests/test_question_tags_t1_extra.py backend/tests/test_website_namune.py backend/tests/test_preview_shots.py backend/tests/test_t1_phase1_edges.py

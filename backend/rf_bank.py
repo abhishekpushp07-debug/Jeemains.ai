@@ -51,6 +51,8 @@ async def _mark(db, exam: str) -> str:
     mark = hashlib.sha1(json.dumps(files, sort_keys=True).encode())
     if exam == "NEET":  # v6 part 2: an owner's fix changes a card's answer or explanation, not its id
         mark.update(f"\nfixes {await db.wc_card_versions.count_documents({})}".encode())
+        last = await db.wc_card_holds.find_one({}, {"at": 1}, sort=[("at", -1)])  # a card held or released since
+        mark.update(f"\nholds {await db.wc_card_holds.count_documents({'held': True})} {(last or {}).get('at')}".encode())
     for subject in SUBJECTS[exam]:
         pool = await selection_pool(db, exam, subject)
         for chapter in sorted(pool):

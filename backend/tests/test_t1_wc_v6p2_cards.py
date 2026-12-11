@@ -78,7 +78,7 @@ def test_03_neet_catalog_excludes_held():
     assert [s['name'] for s in d['subjects']] == ['Physics', 'Chemistry', 'Botany', 'Zoology'], [s['name'] for s in d['subjects']]
     total = sum(s['total'] for s in d['subjects'])
     print('NEET catalog total', total, {s['name']: s['total'] for s in d['subjects']})
-    assert 7000 <= total <= 7400, total
+    assert 7000 <= total <= 7585, total  # 7,585 live NEET cards less the ones held now (30 after the one-time repair)
     expect = {}
     for c in DB.rf_cards.find({'exam': 'NEET', 'retired': {'$ne': True}, 'id': {'$nin': sorted(HELD)}}, {'_id': 0, 'subject': 1, 'chapter': 1}):
         expect[c['chapter'], wc_neet.part_of(c['subject'], c['chapter']) or c['subject']] = expect.get((c['chapter'], wc_neet.part_of(c['subject'], c['chapter']) or c['subject']), 0) + 1
@@ -156,7 +156,7 @@ def test_07_neet_offline_bank_no_held(guest):
         n += len(ids)
         assert not (ids & HELD), (p['subject'], sorted(ids & HELD)[:5])
     print('offline bank cards', n, [p['subject'] for p in parts])
-    assert 7000 <= n <= 7400, n
+    assert 7000 <= n <= 7585, n
 
 
 # --- Report this card: validation + one real JEE report (same guest twice = one doc) ---
@@ -209,7 +209,7 @@ def test_11_owner_gets_401(guest, path):
 
 @pytest.mark.parametrize('what', ['release', 'hold', 'fix'])
 def test_12_owner_posts_locked(guest, what):
-    cid = next(iter(sorted(FILE_HELD)))
+    cid = next(iter(sorted(HELD)))  # a card held now (most of the first held list was repaired and released on 11 Dec)
     body = {'why': 'TEST_ t1'} if what != 'fix' else {'why': 'TEST_ t1', 'answer': 1}
     url = f'{BASE_URL}/api/owner/witcircle/cards/{cid}/{what}'
     r = requests.post(url, json=body, headers=guest, timeout=30)

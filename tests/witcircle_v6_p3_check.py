@@ -86,7 +86,7 @@ def picker(page, w, exam, tab):
     page.wait_for_timeout(500)
     if exam == "NEET":
         mix = tid(page, "rf-scope-tab-pcb")
-        check(f"{w} NEET: the all-subjects tab says PCB", mix.count() and mix.inner_text().strip() == "PCB", mix.inner_text() if mix.count() else "missing")
+        check(f"{w} NEET: the all-subjects tab says PCB", mix.count() and mix.inner_text().strip().endswith("PCB"), mix.inner_text() if mix.count() else "missing")  # after its icon
         check(f"{w} NEET: no PCM anywhere in the picker", "PCM" not in tid(page, "rf-scope-sheet").inner_text())
     tid(page, "rf-scope-sheet-close").click()
     page.wait_for_timeout(800)
@@ -106,7 +106,10 @@ def neet(browser, w, h):
         page.wait_for_timeout(3000)
     league = [u for u in calls if "/api/rf/league/" in u]
     check(f"{w} NEET: Trophy tab's league calls carry exam=NEET", all("exam=NEET" in u for u in league), str(league[:3]))
-    page.goto(URL + "/rapid/cup/night")
+    page.click('[data-testid="arena-tab-arena"]')  # back to the lobby: its Cup Night banner opens NEET's night
+    tid(page, "rf-cup-night").wait_for(timeout=30000)
+    tid(page, "rf-cup-night").scroll_into_view_if_needed()
+    tid(page, "rf-cup-night").click()
     tid(page, "night-screen").wait_for(timeout=60000)
     page.wait_for_timeout(2500)
     night = [u for u in calls if "/api/rf/cups/night" in u]

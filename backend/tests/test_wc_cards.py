@@ -162,7 +162,7 @@ def test_fix_keeps_the_old_card(c):
     r = c.post(f"/api/owner/witcircle/cards/{NEET_2}/fix", headers=owner(**WRITE), json={"explain": "Because B1 is right.", "why": "clearer"})
     assert r.json()["explain"] == "Because B1 is right." and r.json()["versions"] == 2
     now = sync.rf_cards.find_one({"id": NEET_2})
-    assert now["answer"] == 1 and isinstance(now["answer"], int) and now["fixed_by"] == "ow***@test"
+    assert now["answer"] == 1 and isinstance(now["answer"], int) and now["fixed_by"] == "ow***@test" and isinstance(now["fixed_at"], str)
     was = [v["was"] for v in sync.wc_card_versions.find({"card": NEET_2}).sort("version", 1)]
     assert was[0]["answer"] == 2 and was[0]["explain"] == f"Because of C1 ({NEET_2})." and was[1]["answer"] == 1
     assert [x["did"] for x in sync.wc_card_log.find({"card": NEET_2}).sort("at", 1)] == ["fixed", "fixed"]
@@ -181,3 +181,39 @@ def test_nothing_deleted_no_expiry(c):
     for name in ("wc_card_reports", "wc_card_holds", "wc_card_versions", "wc_card_log"):
         assert not [i for i in sync[name].list_indexes() if "expireAfterSeconds" in i], name
     assert sync.rf_cards.count_documents({}) == 4
+
+
+def test_one_time_repair_applies_once_and_keeps_the_old_card(c, tmp_path):
+    import asyncio
+    import json
+    a, b, d, k = (card(f"t-fix-card-000{i}", "NEET", "Biology", "Plant Kingdom") for i in range(1, 5))
+    sync.rf_cards.insert_many([dict(x) for x in (a, b, d, k)])
+    fp = wc_cards.fingerprint
+    data = {"ref": "fix-test", "editor": "anthropic/editor", "checkers": ["openai/one", "gemini/two"], "cards": [
+        {"id": a["id"], "was": fp(a), "action": "fixed", "set": {"answer": 1, "explain": "Because B1 is right."}, "why": "the key was on C"},
+        {"id": b["id"], "was": fp(b), "action": "retired", "set": {}, "why": "the same question as another card"},
+        {"id": d["id"], "was": "changed-since", "action": "fixed", "set": {"answer": 0}, "why": "never applied"},
+        {"id": k["id"], "was": fp(k), "action": "kept", "set": {}, "why": "the flag was mistaken"},
+        {"id": JEE_ID, "was": "x", "action": "fixed", "set": {"answer": 0}, "why": "a JEE card is never touched"}]}
+    path = tmp_path / "fixes.json"
+    path.write_text(json.dumps(data))
+
+    async def go():
+        return await wc_cards.apply_fixes(AsyncMongoClient(ENV["MONGO_URL"])[NAME], path)
+    for cid in (a["id"], b["id"], k["id"]):
+        sync.wc_card_holds.update_one({"_id": cid}, {"$set": {"held": True}}, upsert=True)
+    assert asyncio.run(go()) == 3
+    assert asyncio.run(go()) == 0  # once only, at every later start
+    x = sync.rf_cards.find_one({"id": a["id"]})
+    assert x["answer"] == 1 and x["explain"] == "Because B1 is right." and x["fix_ref"] == "fix-test" and x["prompt"] == a["prompt"]
+    assert isinstance(x["fixed_at"], str)  # plain JSON: a card goes to the app as it is kept
+    was = sync.wc_card_versions.find_one({"_id": f"{a['id']}:fix-test"})
+    assert was["was"]["answer"] == 2 and was["was"]["explain"] == a["explain"] and was["version"] == 1
+    assert sync.rf_cards.find_one({"id": b["id"]})["retired"] is True and sync.rf_cards.count_documents({"id": b["id"]}) == 1
+    assert sync.rf_cards.find_one({"id": d["id"]})["answer"] == 2 and not sync.wc_card_versions.find_one({"card": d["id"]})
+    assert sync.rf_cards.find_one({"id": k["id"]})["answer"] == 2 and sync.rf_cards.find_one({"id": JEE_ID})["answer"] == 2
+    for cid in (a["id"], b["id"], k["id"]):
+        h = sync.wc_card_holds.find_one({"_id": cid})
+        assert h["held"] is False and h["history"][-1]["by"].startswith("one-time repair"), cid
+    assert sync.wc_card_holds.find_one({"_id": d["id"]}) is None
+    assert {x["did"] for x in sync.wc_card_log.find({"card": {"$in": [a["id"], b["id"], k["id"]]}})} == {"fixed", "retired", "kept", "released"}

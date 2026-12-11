@@ -1,0 +1,45 @@
+{
+  "summary": "Held-NEET-card repair (fix-2026-12-11) + Part 3 per-exam play, on the preview server. DB state matches what was claimed: 8,083 NEET rf_cards (nothing deleted), 7,528 live, 30 still held (live), 366 versions + 366 fix_ref, 57 retired, no fixed_at stored as a BSON date, a second apply_fixes() returns 0. All 259 fixed cards carry their new fields in the DB and in the offline bank. Sprints, repeat-missed, daily and offline bank never deal a held or retired card and do deal repaired cards with the corrected prompt and options (checked by API: 28 repaired cards dealt, 67 fields matched; checked in the UI too: an Animal Kingdom sprint dealt 3 repaired cards, prompts correct). GET /api/rf/cards returns 200 (the datetime 500 is gone, no new tracebacks). Owner routes are locked (401). Cup Night per exam: JEE PCM 8 pm with day YYYY-MM-DD, NEET PCB 9 pm with day NEET-YYYY-MM-DD, NEET without the Witcircle build gets 410. NEET cups refuse a Maths pick (422). Main agent's suites pass again: part3 7/7 + wc_cards + v6p2 cards 44/44, witcircle_v6_p3_check 38/38 (UI at 390 and 340, NEET and JEE). Restarted the backend 3 times and could not reproduce the offline-bank race (6 parallel clients right after each start, all got identical hashes). FOUND: (1) 15 released cards with biology diagrams are counted by the catalog (7,498) but never dealt by sprints or the offline bank (7,483). (2) An old app (no X-WC-Build) can join a NEET cup or accept a NEET challenge by sending ?exam=NEET (200, should be 410). (3) A few minor items, listed below.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/rf/catalog?exam=NEET vs POST /api/rf/sessions + /api/rf/bank", "issue": "The catalog totals 7,498, but only 7,483 cards can be dealt. The other 15 are live and not held: 'kept' cards from the repair with diagram.kind nephron (6), heart (5) or flower (4). rapid_deck.KINDS = {ydse, ellipse, charged_ring}, so selection_pool, the offline bank (rf_bank.py:80) and the weak deck (revision.py:187) drop them. The catalog count (wc_neet.py ~188) does not. So the repair released them but they are never dealt, and the chapter counts in the picker are too high for Excretory Products (6), Body Fluids and Circulation (5) and Morphology of Flowering Plants (4). There is a second problem: the frontend Diagram.tsx:9 knows 'human_heart', not 'heart', so the 5 heart cards would not draw even if 'heart' were added to KINDS.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/rf/cups/{id}/join?exam=NEET and POST /api/rf/challenges/{id}/accept?exam=NEET (no X-WC-Build)", "issue": "The exam query parameter is never passed through require_active_exam (cups.py:633-639, rooms.py:267-271). An old JEELIVE build that sends exam=NEET gets 200: it joined a NEET cup, and a NEET challenge started. The rule is 'NEET only for the Witcircle build' (410 elsewhere). Fix: exam = require_active_exam(exam) before the comparison."},
+      {"endpoint": "GET /api/rf/cards (public, no auth)", "issue": "The items leak internal repair fields: fix_ref, fixed_at, fixed_by ('one-time repair (anthropic/claude-sonnet-5-5, checked by openai/gpt-5.4 + gemini/...)'), and retired_why where present. Leave them out of the projection (gamify.py:411)."},
+      {"endpoint": "GET /api/rf/bank (rf_bank.py _mark)", "issue": "The NEET bank's mark counts wc_card_versions but not the held set. A card held after the bank was built (3 student reports, or the owner) keeps being served in the offline bank for up to REBUILD_SECONDS = 1800 s on every server copy, because set_held does not reset rf_bank._built. This is not the restart race (could not reproduce that one), but it is a real way for a held card to leak into the bank."},
+      {"endpoint": "wc_cards.apply_fixes (server startup)", "issue": "(a) It is not wrapped in try/except in startup(), so a malformed wc_card_fixes.json or a DB error stops the whole server from starting. (b) The version is inserted before the rf_cards update. If the process dies between the two, every later start hits DuplicateKeyError -> continue, and that card stays unfixed and held for good. On DuplicateKeyError, check fix_ref and finish the update."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AllIndiaCard champ/fallback line", "issue": "At 340 px the NEET fallback 'Physics · Chemistry · Botany · Zoology · same 45 for all India' is cut off with an ellipsis (scrollWidth 305 > clientWidth 275, numberOfLines=1). It fits exactly at 390. Shorten it for NEET (e.g. 'P · C · B · Z · same 45 for all India') or allow 2 lines on narrow screens. AllIndiaCard.tsx:48/64", "testID": "rf-all-india-champ", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "ScopeSheet 340x720", "issues": ["The 'Sab ek saath' chip wraps to a second row under 'Class 11 pehle / Class 12 pehle'. It works and is 44 px tall, but it takes about 90 px of vertical space on small phones; a single row of 3 smaller chips would fit."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_t1_wc_v6p3_repair.py", "/app/test_reports/pytest/t1_wc_v6p3_repair.xml", "/app/tests/witcircle_v6_p3_check.py"],
+  "action_items": [
+    "HIGH: Make the NEET catalog and the decks agree on the 15 released bio-diagram cards: either add nephron/flower (and heart, after renaming it to human_heart or adding a frontend alias) to rapid_deck.KINDS, or leave unsupported-diagram cards out of the catalog counts (wc_neet.py ~188, catalog). Then the catalog should equal the offline bank's total (7,498 vs 7,483 now).",
+    "Apply require_active_exam(exam) to the exam query parameter in cups join (cups.py:633) and challenges accept (rooms.py:267), so a request without X-WC-Build and with exam=NEET gets 410.",
+    "Leave fix_ref/fixed_at/fixed_by/retired_why out of the public GET /api/rf/cards items.",
+    "Include the held set (or a hold counter) in rf_bank._mark, or clear rf_bank._built in set_held, so a newly held card leaves the offline bank within about a minute.",
+    "Wrap wc_cards.apply_fixes in try/except in startup(), and make the version-then-update step recoverable after a crash.",
+    "LOW: NEET All India fallback line is cut off at 340 px."
+  ],
+  "critical_code_review_comments": [
+    "apply_fixes: the fingerprint guard, fix_ref skip and _id-based versions make it safely idempotent across copies (a second apply returned 0). Release via set_held(refresh=False) + forget_held + cache invalidate is correct.",
+    "Near-duplicate left live: Periodic Properties has 2 'Electron gain enthalpy of noble gases is…' cards (neet-c93e29c5…, neet-eadd79df… which is repaired). The options differ, so this is acceptable, but they test the same fact.",
+    "No deprecated Expo packages (expo-av / expo-barcode-scanner / expo-background-fetch) found."
+  ],
+  "updated_files": ["/app/backend/tests/test_t1_wc_v6p3_repair.py (new)"],
+  "success_rate": {"backend": "13/16 of the new T1 tests pass (the 3 failures are the issues above); the main agent's suites 44/44 + part3 pass", "frontend": "38/38 (witcircle_v6_p3_check) + T1 UI sprint check passed; 1 LOW truncation"},
+  "seed_data_creation": "Guest passes, TEST_ sprint sessions, and TEST-wcp3-* rf_access players/friends (via test_wc_v6_part3._make). One NEET private cup (left/cancelled) and one NEET challenge that the old-app header accepted (it started; cancel attempted). Nothing deleted; no wc_settings or chapter changes; wc_card_fix.py was not rerun.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend/tests && python -m pytest -n 0 test_t1_wc_v6p3_repair.py -v. test_08 expects bank == 7498 (it fails until the diagram-kind mismatch is fixed); test_14/15 expect 409/410 for an old app sending ?exam=NEET. Guests get 403 on friends/gang leagues; use test_wc_v6_part3._make players for those. Owner numbers are /api/owner/rapid/data (401) and /api/ceo/rapid/guests (401).",
+  "rca_of_issue": "Offline-bank transient (test_07): could not reproduce after 3 restarts with 6 parallel clients (identical hashes, 7,483 cards each). The one real staleness path found is that holds are missing from rf_bank._mark (up to 30 min). The 7,498 vs 7,483 gap: the repair released 'kept' cards whose biology diagrams are not in backend KINDS, and the catalog counting does not apply the KINDS filter."
+}
