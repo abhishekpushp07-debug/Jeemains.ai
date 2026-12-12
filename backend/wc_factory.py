@@ -55,7 +55,7 @@ async def apply_sourced(db) -> dict:
                "review_status": "factory_v8", "sample": bool(c.get("sample")), "factory_fp": fingerprint(c)}
         old = await db.rf_cards.find_one({"id": c["id"]}, {"_id": 0})
         if old is None:
-            await db.rf_cards.insert_one({**doc, "retired": False, "added_at": now})
+            await db.rf_cards.insert_one({**doc, "retired": False, "added_at": now.isoformat()})  # text: cards are sent as JSON
             added += 1
         elif old.get("factory_fp") != doc["factory_fp"]:
             n = await db.wc_card_versions.count_documents({"card": c["id"]})
@@ -65,7 +65,52 @@ async def apply_sourced(db) -> dict:
         if c.get("twins"):
             await db.rf_cards.update_many({"id": {"$in": c["twins"]}, "exam": "NEET", "batch": {"$exists": False}, "twin_of": {"$exists": False}},
                                           {"$set": {"twin_of": c["id"]}})
-    return {"cards": len(data.get("cards", [])), "added": added, "changed": changed}
+    # a sourced card the latest release no longer carries (it waits for its chapter's pictures) is not dealt: marked,
+    # never deleted; it is dealt again as soon as a release carries it
+    ids = [c["id"] for c in data.get("cards", [])]
+    if data:
+        out = await db.rf_cards.update_many({"batch": {"$exists": True}, "id": {"$nin": ids}, "factory_out": {"$ne": True}},
+                                            {"$set": {"factory_out": True, "factory_out_at": now.isoformat()}})
+        back = await db.rf_cards.update_many({"id": {"$in": ids}, "factory_out": True}, {"$unset": {"factory_out": "", "factory_out_at": ""}})
+    return {"cards": len(data.get("cards", [])), "added": added, "changed": changed,
+            "out": out.modified_count if data else 0, "back": back.modified_count if data else 0}
+
+
+async def apply_attach(db) -> dict:
+    """V8 pictures on existing text cards (released "attach" list): shown while their batch is approved and their
+    source is on, taken off again (the card as it was) when the owner holds the batch or switches the source off.
+    The card's words never change; each change keeps the card's earlier state in wc_card_versions."""
+    data, now = released(), datetime.now(timezone.utc)
+    approved = {b["_id"] async for b in db.wc_factory_batches.find({"approved": True}, {"_id": 1})}
+    off = set((await db.wc_settings.find_one({"_id": "factory_sources"}) or {}).get("off") or [])
+    on = off_ = 0
+    for a in data.get("attach", []):
+        card = await db.rf_cards.find_one({"id": a["card"], "exam": "NEET"}, {"_id": 0})
+        if not card:
+            continue
+        mine = (card.get("diagram") or {}).get("context") and (card.get("diagram") or {}).get("batch") == a["batch"]
+        want = a["batch"] in approved and a.get("source", "wikimedia-commons") not in off
+        if want and (not card.get("diagram") or (mine and card["diagram"] != a["diagram"])):
+            new = a["diagram"]
+        elif not want and mine:
+            new = None
+        else:
+            continue
+        n = await db.wc_card_versions.count_documents({"card": a["card"]})
+        await db.wc_card_versions.insert_one({"card": a["card"], "version": n + 1, "was": card, "by": "factory", "at": now,
+                                              "why": "card factory: picture shown" if new else "card factory: picture taken off (batch held or source off)"})
+        await db.rf_cards.update_one({"id": a["card"]}, {"$set": {"diagram": new}})
+        on, off_ = on + bool(new), off_ + (not new)
+    if data.get("attach"):  # a picture a later check took off the release: the card goes back to how it was (versions keep it);
+        # a release without its attach list never strips every picture
+        kept = [a["card"] for a in data.get("attach", [])]
+        async for card in db.rf_cards.find({"exam": "NEET", "diagram.context": True, "id": {"$nin": kept}}, {"_id": 0}):
+            n = await db.wc_card_versions.count_documents({"card": card["id"]})
+            await db.wc_card_versions.insert_one({"card": card["id"], "version": n + 1, "was": card, "by": "factory", "at": now,
+                                                  "why": "card factory: picture taken off (no longer in the release after a later check)"})
+            await db.rf_cards.update_one({"id": card["id"]}, {"$set": {"diagram": None}})
+            off_ += 1
+    return {"shown": on, "taken_off": off_}
 
 
 async def waiting(db) -> frozenset:
@@ -74,8 +119,8 @@ async def waiting(db) -> frozenset:
     approved = {b["_id"] async for b in db.wc_factory_batches.find({"approved": True}, {"_id": 1})}
     off = set((await db.wc_settings.find_one({"_id": "factory_sources"}) or {}).get("off") or [])
     out, live = set(), []
-    async for c in db.rf_cards.find({"batch": {"$exists": True}}, {"_id": 0, "id": 1, "batch": 1, "source.id": 1}):
-        if c["batch"] in approved and (c.get("source") or {}).get("id") not in off:
+    async for c in db.rf_cards.find({"batch": {"$exists": True}}, {"_id": 0, "id": 1, "batch": 1, "source.id": 1, "factory_out": 1}):
+        if c["batch"] in approved and (c.get("source") or {}).get("id") not in off and not c.get("factory_out"):
             live.append(c["id"])
         else:
             out.add(c["id"])
@@ -185,6 +230,7 @@ def make_router(db):
                                          "why": body.why or ("pilot report approved" if body.approved else "held in the control room"), "by": who, "at": now})
         import wc_neet
         wc_neet.forget_held()
+        await apply_attach(db)  # pictures on existing cards follow the batch / source switch at once
         return JSONResponse(await summary(), headers=NO_STORE)
 
     @router.post("/owner/witcircle/factory/source")
@@ -197,6 +243,7 @@ def make_router(db):
         await db.wc_card_log.insert_one({"card": f"source {body.id}", "did": "switched on" if body.on else "switched off", "why": "", "by": who, "at": now})
         import wc_neet
         wc_neet.forget_held()
+        await apply_attach(db)  # pictures on existing cards follow the batch / source switch at once
         return JSONResponse(await summary(), headers=NO_STORE)
 
     return router

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Modal, Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
 import Svg, { Circle, G, Text as SvgText } from "react-native-svg";
@@ -16,6 +16,7 @@ export type Picture = { id: string; sha: string; w: number; h: number; marks?: M
 const MARK = { target: "#B45309", paper: "#FFFFFF", letter: "#111827", ring: "#374151" };
 const BACKDROP = "rgba(0,0,0,0.86)"; // the enlarged picture's dim, the same in both themes
 const MIN_LETTER = 9; // a letter circle's radius on screen at least
+const LOAD_SECONDS = 15; // a picture still loading after this offers "Tap to try again" (a stalled network)
 
 export const pictureUri = (p: Picture) => `${BACKEND}/api/rf/pictures/${encodeURIComponent(p.id)}?v=${encodeURIComponent(p.sha)}`;
 
@@ -23,6 +24,11 @@ function Drawn({ picture, target, width, height, testID }: { picture: Picture; t
   const [state, setState] = useState<"loading" | "shown" | "failed">("loading");
   const [tries, setTries] = useState(0);
   const r = Math.max(MIN_LETTER * picture.w / width, picture.w / 34);
+  useEffect(() => {
+    if (state !== "loading") return;
+    const t = setTimeout(() => setState((s) => (s === "loading" ? "failed" : s)), LOAD_SECONDS * 1000);
+    return () => clearTimeout(t);
+  }, [state, tries]);
   return <View style={{ width, height }}>
     <Image key={tries} testID={`${testID}-image`} source={{ uri: pictureUri(picture) }} style={{ width, height }} contentFit="contain" cachePolicy="disk"
       onLoad={() => setState("shown")} onError={() => setState("failed")} accessibilityIgnoresInvertColors />
@@ -43,8 +49,19 @@ function Drawn({ picture, target, width, height, testID }: { picture: Picture; t
   </View>;
 }
 
+/** "author · licence · where from": a long author is cut to two lines, the licence and source always show. */
+function Credit({ text, testID, lines = 2 }: { text: string; testID: string; lines?: number }) {
+  const parts = text.split(" · ");
+  const tail = parts.length >= 3 ? 2 : parts.length - 1; // "NCERT Biology XI, Figure 3.2 · © NCERT": the "© NCERT" line too
+  const author = parts.slice(0, parts.length - tail).join(" · "), rest = parts.slice(parts.length - tail).join(" · ");
+  return <View testID={testID}>
+    <T size={11} color={colors.muted} numberOfLines={lines}>{author}</T>
+    {rest ? <T testID={`${testID}-licence`} size={11} color={colors.muted} numberOfLines={1}>{rest}</T> : null}
+  </View>;
+}
+
 /** The picture fitted into the card (at most `maxH` high); a tap opens it large. The round's clock keeps running. */
-export function CardPicture({ picture, target, title, credit, maxH, testID }: { picture: Picture; target?: string; title?: string; credit?: string; maxH: number; testID: string }) {
+export function CardPicture({ picture, target, title, credit, maxH, testID, creditLines }: { picture: Picture; target?: string; title?: string; credit?: string; maxH: number; testID: string; creditLines?: number }) {
   const [w, setW] = useState(0), [big, setBig] = useState(false);
   const screen = useWindowDimensions();
   const height = Math.min(w * picture.h / picture.w, maxH), width = height * picture.w / picture.h;
@@ -58,7 +75,7 @@ export function CardPicture({ picture, target, title, credit, maxH, testID }: { 
       style={styles.paper} onLayout={(e) => setW(Math.round(e.nativeEvent.layout.width))}>
       {w ? <Drawn picture={picture} target={target} width={width} height={height} testID={testID} /> : null}
     </Pressable>
-    {credit ? <T testID={`${testID}-credit`} size={9} color={colors.muted} numberOfLines={2}>{credit}</T> : null}
+    {credit ? <Credit text={credit} testID={`${testID}-credit`} lines={creditLines} /> : null}
     {big ? <Modal visible transparent animationType="fade" onRequestClose={() => setBig(false)} supportedOrientations={["portrait"]}>
       <Pressable testID={`${testID}-big`} style={styles.backdrop} onPress={() => setBig(false)} accessibilityRole="button" accessibilityLabel="Close the large picture">
         <View style={styles.bigPaper}><Drawn picture={picture} target={target} width={bigW} height={bigH} testID={`${testID}-big`} /></View>
@@ -71,11 +88,13 @@ export function CardPicture({ picture, target, title, credit, maxH, testID }: { 
 /** A card's figure (diagram kind "picture"): a lettered NCERT figure (`target` is the letter asked) or the question's
  * own printed figure (no target). */
 export type PictureSpec = { kind: "picture"; target: string; title: string; note: string; credit: string; picture: Picture };
-export function PictureDiagram({ diagram, testID }: { diagram: PictureSpec; testID: string }) {
+export function PictureDiagram({ diagram, testID, compact }: { diagram: PictureSpec; testID: string; compact?: boolean }) {
   const screen = useWindowDimensions();
-  // at most this high in a card, so the four options stay on screen on a small phone (as the other figures)
+  // at most this high in a card, so the four options stay on screen on a small phone (as the other figures);
+  // compact: a duel, whose scoreboard takes room above the card
+  const maxH = compact ? (screen.height < 760 ? 104 : 170) : screen.height < 760 ? 172 : 205;
   return <CardPicture picture={diagram.picture} target={diagram.target || undefined} title={diagram.title} credit={diagram.credit}
-    maxH={screen.height < 760 ? 172 : 205} testID={testID} />;
+    maxH={maxH} testID={testID} creditLines={compact && screen.height < 760 ? 1 : 2} />;
 }
 
 export type Reveal = Picture & { title: string; credit: string };

@@ -1,0 +1,51 @@
+{
+  "summary": "Retest of iteration 218. I played as a guest only: no QA learner, store-review or TEST login. Backend checks were read-only. I wrote nothing to the DB. (1) PASS. wcf-f3822c53a7b5fdb3 shows 'Tree fern' in the release JSON, the DB card and the served GET /api/rf/cards. The factory item keeps fixed.was.options with 'Free fern'. 0 DB cards have the option 'Free fern'. (2) PASS for wc_cards_sourced.json: 2,008 credits checked. 0 contain an email address, 'http', 'CSIRO, CSIRO', 'Peter coxhead /', 'If you plan', 'machine-readable' or 'Original:'. The credits now read 'viva.pressbooks.pub', 'sgharvey', 'Samuel Blanc' and 'CSIRO'. Served walk: all 3,164 served picture cards carry an author · licence credit, and none has a bad string. Info only: 8 DB cards in bio-pictures-1, Locomotion and Movement (picture wm-2587981b28d4b6), still have 'Original: U.S. National Cancer Institute; Vectorization: Fred the Oyster; German translation kopiersperre / Rothwild'. They are factory_out=true and not served. (3) PASS. One-per-row reveal at 340 (solo, Biological Classification, 30 cards): 0 option text boxes changed width or height on reveal. The slot is 20 px on every option. The two solo 340 runs (Biological Classification and Plant Kingdom) also logged 0 'reflow on reveal'. Screenshot checked: the tick sits in the slot and no line is added. (4) PASS. Duel verdict dot at 340 (Plant Kingdom 30 + Biological Classification 17 picture cards): clipped=0 and topVisible=true on every card where the card did not scroll. The dot overlaps the first prompt line's line-box by 3 px. That is inside the 3 px leading (line-height 23, font 17), so it covers no glyph ink; three 3x clips checked. On 4/17 long Biological Classification cards the reveal scrolls the card, so the dot is out of view. This was known and accepted in iteration 218. At 390 the full badge covers 0 characters (30/30). (5) PARTIAL. The positive part passes: 'Pteridophytes' now gets the 2x2 grid at 12 px at 340 with no break. 'osmoregulation' and other 14-15-letter words go one per row. Duel at 340 had 0 mid-word breaks before and after reveal (47 picture cards), and so did solo and duel at 390. FAIL in solo 340 (options box 266, cell text box 87 px): 'Gametophyte' is drawn at 14 px and breaks as 'Gametophyt / e' on Plant Kingdom cards 18 and 22, before and after reveal (screenshot /tmp/s219pk_17.jpg). Its real width is 90 px; the estimate was 11*0.54*14 = 83. A sweep of all 3,181 served Biology figure cards, using the real Figtree-600 canvas width, finds 92 grid cards at solo 340 with a word wider than the cell. Examples: Hippocampus@14 89 px (21 cards), Gametophyte@14 90 (20), Chlamydomonas@12 92 (15), Saccharomyces@12 88 (8), Lymphocytes@14 88, Chromosomes@14 93, Decomposers@14 89, Transmembrane@12 88, Geitonogamy@14 88, Gymnosperms@14 94 (1 card), and arrow sequences 'B→E→C→A→D'@14 103 (2 cards). With CHAR 0.56 the count is 64; with CHAR 0.60 it is 2 (arrows only), but then 'Pteridophytes' goes one per row. No single letter-count factor gives both results. (6) PASS. NEET solo answer -> reveal -> next -> summary works (4 runs, e.g. 6/30 and 7/30). JEE Kinematics at 340 works and is crimson (124,9,19)/(142,34,49) with gold (255,215,94). NEET is navy (9,43,124) / sapphire (34,66,142). There are no page errors. Share check: the served walk counts 3,181/6,356 = 50.05% Biology cards with a figure (3,164 pictures plus 17 drawn heart/nephron/flower). The backend log's 'datetime is not JSON serializable' tracebacks (gamify.cards) all come before this run; every walk today returned 200.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "DB rf_cards (bio-pictures-1, factory_out=true)", "issue": "8 cards that are out of service (wcf-4e5c1029d347a8a4, wcf-adeddd31bb2ce57d, wcf-b88d9d79c8eb8a9d, wcf-b96d64f6a6d1f884, wcf-c56b32e191366f4c, wcf-d053418061a09025, wcf-e96f62fbc7ff121d, wcf-ed131317846df5c8) still have the raw credit 'Original: U.S. National Cancer Institute; Vectorization: Fred the Oyster; German translation kopiersperre / Rothwild' in diagram.credit and source.credit. They are not served now. If they are ever brought back, the credit will show as it is."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "useOptionGrid (src/rapid/Diagram.tsx:17-27), solo 340x720", "issue": "Words break mid-word in the 2x2 grid on solo 340 (cell text box 87 px). 'Gametophyte' at 14 px is 90 px wide and shows as 'Gametophyt/e' (seen live on Plant Kingdom cards 'Which part is marked F/C in this figure?'). A sweep using real canvas widths predicts 92 such grid cards: Hippocampus, Gametophyte, Lymphocytes, Chromosomes, Decomposers, Geitonogamy, Gymnosperms and pneumocytes at 14 px; Chlamydomonas, Saccharomyces, Transmembrane and Xanthophyceae at 12 px; and the arrow sequences on wcf-87c791bc0afd5d61 and wcf-875f61ddab2c964f. Letter count times 0.54 underestimates wide letters (m, G, C, y, →).", "testID": "rf-option-text-<k>", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "duel 340x720 picture card", "issues": ["Verdict dot (top -12) is fully visible and covers no glyph. Its bottom edge sits about 2 px above the ascenders of the first prompt line, and its box overlaps the line-box leading by 3 px. Acceptable, but tight."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/t1_iter219_credit_db_check.py",
+    "/app/backend/tests/t1_iter219_served_credits.py",
+    "/app/backend/tests/t1_iter219_row_reveal.py",
+    "/app/backend/tests/t1_iter219_ui_duel.py",
+    "/app/backend/tests/t1_iter219_grid_sweep.py",
+    "/app/backend/tests/t1_iter218_ui_solo.py",
+    "/app/backend/tests/t1_iter218_grid_probe.py",
+    "/app/backend/tests/t1_iter218_content_check.py"
+  ],
+  "action_items": [
+    "MEDIUM: Replace the letter-count estimate in useOptionGrid (Diagram.tsx:17-27) with a real width. Options: (a) a per-glyph advance-width table for Figtree-600, summed per word (works on native and web); (b) on web, canvas measureText; or (c) fit against the real cell after layout (onTextLayout or measure) and drop to 12 px, then one per row, if a word overflows. The target: Gametophyte/Hippocampus at 14 px and Chlamydomonas/Saccharomyces at 12 px at solo 340 must not break, and Pteridophytes (80 px at 12 px) must keep the grid. Re-run: python3 tests/t1_iter219_grid_sweep.py 87 <CHAR> [CHAR14]. It must print 0 grid cards with a word wider than the cell.",
+    "LOW (info): Clean the credit on the 8 factory_out bio-pictures-1 Locomotion and Movement cards (picture wm-2587981b28d4b6) in place, in diagram.credit and source.credit, so they are correct if the cards are ever restored. Delete nothing."
+  ],
+  "critical_code_review_comments": [
+    "Diagram.tsx:26 fits() uses longest word by letter count, not by width: a shorter but wider word (e.g. 'Gymnosperms' 94 px at 14) can lose to a longer narrow one. A width table fixes both.",
+    "figureOptions.slot (20 px) is correctly used in session.tsx:334, duel.tsx:291 and PlainRound.tsx:164. The grid's absolute tick view is empty when there is no verdict, which is harmless.",
+    "When files are created under /app/backend/tests, uvicorn reloads (WatchFiles watches /app/backend), so test runs restart the dev backend. This is only a preview artefact."
+  ],
+  "updated_files": [
+    "/app/backend/tests/t1_iter219_credit_db_check.py (new, read-only)",
+    "/app/backend/tests/t1_iter219_served_credits.py (new, read-only)",
+    "/app/backend/tests/t1_iter219_row_reveal.py (new)",
+    "/app/backend/tests/t1_iter219_ui_duel.py (new, copy of 218 + glyph-ink depth)",
+    "/app/backend/tests/t1_iter219_grid_sweep.py (new)"
+  ],
+  "success_rate": {"backend": "100% (read-only checks: 1 and 2 pass; 1 info item)", "frontend": "~85% (items 3, 4 and 6 pass; item 5 partial: solo 340 mid-word breaks)"},
+  "seed_data_creation": "None. Guest play only. No DB writes.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Fast checks: (a) python3 tests/t1_iter219_grid_sweep.py 87 0.54 checks every served Biology figure card's grid words in the real font at solo 340 (about 1 min; arg 3 = optional separate CHAR for the 14 px choice). (b) python3 tests/t1_iter218_ui_solo.py 340x720 botany:plant-kingdom 30 <shot> runs live (Gametophyte cards are often drawn). (c) python3 tests/t1_iter219_row_reveal.py 340x720 botany:biological-classification 30 checks one-per-row reflow. (d) DSF=3 python3 tests/t1_iter219_ui_duel.py neet-duel 340x720 <slug>,botany prints the verdict depth/inkTopGap; clips go to /tmp/duel219_340_cover<n>.png; the 'jee' mode checks colours. (e) python3 tests/t1_iter219_served_credits.py walks served credits and the share (expects 3181/6356). (f) python3 tests/t1_iter219_credit_db_check.py checks JSON and DB credits (read-only). Solo 340 options box = 266, cell text box = 87; the duel cell is wider (no breaks seen in duel).",
+  "rca_of_issue": "Mid-word break: useOptionGrid estimates a word's width as letters x 0.54 x font size. Figtree-600 widths per letter vary from about 0.51 em ('Pteridophytes' 80 px / 13 / 12) to about 0.58-0.62 em ('Gametophyte' 90/11/14, 'Chromosomes' 93/11/14, 'Chlamydomonas' 92/13/12). An 11-letter word at 14 px is estimated at 83 px against an 87 px cell, but can really be 88-94 px. RN-web then wraps inside the word. Reproduce: NEET guest, Solo, Botany > Plant Kingdom, 340x720, the card 'Which part is marked F in this figure?' with options Sporophyte/Gametophyte/Zygote/Gametes. Fix: measure the width per glyph (table) instead of a per-letter constant."
+}

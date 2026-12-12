@@ -40,7 +40,9 @@ def deal(h, n=30):
 def test_pilot_cards_loaded_with_their_source():
     ids = [c['id'] for c in SOURCED['cards']]
     assert len(ids) == len(set(ids)) > 400
-    assert DB.rf_cards.count_documents({'id': {'$in': ids}, 'exam': 'NEET', 'batch': 'pilot-1'}) == len(ids)
+    batches = {c['batch'] for c in SOURCED['cards']}  # pilot-1 and, since 13 Dec, the Biology batches
+    assert 'pilot-1' in batches
+    assert DB.rf_cards.count_documents({'id': {'$in': ids}, 'exam': 'NEET', 'batch': {'$in': sorted(batches)}}) == len(ids)
     assert DB.rf_cards.count_documents({'exam': 'NEET', 'batch': {'$exists': False}}) >= 8083  # every older card kept
     for c in DB.rf_cards.find({'id': {'$in': ids[:40]}}, {'_id': 0}):
         assert c['source']['credit'] and c['options'] and len(set(c['options'])) == 4 and 0 <= c['answer'] < 4

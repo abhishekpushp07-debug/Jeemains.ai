@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, BackHandler, ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, BackHandler, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { FadeIn, ZoomIn, useReducedMotion } from "react-native-reanimated";
@@ -12,7 +12,7 @@ import { playSfx } from "@/src/sfx";
 import { arena, rapidColors as colors, radius, space, rapidSubjectColor as subjectColor } from "@/src/theme";
 import { GameIcon, GemColor } from "@/src/rapid/Art";
 import { ArenaBg, CloseButton, GoldTitle, RaisedButton } from "@/src/rapid/arena";
-import { RapidDiagram, figureOptions, twoByTwo } from "@/src/rapid/Diagram";
+import { RapidDiagram, figureOptions, useOptionGrid } from "@/src/rapid/Diagram";
 import { Radar } from "@/src/rapid/juice";
 import { Lineup, MatchPlayer, ScoreStrip, TeamBar, shownName } from "@/src/rapid/MatchParts";
 import { MatchResult } from "@/src/rapid/MatchResult";
@@ -49,6 +49,8 @@ function Soon({ at, now }: { at: number; now: () => number }) {
  * One match from start to finish: finding a rival (or waiting on a code), the entry show in step with the server clock,
  * 30, 50 or 100 cards against 1 to 4 rivals with the Phoenix streak, then the result. `did` opens a match seated by a Match Room, `review` an old one.
  */
+const verdictWord = (o: string) => (o === "correct" ? "RIGHT +1" : o === "incorrect" ? "WRONG" : o === "timed_out" ? "TIME UP" : "SKIPPED");
+
 function Match() {
   const p = useLocalSearchParams<Params>();
   const insets = useSafeAreaInsets(), router = useRouter(), reduced = useReducedMotion();
@@ -130,6 +132,9 @@ function Match() {
   const started = ready && clock >= d.start_at;
   const showing = ready && !started && clock >= showStart;
   const card = started ? d.cards?.[idx] : null;
+  const screen = useWindowDimensions();
+  const tight = screen.height < 760 && card?.diagram?.kind === "picture"; // a picture card on a short phone: all four options above the Skip bar
+  const og = useOptionGrid(card?.diagram, card?.options);
   const verdict = fb && fb.index === idx ? fb : null;
   const playing = started && !!card;
   // Analytics: once per match, when card 1 opens (an old match opened for review is not a start).
@@ -262,26 +267,28 @@ function Match() {
         {opp?.forfeit && players.length === 2 ? <View testID="duel-opponent-left" style={styles.leftNote}><T w="heavy" size={12} color={arena.badgeInk} style={styles.center}>{shownName(opp)} left. Finish your cards to take the win!</T></View> : null}
       </View>
       <ScrollView ref={scroll} style={styles.flex} contentContainerStyle={styles.cardArea} showsVerticalScrollIndicator={false}>
-        <Animated.View key={card.id} entering={reduced ? undefined : FadeIn.duration(160)} testID="duel-card" style={[styles.questionCard, { borderColor: edge }]}>
-          <View style={styles.cardTop}>
-            <T w="bold" size={11} color={colors.muted} numberOfLines={1} style={styles.flex}>{card.chapter}</T>
-            {verdict ? <Animated.View entering={reduced ? undefined : ZoomIn.duration(200)} testID="duel-verdict" style={[styles.verdict, { backgroundColor: edge }]}>
+        <Animated.View key={card.id} entering={reduced ? undefined : FadeIn.duration(160)} testID="duel-card" style={[styles.questionCard, tight ? styles.tightCard : null, { borderColor: edge }]}>
+          {/* short phone, picture card: the header already names the chapter; the verdict floats in the corner */}
+          <View style={tight ? styles.tightTop : styles.cardTop}>
+            {tight ? null : <T w="bold" size={11} color={colors.muted} numberOfLines={1} style={styles.flex}>{card.chapter}</T>}
+            {verdict ? <Animated.View entering={reduced ? undefined : ZoomIn.duration(200)} testID="duel-verdict" accessibilityLabel={verdictWord(verdict.outcome)}
+              style={[styles.verdict, tight ? styles.verdictDot : null, { backgroundColor: edge }]}>
               <Icon name={verdict.outcome === "correct" ? "check-bold" : verdict.outcome === "incorrect" ? "close-thick" : "timer-sand-complete"} size={16} color={arena.badgeInk} />
-              <T w="heavy" size={13} color={arena.badgeInk}>{verdict.outcome === "correct" ? "RIGHT +1" : verdict.outcome === "incorrect" ? "WRONG" : verdict.outcome === "timed_out" ? "TIME UP" : "SKIPPED"}</T>
+              {tight ? null : <T w="heavy" size={13} color={arena.badgeInk}>{verdictWord(verdict.outcome)}</T>}
             </Animated.View> : null}
           </View>
-          <RapidText text={card.prompt} size={20} testID="duel-card-prompt" />
-          <RapidDiagram diagram={card.diagram} testID="duel-card-diagram" />
+          <RapidText text={card.prompt} size={tight ? 17 : 20} testID="duel-card-prompt" />
+          <RapidDiagram diagram={card.diagram} testID="duel-card-diagram" compact />
           {verdict?.formula ? <View style={styles.formula}><RapidText text={verdict.formula} size={20} testID="duel-card-formula" /></View> : null}
-          <View style={[styles.options, twoByTwo(card.diagram) ? figureOptions.grid : null]}>
+          <View onLayout={og.onLayout} style={[styles.options, og.grid ? figureOptions.grid : null]}>
             {card.options.map((o: string, k: number) => {
               const isAns = verdict && k === verdict.answer, picked = k === choice;
               const bg = isAns ? colors.custom_successSoft : verdict && picked ? colors.custom_errorSoft : picked ? colors.custom_infoSoft : colors.surfaceSecondary;
               const bd = isAns ? colors.success : verdict && picked ? colors.error : picked ? colors.brandPrimary : colors.border;
-              return <Press key={k} testID={"duel-option-" + k} disabled={locked} haptic={false} onPress={() => { tap("medium"); setChoice(k); send("answer", k); }} accessibilityLabel={o} style={[styles.option, twoByTwo(card.diagram) ? figureOptions.half : null, { borderColor: bd, backgroundColor: bg }]}>
-                <T w="heavy" size={13} color={colors.muted}>{"ABCD"[k]}</T>
-                <View style={[styles.optionText, twoByTwo(card.diagram) ? figureOptions.text : null]}><RapidText text={o} size={twoByTwo(card.diagram) ? 14 : 16} testID={`duel-option-text-${k}`} /></View>
-                {isAns ? <Icon name="check-circle" size={20} color={colors.success} /> : verdict && picked ? <Icon name="close-circle" size={20} color={colors.error} /> : null}
+              return <Press key={k} testID={"duel-option-" + k} disabled={locked} haptic={false} onPress={() => { tap("medium"); setChoice(k); send("answer", k); }} accessibilityLabel={`${o}${isAns ? ", correct answer" : verdict && picked ? ", your choice, incorrect" : ""}`} style={[styles.option, og.grid ? figureOptions.half : null, { borderColor: bd, backgroundColor: bg }]}>
+                <View style={og.grid ? figureOptions.mark : null}>{og.grid && (isAns || verdict && picked) ? <Icon name={isAns ? "check-circle" : "close-circle"} size={16} color={isAns ? colors.success : colors.error} /> : <T w="heavy" size={13} color={colors.muted}>{"ABCD"[k]}</T>}</View>
+                <View style={[styles.optionText, og.grid ? figureOptions.text : null]}><RapidText text={o} size={og.size} testID={`duel-option-text-${k}`} /></View>
+                {og.grid ? null : <View style={figureOptions.slot}>{isAns ? <Icon name="check-circle" size={20} color={colors.success} /> : verdict && picked ? <Icon name="close-circle" size={20} color={colors.error} /> : null}</View>}
               </Press>;
             })}
           </View>
@@ -339,6 +346,9 @@ const styles = StyleSheet.create({
   leftNote: { padding: space.sm, borderRadius: radius.md, backgroundColor: arena.online },
   cardArea: { flexGrow: 1, justifyContent: "center", paddingHorizontal: 16, paddingVertical: space.md },
   questionCard: { backgroundColor: colors.custom_reading, borderRadius: 26, padding: 18, gap: 14, borderWidth: 1.5, shadowColor: arena.black, shadowOpacity: 0.35, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 5 },
+  tightCard: { padding: 12, gap: 8 },
+  tightTop: { position: "absolute", top: -12, right: 14, zIndex: 2 }, // on the card's top edge: it covers no words
+  verdictDot: { width: 28, paddingHorizontal: 0, justifyContent: "center" },
   cardTop: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 28 },
   verdict: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, height: 28, borderRadius: 14 },
   formula: { padding: 14, backgroundColor: colors.surface, borderRadius: 14 },

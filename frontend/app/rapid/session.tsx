@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { FadeIn, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { CardClock } from "@/src/rapid/CardClock";
-import { RapidDiagram as BiologyDiagram, RapidDiagramSpec as Diagram, figureOptions, twoByTwo } from "@/src/rapid/Diagram";
+import { RapidDiagram as BiologyDiagram, RapidDiagramSpec as Diagram, figureOptions, useOptionGrid } from "@/src/rapid/Diagram";
 import { AfterAnswer, Reveal } from "@/src/components/CardPicture";
 import { RewardPanel } from "@/src/components/game";
 import { useAuth } from "@/src/auth";
@@ -133,6 +133,7 @@ function RapidSessionRound() {
   // After a page reload (browser arena) there is no screen behind this one: leave to the lobby instead of doing nothing.
   const back = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/rapid"));
   const card = cards[i];
+  const og = useOptionGrid(card?.diagram, card?.options);
   const choice = picked && picked.id === card?.id ? picked.k : null;
   const timedOut = !!card && expired === card.id;
   const locked = choice !== null || timedOut;
@@ -319,7 +320,7 @@ function RapidSessionRound() {
                 <RapidText text={card.prompt} size={20} testID="rf-card-prompt" />
                 <BiologyDiagram diagram={card.diagram} testID="rf-card-diagram" />
                 {locked && card.formula ? <View style={styles.formula}><RapidText text={card.formula} size={21} testID="rf-card-formula" /></View> : null}
-                <View style={[{ gap: space.sm }, twoByTwo(card.diagram) ? figureOptions.grid : null]}>
+                <View onLayout={og.onLayout} style={[{ gap: space.sm }, og.grid ? figureOptions.grid : null]}>
                   {card.options.map((o, k) => {
                     const isAns = k === card.answer, picked = k === choice;
                     const show = locked;
@@ -327,10 +328,10 @@ function RapidSessionRound() {
                     const bd = show && isAns ? colors.success : show && picked ? colors.error : colors.border;
                     return (
                       <Press key={k} testID={"rf-option-" + k} disabled={locked} onPress={() => answer(k)} haptic={false} accessibilityLabel={`${o}${show && isAns ? ", correct answer" : show && picked ? ", your choice, incorrect" : ""}`}
-                        style={[{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: bd, backgroundColor: bg, flexDirection: "row", alignItems: "center", paddingHorizontal: space.md, gap: space.sm }, twoByTwo(card.diagram) ? figureOptions.half : null]}>
-                        <T w="heavy" size={13} color={colors.muted}>{"ABCD"[k]}</T>
-                        <View style={[styles.optionText, twoByTwo(card.diagram) ? figureOptions.text : null]}><RapidText text={o} size={twoByTwo(card.diagram) ? 14 : 16} testID={`rf-option-text-${k}`} /></View>
-                        {show && isAns ? <Icon name="check-circle" size={20} color={colors.success} /> : show && picked ? <Icon name="close-circle" size={20} color={colors.error} /> : null}
+                        style={[{ minHeight: 52, borderRadius: radius.md, borderWidth: 2, borderColor: bd, backgroundColor: bg, flexDirection: "row", alignItems: "center", paddingHorizontal: space.md, gap: space.sm }, og.grid ? figureOptions.half : null]}>
+                        <View style={og.grid ? figureOptions.mark : null}>{og.grid && (show && isAns || show && picked) ? <Icon name={show && isAns ? "check-circle" : "close-circle"} size={16} color={show && isAns ? colors.success : colors.error} /> : <T w="heavy" size={13} color={colors.muted}>{"ABCD"[k]}</T>}</View>
+                        <View style={[styles.optionText, og.grid ? figureOptions.text : null]}><RapidText text={o} size={og.size} testID={`rf-option-text-${k}`} /></View>
+                        {og.grid ? null : <View style={figureOptions.slot}>{show && isAns ? <Icon name="check-circle" size={20} color={colors.success} /> : show && picked ? <Icon name="close-circle" size={20} color={colors.error} /> : null}</View>}
                       </Press>
                     );
                   })}

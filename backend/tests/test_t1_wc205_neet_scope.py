@@ -10,7 +10,6 @@ import os
 import time
 import uuid
 from datetime import datetime, timezone
-from pathlib import Path
 
 import pytest
 import requests
@@ -37,7 +36,22 @@ def held_now():
     return out
 
 
-HELD = held_now()
+def factory_waiting():
+    """V8 card factory cards not dealt now (wc_factory.waiting): batch not approved, source off, or not in the latest
+    release (factory_out); and the older twins of the sourced cards that are dealt."""
+    approved = {b['_id'] for b in DB.wc_factory_batches.find({'approved': True}, {'_id': 1})}
+    off = set((DB.wc_settings.find_one({'_id': 'factory_sources'}) or {}).get('off') or [])
+    out, live = set(), []
+    for c in DB.rf_cards.find({'batch': {'$exists': True}}, {'_id': 0, 'id': 1, 'batch': 1, 'source.id': 1, 'factory_out': 1}):
+        if c['batch'] in approved and (c.get('source') or {}).get('id') not in off and not c.get('factory_out'):
+            live.append(c['id'])
+        else:
+            out.add(c['id'])
+    out |= {c['id'] for c in DB.rf_cards.find({'twin_of': {'$in': live}}, {'_id': 0, 'id': 1})}
+    return out
+
+
+HELD = held_now() | factory_waiting()
 PK = ('Biology', 'Plant Kingdom')
 WAIT = 36
 STATE = {}
@@ -174,6 +188,9 @@ def test_23_bank_only_plant_kingdom(auth):
         time.sleep(10)
     assert [p['subject'] for p in parts] == ['Biology'], parts
     p = parts[0]
+    # offline: a V8 picture card needs the network (left out); a text card with a context picture stays, as its text
+    pics = {c['id'] for c in DB.rf_cards.find({'id': {'$in': sorted(STATE['pk_ids'])}, 'diagram.kind': 'picture', 'diagram.context': {'$ne': True}}, {'_id': 0, 'id': 1})}
+    STATE['pk_ids'] = STATE['pk_ids'] - pics
     assert p['cards'] == len(STATE['pk_ids'])
     assert {c['name'] for c in p['chapters'] if c['count']} == {'Plant Kingdom'}
     raw = requests.get(BASE_URL + '/api/rf/bank/part', params={'exam': 'NEET', 'subject': 'Biology', 'h': p['hash']}, headers={**auth, **WC})
@@ -189,7 +206,7 @@ def test_23_bank_only_plant_kingdom(auth):
 
 def test_24_offline_filters_unapproved_and_held(auth):
     good = sorted(STATE['pk_ids'])[:2]
-    held_pk = [c['id'] for c in DB.rf_cards.find({'id': {'$in': list(HELD)}, 'chapter': 'Plant Kingdom'}, {'id': 1})]
+    held_pk = [c['id'] for c in DB.rf_cards.find({'id': {'$in': list(HELD)}, 'chapter': 'Plant Kingdom'}, {'id': 1}).limit(3)]  # a few: a round sends at most 100
     ak = [c['id'] for c in DB.rf_cards.find({'exam': 'NEET', 'chapter': 'Animal Kingdom', 'id': {'$nin': list(HELD)}}, {'id': 1}).limit(2)]
     ids = good + held_pk + ak
     body = {'request_id': 'TEST_' + uuid.uuid4().hex[:20], 'exam': 'NEET', 'card_ids': ids, 'results': [{'card_id': i, 'outcome': 'skipped'} for i in ids]}
@@ -213,6 +230,9 @@ def test_25_daily_deck_respects_approvals(auth):
     d = DB.rf_daily.find_one({'_id': f'NEET:{ist_day()}'})
     if not d:
         pytest.skip('no NEET daily dealt today')
+    if DB.rf_daily_plays.find_one({'exam': 'NEET', 'day': ist_day()}, {'_id': 1}):
+        # daily.deal: a day keeps the deck it was first played with (every student plays the same cards)
+        pytest.skip("today's NEET daily has been played: it keeps its deck")
     got = {(c['subject'], c['chapter']) for c in DB.rf_cards.find({'id': {'$in': d['card_ids']}}, {'subject': 1, 'chapter': 1})}
     assert not (set(d['card_ids']) & HELD)
     assert got <= {PK}, f'daily deck has unapproved chapters: {sorted(got - {PK})}'

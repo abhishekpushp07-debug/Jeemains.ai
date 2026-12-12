@@ -1,0 +1,48 @@
+{
+  "summary": "Retest of iteration 219. I played as a guest only: no QA learner, store-review or TEST login. Backend checks were read-only, and I wrote and deleted nothing in the DB. (1) Grid mid-word breaks: MOSTLY PASS. The WIDTH table in Diagram.tsx matches the advance widths in figtree-latin-800-normal.ttf exactly (95/95 glyphs, checked with fontTools). The expected choices hold at solo 340, where the options box is 266 and the cell text is 87 px: Gametophyte and Hippocampus are 12 px; Chlamydomonas, Saccharomyces and Microsporangium go one per row; Pteridophytes keeps the grid at 12 px. Static sweep of all 3,181 served Biology figure cards with the table and 4% spare: at 87 px, 2,444 cards use the grid and 2 cards still have a word wider than the cell. Both are arrow sequences: wcf-87c791bc0afd5d61 (Biotechnology and its Applications) and wcf-875f61ddab2c964f (Biotechnology: Principles and Processes), with options like 'B→E→C→A→D'. They measure 103 px at 14 px. In the browser, each of the 8 options wraps to 2 lines in an 87 px box. The cause: Figtree has no '→' glyph, so the fallback glyph is about 1 em wide, but the table counts it as 650. At 112 px (solo 390), 0 cards break. Live at 340x720, the solo rounds had 0 mid-word breaks before and after reveal: Plant Kingdom (4 runs, 30 cards each), Neural Control (2 runs) and Biological Classification (2 runs). The one flagged word was 'free-living.', which broke at its hyphen in a one-per-row 16 px option; that is a normal break, not a mid-word one. Duel at 340 (Plant Kingdom, 30 picture cards): 0 breaks before and after reveal, and 30/30 credits shown. Solo at 390 (Plant Kingdom): 0 breaks, options box 316, cell text 112 px. (1b) NEW, MEDIUM: in 2x2 grid cells, the corner tick (top 4, right 4, 16 px) sits over the end of the first text line when that line reaches the cell's right edge. Across about 115 grid cards, 7 had the icon box overlapping option text after reveal. Screenshots show the red cross hiding the 'r' of 'Spore mother' (/tmp/tick220_56586_1_1.png) and touching the ')' of '(i), (ii) and (iii)' (/tmp/tick220_56588_1_1.png). (2) Credits: PASS for the release JSON: 2,008 credits, 0 'Original:', 0 'Vectorization', 0 empty; 1 'Tameeria; vector version: Lokal Profil'. PASS for wc_factory_items: 0 'Original:', and the 8 Locomotion items have credit_was (old text) plus the new 'U.S. National Cancer Institute; vector version: Fred the Oyster; ...'. Info: the 8 rf_cards documents (factory_out=true, not served) still hold the old 'Original: ...; Vectorization: ...' diagram.credit. (3) Regression: PASS. NEET solo answer -> reveal -> next -> summary works (rf-summary shown, 8 runs, 0 page errors), and NEET is navy/sapphire. JEE Physics Kinematics at 340 works and is crimson (124,9,19)/(142,34,49) with gold (255,215,94). Served walk: 6,356 Biology cards, of which 3,181 have a figure (3,164 pictures + 6 heart + 5 nephron + 6 flower) = 50.05%. All 3,164 picture cards have an author · licence credit, and 0 have a bad string. rf_cards has no expiry-like fields and no TTL index.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "DB rf_cards (8 Locomotion cards wcf-4e5c1029d347a8a4, wcf-adeddd31bb2ce57d, wcf-b88d9d79c8eb8a9d, wcf-b96d64f6a6d1f884, wcf-c56b32e191366f4c, wcf-d053418061a09025, wcf-e96f62fbc7ff121d, wcf-ed131317846df5c8)", "issue": "The fix is in wc_factory_items only. rf_cards.diagram.credit still reads 'Original: U.S. National Cancer Institute; Vectorization: Fred the Oyster; ...'. These cards are factory_out=true and not served, so players cannot see it. If they are ever served again, the old credit returns unless the push copies the credit from the factory item."},
+      {"endpoint": "wc_cards_sourced.json credits", "issue": "Cosmetic: 14-15 credits have spaces inside brackets, e.g. 'Mariana Ruiz ( LadyofHats )', 'Gideon Pisanty ( Gidip )', 'JJ Harrison ( jjharrison.com.au/ )'. The last one also carries a web domain with a trailing slash."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Grid option tick/cross (figureOptions.tick in src/rapid/Diagram.tsx:38; used in session.tsx:334, duel.tsx:291, PlainRound.tsx:164)", "issue": "In a 2x2 cell, the 16 px icon at top 4 / right 4 lies over the text area: the cell padding is 10 px but the icon covers 6-22 px from the right edge. CELL_CHROME does not reserve this space. After reveal, the icon hides or touches the last letters of a first line that reaches the right edge, e.g. 'Spore mothe[r]' and '(iii[)]'. Seen on 7 of about 115 grid cards at 340.", "testID": "rf-option-{k} / duel-option-{k}", "priority": "MEDIUM"},
+      {"component": "useOptionGrid wordWidth (src/rapid/Diagram.tsx:22-23)", "issue": "Characters outside ASCII count as 650/1000. '→' is missing from Figtree, so it renders in a fallback font about 1000/1000 wide. As a result, 2 cards (wcf-87c791bc0afd5d61, wcf-875f61ddab2c964f) with options like 'B→E→C→A→D' get the grid at 14 px (estimate 86.8 px, real 103 px) and wrap to 2 lines at solo 340.", "testID": "rf-option-text-{k}", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "rapid/session (first card)", "issues": ["useOptionGrid falls back to screen.width - 64 (276 at 340) before onLayout reports the real box (266). Words estimated between 87 and 92 px can show at 14 px (or in the grid) for one frame, then switch. This is a possible first-card layout jump; it is minor and I did not see it in the runs."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/t1_iter220_grid_sweep.py",
+    "/app/backend/tests/t1_iter220_arrow_cards.py",
+    "/app/backend/tests/t1_iter220_ui_solo.py",
+    "/app/backend/tests/t1_iter220_tick_overlap.py",
+    "/app/backend/tests/t1_iter220_credit_check.py",
+    "/app/backend/tests/t1_iter220_factory_credit.py",
+    "/app/backend/tests/t1_iter219_ui_duel.py",
+    "/app/backend/tests/t1_iter219_served_credits.py"
+  ],
+  "action_items": [
+    "MEDIUM: Keep the grid tick/cross off the option text. Either reserve its width in the cell (paddingRight about 24 in figureOptions.half, and add the extra 12-14 px to CELL_CHROME so the fit sum stays right), or make it a badge on the cell border (e.g. top -8, right -8, with the surface colour behind it). The text should not reflow on reveal. This applies to session.tsx, duel.tsx and PlainRound.tsx.",
+    "LOW: In wordWidth, count characters missing from Figtree (arrows → ⇌, Greek, maths symbols) as 1000/1000 instead of 650. The 2 arrow-sequence cards then go one per row at 340: 'B→E→C→A→D' becomes 107 px at 14 and 92 px at 12, both over 87.",
+    "INFO: If the 8 Locomotion rf_cards can ever be served again, update their rf_cards.diagram.credit in place (keep credit_was) like the factory items. Right now they still hold 'Original: ...; Vectorization: ...'.",
+    "COSMETIC: Tidy the bracket spaces in credits, e.g. 'Mariana Ruiz (LadyofHats)', and drop the trailing '/' after 'jjharrison.com.au'."
+  ],
+  "critical_code_review_comments": [
+    "Diagram.tsx: the comment says the ExtraBold table means a word that fits fits in every weight. fontTools shows Figtree-600 is slightly wider than 800 on some glyphs (space 241 vs 234, G 750 vs 735, H, N, S, E, '$', '-'). The 4% spare covers this; no break was found from it.",
+    "Diagram.tsx: CELL_CHROME (42) does not include the absolute-positioned tick, which is the root cause of the grid tick overlap."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% of release/served checks (only 2 minor DB/credit notes)", "frontend": "about 90%: 0 mid-word breaks in 8 live solo rounds at 340, 1 duel at 340 and 1 solo at 390; 2 static arrow cards still wrap; the tick overlaps text on about 6% of grid cards"},
+  "seed_data_creation": "None. Guest sessions only.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Live solo: python3 /app/backend/tests/t1_iter220_ui_solo.py 340x720 botany:plant-kingdom 30. It prints STATS with brokenPre/brokenPost/fs/box/txtW. Note that a token like 'free-living.' breaking at its hyphen is a false positive. t1_iter220_tick_overlap.py (same args, DSF 3) adds tickHits and saves option clips to /tmp/tick220_<pid>_*. Static sweep: python3 t1_iter220_grid_sweep.py 87 (solo 340) or 112 (solo 390); it reads the WIDTH table from Diagram.tsx. Duel: python3 t1_iter219_ui_duel.py neet-duel 340x720 plant-kingdom,botany. JEE: python3 t1_iter219_ui_duel.py jee 340x720. Credits: t1_iter220_credit_check.py and t1_iter220_factory_credit.py (read-only, motor).",
+  "rca_of_issue": "Arrow cards: Figtree lacks U+2192, so the browser draws it in a fallback font about 14 px wide at 14 px; the table assumes 9.1 px. Tick overlap: figureOptions.tick is absolute at top 4 / right 4 and 16 px wide, so it covers 6-22 px from the cell's right edge, while the text box ends 12 px from it (border 2 + padding 10). On a 1-line cell the overlap is mostly line-box leading. On a 2-line cell (minHeight 52, text starts near the top) the icon sits on the first line's last glyphs. To reproduce: play solo Plant Kingdom at 340x720 and pick a wrong option on a card such as 'Spore mother cell'."
+}

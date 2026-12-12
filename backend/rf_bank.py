@@ -79,6 +79,8 @@ async def parts(db, exam: str) -> dict:
             held = await wc_neet.held(db) if on is not None else frozenset()
             cards = []
             async for c in db.rf_cards.find({"exam": exam, "subject": subject, "retired": {"$ne": True}}, {"_id": 0, "diagram": 1, **{k: 1 for k in KEEP}}).batch_size(2000):
+                if c.get("diagram") and c["diagram"].get("context"):
+                    c["diagram"] = None  # V8: a picture shown with a text card only adds to it; offline the card is its text
                 if c.get("diagram") and c["diagram"].get("kind") not in KINDS - {"picture"}:
                     continue  # the same cards a sprint leaves out (rapid_deck.selection_pool); a V8 picture needs the network
                 if on is not None and (c["chapter"] not in on or c["id"] in held):

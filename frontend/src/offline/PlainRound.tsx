@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { uuid } from "@/src/api/client";
 import { CardClock } from "@/src/rapid/CardClock";
-import { RapidDiagram, figureOptions, twoByTwo } from "@/src/rapid/Diagram";
+import { RapidDiagram, figureOptions, useOptionGrid } from "@/src/rapid/Diagram";
 import { RapidText } from "@/src/rapid/RapidText";
 import { Button, Card, Icon, Press, Sheet, Stat, T, buzz, tap } from "@/src/rapid/ui";
 import { CARD_SECONDS, Pick, isBitsat } from "@/src/rapid/scope";
@@ -33,6 +33,7 @@ export function PlainRound({ uid, cards, picks, repeat, signedIn, onExit, onAgai
   const results = useRef<Res[]>([]), startedAt = useRef(0), requestId = useRef(uuid()), finished = useRef(false);
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const card = cards[i];
+  const og = useOptionGrid(card?.diagram, card?.options);
   const choice = picked && picked.id === card?.id ? picked.k : null;
   const timedOut = !!card && expired === card.id;
   const locked = choice !== null || timedOut;
@@ -153,14 +154,14 @@ export function PlainRound({ uid, cards, picks, repeat, signedIn, onExit, onAgai
         <RapidText text={card.prompt} size={20} testID="rf-card-prompt" />
         <RapidDiagram diagram={card.diagram} testID="rf-card-diagram" />
         {locked && card.formula ? <View style={styles.formula}><RapidText text={card.formula} size={21} testID="rf-card-formula" /></View> : null}
-        <View style={[styles.options, twoByTwo(card.diagram) ? figureOptions.grid : null]}>
+        <View onLayout={og.onLayout} style={[styles.options, og.grid ? figureOptions.grid : null]}>
           {card.options.map((o, k) => {
             const right = locked && k === card.answer, wrong = locked && k === choice && !right;
             return <Press key={k} testID={"rf-option-" + k} disabled={locked} onPress={() => answer(k)} haptic={false} scaleTo={1} accessibilityLabel={`${o}${right ? ", correct answer" : wrong ? ", your choice, incorrect" : ""}`}
-              style={[styles.option, twoByTwo(card.diagram) ? figureOptions.half : null, { borderColor: right ? colors.success : wrong ? colors.error : colors.border, backgroundColor: right ? colors.custom_successSoft : wrong ? colors.custom_errorSoft : colors.surfaceSecondary }]}>
-              <T w="heavy" size={13} color={colors.muted}>{"ABCD"[k]}</T>
-              <View style={[styles.optionText, twoByTwo(card.diagram) ? figureOptions.text : null]}><RapidText text={o} size={twoByTwo(card.diagram) ? 14 : 16} testID={`rf-option-text-${k}`} /></View>
-              {right ? <Icon name="check-circle" size={20} color={colors.success} /> : wrong ? <Icon name="close-circle" size={20} color={colors.error} /> : null}
+              style={[styles.option, og.grid ? figureOptions.half : null, { borderColor: right ? colors.success : wrong ? colors.error : colors.border, backgroundColor: right ? colors.custom_successSoft : wrong ? colors.custom_errorSoft : colors.surfaceSecondary }]}>
+              <View style={og.grid ? figureOptions.mark : null}>{og.grid && (right || wrong) ? <Icon name={right ? "check-circle" : "close-circle"} size={16} color={right ? colors.success : colors.error} /> : <T w="heavy" size={13} color={colors.muted}>{"ABCD"[k]}</T>}</View>
+              <View style={[styles.optionText, og.grid ? figureOptions.text : null]}><RapidText text={o} size={og.size} testID={`rf-option-text-${k}`} /></View>
+              {og.grid ? null : <View style={figureOptions.slot}>{right ? <Icon name="check-circle" size={20} color={colors.success} /> : wrong ? <Icon name="close-circle" size={20} color={colors.error} /> : null}</View>}
             </Press>;
           })}
         </View>

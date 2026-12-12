@@ -1,0 +1,38 @@
+{
+  "summary": "Retest of iteration 220. I played as a guest only (no QA learner, store-review or TEST login). Backend checks were read-only, and I wrote and deleted nothing in the DB. (1) Grid letter slot / tick: PASS. Solo at 340x720, 30 cards per round: Plant Kingdom had 21 grid cards, Sexual Reproduction in Flowering Plants 13 and Biological Classification 8. Every run had options box 266, cell text 81 px, and the letter slot 16 px both before and after reveal. 0 icon-over-text overlaps (I tested every character rect against the icon/slot boxes). Text left, width and top within the cell, and the cell height, are identical before and after reveal (0 reflows). The tick/cross appears only in the correct cell and the wrongly picked cell; the other cells keep A-D. The accessibility labels ', correct answer' and ', your choice, incorrect' are right on all cards, borders are green rgb(74,222,128) and red rgb(255,138,138), and there are 0 mid-word breaks before or after reveal. The one flag, 'free-living.', is a hyphen break in a one-per-row option, a false positive. Duel at 340 (Plant Kingdom): 30 cards, 24 grid, box 282, text 89, slot 16/16, 0 overlaps, 0 reflows, 0 breaks, and the icon replaces the letter only on the correct and picked-wrong cells. Solo at 390x844 (Plant Kingdom): 26 grid cards, box 316, text 106, all checks 0. Static sweep of the 3,181 served Biology figure cards using the new rule (non-Figtree characters = 1 em, CELL_CHROME 48): at 81 px, 2,341 grid cards and 0 words wider than the cell; at 106 px, 2,607 grid cards and 0. (2) Arrow cards: PASS. Replaying the planner, wcf-87c791bc0afd5d61 and wcf-875f61ddab2c964f go one per row at 340 (widest word 91.9 > 81) and use the grid at 390. (3) Credits: PASS. Release JSON: 7,956 credit strings, 0 with bracket spaces, trailing '/', the 'gave me advice' anecdote or the old 'Original:/Vectorization' form. The 8 Locomotion rf_cards hold the tidied credit, and their earlier versions are in wc_card_versions (field 'card'). INFO: 2 out-of-service rf_cards (factory_out=true, Cell: The Unit of Life: wcf-da5c821141ae7f16, wcf-ec713d29a3b097f5) and their wc_factory_items still say 'Rosanna Hartline ( RosieScienceGal )'. They are not served; 0 served cards have untidy credits. (4) Regression: PASS. NEET solo answer -> reveal -> next -> summary reached rf-summary in all 4 runs, with 0 page errors. JEE Physics Kinematics at 340 works and shows crimson rgb(124,9,19)/(142,34,49) with gold. The NEET lobby is navy/sapphire. Served walk: Biology 6,356, of which 3,181 have a figure = 50.05%; all 3,164 pictures have an author · licence credit. rf_cards has 0 expiry-like fields and no TTL index. Not tested live: offline PlainRound, because a guest has no kept bank. Its code uses the same mark/slot pattern and the same 48 px chrome.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "DB rf_cards / wc_factory_items (not served)", "issue": "2 out-of-service Cell: The Unit of Life cards (wcf-da5c821141ae7f16, wcf-ec713d29a3b097f5) still have the credit 'Rosanna Hartline ( RosieScienceGal ) · CC BY 4.0 · Wikimedia Commons' with spaces inside the brackets. Release JSON and served cards are clean."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/t1_iter221_ui_grid.py",
+    "/app/backend/tests/t1_iter221_grid_sweep.py",
+    "/app/backend/tests/t1_iter221_arrow_replay.py",
+    "/app/backend/tests/t1_iter221_credit_tidy.py",
+    "/app/backend/tests/t1_iter221_versions_probe.py",
+    "/app/backend/tests/t1_iter221_untidy_count.py"
+  ],
+  "action_items": [
+    "LOW (a11y, duel only): duel.tsx:288 sets accessibilityLabel={o} with no ', correct answer' / ', your choice, incorrect' suffix. Solo and PlainRound have it. The grid letter is replaced by an icon, so a screen reader hears nothing about the result on the option itself (duel-verdict does announce). Add the same suffix as session.tsx:330 if wanted.",
+    "INFO: if the 2 out-of-service Cell cards (wcf-da5c821141ae7f16, wcf-ec713d29a3b097f5) can ever be served again, tidy their 'Rosanna Hartline ( RosieScienceGal )' credit in rf_cards and wc_factory_items, keeping the old version as you did for Locomotion."
+  ],
+  "critical_code_review_comments": [
+    "Diagram.tsx: CELL_CHROME 48 = half paddingHorizontal 10+10 + mark 16 + gap 8 + border 2+2. This holds in session.tsx, duel.tsx and PlainRound.tsx, because their option styles all use gap space.sm=8 and borderWidth 2, and figureOptions.half overrides the padding to 10.",
+    "The letter slot is 18 px tall and the icon 16 px. This causes no reflow because cells have minHeight 52 and alignItems center, which I measured.",
+    "src/offline/PlainRound.tsx: I could not reach the offline round as a guest, so I verified it by code only."
+  ],
+  "updated_files": ["new test scripts only (listed in test_report_links)"],
+  "success_rate": {"backend": "100% (read-only checks)", "frontend": "100% of executed flows (solo x4 at 340, solo at 390, duel at 340, JEE at 340)"},
+  "seed_data_creation": "None. Guest rounds only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Grid/tick check: python3 /app/backend/tests/t1_iter221_ui_grid.py solo|duel 340x720 botany:plant-kingdom [30]. It prints STATS with slotW pairs, reflow, iconHit, labelBad, colourBad and brokenPre/Post. In duel mode, labelBad and tickNotInSlot fire by design, because duel option labels carry no correct/wrong suffix. Static sweep: t1_iter221_grid_sweep.py 81 (solo 340) or 106 (solo 390). Arrow cards: t1_iter221_arrow_replay.py. Credits: t1_iter221_credit_tidy.py and t1_iter221_untidy_count.py. wc_card_versions keys the card by the field 'card'."
+}

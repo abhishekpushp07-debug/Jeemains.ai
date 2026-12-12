@@ -408,7 +408,9 @@ def make_router(db, rf_user):
         async def load():
             total = await db.rf_cards.count_documents(q)
             # NO answers, explanations or answer-side formulae in Redis/public pages, nor the repair's own notes.
-            items = await db.rf_cards.find(q, {"_id": 0, "answer": 0, "explain": 0, "formula": 0, "fix_ref": 0, "fixed_at": 0, "fixed_by": 0, "retired_why": 0}).sort([("subject", 1), ("chapter", 1), ("id", 1)]).skip((page - 1) * limit).limit(limit).to_list(limit)
+            items = await db.rf_cards.find(q, {"_id": 0, "answer": 0, "explain": 0, "formula": 0, "fix_ref": 0, "fixed_at": 0, "fixed_by": 0, "retired_why": 0, "twin_of": 0,
+                                               # V8 card factory's own bookkeeping (dates are not JSON; not for public pages)
+                                               "added_at": 0, "factory_fp": 0, "factory_out": 0, "factory_out_at": 0}).sort([("subject", 1), ("chapter", 1), ("id", 1)]).skip((page - 1) * limit).limit(limit).to_list(limit)
             return {"items": items, "total": total, "page": page, "pages": max(1, math.ceil(total / limit)), "review_status": "quick_recall_reviewed_v1"}
         variant = hashlib.sha256(json.dumps([exam, subject, chapter, page, limit, opened]).encode()).hexdigest()
         data, state = await metadata_cache.get_or_load(f'{db.name}:cards:{variant}', load, ttl=60)

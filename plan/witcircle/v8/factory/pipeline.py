@@ -12,6 +12,7 @@ costs nothing twice. Nothing is deleted: a held item stays with its reasons.
 """
 import asyncio
 import hashlib
+import os
 import random
 import re
 import sys
@@ -26,7 +27,8 @@ import read_examside as X
 import read_exemplar as E
 
 warnings.filterwarnings("ignore")
-BATCH = "pilot-1"
+BATCH = os.environ.get("WC_BATCH", "pilot-1")  # WC_BATCH=bio-text-1: every other Biology chapter
+CHAPTERS = C.SETS[BATCH]
 SINGLE = "MCQ (Single Correct Answer)"
 
 
@@ -47,7 +49,7 @@ def exemplar_items(ch) -> list:
     code, no = ch["exemplar"]
     pdf = C.PILOT_SRC / f"{code}.pdf"
     subject = ch["subject"]
-    keys = (E.bio_keys(C.PILOT_SRC / "keep423.pdf", no) if subject == "Biology" else
+    keys = (E.bio_keys(C.PILOT_SRC / f"{ch.get('answers', 'keep423')}.pdf", no) if subject == "Biology" else
             E.chem_keys(pdf) if subject == "Chemistry" else E.phys_keys(C.PILOT_SRC / "keep316.pdf", no))
     book = {"Biology": "Biology", "Chemistry": "Chemistry", "Physics": "Physics"}[subject]
     unit = "Chapter" if subject != "Chemistry" else "Unit"
@@ -63,7 +65,7 @@ def exemplar_items(ch) -> list:
             holds.append("no single answer in the book's key")
         figure = dict(q["figure"], pdf=str(pdf)) if q["figure"] else None
         out.append(base(ch, _id=f"exemplar:{code}:{q['qno']}", source="ncert-exemplar", tier="A", ref=f"Q {q['qno']}", year=None,
-                        credit=f"NCERT Exemplar {book} XI · {unit} {no or 4} · Q {q['qno']}", stem=q["stem"], options=q["options"][:4],
+                        credit=f"NCERT Exemplar {book} {ch.get('cls', 'XI')} · {unit} {no or 4} · Q {q['qno']}", stem=q["stem"], options=q["options"][:4],
                         key=key, explanation_src="", figure=figure, holds=holds))
     return out
 
@@ -74,15 +76,29 @@ def examside_items(ch) -> list:
     pdf = X.fetch(X.PDF.format(subject=subj, chapter=slug), folder, binary=True)
     keys, listed = X.answer_key(pdf), X.pdf_questions(pdf)
     out = []
+    def words_of(text):  # the PDF's question words (its maths is missing)
+        return re.findall(r"[a-z]{4,}", text.split("(A)")[0].lower())[:12]
+    entries = [(number, year, words_of(text)) for number, year, text in listed]
     for i, url in enumerate(X.chapter_urls(subj, slug, folder)):
         q = X.question(X.fetch(url, folder) or "")
         if not q or q["type"] != SINGLE:
             continue  # numerical, multiple-answer and other kinds are not quiz cards
-        holds, n = [], i + 1
-        number, year, text = listed[i] if i < len(listed) else (None, "", "")
-        words = re.findall(r"[a-z]{4,}", text.split("(A)")[0].lower())[:12]  # the PDF's question words (its maths is missing)
+        holds = []
         seen = set(re.findall(r"[a-z]{4,}", (q["stem"] + " " + " ".join(q["options"])).lower()))
-        if number != n or year != q["year"] or (len(words) >= 2 and sum(w in seen for w in words) / len(words) < 0.75):
+
+        def match(e):
+            return sum(w in seen for w in e[2]) / len(e[2]) if len(e[2]) >= 2 else 0.0
+        # the key entry is the PDF question of the same year whose words are this question's: the same place first
+        # (as before), else the only entry of that year that matches
+        here = entries[i] if i < len(entries) else None
+        cands = [e for e in entries if e[1] == q["year"] and match(e) >= 0.75]
+        if here and here[1] == q["year"] and here[0] == i + 1 and (match(here) >= 0.75 or len(here[2]) < 2):
+            n = here[0]
+        elif len(cands) == 1:
+            n = cands[0][0]
+        else:
+            n = None
+        if n is None:
             holds.append("the answer key could not be matched to this question")
         raw_key = keys.get(n, "")
         key = C.LETTERS.index(raw_key) if raw_key in ("A", "B", "C", "D") else None
@@ -109,7 +125,7 @@ GENERIC = {"flower", "flowers", "fruit", "fruits", "leaf", "leaves", "stem", "st
 
 def reveal_figures(ch) -> list:
     """Every NCERT figure of the chapter with its labels left on, to show after answering a card about it."""
-    if ch["subject"] != "Biology":
+    if ch["subject"] != "Biology" or ch.get("figures") is False:
         return []
     pdf = C.PILOT_SRC / f"{ch['ncert']}.pdf"
     FIG_OUT.mkdir(parents=True, exist_ok=True)
@@ -127,7 +143,7 @@ def reveal_figures(ch) -> list:
 
 def figure_items(ch) -> list:
     """Label cards from NCERT's own figures (Biology): one card per lettered part, the book's label is the answer."""
-    if ch["subject"] != "Biology":
+    if ch["subject"] != "Biology" or ch.get("figures") is False:
         return []
     pdf = C.PILOT_SRC / f"{ch['ncert']}.pdf"
     FIG_OUT.mkdir(parents=True, exist_ok=True)
@@ -162,11 +178,14 @@ def figure_items(ch) -> list:
 
 async def collect(d, reread=()):
     """`reread` (sources): read those items again even after later steps, the earlier reading kept under `previous`."""
-    for ch in C.PILOT:
+    for ch in CHAPTERS:
         items = exemplar_items(ch) + examside_items(ch) + figure_items(ch)
         new = 0
         for it in items:  # read again only while no later step has used the item
             old = await d.wc_factory_items.find_one({"_id": it["_id"]})
+            if old and (old.get("stem_read") or old["stem"]) == it["stem"] and (old.get("options_read") or old["options"]) == it["options"] \
+                    and "dedupe" not in (old.get("steps") or {}) and old.get("steps"):
+                continue  # read the same way again: the steps already done (clean) stand
             if old and "dedupe" in (old.get("steps") or {}):
                 if it["source"] not in reread:
                     continue
@@ -188,7 +207,12 @@ async def collect(d, reread=()):
 
 async def todo(d, step, extra=None):
     q = {"batch": BATCH, f"steps.{step}": {"$exists": False}, "holds": {"$size": 0}, **(extra or {})}
-    return await d.wc_factory_items.find(q).to_list(None)
+    items = await d.wc_factory_items.find(q).to_list(None)
+    shard = os.environ.get("WC_SHARD")  # "i/n": this run takes only its share (runs side by side never ask the same item)
+    if shard:
+        i, n = (int(x) for x in shard.split("/"))
+        items = [it for it in items if int(hashlib.md5(it["_id"].encode()).hexdigest(), 16) % n == i]
+    return items
 
 
 async def done(d, item, step, value, hold=None, **fields):
@@ -379,7 +403,7 @@ async def finish(d):
         await d.wc_factory_items.update_one({"_id": it["_id"]}, {"$set": {"status": "ready" if ready else "held"}})
         if ready:
             by_chapter[it["chapter"]].append(it)
-    for ch in C.PILOT:  # Biology: the NCERT figure a card is about, shown with its labels after the card is answered
+    for ch in CHAPTERS:  # Biology: the NCERT figure a card is about, shown with its labels after the card is answered
         figs = reveal_figures(ch)
         for it in by_chapter.get(ch["chapter"], []):
             await d.wc_factory_items.update_one({"_id": it["_id"]}, {"$unset": {"reveal": ""}})

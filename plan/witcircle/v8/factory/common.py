@@ -44,6 +44,55 @@ PILOT = [
      "exemplar": ("keep504", None), "examside": ("chemistry", "chemical-bonding-and-molecular-structure")},
 ]
 
+# Batch bio-text-1: every other NEET Biology chapter. Exemplar book chapter numbers are the book's own (the old 22 + 16
+# chapter books); the answers are in keep423 (XI) and leep417 (XII). No NCERT-crop pictures here: this batch's pictures
+# come from the open-licence library (pictures/).
+_BOTANY = {"The Living World", "Biological Classification", "Plant Kingdom", "Anatomy of Flowering Plants", "Cell: The Unit of Life",
+           "Cell Cycle and Cell Division", "Photosynthesis in Higher Plants", "Respiration in Plants", "Plant Growth and Development",
+           "Sexual Reproduction in Flowering Plants", "Principles of Inheritance and Variation", "Molecular Basis of Inheritance",
+           "Microbes in Human Welfare", "Organisms and Populations", "Ecosystem", "Biodiversity and Conservation"}
+_BIO = [  # chapter, NCERT code, exemplar (code, chapter no), examside slug
+    ("The Living World", "kebo101", ("keep401", 1), "the-living-world"),
+    ("Biological Classification", "kebo102", ("keep402", 2), "biological-classification"),
+    ("Plant Kingdom", "kebo103", ("keep403", 3), "plant-kingdom"),
+    ("Animal Kingdom", "kebo104", ("keep404", 4), "animal-kingdom"),
+    ("Anatomy of Flowering Plants", "kebo106", ("keep406", 6), "anatomy-of-flowering-plants"),
+    ("Structural Organisation in Animals", "kebo107", ("keep407", 7), "structural-organisation-in-animals"),
+    ("Cell: The Unit of Life", "kebo108", ("keep408", 8), "cell-the-unit-of-life"),
+    ("Biomolecules", "kebo109", ("keep409", 9), "biomolecules"),
+    ("Cell Cycle and Cell Division", "kebo110", ("keep410", 10), "cell-cycle-and-cell-division"),
+    ("Photosynthesis in Higher Plants", "kebo111", ("keep413", 13), "photosynthesis-in-higher-plants"),
+    ("Respiration in Plants", "kebo112", ("keep414", 14), "respiration-in-plants"),
+    ("Plant Growth and Development", "kebo113", ("keep415", 15), "plant-growth-and-development"),
+    ("Body Fluids and Circulation", "kebo115", ("keep418", 18), "body-fluids-and-its-circulation"),
+    ("Excretory Products and their Elimination", "kebo116", ("keep419", 19), "excretory-products-and-their-elimination"),
+    ("Locomotion and Movement", "kebo117", ("keep420", 20), "locomotion-and-movement"),
+    ("Neural Control and Coordination", "kebo118", ("keep421", 21), "neural-control-and-coordination"),
+    ("Chemical Coordination and Integration", "kebo119", ("keep422", 22), "chemical-coordination-and-integration"),
+    ("Sexual Reproduction in Flowering Plants", "lebo101", ("leep402", 2), "sexual-reproduction-in-flowering-plants"),
+    ("Human Reproduction", "lebo102", ("leep403", 3), "human-reproduction"),
+    ("Reproductive Health", "lebo103", ("leep404", 4), "reproductive-health"),
+    ("Principles of Inheritance and Variation", "lebo104", ("leep405", 5), "principles-of-inheritance-and-variation"),
+    ("Molecular Basis of Inheritance", "lebo105", ("leep406", 6), "molecular-basis-of-inheritance"),
+    ("Evolution", "lebo106", ("leep407", 7), "evolution"),
+    ("Human Health and Disease", "lebo107", ("leep408", 8), "human-health-and-diseases"),
+    ("Microbes in Human Welfare", "lebo108", ("leep410", 10), "microbes-in-human-welfare"),
+    ("Biotechnology: Principles and Processes", "lebo109", ("leep411", 11), "biotechnology-principles-and-processes"),
+    ("Biotechnology and its Applications", "lebo110", ("leep412", 12), "biotechnology-and-its-applications"),
+    ("Organisms and Populations", "lebo111", ("leep413", 13), "organisms-and-populations"),
+    ("Ecosystem", "lebo112", ("leep414", 14), "ecosystem"),
+    ("Biodiversity and Conservation", "lebo113", ("leep415", 15), "biodiversity-and-conservation"),
+]
+# NCERT's own figures (lettered) only where the open-licence library has too few pictures (balance.py, 13 Dec)
+_FEW_PICTURES = {"The Living World", "Structural Organisation in Animals", "Biomolecules", "Plant Growth and Development",
+                 "Breathing and Exchange of Gases", "Excretory Products and their Elimination", "Neural Control and Coordination",
+                 "Reproductive Health", "Principles of Inheritance and Variation", "Evolution", "Human Health and Disease",
+                 "Microbes in Human Welfare", "Biotechnology and its Applications", "Organisms and Populations", "Biodiversity and Conservation"}
+BIO = [{"subject": "Biology", "part": "Botany" if c in _BOTANY else "Zoology", "chapter": c, "ncert": n, "exemplar": ex,
+        "answers": "keep423" if ex[0].startswith("keep") else "leep417", "cls": "XI" if ex[0].startswith("keep") else "XII",
+        "examside": ("biology", slug), "figures": c in _FEW_PICTURES} for c, n, ex, slug in _BIO]
+SETS = {"pilot-1": PILOT, "bio-text-1": BIO}
+
 
 def db():
     return AsyncIOMotorClient(ENV["MONGO_URL"])[ENV["DB_NAME"]]

@@ -38,8 +38,8 @@ def factory_waiting():
     approved = {b['_id'] for b in DB.wc_factory_batches.find({'approved': True}, {'_id': 1})}
     off = set((DB.wc_settings.find_one({'_id': 'factory_sources'}) or {}).get('off') or [])
     out, live = set(), []
-    for c in DB.rf_cards.find({'batch': {'$exists': True}}, {'_id': 0, 'id': 1, 'batch': 1, 'source.id': 1}):
-        (live.append if c['batch'] in approved and (c.get('source') or {}).get('id') not in off else out.add)(c['id'])
+    for c in DB.rf_cards.find({'batch': {'$exists': True}}, {'_id': 0, 'id': 1, 'batch': 1, 'source.id': 1, 'factory_out': 1}):
+        (live.append if c['batch'] in approved and (c.get('source') or {}).get('id') not in off and not c.get('factory_out') else out.add)(c['id'])
     return out | {c['id'] for c in DB.rf_cards.find({'twin_of': {'$in': live}}, {'_id': 0, 'id': 1})}
 
 
@@ -90,7 +90,8 @@ def test_03_neet_catalog_excludes_held():
     assert [s['name'] for s in d['subjects']] == ['Physics', 'Chemistry', 'Botany', 'Zoology'], [s['name'] for s in d['subjects']]
     total = sum(s['total'] for s in d['subjects'])
     print('NEET catalog total', total, {s['name']: s['total'] for s in d['subjects']})
-    assert 7000 <= total <= 7585, total  # 7,585 live NEET cards less the ones held now (30 after the one-time repair)
+    # the older live NEET cards less the held ones (about 7,500), plus the V8 factory's dealt cards
+    assert 7000 <= total <= DB.rf_cards.count_documents({'exam': 'NEET', 'retired': {'$ne': True}}), total
     expect = {}
     for c in DB.rf_cards.find({'exam': 'NEET', 'retired': {'$ne': True}, 'id': {'$nin': sorted(HELD)}}, {'_id': 0, 'subject': 1, 'chapter': 1}):
         expect[c['chapter'], wc_neet.part_of(c['subject'], c['chapter']) or c['subject']] = expect.get((c['chapter'], wc_neet.part_of(c['subject'], c['chapter']) or c['subject']), 0) + 1
@@ -147,7 +148,11 @@ def test_06_neet_daily_no_held(guest):
         split[k] = split.get(k, 0) + 1
     print('daily split', split, 'played?', bool(DB.rf_daily_plays.find_one({'exam': 'NEET', 'day': ist_day()}, {'_id': 1})))
     assert len(ids) == 45 and split == {'Physics': 11, 'Chemistry': 11, 'Botany': 12, 'Zoology': 11}, split
-    assert not (set(ids) & HELD), sorted(set(ids) & HELD)
+    held = HELD
+    if DB.rf_daily_plays.find_one({'exam': 'NEET', 'day': ist_day()}, {'_id': 1}):
+        # daily.deal: a played day keeps its deck, so a card that left the factory release after it was dealt stays in it
+        held = HELD - {c['id'] for c in DB.rf_cards.find({'id': {'$in': ids}, 'factory_out': True}, {'_id': 0, 'id': 1})}
+    assert not (set(ids) & held), sorted(set(ids) & held)
 
 
 # --- Offline bank: no held card in any part ---
@@ -168,7 +173,8 @@ def test_07_neet_offline_bank_no_held(guest):
         n += len(ids)
         assert not (ids & HELD), (p['subject'], sorted(ids & HELD)[:5])
     print('offline bank cards', n, [p['subject'] for p in parts])
-    assert 7000 <= n <= 7585, n
+    # the older cards (about 7,500 playable) plus the V8 factory's dealt text cards; never more than the bank holds
+    assert 7000 <= n <= DB.rf_cards.count_documents({'exam': 'NEET', 'retired': {'$ne': True}}), n
 
 
 # --- Report this card: validation + one real JEE report (same guest twice = one doc) ---

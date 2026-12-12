@@ -1,0 +1,44 @@
+{
+  "summary": "Frontend only. Tested NEET Biology picture cards (the new Wikimedia Commons library) as a guest. Five runs: NEET Botany > Plant Kingdom solo sprint at 390x844 (all 30 cards played to the result screen and review); Zoology > Body Fluids and Circulation at 340x720 (14 cards, tap-to-enlarge, finish early, review); Cell: The Unit of Life + Human Reproduction + Animal Kingdom at 340x720 (22 cards); JEE Physics > Kinematics at 390x844 (10 cards); NEET Daily (45) started and 3 cards answered. CORE FLOW WORKS. Pictures appeared on 26/30, 11/14 and 15/22 cards. Every picture loaded (52/52; served as image/webp, no non-200 picture response, no retry box, no permanent spinner). All three card types render: lettered with a highlighted target ('LABEL C'), 'Which letter marks the X?' with letter options, photo 'Which of these is shown in the picture?', and text with a context picture. A credit line 'author · licence · Wikimedia Commons' was on every picture card, at most 2 lines, not clipped at 340, with no horizontal overflow (docW = viewport). Options are 52-77 px high. Answering, feedback and explanation, Next, Finish, summary and review all work. The review shows the pictures with their credits (19/19 loaded after scrolling; expo-image loads them lazily). Tap-to-enlarge opens with the letters and the credit, and closes on tap. No title named an option on any context or photo card. JEE is crimson/gold, deals no picture cards and makes 0 picture requests. NEET is navy/sapphire. No page errors; the only console errors are 401s from /api/jl/auth/refresh on guest start. MAIN ISSUES: (1) at 340x720, 'Which letter marks the X?', photo and context-picture cards show options one per row, so options C/D sit below the Skip/Next bar (19 of 22 cards needed a scroll during a 20 s clock); (2) 89 of 1000 Commons credits have the author cut short with '…', and 7 give a URL as the author; (3) content quality: raw file-name titles, a few broken stems or explanations, ALL-CAPS label options that hint at the answer, and a context picture that gives the answer away. No deprecated Expo packages found (expo-av, expo-barcode-scanner and expo-background-fetch are absent).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/jl/auth/refresh", "issue": "Returns 401 once or twice on every fresh guest start, which shows as console errors 'Failed to load resource: 401'. Harmless but noisy. The client should not call refresh when no session cookie or token exists."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Picture cards without a target (letter-option, photo and context cards) at 340x720", "issue": "twoByTwo() in src/rapid/Diagram.tsx:8 returns true only when diagram.target is set. 'Which letter marks the <part>?' cards (four single-letter options), photo cards and context-picture cards therefore show one option per row under a 172 px picture, and options C and D fall below the Skip/Next bar (e.g. 'Which letter marks the lumen?': 2 of 4 hidden; 'Which of these is shown in the picture?': C/D hidden). The student must scroll during a 20 s clock. Lettered 'marked B' cards fit (two by two). Suggested fix: use the grid whenever the options are short (single letters, or every option under about 18 characters) on picture cards; for letter options a 4-across row would fit.", "testID": "rf-option-2 / rf-option-3 with rf-card-diagram", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "rapid/session picture card", "issues": [
+        "The credit line is font size 9 (CardPicture.tsx:61, T size={9}), below a comfortable minimum (11) on a 340 px phone. It is readable, but small and grey.",
+        "Some picture titles are raw Commons file names: 14 of 1000 look like file names, e.g. 'The botanical atlas (Plate XXI) (7166140497)', 'Snail diagram-en edit1', 'Asexual reproduction moss svg diagram', 'Moss alternation of generations 03-2012', 'Celltypes', \"Gray's 7 (ovum maturation)\", 'Simple diagram of plant cell (en)'. This looks unprofessional."
+      ]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/t1_iter212_ui_pictures.py"],
+  "action_items": [
+    "MEDIUM: In src/rapid/Diagram.tsx twoByTwo(), also lay options out two by two (or four across for single letters) on picture cards with short options, so all four options plus the picture fit at 340x720. Then re-check 'Which letter marks the X?', photo and context cards at 340x720.",
+    "MEDIUM (licence attribution): plan/witcircle/v8/factory/pictures/commons.py credit() cuts the artist at 46 characters and adds '…'. 89/1000 credits lose the author's name (e.g. 'Alternation of generations.svg : Peter…', 'Jhodlof (tree photograph), JJ Harrison…', 'The original uploader was Geographer at…'). 7 credits have a URL as the author (e.g. 'https://viva.pressbooks.pub/introbio2/chapter/…'). CC BY/BY-SA require proper attribution: keep the full author (the UI already allows 2 lines and the enlarged view shows the credit), clean up 'Original: X / Derivative: Y' and 'uploader was ...', and consider showing the file page link in the enlarged view.",
+    "LOW (content): replace raw file-name picture titles (14) with plain topic titles.",
+    "LOW (content): label options in mixed case hint at the answer, e.g. ['Rhizome','SPORE','GAMETOPHYTE','Leaf'] and ['Mature follicle','OVULATION','Corpus luteum','Fertile period']. 44 target cards have mixed ALL-CAPS options, and in 5 the answer is the only ALL-CAPS option. 'TRNA' should be 'tRNA'. 28 stems also carry ALL-CAPS part names ('Which letter marks the OPERCULUM?'). Normalise the case of figure labels.",
+    "LOW (content): card wcf-0a843032b32e1cf1 ('Which letter marks the sporophyll?') has an NCERT exercise question as its explanation ('Explain briefly the following terms...'); 2 such cards. Card wcf-47e552c7d046a04b has the stem 'Which letter marks the fig.2 Female?' (a raw label); 2 such cards.",
+    "LOW (content): a context picture can give the answer away. 'On which day of the menstrual cycle does ovulation take place?' (answer Day 14) shows the Menstrual Cycle Diagram, whose ovary row and day axis show ovulation at day 14. Consider leaving out context pictures that plot the asked value.",
+    "LOW (content, for a check): 'Which letter marks the A antigen?' on 'ABO blood type' shows printed letters A/B/O inside the cells next to the circled letters A–H, which is confusing. 'Which letter marks the primary spermatocyte?' is on \"Gray's 7 (ovum maturation)\", and 'nuclear envelope' on a human spermatozoon is dealt in Botany > Cell: The Unit of Life. Check that these pairings are sensible.",
+    "LOW: guest start calls /api/jl/auth/refresh and gets 401 (console noise)."
+  ],
+  "critical_code_review_comments": [
+    "CardPicture Drawn(): there is no load timeout. If the request stalls without onError, the spinner stays forever. A 15-20 s timeout should switch to the 'failed / tap to try again' state.",
+    "daily.py:116 deals only cards with diagram None, so the Daily never shows picture cards, and Biology in the Daily uses only the non-picture half. daily.tsx has no diagram rendering, so this is consistent, but confirm it is intended.",
+    "Session review (app/rapid/session.tsx:80) uses RapidDiagram via the BiologyDiagram alias, so pictures and credits show in the review. Good."
+  ],
+  "updated_files": ["/app/backend/tests/t1_iter212_ui_pictures.py (new, test-only)"],
+  "success_rate": {"backend": "not tested (frontend only as requested)", "frontend": "94% (all requested flows work; 1 medium layout issue at 340x720 and a credit truncation and attribution issue)"},
+  "seed_data_creation": "About 9 guest accounts made through the app's own guest flow (entry-quiz-card). Solo sprint sessions were saved for those guests. No NEET switches, approvals or factory batches were touched. No data deleted.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Guest flow: /choose -> wc-exam-neet|wc-exam-jee -> wc-class-11 -> wc-choose-save -> /entry -> entry-quiz-card (guest) -> /rapid (close rf-daily-popup-exit). Solo sprint: rf-start-button -> scope sheet -> rf-scope-tab-botany|zoology -> rf-scope-chapter-<slug> -> rf-scope-done. The lobby PLAY (rf-scope-play) is a duel vs a practice rival (/rapid/duel, duel-* testIDs). A full reload of /rapid/session drops the guest to /entry, so navigate through the UI. Daily: rf-daily-popup-enter -> rf-daily-card, rf-daily-option-N; it moves to the next card by itself. Picture testIDs: rf-card-diagram(-image|-letters|-target|-title|-credit|-open|-big|-retry); review: rf-review-diagram-<id>-*. Review images load lazily, so scroll before counting them. Report file named iteration_213 because E1 called the previous run iteration 212."
+}

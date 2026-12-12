@@ -219,6 +219,7 @@ async def startup():
     await wc_factory.ensure_indexes(db)
     try:  # V8 card factory: the released sourced cards (held until the owner approves their batch); never stops a start
         await wc_factory.apply_sourced(db)
+        await wc_factory.apply_attach(db)
     except Exception:  # noqa: BLE001
         logging.getLogger("jeelive").exception("V8 sourced cards did not load")
     for fixes in (wc_cards.FIXES, wc_cards.FIXES_NCERT, wc_cards.FIXES_ART):  # the repair, the third check against NCERT's text, the figure check
