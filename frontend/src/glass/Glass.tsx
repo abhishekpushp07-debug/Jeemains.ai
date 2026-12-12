@@ -6,7 +6,7 @@ import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useRef, useState } from "react";
 import { Platform, Pressable, PressableProps, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { SharedValue, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
 import Svg, { Defs, LinearGradient as SvgGradient, Rect, Stop } from "react-native-svg";
 
 import { Icon, IconName } from "@/src/icons/Icon";
@@ -35,27 +35,36 @@ export function PressScale({ children, style, onPressIn, onPressOut, ...rest }: 
 /** "#RRGGBB" + alpha → rgba() */
 const hexA = (hex: string, a: number) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
 
-/** Bright 1 px gradient rim: strong at the top-left, fading to the bottom-right. Sized from layout. */
+/** Bright 1 px gradient rim: strong at the top-left, fading to the bottom-right. Phase 27b (REQ-703): drawn at 100 % of a
+ * box inset by half a pixel with the stroke spilling out by that half, which is the same picture as the old measured rect
+ * but needs no layout pass; it still joins one frame after mount. */
 function GlassRim({ radius, blush }: { radius: number; blush?: boolean }) {
-  const { colors, scheme } = useTheme();
-  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
-  const id = `rim-${scheme}${blush ? "-blush" : ""}`;
+  const { colors } = useTheme();
+  const id = `rim-${colors.name}${blush ? "-blush" : ""}`;
+  // Joins one frame after the card mounts (as the measured rim always did), so a screen's or list's mount frame stays light.
+  const [on, setOn] = useState(false);
+  useEffect(() => { const f = requestAnimationFrame(() => setOn(true)); return () => cancelAnimationFrame(f); }, []);
+  if (!on) return null;
   return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
-      {box ? (
-        <Svg width={box.w} height={box.h}>
-          <Defs>
-            <SvgGradient id={id} x1="0" y1="0" x2="1" y2="1">
-              <Stop offset="0" stopColor={colors.rimHi} />
-              <Stop offset="0.45" stopColor={colors.rimLo} />
-              <Stop offset="1" stopColor={blush ? colors.blush : colors.rimLo} stopOpacity={blush ? colors.blushRim : 1} />
-            </SvgGradient>
-          </Defs>
-          <Rect x="0.5" y="0.5" width={Math.max(0, box.w - 1)} height={Math.max(0, box.h - 1)} rx={radius - 0.5} fill="none" stroke={`url(#${id})`} strokeWidth="1" />
-        </Svg>
-      ) : null}
+    <View pointerEvents="none" style={styles.rimBox}>
+      <Svg width="100%" height="100%" style={styles.rimSvg}>
+        <Defs>
+          <SvgGradient id={id} x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor={colors.rimHi} />
+            <Stop offset="0.45" stopColor={colors.rimLo} />
+            <Stop offset="1" stopColor={blush ? colors.blush : colors.rimLo} stopOpacity={blush ? colors.blushRim : 1} />
+          </SvgGradient>
+        </Defs>
+        <Rect x="0" y="0" width="100%" height="100%" rx={radius - 0.5} fill="none" stroke={`url(#${id})`} strokeWidth="1" />
+      </Svg>
     </View>
   );
+}
+
+/** The drop shadow on its own empty under-layer (REQ-651). A shadow or Android elevation on a translucent view that holds
+ * text is drawn behind that text too (the owner's "shadow on Physics, Chemistry"), so text containers never carry one. */
+export function Under({ radius, shadow }: { radius: number; shadow: string }) {
+  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, boxShadow: shadow }]} />;
 }
 
 /** Lucid glass card (Revision 3): see-through fill, frost (live blur on iOS / web; on Android the backdrop is already
@@ -66,7 +75,8 @@ export function GlassCard({ children, style, radius = R.xl, testID, blush }: { c
   const { blur } = useMotion();
   const live = blur && Platform.OS !== "android";
   return (
-    <View testID={testID} style={[{ borderRadius: radius, boxShadow: `0 22px 44px -18px ${colors.dropShadow}, 0 2px 8px -2px ${colors.shadow}` }, style]}>
+    <View testID={testID} style={[{ borderRadius: radius }, style]}>
+      <Under radius={radius} shadow={`0 22px 44px -18px ${colors.dropShadow}, 0 2px 8px -2px ${colors.shadow}`} />
       <View style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden" }]} pointerEvents="none">
         {live ? <BlurView intensity={22} tint={colors.blurTint} style={StyleSheet.absoluteFill} /> : null}
         <LinearGradient colors={[colors.glassTop, colors.glassBottom]} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={StyleSheet.absoluteFill} />
@@ -86,7 +96,8 @@ export function GlassSurface({ children, style, radius = R.pill, testID }: { chi
   const { blur } = useMotion();
   const live = blur && Platform.OS !== "android";
   return (
-    <View testID={testID} style={[{ borderRadius: radius, boxShadow: `0 12px 32px ${colors.shadow}` }, style]}>
+    <View testID={testID} style={[{ borderRadius: radius }, style]}>
+      <Under radius={radius} shadow={`0 12px 32px ${colors.shadow}`} />
       <View style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden" }]} pointerEvents="none">
         {live ? <BlurView intensity={40} tint={colors.blurTint} style={StyleSheet.absoluteFill} /> : null}
         <View style={[StyleSheet.absoluteFill, { backgroundColor: live ? colors.barFill : colors.barFillStill }]} />
@@ -102,7 +113,8 @@ export function GlassSurface({ children, style, radius = R.pill, testID }: { chi
 export function Lens({ style }: { style?: StyleProp<ViewStyle> }) {
   const { colors } = useTheme();
   return (
-    <View pointerEvents="none" style={[{ borderRadius: R.pill, boxShadow: `0 3px 10px ${colors.shadow}` }, style]}>
+    <View pointerEvents="none" style={[{ borderRadius: R.pill }, style]}>
+      <Under radius={R.pill} shadow={`0 3px 10px ${colors.shadow}`} />
       <View style={[StyleSheet.absoluteFill, { borderRadius: R.pill, overflow: "hidden" }]}>
         <LinearGradient colors={[colors.lensTop, colors.lensBottom]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
         <View style={[StyleSheet.absoluteFill, { borderRadius: R.pill, borderWidth: 1, borderColor: colors.lensRim, boxShadow: `inset 0 1px 0 ${colors.innerLight}` }]} />
@@ -112,7 +124,7 @@ export function Lens({ style }: { style?: StyleProp<ViewStyle> }) {
 }
 
 /** Slides a lens to `index` (glide, or jump under Reduce Motion). Returns the animated style. */
-export function useLensSlide(index: number, step: number) {
+export function useLensSlide(index: number, step: number, pop?: SharedValue<number>) {
   const { animate } = useMotion();
   const x = useSharedValue(index * step);
   const prevStep = useRef(step);
@@ -122,7 +134,10 @@ export function useLensSlide(index: number, step: number) {
     prevStep.current = step;
     x.value = animate && !firstLayout ? withSpring(target, { damping: 24, stiffness: 280, mass: 0.8 }) : target;
   }, [index, step, animate, x]);
-  return useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  return useAnimatedStyle(() => {
+    const p = pop ? pop.value : 1;
+    return { transform: [{ translateX: x.value }, { scaleX: 2 - p }, { scaleY: p }] };
+  });
 }
 
 type Option<V extends string> = { value: V; label: string; icon?: IconName; testID: string };
@@ -137,15 +152,25 @@ export function Segmented<V extends string>({ options, value, onChange, size = "
   const h = size === "sm" ? 36 : 44;
   const step = w > 0 ? (w - pad * 2) / options.length : 0;
   const index = Math.max(0, options.findIndex((o) => o.value === value));
-  const lensStyle = useLensSlide(index, step);
+  // Phase 27b (n2): the raised pill glides to the tapped segment with a small pop; still under Reduce Motion / Smooth Mode.
+  const { animate, smoothLevel } = useMotion();
+  const pop = useSharedValue(1);
+  const last = useRef(index);
+  useEffect(() => {
+    if (last.current === index) return;
+    last.current = index;
+    if (animate && smoothLevel === 0) pop.value = withSequence(withTiming(0.94, { duration: 90 }), withSpring(1, { damping: 12, stiffness: 320, mass: 0.6 }));
+  }, [index, animate, smoothLevel, pop]);
+  const lensStyle = useLensSlide(index, step, pop);
   return (
     <View
       testID={testID}
       accessibilityRole="tablist"
       accessibilityLabel={accessibilityLabel}
       onLayout={(e) => setW(e.nativeEvent.layout.width)}
-      style={{ height: h, borderRadius: R.pill, padding: pad, flexDirection: "row", backgroundColor: colors.track, borderWidth: 1, borderColor: colors.hairline, boxShadow: `inset 0 1px 2px ${colors.shadow}` }}
+      style={{ height: h, borderRadius: R.pill, padding: pad, flexDirection: "row", backgroundColor: colors.track, borderWidth: 1, borderColor: colors.hairline }}
     >
+      <Under radius={R.pill} shadow={`inset 0 1px 2px ${colors.shadow}`} />
       {step > 0 && value !== null ? <Animated.View style={[{ position: "absolute", top: pad, left: pad, width: step, height: h - pad * 2 - 2 }, lensStyle]}><Lens style={StyleSheet.absoluteFill} /></Animated.View> : null}
       {options.map((o) => {
         const on = o.value === value;
@@ -186,8 +211,14 @@ export function RoundButton({ icon, onPress, testID, accessibilityLabel, size = 
 export function GlassPill({ children, style, testID }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; testID?: string }) {
   const { colors } = useTheme();
   return (
-    <View testID={testID} style={[{ flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "flex-start", paddingHorizontal: 14, paddingVertical: 7, minHeight: 34, maxWidth: "100%", borderRadius: R.pill, backgroundColor: colors.surfaceSecondary, borderWidth: 1, borderColor: colors.hairline, boxShadow: `inset 0 1px 0 ${colors.innerLight}` }, style]}>
+    <View testID={testID} style={[{ flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "flex-start", paddingHorizontal: 14, paddingVertical: 7, minHeight: 34, maxWidth: "100%", borderRadius: R.pill, backgroundColor: colors.surfaceSecondary, borderWidth: 1, borderColor: colors.hairline }, style]}>
+      <Under radius={R.pill} shadow={`inset 0 1px 0 ${colors.innerLight}`} />
       {children}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  rimBox: { position: "absolute", left: 0.5, top: 0.5, right: 0.5, bottom: 0.5 },
+  rimSvg: { overflow: "visible" },
+});

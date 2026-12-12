@@ -14,6 +14,7 @@ const shapes = {
   me: <><Circle cx="12" cy="8" r="5" /><Path d="M20 21a8 8 0 0 0-16 0" /></>,
   chevronRight: <Path d="m9 18 6-6-6-6" />,
   arrowUpRight: <><Path d="M7 7h10v10" /><Path d="M7 17 17 7" /></>,
+  arrowRight: <><Path d="M5 12h14" /><Path d="m13 6 6 6-6 6" /></>,
   sun: <><Circle cx="12" cy="12" r="4" /><Path d="M12 2v2" /><Path d="M12 20v2" /><Path d="m4.93 4.93 1.41 1.41" /><Path d="m17.66 17.66 1.41 1.41" /><Path d="M2 12h2" /><Path d="M20 12h2" /><Path d="m6.34 17.66-1.41 1.41" /><Path d="m19.07 4.93-1.41 1.41" /></>,
   moon: <Path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />,
   system: <><Rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><Path d="M12 18h.01" /></>,

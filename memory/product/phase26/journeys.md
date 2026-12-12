@@ -1,0 +1,29 @@
+# Phase 26 journeys
+
+- **JRN-300**
+  - steps: Open Me → Look.
+  - expected: "System / Light / Dark" and, below, "Dark depth" with three swatch cards: Midnight Navy (selected by default), Deep Maroon, Graphite, each with a small live preview.
+- **JRN-301**
+  - steps: Set Look to Dark; pick Deep Maroon; go to Home; then pick Graphite; then Midnight Navy.
+  - expected: Each pick restyles Home, the tab bar and every in-scope screen at once with no flash; Home keeps greeting, Stories, 2×2 grid with its faint tint, three Rank cards and the pearl Phoenix disc; the choice survives a reload.
+- **JRN-302**
+  - steps: Set Look to System with the phone (browser) in dark mode; then switch the phone to light.
+  - expected: Dark uses the chosen depth; light shows the approved light look.
+- **JRN-303**
+  - steps: In each depth, open a subject deck (Physics), a chapter, a card, Favourites, Battles, Me, sign-in / PIN, forgot PIN, the Colleges and Mission placeholders, a toast and the Save-your-progress prompt.
+  - expected: All use that depth's palette; large titles in the royal-red family, body in that depth's pearl tone; no pure white or black text; every text pair meets contrast; premium, calm look.
+- **JRN-304**
+  - steps: In light theme, look closely at Home grid names (Physics, Chemistry, Mathematics / Biology, Colleges), their sub-lines, the greeting, Story labels, Rank card titles, subject and chapter titles.
+  - expected: Crisp solid text with no shadow, halo or glow; layout, colours and glass otherwise exactly as before (compare with `phase1/shots/r4/home_light_390_top.png`).
+- **JRN-305**
+  - steps: Open the Rapid Fire arena and the Rank tab in light and in each dark depth.
+  - expected: Rapid Fire looks exactly as after Phase 25 (JEELIVE look) in all; the Rank tab looks as after Phase 22 (re-port comes in Phase 27); nothing else changed.
+- **JRN-306**
+  - steps: Turn on Smooth Mode (slow-phone path) or Reduce Motion and view Home in each depth.
+  - expected: No live blur, solid glass fallback of that depth, decorative motion stopped, still elegant.
+- **JRN-308**
+  - steps: In each dark depth, look at Home's 2×2 grid; press and hold Physics, then release; repeat in light theme.
+  - expected: Dark: each tile is a frosted deck folder with 2–3 slim subject cards peeking from behind its top edge; pressing lifts and fans the cards a little, release settles them, then the subject opens. Light: tiles look exactly as before at rest; pressing briefly fans cards up from behind. Under Reduce Motion / Smooth Mode the folders stay still. Grid text stays crisp and no text is cut.
+- **JRN-307**
+  - steps: View every in-scope screen at 390×844 and 340×720 in light and all three depths; scroll Home and a deck with CPU 4×.
+  - expected: Nothing cut or overlapping; smooth. Backend suite alone passes; Phase 23–25 Rapid Fire checks pass.

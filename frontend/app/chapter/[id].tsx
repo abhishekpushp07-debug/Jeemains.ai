@@ -50,7 +50,7 @@ export default function ChapterPage() {
       right={<IconAction testID="chapter-star" icon="star" label={starred ? "Remove chapter from favourites" : "Add chapter to favourites"} on={starred} onPress={() => toggleChapter(chapter.id)} />}>
       <GlassCard testID="chapter-start-card" style={styles.start}>
         <T testID="chapter-seen" variant="callout" tone="secondary">{offline ? OFFLINE_CARDS : cards.length ? `Seen ${seenHere} / ${cards.length}` : SOON_CARDS}</T>
-        <PrimaryButton testID="chapter-start-button" label="Start Wit Cards" onPress={() => open()} disabled={!cards.length} />
+        <PrimaryButton testID="chapter-start-button" label="Start Wit Cards" onPress={() => open()} disabled={!cards.length} arrow glow />
         <PressScale testID="chapter-rapid-fire" accessibilityRole="button" style={[styles.rapid, { borderColor: colors.hairline }]}
           onPress={() => router.push({ pathname: "/rapid/session", params: { exam, picks: encodePicks([{ subject: chapter.subject, chapter: chapter.id }]), n: "30", r: uuid() } })}>
           <Icon name="bolt" size={16} color={colors.gold} strokeWidth={1.6} />

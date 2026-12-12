@@ -28,6 +28,7 @@ export default function Entry() {
   const [error, setError] = useState("");
   const [wait, setWait] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(false); // Phase 27b: "Account ready ✓" + confetti before moving on
   const left = useCountdown(wait);
   const phoneRef = useRef<ComponentRef<typeof TextInput>>(null);
   const pinRef = useRef<ComponentRef<typeof TextInput>>(null);
@@ -51,8 +52,8 @@ export default function Entry() {
       return;
     }
     setPin(""); setPin2("");
-    if (router.canGoBack()) router.back(); // Revision 2: no recovery code screen after sign-up
-    else router.replace("/home");
+    const leave = () => { if (router.canGoBack()) router.back(); else router.replace("/home"); }; // Revision 2: no recovery code screen after sign-up
+    if (signup) { setReady(true); setTimeout(leave, 950); } else leave();
   };
 
   return (
@@ -63,13 +64,14 @@ export default function Entry() {
         {signup ? <Field testID="entry-name-input" label="Your name" value={name} onChangeText={setName} autoCapitalize="words" autoComplete="name"
           maxLength={30} returnKeyType="next" onSubmitEditing={() => phoneRef.current?.focus()} placeholder="Name" /> : null}
         <PhoneField ref={phoneRef} testID="entry-phone-input" label="Mobile number" value={phone} onChangeText={setPhone} returnKeyType="next" onSubmitEditing={() => pinRef.current?.focus()} />
-        <PinField ref={pinRef} testID="entry-pin-input" label={signup ? "Create a 4-digit PIN" : "PIN"} value={pin} onChangeText={setPin}
+        <PinField ref={pinRef} testID="entry-pin-input" label={signup ? "Create a 4-digit PIN" : "PIN"} value={pin} onChangeText={setPin} checking={busy && !signup}
           returnKeyType={signup ? "next" : "go"} onSubmitEditing={() => (signup ? pin2Ref.current?.focus() : void go())} />
         {signup ? <PinField ref={pin2Ref} testID="entry-confirm-pin-input" label="Confirm PIN" value={pin2} onChangeText={setPin2} returnKeyType="go" onSubmitEditing={() => void go()} />
           : <LinkButton testID="entry-forgot-pin" label="Forgot PIN?" align="flex-end" onPress={() => { setPin(""); router.push("/forgot-pin"); }} />}
         <ErrorLine testID="entry-error" text={error} />
         {error === TAKEN ? <LinkButton testID="entry-goto-signin" label="Go to Sign in" onPress={() => switchTo("signin")} /> : null}
-        <PrimaryButton testID="entry-submit" label={signup ? "Create account" : "Sign in"} onPress={() => void go()} busy={busy} disabled={left > 0} />
+        <PrimaryButton testID="entry-submit" label={signup ? "Create account" : "Sign in"} onPress={() => void go()} busy={busy} disabled={left > 0}
+          arrow={!signup} glow busyLabel={signup ? "Creating…" : "Checking…"} done={ready} doneLabel={signup ? "Account ready" : undefined} />
       </View>
       <View style={styles.footer}>
         <T testID="entry-pin-notice" variant="caption" tone="secondary" style={styles.center}>Your PIN protects sign-in. No OTP is sent.</T>

@@ -37,7 +37,7 @@ export default function ChangePin() {
   return (
     <AuthShell testID="change-pin-screen" title="Change PIN" subtitle="Other phones signed in to this account will be signed out.">
       <View style={{ gap: 14 }}>
-        <PinField testID="change-current-pin-input" label="Current PIN" value={cur} onChangeText={setCur} />
+        <PinField testID="change-current-pin-input" label="Current PIN" value={cur} onChangeText={setCur} checking={busy} />
         <PinField testID="change-pin-input" label="New 4-digit PIN" value={pin} onChangeText={setPin} />
         <PinField testID="change-confirm-pin-input" label="Confirm new PIN" value={pin2} onChangeText={setPin2} onSubmitEditing={() => void go()} />
         <ErrorLine testID="change-error" text={error} />

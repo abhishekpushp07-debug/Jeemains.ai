@@ -95,7 +95,7 @@ const EM_PER_EX = 0.431;
  *  At ≥ 24 px it is large text: the true royal red / royal blue with the titles' faint glow; shrunk wide ones use
  *  the small-text tone (≥ 4.5:1). */
 export function Formula({ svg, glyphs, maxWidth }: { svg: string; glyphs: Glyphs; maxWidth: number }) {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   const w = parseFloat(/width="([\d.]+)ex"/.exec(svg)?.[1] ?? "10") * EX;
   const h = parseFloat(/height="([\d.]+)ex"/.exec(svg)?.[1] ?? "3") * EX;
   const k = Math.min(1, maxWidth / w); // wide formulas shrink to fit (the importer refuses ones that would get too small)
@@ -105,7 +105,7 @@ export function Formula({ svg, glyphs, maxWidth }: { svg: string; glyphs: Glyphs
   const defs = `<defs>${ids.map((id) => `<path id="${id}" d="${glyphs[id] ?? ""}"/>`).join("")}</defs>`;
   const xml = svg.replace(/^<svg([^>]*)>/, `<svg$1>${defs}`).replace(/currentColor/g, ink);
   return (
-    <View testID="witcard-formula" style={[styles.formula, large && glow(colors.textHalo)]}>
+    <View testID="witcard-formula" style={[styles.formula, large && scheme === "dark" && glow(colors.textHalo)]}>
       <SvgXml xml={xml} width={w * k} height={h * k} />
     </View>
   );
@@ -143,7 +143,7 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
         <View style={styles.meta}>
           <T testID="witcard-count" variant="caption" tone="tertiary" numberOfLines={1} style={styles.count}>{index} / {total}</T>
           {subtopic ? <View style={[styles.dot, { backgroundColor: colors.hairline }]} /> : null}
-          {subtopic ? <T testID="witcard-subtopic" variant="eyebrow" numberOfLines={1} style={[styles.subtopic, { color: colors.textSecondary }]}>{subtopic.toUpperCase()}</T> : null}
+          {subtopic ? <T testID="witcard-subtopic" variant="eyebrow" numberOfLines={2} style={[styles.subtopic, { color: colors.textSecondary }]}>{subtopic.toUpperCase()}</T> : null}
         </View>
         <PressScale testID="witcard-star" accessibilityRole="button" accessibilityLabel={starred ? "Remove from favourites" : "Add to favourites"} onPress={onStar} style={styles.star}>
           <BounceIcon on={starred}><Icon name="star" size={20} color={starred ? colors.text : colors.iconMuted} strokeWidth={starred ? 2 : 1.6} filled={starred} /></BounceIcon>

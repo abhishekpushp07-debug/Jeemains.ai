@@ -1,10 +1,11 @@
 // Card viewer (pocket p): a swipe deck with n / N, star, subtopic filter; opens at the first unseen card.
 import { useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, NativeScrollEvent, NativeSyntheticEvent, Platform, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PressScale } from "@/src/glass/Glass";
+import { DeckFan, DeckRise, OutlineDraw } from "@/src/kit/motion2";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { loadChapterCards, loadSyllabus, useMarks, WitCard } from "@/src/witcards/data";
@@ -16,13 +17,15 @@ export default function CardsPage() {
   const { id, sub } = useLocalSearchParams<{ id: string; sub?: string }>();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme();
   const { seen, fav_cards, toggleCard, markSeen } = useMarks();
   const [cards, setCards] = useState<WitCard[] | null>(null);
   const [glyphs, setGlyphs] = useState<Record<string, string>>({});
   const [offline, setOffline] = useState(false);
   const [names, setNames] = useState<Record<string, string>>({});
   const [filter, setFilter] = useState<string>(sub ?? "all");
+  // Phase 27b (Q-201): the chip lights up in the tap frame; the deck swaps its cards on the next frame.
+  const [sel, setSel] = useState<string>(filter);
+  const choose = useCallback((k: string) => { setSel(k); requestAnimationFrame(() => setFilter(k)); }, []);
   const [at, setAt] = useState(0);
   const list = useRef<FlatList<WitCard>>(null);
   const settle = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -68,32 +71,46 @@ export default function CardsPage() {
   return (
     <Page testID="cards-page" title="Wit Cards" subtitle={shown.length ? `${at + 1} / ${shown.length}` : undefined} scroll={false}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chips} contentContainerStyle={styles.chipRow}>
-        {["all", ...subs].map((k) => (
-          <PressScale key={k} testID={`cards-filter-${k}`} accessibilityRole="button" accessibilityState={{ selected: filter === k }} onPress={() => setFilter(k)}
-            style={[styles.chip, { borderColor: filter === k ? colors.text : colors.hairline, backgroundColor: colors.glassTop }]}>
-            <T variant="caption" numberOfLines={1} style={{ color: filter === k ? colors.text : colors.textSecondary }}>{k === "all" ? "All" : names[k] ?? k}</T>
-          </PressScale>
-        ))}
+        {["all", ...subs].map((k) => <Chip key={k} k={k} label={k === "all" ? "All" : names[k] ?? k} selected={sel === k} onPick={choose} />)}
       </ScrollView>
       {cards === null ? <View style={{ paddingHorizontal: 16 }}><Loading testID="cards-loading" /></View> : offline ? (
         <T testID="cards-offline" variant="callout" tone="secondary" style={{ paddingHorizontal: 16 }}>{OFFLINE_CARDS}</T>
       ) : (
+        <View style={styles.deckBox}>
+        {/* Phase 27b (n1): the deck opens by fanning up from the bottom and settling on the first card. */}
+        <View pointerEvents="none" style={[styles.fan, { width: cardW }]}><DeckFan /></View>
+        <DeckRise style={styles.deckBox}>
         <FlatList ref={list} testID="cards-deck" data={shown} keyExtractor={(c) => c.id} horizontal showsHorizontalScrollIndicator={false}
           snapToInterval={page} decelerationRate="fast" disableIntervalMomentum contentContainerStyle={styles.deck} ItemSeparatorComponent={Gap}
           getItemLayout={(_, i) => ({ length: page, offset: page * i, index: i })} onViewableItemsChanged={onView} scrollEventThrottle={32}
           onScroll={Platform.OS === "web" ? onWebScroll : undefined}
-          viewabilityConfig={{ itemVisiblePercentThreshold: 60, minimumViewTime: 250 }} renderItem={render} windowSize={3} initialNumToRender={2} />
+          viewabilityConfig={{ itemVisiblePercentThreshold: 60, minimumViewTime: 250 }} renderItem={render} windowSize={3} initialNumToRender={1} />
+        </DeckRise>
+        </View>
       )}
       <View style={{ height: 4 }} />
     </Page>
   );
 }
 
+const Chip = memo(function Chip({ k, label, selected, onPick }: { k: string; label: string; selected: boolean; onPick: (k: string) => void }) {
+  const { colors } = useTheme();
+  return (
+    <PressScale testID={`cards-filter-${k}`} accessibilityRole="button" accessibilityState={{ selected }} onPress={() => onPick(k)}
+      style={[styles.chip, { borderColor: colors.hairline, backgroundColor: colors.glassTop }]}>
+      {selected ? <OutlineDraw on color={colors.text} radius={18} /> : null}
+      <T variant="caption" numberOfLines={1} style={{ color: selected ? colors.text : colors.textSecondary }}>{label}</T>
+    </PressScale>
+  );
+});
+
 // A separator, not flex gap: on web the list's spacer views would also take a gap and push the last card off its slot.
 const Gap = () => <View style={{ width: 12 }} />;
 
 const styles = StyleSheet.create({
   deck: { paddingHorizontal: 16 },
+  deckBox: { flex: 1 },
+  fan: { position: "absolute", left: 16, top: 0, bottom: 12 },
   chips: { flexGrow: 0, height: 56 },
   chipRow: { gap: 8, paddingHorizontal: 16, alignItems: "center" },
   chip: { height: 36, flexShrink: 0, borderRadius: 18, borderWidth: 1, paddingHorizontal: 14, justifyContent: "center", maxWidth: 220 },

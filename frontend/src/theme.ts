@@ -6,6 +6,7 @@ import { createContext, useContext } from "react";
 export type Scheme = "light" | "dark";
 
 const dark = {
+  name: "dark" as string, // the palette's name (keys its gradients)
   surface: "#0D0E12",
   onSurface: "#F2F3F6",
   surfaceSecondary: "rgba(255,255,255,0.05)",
@@ -59,6 +60,7 @@ const dark = {
 
   // Backdrop (pocket g)
   bgTop: "#17191F",
+  bgMid: "#101215", // the straight midpoint: the classic two-stop gradient, unchanged
   bgBottom: "#0A0B0E",
   glowCool: "#A9BCFF",
   glowCoolOpacity: 0.10,
@@ -119,6 +121,7 @@ const dark = {
 };
 
 const light: typeof dark = {
+  name: "light",
   surface: "#EEF0F4",
   onSurface: "#15161B",
   surfaceSecondary: "rgba(255,255,255,0.62)",
@@ -165,6 +168,7 @@ const light: typeof dark = {
   inputText: "#14267A",
 
   bgTop: "#F5F6F9",
+  bgMid: "#ECEEF3",
   bgBottom: "#E3E6EC",
   glowCool: "#B9C8FF",
   glowCoolOpacity: 0.38,
@@ -218,6 +222,26 @@ const light: typeof dark = {
 
 export const palettes = { dark, light };
 export type Palette = typeof dark;
+
+// Dark mode = Deep Maroon only (Phase 27b, REQ-700; the Phase 26 Maroon values, unchanged). A complete palette over the
+// classic dark keys. The classic `dark` above stays for Rank's app chrome and Rapid Fire's few shared screens.
+export const maroon: Palette = {
+  ...dark, name: "maroon",
+  surface: "#12050B", onSurface: "#F6E7E9", surfaceSecondary: "rgba(255,205,200,0.05)", onSurfaceSecondary: "#F6E7E9", surfaceTertiary: "rgba(255,205,200,0.09)", onSurfaceTertiary: "#F6E7E9",
+  surfaceInverse: "#F6E7E9", onSurfaceInverse: "#12050B",
+  brand: "#E9C585", brandPrimary: "#E9C585", onBrandPrimary: "#12050B", brandSecondary: "#E9C585", onBrandSecondary: "#12050B", brandTertiary: "rgba(233,197,133,0.13)", onBrandTertiary: "#F0D29C",
+  success: "#E9C585", warning: "#E9C585", error: "#E9C585", info: "#E9C585", onSuccess: "#12050B", onWarning: "#12050B", onError: "#12050B", onInfo: "#12050B", onBrand: "#12050B",
+  border: "rgba(240,200,185,0.10)", borderStrong: "rgba(240,200,185,0.20)", divider: "rgba(240,200,185,0.08)", muted: "#D0B3B9",
+  text: "#F5E5E8", textLarge: "#FF8096", textHalo: "rgba(14,2,6,0.7)", textSecondary: "#E5C9CE", textTertiary: "#D4B1B8", iconMuted: "#DBC3C7",
+  ctaBg: "rgba(233,197,133,0.12)", ctaText: "#F0D29C", ctaFillTop: "rgba(160,42,74,0.96)", ctaFill: "rgba(128,26,56,0.96)", ctaRim: "#F0D29C", ctaGlow: "rgba(233,197,133,0.42)", ctaLabel: "#FBF1EC", inputText: "#FBEDEF",
+  bgTop: "#2C0C18", bgMid: "#1E0811", bgBottom: "#10040A", glowCool: "#E9C585", glowCoolOpacity: 0.08, glowSoft: "#FFE6DC", glowSoftOpacity: 0.035,
+  glassTop: "rgba(255,206,200,0.078)", glassBottom: "rgba(238,168,168,0.042)", glassHighlight: "rgba(255,222,210,0.075)", rim: "rgba(242,202,182,0.17)", rimBright: "rgba(246,212,186,0.3)",
+  innerLight: "rgba(255,226,212,0.11)", shadow: "rgba(10,1,4,0.55)", lensTop: "rgba(255,212,200,0.12)", lensBottom: "rgba(240,180,170,0.05)", lensRim: "rgba(246,214,190,0.32)",
+  track: "rgba(255,200,200,0.06)", hairline: "rgba(240,200,185,0.16)", barFill: "rgba(30,8,16,0.66)", barFillStill: "rgba(36,10,19,0.96)", keyFill: "#2A0E19",
+  glassGloss: "rgba(255,226,212,0.085)", rimHi: "rgba(248,218,195,0.55)", rimLo: "rgba(240,190,170,0.06)", innerShade: "rgba(10,0,4,0.35)", dropShadow: "rgba(8,0,3,0.6)",
+  orbA: "#B0395A", orbB: "#C4885C", orbC: "#7A2342", orbOpacity: 0.18, storyRing: ["#F0D29C", "#D9667E", "#A01C3E"],
+  blush: "#C4243F", blushFill: 0.09, blushRim: 0.36, orbCore: "#F4D9C8", orbEdge: "#3E1222", objectLine: "rgba(250,225,210,0.55)",
+};
 
 type ThemeValue = { scheme: Scheme; colors: Palette };
 export const ThemeContext = createContext<ThemeValue>({ scheme: "dark", colors: dark });

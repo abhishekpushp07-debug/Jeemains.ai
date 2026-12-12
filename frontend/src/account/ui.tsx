@@ -4,11 +4,13 @@ import { useRouter } from "expo-router";
 import { ComponentRef, forwardRef, useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, TextInput, TextInputProps, useWindowDimensions, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GlassCard, PressScale, RoundButton } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
 import { Screen } from "@/src/layout/Screen";
+import { ArrowChip, Confetti, PressGlow, useMoves } from "@/src/kit/motion2";
 import { PinBoxes } from "@/src/kit/PinBoxes";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
@@ -59,7 +61,7 @@ export const Field = forwardRef<ComponentRef<typeof TextInput>, FieldProps>(func
 });
 
 // Phase 13 kit retrofit: the PIN is 4 glass digit boxes (src/kit/PinBoxes.tsx); same props, same testIDs.
-export const PinField = forwardRef<ComponentRef<typeof TextInput>, { label: string; testID: string; value: string; onChangeText: (v: string) => void; onSubmitEditing?: () => void; returnKeyType?: "next" | "done" | "go"; autoFocus?: boolean }>(function PinField(props, ref) {
+export const PinField = forwardRef<ComponentRef<typeof TextInput>, { label: string; testID: string; value: string; onChangeText: (v: string) => void; onSubmitEditing?: () => void; returnKeyType?: "next" | "done" | "go"; autoFocus?: boolean; checking?: boolean }>(function PinField(props, ref) {
   return <PinBoxes ref={ref} {...props} />;
 });
 
@@ -67,18 +69,71 @@ export const PhoneField = forwardRef<ComponentRef<typeof TextInput>, Omit<FieldP
   return <Field ref={ref} prefix="+91" keyboardType="phone-pad" maxLength={14} autoComplete="tel" textContentType="telephoneNumber" placeholder="10-digit mobile number" {...props} />;
 });
 
-export function PrimaryButton({ testID, label, onPress, busy, disabled }: { testID: string; label: string; onPress: () => void; busy?: boolean; disabled?: boolean }) {
+/** The main button. Phase 27b opt-ins (Wit Cards screens; default unchanged): `arrow` = the Continue pill's sliding arrow
+ * chip, `glow` = the screen's one soft-glow CTA, `busyLabel` ("Creating…") and `done` / `doneLabel` = the morph to
+ * "Account ready ✓" with a small confetti burst. */
+export function PrimaryButton({ testID, label, onPress, busy, disabled, arrow, glow, busyLabel, done, doneLabel }: {
+  testID: string; label: string; onPress: () => void; busy?: boolean; disabled?: boolean; arrow?: boolean; glow?: boolean; busyLabel?: string; done?: boolean; doneLabel?: string;
+}) {
   const { colors, scheme } = useTheme();
+  const extras = arrow || glow || busyLabel || doneLabel;
+  if (extras) return <MotionButton {...{ testID, label, onPress, busy, disabled, arrow, glow, busyLabel, done, doneLabel }} />;
   const off = disabled || busy;
   const flat = disabled && !busy && scheme === "dark"; // dark disabled: a plain frosted plate, never mistaken for the lit button
   return (
     <View style={{ opacity: disabled && !busy && scheme !== "dark" ? 0.5 : 1 }}>
       <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!off, busy: !!busy }} disabled={off} onPress={onPress}
         style={[styles.cta, flat ? { backgroundColor: colors.glassTop, borderColor: colors.hairline }
-          : { backgroundColor: colors.ctaFill, borderColor: scheme === "dark" ? colors.ctaRim : colors.hairline, borderWidth: scheme === "dark" ? 1.5 : 1, boxShadow: `0 0 18px ${colors.ctaGlow}` }]}>
+          : { backgroundColor: colors.ctaFill, borderColor: scheme === "dark" ? colors.ctaRim : colors.hairline, borderWidth: scheme === "dark" ? 1.5 : 1, boxShadow: scheme === "dark" ? `0 0 18px ${colors.ctaGlow}` : undefined }]}>
         {busy ? <ActivityIndicator color={colors.ctaLabel} /> : <T variant="headline" style={{ color: flat ? colors.textTertiary : colors.ctaLabel }}>{label}</T>}
       </PressScale>
     </View>
+  );
+}
+
+/** PrimaryButton with the Phase 27b motion opt-ins (kept apart so plain buttons pay nothing for them). */
+function MotionButton({ testID, label, onPress, busy, disabled, arrow, glow, busyLabel, done, doneLabel }: Parameters<typeof PrimaryButton>[0]) {
+  const { colors, scheme } = useTheme();
+  const moves = useMoves();
+  const press = useSharedValue(0);
+  const off = disabled || busy || done;
+  const flat = disabled && !busy && scheme === "dark"; // dark disabled: a plain frosted plate, never mistaken for the lit button
+  const ink = flat ? colors.textTertiary : colors.ctaLabel;
+  const [lit, setLit] = useState(false);
+  const to = (v: number) => { if (v && glow && !lit) setLit(true); press.value = moves ? withSpring(v, { damping: 16, stiffness: 300, mass: 0.7 }) : 0; };
+  return (
+    <View style={{ opacity: disabled && !busy && scheme !== "dark" ? 0.5 : 1 }}>
+      {glow && lit && !flat ? <PressGlow press={press} color={colors.ctaGlow} radius={styles.cta.borderRadius} /> : null}
+      <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={done && doneLabel ? doneLabel : label} accessibilityState={{ disabled: !!off, busy: !!busy }} disabled={off} onPress={onPress}
+        onPressIn={() => to(1)} onPressOut={() => to(0)}
+        style={[styles.cta, flat ? { backgroundColor: colors.glassTop, borderColor: colors.hairline }
+          : { backgroundColor: colors.ctaFill, borderColor: scheme === "dark" ? colors.ctaRim : colors.hairline, borderWidth: scheme === "dark" ? 1.5 : 1, boxShadow: scheme === "dark" ? `0 0 18px ${colors.ctaGlow}` : undefined }]}>
+        <View style={styles.ctaRow}>
+          {busy ? <ActivityIndicator color={colors.ctaLabel} /> : null}
+          {busy && !busyLabel ? null : <T variant="headline" style={{ color: ink }}>{(busy || done) && busyLabel ? busyLabel : label}</T>}
+        </View>
+        {arrow && !busy && !done ? <View style={styles.ctaArrow}><ArrowChip press={press} color={colors.ctaFill} fill={colors.ctaLabel} /></View> : null}
+        {done && doneLabel ? <DoneFace testID={testID} label={doneLabel} /> : null}
+      </PressScale>
+    </View>
+  );
+}
+
+/** "Account ready ✓": a button-coloured face that fades and settles over the label, with the confetti (mounted at done). */
+function DoneFace({ testID, label }: { testID: string; label: string }) {
+  const { colors } = useTheme();
+  const moves = useMoves();
+  const d = useSharedValue(moves ? 0 : 1);
+  useEffect(() => { if (moves) d.value = withTiming(1, { duration: 280 }); }, [moves, d]);
+  const st = useAnimatedStyle(() => ({ opacity: d.value, transform: [{ scale: 0.92 + d.value * 0.08 }] }));
+  return (
+    <>
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.ctaRow, styles.doneFace, { backgroundColor: colors.ctaFill }, st]}>
+        <T testID={`${testID}-done`} variant="headline" style={{ color: colors.ctaLabel }}>{label}</T>
+        <Icon name="check" size={18} color={colors.ctaLabel} strokeWidth={2.4} />
+      </Animated.View>
+      <Confetti fire testID={`${testID}-confetti`} />
+    </>
   );
 }
 
@@ -124,6 +179,9 @@ const styles = StyleSheet.create({
   prefix: { marginRight: 8 },
   input: { position: "relative", flex: 1, fontFamily: "Geist-500", fontSize: 17, paddingVertical: 12, letterSpacing: 0.5 },
   cta: { minHeight: 52, borderRadius: 26, borderWidth: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 24 },
+  ctaRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
+  ctaArrow: { position: "absolute", right: 10, top: 0, bottom: 0, justifyContent: "center" },
+  doneFace: { borderRadius: 26 },
   link: { minHeight: 44, justifyContent: "center", paddingHorizontal: 8 },
   error: { flexDirection: "row", alignItems: "center", gap: 10, borderRadius: 14, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 10 },
   card: { padding: 18, gap: 14 },

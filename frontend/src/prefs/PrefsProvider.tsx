@@ -3,9 +3,10 @@
 // A failed save keeps the choice for this session, silently (REQ-13).
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { usePathname } from "expo-router";
-import { useColorScheme } from "react-native";
+import * as SplashScreen from "expo-splash-screen";
+import { Platform, useColorScheme } from "react-native";
 
-import { palettes, Scheme, ThemeContext } from "@/src/theme";
+import { maroon, palettes, Scheme, ThemeContext } from "@/src/theme";
 import { storage } from "@/src/utils/storage";
 
 export type Exam = "JEE" | "NEET";
@@ -13,9 +14,17 @@ export type Look = "system" | "dark" | "light";
 
 const EXAM_KEY = "witcards.exam";
 const LOOK_KEY = "witcards.look";
+const OLD_DEPTH_KEY = "witcards.depth"; // Phase 26's depth choice; no longer read (Phase 27b, REQ-701)
 
 const isExam = (v: unknown): v is Exam => v === "JEE" || v === "NEET";
 const isLook = (v: unknown): v is Look => v === "system" || v === "dark" || v === "light";
+
+// No flash of the wrong look at launch (REQ-642). The web reads the saved choice synchronously; phones keep the
+// splash screen up for the moment the saved prefs take to load.
+const saved = (key: string): unknown => {
+  try { return Platform.OS === "web" && typeof localStorage !== "undefined" ? JSON.parse(localStorage.getItem(key) ?? "null") : null; } catch { return null; }
+};
+if (Platform.OS !== "web") void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 type Prefs = {
   ready: boolean;
@@ -31,7 +40,7 @@ export const usePrefs = () => useContext(PrefsContext);
 export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [exam, setExamState] = useState<Exam | null>(null);
-  const [look, setLookState] = useState<Look>("system");
+  const [look, setLookState] = useState<Look>(() => { const v = saved(LOOK_KEY); return isLook(v) ? v : "system"; });
 
   useEffect(() => {
     let alive = true;
@@ -40,7 +49,9 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       setExamState(isExam(e) ? e : null);
       setLookState(isLook(l) ? l : "system");
       setReady(true);
+      if (Platform.OS !== "web") void SplashScreen.hideAsync().catch(() => {});
     });
+    void storage.removeItem(OLD_DEPTH_KEY).catch(() => {}); // any saved "navy" / "graphite" simply opens in Maroon
     return () => { alive = false; };
   }, []);
 
@@ -49,11 +60,15 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
   const phone = useColorScheme();
   const home: Scheme = look === "system" ? (phone === "light" ? "light" : "dark") : look;
-  // Rank is inverted against Home (Home light -> Rank dark and back), switched in the same render as the tab: no flash.
+  // Rank wears the reference app's one fixed black look (Phase 27): the same in light and dark, so the app chrome over it
+  // (tab bar, sheets) stays the classic dark, switched in the same render as the tab: no flash.
   const path = usePathname();
   const onRank = path === "/rank" || path.startsWith("/rank/");
-  const scheme: Scheme = onRank ? (home === "dark" ? "light" : "dark") : home;
-  const theme = useMemo(() => ({ scheme, colors: palettes[scheme] }), [scheme]);
+  const scheme: Scheme = onRank ? "dark" : home;
+  // Dark = Deep Maroon (Phase 27b). The Rank tab and Rapid Fire's own screens keep the classic dark palette.
+  const classic = onRank || path.startsWith("/rapid") || path === "/quiz";
+  const colors = scheme === "light" ? palettes.light : classic ? palettes.dark : maroon;
+  const theme = useMemo(() => ({ scheme, colors }), [scheme, colors]);
   const value = useMemo(() => ({ ready, exam, look, setExam, setLook }), [ready, exam, look, setExam, setLook]);
 
   return (

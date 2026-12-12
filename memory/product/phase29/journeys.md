@@ -1,0 +1,26 @@
+# Phase 29 journeys
+
+- **JRN-340**
+  - steps: With Meri details saved, tap TARGET MARKS; pick a target college/branch or rank.
+  - expected: JEELIVE's Target marks tool, prefilled; shows marks / percentile needed equal to JEELIVE's for the same inputs; matches `rank_target_340.jpg` style.
+- **JRN-341**
+  - steps: Tap COLLEGE COMPARE; add 2–3 colleges/branches; open the compare sheet.
+  - expected: JEELIVE's compare table and sheet with its fields; numbers match backend; matches `rank_compare_340.jpg` / `tests_compare_sheet_340.jpg`.
+- **JRN-342**
+  - steps: In COLLEGE WORLD or a college sheet tap "Add to Compare", then open COMPARE.
+  - expected: The added item is in Compare.
+- **JRN-343**
+  - steps: Tap DREAM COLLEGE (or the Dream button in a Phase 28 tool); set a dream college; reopen the app.
+  - expected: JEELIVE's Dream panel (meter, need, progress chart, routine, cheer, share) shows; dream is saved (account) and still there after reload.
+- **JRN-344**
+  - steps: As a guest set a dream, then create an account.
+  - expected: Dream carries over once to the new account.
+- **JRN-345**
+  - steps: Share from Dream / Compare.
+  - expected: Wit Cards branding and estimate wording; no JEELIVE text.
+- **JRN-346**
+  - steps: Open Home; open other exams in Rank tools.
+  - expected: Home unchanged (no Dream card); other exams still "Jald aa raha hai".
+- **JRN-347**
+  - steps: View new screens at 390×844 and 340×720; run backend suite alone; open Rank World, CUT OFF, COLLEGE WORLD, Rapid Fire, Me.
+  - expected: Nothing cut; earlier Rank tools unchanged; tests pass, including the 500-input accuracy test.

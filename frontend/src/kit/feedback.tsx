@@ -41,7 +41,7 @@ export function GlossyCTA({ testID, label: text, onPress, icon, busy, done, done
       onPress={() => { tapFeedback(); if (animate) sweep.set(withSequence(withTiming(-1, { duration: 0 }), withTiming(1, { duration: 520, easing: Easing.out(Easing.quad) }))); onPress(); }}
       style={style}>
       <Animated.View style={[styles.cta, flat ? { backgroundColor: colors.glassTop, borderColor: colors.hairline, borderWidth: 1 }
-        : { backgroundColor: colors.ctaFill, borderColor: colors.ctaRim, borderWidth: scheme === "dark" ? 1.5 : 0, boxShadow: `0 0 18px ${colors.ctaGlow}`, opacity: off && scheme !== "dark" ? 0.55 : 1 }, press]}>
+        : { backgroundColor: colors.ctaFill, borderColor: colors.ctaRim, borderWidth: scheme === "dark" ? 1.5 : 0, boxShadow: scheme === "dark" ? `0 0 18px ${colors.ctaGlow}` : undefined, /* light: no glow (REQ-650) */ opacity: off && scheme !== "dark" ? 0.55 : 1 }, press]}>
         {flat ? null : <LinearGradient pointerEvents="none" colors={[colors.ctaFillTop, colors.ctaFill]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={[StyleSheet.absoluteFill, styles.round]} />}
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.round, { backgroundColor: colors.surface }, glow]}>
           <View style={[StyleSheet.absoluteFill, styles.round, { backgroundColor: colors.emeraldFill, borderColor: colors.emerald, borderWidth: 1 }]} />

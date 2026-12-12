@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { FadeIn, FadeOut, interpolateColor, runOnJS, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { FadeIn, FadeOut, runOnJS, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
 
 import { tapFeedback } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
@@ -14,19 +14,21 @@ import { T } from "@/src/type/Text";
 
 const spring = (animate: boolean, v: number) => (animate ? withSpring(v, SPRING) : v);
 
-/** Glossy toggle: frosted track, glossy knob with a specular dot, ~250 ms spring; the track tint fades in. */
+/** Glossy toggle: frosted track, glossy knob with a specular dot, ~250 ms spring; the track tint fades in on its own
+ * layer (Phase 27b: transform + opacity only; still under Reduce Motion / Smooth Mode). */
 export function GlossyToggle({ value, onChange, testID, label }: { value: boolean; onChange: (v: boolean) => void; testID: string; label: string }) {
   const { colors } = useTheme();
-  const { animate } = useMotion();
+  const { animate, smoothLevel } = useMotion();
   const x = useSharedValue(value ? 1 : 0);
-  useEffect(() => { x.value = spring(animate, value ? 1 : 0); }, [value, animate, x]);
-  const knob = useAnimatedStyle(() => ({ transform: [{ translateX: x.value * 20 }] }));
-  const track = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(x.value, [0, 1], [colors.track, colors.sapphire]), borderColor: interpolateColor(x.value, [0, 1], [colors.hairline, colors.sapphire]) }));
+  useEffect(() => { x.value = spring(animate && smoothLevel === 0, value ? 1 : 0); }, [value, animate, smoothLevel, x]);
+  const knob = useAnimatedStyle(() => ({ transform: [{ translateX: x.value * 20 }, { scale: 1 + 0.06 * Math.sin(x.value * Math.PI) }] }));
+  const tint = useAnimatedStyle(() => ({ opacity: x.value }));
   return (
     <Pressable testID={testID} accessibilityRole="switch" accessibilityLabel={label} accessibilityState={{ checked: value }} aria-checked={value} onPress={() => { tapFeedback(); onChange(!value); }} hitSlop={8} style={styles.hit}>
-      <Animated.View style={[styles.track, track]}>
+      <View style={[styles.track, { backgroundColor: colors.track, borderColor: colors.hairline }]}>
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.tint, { backgroundColor: colors.sapphire, borderColor: colors.sapphire }, tint]} />
         <Animated.View style={[styles.knob, { backgroundColor: colors.lensTop, boxShadow: `0 2px 6px ${colors.shadow}` }, knob]}><View style={styles.spec} /></Animated.View>
-      </Animated.View>
+      </View>
     </Pressable>
   );
 }
@@ -70,7 +72,7 @@ export function GlassStepper({ value, min, max, step = 1, onChange, testID }: { 
   return (
     <View testID={testID} style={[styles.stepper, { backgroundColor: colors.glassTop, borderColor: colors.hairline }]}>
       {btn(-step, "minus")}
-      <Animated.View style={[styles.stepNum, num]}><T testID={`${testID}-value`} variant="title" style={{ color: colors.inputText, textShadowColor: colors.sapphire, textShadowRadius: 8 }}>{value}</T></Animated.View>
+      <Animated.View style={[styles.stepNum, num]}><T testID={`${testID}-value`} variant="title" style={{ color: colors.inputText }}>{value}</T></Animated.View>
       {btn(step, "plus")}
     </View>
   );
@@ -81,7 +83,9 @@ export function GlassSearch({ value, onChange, placeholder, testID }: { value: s
   const { colors } = useTheme();
   const { animate } = useMotion();
   return (
-    <View style={[styles.search, { backgroundColor: colors.track, borderColor: colors.hairline, boxShadow: `inset 0 1px 3px ${colors.shadow}` }]}>
+    <View style={[styles.search, { backgroundColor: colors.track, borderColor: colors.hairline }]}>
+      {/* The inset shade on its own layer: the field holding text carries no shadow (REQ-651). */}
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: styles.search.borderRadius, boxShadow: `inset 0 1px 3px ${colors.shadow}` }]} />
       <Icon name="target" size={16} color={colors.iconMuted} />
       <TextInput testID={testID} value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={colors.textTertiary}
         style={[type.callout, styles.input, { color: colors.inputText }]} returnKeyType="search" autoCorrect={false} />
@@ -96,13 +100,13 @@ export function GlassSearch({ value, onChange, placeholder, testID }: { value: s
 
 /** Tag chip: selected ones glow in the accent with ×, others show +; a spring scale on toggle. 36 pt high. */
 export function TagChip({ label, on, onPress, testID }: { label: string; on: boolean; onPress: () => void; testID: string }) {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   const { animate } = useMotion();
   const s = useSharedValue(1);
   const st = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
     <Pressable testID={testID} accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={() => { tapFeedback(); if (animate) s.set(withSequence(withTiming(0.9, { duration: 0 }), withSpring(1, SPRING))); onPress(); }}>
-      <Animated.View style={[styles.chip, { borderColor: on ? colors.sapphire : colors.hairline, backgroundColor: on ? colors.sapphireFill : colors.glassTop }, on && { boxShadow: `0 0 10px ${colors.sapphireFill}` }, st]}>
+      <Animated.View style={[styles.chip, { borderColor: on ? colors.sapphire : colors.hairline, backgroundColor: on ? colors.sapphireFill : colors.glassTop }, on && scheme === "dark" && { boxShadow: `0 0 10px ${colors.sapphireFill}` }, st]}>
         <T variant="label" numberOfLines={1} style={{ color: on ? colors.text : colors.textSecondary }}>{label}</T>
         <T variant="label" style={{ color: on ? colors.sapphire : colors.textTertiary }}>{on ? "×" : "+"}</T>
       </Animated.View>
@@ -115,14 +119,14 @@ export function PlanPicker<V extends string | number>({ options, value, onChange
   return <View testID={testID} style={styles.plans}>{options.map((o) => <Plan key={String(o.value)} o={o} on={o.value === value} onPress={() => onChange(o.value)} testID={`${testID}-${o.value}`} />)}</View>;
 }
 function Plan({ o, on, onPress, testID }: { o: { title: string; sub: string }; on: boolean; onPress: () => void; testID: string }) {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   const { animate } = useMotion();
   const lift = useSharedValue(on ? 1 : 0);
   useEffect(() => { lift.value = animate ? withSpring(on ? 1 : 0, SPRING) : on ? 1 : 0; }, [on, animate, lift]);
   const st = useAnimatedStyle(() => ({ transform: [{ translateY: -4 * lift.value }, { scale: 1 + 0.04 * lift.value }] }));
   return (
     <Pressable testID={testID} accessibilityRole="radio" accessibilityState={{ selected: on, checked: on }} accessibilityLabel={`${o.title} ${o.sub}`} onPress={() => { tapFeedback(); onPress(); }} style={{ flex: 1 }}>
-      <Animated.View style={[styles.plan, { borderColor: on ? colors.gold : colors.hairline, backgroundColor: on ? colors.goldFill : colors.glassTop }, on && { boxShadow: `0 6px 16px ${colors.shadow}` }, st]}>
+      <Animated.View style={[styles.plan, { borderColor: on ? colors.gold : colors.hairline, backgroundColor: on ? colors.goldFill : colors.glassTop }, on && scheme === "dark" && { boxShadow: `0 6px 16px ${colors.shadow}` }, st]}>
         <T variant="section" style={{ color: on ? colors.textLarge : colors.textSecondary }}>{o.title}</T>
         <T variant="caption" tone="tertiary">{o.sub}</T>
       </Animated.View>
@@ -136,6 +140,7 @@ const styles = StyleSheet.create({
   hit: { minHeight: 44, minWidth: 50, justifyContent: "center" },
   track: { width: 50, height: 30, borderRadius: 15, borderWidth: 1, padding: 3 },
   knob: { width: 22, height: 22, borderRadius: 11 },
+  tint: { borderRadius: 15, borderWidth: 1, margin: -1 },
   spec: { position: "absolute", top: 4, left: 6, width: 6, height: 4, borderRadius: 3, backgroundColor: "rgba(255,255,255,0.9)" },
   slider: { height: 36, justifyContent: "center" },
   rail: { position: "absolute", left: 0, right: 0, height: 6, borderRadius: 3, borderWidth: StyleSheet.hairlineWidth },

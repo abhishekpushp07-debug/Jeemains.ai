@@ -18,7 +18,7 @@ const ORBS: OrbSpec[] = [
 ];
 
 function Orb({ spec, w, h, live }: { spec: OrbSpec; w: number; h: number; live: boolean }) {
-  const { colors, scheme } = useTheme();
+  const { colors } = useTheme();
   const { decor } = useMotion();
   const t = useSharedValue(0);
   const move = live && decor;
@@ -29,7 +29,7 @@ function Orb({ spec, w, h, live }: { spec: OrbSpec; w: number; h: number; live: 
   }, [move, spec.ms, t]);
   const drift = useAnimatedStyle(() => ({ transform: [{ translateX: spec.dx * t.value }, { translateY: spec.dy * t.value }] }));
   const size = spec.r * w * 2;
-  const id = `orb-${scheme}-${spec.key}`;
+  const id = `orb-${colors.name}-${spec.key}`;
   return (
     <Animated.View pointerEvents="none" style={[{ position: "absolute", left: spec.x * w - size / 2, top: spec.y * h - size / 2, width: size, height: size }, drift]}>
       <Svg width={size} height={size}>
@@ -48,18 +48,19 @@ function Orb({ spec, w, h, live }: { spec: OrbSpec; w: number; h: number; live: 
 
 /** `live`: the orbs may drift (one live backdrop at the root; pushed pages draw a still copy). */
 export function Backdrop({ live = false }: { live?: boolean }) {
-  const { colors, scheme } = useTheme();
+  const { colors } = useTheme();
   const { width, height } = useWindowDimensions();
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: "hidden" }]}>
       <Svg width="100%" height="100%" preserveAspectRatio="none" style={StyleSheet.absoluteFill}>
         <Defs>
-          <LinearGradient id={`bg-${scheme}`} x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={`bg-${colors.name}`} x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={colors.bgTop} />
+            <Stop offset="0.5" stopColor={colors.bgMid} />
             <Stop offset="1" stopColor={colors.bgBottom} />
           </LinearGradient>
         </Defs>
-        <Rect x="0" y="0" width="100%" height="100%" fill={`url(#bg-${scheme})`} />
+        <Rect x="0" y="0" width="100%" height="100%" fill={`url(#bg-${colors.name})`} />
       </Svg>
       {ORBS.map((o) => <Orb key={o.key} spec={o} w={width} h={height} live={live} />)}
     </View>

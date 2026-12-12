@@ -1,4 +1,6 @@
-"""Phase 22 Rank routes: JEE Main Rank World (/api/rank/meta, /estimate, /percentile) and Meri details on the Wit Cards
+"""Rank routes. Phase 22: JEE Main Rank World (/api/rank/meta, /estimate, /percentile). Phase 28: COLLEGE WORLD, CUT OFF,
+saved colleges and their PDFs (/api/rank/predict, /college, /cutoff, /colleges, /pdf/...). Phase 29: TARGET MARKS, COMPARE
+(/api/rank/target/jee, /compare, /compare/colleges) and Dream colleges (/api/rank/dream). Meri details on the Wit Cards
 account (/api/profile/rank-details). Details follow "newest save wins" by the phone's save time; a removal is a save of
 nothing (so an older copy can never bring removed details back). A guest's details move into the account once on sign-up."""
 import time
@@ -9,11 +11,37 @@ from pydantic import BaseModel, Field, field_validator
 
 from core.db import get_db
 from features.accounts.merge import register
+from features.rank import dream
+from features.rank import jee_cutoff as jc
 from features.rank import jee_main as jm
+from features.rank import jee_pdf as jp
+from features.rank import jee_seats as js
 from features.rapid.router import player
 
 router = APIRouter(tags=["rank"])
-router.get("/rank/meta")(jm.meta)
+
+
+@router.get("/rank/meta")
+def meta():
+    """Phase 22's meta, plus what COLLEGE WORLD needs (Phase 28): branch groups, last year's round label, data notes."""
+    return {**jm.meta(), **js.meta_extra()}
+
+
+# Phase 28: COLLEGE WORLD (list + college sheet), CUT OFF, the college list for pickers, saved colleges and the PDFs.
+router.post("/rank/predict")(js.predict)
+router.post("/rank/college")(js.college)
+router.get("/rank/cutoff/options")(jc.options)
+router.post("/rank/cutoff")(jc.cutoff)
+router.get("/rank/colleges")(jc.colleges)
+router.post("/rank/pdf/jee")(jp.jee)
+router.post("/rank/pdf/cutoff")(jp.cutoff)
+router.post("/rank/pdf/saved")(jp.saved)
+# Phase 29: TARGET MARKS, COLLEGE COMPARE (saved branches, college vs college) and Dream colleges on the account.
+router.post("/rank/target/jee")(jc.target_jee)
+router.post("/rank/compare")(jc.compare)
+router.post("/rank/compare/colleges")(jc.compare_colleges)
+router.post("/rank/pdf/target/jee")(jp.target_jee)
+router.include_router(dream.router)
 router.post("/rank/estimate")(jm.estimate)
 router.post("/rank/percentile")(jm.percentile)
 

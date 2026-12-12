@@ -17,8 +17,8 @@ import { T } from "@/src/type/Text";
 
 const LOOKS: { value: Look; label: string; icon: "system" | "moon" | "sun"; testID: string }[] = [
   { value: "system", label: "System", icon: "system", testID: "look-system" },
-  { value: "dark", label: "Dark", icon: "moon", testID: "look-dark" },
   { value: "light", label: "Light", icon: "sun", testID: "look-light" },
+  { value: "dark", label: "Dark", icon: "moon", testID: "look-dark" },
 ];
 
 export default function Me() {
