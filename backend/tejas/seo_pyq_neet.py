@@ -37,9 +37,15 @@ CONTRACTS = {'seo_pyq_neet.public_list': _READ, 'seo_pyq_neet.public_page': _REA
              'seo_pyq_neet.set_test_scope': ('owner_only_neet_pyq_test_scope', 'control', 'idempotent_set_audited')}
 REASONS = {'held': 'Aapne roka (Roke gaye sawaal)', 'key': 'Answer key nahi hai (ya A–D mein nahi)', 'bonus': 'Bonus sawaal (sabko marks mile)',
            'dropped': 'Sawaal paper se hata diya gaya (dropped)', 'stem': 'Sawaal ka text nahi (sirf tasveer ya bahut chhota)',
-           'options': 'Chaaron options (A–D) nahi', 'subject': 'Subject NEET ka nahi', 'words': 'Page par mana shabd (JEE / IIT / shift / phone jaisa)'}
+           'options': 'Chaaron options (A–D) nahi', 'subject': 'Subject NEET ka nahi', 'words': 'Page par mana shabd (JEE / IIT / "Shift 1" / phone jaisa)'}
 # REQ-460: words, phones and ids a public page must never carry (an id in the text would be an attempt or question id)
-FORBIDDEN = re.compile(r'\b(JEE|IIT|JoSAA|BITSAT|Maths|Mathematics|shift)\b', re.I)
+FORBIDDEN = re.compile(r'\b(JEE|IIT|JoSAA|BITSAT|Maths|Mathematics)\b', re.I)
+# Root, Phase 87 resume: "shift" in its science sense (Doppler / phase shift, shift in equilibrium, the graph shifts) is fine on a public page;
+# only the exam-structure uses are held: "Shift 1/2", "shift-n", "morning / evening shift", "January / April (8) shift". This page scan only.
+MONTH = r'(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)'
+UNIT = r'(?!\s*(?:cm|mm|nm|m|km|rad|radians?|°|deg|degrees?|units?|s|hz|%|times|mol|moles?|g|kg|j|ev|v|ohms?|places?|positions?)\b)'
+EXAM_SHIFT = re.compile(r'\bshift[\s-]*(?:[1-9]|i{1,3}|iv|n)\b' + UNIT + r'|\b(?:morning|evening|afternoon)\s+shift\b'
+                        r'|\b' + MONTH + r'(?:\s+\d{1,2}(?:st|nd|rd|th)?)?(?:,?\s+(?:19|20)\d\d)?\s*,?\s+shift\b', re.I)
 PHONE = re.compile(r'(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{9}(?!\d)')
 ID = re.compile(r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b', re.I)
 
@@ -70,7 +76,7 @@ def is_test(s):
 def bad_words(text):
     """REQ-460: the forbidden words, phones and ids in one text ([] = clean)."""
     t = str(text or '')
-    return [m.group(0) for m in FORBIDDEN.finditer(t)] + [m.group(0) for m in PHONE.finditer(t)] + [m.group(0) for m in ID.finditer(t)]
+    return [m.group(0) for rx in (FORBIDDEN, EXAM_SHIFT, PHONE, ID) for m in rx.finditer(t)]
 
 
 async def test_scope():

@@ -28,7 +28,12 @@
   - Speed ×10 interleaved: health +0.0%, catalogue −20.2%, start +0.0%, save +0.0%, submit −4.0%, result −2.4%.
   - Hinglish diff 0. `yarn build` passes (exit 0; prerender 15 pages, 0 guides, 0 PYQ).
 
-## Next (not started)
+## Resume work (12 Dec 2026, after the owner's deploy)
+- Fixtures are re-seeded. The TEST scope and the real switches are Off; the tester turns the TEST scope On.
+- Pocket T is done, the pocket Q note is recorded, and root's "shift" decision is in (see DECISIONS.md).
+- iso87: 59/59.
+
+## Next (was not started at the safe point)
 1. Re-seed the Phase 87 fixtures, then run the independent testing agent on JRN-409–419 (TEST scope On only during the test, then Off).
 2. Write the `G10_GATE.md` Phase 87 record, the owner summary and the CHANGELOG entry.
 3. Plan pocket T ("Search se students" counts): the existing SeoSearchStudents card is unchanged and was not re-proven for NEET pages.

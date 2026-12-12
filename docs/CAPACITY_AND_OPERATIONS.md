@@ -83,3 +83,6 @@ Proposed regional RPO≤5min/RTO≤60min (PDF05p53) are unverified. Local RPO ze
 
 ## Operations stop conditions
 On critical gate failure: halt new admissions to affected cell, preserve accepted commitments, isolate batch/telemetry first, publish accurate status, retain incident evidence, retest changed artifacts. Never relax source/key permissions or invent successful receipts to relieve load. Infrastructure, CI/CD, DB server and production deployment changes require operators outside this application session.
+
+## NeetLive Phase 91 (12 Dec 2026): measured per-request costs and the 10M model
+The measured costs, the 10,000,000-student arithmetic (a design target, not achieved), the bottleneck ledger and the ADRs are in `memory/neetlive/CAPACITY_10M.md`. Measure with `backend/tests/capacity_iso91.py`; do the arithmetic with `scripts/neetlive/capacity_10m.py`.

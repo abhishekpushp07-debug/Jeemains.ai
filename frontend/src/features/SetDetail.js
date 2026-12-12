@@ -4,6 +4,7 @@ import { Link, useParams, useSearchParams, useNavigate, useLocation } from 'reac
 import { ArrowLeft, ArrowRight, Clock3, ShieldCheck, Loader2, FileQuestion, Flag, PlayCircle, BookOpenCheck, Rocket } from 'lucide-react';
 import { api, postWhenFree } from '../lib/api';
 import { rememberStartedAttempt } from '../lib/privateResources';
+import { loadPack, PACK_HEADERS } from '../lib/pack';
 import { useAuth } from '../lib/auth';
 import { PageTitle, Loading, ErrorBox } from '../components/Shared';
 import { Button } from '../components/ui/button';
@@ -81,7 +82,8 @@ export default function SetDetail() {
   async function start() {
     setBusy(true); setError('');
     try {
-      const a = await postWhenFree('/sets/' + id + '/start', { preview, start_key: key.current, get_ready: true });
+      const a = await postWhenFree('/sets/' + id + '/start', { preview, start_key: key.current, get_ready: true }, 4, { headers: PACK_HEADERS });
+      if (a.pack) loadPack(a.pack).catch(() => {});   // Phase 93: the shared pack starts loading while the player opens
       sessionStorage.removeItem('tejas-start-' + id);
       rememberStartedAttempt(userId, a);
       nav(a.status === 'completed' ? '/results/' + a.id : '/attempts/' + a.id, { state: { returnTo } });

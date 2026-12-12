@@ -19,6 +19,8 @@ JEELIVE = {'builtin': ['jee-main', 'bitsat', 'comedk'], 'home': 'jee-main',
            'unique_pictures': False,  # Phase 38: a picture byte for byte on another question is refused (409) by Picture badlo (LOCAL NeetLive: True)
            'off_at_start': [],      # Phase 36: home-exam section kinds that start switched Off (hidden) until the owner turns them On (LOCAL NeetLive: chapters)
            'auto_reread': True,     # a book read by an older reader version is re-read by itself (LOCAL NeetLive: False, the owner chooses)
+           'split_pack': False,
+           'start_limit': None,     # Phase 93 N: start requests a minute per student per process (LOCAL NeetLive: 10); None = no limit, as before     # Phase 93: a start / read may send the questions by reference to one immutable pack (/api/packs/{id}) when the client asks (LOCAL NeetLive: True after proof)
            'service': 'jeemains.ai'}   # the name /api/health reports (LOCAL: NeetLive neetlive.ai)            # the home exam's subject profile (exam_profile.JEE when empty)           # papers carry a shift (JEE); False = one paper a year, the name leaves the shift out          # e.g. '{exam} PYQ · {year}'; empty = the PYQ keeps the title it was given
 FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'exams', 'site.json')
 

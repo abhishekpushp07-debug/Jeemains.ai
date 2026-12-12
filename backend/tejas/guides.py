@@ -268,7 +268,7 @@ async def public_list(full: bool = False):
 async def public_sitemap():
     def day(t):
         return time.strftime('%Y-%m-%d', time.gmtime(t or 0))
-    rows = await cached(('rows',), live_list)
+    rows = [r for r in await cached(('rows',), live_list) if not is_test(r)]   # Phase 89: a TEST guide is never offered to search
     ORIGIN = site.public_origin()
     urls = ([f'<url><loc>{ORIGIN}/guides</loc><lastmod>{day(max(r.get("updated_at") or 0 for r in rows))}</lastmod></url>'] if rows else []) + [
         f'<url><loc>{ORIGIN}/guides/{r["slug"]}</loc><lastmod>{day(r.get("updated_at"))}</lastmod></url>' for r in rows]
@@ -456,6 +456,11 @@ def article_ld(d, path):
             **({'datePublished': t(d['published_at'])} if d.get('published_at') else {}), **({'dateModified': t(d['updated_at'])} if d.get('updated_at') else {})}
 
 
+def is_test(g):
+    """A TEST fixture guide (slug test-…, or a heading starting "TEST"): shown on the preview, noindex, never in a sitemap."""
+    return str(g.get('slug') or '').startswith('test-') or str(g.get('h1') or '').startswith('TEST')
+
+
 def exam_key():
     from .exam_profile import profile
     return profile()['key']
@@ -492,4 +497,7 @@ async def html_one(slug: str = SLUG):
     body = (f'<nav class="seo-crumbs"><a href="/">Home</a> / <a href="/guides">{_e(title_words())}</a> / <span aria-current="page">{_e(d["h1"])}</span></nav>'
             + f'<header><span class="eyebrow">{_e(d.get("kicker"))}</span><h1>{_e(d["h1"])}</h1></header><article class="gd-body">{"".join(html_block(b) for b in d["blocks"])}</article>'
             + '<section><h2>Practise it now, free</h2><ul>' + ''.join(f'<li><a href="{_e(x["href"])}">{_e(x["text"])}</a></li>' for x in d.get('practice') or DEFAULT_PRACTICE) + '</ul></section>')
-    return HTMLResponse(_doc(path, d['title'], d['description'], body, [article_ld(d, path)]), headers=PAGE_CACHE)
+    html = _doc(path, d['title'], d['description'], body, [article_ld(d, path)])
+    if is_test(d):
+        html = html.replace('<link rel="canonical"', '<meta name="robots" content="noindex, nofollow"/><link rel="canonical"', 1)
+    return HTMLResponse(html, headers={**PAGE_CACHE, **({'X-Robots-Tag': 'noindex, nofollow'} if is_test(d) else {})})

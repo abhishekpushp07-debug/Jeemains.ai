@@ -96,6 +96,7 @@ from tejas import app_first
 from tejas import guides
 from tejas import seo_pyq
 from tejas import seo_pyq_neet
+from tejas import student_pack
 from tejas import seo_indexnow
 from tejas import seo_students
 from tejas import rapid_fire_link
@@ -116,6 +117,8 @@ async def lifespan(app):
     import asyncio
     asyncio.create_task(library.run_cleanups())
     app.state.storage_watch = asyncio.create_task(storage_health.watch())
+    from tejas.student_pack import prewarm_loop
+    app.state.prewarm = asyncio.create_task(prewarm_loop())   # Phase 93 I: NeetLive only (split_pack); returns at once elsewhere
     from tejas.live_window import apply_to_upcoming
     await apply_to_upcoming()
     try:
@@ -145,6 +148,7 @@ async def lifespan(app):
     await solutions.create_index('set_id')
     yield
     app.state.storage_watch.cancel()
+    app.state.prewarm.cancel()
     await app_connect.close()
     await shared_cache.close()
     client.close()
@@ -175,7 +179,7 @@ app.add_middleware(
     allow_origins=origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-    allow_headers=["Content-Type", "If-None-Match", "If-Range", "Range"],
+    allow_headers=["Content-Type", "If-None-Match", "If-Range", "Range", "X-NL-Pack"],   # X-NL-Pack: Phase 93, the client asks for questions by pack reference
     expose_headers=["ETag", "Content-Range", "Accept-Ranges", "Retry-After"],
 )
 
@@ -200,7 +204,7 @@ class Protections:
     }
 
     PUBLIC = {"/api/series/all-india-jee/days", "/api/series/all-india-neet/days"}
-    PAGES = ("/api/pages/", "/api/public/neet-ug/pyq")
+    PAGES = ("/api/pages/", "/api/public/neet-ug/pyq", "/api/packs/")   # /api/packs/: Phase 93 immutable student packs (no personal data)
 
     def __init__(self, app):
         self.app = app
@@ -449,6 +453,7 @@ for module in [
     guides,
     seo_pyq,
     seo_pyq_neet,
+    student_pack,
     seo_indexnow,
     seo_students,
     rapid_fire_link,

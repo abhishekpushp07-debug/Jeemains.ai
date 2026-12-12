@@ -17,8 +17,10 @@ CONTRACTS = {'seo_students.search_students': ('owner_only_search_students_counts
 ENGINES = [('Google', re.compile(r'^(www\.)?google\.[a-z]{2,3}(\.[a-z]{2})?$|googlequicksearchbox')), ('Bing', re.compile(r'(^|\.)bing\.com$')),
            ('DuckDuckGo', re.compile(r'(^|\.)duckduckgo\.com$')), ('Yahoo', re.compile(r'(^|\.)search\.yahoo\.[a-z]{2,3}(\.[a-z]{2})?$')),
            ('Other search', re.compile(r'^(www\.)?(yandex\.[a-z]{2,3}|ecosia\.org|baidu\.com|search\.brave\.com|startpage\.com|qwant\.com)$'))]
-KINDS = [('PYQ question', re.compile(r'^/jee-main/pyq/20\d\d-[a-z0-9-]+/q\d+$')), ('PYQ paper', re.compile(r'^/jee-main/pyq/20\d\d-[a-z0-9-]+$')),
-         ('PYQ list', re.compile(r'^/jee-main/pyq(/20\d\d)?$')), ('PYQ chapter', re.compile(r'^/jee-main/pyq/(physics|chemistry|mathematics)(/[a-z0-9-]+)?$')),
+# Phase 87 pocket T: NeetLive's year-only pages count the same way (/neet-ug/pyq/2024/q7, /neet-ug/pyq/2024, /neet-ug/pyq)
+KINDS = [('PYQ question', re.compile(r'^/jee-main/pyq/20\d\d-[a-z0-9-]+/q\d+$|^/neet-ug/pyq/(19|20)\d\d/q\d+$')),
+         ('PYQ paper', re.compile(r'^/jee-main/pyq/20\d\d-[a-z0-9-]+$|^/neet-ug/pyq/(19|20)\d\d$')),
+         ('PYQ list', re.compile(r'^/jee-main/pyq(/20\d\d)?$|^/neet-ug/pyq$')), ('PYQ chapter', re.compile(r'^/jee-main/pyq/(physics|chemistry|mathematics)(/[a-z0-9-]+)?$')),
          ('Guide', re.compile(r'^/guides(/|$)')), ('Home', re.compile(r'^/$'))]
 
 

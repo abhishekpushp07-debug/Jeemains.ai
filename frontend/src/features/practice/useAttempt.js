@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { api, post, put } from "../../lib/api";
 import {takeStartedAttempt} from '../../lib/privateResources';
+import { PACK_HEADERS, withPack } from '../../lib/pack';
 import { createRecorder } from '../../lib/timeCapture';
 import { markMissionDue } from '../../components/mission/gate';
 const postpone = (state, error) => {
@@ -79,7 +80,7 @@ export function useAttempt(id, user) {
     const controller = new AbortController();
     loadController.current = controller;
     try {
-      const d = takeStartedAttempt(user.id,id) || await api('/attempts/' + id, {signal:controller.signal});
+      const d = await withPack(takeStartedAttempt(user.id,id) || await api('/attempts/' + id, {signal:controller.signal, headers: PACK_HEADERS}));
       if (controller.signal.aborted) return;
       syncClock(d.server_now);
       data.current = d;

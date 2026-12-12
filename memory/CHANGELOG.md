@@ -1,6 +1,68 @@
 # NeetLive.ai change log (this project). Taken from JeeLive up to 2026-12-09 (commit 7788ed84).
 Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (content, brand, config, pod). Entries below the NeetLive blocks are JeeLive history.
 
+## 2026-12-12 NeetLive Phase 92 (G11 I, part 2): page weight and first load (with the CTO's decisions)
+- **FRONTEND:**
+  - `p92_css_dead.py --apply` cut 975 never-matching rules from 18 of our CSS files (CSS −13 % on every route).
+  - **PostHog:** init after `load` + 3 s + idle, and never on question / answer screens (`before_send` drops events there; recording paused). `App.js` reports route changes.
+  - **Early session copy:** `early-reads.js` + `lib/auth.js` copy the session for the first render when signed in (no header jump; CLS 0).
+  - **Route fallback:** `.route-wait` reserves the screen while a route's code loads (login footer jump gone).
+  - **Prefetch:** `lib/prefetch.js` prefetches only once the screen has its content; in the player, once the question shows.
+  - **Dependencies removed:** `axios`, `zod`, `@hookform/resolvers`, `cra-template`.
+- **TOOLS (TEST only, own disposable DB, never preview data):**
+  - `scripts/neetlive/p92_weight.py`: `--src`, `--build-dir`, `--only`, `--runs`; LCP element, CLS sources, third-party, images.
+  - `p92_walk.py`: a computed-style diff of every element, 25 screens × 3 widths × 2 themes.
+  - `p92_journey.py`: the full student journey, before vs after.
+  - `p92_budget.py --partial`; `p92_player_diag.py`.
+  - `backend/tests/weight_guard_iso92.py`, added to REGRESSION_SET.
+  - `capacity_iso91.py`: `--write` / `--pictures-from-preview` opt-in; reads no preview data by default.
+- **PREVIEW DATA:** the TEST student 9300009292 + 3 attempts and one stray attempt / profile left by old iteration tests were removed, with audit entries. G5–G8 seeds were re-run and match.
+- **Memory:** WEIGHT_P92.md, WEIGHT_BUDGET.json, WALK_P92.json, JOURNEY_P92.json, DECISIONS, PENDING_OWNER, CAPACITY_10M (platform rule wording), test_credentials, G11_GATE.
+
+## 2026-12-12 NeetLive Phase 91 (G11 I): capacity model + bottleneck ledger; Phase 92 measurement and budget guard
+- **MACHINE / TEST:**
+  - `tests/capacity_iso91.py`: 4 real workers over HTTP, the profiler counts DB ops, /proc gives CPU, `--compare` ±20 %. It is in REGRESSION_SET.
+  - `iso_harness_book170` accepts `ISO_TEST_DB_NAME` (`tejas_isolated_*` only) so the workers share one disposable DB.
+  - `scripts/neetlive/capacity_10m.py` does the 10M arithmetic.
+  - `scripts/neetlive/p92_weight.py` measures the production bundle through a same-origin proxy at 390 px, slow 4G and CPU 4×. `scripts/neetlive/p92_budget.py` is the budget guard.
+  - `scripts/early-reads.js` gains the `/series/all-india-neet` early read.
+- **Memory:** CAPACITY_10M.md, CAPACITY_91.json, WEIGHT_P92.md (+ before / after / final JSON), WEIGHT_BUDGET.json, G11_GATE.md, DECISIONS, PENDING_OWNER, test_credentials.
+
+## 2026-12-12 NeetLive Phase 89 (G10 II): sitemap, robots, titles, 404, old JEE paths, IndexNow live-only. G10 proof
+- **MACHINE:**
+  - `scripts/sitemap-split.js`: sitemap index past 50,000 URLs / 50 MB.
+  - prerender:
+    - robots.txt (Disallow /super-admin, /studio, /api/, with Allow for /api/media/guides/), sitemap from the split;
+    - `404.html`;
+    - redirect files from `src/seo/redirects.json` (NEET home site only);
+    - the IndexNow key file from `GET /api/public/indexnow-key`;
+    - Organization / WebSite `ld_name` + `slogan`, the Search Console slot (`site.google_site_verification`, meta only when set);
+    - TEST guides noindex and out of the sitemap;
+    - noindex shells for /exams, /exams/neet-ug, /profile, /home;
+    - the guard lets /neet-ug/pyq/{year}[/q{n}] through.
+  - `seo_indexnow.live()`: not preview + host = site_url host. `send()` checks the key file first. New door `/api/public/indexnow-key` (404 while unset).
+  - guides: `is_test` (sitemap and noindex).
+- **LOCAL:**
+  - `public/robots.txt` on https://neetlive.ai.
+  - `public/152a…txt` removed (the build writes the key file while INDEXNOW_KEY is set).
+  - pages.json `site.ld_name` "neetlive.ai", `site.slogan` "Crack NEET with Live Power".
+  - The owner's "Google ke liye" help on the NEET PYQ card.
+- **TEST:**
+  - `tests/seo_indexnow_iso89.py`: stub receiver, live / preview / emergent.host / no key / foreign host, key door, cron, split rule. Added to REGRESSION_SET.
+  - `scripts/neetlive/p89_site_check.py`: the built site on a production-like static host.
+  - `scripts/neetlive/p89_pyq_sample.py`: 10 TEST sample pages with the TEST scope On, then Off.
+- **Memory:** G10_GATE.md (Phases 87, 89, 90), G10_OWNER_SUMMARY.md (domain and Search Console steps), DECISIONS, PENDING_OWNER, test_credentials.
+
+## 2026-12-12 NeetLive Phase 87 (G10 I): NEET PYQ public pages + NEET Guides. Closed by root's iteration_15 (9/9)
+- **MACHINE:**
+  - `tejas/seo_pyq_neet.py`: year-only pages, the current-ledger key, holds, TEST scope, no-JS HTML, JSON-LD, sitemap, owner card API.
+  - `server.py` `Protections.PAGES` (page routes keep their own cache / robots headers).
+  - guides: .docx pictures to storage, tables, no-JS HTML with Article JSON-LD, "<EXAM> Guides" title.
+  - IndexNow refusal `refused: "preview never sends"`.
+  - `seo_students` counts the NEET addresses.
+- **LOCAL:** `NeetSeoPyq.js`, `NeetPyqPage.js`, `texSpans.js`; prerender NEET PYQ pages + hub section.
+- **TEST:** `seo_pyq_guides_iso87.py` (59), `p87_walk.py` (44 screens), `seed_preview_p87.py` (`--remove`).
+
 ## 2026-12-09 NeetLive Phase 3 (G0 part 3): isolated suite baseline II, engines. No app code changed
 - LOCAL test tooling: run_suites.py idle cap (no output for 180 s → kill; iter136-style hangs cost 3 min, not 15), dead-DB kinds for pure scripts; a6_index phase/engine columns; build_ledger judged not-run rows. (MACHINE candidate: the idle cap.)
 - LOCAL memory: suite_ledger.csv now 596 A6 rows + 18 legacy (A6: PASS 167, FAIL 63 = 32 stale/harness + 29 need content + 2 environment, SKIP 353, OBSOLETE 13; 0 proven defects); NEEDS_CONTENT.md (37 suites → NeetLive phase); FIX_LIST sandbox-bypass leads L1–L5 (Score 200 + Matched open owner PDFs with fitz in the API process; MACHINE: same code in JeeLive).

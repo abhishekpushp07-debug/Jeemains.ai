@@ -59,3 +59,22 @@ Go to **Super Admin → Score 650**. There are two series, "Series 1" and "Serie
 - The real Score 650 bank, in the format above (`PENDING_OWNER.md`).
 - The real High Chance PDFs for each subject, and your choice of which subject to open first.
 - Content for the other engines (chapter books, tags, competitions, book series, guides), as listed in `PENDING_OWNER.md`.
+
+## How to switch on Student Choice (plain words, 12 Dec 2026)
+**Update 12 Dec (your request "icon to dikhna hi chahiye"):** the Student Choice tile now always shows on Home. While everything is Off its line says "jaldi khulega", and tapping it shows "Student Choice abhi band hai". Everything below still decides what students can actually do.
+
+**Why it isn't open yet:**
+- **It's by design.** Every Student Choice switch starts **Off**. While they are Off, the tile shows "jaldi khulega" (it used to be hidden). Nothing is broken.
+- **Production has no published chapter-wise papers yet.** Student Choice builds its papers only from **published (Live) chapter-wise papers**, so it would have nothing to offer.
+
+**To switch it on:**
+1. Publish chapter-wise papers first: the real NEET chapter books, uploaded and split into chapter papers, then put Live.
+2. Sign in as owner and open **Super Admin → Student Choice**.
+3. Turn on what you want students to have. You can turn on one, two or all three:
+   - **"Sawaal khud chunna"**: the student picks the questions.
+   - **"Random mock"**: a random mock from the chosen chapters.
+   - **"Random sawaal (chune chapters se)"**: random questions from the chosen chapters.
+4. Press **Save**.
+5. Check on a phone. The Student Choice tile appears for students and offers only the chapters that have Live papers.
+
+**To switch it off again:** turn the same switches Off and Save. The tile hides again; students' saved papers are kept.

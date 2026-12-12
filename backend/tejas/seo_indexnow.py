@@ -21,7 +21,8 @@ ENDPOINT = 'https://api.indexnow.org/IndexNow'
 LOC = re.compile(r'<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]*)</lastmod>)?')
 CONTRACTS = {'seo_indexnow.cron_indexnow': ('cron_secret_dependency', 'batch', 'indexnow_new_addresses_once'),
              'seo_indexnow.indexnow_state': ('owner_only_indexnow_state', 'normal', 'read'),
-             'seo_indexnow.send_now': ('owner_only_indexnow_send', 'control', 'indexnow_new_addresses_once_audited')}
+             'seo_indexnow.send_now': ('owner_only_indexnow_send', 'control', 'indexnow_new_addresses_once_audited'),
+             'seo_indexnow.key_file': ('public_indexnow_key_only_when_set', 'normal', 'read')}
 flags = db.tejas_site_flags
 
 
@@ -31,12 +32,26 @@ def site():
     return (os.environ.get('INDEXNOW_SITE_URL', '').strip() or SITE.get('site_url') or '').rstrip('/')
 
 
+PREVIEW_HOSTS = ('.preview.emergentagent.com', '.preview.emergentcf.cloud', 'localhost', '127.0.0.1')
+
+
+def is_preview(*hosts):
+    """Phase 89: any preview / pod host among this server's own addresses (FRONTEND_URL, the request's host) = preview."""
+    own = [urlsplit(os.environ.get('FRONTEND_URL', '')).hostname or ''] + [h for h in hosts if h]
+    return any(h.split(':')[0].lower().endswith(PREVIEW_HOSTS) or h.split(':')[0].lower() in PREVIEW_HOSTS for h in own)
+
+
 def live(came_in_on=None):
-    """Fail closed: sends only when this server is that site — the host the request actually came in on (else FRONTEND_URL's host) must be it.
-    Before the domain serves, every request comes in on the deployment host, so nothing is sent."""
+    """Fail closed (Phase 89, root): sends only when (1) this is not the preview, (2) the address told about is the site's own site_url host
+    (neetlive.ai on NeetLive) and (3) the host the request actually came in on (else FRONTEND_URL's host) is that host.
+    Before the domain serves, every request comes in on the deployment host, so nothing is sent. The key is checked in send()."""
+    from .exam_site import SITE
+    home = (urlsplit(SITE.get('site_url') or '').hostname or '').lower()
     want = (urlsplit(site()).hostname or '').lower()
     host = (came_in_on or urlsplit(os.environ.get('FRONTEND_URL', '')).hostname or '').split(':')[0].lower()
-    return bool(want) and host in (want, 'www.' + want)
+    if is_preview(came_in_on) or not want or want != home:
+        return False
+    return host in (want, 'www.' + want)
 
 
 async def _note(status, **more):
@@ -54,6 +69,9 @@ async def send(by='cron', came_in_on=None):
     HOST = urlsplit(SITE).hostname
     try:
         async with httpx.AsyncClient(timeout=30, follow_redirects=False) as c:
+            k = await c.get(f'{SITE}/{KEY}.txt')   # Phase 89: the build writes the key file only while the key is set; no file = no send
+            if k.status_code != 200 or k.text.strip() != KEY:
+                return await _note(f'Key file nahi mila ({SITE}/{KEY}.txt). Agle deploy ke baad phir.', last_sent=0)
             r = await c.get(SITE + '/sitemap.xml')
             if r.status_code != 200:
                 return await _note(f'Sitemap nahi mila ({r.status_code}). Agli baar phir.', last_sent=0)
@@ -112,3 +130,14 @@ async def send_now(request: Request, u=Depends(owner)):
     r = await send('owner', request.url.hostname)
     await audit(u['id'], 'IndexNow send', 'indexnow', r['status'])
     return {'status': r['status'], 'last_sent': r.get('last_sent', 0), **({'refused': 'preview never sends', 'sent': False} if r.get('skipped') else {})}
+
+
+@router.get('/public/indexnow-key')
+async def key_file():
+    """Phase 89: the IndexNow key for the build (scripts/prerender.js writes build/<key>.txt, the file IndexNow reads at the site's root).
+    The key is public by design; 404 while INDEXNOW_KEY is unset, so no key file exists then."""
+    from fastapi.responses import JSONResponse
+    KEY = os.environ.get('INDEXNOW_KEY', '').strip()
+    if not re.fullmatch(r'[A-Za-z0-9-]{8,128}', KEY):
+        raise HTTPException(404, 'Not found')
+    return JSONResponse({'key': KEY, 'file': f'/{KEY}.txt'}, headers={'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex'})

@@ -21,7 +21,10 @@ function warm(path) {
 
 export function prefetchNext(pathname) {
   const next = pathname.startsWith('/attempts/') ? '/results/next' : '/attempts/next';
-  const later = () => (window.requestIdleCallback ? window.requestIdleCallback(() => warm(next), {timeout: 8000}) : setTimeout(() => warm(next), 3000));
+  const idle = () => (window.requestIdleCallback ? window.requestIdleCallback(() => warm(next), {timeout: 8000}) : setTimeout(() => warm(next), 3000));
+  // Phase 92: only once the screen has its own content (no loader showing; in the player, its question): the next screen's code never competes with this one's reads
+  const settled = () => !document.querySelector('.loading[role="status"]') && (!pathname.startsWith('/attempts/') || document.querySelector('[data-testid="player-question-stem"]'));
+  const later = () => (settled() ? idle() : setTimeout(later, 1000));
   if (document.readyState === 'complete') later();
   else window.addEventListener('load', later, {once: true});
 }

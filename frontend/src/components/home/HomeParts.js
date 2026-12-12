@@ -75,16 +75,18 @@ const BUILT=HOME_EXAM==='jee-main'?BUILT_JEE:[
  {slug:'neet-ug-2027',title:'NEET UG 2027',sub:'is saal ka paper',to:'/exams/neet-ug/neet-2027',Icon:CalendarClock,attempt:'neet-2027'},
  {...BUILT_JEE[3],choice:true},
 ];
-// NeetLive (Phase 75c): the Student Choice tile shows only while Choice has a way open (its bank answers; 404 = all closed).
+// NeetLive: the Student Choice tile is ALWAYS shown (owner 12 Dec, "icon to dikhna hi chahiye"; supersedes Phase 75c's hide-when-closed).
+// While every way is closed its line reads "jaldi khulega" and /choice shows the closed card. /choice/status answers 200 (no 404 on Home).
 function useChoiceOpen(on){
- const [open,setOpen]=useState(false);
- useEffect(()=>{if(!on)return undefined;const c=new AbortController();api('/choice/bank?'+new URLSearchParams({exam:HOME_EXAM}),{signal:c.signal}).then(d=>setOpen(!!(d&&(d.pick||d.random||d.misfire||d.shuffle)))).catch(()=>setOpen(false));return()=>c.abort();},[on]);
+ const [open,setOpen]=useState(null);
+ useEffect(()=>{if(!on)return undefined;const c=new AbortController();api('/choice/status?'+new URLSearchParams({exam:HOME_EXAM}),{signal:c.signal}).then(d=>setOpen(!!(d&&d.open))).catch(()=>{if(!c.signal.aborted)setOpen(false);});return()=>c.abort();},[on]);
  return open;
 }
 export function PracticeGrid(){
  const attemptLive=useAttemptLive(HOME_EXAM==='jee-main'?'jan-2027':'neet-2027');
- const choiceOpen=useChoiceOpen(BUILT.some(c=>c.choice));
- const built=BUILT.filter(c=>!c.choice||choiceOpen).map(c=>c.attempt?{...c,ribbon:!attemptLive}:c);
+ const {user}=useAuth();
+ const choiceOpen=useChoiceOpen(!!user&&BUILT.some(c=>c.choice));
+ const built=BUILT.filter(c=>!c.choice||user).map(c=>c.attempt?{...c,ribbon:!attemptLive}:c.choice&&choiceOpen===false?{...c,sub:'jaldi khulega'}:c);   // signed-out: as before (never shown)
  const custom=(useExamList()||[]).filter(e=>!e.builtin).map(e=>({slug:e.slug,title:e.name.toUpperCase(),sub:e.shown===false?'hidden · owner view':'tests',to:'/exams/'+e.slug,Icon:BookMarked}));
  return <div className="practice-grid" data-testid="exam-home-exam-card-grid">{[...built,...custom].map((c,i)=><PracticeCard key={c.slug} c={c} i={i}/>)}</div>;
 }

@@ -142,6 +142,35 @@ Full list (37 suites, content kind → NeetLive phase): memory/neetlive/NEEDS_CO
 ## Phase 87 (NEET PYQ pages + NEET Guides)
 - **Real NEET PYQ papers and their keys:** only TEST papers exist. Once the owner publishes real papers in section `neet-ug:pyq`, the "Google pages: NEET UG PYQ" card shows their ready count. The owner checks the 10-page sample, then turns "PYQ pages" (and later "Google pages") On, and the next deploy builds the pages.
 - **The owner's check of the sample pages** (plan pocket W).
-- **Words like "shift" in physics or chemistry** (for example "Doppler shift"): any question with a forbidden word is held with the reason "mana shabd" (REQ-460). The owner can decide whether to reword such questions or to ask root to narrow the word list for NEET.
 - **Real NeetLive guides:** none of JeeLive's are carried over. The owner uploads articles in Super Admin › Guides.
 - **IndexNow on the live site:** needs `INDEXNOW_KEY` (and the domain serving `neetlive.ai`); the preview never sends.
+
+## Phase 89 / 90 (G10 II)
+- **Owner: the domain.** Link neetlive.ai in Emergent Deploy → Domain, replace the registrar's parking A records 3.33.130.190 / 15.197.148.33 with the records Emergent shows, then set `FRONTEND_URL=https://neetlive.ai` and redeploy (steps in G10_OWNER_SUMMARY.md).
+- **Owner: Search Console.** Verify the `neetlive.ai` domain property by a DNS TXT record and submit `sitemap.xml`. The app's verification slot stays empty.
+- **Owner, after the domain serves:** check that https://neetlive.ai/<INDEXNOW_KEY>.txt shows the key (the build writes it while the key is set). Until then IndexNow sends nothing, by design.
+- **Owner:** check the 10 sample pages once the real papers are published (pending allowed).
+- **Platform (optional):**
+  - True HTTP 301 for the old JEE addresses, and HTTP 404 (with `404.html`) for unknown addresses, at the static host. Today the redirect files move visitors and the 404 shell is noindex.
+  - Cache headers for static pages: the host sends `no-cache, no-store` on every static reply. A cache rule for the hashed `/static/*` files would help speed.
+
+## Phase 91 / 92 (G11 I), CTO decisions 12 Dec 2026
+- **Static no-store: PLATFORM-PENDING.**
+  - Needs an Emergent platform rule: long-cache the hashed `/static/*` files (`Cache-Control: public, max-age=31536000, immutable`).
+  - Owner to raise with Emergent Support. We do not work around the host.
+  - The hashed file names stay as they are, ready for it.
+  - Public API replies already send `Cache-Control: public`; the edge rewrite is the same request.
+- **Third-party scripts: decided (DECISIONS.md, Phase 92).**
+  - The Emergent platform script is kept.
+  - PostHog is kept but loads after first paint, and never on question / answer screens.
+- **Infrastructure accounts (CDN, MongoDB cluster, Redis, workers): PARKED for Phase 96, owner-pending.** Not asked again before then.
+
+## How to switch on Student Choice (owner, plain words)
+- **Why it isn't open yet:** it is Off by design. All Student Choice switches default Off. Production also has no published chapter-wise papers yet.
+- **Owner change (12 Dec, "Icon to dikhna hi chahiye"):** the Student Choice tile now always shows on student Home (NeetLive only). While Choice is closed the tile says "jaldi khulega", and tapping it opens the calm "Student Choice abhi band hai" card. This replaces the old G7 rule that hid the tile.
+- **Steps:**
+  1. Publish chapter-wise papers first.
+  2. Open **Super Admin → Student Choice**.
+  3. Turn on **"Sawaal khud chunna"**, **"Random mock"** and / or **"Random sawaal"**.
+  4. Press **Save**.
+- Full steps are in G7_OWNER_SUMMARY.md.

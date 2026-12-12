@@ -275,6 +275,17 @@ def stem_links(set_id, item, exp):
 
 # ------------------------------------------------------------------ door A
 
+@router.get('/choice/status')
+async def status(exam: str = Query('', max_length=40), u=Depends(current)):
+    """Owner 12 Dec ("icon to dikhna hi chahiye"): is any way open, for the Home tile's calm hint. Always 200, no personal data;
+    the same rule as /choice/bank (whose 404 contract is unchanged). Any trouble reads as closed."""
+    try:
+        s = await settings_of(exam) if exam in EXAMS else None
+        return {'open': bool(s and (s['pick'] or s['random'] or s['misfire'] is True or s['shuffle'] is True))}
+    except Exception:  # noqa: BLE001
+        return {'open': False}
+
+
 @router.get('/choice/bank')
 async def bank(exam: str = Query('', max_length=40), u=Depends(current)):
     """Which ways are open. 404 = all closed. Never 5xx: any trouble here reads as closed, so the app's chapter list never fails.

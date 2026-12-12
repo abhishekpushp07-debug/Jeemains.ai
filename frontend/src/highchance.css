@@ -62,12 +62,6 @@ a.hc-box:hover { transform:translateY(-1px); color:var(--ink); }
 .hc-machine { display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:4px 0 14px; }
 .hc-machine .ch-muted { margin:0; }
 .hc-machine .hc-admin-uploads { align-self:stretch; }
-.hc-kind { display:flex; flex-wrap:wrap; gap:8px; }
-.hc-kind button { display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface-card); color:var(--ink); text-align:left; transition:background-color .15s,border-color .15s; }
-.hc-kind button b { font-size:13.5px; }
-.hc-kind button small { color:var(--text-muted); font-size:12px; }
-.hc-kind button[aria-pressed="true"] { border-color:var(--brand-line); background:var(--brand-soft); }
-.hc-kind button:disabled { opacity:.5; cursor:not-allowed; }
 .hc-machine label.ch-btn { cursor:pointer; }
 .hc-machine label.ch-btn.is-busy { opacity:.6; cursor:progress; }
 .hc-admin-actions a { display:inline-flex; align-items:center; min-height:34px; padding:0 10px; border-radius:10px; border:1px solid var(--line); color:var(--ink); font-size:12.5px; font-weight:700; text-decoration:none; transition:border-color .15s,background-color .15s; }

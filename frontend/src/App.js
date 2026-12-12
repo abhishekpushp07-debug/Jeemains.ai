@@ -209,6 +209,7 @@ function Shell() {
   useEffect(() => { captureSource(); }, []);
   useEffect(() => { trackPage(loc.pathname); }, [loc.pathname]);
   useEffect(() => { if (user && user.role === 'student') prefetchNext(loc.pathname); }, [user, loc.pathname]);
+  useEffect(() => { window.__nlAnalyticsRoute?.(); }, [loc.pathname]); // analytics: paused on question / answer screens (public/index.html)
   return (
     <>
       <a className="skip-link" href="#main" data-testid="skip-content">
@@ -217,7 +218,7 @@ function Shell() {
       <RouteHead />
       {!player && <Header />}
       <main id="main" style={!player?{minHeight:'calc(100svh - 72px)'}:undefined}>
-        <Suspense fallback={<Loading />}>
+        <Suspense fallback={<div className="route-wait"><Loading /></div>}>
           <AppFirstGate>
           <Routes>
             <Route path="/" element={<Landing />} />

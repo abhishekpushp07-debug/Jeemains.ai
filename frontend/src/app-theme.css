@@ -222,7 +222,6 @@
 .light :is(.exam-choice-card,.test-library-card,.exam-history-row,.auth-card,.set-card,.exam-library-row,.chart-card,.pyq-paper-card,.import-card) { border-color:var(--line); box-shadow:0 1px 2px rgb(17 10 12 / .04); }
 .light :is(.exam-choice-card,.test-library-card,.pyq-paper-card) { background:linear-gradient(180deg,#FFFFFF 0%,#F8F8FA 100%); border-radius:24px; }
 .light .exam-choice-card:hover,.light .pyq-paper-card:hover { background:linear-gradient(180deg,#FFFFFF 0%,#F8F8FA 100%); border-color:var(--brand-line); box-shadow:0 18px 36px -22px color-mix(in srgb,var(--hero-dark) 40%,transparent); }
-.light .student-pass { background:linear-gradient(160deg,var(--hero-dark),var(--hero-dark)); border-color:var(--hero-dark); }
 
 /* Home */
 .app-home,.app-page { max-width:1120px; padding-top:28px; }
@@ -284,32 +283,13 @@
 .landing-page-cards,.flagship-home .series-feature { margin-top:8px; }
 
 /* Rank and Mission */
-.app-page-head { animation:rise .5s cubic-bezier(.16,1,.3,1) both; }
-.app-kicker { display:inline-flex; align-items:center; gap:12px; font-size:12px; font-weight:800; letter-spacing:.3em; color:var(--text-muted-2); }
-.app-kicker:before { content:''; width:28px; height:2px; border-radius:2px; background:var(--blue); }
-.app-page-head h1 { margin-top:14px; font-size:clamp(34px,5vw,56px); font-weight:800; letter-spacing:-.04em; line-height:1.04; color:var(--ink); }
-.app-page-head p { margin-top:10px; font-size:16px; color:var(--text-muted); }
 .rank-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:30px; }
 @media (min-width:1024px) { .rank-tools { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-.rank-tool { --t1:var(--hero-dark); --t2:var(--hero-dark); position:relative; display:flex; align-items:center; gap:14px; min-width:0; min-height:98px; padding:16px 18px; overflow:hidden; border-radius:24px; color:#FFF; cursor:default; border:1px solid rgb(255 255 255 / .06); background:linear-gradient(100deg,var(--hero-dark) 0%,var(--t1) 52%,var(--t2) 100%); box-shadow:inset 0 1px rgb(255 255 255 / .09),0 16px 30px -20px var(--t2); animation:rise .5s cubic-bezier(.16,1,.3,1) both; }
-.rank-tool.tone-indigo { --t1:var(--blue); --t2:var(--blue); } .rank-tool.tone-teal { --t1:var(--blue); --t2:var(--blue); } .rank-tool.tone-amber { --t1:var(--ui-amber); --t2:var(--ui-amber); } .rank-tool.tone-violet { --t1:#2E1065; --t2:#7C3AED; }
-.rank-tool.tone-red { background:linear-gradient(100deg,var(--blue),var(--blue)); box-shadow:inset 0 1px rgb(255 255 255 / .2),0 18px 32px -18px color-mix(in srgb,var(--blue) 80%,transparent); }
 .rank-tool-icon { display:grid; place-items:center; flex-shrink:0; width:44px; height:44px; border-radius:50%; background:rgb(255 255 255 / .08); border:1px solid rgb(255 255 255 / .16); }
-.rank-tool strong { display:block; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
-.rank-tool small { display:block; margin-top:5px; font-size:13px; color:rgb(255 255 255 / .76); }
-.rank-tool b { position:absolute; top:11px; right:13px; padding:3px 8px; border-radius:999px; background:rgb(255 255 255 / .13); font-size:9px; letter-spacing:.18em; }
-.soon-card { margin-top:24px; padding:clamp(22px,3vw,34px); animation:rise .6s .1s cubic-bezier(.16,1,.3,1) both; }
-.soon-card h2 { margin-top:18px; font-size:clamp(22px,3vw,32px); font-weight:800; letter-spacing:-.025em; line-height:1.15; color:#FFF; }
-.soon-card p { margin-top:8px; font-size:15px; color:#D9CBD0; }
 .mission-card { display:flex; flex-direction:column; align-items:flex-start; }
 .mission-card .sf-cta { margin-top:22px; align-self:stretch; }
-.mission-icon { display:grid; place-items:center; width:64px; height:64px; margin-bottom:18px; border-radius:50%; background:rgb(255 255 255 / .07); border:1px solid rgb(255 255 255 / .14); }
 @media (max-width:560px) {
- .rank-tool { flex-direction:column; align-items:flex-start; gap:12px; min-height:128px; padding:14px; border-radius:20px; }
- .rank-tool strong { font-size:10.5px; letter-spacing:.11em; }
- .rank-tool small { font-size:12px; }
  .rank-tool-icon { width:36px; height:36px; }
- .rank-tool b { top:14px; right:12px; font-size:8px; }
 }
 
 /* My Tests */
@@ -334,7 +314,6 @@
 .chip:hover { border-color:var(--ink); }
 .chip:active { transform:scale(.96); }
 .chip.is-on { background:var(--blue); color:var(--on-brand); border-color:var(--blue); }
-.chip-divider { flex-shrink:0; align-self:stretch; width:1px; margin:9px 4px; background:var(--line); }
 .light .test-library-card { box-shadow:0 1px 2px rgb(17 10 12 / .04); transition:transform .2s,box-shadow .2s,border-color .2s; }
 .light .test-library-card:hover { transform:translateY(-2px); border-color:var(--brand-line); box-shadow:0 18px 34px -22px color-mix(in srgb,var(--hero-dark) 40%,transparent); }
 .library-empty { border-radius:var(--app-radius); border:1px solid var(--line); background:var(--surface-card); padding:56px 24px; }

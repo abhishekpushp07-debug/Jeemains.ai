@@ -135,14 +135,33 @@
                     }),
                     (e.__SV = 1));
             })(document, window.posthog || []);
-            posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs", {
-                api_host: "https://us.i.posthog.com",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
-            });
+            // Loads after first paint (window load + 3 s, then idle: never competes with the first screen's own code). Never on question / answer screens; events there are dropped.
+            (function () {
+                var P = /^\/(attempts|results|rapid-fire|preview|matched|studio|super-admin|saved-drafts)(\/|$)/;
+                var on = false, rec = true, was = false, armed = false;
+                function priv() { return P.test(location.pathname); }
+                function start() {
+                    if (on || priv()) return;
+                    on = true;
+                    posthog.init("phc_xAvL2Iq4tFmANRE7kzbKwaSqp1HJjN7x48s3vr0CMjs", {
+                        api_host: "https://us.i.posthog.com",
+                        person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
+                        session_recording: {
+                            recordCrossOriginIframes: true,
+                            capturePerformance: false,
+                        },
+                        before_send: function (e) { return priv() ? null : e; },
+                    });
+                }
+                window.__nlAnalyticsRoute = function () {
+                    if (!on) { if (armed) start(); return; }   // before the delayed start it waits; after it, a public screen starts it
+                    var p = priv();
+                    if (p && rec) { rec = false; was = !!(posthog.sessionRecordingStarted && posthog.sessionRecordingStarted()); if (was) posthog.stopSessionRecording(); }
+                    else if (!p && !rec) { rec = true; if (was) posthog.startSessionRecording(); }
+                };
+                function idle() { setTimeout(function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(function () { armed = true; start(); }, { timeout: 5000 }); }, 3000); }
+                if (document.readyState === "complete") idle(); else window.addEventListener("load", idle);
+            })();
         </script>
     </body>
 </html>

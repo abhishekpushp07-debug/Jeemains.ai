@@ -160,7 +160,7 @@ async def main():
     check('REQ-460: a question with a JEE word is held (reason words) and never published', (await anon.get(f'/api/pages{RP}/q14')).status_code == 404
           and any(h['reason'] == 'words' for h in v3['held']))
     check('Q-16: the scan over every built page finds 0', v3['scan']['hits'] == [] and v3['scan']['pages'] >= 9, v3['scan'])
-    check('the scan itself flags JEE, shift, a phone and an id', len(N.scan_pages([{'path': '/x', 'title': 'JEE', 'description': 'shift 9876543210',
+    check('the scan itself flags JEE, "Shift 1", a phone and an id', len(N.scan_pages([{'path': '/x', 'title': 'JEE', 'description': 'Shift 1 · call 9876543210',
           'inner': str(uuid.uuid4()), 'ld': []}])[0]['found']) == 4)
 
     # JRN-411 (TEST scope) and JRN-414 (Google)
@@ -202,6 +202,43 @@ async def main():
     httpx.AsyncClient.post = real_post
     check('JRN-418: IndexNow "Abhi bhejo" on preview is refused ("preview never sends") and nothing goes out', ix.get('refused') == 'preview never sends' and not sent, ix)
 
+    # Root's "shift" decision (Phase 87 resume): science "shift" is published; only the exam-structure uses are held (this page scan only)
+    sci = ['Sample Physics: the Doppler shift heard by a listener moving towards the source is?', 'Sample Physics: the phase shift between voltage and current is?',
+           'Sample Chemistry: the shift in equilibrium on adding more reactant is?', 'Sample Physics: the graph shifts upward when the mass doubles; why?',
+           'Sample Physics: a lens shift of 2 cm moves the image by how much?']
+    exam = ['Sample Physics: NEET 2023 Shift 1 asked this question on lenses.', 'Sample Physics: this question is from Shift-2 of the paper.',
+            'Sample Physics: from the shift-n paper set on optics.', 'Sample Physics: asked in the morning shift on optics.',
+            'Sample Physics: asked in the evening shift on optics.', 'Sample Physics: the January shift asked this on optics.',
+            'Sample Physics: the April 8 shift asked this on optics.']
+    extra = [dict(real['questions'][0], id=f'{real["id"]}-s{i}', number=str(20 + i), text=t, answer='A') for i, t in enumerate(sci + exam)]
+    await H.TDB.tejas_sets.update_one({'id': real['id']}, {'$push': {'questions': {'$each': extra}}, '$inc': {'revision': 1}})
+    await own.put('/api/admin/seo', json={'google_pages': False, 'pyq': True})
+    sc_codes = [(await anon.get(f'/api/pages{RP}/q{20 + i}')).status_code for i in range(len(sci))]
+    ex_codes = [(await anon.get(f'/api/pages{RP}/q{20 + len(sci) + i}')).status_code for i in range(len(exam))]
+    check('shift decision: science "shift" (Doppler, phase, equilibrium, the graph shifts, a 2 cm shift) is published (200)', sc_codes == [200] * len(sci), sc_codes)
+    check('shift decision: "Shift 1", "Shift-2", "shift-n", morning / evening shift, January shift, April 8 shift are held (404, reason words)',
+          ex_codes == [404] * len(exam) and sum(1 for h in unwrap(await own.get('/api/admin/seo/neet'))['held'] if h['reason'] == 'words' and int(h['n']) >= 20) == len(exam), ex_codes)
+    check('shift decision: the word scan stays 0 with the science pages public', unwrap(await own.get('/api/admin/seo/neet'))['scan']['hits'] == [])
+    check('shift decision (unit): bad_words both ways', not any(N.bad_words(t) for t in sci + ['red shift', 'blue-shift', 'phase shift 2 rad'])
+          and all(N.bad_words(t) for t in exam + ['Shift II', 'January 27, 2024 shift']))
+    await own.put('/api/admin/seo', json={'google_pages': False, 'pyq': False})
+
+    # Pocket T: "Search se students" counts NeetLive's year-only pages
+    t0 = time.time()
+    rows = [('www.google.com', f'{TP}/q7'), ('www.google.co.in', f'{TP}/q1'), ('www.bing.com', TP), ('www.google.com', '/neet-ug/pyq'),
+            ('www.google.com', '/guides/test-p87-neet-mock-plan'), ('t.co', f'{TP}/q3')]
+    await H.TDB.tejas_phone_profiles.insert_many([{'id': f'p87-ss-{i}', 'name': f'Student {i}', 'phone': f'+9190000870{i:02d}', 'created_at': t0, 'signup_source': {'referrer': r, 'landing': l}}
+                                                  for i, (r, l) in enumerate(rows)])
+    from tejas import ceo
+    ceo._cache.clear() if hasattr(ceo, '_cache') else None
+    ss = unwrap(await own.get('/api/admin/seo/search-students?days=7'))
+    lands = {x['name']: x['count'] for x in ss['landings']}
+    check('pocket T: "Search se students" counts NEET PYQ question / paper / list landings (2 / 1 / 1, a guide 1; t.co not search)',
+          ss['from_search'] == 5 and lands.get('PYQ question') == 2 and lands.get('PYQ paper') == 1 and lands.get('PYQ list') == 1 and lands.get('Guide') == 1, (ss['from_search'], lands))
+    from tejas.seo_students import kind
+    check('pocket T: JeeLive\'s JEE paths still count the same way', kind('/jee-main/pyq/2024-jan-27-shift-1/q3') == 'PYQ question' and kind('/jee-main/pyq/2024-jan-27-shift-1') == 'PYQ paper'
+          and kind('/neet-ug/pyq/2024/q3/') == 'PYQ question' and kind('/neet-ug/pyq/2024x') == 'Other pages')
+
     # Guides: JRN-415 – 417
     docx = FX.make_docx()
     d = await own.post('/api/admin/guides/docx', files={'file': ('p87.docx', docx, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')})
@@ -241,7 +278,7 @@ async def main():
     hindi = await own.post('/api/admin/guides', json={'text': 'slug: iso87-hindi\n# NEET तैयारी: हिंदी लेख\nयह पूरा लेख हिंदी में है और Unicode में सही दिखना चाहिए।', 'publish': True})
     check('Hindi Unicode article saved and shown as written', hindi.status_code == 200 and 'यह पूरा लेख हिंदी में है' in (await anon.get('/api/pages/guides/iso87-hindi')).text)
     sm = (await anon.get('/api/guides/sitemap.xml')).text
-    check('guides sitemap: published only', 'iso87-docx' in sm and 'iso87-pasted-draft' not in sm)
+    check('guides sitemap: published only, never a TEST-titled guide (Phase 89)', 'iso87-pasted-and-published' in sm and 'iso87-hindi' in sm and 'iso87-pasted-draft' not in sm and 'iso87-docx' not in sm, sm[:300])
     check('no JeeLive guide anywhere (none seeded, none carried over)', not any('jee' in x['slug'] for x in (await anon.get('/api/guides')).json().get('items', lst['items'])))
     check('no real model call (spend 0)', not H.AI_CALLS.get('ask') and not H.AI_CALLS.get('solve'), dict(H.AI_CALLS))
 

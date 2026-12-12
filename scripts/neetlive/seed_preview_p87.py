@@ -104,7 +104,10 @@ async def save_guide(text, publish):
 
 
 async def seed():
-    await db.tejas_sets.replace_one({'id': PID}, paper(), upsert=True)
+    await GD.guides.delete_many({'_id': {'$regex': '^test-p87-'}})   # back to the seeded three (a tester's upload goes)
+    await db.tejas_sets.replace_one({'id': PID}, paper(), upsert=True)   # key version 1 again
+    await db.tejas_set_versions.delete_many({'set_id': PID})
+    await db.tejas_seo_holds.delete_many({'_id': {'$regex': f'^{PID}:'}})
     await db.tejas_seo_holds.update_one({'_id': f'{PID}:{PID}-q8'}, {'$set': {'by': 'TEST-p87', 'at': time.time()}}, upsert=True)
     data = make_docx()
     found = {}
@@ -125,7 +128,8 @@ async def remove():
     await db.tejas_sets.delete_one({'id': PID})
     await db.tejas_set_versions.delete_many({'set_id': PID})
     await db.tejas_seo_holds.delete_many({'_id': {'$regex': f'^{PID}:'}})
-    await GD.guides.delete_many({'_id': {'$in': SLUGS + ['test-p87-upload-md', 'test-p87-pasted', 'test-p87-pasted-draft']}})
+    await GD.guides.delete_many({'_id': {'$regex': '^test-p87-'}})   # every TEST guide, also one a tester uploaded under its own slug
+    await GD.guides.delete_many({'_id': {'$in': SLUGS + ['test-p87-upload-md', 'test-p87-pasted', 'test-p87-pasted-draft', 'test-p87-neet-ug-biology-revision-table']}})
     await db.tejas_site_flags.update_one({'_id': 'seo_test'}, {'$set': {'pyq': False, 'google_pages': False, 'by': 'TEST-p87-remove'}}, upsert=True)
     print('removed: paper, holds, TEST guides; TEST scope Off (guide pictures stay in storage by hash, unaddressed once their guides are gone)')
 

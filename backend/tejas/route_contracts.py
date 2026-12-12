@@ -285,6 +285,7 @@ SPEC = {
     'contacts.save_contacts': ('own_student_picked_contacts_consented', 'normal', 'upsert_by_phone'),
     'contacts.remove_contact': ('own_student_picked_contacts', 'normal', 'idempotent_delete'),
     'choice.bank': ('any_session_switches_only_no_personal_data', 'normal', 'read'),
+    'choice.status': ('any_session_switches_only_no_personal_data', 'normal', 'read'),
     'choice.chapter_questions': ('any_session_live_chapter_questions_no_options_keys_or_solutions', 'normal', 'read'),
     'choice.choice_picture': ('public_signed_expiring_question_piece_no_options_keys_or_solutions', 'batch', 'read_immutable_cdn_cacheable'),
     'choice.make_paper': ('own_student_paper_daily_quota', 'normal', 'idempotent_by_request_key'),
@@ -378,6 +379,7 @@ def install_contracts(app):
     from .seo_pyq import CONTRACTS as SEO_PYQ, MODELS as SEO_PYQ_MODELS
     from .seo_pyq_neet import CONTRACTS as SEO_NEET, MODELS as SEO_NEET_MODELS
     from .seo_indexnow import CONTRACTS as INDEXNOW
+    from .student_pack import CONTRACTS as STUDENT_PACK
     from .seo_students import CONTRACTS as SEO_STUDENTS
     from .rapid_fire_link import CONTRACTS as RAPID_FIRE, MODELS as RAPID_FIRE_MODELS
     from .request_contracts import CronEnvelope
@@ -389,6 +391,7 @@ def install_contracts(app):
     SPEC.update(SEO_PYQ)
     MODELS.update(SEO_PYQ_MODELS)
     SPEC.update(SEO_NEET)
+    SPEC.update(STUDENT_PACK)
     MODELS.update(SEO_NEET_MODELS)
     SPEC.update(GUIDES)
     MODELS.update(GUIDE_MODELS)

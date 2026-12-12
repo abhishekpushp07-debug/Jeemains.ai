@@ -43,7 +43,7 @@ def build_half():
     check('sitemap.xml: every <loc> on https://neetlive.ai', locs and all(u.startswith(SITE_URL + '/') for u in locs), [u for u in locs if not u.startswith(SITE_URL)][:3])
     robots = (b / 'robots.txt').read_text()
     sm = re.findall(r'^Sitemap: (\S+)$', robots, re.M)
-    check('robots.txt Sitemap lines on https://neetlive.ai', sm == [SITE_URL + '/sitemap.xml', SITE_URL + '/api/guides/sitemap.xml'], sm)
+    check('robots.txt Sitemap line on https://neetlive.ai (Phase 89: the guides are inside sitemap.xml)', sm == [SITE_URL + '/sitemap.xml'], sm)
     js = ''.join(Path(p).read_text() for p in glob.glob(str(b / 'static/js/*.js')))
     check('the API base in the bundle is still REACT_APP_BACKEND_URL (API never routed through site_url)', API_BASE in js, API_BASE)
     src = (FE / 'src/lib/api.js').read_text()
@@ -58,7 +58,8 @@ async def server_half():
     from tejas import test_pass
     check('the test-pass message names neetlive.ai (its Hinglish text unchanged: {site.host()})', test_pass.site.host() == 'neetlive.ai' and '{site.host()}/test-pass' in open(test_pass.__file__).read(), test_pass.site.host())
     check('app-link fallback is https://neetlive.ai', app_connect.SITE == SITE_URL, app_connect.SITE)
-    await H.TDB.tejas_guides.insert_one({'id': 'g54', 'slug': 'test-neet-guide-54', 'title': 'TEST guide', 'status': 'published', 'deleted_at': None,
+    await H.TDB.tejas_guides.insert_one({'id': 'g54', 'slug': 'neet-guide-54', 'title': 'A NEET guide (Phase 54 check)',   # Phase 89: a TEST-named guide is never in a sitemap
+                                          'status': 'published', 'deleted_at': None,
                                          'published_at': time.time(), 'updated_at': time.time()})
     from tejas import guides
     guides._cache.clear()
@@ -79,7 +80,13 @@ async def server_half():
     check('IndexNow site is site_url (INDEXNOW_SITE_URL unset)', seo_indexnow.site() == SITE_URL if not os.environ.get('INDEXNOW_SITE_URL') else True, seo_indexnow.site())
     deploy = API_BASE.split('//')[1]
     check('IndexNow off for a request on the deployment host and with no request (FRONTEND_URL)', not seo_indexnow.live(deploy) and not seo_indexnow.live(), (seo_indexnow.live(deploy), seo_indexnow.live()))
-    check('IndexNow would act only for a request that came in on neetlive.ai / www', seo_indexnow.live('neetlive.ai') and seo_indexnow.live('www.neetlive.ai') and not seo_indexnow.live('neetlive.ai.evil.com'))
+    check('Phase 89: with FRONTEND_URL on the preview, IndexNow is off even for a request on neetlive.ai', not seo_indexnow.live('neetlive.ai') if 'preview' in os.environ.get('FRONTEND_URL', '') else True)
+    fe = os.environ.get('FRONTEND_URL')
+    os.environ['FRONTEND_URL'] = SITE_URL   # production as it will be once the domain serves
+    try:
+        check('IndexNow would act only for a request that came in on neetlive.ai / www', seo_indexnow.live('neetlive.ai') and seo_indexnow.live('www.neetlive.ai') and not seo_indexnow.live('neetlive.ai.evil.com'))
+    finally:
+        os.environ['FRONTEND_URL'] = fe if fe is not None else ''
     r = await seo_indexnow.send('test', deploy)
     check('send() from the deployment host is skipped, nothing sent', r.get('skipped') is True, r)
     pb = choice.picture_base()

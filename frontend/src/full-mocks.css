@@ -13,10 +13,6 @@
 .bonus-warning p { margin:0 0 10px; line-height:1.6; }
 .bonus-warning p:first-child { padding:10px 12px; border-radius:8px; background:var(--warning-soft); border:1px solid var(--warning-line); color:var(--warning); }
 
-.mock-book-panel { margin-top:var(--space-8, 2rem); }
-.mock-held-list h3, .mock-all-list summary { font-size:var(--text-base, 1rem); font-weight:600; margin:var(--space-4, 1rem) 0 var(--space-3, .75rem); cursor:pointer; }
-.mock-held-list ul, .mock-all-list ul { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
-.mock-all-list ul { grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); }
 .mock-status-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; transition:border-color .2s ease; }
 .mock-status-row:hover { border-color:var(--brand-text); }
 .mock-status-main { display:flex; flex-direction:column; min-width:0; }

@@ -134,6 +134,15 @@ webpackConfig.devServer = (devServerConfig) => {
     middlewares.unshift({name: 'gone-downloads', path: '/downloads', middleware: (req, res) => { res.statusCode = 404; res.end('Not found'); }});
     // NeetLive Phase 9: JeeLive's IndexNow key file moved to docs/jeelive_archive/; its address answers 404
     middlewares.unshift({name: 'gone-jeelive-indexnow-key', path: '/a32d1aaef965f4a45233cd0c11928cf1.txt', middleware: (req, res) => { res.statusCode = 404; res.end('Not found'); }});
+    // NeetLive Phase 89: the IndexNow key file as the build writes it: /<INDEXNOW_KEY>.txt only while the key is set (asked of the backend), else 404
+    middlewares.unshift({name: 'indexnow-key-file', middleware: (req, res, next) => {
+      const m = /^\/([A-Za-z0-9-]{8,128})\.txt$/.exec(req.path || '');
+      if (!m || m[1] === 'robots') return next();
+      fetch((process.env.REACT_APP_BACKEND_URL || '').replace(/\/+$/, '') + '/api/public/indexnow-key', {signal: AbortSignal.timeout(10000)})
+        .then(r => (r.ok ? r.json() : null)).then(j => { const k = j && (j.data || j).key;
+          if (k && k === m[1]) { res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.end(k); } else { res.statusCode = 404; res.end('Not found'); } })
+        .catch(() => { res.statusCode = 404; res.end('Not found'); });
+    }});
     return middlewares;
   };
 

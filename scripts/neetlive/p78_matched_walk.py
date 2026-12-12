@@ -101,8 +101,9 @@ async def walk(br, w, h, tag, theme, slug, aid):
     try:
         await W.screen(pg, f'home {k}', '/', '[data-testid=exam-home-exam-card-grid]', f'home_{tag}_{theme}')
         await pg.wait_for_timeout(1500)
-        if await pg.locator('[data-testid=exam-home-exam-card-student-choice]').count():
-            W.flag(f'home {k}', 'the Student Choice tile shows while Choice is closed')
+        tile = pg.locator('[data-testid=exam-home-exam-card-student-choice]')   # owner 12 Dec: always shown; closed reads "jaldi khulega"
+        if not await tile.count() or 'jaldi khulega' not in (await tile.inner_text()):
+            W.flag(f'home {k}', 'the Student Choice tile is missing, or does not say "jaldi khulega" while Choice is closed')
     except Exception as e:   # noqa: BLE001
         W.flag(f'home {k}', 'did not open', repr(e)[:80])
     r = await pg.request.get(BASE + '/api/admin/matched/exams')

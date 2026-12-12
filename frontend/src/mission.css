@@ -120,21 +120,6 @@
 .ms-fine { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--text-muted); }
 
 /* Share gate */
-.ms-gate { min-height: calc(100vh - 64px); color: #FFF; background: radial-gradient(70% 50% at 50% 0%, color-mix(in srgb,var(--ui-amber) 14%,transparent), transparent 70%), linear-gradient(180deg, var(--m-blue) 0%, var(--m-blue-to) 45%, var(--m-night) 100%); }
-.ms-gate-inner { max-width: 440px; margin: 0 auto; padding: 16px 18px 120px; display: flex; flex-direction: column; gap: 18px; }
-.ms-gate-bar { display: flex; align-items: center; justify-content: space-between; }
-.ms-back { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--m-glass); color: #FFF; cursor: pointer; }
-.ms-back.ghost { background: none; }
-.ms-badge { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--m-gold); color: var(--m-blue-to); animation: ms-pop .5s cubic-bezier(.2,1.4,.4,1) both; }
-.ms-gate-head { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; animation: ms-rise .45s cubic-bezier(.2,.8,.2,1) both; }
-.ms-gate-head small { font-size: 10.5px; font-weight: 900; letter-spacing: .24em; color: var(--m-gold); }
-.ms-gate-head h1 { margin: 0; font-size: clamp(1.35rem, 5.5vw, 1.6rem); font-weight: 900; line-height: 1.25; color: #FFF; }
-.ms-countdown { position: relative; overflow: hidden; }
-.ms-countdown i { position: absolute; left: 0; bottom: 0; height: 2px; width: var(--p, 0%); background: var(--m-gold); transition: width .25s linear; }
-.ms-lock { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--m-line); background: var(--m-glass); color: var(--m-ink); font-size: 12.5px; font-weight: 700; }
-.ms-lock svg { color: var(--m-gold); }
-.ms-gate-action { display: flex; flex-direction: column; gap: 8px; animation: ms-rise .45s cubic-bezier(.2,.8,.2,1) .09s both; }
-.ms-gate .ms-card-wrap { width: 100%; box-shadow: 0 30px 60px -24px rgb(0 0 0 / .6); animation: ms-rise .5s cubic-bezier(.2,.8,.2,1) .18s both; }
 .ms-thanks-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border-radius: 18px; background: #0E7C45; color: #FFF; font-weight: 900; font-size: 17px; animation: ms-pop .3s ease both; }
 .ms-gate .spin, .ms-page .spin { animation: ms-spin 1s linear infinite; }
 @keyframes ms-spin { to { transform: rotate(360deg); } }

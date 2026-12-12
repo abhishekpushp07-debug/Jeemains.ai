@@ -1,0 +1,24 @@
+{
+  "iteration": 15,
+  "phase": "87",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "JRN-411 Q3 owner solution: the page shows the solution only when the owner switch 'Sirf mera hal dikhao' (/api/admin/one-solution) is On, as REQ-448 says. On the preview that switch is Off, so Q3 shows only 'Answer: (C)'. I did not turn the site-wide switch On. The test checks that the solution shows exactly when the switch is On. To see it visually, the owner turns that switch On."},
+    {"type": "note", "severity": "low", "detail": "Residue in TEST data: each key-correction run (Q1 B->D->B) adds 2 key versions. The TEST paper is now at key v7, and Q1 is restored to B. The TEST guide test-p87-neet-ug-biology-revision-table (from p87_upload.docx) is Published and shows on /guides. test-p87-upload-md is left as Draft. The TEST scope is back Off, and the real switches were never touched."},
+    {"type": "note", "severity": "low", "detail": "Run test_tscheck_p87_pyq_guides.py with -n0. Its tests change the shared TEST scope, so they clash under xdist. Shift scanning (science vs exam 'shift') is covered by seo_pyq_guides_iso87, which passed 59/59. A separate dark-mode browser check for in-app PYQ pages was not written; this relies on the existing dark-mode-navy-persists check."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-409..418 API (off state, owner card, pages under TEST scope, cache public max-age>=300 on localhost, holds, key correction, Google switch/sitemap, guides upload/publish, public guides HTML, IndexNow refusal)", "name": "e1_tests/test_tscheck_p87_pyq_guides.py", "lane": "backend", "status": "passed", "evidence": "9 passed (-n0). /api/pages/neet-ug/pyq/2024/q1 Off->404 noindex; TEST pyq On->200 'Answer: (B)', canonical neetlive.ai, Quiz JSON-LD, cache public max-age=300; Q2/5/8/11 404; hold Q6 -> 404, ready 7, release -> 8; key D shown immediately then restored to B; google_pages On -> sitemap lists q1 and no noindex; docx 2 pictures served from /api/media/guides, pdf 422; POST /api/admin/seo/indexnow -> refused 'preview never sends', sent false"},
+    {"criterion": "JRN-419 isolated proof", "name": "tests/seo_pyq_guides_iso87.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 59 PASS 59 FAIL 0"},
+    {"criterion": "JRN-419 e1_tests regression (excluding g8_fixture)", "name": "e1_tests/*", "lane": "backend", "status": "passed", "evidence": "56 passed"},
+    {"criterion": "JRN-409/410 owner card + Off state", "name": "p87-owner-pyq-card-off", "lane": "browser", "status": "passed", "evidence": "Card: '188 of 192 sawaal taiyaar', 'Shabd jaanch: 190 pages · 0 mana shabd', Google/PYQ Off, TEST 2024 8 of 12, Roke gaye sawaal (4), Namuna 10 pages; /neet-ug/pyq/2024/q1 signed out shows not-found"},
+    {"criterion": "JRN-411/417 in-app PYQ page (TEST scope) + public /guides at 340/390/1440", "name": "p87-pyq-page-on-and-guides", "lane": "browser", "status": "passed", "evidence": "q4 Hindi + Answer A shown, no JEE words; /guides h1 'NEET Guides', docx-hindi card visible, draft absent, no sideways scroll; scope reset Off"},
+    {"criterion": "JRN-415/416 guides upload + publish (UI)", "name": "p87-guides-upload-publish", "lane": "browser", "status": "passed", "evidence": "Log: md 'Draft', docx 'Published · 2 tasveer', pdf 'Sirf .md, .txt ya .docx file chalegi.'; publish-now On -> md Published, counts 3/2 -> 4/1; unpublished back"},
+    {"criterion": "JRN-419 regression", "name": "g9-preview-rank-rapid-off", "lane": "browser", "status": "passed", "evidence": "reran persisted: passed"},
+    {"criterion": "JRN-419 regression", "name": "owner-matched-tabs-neet", "lane": "browser", "status": "passed", "evidence": "reran persisted: passed, no bad words, sw 0"},
+    {"criterion": "JRN-419 regression", "name": "g8-earlier-gates-hold", "lane": "browser", "status": "passed", "evidence": "reran persisted: passed"}
+  ]
+}

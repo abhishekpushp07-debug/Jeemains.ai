@@ -15,6 +15,8 @@ load_dotenv(BACKEND / '.env')
 os.environ.pop('SUPABASE_URL', None)  # tests stay offline: every file goes to the in-memory store below
 REAL_DB = os.environ['DB_NAME']
 TEST_DB = 'tejas_isolated_book170_' + secrets.token_hex(4)
+if os.environ.get('ISO_TEST_DB_NAME', '').startswith('tejas_isolated_'):   # Phase 91: the capacity workers share their parent's disposable DB
+    TEST_DB = os.environ['ISO_TEST_DB_NAME']
 assert TEST_DB != REAL_DB
 
 from tejas.exam_site import SITE as _SITE, JEELIVE as _JEELIVE  # noqa: E402

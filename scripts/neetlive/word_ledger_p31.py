@@ -24,6 +24,7 @@ JEE_ONLY = {
     'seo/pyqTry.js': 'try-a-question of the JeeLive public PYQ pages (not routed on NeetLive)',
     'features/JeeRank.js': 'JeeLive rank tools (JoSAA / CSAB / BITSAT / COMEDK data): Rank shows NeetRank on NeetLive',
     'features/ShiftPapers.js': 'JEE shift papers: jee-main only',
+    'seo/redirects.json': 'Phase 89: the old JeeLive addresses (keys) mapped to their NEET pages for the build redirect files; never shown to a student',
 }
 EXPLAIN = [   # (file end, text in line, reason): kept on purpose
     ('lib/exams.js', "slug:'jee-main'", 'MACHINE built-in exam record (JeeLive); NeetLive seeds only neet-ug (site.json builtin), so never listed'),

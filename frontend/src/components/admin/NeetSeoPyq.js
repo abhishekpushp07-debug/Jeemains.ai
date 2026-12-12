@@ -45,6 +45,18 @@ function Sample({d}){
    <a href={s.path} target="_blank" rel="noreferrer">{s.path}</a> · {s.subject} · key <b>{s.key.join(' / ')}</b>{s.test?' · TEST':''} · <a href={HTML+s.path} target="_blank" rel="noreferrer" data-testid={`seo-neet-sample-html-${s.n}`}>bina JS</a></li>)}</ol></div>;
 }
 
+// Phase 89 (pocket V): what Google and Bing read, in plain words; the two owner steps that are still open
+function SeoHelp(){
+ return <details className="seo-neet-help" data-testid="seo-neet-help"><summary>Google ke liye: sitemap, robots, Search Console</summary>
+  <ul className="admin-note">
+   <li><b>Sitemap</b>: https://neetlive.ai/sitemap.xml. Har publish (deploy) par banta hai: sirf public pages; Off pages, TEST pages, Super Admin aur /api kabhi nahi.</li>
+   <li><b>robots.txt</b>: public pages khule; /super-admin, /studio aur /api/ band (guide ki tasveerein khuli).</li>
+   <li><b>IndexNow (Bing)</b>: sirf live site, INDEXNOW_KEY set ho aur address neetlive.ai ho; har ghante naye pages. Preview kabhi nahi bhejta.</li>
+   <li><b>Search Console</b>: abhi khaali (aapka kaam). G10 owner summary mein steps hain.</li>
+   <li><b>Domain</b>: neetlive.ai ko Emergent Deploy › Domain mein jodna (aapka kaam). Tab tak Google ko kuch nahi dikhta.</li>
+  </ul></details>;
+}
+
 export function NeetSeoPyq(){
  const [d,setD]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const load=()=>api('/admin/seo/neet',{cache:'no-store'}).then(r=>{setD(r);setError('');}).catch(e=>setError(e.message));
@@ -73,5 +85,6 @@ export function NeetSeoPyq(){
     <Toggle label="TEST: Google pages" on={d.test_scope.google_pages} busy={busy} onChange={v=>flipTest('google_pages',v)} testId="seo-neet-test-google-toggle"/>
    </div></details>
   <SeoIndexNow/>
+  <SeoHelp/>
  </section>;
 }

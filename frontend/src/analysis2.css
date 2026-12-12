@@ -204,9 +204,6 @@
 .a2-change { display:grid; grid-template-columns:170px 1fr; gap:12px; align-items:center; padding:10px 12px; border-left:3px solid var(--tone); border-radius:10px; background:var(--a-alt); }
 .a2-change > span { display:flex; justify-content:space-between; gap:8px; font-size:13px; font-weight:700; }
 .a2-change b { font-family:var(--font-mono,'Roboto Mono',monospace); color:var(--tone); }
-.a2-jblock { margin-top:18px; }
-.a2-jblock h4 { display:flex; gap:10px; align-items:baseline; font:700 13px var(--font-mono,'Roboto Mono',monospace); margin-bottom:8px; }
-.a2-jblock h4 small { font-family:inherit; font-weight:500; color:var(--text-muted); }
 .a2-journey { display:flex; flex-wrap:wrap; gap:7px; }
 .a2-visit { display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:4px 10px; border-radius:10px; border:1.5px solid var(--tone,var(--line)); background:var(--a-alt); color:var(--ink); font-size:12.5px; cursor:pointer; transition:transform .15s ease; }
 .a2-visit:hover { transform:translateY(-2px); }
@@ -266,8 +263,6 @@
 .a2-drill-row b { font-family:var(--font-mono,'Roboto Mono',monospace); min-width:38px; }
 
 /* Legacy + solutions line */
-.a2-legacy { margin-top:8px; border:1px dashed var(--line); border-radius:14px; padding:4px 16px; }
-.a2-legacy > summary { cursor:pointer; padding:12px 0; font-size:13px; font-weight:700; color:var(--text-muted); }
 .a2-solution-line { display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; padding:10px 12px; margin-bottom:14px; border:1px solid var(--line); border-radius:12px; background:var(--surface-alt); font-size:12.5px; color:var(--text-muted); }
 .a2-solution-line span:not(.a2-tag):not([data-ve-dynamic])::before { content:'·'; margin-right:8px; opacity:.6; }
 .a2-solution-line b { color:var(--ink); font-family:var(--font-mono,'Roboto Mono',monospace); }

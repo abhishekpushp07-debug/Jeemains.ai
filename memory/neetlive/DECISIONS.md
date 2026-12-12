@@ -222,3 +222,98 @@ The home series' days live in the DB (`tejas_series_schedule`), seeded once from
   - **Headers:** the `/api/pages/*` and `/api/public/neet-ug/pyq*` replies keep their own `Cache-Control` / `X-Robots-Tag` (server.py `Protections.PAGES`). Everything else keeps private, no-store / noindex.
   - **Guides:** a .docx keeps its pictures (Emergent storage `neetlive/guides/pics/<sha>.<ext>`, served at `/api/media/guides/<sha>.<ext>`, immutable; Mongo holds only path / type / size), its tables (`|` rows → table blocks) and Hindi. `/api/pages/guides[/slug]` serves the no-JS HTML with Article JSON-LD. The title comes from the profile: "NEET Guides" on NeetLive, "JEE Guides" on JeeLive.
   - **IndexNow:** the owner's "Abhi bhejo" on preview answers `refused: "preview never sends"` (nothing sent; the existing `live()` check), and the card shows it.
+
+## Phase 87 resume (12 Dec 2026): "shift", pocket T, pocket Q
+- **Root's decision on "shift":**
+  - The public PYQ-page word scan (`tejas/seo_pyq_neet.py` `bad_words` / `scan_pages`, used by its gate) no longer holds a question for "shift" in its science sense: Doppler shift, phase shift, red / blue shift, a shift in equilibrium, the graph shifts, a lens shift of 2 cm.
+  - It holds only the exam-structure uses (`EXAM_SHIFT`):
+    - "Shift 1" … "Shift 9", "Shift I / II / III / IV", "shift-n", each not followed by a unit, so "a shift 2 cm" is allowed;
+    - "morning / evening / afternoon shift";
+    - "<month> [day] [year] shift" (for example "January shift", "April 8 shift").
+  - JEE / IIT / JoSAA / BITSAT / Maths / Mathematics, phones and ids are still held as before.
+  - Only this scan changed. The student UI word rules, JeeLive's `seo_pyq.py` and every other walk or word check are unchanged.
+  - Tests in `tests/seo_pyq_guides_iso87.py` cover both directions: 5 science pages published, and 7 exam-structure ones held with the reason "words".
+- **Pocket T ("Search se students"):** `tejas/seo_students.py` KINDS also counts NeetLive's year-only addresses: `/neet-ug/pyq/{year}/q{n}` = PYQ question, `/neet-ug/pyq/{year}` = PYQ paper, `/neet-ug/pyq` = PYQ list. JeeLive's `/jee-main/pyq/…` patterns are unchanged. The card itself is unchanged (counts only, from `signup_source`).
+- **Pocket Q (dark):** the app's copy of the PYQ pages and guides (`/neet-ug/pyq/…`, `/guides/…`) follows the app's theme, light and dark. The walk `p87_walk.py` checked 340 / 390 / 1440 × light + dark with 0 problems, and a dark screen was read for contrast. The no-JS HTML (`/api/pages/…`) and the prerendered build pages are light only, as JeeLive's SEO pages are.
+
+## Phase 89 (G10 II): sitemap, robots, titles, 404, old paths, IndexNow (12 Dec 2026)
+- **How public pages are served:**
+  - Measured on production: the static host serves every built file under its clean address (`/neet-ug/pyq` → `neet-ug/pyq.html`).
+  - Any unknown address gets `index.html` with HTTP 200, and every static reply carries `no-cache, no-store`.
+  - Only `/api/*` reaches the backend. So crawlers get every public page from the static host, and no `/api/pages` door is needed.
+- **robots.txt:** `public/robots.txt` and the build's copy both carry:
+  - `Allow: /`
+  - `Disallow: /super-admin`, `/studio`, `/api/`
+  - `Allow: /api/media/guides/` (guide pictures)
+  - `Sitemap: https://neetlive.ai/sitemap.xml`
+  - The guides are in sitemap.xml, so the old `/api/guides/sitemap.xml` line is gone.
+- **Sitemap:**
+  - `scripts/sitemap-split.js` keeps one `<urlset>` up to 50,000 URLs / 50 MB, and beyond that writes a `<sitemapindex>` over `sitemap-N.xml`.
+  - Only indexable pages are listed. TEST guides (slug `test-…` or heading "TEST…") are noindex and never in any sitemap, the backend `/api/guides/sitemap.xml` included.
+- **Home JSON-LD:** Organization + WebSite with name "neetlive.ai" and the slogan "Crack NEET with Live Power". These come from `pages.json` `site.ld_name` / `site.slogan`; a site without them (JeeLive) keeps its name.
+- **Search Console slot:** `site.google_site_verification` is empty, and the meta tag appears only when it is set. The owner is advised to verify by DNS TXT instead (no app change).
+- **404:**
+  - `build/404.html` is the NeetLive 404 page (noindex), for a host that uses it.
+  - Today the host answers unknown addresses 200 with the app shell. The guard script marks them noindex and the app shows "This page isn’t here".
+  - A true HTTP 404 needs a platform rule (PENDING_OWNER).
+- **Old JEE addresses (NeetLive only):**
+  - `src/seo/redirects.json` covers 15 addresses, including /exams/jee-main, /series/all-india-jee, /score-200 → /score-650, /jee-main/* and /bitsat/*.
+  - The build writes each as a redirect file: `meta refresh 0` + canonical on the NEET page + noindex + `location.replace`.
+  - The app's own redirects (App.js) are unchanged. A true HTTP 301 needs a platform rule (PENDING_OWNER).
+- **Sign-in-only screens:** `/exams` and `/exams/neet-ug` (the catalogue sends signed-out visitors to the login), `/profile` and `/home` get the noindex shell, like /login.
+- **IndexNow:**
+  - It sends only when every condition holds:
+    - this is not the preview (FRONTEND_URL or the request host on `*.preview.emergentagent.com` / localhost);
+    - INDEXNOW_KEY is set;
+    - the site told about is the site's own `site_url` host, neetlive.ai;
+    - the request came in on that host.
+  - Before posting it also checks that `https://neetlive.ai/<key>.txt` answers the key.
+  - **Key file:** the static `public/152a…txt` is removed. The build asks `GET /api/public/indexnow-key` (404 while the key is unset) and writes `build/<key>.txt` only then.
+  - Proven in `tests/seo_indexnow_iso89.py` with a stub receiver.
+
+## Phase 91 / 92 (G11 I): capacity model, bottleneck ledger, page weight (12 Dec 2026)
+- **How capacity is measured:**
+  - The real app runs over real HTTP as **4 uvicorn worker processes** (`CAP_WORKERS`) bound to one shared disposable NEET DB, round-robin.
+  - The test harness accepts `ISO_TEST_DB_NAME` (only `tejas_isolated_*`), so the workers share the parent's DB.
+  - DB reads / writes come from MongoDB's profiler on the TEST DB (a 1 GB capped `system.profile`, counted by time window); CPU and memory come from /proc.
+  - Pictures are read-only from the preview's TEST p35 paper.
+  - `capacity_iso91.py --compare` re-checks within ±20 % (JRN-430).
+- **Labels:** every number in CAPACITY_10M.md is labelled measured or estimate. **10M is a design target, not achieved.** The arithmetic is re-runnable (`scripts/neetlive/capacity_10m.py`).
+- **Page weight is measured on the production bundle,** not the dev server: a same-origin proxy and Chromium's CDP throttling (390 px, slow 4G, CPU 4×).
+  - There is a budget guard per route (`p92_budget.py` + `WEIGHT_BUDGET.json`).
+- **Platform, not fought:** static `no-cache, no-store`, and the Emergent template's third-party scripts (emergent-main.js, PostHog) are platform / owner-pending.
+- **Service worker: considered and deferred** (stale-player risk in a live exam).
+- **Results charts:** making them load on demand was tried, measured with no gain (the analysis is the default view), and reverted. It moves to Phase 95's slim result (ADR-4).
+- **Early read for the NEET series page:** `scripts/early-reads.js` gains `^/series/all-india-neet$`. It is timing only, and JeeLive's row is unchanged.
+
+## Phase 92: CTO decisions on third-party scripts and measurement tools (12 Dec 2026)
+- **Emergent platform script:** kept as it is (`emergent-main.js`, deferred; the platform needs it).
+- **PostHog: kept, same project, same config, same events, but it never blocks first paint.**
+  - The template's inline stub stays in `public/index.html`. `posthog.init` (which inserts `array.js`) now runs only after `window` load + `requestIdleCallback` (5 s timeout).
+  - **Never on question / answer screens:** `/attempts`, `/results`, `/rapid-fire`, `/preview`, `/matched`, `/studio`, `/super-admin`, `/saved-drafts`.
+    - Landing there, it is not loaded at all.
+    - Arriving there inside the app, `before_send` drops every event (so no question / answer content is sent), and session recording is stopped if it was running.
+    - Leaving, recording resumes only if it had been running.
+  - `App.js` tells the page on every route change (`window.__nlAnalyticsRoute`). The app sends no PostHog events of its own.
+- **Tools never touch preview fixtures:**
+  - `p92_weight.py` and `p92_walk.py` run their own app worker on their own disposable DB with their own TEST mock (dropped at the end).
+  - `capacity_iso91.py` reads nothing from the preview by default (`--pictures-from-preview` is opt-in and read-only).
+  - The earlier preview side effects were removed with audit entries `test_data.remove` (actor `system:phase92-cleanup`); backups are in `/root/p2/p92_cleanup_backup*.json`.
+- **CSS purge (pocket "global CSS"):** `scripts/neetlive/p92_css_dead.py` cuts only rules that can never match.
+  - A rule counts as dead when every selector has a class that no source, server HTML or built library code can produce.
+  - The exact bytes are cut; nothing else is rewritten. Library CSS and `components/ui` are never touched.
+  - Proof: the computed-style walk `p92_walk.py`, every element of every screen identical before vs after.
+- **Unused dependencies removed:** `axios`, `zod`, `@hookform/resolvers`, `cra-template` (never imported anywhere). `react-scripts` stays (craco runs it).
+
+## Owner change, 12 Dec 2026: the Student Choice tile is always shown ("Icon to dikhna hi chahiye")
+- **Supersedes:** the G7 / Phase 75c decision "the Student Choice tile is hidden while Choice is closed". NeetLive only; JeeLive already always showed it and is unchanged.
+- **The tile:** the Home Practice grid's STUDENT CHOICE tile always renders for signed-in students: same look, same position, same testid.
+  - Closed (pick / random / shuffle / misfire all Off): its line reads "jaldi khulega". It is calm, with no red or error look.
+  - Tapping it opens `/choice`, which shows the existing closed card ("Student Choice abhi band hai").
+  - Open, and misfire-only: unchanged.
+- **The data:** the tile now reads the new tiny `GET /api/choice/status` → `{open}`.
+  - It always answers 200, with no personal data, using the same rule as the bank.
+  - Home no longer logs the bank's 404 in the console.
+  - `/api/choice/bank`'s 404 contract is unchanged (the app uses it).
+- **ChoiceCard (the second Home card):** unchanged.
+- The new line is recorded in COPY_LEDGER.csv.

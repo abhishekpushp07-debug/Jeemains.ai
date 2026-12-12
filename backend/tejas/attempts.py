@@ -241,16 +241,42 @@ async def preflight_checks(id, data, u):
 
 async def with_solution(a, u, view):
     """The attempt view with its Solution block and end time, as GET /attempts/{id} gives them (a paper opens with its button, owner 5 Dec)."""
+    _STARTED.set(a)   # Phase 93: the start's own attempt, so its pack needs no second read
     from .solution_live import attach
     view["solution"], view["deadline"] = await attach(a, u)
     return view
 
 
+_STARTED = __import__('contextvars').ContextVar('started_attempt')
+
+
 @router.post("/sets/{id}/start")
-async def start(id: str, data: Start, u=Depends(current)):
-    existing = await attempts.find_one(   # user_id inside each branch: each uses its own index instead of reading all of this student's attempts
-        {"$or": [{"user_id": u["id"], "start_key": data.start_key}, {"user_id": u["id"], "start_request_keys": data.start_key}]}, {"_id": 0, "command_receipts": 0, "response_schema": 0}
-    )
+async def start(id: str, data: Start, request: Request, u=Depends(current)):
+    from .student_pack import by_reference, wanted, start_allowed
+    wait = start_allowed(u['id'])
+    if wait:   # Phase 93 N: a calm answer, never an error page; the same start key later still opens the same attempt
+        raise HTTPException(429, 'Thoda ruko, paper khul raha hai. Ek minute baad phir se Start dabao.', headers={'Retry-After': str(wait)})
+    view = await _start(id, data, u)
+    if wanted(request) and view.get('status') == 'active' and pilot(u) and isinstance(view.get('questions'), list):
+        # the pack is the read's pack (with the asset revisions a read stamps; cached per pack, no extra read when warm)
+        a = _STARTED.get(None)
+        if not a or a.get('id') != view['id']:
+            a = await attempts.find_one({'id': view['id']}, {'questions': 1, 'pack_id': 1, 'set_id': 1, 'user_id': 1})
+        a = await hydrate(dict(a))
+        await stamp(view['questions'], a)
+    return await by_reference(view, request)   # Phase 93 C: the questions by reference only when the site and the client ask; else as before
+
+
+async def _start(id, data, u):
+    # Phase 93 H: ONE read for both "this start key already made an attempt" and "this student already has this set open"
+    # (user_id inside each branch: each uses its own index). The open one is used at the same point as before, after the set's mode is known.
+    found = await attempts.find(
+        {"$or": [{"user_id": u["id"], "start_key": data.start_key}, {"user_id": u["id"], "start_request_keys": data.start_key},
+                 {"user_id": u["id"], "set_id": id, "status": "active"}]}, {"_id": 0}).to_list(8)
+    existing = next((d for d in found if d.get("start_key") == data.start_key or data.start_key in (d.get("start_request_keys") or [])), None)
+    if existing:
+        existing = {k: v for k, v in existing.items() if k not in ("command_receipts", "response_schema")}
+    open_here = [d for d in found if d.get("set_id") == id and d.get("status") == "active"]
     if existing:
         verify_start(existing, id, data)
         existing = await expire(existing)
@@ -275,9 +301,7 @@ async def start(id: str, data: Start, u=Depends(current)):
             await bind_start_alias(first, id, data)
             first = await expire(first)
             return await with_solution(first, u, attempt_view(first))
-    active = await attempts.find_one(
-        {"user_id": u["id"], "set_id": id, "mode": mode, "status": "active"}, {"_id": 0}
-    )
+    active = next((d for d in open_here if d.get("mode") == mode), None)
     if active:
         active = await expire(active)
         if active["status"] == "active":
@@ -395,14 +419,15 @@ async def history(page: int = 1, u=Depends(current)):
 
 
 @router.get("/attempts/{id}")
-async def read_attempt(id: str, u=Depends(current)):
+async def read_attempt(id: str, request: Request, u=Depends(current)):
     a = await expire(await owned(id, u))
     view = attempt_view(a)
     if pilot(u):
         await stamp(view["questions"], a)
     from .solution_live import attach
     view["solution"], view["deadline"] = await attach(a, u)
-    return view
+    from .student_pack import by_reference
+    return await by_reference(view, request)
 
 
 @router.post("/attempts/{id}/begin")

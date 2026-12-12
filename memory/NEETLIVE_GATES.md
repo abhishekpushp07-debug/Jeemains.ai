@@ -750,3 +750,7 @@ Before (A/B): memory/neetlive/tokens_before.json (app-theme.css :root.light 63 c
   - iteration_10: 9 / 12. Fixed: the Issues fixture via a disagreeing second stub; Series ids shown via nl() with stable ID + Series ID export columns; stub calls kept off the daily AI counter (audited reset); the "Padhai chalao" confirm on NeetLive; mock size shown.
   - iteration_11: 10 / 10. Follow-ups fixed: the e1 G6/G4/syllabus tests had gone stale against the rolling G6 fixture and the approved Phase 46 / 74 decisions; the Yaad cost line is now true on first load; the G8 seed is re-runnable.
   - iteration_12: 8 / 8, full e1 53 / 53, 0 bugs. **G8 CLOSED.**
+
+## G10 (SEO), see neetlive/G10_GATE.md
+- Phase 87 (G10 I: NEET PYQ pages + NEET Guides): CLOSED 12 Dec 2026 on root's independent iteration_15 (9/9, 0 bugs).
+- Phase 89 / 90 (G10 II: sitemap, robots, titles, 404, old paths, IndexNow; proof): CLOSED 12 Dec 2026 on root's independent iteration_16 (11/11, 0 bugs). **G10 CLOSED (iterations 15–16).** Owner-pending: the domain link and Search Console.

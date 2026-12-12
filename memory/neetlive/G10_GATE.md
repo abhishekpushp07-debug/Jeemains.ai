@@ -1,0 +1,79 @@
+# G10 gate: SEO (NEET PYQ pages, NEET Guides, sitemap / robots / meta / IndexNow)
+
+## Phase 87: G10 I, NEET PYQ public pages + NEET Guides (old Phases 87–88). CLOSED 12 Dec 2026, root's independent iteration_15: 9/9, 0 bugs
+- **PYQ pages:** `tejas/seo_pyq_neet.py`.
+  - Year-only `/neet-ug/pyq/{year}` and `/neet-ug/pyq/{year}/q{n}`, read from the published NEET PYQ paper; the key is the latest answer-key ledger version.
+  - The owner's own solution shows only while "Sirf mera hal" is On.
+  - "PYQ pages" Off → 404; "Google pages" Off → noindex, not in the sitemap.
+  - No-JS HTML `/api/pages/neet-ug/pyq/...`; the app copy `features/NeetPyqPage.js`; the build `scripts/prerender.js`.
+  - Canonical on `https://neetlive.ai`, Quiz / Question / ItemList / BreadcrumbList JSON-LD, `public, max-age=300`.
+  - The owner card `NeetSeoPyq.js`: the ready count, "Roke gaye sawaal" (reasons, hold / let go), the 10-page sample, the word scan, and a TEST-only scope.
+- **Guides:** `tejas/guides.py`.
+  - A .docx keeps its pictures (Emergent storage `neetlive/guides/pics/`, immutable, hash URLs; Mongo holds the record only), tables and Hindi.
+  - `/api/pages/guides[/slug]` serves no-JS HTML with Article JSON-LD; the title is "NEET Guides"; published only; nothing carried over from JeeLive.
+- **IndexNow:** the preview never sends ("preview never sends").
+- **Root's "shift" decision:** the page scan holds only exam-structure "shift" uses. Pocket T: "Search se students" counts the NEET addresses. Pocket Q: the dark note is in DECISIONS.md.
+- **Proof:**
+  - `tests/seo_pyq_guides_iso87.py` passes 59/59, with TTFB p95 under 4 ms against the 800 ms cap.
+  - `p87_walk.py`: 44 screens, BAD 0.
+  - Guards green apart from the inherited `test_iter105` / `test_iter135`; JeeLive `m75j` is unchanged.
+  - Routes 523 / 568; speed worst +0.0% (×10); Hinglish diff 0; `yarn build` green; spend 0.
+- **Fixtures:** `scripts/neetlive/seed_preview_p87.py` (`--remove`), described in test_credentials.md › "Phase 87 G10 fixtures". Restored to the seeded state after iteration_15: key v1, the 3 TEST guides, the TEST scope Off.
+- **Owner-pending:** real PYQ papers, the sample check, real guides, and the IndexNow key (PENDING_OWNER.md › Phase 87).
+
+## Phase 89: G10 II, sitemap, robots, titles, 404, old paths, IndexNow (pockets B–X). CLOSED 12 Dec 2026, root's independent iteration_16: 11/11, 0 bugs
+- **B / R, the sitemap:**
+  - Only indexable NeetLive public pages on https://neetlive.ai.
+  - Split by `scripts/sitemap-split.js` (index past 50,000 URLs / 50 MB).
+  - Guides are inside it; TEST guides are noindex and listed nowhere (`/api/guides/sitemap.xml` too).
+- **C / D, robots.txt:** `Allow: /`; `Disallow: /super-admin`, `/studio`, `/api/`; `Allow: /api/media/guides/`; `Sitemap: https://neetlive.ai/sitemap.xml`. The static host serves every public page, so no /api/pages door is needed.
+- **E / F / H / O / P, page tags:** every page has its own title, description, og + twitter and a canonical on neetlive.ai. There are no forbidden words; the check uses the exam-shift rule.
+- **G, home JSON-LD:** Organization + WebSite, "neetlive.ai", "Crack NEET with Live Power".
+- **I / J / K, IndexNow:**
+  - It sends only when this is not the preview, the key is set, the host is the site_url host, the request came in on it, and the key file is on the site.
+  - The key file is written by the build only while the key is set. The dev preview serves the same file through a craco middleware.
+  - The hourly cron is unchanged (live only).
+- **L, Search Console:** the slot is empty (owner).
+- **M, 404:** `build/404.html` for a host that uses it; the host's fallback shell is noindex with "This page isn’t here".
+- **N, old JEE paths:** 15 redirect files (`src/seo/redirects.json`); the app redirects are unchanged.
+- **S, cache headers:** the platform sends no-store on static files (pending platform).
+- **T / U, pages and hubs JSON:** NEET, 0 forbidden words, unique titles and descriptions.
+- **V, owner help:** the "Google ke liye" card section.
+- **W, pending:** the domain and Search Console.
+- **X:** `seo_indexnow_iso89.py` is in REGRESSION_SET.
+
+## Phase 90: proof of search. **G10 CLOSED 12 Dec 2026 (root's iterations 15–16)**
+- **Pocket S, student checklist row 25 (public search pages: PYQ pages, guides, sitemap, robots, titles, 404, old addresses):** re-ticked on the evidence of iterations 15–16. No checklist file exists yet; the 25-line student checklist is assembled at Phase 98 (F-36), and this row cites this gate.
+- **After iteration_16:** fixtures restored with `seed_preview_p87.py` (key v1, the 3 TEST guides, the TEST scope Off; the real switches Off).
+- **Built-site check:** `scripts/neetlive/p89_site_check.py` gives **19/19**:
+  - sitemap XML valid, only public neetlive.ai addresses, each a built page;
+  - robots.txt;
+  - every page's tags, unique titles and descriptions, and valid JSON-LD;
+  - home Organization / WebSite;
+  - 0 forbidden words, phones or ids;
+  - the sign-in screens' noindex shells;
+  - 404.html;
+  - 15 / 15 redirect files;
+  - the key file only with the key;
+  - no old JeeLive search file;
+  - TTFB p95 ≤ 0.7 ms on the static host.
+- **10 TEST sample pages:** `scripts/neetlive/p89_pyq_sample.py` gives **6/6**. With the TEST scope On, every key matches the ledger, no word / phone / id appears, the pages are indexable and in the sitemap. With the scope Off they 404 and the sitemap is empty. The real switches were never touched.
+- **IndexNow:** `tests/seo_indexnow_iso89.py` gives **24/24**, with the stub receiver:
+  - live sends only the neetlive.ai addresses, once, and only the changed ones next time;
+  - the emergent.host deployment, preview, no key, a foreign host, localhost and a missing key file each send 0;
+  - "Abhi bhejo" says "preview never sends"; the cron on preview records skipped;
+  - the key door is 404 when unset;
+  - the split rule (50,000 → 1 file; 120,001 → index + 50,000 / 50,000 / 20,001; byte limit) holds;
+  - 0 requests left the pod.
+- **Re-checks after the fixes:**
+  - `site_url_iso54` gives 24/24 after updating it to the new robots line, the non-TEST guide and IndexNow off with a preview FRONTEND_URL.
+  - iso87 gives 59/59 with the guides sitemap excluding TEST guides.
+  - `words_iso31` gives 24/24, with `redirects.json` reasoned in the word ledger.
+  - e1 gives 71 passed, after re-seeding the G8 Issues and with the key file served by the dev middleware.
+- **Guards:** `p62_guards.sh` (`/root/p2/p89_guards.log`) is green apart from the inherited `test_iter105` (11 failed / 42 passed) and `test_iter135` (4 failed / 18 passed), plus the 3 suites fixed above. JeeLive `m75j` is unchanged.
+- **Other measures:**
+  - Routes: 524 paths / 569 operations.
+  - Speed, 15 interleaved rounds, worst start +4.7%: health +0.0%, catalogue −16.0%, save +1.7%, submit +0.0%, result −2.8%.
+  - Hinglish diff 0. `yarn build` green. Spend 0.
+- **Ledger:** the switches stay Off until the owner's check. The owner's 10-page check is pending (allowed). The pending list was reviewed (PENDING_OWNER › Phase 89 / 90).
+- **Owner summary:** `G10_OWNER_SUMMARY.md` gives the domain steps (the parking A records 3.33.130.190 / 15.197.148.33 → Emergent's records) and the Search Console steps in plain words, plus the 10 pages.

@@ -23,8 +23,11 @@ const GUIDE = require('../src/seo/guides.json');
 const PYQM = require('../src/seo/pyqMarkup');
 const {drawTex} = require('../src/seo/texSpans');
 const LOCAL_SITE = require('../src/exam-site.json');
-const NEET_PYQ = LOCAL_SITE.shifts === false;   // Phase 87: NeetLive's PYQ pages come ready-made from GET /api/public/neet-ug/pyq?full=1
-const PRIVATE = ['login', 'signup', 'forgot-pin', 'owner-login', 'super-admin', 'studio'];  // never in search (5 Dec: Google had listed them)
+const NEET_PYQ = LOCAL_SITE.shifts === false;
+const NEET_SITE = (LOCAL_SITE.home || 'jee-main') !== 'jee-main';   // Phase 89: the redirect files and the 404 page words are NeetLive's
+const {split} = require('./sitemap-split');
+const REDIRECTS = NEET_SITE ? require('../src/seo/redirects.json').redirects : {};   // Phase 87: NeetLive's PYQ pages come ready-made from GET /api/public/neet-ug/pyq?full=1
+const PRIVATE = ['login', 'signup', 'forgot-pin', 'owner-login', 'super-admin', 'studio', 'exams', 'exams/neet-ug', 'profile', 'home'];   // Phase 89: the catalogue and a student's own screens need sign-in  // never in search (5 Dec: Google had listed them)
 const {site} = SEO;
 const PLAY_STORE = process.env.REACT_APP_PLAY_STORE_URL || '';  // Phase 6: build configuration, empty = no app links
 const PLAY = PLAY_STORE ? PLAY_STORE + '&utm_source=website&utm_medium=badge' : '';
@@ -39,8 +42,10 @@ const ld = (obj, p) => `<script type="application/ld+json" data-seo-path="${esc(
 function structured(p) {
   const out = [];
   if (p.path === '/') {
-    out.push({'@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: abs('/'), logo: SITE_ORIGIN + site.logo, ...(PLAY_STORE ? {sameAs: [PLAY_STORE]} : {})});
-    out.push({'@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: abs('/'), inLanguage: 'en-IN'});
+    // Phase 89 (REQ-466): the site's own name and strapline where pages.json gives them (NeetLive: "neetlive.ai", "Crack NEET with Live Power")
+    const name = site.ld_name || site.name, slogan = site.slogan ? {slogan: site.slogan} : {};
+    out.push({'@context': 'https://schema.org', '@type': 'Organization', name, url: abs('/'), logo: SITE_ORIGIN + site.logo, ...slogan, ...(PLAY_STORE ? {sameAs: [PLAY_STORE]} : {})});
+    out.push({'@context': 'https://schema.org', '@type': 'WebSite', name, url: abs('/'), inLanguage: 'en-IN', ...(site.slogan ? {description: site.slogan} : {})});
     if (PLAY_STORE) out.push({'@context': 'https://schema.org', '@type': 'MobileApplication', name: site.name, operatingSystem: 'ANDROID',
       applicationCategory: 'EducationalApplication', url: PLAY_STORE, offers: {'@type': 'Offer', price: '0', priceCurrency: 'INR'}});
   }
@@ -95,6 +100,7 @@ function head(p) {
     structured(p),
     p.katex ? '<link rel="stylesheet" href="/katex/katex.min.css"/>' : '',
     p.noindex ? '<meta name="robots" content="noindex, nofollow"/>' : '',
+    p.path === '/' && site.google_site_verification ? `<meta name="google-site-verification" content="${esc(site.google_site_verification)}"/>` : '',   // Search Console slot (owner)
   ].join('');
 }
 
@@ -144,7 +150,7 @@ function plain(p) {
 // only in build/index.html, which also answers unknown addresses: off a listed page, no canonical / og:url and noindex (as RouteHead).
 // /guides addresses are left to features/Guides.js (an article published after this build is still a real page there).
 const guard = known => `<script>(function(){var k=${JSON.stringify(known)},p=location.pathname.replace(/\\/+$/,'')||'/';`
-  + `if(k.indexOf(p)>-1||/^\\/guides(\\/|$)/.test(p)||${PYQM.PYQ}.test(p))return;var h=document.head;['link[rel="canonical"]','meta[property="og:url"]'].forEach(function(s){var e=h.querySelector(s);if(e)e.remove()});`
+  + `if(k.indexOf(p)>-1||/^\\/guides(\\/|$)/.test(p)||${PYQM.PYQ}.test(p)||/^\\/neet-ug\\/pyq\\/\\d{4}(\\/q\\d+)?$/.test(p))return;var h=document.head;['link[rel="canonical"]','meta[property="og:url"]'].forEach(function(s){var e=h.querySelector(s);if(e)e.remove()});`
   + `var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';h.appendChild(m)})();</script>`;
 
 // ---- JEE Guides: the articles published when the site is built (GET /api/guides?full=1), same markup as features/Guides.js ----
@@ -248,13 +254,16 @@ function copyKatex() {
   fs.readdirSync(path.join(dist, 'fonts')).filter(f => f.endsWith('.woff2')).forEach(f => fs.copyFileSync(path.join(dist, 'fonts', f), path.join(out, 'fonts', f)));
 }
 
+// Phase 89: a TEST fixture guide (slug test-…, or a heading starting "TEST") is built for the preview but noindex and never in the sitemap
+const isTestGuide = g => /^test-/.test(g.slug) || /^TEST\b/.test(g.h1 || '');
+
 function guidePages(items) {
   if (!items.length) return [];
   const newest = Math.max(...items.map(g => g.updated_at || 0));
   const updated = t => (t ? new Date(t * 1000).toISOString().slice(0, 10) : undefined);
   return [{path: GUIDE.path, title: GUIDE.title, description: GUIDE.description, h1: GUIDE.h1, updated: updated(newest), items,
     crumbs: [['Home', '/'], [GUIDE.h1, null]], render: indexShell}].concat(items.map(g => ({
-    path: '/guides/' + g.slug, title: g.title, description: g.description, h1: g.h1, updated: updated(g.updated_at), article: g,
+    path: '/guides/' + g.slug, title: g.title, description: g.description, h1: g.h1, updated: updated(g.updated_at), article: g, noindex: isTestGuide(g),
     more: items.filter(m => m.slug !== g.slug).slice(0, 3), crumbs: [['Home', '/'], [GUIDE.h1, '/guides'], [g.h1, null]], render: guideShell})));
 }
 
@@ -268,9 +277,30 @@ function render(base, p, known) {
     : html.replace('<div id="root"></div>', () => `${shell(p)}<div id="root"></div>`);
 }
 
-function sitemap(day, pages) {
-  const urls = pages.map(p => `<url><loc>${esc(abs(p.path))}</loc><lastmod>${esc(p.updated || day)}</lastmod></url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>\n`;
+// REQ-463: one sitemap.xml, or a sitemap index over parts past 50,000 URLs / 50 MB (scripts/sitemap-split.js)
+const sitemaps = (day, pages) => split(SITE_ORIGIN, day, pages.map(p => ({loc: abs(p.path), lastmod: p.updated || day})));
+
+// Phase 89: the old JEE addresses as static redirect files (the host cannot answer 301): instant refresh, canonical on the NEET page, noindex
+const moved = to => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"/><title>Moved to ${esc(abs(to))}</title>`
+  + `<link rel="canonical" href="${esc(abs(to))}"/><meta name="robots" content="noindex, follow"/><meta http-equiv="refresh" content="0; url=${esc(to)}"/>`
+  + `<script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script></head><body><p>This page has moved: <a href="${esc(to)}">${esc(abs(to))}</a></p></body></html>`;
+
+// REQ-467: the NeetLive 404 page (build/404.html, for a host that answers unknown addresses with it; the app shows the same words)
+const notFound = base => base.replace(/<title>[^<]*<\/title>/, () => '<title>Page not found | NeetLive.ai</title>')
+  .replace(/\s*<meta [^>]*data-static-og[^>]*>/g, '').replace(/<meta name="description"[^>]*>/, '')
+  .replace('</head>', () => '<meta name="robots" content="noindex, nofollow"/></head>')
+  .replace('<div id="root"></div>', () => page('/404', '<header class="seo-hero"><h1>This page is not here</h1><p>The address may be old or mistyped.</p>'
+    + `<div class="seo-cta">${a('/', 'NeetLive home', 'gd-go is-main')}${a('/neet-ug/free-mock-tests', 'Free NEET UG mock tests', 'gd-go')}${a('/neet-ug/pyq', 'NEET UG previous year papers', 'gd-go')}</div></header>`) + '<div id="root"></div>');
+
+// REQ-469: the IndexNow key file at the site's root, only while INDEXNOW_KEY is set (GET /api/public/indexnow-key answers 404 otherwise)
+async function indexNowKey() {
+  if (!API_BASE || typeof fetch !== 'function') return '';
+  try {
+    const r = await fetch(API_BASE + '/api/public/indexnow-key', {signal: AbortSignal.timeout(15000), headers: {Accept: 'application/json'}});
+    if (!r.ok) return '';
+    const j = await r.json(), body = j && 'data' in j && 'meta' in j ? j.data : j;
+    return body && /^[A-Za-z0-9-]{8,128}$/.test(body.key || '') ? body.key : '';
+  } catch (e) { return ''; }
 }
 
 async function main() {
@@ -293,9 +323,22 @@ async function main() {
     }
     n += 1;
   }
-  fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), sitemap(new Date().toISOString().slice(0, 10), pages.filter(p => !p.noindex)));
-  // robots.txt names this build's own sitemaps (public/robots.txt has no host: the address comes from REACT_APP_BACKEND_URL)
-  if (SITE_ORIGIN) fs.writeFileSync(path.join(BUILD, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_ORIGIN}/sitemap.xml\nSitemap: ${SITE_ORIGIN}/api/guides/sitemap.xml\n`);
+  const maps = sitemaps(new Date().toISOString().slice(0, 10), pages.filter(p => !p.noindex));
+  for (const [file, xml] of Object.entries(maps)) fs.writeFileSync(path.join(BUILD, file), xml);
+  // REQ-464: robots.txt on the site's own address: public pages in, owner screens and the API out (the static host serves every public
+  // page itself, so no /api/pages door is needed by crawlers); guide pictures stay readable; the guides are in sitemap.xml
+  if (SITE_ORIGIN) fs.writeFileSync(path.join(BUILD, 'robots.txt'), ['User-agent: *', 'Allow: /', 'Disallow: /super-admin', 'Disallow: /studio', 'Disallow: /api/',
+    'Allow: /api/media/guides/', `Sitemap: ${SITE_ORIGIN}/sitemap.xml`, ''].join('\n'));
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    const parts = from.split('/').filter(Boolean);
+    for (const out of [path.join(BUILD, ...parts) + '.html', path.join(BUILD, ...parts, 'index.html')]) {
+      fs.mkdirSync(path.dirname(out), {recursive: true});
+      fs.writeFileSync(out, moved(to));
+    }
+  }
+  fs.writeFileSync(path.join(BUILD, '404.html'), notFound(base));
+  const key = await indexNowKey();
+  if (key) fs.writeFileSync(path.join(BUILD, key + '.txt'), key);
   // sign-in and owner screens: the plain app shell with noindex in the HTML itself (robots.txt lets crawlers in to read it)
   const shell = base.replace(/(<meta [^>]*content=")https?:\/\/[^/"]+(\/brand\/[^"]*"[^>]*data-static-og)/g, (m, a, b) => a + SITE_ORIGIN + b)   // the site's public identity (site_url), as on every page
     .replace('</head>', () => '<meta name="robots" content="noindex, nofollow"/></head>');
@@ -305,7 +348,8 @@ async function main() {
       fs.writeFileSync(out, shell);
     }
   }
-  console.log(`prerender: ${n} pages (${Math.max(0, guides.length - 1)} guides, ${pyq.length} PYQ) + sitemap.xml + ${PRIVATE.length} noindex sign-in pages written`);
+  console.log(`prerender: ${n} pages (${Math.max(0, guides.length - 1)} guides, ${pyq.length} PYQ) + ${Object.keys(maps).length} sitemap file(s) + ${PRIVATE.length} noindex sign-in pages`
+    + ` + ${Object.keys(REDIRECTS).length} redirect files + 404.html${key ? ' + IndexNow key file' : ' (no IndexNow key: no key file)'} written`);
 }
 
 main().catch(e => {
