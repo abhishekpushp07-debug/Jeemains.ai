@@ -39,7 +39,7 @@ export function CollegeCard({ testID, rank, edge, title, tags, sub, line, stats,
       <View style={styles.head}>
         {rank ? <Medal n={rank} testID={`${testID}-medal`} /> : null}
         <View style={{ flex: 1, gap: 4 }}>
-          <T w="bold" size={15} numberOfLines={2}>{title}</T>
+          <T w="bold" size={15} numberOfLines={4}>{title}</T>
           {tags ? <View style={styles.tags}>{tags}</View> : null}
           <T size={13.5} color={colors.custom_softText} numberOfLines={3}>{sub}</T>
           {line ? <T size={11.5} color={colors.muted} numberOfLines={2}>{line}</T> : null}

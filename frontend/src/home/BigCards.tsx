@@ -33,8 +33,8 @@ function CountdownArt({ size, progress }: { size: number; progress: number }) {
       <Svg width={size} height={size} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id={`${id}a`} x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={colors.brandPrimary} stopOpacity={1} />
-            <Stop offset="1" stopColor={colors.brandPrimary} stopOpacity={0.35} />
+            <Stop offset="0" stopColor={colors.ring?.[0] ?? colors.brandPrimary} stopOpacity={1} />
+            <Stop offset="1" stopColor={colors.ring?.[1] ?? colors.brandPrimary} stopOpacity={colors.ring ? 1 : 0.35} />
           </LinearGradient>
         </Defs>
         <Path d={arc(-90, 269.9, 46)} stroke={scheme === "dark" ? "rgba(255,255,255,0.10)" : "rgba(30,36,58,0.08)"} strokeWidth="3.4" fill="none" />

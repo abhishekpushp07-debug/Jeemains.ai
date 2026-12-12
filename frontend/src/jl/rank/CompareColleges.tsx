@@ -1,4 +1,4 @@
-// College vs college in College compare: a search sheet (JEE Main; COMEDK / BITSAT "jald aa rahe hain", REQ-737) adds whole colleges; tick 2–3 to read
+// College vs college in College compare: a search sheet (JEE Main / COMEDK / BITSAT) adds whole colleges; tick 2–3 to read
 // them side by side (entry marks, Computer Science, toughest branch, branches, seats, fee). Each college opens its full
 // branch list ("Saari branches dekho"), where any branch can join the branch compare.
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -99,7 +99,7 @@ export function CollegeCompare({ profile, onBranches }: { profile: JeeProfileIn;
         <View style={[styles.addIcon, { backgroundColor: a?.ink ?? colors.brandPrimary }]}><Glyph name="magnify" size={18} color={a?.on ?? colors.onBrandPrimary} /></View>
         <View style={{ flex: 1, gap: 1 }}>
           <T w="heavy" size={14.5}>College dhoondo aur jodo</T>
-          <T size={12} color={colors.custom_softText} numberOfLines={1}>JEE Main ka koi bhi college</T>
+          <T size={12} color={colors.custom_softText} numberOfLines={2}>JEE Main · COMEDK · BITSAT, koi bhi college</T>
         </View>
         <Glyph name="plus" size={20} color={a?.text ?? colors.onSurface} stroke={2.2} />
       </Press>
@@ -123,8 +123,7 @@ export function CollegeCompare({ profile, onBranches }: { profile: JeeProfileIn;
         <Switch prefix="cmp-sheet-exam" value={exam} onChange={setExam}
           items={[{ key: "jee", label: "JEE Main" }, { key: "comedk", label: "COMEDK" }, { key: "bitsat", label: "BITSAT" }]} />
         {optError ? <ErrorBox error={optError} retry={fetchOptions} testID="cmp-college-sheet-error" />
-          : !opts ? <ActivityIndicator testID="cmp-college-sheet-loading" color={colors.muted} />
-          : exam !== "jee" ? <T testID="cmp-college-sheet-soon" size={13} color={colors.muted}>{exam === "comedk" ? "COMEDK" : "BITSAT"} ke colleges Wit Cards par jald aa rahe hain. Tab tak JEE Main ke colleges jodo.</T> : null}
+          : !opts ? <ActivityIndicator testID="cmp-college-sheet-loading" color={colors.muted} /> : null}
       </View>} />
   </>;
 }
@@ -145,9 +144,9 @@ function CollegeItem({ c, i, on, open, profile, onTick, onRemove, onOpen, onBran
         <View style={{ flex: 1, gap: 3 }}>
           <View style={styles.line}>
             <Tag label={ex.label} ink={ex.ink} soft={ex.soft} />
-            <T w="bold" size={14.5} numberOfLines={1} style={{ flexShrink: 1 }}>{c.title}</T>
+            <T w="bold" size={14.5} numberOfLines={c.exam === "jee" ? 1 : 3} style={{ flexShrink: 1 }}>{c.title}</T>
           </View>
-          <T size={12} color={colors.custom_softText} numberOfLines={1}>{c.sub}</T>
+          <T size={12} color={colors.custom_softText} numberOfLines={c.exam === "jee" ? 1 : 2}>{c.sub}</T>
         </View>
       </Press>
       <RemoveButton testID={`cmp-college-${i}-remove`} label={`${c.title} compare se hatao`} onPress={onRemove} />

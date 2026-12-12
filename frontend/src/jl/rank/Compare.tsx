@@ -19,7 +19,7 @@ import { FormButton, useAccent } from "./accent";
 import { useCompareColleges } from "./colleges";
 import { CollegeCompare } from "./CompareColleges";
 import { Dash, TableRow, tableStyles } from "./compareKit";
-import { SoonBody } from "./Soon";
+import { XCompare } from "./XLists";
 
 const MAX = 3;
 type Mode = "college" | "branch" | "x";
@@ -35,9 +35,7 @@ export function Compare({ onGoCollege, profile }: { onGoCollege: () => void; pro
       items={[{ key: "college", label: `Colleges · ${colleges.length}` }, { key: "branch", label: `Branches · ${saved.length}` }, { key: "x", label: "Adv · WBJEE" }]} />
     <View style={[styles.mode, shown !== "college" && styles.hidden]}><CollegeCompare profile={profile} onBranches={() => setMode("branch")} /></View>
     <View style={[styles.mode, shown !== "branch" && styles.hidden]}><BranchCompare onGoCollege={onGoCollege} onColleges={() => setMode("college")} /></View>
-    {xSeen ? <View style={[styles.mode, shown !== "x" && styles.hidden]}><Strip form title="Colleges compare" testID="cmp-soon-x">
-      <SoonBody text="Jald aa raha hai" line="JEE Advanced aur WBJEE ka compare Wit Cards par jald aa raha hai. Tab tak JEE Main ke colleges compare karo." />
-    </Strip></View> : null}
+    {xSeen ? <View style={[styles.mode, shown !== "x" && styles.hidden]}><XCompare /></View> : null}
   </>;
 }
 

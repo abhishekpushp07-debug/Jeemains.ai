@@ -2,7 +2,8 @@
 show the same list (the reference dream.py rule). A phone sends its list together with the account list it was edited
 from, so a change made on one device never wipes one made on another. A guest's list lives under the guest id and moves
 into the account once, on sign-up, with the other guest progress (accounts/merge.py).
-JEE Main only for now (other exams later, REQ-737).
+Phase 30: COMEDK and BITSAT too. Their scores: Rank World COMEDK marks and COLLEGE WORLD BITSAT scores (root's rule),
+kept in their own point lists so the JEE Main list behaves exactly as before.
 Phase 29 follow-up (root's Dream decision): Wit Cards has no full mock tests, so once a dream is set the student's latest
 saved marks (Meri details / Rank World) are the score. Each save is one point on the progress chart (`mocks`, newest
 first, an estimate), and a dream is celebrated ("Dream Unlocked") once, the first time a saved score reaches its marks."""
@@ -20,12 +21,22 @@ from core.db import get_db
 from features.accounts.merge import register
 from features.rapid.router import player
 
-DreamExam = Literal["jee"]
+DreamExam = Literal["jee", "comedk", "bitsat"]
 MAX_DREAMS = 5
 COLL = "rank_dreams"  # _id = the player id ("a:<account>" or "g:<guest>"), so one document per student
 FULL = 300  # JEE Main full marks
 MAX_POINTS = 30  # progress-chart points kept
 SCORE_TITLE = "Saved marks (estimate)"
+# Phase 30: each exam's full marks, lowest score and point list (JEE Main keeps "mocks" and its ids, unchanged).
+FULL_OF = {"jee": FULL, "comedk": 180, "bitsat": 390}
+LOW_OF = {"jee": -75, "comedk": 0, "bitsat": -130}
+FIELD = {"jee": "mocks", "comedk": "mocks_comedk", "bitsat": "mocks_bitsat"}
+TITLE_OF = {"jee": SCORE_TITLE, "comedk": "Rank World COMEDK marks (estimate)", "bitsat": "COLLEGE WORLD BITSAT score (estimate)"}
+
+
+def points_of(doc: dict) -> list:
+    """Every exam's chart points in one list (each point names its exam), newest first per exam."""
+    return [m for f in FIELD.values() for m in doc.get(f, [])]
 CHEER_TRACK = Path(__file__).resolve().parents[2] / "data" / "rapidfire" / "art" / "sound" / "dream_cheer.m4a"
 
 
@@ -71,8 +82,8 @@ router = APIRouter(prefix="/rank/dream", tags=["rank"])
 @router.get("")
 async def read(authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     uid = await player(authorization, x_guest_id)
-    doc = await get_db()[COLL].find_one({"_id": uid}, {"dreams": 1, "cheered": 1, "mocks": 1}) or {}
-    return {"dreams": doc.get("dreams", []), "mocks": doc.get("mocks", []), "cheered": doc.get("cheered", [])}
+    doc = await get_db()[COLL].find_one({"_id": uid}, {"dreams": 1, "cheered": 1, **{f: 1 for f in FIELD.values()}}) or {}
+    return {"dreams": doc.get("dreams", []), "mocks": points_of(doc), "cheered": doc.get("cheered", [])}
 
 
 @router.put("/dreams")
@@ -112,14 +123,16 @@ async def cheered(data: CheeredIn, authorization: Optional[str] = Header(None), 
 
 class ScoreIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    marks: float = Field(ge=-75, le=FULL)  # JEE Main marks just saved (Meri details or Rank World)
+    marks: float = Field(ge=-130, le=390)  # the score just saved; its exam's own range is checked below
     at: float = Field(gt=0)  # when it was saved (ms), also the point's id
+    exam: DreamExam = "jee"  # JEE Main: Meri details / Rank World; COMEDK: Rank World; BITSAT: COLLEGE WORLD
 
 
-def point(marks: float, at: float) -> dict:
-    """One progress-chart point: a saved score, shown like a mock (out of 300) and named an estimate."""
-    m = round(float(marks), 1)
-    return {"id": f"s{int(at)}", "exam": "jee", "score": m, "max": FULL, "raw": m, "rawMax": FULL, "title": SCORE_TITLE, "at": float(at)}
+def point(marks: float, at: float, exam: str = "jee") -> dict:
+    """One progress-chart point: a saved score, shown like a mock (out of the exam's full marks) and named an estimate."""
+    m, full = round(float(marks), 1), FULL_OF[exam]
+    pid = f"s{int(at)}" if exam == "jee" else f"{exam}-s{int(at)}"
+    return {"id": pid, "exam": exam, "score": m, "max": full, "raw": m, "rawMax": full, "title": TITLE_OF[exam], "at": float(at)}
 
 
 def crossed(dreams: list, cheered: list, marks: float, at: float) -> list:
@@ -133,22 +146,25 @@ def crossed(dreams: list, cheered: list, marks: float, at: float) -> list:
 async def score(data: ScoreIn, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     """A saved score. Counts only once a dream is set. Returns the chart points and the dreams to celebrate now: each
     dream is claimed atomically, so it is celebrated once (on any device), however many saves arrive together."""
+    if not LOW_OF[data.exam] <= data.marks <= FULL_OF[data.exam]:
+        raise HTTPException(422, f"Score {LOW_OF[data.exam]} se {FULL_OF[data.exam]} ke beech hona chahiye.")
     uid = await player(authorization, x_guest_id)
     db = get_db()
-    doc = await db[COLL].find_one({"_id": uid}, {"dreams": 1, "cheered": 1, "mocks": 1}) or {}
-    dreams = [d for d in doc.get("dreams", []) if d["exam"] == "jee"]
+    f = FIELD[data.exam]
+    doc = await db[COLL].find_one({"_id": uid}, {"dreams": 1, "cheered": 1, **{k: 1 for k in FIELD.values()}}) or {}
+    dreams = [d for d in doc.get("dreams", []) if d["exam"] == data.exam]
     if not dreams:
-        return {"mocks": doc.get("mocks", []), "cheer": []}
-    p = point(data.marks, data.at)
-    await db[COLL].update_one({"_id": uid}, {"$pull": {"mocks": {"id": p["id"]}}})
-    await db[COLL].update_one({"_id": uid}, {"$push": {"mocks": {"$each": [p], "$position": 0, "$slice": MAX_POINTS}}, "$set": {"ts": time.time()}})
+        return {"mocks": points_of(doc), "cheer": []}
+    p = point(data.marks, data.at, data.exam)
+    await db[COLL].update_one({"_id": uid}, {"$pull": {f: {"id": p["id"]}}})
+    await db[COLL].update_one({"_id": uid}, {"$push": {f: {"$each": [p], "$position": 0, "$slice": MAX_POINTS}}, "$set": {"ts": time.time()}})
     won = []
     for d in crossed(dreams, doc.get("cheered", []), p["score"], p["at"]):
         res = await db[COLL].update_one({"_id": uid, "cheered": {"$ne": d["id"]}}, {"$addToSet": {"cheered": d["id"]}})
         if res.modified_count:
             won.append(d)
-    got = await db[COLL].find_one({"_id": uid}, {"mocks": 1}) or {}
-    return {"mocks": got.get("mocks", []), "cheer": won}
+    got = await db[COLL].find_one({"_id": uid}, {k: 1 for k in FIELD.values()}) or {}
+    return {"mocks": points_of(got), "cheer": won}
 
 
 @router.get("/cheer.m4a")
@@ -160,17 +176,19 @@ async def cheer_track():
 async def merge_dreams(db, account: dict, guest_id: str, payload: dict) -> dict:
     """Once, on sign-up / first sign-in from a guest phone: the guest's dreams join the account's (while slots are free)."""
     g = await db[COLL].find_one({"_id": f"g:{guest_id}"})
-    if not g or not (g.get("dreams") or g.get("cheered") or g.get("mocks")):
+    if not g or not (g.get("dreams") or g.get("cheered") or any(g.get(f) for f in FIELD.values())):
         return {"dreams": "none"}
     uid = f"a:{account['_id']}"
     for _ in range(10):
-        doc = await db[COLL].find_one({"_id": uid}, {"dreams": 1, "rev": 1, "mocks": 1}) or {}
+        doc = await db[COLL].find_one({"_id": uid}, {"dreams": 1, "rev": 1, **{f: 1 for f in FIELD.values()}}) or {}
         rev = doc.get("rev")
         dreams = merge(doc.get("dreams", []), [], g.get("dreams", []))
-        mine = {m["id"]: m for m in doc.get("mocks", [])}  # the account's own points win over the guest's copy
-        points = sorted({**{m["id"]: m for m in g.get("mocks", [])}, **mine}.values(), key=lambda m: -m["at"])[:MAX_POINTS]
+        lists = {}
+        for f in FIELD.values():  # per exam: the account's own points win over the guest's copy
+            mine = {m["id"]: m for m in doc.get(f, [])}
+            lists[f] = sorted({**{m["id"]: m for m in g.get(f, [])}, **mine}.values(), key=lambda m: -m["at"])[:MAX_POINTS]
         try:
-            res = await db[COLL].update_one({"_id": uid, "rev": rev}, {"$set": {"dreams": dreams, "mocks": points, "rev": (rev or 0) + 1, "ts": time.time()},
+            res = await db[COLL].update_one({"_id": uid, "rev": rev}, {"$set": {"dreams": dreams, **lists, "rev": (rev or 0) + 1, "ts": time.time()},
                                                                        "$addToSet": {"cheered": {"$each": g.get("cheered", [])}}}, upsert=True)
         except DuplicateKeyError:
             continue

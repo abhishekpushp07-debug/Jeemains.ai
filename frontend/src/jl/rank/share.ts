@@ -1,9 +1,10 @@
 // What goes out when a Rank card is shared: the card's photo (see src/shareCard.ts) with a short caption and the student's
 // own link. `fallback` is the full text, used where a photo cannot be made (an older app build, a browser without sharing).
 import type { CardShare } from "@/src/jl/shareCard";
-import { fmtRange, RankResult, Seat } from "./api";
-import { TAG } from "./tones";
+import { BitsatOut, ComedkOut, EstimateOut, fmt, fmtPct, fmtRange, RankResult, Seat } from "./api";
+import { LEVEL, TAG } from "./tones";
 import type { Saved } from "./shortlist";
+import type { XResult } from "./xApi";
 
 const ESTIMATE = "2026 ke data par estimate, guarantee nahi.";
 const invite = (link: string) => `Apna rank aur college free mein dekho 👉 ${link}`;
@@ -27,6 +28,41 @@ export function shareJee(r: RankResult, seats: Seat[], link: string): CardShare 
   return pack("WitCards-Rank-Card.png", ["🎯 Mera Wit Cards Rank Card · JEE Main 2026", r.summary, `Expected rank (CRL): ${fmtRange(r.crl)}`], rest, link);
 }
 
+export function shareBitsat(d: BitsatOut, link: string): CardShare {
+  const r = d.result;
+  const rest: string[] = [];
+  if (r.best) rest.push(`Best: ${r.best.college} · ${r.best.program} (cutoff ${r.best.cutoff})`);
+  if (r.target) rest.push(`Agla target: ${r.target.college} · ${r.target.program}, +${r.target.gap} marks aur`);
+  return pack("WitCards-BITSAT-Card.png", ["🎯 Mera Wit Cards Rank Card · BITSAT 2026", `Score: ${r.score} / ${r.max}`,
+    `2026 cutoff se ${r.cleared_all} / ${r.total_all} BITS programs clear`], rest, link);
+}
+
+export function shareComedk(d: ComedkOut, link: string): CardShare {
+  const r = d.result;
+  const rest: string[] = [`${r.in_reach} / ${r.total} GM college-course pahunch mein`];
+  if (d.items.length) {
+    rest.push("", "Top college-course (2026 closing rank):");
+    d.items.slice(0, 5).forEach((s, i) => rest.push(`${i + 1}. ${s.college} · ${s.course} · ${fmt(s.close)}${s.tag ? ` (${TAG[s.tag].label})` : ""}`));
+  }
+  rest.push("", ESTIMATE);
+  return pack("WitCards-COMEDK-Card.png", ["🎯 Mera Wit Cards Rank Card · COMEDK 2026", r.summary,
+    `${r.from_marks ? "Expected rank" : "Rank"} (GM): ${fmtRange(r.rank)}`], rest, link);
+}
+
+export function shareEstimate(d: EstimateOut, link: string): CardShare {
+  if (d.exam !== "jee") return pack("WitCards-Rank-World.png", ["🎯 Mera Wit Cards Rank World · COMEDK 2026", d.summary,
+    `Expected rank: ${fmtRange(d.rank)}`], [`Percentile: lagbhag ${fmtPct(d.percentile)}`, "", ESTIMATE], link);
+  const r = d.result;
+  return pack("WitCards-Rank-World.png", ["🎯 Mera Wit Cards Rank World · JEE Main 2026", r.summary, `Rank (CRL): ${fmtRange(r.crl)}`], [
+    `Percentile: ${fmtPct(r.percentile)}`,
+    ...(r.cat_rank ? [`${r.cat_rank.label}: ${fmtRange(r.cat_rank.range)}`] : []),
+    ...(r.pwd_rank ? [`${r.pwd_rank.label}: ${fmtRange(r.pwd_rank.range)}`] : []),
+    "", "Paper type ke hisaab se:",
+    ...d.levels.map(l => `${LEVEL[l.level].label}: ${fmtPct(l.percentile)} percentile · rank ${fmtRange(l.crl)}`),
+    "", ESTIMATE,
+  ], link);
+}
+
 export function shareShortlist(list: Saved[], link: string): CardShare {
   const rest = [""];
   list.forEach((s, i) => rest.push(`${i + 1}. ${s.title} · ${s.sub}${s.tag ? ` (${TAG[s.tag].label})` : ""}`, `   ${s.line}`));
@@ -34,3 +70,7 @@ export function shareShortlist(list: Saved[], link: string): CardShare {
 }
 
 /** JEE Advanced / WBJEE: the rank card's lines (every rank list the student is on). */
+export function shareX(name: string, r: XResult, link: string): CardShare {
+  return pack("WitCards-Rank-World.png", [`🎯 Mera Wit Cards Rank World · ${name} 2026`, r.summary,
+    ...(r.main ? [`${r.main.label}: ${fmtRange(r.main.range)}`] : [])], [...r.lines.slice(1).map(l => `${l.label}: ${fmtRange(l.range)}`), "", ESTIMATE], link);
+}

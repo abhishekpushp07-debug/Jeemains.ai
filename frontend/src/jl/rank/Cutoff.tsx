@@ -1,6 +1,6 @@
 // Cut off (Rank tab tile, Phase 28 port): pick ONE thing, a college or a branch, and read every round's 2026 cut-off.
-// College -> all its branches. Branch -> its 100 most wanted college-branches. JEE Main now; the other exams in the
-// switch say "Jald aa raha hai" (REQ-726). The form starts from Meri details (./profile).
+// College -> all its branches. Branch -> its 100 most wanted college-branches. JEE Main, BITSAT and COMEDK; JEE Advanced
+// and WBJEE have their own panel (Phase 30, the reference switch). The form starts from Meri details (./profile).
 // A score is optional: with it only the rows the student can reach stay, tagged Safe, Likely or Borderline.
 // The server does all the working out (POST /api/rank/cutoff), so the app and the website always agree.
 import React, { useEffect, useState } from "react";
@@ -16,7 +16,8 @@ import { Chooser, useOnce, useTarget } from "./TargetMarks";
 import { CutoffList } from "./CutoffList";
 import { SAVED, useProfileSaves } from "./profile";
 import { track } from "@/src/jl/jlTracker";
-import { LATER, Later, SoonBody } from "./Soon";
+import { isX, X_ITEMS, XExam } from "./xApi";
+import { XCutoff } from "./XLists";
 
 
 const CATS: Category[] = ["GEN", "EWS", "OBC-NCL", "SC", "ST"];
@@ -45,7 +46,7 @@ const ABOUT: Record<CutoffExam, string> = {
 export function Cutoff({ states, onWorld }: { states: string[]; onWorld: () => void }) {
   const [st, setSt] = useState<State>(DEFAULT);
   const [picker, setPicker] = useState<"key" | "state" | null>(null);
-  const [x, setX] = useState<Later | null>(null); // an exam that comes later: its "Jald aa raha hai"
+  const [x, setX] = useState<XExam | null>(null); // JEE Advanced / WBJEE have their own panel
   const saves = useProfileSaves();
   useEffect(() => {
     storage.getItem<string | null>(SAVED.cutoff, null).then(raw => {
@@ -74,15 +75,13 @@ export function Cutoff({ states, onWorld }: { states: string[]; onWorld: () => v
   useEffect(() => { if (shown && data) track("cutoff_search_completed", { exam: data.exam, by: data.by, rows: data.rows.length }); }, [shown]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return <>
-    <Switch prefix="cut-exam" value={x ?? exam} onChange={e => setX(e === "jee" ? null : e as Later)}
-      items={[{ key: "jee", label: "JEE Main" }, ...LATER]} />
-    {x ? <Strip form title="Kiska cut off dekhna hai?" testID={`cut-soon-${x}`}>
-      <SoonBody text="Jald aa raha hai" line={`${LATER.find(l => l.key === x)?.label} ka cut off Wit Cards par jald aa raha hai. Tab tak JEE Main ka cut off dekho.`} onWorld={onWorld} />
-    </Strip> : <>
+    <Switch prefix="cut-exam" value={x ?? exam} onChange={e => { if (isX(e)) setX(e); else { setX(null); patch({ exam: e }); } }}
+      items={[{ key: "jee", label: "JEE Main" }, { key: "bitsat", label: "BITSAT" }, { key: "comedk", label: "COMEDK" }, ...X_ITEMS]} />
+    {x ? <XCutoff exam={x} /> : <>
     <ErrorBox error={lists.error ?? undefined} retry={lists.retry} testID="cut-options-error" />
     <Strip form title="Kiska cut off dekhna hai?" testID="cut-form">
       <Switch prefix="cut-by" value={p.by} onChange={by => pick({ by })} items={[{ key: "college", label: w.college.tab }, { key: "branch", label: w.branch.tab }]} />
-      <Chooser testID="cut-pick" label={chosen?.title ?? null} empty={w[p.by].pick} onPress={() => setPicker("key")} />
+      <Chooser testID="cut-pick" label={chosen?.title ?? null} empty={w[p.by].pick} onPress={() => setPicker("key")} lines={exam === "jee" ? 1 : 2} />
       {exam === "jee" ? <>
         <View style={styles.wrap}>
           {CATS.map(c => <Toggle key={c} testID={`cut-cat-${c}`} label={CATEGORY_LABEL[c]} on={st.category === c} onPress={() => patch({ category: c })} />)}

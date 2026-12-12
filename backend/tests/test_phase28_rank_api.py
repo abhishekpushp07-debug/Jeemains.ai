@@ -50,15 +50,17 @@ def test_predict_college_sheet_and_cutoff_for_the_journey():
 
 
 def test_errors_and_other_exams_wait():
-    assert post("/cutoff", {"exam": "comedk", "by": "college", "key": "x"}).status_code == 422  # REQ-726: JEE Main only for now
+    # Phase 30 ported COMEDK / BITSAT: an unknown COMEDK college is now the reference's 404 (was 422 while JEE Main only).
+    assert post("/cutoff", {"exam": "comedk", "by": "college", "key": "x"}).status_code == 404
     assert post("/cutoff", {"exam": "jee", "by": "college", "key": "99999"}).status_code == 404
     assert post("/college", {**JRN, "inst": 99999}).status_code == 404
     assert post("/predict", {"category": "GEN"}).status_code == 422
 
 
 def test_colleges_list_is_jee_only():
+    # Phase 30: the reference's three lists (JEE Main, COMEDK, BITSAT campuses); the JEE Main list is unchanged.
     d = requests.get(BASE + "/colleges", timeout=30).json()
-    assert list(d) == ["jee"] and len(d["jee"]) > 100
+    assert list(d) == ["jee", "comedk", "bitsat"] and len(d["jee"]) > 100 and len(d["comedk"]) > 50 and len(d["bitsat"]) == 3
 
 
 def test_pdfs_are_wit_cards_and_estimates():

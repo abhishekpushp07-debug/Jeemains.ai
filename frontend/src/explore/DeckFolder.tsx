@@ -26,12 +26,12 @@ export function DeckPeek({ id, lift, still }: { id: string; lift: SharedValue<nu
   if (!dark && still) return null; // light at rest shows no cards; with motion off they never appear
   return (
     <View pointerEvents="none" style={styles.wrap} accessible={false} importantForAccessibility="no-hide-descendants">
-      {CARDS.map((c, k) => <Card key={k} k={k} lift={lift} dark={dark} tint={tint} rim={dark ? colors.rimBright : rgba(tint, 0.45)} hint={id} />)}
+      {CARDS.map((c, k) => <Card key={k} k={k} lift={lift} dark={dark} tint={tint} peek={colors.peek} rim={dark ? colors.rimBright : rgba(tint, 0.45)} hint={id} />)}
     </View>
   );
 }
 
-function Card({ k, lift, dark, tint, rim, hint }: { k: number; lift: SharedValue<number>; dark: boolean; tint: string; rim: string; hint: string }) {
+function Card({ k, lift, dark, tint, peek, rim, hint }: { k: number; lift: SharedValue<number>; dark: boolean; tint: string; peek: string | null; rim: string; hint: string }) {
   const c = CARDS[k];
   const a = useAnimatedStyle(() => {
     const t = lift.value;
@@ -46,7 +46,8 @@ function Card({ k, lift, dark, tint, rim, hint }: { k: number; lift: SharedValue
   });
   return (
     <Animated.View style={[styles.card, { left: c.left, width: c.width, borderColor: rim }, a]}>
-      <LinearGradient colors={dark ? [rgba(tint, 0.42), rgba(tint, 0.16)] : [rgba(tint, 0.34), "rgba(255,255,255,0.92)"]} style={StyleSheet.absoluteFill} />
+      {/* Royal Navy (Phase 29b): navy surface cards with a faint subject sheen; the other looks keep the tinted cards */}
+      <LinearGradient colors={dark ? (peek ? [rgba(peek, 1), rgba(tint, 0.14)] : [rgba(tint, 0.42), rgba(tint, 0.16)]) : [rgba(tint, 0.34), "rgba(255,255,255,0.92)"]} style={StyleSheet.absoluteFill} />
       <Hint id={hint} k={k} color={rgba(tint, dark ? 0.75 : 0.6)} />
     </Animated.View>
   );

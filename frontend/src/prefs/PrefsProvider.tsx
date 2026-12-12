@@ -6,7 +6,7 @@ import { usePathname } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { Platform, useColorScheme } from "react-native";
 
-import { maroon, palettes, Scheme, ThemeContext } from "@/src/theme";
+import { navy, palettes, Scheme, ThemeContext } from "@/src/theme";
 import { storage } from "@/src/utils/storage";
 
 export type Exam = "JEE" | "NEET";
@@ -18,6 +18,8 @@ const OLD_DEPTH_KEY = "witcards.depth"; // Phase 26's depth choice; no longer re
 
 const isExam = (v: unknown): v is Exam => v === "JEE" || v === "NEET";
 const isLook = (v: unknown): v is Look => v === "system" || v === "dark" || v === "light";
+// An old saved dark name (any earlier depth) opens as Dark, which is Royal Navy (REQ-752).
+const asLook = (v: unknown): Look => (isLook(v) ? v : v === "maroon" || v === "navy" || v === "graphite" || v === "midnight" ? "dark" : "system");
 
 // No flash of the wrong look at launch (REQ-642). The web reads the saved choice synchronously; phones keep the
 // splash screen up for the moment the saved prefs take to load.
@@ -40,18 +42,18 @@ export const usePrefs = () => useContext(PrefsContext);
 export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [exam, setExamState] = useState<Exam | null>(null);
-  const [look, setLookState] = useState<Look>(() => { const v = saved(LOOK_KEY); return isLook(v) ? v : "system"; });
+  const [look, setLookState] = useState<Look>(() => asLook(saved(LOOK_KEY)));
 
   useEffect(() => {
     let alive = true;
     Promise.all([storage.getItem(EXAM_KEY, null), storage.getItem(LOOK_KEY, null)]).then(([e, l]) => {
       if (!alive) return;
       setExamState(isExam(e) ? e : null);
-      setLookState(isLook(l) ? l : "system");
+      setLookState(asLook(l));
       setReady(true);
       if (Platform.OS !== "web") void SplashScreen.hideAsync().catch(() => {});
     });
-    void storage.removeItem(OLD_DEPTH_KEY).catch(() => {}); // any saved "navy" / "graphite" simply opens in Maroon
+    void storage.removeItem(OLD_DEPTH_KEY).catch(() => {}); // any saved "maroon" / "navy" / "graphite" depth simply opens in Royal Navy
     return () => { alive = false; };
   }, []);
 
@@ -65,9 +67,9 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const onRank = path === "/rank" || path.startsWith("/rank/");
   const scheme: Scheme = onRank ? "dark" : home;
-  // Dark = Deep Maroon (Phase 27b). The Rank tab and Rapid Fire's own screens keep the classic dark palette.
+  // Dark = Royal Navy (Phase 29b). The Rank tab and Rapid Fire's own screens keep the classic dark palette.
   const classic = onRank || path.startsWith("/rapid") || path === "/quiz";
-  const colors = scheme === "light" ? palettes.light : classic ? palettes.dark : maroon;
+  const colors = scheme === "light" ? palettes.light : classic ? palettes.dark : navy;
   const theme = useMemo(() => ({ scheme, colors }), [scheme, colors]);
   const value = useMemo(() => ({ ready, exam, look, setExam, setLook }), [ready, exam, look, setExam, setLook]);
 

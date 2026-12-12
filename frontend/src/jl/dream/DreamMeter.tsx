@@ -19,6 +19,9 @@ import { useDreamShare } from "./DreamShare";
 
 const WHITE = colors.onBrandPrimary, SOFT = colors.custom_rankSilver, MUTED = colors.custom_rankSilverMuted;
 
+/** Phase 30: where COMEDK / BITSAT scores come from (root's rule): Rank World COMEDK marks, COLLEGE WORLD BITSAT score. */
+const NO_SCORE: Record<DreamExam, string> = { jee: "", comedk: "Rank World mein COMEDK marks daalo.", bitsat: "COLLEGE WORLD mein BITSAT score daalo." };
+
 /** How the student gets to the dream at their current speed (marks gained per mock), in a few words. */
 function etaOf(gap: number | null, speed: number | null) {
   if (gap === null) return null;
@@ -75,7 +78,8 @@ export function DreamMeter({ exam, testID, mockId, editable, limit, onAdd, onMor
           </View>
           {prev ? <Delta d={last.score - prev.score} testID={`${testID}-delta`} /> : null}
         </View> : <T testID={`${testID}-nomock`} size={12.5} color={SOFT}>
-          Pehla full {EXAM_NAME[exam]} mock do. Har mock ke baad yahan dikhega har dream college kitne marks door hai.
+          {exam === "jee" ? `Pehla full ${EXAM_NAME[exam]} mock do. Har mock ke baad yahan dikhega har dream college kitne marks door hai.`
+            : `${NO_SCORE[exam]} Har save ke baad yahan dikhega har dream college kitne marks door hai (estimate).`}
         </T>}
 
         {chart && series.length ? <ProgressChart exam={exam} series={series} dreams={shown} compact={chart === "compact"} here={!!mockId} testID={`${testID}-chart`} /> : null}

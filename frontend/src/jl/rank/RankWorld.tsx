@@ -17,6 +17,13 @@ import { Strip, Summary, Switch, Tag, Toggle } from "./controls";
 import { CardButtons, Eyebrow, Hairline, MetalCard, Serial, SerifBig, SilverCaps, Small } from "./MetalCard";
 import { FormButton, useField } from "./accent";
 import { RankShare } from "./RankShare";
+import { RankWorldComedk } from "./RankWorldComedk";
+import { isX, X_ITEMS, XExam } from "./xApi";
+import { XRank } from "./XTools";
+
+// Phase 30: the reference Rank predictor's exam switch (JEE Main, COMEDK, JEE Adv, WBJEE); JEE Main below is unchanged.
+type WorldExam = "jee" | "comedk" | XExam;
+let worldExam: WorldExam = "jee";
 
 const LEVELS: Level[] = ["tough", "normal", "easy"];
 const CATS: Category[] = ["GEN", "EWS", "OBC-NCL", "SC", "ST"];
@@ -40,7 +47,19 @@ const summaryOf = (q: Query) => q.kind === "marks"
 /** What "Is score se colleges dekho" hands to COLLEGE WORLD (Phase 28, REQ-723): the score shown on the card. */
 export type Handover = { marks?: number; percentile?: number; level?: Level; category: Category; pwd: boolean };
 
-export function RankWorld({ onColleges, onScore }: { onColleges: (h: Handover) => void; onScore?: (marks: number, at: number) => void }) {
+export function RankWorld({ onColleges, onScore, onExam }: { onColleges: (h: Handover) => void; onScore?: (marks: number, at: number) => void;
+  onExam?: (exam: "comedk" | XExam, marks?: number) => void }) {
+  const [exam, setExamNow] = useState<WorldExam>(worldExam);
+  const setExam = (e: WorldExam) => { worldExam = e; setExamNow(e); };
+  return <View testID="rank-world" style={{ gap: space.lg }}>
+    <Switch prefix="rw-exam" value={exam} onChange={setExam} items={[{ key: "jee", label: "JEE Main" }, { key: "comedk", label: "COMEDK" }, ...X_ITEMS]} />
+    {isX(exam) ? <XRank exam={exam} onColleges={e => onExam?.(e)} />
+      : exam === "comedk" ? <RankWorldComedk onColleges={m => onExam?.("comedk", m)} />
+      : <JeeWorld onColleges={onColleges} onScore={onScore} />}
+  </View>;
+}
+
+function JeeWorld({ onColleges, onScore }: { onColleges: (h: Handover) => void; onScore?: (marks: number, at: number) => void }) {
   const who = useWho();
   const { details } = useRankDetails();
   const [form, setForm] = useState<Form>(store.form);
@@ -90,7 +109,7 @@ export function RankWorld({ onColleges, onScore }: { onColleges: (h: Handover) =
   };
   const shown = res && query ? res : null;
 
-  return <View testID="rank-world" style={{ gap: space.lg }}>
+  return <View testID="rank-world-jee" style={{ gap: space.lg }}>
     <Switch prefix="rw-mode" value={mode} onChange={setMode} items={[{ key: "marks", label: "My marks" }, { key: "chart", label: "Percentile chart" }]} />
     {mode === "chart" ? <PercentileChart category={form.category} pwd={form.pwd} onPick={fromChart} /> : <>
       {open || !query ? <Strip form title="Your marks" testID="rw-input">

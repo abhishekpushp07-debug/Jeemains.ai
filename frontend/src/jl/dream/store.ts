@@ -188,26 +188,28 @@ export type CheerWin = { mock: Mock; dreams: Dream[] };
 let win: CheerWin | null = null; // dreams the server just let this phone celebrate (claimed there: once, on any device)
 let lastScore = ""; // the same save reported twice (two screens) is sent once
 
-/** A saved JEE Main score (Meri details or Rank World marks). Counts once a dream is set: the server adds the chart
- *  point and returns the dreams it reaches for the first time. Offline or failing: nothing happens (the next save counts). */
-export async function recordScore(marks: number, at: number) {
+/** A saved score: JEE Main (Meri details or Rank World marks), COMEDK (Rank World COMEDK marks) or BITSAT (COLLEGE WORLD
+ *  score), Phase 30. Counts once a dream of that exam is set: the server adds the chart point and returns the dreams it
+ *  reaches for the first time. Offline or failing: nothing happens (the next save counts). */
+export async function recordScore(marks: number, at: number, exam: DreamExam = "jee") {
   await ready;
-  const uid = owner, k = `${uid}|${at}|${marks}`;
-  if (!uid || k === lastScore || !dreamsOf(state, "jee").length) return;
+  const uid = owner, k = `${uid}|${exam}|${at}|${marks}`;
+  if (!uid || k === lastScore || !dreamsOf(state, exam).length) return;
   lastScore = k;
   try {
-    const res = await rk<{ mocks: Mock[]; cheer: Dream[] }>("/rank/dream/score", who, { method: "POST", body: { marks, at } });
+    const res = await rk<{ mocks: Mock[]; cheer: Dream[] }>("/rank/dream/score", who, { method: "POST", body: exam === "jee" ? { marks, at } : { marks, at, exam } });
     if (owner !== uid) return;
     const ids = res.cheer.map(d => d.id);
     state = { ...state, mocks: res.mocks, cheered: [...new Set([...state.cheered, ...ids])] };
-    if (res.cheer.length && res.mocks[0]) win = { mock: res.mocks[0], dreams: res.cheer };
+    const mine = res.mocks.find(m => m.exam === exam && m.at === at) ?? res.mocks.find(m => m.exam === exam);
+    if (res.cheer.length && mine) win = { mock: mine, dreams: res.cheer };
     emit(); void persist();
   } catch { lastScore = ""; }
 }
 
 /** The celebration to play now (once): taken by the Dream Unlocked host. */
 export function claimCheer(exam: DreamExam, _mockId?: string): CheerWin | null {
-  if (exam !== "jee" || !win) return null;
+  if (!win || win.mock.exam !== exam) return null;
   const got = win; win = null;
   return got;
 }

@@ -4,12 +4,11 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { space } from "@/src/jl/theme";
-import { Strip, Switch } from "@/src/jl/rank/controls";
-import { SoonBody } from "@/src/jl/rank/Soon";
+import { Switch } from "@/src/jl/rank/controls";
 import { DreamMeter } from "./DreamMeter";
 import { DreamExam, dreamsOf, EXAM_NAME, EXAMS, MAX_DREAMS, useDreams } from "./store";
 
-export function DreamPanel({ onAdd }: { onAdd: () => void }) {
+export function DreamPanel({ onAdd }: { onAdd: (exam: DreamExam) => void }) {
   const s = useDreams();
   const [exam, setExam] = useState<DreamExam | null>(null);
   const first = EXAMS.find(e => dreamsOf(s, e).length) ?? null;
@@ -19,8 +18,7 @@ export function DreamPanel({ onAdd }: { onAdd: () => void }) {
   return <View testID="dream-panel" style={styles.wrap}>
     <Switch prefix="dream-exam" value={shown} onChange={setExam}
       items={EXAMS.map(e => ({ key: e, label: `${EXAM_NAME[e]} ${dreamsOf(s, e).length}/${MAX_DREAMS}` }))} />
-    {shown === "jee" ? <DreamMeter exam={shown} testID="dream-meter" editable chart="full" onAdd={onAdd} />
-      : <Strip form title="Kitne marks door?" testID={`dream-soon-${shown}`}><SoonBody text="Jald aa raha hai" line={`${EXAM_NAME[shown]} ke dream college Wit Cards par jald aa rahe hain. Tab tak JEE Main ka dream jodo.`} /></Strip>}
+    <DreamMeter exam={shown} testID="dream-meter" editable chart="full" onAdd={() => onAdd(shown)} />
   </View>;
 }
 

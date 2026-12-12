@@ -46,7 +46,7 @@ def test_target_compare_and_pdf():
     assert c["items"][0]["title"] == t["college"]["short"] and c["notes"]
     cc = requests.post(f"{BASE}/rank/compare/colleges", json={"items": [{"exam": "jee", "id": "0"}, {"exam": "jee", "id": "1"}], **WHO}, timeout=30).json()
     assert len(cc["items"]) == 2 and cc["items"][0]["easiest"]
-    assert requests.post(f"{BASE}/rank/compare/colleges", json={"items": [{"exam": "comedk", "id": "E001"}], **WHO}, timeout=30).status_code == 422  # REQ-737
+    assert requests.post(f"{BASE}/rank/compare/colleges", json={"items": [{"exam": "comedk", "id": "E001"}], **WHO}, timeout=30).status_code == 200  # Phase 30: COMEDK ported
     p = requests.post(f"{BASE}/rank/pdf/target/jee", json={"inst": 0, **WHO}, timeout=60)
     assert p.status_code == 200 and "WitCards-" in p.headers["content-disposition"]
     text = pdf_text(p.content)
@@ -63,7 +63,8 @@ def test_dreams_saved_merged_and_limited():
     b = requests.put(f"{BASE}/rank/dream/dreams", headers=H, json={"dreams": [dream(2), dream(3)], "base": ["jee-1", "jee-2"]}, timeout=30).json()
     assert [d["id"] for d in b["dreams"]] == ["jee-2", "jee-3"]
     assert requests.put(f"{BASE}/rank/dream/dreams", headers=H, json={"dreams": [dream(4), dream(4)], "base": []}, timeout=30).status_code == 400
-    assert requests.put(f"{BASE}/rank/dream/dreams", headers=H, json={"dreams": [dict(dream(5), exam="comedk")], "base": []}, timeout=30).status_code == 422
+    # Phase 30 (root's decision): COMEDK / BITSAT dreams are allowed now; exams the reference Dream does not offer still 422
+    assert requests.put(f"{BASE}/rank/dream/dreams", headers=H, json={"dreams": [dict(dream(5), exam="adv")], "base": []}, timeout=30).status_code == 422
     assert requests.post(f"{BASE}/rank/dream/cheered", headers=H, json={"ids": ["jee-2"]}, timeout=30).json() == {"ok": True}
     assert requests.get(f"{BASE}/rank/dream", headers=H, timeout=30).json()["cheered"] == ["jee-2"]
 

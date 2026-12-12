@@ -1,9 +1,10 @@
 // COLLEGE WORLD (Rank tab tile, Phase 28 port of the reference College predictor, JEE Main pane): the student's score ->
 // the Rank Card, the college-branch list (Safe / Likely / Borderline, by college type and branch), the college sheet with
 // every round and seat path, the shortlist and the PDF. Every figure is a 2026-data estimate from our server (/api/rank).
-// The other exams in the switch say "Jald aa raha hai" (REQ-726). The form starts from Meri details (./profile).
+// Phase 30: the reference switch's other exams, BITSAT, COMEDK, JEE Advanced and WBJEE, each in its own pane (kept mounted,
+// like the reference examPane). The JEE Main form starts from Meri details (./profile).
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { ErrorBox, T } from "@/src/jl/components/ui";
 import { rankColors as colors } from "@/src/jl/theme";
 import { storage } from "@/src/utils/storage";
@@ -22,7 +23,10 @@ import { shareCard } from "@/src/jl/shareCard";
 import { useShareLink } from "./shareLink";
 import { useShortlist } from "./shortlist";
 import { SAVED, useProfileSaves } from "./profile";
-import { LATER, Later, SoonBody } from "./Soon";
+import { BitsatPanel } from "./Bitsat";
+import { ComedkPanel } from "./Comedk";
+import { X_ITEMS, XExam } from "./xApi";
+import { XColleges } from "./XTools";
 import type { Handover } from "./RankWorld";
 import { setJeeProfile } from "@/src/jl/dream/need";
 
@@ -33,8 +37,19 @@ function summaryOf(b: FormBody) {
 }
 
 /** `seed` = a Rank World result handed over (REQ-723); `at` makes each tap a new handover. */
-export function CollegeWorld({ seed, onWorld }: { seed: (Handover & { at: number }) | null; onWorld: () => void }) {
-  const [later, setLater] = useState<Later | null>(null);
+type Exam = "jee" | "bitsat" | "comedk" | XExam;
+/** `ask` = Rank World's COMEDK / JEE Advanced / WBJEE "Is score se colleges dekho": that exam in front (COMEDK runs its marks). */
+export function CollegeWorld({ seed, ask }: { seed: (Handover & { at: number }) | null; onWorld?: () => void;
+  ask?: { exam: "comedk" | "bitsat" | XExam; marks?: number; at: number } | null }) {
+  const [exam, setExamNow] = useState<Exam>("jee");
+  const [seenExam, setSeenExam] = useState<Exam[]>(["jee"]);
+  const setExam = (e: Exam) => { setExamNow(e); setSeenExam(s => (s.includes(e) ? s : [...s, e])); };
+  const [comedkSeed, setComedkSeed] = useState<{ marks: number; at: number } | null>(null);
+  useEffect(() => {
+    if (!ask) return;
+    if (ask.exam === "comedk" && ask.marks !== undefined) setComedkSeed({ marks: ask.marks, at: ask.at });
+    setExam(ask.exam);
+  }, [ask?.at]); // eslint-disable-line react-hooks/exhaustive-deps
   const [mode, setMode] = useState<"marks" | "chart">("marks");
   const [meta, setMeta] = useState<Meta | null>(null);
   const [metaError, setMetaError] = useState<string | null>(null);
@@ -88,7 +103,7 @@ export function CollegeWorld({ seed, onWorld }: { seed: (Handover & { at: number
       if (typeof body !== "string") { storage.setItem(SAVED.college, JSON.stringify(nf)); setSegment("all"); setPage(1); setQuery(body); setOpen(false); }
       return nf;
     });
-    setLater(null); setMode("marks");
+    setExam("jee"); setMode("marks");
   }, [seed?.at]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A JEE dream pinned from this list needs marks for this form's category, gender, PwD and state (the reference rule).
@@ -107,11 +122,19 @@ export function CollegeWorld({ seed, onWorld }: { seed: (Handover & { at: number
     if (body) setDetail({ ...body, inst: s.inst, prog: s.prog, quota: s.quota, gender: s.gender, seat: s.seat });
   };
 
+  // Each exam's pane stays mounted once seen, hidden while another is in front (the reference examPane).
+  const pane = (e: Exam, node: React.ReactNode) => seenExam.includes(e)
+    ? <View key={e} testID={`rank-exam-pane-${e}`} style={[styles.pane, exam !== e && styles.hidden]}>{node}</View> : null;
   return <>
-    <Switch prefix="rank-exam" value={later ?? "jee"} onChange={e => setLater(e === "jee" ? null : e as Later)} items={[{ key: "jee", label: "JEE Main" }, ...LATER]} />
-    {later ? <Strip form title="Your score" testID={`rank-exam-soon-${later}`}>
-      <SoonBody text="Jald aa raha hai" line={`${LATER.find(l => l.key === later)?.label} ke colleges Wit Cards par jald aa rahe hain. Tab tak JEE Main ke colleges dekho.`} onWorld={onWorld} />
-    </Strip> : <>
+    <Switch prefix="rank-exam" value={exam} onChange={setExam} items={[{ key: "jee", label: "JEE Main" }, { key: "bitsat", label: "BITSAT" }, { key: "comedk", label: "COMEDK" }, ...X_ITEMS]} />
+    {pane("adv", <XColleges exam="adv" />)}
+    {pane("wb", <XColleges exam="wb" />)}
+    {pane("bitsat", <BitsatPanel onShortlist={() => setShortOpen(true)} />)}
+    {pane("comedk", <>
+      <ErrorBox error={metaError ?? undefined} retry={loadMeta} testID="comedk-meta-error" />
+      <ComedkPanel groups={meta?.comedk.groups ?? []} seed={comedkSeed} onSeedUsed={() => setComedkSeed(null)} onShortlist={() => setShortOpen(true)} />
+    </>)}
+    {pane("jee", <>
       <Switch prefix="rank-mode" value={mode} onChange={setMode} items={[{ key: "marks", label: "My marks" }, { key: "chart", label: "Percentile chart" }]} />
       <ErrorBox error={metaError ?? undefined} retry={loadMeta} testID="rank-meta-error" />
 
@@ -134,10 +157,15 @@ export function CollegeWorld({ seed, onWorld }: { seed: (Handover & { at: number
         <T size={11.5} color={colors.custom_dim}>Data: NTA JEE Main 2026, JoSAA 2026 Round 1–5, CSAB Special 2026 Round 1–2, JAC Delhi 2026 Round 1–4. Trend: JoSAA 2025 final round.</T>
         {meta?.missing.map(m => <T key={m} size={11.5} color={colors.custom_dim}>{m}</T>)}
       </View>
-    </>}
+    </>)}
     <Picker visible={branchPicker} title="Branch" options={meta?.branches ?? []} value={form.branches} multi allLabel="All branches"
       onChange={setBranches} onClose={() => setBranchPicker(false)} testID="rank-list-branch-picker" />
     <ShortlistSheet visible={shortOpen} onClose={() => setShortOpen(false)} onOpen={query ? s => openSeat(s) : undefined} />
     {detail ? <CollegeSheet key={`${detail.inst}-${detail.prog}-${detail.rank}-${detail.percentile}-${detail.marks}`} req={detail} onClose={() => setDetail(null)} /> : null}
   </>;
 }
+
+const styles = StyleSheet.create({
+  pane: { gap: 16 },
+  hidden: { display: "none" },
+});

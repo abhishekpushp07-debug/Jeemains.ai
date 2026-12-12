@@ -29,7 +29,7 @@ export function MetalCard({ badge, children, foot, testID, cardRef }: { badge: s
         <DiamondMark width={20} />
         <T w="bold" size={11} color={silver} style={styles.track}>WIT CARDS</T>
       </View>
-      <T w="bold" size={10.5} color={bloodInk} style={[styles.track, { flexShrink: 1 }]} numberOfLines={1}>{badge}</T>
+      <T w="bold" size={10.5} color={bloodInk} style={[styles.track, { flexShrink: 1, textAlign: "right" }]} numberOfLines={2}>{badge}</T>
     </View>
     {children}
     {foot ? <View style={[styles.foot, narrow && styles.footStack]}>{foot}</View> : null}

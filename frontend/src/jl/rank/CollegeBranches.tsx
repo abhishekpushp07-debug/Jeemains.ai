@@ -6,9 +6,9 @@ import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { buzz, ErrorBox, Press, T } from "@/src/jl/components/ui";
 import { Glyph } from "@/src/jl/components/Glyph";
 import { rankColors as colors, radius, space } from "@/src/jl/theme";
-import { fmt, JeeProfileIn, targetJee } from "./api";
+import { fmt, JeeProfileIn, targetBitsat, targetComedk, targetJee } from "./api";
 import type { CompareCollege } from "./colleges";
-import { jeeRowSaved, Saved, toggleSaved, useShortlist } from "./shortlist";
+import { bitsatRowSaved, comedkRowSaved, jeeRowSaved, Saved, toggleSaved, useShortlist } from "./shortlist";
 
 export const FULL: Record<CompareCollege["exam"], number> = { jee: 300, comedk: 180, bitsat: 390 };
 /** ₹3,22,000 → "₹3.22 L". */
@@ -22,7 +22,14 @@ async function rowsOf(c: CompareCollege, p: JeeProfileIn): Promise<Row[]> {
     return t.rows.map(r => ({ name: `${r.branch}${r.degree ? ` (${r.degree})` : ""}`, marks: r.final.marks.normal, saved: jeeRowSaved(c.title, r),
       line: [`Closing ${fmt(r.final.close)} ${r.rank_type} · ${r.final.label}`, r.seats ? `${r.seats} seats` : null].filter(Boolean).join(" · ") }));
   }
-  return []; // other exams come later (REQ-737)
+  if (c.exam === "comedk") {
+    const t = await targetComedk(c.key);
+    return t.rows.map(r => ({ name: r.course, marks: r.final.mid, saved: comedkRowSaved(c.key, c.title, r),
+      line: [`Closing ${fmt(r.final.close)} · ${r.final.label}`, r.fee ? lakh(r.fee) : null, r.seats ? `${r.seats} GM seats` : null].filter(Boolean).join(" · ") }));
+  }
+  const t = await targetBitsat();
+  return t.rows.filter(r => r.campus === c.key).map(r => ({ name: r.program, marks: r.cutoff, saved: bitsatRowSaved(r),
+    line: [`Cutoff ${r.cutoff} · 2026`, r.history.length > 1 && r.history[r.history.length - 2] != null ? `2025: ${r.history[r.history.length - 2]}` : null].filter(Boolean).join(" · ") }));
 }
 
 export function CollegeBranches({ college, profile, testID, onBranches }: { college: CompareCollege; profile: JeeProfileIn; testID: string; onBranches: () => void }) {

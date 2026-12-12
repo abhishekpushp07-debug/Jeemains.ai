@@ -54,7 +54,7 @@ export function Backdrop({ live = false }: { live?: boolean }) {
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: "hidden" }]}>
       <Svg width="100%" height="100%" preserveAspectRatio="none" style={StyleSheet.absoluteFill}>
         <Defs>
-          <LinearGradient id={`bg-${colors.name}`} x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={`bg-${colors.name}`} x1="0" y1="0" x2={colors.bgDiagonal ? "1" : "0"} y2="1">
             <Stop offset="0" stopColor={colors.bgTop} />
             <Stop offset="0.5" stopColor={colors.bgMid} />
             <Stop offset="1" stopColor={colors.bgBottom} />

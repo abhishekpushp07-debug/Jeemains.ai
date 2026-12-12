@@ -62,6 +62,7 @@ const dark = {
   bgTop: "#17191F",
   bgMid: "#101215", // the straight midpoint: the classic two-stop gradient, unchanged
   bgBottom: "#0A0B0E",
+  bgDiagonal: false, // Royal Navy's backdrop runs top-left → bottom-right; the others stay vertical
   glowCool: "#A9BCFF",
   glowCoolOpacity: 0.10,
   glowSoft: "#FFFFFF",
@@ -108,6 +109,8 @@ const dark = {
   orbCore: "#C9D5FF",
   orbEdge: "#2A2F45",
   objectLine: "rgba(255,255,255,0.55)",
+  ring: null as string[] | null, // progress rings: a two-colour sweep (Royal Navy only); null = the theme's own single colour
+  peek: null as string | null, // Home deck-folder cards: a navy surface fill (Royal Navy only); null = the subject tint
   // Rapid Fire arena (Phase 13, pocket a): a restrained jewel palette for feedback and gems only
   sapphire: "#8FAEFF",
   emerald: "#46C79A",
@@ -170,6 +173,7 @@ const light: typeof dark = {
   bgTop: "#F5F6F9",
   bgMid: "#ECEEF3",
   bgBottom: "#E3E6EC",
+  bgDiagonal: false,
   glowCool: "#B9C8FF",
   glowCoolOpacity: 0.38,
   glowSoft: "#FFFFFF",
@@ -209,6 +213,8 @@ const light: typeof dark = {
   orbCore: "#FFFFFF",
   orbEdge: "#B8C3E6",
   objectLine: "rgba(21,22,27,0.42)",
+  ring: null,
+  peek: null,
   sapphire: "#2B4FD0",
   emerald: "#0C8460",
   ruby: "#C21D3D",
@@ -223,24 +229,28 @@ const light: typeof dark = {
 export const palettes = { dark, light };
 export type Palette = typeof dark;
 
-// Dark mode = Deep Maroon only (Phase 27b, REQ-700; the Phase 26 Maroon values, unchanged). A complete palette over the
-// classic dark keys. The classic `dark` above stays for Rank's app chrome and Rapid Fire's few shared screens.
-export const maroon: Palette = {
-  ...dark, name: "maroon",
-  surface: "#12050B", onSurface: "#F6E7E9", surfaceSecondary: "rgba(255,205,200,0.05)", onSurfaceSecondary: "#F6E7E9", surfaceTertiary: "rgba(255,205,200,0.09)", onSurfaceTertiary: "#F6E7E9",
-  surfaceInverse: "#F6E7E9", onSurfaceInverse: "#12050B",
-  brand: "#E9C585", brandPrimary: "#E9C585", onBrandPrimary: "#12050B", brandSecondary: "#E9C585", onBrandSecondary: "#12050B", brandTertiary: "rgba(233,197,133,0.13)", onBrandTertiary: "#F0D29C",
-  success: "#E9C585", warning: "#E9C585", error: "#E9C585", info: "#E9C585", onSuccess: "#12050B", onWarning: "#12050B", onError: "#12050B", onInfo: "#12050B", onBrand: "#12050B",
-  border: "rgba(240,200,185,0.10)", borderStrong: "rgba(240,200,185,0.20)", divider: "rgba(240,200,185,0.08)", muted: "#D0B3B9",
-  text: "#F5E5E8", textLarge: "#FF8096", textHalo: "rgba(14,2,6,0.7)", textSecondary: "#E5C9CE", textTertiary: "#D4B1B8", iconMuted: "#DBC3C7",
-  ctaBg: "rgba(233,197,133,0.12)", ctaText: "#F0D29C", ctaFillTop: "rgba(160,42,74,0.96)", ctaFill: "rgba(128,26,56,0.96)", ctaRim: "#F0D29C", ctaGlow: "rgba(233,197,133,0.42)", ctaLabel: "#FBF1EC", inputText: "#FBEDEF",
-  bgTop: "#2C0C18", bgMid: "#1E0811", bgBottom: "#10040A", glowCool: "#E9C585", glowCoolOpacity: 0.08, glowSoft: "#FFE6DC", glowSoftOpacity: 0.035,
-  glassTop: "rgba(255,206,200,0.078)", glassBottom: "rgba(238,168,168,0.042)", glassHighlight: "rgba(255,222,210,0.075)", rim: "rgba(242,202,182,0.17)", rimBright: "rgba(246,212,186,0.3)",
-  innerLight: "rgba(255,226,212,0.11)", shadow: "rgba(10,1,4,0.55)", lensTop: "rgba(255,212,200,0.12)", lensBottom: "rgba(240,180,170,0.05)", lensRim: "rgba(246,214,190,0.32)",
-  track: "rgba(255,200,200,0.06)", hairline: "rgba(240,200,185,0.16)", barFill: "rgba(30,8,16,0.66)", barFillStill: "rgba(36,10,19,0.96)", keyFill: "#2A0E19",
-  glassGloss: "rgba(255,226,212,0.085)", rimHi: "rgba(248,218,195,0.55)", rimLo: "rgba(240,190,170,0.06)", innerShade: "rgba(10,0,4,0.35)", dropShadow: "rgba(8,0,3,0.6)",
-  orbA: "#B0395A", orbB: "#C4885C", orbC: "#7A2342", orbOpacity: 0.18, storyRing: ["#F0D29C", "#D9667E", "#A01C3E"],
-  blush: "#C4243F", blushFill: 0.09, blushRim: 0.36, orbCore: "#F4D9C8", orbEdge: "#3E1222", objectLine: "rgba(250,225,210,0.55)",
+// Dark mode = Royal Navy only (Phase 29b, REQ-750/751; owner reference design_refs/navy_dark_ref.png). A complete palette
+// over the classic dark keys: a soft diagonal navy backdrop, navy glass, all text and line icons in white tones, no maroon.
+// The classic `dark` above stays for Rank's app chrome and Rapid Fire's few shared screens.
+export const navy: Palette = {
+  ...dark, name: "navy",
+  surface: "#141B45", onSurface: "#FFFFFF", surfaceSecondary: "rgba(200,210,255,0.05)", onSurfaceSecondary: "#FFFFFF", surfaceTertiary: "rgba(34,39,69,0.92)", onSurfaceTertiary: "#FFFFFF",
+  surfaceInverse: "#EEF0FD", onSurfaceInverse: "#141B45",
+  brand: "#A9BCFF", brandPrimary: "#A9BCFF", onBrandPrimary: "#141B45", brandSecondary: "#A9BCFF", onBrandSecondary: "#141B45", brandTertiary: "rgba(169,188,255,0.12)", onBrandTertiary: "#DFE4FF",
+  success: "#A9BCFF", warning: "#A9BCFF", error: "#A9BCFF", info: "#A9BCFF", onSuccess: "#141B45", onWarning: "#141B45", onError: "#141B45", onInfo: "#141B45", onBrand: "#141B45",
+  border: "rgba(190,200,255,0.12)", borderStrong: "rgba(190,200,255,0.22)", divider: "rgba(190,200,255,0.09)", muted: "#C4C9E5",
+  text: "#FFFFFF", textLarge: "#FFFFFF", textHalo: "rgba(6,9,32,0.6)", textSecondary: "#DFE4FF", textTertiary: "#C4C9E5", iconMuted: "#DFE4FF",
+  ctaBg: "rgba(169,188,255,0.12)", ctaText: "#DFE4FF", ctaFillTop: "rgba(52,112,245,0.96)", ctaFill: "rgba(35,99,235,0.96)", ctaRim: "#A9C4FF", ctaGlow: "rgba(35,99,235,0.45)", ctaLabel: "#FFFFFF", inputText: "#FFFFFF",
+  bgTop: "#0E1C37", bgMid: "#171A4E", bgBottom: "#102540", bgDiagonal: true, glowCool: "#A9BCFF", glowCoolOpacity: 0.08, glowSoft: "#DFE4FF", glowSoftOpacity: 0.035,
+  glassTop: "rgba(26,30,68,0.70)", glassBottom: "rgba(23,26,59,0.58)", glassHighlight: "rgba(220,228,255,0.07)", rim: "rgba(56,60,93,0.95)", rimBright: "rgba(96,104,158,0.9)",
+  innerLight: "rgba(210,220,255,0.09)", shadow: "rgba(4,6,22,0.5)", lensTop: "rgba(40,46,84,0.96)", lensBottom: "rgba(34,39,69,0.92)", lensRim: "rgba(84,92,140,0.9)",
+  track: "rgba(200,210,255,0.06)", hairline: "rgba(56,60,93,0.95)", barFill: "rgba(20,23,56,0.66)", barFillStill: "rgba(22,25,60,0.96)", keyFill: "#222745",
+  glassGloss: "rgba(220,228,255,0.06)", rimHi: "rgba(200,210,255,0.42)", rimLo: "rgba(42,46,82,0.6)", innerShade: "rgba(4,6,24,0.32)", dropShadow: "rgba(3,5,20,0.55)",
+  orbA: "#4C50C8", orbB: "#1E6C8A", orbC: "#2D4E9E", orbOpacity: 0.2, storyRing: ["#A9BCFF", "#8C72E0", "#5CB8D0"],
+  blush: "#7DB4E0", blushFill: 0.08, blushRim: 0.32, orbCore: "#C9D5FF", orbEdge: "#262B55", objectLine: "rgba(235,238,255,0.55)",
+  ring: ["#5CB8D0", "#B4BE84"], peek: "#222745",
+  // Jewels: no red in navy. Ruby (errors, losses, streaks, third place) becomes a warm amber; gold is the reference's dot.
+  ruby: "#F2A65A", rubyFill: "rgba(242,166,90,0.13)", gold: "#E3B94E", goldFill: "rgba(227,185,78,0.12)",
 };
 
 type ThemeValue = { scheme: Scheme; colors: Palette };

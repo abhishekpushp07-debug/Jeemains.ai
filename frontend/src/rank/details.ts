@@ -7,7 +7,11 @@ import { Category, CATEGORY_LABEL, fmt, Level, rk } from "@/src/rank/api";
 import { storage } from "@/src/utils/storage";
 
 export type JeeDetails = { marks: string; pct: string; rank: string; level: Level; category: Category; female: boolean; pwd: boolean; state: string | null };
-export type Details = { jee: JeeDetails | null; at: number };
+/** Phase 30, optional (the reference profile's fields): COMEDK marks / rank and the BITSAT score, as typed. */
+export type ComedkDetails = { marks: string; rank: string };
+export type BitsatDetails = { score: string };
+export type Details = { jee: JeeDetails | null; at: number; comedk?: ComedkDetails | null; bitsat?: BitsatDetails | null };
+export type MoreDetails = { comedk: ComedkDetails | null; bitsat: BitsatDetails | null };
 export const EMPTY_JEE: JeeDetails = { marks: "", pct: "", rank: "", level: "normal", category: "GEN", female: false, pwd: false, state: null };
 
 type Rule = { min: number; max: number; label: string; hint: string; bad: string; len: number; decimal?: boolean };
@@ -59,8 +63,9 @@ export function useRankDetails() {
       } catch { setD(shared); }
     })();
   }, [who.token, who.guestId]); // eslint-disable-line react-hooks/exhaustive-deps
-  const save = async (jee: JeeDetails | null) => {
-    const next: Details = { jee, at: Date.now() };
+  /** `more` (Phase 30): the COMEDK / BITSAT parts; left out = sent as before, and the saved ones stay. */
+  const save = async (jee: JeeDetails | null, more?: MoreDetails) => {
+    const next: Details = { jee, at: Date.now(), ...(more ?? {}) };
     const got = await rk<Details>("/profile/rank-details", who, { method: "PUT", body: next });
     publish(got.at >= next.at ? got : next);
   };

@@ -40,6 +40,14 @@ const BEAMS = [gemColors.kohinoor, K.foil[1], fx.ice, arena.gold];
 const ACCENT: Record<number, string> = { 0: "levelup", 8: "go", 16: "correct", 24: "tick", 28: "tick", 32: "combo", 40: "correct", 48: "coin", 56: "tick", 60: "win" };
 
 /** Opens the celebration when this screen (in focus) has a saved score that crossed a dream for the first time. */
+/** Phase 30: the banner's one-line plate is narrow; a long COMEDK / BITSAT college name shows as its initials there
+ *  ("R V College of Engineering" -> "RVCE"). The full name is in the row just below. JEE Main keeps the name as before. */
+function plateName(name: string) {
+  if (name.length <= 18) return name;
+  const skip = new Set(["of", "and", "the", "&", "for", "in"]);
+  return name.replace(/\(.*?\)/g, " ").split(/[\s.,-]+/).filter(w => w && !skip.has(w.toLowerCase())).map(w => w[0].toUpperCase()).join("").slice(0, 8);
+}
+
 export function DreamCheerHost({ exam, mockId }: { exam: DreamExam; mockId?: string }) {
   const s = useDreams();
   const focused = useIsFocused();
@@ -259,7 +267,7 @@ function DreamCheer({ win, exam, name, onClose }: { win: CheerWin; exam: DreamEx
               <Pole side="left" level={level} height={bh + 30} />
               <Pole side="right" level={level} height={bh + 30} />
               <View style={styles.bannerAt}>
-                <CheerBanner w={bw} h={bh} top={medal / 2} level={level} name={d.college} word="DREAM UNLOCKED!" clock={clock} count={COUNTS} glitter={glitter} wave={flutter} sweep={sweep} />
+                <CheerBanner w={bw} h={bh} top={medal / 2} level={level} name={exam === "jee" ? d.college : plateName(d.college)} word="DREAM UNLOCKED!" clock={clock} count={COUNTS} glitter={glitter} wave={flutter} sweep={sweep} />
               </View>
               <View style={[styles.medal, { width: medal, height: medal, borderRadius: medal / 2, top: -medal / 2, left: bw / 2 + 4 - medal / 2 }]}>
                 <LinearGradient colors={[K.trim[0], K.trim[1], K.trim[2]]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />

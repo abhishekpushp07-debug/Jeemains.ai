@@ -11,11 +11,14 @@ from pydantic import BaseModel, Field, field_validator
 
 from core.db import get_db
 from features.accounts.merge import register
+from features.rank import bitsat as rb
+from features.rank import comedk as ck
 from features.rank import dream
 from features.rank import jee_cutoff as jc
 from features.rank import jee_main as jm
 from features.rank import jee_pdf as jp
 from features.rank import jee_seats as js
+from features.rank import x_seats
 from features.rapid.router import player
 
 router = APIRouter(tags=["rank"])
@@ -24,7 +27,9 @@ router = APIRouter(tags=["rank"])
 @router.get("/rank/meta")
 def meta():
     """Phase 22's meta, plus what COLLEGE WORLD needs (Phase 28): branch groups, last year's round label, data notes."""
-    return {**jm.meta(), **js.meta_extra()}
+    extra = js.meta_extra()
+    # Phase 30: the reference meta's BITSAT source and COMEDK block (Rank World / COLLEGE WORLD's COMEDK).
+    return {**jm.meta(), **extra, "sources": [*extra["sources"], {"label": "BITS admissions: BITSAT cut-offs", "url": rb.SOURCE}], "comedk": ck.meta()}
 
 
 # Phase 28: COLLEGE WORLD (list + college sheet), CUT OFF, the college list for pickers, saved colleges and the PDFs.
@@ -42,6 +47,19 @@ router.post("/rank/compare")(jc.compare)
 router.post("/rank/compare/colleges")(jc.compare_colleges)
 router.post("/rank/pdf/target/jee")(jp.target_jee)
 router.include_router(dream.router)
+# Phase 30: the other exams, the reference routes exactly (BITSAT, COMEDK, JEE Advanced and WBJEE under /rank/x/{adv|wb}/...).
+router.post("/rank/bitsat")(rb.predict)
+router.post("/rank/comedk")(ck.predict)
+router.post("/rank/comedk/college")(ck.college)
+router.post("/rank/target/comedk")(jc.target_comedk)
+router.get("/rank/target/bitsat")(jc.target_bitsat)
+router.post("/rank/pdf/comedk")(jp.comedk)
+router.post("/rank/pdf/bitsat")(jp.bitsat)
+router.post("/rank/pdf/target/comedk")(jp.target_comedk)
+router.post("/rank/pdf/target/bitsat")(jp.target_bitsat)
+_x = APIRouter(prefix="/rank")
+x_seats.register(_x)
+router.include_router(_x)
 router.post("/rank/estimate")(jm.estimate)
 router.post("/rank/percentile")(jm.percentile)
 
@@ -99,15 +117,48 @@ def _num(v: str, lo: float, hi: float, whole: bool, bad: str) -> str:
     return v
 
 
+class ComedkDetails(BaseModel):
+    """Phase 30: Meri details, COMEDK part (the reference profile's fields, optional): marks and/or rank, as typed."""
+    marks: str = Field(default="", max_length=3)
+    rank: str = Field(default="", max_length=6)
+
+    @field_validator("marks")
+    @classmethod
+    def ok_marks(cls, v):
+        return _num(v, 0, 180, True, "COMEDK marks 0 se 180 ke beech poore ank mein daalo.")
+
+    @field_validator("rank")
+    @classmethod
+    def ok_rank(cls, v):
+        return _num(v, 1, 200_000, True, "COMEDK rank 1 se 2,00,000 ke beech poore ank mein daalo.")
+
+
+class BitsatDetails(BaseModel):
+    """Phase 30: Meri details, BITSAT part (the reference profile's field, optional): the score, as typed."""
+    score: str = Field(default="", max_length=4)
+
+    @field_validator("score")
+    @classmethod
+    def ok_score(cls, v):
+        return _num(v, -130, 390, True, "BITSAT score −130 se 390 ke beech poore ank mein daalo.")
+
+
 class DetailsIn(BaseModel):
     jee: Optional[JeeDetails] = None  # None = "Meri details hatao"
     at: float = Field(gt=0)  # when the phone saved it (ms); the newest save wins
+    # Phase 30, optional: a phone that does not send them (older app) leaves the saved ones as they are
+    comedk: Optional[ComedkDetails] = None
+    bitsat: Optional[BitsatDetails] = None
+
+
+EXTRA = ("comedk", "bitsat")
 
 
 def view(doc: Optional[dict]) -> dict:
+    """The JEE Main answer is exactly as before; COMEDK / BITSAT appear only once saved (old details load as they were)."""
     if not doc:
         return {"jee": None, "at": 0}
-    return {"jee": doc.get("jee"), "at": doc.get("at", 0)}
+    return {"jee": doc.get("jee"), "at": doc.get("at", 0), **{k: doc[k] for k in EXTRA if doc.get(k)}}
 
 
 @router.get("/profile/rank-details")
@@ -122,6 +173,13 @@ async def put_details(body: DetailsIn, authorization: Optional[str] = Header(Non
     if body.at > (time.time() + 86400) * 1000:
         raise HTTPException(422, "Phone ki ghadi theek karo.")
     doc = {"jee": body.jee.model_dump() if body.jee else None, "at": body.at, "ts": time.time()}
+    sent = body.model_fields_set
+    for k in EXTRA:
+        part = getattr(body, k)
+        if k in sent:  # sent: saved as sent (null / all empty = removed)
+            doc[k] = part.model_dump() if part and any(part.model_dump().values()) else None
+        elif body.jee is None and not (sent & set(EXTRA)):  # an older phone's "Meri details hatao" removes them too
+            doc[k] = None
     db = get_db()
     # Only a newer save replaces the stored one (two phones racing: the later save wins, whichever request lands last).
     res = await db["rank_details"].update_one({"_id": uid, "at": {"$lt": body.at}}, {"$set": doc})
@@ -136,15 +194,16 @@ async def put_details(body: DetailsIn, authorization: Optional[str] = Header(Non
 async def merge_rank_details(db, account: dict, guest_id: str, payload: dict) -> dict:
     """Once, on sign-up / first sign-in from a guest phone: the guest's details become the account's if it has none newer."""
     g = await db["rank_details"].find_one({"_id": f"g:{guest_id}"})
-    if not g or not g.get("jee"):
+    if not g or not (g.get("jee") or any(g.get(k) for k in EXTRA)):
         return {"rank_details": "none"}
     uid = f"a:{account['_id']}"
-    res = await db["rank_details"].update_one({"_id": uid, "at": {"$lt": g["at"]}}, {"$set": {"jee": g["jee"], "at": g["at"], "ts": time.time()}})
+    moved = {"jee": g.get("jee"), **{k: g.get(k) for k in EXTRA}}  # Phase 30: the COMEDK / BITSAT parts move with it
+    res = await db["rank_details"].update_one({"_id": uid, "at": {"$lt": g["at"]}}, {"$set": {**moved, "at": g["at"], "ts": time.time()}})
     if res.matched_count:
         return {"rank_details": "moved"}
     if await db["rank_details"].find_one({"_id": uid}):
         return {"rank_details": "kept"}
-    await db["rank_details"].insert_one({"_id": uid, "jee": g["jee"], "at": g["at"], "ts": time.time()})
+    await db["rank_details"].insert_one({"_id": uid, **moved, "at": g["at"], "ts": time.time()})
     return {"rank_details": "moved"}
 
 

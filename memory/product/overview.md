@@ -113,7 +113,13 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
 - Phase 28 (was 23) → JEE College World, Cut off, lists, Rounds, Seat list → F-22
 - Phase 24 → Target marks, Compare, Shortlist, search, college sheet, branches → F-23
 - Phase 25 → BITSAT, COMEDK and the other Rank exams, PDFs, share cards → F-24
-- Phase 26 → Colleges for JEE → F-37
+- Phase 26 → Colleges for JEE → F-37 — **replaced by the owner's model (12 Dec 2026):**
+  - **PAUSED (owner, 12 Dec 2026):** "Pause the feature… Firstly, I will build the data with ChatGPT. Then only you will be able to do it properly." The owner produces the college files first with the ChatGPT prompt given in chat (format `college.v1`). Phases 31–32b resume when the files arrive. Nothing was built for 31 v2; the app is at the verified Phase 30 state.
+  - Phase 31 → Colleges foundation: the 500-college engineering master list, the 10-section content format + automatic checker + importer, the ChatGPT content kit, and 3 hand-checked sample colleges ([requirement](phase31/requirement.md), [journeys](phase31/journeys.md))
+  - Phase 31b → College pictures: Wikimedia Commons pipeline, credits, object storage, previews, representative fallbacks, drawings
+  - Phase 32 → College screens: Colleges home, College page, section reader, Dream (Colleges + Home Stories ring), Cut offs from Rank data
+  - Phase 32b → Import the owner's ChatGPT files for all 500 engineering colleges (as they arrive)
+  - NEET: 300 medical colleges on the same screens, with the NEET Rank phases
 - Phase 27 → NEET central data (NTA + MCC), with sources → F-25
 - Phase 28 → NEET state data, batch 1 → F-26
 - Phase 29 → NEET state data, batch 2 → F-26
@@ -159,6 +165,18 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
 - **Text colour** (owner): Light theme: royal blue for titles and labels, softer blue-slate for small lines (unchanged). Dark theme: **white** (see "Dark text = white"; the old royal-red / rose-pearl dark text is superseded). Contrast at least 4.5:1.
 - **Stories boundary:** an Instagram-style gradient ring, slowly turning (JEELIVE's moving ring), drawn in our palette. Dark: periwinkle → violet → deep crimson. Light: periwinkle → lavender → baby pink → peach.
 - **Colleges:** one fixed set of screens. Only the data changes per college.
+- **Colleges = owner's model (12 Dec 2026, supersedes the earlier "Colleges takes Rank's look" and the first Phase 31 brief):**
+  - **Purpose:** students search for or pick a college, read it beautifully, and set it as their **Dream**.
+  - **Screens:** 2–3, the same for every college: (1) Colleges home with search, filters, ranked lists and the Dream at the top; (2) the College page with a photo hero, the 3 famous rankings and 10 sections, each with a picture; (3) a full-screen section reader you swipe through like Stories.
+  - **The 10 sections:** About, Rankings, Admission process, Fees (admission + yearly + hostel), Cut offs & seats, Courses & branches, Placements, Campus life (hostel, food, clubs, fests), Scholarships, Special mentions.
+  - **Rankings (CTO):** NIRF (official), India Today Best Colleges and QS World. "Not ranked" where a college isn't in a list.
+  - **Cut offs:** from our own Rank data wherever it exists (JoSAA, JEE Adv, WBJEE, COMEDK, BITSAT). Otherwise from the content file, with its source.
+  - **Look (CTO):** Wit Cards premium glass, photo-led and editorial. It follows the app theme (light pearl / Royal Navy dark). It does not use Rank's black look, because it opens from Home.
+  - **Dream shows in both places (owner):** at the top of Colleges, and as the **first ring of Home's Stories row** (the college photo in the ring; "+ Dream" when none is set). This is the only change to the passed Home. Rank's Dream (Phases 29–30) and Colleges' Dream are one system: a college-level "primary dream", plus the existing branch-level dreams with their meter.
+  - **Pictures (owner):** real campus photos from Wikimedia Commons with license + author credit, compressed and stored in Emergent Object Storage (never hot-linked). Where a college has none, a **representative** photo from another campus is used. It is always captioned "Representative photo, not this campus" and never passed off as the real college (CTO: honesty to students). If even that fails, an elegant drawing.
+  - **Content (owner):** written by the owner with ChatGPT from ready-made prompts we prepare (content kit). We import every file, check it automatically, and show it. No Universal Key spend. Fees, placements, rankings and cut offs must carry a source + year + "last checked"; a file missing them is flagged and not published.
+  - **Scale (owner):** all **500 engineering colleges at once**, then **300 medical** (NEET).
+  - **Lightness:** all data and pictures stay on the server. The app ships only the screens plus a tiny cached search index; pictures load lazily with tiny previews first.
 - **Owner gate:** Home is passed by the owner first. Only then does any other screen's UI go ahead.
 - **Speed:** heavy live blur only on a few large surfaces (tab bar, sheets). Cards use cheap translucent fills and highlights. Smooth Mode drops live blur first, then motion, then celebration effects on phones that can't keep up. Reduce Motion keeps everything still.
 - **Phone sizes:** every screen fits at 390 × 844 and 340 × 720 in both themes, with nothing cut and nothing overlapping.

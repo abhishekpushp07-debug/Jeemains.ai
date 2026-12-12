@@ -42,7 +42,7 @@ export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, qu
   const showAll = () => { setEditing(false); setProblem(null); setShown(PAGE); onPick({ score: null }); };
 
   return <View testID="cut-list" style={cardStyles.list}>
-    <Strip title={data.title} testID="cut-head" right={busy ? <ActivityIndicator size="small" color={colors.muted} /> : kind ? <Tag label={kind.label} ink={kind.ink} soft={kind.soft} /> : undefined}>
+    <Strip title={data.title} titleLines={data.exam === "jee" ? 1 : 2} testID="cut-head" right={busy ? <ActivityIndicator size="small" color={colors.muted} /> : kind ? <Tag label={kind.label} ink={kind.ink} soft={kind.soft} /> : undefined}>
       <T size={12.5} color={colors.muted}>{data.sub}</T>
       <T testID="cut-count" w="bold" size={13.5}>{count}</T>
       <InForm.Provider value>
@@ -89,13 +89,13 @@ export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, qu
     {data.rows.length === 0 ? <T testID="cut-empty" size={13.5} color={colors.muted}>
       {you ? `Is score par yahan 2026 mein koi option eligible nahi tha.${data.near.length ? " Neeche dekho, kitna door ho." : ""}` : "Aapki category, gender aur home state ke liye yahan 2026 ki koi seat nahi thi."}
     </T> : null}
-    {data.rows.slice(0, shown).map((r, i) => <Row key={r.id} r={r} by={data.by} metric={data.metric} n={i + 1} testID={`cut-row-${i}`} />)}
+    {data.rows.slice(0, shown).map((r, i) => <Row key={r.id} r={r} by={data.by} metric={data.metric} n={i + 1} testID={`cut-row-${i}`} labelLines={data.exam === "jee" ? 1 : 2} />)}
     {data.rows.length > shown ? <Press testID="cut-more" onPress={() => setShown(shown + PAGE)} style={styles.more} accessibilityRole="button">
       <T w="bold" size={14}>Aur dikhao ({data.rows.length - shown} baaki)</T>
     </Press> : null}
     {data.near.length ? <View testID="cut-near" style={cardStyles.list}>
       <CardsHeading icon="flag-checkered" title="BAS THODA SA DOOR" sub="Thoda aur, aur ye bhi aapke" ink={colors.custom_flame} />
-      {data.near.map((r, i) => <Row key={r.id} r={r} by={data.by} metric={data.metric} testID={`cut-near-${i}`} near />)}
+      {data.near.map((r, i) => <Row key={r.id} r={r} by={data.by} metric={data.metric} testID={`cut-near-${i}`} near labelLines={data.exam === "jee" ? 1 : 2} />)}
     </View> : null}
     <View style={{ gap: 4 }}>{data.notes.map(n => <T key={n} size={11.5} color={colors.custom_dim}>{n}</T>)}</View>
   </View>;
@@ -104,7 +104,8 @@ export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, qu
 type Box = CutoffCell & { past?: boolean };
 
 /** One college-branch: who and where, every round in boxes of 4 (5 when that is all there are), then the final line. */
-function Row({ r, by, metric, n, testID, near }: { r: CutoffRow; by: CutoffBy; metric: CutoffOut["metric"]; n?: number; testID: string; near?: boolean }) {
+/** `lines`: round labels stay one line for JEE Main (as before); COMEDK's longer labels ("2025 final") get two. */
+function Row({ r, by, metric, n, testID, near, labelLines }: { r: CutoffRow; by: CutoffBy; metric: CutoffOut["metric"]; n?: number; testID: string; near?: boolean; labelLines: number }) {
   const saved = useShortlist().some(s => s.id === r.save.id);
   // A round the college does not have (JAC Delhi stops at R4) is left out; last year's final closes the set.
   const boxes: Box[] = [...r.cells.filter(c => !c.na), ...(r.prev ? [{ label: r.prev.label, close: r.prev.close, past: true }] : [])];
@@ -126,7 +127,7 @@ function Row({ r, by, metric, n, testID, near }: { r: CutoffRow; by: CutoffBy; m
       {r.tag ? <Tag testID={`${testID}-tag`} label={TAG[r.tag].label} ink={TAG[r.tag].ink} soft={TAG[r.tag].soft} /> : null}
     </View>
     {lines.map((line, i) => <View key={i} style={styles.boxes}>
-      {line.map(c => <RoundBox key={c.label} c={c} />)}
+      {line.map(c => <RoundBox key={c.label} c={c} lines={labelLines} />)}
       {Array.from({ length: per - line.length }, (_, k) => <View key={k} style={styles.gap} />)}
     </View>)}
     <T testID={`${testID}-final`} size={12} color={colors.custom_softText}>{final}</T>
@@ -145,11 +146,11 @@ function Row({ r, by, metric, n, testID, near }: { r: CutoffRow; by: CutoffBy; m
   </View>;
 }
 
-function RoundBox({ c }: { c: Box }) {
+function RoundBox({ c, lines }: { c: Box; lines: number }) {
   const ink = !c.close ? colors.custom_dim : c.state === "in" ? TAG.safe.ink : c.state === "edge" ? TAG.borderline.ink : c.past || c.state === "out" ? colors.custom_softText : colors.onSurface;
   return <View style={[styles.round, c.past && styles.past, c.state === "in" && styles.in, c.state === "edge" && styles.onEdge]}
     accessibilityLabel={`${c.label}: ${c.close ? fmt(c.close) : "nahi"}${c.state === "in" ? ", aap andar" : c.state === "edge" ? ", kinare par" : ""}`}>
-    <T w="bold" size={9.5} color={colors.custom_eyebrow} numberOfLines={1}>{c.label}{c.crl && c.close ? " · CRL" : ""}</T>
+    <T w="bold" size={9.5} color={colors.custom_eyebrow} numberOfLines={lines}>{c.label}{c.crl && c.close ? " · CRL" : ""}</T>
     <T w="heavy" size={13} color={ink} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{c.close ? fmt(c.close) : "—"}</T>
   </View>;
 }

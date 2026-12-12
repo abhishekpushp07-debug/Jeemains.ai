@@ -17,6 +17,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 from reportlab.pdfgen import canvas as rl_canvas
 
+from features.rank import bitsat as rb
+from features.rank import comedk as ck
 from features.rank import jee_cutoff as rt
 from features.rank import jee_seats as rp
 
@@ -34,6 +36,7 @@ TAGS = {"safe": ("Safe", "#1E7B34", "#E6F4EA"), "likely": ("Likely", "#1F5FAD", 
 KIND = {"NIT": "NIT", "IIIT": "IIIT", "GFTI": "GFTI", "DELHI": "JAC Delhi"}
 SEGMENT = {"all": "Sab colleges", "NIT": "Sirf NIT", "IIIT": "Sirf IIIT", "GFTI": "Sirf GFTI", "DELHI": "Sirf Delhi (JAC)"}
 CATEGORY = {"GEN": "General", "EWS": "EWS", "OBC-NCL": "OBC-NCL", "SC": "SC", "ST": "ST"}
+AREA = {"all": "Sab shehar", "blr": "Sirf Bengaluru", "other": "Bengaluru ke bahar"}
 M = 12 * mm
 W = A4[0] - 2 * M
 ESTIMATE = "2026 ke official data par estimate, guarantee nahi. Asli cutoff har saal badalta hai."
@@ -255,6 +258,83 @@ def jee(body: JeePdfIn):
     return _pdf(story, "College world · JEE Main 2026", f"WitCards-JEE-colleges-{score}{tail}.pdf")
 
 
+class ComedkPdfIn(ck.Form):
+    area: Literal["all", "blr", "other"] = "all"
+
+
+def _comedk_table(seats, marks_of, near=False):
+    rows, extra, tags = [], [], []
+    for i, s in enumerate(seats, 1):
+        c = ck.INFO[s.code]
+        name = (f'<b>{e(c["short"])}</b> <font size="6" color="#5F6368">{e(c["city"])}</font><br/>'
+                f'{e(ck._D["courses"].get(s.cc, s.cc))}')
+        mark = marks_of(s)
+        rows.append([str(i), p(name), *[n(x) for x in s.rounds], n(s.y25), str(s.gm) if s.gm else "—", rupees(s.fee),
+                     gap_cell(mark) if near else tag_cell(mark)])
+        extra += _mine(2 + s.rnd, i)
+        if not near:
+            tags.append((9, i, mark))
+    head = ["#", "College · Course"] + list(ck.ROUNDS) + ["2025 final", "GM seats", "Fee / saal", "Kitna door" if near else "Chance"]
+    return _table(head, rows, [15, 198] + [38] * 4 + [38, 32, 46, 46], 2, extra, tags)
+
+
+def comedk(body: ComedkPdfIn):
+    st, tags, lists, near, in_reach, total, _ = ck._ranked(body.marks, body.rank, tuple(body.branches))
+    res = ck.result_block(st, in_reach, total)
+    chosen = lists[body.area]
+    near_seats = [s for s in near if ck.in_area(s, body.area)][:5]
+    count = {k: sum(1 for s in chosen if tags[id(s)] == k) for k in TAGS}
+    lines = [f"{'Expected rank' if res['from_marks'] else 'Rank'} (GM) <b>{rng(res['rank'])}</b>   ·   "
+             f"<b>{in_reach}</b> of {total} GM college-course pahunch mein", e(res.get("spread")), e(res.get("check")),
+             f"List: <b>{AREA[body.area]}</b> · Branch: <b>{e(', '.join(body.branches) or 'All branches')}</b> · "
+             f"Top {len(chosen)} college-course (Borderline {count['borderline']}, Likely {count['likely']}, Safe {count['safe']})"]
+    story = _head("College world · COMEDK UGET 2026", "Sirf GM (General Merit, All India) seats: round-wise closing rank, 2025 final, GM seats, fee aur chance.")
+    story += _box(res["summary"], lines) + _legend('<font name="WCB" color="#A3122A">Laal number</font> = final closing (sabse aakhri allotment)')
+    story.append(p(f"Top {len(chosen)} college-course", H2))
+    story += [_comedk_table(chosen, lambda s: tags[id(s)])] if chosen else [p("Is filter mein 2026 ki koi GM seat aapki rank tak nahi gayi.", CELL)]
+    if near_seats:
+        story += [Spacer(1, 8), p("Bas thoda sa door", H2), _comedk_table(near_seats, lambda s: st.gap(s.close), near=True)]
+    story += _notes([*ck.NOTES, "Fee = COMEDK 2026 seat matrix ki saalana fee (GM). — = us round mein allotment nahi.",
+                     "Data: COMEDK 2026 Round 1–4 cut-off ranks, 2025 final cut-off, 2026 seat matrix & fee. Marks se rank: 3 public analyses (2024–2026).",
+                     f"Official: {ck.OFFICIAL}"])
+    score = f"{body.marks}-marks" if body.rank is None else f"rank-{body.rank}"
+    tail = "" if body.area == "all" else f"-{body.area}"
+    return _pdf(story, "College world · COMEDK 2026", f"WitCards-COMEDK-colleges-{score}{tail}.pdf")
+
+
+def _bitsat_table(rows_in, score, chance=True):
+    rows, tags = [], []
+    for i, r in enumerate(rows_in, 1):
+        d = score - r["cutoff"]
+        name = f'<b>{e(r["college"])}</b><br/>{e(r["program"])}'
+        rows.append([str(i), p(name), *[str(h) if h is not None else "—" for h in r["history"]],
+                     f"+{d}" if d >= 0 else f"−{-d}", tag_cell(r.get("tag")) if chance else gap_cell(f"+{-d} marks")])
+        if chance:
+            tags.append((8, i, r.get("tag")))
+    head = ["#", "Campus · Program"] + [str(y) for y in rb.YEARS] + ["Aapka score", "Chance" if chance else "Kitna door"]
+    extra = [("FONT", (6, 1), (6, -1), "WCB", NUM)]  # the 2026 cutoff column
+    return _table(head, rows, [15, 238] + [36] * 5 + [46, 48], 2, extra, tags)
+
+
+def bitsat(body: rb.BitsatIn):
+    out = rb.predict(body)
+    r = out["result"]
+    lines = [f"2026 cutoff se <b>{r['cleared_all']}</b> of {r['total_all']} BITS programs clear",
+             f"Best: <b>{e(r['best']['college'])} · {e(r['best']['program'])}</b> (cutoff {r['best']['cutoff']})" if r["best"] else "Abhi koi program clear nahi.",
+             f"Agla target: {e(r['target']['college'])} · {e(r['target']['program'])}, +{r['target']['gap']} marks aur (cutoff {r['target']['cutoff']})" if r["target"] else None,
+             f"List: <b>{'Sab campus' if body.campus == 'all' else body.campus}</b> · Degree: <b>{'Sab' if body.degree == 'all' else body.degree}</b>"]
+    story = _head("College world · BITSAT 2026", "Har BITS program ki official 2022–2026 final cutoff (score / 390) aur aapka chance.")
+    story += _box(f"{r['score']} / {r['max']} · BITSAT 2026", lines) + _legend("Aapka score = aapka score minus 2026 cutoff")
+    story += [p("Aapki pahunch mein", H2), _bitsat_table(out["items"], r["score"])] if out["items"] else [p("Is score par koi program 2026 cutoff ke paas nahi.", CELL)]
+    if out["near"]:
+        story += [Spacer(1, 8), p("Bas thoda sa door", H2), _bitsat_table(out["near"], r["score"], chance=False)]
+    if out["rest"]:
+        story += [Spacer(1, 8), p("Baaki programs", H2), _bitsat_table(out["rest"], r["score"], chance=False)]
+    story += _notes([*rb.NOTES, f"Data: {e(rb.SOURCE)}" if isinstance(rb.SOURCE, str) else None])
+    tail = "".join(f"-{x}" for x in (body.campus, body.degree) if x != "all")
+    return _pdf(story, "College world · BITSAT 2026", f"WitCards-BITSAT-{r['score']}-score{tail}.pdf")
+
+
 # ---------- Saved colleges + compare ----------
 class SavedPdfIn(BaseModel):
     items: List[rt.CompareItem] = Field(min_length=1, max_length=50)
@@ -262,7 +342,7 @@ class SavedPdfIn(BaseModel):
     pick: List[int] = Field(default=[], max_length=3)
 
 
-EXAM = {"jee": "JEE Main"}
+EXAM = {"jee": "JEE Main", "comedk": "COMEDK", "bitsat": "BITSAT"}
 
 
 def _round_line(c):
@@ -429,3 +509,40 @@ def target_jee(body: rt.TargetJeeIn):
     story += _notes([*d["notes"], "Closing: JoSAA rounds mein seat ke apne rank type par, CSAB rounds CRL par. —* = JAC ne Upgrade / Spot round ki rank publish nahi ki.",
                      f"Official: {d['official']}"])
     return _pdf(story, f"Target marks · {c['short']}", f"WitCards-target-{c['short']}.pdf")
+
+
+def target_comedk(body: rt.TargetComedkIn):
+    d = rt.target_comedk(body)
+    c = d["college"]
+    rows, extra = [], []
+    for i, r in enumerate(d["rows"], 1):
+        cells = [p(f'{e(x["close"] and n(x["close"]))}<br/><font size="6" color="#5F6368">{x["mid"]} marks</font>', CELL_C) if x["close"] else "—"
+                 for x in r["cells"]]
+        f = r["final"]
+        rows.append([str(i), p(f"<b>{e(r['course'])}</b>"), *cells,
+                     p(f'<font name="WCB" color="#A3122A">{f["mid"]}+</font><br/><font size="6" color="#5F6368">{f["marks"][0]}–{f["marks"][1]}</font>', CELL_C),
+                     rupees(r["fee"]), str(r["seats"]) if r["seats"] else "—", n(r["y25"])])
+    head = ["#", "Course"] + list(d["rounds"]) + ["Target", "Fee / saal", "GM seats", "2025 final"]
+    story = _head(f"Target marks · {c['short']}", "Har course ke liye: 2026 ki GM closing rank tak pahunchne ke liye lagbhag kitne marks (out of 180).")
+    story += _box(c["name"], [f"{e(c['city'])} · Sirf GM (All India) seats · {len(d['rows'])} courses"])
+    story += [_table(head, rows, [15, 177] + [44] * 4 + [44, 48, 32, 35], 2, extra)]
+    story += _notes([*d["notes"], "Har round: closing rank aur neeche us rank ke liye lagbhag marks (3 analyses ka beech ka andaaza).",
+                     f"Official: {d['official']}"])
+    return _pdf(story, f"Target marks · {c['short']}", f"WitCards-target-{c['short']}.pdf")
+
+
+class TargetBitsatPdfIn(BaseModel):
+    campus: Literal["all", "Pilani", "Goa", "Hyderabad"] = "all"
+
+
+def target_bitsat(body: TargetBitsatPdfIn):
+    d = rt.target_bitsat()
+    rows_in = [r for r in d["rows"] if body.campus in ("all", r["campus"])]
+    rows = [[str(i), p(f'<b>{e(r["college"])}</b><br/>{e(r["program"])}'), *[str(h) if h is not None else "—" for h in r["history"]],
+             p(f'<font name="WCB" color="#A3122A">{r["cutoff"]}+</font>', CELL_C), f"{r['safe']}+"] for i, r in enumerate(rows_in, 1)]
+    head = ["#", "Campus · Program"] + [str(y) for y in d["years"]] + ["Target 2026", "Safe target"]
+    story = _head("Target marks · BITSAT 2026", "Har BITS program ka target score (out of 390): official 2026 final cutoff, aur safe target = cutoff + 10.")
+    story += _box("Sab campus" if body.campus == "all" else f"BITS {body.campus}", [f"{len(rows)} programs · score / {d['max']}"])
+    story += [_table(head, rows, [15, 245] + [36] * 5 + [42, 45], 2)]
+    story += _notes(d["notes"])
+    return _pdf(story, "Target marks · BITSAT 2026", f"WitCards-target-BITSAT-{body.campus}.pdf")

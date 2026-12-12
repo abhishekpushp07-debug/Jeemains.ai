@@ -29,6 +29,7 @@ import { RuleTitle, Strip } from "@/src/jl/rank/controls";
 import { SoonBody } from "@/src/jl/rank/Soon";
 import { ProfileBar } from "@/src/jl/rank/ProfileBar";
 import { Handover, RankWorld } from "@/src/jl/rank/RankWorld";
+import type { XExam } from "@/src/jl/rank/xApi";
 import { Tool, ToolGrid } from "@/src/jl/rank/ToolGrid";
 import { SERIF } from "@/src/jl/rank/tones";
 import { Screen } from "@/src/layout/Screen";
@@ -59,6 +60,7 @@ export default function RankTab() {
   const jeeProfile = { category: jee?.category ?? "GEN", female: !!jee?.female, pwd: !!jee?.pwd, state: jee?.state ?? null } as const;
   const [meta, setMeta] = useState<Meta | null>(null);
   const [seed, setSeed] = useState<(Handover & { at: number }) | null>(null);
+  const [collegeAsk, setCollegeAsk] = useState<{ exam: "comedk" | "bitsat" | XExam; marks?: number; at: number } | null>(null); // Phase 30
   useEffect(() => { getMeta().then(setMeta).catch(() => { /* CUT OFF works without the state list; COLLEGE WORLD shows its own retry */ }); }, []);
   const openTool = (t: Tool) => { lastTool = t; setTool(t); setSeen(s => (s.includes(t) ? s : [...s, t])); };
   const tapTool = (t: Tool) => {
@@ -93,19 +95,23 @@ export default function RankTab() {
           <View testID="rank-grid" onLayout={e => { formTop.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height + space.lg; }}>
             <ToolGrid value={tool} onChange={tapTool} saved={saved.length} colleges={colleges.length} dreams={dreams.dreams.length} />
           </View>
-          {pane("rank", <RankWorld onScore={(m, at) => void recordScore(m, at)} onColleges={h => { setSeed({ ...h, at: Date.now() }); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false }); }} />)}
+          {pane("rank", <RankWorld onScore={(m, at) => void recordScore(m, at)} onColleges={h => { setSeed({ ...h, at: Date.now() }); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false }); }}
+            onExam={(exam, marks) => { setCollegeAsk({ exam, marks, at: Date.now() }); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false }); }} />)}
           {pane("cutoff", <Cutoff states={meta?.states ?? []} onWorld={() => tapTool("rank")} />)}
-          {pane("college", <CollegeWorld seed={seed} onWorld={() => tapTool("rank")} />)}
+          {pane("college", <CollegeWorld seed={seed} ask={collegeAsk} onWorld={() => tapTool("rank")} />)}
           {pane("target", <TargetMarks states={meta?.states ?? []} onWorld={() => tapTool("rank")} />)}
           {pane("compare", <Compare onGoCollege={() => openTool("college")} profile={jeeProfile} />)}
-          {pane("dream", <DreamPanel onAdd={() => tapTool("college")} />)}
+          {pane("dream", <DreamPanel onAdd={exam => {
+            if (exam === "jee") { tapTool("college"); return; } // JEE Main: as before
+            setCollegeAsk({ exam, at: Date.now() }); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false });
+          }} />)}
         </>}
         <View testID="rank-footer" style={{ gap: 4 }}>
           <T size={12} color={colors.muted}>2026 ke data par estimate. Asli cutoff har saal badalta hai.</T>
           {neet ? null : <T size={11.5} color={colors.custom_dim}>Data: NTA JEE Main 2026 result (20 Apr 2026).</T>}
         </View>
       </ScrollView>
-      {neet ? null : <DreamCheerHost exam="jee" />}
+      {neet ? null : <><DreamCheerHost exam="jee" /><DreamCheerHost exam="comedk" /><DreamCheerHost exam="bitsat" /></>}
     </Screen>
     </ScreenMotion>
     </PaletteContext.Provider>

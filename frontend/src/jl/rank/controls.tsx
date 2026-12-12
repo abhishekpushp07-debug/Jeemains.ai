@@ -12,17 +12,18 @@ import { rankColors as colors, fonts, noOutline, radius, space } from "@/src/jl/
 import { InForm, useAccent, useField, useFormAccent } from "./accent";
 
 /** Section title in the Rank Card's voice: a blood-red hairline, then widely tracked silver caps. */
-export function RuleTitle({ children }: { children: string }) {
+export function RuleTitle({ children, lines = 1 }: { children: string; lines?: number }) {
   return <View style={styles.ruleTitle}>
     <View style={styles.rule} />
-    <T w="bold" size={11} color={colors.custom_eyebrow} style={styles.caps} numberOfLines={1}>{children.toUpperCase()}</T>
+    <T w="bold" size={11} color={colors.custom_eyebrow} style={styles.caps} numberOfLines={lines}>{children.toUpperCase()}</T>
   </View>;
 }
 
 /** A dark panel with a faint top-left sheen, like the back of the card. With `form` it is the open tool's form: the tool's own
  *  colours run round its edge, its header band is that colour under a gloss and a glass glint (tool icon, tool name, `title`),
  *  and chosen chips wear the colour too. The body stays dark: the fields and words inside are made for a dark panel. */
-export function Strip({ title, right, children, testID, form }: { title?: string; right?: React.ReactNode; children: React.ReactNode; testID?: string; form?: boolean }) {
+/** `titleLines`: 1 as before; Phase 30 exams pass 2 where a long college name would be cut at 340. */
+export function Strip({ title, right, children, testID, form, titleLines = 1 }: { title?: string; right?: React.ReactNode; children: React.ReactNode; testID?: string; form?: boolean; titleLines?: number }) {
   const tool = useAccent();
   const a = form ? tool : null;
   if (a) return <View testID={testID} style={[styles.formWrap, formGlow, { shadowColor: a.text }]}>
@@ -44,7 +45,7 @@ export function Strip({ title, right, children, testID, form }: { title?: string
   return <View testID={testID} style={styles.strip}>
     <LinearGradient colors={[colors.custom_rankPanelSheen, colors.custom_clear]} start={{ x: 0, y: 0 }} end={{ x: 0.7, y: 0.6 }} style={StyleSheet.absoluteFill} />
     {title ? <View style={styles.stripHead}>
-      <View style={{ flexShrink: 1 }}><RuleTitle>{title}</RuleTitle></View>
+      <View style={{ flexShrink: 1 }}><RuleTitle lines={titleLines}>{title}</RuleTitle></View>
       {right}
     </View> : null}
     <InForm.Provider value={false}>{children}</InForm.Provider>

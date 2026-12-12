@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import Animated, { Easing, SharedValue, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming } from "react-native-reanimated";
-import Svg, { Circle } from "react-native-svg";
+import Svg, { Circle, Defs, LinearGradient as SvgLinearGradient, Stop } from "react-native-svg";
 
 import { Icon } from "@/src/icons/Icon";
 import { SPRING } from "@/src/kit/feedback";
@@ -88,19 +88,23 @@ export function ProgressRing({ value, size = 30, stroke = 3, testID }: { value: 
   return (
     <View testID={testID} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(v * 100) }} style={{ width: size, height: size }}>
       <Svg width={size} height={size} style={StyleSheet.absoluteFill}><Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.track} strokeWidth={stroke} fill="none" /></Svg>
-      {v > 0 && ready ? <RingArc size={size} r={r} stroke={stroke} dash={`${len * v} ${len}`} color={colors.sapphire} /> : null}
+      {v > 0 && ready ? <RingArc size={size} r={r} stroke={stroke} dash={`${len * v} ${len}`} color={colors.sapphire} sweep={colors.ring} /> : null}
     </View>
   );
 }
 /** The ring's arc: drawn at its value, easing in once with opacity + rotation (UI thread). */
-function RingArc({ size, r, stroke, dash, color }: { size: number; r: number; stroke: number; dash: string; color: string }) {
+function RingArc({ size, r, stroke, dash, color, sweep }: { size: number; r: number; stroke: number; dash: string; color: string; sweep: string[] | null }) {
   const moves = useMoves();
   const t = useSharedValue(moves ? 0 : 1);
   useEffect(() => { if (moves) t.value = withTiming(1, { duration: 320, easing: Easing.out(Easing.cubic) }); }, [moves, t, dash]);
   const st = useAnimatedStyle(() => ({ opacity: t.value, transform: [{ rotate: `${-90 - 40 * (1 - t.value)}deg` }] }));
   return (
     <Animated.View style={[StyleSheet.absoluteFill, st]}>
-      <Svg width={size} height={size}><Circle cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={dash} /></Svg>
+      <Svg width={size} height={size}>
+        {/* Royal Navy (Phase 29b): the reference's teal → gold-olive sweep; other themes keep their single colour */}
+        {sweep ? <Defs><SvgLinearGradient id="ring-sweep" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor={sweep[0]} /><Stop offset="1" stopColor={sweep[1]} /></SvgLinearGradient></Defs> : null}
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke={sweep ? "url(#ring-sweep)" : color} strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={dash} />
+      </Svg>
     </Animated.View>
   );
 }

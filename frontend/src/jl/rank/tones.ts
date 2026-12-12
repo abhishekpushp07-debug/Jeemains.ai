@@ -35,3 +35,10 @@ export const EXAM: Record<"jee" | "bitsat" | "comedk", { label: string; ink: str
   bitsat: { label: "BITSAT", ink: colors.custom_royalMaroon, soft: colors.custom_webMaroonSoft },
   comedk: { label: "COMEDK", ink: colors.custom_qMarked, soft: colors.custom_qMarkedSoft },
 };
+
+// Phase 30: the BITS campus colours (reference, unchanged).
+export const CAMPUS: Record<"Pilani" | "Goa" | "Hyderabad", { label: string; ink: string; soft: string }> = {
+  Pilani: { label: "Pilani", ink: colors.custom_royalMaroon, soft: colors.custom_webMaroonSoft },
+  Goa: { label: "Goa", ink: colors.custom_qMarked, soft: colors.custom_qMarkedSoft },
+  Hyderabad: { label: "Hyderabad", ink: colors.custom_gold, soft: colors.custom_goldSoft },
+};

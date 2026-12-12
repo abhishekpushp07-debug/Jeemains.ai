@@ -1,5 +1,5 @@
 // Rank tools' data (Phase 28, the reference api.ts): everything comes from our server (/api/rank), nothing is bundled in the
-// app. JEE Main calls only; the other exams' calls come with their tools (REQ-726).
+// app. Phase 30 adds the other exams' calls (BITSAT, COMEDK here; JEE Advanced / WBJEE in ./xApi).
 import { BACKEND } from "@/src/jl/api/client";
 
 export type Level = "tough" | "normal" | "easy";
@@ -197,12 +197,17 @@ export function fmt(n: number): string {
 }
 export const fmtRange = (r: Range) => r[0] === r[1] ? fmt(r[0]) : `${fmt(r[0])} – ${fmt(r[1])}`;
 
-// Phase 29: TARGET MARKS, COLLEGE COMPARE and the Dream need (JEE Main; the other exams' lists are empty until Phase 30).
+// Phase 29: TARGET MARKS, COLLEGE COMPARE and the Dream need; Phase 30: the other exams' calls (reference, unchanged).
 let collegesOnce: Promise<{ jee: JeeCollege[]; comedk: ComedkCollege[]; bitsat: BitsatCampusOpt[] }> | null = null;
-export const getColleges = () => (collegesOnce ??= call<{ jee: JeeCollege[] }>("/colleges")
-  .then(d => ({ jee: d.jee, comedk: [] as ComedkCollege[], bitsat: [] as BitsatCampusOpt[] }))
+export const getColleges = () => (collegesOnce ??= call<{ jee: JeeCollege[]; comedk: ComedkCollege[]; bitsat: BitsatCampusOpt[] }>("/colleges")
   .catch(e => { collegesOnce = null; throw e; }));
 export const targetJee = (body: { inst: number; category: Category; female: boolean; pwd: boolean; state: string | null }) => call<JeeTarget>("/target/jee", body);
 export const compareSaved = (items: CompareItem[]) => call<{ items: CompareCol[]; notes: string[] }>("/compare", { items });
 export const compareColleges = (items: { exam: "jee" | "bitsat" | "comedk"; id: string }[], profile: JeeProfileIn) =>
   call<{ items: CollegeCol[]; notes: string[] }>("/compare/colleges", { items, ...profile });
+export const bitsat = (body: { score: number; campus: Campus; degree: Degree }) => call<BitsatOut>("/bitsat", body);
+export const comedk = (body: ComedkQuery & { branches: string[]; area: ComedkArea; page: number }) => call<ComedkOut>("/comedk", body);
+export const getComedkCollege = (body: ComedkCollegeReq) => call<ComedkCollegeOut>("/comedk/college", body);
+export const estimate = (body: EstimateIn) => call<EstimateOut>("/estimate", body);
+export const targetComedk = (code: string) => call<ComedkTarget>("/target/comedk", { code });
+export const targetBitsat = () => call<BitsatTarget>("/target/bitsat");

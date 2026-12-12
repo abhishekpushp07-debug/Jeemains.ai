@@ -273,6 +273,7 @@ def meta():
 
 
 class EstimateIn(BaseModel):
+    exam: Literal["jee", "comedk"] = "jee"  # Phase 30: Rank World's COMEDK (the reference rule)
     marks: int = Field(ge=-75, le=300)
     level: Literal["tough", "normal", "easy"] = "normal"
     category: Literal["GEN", "EWS", "OBC-NCL", "SC", "ST"] = "GEN"
@@ -286,6 +287,11 @@ EST_NOTES = ["Tough / Normal / Easy = aapki shift ka paper kaisa tha; NTA 2026 k
 
 def estimate(body: EstimateIn):
     """Rank World: marks -> percentile and rank (no colleges), with all three paper types side by side."""
+    if body.exam == "comedk":
+        from features.rank import comedk as ck  # loaded on first use, like the reference's own module
+        if body.marks < 0 or body.marks > ck.MAX_MARKS:
+            raise HTTPException(422, "COMEDK marks 0 se 180 ke beech daalo.")
+        return ck.estimate(body.marks)
     blocks = {lvl: result_block(Student(Form(marks=body.marks, level=lvl, category=body.category, pwd=body.pwd)))
               for lvl in ("tough", "normal", "easy")}
     levels = [{"level": lvl, "percentile": r["percentile"], "crl": r["crl"], "cat_rank": r.get("cat_rank"), "pwd_rank": r.get("pwd_rank")}
