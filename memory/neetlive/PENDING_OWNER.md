@@ -96,6 +96,7 @@ Full list (37 suites, content kind → NeetLive phase): memory/neetlive/NEEDS_CO
 - PLATFORM: the old JeeLive IndexNow key path /a32d1aaef965f4a45233cd0c11928cf1.txt and /downloads/… answer HTTP 200 with the app shell, which shows the app's "Page not found" (the files are gone from the build; the key text is not served). A true HTTP 404 needs the host's static fallback to exclude these paths — platform setting.
 - PLATFORM (Phase 32, cause found from the outside): production blocks every path ending in openapi.json before the app (even /api/sets/openapi.json, which the app itself answers with its own enveloped 404 on preview) with a bare 404, while /api/health/ reaches the app (307). In code the owner-only route is unconditional (401 signed out / 403 student / 200 owner, never in the schema). Nothing to change in code; if the owner wants the route on production, it is a platform routing setting.
 - /exams → /exams/neet-ug (client side; signed out lands on /login?next=%2Fexams%2Fneet-ug).
+- Custom domain neetlive.ai not yet serving (DNS / TLS): it resolves to 3.33.130.190 / 15.197.148.33 and the TLS handshake fails (root check after the Phase 54 republish, Dec 2026). Owner + platform domain link; not code. When it serves: see DECISIONS.md › "Final domain" for the settings that follow it.
 - Owner / platform: live secrets (live slots), the own domain, the live IndexNow key + file (INDEXNOW_SITE_URL / INDEXNOW_KEY), production's own Super Admin credentials, and the G2 after-pictures to retake on the real domain.
 
 ## Phase 33 (recorded; never blocks)
@@ -115,3 +116,32 @@ Full list (37 suites, content kind → NeetLive phase): memory/neetlive/NEEDS_CO
 ## Phase 38 (recorded)
 - PENDING (owner / platform): Emergent object storage cannot delete objects (no delete API). The TEST clean-up found 1262 TEST objects (1261 in the one TEST book's own folder, 1 probe) and recorded them in tejas_storage_left. They can be removed when the platform offers delete, or by moving originals to Supabase (where delete works).
 - Phase 39: production capacity (pictures an hour with real storage, memory with two owners uploading) to be re-measured in Phase 91; preview numbers are in CAPACITY_P39.md.
+
+## Phase 63 (recorded; never blocks) — engines that look complete only with the owner's own content
+- Chapter-wise: real NEET chapter books (82 chapters) uploaded and split, then the Chapter-wise switch On (it stays Off on the preview). Student Choice draws only from Live chapter-wise questions, so it stays "Student Choice abhi band hai" until then and the owner's Choice switch is On.
+- Misfire Mock: needs students' own wrong answers (real attempts) and the owner's Misfire switch On.
+- Solution button: only papers with written or picture solutions show one; NEET papers uploaded with an answer key only have none.
+- Level aur Tags: the owner's tags workbooks (Phase 72 W) for question tags and card levels.
+- Competitions: none until the owner schedules one. Book series: none until the owner publishes a NEET book series. Guides: none until the owner publishes NEET guides (the list and a missing guide are calm today).
+
+## Phase 66 (recorded; root decision 11 Dec) — the real NEET Score 650 bank
+- The real NEET Score 650 bank (Bloodline / Wing Fire PDF + DNA Excel) must follow `memory/neetlive/NEET_SCORE650_BANK_FORMAT.md` (180 slots, 4 × 45 MCQ, IDs `BL-01-001`, the Bloodline layout). Super Admin → Score 650 → "PDF aur Dry run" → "Format aur sample" downloads the format PDF, a synthetic TEST bank PDF and its DNA Excel template for the content team. A bank in another shape means the reader is adapted first (a phase of its own).
+- The two series tabs keep their machine names; the owner names them when the real bank comes.
+
+## Phase 75 (Matched on NeetLive)
+- **The owner's NEET tags workbooks** (Source A "Question Tags" + "Search Evidence", Source B "Cards") and the **Engine Pack** (.zip) for the All India NEET series: same columns as JeeLive's (the code's own lists in `matched_sources.py` / `matched_pack.py`), 50 mocks × 180, ids `AITS-M01-Q001`, P / C / B / Z, single-correct MCQ only. A synthetic TEST set in exactly this shape is made by `backend/tests/neet_matched_maker.py` (it runs in `matched_neet_iso75`, 84/84). Headers that name the exam read "NEET UG" ("19 Repetition in NEET UG PYQs", "20 NEET UG 2027 match potential", "Hit in NEET UG 2027?"). "2025/2026 items out of 475" is JeeLive's PYQ count and waits for the owner's NEET wording.
+- **The owner's review of the first paid "100 ka namoona"** before any full Yaad read (Phase 77): nothing reads until the owner presses, and the full run waits for this review.
+
+## Phase 83 (Witcircle feed, NeetLive → Witcircle), waiting for Phase 84 / 86
+- **Witcircle's server address** (where its server pulls from, for the allow-list and the handover pack).
+- **The new shared key `WITCIRCLE_FEED_KEY`**, entered in the secure secret screen and never a JeeLive key. Until then every feed door answers 503 `{off: true}`. After that the owner turns Super Admin › Witcircle feed On.
+- **The Rank / Rapid Fire contract from Witcircle** (Phase 84 inbound, Phase 86 real connection): field names, their rank release rule, and how Rapid Fire comes back.
+- **Decision for Phase 84:** may Witcircle receive the keys of ordinary Live papers (mocks / PYQ / chapter-wise / Score 650) to grade on its side? v1 says no: keys go out globally only for released series days, otherwise inside a submitted attempt's result.
+- **Owner to confirm (provisional decision, Phase 84):** Witcircle does not get ordinary papers' keys. Its students take tests through NeetLive's student APIs and NeetLive grades them; keys leave only as in feed v1. To be revisited with Witcircle's contract.
+
+## Phase 87 (NEET PYQ pages + NEET Guides)
+- **Real NEET PYQ papers and their keys:** only TEST papers exist. Once the owner publishes real papers in section `neet-ug:pyq`, the "Google pages: NEET UG PYQ" card shows their ready count. The owner checks the 10-page sample, then turns "PYQ pages" (and later "Google pages") On, and the next deploy builds the pages.
+- **The owner's check of the sample pages** (plan pocket W).
+- **Words like "shift" in physics or chemistry** (for example "Doppler shift"): any question with a forbidden word is held with the reason "mana shabd" (REQ-460). The owner can decide whether to reword such questions or to ask root to narrow the word list for NEET.
+- **Real NeetLive guides:** none of JeeLive's are carried over. The owner uploads articles in Super Admin › Guides.
+- **IndexNow on the live site:** needs `INDEXNOW_KEY` (and the domain serving `neetlive.ai`); the preview never sends.

@@ -5,6 +5,7 @@ import io
 
 from pymongo.errors import BulkWriteError, DuplicateKeyError
 
+from .exam_profile import id_cells, id_cols, nl   # noqa: E402  Matched owner words on NeetLive
 from . import matched_ai as A
 from . import matched_engine as E
 from . import matched_grade as G
@@ -74,7 +75,7 @@ async def _known(card, real):
 async def _new(card, real, status, actor):
     r = await _known(card, real)
     t = now()
-    doc = {'_id': identity('matched-pair', real, card), 'real': real, 'paper': r['paper'], 'card': card, 'mock': int(card[1:3]), 'q': int(card[5:7]), 'route': 'TAGS',
+    doc = {'_id': identity('matched-pair', real, card), 'real': real, 'paper': r['paper'], 'card': card, 'mock': int(card[1:3]), 'q': int(card[5:]), 'route': 'TAGS',
            'pool_rank': 0, 'why': '', 'status': status, 'owner_grade': None, 'note': '', 'created_at': t, 'revision': 1, 'passed_by': actor, 'passed_at': t}
     try:
         await S.col('pairs').insert_one(doc)
@@ -134,13 +135,13 @@ async def hand(real, aits_id, actor):
     c = await S.col('cards').find_one({'_id': card}, {'brief.subject': 1, 'family.subject': 1})
     r = await S.col('reals').find_one({'_id': real}, {'paper': 1, 'subject': 1, 'number': 1})
     if not c:
-        raise LookupError('Yeh AITS sawaal Matched mein nahi mila.')
+        raise LookupError(nl('Yeh AITS sawaal Matched mein nahi mila.'))
     if not r:
         raise LookupError('Real sawaal nahi mila. Page dobara kholiye.')
     await S.not_held(card)
     subject = (c.get('brief') or {}).get('subject') or (c.get('family') or {}).get('subject')
     if subject != r.get('subject'):
-        raise ValueError(f'Subject alag hai: AITS {subject or "?"}, real {r.get("subject") or "?"}. Isi subject ka AITS sawaal chuniye.')
+        raise ValueError(nl(f'Subject alag hai: AITS {subject or "?"}, real {r.get("subject") or "?"}. Isi subject ka AITS sawaal chuniye.'))
     pid, t = identity('matched-pair', real, card), now()
     await S.col('pairs').update_one({'_id': pid}, {'$set': {'hand': True, 'status': 'CONFIRMED', 'owner_grade': None, 'passed_by': actor, 'passed_at': t},
                                                    '$setOnInsert': {'real': real, 'paper': r['paper'], 'card': card, 'mock': at[0], 'q': at[1], 'route': 'OWNER', 'pool_rank': 0,
@@ -186,7 +187,7 @@ async def pair_detail(card, real):
     m1, link = p.get('model1') or {}, c.get('link') or {}
     a = (await S._values([S._src(c, 'A')])).get(S._src(c, 'A')) or {}
     read = r.get('read') or {}
-    return {'card': card, 'aits_id': c.get('aits_id') or R.aits_id(mock, int(card[5:7])), 'real': real, 'number': r.get('number'), 'subject': r.get('subject'),
+    return {'card': card, 'aits_id': c.get('aits_id') or R.aits_id(mock, int(card[5:])), 'real': real, 'number': r.get('number'), 'subject': r.get('subject'),
             'shift': MP.shift_name(paper), 'origin': paper.get('origin'), 'pct': cand[0] if cand else None, 'by': cand[1] if cand else None,
             'counted': any(w['card'] == card and w['real'] == real for w in x['rows']), 'status': p.get('status') or 'SUGGESTED', 'revision': p.get('revision'),
             'hand': bool(p.get('hand')), 'agree': p.get('agree') or '', 'score': m1.get('score'), 'transfer': m1.get('transfer'), 'same_data': m1.get('same_data'),
@@ -208,7 +209,7 @@ async def rehearsal():
         return {'state': 'no_paper', 'rows': len(hand), 'say': 'Rehearsal band hai: 2025 aur 2026 ke PYQ hamara database hain, real paper nahi (owner, 5 Dec). 2027 ka asli paper aate hi "50 Mocks" aur "Poora database" mein ginti dikhegi.'}
     b, out = await MP.everything()
     if paper['_id'] not in b['papers']:
-        return {'state': 'no_paper', 'rows': len(hand), 'say': 'Is shift ka doosra paper ginti mein hai. Rehearsal wala paper count mein laiye.'}
+        return {'state': 'no_paper', 'rows': len(hand), 'say': nl('Is shift ka doosra paper ginti mein hai. Rehearsal wala paper count mein laiye.')}
     reals = {r.get('number'): rid for rid, (r, _, _) in b['reals'].items() if r['paper'] == paper['_id']}
     best, pct, kept = {}, {}, set()
     for x in out.values():
@@ -224,7 +225,7 @@ async def rehearsal():
         top = best.get(rid) if rid else None
         mine = pct.get((card, rid)) if rid and card else None
         item = {'n': h['n'], 'subject': h['subject'], 'summary': h.get('summary') or '', 'hand': h['grade'], 'hand_name': G.NAMES.get(h['grade'], h['grade'] or '—'),
-                'hand_aits': R.aits_id(int(card[1:3]), int(card[5:7])) if card else '', 'read': bool(rid), 'engine_aits': R.aits_id(int(top[1][1:3]), int(top[1][5:7])) if top else '',
+                'hand_aits': R.aits_id(int(card[1:3]), int(card[5:])) if card else '', 'read': bool(rid), 'engine_aits': R.aits_id(int(top[1][1:3]), int(top[1][5:])) if top else '',
                 'engine_pct': top[0] if top else None, 'engine_by': top[2] if top else '', 'hand_pct': mine, 'kept': (card, rid) in kept, 'same': bool(top and card and top[1] == card)}
         items.append(item)
         g = by.setdefault(h['grade'] or '—', {'grade': h['grade'] or '—', 'name': item['hand_name'], 'n': 0, 'same': 0, 'kept': 0, 'pcts': []})
@@ -258,13 +259,13 @@ async def report():
         bar[m['mock']] = m['bar']
         ws.append([m['mock'], m['questions'], m['matched'], m['share'], m['avg'], m['bar'], 'haan' if m['lowered'] else '', m['ai'], m['state']])
     ws = wb.create_sheet('Jodiyan')
-    ws.append(['Mock', 'AITS ID', 'Shift', 'Source', 'Real Q', 'Subject', 'Match %', 'Kaise', 'Haalat', 'Bar par gina', 'Jodi'])
+    ws.append(['Mock', *id_cols()] + [nl(x) for x in ['Shift', 'Source', 'Real Q', 'Subject', 'Match %', 'Kaise', 'Haalat', 'Bar par gina', 'Jodi']])
     for m in sorted(out):
         for w in out[m]['rows']:
-            ws.append([m, w['aits_id'], _cell(w['shift']), 'NTA' if w['origin'] == 'nta' else 'Memory', w['number'], w['subject'], w['pct'],
+            ws.append([m, *id_cells(w['aits_id']), _cell(w['shift']), 'NTA' if w['origin'] == 'nta' else 'Memory', w['number'], w['subject'], w['pct'],
                        {'ai': 'AI ki jaanch', 'tags': 'tags se', 'owner': 'Owner ne joda'}[w['by']], w['status'], 'haan' if w['pct'] >= bar[m] else '', _cell(w['name'])])
     ws = wb.create_sheet('Shifts')
-    ws.append(['Shift', 'Paper', 'Source', 'Sawaal', 'Padhe', 'AITS mein mile'])
+    ws.append([nl(x) for x in ['Shift', 'Paper', 'Source', 'Sawaal', 'Padhe']] + [nl('AITS mein mile')])
     for s in c['shifts']:
         ws.append([_cell(s['shift']), _cell(s['title']), 'NTA' if s['origin'] == 'nta' else 'Memory', s['questions'], s['read'], s['found']])
     o = io.BytesIO()

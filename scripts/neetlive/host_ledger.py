@@ -10,7 +10,7 @@ HOST = re.compile(r'jeelive\.ai|jeelive-mobile\.emergent\.host|tribeapp\.pro|jee
 TEXT = {'.py', '.js', '.jsx', '.ts', '.tsx', '.json', '.html', '.txt', '.md', '.css', '.svg', '.xml', '.sh', '.csv', '.yml', '.yaml'}
 SKIP = ('node_modules', '__pycache__', '/build/', '.pytest_cache')
 # Harmless by reason (file-level): the ledger tools themselves name the hosts they look for.
-SELF = {'scripts/neetlive/host_ledger.py', 'scripts/neetlive/config_scan.py', 'scripts/neetlive/run_suites.py', 'scripts/neetlive/before_pictures.py',
+SELF = {'scripts/neetlive/host_ledger.py', 'scripts/neetlive/brand_name.py', 'scripts/neetlive/config_scan.py', 'scripts/neetlive/run_suites.py', 'scripts/neetlive/before_pictures.py',
         'scripts/neetlive/p5_walk.py', 'scripts/neetlive/bundle_scan.py', 'scripts/neetlive/config_map.py', 'scripts/neetlive/p10_walk.py'}
 
 

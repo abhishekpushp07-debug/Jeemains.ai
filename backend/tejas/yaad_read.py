@@ -12,9 +12,14 @@ from functools import partial
 
 from . import astra
 from . import matched_ai as A
+from . import yaad_fill as YF
 from . import matched_store as S
 from . import yaad_sync as YS
 from .db import db, now
+from .exam_profile import profile
+
+HOME_NAME = profile()['key']   # the home exam's name in the prompt (JeeLive: JEE Main)
+HOME_TAIL = HOME_NAME.replace(' ', '\n', 1) + ' questions.'
 
 cards = db.tejas_yaad_cards
 daily = db.tejas_yaad_daily
@@ -28,8 +33,7 @@ DO 1. Copy the question's words exactly (mathematics in LaTeX). 2. Describe ever
 label and value. 3. Write the options as printed.
 OUTPUT JSON {{"text": "", "figure": "", "options": []}}
 {A.RULES}"""
-READ = f"""ROLE You write the fingerprint and the chapter tags of one JEE Main practice question, so it can later be compared with real JEE
-Main questions.
+READ = f"""ROLE You write the fingerprint and the chapter tags of one {HOME_NAME} practice question, so it can later be compared with real {HOME_TAIL}
 INPUT subject; answer format; the question's words; its options; its key; the figure in words when it has one; the chapter families of the
 subject with their topics and subtopic families (one per line: family | topic | subtopic family).
 DO 1. Paths: the primary chapter family, topic and subtopic family from the list; a second path only if that chapter is really needed. If no
@@ -120,7 +124,7 @@ async def read_card(c, alias):
     """Reads one card (its figure first when it has one). A bad reply twice puts it aside as failed with its reason."""
     try:
         fig = c.get('figure') or (await figure_of(c) if c.get('pictures') else {})
-        lines, _ = await A._topics(c['subject'])
+        lines, _ = await YF.topics(c['subject'])
         text = json.dumps({'subject': c['subject'], 'answer_format': 'NUM' if c.get('type') == 'integer' else 'MCQ',
                            'question_text': A._text(c.get('text') or fig.get('text'), 6000), 'options': c.get('options') or fig.get('options') or [],
                            'key': c.get('answer'), 'figure_in_words': fig.get('figure') or None, 'families': lines}, ensure_ascii=False)

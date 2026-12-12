@@ -1,6 +1,7 @@
 // Matched › Abhyaas: the owner picks a published JEE Main shift and it is matched against Yaad as if held today (the shift's own cards,
 // book copies included, left out). The AI calls are shown before it starts. Kept apart: no Publish, never shown to students or the app.
 // Each run: the five checks, the nearest matches per question, the time taken and the AI calls used; "Abhyaas hatao / Wapas lo".
+import {nl} from '../../../lib/examProfile';
 import React,{useCallback,useEffect,useState} from 'react';
 import {Loader2,Play,Square,ArrowLeft,EyeOff,Eye} from 'lucide-react';
 import {toast} from 'sonner';
@@ -21,7 +22,7 @@ function Plan({id,active,onStarted}){
  const ready=p.questions>0&&p.ready===p.questions;
  const start=async()=>{setBusy(true);try{const r=await post(`/admin/matched/abhyaas/${id}/start`,{});toast.success(r.message);onStarted();}catch(e){toast.error(e.message);}finally{setBusy(false);}};
  return <div className="ch-card" data-testid="abhyaas-plan">
-  <p>{p.questions} sawaal · inke {p.left_out} Yaad card bahar rahenge · {p.reads} card padhne baaki · <b data-testid="abhyaas-calls">lagbhag {p.low}–{p.high} AI calls</b> (Yaad ki roz ki seema ke andar, AITS pehle)</p>
+  <p>{p.questions} sawaal · inke {p.left_out} Yaad card bahar rahenge · {p.reads} card padhne baaki · <b data-testid="abhyaas-calls">lagbhag {p.low}–{p.high} AI calls</b> {nl("(Yaad ki roz ki seema ke andar, AITS pehle)")}</p>
   {!ready&&<p className="mt-note" data-testid="abhyaas-not-ready">Yaad mein is shift ke {p.questions-p.ready} sawaal abhi nahi. Pehle Yaad mein "Taaza karo" dabaiye.</p>}
   <div className="mt-row"><button type="button" className="ch-btn" disabled={busy||!ready||!!active} onClick={start} data-testid="abhyaas-start"><Play size={14}/>Abhyaas chalao</button>
    {active&&<span className="ch-muted" data-testid="abhyaas-busy">Ek Abhyaas chal raha hai; naya uske baad.</span>}</div>
@@ -79,10 +80,10 @@ export default function MatchedAbhyaas(){
  if(!d)return wait;
  const runs=d.runs.filter(r=>all||!r.hidden);
  return <section data-testid="matched-abhyaas">
-  <h2 className="ch-h2">Abhyaas · ek published shift, aaj ke Yaad se</h2>
-  <p className="ch-muted">Shift ke apne sawaal (aur unki book copies) bahar rehte hain. Sirf aapke liye: Publish nahi, students aur app mein kabhi nahi.</p>
+  <h2 className="ch-h2">{nl("Abhyaas · ek published shift, aaj ke Yaad se")}</h2>
+  <p className="ch-muted">{nl("Shift ke apne sawaal (aur unki book copies) bahar rehte hain. Sirf aapke liye: Publish nahi, students aur app mein kabhi nahi.")}</p>
   <select className="abh-pick" value={pick} onChange={e=>setPick(e.target.value)} data-testid="abhyaas-shift-select">
-   <option value="">Shift chuniye…</option>{d.shifts.map(s=><option key={s.set_id} value={s.set_id}>{s.title} ({s.questions})</option>)}</select>
+   <option value="">{nl("Shift chuniye…")}</option>{d.shifts.map(s=><option key={s.set_id} value={s.set_id}>{s.title} ({s.questions})</option>)}</select>
   <Plan id={pick} active={d.active} onStarted={load}/>
   <div className="mt-row"><h3 className="ch-h2">Abhyaas runs</h3>
    <label className="ch-muted"><input type="checkbox" checked={all} onChange={e=>setAll(e.target.checked)} data-testid="abhyaas-show-hidden"/> Chhupe hue bhi dikhao</label></div>

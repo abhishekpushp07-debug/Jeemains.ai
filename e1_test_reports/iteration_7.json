@@ -1,0 +1,14 @@
+{"phase":"54 (G5 gate retest)","passed":10,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[{"type":"note","detail":"neet-paper-journey-9000054055 added one more completed TEST attempt for 9000054055 (6 completed, 0 in progress). TEST signup account 6000970949 deleted via /api/me/account/delete. neet-fixture-paper-e2e not run. In-progress fixtures untouched."},{"type":"note","detail":"Leaderboard uses standard competition ranking: 364,364 -> #1,#1; 88 -> #3. Equal share, different never share."},{"type":"note","detail":"Auth check logs one expected 409 console error (existing-number refusal)."}],
+"checks":[
+{"criterion":"Sign-up / sign-in / sign-out","name":"auth-signup-signin-signout","lane":"browser","status":"passed","evidence":"PIN mismatch + existing number refused with messages; reload keeps /home; sign out to '/'; TEST account deleted 200"},
+{"criterion":"Signed-out landing and info pages","name":"signed-out-info-pages","lane":"browser","status":"passed","evidence":"340/1440 for / /privacy /contact /accessibility: overflow=0, JEE=false, JLive=false, no console errors. Auth.js ANALYTICS_NOTE now says NeetLive (signup)"},
+{"criterion":"Full paper journey on NEET","name":"neet-paper-journey-9000054055","lane":"browser","status":"passed","evidence":"Full journey through result/solutions/analysis; console errors []"},
+{"criterion":"Corrected key is default score","name":"corrected-key-default-score","lane":"browser","status":"passed","evidence":"Note shown once; Report on Original sends score_version=original; ERRS []"},
+{"criterion":"My Tests tabs","name":"my-tests-default-tab","lane":"browser","status":"passed","evidence":"9000054055 only ever Completed (no progress flash), single filled pill rgb(35,80,217); 6000000933 opens on In progress"},
+{"criterion":"Leaderboard and Compare correct","name":"compare-matches-leaderboard","lane":"browser","status":"passed","evidence":"BOARD [[1,TEST G5 Student,364],[1,Learner A0F1EBAF,364],[3,TEST G5 Student Done,88]]; picker offers both students"},
+{"criterion":"Leaderboard and Compare correct","name":"test_tscheck_g5_compare_board.py","lane":"backend","status":"passed","evidence":"pytest passed (board ranks + compare latest-key scores)"},
+{"criterion":"PYQ, share picture, info buttons","name":"pyq-share-info-buttons","lane":"browser","status":"passed","evidence":"H1 'PYQ Papers'; share PNG 200; 9 info buttons pass >=44px hit target check"},
+{"criterion":"Backend contract and public identity","name":"test_tscheck_g5_contract.py","lane":"backend","status":"passed","evidence":"health 200, openapi 401/200, routes, canonical/sitemap neetlive.ai, CORS foreign origin refused"},
+{"criterion":"Backend contract and public identity","name":"health-probe","lane":"backend","status":"passed","evidence":"GET /api/health 200"}
+]}

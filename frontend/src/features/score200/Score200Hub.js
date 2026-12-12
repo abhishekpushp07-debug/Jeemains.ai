@@ -8,7 +8,7 @@ import {useExamStructure} from '../../lib/catalog';
 import {usePageTitle} from '../../lib/pageMeta';
 import {Art,BitsatArt,LOOK,PAPER_LINE} from './parts';
 import '../../score200.css';
-import {PROFILE} from '../../lib/examProfile';
+import {PROFILE,SCORE_PATH} from '../../lib/examProfile';
 
 const ORDER=['wingfire','bloodline'];
 const CLS={wingfire:'wf',bloodline:'bl'};
@@ -20,12 +20,12 @@ const Card=({to,cls,i,testId,art,tab,children})=><Link to={to} className={'s2-ca
 
 function TrackCard({s,row,i}){
  const look=LOOK[s];
- return <Card to={'/score-200/'+s} cls={CLS[s]} i={i} testId={'s2-hub-card-'+s} art={<Art series={s}/>} tab={look.tag}>
+ return <Card to={SCORE_PATH+'/'+s} cls={CLS[s]} i={i} testId={'s2-hub-card-'+s} art={<Art series={s}/>} tab={look.tag}>
   <div className="s2-card-in">
    <small>{look.name.toUpperCase()} · {PROFILE.key.toUpperCase()}</small>
    <h2>{look.name}.</h2>
    <p>Built for {look.correct} correct</p>
-   <div className="s2-chips"><span>24 mocks</span><span>{PAPER_LINE}</span>{row?.done>0&&<span data-testid={'s2-hub-done-'+s}>{row.done}/24 done</span>}</div>
+   <div className="s2-chips"><span>{PROFILE.paper>100?`${row?.mocks||0} mocks`:'24 mocks'}</span><span>{PAPER_LINE}</span>{row?.done>0&&<span data-testid={'s2-hub-done-'+s}>{row.done}/{PROFILE.paper>100?row.mocks:24} done</span>}</div>
   </div>
  </Card>;
 }
@@ -57,7 +57,7 @@ export default function Score200Hub(){
    <div><small>{PROFILE.key.toUpperCase()} · TARGET MOCKS</small><h1 data-testid="s2-hub-title">{PROFILE.score_name}</h1></div>
   </header>
   <p className="s2-hub-label">PICK YOUR TARGET</p>
-  <p className="s2-hub-text">Two tracks. 24 fixed mocks each, taken in order. Every mock is a full {PROFILE.key} paper: {PROFILE.paper} questions, 3 hours.</p>
+  <p className="s2-hub-text">Two tracks. {PROFILE.paper>100?'Fixed mocks':'24 fixed mocks each'}, taken in order. Every mock is a full {PROFILE.key} paper: {PROFILE.paper} questions, 3 hours.</p>
   {d&&!(d.series||[]).some(r=>r.live)&&<p className="s2-hub-empty" role="status" data-testid="s2-hub-empty">{PROFILE.score_name} ke mocks abhi taiyaar ho rahe hain. Jaise hi pehla mock Live hoga, woh yahin dikhega.</p>}
   {ORDER.map((s,i)=><TrackCard key={s} s={s} row={by[s]} i={i}/>)}
   {PROFILE.key==='JEE Main'&&<BitsatCard/>}

@@ -6,7 +6,7 @@ import hashlib
 from fastapi import APIRouter, Depends, HTTPException, Path, Response
 from pymongo.errors import DuplicateKeyError
 
-from . import site
+from .site import public as site   # the owner's Hinglish text says {site.host()}: here that is the site's public identity (site_url)
 from .auth import current, owner
 from .canonical import database_now
 from .db import attempts, audit, db, now, sets

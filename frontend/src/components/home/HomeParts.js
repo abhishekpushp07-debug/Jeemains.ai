@@ -6,8 +6,9 @@ import {useAuth} from '../../lib/auth';
 import {useExamList} from '../../lib/catalog';
 import {SERIES_PATH} from '../LiveSeriesBanner';
 import {RAPID_ON,rapidLink} from '../../lib/rapidFire';
+import {useWitcircle} from '../../lib/witcircle';
 import {JEE_SERIES_DAYS,JEE_SERIES_DATES_SHORT,JEE_SERIES_START_SHORT} from '../../lib/exams';
-import {PROFILE} from '../../lib/examProfile';
+import {PROFILE,SCORE_PATH} from '../../lib/examProfile';
 import {HOME_EXAM} from '../../lib/exams';
 
 const dayPart=h=>h<5?'good night':h<12?'good morning':h<17?'good afternoon':h<21?'good evening':'good night';
@@ -55,7 +56,7 @@ export function SeriesFeatureCard({series}){
 
 const BUILT_JEE=[
  {slug:'jee-main',title:'JEE MAIN',sub:'pyq papers',to:'/exams/jee-main/pyq',Icon:Atom,chip:'PYQ'},
- {slug:'score-200',title:'SCORE 200',sub:'wingfire · bloodline',to:'/score-200',Icon:Target,chip:'NEW'},
+ {slug:'score-200',title:'SCORE 200',sub:'wingfire · bloodline',to:SCORE_PATH,Icon:Target,chip:'NEW'},
  {slug:'jee-main-jan-2027',title:'2027 JEE MAIN',sub:'jan attempt',to:'/exams/jee-main/jan-2027',Icon:CalendarClock,attempt:'jan-2027'},
  {slug:'student-choice',title:'STUDENT CHOICE',sub:'apna paper banao',to:'/choice',Icon:ListChecks},
 ];
@@ -70,23 +71,32 @@ const PracticeCard=({c,i})=><Link to={c.to} className="practice-card" style={{an
 // The home exam's cards (Phase 31): NeetLive shows NEET UG, its Score paper and the year's paper; JeeLive keeps BUILT_JEE.
 const BUILT=HOME_EXAM==='jee-main'?BUILT_JEE:[
  {slug:'neet-ug',title:'NEET UG',sub:'pyq papers',to:'/exams/neet-ug',Icon:Atom,chip:'PYQ'},
- {slug:'score-200',title:PROFILE.score_name.toUpperCase(),sub:'wingfire · bloodline',to:'/score-200',Icon:Target,chip:'NEW'},
+ {slug:'score-200',title:PROFILE.score_name.toUpperCase(),sub:'wingfire · bloodline',to:SCORE_PATH,Icon:Target,chip:'NEW'},
  {slug:'neet-ug-2027',title:'NEET UG 2027',sub:'is saal ka paper',to:'/exams/neet-ug/neet-2027',Icon:CalendarClock,attempt:'neet-2027'},
- BUILT_JEE[3],
+ {...BUILT_JEE[3],choice:true},
 ];
+// NeetLive (Phase 75c): the Student Choice tile shows only while Choice has a way open (its bank answers; 404 = all closed).
+function useChoiceOpen(on){
+ const [open,setOpen]=useState(false);
+ useEffect(()=>{if(!on)return undefined;const c=new AbortController();api('/choice/bank?'+new URLSearchParams({exam:HOME_EXAM}),{signal:c.signal}).then(d=>setOpen(!!(d&&(d.pick||d.random||d.misfire||d.shuffle)))).catch(()=>setOpen(false));return()=>c.abort();},[on]);
+ return open;
+}
 export function PracticeGrid(){
  const attemptLive=useAttemptLive(HOME_EXAM==='jee-main'?'jan-2027':'neet-2027');
- const built=BUILT.map(c=>c.attempt?{...c,ribbon:!attemptLive}:c);
+ const choiceOpen=useChoiceOpen(BUILT.some(c=>c.choice));
+ const built=BUILT.filter(c=>!c.choice||choiceOpen).map(c=>c.attempt?{...c,ribbon:!attemptLive}:c);
  const custom=(useExamList()||[]).filter(e=>!e.builtin).map(e=>({slug:e.slug,title:e.name.toUpperCase(),sub:e.shown===false?'hidden · owner view':'tests',to:'/exams/'+e.slug,Icon:BookMarked}));
  return <div className="practice-grid" data-testid="exam-home-exam-card-grid">{[...built,...custom].map((c,i)=><PracticeCard key={c.slug} c={c} i={i}/>)}</div>;
 }
 
 export function ForYou(){
+ const wc=useWitcircle();
  const {user}=useAuth();const [counts,setCounts]=useState(null);
  useEffect(()=>{if(!user)return;const c=new AbortController();api('/my/tests?'+new URLSearchParams({tab:'progress',page:'1'}),{signal:c.signal}).then(d=>setCounts(d.counts)).catch(()=>{});return()=>c.abort();},[user]);
  const items=[['progress','in progress',Clock3,counts?.progress?counts.progress+' OPEN':null],['saved','saved papers',Bookmark,counts?.saved?counts.saved+' SAVED':null],['completed','my results',BarChart3,counts?.completed?counts.completed+' DONE':null]];
  return <div className="for-you" data-testid="home-for-you">
   {items.map(([tab,label,Icon,badge])=><Link key={tab} to={'/profile?tab='+tab} className="fy-item" data-testid={'home-for-you-'+tab}><span className="fy-icon"><Icon size={26} strokeWidth={1.6}/>{badge&&<b data-testid={'home-for-you-badge-'+tab}>{badge}</b>}</span><span>{label}</span></Link>)}
   {RAPID_ON&&<a {...rapidLink()} className="fy-item" data-testid="home-for-you-rapid-fire"><span className="fy-icon"><Zap size={26} strokeWidth={1.6}/><b>DUEL</b></span><span>rapid fire</span></a>}
+  {!RAPID_ON&&wc?.rapid_fire&&<Link to="/rapid-fire" className="fy-item" data-testid="home-for-you-rapid-fire"><span className="fy-icon"><Zap size={26} strokeWidth={1.6}/><b>DUEL</b></span><span>rapid fire</span></Link>}
  </div>;
 }

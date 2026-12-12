@@ -1,0 +1,24 @@
+{
+ "passed": 11, "failed": 0,
+ "bugs": [],
+ "action_items": [
+  {"type": "blocked", "severity": "low", "item": "Student Choice builder (refuse 50 Physics, 45-per-subject, 180 min) cannot run on preview: /api/choice/home pick=false random=false, /api/choice/bank 404 'Student Choice abhi band hai.' Opening it would mean changing an owner switch, which the briefing does not allow. The isolated suite g7_engines_iso63 (40/40) measured the refusal: 422 'Physics ke zyada se zyada 45 sawaal ho sakte hain.'"},
+  {"type": "blocked", "severity": "low", "item": "The 'AI se padho' cost + 'Haan, padho' confirm step was not opened on preview. The option shows for the Physics subject, but it needs an uploaded PDF. g7_hc_iso66 proves the cost is shown first ('AI se padho: 5 AI page ... Aaj 600/600 bache') and the stop after 3 bad answers."},
+  {"type": "note", "severity": "low", "item": "When a student opens /book-series, the page shows Home content (series and practice cards). This looks like a redirect while no book series is visible. The page is calm and uses NEET words."},
+  {"type": "note", "severity": "low", "item": "Home shows a 'STUDENT CHOICE apna paper banao' tile while Student Choice is closed. /choice answers calmly with 'Student Choice abhi band hai'. Home's 'Chapter-wise practice' is a marketing feature line, not a High Chance chapter-wise box; /api/high-chance/chapterwise/open returns open=false."}
+ ],
+ "retest_needed": false,
+ "checks": [
+  {"criterion": "Isolated engine proofs", "name": "tests/g7_engines_iso63.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 40 PASS 40; refuse_50 422 'Physics ke zyada se zyada 45'; misfire rows 30x4; solution states off/test/all"},
+  {"criterion": "Isolated engine proofs", "name": "tests/g7_hc_iso66.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 44 PASS 44; cost shown before read (5 pages, 600/day); stop after 3 bad AI answers at 3/5 pages; BOT-001..003 keys B,B,C, ZOO-001 held"},
+  {"criterion": "Isolated engine proofs", "name": "tests/g7_s650_iso66.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 22 PASS 22; SUBJ 45 each, 4 mocks x180 (not 24), 100R/40W/40B -> 360/720 (+4/-1), switches Off at end"},
+  {"criterion": "Isolated engine proofs", "name": "tests/t200_jee_same_iso66.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 6 PASS 6; JeeLive default profile, old values byte-for-byte"},
+  {"criterion": "HC/S650 owner API, students 404, AI solve 410, earlier gates", "name": "e1_tests/test_tscheck_g7_engines.py", "lane": "backend", "status": "passed", "evidence": "8 passed: owner GET HC Botany 200; both students 404 + bank all closed; score200/format format.pdf, sample_bank.pdf, dna_template.xlsx 200 non-empty (%PDF/PK); POST /api/attempts/x/solutions/q 410; health neetlive.ai storage_root_ok True; openapi signed-out 401, owner 200, 501 paths"},
+  {"criterion": "Owner High Chance admin on preview", "name": "g7-owner-high-chance-admin", "lane": "browser", "status": "passed", "evidence": "4 switches all false; 'Botany khula 3 sawaal list mein'; 'AI se padho' option visible (not confirmed); no JEE/24 mocks/Score 200; no horizontal scroll at 1440 or 390"},
+  {"criterion": "Owner Score 650 admin on preview", "name": "g7-owner-score650-admin", "lane": "browser", "status": "passed", "evidence": "Series 1/Series 2, switches [false,false], tabs PDF aur Dry run/Mocks aur Crop/Recipe aur Samples, 'Format aur sample' 180/45 per subject; no 24 mocks or JEE MAIN; page not coming-soon"},
+  {"criterion": "Students see nothing unopened", "name": "g7-students-see-nothing-unopened", "lane": "browser", "status": "passed", "evidence": "9000062062 and 9000062999: HC list 404, no High Chance box, /score-200 -> /score-650 'Score 650 ke mocks abhi taiyaar ho rahe hain', Home card SCORE 650, no AI or Score 200 text"},
+  {"criterion": "Practice engines on preview", "name": "g7-practice-engines-surfaces", "lane": "browser", "status": "passed", "evidence": "/choice 'Student Choice abhi band hai' (builder blocked, see action_items); /misfire 170 Galtiyan; competitions, book-series and guides use NEET words, no JEE, no errors"},
+  {"criterion": "Earlier gates hold", "name": "neet-redirects-and-no-jee-words", "lane": "browser", "status": "passed", "evidence": "/exams -> /exams/neet-ug, jee routes -> neet, no JEE hits"},
+  {"criterion": "Earlier gates hold", "name": "neet-mock-180-pictures-load", "lane": "browser", "status": "passed", "evidence": "fixture mock links 200, pictures load in all 4 subjects"}
+ ]
+}

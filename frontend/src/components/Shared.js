@@ -18,6 +18,7 @@ import '../rapidfire.css';
 import { useGlimpse } from '../lib/appFirst';
 import { leaving, stay } from '../lib/signOutHome';
 import { PlayBadge } from './PlayBadge';
+import { useWitcircle } from '../lib/witcircle';
 import HUBS from '../seo/hubs.json';
 import { toast } from "sonner";
 import { Button } from './ui/button';
@@ -43,7 +44,8 @@ const NAV=[
 ];
 const HeaderNav=()=>{
   const {pathname}=useLocation();
-  return <nav className="header-nav" aria-label="Main" data-testid="header-nav">{NAV.map(([to,label,id,match])=><Link key={to} to={to} className={match(pathname)?'is-active':''} aria-current={match(pathname)?'page':undefined} data-testid={id}>{label}</Link>)}{HEADER_ORB?<RapidFireMark className="header-rapid header-rapid-orb" testId="header-rapid-fire" label="Quiz" orb orbId="header-quiz-orb"/>:<RapidFireMark className={'header-rapid'+(HEADER_MID?' header-rapid-mid':'')} testId="header-rapid-fire"/>}</nav>;
+  const wc=useWitcircle();
+  return <nav className="header-nav" aria-label="Main" data-testid="header-nav">{NAV.filter(([to])=>to!=='/rank'||wc?.rank).map(([to,label,id,match])=><Link key={to} to={to} className={match(pathname)?'is-active':''} aria-current={match(pathname)?'page':undefined} data-testid={id}>{label}</Link>)}{HEADER_ORB?<RapidFireMark className="header-rapid header-rapid-orb" testId="header-rapid-fire" label="Quiz" orb orbId="header-quiz-orb"/>:<RapidFireMark className={'header-rapid'+(HEADER_MID?' header-rapid-mid':'')} testId="header-rapid-fire"/>}</nav>;
 };
 export function Header() {
   const {user,logout}=useAuth();const nav=useNavigate();const loc=useLocation();const glimpse=useGlimpse();

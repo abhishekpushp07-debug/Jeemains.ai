@@ -21,6 +21,9 @@ const {SITE_ORIGIN} = require('../src/seo/origin');
 const HUBS = require('../src/seo/hubs.json');
 const GUIDE = require('../src/seo/guides.json');
 const PYQM = require('../src/seo/pyqMarkup');
+const {drawTex} = require('../src/seo/texSpans');
+const LOCAL_SITE = require('../src/exam-site.json');
+const NEET_PYQ = LOCAL_SITE.shifts === false;   // Phase 87: NeetLive's PYQ pages come ready-made from GET /api/public/neet-ug/pyq?full=1
 const PRIVATE = ['login', 'signup', 'forgot-pin', 'owner-login', 'super-admin', 'studio'];  // never in search (5 Dec: Google had listed them)
 const {site} = SEO;
 const PLAY_STORE = process.env.REACT_APP_PLAY_STORE_URL || '';  // Phase 6: build configuration, empty = no app links
@@ -91,6 +94,7 @@ function head(p) {
     `<meta name="twitter:image" content="${esc(SITE_ORIGIN + site.image)}"/>`,
     structured(p),
     p.katex ? '<link rel="stylesheet" href="/katex/katex.min.css"/>' : '',
+    p.noindex ? '<meta name="robots" content="noindex, nofollow"/>' : '',
   ].join('');
 }
 
@@ -148,17 +152,22 @@ const PRACTICE = [{text: 'Free NEET UG mock tests', href: '/neet-ug/free-mock-te
 const readTime = w => `${Math.max(1, Math.round((w || 0) / 200))} min read`;
 const day = t => new Date(t * 1000).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
 const line = x => x.map(s => (s.t === 'b' ? `<strong>${esc(s.v)}</strong>` : s.t === 'a' && s.href ? a(s.href, esc(s.v)) : esc(s.v))).join('');
+const API_BASE = (process.env.REACT_APP_BACKEND_URL || '').replace(/\/+$/, '');
+const table = b => { const [h, ...r] = b.head ? b.rows : [null, ...b.rows];
+  return `<div class="gd-table"><table>${h ? `<thead><tr>${h.map(c => `<th>${line(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${r.map(x => `<tr>${x.map(c => `<td>${line(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
 const block = b => (b.t === 'h2' || b.t === 'h3' || b.t === 'p' ? `<${b.t}>${line(b.x)}</${b.t}>`
+  : b.t === 'img' ? `<figure class="gd-figure"><img src="${esc(API_BASE + b.src)}" alt="${esc(b.alt)}" loading="lazy" decoding="async"/></figure>`
+  : b.t === 'table' ? table(b)
   : `<${b.t === 'ol' ? 'ol' : 'ul'}>${b.items.map(it => `<li>${line(it)}</li>`).join('')}</${b.t === 'ol' ? 'ol' : 'ul'}>`);
 const go = (l, i) => a(l.href, esc(l.text), 'gd-go' + (i ? '' : ' is-main'));
-const moreFree = `<section class="seo-section seo-more card"><h2>More free practice</h2><ul class="seo-hubs"><li>${a('/guides', 'All JEE Guides')}</li>`
+const moreFree = `<section class="seo-section seo-more card"><h2>More free practice</h2><ul class="seo-hubs"><li>${a('/guides', 'All ' + GUIDE.h1)}</li>`
   + `${PRACTICE.map(l => `<li>${a(l.href, esc(l.text))}</li>`).join('')}</ul>${badge}</section>`;
 const page = (path, body, cls = 'gd-page') => `<div id="seo-shell" data-seo-static="${esc(path)}"><header class="site-header simple-header"><div class="container header-inner">`
   + `<a class="logo simple-brand official-brand" href="/" aria-label="${esc(BRAND.name)} home"><img class="official-logo seo-logo-l" src="${BRAND.logoLight}" alt="${esc(BRAND.name)}" width="${BRAND.logoWidth}" height="${BRAND.logoHeight}"/><img class="official-logo seo-logo-d" src="${BRAND.logoDark}" alt="" width="${BRAND.logoWidth}" height="${BRAND.logoHeight}"/></a>`
   + `</div></header><main><div class="container page seo-page ${cls}">${body}</div></main></div>`;
 
 function guideShell(p) {
-  const g = p.article, more = p.more.length ? `<section class="seo-section card"><h2>More JEE Guides</h2><ul class="seo-list">${p.more.map(m => `<li>${a('/guides/' + m.slug, esc(m.h1))}</li>`).join('')}</ul></section>` : '';
+  const g = p.article, more = p.more.length ? `<section class="seo-section card"><h2>More ${esc(GUIDE.h1)}</h2><ul class="seo-list">${p.more.map(m => `<li>${a('/guides/' + m.slug, esc(m.h1))}</li>`).join('')}</ul></section>` : '';
   return page(p.path, crumbs(p) + `<header class="seo-hero"><span class="eyebrow">${esc(g.kicker)}</span><h1>${esc(g.h1)}</h1>`
     + `<p class="gd-meta">${readTime(g.words)}${g.updated_at ? ` · Updated ${day(g.updated_at)}` : ''}</p></header>`
     + `<article class="gd-body">${g.blocks.map(block).join('')}</article>`
@@ -205,6 +214,18 @@ async function publishedPyq() {
   }
 }
 
+// Phase 87: NeetLive's pages, markup and all, from the backend (tejas/seo_pyq_neet.py); `index` false = noindex and left out of sitemap.xml
+async function neetPyq() {
+  if (!API_BASE || typeof fetch !== 'function') { console.log('prerender: NEET PYQ pages not added (no API)'); return []; }
+  try {
+    const r = await fetch(API_BASE + '/api/public/neet-ug/pyq?full=1', {signal: AbortSignal.timeout(90000), headers: {Accept: 'application/json'}});
+    if (!r.ok) { console.log(`prerender: NEET PYQ pages not added (answered ${r.status})`); return []; }
+    const j = await r.json(), body = j && 'data' in j && 'meta' in j ? j.data : j;
+    return (body && body.on && Array.isArray(body.pages) ? body.pages : []).map(p => ({...p, inner: drawTex(p.inner), katex: true, noindex: !p.index,
+      render: x => page(x.path, x.inner, 'pyq-page')}));
+  } catch (e) { console.log('prerender: NEET PYQ pages not added (' + (e && e.message) + ')'); return []; }
+}
+
 const pyqPages = (papers, subjects) => PYQM.pagesOf(papers).concat(PYQM.subjectPagesOf(subjects))
   .map(p => ({...p, katex: true, render: x => page(x.path, x.inner, 'pyq-page')}));
 
@@ -214,6 +235,11 @@ const linkHub = (pages, papers) => pages.map(p => (p.path !== '/jee-main/pyq' ||
     const hit = papers.find(x => x.name === it.text);
     return hit && !it.href ? {...it, href: '/jee-main/pyq/' + hit.slug} : it;
   })}))}));
+
+// Phase 87: NeetLive's hub lists the year pages built (the same section as features/SeoPage.js yearSection)
+const neetHub = (pages, pyq) => { const years = pyq.filter(x => x.kind === 'year').map(x => x.path);
+  return years.length ? pages.map(p => (p.path !== '/neet-ug/pyq' ? p : {...p, sections: [...(p.sections || []), {h2: 'Papers with free question pages',
+    items: years.map(to => ({text: `NEET UG ${to.split('/').pop()} paper: questions and answer key`, href: to}))}]})) : pages; };
 
 function copyKatex() {
   const dist = path.dirname(require.resolve('katex/dist/katex.min.css')), out = path.join(BUILD, 'katex');
@@ -227,9 +253,9 @@ function guidePages(items) {
   const newest = Math.max(...items.map(g => g.updated_at || 0));
   const updated = t => (t ? new Date(t * 1000).toISOString().slice(0, 10) : undefined);
   return [{path: GUIDE.path, title: GUIDE.title, description: GUIDE.description, h1: GUIDE.h1, updated: updated(newest), items,
-    crumbs: [['Home', '/'], ['JEE Guides', null]], render: indexShell}].concat(items.map(g => ({
+    crumbs: [['Home', '/'], [GUIDE.h1, null]], render: indexShell}].concat(items.map(g => ({
     path: '/guides/' + g.slug, title: g.title, description: g.description, h1: g.h1, updated: updated(g.updated_at), article: g,
-    more: items.filter(m => m.slug !== g.slug).slice(0, 3), crumbs: [['Home', '/'], ['JEE Guides', '/guides'], [g.h1, null]], render: guideShell})));
+    more: items.filter(m => m.slug !== g.slug).slice(0, 3), crumbs: [['Home', '/'], [GUIDE.h1, '/guides'], [g.h1, null]], render: guideShell})));
 }
 
 // replacements are passed as functions: an article text with "$&" or "$'" must not be read as a String.replace pattern
@@ -252,8 +278,9 @@ async function main() {
   const base = withEarlyReads(withRoutePreload(fs.readFileSync(indexPath, 'utf8'), BUILD));
   if (!base.includes('<div id="root"></div>') || !/<title>/.test(base)) throw new Error('index.html has no empty #root or <title>');
   const guides = guidePages(await publishedGuides());
-  const {papers, subjects} = await publishedPyq(), pyq = pyqPages(papers, subjects);
-  const pages = linkHub(SEO.pages, papers).concat(guides, pyq), known = SEO.pages.concat(guides).map(x => x.path);
+  const {papers, subjects} = NEET_PYQ ? {papers: [], subjects: []} : await publishedPyq(), pyq = NEET_PYQ ? await neetPyq() : pyqPages(papers, subjects);
+  const hub = NEET_PYQ ? neetHub(SEO.pages, pyq) : linkHub(SEO.pages, papers);
+  const pages = hub.concat(guides, pyq), known = SEO.pages.concat(guides).map(x => x.path);
   if (pyq.length) copyKatex();
   let n = 0;
   for (const p of pages) {
@@ -266,11 +293,12 @@ async function main() {
     }
     n += 1;
   }
-  fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), sitemap(new Date().toISOString().slice(0, 10), pages));
+  fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), sitemap(new Date().toISOString().slice(0, 10), pages.filter(p => !p.noindex)));
   // robots.txt names this build's own sitemaps (public/robots.txt has no host: the address comes from REACT_APP_BACKEND_URL)
   if (SITE_ORIGIN) fs.writeFileSync(path.join(BUILD, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_ORIGIN}/sitemap.xml\nSitemap: ${SITE_ORIGIN}/api/guides/sitemap.xml\n`);
   // sign-in and owner screens: the plain app shell with noindex in the HTML itself (robots.txt lets crawlers in to read it)
-  const shell = base.replace('</head>', () => '<meta name="robots" content="noindex, nofollow"/></head>');
+  const shell = base.replace(/(<meta [^>]*content=")https?:\/\/[^/"]+(\/brand\/[^"]*"[^>]*data-static-og)/g, (m, a, b) => a + SITE_ORIGIN + b)   // the site's public identity (site_url), as on every page
+    .replace('</head>', () => '<meta name="robots" content="noindex, nofollow"/></head>');
   for (const p of PRIVATE) {
     for (const out of [path.join(BUILD, p) + '.html', path.join(BUILD, p, 'index.html')]) {
       fs.mkdirSync(path.dirname(out), {recursive: true});

@@ -1,4 +1,5 @@
 // Matched › Real papers: the 2027 Jan Attempt papers Matched took in by itself. One line says where the AI stands; what stopped is named, with "Dobara".
+import {nl} from '../../../lib/examProfile';
 import React,{useState} from 'react';
 import {RotateCcw} from 'lucide-react';
 import {toast} from 'sonner';
@@ -11,7 +12,7 @@ const WHERE={subject:'subject nahi mila. Paper ke Fix mein subject bhariye.',que
 function note(p){
  if(p.site.gone)return (GONE[p.site.why]||'Paper website par nahi hai.')+' Iske padhe hue sawaal aur jodiyan rakhi hain; ginti mein nahi.';
  if(!p.on)return 'Aapne ise count se hataya hai. AI iske bache sawaal nahi padhta.';
- if(!p.counted)return `Is shift ki ginti "${p.stand_in}" se ho rahi hai. Iske bache sawaal AI abhi nahi padhta.`;
+ if(!p.counted)return nl(`Is shift ki ginti "${p.stand_in}" se ho rahi hai. Iske bache sawaal AI abhi nahi padhta.`);
  if(p.why==='switch')return 'AI ka switch band hai: Settings › "AI apne aap padhe".';
  return p.why;
 }

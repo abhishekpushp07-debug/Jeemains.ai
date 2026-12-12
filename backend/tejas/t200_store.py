@@ -280,7 +280,8 @@ async def crop_job(series, batch=24, scale=None):
                                                                        'source_sha256': sha, 'score200': {'series': series, 'qid': qid, 'part': part},
                                                                        'original_page': page, 'original_rect': [round(v, 2) for v in rect], 'created_at': now()}},
                                        upsert=True)
-            w, h = rect.width, rect.height
+            x0, y0, x1, y1 = rect   # the sealed worker gives the box as a list (Phase 66: the old .width broke every crop)
+            w, h = x1 - x0, y1 - y0
             return {'file_id': fid, 'page': page, 'rect': [round(v, 2) for v in rect], 'prerendered': True, 'part': part, 'w': round(w, 1), 'h': round(h, 1)}
         while True:
             chunk = await col('items').find(todo_q, {'qid': 1, 'pages': 1, 'blocks': 1, 'crops': 1, 'solution': 1}).limit(batch).to_list(batch)

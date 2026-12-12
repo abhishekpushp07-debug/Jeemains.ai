@@ -8,6 +8,8 @@ import unicodedata
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+from .exam_profile import profile
+
 DIR = Path(__file__).with_name('exam_packs')
 VERDICTS = ('SAME', 'CLOSE', 'SWAPPED', 'DIFFERENT')
 WHEN = {'all_same', 'same_data', 'same', 'close', 'one_same_of', 'not_different', 'score_min', 'transfer'}
@@ -292,10 +294,16 @@ def from_data(data):
     return Pack(data)
 
 
+def home():
+    """The home exam's pack id, from the site's profile."""
+    return profile()['slug']
+
+
 def load(exam_id):
-    """The pack of one exam from tejas/exam_packs/<id>.json, read and checked once per process."""
+    """The pack of one exam from tejas/exam_packs/<id>.json, read and checked once per process. A site whose profile carries no
+    other exam's pack loads only its home pack."""
     if exam_id not in _CACHE:
-        _need(isinstance(exam_id, str) and _SLUG.fullmatch(exam_id) and (DIR / f'{exam_id}.json').is_file(), f'no pack {exam_id!r}')
+        _need(isinstance(exam_id, str) and _SLUG.fullmatch(exam_id) and (DIR / f'{exam_id}.json').is_file() and exam_id in ids(), f'no pack {exam_id!r}')
         pack = Pack(json.loads((DIR / f'{exam_id}.json').read_text(encoding='utf-8')))
         _need(pack.id == exam_id, f'{exam_id}.json carries id {pack.id!r}')
         _CACHE[exam_id] = pack
@@ -303,4 +311,5 @@ def load(exam_id):
 
 
 def ids():
-    return sorted(p.stem for p in DIR.glob('*.json'))
+    every = sorted(p.stem for p in DIR.glob('*.json'))
+    return every if profile()['other_packs'] else [x for x in every if x == home()]

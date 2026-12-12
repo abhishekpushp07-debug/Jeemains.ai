@@ -26,6 +26,12 @@ function Block({b}) {
   if (b.t === 'h2') return <h2><Line x={b.x}/></h2>;
   if (b.t === 'h3') return <h3><Line x={b.x}/></h3>;
   if (b.t === 'p') return <p><Line x={b.x}/></p>;
+  if (b.t === 'img') return <figure className="gd-figure"><img src={(process.env.REACT_APP_BACKEND_URL || '') + b.src} alt={b.alt} loading="lazy" decoding="async"/></figure>;
+  if (b.t === 'table') {
+    const [head, ...rest] = b.head ? b.rows : [null, ...b.rows];
+    return <div className="gd-table" data-testid="guide-table"><table>{head && <thead><tr>{head.map((c, i) => <th key={i}><Line x={c}/></th>)}</tr></thead>}
+      <tbody>{rest.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}><Line x={c}/></td>)}</tr>)}</tbody></table></div>;
+  }
   const L = b.t === 'ol' ? 'ol' : 'ul';
   return <L>{b.items.map((it, i) => <li key={i}><Line x={it}/></li>)}</L>;
 }

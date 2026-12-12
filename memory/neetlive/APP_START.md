@@ -22,3 +22,4 @@ Short list for the mobile-app work that may start after G5. The website stays th
 - NEET UG only, A–D only, no numerical box; read exam profile and time rates from the server, never hard-code.
 - Hinglish labels exactly as on the website.
 - TEST accounts only for trying it: see test_credentials.md › "Phase 54 G5 fixtures".
+- **Series days (Phase 55):** `GET /api/series/all-india-neet/days` (public, same for everyone, Cache-Control public max-age=30): the days, times (opens 00:01, last start 20:59, closes 23:59 IST) and date words; `placeholder` true until the owner's first save.

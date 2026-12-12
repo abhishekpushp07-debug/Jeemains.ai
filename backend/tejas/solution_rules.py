@@ -13,7 +13,7 @@ import time
 from fastapi import HTTPException
 
 from .db import db, now
-from .exam_profile import profile as _exam_profile
+from .exam_profile import profile as _exam_profile, Live, key as exam_key, slug as exam_slug
 SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
 PER_QUESTION = 600
@@ -22,17 +22,17 @@ SETTINGS = db.tejas_solution_settings
 OPENS = db.tejas_solution_opens
 STATES = ('off', 'test', 'all')
 NEVER_SAVED = 'all'   # owner's decision (4 Dec): a type he never saved counts as Everyone; his own saved choice always wins
-KINDS = {
+KINDS = Live(lambda: {   # the home exam's words (Phase 63): JeeLive's are unchanged
     'chapter': 'Chapter-wise tests',
     'mock': 'Owner ke mocks (Live exam nahi)',
-    'pyq': 'PYQ aur 2027 Jan Attempt',
+    'pyq': 'PYQ aur 2027 Jan Attempt' if exam_key() == 'JEE Main' else f'PYQ aur {exam_key().split()[0]} 2027 paper',
     'choice': 'Student Choice aur High Chance',
     'score200': f'Bloodline aur Wing Fire ({SCORE})',
     'misfire': 'Misfire Mock',
     'matched': 'Matched papers',
     'retry': 'Galtiyan dobara (Mistake retry)',
-    'practice': 'Baaki JEE Main practice tests',
-}
+    'practice': 'Baaki JEE Main practice tests' if exam_key() == 'JEE Main' else f'Baaki {exam_key()} practice tests',
+})
 KIND_OF_TEST = {'chapter': 'chapter', 'mock': 'mock', 'pyq': 'pyq', 'shift': 'pyq', 'choice': 'choice', 'high_chance': 'choice',
                 'score200': 'score200', 'misfire': 'misfire', 'matched': 'matched', 'practice': 'practice'}
 REFUSE = {   # code: (HTTP status, the sentence the student reads)
@@ -51,15 +51,15 @@ REFUSE = {   # code: (HTTP status, the sentence the student reads)
     'changed': (409, 'Paper ki haalat abhi badli. Dobara koshish kijiye.'),
     'closed': (409, 'Yeh solution abhi band hai. Dekhne ke liye "Solution" dabaiye.'),
 }
-WHY = {   # why a paper offers no Solution: the reason code in the attempt's solution block
-    'exam': 'Solution sirf JEE Main ke papers mein hai.',
+WHY = Live(lambda: {   # why a paper offers no Solution: the reason code in the attempt's solution block
+    'exam': 'Solution sirf JEE Main ke papers mein hai.' if exam_key() == 'JEE Main' else f'Solution sirf {exam_key()} ke papers mein hai.',
     'aits': 'AITS mein Solution nahi milta.',
     'test_copy': 'AITS ki TEST copy mein Solution nahi milta.',
     'live': 'Live exam mein Solution nahi milta.',
     'bonus': 'Bonus wale paper mein Solution nahi milta.',
     'no_time': 'Is paper ka apna samay 5 ghante ya zyada hai, isliye solution ka samay nahi bachta.',
     'switch_off': 'Is tarah ke paper mein Solution abhi band hai.',
-}
+})
 _cache = {}
 
 
@@ -70,7 +70,7 @@ def refuse(code, **fields):
 
 def kind_of(a):
     """(switch kind, '') for a paper that may offer Solution, else (None, reason code)."""
-    if a.get('exam') not in ('JEE Main', 'jee-main'):   # sets keep the exam's display name; the slug is accepted too
+    if a.get('exam') not in (exam_key(), exam_slug()):   # the home exam only; sets keep its display name, the slug is accepted too
         return None, 'exam'
     if a.get('test_pass'):
         return None, 'test_copy'

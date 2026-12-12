@@ -14,6 +14,8 @@ import {StorageAlert} from '../../../components/master/StorageBadge';
 import {AppFirstSwitch} from '../../../components/admin/AppFirstSwitch';
 import {RapidFireSwitch} from '../../../components/admin/RapidFireSwitch';
 import {SeoPyqSwitch} from '../../../components/admin/SeoPyqSwitch';
+import {NeetSeoPyq} from '../../../components/admin/NeetSeoPyq';
+import {HAS_SHIFTS} from '../../../lib/examProfile';
 import {SeoSearchStudents} from '../../../components/admin/SeoSearchStudents';
 
 export function AttentionLine(){
@@ -46,7 +48,7 @@ function OwnerHome(){
   <StorageAlert/>
   <AppFirstSwitch/>
   <RapidFireSwitch/>
-  <SeoPyqSwitch/>
+  {HAS_SHIFTS?<SeoPyqSwitch/>:<NeetSeoPyq/>}
   <SeoSearchStudents/>
   <AdminHeading testId="super-admin-title" title="Master" text="Exam › mock type › mock. Students website aur app par jo bhi dekhte hain, sab yahin se shuru hota hai." action={<Button onClick={()=>setOpen(true)} data-testid="master-new-exam"><Plus size={16}/>Naya exam</Button>}/>
   <ErrorBox error={error} retry={()=>setReload(n=>n+1)}/>

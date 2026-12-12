@@ -8,6 +8,7 @@ Same chapter (with a red note to the owner). 38 is never missed while the paper 
 import hashlib
 import json
 
+from .exam_profile import nl   # noqa: E402  Matched owner words on NeetLive
 from . import matched_grade as G
 
 LADDER = G.LADDER
@@ -76,7 +77,7 @@ def checks(asked, read, checked, pick, shift_start, low=LOW, high=HIGH, again=No
     late = [m for _, m in pick['chosen'] if not m.get('visible_from') or m['visible_from'] >= shift_start]
     marks = [('read', read >= asked > 0, f'{read}/{asked} padhe, {checked}/{asked} jaanche'),
              ('rung', not pick['red'], 'Koi match Same topic se neeche nahi' if not pick['red'] else f"{pick['filled'].get('F', 0)} match sirf Same chapter ke (laal)"),
-             ('before', not late, 'Har source shift se pehle website par tha' if not late else f'{len(late)} source shift ke baad ke'),
+             ('before', not late, nl('Har source shift se pehle website par tha') if not late else nl(f'{len(late)} source shift ke baad ke')),
              ('count', low <= n <= high, f'{n} match (seema {low}–{high})'),
              ('same', again is None or again == signature(pick['chosen']), 'Dobara chalane par wahi list')]
     marks[0] = ('read', read >= asked > 0 and checked >= asked, marks[0][2])

@@ -15,8 +15,13 @@ SUBJECTS, PER, PAPER = tuple(_p()['subjects']), _p()['per_subject'], _p()['paper
 NUMQ = 5 if _p()['numerical'] else 0   # numerical questions a subject (JEE 5; NEET none: MCQ only)
 FIGS = _p()['score_figures']   # credited figures a subject: JEE release DNA 8; NEET no figure-count rule (None)
 QBLOCK, OBLOCK, TOL = 216.0, 86.4, 0.8
-ID = re.compile(r'\b(BL|WF)-(\d{2})-(\d{2})\b')
-HEAD = re.compile(r'^(BL|WF)-(\d{2})-(\d{2}) Question (\d{1,2}) (\d{1,2}(?:\.\d+)?)/85 · (Single-correct MCQ|Numerical response)\s*$')
+# the release's sizes come from the profile (Phase 66): JeeLive 75 slots, 2-digit positions, 24 mocks (byte-identical);
+# NEET UG 180 slots, 3-digit positions (BL-01-001), the mocks the bank actually prints (memory/neetlive/NEET_SCORE650_BANK_FORMAT.md)
+POS = 2 if PAPER < 100 else 3
+MOCKS = 24 if _p()['key'] == 'JEE Main' else None
+PRACTICE = f"{_p()['key']} 2027 Practice"
+ID = re.compile(r'\b(BL|WF)-(\d{2})-(\d{%d})\b' % POS)
+HEAD = re.compile(r'^(BL|WF)-(\d{2})-(\d{%d}) Question (\d{1,%d}) (\d{1,2}(?:\.\d+)?)/85 · (Single-correct MCQ|Numerical response)\s*$' % (POS, POS))
 BRACKET = re.compile(r'([\[(]\d{2}, \d{2}[\])])')
 PARTS = ('Concept', 'Given / required', 'Steps', 'Check', 'Answer', 'Insight', 'Useful shortcut', 'Common mistakes', 'Exam route / attempt advice')
 PANEL = (0.957, 0.965, 0.98)
@@ -75,7 +80,7 @@ def read_table(page, nbins):
                 continue
             name, i = [], i + 1
             continue
-        if t in ('Index', 'JEE Main 2027 Practice') or t.startswith('Subject t'):
+        if t in ('Index', PRACTICE) or t.startswith('Subject t'):
             break
         name.append(t)
         i += 1
@@ -85,10 +90,14 @@ def read_table(page, nbins):
 def read_mock_maps(doc, first, nbins):
     """{mock: {'subjects': {S: {'total':..,'num':..,'fig':..,'bins':[..], 'chapters': {alloc: {'bins':[..],'total','num','fig'}}}}, 'total': [...]}}."""
     out = {}
-    for m in range(1, 25):
+    for m in range(1, (MOCKS or len(doc)) + 1):
+        if first + m - 2 >= len(doc):
+            break
         page = doc[first + m - 2]
         text = page.get_text()
-        found = re.search(r'Mock (\d{2}) / 75 slots', text)
+        found = re.search(r'Mock (\d{2}) / %d slots' % PAPER, text)
+        if not found and MOCKS is None:
+            break   # NEET: the maps end where the bank's mocks end
         if not found or int(found.group(1)) != m:
             continue
         subjects, cur, total = {}, None, None
@@ -106,10 +115,14 @@ def read_mock_maps(doc, first, nbins):
 def read_locator(doc, first):
     """{mock: [(position, id, page)]} from the 24 mock-order locator pages."""
     out = {}
-    for m in range(1, 25):
+    for m in range(1, (MOCKS or len(doc)) + 1):
+        if first + m - 2 >= len(doc):
+            break
         tokens = _lines(doc[first + m - 2])
         found = re.search(r'Mock (\d{2}) / Question locator', ' '.join(tokens))
         if not found:
+            if MOCKS is None:
+                break
             continue
         rows = []
         for k, t in enumerate(tokens[:-1]):
@@ -269,14 +282,14 @@ def read_solution(page, number):
     found = []
     for blk in page.get_text('blocks'):
         text = blk[4].strip()
-        m = re.match(r'^(BL|WF)-(\d{2})-(\d{2}) · ', text)
+        m = re.match(r'^(BL|WF)-(\d{2})-(\d{%d}) · ' % POS, text)
         if m:
             found.append((f'{m.group(1)}-{m.group(2)}-{m.group(3)}', fitz.Rect(blk[:4])))
     out = []
     backs = [fitz.Rect(b[:4]) for b in page.get_text('blocks') if b[4].strip() == 'Back to question']
     heads = {}
     for blk in page.get_text('blocks'):
-        if re.match(r'^(Question|Solution) \d{1,2}\s*$', blk[4].strip()):
+        if re.match(r'^(Question|Solution) \d{1,%d}\s*$' % POS, blk[4].strip()):
             heads[round(blk[3], 1)] = fitz.Rect(blk[:4])
     for k, (qid, r) in enumerate(found):
         above = [h for y, h in heads.items() if h.y1 <= r.y0 + 1 and r.y0 - h.y1 < 20]

@@ -8,6 +8,7 @@ import time
 
 from pymongo import ReturnDocument, UpdateOne
 
+from .exam_profile import nl   # noqa: E402  Matched owner words on NeetLive
 from . import matched_grade as G
 from . import matched_rubric as R
 from . import matched_store as S
@@ -19,7 +20,7 @@ ORIGINS = ('memory', 'nta')
 PAIR_STATES = ('SUGGESTED', 'CONFIRMED', 'REMOVED')
 _cache = {'at': 0, 'key': None, 'value': None}
 # Papers added by hand (rehearsal). An attempt's own papers (2027 Jan) are not in this list: matched_intake brings them in by itself.
-SETS = {'test_kind': 'pyq', 'exam': 'JEE Main', 'is_deleted': {'$ne': True}, 'catalog_section_id': {'$nin': list(ATTEMPTS)}}
+SETS = {'test_kind': 'pyq', 'exam': R.EXAM_KEY, 'is_deleted': {'$ne': True}, 'catalog_section_id': {'$nin': list(ATTEMPTS)}}
 FIRST = '2027-01-01'   # the first attempt Matched is for; an older PYQ belongs to the database
 IN_DATABASE = ('2025 aur 2026 ke PYQ hamare database ka hissa hain: 2027 ke real papers inse (aur AITS, High Chance, Bloodline, '
                'Wing Fire, Chapter-wise se) milaaye jaate hain. Real paper sirf 2027 aur aage ke attempt ke hote hain.')
@@ -43,9 +44,9 @@ def paper_view(p):
 
 async def candidates():
     reg = {p['_id']: paper_view(p) async for p in S.col('papers').find({})}
-    rows = await db.tejas_sets.find(SETS, {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1, 'pyq_date': 1, 'pyq_shift': 1,
+    rows = await db.tejas_sets.find(SETS, {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1, 'pyq_date': 1, 'pyq_shift': 1, 'pyq_year': 1,
                                            'count': {'$size': '$questions'}}).sort([('pyq_date', -1), ('pyq_shift', 1)]).limit(300).to_list(300)
-    return [{'set_id': r['id'], 'title': r.get('display_title') or r.get('title') or '', 'date': r.get('pyq_date') or '', 'shift': r.get('pyq_shift') or 0,
+    return [{'set_id': r['id'], 'title': r.get('display_title') or r.get('title') or '', 'date': r.get('pyq_date') or str(r.get('pyq_year') or ''),   # a PYQ with only its year 'shift': r.get('pyq_shift') or 0,
              'count': r['count'], 'registered': reg.get(r['id'])} for r in rows]
 
 
@@ -53,7 +54,7 @@ async def register(set_id, origin, actor):
     s = await db.tejas_sets.find_one({**SETS, 'id': set_id}, {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1, 'pyq_date': 1, 'pyq_shift': 1,
                                                              **{'questions.' + k: 1 for k in ('id', 'subject', 'section', 'type', 'number', 'answer')}})
     if not s:
-        raise LookupError('Website par yeh JEE Main PYQ paper nahi mila.')
+        raise LookupError(nl('Website par yeh JEE Main PYQ paper nahi mila.') if R.EXAM == 'jee-main' else f'Website par yeh {R.EXAM_KEY} PYQ paper nahi mila.')
     if in_database({'date': s.get('pyq_date')}):
         raise ValueError(IN_DATABASE)
     t, qs = now(), s.get('questions') or []
@@ -90,7 +91,7 @@ async def change_paper(set_id, on, origin, actor):
     if not p:
         raise LookupError('Yeh paper Matched mein nahi hai.')
     if origin and p.get('auto'):
-        raise ValueError('Is paper ki kism uski apni row se badalti hai: Master › JEE Main › 2027 Jan Attempt › Pehchaan. Matched khud usi ke saath chalta hai.')
+        raise ValueError(nl('Is paper ki kism uski apni row se badalti hai: Master › JEE Main › 2027 Jan Attempt › Pehchaan. Matched khud usi ke saath chalta hai.'))
     if on and in_database(p):
         raise ValueError(IN_DATABASE)
     upd = {'updated_at': now(), 'by': actor, **({'on': on} if on is not None else {}), **({'origin': origin} if origin else {})}

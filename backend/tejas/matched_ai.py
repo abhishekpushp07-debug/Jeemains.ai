@@ -26,6 +26,7 @@ from .db import db, now
 log = logging.getLogger(__name__)
 VERSION = 'matched-v1'
 _POOL = ThreadPoolExecutor(max_workers=2, thread_name_prefix='matched-ai')
+CALLS_PER_REAL = 3   # a real question: read, shortlist, check (the price shown before a trial; measured after the first)
 _state = {'running': False, 'trial': False, 'streak': 0, 'calls': 0, 'cost': 0.0}
 BAD_REPLY = 'AI could not return a validated response'
 STREAK = 3   # misses in a row with no success between: the AI itself is likely away, so stop instead of failing the whole line
@@ -194,7 +195,7 @@ async def read_aits(card):
     q = await _question(link['set_id'], link['qid']) if link.get('set_id') else None
     a = (await S._values([S._src(card, 'A')])).get(S._src(card, 'A')) or {}
     brief = card.get('brief') or {}
-    text = json.dumps({'id': R.aits_id(*map(int, (card['_id'][1:3], card['_id'][5:7]))), 'subject': brief.get('subject'), 'answer_format': brief.get('format'),
+    text = json.dumps({'id': R.aits_id(*map(int, (card['_id'][1:3], card['_id'][5:]))), 'subject': brief.get('subject'), 'answer_format': brief.get('format'),
                        'question_text': _text(rec.get('text') or (q or {}).get('text'), 6000), 'printed_key': brief.get('printed_answer') or rec.get('answer'),
                        'publisher_solution': _text(a.get('solution_text'), 4000), 'publisher_stem': _text(a.get('stem'), 3000),
                        'publisher_options': [a.get(f'option_{x}') for x in 'abcd']}, ensure_ascii=False)
@@ -309,7 +310,7 @@ async def cards_of(subject):
 def _line(c):
     fp = (c.get('read') or {}).get('fingerprint') or {}
     fam = (c.get('family') or {}).get('family') or (c.get('brief') or {}).get('path1_chapter') or ''
-    return ' | '.join([R.aits_id(int(c['_id'][1:3]), int(c['_id'][5:7])), fam, fp.get('F1', ''), fp.get('F2', '')[:160], fp.get('F4', ''), fp.get('F6', '')[:160], fp.get('F7', '')])
+    return ' | '.join([R.aits_id(int(c['_id'][1:3]), int(c['_id'][5:])), fam, fp.get('F1', ''), fp.get('F2', '')[:160], fp.get('F4', ''), fp.get('F6', '')[:160], fp.get('F7', '')])
 
 
 async def _shortlist(r, pool_cards):
@@ -322,7 +323,7 @@ async def _shortlist(r, pool_cards):
         return []
     text = json.dumps({'real': {k: read.get(k) for k in ('stem', 'options', 'visual', 'fingerprint')}, 'aits_cards': [_line(by[k]) for k, _, _ in pool]}, ensure_ascii=False)
     value, _ = await ask(SHORTLIST, text)
-    rank = {R.aits_id(int(k[1:3]), int(k[5:7])): (i, k, route) for i, (k, route, _) in enumerate(pool)}
+    rank = {R.aits_id(int(k[1:3]), int(k[5:])): (i, k, route) for i, (k, route, _) in enumerate(pool)}
     picks, seen = [], set()
     for p in value.get('picks') or []:
         hit = rank.get(_text((p or {}).get('aits_id'), 20)) if isinstance(p, dict) else None
@@ -336,7 +337,7 @@ async def _shortlist(r, pool_cards):
 async def _aits_full(key):
     c = await S.col('cards').find_one({'_id': key}, {'sources': 1, 'read': 1, 'brief': 1})
     a = (await S._values([S._src(c, 'A')])).get(S._src(c, 'A')) or {}
-    return {'aits_id': R.aits_id(int(key[1:3]), int(key[5:7])), 'stem': _text(a.get('stem'), 3000), 'options': [a.get(f'option_{x}') for x in 'abcd'],
+    return {'aits_id': R.aits_id(int(key[1:3]), int(key[5:])), 'stem': _text(a.get('stem'), 3000), 'options': [a.get(f'option_{x}') for x in 'abcd'],
             'visual': (c.get('read') or {}).get('visual') or {'type': a.get('visual_type'), 'description': a.get('visual_review')},
             'solution': _text(a.get('solution_text'), 3000), 'fingerprint': (c.get('read') or {}).get('fingerprint')}
 
@@ -355,7 +356,7 @@ async def _deep(r, paper):
 async def _deep_pairs(r, paper, picks):
     """One deep check of a real question against up to 5 AITS cards; each pair's verdicts and the server's grade are written."""
     value, meta = await ask(DEEP, await _deep_text(r['read'], [p['card'] for p in picks]))
-    by, t, ops = {R.aits_id(int(p['card'][1:3]), int(p['card'][5:7])): p for p in picks}, now(), []
+    by, t, ops = {R.aits_id(int(p['card'][1:3]), int(p['card'][5:])): p for p in picks}, now(), []
     for item in value.get('pairs') or []:
         p = by.get(_text((item or {}).get('aits_id'), 20)) if isinstance(item, dict) else None
         if not p:
@@ -369,7 +370,7 @@ async def _deep_pairs(r, paper, picks):
         ops.append(UpdateOne({'_id': identity('matched-pair', r['_id'], k)}, {
             '$set': {'model1': {**meta, 'verdicts': verdicts, 'reasons': reasons, 'same_data': same_data, 'transfer': transfer, 'visual_checked': visual,
                                 'differences': diffs, 'score': score, 'grade': grade}, 'machine_grade': grade, 'rule_version': G.RULE, 'updated_at': t},
-            '$setOnInsert': {'real': r['_id'], 'paper': r['paper'], 'card': k, 'mock': int(k[1:3]), 'q': int(k[5:7]), 'route': p['route'], 'pool_rank': p['pool_rank'],
+            '$setOnInsert': {'real': r['_id'], 'paper': r['paper'], 'card': k, 'mock': int(k[1:3]), 'q': int(k[5:]), 'route': p['route'], 'pool_rank': p['pool_rank'],
                              'why': p['why'], 'status': 'SUGGESTED', 'owner_grade': None, 'note': '', 'created_at': t, 'revision': 0}}, upsert=True))
     if ops:
         await S.col('pairs').bulk_write(ops, ordered=False)
@@ -434,7 +435,7 @@ async def run_second(r, paper, pairs):
     if not r or not (r.get('read') or {}).get('stem') and not (r.get('read') or {}).get('fingerprint'):
         await S.col('pairs').update_many({'_id': {'$in': ids}}, {'$set': {'second_tried': True}})
         return
-    by = {R.aits_id(int(p['card'][1:3]), int(p['card'][5:7])): p for p in pairs}
+    by = {R.aits_id(int(p['card'][1:3]), int(p['card'][5:])): p for p in pairs}
     try:
         value, meta = await ask(DEEP, await _deep_text(r['read'], [p['card'] for p in pairs]), second=True)
         items = value.get('pairs') or []
@@ -625,7 +626,10 @@ async def trial_view():
         rep.update(state='stopped', note=rep.get('note') or 'Server beech mein ruka. Dobara chalaiye: jo padh liye, woh dobara nahi padhe jayenge.')
     papers = {x['_id']: {k: x[k] for k in ('total', 'read', 'todo')} async for x in S.col('reals').aggregate([{'$group': {
         '_id': '$paper', 'total': {'$sum': 1}, 'read': {'$sum': {'$cond': [{'$ifNull': ['$read.at', False]}, 1, 0]}}, 'todo': {'$sum': {'$cond': [TODO, 1, 0]}}}}])}
-    return {'report': rep, 'papers': papers, 'busy': busy, 'model': astra.MODEL}
+    per_q = round(rep['cost'] / rep['read'], 4) if rep.get('read') and rep.get('cost') else None   # what one real question cost in the last trial
+    price = {'calls_per_question': CALLS_PER_REAL, 'per_question': per_q, 'from': 'measured' if per_q else 'estimate',
+             'papers': {k: {'questions': v['todo'], 'calls': v['todo'] * CALLS_PER_REAL, 'cost': round(v['todo'] * per_q, 2) if per_q else None} for k, v in papers.items()}}
+    return {'report': rep, 'papers': papers, 'busy': busy, 'model': astra.MODEL, 'price': price}
 
 
 async def start_trial(pid, actor):

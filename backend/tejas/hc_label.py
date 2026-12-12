@@ -12,12 +12,41 @@ from .book_pdf import inspect_many
 from .book_store import fence, lock_book, renew, save_book, unlock
 from .db import audit, now
 from .hc_label_read import understand
+from pydantic import Field
 from .hc_pdf import ID, Ask
+from .request_contracts import Payload
 from .step_guard import beat
 
 router = APIRouter(prefix='/api/admin/high-chance', tags=['High chance PDFs'])
-CONTRACTS = {'hc_label.read_with_ai': ('owner_only_high_chance_pdf_reader_switch', 'control', 'revision_checked_update_audited')}
-MODELS = {'hc_label.read_with_ai': Ask}
+
+
+class AiAsk(Ask):
+    cost_pages: int | None = Field(default=None, ge=0, le=100000)   # the AI pages the owner was shown before the press
+
+
+CONTRACTS = {'hc_label.read_with_ai': ('owner_only_high_chance_pdf_reader_switch', 'control', 'revision_checked_update_audited'),
+             'hc_label.ai_cost': ('owner_only_high_chance_pdf_reading_cost_no_ai', 'normal', 'read')}
+MODELS = {'hc_label.read_with_ai': AiAsk}
+
+
+async def cost_of(pages):
+    """What "AI se padho" will spend, shown before the press: one AI page a PDF page, against the owner's daily AI page allowance."""
+    from .hc_switch import ai_pages_view
+    v = await ai_pages_view()
+    left = max(0, v['limit'] - v['today'])
+    days = 0 if pages <= left else -(-(pages - left) // max(1, v['limit']))
+    return {'pages': pages, 'a_day': v['limit'], 'today_used': v['today'], 'today_left': left, 'more_days': days, 'paid': True,
+            'message': f"AI se padho: {pages} AI page (AI balance se). Aaj {left} / {v['limit']} bache" + (f'; baaki agle {days} din mein.' if days else '; aaj hi ho jayega.')}
+
+
+@router.get('/{exam}/pdfs/book/{id}/ai-cost')
+async def ai_cost(exam: str, id: str = ID, u=Depends(owner)):
+    HC._exam(exam)
+    from .book_store import load_book
+    book = await load_book(id)
+    if not book or not (book.payload.get('destination') or {}).get('high_chance'):
+        raise HTTPException(404, 'Yeh High Chance PDF nahi mili.')
+    return await cost_of(int(book.payload.get('pages') or 0))
 
 
 def why_not(card):
@@ -65,7 +94,7 @@ async def step(book, token, source):
 
 
 @router.post('/{exam}/pdfs/book/{id}/read-with-ai')
-async def read_with_ai(exam: str, body: Ask, bg: BackgroundTasks, id: str = ID, u=Depends(owner)):
+async def read_with_ai(exam: str, body: AiAsk, bg: BackgroundTasks, id: str = ID, u=Depends(owner)):
     """"AI se padho" on a machine PDF the machine did not understand: that same PDF, read by AI from page 1."""
     HC._exam(exam)
     book, token = await lock_book(id)
@@ -74,6 +103,11 @@ async def read_with_ai(exam: str, body: Ask, bg: BackgroundTasks, id: str = ID, 
         if (book.removed or not (p.get('destination') or {}).get('high_chance') or p.get('hc_reader') != 'machine' or book.state != 'failed'
                 or (p.get('hc_card') or {}).get('ok', True)):
             raise HTTPException(409, 'Yeh PDF ab is tarah AI se nahi padhi ja sakti. Page reload kijiye.')
+        from .exam_profile import profile as _pf
+        if body.cost_pages is None and _pf()['paper'] > 100:   # NeetLive: the press must carry the cost it was shown (JeeLive's door unchanged)
+            raise HTTPException(409, 'Pehle AI ka kharcha dekhiye, phir dabaiye.')
+        if body.cost_pages is not None and body.cost_pages != int(p.get('pages') or 0):
+            raise HTTPException(409, 'AI ka kharcha badal gaya. Kharcha dobara dekhiye, phir dabaiye.')
         await HC.claim(body.expected_revision, u)
         for k in ('hc_card', 'hang', 'stuck_round'):
             p.pop(k, None)
@@ -84,5 +118,5 @@ async def read_with_ai(exam: str, body: Ask, bg: BackgroundTasks, id: str = ID, 
         await unlock(book, token)
     from .book_imports import dispatch
     await dispatch(book, bg)
-    await audit(u['id'], 'High chance PDF read with AI', f'book:{id}', f"{(p.get('title') or '')[:120]}: machine did not understand it; AI reads it now")
+    await audit(u['id'], 'High chance PDF read with AI', f'book:{id}', f"{(p.get('title') or '')[:120]}: machine did not understand it; AI reads it now; {p.get('pages')} AI pages")
     return {'message': 'AI se padhna shuru. Har page padhte hi yahin dikhega.', **(await HC.page())}

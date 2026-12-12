@@ -6,10 +6,11 @@ import json
 import re
 
 from . import matched_grade as G
+from .exam_profile import SUBJECTS, profile   # noqa: F401  SUBJECTS: the home exam's, in order (a live view of the profile)
 
-SECTIONS = ('AITS', 'PYQ', 'High Chance', 'Chapter-wise', 'Bloodline', 'Wing Fire', 'Mocks')
-READ_ORDER = ('PYQ', 'High Chance', 'Chapter-wise', 'Bloodline', 'Wing Fire', 'Mocks', 'AITS')   # the owner's order for old questions
-SUBJECTS = ('Physics', 'Chemistry', 'Mathematics')
+SERIES = profile()['series_section']   # the home series' section (JeeLive: AITS; NeetLive: Series)
+SECTIONS = (SERIES, 'PYQ', 'High Chance', 'Chapter-wise', 'Bloodline', 'Wing Fire', 'Mocks')
+READ_ORDER = ('PYQ', 'High Chance', 'Chapter-wise', 'Bloodline', 'Wing Fire', 'Mocks', SERIES)   # the owner's order for old questions
 _SPACE = re.compile(r'\s+')
 _NUM = re.compile(r'(?<![A-Za-z])\d+(?:\.\d+)?')
 

@@ -16,7 +16,9 @@ from .exam_profile import key as exam_key, profile
 router = APIRouter(prefix='/api', tags=['All India series'])
 # The home exam's series (series_const, one place). JeeLive: the owner's dates, 50 papers, 9 December 2026 to 27 January 2027.
 # NeetLive: all-india-neet-2026-27 on LOCAL placeholder dates (not confirmed; the series stays hidden until the owner sets it Live).
-SERIES_ID, FIRST, TOTAL, LAST = SC.ID, SC.FIRST, SC.TOTAL, SC.LAST
+SERIES_ID = SC.ID   # its days: series_days (one DB source of truth, seeded from the LOCAL placeholders; the owner's date editor)
+FIRST, TOTAL, LAST = SC.FIRST, SC.TOTAL, SC.LAST   # the LOCAL seed only (kept for old imports); live days: SD.dates()
+from . import series_days as SD  # noqa: E402
 IST = ZoneInfo('Asia/Kolkata')
 
 
@@ -28,7 +30,7 @@ JEE_TIMES = {'open_time': '00:01', 'last_start': '20:59', 'close_time': '23:59'}
 
 
 def window(day, cfg=None):
-    cfg = cfg or JEE_TIMES
+    cfg = cfg or SD.times()   # the series times (default 00:01 / 20:59 / 23:59 IST, last start = close − 180 min)
     d = date.fromisoformat(day)
     out = {}
     for key, value, offset in (('opens_at', cfg['open_time'], 0), ('last_start_at', cfg['last_start'], 0),
@@ -118,17 +120,18 @@ def series_problem(mock):
 async def schedule_data(studio=False, early=False):
     from .content import permitted
     t = await database_now()
+    await SD.fresh()
+    days_list = SD.dates()
     projection = {'_id': 0, 'questions': 0, 'allowed_emails': 0, 'allowed_phones': 0}
-    load = lambda: sets.find({'series_id': SERIES_ID}, projection).limit(TOTAL + 20).to_list(TOTAL + 20)   # noqa: E731
+    load = lambda: sets.find({'series_id': SERIES_ID}, projection).limit(len(days_list) + 20).to_list(len(days_list) + 20)   # noqa: E731
     # the owner's studio reads MongoDB itself; every public read shares one copy for at most 10 s (speed plan); times are worked out per request
     rows = await load() if studio else await shared_cache.read('aits:series-sets', 10, load)
     by_day = {s['series_date']: s for s in rows}
     slots = []
-    for i in range(TOTAL):
-        day = (FIRST + timedelta(days=i)).isoformat()
+    for i, day in enumerate(days_list):
         s = by_day.get(day)
         ready = bool(s and s['status'] == 'published' and permitted(s, series_schedule=True, at=t))
-        w = (s or {}).get('series_window') or window(day)
+        w = (s or {}).get('series_window') or window(day, SD.times())
         state = phase(day, t, w)
         soon = early and ready and state == 'upcoming'
         visible = ready and (state != 'upcoming' or soon)
@@ -138,8 +141,8 @@ async def schedule_data(studio=False, early=False):
                       'can_start': ready and (state in ('live', 'archive') or soon),
                       **({'revision': s['revision'], 'publication_status': s['status'], 'series_import': s.get('series_import', False), 'live_enabled': s.get('live_enabled', False)} if studio and s else {})})
     today = datetime.fromtimestamp(t, IST).date().isoformat()
-    return {'id': SERIES_ID, 'title': SC.TITLE, 'first_date': FIRST.isoformat(),
-            'last_date': LAST.isoformat(), 'total': TOTAL, 'timezone': 'Asia/Kolkata', 'server_now': t,
+    return {'id': SERIES_ID, 'title': SC.TITLE, 'first_date': days_list[0],
+            'last_date': days_list[-1], 'total': len(days_list), 'timezone': 'Asia/Kolkata', 'server_now': t, 'words': SD.words(),
             'today': today, 'slots': slots, 'today_slot': next((s for s in slots if s['date'] == today), None)}
 
 
@@ -154,7 +157,7 @@ async def catalogue(request: Request):
         blank = {'ready': False, 'set_id': None, 'can_start': False, 'early': False}
         data = {**data, 'slots': [{**x, **blank} for x in data['slots']]}
         data['today_slot'] = next((x for x in data['slots'] if x['date'] == data['today']), None)
-    return {**data, 'shown': shown, 'coming_soon': not shown, 'placeholder_dates': SC.PLACEHOLDER}
+    return {**data, 'shown': shown, 'coming_soon': not shown, 'placeholder_dates': SD.placeholder()}
 
 
 @router.get('/series/all-india-jee/history')
@@ -268,8 +271,10 @@ class Clear(BaseModel):
 
 
 def check_range(day):
-    if not FIRST <= day <= LAST:
-        raise HTTPException(422, f'Choose a date from {nice(FIRST)} to {nice(LAST)}.')
+    if not SD.first() <= day <= SD.last():
+        raise HTTPException(422, f'Choose a date from {nice(SD.first())} to {nice(SD.last())}.')
+    if day.isoformat() not in SD.dates():
+        raise HTTPException(422, f'{nice(day)} is not one of the series days ({nice(SD.first())} to {nice(SD.last())}). Choose a series day.')
 
 
 async def set_problem(s, day):
@@ -467,20 +472,20 @@ async def fill(data: Fill, bg: BackgroundTasks, u=Depends(owner)):
     taken = {s['series_date'] for s in await sets.find({'series_id': SERIES_ID}, {'_id': 0, 'series_date': 1}).to_list(None)}
     taken |= {r['series_date'] for r in await db.tejas_book_mocks.find({'series_date': {'$nin': [None, '']}, 'set_id': None}, {'series_date': 1}).to_list(None)}
     # Plan and check every placement first, so a refused paper never leaves a day half-cleared.
-    day, plan = data.start_date, []
+    free = [d for d in SD.dates() if d >= data.start_date.isoformat()]
+    plan = []
     for m, s in queue:
-        while day <= LAST and (t >= window(day.isoformat())['opens_at'] or day.isoformat() in own or (day.isoformat() in taken and not data.replace)):
-            day += timedelta(days=1)
-        if day > LAST:
-            left.append({'label': m.label, 'reason': f'No free day left before {LAST.day} {LAST:%B}.'})
+        while free and (t >= window(free[0])['opens_at'] or free[0] in own or (free[0] in taken and not data.replace)):
+            free.pop(0)
+        if not free:
+            left.append({'label': m.label, 'reason': f'No free day left before {SD.last().day} {SD.last():%B}.'})
             continue
-        iso = day.isoformat()
+        iso = free[0]
         problem = await set_problem(s, iso) if s else None
         if problem:
             left.append({'label': m.label, 'reason': problem})
             continue
-        plan.append((m, s, iso))
-        day += timedelta(days=1)
+        plan.append((m, s, free.pop(0)))
     assigned, pairs = [], []
     for m, s, iso in plan:
         if iso in taken:

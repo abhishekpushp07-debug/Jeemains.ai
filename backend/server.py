@@ -39,6 +39,7 @@ from tejas import (
     historical_rank,
     bitsat_branches,
     live_series,
+    series_days,
     series_streak,
     jee_transfer,
     attempt_status,
@@ -94,10 +95,13 @@ from tejas import test_pass
 from tejas import app_first
 from tejas import guides
 from tejas import seo_pyq
+from tejas import seo_pyq_neet
 from tejas import seo_indexnow
 from tejas import seo_students
 from tejas import rapid_fire_link
 from tejas import brand_page
+from tejas import feed_api
+from tejas import witcircle_relay
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
 
@@ -163,7 +167,9 @@ from tejas.import_guard import ImportGuard
 app.add_middleware(ImportGuard)
 from tejas.admission import AdmissionGate
 app.add_middleware(AdmissionGate, owner=app)
-origins = configured_origins(os.environ['FRONTEND_URL'], os.environ.get('CORS_ORIGINS'))
+from tejas.exam_site import SITE as _SITE_FILE
+# the deployment host (FRONTEND_URL) + CORS_ORIGINS + this site's own LOCAL origins (NeetLive: neetlive.ai, www.); anything else fails closed
+origins = configured_origins(os.environ['FRONTEND_URL'], ','.join(filter(None, [os.environ.get('CORS_ORIGINS') or '', *(_SITE_FILE.get('own_origins') or [])])))
 app.add_middleware(
     ExplicitOriginCORS,
     allow_origins=origins,
@@ -193,6 +199,9 @@ class Protections:
         "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     }
 
+    PUBLIC = {"/api/series/all-india-jee/days", "/api/series/all-india-neet/days"}
+    PAGES = ("/api/pages/", "/api/public/neet-ug/pyq")
+
     def __init__(self, app):
         self.app = app
 
@@ -211,10 +220,19 @@ class Protections:
                 sent = True
                 headers = MutableHeaders(scope=message)
                 media = scope["path"].startswith("/api/media/")
+                page = scope["path"].startswith(self.PAGES)   # Phase 87: public no-JS pages keep their own cache and robots words
+                own_robots = headers.get("x-robots-tag")
+                public = headers.get("cache-control", "") if scope["path"] in self.PUBLIC or page else ""
                 headers.update({**(self.MEDIA_HEADERS if media else self.HEADERS), "X-Request-ID": rid,
                                 "Server-Timing": f"app;dur={(time.perf_counter()-started)*1000:.1f}"})
                 if media and "cache-control" not in headers:
                     headers["Cache-Control"] = "private, no-store"
+                if public.startswith("public"):   # the series days: the same answer for everyone, no personal data
+                    headers["Cache-Control"] = public
+                if page:
+                    del headers["X-Robots-Tag"]
+                    if own_robots:
+                        headers["X-Robots-Tag"] = own_robots
                 if scope["path"].startswith(("/api/ceo/", "/api/rapid-fire/")):
                     headers["Referrer-Policy"] = "no-referrer"
             await send(message)
@@ -351,6 +369,7 @@ for module in [
     historical_rank,
     bitsat_branches,
     live_series,
+    series_days,
     series_streak,
     jee_transfer,
     attempt_status,
@@ -429,10 +448,13 @@ for module in [
     app_first,
     guides,
     seo_pyq,
+    seo_pyq_neet,
     seo_indexnow,
     seo_students,
     rapid_fire_link,
     brand_page,
+    feed_api,
+    witcircle_relay,
 ]:
     app.include_router(module.router)
 

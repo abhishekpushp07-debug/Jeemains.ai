@@ -28,7 +28,8 @@ SLUG_RE = r'^[a-z0-9][a-z0-9-]{2,79}$'
 SLUG = Path(pattern=SLUG_RE)
 _READ = ('public_published_guides_only', 'normal', 'read')
 _OWN = ('owner_only_guides', 'control', 'idempotent_set_audited')
-CONTRACTS = {'guides.public_list': _READ, 'guides.public_sitemap': _READ, 'guides.public_one': _READ,
+CONTRACTS = {'guides.public_list': _READ, 'guides.public_sitemap': _READ, 'guides.public_one': _READ, 'guides.html_index': _READ, 'guides.html_one': _READ,
+             'guides.public_picture': ('public_immutable_guide_picture_by_hash', 'normal', 'read'),
              'guides.owner_list': _OWN, 'guides.owner_one': _OWN, 'guides.save': _OWN, 'guides.set_status': _OWN,
              'guides.remove': _OWN, 'guides.docx_text': _OWN}
 DEFAULT_PRACTICE = [{'text': 'Free NEET UG mock tests', 'href': '/neet-ug/free-mock-tests'},   # Phase 31: NeetLive's public pages
@@ -84,6 +85,9 @@ def slugify(s):
 
 
 META = re.compile(r'^(slug|title|description|kicker|practice)\s*:\s*(.+)$', re.I)
+IMG = re.compile(r'!\[([^\]\n]*)\]\((/api/media/guides/[0-9a-f]{64}\.(?:png|jpg|gif|webp))\)')
+PIC_TYPES = {'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp'}
+pics = db.tejas_guide_pics
 
 
 def parse(text):
@@ -112,6 +116,22 @@ def parse(text):
         s = raw.strip()
         if not s or re.fullmatch(r'[-*_]{3,}', s):
             flush(); continue
+        im = IMG.fullmatch(s)
+        if im:   # Phase 87: a picture the .docx brought (stored under the site's own storage root, never in Mongo)
+            flush(); blocks.append({'t': 'img', 'src': im.group(2), 'alt': im.group(1).strip()[:200]}); continue
+        if s.startswith('|') and s.endswith('|') and len(s) > 2:
+            if para or (lst and lst['t'] != 'table'):
+                flush()
+            cells = [c.strip() for c in s[1:-1].split('|')]
+            if not lst:
+                lst = {'t': 'table', 'rows': [], 'head': False}
+            if all(re.fullmatch(r':?-{3,}:?', c) for c in cells):
+                lst['head'] = len(lst['rows']) == 1
+            else:
+                lst['rows'].append([inline(c) for c in cells[:12]])
+            continue
+        if lst and lst['t'] == 'table':
+            flush()
         if s.startswith('# ') and h1 is None:
             flush(); h1 = s[2:].strip(); continue
         hm = re.match(r'^(#{2,4})\s+(.+)$', s) or (re.match(r'^(#)\s+(.+)$', s) if h1 else None)
@@ -150,16 +170,55 @@ def parse(text):
         href = safe_href(href.strip())
         if href and href.startswith('/') and text_.strip():
             links.append({'text': text_.strip()[:80], 'href': href[:200]})
-    words = len(re.findall(r'\w+', ' '.join([h1] + [plain(b['x']) if 'x' in b else ' '.join(plain(it) for it in b['items']) for b in blocks])))
+    words = len(re.findall(r'\w+', ' '.join([h1] + [block_text(b) for b in blocks])))
     return {'slug': slug, 'h1': h1[:200], 'title': title[:120], 'description': desc[:300], 'kicker': (meta.get('kicker') or 'NEET GUIDES')[:60],
             'practice': links[:4] or DEFAULT_PRACTICE, 'words': words}, blocks
 
 
-def docx_markdown(data):
-    """A Word file -> the same text format (Heading 1/2/3, List Bullet / List Number, bold runs)."""
+def block_text(b):
+    if 'x' in b:
+        return plain(b['x'])
+    if b['t'] == 'table':
+        return ' '.join(plain(c) for r in b['rows'] for c in r)
+    return ' '.join(plain(it) for it in b.get('items') or [])
+
+
+def docx_markdown(data, keep=None):
+    """A Word file -> the same text format (Heading 1/2/3, List Bullet / List Number, bold runs) in the document's own order, with its
+    tables as | rows | and its pictures as ![alt](/api/media/guides/<sha>.<ext>); keep(sha, ext, bytes) stores each picture once."""
+    import hashlib
     import docx
-    out = []
-    for p in docx.Document(io.BytesIO(data)).paragraphs:
+    from docx.table import Table
+    from docx.text.paragraph import Paragraph
+    doc, out = docx.Document(io.BytesIO(data)), []
+    BLIP = '{http://schemas.openxmlformats.org/drawingml/2006/main}blip'
+    EMBED = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed'
+
+    def pictures(p):
+        for el in p._p.iter(BLIP):
+            part = doc.part.related_parts.get(el.get(EMBED))
+            ext = PIC_TYPES.get(getattr(part, 'content_type', ''))
+            if part is None or not ext:
+                continue
+            sha = hashlib.sha256(part.blob).hexdigest()
+            if keep:
+                keep(sha, ext, part.blob)
+            out.append(f'![Picture](/api/media/guides/{sha}.{ext})'); out.append('')
+
+    def cell(c):
+        return ' '.join(x.text.strip() for x in c.paragraphs if x.text.strip()).replace('|', '/')
+    for el in doc.element.body.iterchildren():
+        if el.tag.endswith('}tbl'):
+            rows = Table(el, doc).rows
+            for i, r in enumerate(rows):
+                out.append('| ' + ' | '.join(cell(c) for c in r.cells) + ' |')
+                if i == 0:
+                    out.append('|' + '---|' * len(r.cells))
+            out.append(''); continue
+        if not el.tag.endswith('}p'):
+            continue
+        p = Paragraph(el, doc)
+        pictures(p)
         text = ''.join(f'**{r.text}**' if r.bold and r.text.strip() else r.text for r in p.runs).replace('****', '').strip()
         if not text:
             out.append(''); continue
@@ -210,7 +269,7 @@ async def public_sitemap():
     def day(t):
         return time.strftime('%Y-%m-%d', time.gmtime(t or 0))
     rows = await cached(('rows',), live_list)
-    ORIGIN = site.origin()
+    ORIGIN = site.public_origin()
     urls = ([f'<url><loc>{ORIGIN}/guides</loc><lastmod>{day(max(r.get("updated_at") or 0 for r in rows))}</lastmod></url>'] if rows else []) + [
         f'<url><loc>{ORIGIN}/guides/{r["slug"]}</loc><lastmod>{day(r.get("updated_at"))}</lastmod></url>' for r in rows]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(urls) + '</urlset>\n'
@@ -292,11 +351,145 @@ async def remove(slug: str = SLUG, u=Depends(owner)):
 
 @router.post('/admin/guides/docx')
 async def docx_text(file: UploadFile = File(...), u=Depends(owner)):
-    """A Word file -> its text in the article format; nothing is saved here (the desk saves it with POST /admin/guides)."""
-    data = await file.read(3 * 1024 * 1024 + 1)
-    if len(data) > 3 * 1024 * 1024:
-        raise HTTPException(413, 'Word file 3 MB se chhoti honi chahiye.')
+    """A Word file -> its text in the article format; its pictures go to Emergent storage under the site's own root (never Mongo).
+    Nothing else is saved here (the desk saves the article with POST /admin/guides)."""
+    from starlette.concurrency import run_in_threadpool
+    data = await file.read(MAX_DOCX + 1)
+    if len(data) > MAX_DOCX:
+        raise HTTPException(413, 'Word file 8 MB se chhoti honi chahiye.')
+    found = {}
     try:
-        return {'text': docx_markdown(data), 'name': file.filename}
+        text = await run_in_threadpool(docx_markdown, data, lambda sha, ext, raw: found.setdefault(sha, (ext, raw)))
     except Exception:  # noqa: BLE001 — any unreadable file gets the same plain answer
         raise HTTPException(422, 'Ye Word (.docx) file padhi nahi ja saki.')
+    for sha, (ext, raw) in found.items():
+        if not await pics.find_one({'_id': sha}, {'_id': 1}):
+            try:
+                await run_in_threadpool(put_pic, sha, ext, raw)
+            except Exception:  # noqa: BLE001
+                raise HTTPException(503, 'Word file ki tasveer save nahi hui (storage). Thodi der baad phir daalo.')
+            await pics.update_one({'_id': sha}, {'$setOnInsert': {'path': pic_path(sha, ext), 'type': ext, 'size': len(raw), 'at': now(), 'by': u['id']}}, upsert=True)
+    return {'text': text, 'name': file.filename, 'pictures': len(found)}
+
+
+MAX_DOCX = 8 * 1024 * 1024
+MIME = {v: k for k, v in PIC_TYPES.items()}
+_pics = {}
+
+
+def pic_path(sha, ext):
+    return f'guides/pics/{sha}.{ext}'
+
+
+def put_pic(sha, ext, raw):
+    from tejas_storage import request
+    request('PUT', pic_path(sha, ext), raw, MIME[ext])
+
+
+@router.get('/media/guides/{name}')
+async def public_picture(name: str = Path(pattern=r'^[0-9a-f]{64}\.(png|jpg|gif|webp)$')):
+    """A guide picture by its content hash: public and immutable (a changed picture is a new hash)."""
+    from starlette.concurrency import run_in_threadpool
+    sha, ext = name.split('.')
+    rec = await pics.find_one({'_id': sha}, {'path': 1, 'type': 1})
+    if not rec or rec.get('type') != ext:
+        raise HTTPException(404, 'Not found')
+    raw = _pics.get(sha)
+    if raw is None:
+        from tejas_storage import request
+        raw = (await run_in_threadpool(request, 'GET', rec['path'])).content
+        if len(_pics) > 128:
+            _pics.clear()
+        _pics[sha] = raw
+    return Response(raw, media_type=MIME[ext], headers={'Cache-Control': 'public, max-age=31536000, immutable', 'ETag': f'"{sha}"'})
+
+
+# ---- Phase 87: the no-JS HTML of /guides and each published guide (Article JSON-LD, canonical on the site's own address) ----------
+def _e(v):
+    import html
+    return html.escape(str(v if v is not None else ''), quote=True)
+
+
+def _line(x):
+    return ''.join(f'<strong>{_e(s["v"])}</strong>' if s['t'] == 'b' else f'<a href="{_e(s["href"])}">{_e(s["v"])}</a>' if s['t'] == 'a' and s.get('href') else _e(s['v']) for s in x)
+
+
+def html_block(b):
+    if b['t'] in ('h2', 'h3', 'p'):
+        return f'<{b["t"]}>{_line(b["x"])}</{b["t"]}>'
+    if b['t'] == 'img':
+        return f'<figure class="gd-figure"><img src="{_e(b["src"])}" alt="{_e(b["alt"])}" loading="lazy" decoding="async"/></figure>'
+    if b['t'] == 'table':
+        rows = b['rows']
+        head = f'<thead><tr>{"".join(f"<th>{_line(c)}</th>" for c in rows[0])}</tr></thead>' if b.get('head') and rows else ''
+        body = rows[1:] if head else rows
+        return f'<div class="gd-table"><table>{head}<tbody>{"".join("<tr>" + "".join(f"<td>{_line(c)}</td>" for c in r) + "</tr>" for r in body)}</tbody></table></div>'
+    tag = 'ol' if b['t'] == 'ol' else 'ul'
+    return f'<{tag}>{"".join(f"<li>{_line(it)}</li>" for it in b["items"])}</{tag}>'
+
+
+GUIDE_CSS = ('body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif;line-height:1.6;color:#14201c;background:#fbfaf6}'
+             '.site-header{padding:14px 20px;border-bottom:1px solid #e3e0d6}.site-header a{font-weight:700;color:#0d5c4a;text-decoration:none}'
+             '.container{max-width:760px;margin:0 auto;padding:16px 20px 48px;box-sizing:border-box;overflow-wrap:anywhere}h1{font-size:28px;line-height:1.25}'
+             '.gd-figure{margin:16px 0}.gd-figure img{max-width:100%;height:auto}.gd-table{overflow-x:auto}table{border-collapse:collapse;width:100%}'
+             'td,th{border:1px solid #e3e0d6;padding:6px;text-align:left}a{color:#0d5c4a}.gd-list{list-style:none;padding:0}.gd-list li{margin:12px 0}'
+             '@media (max-width:420px){h1{font-size:22px}.container{padding:12px}}')
+
+
+def _doc(path, title, description, body, lds, kind='article'):
+    import json
+    ORIGIN = site.public_origin()
+    url = ORIGIN + path
+    ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>' for x in lds)
+    return ('<!doctype html><html lang="en-IN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>'
+            f'<title>{_e(title)}</title><meta name="description" content="{_e(description)}"/><link rel="canonical" href="{_e(url)}"/>'
+            f'<meta property="og:title" content="{_e(title)}"/><meta property="og:url" content="{_e(url)}"/><meta property="og:type" content="{kind}"/>{ld}'
+            f'<style>{GUIDE_CSS}</style></head><body><header class="site-header"><a href="/">NeetLive.ai</a></header><main class="container page seo-page gd-page">{body}</main></body></html>')
+
+
+def article_ld(d, path):
+    ORIGIN = site.public_origin()
+    t = lambda s: time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(s))
+    return {'@context': 'https://schema.org', '@type': 'Article', 'headline': d['h1'], 'description': d['description'], 'inLanguage': 'en-IN',
+            'mainEntityOfPage': ORIGIN + path, 'author': {'@type': 'Organization', 'name': 'NeetLive.ai', 'url': ORIGIN + '/'},
+            'publisher': {'@type': 'Organization', 'name': 'NeetLive.ai', 'url': ORIGIN + '/'},
+            **({'datePublished': t(d['published_at'])} if d.get('published_at') else {}), **({'dateModified': t(d['updated_at'])} if d.get('updated_at') else {})}
+
+
+def exam_key():
+    from .exam_profile import profile
+    return profile()['key']
+
+
+def title_words():
+    return exam_key().split()[0] + ' Guides'   # NeetLive: "NEET Guides" (JeeLive: "JEE Guides")
+
+
+PAGE_CACHE = {'Cache-Control': 'public, max-age=300, s-maxage=300'}
+
+
+@router.get('/pages/guides')
+async def html_index():
+    """REQ-452/459: /guides as full HTML: "NEET Guides", published guides only."""
+    h1 = title_words()
+    rows = await cached(('rows',), live_list)
+    cards = ''.join(f'<li><a href="/guides/{_e(r["slug"])}"><strong>{_e(r["h1"])}</strong></a><br/><span>{_e(r["description"])}</span></li>' for r in rows)
+    body = (f'<nav class="seo-crumbs"><a href="/">Home</a> / <span aria-current="page">{_e(h1)}</span></nav><h1>{_e(h1)}</h1>'
+            + (f'<ul class="gd-list">{cards}</ul>' if rows else '<p>The first guides are on their way.</p>'))
+    from fastapi.responses import HTMLResponse
+    return HTMLResponse(_doc('/guides', f'{h1} | NeetLive.ai', f'Practical {exam_key()} guides, each with links to free practice on NeetLive.ai.', body, [], 'website'), headers=PAGE_CACHE)
+
+
+@router.get('/pages/guides/{slug}')
+async def html_one(slug: str = SLUG):
+    """REQ-452/453: one published guide as full HTML with Article JSON-LD; 404 for a draft or a missing slug."""
+    from fastapi.responses import HTMLResponse
+    d = await guides.find_one({**LIVE, 'slug': slug}, {'_id': 0, 'source': 0})
+    if not d:
+        return HTMLResponse('<!doctype html><html><head><meta name="robots" content="noindex, nofollow"/><title>Guide not found | NeetLive.ai</title></head><body><h1>This guide is not here</h1><p><a href="/guides">All NEET Guides</a></p></body></html>',
+                            status_code=404, headers={'Cache-Control': 'public, max-age=60'})
+    path = '/guides/' + slug
+    body = (f'<nav class="seo-crumbs"><a href="/">Home</a> / <a href="/guides">{_e(title_words())}</a> / <span aria-current="page">{_e(d["h1"])}</span></nav>'
+            + f'<header><span class="eyebrow">{_e(d.get("kicker"))}</span><h1>{_e(d["h1"])}</h1></header><article class="gd-body">{"".join(html_block(b) for b in d["blocks"])}</article>'
+            + '<section><h2>Practise it now, free</h2><ul>' + ''.join(f'<li><a href="{_e(x["href"])}">{_e(x["text"])}</a></li>' for x in d.get('practice') or DEFAULT_PRACTICE) + '</ul></section>')
+    return HTMLResponse(_doc(path, d['title'], d['description'], body, [article_ld(d, path)]), headers=PAGE_CACHE)

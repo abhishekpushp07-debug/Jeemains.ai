@@ -1,5 +1,6 @@
 // Matched › Poora database › "Hataye hue": every match, whole question and whole paper taken off the students' page and not put
 // back yet, newest first, each with "Wapas lo" (the same doors the shift screen uses).
+import {nl} from '../../../lib/examProfile';
 import React,{useCallback,useEffect,useState} from 'react';
 import {ArrowLeft,Loader2,Undo2} from 'lucide-react';
 import {toast} from 'sonner';
@@ -34,13 +35,13 @@ export default function BankRemoved({back}){
  const load=useCallback(()=>api('/admin/matched/bank-removed').then(x=>{setD(x);setError('');}).catch(e=>setError(e.message)),[]);
  useEffect(()=>{load();},[load]);
  const undo=async(url,body)=>{setBusy(true);try{const r=await post(url,body);toast.success(r.message);await load();}catch(e){toast.error(e.message);}finally{setBusy(false);}};
- const head=<button type="button" className="mt-back" onClick={back} data-testid="bank-removed-back"><ArrowLeft size={14}/>Saari shifts</button>;
+ const head=<button type="button" className="mt-back" onClick={back} data-testid="bank-removed-back"><ArrowLeft size={14}/>{nl("Saari shifts")}</button>;
  if(error&&!d)return <section>{head}<ErrorBox error={error} retry={load}/></section>;
  if(!d)return <p className="ch-muted"><Loader2 size={15} className="spin"/>Load ho raha hai…</p>;
  const c=d.counts;
  return <section data-testid="bank-removed-log">{head}<h2 className="ch-h2">Hataye hue</h2>
   <p className="ch-muted" data-testid="bank-removed-counts">{c.papers} poore paper · {c.questions} poore sawaal · {c.matches} match</p>
-  <p className="ch-muted" style={{fontSize:13}}>"Wapas lo": "Naya Matched students ko" On ho to apne aap students tak jayega, warna us shift ke agle Publish par.</p>
+  <p className="ch-muted" style={{fontSize:13}}>{nl('"Wapas lo": "Naya Matched students ko" On ho to apne aap students tak jayega, warna us shift ke agle Publish par.')}</p>
   {!d.papers.length&&!d.matches.length&&<p className="ch-muted" data-testid="bank-removed-empty">Abhi kuch bhi hataya hua nahi hai.</p>}
   {d.papers.length>0&&<><h3 className="bank-removed-h">Poore paper</h3>
    <ul className="bank-rows" data-testid="bank-removed-papers">{d.papers.map(p=><Paper key={p.set_id} p={p} undo={undo} busy={busy}/>)}</ul></>}

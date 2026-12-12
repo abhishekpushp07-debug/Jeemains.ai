@@ -1,6 +1,6 @@
 import React from 'react';
 import {NavLink,Navigate,Route,Routes,useLocation,useSearchParams} from 'react-router-dom';
-import {LayoutGrid,Archive,UsersRound,ShieldCheck,ListChecks,Target,SlidersHorizontal,Flame,ClipboardCheck,Crosshair,BookOpenCheck,Newspaper,Palette} from 'lucide-react';
+import {LayoutGrid,Archive,UsersRound,ShieldCheck,ListChecks,Target,SlidersHorizontal,Flame,ClipboardCheck,Crosshair,BookOpenCheck,Newspaper,Palette,Radio} from 'lucide-react';
 import {useAuth} from '../../lib/auth';
 import MasterHome from './master/MasterHome';
 import MasterExam from './master/MasterExam';
@@ -25,12 +25,13 @@ import Score200Admin from './score200/Score200Admin';
 import {PROFILE} from '../../lib/examProfile';
 import {ComingSoon} from '../../components/ComingSoon';
 import AdminBrand from './AdminBrand';
+import AdminWitcircle from './AdminWitcircle';
 import BookPublishing from '../BookPublishing';
 import {StorageBadge} from '../../components/master/StorageBadge';
 import {useNoIndex,usePageTitle} from '../../lib/pageMeta';
 import '../../book-publishing.css';
 
-const LINKS=[['library','Library',Archive],['students','Students',UsersRound],['team','Team',ShieldCheck],['choice','Student Choice',ListChecks],['high-chance','High chance',Flame],['solution','Solution button',BookOpenCheck],['matched','Matched',Target],['score-200',PROFILE.score_name,Crosshair],['levels','Level aur Tags',SlidersHorizontal],['final-check','Final check',ClipboardCheck],['guides','Guides',Newspaper],['brand','Brand',Palette]];
+const LINKS=[['library','Library',Archive],['students','Students',UsersRound],['team','Team',ShieldCheck],['choice','Student Choice',ListChecks],['high-chance','High chance',Flame],['solution','Solution button',BookOpenCheck],['matched','Matched',Target],['score-200',PROFILE.score_name,Crosshair],['levels','Level aur Tags',SlidersHorizontal],['final-check','Final check',ClipboardCheck],['guides','Guides',Newspaper],['brand','Brand',Palette],...(PROFILE.witcircle_feed?[['witcircle','Witcircle feed',Radio]]:[])];
 
 function BookRepair(){
  const [params]=useSearchParams();
@@ -76,6 +77,7 @@ export default function AdminWorkspace(){
     <Route path="final-check" element={gate(<FinalCheck/>)}/>
     <Route path="score-200" element={gate(PROFILE.score_admin_ready?<Score200Admin/>:<ComingSoon name={PROFILE.score_name} testId="score-admin-coming-soon" back="/super-admin" body={`${PROFILE.score_name} ki NEET releases (${PROFILE.paper} sawaal, ${PROFILE.per_subject} har subject) aate hi yahan dikhengi.`}/>)}/>
     <Route path="brand" element={gate(<AdminBrand/>)}/>
+    {PROFILE.witcircle_feed&&<Route path="witcircle" element={gate(<AdminWitcircle/>)}/>}
     <Route path="*" element={<Navigate to="/super-admin" replace/>}/>
    </Routes>
   </section>

@@ -24,8 +24,15 @@ from .auth import current
 from .dreams import website_mocks
 
 APP_API = os.environ["JEELIVE_APP_API"].rstrip("/")
+from .exam_profile import profile as _profile  # noqa: E402
+if _profile().get("witcircle"):   # NeetLive (Phase 84): Rank / Dream / Mission go to Witcircle (witcircle_relay); never JeeLive's app server
+    APP_API = ""
 SHARE_LINK_BASE = (os.environ.get("JEELIVE_SHARE_LINK_BASE") or f"{APP_API}/j").rstrip("/")
+if _profile().get("witcircle"):
+    SHARE_LINK_BASE = ""   # NeetLive: no JeeLive share links
 SITE = os.environ["JEELIVE_SITE_URL"]
+from .exam_site import SITE as _SITE_FILE  # noqa: E402
+SITE = (_SITE_FILE.get("site_url") or "").rstrip("/") or SITE   # root decision (A): the app-link fallback is the site's public identity
 SESSION_COOKIE = "access_token"
 
 RANK_X = {"adv", "wb"}   # JEE Advanced and WBJEE (2026 counselling): the app server's /rank/x/{exam}/... tools

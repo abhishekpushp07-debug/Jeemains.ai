@@ -3,7 +3,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {Check,Loader2,Plus,RotateCw,Scissors,Sparkles,Upload,Wrench,X} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import {toast} from 'sonner';
-import {post} from '../../lib/api';
+import {api,post} from '../../lib/api';
 import {sendBook} from '../master/uploadBook';
 import {HcAddAll,HcRemoveButton} from './HcRemove';
 import {HcFixRow} from './HcFixRow';
@@ -17,13 +17,13 @@ const WHOLE={uploading:'Bhej rahe hain (adhoora ho to wahi PDF dobara chuno)',re
 const WORKING=['received','reading','matching'];
 const SET={draft:'Draft',published:'Private',scheduled:'Private'};
 
-export function HcUpload({subject,short,onDone}){
- const ref=useRef(null),mode=useRef('ai'),stopped=useRef(false),[busy,setBusy]=useState(''),[msg,setMsg]=useState('');
+export function HcUpload({subject,short,onDone,ai}){
+ const ref=useRef(null),mode=useRef('ai'),stopped=useRef(false),[busy,setBusy]=useState(''),[msg,setMsg]=useState(''),[ask,setAsk]=useState(false);
  useEffect(()=>()=>{stopped.current=true;},[]);
- function pick(m){mode.current=m;ref.current?.click();}
+ function pick(m){if(m==='ai'&&!ask){setAsk(true);return;}setAsk(false);mode.current=m;ref.current?.click();}
  async function send(f){
   if(!f)return;const m=mode.current;setBusy(m);stopped.current=false;
-  try{await sendBook({file:f,title:f.name.replace(/\.pdf$/i,'').slice(0,160)||'High Chance PDF',sectionId:'jee-main:mocks',highChance:subject,whole:true,reader:m,stopped,onProgress:(t,p)=>setMsg(`${t}${p?` · ${Math.round(p*100)}%`:''}`)});
+  try{await sendBook({file:f,title:f.name.replace(/\.pdf$/i,'').slice(0,160)||'High Chance PDF',sectionId:HOME_EXAM+':mocks',highChance:subject,whole:true,reader:m,stopped,onProgress:(t,p)=>setMsg(`${t}${p?` · ${Math.round(p*100)}%`:''}`)});
    toast.success(m==='machine'?'PDF pahunch gayi. Machine apni samajh dikhayegi, phir sawaal kaat kar list mein jodegi.':'PDF pahunch gayi. Ab AI har page padhega aur sawaal seedha list mein judenge.');setMsg('');onDone();}
   catch(e){toast.error(e.message,{duration:12000});setMsg(e.message);}
   finally{setBusy('');mode.current='ai';if(ref.current)ref.current.value='';}
@@ -35,6 +35,8 @@ export function HcUpload({subject,short,onDone}){
    <button type="button" className="ch-btn" disabled={!!busy} onClick={()=>pick('machine')} data-testid="hc-admin-upload-machine">{busy==='machine'?Spin:<Scissors size={16}/>}<span><b>Machine se kaato</b><small>free · turant · PHY-001 jaise label wali kitaab</small></span></button>
    <button type="button" className="ch-btn ghost" disabled={!!busy} onClick={()=>pick('ai')} data-testid="hc-admin-upload-ai">{busy==='ai'?Spin:<Sparkles size={16}/>}<span><b>AI se padho</b><small>kisi bhi PDF ke liye · AI balance se</small></span></button>
   </div>
+  {ask&&<div className="hc-admin-dry" data-testid="hc-admin-upload-ai-cost"><p>Kharcha pehle: har PDF page = 1 AI page (AI balance se).{ai?` Aaj ${Math.max(0,ai.limit-ai.today)} / ${ai.limit} AI page bache; baaki agle din.`:''}</p>
+   <span className="hc-admin-actions"><button type="button" onClick={()=>pick('ai')} data-testid="hc-admin-upload-ai-yes">Haan, PDF chuno</button><button type="button" onClick={()=>setAsk(false)} data-testid="hc-admin-upload-ai-no">Chhodo</button></span></div>}
   <input ref={ref} type="file" accept="application/pdf,.pdf" hidden disabled={!!busy} onChange={e=>send(e.target.files?.[0])} data-testid="hc-admin-upload-file"/>
   {msg&&<small className="ch-muted" data-testid="hc-admin-upload-progress"><Upload size={13}/> {msg}</small>}
  </div>;
@@ -60,11 +62,16 @@ const wait=b=>b.state==='published'?'':b.state==='failed'||OWN.test(b.message||'
  :b.reader==='machine'?'PDF mil gayi. Machine kuch second mein har page padhegi.':'PDF mil gayi. AI jaldi har page padhna shuru karega.';
 const stateOf=b=>b.reader==='machine'&&b.state==='reading'?'Machine padh rahi hai':b.reader==='machine'&&b.state==='failed'&&b.card&&!b.card.ok?'Machine ko samajh nahi aayi':WHOLE[b.state]||b.state;
 
+// "AI se padho" is paid: its cost is fetched and shown first; the press sends the pages it showed (a changed cost is refused).
 function AiButton({b,d,onPage}){
- const [busy,setBusy]=useState(false);
- async function go(){setBusy(true);try{const r=await post(`/admin/high-chance/${HOME_EXAM}/pdfs/book/${b.id}/read-with-ai`,{expected_revision:d.revision});toast.success(r.message);onPage(r);}
-  catch(e){toast.error(e.message,{duration:10000});}finally{setBusy(false);}}
- return <button type="button" className="hc-icon" disabled={busy} onClick={go} data-testid={'hc-admin-book-ai-'+b.id}>{busy?<Loader2 size={14} className="spin"/>:<Sparkles size={14}/>}AI se padho</button>;
+ const [busy,setBusy]=useState(false),[cost,setCost]=useState(null);
+ async function see(){setBusy(true);try{setCost(await api(`/admin/high-chance/${HOME_EXAM}/pdfs/book/${b.id}/ai-cost`));}catch(e){toast.error(e.message);}finally{setBusy(false);}}
+ async function go(){setBusy(true);try{const r=await post(`/admin/high-chance/${HOME_EXAM}/pdfs/book/${b.id}/read-with-ai`,{expected_revision:d.revision,cost_pages:cost.pages});toast.success(r.message);setCost(null);onPage(r);}
+  catch(e){toast.error(e.message,{duration:10000});setCost(null);}finally{setBusy(false);}}
+ if(cost)return <span className="hc-admin-actions" data-testid={'hc-admin-book-ai-cost-'+b.id}><small>{cost.message}</small>
+  <button type="button" disabled={busy} onClick={go} data-testid={'hc-admin-book-ai-yes-'+b.id}>{busy?<Loader2 size={14} className="spin"/>:<Sparkles size={14}/>}Haan, padho</button>
+  <button type="button" disabled={busy} onClick={()=>setCost(null)} data-testid={'hc-admin-book-ai-no-'+b.id}>Chhodo</button></span>;
+ return <button type="button" className="hc-icon" disabled={busy} onClick={see} data-testid={'hc-admin-book-ai-'+b.id}>{busy?<Loader2 size={14} className="spin"/>:<Sparkles size={14}/>}AI se padho</button>;
 }
 
 function WholeRow({b,busy,act,d,onPage}){

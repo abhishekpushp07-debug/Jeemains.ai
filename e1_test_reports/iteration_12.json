@@ -1,0 +1,21 @@
+{
+  "iteration": 12,
+  "mode": "retest",
+  "passed": 8,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "Before this iteration, the suite's g8_fixture lifecycle test resolved exactly one seeded Issue (that one is allowed). Afterwards 5 ai Issues are open (Q1 x2, Q2 x2, Q3). Re-seed G8 before the next lifecycle run."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "Full e1_tests suite green, assertions not weakened", "name": "e1_tests (53 files/tests)", "lane": "backend", "status": "passed", "evidence": "53 passed in 8.72s. syllabus_82 asserts student 403, chapterwise/open False, 82 chapters {Physics 29, Chemistry 21, Botany 17, Zoology 15}. bonus_all asserts default _score==12 with score_version=latest key and original==7. g6_series reads slot dates from fixture_days() (current IST day)."},
+    {"criterion": "Yaad cost correct on first load (API + iso suite)", "name": "yaad_padhai_neet_iso75 + GET /api/admin/matched/yaad", "lane": "backend", "status": "passed", "evidence": "GET /api/admin/matched/yaad 200: cards 180, unread 180, PYQ left 180, synced_at 1797034104.86, today.calls 0. iso75: TOTAL 43 PASS 43 FAIL 0, no real model call."},
+    {"criterion": "Issues fixture restored, ai.used_today 0", "name": "GET /api/admin/matched/issues", "lane": "backend", "status": "passed", "evidence": "6 open needs_review ai Issues were present before the lifecycle test (the g8_fixture test moved 1 to resolved, which is allowed). 5 needs_review remain for M01-Q001..Q003. today.calls 0, spend 0."},
+    {"criterion": "Yaad cost on first load (UI) / G8 holds", "name": "matched-iter11-mocksize-ids-padhai", "lane": "browser", "status": "passed", "evidence": "Cost line 'Baaki: 180 card · ~180 AI calls ...' showed on load. Switch returned need_confirm ~$21.60; pressing Nahi kept it Off."},
+    {"criterion": "G8 still holds", "name": "owner-matched-tabs-neet", "lane": "browser", "status": "passed", "evidence": "All 11 tabs at 1440 and 390 px: no bad text, no sideways scroll (sw 0)."},
+    {"criterion": "G8 still holds", "name": "matched-paid-reading-guarded", "lane": "browser", "status": "passed", "evidence": "Price is shown before any paid action. paid=[] (nothing confirmed). Rate shows 'aaj 0 lage'."},
+    {"criterion": "G8 still holds", "name": "student-sees-no-matched", "lane": "browser", "status": "passed", "evidence": "Student home has no Matched entry. The matched route shows the public shell only."},
+    {"criterion": "G8 still holds", "name": "g8-earlier-gates-hold", "lane": "browser", "status": "passed", "evidence": "/exams/neet-ug 200 shows TEST NEET UG Full Mock 180 q / 720 marks. score650 screenshot ok."}
+  ]
+}

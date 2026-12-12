@@ -119,3 +119,106 @@ Orchestrator rulings (Phase 1):
 - Phase 46 T1: the latest key version is the default score everywhere (result, analysis, PDF, My Tests, leaderboard, class stats, rank); "Original score" stays one tap away. The one-time celebration and the friend / cohort comparison stay on the original as submitted (they say so).
 - Phase 46: "not set up here" reads (question tags of an untagged paper, Dream with no app server, the invite link with no tracking key) are asked softly by the student screens (?soft=1 → 200 with none / off and the same calm words); the plain endpoints keep their 404 / 503 contracts.
 - Phase 46: the share picture prints site.json public_host (neetlive.ai); the production-domain picture is owner-pending until the domain exists.
+
+## Final domain — every place that depends on it (Phase 54; root decision (A), public identity only, Dec 2026)
+ONE LOCAL setting `site_url` = `https://neetlive.ai` (backend `assets/exams/site.json` + frontend `src/exam-site.json`; MACHINE default None = the old behaviour, JeeLive unchanged). Nothing needs a code change or a rebuild when the domain serves.
+| Place | Reads now |
+|---|---|
+| Prerendered canonical, og:url, og:image, twitter:image, JSON-LD url / logo (frontend/scripts/prerender.js), the noindex sign-in shells' static og / twitter image | `site_url` via `frontend/src/seo/origin.js` `SITE_ORIGIN` |
+| `sitemap.xml`, `robots.txt` Sitemap lines | `site_url` (SITE_ORIGIN) |
+| Runtime head tags after client navigation (frontend/src/seo/Head.js) | `site_url` (SITE_ORIGIN) |
+| Guides sitemap `/api/guides/sitemap.xml` | `site_url` (tejas/site.py `public_origin()`) |
+| Site texts naming the site (test-pass message), share picture + PDF footer | `site_url` host (`public_name()`; the test-pass text keeps its Hinglish `{site.host()}` byte-identical — test_pass.py imports `site.public` as `site`; `public_host` = neetlive.ai keeps priority for the picture) |
+| IndexNow site | `INDEXNOW_SITE_URL` if set, else `site_url`; stays OFF: it acts only when the request came in on that host (or www.) and INDEXNOW_KEY is set — before the domain serves every request comes in on the deployment host |
+| App-link fallback (tejas/app_connect.py) | `site_url`, else `JEELIVE_SITE_URL` |
+| CORS / own-origin write check | FRONTEND_URL (deployment host) + `CORS_ORIGINS` + LOCAL `own_origins` [https://neetlive.ai, https://www.neetlive.ai]; anything else refused (preflight 400, write 403) |
+| NOT site_url (by decision) | API calls: `REACT_APP_BACKEND_URL` (frontend lib/api.js, prerender's guide / PYQ reads); the picture base without a CDN: the serving host (FRONTEND_URL, tejas/choice.py `picture_base`) |
+Test `backend/tests/site_url_iso54.py` (build + server halves): red on the old build / without the LOCAL keys (12 FAIL), green 23 / 23. Known old red outside the guards: `tests/test_p6_hosts_isolated.py::test_ledger_no_open_rows` (host ledger row `scripts/neetlive/brand_name.py:13 jeelive.ai`, a Dec 10 tool, not this change).
+
+## Series days — one source of truth (Phase 55, root decision)
+The home series' days live in the DB (`tejas_series_schedule`), seeded once from the LOCAL placeholders, edited only in the owner's date editor. `live_series.FIRST / TOTAL / LAST` stay as the LOCAL seed for old imports only; every surface reads `series_days`. After the series starts only future days can change; nothing moves into today. The one-time celebration and other Phase 46 rules are unchanged.
+
+
+## Witcircle model (owner, 11 Dec)
+- The JeeLive app becomes **Witcircle**: ONE app for JEE (data from JeeLive) and NEET (data from NeetLive). NeetLive builds no mobile app of its own (`memory/product/overview.md` › "Witcircle model").
+- NeetLive supplies Witcircle EVERY NEET content and test feed: catalogue and sections, mocks, questions, PYQ, chapter-wise, Student Choice, Score 650, High Chance, Misfire, Matched, the series days and papers, packs and pictures, keys and solutions after release, key corrections, results and analysis data, and the test data Rank needs. Witcircle supplies back only Rank and Rapid Fire.
+- The pipeline is built in G9 (Phases 83–84) against a stand-in Witcircle server; the real connection (86) waits for Witcircle's address, key and contract.
+- Until then, every phase: (1) `APP_START.md` and `APP_CONTRACT_NOTES.md` stay current with anything that changes a feed's shape; (2) no design that makes server-to-server supply hard later: content addressable by stable id plus revision or epoch, pictures by immutable hash URLs.
+- Recorded at the Phase 63 save point (root message, 11 Dec).
+
+## High Chance chapter-wise switch saved Off on the preview (root, Phase 74 follow-up, 12 Dec)
+- Before, the switch had never been saved on the preview, so it read its code default "Sab students" (`state_of` → 'all'; JeeLive owner decision of 4 Dec) and `/api/high-chance/chapterwise/open` said open, although with every subject Off students saw nothing.
+- Root asked for a deterministic state. It was saved **Off** through the owner's own control (`PUT /api/admin/high-chance/neet-ug/chapterwise`, state `off`, revision 0 → 1, audited "High chance chapter-wise switch" / off).
+- Checked after the save: TEST student 9000062062 gets `chapterwise/open` → `{open: false}`. All four HC subjects are still Off. The code default is unchanged (JeeLive byte-identical). The owner opens chapter-wise from Super Admin → High Chance when he wants it.
+- Nothing else on the preview was changed. Preview frozen for root's G7 gate check.
+
+## Matched home pack on NeetLive (root, Phase 75 start, 11 Dec)
+- NEET UG is Matched's home pack, read from the profile (`exam_pack.home()` = profile slug). Its cards live in the full Yaad database `tejas_yaad_cards` (on NeetLive it holds only NEET), so every Yaad action (list, edit, undo, Excel, join, Taaza karo, sheet, paid reading) works on NEET exactly as on JeeLive. `tejas_exam_cards` stays for any other pack; none is seeded on NeetLive.
+- Profile keys (backend `exam_profile.JEE` defaults keep JeeLive byte-identical; NeetLive sets them in `assets/exams/site.json`): `other_packs` (JeeLive true: JEE Main + NEET UG + BITSAT packs; NeetLive false: `exam_pack.ids()` = ['neet-ug'] and `load()` refuses any other pack) and `series_section` (JeeLive "AITS"; NeetLive "Series", the home series' section in Yaad). Frontend: `PROFILE.series_section`, `SERIES_MOCKS` from the site's series days.
+- Matched AITS rubric from the profile: exam, 50 mocks (series days) × 180 (paper), P/C/B/Z, MCQ only, ids `AITS-M01-Q001` (Q digits from the paper size, as Score 650's `BL-01-001`); card keys `M01-Q001`. "AITS" stays as the id prefix (All India Test Series; NEET coaching uses the same word); owner screens say "Series".
+- JeeLive's ten known defects of the JEE AITS book are seeded only for the JEE series. NeetLive starts with none.
+- When the Engine Pack has no chapter list yet, Yaad's chapter list and the reading prompt use the home pack's own chapters (NeetLive: the 82 NCERT chapters with their topics). JeeLive's pack has no chapter list in the pack (`source`), so nothing changes there.
+- Proof: `exam_neet_iso75` (no JEE pack loads; Exams tab; Card banao across all six sections; MCQ only; no NEET fact in engine code); the JeeLive Matched and Yaad suites give the same results before and after (20 suites; `exam_pack_check` run under the JeeLive profile by `tests/jee_site_run.py`).
+
+## Phase 81: Students tak is Off by profile
+- `matched_students`: NeetLive 'off' (Off hides every student Matched door), JeeLive 'auto' (unchanged). The preview stays Off. The owner turns it On only after NEET UG 2027 and a Pass in Jaanch.
+- The student JSON keeps the machine field `jee` (the real paper's question) because the Witcircle shape is shared. It is not shown as a word on screen. This is recorded in APP_CONTRACT_NOTES.
+
+## Phase 81 fix round (root iteration_10)
+- **Series ids on NeetLive.** The stored id stays `AITS-Mxx-Qyyy`, because the shape is shared with Witcircle. Every owner screen shows it through `nl()` as `Series-Mxx-Qyyy`: the Cards table, the card panel title, the pair view, and the hand-pair placeholder.
+  - Exports (`cards.csv` and the `report.xlsx` Jodiyan sheet) keep a stable **ID** column holding the stored id, followed by a **Series ID** display column (`exam_profile.id_cols` / `id_cells`).
+  - JeeLive is unchanged: there, the single column is still "AITS ID".
+- **"Padhai chalao" asks first on NeetLive.** When the estimate (cards left × price per card) is above $0, the switch returns `need_confirm` with the price, and only "Haan, padho" (`confirm: true`) turns it On. The press is audited as "on (confirmed)". At $0 it switches On directly.
+  - This is gated by the profile (`matched_auto_ai` False), so JeeLive's switch is byte-identical. Root may extend it to JeeLive.
+- The 50 Mocks tab says "Har mock 180 sawaal ka." on NeetLive only.
+
+## Phase 81 follow-ups (root iteration_11)
+- **Yaad cost line on load (shared, JeeLive too):** `GET /api/admin/matched/yaad` first brings the cards in (`YS.sync()`, the same as "Taaza karo", no AI) when Yaad was never synced. The cost line is therefore true on first load, not "Padhne ko kuch baaki nahi."
+  - Once synced, the 2:30 AM nightly refresh and every switch press keep it fresh, as before.
+  - JeeLive's 20 Matched / Yaad suites are unchanged. Production JeeLive was already synced, so nothing changes there.
+- **The G6 TEST series fixture rolls by IST day.** `seed_preview_g6.py` now also opens day 1 at once (the TEST clock), so it is "open today" at any hour; it must be re-run once each new IST day.
+  - The e1 G6 tests now read the day-1 paper and dates from the fixture instead of hard-coding the gate day's ids. The assertions are unchanged.
+
+## Phase 83: the Witcircle feed v1 (root, final)
+- Pull-based, versioned `/api/feed/v1/...`, exam `neet-ug`; cursor delta with tombstones; ETag pages.
+- Signed with HMAC-SHA256 and the NEW key `WITCIRCLE_FEED_KEY` (±5 min, nonce once).
+- Off without the key or with the owner switch Off (the default): 503 `{off: true}`. The key is not set on the preview.
+- Pictures are immutable content-hash URLs (`public, max-age=31536000, immutable`) stored under the neetlive storage root; originals stay private.
+- Keys, solutions and correct flags never go out before release. Key corrections go out as new versions plus regraded results. Students appear only as HMAC pseudonyms. Only Live / released content is fed.
+- Builder choices:
+  - Ordinary papers' keys are not sent globally (only per submitted attempt). Phase 84 asks the owner whether Witcircle may grade on its side.
+  - Misfire is sent as rules; per-student Misfire is derived from `results`.
+  - The Super Admin link is NeetLive-only (`profile.witcircle_feed`); JeeLive's screens are unchanged. Its backend doors answer 503 off without a key.
+
+## Phase 84 (root): ordinary papers' keys stay at NeetLive (PROVISIONAL)
+- Witcircle does NOT get ordinary papers' keys in v1. Witcircle students take tests through NeetLive's student APIs, and NeetLive's server grades them. Keys go out only as in feed v1 (a released series day; otherwise inside a submitted attempt's result).
+- Provisional: revisit when Witcircle's contract arrives. The owner confirmation item is in PENDING_OWNER.
+
+## Phase 84: Witcircle inbound relays (root)
+- Same HMAC and key as feed v1, address `WITCIRCLE_SERVER_URL` (neither set on the preview). Never JeeLive or Tribe: `app_connect` is blank on NeetLive via `profile.witcircle`.
+- The student is only the p_ pseudonym. 3 s timeout; breaker 5 failures / 60 s → open 30 s.
+- Rank and Rapid Fire owner switches are Off by default. On with no server or key gives 409. Off hides them from the navigation and Home; the direct URL is a calm shell.
+- Calm copy is "Abhi jud nahi paaya. Thodi der baad try karein." with Try again, never a sign-out. Replies are sanitised. Dream is on 0–720, and the title is "NEET rank & college predictor".
+- One Rank switch covers Rank, Dream and Mission (all three live on Witcircle's Rank); Rapid Fire has its own switch.
+- JeeLive: the frontend keeps its own Rank screen and nav (`useWitcircle` returns rank shown on JeeLive), and the backend profile `witcircle` is False.
+
+## Phase 87 (G10 I): NEET PYQ public pages + NEET Guides (12 Dec 2026)
+- **Root's decisions:**
+  - Year-only addresses `/neet-ug/pyq/{year}` and `/neet-ug/pyq/{year}/q{n}` from `pyq_year`, with no shift.
+  - Text, options and the owner's solution come from the published PYQ paper itself. The key is the paper's current one, which is the latest answer-key ledger version (older versions stay in `tejas_set_versions`).
+  - "PYQ pages" Off → 404. "Google pages" Off → noindex and no sitemap.
+  - Canonical on `https://neetlive.ai`, Quiz / Question JSON-LD (PYQ) and Article JSON-LD (guides), `Cache-Control: public, max-age=300, s-maxage=300`. The preview never sends IndexNow.
+- **Builder decisions:**
+  - **Where the code lives:** the NEET half is `backend/tejas/seo_pyq_neet.py`. JeeLive's JEE Main half in `seo_pyq.py` is byte-identical, so JeeLive's pages are unchanged. Both share the two switches (`tejas_site_flags 'seo'`) and the cache that "Sirf mera hal" and the switches clear.
+  - **One markup source:** the backend builds each page's HTML once. Three consumers use it:
+    - `GET /api/pages/neet-ug/pyq/...` gives full no-JS documents with true 404s.
+    - `GET /api/public/neet-ug/pyq/page` gives the app's copy, drawn by `features/NeetPyqPage.js`.
+    - `GET /api/public/neet-ug/pyq?full=1` feeds the build: `scripts/prerender.js` writes the static pages, with noindex and no sitemap line while Google is Off.
+    - Maths stays as `$…$` spans that KaTeX draws in the app and the build. Without JavaScript the TeX reads as written.
+  - **What is public:** only papers students can open (published, not owner-Off, audience all, section `neet-ug:pyq`), one per year (the newest published).
+  - **What is held, with a reason on "Roke gaye sawaal":** the owner's hold (`tejas_seo_holds`), no key or a key outside A–D, bonus, dropped, options missing, a non-NEET subject, or a forbidden word / phone / id in the text (REQ-460: such a question is held, so the page scan stays 0).
+  - **Solutions:** the owner's own solution shows only while "Sirf mera hal" is On and the question has one. No AI solution is shown on NEET pages.
+  - **TEST scope (root's option b):** a TEST paper (title starting "TEST") follows only the owner's TEST-scope switch (`tejas_site_flags 'seo_test'`), never the real switches, and a real paper never follows the TEST scope. On preview, all are Off.
+  - **Headers:** the `/api/pages/*` and `/api/public/neet-ug/pyq*` replies keep their own `Cache-Control` / `X-Robots-Tag` (server.py `Protections.PAGES`). Everything else keeps private, no-store / noindex.
+  - **Guides:** a .docx keeps its pictures (Emergent storage `neetlive/guides/pics/<sha>.<ext>`, served at `/api/media/guides/<sha>.<ext>`, immutable; Mongo holds only path / type / size), its tables (`|` rows → table blocks) and Hindi. `/api/pages/guides[/slug]` serves the no-JS HTML with Article JSON-LD. The title comes from the profile: "NEET Guides" on NeetLive, "JEE Guides" on JeeLive.
+  - **IndexNow:** the owner's "Abhi bhejo" on preview answers `refused: "preview never sends"` (nothing sent; the existing `live()` check), and the card shows it.

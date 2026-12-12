@@ -10,6 +10,7 @@ import zipfile
 
 from openpyxl import load_workbook
 
+from .exam_profile import nl   # noqa: E402  Matched owner words on NeetLive
 from . import matched_rubric as R
 
 MAX_BYTES, MAX_UNZIPPED, MAX_ROWS, MAX_CELL = 40 * 2**20, 400 * 2**20, 20000, 32000
@@ -47,20 +48,21 @@ B_CARDS = [('Mock', 'mock', 'int'), ('Q', 'q', 'int'), ('Subject', 'subject', 's
            ('12 Level /100', 'b_level', 'score'), ('Level band', 'b_band', 'text'), ('13 Theoretical - Numerical', 'b_theoretical_numerical', 'score'),
            ('14 Graph involved', 'b_graph_involved', 'score'), ('15 Concept complexity', 'b_concept_complexity', 'score'), ('16 Time demand', 'b_time_demand', 'score'),
            ('17 Shortcut available', 'b_shortcut_available', 'score'), ('18 Chapter significance', 'b_chapter_significance', 'score'),
-           ('19 Repetition in JEE Main PYQs', 'b_pyq_repetition', 'score'), ("Judge's estimate for the template (input to tag 20)", 'b_judge_estimate', 'score'),
-           ('20 JEE Main 2027 match potential', 'b_match_potential_2027', 'score'), ('21 Calculation load', 'b_calculation_load', 'score'),
+           (f'19 Repetition in {R.EXAM_KEY} PYQs', 'b_pyq_repetition', 'score'), ("Judge's estimate for the template (input to tag 20)", 'b_judge_estimate', 'score'),
+           (f'20 {R.EXAM_KEY} 2027 match potential', 'b_match_potential_2027', 'score'), ('21 Calculation load', 'b_calculation_load', 'score'),
            ('22 Trap / silly-mistake risk', 'b_trap_risk', 'score'), ('23 NCERT alignment', 'b_ncert_alignment', 'score'),
            ('24 Multi-concept mixing', 'b_multi_concept', 'score'), ('25 Formula / memory dependence', 'b_formula_memory', 'score'),
-           ('26 Figure / diagram dependence', 'b_figure_dependence', 'score'), ('27 Same topic in the 50 mocks (count)', 'b_same_topic_count', 'int'),
-           ('27 Same chapter in the 50 mocks (count)', 'b_same_chapter_count', 'int'), ('Concept gist', 'concept_gist', 'text'),
+           ('26 Figure / diagram dependence', 'b_figure_dependence', 'score'), (f'27 Same topic in the {R.MOCKS} mocks (count)', 'b_same_topic_count', 'int'),
+           (f'27 Same chapter in the {R.MOCKS} mocks (count)', 'b_same_chapter_count', 'int'), ('Concept gist', 'concept_gist', 'text'),
            ('Answer key', 'printed_answer', 'answer'), ('Book', 'b_book', 'text'), ('Question page', 'question_page', 'int'), ('Solution page', 'solution_page', 'int'),
-           ('Hit in JEE Main 2027? (Y / N)', 'b_hit', 'text'), ('Matched real question (date, shift, Q no.)', 'b_hit_question', 'text')]
+           (f'Hit in {R.EXAM_KEY} 2027? (Y / N)', 'b_hit', 'text'), ('Matched real question (date, shift, Q no.)', 'b_hit_question', 'text')]
 SHEETS = {'A': {'Question Tags': (A_TAGS, ('AITS ID', 'Mock', 'Question', 'Subject', 'Answer format', 'Printed answer', *(RATING_HEADERS[k] for k in R.INPUTS))),
                 'Search Evidence': (A_EVIDENCE, ('AITS ID',))},
           'B': {'Cards': (B_CARDS, ('Mock', 'Q', 'Subject', 'Type', 'Answer key'))}}
-SAY = {'id': 'AITS ID ka roop galat hai (jaise AITS-M01-Q01).', 'id_mismatch': 'AITS ID aur Mock/Question alag hain.',
-       'scope': 'Mock 1–50 aur Q 1–75 ke bahar.', 'duplicate': 'Yeh sawaal workbook mein do baar alag-alag likha hai.',
-       'subject': 'Subject khaali ya Physics/Chemistry/Mathematics nahi.', 'format': 'MCQ/numerical samajh nahi aaya.',
+SAY = {'id': nl('AITS ID ka roop galat hai (jaise AITS-M01-Q01).') if R.QW == 2 else nl(f'AITS ID ka roop galat hai (jaise {R.aits_id(1, 1)}).'), 'id_mismatch': nl('AITS ID aur Mock/Question alag hain.'),
+       'scope': 'Mock 1–50 aur Q 1–75 ke bahar.' if (R.MOCKS, R.PER_MOCK) == (50, 75) else f'Mock 1–{R.MOCKS} aur Q 1–{R.PER_MOCK} ke bahar.', 'duplicate': 'Yeh sawaal workbook mein do baar alag-alag likha hai.',
+       'subject': 'Subject khaali ya Physics/Chemistry/Mathematics nahi.' if R.FORMATS == ('mcq', 'numerical') else f"Subject khaali ya {'/'.join(R.SUBJECTS)} nahi.",
+       'format': 'MCQ/numerical samajh nahi aaya.' if R.FORMATS == ('mcq', 'numerical') else 'Sirf single-correct MCQ chalta hai; yeh MCQ nahi.',
        'answer': 'Printed answer is format ke hisaab se sahi nahi.', 'invalid': 'Score 0–100 ka poora number nahi.',
        'pending': 'Difficulty ke chhe score mein se koi khaali hai.', 'evidence_missing': 'Search Evidence mein is sawaal ki line nahi.',
        'evidence_subject': 'Search Evidence ka subject alag.', 'evidence_answer': 'Search Evidence ka printed answer alag.',
@@ -133,7 +135,7 @@ def typed(kind, v):
         return hit, None if hit else 'subject'
     if kind == 'format':
         hit = FORMAT.get(label(v))
-        return hit, None if hit else 'format'
+        return (hit, None) if hit in R.FORMATS else (None, 'format')   # NeetLive: a numerical row is a format problem (MCQ only)
     return (str(v).strip() if not isinstance(v, str) else v.strip()), None   # 'answer': checked once the format is known
 
 

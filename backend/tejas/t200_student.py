@@ -16,7 +16,7 @@ SER = Path(pattern=r'^(bloodline|wingfire)$')
 
 
 class MakePaper(Payload):
-    mock: int | None = Field(default=None, ge=1, le=24)
+    mock: int | None = Field(default=None, ge=1, le=24 if _exam_profile()['paper'] < 100 else 99)
     request_key: str | None = Field(default=None, min_length=8, max_length=80, pattern=r'^[A-Za-z0-9_-]+$')
 
 
@@ -63,7 +63,8 @@ async def series_page(series: str = SER, u=Depends(current)):
     done = await mine(u['id'], [m['paper_id'] for m in live] + [p['id'] for p in made])
     by = {m['mock']: m for m in live}
     groups = {}
-    for n in range(1, 25):
+    from .t200_read import MOCKS
+    for n in range(1, (MOCKS or max(by, default=0)) + 1):   # JeeLive 24; NEET UG: the mocks its bank has
         m = by.get(n)
         groups.setdefault(P.phase_label(n), []).append({'mock': n, 'title': f'Mock {n}', 'open': bool(m), 'paper_id': (m or {}).get('paper_id'),
                                                      'mine': done.get(m['paper_id']) if m else None})

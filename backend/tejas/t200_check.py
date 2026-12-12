@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 
 from .t200_meta import evidence, tag
-from .t200_read import NUMQ, PAPER, PER, SUBJECTS, qid_parts, subject_of
+from .t200_read import ID, MOCKS, NUMQ, PAPER, PER, SUBJECTS, qid_parts, subject_of
 from .exam_profile import profile as _exam_profile
 SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (NEET UG)
 
@@ -23,7 +23,7 @@ OUTSIDE_QUOTA = {'BL-02-20', 'BL-03-16', 'BL-06-05', 'BL-07-18', 'BL-07-43', 'BL
 PHASES = [(1, 4, 'Accuracy baseline'), (5, 8, 'Fluency'), (9, 12, 'Route recognition'), (13, 16, 'Timed selection'), (17, 20, 'Mixed transfer'),
           (21, 24, 'Readiness check')]
 BLOCKING = ('answer', 'stem', 'options', 'figure', 'solution', 'crop', 'missing', 'staff')
-FAMILIES = {'Physics': 14, 'Chemistry': 16, 'Mathematics': 16}
+FAMILIES = {'Physics': 14, 'Chemistry': 16, 'Mathematics': 16}   # JeeLive's chapter-family floors; NEET UG has none yet (Phase 66: the owner's bank decides)
 
 
 def phase_of(mock):
@@ -242,7 +242,7 @@ def reconcile(series, pdf, meta, machine=None):
     ids = sorted(set(items_pdf) | set(rec) | {q for rows in pdf['locator'].values() for _, q, _ in rows})
     probs = defaultdict(list)
     for x in pdf.get('problems') or []:
-        m = re.match(r'^((?:BL|WF)-\d{2}-\d{2}):', x)
+        m = re.match(r'^((?:BL|WF)-\d{2}-\d{%d}):' % (2 if PAPER < 100 else 3), x)
         if m:
             probs[m.group(1)].append(x)
     prefix = 'BL' if series == 'bloodline' else 'WF'
@@ -253,12 +253,14 @@ def reconcile(series, pdf, meta, machine=None):
     for it in items:
         by_mock[it['mock']].append(it)
     mocks, report_mocks = {}, []
-    for m in range(1, 25):
-        loc = pdf['locator'].get(m) or []
+    locs = {int(k): v for k, v in pdf['locator'].items()}   # the worker's JSON may give the mock numbers as text
+    count = MOCKS or max([*locs, *map(int, by_mock), 0])   # JeeLive 24; NEET: the mocks the bank prints (Phase 66)
+    for m in range(1, count + 1):
+        loc = locs.get(m) or []
         order = [q for _, q, _ in sorted(loc)]
         rows = sorted(by_mock.get(m, []), key=lambda x: x['pos'])
         recipe = recipe_from(rows)
-        issues = map_check(series, recipe, (pdf.get('mock_maps') or {}).get(m) or {})
+        issues = map_check(series, recipe, {int(k): v for k, v in (pdf.get('mock_maps') or {}).items()}.get(m) or {})
         if order != [x['qid'] for x in rows]:
             issues.append('Locator ka order sawaalon ki ID se nahi milta.')
         if len(rows) != PAPER:
@@ -271,7 +273,7 @@ def reconcile(series, pdf, meta, machine=None):
         report_mocks.append({'mock': m, 'phase': phase_of(m), 'count': len(rows), 'issues': issues,
                              'held': sum(x['status'] != 'matched' for x in rows), 'minutes': round(sum((recipe.get(s, {}).get('seconds') or 0) / 60 for s in SUBJECTS), 1) or None})
     status = Counter(x['status'] for x in items)
-    exp = EXPECT[series]
+    exp = EXPECT[series] if MOCKS else {}
     summary = {'ids': len(items), 'distinct': len({x['qid'] for x in items}), 'mocks': sum(1 for m in mocks.values() if len(m['ids']) == PAPER),
                'by_subject': dict(Counter(x['subject'] for x in items)), 'matched': status['matched'], 'held': status['held'], 'unresolved': status['unresolved'],
                'eligible': status['matched'], 'supplied': sum(x['supplied'] for x in items), 'credited': sum(x['credited'] for x in items),
@@ -281,17 +283,26 @@ def reconcile(series, pdf, meta, machine=None):
                'dna': (meta or {}).get('kind'), 'mock_issues': sum(len(m['issues']) for m in mocks.values()),
                'machine': None if machine is None else {'cut': len(machine), 'agree': sum(not v for v in machine.values()), 'differ': sum(bool(v) for v in machine.values())}}
     mc = summary['machine']
-    checks = [('1,800 alag Question ID', summary['distinct'] == 1800, summary['distinct']),
-              (f'24 published mock, har ek {PAPER}', summary['mocks'] == 24, summary['mocks']),
-              ('Har subject 600', all(summary['by_subject'].get(s) == 600 for s in SUBJECTS), summary['by_subject']),
-              (f"Figure diye {exp['supplied']}", summary['supplied'] == exp['supplied'],
-               summary['supplied'] if summary['supplied'] == exp['supplied'] else
-               f"{summary['supplied']} PDF mein; farq: " + ', '.join(x['qid'] for x in items if any(n['kind'] == 'figure' for n in x['notes']))[:300]),
-              (f"Figure credited {exp['credited']}", summary['credited'] == exp['credited'], summary['credited']),
-              ('Band split ' + ' / '.join(map(str, exp['bands'])), [summary['bands'].get(b[0], 0) for b in BANDS[series]] == exp['bands'],
-               [summary['bands'].get(b[0], 0) for b in BANDS[series]]),
-              ('Mock map = sawaal (har mock)', summary['mock_issues'] == 0, summary['mock_issues']),
-              (f'Original machine ka cut = {SCORE} cut (har sawaal)', bool(mc) and mc['differ'] == 0 and mc['cut'] == len(items_pdf),
-               'machine nahi chali' if not mc else f"{mc['agree']} mile, {mc['differ']} alag" + (': ' + ', '.join(sorted(q for q, v in machine.items() if v))[:300] if mc['differ'] else ''))]
+    if MOCKS is None:   # NEET UG (Phase 66): the release's own size; the JeeLive figure / band totals are JeeLive's release only
+        checks = [(f'{count * PAPER} alag Question ID ({count} mock × {PAPER})', count > 0 and summary['distinct'] == count * PAPER, summary['distinct']),
+                  (f'{count} published mock, har ek {PAPER}', count > 0 and summary['mocks'] == count, summary['mocks']),
+                  (f'Har subject {count * PER}', all(summary['by_subject'].get(s) == count * PER for s in SUBJECTS), summary['by_subject']),
+                  ('Sirf MCQ (NEET)', summary['formats'].get('integer', 0) == 0, summary['formats']),
+                  ('Mock map = sawaal (har mock)', summary['mock_issues'] == 0, summary['mock_issues']),
+                  (f'Original machine ka cut = {SCORE} cut (har sawaal)', bool(mc) and mc['differ'] == 0 and mc['cut'] == len(items_pdf),
+                   'machine nahi chali' if not mc else f"{mc['agree']} mile, {mc['differ']} alag" + (': ' + ', '.join(sorted(q for q, v in machine.items() if v))[:300] if mc['differ'] else ''))]
+    else:
+        checks = [('1,800 alag Question ID', summary['distinct'] == 1800, summary['distinct']),
+                  (f'24 published mock, har ek {PAPER}', summary['mocks'] == 24, summary['mocks']),
+                  ('Har subject 600', all(summary['by_subject'].get(s) == 600 for s in SUBJECTS), summary['by_subject']),
+                  (f"Figure diye {exp['supplied']}", summary['supplied'] == exp['supplied'],
+                   summary['supplied'] if summary['supplied'] == exp['supplied'] else
+                   f"{summary['supplied']} PDF mein; farq: " + ', '.join(x['qid'] for x in items if any(n['kind'] == 'figure' for n in x['notes']))[:300]),
+                  (f"Figure credited {exp['credited']}", summary['credited'] == exp['credited'], summary['credited']),
+                  ('Band split ' + ' / '.join(map(str, exp['bands'])), [summary['bands'].get(b[0], 0) for b in BANDS[series]] == exp['bands'],
+                   [summary['bands'].get(b[0], 0) for b in BANDS[series]]),
+                  ('Mock map = sawaal (har mock)', summary['mock_issues'] == 0, summary['mock_issues']),
+                  (f'Original machine ka cut = {SCORE} cut (har sawaal)', bool(mc) and mc['differ'] == 0 and mc['cut'] == len(items_pdf),
+                   'machine nahi chali' if not mc else f"{mc['agree']} mile, {mc['differ']} alag" + (': ' + ', '.join(sorted(q for q, v in machine.items() if v))[:300] if mc['differ'] else ''))]
     summary['checks'] = [{'name': n, 'ok': bool(ok), 'value': v} for n, ok, v in checks]
     return items, mocks, {'summary': summary, 'mocks': report_mocks}

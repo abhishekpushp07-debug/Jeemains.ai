@@ -13,6 +13,8 @@ import {ErrorBox} from '../Shared';
 import {StatusChip,ConfirmDialog} from '../admin/AdminShared';
 import {Field,dayIST,clock,stuckLine} from './MasterShared';
 import {toast} from 'sonner';
+import {SeriesDateEditor} from './SeriesDateEditor';
+import {SERIES} from '../../lib/exams';
 
 const STATE={upcoming:['Aane wala','scheduled'],live:['Aaj khula','live'],start_closed:['Start band','live'],ended:['Din khatam','ended'],archive:['Practice','hidden']};
 
@@ -85,7 +87,8 @@ export function SeriesDays({section,reloadKey,onChanged}){
    </li>;})}</ol>
   </section>
   <DeleteUploadDialog target={dialog?.remove||null} onClose={()=>setDialog(null)} onDone={()=>{setReload(n=>n+1);onChanged?.();}}/>
-  <Settings open={dialog==='settings'} onClose={()=>setDialog(null)} data={data} onSaved={()=>setReload(n=>n+1)}/>
+  {data.id===SERIES.id?<SeriesDateEditor open={dialog==='settings'} onClose={()=>setDialog(null)} seriesId={data.id} onSaved={()=>{setReload(n=>n+1);onChanged?.();}}/>
+   :<Settings open={dialog==='settings'} onClose={()=>setDialog(null)} data={data} onSaved={()=>setReload(n=>n+1)}/>}
   <ConfirmDialog open={dialog==='clear'} onClose={()=>setDialog(null)} busy={busy} testId="series-clear-confirm" title="Aage ke saare din khali karein?" text="Paper wapas bina din wali list mein chale jayenge. Jo din khul chuke hain woh nahi badlenge." button="Aage ke din khali karo" onConfirm={()=>{setDialog(null);run(()=>post(`/admin/master/series/${data.id}/clear`));}}/>
  </>;
 }

@@ -33,3 +33,9 @@
 .apple-rapid-card h2, .apple-rapid-card p { text-wrap:balance; }
 /* signed-out glimpse: no "Sign in" button inside a page (sign-in is the profile icon up top) */
 body.glimpse [data-testid="dream-signin-link"], body.glimpse [data-testid="series-signin"] { display:none; }
+.seo-neet-papers { list-style:none; padding:0; margin:12px 0; display:grid; gap:8px; }
+.seo-neet-papers li { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; overflow-wrap:anywhere; }
+.seo-neet-hold { display:flex; gap:6px; align-items:center; }
+.seo-neet-hold input { width:84px; }
+.seo-neet-sample { margin:6px 0 12px; padding-left:1.4em; overflow-wrap:anywhere; font-size:.92rem; }
+.seo-neet-test { margin:10px 0; }

@@ -1,0 +1,41 @@
+{
+  "summary": "Phase 83 (Witcircle feed v1, NeetLive -> Witcircle) first test. Preview (feed Off, WITCIRCLE_FEED_KEY not set): new pytest test_witcircle_feed_preview_p83.py ran 39 of 39 PASS. Every door (index, all 14 feeds, unknown feed, 2 picture hashes) returns 503 with body exactly {\"off\": true}, Retry-After 3600 and no-store. That holds unsigned, with fake X-Feed-* headers, and with an owner or student cookie. The owner card GET returns 200 {on:false, key_set:false} with log rows that hold only at/door/cursor/count/outcome/ms. A student gets 403 on GET and PUT; signed out gets 401. PUT {on:false} returns 200 and stays Off; bad bodies return 422. openapi.json returns 401 signed out and 200 for the owner, with all 4 new paths. UI at /super-admin/witcircle, 1440 and 390 px, light and dark (app theme toggle): card, Switch Off, 'Key: not set', last pull 'Abhi tak koi pull nahi', errors 0, 20 log rows, and the 'Witcircle feed' nav link (admin-nav-witcircle) all show. No horizontal overflow. Dark-mode contrast is fine. The switch was never pressed. Isolated proof: bash scripts/neetlive/witcircle_standin_check.sh gave TOTAL 40 PASS 40 FAIL 0 (p95 page 8 ms; save p95 quiet/busy 8.5/7.9 ms over 240 samples each). Code review found no pre-release leak of answer, solution or correct key, and no door that answers data without a valid signature (the picture door is unsigned on purpose). It did find a few minor points, listed below.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/feed/v1/{feed}, /api/feed/v1 (Off state)", "issue": "Every unsigned or anonymous request, Off included, writes a row to tejas_feed_log (gate() -> FC.note(door,'off')). Any door name matching ^[a-z0-9-]{3,20}$ is logged, e.g. 'nosuchfeed'. Anyone on the internet can fill the log without limit (30-day TTL) and push real pulls out of the owner card's last 20 rows. Suggestion: don't log 'off' (or roll it up as a counter), log unknown doors as '404' only after a valid signature, and/or add a rate limit."},
+      {"endpoint": "feed_build.b_rank / b_results", "issue": "Attempts on an All India series day that is still open (before its close) are fed with score and seconds straight away. The website holds the day's rank until close (live_window.answers_sealed note). Witcircle can work out a rank early. Confirm with root whether rank rows for a series day should wait for closes_at / result_release_at."},
+      {"endpoint": "feed_build.attempts_of", "issue": "There is no filter on test_account students. A TEST student's attempts on a real Live paper go into results/rank (as a pseudonym). Root's rule 'never TEST-only' points to excluding test_account users (and the owner's own phone accounts)."},
+      {"endpoint": "feed_build.b_high_chance", "issue": "HC items get no hidden()/TEST filter (import_title such as 'TEST G7 High Chance Botany (fixture)'). Today this matches the student HC list (removed only), and Botany is closed on the preview. If a subject opens, TEST-imported HC items would be fed. Consider filtering import_title startswith TEST."},
+      {"endpoint": "GET /api/media/feed/v1/{sha}.png", "issue": "This is by design (immutable), but a picture stays public by hash forever, even after its paper goes to Draft or Library. Note it in the contract or the owner guide."},
+      {"endpoint": "GET /api/feed/v1/BAD_NAME", "issue": "A feed name outside the path pattern returns 422 (FastAPI validation) instead of 503 {off:true} while Off. No data leaks; it is a small difference from 'every door 503'."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/super-admin/witcircle", "issues": ["The 'On karo' button works with no confirmation even while 'Key: not set'. One click on the preview flips the stored switch (root said never turn it On on the preview). Suggest disabling it, or asking for confirmation, while key_set is false.", "The log fills with 'off · 0' rows from anonymous probes (see backend minor). Hiding 'off' rows or grouping them would keep the card useful."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_witcircle_feed_preview_p83.py", "/app/test_reports/pytest/p83_preview.xml", "/app/backend/tests/witcircle_feed_iso83.py", "/app/backend/tests/witcircle_standin.py", "/tmp/wc_iso.log"],
+  "action_items": [
+    "Optional: stop logging anonymous 'off' / unknown-door requests (or rate-limit them) so they cannot flood tejas_feed_log and the owner card",
+    "Decide with root: hold rank/results rows for an open All India series day until close; exclude test_account students' attempts from results/rank",
+    "Optional: filter TEST-imported High Chance items in b_high_chance",
+    "Optional UI: disable or confirm the witcircle-switch while key_set is false",
+    "Optional test hardening: witcircle_standin.py signs with the server's own FC.sign. Give the stand-in its own HMAC per the contract string so a canonicalisation bug cannot hide on both sides"
+  ],
+  "critical_code_review_comments": [
+    "No leak found: Q_FIELDS whitelist (no answer/solution/disposition), options are plain A-D strings, matched-cards projection drops answer, keys only for series papers after closes_at/result_release_at, s_refs pictures only in keys, results carry only aggregates plus the student's own answers, and pseudonym = HMAC(key, user id)[:32]",
+    "verify(): constant-time compare, ±300 s skew, nonce regex, nonce stored only after a valid signature (TTL 600 s ≥ 2×skew), path and sorted query signed; the cookie is never read",
+    "Small race: FC.page caches by the top seq, which store() raises before it writes the item rows. A page read mid-store can stay cached with partial rows until the next change. The consumer catches up via the cursor, so no data is lost, but 'more' may be false too early",
+    "The iso suite covers all of root's rules (off states, 15 forged per door + replay + 2 sessions = 18 per door, so ≥ 20 per door is not strictly met for each door although total n is large; full/delta/tombstone; key correction regrade; pictures immutable; 3 compare runs; fault 503 + log; p95; saves)"
+  ],
+  "updated_files": ["/app/backend/tests/test_witcircle_feed_preview_p83.py"],
+  "success_rate": {"backend": "100% (39/39 preview + 40/40 iso)", "frontend": "100%"},
+  "seed_data_creation": "None. Side effects on the preview are by design only: about 150 'off' rows in tejas_feed_log (30-day TTL) from the probes, plus one PUT {on:false}, which upserted tejas_site_flags witcircle_feed {on:false} and wrote one audit row. The switch was never set On and no env key was set.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Preview regression: cd /app/backend && REACT_APP_BACKEND_URL=... pytest tests/test_witcircle_feed_preview_p83.py. Iso proof: bash /app/scripts/neetlive/witcircle_standin_check.sh (takes the solo lock, about 1-2 min, 40/40). Never PUT on:true or set WITCIRCLE_FEED_KEY on the preview. Dark mode is the app's theme-toggle (data-testid theme-toggle), not prefers-color-scheme."
+}

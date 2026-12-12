@@ -17,17 +17,17 @@ export function useSeoData() {
 }
 
 export const GUIDES = /^\/guides(\/|$)/;
-const PYQ_PAGES = /^\/jee-main\/pyq\/./;   // features/PyqPublic.js sets their tags (from GET /api/public/pyq)
+const PYQ_PAGES = /^\/(jee-main|neet-ug)\/pyq\/./;   // features/PyqPublic.js sets their tags (from GET /api/public/pyq)
 
 /** A /guides page's head: indexable only when `index` (a published article or the list); otherwise noindex and no canonical. */
-export function guideHead({title, description, path, index, type = 'article'}) {
+export function guideHead({title, description, path, index, type = 'article', canon = null}) {
   load().then(({site}) => {
     const url = index ? SITE_ORIGIN + path : null;
     document.head.querySelectorAll('script[data-seo-path]').forEach(s => { if (s.dataset.seoPath !== path) s.remove(); });
     document.title = title || site.title;
     meta('name', 'description', description || site.description);
     meta('name', 'robots', index ? null : 'noindex, nofollow');
-    canonical(url);
+    canonical(url || canon);
     meta('property', 'og:title', index ? title : null);
     meta('property', 'og:description', index ? description : null);
     meta('property', 'og:url', url);

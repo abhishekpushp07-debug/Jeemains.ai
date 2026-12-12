@@ -1,4 +1,5 @@
 // Matched › Jaanch: every pair of the count with its %, filters, Pass / Hatao, "X% se upar sab pass", and "Khud jodo" for a real question without a pair.
+import {nl} from '../../../lib/examProfile';
 import React,{useCallback,useEffect,useState} from 'react';
 import {Check,Eye,Loader2,RotateCcw,X} from 'lucide-react';
 import {toast} from 'sonner';
@@ -6,15 +7,16 @@ import {api,post} from '../../../lib/api';
 import {ErrorBox} from '../../../components/Shared';
 import {BY,STATE} from './MatchedPairs';
 import PairView from './PairView';
+import {HAS_SHIFTS,HOME_SUBJECTS} from '../../../lib/examProfile';
 
 const STATUS=[['','Sab jodiyan'],['open','Khuli'],['passed','Pass'],['removed','Hatayi']];
-const SUBJECTS=['','Physics','Chemistry','Mathematics'];
+const SUBJECTS=['',...HOME_SUBJECTS];
 const num=(v,max)=>{const n=v.replace(/\D/g,'').slice(0,3);return n&&+n>max?String(max):n;};
 
 function Filters({f,set,papers}){
  return <div className="mt-filters" data-testid="review-filters">
   <select value={f.mock} onChange={e=>set('mock',e.target.value)} data-testid="review-filter-mock"><option value="">Sab mocks</option>{Array.from({length:50},(_,i)=><option key={i} value={i+1}>Mock {i+1}</option>)}</select>
-  <select value={f.paper} onChange={e=>set('paper',e.target.value)} data-testid="review-filter-shift"><option value="">Sab shifts</option>{papers.map(p=><option key={p.set_id} value={p.set_id}>{p.shift} · {p.origin==='nta'?'NTA':'Memory'}</option>)}</select>
+  <select value={f.paper} onChange={e=>set('paper',e.target.value)} data-testid="review-filter-shift"><option value="">{HAS_SHIFTS?nl('Sab shifts'):'Sab papers'}</option>{papers.map(p=><option key={p.set_id} value={p.set_id}>{p.shift} · {p.origin==='nta'?'NTA':'Memory'}</option>)}</select>
   <select value={f.subject} onChange={e=>set('subject',e.target.value)} data-testid="review-filter-subject">{SUBJECTS.map(s=><option key={s} value={s}>{s||'Sab subjects'}</option>)}</select>
   <label className="mt-range">%<input inputMode="numeric" value={f.lo} onChange={e=>set('lo',num(e.target.value,100))} aria-label="Kam se kam %" data-testid="review-filter-lo"/>se<input inputMode="numeric" value={f.hi} onChange={e=>set('hi',num(e.target.value,100))} aria-label="Zyada se zyada %" data-testid="review-filter-hi"/></label>
   <select value={f.status} onChange={e=>set('status',e.target.value)} disabled={f.unpaired} data-testid="review-filter-status">{STATUS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
@@ -37,7 +39,7 @@ function Unpaired({r,done}){
  const [v,setV]=useState(''),[busy,setBusy]=useState(false);
  const go=async()=>{setBusy(true);try{const x=await post('/admin/matched/review/hand',{real:r.real,aits_id:v.trim()});toast.success(x.message);setV('');done();}catch(e){toast.error(e.message);}finally{setBusy(false);}};
  return <li className="mt-review" data-testid={'review-unpaired-'+r.real}><span className="mt-review-name">{r.shift} · Q{r.number} · {r.subject}</span>
-  <span className="mt-row"><input className="mt-hand" value={v} onChange={e=>setV(e.target.value.toUpperCase())} placeholder="AITS-M07-Q23" aria-label="AITS ID" data-testid={'review-hand-input-'+r.real}/>
+  <span className="mt-row"><input className="mt-hand" value={v} onChange={e=>setV(e.target.value.toUpperCase())} placeholder={nl("AITS-M07-Q23")} aria-label={nl("AITS ID")} data-testid={'review-hand-input-'+r.real}/>
    <button type="button" className="ch-btn" disabled={busy||v.trim().length<5} onClick={go} data-testid={'review-hand-'+r.real}>{busy?<Loader2 size={14} className="spin"/>:null}Khud jodo</button></span></li>;
 }
 
@@ -57,7 +59,7 @@ export default function MatchedReview(){
  useEffect(()=>{let live=true;const t=setTimeout(()=>{const p=new URLSearchParams({page});Object.entries(f).forEach(([k,v])=>{if(v!==''&&v!==false)p.set(k,v);});
   api('/admin/matched/review?'+p).then(x=>{if(live){setD({...x,unpaired:f.unpaired});setError('');}}).catch(e=>{if(live)setError(e.message);});},250);return()=>{live=false;clearTimeout(t);};},[f,page,tick]);
  const act=async(r,status)=>{setBusy(true);try{await post('/admin/matched/review/decide',{card:r.card,real:r.real,status,expected_revision:r.pair?r.revision:null});toast.success(status==='CONFIRMED'?'Pass':status==='REMOVED'?'Hata di':'Wapas khuli');reload();}catch(e){toast.error(e.message);reload();}finally{setBusy(false);}};
- return <div data-testid="matched-review"><p className="ch-muted">Ginti mein aayi har jodi, sabse zyada % pehle. "Hatao" ki hui jodi kahin nahi gini jaati, tags se bhi nahi. Bina jodi wale real sawaal par AITS ID likh kar "Khud jodo": AI use ek baar jaanchta hai.</p>
+ return <div data-testid="matched-review"><p className="ch-muted">{nl('Ginti mein aayi har jodi, sabse zyada % pehle. "Hatao" ki hui jodi kahin nahi gini jaati, tags se bhi nahi. Bina jodi wale real sawaal par AITS ID likh kar "Khud jodo": AI use ek baar jaanchta hai.')}</p>
   <Filters f={f} set={set} papers={d?.papers||[]}/>{!f.unpaired&&!['removed','passed'].includes(f.status)&&<Bulk f={f} done={reload}/>}<ErrorBox error={error}/>
   {!d||d.unpaired!==f.unpaired?<p className="ch-muted"><Loader2 size={15} className="spin"/>…</p>:<>
    <p className="ch-muted" data-testid="review-total">{d.total} {d.unpaired?'real sawaal bina jodi':'jodiyan'}</p>

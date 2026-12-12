@@ -248,7 +248,7 @@ def account(series, mock, recipe, rows, seen, reference, attempts=0, seed=''):
         got = Counter((x['alloc'], x['bin']) for x in sub)
         subjects[s] = {'count': len(sub), 'mcq': sum(x['format'] == 'mcq' for x in sub), 'num': sum(x['format'] == 'integer' for x in sub),
                        'fig': sum(bool(x['credited']) for x in sub), 'supplied': sum(bool(x.get('supplied')) for x in sub),
-                       'families': len({x['alloc'] for x in sub}), 'families_floor': FAMILIES[s],
+                       'families': len({x['alloc'] for x in sub}), 'families_floor': FAMILIES.get(s, 0),
                        'routes': len({x['route'] for x in sub if x['route']}), 'route_missing': sum(not x['route'] for x in sub),
                        'cells': [[a, b, n, got.get((a, b), 0)] for a, b, n in recipe[s]['cells']], 'bands': dict(Counter(x.get('band') for x in sub))}
     secs = [x.get('seconds') for x in rows]

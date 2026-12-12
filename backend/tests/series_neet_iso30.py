@@ -64,9 +64,9 @@ async def main():
     old = sorted(p for p in paths if p.startswith('/api/series/all-india-jee'))
     OUT['routes'] = {'paths': len(paths), 'new': new, 'old': len(old)}
     check('JRN-252 the new API under /api/series/all-india-neet (catalogue, history, streak, my-days, compare, insights, leaderboard)',
-          new == ['/api/series/all-india-neet', '/api/series/all-india-neet/compare', '/api/series/all-india-neet/history', '/api/series/all-india-neet/insights',
-                  '/api/series/all-india-neet/leaderboard', '/api/series/all-india-neet/my-days', '/api/series/all-india-neet/streak'], new)
-    check('JRN-252 the old /api/series/all-india-jee routes stay in code (none removed), routes ≥ 485', len(old) == 7 and len(paths) >= 485, OUT['routes'])
+          new == ['/api/series/all-india-neet', '/api/series/all-india-neet/compare', '/api/series/all-india-neet/days', '/api/series/all-india-neet/history', '/api/series/all-india-neet/insights',
+                  '/api/series/all-india-neet/leaderboard', '/api/series/all-india-neet/my-days', '/api/series/all-india-neet/streak'], new)   # Phase 55: + /days (the one date source)
+    check('JRN-252 the old /api/series/all-india-jee routes stay in code (none removed), routes ≥ 485', len(old) == 8 and len(paths) >= 485, OUT['routes'])
     anon = client()
     r = await anon.get('/api/series/all-india-neet'); d = J(r)
     OUT['hidden'] = {k: d.get(k) for k in ('id', 'title', 'total', 'first_date', 'coming_soon', 'placeholder_dates', 'shown')}
@@ -94,7 +94,7 @@ async def main():
     d = J(await anon.get('/api/series/all-india-neet'))
     check('JRN-247 still hidden: a student sees coming soon, the day 1 paper is not reachable', d.get('coming_soon') is True and not d['slots'][0]['set_id'], d['slots'][0])
     r = await own.put(f'{M}/series/{SC.ID}', json={'first_date': '2027-03-01'})
-    check('JRN-250 the dates are not edited here (one place: LOCAL site settings, placeholder) — 409 with the reason', r.status_code == 409 and 'site settings' in r.text, r.text[:200])
+    check('JRN-250 the dates are not edited here (Phase 55: one place, the date editor) — 409 with the reason', r.status_code == 409 and 'date editor' in r.text, r.text[:200])
     CLOCK[0] = DAY1
     r = await own.put(f'{M}/series/{SC.ID}', json={'shown': True})
     check('JRN-247 the owner sets the series Live (shown)', r.status_code == 200, r.text[:200])

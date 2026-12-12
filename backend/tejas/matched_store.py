@@ -18,6 +18,8 @@ from . import matched_cards as C
 from . import matched_grade as G
 from . import matched_pack as P
 from . import matched_rubric as R
+from .exam_profile import profile as _profile   # "AI apne aap padhe" starts On on JeeLive, Off on NeetLive (matched_auto_ai)
+from .series_const import JEE_ID as JEE_SERIES   # the JEE AITS book's known defects (below) are JeeLive's only
 from . import matched_sources as S
 from . import question_link as L
 from .book_store import digest, identity
@@ -31,10 +33,11 @@ ROLES = {'A': ('.xlsx', 40 * 2**20, 'Source A workbook (ChatGPT tags)'), 'B': ('
 TYPES = {'.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.zip': 'application/zip', '.pdf': 'application/pdf'}
 MAGIC = {'.xlsx': b'PK\x03\x04', '.zip': b'PK\x03\x04', '.pdf': b'%PDF-'}
 PROFILE = {**S.PROFILES, 'pack': 'pack-v1'}
-SETTINGS = {'aim': G.DEFAULTS['aim'], 'floor': G.DEFAULTS['floor'], 'gate': G.DEFAULTS['gate'], 'ai_on': True, 'ai_daily': 1500, 'bar': 60, 'extra_on': False,
+_SCALE = R.PER_MOCK / 75   # the ladder's aim / minimum were set on JeeLive's 75-question shift; NeetLive's 180 paper scales them (108 / 96)
+SETTINGS = {'aim': round(G.DEFAULTS['aim'] * _SCALE), 'floor': round(G.DEFAULTS['floor'] * _SCALE), 'gate': G.DEFAULTS['gate'], 'ai_on': _profile()['matched_auto_ai'], 'ai_daily': 1500, 'bar': 60, 'extra_on': False,
             'second_on': False, 'revision': 0}
 ISSUE_STATES = ('needs_review', 'confirmed', 'disputed', 'resolved')
-DEFECTS = [*[(m, 45, 'print', 'Printed book mein do options aadhe kate hain. Day 1 (9 Dec) se pehle theek karein.') for m in (1, 3, 5, 6, 7, 12)],
+DEFECTS = [] if R.SERIES != JEE_SERIES else [*[(m, 45, 'print', 'Printed book mein do options aadhe kate hain. Day 1 (9 Dec) se pehle theek karein.') for m in (1, 3, 5, 6, 7, 12)],
            (30, 57, 'key', 'Key par sawaal uth sakta hai (quality note). Key dobara jaanchiye.'),
            (43, 51, 'key', 'Key par sawaal uth sakta hai (quality note). Key dobara jaanchiye.'),
            (25, 25, 'syllabus', '2027 syllabus se hata topic (quality note). Sawaal badalna hai.'),
@@ -99,7 +102,7 @@ async def save_settings(change, expected, actor):
         raise StateError('Settings kisi aur ne badal di. Page dobara kholiye.')
     new = {**{k: cur[k] for k in SETTINGS}, **change, 'revision': expected + 1, 'updated_at': t, 'by': actor}
     if not 1 <= new['floor'] <= new['aim'] <= R.PER_MOCK:
-        raise ValueError('Kam se kam ≤ aim ≤ 75 hona chahiye.')
+        raise ValueError('Kam se kam ≤ aim ≤ 75 hona chahiye.' if R.PER_MOCK == 75 else f'Kam se kam ≤ aim ≤ {R.PER_MOCK} hona chahiye.')
     if new['gate'] not in G.LADDER:
         raise ValueError('Gate samajh nahi aaya.')
     if not 20 <= new['bar'] <= 100:
@@ -428,7 +431,7 @@ async def _apply_pack(imp, actor, token):
     items = list(ref['identity'].items())
     for i in range(0, len(items), 500):
         ops = [UpdateOne({'_id': k}, {'$set': {'family': v, 'twins': twins.get(k, [])[:20], 'updated_at': t},
-                                      '$setOnInsert': {'mock': int(k[1:3]), 'q': int(k[5:7]), 'aits_id': 'AITS-' + k, 'created_at': t, 'revision': 0}},
+                                      '$setOnInsert': {'mock': int(k[1:3]), 'q': int(k[5:]), 'aits_id': 'AITS-' + k, 'created_at': t, 'revision': 0}},
                          upsert=True) for k, v in items[i:i + 500]]
         await col('cards').bulk_write(ops, ordered=False)
         await renew('apply', token)

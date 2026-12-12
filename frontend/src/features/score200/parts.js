@@ -68,8 +68,8 @@ export const WhyBox=({look,testId})=><div className="s2-shape" data-testid={test
  <p className="s2-kick">— Why {look.name}</p><h2>{look.why}</h2><p>{look.text}</p>
 </div></div>;
 
-export const Stats=({done,best,look})=><div className="s2-stats" data-testid="s2-stats">
- <div><strong data-testid="s2-stat-done">{done}/24</strong><span>Done</span></div>
+export const Stats=({done,best,look,total})=><div className="s2-stats" data-testid="s2-stats">
+ <div><strong data-testid="s2-stat-done">{done}/{PROFILE.paper>100?(total||0):24}</strong><span>Done</span></div>
  <div><strong data-testid="s2-stat-best">{best==null?'—':`${best}/${PROFILE.score_max}`}</strong><span>Best</span></div>
  <div><strong>{look.target}</strong><span>Target</span></div>
 </div>;

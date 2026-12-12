@@ -4,11 +4,15 @@ import unicodedata
 from decimal import Decimal, InvalidOperation
 
 RUBRIC = 'difficulty-v1'
-from .series_const import ID as SERIES   # noqa: E402  the home exam's AITS id (series_const)
-EXAM = 'jee-main'
-MOCKS, PER_MOCK = 50, 75
-SUBJECTS = ('Physics', 'Chemistry', 'Mathematics')
-FORMATS = ('mcq', 'numerical')
+from .series_const import ID as SERIES, TOTAL as _DAYS   # noqa: E402  the home exam's AITS id and its days (series_const)
+from .exam_profile import profile as _profile   # noqa: E402  the home exam (JeeLive: jee-main, 50 x 75, P/C/M, MCQ + numerical)
+EXAM, EXAM_KEY = _profile()['slug'], _profile()['key']
+MOCKS, PER_MOCK = _DAYS, _profile()['paper']
+SUBJECTS = tuple(_profile()['subjects'])
+FORMATS = ('mcq', 'numerical') if _profile()['numerical'] else ('mcq',)   # NeetLive: single-correct MCQ only
+from .exam_site import SITE as _SITE   # noqa: E402
+SHIFTS = _SITE['shifts'] is not False   # JeeLive: a real paper is one of many shifts; NeetLive: one paper
+QW = len(str(PER_MOCK))   # digits of Q in an id: JeeLive 2 (Q01..Q75), NeetLive 3 (Q001..Q180)
 INPUTS = ('concept_depth', 'reasoning_load', 'execution_load', 'recall_demand', 'interpretation', 'trap_risk')
 WEIGHTS = (25, 24, 21, 10, 10, 10)
 RATINGS = ('difficulty',) + INPUTS + (
@@ -19,7 +23,7 @@ LEVELS_RULE = 'levels-4-v1'
 LEVELS = ((37, 'easy', 'Easy'), (50, 'medium', 'Medium'), (59, 'hard', 'Hard'), (100, 'extremely_hard', 'Extremely hard'))   # 60 is Extremely hard
 LEVEL_KEYS = tuple(k for _, k, _ in LEVELS)
 LEVEL_NAME = {k: n for _, k, n in LEVELS}
-_ID = re.compile(r'AITS-M(\d{2})-Q(\d{2})')
+_ID = re.compile(rf'AITS-M(\d{{2}})-Q(\d{{{QW}}})')
 _DASH = re.compile('[\u2212\u2013\u2014\u2010\u2011]')
 
 
@@ -68,11 +72,11 @@ def level_gap(a, b):
 
 
 def aits_id(mock, q):
-    return f'AITS-M{mock:02d}-Q{q:02d}'
+    return f'AITS-M{mock:02d}-Q{q:0{QW}d}'
 
 
 def card_key(mock, q):
-    return f'M{mock:02d}-Q{q:02d}'
+    return f'M{mock:02d}-Q{q:0{QW}d}'
 
 
 def parse_id(text):

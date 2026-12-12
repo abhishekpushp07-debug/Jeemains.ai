@@ -1,11 +1,13 @@
 // Matched › Yaad › Database ki padhai (money, only when the owner presses): the price and time first, a 100-card mixed sample,
 // the owner's "Theek" on at least 10 of it, then the whole. Stops on its own after 3 useless replies or at 1.5x the price.
+import {nl} from '../../../lib/examProfile';
 import React,{useCallback,useEffect,useState} from 'react';
 import {Loader2,Play,Square,RotateCcw} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post} from '../../../lib/api';
+import {SERIES_SECTION} from '../../../lib/examProfile';
 
-const STATE={running:'chal rahi hai',done:'poori',stopped:'ruki',paused:'thami (seema / AITS pehle)'};
+const STATE={running:'chal rahi hai',done:'poori',stopped:'ruki',paused:SERIES_SECTION==='AITS'?nl('thami (seema / AITS pehle)'):'thami (seema)'};
 const KIND={sample:'100 ka namoona',full:'poora database',retry:'ruke card dobara',some:'ek upload ke card'};
 const money=x=>'$'+Number(x||0).toFixed(2);
 const mins=s=>s<60?`${s} s`:`${Math.floor(s/60)} min ${s%60} s`;

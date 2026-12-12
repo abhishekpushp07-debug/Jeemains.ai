@@ -1,4 +1,5 @@
 // Matched › Rehearsal: 21 Jan 2026 Shift 1, the engine's pairs beside the pack's 75 hand grades.
+import {nl} from '../../../lib/examProfile';
 import React,{useEffect,useState} from 'react';
 import {Loader2} from 'lucide-react';
 import {api} from '../../../lib/api';
@@ -20,7 +21,7 @@ export default function MatchedRehearsal(){
  useEffect(()=>{api('/admin/matched/rehearsal').then(setD).catch(e=>setError(e.message));},[]);
  if(!d)return <div data-testid="matched-rehearsal"><ErrorBox error={error}/>{!error&&<p className="ch-muted"><Loader2 size={15} className="spin"/>…</p>}</div>;
  if(d.state!=='ready')return <div data-testid="matched-rehearsal"><p className="mt-say" data-testid="rehearsal-wait">{d.say}</p></div>;
- return <div data-testid="matched-rehearsal"><h2 className="ch-h2">Rehearsal: {d.paper.title||'21 Jan 2026 · Shift 1'}</h2>
+ return <div data-testid="matched-rehearsal"><h2 className="ch-h2">Rehearsal: {d.paper.title||nl('21 Jan 2026 · Shift 1')}</h2>
   <p className="ch-muted" data-testid="rehearsal-summary">{d.rows} haath ke grade, {d.read} sawaal engine ne padhe. Engine ki top jodi haath wali se {d.same} baar mili; haath wali jodi {d.kept} baar ginti mein aayi.</p>
   <p className="ch-muted">{d.note}</p><Grades d={d}/><Items d={d}/></div>;
 }

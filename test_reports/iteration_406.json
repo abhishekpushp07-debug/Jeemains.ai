@@ -1,0 +1,14 @@
+{
+  "summary": "Phase 66 focused retest of the previous run's 3 findings. All 3 are fixed. 1) The /score-650/bloodline stats card shows '0/0' (done/N, N=0 because the preview has no bank yet). There is no '/24' and no '24 mocks' text on the Bloodline page or on the /score-650 hub (the hub shows '0 mocks'). 2) Owner /super-admin/score-200 'Format aur sample' card: all 3 buttons have the ch-btn class (blue rgb(35,80,215), pill radius, 22px padding). Each one downloads its file: NEET_Score650_bank_format.pdf, TEST_NEET_Bloodline_Question_Bank.pdf, TEST_NEET_Bloodline_DNA.xlsx. The API gives 200 to the owner with the right content-type and magic bytes (%PDF / PK) and 401/403 to the student and to a signed-out user (pytest 9/9). 3) The isolated suite g7_hc_iso66.py passes 44/44, including the check that read-with-ai without cost_pages is refused with 409 on NeetLive. read-with-ai was not called on the preview. Regression: /score-200/bloodline redirects to /score-650/bloodline. /high-chance is calm ('jald aa raha hai' cards for the 4 subjects). Owner /super-admin/high-chance shows Physics, Chemistry, Botany and Zoology, and the words JEE, Mathematics and AITS do not appear. No sideways scroll at 340, 390 or 1440 px. Light mode and dark mode (real theme toggle) both look fine. No console errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_phase66_retest.py", "/app/backend/tests/g7_hc_iso66.py", "/app/test_reports/pytest/p66_retest.xml"],
+  "action_items": [],
+  "critical_code_review_comments": ["parts.js Stats still keeps the JeeLive fallback of 24 for paper<=100. This is intended so JeeLive is unchanged. On NeetLive it uses total||0, which is correct."],
+  "updated_files": ["/app/backend/tests/test_phase66_retest.py"],
+  "success_rate": {"backend": "100% (9/9 pytest + 44/44 isolated)", "frontend": "100%"},
+  "seed_data_creation": "None. Used the existing TEST student 9000054055 and the owner login. No preview switches changed, nothing uploaded.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run test_phase66_retest.py with pytest under the default pytest.ini (xdist); do not add -p no:xdist. The theme toggle is data-testid*='theme' and sets html.dark."
+}

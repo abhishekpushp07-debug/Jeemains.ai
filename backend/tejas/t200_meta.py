@@ -5,7 +5,8 @@ import io
 import json
 import re
 
-ID = re.compile(r'^(BL|WF)-\d{2}-\d{2}$')
+from .t200_read import POS as _POS
+ID = re.compile(r'^(BL|WF)-\d{2}-\d{%d}$' % _POS)   # JeeLive BL-01-07; NEET UG BL-01-007 (Phase 66)
 TABS = {'tags': 'Question Tags', 'evidence': 'Search Evidence', 'factors': 'Factor Profiles'}
 TABLES = ('Overview', 'Mock Plan', 'Chapter Weightage', 'Mock Weightage', 'Score Guide')
 

@@ -12,7 +12,7 @@ from .book_cuts import slot
 from .book_replace import replaced_bytes
 
 router=APIRouter(prefix='/api',tags=['Source-first book publishing'])
-HC_LAYOUTS=('jee-main:chapters','jee-main:mocks')  # a High Chance PDF is read like a JEE Main chapter-wise or mock-wise PDF
+HC_KINDS=('chapters','mocks')  # a High Chance PDF is read like a home-exam chapter-wise or mock-wise PDF
 # Old holds written when storage did not give a saved picture back (live 7 Dec: Mock 5 / Mock 7): nothing in the mock to fix.
 STORAGE_NOTE=re.compile(r'^Supabase (file unavailable|abhi file nahi de raha) \((403|408|429|5(?!40)\d\d)\)')   # storage briefly away; a missing picture (404) is not one
 
@@ -40,11 +40,12 @@ async def create(body:UploadInput,bg:BackgroundTasks,u=Depends(owner)):
         # High Chance's own PDF: the same machine reads and cuts it; its tests stay private to High Chance (never in any student list).
         from .high_chance import SUBJECTS as HC_SUBJECTS
         if hc not in HC_SUBJECTS:raise HTTPException(422,'High Chance ka subject chuniye.')
-        if body.section_id not in HC_LAYOUTS:raise HTTPException(422,'High Chance mein Chapter-wise ya Mock-wise PDF chuniye.')
+        from .exam_profile import slug as exam_slug
+        if body.section_id not in tuple(f'{exam_slug()}:{k}' for k in HC_KINDS):raise HTTPException(422,'High Chance mein Chapter-wise ya Mock-wise PDF chuniye.')
         if body.replace_ids or body.replace_all or body.year or body.paper or body.release_at or body.competitive or body.closes_at:
             raise HTTPException(422,'High Chance ki PDF sirf padhi aur kaati jaati hai. Time, badalna ya paper yahan nahi chunte.')
-        subject=hc if body.section_id=='jee-main:chapters' else ''
-        if body.hc_whole and body.section_id!='jee-main:mocks':raise HTTPException(422,'Poori PDF ek hi tarah se jaati hai.')
+        subject=hc if body.section_id==f'{exam_slug()}:chapters' else ''
+        if body.hc_whole and body.section_id!=f'{exam_slug()}:mocks':raise HTTPException(422,'Poori PDF ek hi tarah se jaati hai.')
     elif body.hc_whole:raise HTTPException(422,'Poori PDF sirf High Chance mein.')
     if body.hc_reader=='machine' and not body.hc_whole:raise HTTPException(422,'"Machine se kaato" sirf High Chance ki poori PDF ke liye hai.')
     # "Machine se kaato" has its own place, so the same PDF sent the other way is its own upload

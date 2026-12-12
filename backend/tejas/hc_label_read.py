@@ -271,6 +271,15 @@ def understand(pages, subject):
                     else 'Key aur solution ka jawab alag' if printed and printed != q['answer']
                     else 'Options poore nahi' if q['type'] == 'mcq' and len(q['options']) < 2 else '')
     lost = [_lost(label, k) for label, k in table.items() if label not in seen]
+    # another subject's label printed inside this PDF (ZOO-001 in a Botany book): held with its reason, never dropped quietly (Phase 66)
+    other = {}
+    for n, lines in enumerate(pages, 1):
+        if kinds[n - 1] == 'question':
+            for l in _body(lines):
+                m = LABEL.match(l['text'].strip())
+                if m and prefix and m.group(1) != prefix and l['text'].strip() not in other:
+                    other[l['text'].strip()] = n
+    lost += [{**_lost(label, {'at': n}), 'why': label_reason(label.split('-')[0], subject) or 'Is PDF ke label se alag label'} for label, n in other.items()]
     where = {k: _ranges([n for n, x in enumerate(kinds, 1) if x == k]) for k in ('question', 'key', 'solution', 'index')}
     card = {'label': prefix, 'pages': len(pages), 'where': where, 'questions': len(qs), 'mcq': sum(q['type'] == 'mcq' for q in qs),
             'integer': sum(q['type'] == 'integer' for q in qs), 'keys': sum(bool(q['answer']) for q in qs), 'in_key': len(table), 'missing': len(lost),

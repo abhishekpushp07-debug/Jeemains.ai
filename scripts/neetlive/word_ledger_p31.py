@@ -162,7 +162,7 @@ def backend_rows():
 BACKEND_KEEP = {}
 # Modules whose messages only the owner / staff read (Studio, Matched desk, Bank, imports, books, Score check, guides upload).
 B_OWNER = ('bank_', 'chapter_book', 'chapter_books', 'matched_ai', 'matched_engine', 'matched_intake', 'matched_pairs', 'matched_publish',
-           'matched_review', 'smart_imports', 'manual_solutions', 'written', 'pyq_import', 'hc_fix', 'high_chance', 't200_engine', 't200_papers',
+           'matched_review', 'smart_imports', 'manual_solutions', 'written', 'pyq_import', 'hc_fix', 'hc_label', 'high_chance', 't200_engine', 't200_papers',
            'exam_cards', 'jee_chapter_parser', 'abhyaas')
 # JeeLive-only data (JEE / BITSAT rank tables and the JEE series constant default): never read on NeetLive.
 B_JEE = {'historical_rank': 'JEE Main / BITSAT historical rank sources (JeeLive rank tools; NeetLive Rank shows NeetRank)',

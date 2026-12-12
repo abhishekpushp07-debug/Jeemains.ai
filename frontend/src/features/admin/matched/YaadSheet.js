@@ -5,8 +5,9 @@ import {Download,Upload,Loader2,Search} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post,downloadFile} from '../../../lib/api';
 import {Ask} from './YaadPadhai';
+import {SERIES_SECTION} from '../../../lib/examProfile';
 
-const SECTIONS=['AITS','PYQ','High Chance','Chapter-wise','Bloodline','Wing Fire','Mocks'];
+const SECTIONS=[SERIES_SECTION,'PYQ','High Chance','Chapter-wise','Bloodline','Wing Fire','Mocks'];
 const tid=s=>s.replace(/[^A-Za-z0-9]+/g,'-');
 const sheet=(unit,section,label)=>downloadFile('/admin/matched/card-sheet.xlsx?'+new URLSearchParams({unit:unit||'',section:section||''}),
  'Cards_'+(label||'sab').replace(/[^A-Za-z0-9]+/g,'_').slice(0,60)+'.xlsx').catch(()=>toast.error('Sheet nahi bani. Dobara dabaiye.'));

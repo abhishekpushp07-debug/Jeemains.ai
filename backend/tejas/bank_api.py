@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import Field, StringConstraints
 from pymongo.errors import DuplicateKeyError
 
+from .exam_profile import nl   # noqa: E402  Matched owner words on NeetLive
 from . import abhyaas as AB
 from . import bank_match as BM
 from . import bank_pick as P
@@ -30,6 +31,9 @@ from .choice import SUBJECTS, choosable, papers, picture_base
 from .db import audit, db, now, sets
 from .question_tags import out as released
 from .request_contracts import Payload
+from .exam_profile import profile as _profile
+
+PAPER = _profile()['paper']
 
 router = APIRouter(prefix='/api/admin/matched', tags=['Matched whole database'])
 SET = r'^[A-Za-z0-9_-]{3,80}$'
@@ -64,13 +68,17 @@ CONTRACTS = {'bank_api.yaad_view': ('owner_only_matched_yaad', 'normal', 'read')
              'bank_api.abhyaas_stop': ('owner_only_matched_abhyaas', 'control', 'flag_audited')}
 
 
+PAY_CONFIRM = not _profile()['matched_auto_ai']   # NeetLive: switching paid reading On asks first when it costs money; JeeLive unchanged
+
+
 class Switch(Payload):
     on: bool
+    confirm: bool = False
 
 
 class Limits(Payload):
-    low: int = Field(ge=1, le=75)
-    high: int = Field(ge=1, le=75)
+    low: int = Field(ge=1, le=PAPER)   # matches a real paper (JeeLive a shift of 75; NeetLive the paper of 180)
+    high: int = Field(ge=1, le=PAPER)
     calls_a_day: int | None = Field(default=None, ge=1, le=5000)
 
 
@@ -111,6 +119,9 @@ MODELS = {'bank_api.yaad_switch': Switch, 'bank_api.yaad_limits': Limits, 'bank_
 @router.get('/yaad')
 async def yaad_view(u=Depends(owner)):
     st = await db.tejas_yaad_settings.find_one({'_id': 'yaad'}) or {}
+    if not st.get('synced_at'):   # never brought in: the first view takes the cards in (as "Taaza karo", no AI), so the cost line is true on load
+        await YS.sync()
+        st = await db.tejas_yaad_settings.find_one({'_id': 'yaad'}) or {}
     states = {x['_id']: x['n'] async for x in YS.cards.aggregate([{'$match': {'gone': {'$ne': True}}}, {'$group': {'_id': '$read.state', 'n': {'$sum': 1}}}])}
     day = await YR.today()
     done = states.get('done', 0)
@@ -146,8 +157,9 @@ async def yaad_cards_build(u=Depends(owner)):
 @router.get('/yaad/cards/list')
 async def yaad_cards_list(section: str = Query('', max_length=40), state: str = Query('', pattern='^(|full|needs_ai)$'),
                           q: str = Query('', max_length=80), page: int = Query(1, ge=1, le=5000),
-                          only: str = Query('', pattern='^(|sample|done|failed|held)$'), u=Depends(owner)):
-    return await YF.listing(section, state, q, page, only)
+                          only: str = Query('', pattern='^(|sample|done|failed|held)$'), subject: str = Query('', max_length=40),
+                          level: str = Query('', pattern='^(|easy|medium|hard|extremely_hard)$'), u=Depends(owner)):
+    return await YF.listing(section, state, q, page, only, subject, level)
 
 
 @router.get('/yaad/cards/{yid}')
@@ -205,8 +217,13 @@ async def padhai_stop(u=Depends(owner)):
 async def yaad_switch(body: Switch, u=Depends(owner)):
     if body.on:
         await YS.sync()
+        c = await YS.cost((await YR.today()).get('taken', 0))
+        est = YP.estimate(c.get('left', 0), await YP.rates(), await YS.a_day())
+        if PAY_CONFIRM and est['cost'] > 0 and not body.confirm:   # it costs money: the owner sees the price and says "Haan, padho" first
+            return {'on': False, 'need_confirm': True, 'estimate': est,
+                    'message': f"~${est['cost']:.2f} (zyada se zyada ${est['cap']:.2f}) lagega. Pakka karke chalaiye."}
     await db.tejas_yaad_settings.update_one({'_id': 'yaad'}, {'$set': {'on': body.on, 'switched_at': now(), 'switched_by': u['id']}}, upsert=True)
-    await audit(u['id'], 'Matched Yaad switch', 'yaad', 'on' if body.on else 'off')
+    await audit(u['id'], 'Matched Yaad switch', 'yaad', ('on (confirmed)' if body.confirm else 'on') if body.on else 'off')
     if body.on:
         BM.kick()
     return {'on': body.on, 'message': 'Padhai chal rahi hai.' if body.on else 'Padhai ruk gayi. Jo padha, woh save hai.'}
@@ -423,10 +440,10 @@ async def publish_core(set_id, actor, red_ok=False, skip_stuck=False, auto=False
     paper = await BV.S.col('papers').find_one({'_id': set_id})
     sid = MPub.shift_id(paper)
     if not sid:
-        raise HTTPException(422, 'Is paper ki date ya shift theek nahi. Matched › Papers mein theek kijiye.')
+        raise HTTPException(422, nl('Is paper ki date ya shift theek nahi. Matched › Papers mein theek kijiye.'))
     other = await MPub.shifts.find_one({'_id': sid}, {'set_id': 1, 'published': 1, 'updated_at': 1, 'items_hash': 1})
     if other and other.get('published') and other.get('set_id') != set_id and not auto:
-        raise HTTPException(409, 'Is shift ka doosra paper pehle se published hai. Pehle use "Wapas lo" kijiye.')
+        raise HTTPException(409, nl('Is shift ka doosra paper pehle se published hai. Pehle use "Wapas lo" kijiye.'))
     reals = {r['_id']: r async for r in BV.S.col('reals').find({'paper': set_id}, MPub.REAL)}
     real_qs = {(s['id'], q.get('id')): q async for s in sets.find({'id': {'$in': list({r.get('set_id') for r in reals.values() if r.get('set_id')})}},
                                                                  {'_id': 0, 'id': 1, 'questions': 1}) for q in s.get('questions') or []}
@@ -452,7 +469,7 @@ async def publish_core(set_id, actor, red_ok=False, skip_stuck=False, auto=False
             items.append({'n': row['number'], **({'subject': row['subject']} if row['subject'] in SUBJECTS else {}), **({'chapter': chapter} if chapter else {}),
                           'jee': jee, 'ours': picked})
     if not items:
-        raise HTTPException(422, 'Is shift ka koi match abhi students ko nahi dikh sakta (source ya AITS result abhi nahi).')
+        raise HTTPException(422, nl('Is shift ka koi match abhi students ko nahi dikh sakta (source ya AITS result abhi nahi).'))
     ih = _items_hash(items)
     if auto and other and other.get('published') and other.get('set_id') == set_id and other.get('items_hash') == ih:
         return {'message': 'Pehle jaisa hi: kuch nahi badla.', 'id': sid, 'unchanged': True}
@@ -473,7 +490,7 @@ async def publish_core(set_id, actor, red_ok=False, skip_stuck=False, auto=False
         await MPub.shifts.update_one({'_id': sid, **({} if auto else {'$or': [{'set_id': set_id}, {'published': {'$ne': True}}]})},
                                      {'$set': doc, '$inc': {'revision': 1}, '$setOnInsert': {'created_at': t}}, upsert=True)
     except DuplicateKeyError:
-        raise HTTPException(409, 'Is shift ka doosra paper abhi publish hua. Page reload kijiye.') from None
+        raise HTTPException(409, nl('Is shift ka doosra paper abhi publish hua. Page reload kijiye.')) from None
     if pid:
         await papers.update_one({'id': pid}, {'$set': {'open': True}})
     await audit(actor, 'Matched shift published (whole database)' + (' automatically' if auto else ''), sid,

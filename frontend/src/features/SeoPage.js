@@ -9,6 +9,7 @@ import {PlayBadge} from '../components/PlayBadge';
 import {Crumbs} from '../components/Crumbs';
 import {Loading} from '../components/Shared';
 import {api} from '../lib/api';
+import {HAS_SHIFTS} from '../lib/examProfile';
 
 const HUB = '/neet-ug/pyq';   // the home exam's public PYQ hub (Phase 31)
 
@@ -18,12 +19,16 @@ function useHubLinks(p) {
   useEffect(() => {
     if (!p || p.path !== HUB) return undefined;
     let live = true;
-    api('/public/pyq').then(d => { if (live) setNames(Object.fromEntries((d.papers || []).map(x => [x.name, HUB + '/' + x.slug]))); }, () => {});
+    if (!HAS_SHIFTS) api('/public/neet-ug/pyq').then(d => { if (live) setNames({_years: (d.pages || []).filter(x => x.kind === 'year').map(x => x.path)}); }, () => {});   // Phase 87
+    else api('/public/pyq').then(d => { if (live) setNames(Object.fromEntries((d.papers || []).map(x => [x.name, HUB + '/' + x.slug]))); }, () => {});
     return () => { live = false; };
   }, [p]);
   if (!p || !names) return p;
+  if (names._years) return names._years.length ? {...p, sections: [...(p.sections || []), yearSection(names._years)]} : p;
   return {...p, sections: (p.sections || []).map(s => ({...s, items: s.items && s.items.map(it => (names[it.text] && !it.href ? {...it, href: names[it.text]} : it))}))};
 }
+
+export const yearSection = paths => ({h2: 'Papers with free question pages', items: paths.map(to => ({text: `NEET UG ${to.split('/').pop()} paper: questions and answer key`, href: to}))});
 
 const id = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 

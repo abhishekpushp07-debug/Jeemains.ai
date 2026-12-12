@@ -27,6 +27,7 @@ from .request_contracts import Payload
 router = APIRouter(prefix='/api', tags=['High chance'])
 settings = db.tejas_hc_settings
 items = db.tejas_hc_items
+undo_sheets = db.tejas_hc_sheet_undo   # the last applied tags sheet of each subject, for "Undo"
 from .exam_profile import profile as _profile, mcq_only
 EXAM, EXAM_KEY = _profile()['slug'], _profile()['key']   # the home exam (JeeLive: jee-main)
 PER_SUBJECT = _profile()['hc_per_subject']   # NEET UG: 45 a subject; JeeLive: no per-subject cap
@@ -55,7 +56,8 @@ CONTRACTS = {'high_chance.bank': (_APP, 'normal', 'read'), 'high_chance.subject_
              'high_chance.owner_page': (_OWN, 'normal', 'read'), 'high_chance.owner_settings': (_OWN, 'control', 'revision_checked_update_audited'),
              'high_chance.add_upload': (_OWN, 'control', 'revision_checked_update_audited'), 'high_chance.order': (_OWN, 'control', 'revision_checked_update_audited'),
              'high_chance.add_test': (_OWN, 'control', 'revision_checked_update_audited'),
-             'high_chance.remove': (_OWN, 'control', 'revision_checked_update_audited'), 'high_chance.tags_sheet': (_OWN, 'control', 'revision_checked_all_or_nothing')}
+             'high_chance.remove': (_OWN, 'control', 'revision_checked_update_audited'), 'high_chance.tags_sheet': (_OWN, 'control', 'revision_checked_all_or_nothing'),
+             'high_chance.undo_tags': (_OWN, 'control', 'revision_checked_update_audited')}
 
 
 class PaperAsk(Payload):
@@ -101,7 +103,10 @@ class ItemRemove(Payload):
     expected_revision: int = Field(ge=0, le=10**9)
 
 
-MODELS = {'high_chance.make_paper': PaperAsk, 'high_chance.owner_settings': SettingsSave, 'high_chance.add_upload': AddUpload, 'high_chance.add_test': AddTest,
+class UndoAsk(Payload):
+    expected_revision: int = Field(ge=0, le=10**9)
+
+MODELS = {'high_chance.make_paper': PaperAsk, 'high_chance.undo_tags': UndoAsk, 'high_chance.owner_settings': SettingsSave, 'high_chance.add_upload': AddUpload, 'high_chance.add_test': AddTest,
           'high_chance.order': ListOrder, 'high_chance.remove': ItemRemove}
 
 _cache, _views = {}, {}
@@ -490,6 +495,7 @@ async def page():
             'units': {s: units(s) for s in SUBJECTS},
             'updated_at': cfg.get('updated_at'), 'updated_by': cfg.get('updated_by_name') or '', 'levels_on': bool(lv.get('high_chance')),
             'max_questions': TOP, 'minutes_per_question': await rates(), 'stats': await stats(),
+            'tags_undo': {d['_id']: {'rows': len(d['rows']), 'file': d.get('file', ''), 'at': d['at']} async for d in undo_sheets.find({}, {'rows.id': 1, 'file': 1, 'at': 1})},
             'subjects': [{'name': s, 'short': SHORT[s], 'open': st['open'][s], 'count': st['count'][s], 'uploads': await uploads_of(s), 'books': await machine_books_of(s), 'tests': await machine_tests_of(s), 'items': await owner_items(s), 'removed_pdfs': await removed_of(s)}
                          for s in SUBJECTS]}
 
@@ -705,11 +711,30 @@ async def tags_sheet(exam: str, subject: str, revision: int = Query(..., ge=0, l
         return {'dry_run': True, 'rows': len(rows), 'changed': changed, 'levels': levels, 'warning': notes['warning'], 'left_out': {'gone': notes['gone'], 'empty': notes['empty']},
                 'message': f'Dry run theek: {len(rows)} rows sahi hain, {changed} sawaal badlenge. Abhi kuch nahi badla; lagane ke liye "Lagao" dabaiye.' + said(notes)}
     await claim(revision, u)
+    before = [{'id': hc, **{k: have[hc].get(k) for k in ('chapter', 'tag', 'score')}} for hc, *_ in rows]   # for "Undo" (the last sheet of the subject)
+    await undo_sheets.replace_one({'_id': subject}, {'_id': subject, 'rows': before, 'file': (file.filename or '')[:120], 'at': now(), 'by': u['id']}, upsert=True)
     await items.bulk_write([UpdateOne({'_id': hc}, {'$set': {'chapter': chapter, 'tag': tag, 'score': score, 'level': R.level(score)}}) for hc, chapter, tag, score in rows],
                            ordered=False)
     await remember(subject, active, u)
     await audit(u['id'], 'High chance tags sheet', f'high-chance:{subject}', f'{len(rows)} rows ({file.filename})'[:300])
     return {'message': f'{len(rows)} sawaal ke chapter, tag aur score lag gaye.' + said(notes), **(await page())}
+
+
+
+
+@router.post('/admin/high-chance/{exam}/{subject}/tags/undo')
+async def undo_tags(exam: str, subject: str, body: UndoAsk, u=Depends(owner)):
+    """Undo the subject's last applied tags sheet: each of its questions gets back the chapter, tag and score it had before (once)."""
+    _exam(exam); _subject(subject)
+    last = await undo_sheets.find_one({'_id': subject})
+    if not last:
+        raise HTTPException(409, 'Is subject ki koi lagi hui sheet wapas lene ko nahi hai.')
+    await claim(body.expected_revision, u)
+    await items.bulk_write([UpdateOne({'_id': r['id']}, {'$set': {'chapter': r.get('chapter'), 'tag': r.get('tag'), 'score': r.get('score'), 'level': R.level(r.get('score'))}})
+                            for r in last['rows']], ordered=False)
+    await undo_sheets.delete_one({'_id': subject, 'at': last['at']})
+    await audit(u['id'], 'High chance tags sheet undone', f'high-chance:{subject}', f"{len(last['rows'])} rows ({last.get('file', '')})"[:300])
+    return {'message': f"Pichhli sheet wapas: {len(last['rows'])} sawaal pehle jaise.", **(await page())}
 
 
 async def level_row(cfg):

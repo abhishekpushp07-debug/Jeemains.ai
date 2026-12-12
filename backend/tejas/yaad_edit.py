@@ -18,7 +18,7 @@ def _t(v, n):
 
 async def chapters(subject):
     """{chapter family: [topics]} of the subject from Matched's chapter list (empty where the list is not there)."""
-    lines, fams = await A._topics(subject)
+    lines, fams = await YF.topics(subject)
     out = {f: [] for f in fams}
     for line in lines:
         fam, topic = (line.split(' | ') + ['', ''])[:2]

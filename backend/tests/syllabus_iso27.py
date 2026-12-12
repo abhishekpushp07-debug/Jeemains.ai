@@ -85,7 +85,7 @@ def unit():
     OUT['pack'] = {k: p[k] for k in ('id', 'version', 'sha256')}
     check('X pack version recorded (neet-ug v1 + sha256)', p['id'] == 'neet-ug' and p['version'] == 1 and len(p['sha256']) == 16, OUT['pack'])
     pk = json.loads((Path(__file__).resolve().parents[1] / 'tejas/exam_packs/neet-ug.json').read_text())
-    check('pack shifts = ["Single shift"] stays in the pack (owner data); students never get it (walk)', pk['shifts'] == ['Single shift'], pk['shifts'])
+    check('pack shifts = ["Single paper"] (root, Phase 75b: NEET has no shifts) stays in the pack (owner data); students never get it (walk)', pk['shifts'] == ['Single paper'], pk['shifts'])
 
 
 async def main():

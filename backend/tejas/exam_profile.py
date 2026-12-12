@@ -1,6 +1,7 @@
 """MACHINE: the home exam's subject profile — subjects in order, short names, chapter-test minutes a question, paper size, the
 Score-N name and its maximum. JeeLive's JEE Main profile is the default; a site sets its own under "profile" in assets/exams/site.json (LOCAL).
 SUBJECTS / SHORT / MINUTES are live views: they read the profile at use, so a module keeps `for s in SUBJECTS` unchanged."""
+import re
 from collections.abc import Mapping, Sequence
 
 from .exam_site import SITE
@@ -8,7 +9,9 @@ from .exam_site import SITE
 JEE = {'slug': 'jee-main', 'key': 'JEE Main', 'subjects': ['Physics', 'Chemistry', 'Mathematics'],
        'short': {'Physics': 'Physics', 'Chemistry': 'Chemistry', 'Mathematics': 'Maths'}, 'code': {'Physics': 'phy', 'Chemistry': 'chem', 'Mathematics': 'maths'},
        'minutes': {'Physics': 2.4, 'Chemistry': 1.6, 'Mathematics': 3.2}, 'paper': 75, 'per_subject': 25, 'numerical': True, 'score_figures': 8,
-       'score_name': 'Score 200', 'score_target': 200, 'score_max': 300, 'hc_per_subject': None}
+       'score_name': 'Score 200', 'score_target': 200, 'score_max': 300, 'hc_per_subject': None,
+       'other_packs': True, 'series_section': 'AITS', 'matched_auto_ai': True,
+       'matched_students': 'auto', 'witcircle': False}   # Students tak: JeeLive's card starts 'auto'; NeetLive 'off' = nothing of Matched reaches students   # Matched: other exams' packs carried as side databases; the series' section name
 
 
 def profile():
@@ -99,3 +102,27 @@ def key_reason(answer):
 
 def short(subject):
     return profile()['short'].get(subject, subject)
+
+
+_NL = [(r'January din', 'NEET paper din'), (r'\b2027 Jan Attempt\b', None), (r'\bJan Attempt\b', None), (r'\bJanuary\b', 'NEET paper'), (r'\bJEE Main\b', None), (r'\bJEE\b', 'NEET'),
+       (r'MCQ\s*/\s*numerical', 'MCQ'), (r'\bShifts\b', 'Papers'), (r'\bShift\b', 'Paper'), (r'\bshifts\b', 'papers'), (r'\bshift\b', 'paper'), (r'\bAITS\b', 'Series')]
+
+
+def nl(text):
+    """Matched's owner words: on a site without shifts (NeetLive) JeeLive's exam facts read as the home exam's (one paper, the All India
+    series); on JeeLive the text as written."""
+    if SITE['shifts'] is not False or not isinstance(text, str):   # JeeLive (shifts): as written
+        return text
+    key = profile()['key']
+    for a, b in _NL:
+        text = re.sub(a, b if b is not None else (f'{key} 2027' if '2027' in a else f'{key} paper' if 'Attempt' in a else key), text)
+    return text
+
+
+def id_cols(head='AITS ID'):
+    """Export headers for a card id: the stored id stays its own column; where the site renames it, a display column beside it."""
+    return [head] if nl(head) == head else ['ID', nl(head)]
+
+
+def id_cells(v):
+    return [v] if nl('AITS') == 'AITS' else [v, nl(v)]

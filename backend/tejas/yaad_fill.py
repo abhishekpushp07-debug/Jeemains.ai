@@ -8,16 +8,30 @@ from pymongo import UpdateOne
 
 from . import card_fields as CF
 from . import exam_pack as EP
+from . import matched_ai as A
 from . import matched_cards as MC
 from . import matched_grade as G
 from . import matched_rubric as R
 from . import matched_store as S
 from . import yaad_cards as Y
 from .db import db, now
+from .exam_pack import home
 
-PACK = 'jee-main'
+PACK = home()   # the home exam's pack (JeeLive: jee-main)
 cards = db.tejas_yaad_cards
 SCORE200 = ('Bloodline', 'Wing Fire')
+
+
+async def topics(subject):
+    """Matched's chapter list of the subject (A._topics); while the Engine Pack has none, the home pack's own chapters and topics when it
+    carries them (NeetLive: the 82 NCERT chapters). (lines 'family | topic | subtopic', families)."""
+    lines, fams = await A._topics(subject)
+    if not fams:
+        for f in EP.load(PACK).chapters.get('families') or []:
+            if f.get('subject') == subject:
+                fams.append(f['family'])
+                lines += [f"{f['family']} | {t} | " for t in f.get('topics') or []]
+    return lines, fams
 
 
 def _ai(read, src, order):
@@ -172,7 +186,7 @@ _ROW = {'subject': 1, 'type': 1, 'sections': 1, 'text': 1, 'card.state': 1, 'car
         'ai_read.state': 1, 'review.ok': 1}
 
 
-async def listing(section='', state='', q='', page=1, only=''):
+async def listing(section='', state='', q='', page=1, only='', subject='', level=''):
     """Pocket 3: one page of cards for the owner (section, full / still to fill, words or a Yaad id), in the reading order. Pocket 4: only
     the last sample, or the cards the AI has read, or put aside."""
     f = {'gone': {'$ne': True}}
@@ -180,6 +194,10 @@ async def listing(section='', state='', q='', page=1, only=''):
         f['sections'] = section
     if state:
         f['card.state'] = state
+    if subject in Y.SUBJECTS:
+        f['subject'] = subject
+    if level:
+        f['card.level.value'] = level
     if only == 'sample':
         last = await db.tejas_yaad_runs.find_one({'kind': 'sample'}, {'ids': 1}, sort=[('started_at', -1)]) or {}
         f['_id'] = {'$in': last.get('ids') or []}

@@ -35,6 +35,8 @@ function TagsSheet({d,subject,onPage}){
   try{const r=await api(`/admin/high-chance/${HOME_EXAM}/${subject}/tags?revision=${d.revision}${apply?'':'&dry=true'}`,{method:'POST',body:form});
    if(apply){toast.success(r.message);setDry(null);onPage(r);}else setDry({file:f,r});}
   catch(e){toast.error(e.message,{duration:15000});setDry(null);}finally{setBusy(false);if(ref.current)ref.current.value='';}}
+ async function undo(){setBusy(true);try{const r=await post(`/admin/high-chance/${HOME_EXAM}/${subject}/tags/undo`,{expected_revision:d.revision});toast.success(r.message);onPage(r);}
+  catch(e){toast.error(e.message);}finally{setBusy(false);}}
  return <div data-testid="hc-admin-tags"><div className="hc-admin-files"><label>Tags sheet (.xlsx): id (ya number), chapter, tag, score 0–100<input ref={ref} type="file" accept=".xlsx" disabled={busy} onChange={e=>send(e.target.files?.[0],false)} data-testid="hc-admin-tags-file"/></label>
   <HcSheetDownload subject={subject}/>
   {busy?<Loader2 size={16} className="spin"/>:<FileSpreadsheet size={16} aria-hidden="true"/>}<small className="ch-muted">Pehle dry run: kya badlega, dikhta hai. Saari rows sahi hon tabhi lagti hai; jo sawaal sheet mein nahi, uska pehle jaisa rehta hai.</small></div>
@@ -42,6 +44,8 @@ function TagsSheet({d,subject,onPage}){
    {dry.r.warning&&<p className="ch-error" role="alert" data-testid="hc-admin-tags-dry-warning">{dry.r.warning}</p>}
    <small data-testid="hc-admin-tags-dry-levels">{Object.entries(dry.r.levels).filter(([,n])=>n).map(([k,n])=>`${LV[k]} ${n}`).join(' · ')}</small>
    <span className="hc-admin-actions"><button type="button" disabled={busy} onClick={()=>send(dry.file,true)} data-testid="hc-admin-tags-apply">Lagao</button><button type="button" disabled={busy} onClick={()=>setDry(null)} data-testid="hc-admin-tags-cancel">Chhodo</button></span></div>}
+  {d.tags_undo?.[subject]&&!dry&&<span className="hc-admin-actions" data-testid="hc-admin-tags-undo-row"><small className="ch-muted">Pichhli sheet: {d.tags_undo[subject].file} · {d.tags_undo[subject].rows} sawaal</small>
+   <button type="button" disabled={busy} onClick={undo} data-testid="hc-admin-tags-undo">Undo</button></span>}
  </div>;
 }
 
@@ -67,7 +71,7 @@ export function SubjectPanel({d,s,onPage,reload}){
  return <section className="ch-card" data-testid={'hc-admin-subject-'+s.name.toLowerCase()}>
   <h2 className="ch-h2">{s.short} · {active.length} sawaal list mein</h2>
   <div className="ch-sh-head"><h3 className="ch-h2">Poori PDF upload</h3><button type="button" className="ch-btn ghost" onClick={reload} data-testid="hc-admin-refresh"><RefreshCw size={15}/>Refresh</button></div>
-  <HcUpload subject={s.name} short={s.short} onDone={reload}/>
+  <HcUpload subject={s.name} short={s.short} onDone={reload} ai={d.ai_pages}/>
   <HcBooks books={s.books||[]} reload={reload} d={d} onPage={onPage}/>
   <h3 className="ch-h2">Bane hue tests</h3>
   <MachineTests d={d} subject={s.name} short={s.short} tests={s.tests||[]} onPage={onPage}/>

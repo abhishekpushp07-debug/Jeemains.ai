@@ -1,5 +1,6 @@
 // Matched › Poora database: every counted shift with "Pakki jaanch" (five marks), and one shift's questions with their nearest
 // database matches (rung, score, source, the AI's reason). "Hatao / Wapas lo" on a match; "Publish" when all five are green.
+import {nl} from '../../../lib/examProfile';
 import React,{useCallback,useEffect,useState} from 'react';
 import {Check,X,Loader2,ArrowLeft} from 'lucide-react';
 import {toast} from 'sonner';
@@ -32,7 +33,7 @@ function Shift({id,back}){
  if(error&&!v)return <ErrorBox error={error} retry={load}/>;
  if(!v)return <p className="ch-muted"><Loader2 size={15} className="spin"/>Load ho raha hai…</p>;
  return <section data-testid="bank-shift">
-  <button type="button" className="mt-back" onClick={back} data-testid="bank-back"><ArrowLeft size={14}/>Saari shifts</button>
+  <button type="button" className="mt-back" onClick={back} data-testid="bank-back"><ArrowLeft size={14}/>{nl("Saari shifts")}</button>
   <h2 className="ch-h2">{v.title} · {v.matched} match</h2>
   <Marks checks={v.checks}/>
   {v.red&&<p className="mt-note bank-red" data-testid="bank-red">Laal: {v.filled.F} match sirf Same chapter ke. Publish ke liye aapki haan chahiye.</p>}
@@ -51,7 +52,7 @@ function Auto({on,reload}){
  const flip=async()=>{try{const r=await put('/admin/matched/bank/auto',{on:!on});toast.success(r.message);reload();}catch(e){toast.error(e.message);}};
  return <div className="ch-card mt-row" data-testid="bank-auto"><b>Naya Matched students ko:</b> <span data-testid="bank-auto-state">{on?'On':'Off'}</span>
   <button type="button" className="ch-btn" onClick={flip} data-testid="bank-auto-switch">{on?'Off karo':'On karo'}</button>
-  <span className="ch-muted" style={{flexBasis:'100%'}}>{on?'Jo shift paanchon jaanch paas karti hai, woh apne aap students tak jaati hai. Jaanch fail ho to pehle wala hi dikhta hai.':'Off: kuch bhi naya apne aap students tak nahi jaata. Aap har shift khud Publish kar sakte hain.'}</span></div>;
+  <span className="ch-muted" style={{flexBasis:'100%'}}>{on?nl('Jo shift paanchon jaanch paas karti hai, woh apne aap students tak jaati hai. Jaanch fail ho to pehle wala hi dikhta hai.'):nl('Off: kuch bhi naya apne aap students tak nahi jaata. Aap har shift khud Publish kar sakte hain.')}</span></div>;
 }
 
 export default function MatchedBank(){

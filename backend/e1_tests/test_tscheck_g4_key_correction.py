@@ -21,7 +21,10 @@ def test_bonus_all_regrades(owner, student):
             if gv: break
             time.sleep(1)
         assert gv and "Answer key update" in gv[0]["note"], str(res.get("grade_versions"))[:400]
-        assert _score(res)==7 and res["score_version"]=="original"  # original kept
+        # Phase 46 T1 (DECISIONS.md): the latest key version is the default score; "Original score" stays one tap away.
+        assert _score(res)==12 and res["score_version"]==gv[0]["id"], str(res)[:300]
+        org=student.get(f"/api/attempts/{aid}/results",params={"score_version":"original"}).json()["data"]
+        assert _score(org)==7, str(org)[:300]  # original kept
         up=student.get(f"/api/attempts/{aid}/results",params={"score_version":gv[0]["id"]}).json()["data"]
         assert _score(up)==12 and "Answer key update" in up["change_note"], str(up.get("change_note"))
         g=owner.get(f"/api/admin/key-corrections/{W}").json()["data"]

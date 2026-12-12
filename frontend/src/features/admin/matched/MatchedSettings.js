@@ -1,4 +1,5 @@
 // Matched › Settings: the bar and the aim per mock (and its floor), the AI switches and its own daily allowance.
+import {nl,PROFILE} from '../../../lib/examProfile';
 import React,{useState} from 'react';
 import {Loader2,Play,Save} from 'lucide-react';
 import {toast} from 'sonner';
@@ -20,7 +21,7 @@ function Ai({ai,refresh}){
  const run=async()=>{try{await post('/admin/matched/ai/run');toast.success('AI chal raha hai');refresh();}catch(e){toast.error(e.message);}};
  const st=ai.real_stages||{};
  return <section className="ch-card" data-testid="matched-ai-status"><h2 className="ch-h2">AI</h2>
-  <p className="ch-muted">Model {ai.model} · aaj {ai.used_today} calls · {ai.running?'chal raha':'ruka'} · AITS line mein {ai.aits_waiting} · nahi padh saka {ai.aits_failed}</p>
+  <p className="ch-muted">Model {ai.model} · aaj {ai.used_today} calls · {ai.running?'chal raha':'ruka'} · {nl('AITS line mein')} {ai.aits_waiting} · nahi padh saka {ai.aits_failed}</p>
   <p className="ch-muted">Real sawaal: line {st.queued||0} · padhe {st.read||0} · shortlist {st.shortlisted||0} · poore {st.done||0} · ruke {st.failed||0}</p>
   {ai.note&&<p className="mt-say">{ai.note}</p>}
   <button type="button" className="ch-btn ghost" onClick={run} data-testid="matched-ai-run"><Play size={15}/>AI chalao</button></section>;
@@ -42,7 +43,7 @@ export default function MatchedSettings({s,refresh}){
    <p className="ch-muted">Bar: kam se kam kitna % ho to jodi gini jaaye. Kisi mock mein bar par aim se kam jodiyan hon to sirf us mock ka bar 10-10 karke neeche aata hai, 20 se neeche kabhi nahi. Kisi jodi ka % nahi badalta.</p>
    <div className="ch-admin-grid">
     <Num label="Bar (%)" value={f.bar} onChange={v=>set('bar',v)} testId="matched-set-bar" hint="20 se 100, shuru mein 60"/>
-    <Num label="Aim (har mock)" value={f.aim} onChange={v=>set('aim',v)} testId="matched-set-aim" hint="1 se 75"/>
+    <Num label="Aim (har mock)" value={f.aim} onChange={v=>set('aim',v)} testId="matched-set-aim" hint={PROFILE.paper===75?"1 se 75":`1 se ${PROFILE.paper}`}/>
     <Num label="Kam se kam" value={f.floor} onChange={v=>set('floor',v)} testId="matched-set-floor" hint="Isse kam = laal"/>
     <Num label="AI calls roz (Matched ki apni seema)" value={f.ai_daily} onChange={v=>set('ai_daily',v)} testId="matched-set-ai-daily" hint="Students ki AI se alag"/>
    </div>

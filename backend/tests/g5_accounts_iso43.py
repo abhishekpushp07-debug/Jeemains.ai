@@ -20,6 +20,11 @@ DB, DEL, PIN = H.TDB, '/api/me/account/delete', '4826'
 BUILD = Path('/app/frontend/build')
 JEE = re.compile(r'\b(JEE|BITSAT|COMEDK|JoSAA|IIT[- ]?JEE)\b')
 LOGS = []
+PIN_AT = re.compile(rf'(?<![\w.\-]){PIN}(?![\w.\-])')  # the PIN as a value, never 4 digits inside an id, time or number
+
+
+def leaks(text):
+    return bool(PIN_AT.search(str(text)))
 
 
 class Grab(logging.Handler):
@@ -67,7 +72,7 @@ async def accounts():
           r1.status_code == 422 and r2.status_code == 422 and r4.status_code == 409 and r3.status_code == 200, (r1.status_code, r2.status_code, r3.status_code, r4.text[:120]))
     sc = [x.lower() for x in cookies(r3) if 'token=' in x]
     check('JRN-326 session cookies: HttpOnly, Secure, SameSite on both tokens', len(sc) >= 2 and all('httponly' in x and 'secure' in x and 'samesite' in x for x in sc), sc)
-    check('JRN-326 the sign-up answer never carries the PIN or its hash', 'pin_hash' not in r3.text and '$2b$' not in r3.text and PIN not in r3.text.replace(ph, ''))
+    check('JRN-326 the sign-up answer never carries the PIN or its hash', 'pin_hash' not in r3.text and '$2b$' not in r3.text and not leaks(r3.text.replace(ph, '')))
     sid = me(r3)['id']
     r = await c.get('/api/auth/session'); check('JRN-326 the session survives a reload (same cookie, next request)', me(r).get('id') == sid, r.text[:160])
     c2, r = await signin(ph); check('JRN-326 a second device signs in to the same student id', r.status_code == 200 and me(r).get('id') == sid, r.text[:160])
@@ -117,10 +122,11 @@ async def board_and_delete(ph, sid, dev):
     names = await AA.names_for([sid, oid])
     check('JRN-328 his name leaves the board at once', 'TEST Kavya' not in str(names), names)
     ask = await DB.tejas_account_deletions.find_one({'_id': sid})
-    check('REQ-353 the record: dates, state and the chosen reason; never the number or PIN', ask and ask.get('reason') == 'privacy' and ph not in str(ask) and PIN not in str(ask), ask)
+    check('REQ-353 the record: dates, state and the chosen reason; never the number or PIN', ask and ask.get('reason') == 'privacy' and ph not in str(ask) and not leaks(ask), ask)
     aud = await DB.tejas_audits.find({'resource': sid}).to_list(20)
-    check('REQ-353 an audit row for the delete; no PIN anywhere in it', any('delete' in str(a) for a in aud) and not any(PIN in str(a) or '$2b$' in str(a) for a in aud), [a.get('action') for a in aud])
-    check('REQ-353 no PIN in the server logs of the delete', not any(PIN in x for x in LOGS), [x[:80] for x in LOGS if PIN in x][:3])
+    check('REQ-353 an audit row for the delete; no PIN anywhere in it', any('delete' in str(a) for a in aud) and not any(leaks(a) or '$2b$' in str(a) for a in aud), [a.get('action') for a in aud])
+    check('REQ-353 no PIN in the server logs of the delete', not any(leaks(x) for x in LOGS), [x[:80] for x in LOGS if leaks(x)][:3])
+    print(f'NOTE log lines with 4826 only inside an id/time/number (old check failed on these): {sum(PIN in x and not leaks(x) for x in LOGS)} of {len(LOGS)}', flush=True)
     n = 0
     for _ in range(12):
         r = await client().post('/api/auth/phone', json={'phone': ph, 'pin': PIN}); n += 1

@@ -1,0 +1,27 @@
+{
+  "iteration": 14,
+  "phase": "84",
+  "passed": 10,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "test_error", "severity": "low", "item": "Old Phase 83 check g9-owner-witcircle-card is saved against http://localhost:3000. That address has no /api proxy, so the login returns 404 and the check cannot run. The new check g9-owner-relay-switches-off covers the same owner card on the preview URL. Re-save the old check with the preview URL if it is still wanted."},
+    {"type": "note", "severity": "low", "item": "The 'routes >=505/550' count was not checked: /api/openapi.json returns 401."},
+    {"type": "note", "severity": "low", "item": "When several runs hit the preview at once, the ingress answered 429 and showed a Cloudflare challenge. The first walk got 'screens 25 BAD 2' and g8-earlier-gates-hold failed. Both passed when run alone. This is the environment, not the app."}
+  ],
+  "retest_needed": true,
+  "checks": [
+    {"criterion": "JRN-399 docs", "name": "doc-grep WITCIRCLE_INBOUND_V1/HANDOVER", "lane": "backend", "status": "passed", "evidence": "Inbound doc: rank/meta, rank/predict, dream, mission, rapid-fire under /inbound/v1/neet-ug; HMAC headers, signed text, POST body hash; 3 s timeout; breaker; calm text. Handover: 45, +4, 720, IST, word rules (section 4), 'What the website grades' (section 5), checklist."},
+    {"criterion": "JRN-400 preview off state", "name": "g9-preview-rank-rapid-off", "lane": "browser", "status": "passed", "evidence": "TEST 9000054055 at 390 and 1440: no a[href=/rank], no 'Rapid Fire' text; /rank shows 'NEET rank & college predictor', the calm text and Try again; /rapid-fire shows the calm text; /api/auth/me 200 afterwards."},
+    {"criterion": "JRN-400/405 off API", "name": "test_tscheck_g9_inbound_off.py", "lane": "backend", "status": "passed", "evidence": "4 passed. GET /api/witcircle/status data={rank:false,rapid_fire:false}. dream, mission, rapid-fire, rank/meta and predict: 503 with the calm text. auth/me 200. Owner PUT relays rank/rapid_fire On: 409. Student PUT: 403."},
+    {"criterion": "JRN-401/403/404 isolated", "name": "witcircle_check.sh", "lane": "backend", "status": "passed", "evidence": "outbound TOTAL 42 PASS 42 FAIL 0; inbound TOTAL 31 PASS 31 FAIL 0"},
+    {"criterion": "JRN-401/403/404 independent stand-in", "name": "iso_tscheck_g9_inbound.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 10 PASS 10. Requests checked by my own HMAC verifier, path /api/inbound/v1/neet-ug/... The leaky predict reply's phone, other student's name, leaderboard, IIT/JoSAA/JEE row and phone-text row are all stripped; AIIMS row kept. Dream 612/720 with phone dropped. Query carries only student=p_<hex>, no cookie or auth. Hang gives calm 503 in 3.00 s; 500 and garbage give calm 503. Breaker open answers in 0.0 ms with no call. Bad signature (stand-in 401) gives 503, not 401."},
+    {"criterion": "JRN-402/407 walk words", "name": "p84_witcircle_walk.py", "lane": "browser", "status": "flaky", "evidence": "Run alone: 'P84 WITCIRCLE WALK screens 36 BAD 0'. The first run, alongside other runs, hit 429s and got 25 screens BAD 2."},
+    {"criterion": "JRN-405/406 owner controls", "name": "g9-owner-relay-switches-off", "lane": "browser", "status": "passed", "evidence": "'Server: not set'; Rank Off, Rapid Fire Off, both switches disabled; relay errors shown; Breaker 'Band (theek)'"},
+    {"criterion": "JRN-408 regression", "name": "e1_tests (excluding g8_fixture)", "lane": "backend", "status": "passed", "evidence": "56 passed in 20.39s; includes test_tscheck_g9_feed_off.py"},
+    {"criterion": "JRN-408 regression", "name": "owner-matched-tabs-neet", "lane": "browser", "status": "passed", "evidence": "all tabs at 390 and 1440: bad=[] sw=0"},
+    {"criterion": "JRN-408 regression", "name": "student-sees-no-matched", "lane": "browser", "status": "passed", "evidence": "home and /matched show no matched surface"},
+    {"criterion": "JRN-408 regression", "name": "g8-earlier-gates-hold", "lane": "browser", "status": "flaky", "evidence": "Failed twice under ingress 429/Cloudflare challenge (ChunkLoadError). Passed when run alone."},
+    {"criterion": "JRN-408 regression", "name": "g9-owner-witcircle-card", "lane": "browser", "status": "test_error", "evidence": "Saved URL localhost:3000; POST /api/auth/login gave 404 there (no proxy). Not an app fault."}
+  ]
+}

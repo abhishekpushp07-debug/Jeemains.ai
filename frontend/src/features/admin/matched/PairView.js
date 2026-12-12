@@ -1,4 +1,5 @@
 // Matched › Jaanch: one pair side by side, the seven fields with the AI's reason and points, the differences and the %.
+import {nl} from '../../../lib/examProfile';
 import React,{useEffect,useState} from 'react';
 import {Loader2} from 'lucide-react';
 import {api} from '../../../lib/api';
@@ -24,11 +25,11 @@ export default function PairView({card,real,onClose}){
  const [d,setD]=useState(null),[error,setError]=useState('');
  useEffect(()=>{api(`/admin/matched/pair?card=${card}&real=${encodeURIComponent(real)}`).then(setD).catch(e=>setError(e.message));},[card,real]);
  return <Dialog open onOpenChange={x=>!x&&onClose()}><DialogContent className="tejas-dialog admin-dialog mt-panel" data-testid="pair-view">
-  <DialogTitle>{d?`${d.aits_id} ↔ ${d.shift} · Q${d.number}`:'Jodi'}</DialogTitle>
+  <DialogTitle>{d?nl(`${d.aits_id} ↔ ${d.shift} · Q${d.number}`):'Jodi'}</DialogTitle>
   <DialogDescription>{d?`${d.pct!=null?d.pct+'%':'koi % nahi'} · ${BY[d.by]||'—'} · ${STATE[d.status]}${d.counted?' · ginti mein':''}`:'Khul rahi hai…'}</DialogDescription>
   <ErrorBox error={error}/>
   {!d?!error&&<p className="ch-muted"><Loader2 size={15} className="spin"/>…</p>:<div className="mt-panel-body">
-   <div className="mt-sides"><Side title={`Real: ${d.shift} · Q${d.number}`} q={d.real_q} testId="pair-view-real"/><Side title={`AITS: ${d.aits_id}`} q={d.aits_q} testId="pair-view-aits"/></div>
+   <div className="mt-sides"><Side title={nl(`Real: ${d.shift} · Q${d.number}`)} q={d.real_q} testId="pair-view-real"/><Side title={nl(`AITS: ${d.aits_id}`)} q={d.aits_q} testId="pair-view-aits"/></div>
    <h3>7 khaane {d.score!=null&&<span data-testid="pair-view-score">· server ka score {d.score}</span>}</h3><Fields rows={d.fields} testId="pair-view-fields"/>
    {d.transfer&&<p className="ch-muted" data-testid="pair-view-transfer">AITS hal karke seedha real: {d.transfer==='DIRECT'?'haan, seedha':d.transfer==='ONE_STEP'?'ek kadam aur':'nahi'}{d.same_data?' · data bhi wahi':''}</p>}
    {d.differences.length>0&&<><h3>Farq</h3><ul className="mt-fp" data-testid="pair-view-differences">{d.differences.map((x,i)=><li key={i}>{x}</li>)}</ul></>}

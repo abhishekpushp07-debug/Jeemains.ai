@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {HAS_SHIFTS,PROFILE} from './examProfile';
 import {api} from './api';
 
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -7,6 +8,7 @@ export function shiftName(id,short=false){
  const m=/^(\d{4})-(\d{2})-(\d{2})-s(\d)$/.exec(id||'');
  if(!m)return id||'';
  const d=`${+m[3]} ${MONTHS[+m[2]-1]}`;
+ if(!HAS_SHIFTS)return short?d:`${d} ${m[1]} · ${PROFILE.key} paper`;   // NeetLive: one paper, no shift
  return short?`${d} S${m[4]}`:`${d} ${m[1]} · Shift ${m[4]}`;
 }
 

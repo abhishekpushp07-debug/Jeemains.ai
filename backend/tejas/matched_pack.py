@@ -6,6 +6,7 @@ import io
 import posixpath
 import zipfile
 
+from .exam_profile import nl   # noqa: E402  Matched owner words on NeetLive
 from . import matched_rubric as R
 from .matched_grade import norm
 
@@ -86,7 +87,7 @@ def read(raw):
     for r in t['aits_identity_resolved.csv']:
         at = R.parse_id(r['aits_id'])
         if not at or not R.in_scope(*at):
-            problems.append({'file': 'aits_identity_resolved.csv', 'say': f"AITS ID samajh nahi aaya: {r['aits_id'][:40]}"})
+            problems.append({'file': 'aits_identity_resolved.csv', 'say': nl(f"AITS ID samajh nahi aaya: {r['aits_id'][:40]}")})
             continue
         if (r['subject'], r['resolved_family']) not in known:
             problems.append({'file': 'aits_identity_resolved.csv', 'say': f"{r['aits_id']}: family '{r['resolved_family'][:60]}' list mein nahi."})

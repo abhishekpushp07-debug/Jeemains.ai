@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import Field
 
+from .exam_profile import id_cells, id_cols  # noqa: E402
 from . import matched_ai as A
 from . import matched_engine as E
 from . import matched_intake as I
@@ -43,8 +44,8 @@ class IssueChange(Payload):
 
 
 class SettingsChange(Payload):
-    aim: int = Field(ge=1, le=75)
-    floor: int = Field(ge=1, le=75)
+    aim: int = Field(ge=1, le=R.PER_MOCK)
+    floor: int = Field(ge=1, le=R.PER_MOCK)
     gate: Literal['A', 'B', 'C1', 'C2', 'D', 'S', 'T', 'F']
     ai_on: bool
     ai_daily: int = Field(ge=0, le=20000)
@@ -75,7 +76,8 @@ class PairChange(Payload):
     expected_revision: Revision
 
 
-CardKey = Annotated[str, Field(pattern=r'^M\d{2}-Q\d{2}$')]
+KEY_RE = rf'M\d{{2}}-Q\d{{{R.QW}}}'   # a card key (JeeLive M01-Q01; NeetLive M01-Q001)
+CardKey = Annotated[str, Field(pattern=f'^{KEY_RE}$')]
 RealId = Annotated[str, Field(min_length=8, max_length=120)]
 
 
@@ -91,7 +93,7 @@ class PassAbove(Payload):
     hi: int = Field(default=100, ge=20, le=100)
     mock: int | None = Field(default=None, ge=1, le=50)
     paper: str = Field(default='', max_length=100)
-    subject: Literal['', 'Physics', 'Chemistry', 'Mathematics'] = ''
+    subject: Literal[('', *R.SUBJECTS)] = ''
 
 
 class Hand(Payload):
@@ -132,7 +134,7 @@ async def guard(coro):
 
 
 def _key(key):
-    if not re.fullmatch(r'M\d{2}-Q\d{2}', key):
+    if not re.fullmatch(KEY_RE, key):
         raise HTTPException(404, 'Card nahi mila.')
     return key
 
@@ -191,7 +193,7 @@ async def join_now(u=Depends(owner)):
     return out
 
 
-EXPORT = ('AITS ID', 'Mock', 'Q', 'Subject', 'Chapter', 'Topic', 'Subtopic', 'Difficulty /100', 'Level', 'Excel mein likha (A)', 'B Level /100', 'B ka level',
+EXPORT = (*id_cols(), 'Mock', 'Q', 'Subject', 'Chapter', 'Topic', 'Subtopic', 'Difficulty /100', 'Level', 'Excel mein likha (A)', 'B Level /100', 'B ka level',
           'Excel mein likha (B)', 'A-B level ka farq', 'Website')
 
 
@@ -228,7 +230,7 @@ def _cell(v):
 
 
 @router.get('/cards.csv')
-async def card_export(mock: int | None = Query(None, ge=1, le=50), subject: str = Query('', max_length=20), state: str = Query('', max_length=20),
+async def card_export(mock: int | None = Query(None, ge=1, le=R.MOCKS), subject: str = Query('', max_length=20), state: str = Query('', max_length=20),
                       flag: str = Query('', max_length=40), q: str = Query('', max_length=80), level: str = Query('', max_length=20), u=Depends(owner)):
     """The cards of the list's filter as one sheet: the score, its level, and beside it the band each workbook wrote."""
     out = io.StringIO()
@@ -237,7 +239,7 @@ async def card_export(mock: int | None = Query(None, ge=1, le=50), subject: str 
     rows = S.col('cards').find(_cards_filter(mock, subject, state, flag, q, level), {'mock': 1, 'q': 1, 'aits_id': 1, 'brief': 1, 'difficulty': 1, 'link.state': 1, 'family.family': 1})
     async for c in rows.sort([('mock', 1), ('q', 1)]).limit(5000):
         b, d = c.get('brief') or {}, c.get('difficulty') or {}
-        w.writerow([_cell(x) for x in (c.get('aits_id'), c.get('mock'), c.get('q'), b.get('subject'), (c.get('family') or {}).get('family') or b.get('path1_chapter'), b.get('path1_topic'),
+        w.writerow([_cell(x) for x in (*id_cells(c.get('aits_id')), c.get('mock'), c.get('q'), b.get('subject'), (c.get('family') or {}).get('family') or b.get('path1_chapter'), b.get('path1_topic'),
                                        b.get('path1_subtopic'), b.get('difficulty'), b.get('band'), d.get('band_a'), d.get('imported_b'), R.band(d.get('imported_b')),
                                        d.get('band_b'), R.level_gap(b.get('difficulty'), d.get('imported_b')), (c.get('link') or {}).get('state') or 'waiting')])
     return Response('\ufeff' + out.getvalue(), media_type='text/csv; charset=utf-8',
@@ -245,7 +247,7 @@ async def card_export(mock: int | None = Query(None, ge=1, le=50), subject: str 
 
 
 @router.get('/cards')
-async def card_list(mock: int | None = Query(None, ge=1, le=50), subject: str = Query('', max_length=20), state: str = Query('', max_length=20),
+async def card_list(mock: int | None = Query(None, ge=1, le=R.MOCKS), subject: str = Query('', max_length=20), state: str = Query('', max_length=20),
                     flag: str = Query('', max_length=40), q: str = Query('', max_length=80), level: str = Query('', max_length=20),
                     page: int = Query(1, ge=1, le=200), u=Depends(owner)):
     f = _cards_filter(mock, subject, state, flag, q, level)
@@ -360,14 +362,14 @@ async def count_view(u=Depends(owner)):
 
 
 @router.get('/review')
-async def review_list(mock: int | None = Query(None, ge=1, le=50), paper: str = Query('', max_length=100), subject: str = Query('', max_length=20),
+async def review_list(mock: int | None = Query(None, ge=1, le=R.MOCKS), paper: str = Query('', max_length=100), subject: str = Query('', max_length=20),
                       lo: int = Query(0, ge=0, le=100), hi: int = Query(100, ge=0, le=100), status: Literal['', 'open', 'passed', 'removed'] = '',
                       unpaired: bool = False, page: int = Query(1, ge=1, le=400), u=Depends(owner)):
     return await V.table({'mock': mock, 'paper': paper, 'subject': subject if subject in R.SUBJECTS else '', 'lo': lo, 'hi': hi, 'status': status, 'unpaired': unpaired}, page)
 
 
 @router.get('/pair')
-async def pair_detail(card: str = Query(pattern=r'^M\d{2}-Q\d{2}$'), real: str = Query(min_length=8, max_length=120), u=Depends(owner)):
+async def pair_detail(card: str = Query(pattern=f'^{KEY_RE}$'), real: str = Query(min_length=8, max_length=120), u=Depends(owner)):
     return await guard(V.pair_detail(card, real))
 
 

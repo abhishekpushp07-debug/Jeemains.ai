@@ -25,12 +25,23 @@ def labels(root, sub):
     return c
 
 
+# Labels the owner / root removed on purpose (each with its decision); they are reported, never counted as a diff.
+AUTHORIZED = {
+    "Yahan sirf naam aur students ko dikhana (Live) badalta hai.": 'Phase 55 root decision: the date editor replaces Phase 30\'s refusal of date edits',
+}
+AUTHORIZED_PREFIX = {"{cfg['title']} ki dates site settings se aati hain": 'Phase 55 root decision: the date editor replaces Phase 30\'s refusal of date edits'}
+
+
 def main():
     lost = []
     for sub_b, sub_n in (('src', 'frontend/src'), ('tejas', 'backend/tejas')):
         b, n = labels(BASE, sub_b), labels(NOW, sub_n)
         lost += [(sub_n, t, b[t], n.get(t, 0)) for t in b if n.get(t, 0) < b[t]]
         print(sub_n, 'labels before', len(b), 'kept', sum(1 for t in b if n.get(t, 0) >= b[t]))
+    ok = [x for x in lost if x[1] in AUTHORIZED or any(x[1].startswith(k) for k in AUTHORIZED_PREFIX)]
+    for sub, t, was, now in ok:
+        print('AUTHORIZED', sub, was, '->', now, '|', t[:80], '|', AUTHORIZED.get(t) or next(v for k, v in AUTHORIZED_PREFIX.items() if t.startswith(k)))
+    lost = [x for x in lost if x not in ok]
     for sub, t, was, now in lost:
         print('CHANGED', sub, was, '->', now, '|', t[:120])
     print('HINGLISH DIFF', len(lost))

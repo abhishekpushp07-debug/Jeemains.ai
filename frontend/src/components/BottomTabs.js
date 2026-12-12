@@ -2,6 +2,7 @@ import React from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {House,ChartNoAxesColumn,ClipboardList,Compass} from 'lucide-react';
 import {PLAY_STORE,RAPID_ON,rapidLink,rapidTitle} from '../lib/rapidFire';
+import {useWitcircle} from '../lib/witcircle';
 
 export {PLAY_STORE};
 
@@ -17,7 +18,9 @@ export const RapidFireMark=({className='',testId,label='Rapid Fire',orb=false,or
 
 export const BottomTabs=({glimpse=false})=>{
  const {pathname}=useLocation();
- return <nav className="bottom-tabs" aria-label="Main" data-testid="bottom-tabs" style={RAPID_ON?undefined:{gridTemplateColumns:'repeat(4,minmax(0,1fr))'}}>{TABS.map(t=>{
+ const wc=useWitcircle();
+ return <nav className="bottom-tabs" aria-label="Main" data-testid="bottom-tabs" style={RAPID_ON&&wc?.rank?undefined:{gridTemplateColumns:`repeat(${(RAPID_ON?5:4)-(wc?.rank?0:1)},minmax(0,1fr))`}}>{TABS.map(t=>{
+  if(t&&t.id==='rank'&&!wc?.rank)return null;   // NeetLive: Rank follows the owner's Witcircle switch (Off = hidden)
   if(!t)return <RapidFireMark key="rapid" className="bottom-tab bottom-tab-rapid" testId="bottom-tab-rapid-fire" label="Quiz" orb/>;
   const on=t.match(pathname);
   if(glimpse&&PLAY_STORE&&(t.id==='my-tests'||t.id==='mission'))return <a key={t.id} href={PLAY_STORE} target="_blank" rel="noopener noreferrer" className="bottom-tab" data-testid={'bottom-tab-'+t.id}><t.Icon size={23} strokeWidth={1.7}/><span>{t.label}</span></a>;

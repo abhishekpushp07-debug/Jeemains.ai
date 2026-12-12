@@ -53,6 +53,8 @@ class _DoorRoute(APIRoute):
 router = APIRouter(prefix='/api', tags=['Rapid Fire sign-in'], route_class=_DoorRoute)
 flags, codes, links = db.tejas_site_flags, db.tejas_rf_codes, db.tejas_rf_links
 APP_API = os.environ['JEELIVE_APP_API'].rstrip('/')
+if __import__('tejas.exam_profile', fromlist=['profile']).profile().get('witcircle'):   # NeetLive (Phase 84): never JeeLive's Rapid Fire server
+    APP_API = ''
 RETURNS = frozenset(u.strip() for u in os.environ['RAPID_FIRE_RETURN_URLS'].split(',') if u.strip())
 CODE_SECONDS, PUSH_WAITS = 60, (0, 2, 10)
 TOKEN = r'^[A-Za-z0-9_-]{43}$'                 # one-time codes and link ids: 32 random bytes, base64url

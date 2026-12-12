@@ -14,23 +14,26 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Response
 from pydantic import Field
 
 from .exam_profile import mcq_only
+from .exam_profile import nl   # noqa: E402  Matched owner words on NeetLive
 from . import matched_pairs as MP
 from . import matched_store as S
 from .auth import owner
 from .choice import SUBJECTS, choosable, papers, picture_base, picture_bytes, rect_size, typed_words
 from .db import attempts, audit, now, sets
-from .live_series import FIRST, TOTAL
 from .question_tags import out as released
 from .request_contracts import Payload
 from .shift_papers import minutes_of
 
+from .exam_profile import profile as _profile   # noqa: E402
+STUDENTS = _profile()['matched_students']   # the Students tak switch's start (JeeLive 'auto'; NeetLive 'off')
 router = APIRouter(prefix='/api', tags=['Matched (students)'])
 shifts, mocks = S.col('shifts'), S.col('mocks')
 SID = r'^\d{4}-\d{2}-\d{2}-s[1-9]$'
 MOCK_ID = r'^matched-mock-\d{2,3}$'
-TEXT, OPTION, ANSWER, PICS, ITEMS, OURS, PER_SUBJECT, MOCK_TOP = 6000, 1500, 300, 6, 150, 4, 25, 75
+TEXT, OPTION, ANSWER, PICS, ITEMS, OURS = 6000, 1500, 300, 6, 150, 4
+PER_SUBJECT, MOCK_TOP = S.R.PER_MOCK // len(S.R.SUBJECTS), S.R.PER_MOCK   # a students' mock: JeeLive 25 a subject / 75; NeetLive 45 / 180
 REAL = {'set_id': 1, 'qid': 1, 'number': 1, 'subject': 1, 'paper': 1, 'read.stem': 1, 'read.options': 1, 'read.solution': 1, 'read.paths': 1}
-LABEL = {'Physics': 'P', 'Chemistry': 'C', 'Mathematics': 'M'}
+LABEL = {s: s[0] for s in S.R.SUBJECTS}   # P / C / M (JeeLive), P / C / B / Z (NeetLive)
 _cache = {}
 
 
@@ -71,11 +74,8 @@ def shift_id(p):
 
 
 def day_of(s):
-    try:
-        n = (date.fromisoformat(s.get('series_date') or '') - FIRST).days + 1
-    except ValueError:
-        return None
-    return n if 1 <= n <= TOTAL else None
+    from . import series_days as SD
+    return SD.day_no(s.get('series_date') or '')
 
 
 def token_of(card):
@@ -184,7 +184,7 @@ async def build(set_id):
         raise LookupError('Yeh paper ginti mein nahi hai (Matched › Papers mein On kijiye).')
     sid = shift_id(p)
     if not sid:
-        raise ValueError('Is paper ki date ya shift theek nahi. Matched › Papers mein theek kijiye.')
+        raise ValueError(nl('Is paper ki date ya shift theek nahi. Matched › Papers mein theek kijiye.'))
     chosen = got.get(set_id, {})
     ours = await ours_of({r['card'] for rows in chosen.values() for r in rows})
     reals = {r['_id']: r async for r in S.col('reals').find({'_id': {'$in': list(chosen)}}, REAL)}
@@ -249,7 +249,7 @@ def paper_doc(pid, title, questions, rights, extra, prev, per=None):
     from .content import valid_rules
     counts = {x: sum(q['subject'] == x for q in questions) for x in SUBJECTS}
     t = now()
-    return {'_id': pid, 'id': pid, 'user_id': None, 'open': False, 'exam': 'JEE Main', 'exam_slug': 'jee-main', 'mode': 'matched',
+    return {'_id': pid, 'id': pid, 'user_id': None, 'open': False, 'exam': S.R.EXAM_KEY, 'exam_slug': S.R.EXAM, 'mode': 'matched',
             'title': title, 'rules': valid_rules({'minutes': minutes_of(questions, per) or 1, 'correct': 4, 'wrong': -1, 'skipped': 0}),
             'count': len(questions), 'maximum': len(questions) * 4, 'counts': counts,
             'types': {k: sum(q['type'] == k for q in questions) for k in ('mcq', 'integer')},
@@ -282,7 +282,7 @@ async def shift_paper(x):
         questions.append(copied(q, s, m['token'], len(questions) + 1, m['subject'], {'shift': x['sid'], 'n': m['n'], 'tag': m['tag']}))
     if not questions:
         return set(), 0
-    doc = paper_doc(pid, f"Matched paper · JEE Main {x['mine'][0]['shift_name']}", questions,
+    doc = paper_doc(pid, f"Matched paper · {S.R.EXAM_KEY} {x['mine'][0]['shift_name']}", questions,
                     all(bool(ours[c][0].get('rights_report')) for c in seen), {'shift': x['sid']}, prev)
     if await replace_paper(doc):
         return {q['id'] for q in questions}, 0
@@ -309,7 +309,7 @@ async def owner_view(u=Depends(owner)):
                      'list_only': d.get('list_only', 0), 'attempts': await attempts.count_documents({'set_id': paper}) if paper else 0})
     rows.sort(key=lambda r: r['id'] or '')
     ms = [mock_row(m) | {'attempts': await attempts.count_documents({'set_id': m['paper_id']})} async for m in mocks.find({}).sort('number', 1)]
-    card = (await S.col('students').find_one({'_id': 'card'}) or {}).get('value', 'auto')
+    card = (await S.col('students').find_one({'_id': 'card'}) or {}).get('value', STUDENTS)
     return {'shifts': rows, 'mocks': ms, 'card': card, 'published': sum(1 for d in docs.values() if d.get('published'))}
 
 
@@ -322,12 +322,12 @@ async def publish_shift(set_id: str = Path(pattern=r'^[A-Za-z0-9_-]{3,80}$'), u=
     except ValueError as e:
         raise HTTPException(422, str(e)) from None
     if not x['items']:
-        raise HTTPException(422, 'Is shift mein abhi koi pass ki hui jodi nahi dikh sakti. Pehle Jaanch mein "Pass" kijiye (aur AITS din ka result aane dijiye).')
+        raise HTTPException(422, nl('Is shift mein abhi koi pass ki hui jodi nahi dikh sakti. Pehle Jaanch mein "Pass" kijiye (aur AITS din ka result aane dijiye).'))
     if len(x['items']) > ITEMS:
-        raise HTTPException(422, f'Ek shift mein {ITEMS} se zyada matched sawaal nahi ja sakte ({len(x["items"])} hain).')
+        raise HTTPException(422, nl(f'Ek shift mein {ITEMS} se zyada matched sawaal nahi ja sakte ({len(x["items"])} hain).'))
     other = await shifts.find_one({'_id': x['sid']}, {'set_id': 1, 'published': 1, 'updated_at': 1})
     if other and other.get('published') and other.get('set_id') != set_id:
-        raise HTTPException(409, 'Is shift ka doosra paper pehle se published hai. Pehle use "Wapas lo" kijiye.')
+        raise HTTPException(409, nl('Is shift ka doosra paper pehle se published hai. Pehle use "Wapas lo" kijiye.'))
     tokens, list_only = await shift_paper(x)
     k = 0
     for it in x['items']:
@@ -354,14 +354,14 @@ async def publish_shift(set_id: str = Path(pattern=r'^[A-Za-z0-9_-]{3,80}$'), u=
 async def take_back_shift(sid: str = Path(pattern=SID), u=Depends(owner)):
     d = await shifts.find_one({'_id': sid}, {'updated_at': 1, 'paper_id': 1, 'published': 1})
     if not d or not d.get('published'):
-        raise HTTPException(409, 'Yeh shift published nahi hai.')
+        raise HTTPException(409, nl('Yeh shift published nahi hai.'))
     t = stamp(d.get('updated_at'))
     await shifts.update_one({'_id': sid}, {'$set': {'published': False, 'updated_at': t, 'taken_back_at': t, 'by': u['id']}, '$inc': {'revision': 1}})
     if d.get('paper_id'):
         await papers.update_one({'id': d['paper_id']}, {'$set': {'open': False}})
     await audit(u['id'], 'Matched shift taken back', sid, 'hidden from students; nothing deleted')
     forget()
-    return {'message': 'Wapas le liya. Students ko ab yeh shift nahi dikhegi; kuch delete nahi hua.', 'id': sid, 'updated_at': t}
+    return {'message': nl('Wapas le liya. Students ko ab yeh shift nahi dikhegi; kuch delete nahi hua.'), 'id': sid, 'updated_at': t}
 
 
 @router.put('/admin/matched-students/card')
@@ -383,10 +383,10 @@ async def make_mock(data: NewMock, u=Depends(owner)):
     """A new mock from published shifts, in the order given: each shift's questions of ours by their number, 25 a subject at most,
     75 in all, a question already in another mock left out."""
     if len(set(data.shifts)) != len(data.shifts):
-        raise HTTPException(422, 'Ek shift do baar chuni gayi hai.')
+        raise HTTPException(422, nl('Ek shift do baar chuni gayi hai.'))
     docs = {d['_id']: d async for d in shifts.find({'_id': {'$in': data.shifts}, 'published': True}, {'mine': 1, 'paper_id': 1})}
     if len(docs) != len(data.shifts):
-        raise HTTPException(422, 'Mock sirf published shifts se banta hai. List dobara kholiye.')
+        raise HTTPException(422, nl('Mock sirf published shifts se banta hai. List dobara kholiye.'))
     used = {c async for m in mocks.find({}, {'cards': 1}) for c in m.get('cards') or []}
     srcs, rights = {}, True
     async for p in papers.find({'id': {'$in': [d['paper_id'] for d in docs.values() if d.get('paper_id')]}}, {'_id': 0, 'id': 1, 'questions': 1, 'rights_report': 1}):
@@ -404,7 +404,7 @@ async def make_mock(data: NewMock, u=Depends(owner)):
             cards.append(m['card'])
             counts[q['subject']] += 1
     if not picked:
-        raise HTTPException(422, 'In shifts mein koi naya matched sawaal nahi bacha (har sawaal ek hi mock mein jaata hai).')
+        raise HTTPException(422, nl('In shifts mein koi naya matched sawaal nahi bacha (har sawaal ek hi mock mein jaata hai).'))
     order = {s: i for i, s in enumerate(SUBJECTS)}
     pairs = sorted(zip(picked, cards), key=lambda x: (order[x[0]['subject']], x[0]['number']))
     picked = [dict(q, number=i + 1) for i, (q, _) in enumerate(pairs)]
@@ -477,7 +477,9 @@ async def matched_list():
                  **({'headline': d['headline']} if d.get('headline') else {}), **({'origin': d['origin']} if d.get('origin') else {})}
                 async for d in shifts.find({'published': True}, {'updated_at': 1, 'asked': 1, 'matched': 1, 'paper_id': 1, 'items.subject': 1, 'headline': 1, 'origin': 1}).sort('_id', -1).limit(200)]
         ms = [mock_row(m) async for m in mocks.find({'published': True}).sort('number', 1)]
-        card = (await S.col('students').find_one({'_id': 'card'}) or {}).get('value', 'auto')
+        card = (await S.col('students').find_one({'_id': 'card'}) or {}).get('value', STUDENTS)
+        if card == 'off' and STUDENTS == 'off':   # NeetLive: Off means nothing of Matched reaches students
+            rows, ms = [], []
         hit = (time.monotonic() + 15, {'shifts': rows, 'mocks': [{k: v for k, v in m.items() if k != 'published'} for m in ms], 'card': card})
         _cache['list'] = hit
     return hit[1]
@@ -485,9 +487,11 @@ async def matched_list():
 
 @router.get('/matched/{sid}')
 async def matched_shift(sid: str = Path(pattern=SID)):
+    if STUDENTS == 'off' and (await S.col('students').find_one({'_id': 'card'}) or {}).get('value', STUDENTS) == 'off':
+        raise HTTPException(404, 'Yeh abhi Matched mein nahi hai.')
     d = await shifts.find_one({'_id': sid, 'published': True}, {'asked': 1, 'updated_at': 1, 'paper_id': 1, 'items': 1, 'headline': 1, 'engine': 1, 'origin': 1, 'sections': 1})
     if not d:
-        raise HTTPException(404, f"Yeh {'paper' if mcq_only() else 'shift'} abhi Matched mein nahi hai.")   # NEET: one paper, no shifts
+        raise HTTPException(404, nl(f"Yeh {'paper' if mcq_only() else 'shift'} abhi Matched mein nahi hai."))   # NEET: one paper, no shifts
     return {'id': sid, **({'asked': d['asked']} if d.get('asked') else {}), 'updated_at': d['updated_at'],
             **({'paper_id': d['paper_id']} if d.get('paper_id') else {}), **({'headline': d['headline'], 'engine': d.get('engine')} if d.get('headline') else {}),
             **({'origin': d['origin']} if d.get('origin') else {}), **({'sections': d['sections']} if d.get('sections') else {}),

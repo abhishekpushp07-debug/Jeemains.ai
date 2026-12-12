@@ -8,6 +8,7 @@ import {ScoreTrend,trendSummary} from './ScoreTrend';
 import {RankTrend} from './RankTrend';
 import {ResultsList} from './ResultsList';
 import {LIST_PATH,istTime} from './seriesData';
+import {SERIES,OLD_SERIES_SLUG} from '../../lib/exams';
 
 const ready=d=>!!d&&!d.live&&d.slot.ready&&d.slot.can_start&&d.slot.state==='live';
 
@@ -15,7 +16,7 @@ function TrendSwitch({mode,set}){
   return <span className="sh-switch" role="tablist" aria-label="Score ya Rank">{[['score','Score'],['rank','Rank']].map(([k,l])=><button type="button" role="tab" key={k} aria-selected={mode===k} className={mode===k?'on':''} onClick={()=>set(k)} data-testid={'series-trend-mode-'+k}>{l}</button>)}</span>;
 }
 
-const BoardLink=()=><Link className="sh-card sh-boardlink" to={LIST_PATH+'?tab=series'} state={{fromHub:true}} data-testid="series-open-leaderboard"><span className="sh-boardlink-icon"><Trophy size={20}/></span><span><strong>AITS Leaderboard</strong><small>Poori series ka All India Rank, naam se dhoondo, dost se compare</small></span><ArrowUpRight size={18}/></Link>;
+const BoardLink=()=><Link className="sh-card sh-boardlink" to={LIST_PATH+'?tab=series'} state={{fromHub:true}} data-testid="series-open-leaderboard"><span className="sh-boardlink-icon"><Trophy size={20}/></span><span><strong>{SERIES.slug===OLD_SERIES_SLUG?'AITS Leaderboard':'Series Leaderboard'}</strong><small>Poori series ka All India Rank, naam se dhoondo, dost se compare</small></span><ArrowUpRight size={18}/></Link>;
 
 export function HubToday({data,days,user,history,early}){
   const [picked,setPicked]=useState(null),[all,setAll]=useState(false),[mode,setMode]=useState('score'),strip=useRef(null);

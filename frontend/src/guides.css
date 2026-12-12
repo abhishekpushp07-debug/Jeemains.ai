@@ -26,3 +26,9 @@
 .gd-card .gd-meta { margin-top:auto !important; }
 @media (prefers-reduced-motion:reduce) { .gd-go, .gd-card { transition:none; } }
 @media (max-width:640px) { .gd-page .gd-body { font-size:1rem; } .gd-go { width:100%; justify-content:space-between; } }
+.gd-body .gd-figure { margin:0 0 var(--space-4); }
+.gd-body .gd-figure img { max-width:100%; height:auto; border-radius:8px; border:1px solid var(--line, #e3e0d6); }
+.gd-body .gd-table { overflow-x:auto; margin:0 0 var(--space-4); }
+.gd-body .gd-table table { border-collapse:collapse; width:100%; font-size:.96rem; }
+.gd-body .gd-table th, .gd-body .gd-table td { border:1px solid var(--line, #e3e0d6); padding:8px 10px; text-align:left; vertical-align:top; }
+.gd-body .gd-table th { background:var(--surface-2, rgba(0,0,0,.03)); }

@@ -1,6 +1,7 @@
 // One Matched card in a side panel. Each value shows its source (owner, A, B); the owner edits any editable field or marks it Unknown / Not applicable.
 import React,{useCallback,useEffect,useState} from 'react';
 import {Loader2,Pencil,RotateCcw,X} from 'lucide-react';
+import {nl} from '../../../lib/examProfile';
 import {toast} from 'sonner';
 import {api,put,del,post} from '../../../lib/api';
 import {Sheet,SheetContent,SheetHeader,SheetTitle} from '../../../components/ui/sheet';
@@ -47,7 +48,7 @@ export default function CardPanel({id,onClose}){
  const drop=async k=>{try{setD(await del(`/admin/matched/cards/${id}/fields/${k}?expected_revision=${d.revision}`));}catch(e){toast.error(e.message);}};
  const reread=async()=>{try{await post(`/admin/matched/cards/${id}/reread`);toast.success('Line mein laga');load();}catch(e){toast.error(e.message);}};
  return <Sheet open onOpenChange={v=>{if(!v)onClose();}}><SheetContent side="right" className="mt-panel" data-testid="matched-card-panel">
-  <SheetHeader><SheetTitle>{d?.aits_id||id}</SheetTitle></SheetHeader>
+  <SheetHeader><SheetTitle>{nl(d?.aits_id||id)}</SheetTitle></SheetHeader>
   <button type="button" className="mt-icon mt-close" onClick={onClose} aria-label="Band" data-testid="matched-card-close"><X size={16}/></button>
   {!d?<p className="ch-muted"><Loader2 size={15} className="spin"/>…</p>:<div className="mt-panel-body">
    <p className="ch-muted" data-testid="matched-card-summary">{d.family?.family||'—'} · Difficulty <b>{d.difficulty.value??'baaki'}</b> {d.difficulty.level&&<LevelChip level={d.difficulty.level} name={d.difficulty.band} testId="matched-card-level"/>}{d.difficulty.level_from==='B'?' (B ke score se)':''} · website: {d.link?.state==='held'?'Sawaal badla, card ruka':d.link?.state||'waiting'}{d.flags.length?' · '+d.flags.join(', '):''}</p>

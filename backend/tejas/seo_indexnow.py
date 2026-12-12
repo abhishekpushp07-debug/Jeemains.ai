@@ -26,14 +26,16 @@ flags = db.tejas_site_flags
 
 
 def site():
-    """The address IndexNow is told about (INDEXNOW_SITE_URL); empty = IndexNow off."""
-    return os.environ.get('INDEXNOW_SITE_URL', '').strip().rstrip('/')
+    """The address IndexNow is told about: INDEXNOW_SITE_URL, else the LOCAL site_url (root decision A); empty = IndexNow off."""
+    from .exam_site import SITE
+    return (os.environ.get('INDEXNOW_SITE_URL', '').strip() or SITE.get('site_url') or '').rstrip('/')
 
 
-def live():
-    """Fail closed: sends only when INDEXNOW_SITE_URL is set and this server is that site (FRONTEND_URL); preview and anything else never."""
+def live(came_in_on=None):
+    """Fail closed: sends only when this server is that site — the host the request actually came in on (else FRONTEND_URL's host) must be it.
+    Before the domain serves, every request comes in on the deployment host, so nothing is sent."""
     want = (urlsplit(site()).hostname or '').lower()
-    host = (urlsplit(os.environ.get('FRONTEND_URL', '')).hostname or '').lower()
+    host = (came_in_on or urlsplit(os.environ.get('FRONTEND_URL', '')).hostname or '').split(':')[0].lower()
     return bool(want) and host in (want, 'www.' + want)
 
 
@@ -42,10 +44,10 @@ async def _note(status, **more):
     return {'status': status, **more}
 
 
-async def send(by='cron'):
+async def send(by='cron', came_in_on=None):
     """Tell IndexNow the live sitemap's new or changed addresses; remember them only once IndexNow accepted them."""
     KEY = os.environ.get('INDEXNOW_KEY', '').strip()
-    if not live() or not KEY:
+    if not live(came_in_on) or not KEY:
         logging.getLogger(__name__).warning('IndexNow skipped: preview, INDEXNOW_SITE_URL or INDEXNOW_KEY not set; nothing sent.')
         return {'status': 'Preview: kuch nahi bheja (sirf live site bhejti hai).', 'last_sent': 0, 'skipped': True}
     SITE = site()
@@ -87,26 +89,26 @@ async def cron_indexnow(request: Request, bg: BackgroundTasks):
         await db.tejas_cron_receipts.insert_one({'_id': 'indexnow:' + rid, 'at': now()})
     except DuplicateKeyError:
         return {'accepted': True, 'duplicate': True}
-    bg.add_task(cron_send, rid)
+    bg.add_task(cron_send, rid, request.url.hostname)
     return {'accepted': True}
 
 
-async def cron_send(rid):
+async def cron_send(rid, came_in_on=None):
     """The cron's send; its receipt keeps what came of it (skipped / sent / failed) for the Machine screen and Final check."""
-    r = await send()
+    r = await send(came_in_on=came_in_on)
     result = 'skipped' if r.get('skipped') else 'sent' if r['status'].startswith('Theek') else 'failed'
     await db.tejas_cron_receipts.update_one({'_id': 'indexnow:' + rid}, {'$set': {'result': result, 'status': r['status'], 'done_at': now()}})
 
 
 @router.get('/admin/seo/indexnow')
-async def indexnow_state(u=Depends(owner)):
+async def indexnow_state(request: Request, u=Depends(owner)):
     d = await flags.find_one({'_id': 'indexnow'}, {'_id': 0, 'sent': 0}) or {}
-    return {'live': live(), 'at': d.get('at'), 'status': d.get('status') or 'Abhi tak nahi chala.', 'last_sent': d.get('last_sent', 0),
+    return {'live': live(request.url.hostname), 'at': d.get('at'), 'status': d.get('status') or 'Abhi tak nahi chala.', 'last_sent': d.get('last_sent', 0),
             'total': d.get('total', 0), 'by': d.get('by')}
 
 
 @router.post('/admin/seo/indexnow')
-async def send_now(u=Depends(owner)):
-    r = await send('owner')
+async def send_now(request: Request, u=Depends(owner)):
+    r = await send('owner', request.url.hostname)
     await audit(u['id'], 'IndexNow send', 'indexnow', r['status'])
-    return {'status': r['status'], 'last_sent': r.get('last_sent', 0)}
+    return {'status': r['status'], 'last_sent': r.get('last_sent', 0), **({'refused': 'preview never sends', 'sent': False} if r.get('skipped') else {})}

@@ -10,12 +10,15 @@ from pymongo import UpdateOne
 from . import matched_store as S
 from . import yaad_cards as Y
 from .db import db, now
+from .exam_profile import profile
 
 cards = db.tejas_yaad_cards
 IST = timezone(timedelta(hours=5, minutes=30))
 log = logging.getLogger(__name__)
 A_DAY = 600   # Yaad's own AI calls a day, inside Matched's daily allowance (the owner can change it)
-EXAM = 'jee-main'   # the exam pack of this database: a card is only ever compared with a paper of its own exam
+EXAM = profile()['slug']   # the home exam's pack, this database's: a card is only ever compared with a paper of its own exam
+SITE_NAMES = {'jee-main': ('JEE Main',), 'neet-ug': ('NEET', 'NEET UG', 'NEET-UG'), 'bitsat': ('BITSAT',)}   # how the website's tests name the exam
+SERIES_BY_LINK = profile()['series_section'] == 'AITS'   # JeeLive: an AITS place is a test the Matched AITS cards link; else the home series' days
 _LEFT = {'$eq': ['$read.state', 'unread']}
 SUMS = {'cards': {'$sum': 1}, 'read': {'$sum': {'$cond': [{'$eq': ['$read.state', 'done']}, 1, 0]}},
         'reused': {'$sum': {'$cond': [{'$eq': ['$read.reused', 'aits']}, 1, 0]}}, 'left': {'$sum': {'$cond': [_LEFT, 1, 0]}},
@@ -23,7 +26,7 @@ SUMS = {'cards': {'$sum': 1}, 'read': {'$sum': {'$cond': [{'$eq': ['$read.state'
 SET_KINDS = {'chapter': 'Chapter-wise', 'pyq': 'PYQ', 'shift': 'PYQ', 'mock': 'Mocks'}
 SET_FIELDS = {'_id': 0, 'id': 1, 'title': 1, 'display_title': 1, 'test_kind': 1, 'published_at': 1, 'start_at': 1, 'created_at': 1, 'attempt_origin': 1,
               'questions.id': 1, 'questions.number': 1, 'questions.subject': 1, 'questions.type': 1, 'questions.text': 1, 'questions.options': 1,
-              'questions.answer': 1, 'questions.accepted_answers': 1, 'questions.disposition': 1, 'questions.topic': 1, 'questions.q_refs': 1}
+              'questions.answer': 1, 'questions.accepted_answers': 1, 'questions.disposition': 1, 'questions.topic': 1, 'questions.q_refs': 1, 'series_id': 1}
 
 
 def hidden(title):
@@ -36,20 +39,20 @@ async def aits_sets():
 
 async def from_sets(add):
     aits = await aits_sets()
-    q = {'exam': 'JEE Main', 'status': 'published', 'archived': {'$ne': True}, 'test_kind': {'$in': list(SET_KINDS)}}
+    q = {'exam': {'$in': list(SITE_NAMES[EXAM])}, 'status': 'published', 'archived': {'$ne': True}, 'test_kind': {'$in': list(SET_KINDS)}}
     async for s in db.tejas_sets.find(q, SET_FIELDS):
         title = s.get('display_title') or s.get('title') or ''
         if hidden(title) or s.get('attempt_origin') == 'memory':   # a memory-based paper never joins the database (an NTA paper does, once published)
             continue
-        section = 'AITS' if s['id'] in aits else SET_KINDS[s['test_kind']]
+        section = Y.SERIES if (s['id'] in aits if SERIES_BY_LINK else bool(s.get('series_id'))) else SET_KINDS[s['test_kind']]
         seen = s.get('published_at') or s.get('start_at') or s.get('created_at')
         for x in s.get('questions') or []:
-            if x.get('subject') in Y.SUBJECTS and x.get('type') and x.get('disposition') != 'dropped':
+            if x.get('subject') in Y.SUBJECTS and x.get('type') and x.get('disposition') != 'dropped' and (profile()['numerical'] or x['type'] == 'mcq'):
                 add(x, x['subject'], Y.location(section, s['id'], title, x.get('number'), x['id'], seen))
 
 
 async def from_high_chance(add):
-    cfg = await db.tejas_hc_settings.find_one({'_id': 'jee-main'}, {'open': 1}) or {}
+    cfg = await db.tejas_hc_settings.find_one({'_id': EXAM}, {'open': 1}) or {}
     open_ = [s for s in Y.SUBJECTS if (cfg.get('open') or {}).get(s) is True]
     async for i in db.tejas_hc_items.find({'subject': {'$in': open_}, 'removed': {'$ne': True}}, {'question': 1, 'subject': 1, 'import_title': 1,
                                                                                                    'source_number': 1, 'added_at': 1}):
@@ -86,7 +89,7 @@ async def gather():
 
 async def aits_reads(merged):
     """{yaad id: the Matched AI's finished AITS reading} for cards with an AITS place (read once, kept as it is)."""
-    places = {(loc['set_id'], loc['question_id']): yid for yid, c in merged.items() for loc in c['locations'] if loc['section'] == 'AITS'}
+    places = {(loc['set_id'], loc['question_id']): yid for yid, c in merged.items() for loc in c['locations'] if loc['section'] == 'AITS'}   # JeeLive's AITS only
     out = {}
     async for c in S.col('cards').find({'read.state': 'done', 'link.set_id': {'$in': list({k[0] for k in places})}}, {'link': 1, 'read': 1, 'family': 1, 'paths': 1}):
         yid = places.get((c['link'].get('set_id'), c['link'].get('qid')))

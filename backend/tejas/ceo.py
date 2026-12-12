@@ -7,7 +7,8 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from .db import db, attempts, now, INDEX_PROBLEMS
-from .live_series import SERIES_ID, FIRST, LAST, TOTAL, IST
+from .live_series import SERIES_ID, IST
+from . import series_days as SD
 from .phone import client_ip
 from .me_prefs import consent_of
 
@@ -15,7 +16,6 @@ router = APIRouter(prefix='/api/ceo/v1', tags=['CEO dashboard (read-only)'])
 profiles, contacts, events = db.tejas_phone_profiles, db.tejas_invite_contacts, db.tejas_events
 DAY, WEEK, PAGE = 86400, 604800, 100
 DATE = r'^\d{4}-\d{2}-\d{2}$'
-DATES = [(FIRST + timedelta(days=i)).isoformat() for i in range(TOTAL)]
 _cache, _wrong = {}, {}
 
 
@@ -94,14 +94,14 @@ def since(field, marks):
 
 def streaks(days, today):
     """(current, best) live-day streak from a set of 'YYYY-MM-DD' days, the same way the student's own streak counts."""
-    anchor = min(today, LAST)
-    if FIRST <= today <= LAST and today.isoformat() not in days:
+    anchor = min(today, SD.last())
+    if SD.first() <= today <= SD.last() and today.isoformat() not in days:
         anchor -= timedelta(days=1)
     current = 0
-    while anchor >= FIRST and anchor.isoformat() in days:
+    while anchor >= SD.first() and anchor.isoformat() in days:
         current, anchor = current + 1, anchor - timedelta(days=1)
     best = run = 0
-    for d in DATES:
+    for d in SD.dates():
         run = run + 1 if d in days else 0
         best = max(best, run)
     return current, best
@@ -132,9 +132,9 @@ async def _summary():
         {'$group': {'_id': None, **since('last', marks)}}]).to_list(1) or [{}])[0]
     who = {'user_id': {'$nin': out['all']}}
     aits = None
-    if FIRST <= today <= LAST:
+    if SD.first() <= today <= SD.last():
         q = {**who, 'series_id': SERIES_ID, 'series_date': today.isoformat(), 'mode': 'series_live', 'parent_attempt': None}
-        aits = {'date': today.isoformat(), 'day': (today - FIRST).days + 1, 'live_started': await attempts.count_documents(q),
+        aits = {'date': today.isoformat(), 'day': SD.day_no(today.isoformat()), 'live_started': await attempts.count_documents(q),
                 'live_completed': await attempts.count_documents({**q, 'status': 'completed'})}
     c = (await contacts.aggregate([{'$match': who},
         {'$group': {'_id': '$user_id', 'n': {'$sum': 1}, 'today': {'$sum': {'$cond': [{'$gte': ['$at', s1]}, 1, 0]}}}},
@@ -259,8 +259,8 @@ async def aits(_=Depends(ceo_key)):
 
 async def _aits():
     out = await left_out(); today = day_of(now())
-    base = {'series_id': SERIES_ID, 'series_date': {'$in': DATES}, 'user_id': {'$nin': out['all']}, 'parent_attempt': None}
-    papers = {s['series_date']: s async for s in db.tejas_sets.find({'series_id': SERIES_ID, 'series_date': {'$in': DATES}},
+    base = {'series_id': SERIES_ID, 'series_date': {'$in': SD.dates()}, 'user_id': {'$nin': out['all']}, 'parent_attempt': None}
+    papers = {s['series_date']: s async for s in db.tejas_sets.find({'series_id': SERIES_ID, 'series_date': {'$in': SD.dates()}},
                                                                       {'_id': 0, 'id': 1, 'title': 1, 'status': 1, 'series_date': 1})}
     stats = defaultdict(lambda: {'live_started': 0, 'live_completed': 0, 'practice_completed': 0, 'scores': [], 'maximum': None})
     async for r in attempts.aggregate([{'$match': base}, {'$group': {'_id': {'d': '$series_date', 'm': '$mode', 's': '$status'}, 'n': {'$sum': 1},
@@ -272,8 +272,8 @@ async def _aits():
                 s.update(live_completed=s['live_completed'] + r['n'], maximum=r['max'], scores=[x for x in r['scores'] if isinstance(x, (int, float))])
         elif k['s'] == 'completed':
             s['practice_completed'] += r['n']
-    now_buckets = dict.fromkeys((1, 7, 15, 30, 45, TOTAL), 0)
-    best_buckets = dict.fromkeys((1, 7, 15, 30, 45, TOTAL), 0)
+    now_buckets = dict.fromkeys((1, 7, 15, 30, 45, SD.total()), 0)
+    best_buckets = dict.fromkeys((1, 7, 15, 30, 45, SD.total()), 0)
     with_day1 = defaultdict(int)
     first_day_people = 0
     async for r in attempts.aggregate([{'$match': {**base, **LIVE_DAY}}, {'$group': {'_id': '$user_id', 'days': {'$addToSet': '$series_date'}}}]):
@@ -282,12 +282,12 @@ async def _aits():
         for n in now_buckets:
             now_buckets[n] += current >= n
             best_buckets[n] += best >= n
-        if DATES[0] in got:
+        if SD.dates()[0] in got:
             first_day_people += 1
             for d in got:
                 with_day1[d] += 1
     rows = []
-    for i, d in enumerate(DATES):
+    for i, d in enumerate(SD.dates()):
         paper, s = papers.get(d), stats.get(d)
         row = {'day': i + 1, 'date': d, 'paper': {'id': paper['id'], 'title': paper.get('title'), 'status': paper.get('status')} if paper else None,
                'paper_ready': bool(paper and paper.get('status') == 'published')}
@@ -299,9 +299,9 @@ async def _aits():
                        median_marks=statistics.median(scores) if scores else None, top_marks=scores[-1] if scores else None,
                        day1_people_still_here_pct=round(100 * with_day1[d] / first_day_people, 1) if first_day_people else None)
         rows.append(row)
-    nxt = next((d for d in DATES if d >= today.isoformat() and not (papers.get(d) or {}).get('status') == 'published'), None)
-    return {'series_id': SERIES_ID, 'first_date': DATES[0], 'last_date': DATES[-1], 'today': today.isoformat(),
-            'stage': 'prelaunch' if today < FIRST else 'finished' if today > LAST else 'live',
+    nxt = next((d for d in SD.dates() if d >= today.isoformat() and not (papers.get(d) or {}).get('status') == 'published'), None)
+    return {'series_id': SERIES_ID, 'first_date': SD.dates()[0], 'last_date': SD.dates()[-1], 'today': today.isoformat(),
+            'stage': 'prelaunch' if today < SD.first() else 'finished' if today > SD.last() else 'live',
             'papers_ready': sum(r['paper_ready'] for r in rows), 'next_day_without_paper': nxt,
             'streak_now_at_least': {str(k): int(v) for k, v in now_buckets.items()},
             'best_streak_at_least': {str(k): int(v) for k, v in best_buckets.items()}, 'days': rows,
@@ -323,7 +323,7 @@ async def _content():
     return {'published': [{'exam': k['_id'].get('exam'), 'test_kind': k['_id']['kind'], 'papers': k['papers'], 'questions': k['questions']} for k in kinds],
             'papers_total': sum(k['papers'] for k in kinds), 'questions_total': sum(k['questions'] for k in kinds),
             'published_last_7_days': await db.tejas_sets.count_documents({'status': 'published', 'published_at': {'$gte': t - 7 * DAY}}),
-            'aits_days_ready': await db.tejas_sets.count_documents({'series_id': SERIES_ID, 'series_date': {'$in': DATES}, 'status': 'published'}),
+            'aits_days_ready': await db.tejas_sets.count_documents({'series_id': SERIES_ID, 'series_date': {'$in': SD.dates()}, 'status': 'published'}),
             'jobs_waiting': [{'kind': j['_id'].get('kind'), 'status': j['_id']['status'], 'count': j['n']} for j in jobs],
             'question_reports': {str(r['_id']): r['n'] for r in reports}}
 
@@ -362,7 +362,7 @@ async def _alerts():
     t = now(); today = day_of(t); hour = datetime.fromtimestamp(t, IST).hour; found = []
     add = lambda code, level, title, value=None: found.append({'code': code, 'level': level, 'title': title, 'value': value})
     tomorrow = today + timedelta(days=1)
-    if FIRST <= tomorrow <= LAST and not await db.tejas_sets.count_documents(
+    if SD.first() <= tomorrow <= SD.last() and not await db.tejas_sets.count_documents(
             {'series_id': SERIES_ID, 'series_date': tomorrow.isoformat(), 'status': 'published'}):
         add('aits_tomorrow_no_paper', 'red' if hour >= 18 else 'amber', f'Kal ({tomorrow.isoformat()}) ka AITS paper abhi Live nahi hai.', tomorrow.isoformat())
     h = await _health()

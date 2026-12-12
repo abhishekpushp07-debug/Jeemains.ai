@@ -1,10 +1,12 @@
 // Matched › Exams (Phase 3): every exam's own pack and own database. NEET UG and BITSAT cards come from their published website tests (no AI, no money).
+import {nl} from '../../../lib/examProfile';
 import React,{useCallback,useEffect,useState} from 'react';
 import {Loader2,Layers,RefreshCw,ChevronDown} from 'lucide-react';
 import {toast} from 'sonner';
 import {api,post} from '../../../lib/api';
 import {ErrorBox} from '../../../components/Shared';
 import ExamCards from './ExamCards';
+import {HAS_SHIFTS} from '../../../lib/examProfile';
 
 const when=t=>t?new Date(t*1000).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'abhi nahi';
 const list=o=>Object.entries(o||{}).map(([k,v])=>`${k} ${v}`).join(' · ')||'koi section nahi';
@@ -24,7 +26,7 @@ function Chapters({x}){
 }
 
 function Facts({x}){
- const rows=[['subjects','Subjects',x.subjects.join(', ')],['formats','Sawaal',x.formats.map(f=>FORMAT[f]||f).join(', ')],['shifts','Shift',x.shifts.join(', ')],
+ const rows=[['subjects','Subjects',x.subjects.join(', ')],['formats','Sawaal',x.formats.map(f=>FORMAT[f]||f).join(', ')],['shifts',HAS_SHIFTS?nl('Shift'):'Paper',x.shifts.join(', ')],
   ['sections','Sections',x.sections.join(', ')],['levels','Level',x.levels.map(l=>`${l.name} ≤${l.upto}`).join(' · ')],['fields','Card ke khaane',`${x.tags} tags · ${x.scores} score`]];
  return <dl className="ex-facts">{rows.map(([k,l,v])=><div key={k}><dt>{l}</dt><dd data-testid={`exam-${x.id}-${k}`}>{v}</dd></div>)}</dl>;
 }

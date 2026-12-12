@@ -2,15 +2,14 @@
 and each day's class average and topper (the same live attempts the day's rank counts, shown once the rank is out).
 Read-only, the student's own attempts only."""
 import time
-from datetime import timedelta
 from fastapi import APIRouter, Depends
 from .auth import current
 from .canonical import database_now
 from .db import attempts
-from .live_series import SERIES_ID, FIRST, TOTAL
+from .live_series import SERIES_ID
+from . import series_days as SD
 
 router = APIRouter(prefix='/api/series/all-india-jee', tags=['Personal series insights'])
-DAY_OF = {(FIRST + timedelta(days=i)).isoformat(): i + 1 for i in range(TOTAL)}
 RANKED = {'mode': 'series_live', 'status': 'completed', 'grading_status': 'ready'}
 FIELDS = {'_id': 0, 'id': 1, 'set_id': 1, 'mode': 1, 'series_date': 1, 'submitted_at': 1, 'competition_end': 1, 'summary': 1}
 from .exam_profile import SUBJECTS as ORDER   # the home exam's subject order (live)
@@ -54,7 +53,7 @@ def pick_days(rows):
     out = {}
     for a in rows:
         d, old = a.get('series_date'), out.get(a.get('series_date'))
-        if d not in DAY_OF:
+        if not SD.day_no(d):
             continue
         if not old or (a['mode'] == 'series_live') > (old['mode'] == 'series_live') or (a['mode'] == old['mode'] and (a.get('submitted_at') or 0) > (old.get('submitted_at') or 0)):
             out[d] = a
@@ -67,7 +66,7 @@ def day_row(a):
     subjects = {name: {'score': g.get('score', 0), 'maximum': round(g.get('count', 0) * each), 'accuracy': pct(g.get('correct', 0), g.get('attempted', 0)),
                        'attempted': g.get('attempted', 0), 'count': g.get('count', 0)} for name, g in (s.get('subjects') or {}).items()}
     total = s.get('total_seconds') or 0
-    return {'day': DAY_OF[a['series_date']], 'date': a['series_date'], 'attempt_id': a['id'], 'mode': 'live' if a['mode'] == 'series_live' else 'practice',
+    return {'day': SD.day_no(a['series_date']), 'date': a['series_date'], 'attempt_id': a['id'], 'mode': 'live' if a['mode'] == 'series_live' else 'practice',
             'score': s.get('score'), 'maximum': s.get('maximum'), 'accuracy': s.get('accuracy'), 'attempt_rate': s.get('attempt_rate'),
             'correct': s.get('correct'), 'incorrect': s.get('incorrect'), 'skipped': s.get('skipped'), 'minutes': round(total / 60, 1),
             'sec_per_attempted': round(total / s['attempted']) if s.get('attempted') and total else None, 'subjects': subjects, 'class': None}
@@ -105,6 +104,7 @@ def subject_trends(days):
 
 @router.get('/insights')
 async def insights(u=Depends(current)):
+    await SD.fresh()
     t = await database_now()
     rows = await attempts.find({'user_id': u['id'], 'series_id': SERIES_ID, 'mode': {'$in': ['series_live', 'series_practice']},
                                 'status': 'completed', 'summary': {'$ne': None}}, FIELDS).sort('submitted_at', 1).to_list(300)
@@ -119,7 +119,7 @@ async def insights(u=Depends(current)):
     acc_way, acc_change = direction(accs, 3)
     ready = [d for d in days if (d['class'] or {}).get('state') == 'ready' and d['class'].get('average') is not None]
     chapters, tagged = chapters_of(picked)
-    return {'total_days': TOTAL, 'days': days, 'subjects': subject_trends(days), 'chapters': chapters, 'chapters_tagged': tagged,
+    return {'total_days': SD.total(), 'days': days, 'subjects': subject_trends(days), 'chapters': chapters, 'chapters_tagged': tagged,
             'overall': {'days': len(days), 'live_days': sum(d['mode'] == 'live' for d in days), 'average': mean(scores), 'best': max(scores) if scores else None,
                         'direction': way, 'change': change, 'accuracy': mean(accs), 'accuracy_direction': acc_way, 'accuracy_change': acc_change,
                         'minutes': mean([d['minutes'] for d in days]), 'compared_days': len(ready),

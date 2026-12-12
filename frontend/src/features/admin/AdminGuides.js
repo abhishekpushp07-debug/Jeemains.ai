@@ -9,6 +9,7 @@ import {usePageTitle} from '../../lib/pageMeta';
 import {ErrorBox} from '../../components/Shared';
 import {Button} from '../../components/ui/button';
 import {readTime} from '../Guides';
+import {HAS_SHIFTS, nl} from '../../lib/examProfile';
 import './guides-admin.css';
 
 const FORMAT = `slug: jee-main-mock-score-leak
@@ -18,11 +19,23 @@ First paragraph (it becomes the Google description if you skip "description:").
 ## A section heading
 - a bullet point        1. a numbered step
 **bold words** and [a link](/jee-main/pyq)`;
+// NeetLive (Phase 87): the same format with NEET's own addresses; a .docx also keeps its pictures and tables
+const FORMAT_NEET = `slug: neet-ug-mock-score-leak
+practice: Free NEET UG mock tests | /neet-ug/free-mock-tests
+# Where your NEET UG mock score leaks
+First paragraph (it becomes the Google description if you skip "description:").
+## A section heading
+- a bullet point        1. a numbered step
+| Subject | Questions |   (a table: one | row | per line)
+**bold words** and [a link](/neet-ug/pyq)`;
 
+const pictures = {};   // a .docx's pictures kept (shown in the log line)
 async function textOf(file) {
   if (/\.docx$/i.test(file.name)) {
     const form = new FormData(); form.append('file', file);
-    return (await api('/admin/guides/docx', {method: 'POST', body: form})).text;
+    const r = await api('/admin/guides/docx', {method: 'POST', body: form});
+    pictures[file.name] = r.pictures || 0;
+    return r.text;
   }
   if (!/\.(md|markdown|txt)$/i.test(file.name)) throw new Error('Sirf .md, .txt ya .docx file chalegi.');
   return file.text();
@@ -33,7 +46,7 @@ function Upload({onDone}) {
   async function run(jobs) {
     setBusy(true); const out = [];
     for (const [name, get] of jobs) {
-      try { const r = await post('/admin/guides', {text: await get(), publish}); out.push({name, ok: true, msg: `${r.updated ? 'Update' : 'Naya'} · ${r.status === 'published' ? 'Published' : 'Draft'} · /guides/${r.slug}`}); }
+      try { const r = await post('/admin/guides', {text: await get(), publish}); out.push({name, ok: true, msg: `${r.updated ? 'Update' : 'Naya'} · ${r.status === 'published' ? 'Published' : 'Draft'} · /guides/${r.slug}${pictures[name] ? ` · ${pictures[name]} tasveer` : ''}`}); }
       catch (e) { out.push({name, ok: false, msg: e.message}); }
       setLog([...out]);
     }
@@ -52,7 +65,7 @@ function Upload({onDone}) {
     <textarea value={paste} onChange={e => setPaste(e.target.value)} placeholder="Ya poora article yahan paste karo…" rows={7} data-testid="guides-paste"/>
     <Button type="button" disabled={busy || paste.trim().length < 20} onClick={() => run([['Pasted article', async () => paste]]).then(out => { if (out.every(x => x.ok)) setPaste(''); })} data-testid="guides-paste-save">Paste wala save karo</Button>
     {log.length > 0 && <ul className="ga-log" data-testid="guides-log">{log.map((x, i) => <li key={i} className={x.ok ? 'is-ok' : 'is-bad'} data-testid={'guides-log-' + i}><b>{x.name}</b> {x.msg}</li>)}</ul>}
-    <details className="ga-help" data-testid="guides-format"><summary>Article ka format</summary><pre>{FORMAT}</pre>
+    <details className="ga-help" data-testid="guides-format"><summary>Article ka format</summary><pre>{HAS_SHIFTS ? FORMAT : FORMAT_NEET}</pre>
       <p>Sirf "# Heading" zaroori hai. Upar wali lines (slug, title, description, kicker, practice) chahe to likho. Word file mein Heading 1 / Heading 2 aur bullet list wahi kaam karte hain. Same slug dobara daalne par article update hota hai.</p></details>
   </section>;
 }
@@ -78,7 +91,7 @@ export default function AdminGuides() {
   const load = useCallback(() => api('/admin/guides').then(x => { setD(x); setError(''); }, e => setError(e.message)), []);
   useEffect(() => { load(); }, [load]);
   return <div className="ga-page" data-testid="admin-guides">
-    <header className="ga-head"><Newspaper size={22}/><div><h1>JEE Guides</h1>
+    <header className="ga-head"><Newspaper size={22}/><div><h1>{nl('JEE Guides')}</h1>
       <p data-testid="guides-counts">{d ? `${d.published} published · ${d.total - d.published} draft` : 'Loading…'} · public page <Link to="/guides" target="_blank" data-testid="guides-public-link">/guides</Link></p></div></header>
     <p className="ga-note">Publish hote hi article website par dikhta hai. Agle deploy par woh bina JavaScript wale HTML aur sitemap.xml mein bhi aa jata hai.</p>
     <Upload onDone={load}/>

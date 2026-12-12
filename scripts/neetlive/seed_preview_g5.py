@@ -2,7 +2,8 @@
 - "TEST NEET G5 corrected mock (fixture)": a Live 180-question TEST mock (written + pasted, key "ABCD"[(n−1) mod 4])
 - TEST student "TEST G5 Student" (phone 9000054054, PIN 5454): one COMPLETED attempt on that mock (Q1–Q90 answered, Q50 wrong),
   then the owner's Key sudhaaro (Q2 bonus for all, Q50 dropped) → his result shows the latest key by default, "Original score" one tap away
-- the same student: one IN-PROGRESS attempt on TEST_NEET_FIXTURE_MOCK_1 (a few answers saved, not submitted)
+- the same student: one IN-PROGRESS attempt on TEST_NEET_FIXTURE_MOCK_1 (a few answers saved, not submitted). A paper's timer is 180 minutes:
+  when it runs out the server submits it by itself, so a re-run starts a fresh in-progress attempt (MOCK_1 again, else the TEST PYQ 2025)
 - the TEST student 6000000933 / PIN 4821: the same (a completed attempt on the G5 mock + a later Q101 bonus; one paper in progress)
 - TEST student "TEST G5 Student Done" (phone 9000054055, PIN 5455): one completed attempt, nothing in progress (My Tests opens on Completed)
 Run: cd /app/backend && set -a && . ./.env && set +a && python ../scripts/neetlive/seed_preview_g5.py
@@ -123,7 +124,7 @@ def main():
     c, uid = student()
     retire_strays(sid, [uid])
     aid = corrected(o, c, uid, sid, 100)
-    show(c, aid, in_progress(c, uid, ['TEST_NEET_FIXTURE_MOCK_1']), NAME)
+    show(c, aid, in_progress(c, uid, ['TEST_NEET_FIXTURE_MOCK_1', pyq]), NAME)
     c3, uid3 = student('6000000933', '4821', None)
     aid3 = corrected(o, c3, uid3, sid, 101)
     show(c3, aid3, in_progress(c3, uid3, ['TEST_NEET_FIXTURE_MOCK_1', pyq]), 'TEST student 6000000933')

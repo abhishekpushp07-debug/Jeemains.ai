@@ -28,10 +28,22 @@ export const SERIES = SITE.series ? {...JEE_SERIES_CFG, title:'', short:'', date
 export const OLD_SERIES_SLUG = JEE_SERIES_CFG.slug;   // JeeLive's address: on another site it only redirects to SERIES_PATH
 export const SERIES_PATH = '/series/' + SERIES.slug;
 export const JEE_SERIES = SERIES.id;   // name kept: the home exam's series id
-export const JEE_SERIES_DAYS = SERIES.days;
-export const JEE_SERIES_DATES = SERIES.dates;
-export const JEE_SERIES_START = SERIES.start;
-export const JEE_SERIES_START_SHORT = SERIES.start_short;
-export const JEE_SERIES_DATES_SHORT = SERIES.dates_short;
+// Phase 55: the dates come from ONE source, the server's series days (the owner's date editor). The LOCAL words above are only the first
+// paint before the first answer; the last answer is kept so a reload paints the owner's dates at once. applySeriesWords updates them all.
+const DAYS_KEY = 'series-days:' + SERIES.id;
+const kept = (() => { try { return typeof localStorage === 'undefined' ? null : JSON.parse(localStorage.getItem(DAYS_KEY) || 'null'); } catch (e) { return null; } })();
+export let JEE_SERIES_DAYS = SERIES.days;
+export let JEE_SERIES_DATES = SERIES.dates;
+export let JEE_SERIES_START = SERIES.start;
+export let JEE_SERIES_START_SHORT = SERIES.start_short;
+export let JEE_SERIES_DATES_SHORT = SERIES.dates_short;
+export const applySeriesWords = w => {
+  if (!w || !w.days) return false;
+  JEE_SERIES_DAYS = w.days; JEE_SERIES_DATES = w.dates; JEE_SERIES_START = w.start; JEE_SERIES_START_SHORT = w.start_short; JEE_SERIES_DATES_SHORT = w.dates_short;
+  Object.assign(SERIES, {days: w.days, dates: w.dates, start: w.start, start_short: w.start_short, dates_short: w.dates_short, placeholder: !!w.placeholder});
+  try { localStorage.setItem(DAYS_KEY, JSON.stringify(w)); } catch (e) { /* private mode: the next load asks again */ }
+  return true;
+};
+applySeriesWords(kept);
 export const seriesPath = id => id===SERIES.id ? SERIES_PATH : '/series/'+id;
 export const examPath = name => {const e=examByName(name);return e?'/exams/'+e.slug:'/home'};

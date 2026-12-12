@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -17,8 +17,10 @@ import { BottomTabs } from './components/BottomTabs';
 import { AppFirstGate, AppleRapidCard } from './components/AppFirst';
 import { useGlimpse } from './lib/appFirst';
 import { leavingHere } from './lib/signOutHome';
+import { api } from './lib/api';
+import { applySeriesWords } from './lib/exams';
 import { HOME_EXAM, RETIRED_EXAMS, SERIES, SERIES_PATH, OLD_SERIES_SLUG } from './lib/exams';
-import { PROFILE } from './lib/examProfile';
+import { PROFILE, SCORE_PATH } from './lib/examProfile';
 import { ComingSoon } from './components/ComingSoon';
 import { Header, Footer, Loading, Empty } from "./components/Shared";
 import Landing from "./features/Landing";
@@ -54,7 +56,10 @@ import './seo.css';
 import './guides.css';
 import './series-app.css';
 import './neet-subjects.css';
+import { WITCIRCLE } from './lib/witcircle';
 const Rank = lazy(() => import('./features/Rank'));
+const NeetRank = lazy(() => import('./features/NeetRank'));
+const NeetRapidFire = lazy(() => import('./features/NeetRapidFire'));
 const Matched = lazy(() => import('./features/Matched'));
 const Mission = lazy(() => import('./features/Mission'));
 const Misfire = lazy(() => import('./features/Misfire'));
@@ -82,12 +87,18 @@ const ChapterBookStudio = lazy(() => import('./features/ChapterBookStudio'));
 const Info = lazy(() => import("./features/Info"));
 const Contact = lazy(() => import("./features/Contact"));
 const SeoPage = lazy(() => import("./features/SeoPage"));
+const NeetPyqPage = lazy(() => import("./features/NeetPyqPage"));
 const GuideIndex = lazy(() => import("./features/Guides").then(m => ({default: m.GuideIndex})));
 const GuideArticle = lazy(() => import("./features/Guides").then(m => ({default: m.GuideArticle})));
 const DeleteAccount = lazy(() => import("./features/DeleteAccount"));
 const SectionPreview = lazy(() => import('./features/SectionPreview'));
 const SeriesPage = lazy(() => import('./features/SeriesPage'));
 /** An old series address (JeeLive's OLD_SERIES_SLUG path or the series id): students go to the same page on the home series path. */
+function OldScore() {
+  const loc = useLocation();
+  return <Navigate to={SCORE_PATH + loc.pathname.slice('/score-200'.length) + loc.search} replace />;
+}
+
 function OldSeries({from = '/series/' + OLD_SERIES_SLUG}) {
   const loc = useLocation();
   return <Navigate to={SERIES_PATH + loc.pathname.slice(from.length) + loc.search} replace />;
@@ -187,6 +198,8 @@ function Shell() {
   const player = loc.pathname.startsWith("/attempts/");
   const glimpse = useGlimpse();
   const tabs = (!!user || glimpse) && !player;
+  const [, setDays] = useState(0);   // Phase 55: the series date words from the one source (the owner's date editor); a new answer repaints
+  useEffect(() => { api('/series/' + SERIES.slug + '/days').then(d => applySeriesWords(d?.words) && setDays(v => v + 1)).catch(() => {}); }, []);
   useEffect(() => {
     document.body.classList.toggle('has-tabs', tabs);
   }, [tabs]);
@@ -232,13 +245,15 @@ function Shell() {
             <Route path="/book-series/:id" element={<Protected><BookSeries /></Protected>} />
             <Route path="/super-admin/*" element={<Protected staff><AdminWorkspace /></Protected>} />
             <Route path="/profile" element={<Protected><Profile /></Protected>} />
-            <Route path="/rank" element={<Rank />} />
+            <Route path="/rank" element={WITCIRCLE ? <NeetRank /> : <Rank />} />
+            {WITCIRCLE && <Route path="/rapid-fire" element={<Protected><NeetRapidFire /></Protected>} />}
             <Route path="/mission" element={<Protected><Mission /></Protected>} />
             <Route path="/misfire" element={<Protected><Misfire /></Protected>} />
             <Route path="/choice" element={<Protected><StudentChoice /></Protected>} />
             <Route path="/high-chance" element={<Protected><HighChance /></Protected>} />
-            <Route path="/score-200" element={<Protected>{PROFILE.score_ready ? <Score200Hub /> : <ComingSoon name={PROFILE.score_name} testId="score-coming-soon" body={`${PROFILE.score_name} ke papers (${PROFILE.paper} sawaal, ${PROFILE.score_max} mein se) NEET releases ke saath aayenge. Tab tak Mock Tests aur Chapter-wise se practice karo.`}/>}</Protected>} />
-            <Route path="/score-200/:series" element={<Protected>{PROFILE.score_ready ? <Score200Series /> : <ComingSoon name={PROFILE.score_name} testId="score-coming-soon" body={`${PROFILE.score_name} ke papers (${PROFILE.paper} sawaal, ${PROFILE.score_max} mein se) NEET releases ke saath aayenge. Tab tak Mock Tests aur Chapter-wise se practice karo.`}/>}</Protected>} />
+            {SCORE_PATH !== "/score-200" && <Route path="/score-200/*" element={<OldScore />} />}
+            <Route path={SCORE_PATH} element={<Protected>{PROFILE.score_ready ? <Score200Hub /> : <ComingSoon name={PROFILE.score_name} testId="score-coming-soon" body={`${PROFILE.score_name} ke papers (${PROFILE.paper} sawaal, ${PROFILE.score_max} mein se) NEET releases ke saath aayenge. Tab tak Mock Tests aur Chapter-wise se practice karo.`}/>}</Protected>} />
+            <Route path={SCORE_PATH + "/:series"} element={<Protected>{PROFILE.score_ready ? <Score200Series /> : <ComingSoon name={PROFILE.score_name} testId="score-coming-soon" body={`${PROFILE.score_name} ke papers (${PROFILE.paper} sawaal, ${PROFILE.score_max} mein se) NEET releases ke saath aayenge. Tab tak Mock Tests aur Chapter-wise se practice karo.`}/>}</Protected>} />
             <Route path="/test-pass" element={<Protected><TestPass /></Protected>} />
             <Route path="/matched" element={<Matched />} />
             <Route path="/matched/:sid" element={<Matched />} />
@@ -300,6 +315,8 @@ function Shell() {
             <Route path="/accessibility" element={<Info />} />
             <Route path="/contact" element={<Contact />} />
             {SEO_PATHS.map(p => <Route key={p} path={p} element={<SeoPage />} />)}
+            {HOME_EXAM === 'neet-ug' && <Route path="/neet-ug/pyq/:year" element={<NeetPyqPage />} />}
+            {HOME_EXAM === 'neet-ug' && <Route path="/neet-ug/pyq/:year/:q" element={<NeetPyqPage />} />}
             <Route path="/guides" element={<GuideIndex />} />
             <Route path="/guides/:slug" element={<GuideArticle />} />
             {Object.entries(OLD_SEO).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}

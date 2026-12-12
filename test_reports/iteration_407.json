@@ -1,0 +1,41 @@
+{
+  "summary": "Phase 75 (Matched I on NeetLive) read-only check on the preview. Nothing was pressed: no Padhai chalao, Card banao, Taaza karo, Lagao, upload or switch. Backend pytest passed 10/10. GET /api/admin/matched/exams as the owner returns exactly one exam, 'neet-ug', with shifts ['Single paper'], formats ['mcq'], subjects Physics/Chemistry/Botany/Zoology, 82 chapters (29/21/17/15), 10 tags, 21 scores and the levels Easy/Medium/Hard/Extremely hard. The JSON has no JEE, Mathematics, BITSAT or Shift words. GET /yaad/padhai shows run null, busy false, today calls 0 and model gpt-6-astra. The TEST student 9000062062 gets 403 and a signed-out user gets 401 on exams, yaad/cards/list and yaad/padhai. /api/choice/bank?exam=neet-ug returns 404. UI: the kicker reads 'NEET UG · SERIES × NEET UG 2027'. The tabs include 50 Mocks, Yaad, Poora database and Exams. The Series line reads 'Series: 0 / 50 mock website par …'. Khule issues shows 0. The Exams card shows 'NEET UG pack v1' with a 'Paper: Single paper' row. Yaad shows the Padhai chalao and Taaza karo buttons, its section rows start with 'Series', the limits row reads 'Har paper mein match', and the rate line names the reader (gpt-6-astra). On Home, the student sees only the NEET UG, SCORE 650 and NEET UG 2027 tiles; the Student Choice tile is hidden. There is no sideways scroll at 340, 390 or 1440 px, and dark mode works through the real toggle. However, JeeLive words are still on other Matched tabs: 'JEE Main' on Real papers, a 'Shifts' heading on Students tak, a 'Sab shifts' option on Jaanch, lowercase 'shift' on several tabs, and 'AITS' on several tabs. The Yaad tab also logs one React console error.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Matched › Yaad tab", "issue": "Opening the Yaad tab logs a console error: 'Cannot infer the option value of complex children. Pass a `value` prop…'. The likely source is an <option> without a value prop inside the Yaad card components. YaadCardList.js:25 has SECTIONS.map(s=><option key={s}>{s}</option>), which should get value={s}. There may be other options in the YaadCards subtree; fix every option there that has no value prop.", "selector": "[data-testid=yaad-card-filter-section]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Matched tabs other than Exams/Yaad/Issues/Upload (the brief says 'no JEE, Mathematics, BITSAT or Shift words on Matched screens')", "issues": [
+        "Real papers tab (MatchedPapers.js:59): 'Master › JEE Main › 2027 Jan Attempt ka paper test bante hi …' plus 'Ek shift ka NTA paper'",
+        "Students tak tab (MatchedStudents.js:50): <h2>Shifts</h2>, 'Upar published shifts chuniye', 'Mock banao (koi shift nahi chuni)'",
+        "Jaanch tab (MatchedReview.js:18): option 'Sab shifts' (data-testid review-filter-shift); 'AITS ID' text",
+        "50 Mocks tab: '0 shift count mein', 'Real shifts'; Poora database: 'Aap har shift khud Publish'; January din: 'har shift ke din'",
+        "'AITS' still appears on Jaanch, Cards (CSV header 'AITS ID'), Real papers, Students tak ('AITS dinon') and Settings ('AITS line mein 0')",
+        "MatchedAits.js:21: the stale-Jod hint says 'Master › JEE Main › All India Test Series'. It is not shown now because there are 0 sources, but it will appear on NeetLive once Series mocks exist"
+      ]},
+      {"screen": "Matched › Yaad", "issues": [
+        "The header line says 'padhne wala AI: claude-opus-5-5', while the 'Database ki padhai' line says 'Padhne wala: gpt-6-astra'. Two different reader models are named on one screen, which can confuse the owner. Confirm which one is meant, or label them clearly.",
+        "On the 'Taaza karo' button the icon sits above the label (stacked), while 'Padhai chalao' has the icon inline. The two buttons look different.",
+        "At 390 px the card-field table's last column 'LEVEL KHAALI' sits against the right edge and looks clipped (there is no page-level sideways scroll)."
+      ]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_phase75_matched_neet.py", "/app/test_reports/pytest/pytest_p75.xml"],
+  "action_items": [
+    "Profile-gate the remaining JeeLive words on the Matched tabs (Real papers 'JEE Main', Students tak 'Shifts', Jaanch 'Sab shifts', lowercase 'shift' copy, 'AITS' labels, and the MatchedAits stale hint) using HAS_SHIFTS and SERIES_SECTION, the same way the Exams and Yaad tabs already do",
+    "Add a value prop to the <option> elements in the Yaad card components (YaadCardList.js:25 and any others) to clear the React console error",
+    "Clarify the two reader-model names on the Yaad screen (claude-opus-5-5 and gpt-6-astra)"
+  ],
+  "critical_code_review_comments": [
+    "HomeParts.js useChoiceOpen: the tile is hidden on any error and on a 404. This is correct, but every Home load on NeetLive logs an expected 404 for /api/choice/bank in the browser console. Consider a 200 response like {open:false}, so the console stays clean.",
+    "MatchedReview.js still has data-testid 'review-filter-shift' and the 'Sab shifts' copy, with no HAS_SHIFTS gate"
+  ],
+  "updated_files": ["/app/backend/tests/test_phase75_matched_neet.py"],
+  "success_rate": {"backend": "100% (10/10)", "frontend": "~90% (all requested checks pass; leftover JEE/Shift/AITS words on non-requested Matched tabs; 1 console error on Yaad)"},
+  "seed_data_creation": "None. Read-only. Logins only (owner and TEST student 9000062062).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Responses are wrapped as {data, error, meta}. Run test_phase75_matched_neet.py with pytest under the default pytest.ini (read-only). Owner session: page.request.post('/api/auth/login'). Student session: page.request.post('/api/auth/phone', {phone, pin}). Tabs are reachable at /super-admin/matched?tab=<key>. The theme toggle is data-testid*='theme' and sets html.dark. The *iso75 suites were not run, as instructed."
+}

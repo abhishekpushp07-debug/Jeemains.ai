@@ -41,7 +41,7 @@ def _level_ai(card, pack):
 
 def view(card, on, pack=None):
     """What a student may see of one card's fields: {chapter, topic, subtopic, tags, level}; an AI-filled one is None while the switch is Off."""
-    pack = pack or EP.load((card or {}).get('exam') or 'jee-main')
+    pack = pack or EP.load((card or {}).get('exam') or EP.home())
     card = card or {}
     path = card.get('path') or {}
     value, src = path.get('value') or {}, path.get('from') or {}
@@ -65,7 +65,7 @@ async def on():
 async def counts():
     """How many cards have an AI-filled level, chapter or tags today (what the switch would let through)."""
     n = {'level': 0, 'path': 0, 'tags': 0, 'cards': 0}
-    pack = EP.load('jee-main')
+    pack = EP.load(EP.home())
     async for c in db.tejas_yaad_cards.find({'gone': {'$ne': True}, 'card': {'$ne': None}}, {'card': 1}):
         card = c.get('card') or {}
         n['cards'] += 1

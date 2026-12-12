@@ -20,6 +20,7 @@ from . import yaad_fill as YF
 from . import yaad_read as YR
 from . import yaad_sync as YS
 from .db import db, now, uid
+from .yaad_read import HOME_NAME
 
 cards = db.tejas_yaad_cards
 runs = db.tejas_yaad_runs
@@ -31,9 +32,11 @@ STREAK = 3
 CAP = 1.5
 PREFLIGHT = {'cost': 0.12, 'seconds': 20}   # one real picture question read on 8 Dec 2026 (one question: an estimate, not a measure)
 NEED_OK = 10
+LOW_BALANCE = ('Universal Key ka balance kam hai, isliye padhai ruki. Profile → Manage plan → Universal Key → Add Balance kijiye, phir "Aage chalao" '
+               'dabaiye. Jo padh liye, woh save hain.')
 TODO = {'gone': {'$ne': True}, 'card.state': 'needs_ai', 'ai_read': {'$exists': False}}
-READ = f"""ROLE You read one JEE Main practice question from the website's own database and fill its card, so it can later be compared with
-real JEE Main questions.
+READ = f"""ROLE You read one {HOME_NAME} practice question from the website's own database and fill its card, so it can later be compared with
+real {HOME_NAME} questions.
 INPUT subject; answer format; the question as images and/or text; its options; its key; the chapter families of the subject with their
 topics and subtopic families (one per line: family | topic | subtopic family).
 DO 1. If images are given, copy the stem and the options exactly (mathematics in LaTeX); with no images leave stem and options empty.
@@ -128,7 +131,7 @@ async def read_one(c, pack, alias):
     if (c.get('pictures') or (q or {}).get('render_mode') == 'source') and not images:
         await cards.update_one({'_id': c['_id']}, {'$set': {'ai_read': {'state': 'held', 'why': 'picture', 'at': now(), 'version': VERSION}}})
         return 'held'
-    lines, _ = await A._topics(c['subject'])
+    lines, _ = await YF.topics(c['subject'])
     text = json.dumps({'subject': c['subject'], 'answer_format': 'NUM' if c.get('type') == 'integer' else 'MCQ', 'question_text': A._text(c.get('text'), 6000),
                        'options': c.get('options') or [], 'key': c.get('answer'), 'families': lines}, ensure_ascii=False)
     value, meta = await ask(text, images)
@@ -204,6 +207,9 @@ async def start(kind, actor, ids=None):
     if not token:
         raise S.StateError('Padhai pehle se chal rahi hai.')
     try:
+        # A card whose call went out when the server stopped (paid, reply not saved) is put aside, never read again by itself: no double spend.
+        await cards.update_many({'ai_inflight': {'$exists': True}}, {'$set': {'ai_read': {'state': 'held', 'why': 'crash', 'at': now(), 'version': VERSION}},
+                                                                     '$unset': {'ai_inflight': ''}})
         if kind == 'resume':
             last = await runs.find_one({}, sort=[('started_at', -1)])
             if not last or last.get('state') == 'done':
@@ -265,7 +271,9 @@ async def _run(rid, token):
             if not c or c.get('gone') or c.get('ai_read') or (c.get('card') or {}).get('state') == 'full':
                 continue
             try:
+                await cards.update_one({'_id': c['_id']}, {'$set': {'ai_inflight': {'run': rid, 'at': now()}}})
                 out = await read_one(c, pack, alias)
+                await cards.update_one({'_id': c['_id']}, {'$unset': {'ai_inflight': ''}})
                 got['read' if out == 'done' else 'held'] += 1
                 got['calls'] += out == 'done'
                 streak = 0 if out == 'done' else streak
@@ -273,6 +281,7 @@ async def _run(rid, token):
                 if isinstance(e, astra.AstraUnavailable) and A.BAD_REPLY not in str(e):
                     raise
                 got['calls'] += 1
+                await cards.update_one({'_id': c['_id']}, {'$unset': {'ai_inflight': ''}})
                 again = await _missed(c, e)
                 queue.extend([c['_id']] if again else [])
                 got['failed'] += not again
@@ -289,7 +298,7 @@ async def _run(rid, token):
     except Stop as e:
         state, say = 'stopped', str(e)
     except astra.AstraUnavailable as e:
-        state, say = 'stopped', 'AI ruk gaya: ' + str(e)[:200]
+        state, say = 'stopped', (LOW_BALANCE if 'balance' in str(e).lower() else 'AI ruk gaya: ' + str(e)[:200])
     except Exception:
         log.exception('Yaad database reading')
         state, say = 'stopped', 'Padhai ruk gayi (andar ki gadbad). "Aage chalao" dabaiye.'

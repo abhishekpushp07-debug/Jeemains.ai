@@ -13,11 +13,12 @@ from . import high_chance as HC
 from .astra import AstraUnavailable
 from .book_pdf import inspect
 from .book_store import digest, fence, identity, renew, save_book
-from .db import db, files, now
+from .db import audit, db, files, now
 from .hc_ai_read import assemble, chapters, give_page, read_page, take_page
 from .step_guard import beat
 
 PER_STEP = 4
+BAD_STOP = 3   # "AI se padho" stops after this many bad AI answers in a row (Phase 66)
 pages_read = db.tejas_hc_pages
 held = db.tejas_hc_held
 
@@ -143,6 +144,13 @@ async def step(book, token, source):
             await pages_read.replace_one({'_id': f'{book.id}:{n}'}, {'_id': f'{book.id}:{n}', 'book_id': book.id, 'number': n, 'read': got,
                                                                     'error': err, 'at': time.time()}, upsert=True)
             done = p['hc_read'] = n
+            p['hc_bad'] = p.get('hc_bad', 0) + 1 if err else 0
+            if p['hc_bad'] >= BAD_STOP:   # paid reading never goes on giving bad answers: stop after 3 in a row, no more AI pages
+                book.state = 'failed'
+                p['message'] = f'AI ke {BAD_STOP} jawab lagatar saaf nahi the, isliye AI padhna roka gaya: {done} / {total} page padhe. Aage koi AI page kharch nahi hoga.'
+                await save_book(book, token)
+                await audit('system', 'High chance AI reading stopped', f'book:{book.id}', f'{BAD_STOP} bad AI answers in a row at page {n}')
+                return False
             beat(book.id, 'hc page read')
             await renew(book, token)
         book.state = 'reading'

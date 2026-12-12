@@ -10,10 +10,15 @@ def test_catalogue_neet_only(student):
     assert items[0]["subjects"] == ["Physics", "Chemistry", "Botany", "Zoology"]
 
 
-def test_syllabus_82(student):
+def test_syllabus_82(student, owner):
+    # Phase 74 (DECISIONS.md): chapter-wise High Chance is saved Off, so a student is refused; the 82-chapter syllabus is read on the owner's chapters card.
     r = student.get("/api/high-chance/chapters")
-    assert r.status_code == 200
-    s = r.json()["data"]["syllabus"]
+    assert r.status_code == 403 and student.get("/api/high-chance/chapterwise/open").json()["data"]["open"] is False, r.text[:200]
+    s = []
+    for subj in ("Physics", "Chemistry", "Botany", "Zoology"):
+        r = owner.get("/api/admin/high-chance/neet-ug/chapters", params={"subject": subj})
+        assert r.status_code == 200, r.text[:200]
+        s += r.json()["data"]["syllabus"]
     c = collections.Counter(i["subject"] for i in s)
     assert len(s) == 82 and dict(c) == {"Physics": 29, "Chemistry": 21, "Botany": 17, "Zoology": 15}, dict(c)
 

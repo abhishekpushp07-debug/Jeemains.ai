@@ -84,6 +84,8 @@ def shift_name(p):
         d = date.fromisoformat(p.get('date') or '')
     except ValueError:
         return p.get('title') or ''
+    if not R.SHIFTS:   # NeetLive: one paper a year, no shift
+        return f"{d.day} {d.strftime('%b')} {d.year} · {R.EXAM_KEY} paper"
     return f"{d.day} {d.strftime('%b')} {d.year} · Shift {p.get('shift')}"
 
 
@@ -143,7 +145,7 @@ def cands_of(c, b, d):
 
 
 def row(b, d, mock, pct, by, card, rid):
-    r, q = b['reals'][rid][0], int(card[5:7])
+    r, q = b['reals'][rid][0], int(card[5:])
     p, doc = b['papers'][r['paper']], d['doc'].get((card, rid)) or {}
     return {'card': card, 'aits_id': R.aits_id(mock, q), 'mock': mock, 'q': q, 'real': rid, 'paper': p['_id'], 'shift': shift_name(p), 'origin': p.get('origin'),
             'number': r.get('number'), 'subject': r.get('subject') or '', 'pct': pct, 'by': by, 'status': doc.get('status') or 'SUGGESTED',

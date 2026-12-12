@@ -7,7 +7,7 @@ import {usePageTitle} from '../../lib/pageMeta';
 import {ErrorBox} from '../../components/Shared';
 import {Art,LOOK,MockRow,Stats,WhyBox,rowState,PAPER_LINE} from './parts';
 import '../../score200.css';
-import {PROFILE} from '../../lib/examProfile';
+import {PROFILE,SCORE_PATH} from '../../lib/examProfile';
 
 const SERIES=['bloodline','wingfire'];
 const pad=n=>String(n).padStart(2,'0');
@@ -19,7 +19,7 @@ function Hero({s,look,onBack}){
   <p className="s2-eyebrow">{PROFILE.score_name.toUpperCase()} · {PROFILE.key.toUpperCase()}</p>
   <h1 className="s2-title" data-testid="s2-title">{look.name}.</h1>
   <p className="s2-tag">{look.tag}</p>
-  <p className="s2-meta">24 mocks · {PAPER_LINE} each · built for {look.correct} correct</p>
+  <p className="s2-meta">{PROFILE.paper>100?'Fixed mocks':'24 mocks'} · {PAPER_LINE} each · built for {look.correct} correct</p>
  </div></section>;
 }
 
@@ -48,7 +48,7 @@ function Weightage({s,d,look,next,onMade}){
 const Forge=()=><section className="s2-box s2-note" data-testid="s2-forge"><i/><p>The forge is hot. The mocks are being made on neetlive.ai; each one opens here by itself the day it is published.</p></section>;
 
 function MockList({d,back,now,next}){
- return <section data-testid="s2-mocks"><p className="s2-label">The 24 mocks · in order</p>
+ return <section data-testid="s2-mocks"><p className="s2-label">{PROFILE.paper>100?'The mocks · in order':'The 24 mocks · in order'}</p>
   {d.phases.map((p,i)=>{const {range,name}=phaseParts(p.label);return <div key={p.label}>
    {i>0&&<p className="s2-phase-head" data-testid={'s2-phase-'+(i+1)}>Phase {i+1} · {name}<span>{range}</span></p>}
    {p.mocks.map(m=><MockRow key={m.mock} m={m} label={'Mock '+m.mock} sub={PAPER_LINE+' · '+name} tile={pad(m.mock)} next={m.mock===next}
@@ -61,14 +61,14 @@ const Papers=({d,back,now})=>d.weightage.length>0&&<section data-testid="s2-pape
   offset={d.offset} now={now} back={back} testId={'s2-paper-'+p.number}/>)}</section>;
 
 function Body({s,d,nav}){
- const look=LOOK[s],back='/score-200/'+s,now=Date.now()/1000+d.offset;
+ const look=LOOK[s],back=SCORE_PATH+'/'+s,now=Date.now()/1000+d.offset;
  const all=d.phases.flatMap(p=>p.mocks),rows=all.filter(m=>m.mine);
  const next=(all.find(m=>m.open&&rowState(m,now)==='resume')||all.find(m=>m.open&&rowState(m,now)==='start'))?.mock;
  const done=rows.filter(m=>rowState(m,now)==='result').length;
  const bests=rows.map(m=>m.mine.best).filter(x=>x!=null);
  return <div className="s2-wrap">
   <WhyBox look={look} testId="s2-why"/>
-  <Stats done={done} best={bests.length?Math.max(...bests):null} look={look}/>
+  <Stats done={done} best={bests.length?Math.max(...bests):null} look={look} total={all.length}/>
   {d.weightage_on&&d.live_mocks.length>0&&<Weightage s={s} d={d} look={look} next={next} onMade={id=>nav('/sets/'+id,{state:{returnTo:back}})}/>}
   {!d.live_mocks.length&&<Forge/>}
   <Papers d={d} back={back} now={now}/>
@@ -83,9 +83,9 @@ export default function Score200Series(){
  const [d,setD]=useState(null),[error,setError]=useState('');
  const load=useCallback(()=>api('/score200/'+s).then(x=>{setD({...x,offset:x.server_now-Date.now()/1000});setError('');}).catch(e=>setError(e.message)),[s]);
  useEffect(()=>{if(s)load();},[s,load]);
- if(!s)return <Navigate to="/score-200" replace/>;
+ if(!s)return <Navigate to={SCORE_PATH} replace/>;
  return <div className={'s2-page '+(s==='wingfire'?'s2-wf':'s2-bl')} data-testid={'s2-page-'+s}>
-  <Hero s={s} look={LOOK[s]} onBack={()=>nav('/score-200')}/>
+  <Hero s={s} look={LOOK[s]} onBack={()=>nav(SCORE_PATH)}/>
   {d?<Body s={s} d={d} nav={nav}/>:<div className="s2-wrap">{error?<ErrorBox error={error} retry={load}/>:<p className="s2-label"><Loader2 size={15} className="spin"/> Loading…</p>}</div>}
  </div>;
 }

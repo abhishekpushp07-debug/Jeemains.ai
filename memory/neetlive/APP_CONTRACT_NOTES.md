@@ -38,3 +38,46 @@ Notes the app build must honour. Each note names the phase that set it and the e
 ## Phase 32 — collected (G3 closed)
 
 For the app (Phase 84), in one place: exam profile NEET UG (180 = 45 × P / C / B / Z, MCQ A–D, +4 / −1, 720, Biology total) — Phase 23 / 26; Score 650 — Phase 26; chapter time rates — Phase 28; High Chance 4 subjects and NMC units — Phase 29; series address /series/all-india-neet + coming soon — Phase 30; words and percentile_words — Phase 31. Health names the service from site settings (neetlive.ai). /api/openapi.json is owner-only (401 signed out, 403 student, 200 owner) and is never needed by the app.
+
+## Phase 63 — practice engines quick-check (Dec 2026; a Witcircle feed note)
+- Solution button during a paper: on NeetLive it is now offered on NEET UG papers (before, `solution.offered` was always false with `reason: "exam"`, because the rule named JEE Main only). Same block shape: `GET /api/attempts/{id}/solution` → `{solution: {offered, reason, reason_text, ...}, status, deadline, server_now}`; the open / close / content doors are unchanged. The owner's switch kinds keep their keys; on NeetLive two labels read `PYQ aur NEET 2027 paper` and `Baaki NEET UG practice tests` (JeeLive's are unchanged).
+- Unchanged shapes (checked): Student Choice `GET /api/choice/bank`, `POST /api/choice/papers` (modes pick / random / misfire; 180 at most, 45 a subject, minutes from the rates), Misfire `GET /api/my/misfire/summary`, `/api/my/misfire/mock-home`; Chapter-wise catalogue `GET /api/exam-navigation/neet-ug/catalogue?kind=chapters` (404 while the switch is Off); `/api/question-tags/{set_id}?soft=1`; `/api/competitions`, `/api/book-series`, `/api/guides`.
+- Every one of these is addressed by a stable id (set / paper / attempt) with its `revision` / `version`; a Choice or Misfire paper is a stable `tejas_choice_papers` id derived from the student and the request key.
+
+## Phase 66 — High Chance supply shape (for G9 / Witcircle; Dec 2026)
+- Student doors (signed-in, the same for every student, no answers): `GET /api/high-chance/bank?exam=neet-ug` → `{subjects: {Physics|Chemistry|Botany|Zoology: {open, count}}, max_questions: 180, minutes_per_question}`; `GET /api/high-chance/subjects/{subject}/questions?page=` → the subject's list in the owner's order `{items: [{id, number, type: "mcq", chapter, text, stem: [{url, w, h}]}]}`; `GET /api/high-chance/chapters`, `GET /api/high-chance/chapterwise/open`, `GET /api/high-chance/coverage`, `GET /api/high-chance/my-mocks`.
+- Paper doors: `POST /api/high-chance/papers {exam, request_key, mode: random|pick, counts}` and `POST /api/high-chance/chapterwise/papers` → `{set_id}`; the id is derived from the student and the request key (the same request gives the same paper), then the usual `POST /api/sets/{set_id}/start` → attempt. Up to 180, 45 a subject, +4 / −1 / 0, no rank, no Dream; no daily paper limit (owner, 30 Nov).
+- Stable addresses: list questions `hc-<sub>-<hex>` (never reused; taken off = `removed`, put back keeps the id); the owner page `revision` (`tejas_hc_settings.revision`) increases on every owner change (switches, list, tags sheet and its undo) — the epoch a feed can poll; a made paper keeps its questions.
+- Pictures: today a signed, expiring link per question piece (`/api/media/high-chance/{hc_id}/{index}-{exp}-{sig}`, private crops). **Gap for G9:** Witcircle needs immutable hash URLs; the stored crops are files with their own ids, so a hash-named, cacheable door for the feed is to be added in Phases 83–84 (not changed now).
+- Owner-only (never fed): the PDFs, "AI se padho" (`GET .../pdfs/book/{id}/ai-cost` cost first, `POST .../read-with-ai` with `cost_pages`), tags sheet and `tags/undo`, Tag Bank, gaps, "Theek karo".
+
+## Phase 66 — Score 650 supply shape (for G9 / Witcircle; Dec 2026)
+- Student doors (machine name stays `score200`; the NeetLive address is `/score-650`, `/score-200` redirects): `GET /api/score200/home` → `{series: [{series: bloodline|wingfire, name, tag, live, weightage_on, mocks, done}]}`; `GET /api/score200/{series}` → `{live, live_mocks, phases: [{label, mocks: [{mock, open, done, ...}]}]}` with the mocks the bank has (NEET: no fixed 24); `POST /api/score200/{series}/start {mock}` → the mock's paper; `POST /api/score200/{series}/weightage`.
+- Papers: one Live paper per mock and release version, id `s200-<bl|wf>-<mock 2 digits>-r<version>` in `tejas_choice_papers` (`test_kind` Score kind): 180 questions in the printed order (`BL-01-001` … `BL-01-180`), 45 a subject, MCQ only, 180 minutes, +4 / −1 / 0. A new release is a new version (`r2`); the old paper and its attempts stay.
+- Stable addresses: Question IDs `BL|WF-<mock>-<3-digit position>` (never reused), the release `version`, the series switch state. Keys and the nine-part worked solutions are released with the result (after submit), never before.
+- Pictures: the crop job's pieces (question + 4 options + solution) are private files; students get them through the paper's own signed picture door. **Gap for G9 (same as High Chance):** immutable hash URLs for public question pictures, originals private (FIX_LIST G9-HC-PICS, Phase 93).
+- Owner-only (never fed): bank files, dry run, DNA join, double cut, Crop Pass, Recipe aur Samples, "Format aur sample" (`GET /api/admin/score200/format/{format.pdf|sample_bank.pdf|dna_template.xlsx}`).
+
+## Phase 75 — Matched cards and tags (what NeetLive will supply to Witcircle, G9 / Phases 83–84)
+- **Pack** (`GET /api/admin/matched/exams`, owner): `{id: 'neet-ug', name: 'NEET UG', version: 1, subjects [P, C, B, Z], formats ['mcq'], shifts ['Single shift'], sections [PYQ, Chapter-wise, Mocks], chapters {subject: [82 chapter names]}, levels [{upto, id, name} ×4], tags 10, scores 21}`. The pack id + `version` address every card's meaning; a new pack version is a new epoch.
+- **Card** (one per question, `tejas_yaad_cards`): stable id `Y` + 20 hex (a hash of subject, type, words, options, key and picture marks — the same question in several places is one card). Fields: `exam`, `subject`, `type` (always `mcq` on NEET), `text`, `options` [4], `answer` [letter], `pictures` (bool), `chapter` (the website's), `locations` [{section (Series | PYQ | High Chance | Chapter-wise | Bloodline | Wing Fire | Mocks), set_id, question_id, number, title, label, visible_from}], `sections`, `visible_from`, `gone` (never deleted; a card whose places all went keeps with none).
+- **Card fields** (`card`): `path {value {chapter, topic, subtopic}, from {part: source}}`, `tags {value {F1..F10}, from}`, `scores {value {21 ids, 0–100}, from}`, `level {value easy|medium|hard|extremely_hard, from}`. `from` names the source (`owner`, `sheet:…`, `ai:…`, `site`, `formula`). Students only ever see AI-filled parts when the owner's "Card AI students" switch is On.
+- **Tags** F1–F10: the pack's fields (text or choice, `required` from the pack); the same ten on JEE and NEET, so one Witcircle reader serves both.
+- **Joins** ("Ek sawaal, do bhasha"): `tejas_yaad_joins {_id: from card, into: card, kind language|same, undone}` — a joined card's places live on the card it joined; undo restores both.
+- Revision: a card's content change gives a new card id (the old one keeps as `gone`); field edits keep the id and are audited (`owner_history`, last 20).
+
+## Matched student doc (Phase 81)
+- `GET /api/matched/{id}` items: `n`, `subject` (Physics / Chemistry / Botany / Zoology on NEET), `jee` (machine field name: the real NEET paper's question), and `ours[]` (our Series question with `correct` only when its day's result is out). While Students tak is Off: 404.
+
+## Phase 83 — the Witcircle feed v1 (NeetLive → Witcircle)
+- NeetLive builds no app of its own. Witcircle, one app for JEE + NEET, pulls NEET from `GET /api/feed/v1/{feed}`: signed server to server (HMAC-SHA256, new `WITCIRCLE_FEED_KEY`), cursor delta with tombstones, ETag pages, pictures by content hash. The contract is `WITCIRCLE_FEED_V1.md`; the shapes are mapped to the JeeLive app doors in `WITCIRCLE_FEED_INVENTORY.md`.
+- 14 named feeds: catalogue, papers, series, score650, high-chance, chapter-wise, choice, misfire, keys, results, rank, matched, matched-cards, pictures.
+- Keys and solutions go out only after release (series day result release). Otherwise they travel inside a submitted attempt's result. Content never carries `answer`, `solution` or `correct`.
+- Students are pseudonyms `p_<32 hex>`, never a phone, PIN, name or session.
+- Off by default (owner switch) and off without the key: 503 `{off: true}`.
+
+## Phase 84 — Witcircle inbound v1 (Witcircle → NeetLive)
+- Rank (NEET rank & college predictor, Dream 0–720, Mission counts) and Rapid Fire are hosted by Witcircle and shown on the website through signed relays to `WITCIRCLE_SERVER_URL` (same HMAC and key as feed v1; the student is only `p_…`).
+- 3 s timeout, breaker 5 in 60 s → 30 s, calm 503 "Abhi jud nahi paaya…", never a sign-out. Replies are sanitised (no phone, no other student's name, no non-NEET row).
+- The proposal is in `WITCIRCLE_INBOUND_V1.md`; the handover is `WITCIRCLE_HANDOVER.md`.
+- The JeeLive app-server connector is blank on NeetLive.

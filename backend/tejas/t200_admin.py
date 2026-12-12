@@ -17,9 +17,9 @@ SCORE = _exam_profile()['score_name']   # 'Score 200' (JeeLive) / 'Score 650' (N
 router = APIRouter(prefix='/api/admin/score200', tags=[f'{SCORE}'])
 Series = Literal['bloodline', 'wingfire']
 SER = Path(pattern=r'^(bloodline|wingfire)$')
-MOCK = Path(ge=1, le=24)
-QID = Path(pattern=r'^(BL|WF)-\d{2}-\d{2}$')
-PAGE = 75
+from .t200_read import PAPER as PAGE, POS   # one mock a page (JeeLive 75, NEET UG 180); ID positions 2 / 3 digits
+MOCK = Path(ge=1, le=24 if POS == 2 else 99)
+QID = Path(pattern=r'^(BL|WF)-\d{2}-\d{%d}$' % POS)
 
 
 class NewFile(Payload):
@@ -56,12 +56,12 @@ class AllNote(Payload):
 
 
 class Chosen(Payload):
-    mocks: list[Annotated[int, Field(ge=1, le=24)]] = Field(min_length=1, max_length=24)
+    mocks: list[Annotated[int, Field(ge=1, le=24 if POS == 2 else 99)]] = Field(min_length=1, max_length=24 if POS == 2 else 99)
 
 
 _OWN = 'owner_only_score200_admin_own_collections'
 CONTRACTS = {f't200_admin.{name}': (_OWN, tier, mode) for name, tier, mode in (
-    ('overview', 'normal', 'read'), ('new_file', 'control', 'owner_file_hash_identity'), ('part', 'control', 'immutable_part_hash'),
+    ('overview', 'normal', 'read'), ('format_file', 'normal', 'read'), ('new_file', 'control', 'owner_file_hash_identity'), ('part', 'control', 'immutable_part_hash'),
     ('complete_file', 'control', 'leased_completion'), ('new_import', 'control', 'not_idempotent_audited'), ('import_view', 'normal', 'read'),
     ('apply_import', 'control', 'state_checked_single_apply_audited'), ('mock_list', 'normal', 'read'), ('mock_gallery', 'normal', 'read'),
     ('crop_decide', 'control', 'fingerprint_bound_audited'), ('live_change', 'control', 'idempotent_flag_audited'),
@@ -100,7 +100,7 @@ async def overview(u=Depends(owner)):
         out[s] = {'name': P.NAME[s], 'tag': P.TAG[s], 'version': b.get('version', 0), 'summary': b.get('summary'), 'crop': b.get('crop'),
                   'live': bool(b.get('live')), 'weightage_on': bool(b.get('weightage_on')), 'applied_at': b.get('applied_at'),
                   'history': (b.get('history') or [])[-10:], 'mocks_live': sum(m.get('status') == 'live' for m in mocks),
-                  'mocks_ready': sum(bool(m.get('ready')) for m in mocks), 'mocks_passed': sum(bool(m.get('crop_passed')) for m in mocks),
+                  'mocks_ready': sum(bool(m.get('ready')) for m in mocks), 'mocks_passed': sum(bool(m.get('crop_passed')) for m in mocks), 'mocks_total': len(mocks),
                   'files': [await S.file_view(f) async for f in S.col('files').find({'series': s}).sort('created_at', -1).limit(8)],
                   'imports': [clean(i, ('report', 'mocks', 'problems')) | {'id': i['_id'], 'summary': (i.get('report') or {}).get('summary')}
                               async for i in S.col('imports').find({'series': s}).sort('created_at', -1).limit(5)],
@@ -315,7 +315,7 @@ async def release_change(body: Flag, series: str = SER, qid: str = QID, u=Depend
 
 
 @router.get('/{series}/items')
-async def item_list(series: str = SER, state: str = Query('', pattern=r'^(|matched|held|unresolved|crop)$'), mock: int = Query(0, ge=0, le=24),
+async def item_list(series: str = SER, state: str = Query('', pattern=r'^(|matched|held|unresolved|crop)$'), mock: int = Query(0, ge=0, le=24 if POS == 2 else 99),
                     page: int = Query(1, ge=1, le=100), u=Depends(owner)):
     sha = (await P.bank_of(series)).get('pdf_sha')
     q = {'series': series, **({'mock': mock} if mock else {})}
@@ -360,3 +360,21 @@ async def issued_list(series: str = SER, page: int = Query(1, ge=1, le=1000), u=
     rows = await S.col('issued').find(q, {'_id': 0}).sort('at', -1).skip((page - 1) * 30).limit(30).to_list(30)
     refusals = await S.col('refusals').find(q, {'_id': 0}).sort('at', -1).limit(20).to_list(20)
     return {'items': rows, 'total': total, 'page': page, 'refusals': refusals}
+
+
+FORMAT = {'format.pdf': ('application/pdf', 'NEET_Score650_bank_format.pdf'), 'sample_bank.pdf': ('application/pdf', 'TEST_NEET_Bloodline_Question_Bank.pdf'),
+          'dna_template.xlsx': ('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'TEST_NEET_Bloodline_DNA.xlsx')}
+_format = {}
+
+
+@router.get('/format/{name}')
+async def format_file(name: Literal['format.pdf', 'sample_bank.pdf', 'dna_template.xlsx'], u=Depends(owner)):
+    """"Format aur sample" (owner only): the NEET bank format in plain words, and a synthetic TEST bank (2 mocks) and its DNA Excel to copy."""
+    from pathlib import Path as _P
+    from . import t200_sample as X
+    if not _format:
+        md = (_P(__file__).resolve().parent.parent / 'assets' / 'score650_bank_format.md').read_text()
+        raw, xlsx, _ = await run_in_threadpool(X.bank, 2)
+        _format.update({'format.pdf': await run_in_threadpool(X.spec_pdf, md), 'sample_bank.pdf': raw, 'dna_template.xlsx': xlsx})
+    kind, filename = FORMAT[name]
+    return Response(_format[name], media_type=kind, headers={'Content-Disposition': f'attachment; filename="{filename}"', 'Cache-Control': 'private, no-store'})

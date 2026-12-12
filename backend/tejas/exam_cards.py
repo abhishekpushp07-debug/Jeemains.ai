@@ -17,10 +17,10 @@ from .auth import owner
 from .db import audit, db, now
 
 router = APIRouter(prefix='/api/admin/matched', tags=['Matched exams'])
-JEE = 'jee-main'
+JEE = EP.home()   # the home exam (JeeLive: jee-main): its cards are Matched › Yaad's (tejas_yaad_cards)
 cards = db.tejas_exam_cards
 SETTINGS = db.tejas_exam_settings
-SITE_NAMES = {JEE: ('JEE Main',), 'neet-ug': ('NEET', 'NEET UG', 'NEET-UG'), 'bitsat': ('BITSAT',)}   # how the website's tests name the exam
+SITE_NAMES = YS.SITE_NAMES
 EXAM = r'^[a-z0-9][a-z0-9-]{1,39}$'
 CONTRACTS = {'exam_cards.exams_view': ('owner_only_matched_yaad', 'normal', 'read'),
              'exam_cards.exam_cards_list': ('owner_only_matched_yaad', 'normal', 'read'),
@@ -71,7 +71,7 @@ async def build(exam):
     nothing is ever deleted, every reading kept. Returns the exam's overview row."""
     pack = EP.load(exam)
     if exam == JEE:
-        raise ValueError('JEE Main ke card Matched › Yaad mein bante hain.')
+        raise ValueError(f'{pack.name} ke card Matched › Yaad mein bante hain.')
     async with _lock:
         merged, skipped = await gather(pack)
         merged = await YS.joined(merged)   # the owner's "Ek sawaal, do bhasha" joins hold here too

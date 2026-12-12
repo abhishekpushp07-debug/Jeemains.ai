@@ -2,7 +2,8 @@
 import React,{useCallback,useEffect,useState} from 'react';
 import {Loader2,Upload} from 'lucide-react';
 import {toast} from 'sonner';
-import {api,post} from '../../../lib/api';
+import {api,post,downloadFile} from '../../../lib/api';
+import {PROFILE} from '../../../lib/examProfile';
 import {sendFile} from './upload';
 
 const ROLES={bloodline:[['pdf','Bloodline Question Bank PDF','.pdf'],['xlsx','Bloodline DNA Excel','.xlsx']],
@@ -57,6 +58,16 @@ function Report({imp,onApplied}){
  </div><Items iid={imp.id}/></>;
 }
 
+// "Format aur sample" (owner only, NeetLive): the NEET bank format and a synthetic TEST bank + DNA Excel to copy (Phase 66).
+function FormatSample(){
+ const [busy,setBusy]=useState('');
+ async function get(name,file){setBusy(name);try{await downloadFile(`/admin/score200/format/${name}`,file);}catch(e){toast.error(e.message);}finally{setBusy('');}}
+ return <div className="s2a-card" data-testid="s2a-format"><b>Format aur sample</b>
+  <p className="ch-muted">Asli NEET bank isi shape mein banwaiye: {PROFILE.paper} sawaal ka mock, har subject {PROFILE.per_subject}, sirf MCQ, ID BL-01-001.</p>
+  <span className="s2a-row">{[['format.pdf','NEET_Score650_bank_format.pdf','Format (PDF)'],['sample_bank.pdf','TEST_NEET_Bloodline_Question_Bank.pdf','TEST bank PDF'],['dna_template.xlsx','TEST_NEET_Bloodline_DNA.xlsx','DNA Excel template']].map(([n,f,l])=>
+   <button key={n} type="button" className="ch-btn" disabled={!!busy} onClick={()=>get(n,f)} data-testid={'s2a-format-'+n.replace('.','-')}>{busy===n?<Loader2 size={14} className="spin"/>:null}{l}</button>)}</span></div>;
+}
+
 export default function T200Import({s,ov,refresh}){
  const [iid,setIid]=useState(ov.imports[0]?.id||null),[imp,setImp]=useState(null),[busy,setBusy]=useState(false);
  const load=useCallback(()=>iid&&api(`/admin/score200/imports/${iid}?page=1`).then(setImp).catch(()=>{}),[iid]);
@@ -66,6 +77,7 @@ export default function T200Import({s,ov,refresh}){
  const pdf=kept('pdf'),meta=kept(s==='wingfire'?'text':'xlsx');
  async function run(){setBusy(true);try{const r=await post('/admin/score200/imports',{series:s,pdf:pdf.id,...(meta?{meta:meta.id}:{})});toast.success(r.message);setIid(r.id);setImp(null);refresh();}catch(e){toast.error(e.message,{duration:10000});}finally{setBusy(false);}}
  return <div className="s2a" data-testid="s2a-import">
+  {PROFILE.paper>100&&<FormatSample/>}
   <div className="s2a-files">{ROLES[s].map(([role,label,accept])=><FileBox key={role} s={s} role={role} label={label} accept={accept} onDone={refresh}/>)}</div>
   <div className="s2a-card"><p><small>PDF: {pdf?pdf.filename+' · '+(pdf.pages||'?')+' pages':'abhi nahi'} · {s==='wingfire'?'Text':'Excel'}: {meta?meta.filename:'abhi nahi'}</small></p>
    <button type="button" className="ch-btn" disabled={!pdf||busy||(s==='wingfire'&&!meta)} onClick={run} data-testid="s2a-dry-run"><Upload size={15}/>Dry run chalao</button></div>

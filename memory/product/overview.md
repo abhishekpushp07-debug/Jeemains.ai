@@ -12,7 +12,7 @@ NeetLive.ai is JeeLive.ai for NEET UG: the same proven machine (Super Admin, PDF
 | Reviewer (Team) | Staff given review access | Review screens only: held mocks, question reports, solution checks |
 | Student | NEET UG aspirant, phone + 4-digit PIN | Take papers, series, practice engines, results, analysis, share; never sees another student's phone |
 | Test account | A student marked "Test account" by the owner | As a student, but left out of leaderboards, ranks and CEO counts; may get "Aage ke AITS" |
-| App team (outside) | Builds the NeetLive Android app + app server | Uses NeetLive's API; hands back rank/college tool paths (G9) |
+| Witcircle team (outside) | Rebrands the JeeLive app into Witcircle: one app for JEE (from JeeLive) and NEET (from NeetLive); hosts Rank and Rapid Fire | Receives every NEET content and test feed from NeetLive; supplies Rank and Rapid Fire back (G9) |
 
 ## Owner's diamond rules (they stand above every phase)
 1. Plan in depth. 2. Never stop to ask; a question waits for the owner's visit, work moves on. 3. Phases of small, perfect, isolated pockets: work in one pocket never disturbs another pocket or phase. 4. A blocked pocket goes to the pending list; work continues with the next pocket/phase. 5. Best-in-industry quality: ultra fast, ultra efficient, ultra capable, most aesthetic. 6. The agent takes every decision the owner need not take. 7. Test every phase rigorously. 8. Never deviate.
@@ -116,9 +116,34 @@ Measured facts behind the decision:
   - 75: the NEET pack, Yaad cards and the paid-reading guard.
   - 78: upload, 50 mocks, settings, real papers and the matching pipeline.
   - 81: Students tak, Poora database, proof and gate.
-- **G9, rank and the app** (4 → 1 + parked):
-  - 83 (old 83–85): relays calm-off, the app contract document and doors ready.
-  - 86 is parked until the app team delivers.
+- **G9, Witcircle supply pipeline** (replaces "rank and the app"; owner direction of 11 Dec 2026, see "Witcircle model" below):
+  - 83: the outbound supply pipeline (NeetLive → Witcircle).
+  - 84: the inbound Rank and Rapid Fire pipeline (Witcircle → NeetLive), the stand-in Witcircle server proof and the handover pack.
+  - 86: the real connection, parked until Witcircle's server address, the new shared key and their contract arrive.
+
+### Witcircle model (owner, 11 Dec 2026). This replaces the "separate NeetLive app" assumption.
+- **The app:** the owner is rebranding the JeeLive app into **Witcircle**, ONE app hosting both JEE (data from JeeLive) and NEET (data from NeetLive). A student picks NEET or JEE, and the app becomes fully focused on that exam. **NeetLive builds no mobile app of its own.**
+- **NeetLive is the NEET data supplier for Witcircle.** Every type of mock, question, test and test data comes from NeetLive. That includes:
+  - the catalogue and sections
+  - mocks, PYQ, chapter-wise and Student Choice building blocks
+  - Score 650, High Chance, Misfire and Matched
+  - the All India NEET series days and papers
+  - packs and question pictures
+  - answer keys and solutions (released per the rules)
+  - key corrections
+  - results and analysis data
+  - test and attempt data needed by Rank
+- **Witcircle supplies to NeetLive** only **Rank** and **Rapid Fire** (hosted on their side).
+- **Design rules for G9:**
+  - **One contract per direction, versioned.**
+  - **Exam-scoped (`neet-ug`).** Shaped to match what the JeeLive app already consumes from JeeLive wherever that contract exists, so Witcircle plugs NeetLive in as a second source with minimal work. The builder inventories JeeLive's existing app-facing endpoints and relays first.
+  - **Server-to-server only,** signed with a NEW shared key that the owner enters in the secure secret screen, never JeeLive's.
+  - **Content is delta-synced** by revision or epoch. Pictures go out by immutable hash-named URLs, so the app and a CDN cache them forever.
+  - **Answer keys and solutions** are never supplied before their release rules allow.
+  - **Personal data** is minimised and masked where not needed.
+  - **Fail-closed and calm** when Witcircle is unreachable, with no effect on website students.
+  - Every feed is proven end to end against a **stand-in Witcircle server** in TEST before the real one exists.
+- **Until G9:** keep `APP_START.md` and `APP_CONTRACT_NOTES.md` current in every phase, since they are G9's input.
 - **G10, search** (4 → 2):
   - 87 (old 87–88): PYQ public pages and guides.
   - 89 (old 89–90): sitemap, robots, titles, IndexNow, proof and gate.

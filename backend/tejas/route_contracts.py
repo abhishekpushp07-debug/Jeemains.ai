@@ -103,6 +103,9 @@ SPEC = {
     'series_streak.compare': ('signed_in_own_and_one_board_student_day_scores_names_only_no_phone', 'normal', 'read'),
 
     'live_series.catalogue': ('public_schedule_metadata_only', 'normal', 'read'),
+    'series_days.public_days': ('public_series_days_and_date_words_only_no_personal_data', 'normal', 'read'),
+    'series_days.editor': ('owner_series_dates_and_audit', 'control', 'read'),
+    'series_days.save': ('owner_future_days_only', 'control', 'audited_one_source_of_truth'),
     'live_series.history': ('own_series_attempts_only', 'normal', 'read'),
     'series_insights.insights': ('own_series_attempts_plus_closed_day_class_totals', 'normal', 'read'),
     'live_series.series_rank': ('attempt_owner_rank_after_day_close', 'normal', 'read'),
@@ -369,8 +372,11 @@ def install_contracts(app):
     from .test_pass import CONTRACTS as PASS
     from .app_first import CONTRACTS as FIRST, MODELS as FIRST_MODELS
     from .brand_page import CONTRACTS as BRAND
+    from .feed_api import CONTRACTS as FEED, MODELS as FEED_MODELS
+    from .witcircle_relay import CONTRACTS as WREL, MODELS as WREL_MODELS
     from .guides import CONTRACTS as GUIDES, MODELS as GUIDE_MODELS
     from .seo_pyq import CONTRACTS as SEO_PYQ, MODELS as SEO_PYQ_MODELS
+    from .seo_pyq_neet import CONTRACTS as SEO_NEET, MODELS as SEO_NEET_MODELS
     from .seo_indexnow import CONTRACTS as INDEXNOW
     from .seo_students import CONTRACTS as SEO_STUDENTS
     from .rapid_fire_link import CONTRACTS as RAPID_FIRE, MODELS as RAPID_FIRE_MODELS
@@ -382,10 +388,16 @@ def install_contracts(app):
     MODELS['seo_indexnow.cron_indexnow'] = CronEnvelope
     SPEC.update(SEO_PYQ)
     MODELS.update(SEO_PYQ_MODELS)
+    SPEC.update(SEO_NEET)
+    MODELS.update(SEO_NEET_MODELS)
     SPEC.update(GUIDES)
     MODELS.update(GUIDE_MODELS)
     SPEC.update(FIRST)
     SPEC.update(BRAND)
+    SPEC.update(FEED)
+    MODELS.update(FEED_MODELS)
+    SPEC.update(WREL)
+    MODELS.update(WREL_MODELS)
     MODELS.update(FIRST_MODELS)
     SPEC.update(PASS)
     SPEC.update(T200A)
@@ -424,6 +436,8 @@ def install_contracts(app):
     MODELS.update(ATTEMPT_MODELS)
     SPEC.update(LEVELS)
     MODELS.update(LEVEL_MODELS)
+    from .series_days import DatesIn
+    MODELS['series_days.save'] = DatesIn
     registry = []
     for ctx in iter_route_contexts(app.routes):
         route = ctx.route

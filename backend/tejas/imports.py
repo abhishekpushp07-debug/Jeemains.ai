@@ -259,12 +259,13 @@ async def schedule_import(id:str,data:ScheduleInput,u=Depends(owner)):
     last_start,end=live_window(start,r['duration_minutes'])
     series = None
     if data.series_date:
-        from .live_series import FIRST, LAST, SERIES_ID, window, valid_paper
+        from .live_series import SERIES_ID, window, valid_paper
         from datetime import date as day_type
         try:
             day = day_type.fromisoformat(data.series_date)
             series = window(data.series_date)
-            if not FIRST <= day <= LAST or now() >= series['opens_at'] or start != series['opens_at']:
+            from . import series_days as SD
+            if day.isoformat() not in SD.dates() or now() >= series['opens_at'] or start != series['opens_at']:
                 raise ValueError()
         except ValueError:
             raise HTTPException(422, 'Choose an unopened series day, starting at 12:01 AM IST.')

@@ -1,4 +1,5 @@
 // Matched › January din (plan 2D): the owner's day-of-exam checklist. Reads only the Yaad door already there; no AI, no switch.
+import {nl} from '../../../lib/examProfile';
 import React,{useEffect,useState} from 'react';
 import {Check,Circle,Loader2} from 'lucide-react';
 import {api} from '../../../lib/api';
@@ -23,13 +24,13 @@ export default function MatchedJanuary({go}){
  const full=y.cards>0&&y.read>=y.cards,pyq=((y.sections||[]).find(s=>s.section==='PYQ')||{}).cards||0;
  const reals=y.reals||{},inLine=Object.entries(reals).filter(([k])=>!['done','failed'].includes(k)).reduce((a,[,n])=>a+n,0);
  return <section className="jan-check" data-testid="matched-january">
-  <p className="ch-muted">Session se pehle teen cheezein, phir har shift ke din chaar kadam. Yeh sirf padhta hai; koi AI ya switch yahan se nahi chalta.</p>
+  <p className="ch-muted">{nl("Session se pehle teen cheezein, phir har shift ke din chaar kadam. Yeh sirf padhta hai; koi AI ya switch yahan se nahi chalta.")}</p>
   <ul className="ch-list">
    <Row ok={full} testId="jan-yaad-read" title="Yaad poora padha gaya" detail={`${y.read} / ${y.cards} cards`+(full?'':y.cost?.finish?` · is raftaar se ${y.cost.finish} tak`:'')}/>
    <Row ok={y.on} testId="jan-yaad-on" title='Yaad chalu hai ("Padhai chalao")' detail={y.on?'':'Yaad tab mein "Padhai chalao" dabaiye (AI kharch hota hai).'}/>
    <Row ok={pyq>0} testId="jan-pyq" title="2025 aur 2026 ke PYQ database mein hain" detail={pyq?`${pyq} PYQ cards: 2027 ke papers inse bhi milaaye jaate hain`:'Yaad raat 2:30 baje (bina AI) naye sawaal leti hai; Yaad tab mein "Taaza karo" se abhi bhi.'}/>
   </ul>
-  <h3 className="jan-head">Har shift ke din</h3>
+  <h3 className="jan-head">{nl("Har shift ke din")}</h3>
   <ol className="jan-steps" data-testid="jan-steps">{STEPS.map(([tab,text],i)=><li key={tab}><span>{text}</span>
    <button type="button" className="ch-btn ghost" onClick={()=>go(tab)} data-testid={'jan-go-'+tab}>Kholo</button></li>)}</ol>
   <p className="ch-muted" data-testid="jan-reals">Real paper ke sawaal abhi: {reals.done||0} ho gaye · {inLine} line mein · {reals.failed||0} ruke.</p>

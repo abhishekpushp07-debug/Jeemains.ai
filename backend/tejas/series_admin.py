@@ -70,7 +70,9 @@ NEET = {'id': 'all-india-neet-2026-27', 'exam_slug': 'neet-ug', 'section_id': 'n
 
 async def seed_neet():
     from .structure import sections, section_text, hub_position
-    keep = {'first_date': NEET['first_date'], 'days': NEET['days'], 'placeholder_dates': NEET['placeholder_dates']} if SC.ID == NEET['id'] else {}
+    from . import series_days as SD
+    await SD.load()   # the schedule (seeded once from LOCAL); the series row mirrors it
+    keep = {'first_date': SD.dates()[0], 'days': SD.total(), 'placeholder_dates': SD.placeholder()} if SC.ID == NEET['id'] else {}
     await series.update_one({'_id': NEET['id']}, {'$setOnInsert': {**{k: v for k, v in NEET.items() if k not in keep}, 'created_at': now()},
                                                   **({'$set': keep} if keep else {})}, upsert=True)   # home: dates follow series_const
     await sections.update_one({'_id': NEET['section_id']}, {'$setOnInsert': {
@@ -130,6 +132,9 @@ def is_jee(cfg):
 
 
 def dates(cfg):
+    if (cfg.get('id') or cfg.get('_id')) == SC.ID:   # the home series: one source of truth (series_days, the owner's date editor)
+        from . import series_days as SD
+        return SD.dates()
     first = date.fromisoformat(cfg['first_date'])
     return [(first + timedelta(days=i)).isoformat() for i in range(cfg['days'])]
 
@@ -247,6 +252,10 @@ async def slots(cfg, t, studio=False, early=False):
 
 async def schedule(cfg, studio=False, early=False):
     t = await database_now()
+    if (cfg.get('id') or cfg.get('_id')) == SC.ID:
+        from . import series_days as SD
+        await SD.fresh()
+        cfg = {**cfg, 'first_date': SD.dates()[0], 'days': SD.total(), 'placeholder_dates': SD.placeholder(), **SD.times()}
     days = await slots(cfg, t, studio, early)
     today = datetime.fromtimestamp(t, IST).date().isoformat()
     from .structure import exams
@@ -313,9 +322,8 @@ async def update_config(sid: str, body: SeriesConfig, u=Depends(owner)):
     if not change:
         raise HTTPException(422, 'Nothing to change.')
     if is_jee(cfg) and not cfg.get('builtin') and set(change) - {'title', 'shown'}:
-        # NeetLive's home series: its dates live in one place (series_const, LOCAL site.json) so hub, streak and insights agree.
-        raise HTTPException(409, f"{cfg['title']} ki dates site settings se aati hain ({'PLACEHOLDER, abhi confirm nahi' if SC.PLACEHOLDER else 'confirmed'}). "
-                                 'Yahan sirf naam aur students ko dikhana (Live) badalta hai.')
+        # NeetLive's home series: its days have ONE source, the date editor (PUT /api/admin/master/series/{id}/dates), so every surface agrees.
+        raise HTTPException(409, 'Dates and times of this series are changed in its date editor (Series dates), so every page agrees.')
     if cfg.get('builtin') and set(change) - {'title'}:
         raise HTTPException(409, f'The JEE Main series keeps its {TOTAL} days ({FIRST.day} {FIRST:%b} – {LAST.day} {LAST:%b}), its times and its Home banner.')
     new = {**cfg, **change}

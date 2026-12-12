@@ -5,18 +5,21 @@ from .analysis import rank_at
 from .analysis_rules import VERSION
 from .auth import current
 from .db import attempts, now
-from .live_series import SERIES_ID, FIRST, LAST, TOTAL, IST, window
+from .live_series import SERIES_ID, IST, window
+from . import series_days as SD
 from . import class_stats, test_accounts
 
 router = APIRouter(prefix='/api/series/all-india-jee', tags=['Personal series streak'])
-CUPS = [(7, 'Bronze', 'First week'), (15, 'Silver', 'Finding rhythm'),
-        (30, 'Gold', 'Going the distance'), (45, 'Diamond', 'Built on consistency'),
-        (TOTAL, 'Champion', 'The complete journey')]
+def cups():
+    return [(7, 'Bronze', 'First week'), (15, 'Silver', 'Finding rhythm'), (30, 'Gold', 'Going the distance'),
+            (45, 'Diamond', 'Built on consistency'), (SD.total(), 'Champion', 'The complete journey')]
 
 
 def streak_progress(completions, active, timestamp):
     today = datetime.fromtimestamp(timestamp, IST).date()
-    dates = [(FIRST + timedelta(days=i)).isoformat() for i in range(TOTAL)]
+    dates = SD.dates()   # the series days (one source; not always back to back)
+    CUPS = cups()
+    FIRST, LAST = SD.first(), SD.last()
     done = {}
     for row in completions:
         day, submitted = row['date'], row['submitted_at']
@@ -29,13 +32,13 @@ def streak_progress(completions, active, timestamp):
         best = max(best, run)
         if run in {n for n, _, _ in CUPS} and run not in earned:
             earned[run] = day
-    anchor = min(today, LAST)
-    if FIRST <= today <= LAST and today.isoformat() not in done:
-        anchor -= timedelta(days=1)
+    past = [d for d in dates if d <= today.isoformat()]   # the current run walks back over series days only
+    if past and past[-1] == today.isoformat() and past[-1] not in done:
+        past.pop()
     current_count = 0
-    while anchor >= FIRST and anchor.isoformat() in done:
+    while past and past[-1] in done:
         current_count += 1
-        anchor -= timedelta(days=1)
+        past.pop()
     by_day = {a['series_date']: a for a in active if a['series_date'] in dates}
     days = []
     for i, day in enumerate(dates):
@@ -53,7 +56,7 @@ def streak_progress(completions, active, timestamp):
     return {'series_id': SERIES_ID, 'server_now': timestamp, 'timezone': 'Asia/Kolkata',
             'first_date': FIRST.isoformat(), 'last_date': LAST.isoformat(), 'today': today.isoformat(),
             'stage': 'prelaunch' if today < FIRST else 'finished' if today > LAST else 'live',
-            'total_days': TOTAL, 'completed_count': len(done), 'current_streak': current_count,
+            'total_days': len(dates), 'completed_count': len(done), 'current_streak': current_count,
             'best_streak': best, 'today_state': (today_day or {}).get('state'), 'days': days,
             'milestones': milestones, 'next_milestone': next_cup, 'next_refresh_at': next_refresh,
             'policy': f'One finalized live test on its scheduled India-time day earns one day, regardless of score. Sealed automatic time-limit submissions count too. Archive practice and retries do not count. An unfinished current day does not break yesterday’s streak until midnight IST. Earned cups use your best consecutive-day streak and remain yours after a break. After {LAST.day} {LAST:%B}, the ending streak is preserved.'}
@@ -62,8 +65,10 @@ def streak_progress(completions, active, timestamp):
 @router.get('/streak')
 async def progress(u=Depends(current)):
     t = now()
+    await SD.fresh()
+    TOTAL = SD.total()
     match = {'user_id': u['id'], 'series_id': SERIES_ID, 'mode': 'series_live',
-             'series_date': {'$gte': FIRST.isoformat(), '$lte': LAST.isoformat()},
+             'series_date': {'$in': SD.dates()},
              'status': 'completed', 'submitted_at': {'$lte': t}, 'parent_attempt': None}
     rows = await attempts.aggregate([
         {'$match': match}, {'$sort': {'submitted_at': 1}},
@@ -87,7 +92,8 @@ async def my_days(u=Depends(current)):
 
 async def days_of(uid, others, t):
     """One student's released live days whose leaderboard is ready, as the viewer sees them (the viewer's hidden test accounts left out)."""
-    dates = [(FIRST + timedelta(days=i)).isoformat() for i in range(TOTAL)]
+    await SD.fresh()
+    dates = SD.dates()
     rows = await attempts.find({'user_id': uid, 'series_id': SERIES_ID, 'mode': 'series_live', 'status': 'completed', 'series_date': {'$in': dates},
                                 'competition_end': {'$lte': t}, 'parent_attempt': None},
                                {'_id': 0, 'id': 1, 'series_date': 1, 'set_id': 1, 'version': 1, 'pack_id': 1, 'rules': 1, 'mode': 1,

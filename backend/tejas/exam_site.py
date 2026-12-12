@@ -11,6 +11,8 @@ JEELIVE = {'builtin': ['jee-main', 'bitsat', 'comedk'], 'home': 'jee-main',
            'profile': {},            # the home exam's subject profile (exam_profile.JEE when empty)
            'series': {},             # the home exam's All India series constant (series_const.JEE when empty)
            'released_holds': [],    # Phase 35 K4: content holds this site has lifted ('publication', 'regrade'); MACHINE none
+           'site_url': None,      # root decision (A), public identity only: canonical / og / sitemap / guides / site texts / IndexNow / app fallback (None = FRONTEND_URL; LOCAL NeetLive https://neetlive.ai). Never the API base.
+           'own_origins': [],     # extra browser origins of this site allowed by CORS next to FRONTEND_URL + CORS_ORIGINS (LOCAL NeetLive: neetlive.ai, www.)
            'public_host': None,   # Phase 46 T8: the public site address on the share picture (None = this server's own FRONTEND_URL host)
            'inner_folder': None,   # Phase 39 S2 — MACHINE JeeLive: new objects under jeelive/…; LOCAL NeetLive: 'neetlive' (old keys stay readable)
            'storage_root': None,    # LOCAL NeetLive: 'neetlive' — storage refuses any request while STORAGE_ROOT differs

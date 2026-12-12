@@ -1,4 +1,5 @@
 // Matched › 50 Mocks: each mock's number by named pairs and match % ("47 / 75 (63%)"), the bar it used, and each shift's coverage.
+import {HAS_SHIFTS,PROFILE,nl} from '../../../lib/examProfile';
 import React,{useEffect,useState} from 'react';
 import {Download,Loader2} from 'lucide-react';
 import {toast} from 'sonner';
@@ -16,9 +17,9 @@ function Tile({m,open,onOpen}){
 
 function Shifts({d}){
  if(!d.shifts.length)return <p className="ch-muted" data-testid="matched-no-shifts">Abhi koi real paper count mein nahi. "Real papers" mein paper aate hi yahan dikhega.</p>;
- return <div className="mt-scroll"><table className="mt-table" data-testid="matched-shifts"><thead><tr><th>Shift</th><th>Paper</th><th>Padhe</th><th>AITS mein</th></tr></thead>
+ return <div className="mt-scroll"><table className="mt-table" data-testid="matched-shifts"><thead><tr><th>{HAS_SHIFTS?"Shift":"Din"}</th><th>Paper</th><th>Padhe</th><th>{nl("AITS mein")}</th></tr></thead>
   <tbody>{d.shifts.map(s=><tr key={s.set_id} data-testid={'matched-shift-'+s.set_id}><td>{s.shift}</td><td>{s.origin==='nta'?'NTA':'Memory'} · {s.title}</td><td>{s.read}/{s.questions}</td>
-   <td data-testid={'matched-shift-found-'+s.set_id}><b>{s.questions} mein se {s.found} sawaal AITS mein mile</b></td></tr>)}</tbody></table></div>;
+   <td data-testid={'matched-shift-found-'+s.set_id}><b>{s.questions} mein se {s.found} {nl('sawaal AITS mein mile')}</b></td></tr>)}</tbody></table></div>;
 }
 
 export default function MatchedMocks(){
@@ -28,12 +29,12 @@ export default function MatchedMocks(){
  const {bar,aim,floor}=d.settings;
  const sheet=()=>downloadFile('/admin/matched/report.xlsx','Matched_report.xlsx').catch(()=>toast.error('Report nahi bani. Dobara dabaiye.'));
  return <div data-testid="matched-mocks">
-  <p className="ch-muted" data-testid="matched-count-rule">Bar {bar}%: har mock mein {aim} jodiyan chahiye (kam se kam {floor}). Kam padein to sirf us mock ka bar 10-10 neeche aata hai ({d.bars.slice(1).join('%, ')}%), 20 se neeche kabhi nahi. Kisi jodi ka % nahi badalta. {d.papers} shift count mein, {d.reals} real sawaal padhe.</p>
+  <p className="ch-muted" data-testid="matched-count-rule">{!HAS_SHIFTS&&<span data-testid="matched-mock-size">Har mock {PROFILE.paper} sawaal ka. </span>}Bar {bar}%: har mock mein {aim} jodiyan chahiye (kam se kam {floor}). Kam padein to sirf us mock ka bar 10-10 neeche aata hai ({d.bars.slice(1).join('%, ')}%), 20 se neeche kabhi nahi. Kisi jodi ka % nahi badalta. {d.papers} {nl('shift count mein')}, {d.reals} real sawaal padhe.</p>
   {d.two_chapters>0&&<p className="mt-say" data-testid="matched-two-chapters">{d.two_chapters} AITS sawaal par dono Excel alag chapter bolte hain: inka milaan dono chapter se hota hai (Cards › "Do Excel, alag chapter").</p>}
   <div className="mt-row"><div className="mt-legend"><span className="st-ok">aim pura</span><span className="st-low">kam se kam tak</span><span className="st-short">kam</span></div>
    <button type="button" className="ch-btn ghost" onClick={sheet} data-testid="matched-report-export"><Download size={15} aria-hidden="true"/>Excel report</button></div>
   <div className="mt-grid">{d.mocks.map(m=><Tile key={m.mock} m={m} open={open===m.mock} onOpen={()=>setOpen(open===m.mock?null:m.mock)}/>)}</div>
   {open&&<MatchedPairs mock={open}/>}
-  <h2 className="ch-h2">Real shifts</h2><Shifts d={d}/>
+  <h2 className="ch-h2">{nl("Real shifts")}</h2><Shifts d={d}/>
  </div>;
 }
