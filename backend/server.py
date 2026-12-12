@@ -21,6 +21,7 @@ from features.daily import daily as daily_mod
 from features.store import store as store_mod
 from features.trophy import trophy as trophy_mod
 from features.rank import router as rank_mod
+from features.colleges.router import router as colleges_router  # Phase 31: Colleges pipeline (read API)
 from features.health.router import router as health_router
 from features.home.router import router as home_router
 from features.home.service import seed_home_config
@@ -79,3 +80,4 @@ app.include_router(squads_mod.router, prefix="/api")
 app.include_router(daily_mod.router, prefix="/api")
 app.include_router(store_mod.router, prefix="/api")
 app.include_router(rank_mod.router, prefix="/api")
+app.include_router(colleges_router, prefix="/api")

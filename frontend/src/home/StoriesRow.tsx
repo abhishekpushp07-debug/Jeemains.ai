@@ -1,8 +1,10 @@
 // Stories row (pockets q, w, x), soon state: one glass ring per subject and class (JEE 6, NEET 8), scrolling sideways
 // at a fixed height like the reference app's row; a tap shows the note. Labels: subject on line 1, class on line 2.
-import { useIsFocused } from "expo-router";
+import { router, useIsFocused } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
 
+import { useDream } from "@/src/colleges/api";
+import { Photo } from "@/src/colleges/parts";
 import { STORIES_SOON_NOTE } from "@/src/exam/examCopy";
 import { PressScale, tapFeedback } from "@/src/glass/Glass";
 import { StoryItem, StorySubject } from "@/src/home/homeConfig";
@@ -15,7 +17,7 @@ import { T } from "@/src/type/Text";
 const ICON: Record<StorySubject, IconName> = { Physics: "atom", Chemistry: "flask", Maths: "pi", Botany: "leaf", Zoology: "paw" };
 
 /** `bleed` is the screen's side padding: the row scrolls edge to edge while its first ring lines up with the page. */
-export function StoriesRow({ stories, width, bleed }: { stories: StoryItem[]; width: number; bleed: number }) {
+export function StoriesRow({ stories, width, bleed, dream = false }: { stories: StoryItem[]; width: number; bleed: number; dream?: boolean }) {
   const note = useNote();
   const running = useIsFocused(); // the boundaries turn only while Home is on screen
   const col = width / 4; // the approved ring size; the fifth ring peeks in from the right
@@ -28,6 +30,7 @@ export function StoriesRow({ stories, width, bleed }: { stories: StoryItem[]; wi
       style={[styles.row, { marginHorizontal: -bleed }]}
       contentContainerStyle={{ paddingHorizontal: bleed - 2 }}
     >
+      {dream ? <DreamRing col={col} ring={ring} running={running} /> : null}
       {stories.map((s) => (
         <PressScale
           key={s.id}
@@ -47,6 +50,29 @@ export function StoriesRow({ stories, width, bleed }: { stories: StoryItem[]; wi
         </PressScale>
       ))}
     </ScrollView>
+  );
+}
+
+/** Phase 32 (REQ-823): the first ring is the student's Dream college: its photo, or "+ Dream" to pick one in Colleges. */
+function DreamRing({ col, ring, running }: { col: number; ring: number; running: boolean }) {
+  const { colors } = useTheme();
+  const { dream } = useDream();
+  const c = dream.college;
+  const inner = Math.round(ring * 0.8);
+  return (
+    <PressScale
+      testID="story-ring-dream"
+      accessibilityRole="button"
+      accessibilityLabel={c ? `Mera Dream: ${c.short}. Kholo` : "Dream college chuno"}
+      onPress={() => { tapFeedback(); router.push(c ? `/colleges/${c.id}` : "/colleges"); }}
+      style={[styles.item, { width: col }]}
+    >
+      <GlassRing size={ring} running={running}>
+        {c ? <Photo pic={c.hero} style={{ width: inner, height: inner, borderRadius: inner / 2 }} testID="story-ring-dream-photo" />
+          : <View style={styles.face}><Icon name="plus" size={18} color={colors.iconMuted} /></View>}
+      </GlassRing>
+      <T testID="story-label-dream" variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{c ? `Mera Dream\n${c.short}` : "+ Dream\nCollege"}</T>
+    </PressScale>
   );
 }
 

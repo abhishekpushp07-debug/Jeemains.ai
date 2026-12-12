@@ -114,7 +114,12 @@ Wit Cards is a separate, ultra-light and very elegant phone app with only JEELIV
 - Phase 24 → Target marks, Compare, Shortlist, search, college sheet, branches → F-23
 - Phase 25 → BITSAT, COMEDK and the other Rank exams, PDFs, share cards → F-24
 - Phase 26 → Colleges for JEE → F-37 — **replaced by the owner's model (12 Dec 2026):**
-  - **PAUSED (owner, 12 Dec 2026):** "Pause the feature… Firstly, I will build the data with ChatGPT. Then only you will be able to do it properly." The owner produces the college files first with the ChatGPT prompt given in chat (format `college.v1`). Phases 31–32b resume when the files arrive. Nothing was built for 31 v2; the app is at the verified Phase 30 state.
+  - **Resumed (owner, 12 Dec 2026):** "You build the complete pipeline, you build the screens, and you can even make one or two colleges… Data will be supplied by me… in the end phase." So we build the pipeline, the pictures and the screens now, with 3 sample colleges. The owner's ChatGPT files (format `college.v1`, prompt given in chat) are imported in the final content phase. The 100-batch kit page and the NIRF crawl are dropped: the owner picks the colleges. The base list is every institute in our Rank data; the owner's files add the rest.
+  - Phase 31 → Colleges pipeline: base list from Rank data, `college.v1` format + checker + importer (creates or merges colleges), cut offs auto-filled from Rank data, read API ([requirement](phase31/requirement.md), [journeys](phase31/journeys.md))
+  - Phase 31b → Pictures pipeline + 3 sample colleges (IIT Bombay, NIT Trichy, RVCE)
+  - Phase 32 → College screens + Dream (Colleges top + Home Stories ring)
+  - Final content phase → import the owner's ChatGPT files (500 engineering, then 300 medical)
+  - ~~Old split (superseded):~~
   - Phase 31 → Colleges foundation: the 500-college engineering master list, the 10-section content format + automatic checker + importer, the ChatGPT content kit, and 3 hand-checked sample colleges ([requirement](phase31/requirement.md), [journeys](phase31/journeys.md))
   - Phase 31b → College pictures: Wikimedia Commons pipeline, credits, object storage, previews, representative fallbacks, drawings
   - Phase 32 → College screens: Colleges home, College page, section reader, Dream (Colleges + Home Stories ring), Cut offs from Rank data

@@ -1,5 +1,6 @@
 # Iteration 11 quick checks: Wit Cards API (ETag/gzip, counts, favourites, seen) + Revision 2 forgot-pin
 import os
+import random
 import subprocess
 import pytest
 import requests
@@ -72,7 +73,12 @@ def test_favourites_and_seen(token):
 
 # Revision 2 forgot-pin
 def test_forgot_pin():
-    r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": "6000000299", "pin": "1111", "pin2": "1111"})
+    # a fresh test phone with no account at all, picked each run (a fixed number can be taken by another test's account)
+    from pymongo import MongoClient
+    load_dotenv("/app/backend/.env")
+    db = MongoClient(os.environ["MONGO_URL"])[os.environ["DB_NAME"]]
+    free = next(p for p in (f"600000{random.randint(1000, 9999)}" for _ in range(500)) if not db.accounts.find_one({"phone": p}))
+    r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": free, "pin": "1111", "pin2": "1111"})
     assert r.status_code == 404 and "No account with this number" in r.text
     r = requests.post(f"{BASE}/account/forgot-pin", json={"phone": T.phone(3), "pin": "1111", "pin2": "2222"})
     assert r.status_code == 400

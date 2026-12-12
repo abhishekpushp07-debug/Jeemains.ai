@@ -54,7 +54,7 @@ export default function Home() {
           <Greeting compact={compact} />
         </Animated.View>
         <Animated.View entering={enter(1)} style={{ marginTop: compact ? 18 : 28 }}>
-          <StoriesRow stories={stories[ex]} width={width - side * 2} bleed={side} />
+          <StoriesRow stories={stories[ex]} width={width - side * 2} bleed={side} dream={ex === "JEE"} />
         </Animated.View>
         <Animated.View entering={enter(2)} style={{ marginTop: compact ? 22 : 30, gap: compact ? 10 : 14 }}>
           <T testID="home-explore-label" variant="section" accessibilityRole="header">Explore</T>

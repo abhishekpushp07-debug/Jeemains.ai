@@ -107,6 +107,24 @@
    "file": "content_meta.jsonl.gz",
    "sha256": "fa8c56fc7d1f869bebfc5f020103f8e3d3879a8d95aea72ac30374a006274c6c",
    "indexes": []
+  },
+  "colleges": {
+   "key": "id",
+   "count": 379,
+   "file": "colleges.jsonl.gz",
+   "sha256": "8bbf62c1347cead78261644c97104b06d004b038fc4b1585a365d4a14289c750",
+   "indexes": [
+    {
+     "keys": [
+      [
+       "id",
+       1
+      ]
+     ],
+     "unique": true,
+     "name": "id_unique"
+    }
+   ]
   }
  }
 }

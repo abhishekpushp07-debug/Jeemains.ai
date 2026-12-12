@@ -69,6 +69,8 @@ function ThemedRoot() {
           <Stack.Screen name="rapid/revision" options={{ animation: "slide_from_right" }} />
           <Stack.Screen name="rapid/session" options={{ animation: "slide_from_bottom", gestureEnabled: false }} />
           <Stack.Screen name="colleges/index" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="colleges/[id]" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="colleges/read/[id]" options={{ animation: "fade_from_bottom", presentation: "fullScreenModal" }} />
           {["chapter/[id]", "cards/[id]", "favourites/[subject]", "entry", "recovery-code", "forgot-pin", "change-pin", "new-code", "delete-account", "privacy"].map((name) => (
             <Stack.Screen key={name} name={name} options={{ animation: "slide_from_right", gestureEnabled: name !== "recovery-code" }} />
           ))}

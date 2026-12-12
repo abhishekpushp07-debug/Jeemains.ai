@@ -1,0 +1,188 @@
+// Phase 32 (REQ-820/824): Colleges home. Search over the cached index, one clean filter row (Type ▾, State ▾, Exam ▾,
+// Clear), the Mera Dream card, a "Top by NIRF" rail and the full virtualised list of every college.
+// Pocket 2: magazine look — covers instead of grey boxes, photo cards, staggered motion2 entrances.
+import { LinearGradient } from "expo-linear-gradient";
+import { router } from "expo-router";
+import { memo, useCallback, useMemo, useState } from "react";
+import { ActivityIndicator, FlatList, Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { GlassCard, PressScale, RoundButton, tapFeedback } from "@/src/glass/Glass";
+import { Icon } from "@/src/icons/Icon";
+import { useMoves } from "@/src/kit/motion2";
+import { Screen } from "@/src/layout/Screen";
+import { fonts, radius, space, useTheme } from "@/src/theme";
+import { T } from "@/src/type/Text";
+import { EXAM_LABEL, IndexRow, search, useDream, useIndex } from "./api";
+import { Chip, Cover, Eyebrow, Rise, Tag } from "./parts";
+
+const TYPES = ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS"];
+const EXAMS = ["jee", "adv", "wb", "comedk", "bitsat"];
+type Sheet = "type" | "state" | "exam" | null;
+const slug = (s: string) => s.replace(/\s/g, "-").toLowerCase();
+export const place = (c: { city: string; state: string }) => [c.city, c.state].filter(Boolean).join(" · ");
+
+export function CollegesHome() {
+  const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
+  const { rows, error, retry } = useIndex();
+  const [q, setQ] = useState("");
+  const [type, setType] = useState<string | null>(null);
+  const [exam, setExam] = useState<string | null>(null);
+  const [state, setState] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const shown = useMemo(() => (rows ? search(rows, q, type, state, exam) : []), [rows, q, type, state, exam]);
+  const states = useMemo(() => [...new Set((rows ?? []).map((r) => r.state).filter(Boolean))].sort(), [rows]);
+  const top = useMemo(() => (rows ?? []).filter((r) => typeof r.nirf === "number").sort((a, b) => Number(a.nirf) - Number(b.nirf)), [rows]);
+  const filtered = !!(q || type || exam || state);
+  const renderRow = useCallback(({ item, index }: { item: IndexRow; index: number }) => <Row c={item} i={index} />, []);
+  const anyFilter = !!(type || exam || state);
+  const options: { value: string | null; label: string }[] = sheet === "type" ? [{ value: null, label: "Sab types" }, ...TYPES.map((t) => ({ value: t, label: t }))]
+    : sheet === "exam" ? [{ value: null, label: "Sab exams" }, ...EXAMS.map((e) => ({ value: e, label: EXAM_LABEL[e] }))]
+      : [{ value: null, label: "Sab states" }, ...states.map((s) => ({ value: s, label: s }))];
+  const current = sheet === "type" ? type : sheet === "exam" ? exam : state;
+  const choose = (v: string | null) => { tapFeedback(); (sheet === "type" ? setType : sheet === "exam" ? setExam : setState)(v); setSheet(null); };
+
+  const head = <View style={{ gap: space.xl, paddingBottom: space.md }}>
+    {!filtered ? <Rise i={0}><DreamCard /></Rise> : null}
+    {!filtered && top.length ? <Rise i={1} style={{ gap: space.md }}>
+      <Eyebrow text="TOP BY NIRF 2025" />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -space.lg }} contentContainerStyle={{ gap: space.md, paddingHorizontal: space.lg }}>
+        {top.map((c) => <PressScale key={c.id} testID={`colleges-top-${c.id}`} onPress={() => router.push(`/colleges/${c.id}`)} style={styles.topCard} accessibilityRole="button" accessibilityLabel={`${c.short}, NIRF ${c.nirf}`}>
+          <View style={styles.topPhoto}>
+            <Cover c={c} mono={36} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={["rgba(6,10,28,0)", "rgba(6,10,28,0.55)"]} style={styles.topScrim} />
+            <View style={styles.nirf} testID={`colleges-top-${c.id}-nirf`}><T variant="eyebrow" style={styles.onPhoto}>NIRF</T><T style={styles.nirfNum}>#{String(c.nirf)}</T></View>
+          </View>
+          <View style={styles.topText}>
+            <T variant="headline" numberOfLines={2}>{c.short}</T>
+            <T variant="caption" tone="secondary" numberOfLines={1}>{place(c)}</T>
+          </View>
+        </PressScale>)}
+      </ScrollView>
+    </Rise> : null}
+    <Rise i={2}><Eyebrow testID="colleges-count" text={rows ? `${filtered ? `${shown.length} / ` : ""}${rows.length} COLLEGES` : " "} /></Rise>
+  </View>;
+
+  return <Screen testID="colleges-screen">
+    <View style={[styles.header, { paddingTop: insets.top + space.sm }]}>
+      <View style={styles.titleRow}>
+        <RoundButton icon="chevronLeft" testID="colleges-back" accessibilityLabel="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace("/home"))} />
+        <View style={{ flex: 1 }}>
+          <T variant="eyebrow" tone="secondary">JEE · ENGINEERING</T>
+          <T variant="display" testID="colleges-title" style={styles.title}>Colleges</T>
+        </View>
+      </View>
+      <View style={[styles.search, { backgroundColor: colors.glassTop, borderColor: colors.border }]}>
+        <TextInput testID="colleges-search" value={q} onChangeText={setQ} placeholder="College, short name ya shehar" placeholderTextColor={colors.textTertiary}
+          style={[styles.input, { color: colors.inputText ?? colors.text }]} autoCorrect={false} returnKeyType="search" clearButtonMode="while-editing" accessibilityLabel="College dhoondo" />
+      </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.chips} contentContainerStyle={styles.chipRow} testID="colleges-filters">
+        <Chip testID="colleges-filter-type" label={type ?? "Type"} caret on={!!type} onPress={() => setSheet("type")} />
+        <Chip testID="colleges-filter-state" label={state ?? "State"} caret on={!!state} onPress={() => setSheet("state")} />
+        <Chip testID="colleges-filter-exam" label={exam ? EXAM_LABEL[exam] : "Exam"} caret on={!!exam} onPress={() => setSheet("exam")} />
+        {anyFilter ? <Chip testID="colleges-filter-clear" label="Clear" icon="close" on={false} onPress={() => { setType(null); setState(null); setExam(null); }} /> : null}
+      </ScrollView>
+    </View>
+    {error && !rows ? <View style={styles.center}><T tone="secondary" testID="colleges-error">{error}</T><Chip testID="colleges-retry" label="Retry" on onPress={retry} /></View> : null}
+    {!rows && !error ? <ActivityIndicator testID="colleges-loading" style={{ marginTop: space.xl }} color={colors.iconMuted} /> : null}
+    {rows ? <FlatList testID="colleges-list" data={shown} keyExtractor={(c) => c.id} renderItem={renderRow} ListHeaderComponent={head}
+      initialNumToRender={4} maxToRenderPerBatch={4} updateCellsBatchingPeriod={30} windowSize={7} removeClippedSubviews keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
+      contentContainerStyle={{ paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: insets.bottom + space.xl, gap: space.sm }}
+      ListEmptyComponent={<T tone="secondary" testID="colleges-empty">Koi college nahi mila. Naam chhota likho ya filter hatao.</T>} /> : null}
+    <Modal visible={!!sheet} transparent animationType="fade" onRequestClose={() => setSheet(null)}>
+      <Pressable style={[styles.scrim, { backgroundColor: colors.shadow }]} onPress={() => setSheet(null)} testID="colleges-sheet-scrim" />
+      <View testID="colleges-sheet" style={[styles.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + space.lg }]}>
+        <View style={[styles.grab, { backgroundColor: colors.border }]} />
+        <T variant="title">{sheet === "type" ? "Type" : sheet === "exam" ? "Exam" : "State"}</T>
+        <ScrollView style={{ maxHeight: 420 }}>
+          {options.map((o) => <Pressable key={o.value ?? "all"} testID={`colleges-${sheet}-${slug(o.value ?? "all")}`} style={[styles.option, { borderBottomColor: colors.hairline }]} onPress={() => choose(o.value)}
+            accessibilityRole="button" accessibilityState={{ selected: o.value === current }}>
+            <T variant="body" style={{ flex: 1, fontFamily: o.value === current ? fonts.semibold : fonts.regular }}>{o.label}</T>
+            {o.value === current ? <Icon name="check" size={16} color={colors.brandPrimary} /> : null}
+          </Pressable>)}
+        </ScrollView>
+      </View>
+    </Modal>
+  </Screen>;
+}
+
+function DreamCard() {
+  const { dream } = useDream();
+  const { colors } = useTheme();
+  const c = dream.college;
+  if (!c) return <GlassCard testID="colleges-dream-empty" style={styles.dreamEmpty}>
+    <LinearGradient colors={[colors.brandPrimary, "transparent"]} start={{ x: 1, y: 0 }} end={{ x: 0.2, y: 1 }} style={[StyleSheet.absoluteFill, { opacity: 0.16 }]} />
+    <View style={[styles.medal, { borderColor: colors.rimBright, backgroundColor: colors.glassTop }]}><Icon name="target" size={22} color={colors.brandPrimary} /></View>
+    <View style={{ gap: space.xs }}>
+      <T variant="eyebrow" tone="secondary">MERA DREAM</T>
+      <T variant="title">Apna Dream college chuno</T>
+      <T variant="callout" tone="secondary">{"Kisi college ko kholo aur \u201cDream banao\u201d dabao. Wo yahan aur Home par dikhega."}</T>
+    </View>
+  </GlassCard>;
+  return <PressScale testID="colleges-dream" onPress={() => router.push(`/colleges/${c.id}`)} style={styles.dream} accessibilityRole="button" accessibilityLabel={`Mera Dream: ${c.short}`}>
+    <Cover c={c} size="full" mono={56} style={StyleSheet.absoluteFill} />
+    <LinearGradient colors={["rgba(6,10,28,0.05)", "rgba(6,10,28,0.15)", "rgba(6,10,28,0.78)"]} style={StyleSheet.absoluteFill} />
+    <View style={styles.dreamText}>
+      <View style={styles.dreamTag}><Icon name="target" size={12} color="#FFFFFF" /><T variant="eyebrow" style={styles.onPhoto}>MERA DREAM</T></View>
+      <T style={[styles.dreamName, styles.onPhoto]} numberOfLines={2}>{c.short}</T>
+      <T variant="callout" style={styles.onPhotoSoft}>{place(c)}</T>
+    </View>
+    <View style={styles.open}><T variant="label" style={styles.onPhoto}>Open</T><Icon name="chevronRight" size={14} color="#FFFFFF" /></View>
+  </PressScale>;
+}
+
+/** One list row, kept light for the 379-row fling: a plain Pressable (press = scale, or dim under Reduce Motion), memoised. */
+const Row = memo(function Row({ c, i }: { c: IndexRow; i: number }) {
+  const { colors } = useTheme();
+  const moves = useMoves();
+  const body = <Pressable testID={`colleges-row-${c.id}`} onPress={() => { tapFeedback(); router.push(`/colleges/${c.id}`); }} accessibilityRole="button"
+    accessibilityLabel={`${c.short}, ${place(c)}`} style={({ pressed }) => [styles.row, { backgroundColor: colors.glassTop, borderColor: colors.border }, pressed && (moves ? styles.pressed : styles.dim)]}>
+    <Cover c={c} style={styles.thumb} testID={`colleges-row-${c.id}-cover`} />
+    <View style={{ flex: 1, gap: 4 }}>
+      <T variant="headline" style={styles.rowName}>{c.short}</T>
+      <T variant="caption" tone="secondary">{place(c)}</T>
+      <View style={styles.tags}><Tag label={c.type} />{c.exams.map((e) => <Tag key={e} label={EXAM_LABEL[e]} />)}</View>
+      {!c.has_content ? <T variant="caption" tone="tertiary">Poori jaankari jald aa rahi hai · cut offs ready</T> : null}
+    </View>
+  </Pressable>;
+  return i < 4 ? <Rise i={i + 3}>{body}</Rise> : body; // only the first screenful enters; rows met while scrolling just appear
+});
+
+const styles = StyleSheet.create({
+  header: { paddingHorizontal: space.lg, gap: space.md },
+  titleRow: { flexDirection: "row", alignItems: "center", gap: space.md },
+  title: { fontFamily: fonts.bold, fontSize: 34, lineHeight: 38, letterSpacing: -1.1 },
+  search: { height: 48, borderRadius: radius.lg, borderWidth: 1, flexDirection: "row", alignItems: "center", paddingHorizontal: space.md },
+  input: { flex: 1, height: 46, fontFamily: fonts.medium, fontSize: 15 },
+  chips: { flexGrow: 0, marginHorizontal: -space.lg },
+  chipRow: { gap: space.sm, paddingHorizontal: space.lg, alignItems: "center", height: 56 },
+  center: { alignItems: "center", gap: space.md, padding: space.xl },
+  dreamEmpty: { padding: space.xl, gap: space.lg, overflow: "hidden" },
+  medal: { width: 52, height: 52, borderRadius: 26, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  dream: { height: 220, borderRadius: radius.xl, overflow: "hidden", justifyContent: "flex-end" },
+  dreamText: { padding: space.lg, gap: 4 },
+  dreamTag: { flexDirection: "row", alignItems: "center", gap: 6 },
+  dreamName: { fontFamily: fonts.bold, fontSize: 30, lineHeight: 34, letterSpacing: -0.9 },
+  onPhoto: { color: "#FFFFFF" }, // on the photo scrim, white in both themes
+  onPhotoSoft: { color: "rgba(255,255,255,0.86)" },
+  open: { position: "absolute", top: space.md, right: space.md, paddingLeft: 14, paddingRight: 10, height: 32, borderRadius: radius.pill, flexDirection: "row", alignItems: "center", gap: 4,
+    backgroundColor: "rgba(10,14,36,0.42)", borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(255,255,255,0.45)" }, // dark glass on the photo, both themes
+  topCard: { width: 228, gap: space.sm },
+  topPhoto: { width: 228, height: 156, borderRadius: radius.xl, overflow: "hidden" },
+  topScrim: { position: "absolute", left: 0, right: 0, bottom: 0, height: 70 },
+  nirf: { position: "absolute", top: space.md, left: space.md, paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.md, flexDirection: "row", alignItems: "baseline", gap: 6,
+    backgroundColor: "rgba(10,14,36,0.5)", borderWidth: StyleSheet.hairlineWidth, borderColor: "rgba(255,255,255,0.45)" },
+  nirfNum: { fontFamily: fonts.semibold, fontSize: 18, lineHeight: 22, letterSpacing: -0.4, color: "#FFFFFF" },
+  topText: { gap: 2, paddingHorizontal: 2 },
+  row: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, borderRadius: radius.lg, borderWidth: 1, minHeight: 96 },
+  thumb: { width: 60, height: 60, borderRadius: radius.md },
+  rowName: { fontSize: 15, lineHeight: 20, letterSpacing: -0.2 }, // never clamped: every name in full (3 lines at most at 340, but for 2 four-line names)
+  tags: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  pressed: { transform: [{ scale: 0.98 }] },
+  dim: { opacity: 0.75 },
+  scrim: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, opacity: 0.5 },
+  sheet: { position: "absolute", left: 0, right: 0, bottom: 0, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: space.lg, paddingTop: space.sm, gap: space.md },
+  grab: { alignSelf: "center", width: 40, height: 4, borderRadius: 2 },
+  option: { minHeight: 48, flexDirection: "row", alignItems: "center", borderBottomWidth: StyleSheet.hairlineWidth },
+});

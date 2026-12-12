@@ -36,14 +36,14 @@ import { Screen } from "@/src/layout/Screen";
 import { useTabContentPad } from "@/src/nav/tabSpace";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 
-const LINK: Record<string, Tool> = { world: "rank", cutoff: "cutoff", target: "target" };
+const LINK: Record<string, Tool> = { world: "rank", cutoff: "cutoff", target: "target", college: "college" }; // college: Phase 32 "Branch Dream Rank mein set karo"
 let lastTool: Tool = "rank"; // the open tool survives tab switches
 
 export default function RankTab() {
   const insets = useSafeAreaInsets();
   const pad = useTabContentPad();
   const { exam } = usePrefs();
-  const { tool: link } = useLocalSearchParams<{ tool?: string }>();
+  const { tool: link, exam: linkExam, at: linkAt } = useLocalSearchParams<{ tool?: string; exam?: string; at?: string }>();
   const [tool, setTool] = useState<Tool>(lastTool);
   const [seen, setSeen] = useState<Tool[]>([lastTool]);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -68,7 +68,10 @@ export default function RankTab() {
     if (formTop.current - scrollY.current > winH * 0.62) scroll.current?.scrollTo({ y: Math.max(0, formTop.current - winH * 0.3), animated: true });
   };
   useFocusEffect(useCallback(() => { setStatusBarStyle("light"); return () => setStatusBarStyle("auto"); }, []));
-  useEffect(() => { if (link && LINK[link]) { openTool(LINK[link]); scroll.current?.scrollTo({ y: 0, animated: false }); } }, [link]);
+  useEffect(() => {
+    if (link && LINK[link]) { openTool(LINK[link]); scroll.current?.scrollTo({ y: 0, animated: false }); }
+    if (link === "college" && (linkExam === "comedk" || linkExam === "bitsat" || linkExam === "adv" || linkExam === "wb")) setCollegeAsk({ exam: linkExam, at: Date.now() }); // that exam's pane in front
+  }, [link, linkExam, linkAt]);
   const neet = exam === "NEET";
   const pane = (t: Tool, node: React.ReactNode) => seen.includes(t) ? <View key={t} style={[styles.tool, tool !== t && styles.hidden]}>
     <MotionWhile on={tool === t}><AccentContext.Provider value={ACCENTS[t]}>{node}</AccentContext.Provider></MotionWhile>

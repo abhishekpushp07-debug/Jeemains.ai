@@ -1,0 +1,26 @@
+# Phase 32 journeys
+
+- **JRN-410**
+  - steps: As a JEE student tap Colleges on Home.
+  - expected: Colleges home opens: search, filter chips, Mera Dream card ("chuno" invite when none), Top by NIRF rail, full list of 379 with thumbs / previews.
+- **JRN-411**
+  - steps: Search "trichy", "bombay", "rv"; filter Type = NIT, State = Karnataka, Exam = COMEDK.
+  - expected: Instant correct results; filters combine; clearing restores the list.
+- **JRN-412**
+  - steps: Open IIT Bombay.
+  - expected: Full-bleed hero, 3 ranking badges, actions, 10 section cards in order each with its picture and credit; Placements shows "Jald aa raha hai"; cut offs equal Rank's numbers; footer sources + last checked.
+- **JRN-413**
+  - steps: Open RVCE and NIT Trichy; tap a section card; swipe through the reader; close.
+  - expected: Drawings shown elegantly for sections without photos (no misleading caption); reader shows progress bars, skips unpublished sections, swipe / tap navigation works, close returns to the same scroll spot.
+- **JRN-414**
+  - steps: On NIT Trichy tap "Dream banao"; go Home; then change dream to IIT Bombay; then remove it.
+  - expected: Home's first Stories ring shows NIT Trichy's photo + short name; Colleges top shows it; changing updates both; removing shows "+ Dream" ring and the invite card.
+- **JRN-415**
+  - steps: As a guest set a dream, then create an account.
+  - expected: Dream carries over once.
+- **JRN-416**
+  - steps: Open a college with no content (e.g. IIT Delhi).
+  - expected: Hero (photo or elegant drawing / colour), badges "coming soon", cut offs from Rank data, other sections "Jald aa raha hai"; nothing broken or empty.
+- **JRN-417**
+  - steps: NEET student taps Colleges; compare Home before/after; open Rank, Rapid Fire, Me; view all new screens at 390×844 and 340×720 in light and navy; run backend suite alone.
+  - expected: NEET still "Jald aa raha hai"; Home identical except the new first ring; everything else unchanged; nothing cut; tests pass.
