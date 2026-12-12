@@ -171,6 +171,22 @@ async def main():
     r = await c4.get(f"/api/attempts/{v4['id']}", headers=PK); v = body(r)
     check('flag Off again: full response (rollback is the switch)', 'pack' not in v and len(v['questions']) == 180)
 
+    # REQ-488: MEDIA_CDN_URL unset -> no cdn field (as today); set (fake CDN host) -> the same immutable body at the CDN path
+    from tejas import media as _m
+    c6 = await student(); v6 = body(await start(c6, sid, PK))
+    check('MEDIA_CDN_URL unset: the pack names only the API url', set(v6['pack']) == {'id', 'url', 'count'}, v6['pack'])
+    _m.CDN = 'https://cdn.p93.test'
+    try:
+        v7 = body(await c6.get(f"/api/attempts/{v6['id']}", headers=PK))
+        cdn = v7['pack'].get('cdn', '')
+        path = cdn.replace('https://cdn.p93.test', '')
+        anon = client(); via = await anon.get(path); api_ = await anon.get('/api' + v7['pack']['url'])
+        check('fake CDN host: pack.cdn points at it by content hash, and the CDN path (no cookies) gives the API\'s exact bytes',
+              cdn == f"https://cdn.p93.test/api/packs/{v7['pack']['id']}" and via.status_code == 200 and via.content == api_.content
+              and 'immutable' in via.headers.get('cache-control', '') and 'set-cookie' not in via.headers, (cdn, via.status_code))
+    finally:
+        _m.CDN = ''
+
     # I / REQ-491: papers opening in the next 30 minutes are warmed; later ones are not; JeeLive (flag Off) never runs the loop
     import time as _t
     from tejas.canonical import database_now
