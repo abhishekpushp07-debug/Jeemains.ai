@@ -2167,3 +2167,7 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
   Photo/pair checks paused; nothing wrongly held (13 photos put back to 'found'). Free Commons collection continues.
   Resume when the limit resets: `python3 pictures/context.py check` (x3 with collect), then `python3 pictures/attach.py`,
   then bio cards -> balance -> release (skip run_pc cards unless PC work), restart backend, retest.
+- 13 Dec 04:20: LLM key still at daily spend limit. The killed check's outer loop had run a second check pass before the
+  stop-guard existed; 36 more photos wrongly held were put back to 'found' (why_before kept). Stop-guard now in place
+  (context.py check_one raises SystemExit on a failed call). Collection finished: 930 photos found and waiting for
+  checks, 143 ready, 629 held. Originals 8,083; NEET total 13,558.
