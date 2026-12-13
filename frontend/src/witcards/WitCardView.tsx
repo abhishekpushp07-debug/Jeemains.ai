@@ -1,13 +1,13 @@
 // Wit Card drawing (pockets h–j): the vector diagram on a glass plate, the pre-rendered formula (tinted at draw
 // time) and the card itself. Light, crisp, theme-aware; no raster pictures.
-import { memo } from "react";
+import { type ComponentProps, memo } from "react";
 import { Platform, StyleSheet, View, type ViewStyle } from "react-native";
 import Svg, { Circle, Defs, G, Line, Marker, Path, Rect, SvgXml, Text as SvgText } from "react-native-svg";
 
 import { GlassCard, PressScale } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
 import { BounceIcon } from "@/src/kit/feedback";
-import { type Hue, radius, useTheme, water } from "@/src/theme";
+import { type Hue, palettes, radius, story, ThemeContext, useTheme, water } from "@/src/theme";
 import { useHues } from "@/src/tint/tint";
 import { WaterCardSkin } from "@/src/tint/water";
 import { T } from "@/src/type/Text";
@@ -140,15 +140,17 @@ function Labelled({ testID, icon, label, text, hue, water: onWater }: { testID: 
   );
 }
 
-/** `water` (Phase 34e): the water-card glass in the exam's lightest tint (JEE peach-apricot, NEET blush-rose). */
-export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, index, total, hue, water: onWater }: {
-  card: WitCard; glyphs: Glyphs; subtopic?: string; width: number; starred: boolean; onStar: () => void; index: number; total: number; hue?: Hue; water?: boolean;
+/** `water` (Phase 34e): the water-card glass in the exam's lightest tint (JEE peach-apricot, NEET blush-rose).
+ *  `bare` (Phase 34f stories, drawn on black inside the story palette): no glass card, and the diagram on a soft pearl
+ *  plate in the light palette (diagrams are drawn for light backgrounds). */
+export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, index, total, hue, water: onWater, bare }: {
+  card: WitCard; glyphs: Glyphs; subtopic?: string; width: number; starred: boolean; onStar: () => void; index: number; total: number; hue?: Hue; water?: boolean; bare?: boolean;
 }) {
   const { colors } = useTheme();
   const h = useHues();
   const inner = width - 40;
   return (
-    <GlassCard testID={`witcard-${card.id}`} style={[styles.card, { width }]} tint={onWater ? undefined : hue}>
+    <Shell bare={bare} testID={`witcard-${card.id}`} style={[styles.card, { width }]} tint={onWater ? undefined : hue}>
       {onWater ? <WaterCardSkin radius={radius.xl} /> : null}
       <View style={styles.head}>
         <View style={styles.meta}>
@@ -162,7 +164,11 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
       </View>
       <T testID="witcard-title" variant="title" style={styles.title}>{card.title}</T>
       {card.formula_svg ? <Formula svg={card.formula_svg} glyphs={glyphs} maxWidth={inner} /> : null}
-      {card.diagram ? (
+      {card.diagram && bare ? (
+        <ThemeContext.Provider value={LIGHT}>
+          <View testID="witcard-diagram" style={[styles.plate, { borderColor: story.plateRim, backgroundColor: story.plate }]}><Diagram spec={card.diagram} width={inner - 20} /></View>
+        </ThemeContext.Provider>
+      ) : card.diagram ? (
         <View testID="witcard-diagram" style={[styles.plate, { borderColor: h.cyan.wash.replace(/[\d.]+\)$/, "0.3)"), backgroundColor: colors.glassBottom },
           (Platform.OS === "web" ? { backgroundImage: `linear-gradient(${h.cyan.wash}, ${h.cyan.wash})` } : { experimental_backgroundImage: `linear-gradient(${h.cyan.wash}, ${h.cyan.wash})` }) as ViewStyle]}>
           <Diagram spec={card.diagram} width={inner - 20} />
@@ -173,8 +179,13 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
       <Labelled testID="witcard-insight" icon="target" label="EXAM INSIGHT" text={card.insight} hue={h.amber} water={onWater} />
       {card.trap ? <Labelled testID="witcard-trap" icon="info" label="COMMON TRAP" text={card.trap} hue={h.coral} water={onWater} /> : null}
       <T testID="witcard-ncert" variant="caption" tone="tertiary">{card.ncert}</T>
-    </GlassCard>
+    </Shell>
   );
+}
+
+const LIGHT = { scheme: "light" as const, colors: palettes.light };
+function Shell({ bare, children, ...rest }: ComponentProps<typeof GlassCard> & { bare?: boolean }) {
+  return bare ? <View testID={rest.testID} style={rest.style}>{children}</View> : <GlassCard {...rest}>{children}</GlassCard>;
 }
 
 const styles = StyleSheet.create({

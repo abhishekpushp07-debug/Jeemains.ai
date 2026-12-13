@@ -227,6 +227,21 @@ const light: typeof dark = {
 };
 
 export const palettes = { dark, light };
+
+/** Phase 34f: the chapter-stories viewer reads on true black in both themes: white text and formulas, the section
+ *  bands as calm dark glass with their colour markers, diagrams on a soft pearl plate, a faint exam glow at the top. */
+export const story = {
+  bg: "#000000",
+  glow: { JEE: "rgba(246,185,138,0.22)", NEET: "rgba(243,163,180,0.22)" },
+  plate: "rgba(246,249,252,0.96)", plateRim: "rgba(255,255,255,0.7)",
+  seg: { done: "#FFFFFF", next: "rgba(255,255,255,0.28)" },
+  chip: "rgba(255,255,255,0.12)", chipRim: "rgba(255,255,255,0.24)",
+  shimmer: "rgba(255,255,255,0.14)",
+  palette: {
+    ...dark, text: "#FFFFFF", textSecondary: "rgba(255,255,255,0.84)", textTertiary: "rgba(255,255,255,0.64)", textLarge: "#FFFFFF", textHalo: "transparent",
+    onSurface: "#FFFFFF", iconMuted: "rgba(255,255,255,0.72)", hairline: "rgba(255,255,255,0.18)", glassTop: "rgba(255,255,255,0.10)", rimBright: "rgba(255,255,255,0.3)", muted: "rgba(255,255,255,0.64)",
+  },
+};
 export type Palette = typeof dark;
 
 // Dark mode = Royal Navy only (Phase 29b, REQ-750/751; owner reference design_refs/navy_dark_ref.png). A complete palette
@@ -331,6 +346,10 @@ export const water = {
   refraction: { deep: "rgba(255,255,255,0.15)", pale: "rgba(255,255,255,0.6)" },
   /** a static caustic: a brighter thread inside the refraction band and a soft light ripple under the top edge */
   caustic: { deep: { thread: "rgba(255,255,255,0.18)", ripple: "rgba(255,255,255,0.14)" }, pale: { thread: "rgba(255,255,255,0.75)", ripple: "rgba(255,255,255,0.7)" } },
+  /** Phase 34f chapter-story rings: the exam's water gradient while a subtopic has unseen cards; pearl-grey once seen */
+  ring: { JEE: ["#2BA6B5", "#F6B98A"], NEET: ["#E58DB0", "#3CB4AA"] } as Record<"JEE" | "NEET", readonly [string, string]>,
+  ringSeen: { light: "#C9D3DB", dark: "rgba(214,226,255,0.26)" },
+  confetti: ["#2BA6B5", "#F6B98A", "#E58DB0", "#F2C46B", "#8FD9CB"],
   /** the chosen Class pill's faint inner glow: teal for JEE, pink-teal for NEET */
   pillGlow: { JEE: "inset 0 0 10px rgba(43,166,181,0.38)", NEET: "inset 3px 0 10px -2px rgba(236,140,180,0.42), inset -3px 0 10px -2px rgba(60,180,170,0.38)" },
   page: { light: ["#EAF8F7", "#F2FAFA", "#F7FBFC"], dark: ["#0E2438", "#13204A", "#102540"] } as Record<"light" | "dark", Tri>,

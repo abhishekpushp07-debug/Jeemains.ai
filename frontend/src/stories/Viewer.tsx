@@ -21,9 +21,9 @@ import { T } from "@/src/type/Text";
 import type { Slide } from "./api";
 import { StoryPage, type PageControls, type Shown } from "./StoryPage";
 
-const SPRING = { damping: 20, stiffness: 180, mass: 0.8 };
+export const SPRING = { damping: 20, stiffness: 180, mass: 0.8 };
 const noop = () => {};
-const BACKDROP = "#000000"; // behind the sheet while it is pulled down: black in every theme, as in the reference
+export const BACKDROP = "#000000"; // behind the sheet while it is pulled down: black in every theme, as in the reference
 
 export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryItem[]; start: number; onClose: () => void; onRapid: (s: Slide) => void }) {
   const { width: W, height: H } = useWindowDimensions();
@@ -100,15 +100,7 @@ export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryIte
     return () => window.removeEventListener("keydown", key);
   }, [onClose]);
 
-  const sheet = useAnimatedStyle(() => {
-    const d = Math.max(0, dy.value);
-    return {
-      opacity: enter.value,
-      borderRadius: interpolate(d, [0, 200], [0, radius.lg], Extrapolation.CLAMP),
-      transform: [{ translateY: d }, { scale: interpolate(d, [0, H], [1, 0.85], Extrapolation.CLAMP) * interpolate(enter.value, [0, 1], [0.92, 1]) }],
-    };
-  });
-  const backdrop = useAnimatedStyle(() => ({ opacity: interpolate(Math.max(0, dy.value), [0, 400], [1, 0.2], Extrapolation.CLAMP) * enter.value }));
+  const { sheet, backdrop } = useSheetMotion(dy, enter, H);
   const top = useAnimatedStyle(() => ({ opacity: chrome.value }));
   const foot = useAnimatedStyle(() => ({ opacity: chrome.value * interpolate(Math.abs(x.value - at.value), [0, 0.2], [1, 0], Extrapolation.CLAMP) }));
   const visible = [index - 1, index, index + 1].filter((k) => k >= 0 && k < n);
@@ -159,11 +151,27 @@ export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryIte
   );
 }
 
+/** The sheet's entrance and its pull-down (shared with Phase 34f's chapter stories). */
+export function useSheetMotion(dy: SharedValue<number>, enter: SharedValue<number>, H: number) {
+  const sheet = useAnimatedStyle(() => {
+    const d = Math.max(0, dy.value);
+    return {
+      opacity: enter.value,
+      borderRadius: interpolate(d, [0, 200], [0, radius.lg], Extrapolation.CLAMP),
+      transform: [{ translateY: d }, { scale: interpolate(d, [0, H], [1, 0.85], Extrapolation.CLAMP) * interpolate(enter.value, [0, 1], [0.92, 1]) }],
+    };
+  });
+  const backdrop = useAnimatedStyle(() => ({ opacity: interpolate(Math.max(0, dy.value), [0, 400], [1, 0.2], Extrapolation.CLAMP) * enter.value }));
+  return { sheet, backdrop };
+}
+
 /** One side of the cube: the story on the right turns about its left edge, the one on the left about its right edge. */
-function Face({ k, x, W, still, children }: { k: number; x: SharedValue<number>; W: number; still: boolean; children: React.ReactNode }) {
+/** `fade` (Phase 34f): under Reduce Motion the faces cross-fade in place instead of sliding. */
+export function Face({ k, x, W, still, children, testID, fade }: { k: number; x: SharedValue<number>; W: number; still: boolean; children: React.ReactNode; testID?: string; fade?: boolean }) {
   const style = useAnimatedStyle(() => {
     const p = k - x.value;
     const far = Math.abs(p);
+    if (still && fade) return { zIndex: far < 0.5 ? 2 : 1, opacity: Math.max(0, 1 - far) };
     if (still) return { zIndex: far < 0.5 ? 2 : 1, transform: [{ translateX: p * W }] };
     const half = p > 0 ? -W / 2 : W / 2;
     return {
@@ -172,7 +180,7 @@ function Face({ k, x, W, still, children }: { k: number; x: SharedValue<number>;
       transform: [{ perspective: W * 3 }, { translateX: p * W }, { translateX: half }, { rotateY: `${Math.max(-1, Math.min(1, p)) * 90}deg` }, { translateX: -half }],
     };
   });
-  return <Animated.View testID={`story-face-${k}`} style={[StyleSheet.absoluteFill, styles.face, style]}>{children}</Animated.View>;
+  return <Animated.View testID={testID ?? `story-face-${k}`} style={[StyleSheet.absoluteFill, styles.face, style]}>{children}</Animated.View>;
 }
 
 const styles = StyleSheet.create({

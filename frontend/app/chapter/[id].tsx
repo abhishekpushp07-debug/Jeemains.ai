@@ -14,6 +14,9 @@ import { useWaterHue } from "@/src/tint/water";
 import { T } from "@/src/type/Text";
 import { Chapter, loadChapterCards, loadSyllabus, useMarks, WitCard } from "@/src/witcards/data";
 import { IconAction, Loading, Page } from "@/src/witcards/Page";
+import type { Glyphs } from "@/src/witcards/WitCardView";
+import { nextChapter, rememberPack, ringsOf } from "@/src/chapterstories/model";
+import { StoryRail } from "@/src/chapterstories/Rail";
 
 export const SOON_CARDS = "Wit Cards jald aa rahe hain";
 export const OFFLINE_CARDS = "Connect once to load this chapter";
@@ -38,22 +41,29 @@ export default function ChapterPage() {
   const exam = id?.startsWith("neet-") ? "NEET" : "JEE";
   const [chapter, setChapter] = useState<Chapter | null | undefined>(undefined);
   const [cards, setCards] = useState<WitCard[]>([]);
+  const [glyphs, setGlyphs] = useState<Glyphs>({});
+  const [next, setNext] = useState<Chapter | null>(null);
   const [offline, setOffline] = useState(false);
   useEffect(() => {
-    void loadSyllabus(exam).then((s) => setChapter(findChapter(s, id ?? "") ?? null));
-    void loadChapterCards(id ?? "").then((r) => { setOffline(r === null); setCards(r?.cards ?? []); });
+    void loadSyllabus(exam).then((s) => { setChapter(findChapter(s, id ?? "") ?? null); setNext(nextChapter(s, id ?? "")); });
+    void loadChapterCards(id ?? "").then((r) => { setOffline(r === null); setCards(r?.cards ?? []); setGlyphs(r?.glyphs ?? {}); });
   }, [id, exam]);
+  // Phase 34f: the topic stories (rings with cards only); remembered so a ring opens its story from memory.
+  const rings = useMemo(() => (chapter ? ringsOf(chapter, cards).filter((r) => r.cards.length) : []), [chapter, cards]);
+  useEffect(() => { if (chapter && cards.length) rememberPack({ chapter, cards, glyphs, next }); }, [chapter, cards, glyphs, next]);
   const perSub = useMemo(() => cards.reduce<Record<string, number>>((m, c) => ({ ...m, [c.subtopic_key]: (m[c.subtopic_key] ?? 0) + 1 }), {}), [cards]);
   const seenHere = cards.filter((c) => seen.includes(c.id)).length;
   if (chapter === undefined) return <Page wash="water" testID="chapter-page" title=""><Loading testID="chapter-loading" /></Page>;
   if (chapter === null) return <Page wash="water" testID="chapter-page" title="Chapter"><T variant="callout" tone="secondary">Chapter not found</T></Page>;
   const starred = fav_chapters.includes(chapter.id);
   const hue = hues[subjectHueKey(chapter.group ?? chapter.subject)];
-  const open = (sub?: string) => (cards.length ? router.push({ pathname: "/cards/[id]", params: sub ? { id: chapter.id, sub } : { id: chapter.id } }) : note(offline ? OFFLINE_CARDS : SOON_CARDS));
+  // Phase 34f: "Start Wit Cards" opens the first unseen card's topic story; a topic row opens its own story.
+  const open = (sub?: string) => (cards.length ? router.push({ pathname: "/chapter-stories/[id]", params: sub ? { id: chapter.id, sub } : { id: chapter.id } }) : note(offline ? OFFLINE_CARDS : SOON_CARDS));
 
   return (
     <Page wash="water" testID="chapter-page" title={chapter.name} subtitle={`${chapter.subject}${chapter.group ? ` · ${chapter.group}` : ""} · ${chapter.class}`}
       right={<IconAction testID="chapter-star" icon="star" label={starred ? "Remove chapter from favourites" : "Add chapter to favourites"} on={starred} onPress={() => toggleChapter(chapter.id)} />}>
+      {rings.length ? <StoryRail rings={rings} seen={seen} glyphs={glyphs} hue={hue} onOpen={(r) => open(r.key)} /> : null}
       <GlassCard testID="chapter-start-card" style={styles.start} tint={wHue}>
         <T testID="chapter-seen" variant="callout" tone="secondary">{offline ? OFFLINE_CARDS : cards.length ? `Seen ${seenHere} / ${cards.length}` : SOON_CARDS}</T>
         <PrimaryButton testID="chapter-start-button" label="Start Wit Cards" onPress={() => open()} disabled={!cards.length} arrow glow accent={soft(ex)} />
@@ -68,7 +78,7 @@ export default function ChapterPage() {
         const key = s.id.split("-").pop() ?? "";
         const n = perSub[key] ?? 0;
         return (
-          <PressScale key={s.id} testID={`subtopic-${key}`} accessibilityRole="button" accessibilityLabel={s.name} onPress={() => open(n ? key : undefined)}>
+          <PressScale key={s.id} testID={`subtopic-${key}`} accessibilityRole="button" accessibilityLabel={s.name} onPress={() => (n ? open(key) : note(offline ? OFFLINE_CARDS : SOON_CARDS))}>
             <View style={[styles.sub, { borderBottomColor: colors.hairline }]}>
               <T variant="caption" tone="tertiary" style={[styles.num, scheme === "light" && { color: hue.ink }]}>{s.section ?? "•"}</T>
               <T variant="label" style={{ flex: 1 }}>{s.name}</T>

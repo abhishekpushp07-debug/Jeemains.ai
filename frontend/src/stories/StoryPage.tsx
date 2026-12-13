@@ -94,7 +94,7 @@ export const StoryPage = forwardRef<PageControls, Props>(function StoryPage({ st
 });
 
 /** part: 1 = seen, 0 = still to come, -1 = the one in front (fills with prog). */
-const Bar = React.memo(function Bar({ part, prog, testID, track, fill }: { part: number; prog: SharedValue<number>; testID: string; track: string; fill: string }) {
+export const Bar = React.memo(function Bar({ part, prog, testID, track, fill }: { part: number; prog: SharedValue<number>; testID: string; track: string; fill: string }) {
   const style = useAnimatedStyle(() => ({ transform: [{ scaleX: part === -1 ? prog.value : part }] }));
   return <View testID={testID} style={[styles.track, { backgroundColor: track }]}><Animated.View style={[styles.fillBar, { backgroundColor: fill }, style]} /></View>;
 });
