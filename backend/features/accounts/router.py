@@ -53,6 +53,7 @@ class CreateIn(BaseModel):
     fav_cards: list[str] = []
     fav_chapters: list[str] = []
     seen: list[str] = []
+    story_days: dict[str, int] = {}  # Phase 34h: the guest's Story streak day counts (merged: the longer run)
     name: str
     phone: str
     pin: str
@@ -65,6 +66,7 @@ class SignInIn(BaseModel):
     fav_cards: list[str] = []
     fav_chapters: list[str] = []
     seen: list[str] = []
+    story_days: dict[str, int] = {}  # Phase 34h: the guest's Story streak day counts (merged: the longer run)
     phone: str
     pin: str
     guest_id: Optional[str] = None
@@ -189,7 +191,7 @@ async def create(body: CreateIn, request: Request):
         await db["accounts"].insert_one(acc)
     except Exception:  # the unique index caught a double tap
         return fail(409, "This number already has an account. Sign in instead.")
-    await merge_guest(db, acc, body.guest_id or "", {"exam": body.exam, "fav_cards": body.fav_cards, "fav_chapters": body.fav_chapters, "seen": body.seen})
+    await merge_guest(db, acc, body.guest_id or "", {"exam": body.exam, "fav_cards": body.fav_cards, "fav_chapters": body.fav_chapters, "seen": body.seen, "story_days": body.story_days})
     acc = await db["accounts"].find_one({"_id": acc["_id"]})
     return {"token": await start_session(db, acc, request), "account": public(acc), "recovery_code": code}
 
@@ -212,7 +214,7 @@ async def sign_in(body: SignInIn, request: Request):
         return fail(429, WAIT, wait) if wait else fail(401, WRONG)
     await limits.clear(db, "pin", phone)
     await limits.give_back(db, "ip", ip)
-    await merge_guest(db, acc, body.guest_id or "", {"exam": body.exam, "fav_cards": body.fav_cards, "fav_chapters": body.fav_chapters, "seen": body.seen})
+    await merge_guest(db, acc, body.guest_id or "", {"exam": body.exam, "fav_cards": body.fav_cards, "fav_chapters": body.fav_chapters, "seen": body.seen, "story_days": body.story_days})
     acc = await db["accounts"].find_one({"_id": acc["_id"]})
     return {"token": await start_session(db, acc, request), "account": public(acc)}
 

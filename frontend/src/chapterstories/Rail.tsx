@@ -51,7 +51,8 @@ const RingCell = memo(function RingCell({ ring, seen, glyphs, hue, onOpen }: { r
   );
 });
 
-export function StoryRail({ rings, seen, glyphs, hue, onOpen }: { rings: Ring[]; seen: string[]; glyphs: Glyphs; hue: Hue; onOpen: (r: Ring) => void }) {
+/** `lead` (Phase 34h): the Story streak flame pill, first on the rail. */
+export function StoryRail({ rings, seen, glyphs, hue, onOpen, lead, leadW = 0 }: { rings: Ring[]; seen: string[]; glyphs: Glyphs; hue: Hue; onOpen: (r: Ring) => void; lead?: React.ReactNode; leadW?: number }) {
   const ref = useRef<React.ComponentRef<typeof ScrollView>>(null);
   // Opens at the first ring with unseen cards (decided once, when the rings first arrive).
   const first = rings.findIndex((r) => r.cards.some((c) => !seen.includes(c.id)));
@@ -59,10 +60,11 @@ export function StoryRail({ rings, seen, glyphs, hue, onOpen }: { rings: Ring[];
   useEffect(() => {
     if (placed.current || !rings.length) return;
     placed.current = true;
-    if (first > 0) requestAnimationFrame(() => ref.current?.scrollTo({ x: Math.max(0, first * (CELL + GAP) - 12), animated: false }));
-  }, [rings, first]);
+    if (first > 0) requestAnimationFrame(() => ref.current?.scrollTo({ x: Math.max(0, leadW + first * (CELL + GAP) - 12), animated: false }));
+  }, [rings, first, leadW]);
   return (
     <ScrollView ref={ref} testID="story-rail" horizontal showsHorizontalScrollIndicator={false} style={styles.rail} contentContainerStyle={styles.railRow}>
+      {lead}
       {rings.map((r) => <RingCell key={r.key} ring={r} seen={seen} glyphs={glyphs} hue={hue} onOpen={onOpen} />)}
     </ScrollView>
   );

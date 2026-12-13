@@ -61,6 +61,12 @@ function Caustic({ pale }: { pale: boolean }) {
   return <View style={[StyleSheet.absoluteFill, css(layers)]} />;
 }
 
+/** Text in the sheet's ink (Phase 34h: the Battles and Me titles on their water sheets). */
+export function SheetText({ style, soft, ...rest }: React.ComponentProps<typeof T> & { soft?: boolean }) {
+  const ink = useSheetInk() ?? water.ink.deep;
+  return <T {...rest} style={[style, { color: soft ? ink.soft : ink.on }]} />;
+}
+
 /** A round 44 pt button on the sheet (back, favourites): a frosted chip in the sheet's ink. */
 export function SheetButton({ testID, icon, label, onPress, on }: { testID: string; icon: IconName; label: string; onPress: () => void; on?: boolean }) {
   const ink = useSheetInk() ?? water.ink.deep;

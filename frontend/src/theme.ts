@@ -228,6 +228,14 @@ const light: typeof dark = {
 
 export const palettes = { dark, light };
 
+/** Phase 34h Story streak flame: ember → gold when today is done; a richer static glow on milestones. */
+export const flame = {
+  ember: "#E2412B", gold: "#F6B23C", rim: "rgba(246,178,60,0.55)",
+  glow: "rgba(246,178,60,0.16)", richGlow: "rgba(246,160,60,0.24)",
+  pillLit: { light: "rgba(255,238,218,0.92)", dark: "rgba(255,160,90,0.14)" },
+  scrim: "rgba(0,0,0,0.35)", chip: "rgba(20,12,8,0.78)", chipText: "#FFFFFF",
+};
+
 /** Phase 34f: the chapter-stories viewer reads on true black in both themes: white text and formulas, the section
  *  bands as calm dark glass with their colour markers, diagrams on a soft pearl plate, a faint exam glow at the top. */
 export const story = {

@@ -24,6 +24,7 @@ import { story, ThemeContext, water } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { useMarks, type WitCard } from "@/src/witcards/data";
 import { WitCardView } from "@/src/witcards/WitCardView";
+import { StreakChip } from "./Flame";
 import type { Pack, Ring } from "./model";
 
 export const AUTO_MS = 60000, SEEN_MS = 2000;
@@ -36,7 +37,7 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const still = useMotion().reduceMotion;
-  const { seen, markSeen } = useMarks();
+  const { seen, markSeen, streak } = useMarks();
   const ex = pack.chapter.id.startsWith("neet-") ? "NEET" : "JEE";
   const n = rings.length + 1; // the topics, then the finish card
   const [index, setIndex] = useState(start);
@@ -80,7 +81,15 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
 
   // Seen after 2 s in front; the hidden 60 s moves on (paused by the button or a hold; reset by scrolling).
   const cardId = card?.id ?? "";
-  useEffect(() => { if (!cardId) return; const t = setTimeout(() => markSeen(cardId), SEEN_MS); return () => clearTimeout(t); }, [cardId, markSeen]);
+  useEffect(() => { if (!cardId) return; const t = setTimeout(() => markSeen(cardId, true), SEEN_MS); return () => clearTimeout(t); }, [cardId, markSeen]);
+  // Phase 34h: today's 5th new card seen in here raises the tiny flame chip for 1.5 s.
+  const doneAtOpen = useRef(streak.today_done);
+  const [flameChip, setFlameChip] = useState(0);
+  useEffect(() => {
+    if (!streak.today_done || doneAtOpen.current) return;
+    doneAtOpen.current = true; setFlameChip(Math.max(1, streak.current));
+  }, [streak.today_done, streak.current]);
+  useEffect(() => { if (!flameChip) return; const t = setTimeout(() => setFlameChip(0), 1500); return () => clearTimeout(t); }, [flameChip]);
   const timer = useRef<{ t: ReturnType<typeof setTimeout> | null; left: number; since: number; id: string }>({ t: null, left: AUTO_MS, since: 0, id: "" });
   const stepRef = useRef(step); stepRef.current = step;
   const arm = useCallback(() => {
@@ -177,6 +186,7 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
               <Icon name="close" size={24} color={story.palette.onSurface} />
             </PressScale>
           </Animated.View>
+          {flameChip ? <View pointerEvents="none" style={[styles.doneWrap, { top: insets.top + 132 }]}><StreakChip days={flameChip} still={still} /></View> : null}
           {done ? (
             <Animated.View entering={still ? undefined : FadeIn.duration(180)} exiting={still ? undefined : FadeOut.duration(220)} pointerEvents="none" style={[styles.doneWrap, { bottom: insets.bottom + 56 }]}>
               <View testID="chapter-story-done" style={[styles.done, { backgroundColor: story.chip, borderColor: story.chipRim }]}>

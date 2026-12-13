@@ -22,7 +22,7 @@ import { sendRounds } from "@/src/rapid/rounds";
 import { SoonScreen } from "@/src/soon/SoonScreen";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
-import { InnerWash } from "@/src/tint/tint";
+import { SheetText, useWaterHue, WaterSheet, WaterWash } from "@/src/tint/water";
 
 type Match = { verdict: "win" | "tie" | "loss"; vs: string | null; their_score: number | null; place: number; players: number; mode: string; vs_bot: boolean };
 type Item = { id: string; label: string; summary: Pick<Summary, "score" | "total" | "accuracy">; completed_at: string; mode?: string; rival?: { score: number; verdict: "win" | "tie" | "loss" } | null; match?: Match };
@@ -44,6 +44,7 @@ export default function Battles() {
   const pad = useTabContentPad();
   const { colors } = useTheme();
   const { exam } = usePrefs();
+  const wHue = useWaterHue(); // Phase 34h: the cards in the exam's water glass
   const { token, guestId } = useAccount();
   const [items, setItems] = useState<Item[] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -75,11 +76,11 @@ export default function Battles() {
   }
   return (
     <Screen testID="battles-screen">
-      <InnerWash />
+      <WaterWash inside />
       <FlatList data={items ?? []} keyExtractor={(x) => x.id} testID="battles-list"
         contentContainerStyle={[styles.list, { paddingTop: insets.top + 16, paddingBottom: pad }]}
         refreshControl={<RefreshControl refreshing={busy} onRefresh={async () => { setBusy(true); await load(); setBusy(false); }} />}
-        ListHeaderComponent={<T testID="battles-title" variant="display" accessibilityRole="header" style={{ marginBottom: 8 }}>Battles</T>}
+        ListHeaderComponent={<WaterSheet testID="battles-sheet" style={styles.sheet}><SheetText testID="battles-title" variant="display" accessibilityRole="header">Battles</SheetText></WaterSheet>}
         ListEmptyComponent={items === null ? <Skeleton rows={5} height={84} testID="battles-skeleton" /> : undefined}
         renderItem={({ item, index }) => (
           <SwipeRow testID={`battle-swipe-${index}`} actions={item.match ? [
@@ -88,7 +89,7 @@ export default function Battles() {
             { label: "Review", icon: "eye", testID: `battle-row-${index}-review`, onPress: () => router.push({ pathname: "/rapid/session", params: { review: item.id } }) },
             { label: "Repeat", icon: "repeat", tone: "gold", testID: `battle-row-${index}-repeat`, onPress: () => void repeat(item.id) },
           ]} pressTestID={`battle-row-${index}`} onPress={() => (item.match ? router.push({ pathname: "/rapid/duel", params: { id: item.id } }) : router.push({ pathname: "/rapid/session", params: { review: item.id } }))}>
-            <GlassCard style={styles.row}>
+            <GlassCard style={styles.row} tint={wHue}>
               <View style={[styles.score, { borderColor: colors.hairline }]}>
                 <T testID={`battle-row-${index}-score`} variant="headline" style={{ color: colors.textLarge }}>{item.summary.score}</T>
                 <T variant="caption" tone="tertiary">/ {item.summary.total}</T>
@@ -108,6 +109,7 @@ export default function Battles() {
 
 const styles = StyleSheet.create({
   list: { paddingHorizontal: 20 },
+  sheet: { marginBottom: 8, marginHorizontal: -8, paddingVertical: 16 }, // Phase 34h: the title on a water-glass sheet
   row: { flexDirection: "row", alignItems: "center", gap: 14, padding: 14 },
   score: { width: 56, height: 56, borderRadius: 16, borderWidth: 1, alignItems: "center", justifyContent: "center" },
 });

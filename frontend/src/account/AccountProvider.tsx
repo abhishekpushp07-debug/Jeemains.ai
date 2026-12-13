@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AccountInfo, call } from "@/src/account/api";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { readGuestMarks } from "@/src/witcards/data";
+import { readDays } from "@/src/witcards/streak";
 import { storage } from "@/src/utils/storage";
 
 const TOKEN_KEY = "wc_session_token"; // secure namespace, plain characters only
@@ -118,14 +119,14 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   }, [dropSession]);
 
   const create = useCallback<Ctx["create"]>(async (f) => {
-    const r = await call<Session>("POST", "/account/create", { ...f, exam, guest_id: guestId, ...(await readGuestMarks()) });
+    const r = await call<Session>("POST", "/account/create", { ...f, exam, guest_id: guestId, ...(await readGuestMarks()), story_days: await readDays() });
     if (!r.ok) return fail(r, false);
     await keep(r.data);
     return { ok: true };
   }, [exam, guestId, keep, fail]);
 
   const signIn = useCallback<Ctx["signIn"]>(async (f) => {
-    const r = await call<Session>("POST", "/account/signin", { ...f, exam, guest_id: guestId, ...(await readGuestMarks()) });
+    const r = await call<Session>("POST", "/account/signin", { ...f, exam, guest_id: guestId, ...(await readGuestMarks()), story_days: await readDays() });
     if (!r.ok) return fail(r, false);
     await keep(r.data);
     return { ok: true };

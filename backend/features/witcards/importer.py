@@ -18,6 +18,8 @@ from core.db import get_db
 from features.accounts import merge as merge_registry
 from features.accounts.router import current
 from features.content.service import chapter_index
+from features.witcards.streak import merge_streak, record_story_seen
+from features.witcards.streak import router as streak_router
 
 router = APIRouter(tags=["witcards"])
 TEX = Path("/app/content_kit/tools/tex2svg.mjs")
@@ -182,6 +184,7 @@ class Marks(BaseModel):
 
 class SeenIn(BaseModel):
     ids: list[str]
+    story: bool = False  # Phase 34h: seen inside Chapter Stories (feeds the Story streak)
 
 
 @router.get("/me/witcards")
@@ -210,8 +213,15 @@ async def add_seen(body: SeenIn, authorization: Optional[str] = Header(None)):
     acc, _ = await current(db, authorization)
     if not acc:
         return JSONResponse(status_code=401, content={"detail": "Session ended"})
-    await db["witcard_marks"].update_one({"account_id": acc["_id"]}, {"$addToSet": {"seen": {"$each": body.ids[:500]}}}, upsert=True)
-    return {"ok": True}
+    ids = list(dict.fromkeys(body.ids[:500]))
+    if not body.story:
+        await db["witcard_marks"].update_one({"account_id": acc["_id"]}, {"$addToSet": {"seen": {"$each": ids}}}, upsert=True)
+        return {"ok": True}
+    # Story streak: only the ids seen for the first time count (a re-sync of the same ids counts nothing).
+    prior = await db["witcard_marks"].aggregate([{"$match": {"account_id": acc["_id"]}}, {"$project": {"s": {"$setIntersection": [{"$ifNull": ["$seen", []]}, ids]}}}]).to_list(1)
+    already = set(prior[0]["s"]) if prior else set()
+    await db["witcard_marks"].update_one({"account_id": acc["_id"]}, {"$addToSet": {"seen": {"$each": ids}}}, upsert=True)
+    return {"ok": True, "streak": await record_story_seen(db, acc["_id"], len([i for i in ids if i not in already]))}
 
 
 async def merge_marks(db, account: dict, guest_id: str, payload: dict) -> dict:
@@ -222,6 +232,8 @@ async def merge_marks(db, account: dict, guest_id: str, payload: dict) -> dict:
 
 
 merge_registry.register("witcards", merge_marks)
+merge_registry.register("story_streak", merge_streak)
+router.include_router(streak_router)
 
 
 if __name__ == "__main__":

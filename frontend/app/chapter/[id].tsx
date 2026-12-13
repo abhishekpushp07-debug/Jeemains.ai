@@ -17,6 +17,7 @@ import { IconAction, Loading, Page } from "@/src/witcards/Page";
 import type { Glyphs } from "@/src/witcards/WitCardView";
 import { nextChapter, rememberPack, ringsOf } from "@/src/chapterstories/model";
 import { StoryRail } from "@/src/chapterstories/Rail";
+import { FlamePill } from "@/src/chapterstories/Flame";
 
 export const SOON_CARDS = "Wit Cards jald aa rahe hain";
 export const OFFLINE_CARDS = "Connect once to load this chapter";
@@ -37,7 +38,7 @@ export default function ChapterPage() {
   const ex = useExamHue();
   const wHue = useWaterHue(); // Phase 34e: the start card in the exam's water glass
   const hues = useHues(); // Phase 34c (before the early returns: hooks keep their order)
-  const { seen, fav_chapters, toggleChapter } = useMarks();
+  const { seen, fav_chapters, toggleChapter, streak } = useMarks();
   const exam = id?.startsWith("neet-") ? "NEET" : "JEE";
   const [chapter, setChapter] = useState<Chapter | null | undefined>(undefined);
   const [cards, setCards] = useState<WitCard[]>([]);
@@ -63,7 +64,7 @@ export default function ChapterPage() {
   return (
     <Page wash="water" testID="chapter-page" title={chapter.name} subtitle={`${chapter.subject}${chapter.group ? ` · ${chapter.group}` : ""} · ${chapter.class}`}
       right={<IconAction testID="chapter-star" icon="star" label={starred ? "Remove chapter from favourites" : "Add chapter to favourites"} on={starred} onPress={() => toggleChapter(chapter.id)} />}>
-      {rings.length ? <StoryRail rings={rings} seen={seen} glyphs={glyphs} hue={hue} onOpen={(r) => open(r.key)} /> : null}
+      {rings.length ? <StoryRail rings={rings} seen={seen} glyphs={glyphs} hue={hue} onOpen={(r) => open(r.key)} lead={<FlamePill streak={streak} />} leadW={96 + 8} /> : null}
       <GlassCard testID="chapter-start-card" style={styles.start} tint={wHue}>
         <T testID="chapter-seen" variant="callout" tone="secondary">{offline ? OFFLINE_CARDS : cards.length ? `Seen ${seenHere} / ${cards.length}` : SOON_CARDS}</T>
         <PrimaryButton testID="chapter-start-button" label="Start Wit Cards" onPress={() => open()} disabled={!cards.length} arrow glow accent={soft(ex)} />

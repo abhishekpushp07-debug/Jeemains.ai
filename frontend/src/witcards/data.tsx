@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 import { call } from "@/src/account/api";
 import { useAccount } from "@/src/account/AccountProvider";
+import { istDay, readDays, summarize, writeDays, type Days, type Streak } from "@/src/witcards/streak";
 import { storage } from "@/src/utils/storage";
 
 export type Subtopic = { id: string; name: string; section: string | null };
@@ -41,7 +42,8 @@ export function subjectChapters(s: Syllabus | null, subject: string, cls: "Class
 export const MARKS_KEY = "witcards.marks";
 type Marks = { fav_cards: string[]; fav_chapters: string[]; seen: string[] };
 const EMPTY: Marks = { fav_cards: [], fav_chapters: [], seen: [] };
-type MarksCtx = Marks & { toggleCard: (id: string) => void; toggleChapter: (id: string) => void; markSeen: (id: string) => void };
+/** `markSeen(id, true)`: seen inside Chapter Stories (Phase 34h: feeds the Story streak). */
+type MarksCtx = Marks & { toggleCard: (id: string) => void; toggleChapter: (id: string) => void; markSeen: (id: string, story?: boolean) => void; streak: Streak };
 const Ctx = createContext<MarksCtx | null>(null);
 export const useMarks = () => {
   const c = useContext(Ctx);
@@ -66,10 +68,22 @@ export function MarksProvider({ children }: { children: React.ReactNode }) {
   // Signed in: the phone's marks and the account's are joined (nothing starred on either side is lost, even when
   // this phone's guest id was already merged once); anything only on the phone is sent up.
   // Signing out leaves this phone a clean guest, so one account's stars never pass to the next account here.
+  // Story streak (Phase 34h): a guest's day counts live on the phone; an account's numbers come from the server.
+  const [days, setDays] = useState<Days>({});
+  const [server, setServer] = useState<Streak | null>(null);
+  const daysRef = useRef(days);
+  useEffect(() => { void readDays().then((d) => { daysRef.current = { ...d, ...daysRef.current }; setDays(daysRef.current); }); }, []);
+  useEffect(() => {
+    if (!account || !token) { setServer(null); return; }
+    void call<Streak>("GET", "/witcards/streak/me", undefined, token).then((r) => { if (r.ok) setServer(r.data); });
+  }, [account, token]);
   const wasIn = useRef(false);
   useEffect(() => {
     if (account) wasIn.current = true;
-    else if (wasIn.current) { wasIn.current = false; setMarks(EMPTY); void storage.setItem(MARKS_KEY, JSON.stringify(EMPTY)); }
+    else if (wasIn.current) {
+      wasIn.current = false; setMarks(EMPTY); void storage.setItem(MARKS_KEY, JSON.stringify(EMPTY));
+      daysRef.current = {}; setDays({}); void writeDays({});
+    }
   }, [account]);
   useEffect(() => {
     if (!account || !token) return;
@@ -101,12 +115,19 @@ export function MarksProvider({ children }: { children: React.ReactNode }) {
   const flip = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
   const toggleCard = useCallback((id: string) => save((m) => ({ ...m, fav_cards: flip(m.fav_cards, id) }), true), [save]);
   const toggleChapter = useCallback((id: string) => save((m) => ({ ...m, fav_chapters: flip(m.fav_chapters, id) }), true), [save]);
-  const markSeen = useCallback((id: string) => {
+  const markSeen = useCallback((id: string, story?: boolean) => {
     if (latest.current.seen.includes(id)) return;
     save((m) => ({ ...m, seen: [...m.seen, id] }), false);
-    if (token) void call("POST", "/me/seen", { ids: [id] }, token);
+    if (token) {
+      void call<{ ok: boolean; streak?: Streak }>("POST", "/me/seen", story ? { ids: [id], story: true } : { ids: [id] }, token).then((r) => { if (r.ok && r.data.streak) setServer(r.data.streak); });
+    } else if (story) {
+      const today = istDay();
+      daysRef.current = { ...daysRef.current, [today]: (daysRef.current[today] ?? 0) + 1 };
+      setDays(daysRef.current); void writeDays(daysRef.current);
+    }
   }, [save, token]);
+  const streak = useMemo(() => (account ? server ?? summarize({}) : summarize(days)), [account, server, days]);
 
-  const value = useMemo(() => ({ ...marks, toggleCard, toggleChapter, markSeen }), [marks, toggleCard, toggleChapter, markSeen]);
+  const value = useMemo(() => ({ ...marks, toggleCard, toggleChapter, markSeen, streak }), [marks, toggleCard, toggleChapter, markSeen, streak]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -8,8 +8,9 @@ import { useAccount } from "@/src/account/AccountProvider";
 import { PrimaryButton } from "@/src/account/ui";
 import { LogoMark } from "@/src/brand/Logo";
 import { EXAM_OPTIONS } from "@/src/exam/examCopy";
-import { GlassCard, PressScale, RoundButton, Segmented } from "@/src/glass/Glass";
-import { InnerWash, soft, useExamHue } from "@/src/tint/tint";
+import { GlassCard, PressScale, Segmented } from "@/src/glass/Glass";
+import { soft, useExamHue } from "@/src/tint/tint";
+import { SheetButton, SheetText, useWaterHue, WaterSheet, WaterWash } from "@/src/tint/water";
 import { Icon, IconName } from "@/src/icons/Icon";
 import { Screen } from "@/src/layout/Screen";
 import { Look, usePrefs } from "@/src/prefs/PrefsProvider";
@@ -32,17 +33,21 @@ export default function Me() {
   const compact = width < 370 || height < 760;
   const { account, signOut } = useAccount();
   const ex = useExamHue();
+  const wHue = useWaterHue();
 
   return (
     <Screen testID="me-screen" opaque>
-      <InnerWash />
+      <WaterWash inside />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 28, paddingHorizontal: compact ? 18 : 20 }}>
-        <View style={styles.backRow}>
-          <RoundButton testID="me-back" accessibilityLabel="Back" icon="chevronLeft" size={40} onPress={back} />
-        </View>
-        <T testID="me-title" variant="display" accessibilityRole="header">Me</T>
+        {/* Phase 34h: back and the title on a water-glass sheet (JEE water-teal, NEET pink-teal) */}
+        <WaterSheet testID="me-sheet" style={styles.sheet}>
+          <View style={styles.backRow}>
+            <SheetButton testID="me-back" label="Back" icon="chevronLeft" onPress={back} />
+          </View>
+          <SheetText testID="me-title" variant="display" accessibilityRole="header">Me</SheetText>
+        </WaterSheet>
 
-        <GlassCard testID="me-profile-card" style={[styles.profile, compact && styles.profileCompact]} tint={ex}>
+        <GlassCard testID="me-profile-card" style={[styles.profile, compact && styles.profileCompact]} tint={wHue}>
           <View style={[styles.avatar, { borderColor: colors.hairline, backgroundColor: colors.surfaceTertiary }]}>
             <Icon name="me" size={26} color={colors.onSurface} />
           </View>
@@ -54,7 +59,7 @@ export default function Me() {
         </GlassCard>
 
         {account ? (
-          <GlassCard testID="me-account-card" style={styles.rows}>
+          <GlassCard testID="me-account-card" style={styles.rows} tint={wHue}>
             <Row testID="me-change-name" icon="me" label="Change name" onPress={() => router.push("/rapid/player/me")} />
             <Row testID="me-change-pin" icon="lock" label="Change PIN" onPress={() => router.push("/change-pin")} />
             <Row testID="me-sign-out" icon="logout" label="Sign out" onPress={() => void signOut()} />
@@ -68,11 +73,11 @@ export default function Me() {
         )}
 
         <Section title="Look" hint="System follows your phone.">
-          <Segmented testID="me-look-switch" accessibilityLabel="Look" options={LOOKS} value={look} onChange={setLook} accent={ex.stroke} />
+          <Segmented testID="me-look-switch" accessibilityLabel="Look" options={LOOKS} value={look} onChange={setLook} accent={wHue.stroke} />
         </Section>
 
         <Section title="Exam" hint="Home, Rank and Quiz follow it.">
-          <Segmented testID="me-exam-switch" accessibilityLabel="Exam" options={EXAM_OPTIONS} value={exam} onChange={setExam} accent={ex.stroke} />
+          <Segmented testID="me-exam-switch" accessibilityLabel="Exam" options={EXAM_OPTIONS} value={exam} onChange={setExam} accent={wHue.stroke} />
         </Section>
 
         <PressScale testID="me-privacy-link" accessibilityRole="link" accessibilityLabel="Privacy policy & account deletion" onPress={() => router.push("/privacy")} style={styles.privacy}>
@@ -113,7 +118,8 @@ function Section({ title, hint, children }: { title: string; hint: string; child
 }
 
 const styles = StyleSheet.create({
-  backRow: { marginBottom: 14, alignSelf: "flex-start" },
+  backRow: { alignSelf: "flex-start" },
+  sheet: { marginHorizontal: -8, marginBottom: 4, gap: 10, paddingVertical: 16 },
   profile: { marginTop: 20, flexDirection: "row", alignItems: "center", gap: 14, padding: 18 },
   profileCompact: { padding: 16 },
   rows: { marginTop: 14, paddingHorizontal: 16, paddingVertical: 2 },
