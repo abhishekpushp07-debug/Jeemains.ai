@@ -1,3 +1,6 @@
+import os  # noqa: E402
+from dotenv import load_dotenv as _load_env  # noqa: E402
+_load_env(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.env'))   # the preview owner's password comes from backend/.env, never written here
 # Phase 83 Witcircle feed v1 on the PREVIEW (feed Off, no WITCIRCLE_FEED_KEY): every door 503 {off:true}; owner card; openapi.
 # Read-only except the off-request log rows the server itself writes; never PUTs on=true.
 import os
@@ -8,7 +11,7 @@ import pytest
 import requests
 
 BASE_URL = os.environ.get('REACT_APP_BACKEND_URL').rstrip('/')
-OWNER = {'email': 'preview-owner@neetlive.ai', 'password': 'Nl-Z39OpybLpMPfGHFyyN33jAm2'}
+OWNER = {'email': 'preview-owner@neetlive.ai', 'password': os.environ['ADMIN_PASSWORD']}
 STUDENT = {'phone': '6000000933', 'pin': '4821'}
 FEEDS = ['papers', 'series', 'catalogue', 'score650', 'high-chance', 'chapter-wise', 'choice', 'misfire', 'keys', 'results', 'rank',
          'matched', 'matched-cards', 'pictures']

@@ -147,16 +147,21 @@ Measured facts behind the decision:
 - **G10, search** (4 → 2):
   - 87 (old 87–88): PYQ public pages and guides.
   - 89 (old 89–90): sitemap, robots, titles, IndexNow, proof and gate.
-- **G11, 10,000,000 scale** (7 → 5 + parked). Full depth, because this is new work the owner's goal needs:
-  - 91 (old 91–92): the capacity model, the bottleneck ledger, page weight and first load.
-  - 93: paper delivery at scale.
-  - 94: answer saves at scale.
-  - 95: the submit, grading and leaderboard storm.
-  - 97: the measured load rehearsal.
-  - 96 (owner accounts) stays parked.
-- **G12, launch** (3 → 2):
-  - 98: ops screens and the final sweep.
-  - 99 (old 99–100): launch, JeeLive unchanged, handover.
+- **G11, 10,000,000 scale:** 91 (old 91–92) is closed (iteration_17).
+- **FINAL 12 PHASES (owner request, Dec 2026, 25 pockets each, A–Y):** these replace the remaining G11 / G12 rows. The full pocket lists are in `/app/memory/product/plan/FINAL_12_PHASES.md`.
+  - **93:** paper delivery at scale (in progress).
+  - **94:** answer saves at scale.
+  - **95:** submit, grading and results storm.
+  - **96:** leaderboard and rank at scale.
+  - **97:** sign-in, session and public routes at scale.
+  - **98:** live-day operations (the owner's control room).
+  - **99:** Witcircle connection readiness (the real connection stays parked until Witcircle sends its address, key and contract).
+  - **100:** scale-infrastructure switch-over paths (the owner's accounts come later; fallback = today's behaviour).
+  - **101:** measured load rehearsal; G11 closed.
+  - **102:** content readiness and the owner's handbook.
+  - **103:** final sweep (quality, safety, trust).
+  - **104:** launch and handover; G12 closed.
+- **Owner change (Dec 2026):** the Student Choice tile is always visible on student Home. When Choice is closed it shows "jaldi khulega" and opens the closed card. This supersedes the G7 hidden-tile decision.
 
 Result: 23 active phases instead of 62, with the same quality bar.
 
@@ -275,6 +280,8 @@ Each phase has exactly **26 pockets (A–Z)**, listed in `/app/memory/product/pl
 - Phase 88 → Guides admin and public NEET Guides → F-31, F-32
 - Phase 89 → Sitemap, robots, titles, structured data, IndexNow key → F-31
 - Phase 90 → Proof: 10 sample pages; owner checks; G10 closed → F-31
+
+> Phases 93–100 below are the original reference rows. The active plan is `plan/FINAL_12_PHASES.md` (Phases 93–104).
 
 **G11 · Ready for 10,000,000**
 - Phase 91 → Capacity model for 10,000,000 concurrent (measured per-request costs, arithmetic, bottleneck ledger, decisions) → F-34

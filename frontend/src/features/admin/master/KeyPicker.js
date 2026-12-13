@@ -6,6 +6,7 @@ import {api,post} from '../../../lib/api';
 import {usePageTitle} from '../../../lib/pageMeta';
 import {Button} from '../../../components/ui/button';
 import {MasterCrumbs} from '../../../components/master/MasterShared';
+import SITE from '../../../exam-site.json';
 
 // Phase 35 K1: the owner's key-correction picker for a Live NEET paper. Saving makes a new key version beside the old one and re-grades.
 const CHOICES=[['standard','Sahi option badlo'],['bonus_all','Sabko +4 (bonus) — dropped sawaal ke liye sahi'],['multiple_accepted','Ek se zyada option sahi'],['dropped','Paper se hatao (maximum ghatega)']];
@@ -21,6 +22,14 @@ function Row({q,pick,onPick}){
   {p.disposition==='multiple_accepted'&&<span className="key-letters">{q.options.map(l=>{const on=(p.accepted_answers||[]).includes(l);return <Button key={l} size="sm" variant={on?'default':'outline'} aria-pressed={on} onClick={()=>set({accepted_answers:on?p.accepted_answers.filter(x=>x!==l):[...(p.accepted_answers||[]),l].sort()})} data-testid={`key-accept-${q.number}-${l}`}>{l}</Button>;})}</span>}
   {p.disposition==='dropped'&&<small className="key-warn" data-testid={'key-dropped-warning-'+q.number}>Dhyan do: yeh sawaal paper se hatega, maximum 4 kam ho jayega. NTA dropped sawaal par sabko +4 deta hai: uske liye "Sabko +4" chuno.</small>}
  </li>;
+}
+
+// Phase 95 I (NeetLive): the owner watches the background regrade; students keep the old result until theirs is ready
+function RegradeProgress({job}){
+ const [j,setJ]=useState(job);
+ useEffect(()=>{if(!job?.id)return;let t,stop=false;const tick=async()=>{try{const n=await api('/jobs/'+job.id);if(stop)return;setJ(n);if(['queued','running'].includes(n.status))t=setTimeout(tick,1500);}catch{if(!stop)t=setTimeout(tick,4000);}};tick();return()=>{stop=true;clearTimeout(t);};},[job?.id]);
+ if(!j)return null;const p=j.regrade||{};const fin=j.status==='done';
+ return <p className="admin-note" role="status" data-testid="key-regrade-progress">{j.status==='failed'?'Dobara jaanch ruk gayi. Thodi der baad phir se save karo.':fin?`Dobara jaanch poori: ${p.total??p.done??0} / ${p.total??p.done??0} attempts.`:`Dobara jaanch chal rahi hai: ${p.done||0} / ${p.total??'…'} attempts.`}</p>;
 }
 
 export default function KeyPicker(){
@@ -43,5 +52,6 @@ export default function KeyPicker(){
   <textarea value={note} onChange={e=>setNote(e.target.value)} maxLength={300} placeholder="Students ke liye chhota note (optional)" aria-label="Students ke liye note" data-testid="key-note"/>
   <Button disabled={busy||!Object.keys(picks).length} onClick={save} data-testid="key-save">{busy?'Save ho raha hai…':`${Object.keys(picks).length} sawaal ki key save karo`}</Button>
   {done&&<p className="admin-note" data-testid="key-saved-note">{done.note}</p>}
+  {done&&SITE.regrade_progress===true&&<RegradeProgress job={done.job}/>}
  </div>;
 }

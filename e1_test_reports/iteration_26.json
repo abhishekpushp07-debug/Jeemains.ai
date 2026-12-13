@@ -1,0 +1,25 @@
+{
+ "iteration": 26, "phase": "100", "passed": 12, "failed": 0, "retest_needed": false,
+ "bugs": [],
+ "action_items": [
+  {"type":"note","severity":"low","text":"Handover JS signer matches Python on mixed-case and non-ASCII (Devanagari, Latin-1) names, plus space/&/= values. It differs in two edge cases: (a) the characters ~ and * (URLSearchParams turns ~ into %7E and leaves * alone; Python urlencode does the reverse); (b) names outside the BMP (emoji) sort differently, because JS compares UTF-16 units and Python compares code points. Real feed params (cursor, limit) are not affected. A note in WITCIRCLE_HANDOVER would help."},
+  {"type":"note","severity":"low","text":"INFRA_PLAN.md 1.2 says tests/infra_iso100.py 8/8, but the suite now runs 9/9. Doc is slightly out of date."},
+  {"type":"note","severity":"low","text":"Stand-in-on rehearsal p50: preflight +26.9%, submit +7.7% against off. Builder makes no speed claim with stand-ins on (spec deviation), so this is shared-pod noise, not a bug. The no-env path is what is in force on preview."},
+  {"type":"note","severity":"info","text":"index_review_iso100 rewrites INDEX_REVIEW_P100.md each time it runs. My re-run refreshed it: still 0 hot-path COLLSCAN."}
+ ],
+ "checks": [
+  {"criterion":"JRN-510 Redis stand-in + fail-over","name":"tests/infra_iso100.py","lane":"backend","status":"passed","evidence":"TOTAL 9 PASS 9; Redis down -> Mongo path <200ms, card fallback + Live day alert; back -> connected"},
+  {"criterion":"JRN-511 queue stand-in","name":"tests/queue_iso100.py","lane":"backend","status":"passed","evidence":"4/4; off_median 5.26s -> on 0.34s (p95 0.56); killed mid-run: 40 graded, 0 failed, same scores"},
+  {"criterion":"Regression (CDN stand-in)","name":"tests/cdn_iso100.py","lane":"backend","status":"passed","evidence":"7/7; 1 origin fetch for 20 phones; personal answer 3 phones = 3 origin fetches; CDN down -> API host + fallback alert"},
+  {"criterion":"JRN-512 index review","name":"tests/index_review_iso100.py","lane":"backend","status":"passed","evidence":"5/5; 0 COLLSCAN on hot paths; only owner config lists <=50 docs; explain table in INDEX_REVIEW_P100.md"},
+  {"criterion":"JRN-514 plans (ADR-12 pool / storage measured)","name":"tests/pool_iso100.py + tests/storage_iso100.py","lane":"backend","status":"passed","evidence":"pool 3/3 (0 errors every pool size); storage 3/3"},
+  {"criterion":"JRN-509 fallback identical","name":"tests/infra_rehearsal100.py + e1 + p92_journey","lane":"backend","status":"passed","evidence":"rehearsal 5/5: no env 300 + 1000 students 0 errors, all graded; e1 131 passed (-k not lifecycle); JOURNEY P92 problems 0 PASS"},
+  {"criterion":"JRN-513 Infra card (API)","name":"e1_tests/test_tscheck_p100_infra_card.py","lane":"backend","status":"passed","evidence":"GET /api/admin/infra owner 200: shared_cache/cdn/queue/object_storage 'not set', alerts [], env names only, no secret values; student 403; backend .env REDIS_URL/QUEUE_URL/MEDIA_CDN_URL empty"},
+  {"criterion":"JRN-513 Infra card (UI, preview URL)","name":"p100-infra-card-owner","lane":"browser","status":"passed","evidence":"Preview /owner-login -> /super-admin/infra: 4 pieces show 'Not set (aaj wala raasta)', REDIS_URL name visible, no secret-like text, no alert"},
+  {"criterion":"JRN-513 walk","name":"scripts/neetlive/p100_infra_walk.py","lane":"browser","status":"passed","evidence":"INFRA WALK P100 screens 12 problems 0, console []"},
+  {"criterion":"JRN-515 secrets","name":"scripts/neetlive/secret_scan100.py","lane":"backend","status":"passed","evidence":"SECRET SCAN PASS files 2674, findings 0, test-only 1"},
+  {"criterion":"JRN-515 signer","name":"e1_tests/test_tscheck_p100_signer.py","lane":"backend","status":"passed","evidence":"JS taken from WITCIRCLE_HANDOVER.md run under node; same HMAC as Python on mixed-case names (Cursor/cursor/ZETA/Beta), non-ASCII (राम, é, ü, Ä, ñ), spaces/&/= values. Edge cases ~,* and emoji names noted"},
+  {"criterion":"Regression Witcircle feed + ready","name":"tests/witcircle_feed_iso83.py + witcircle_ready_iso99.py","lane":"backend","status":"passed","evidence":"feed TOTAL 42 PASS 42; ready TOTAL 19 PASS 19"}
+ ],
+ "doc_review": "INFRA_PLAN.md covers every piece (CDN, Redis, queue, Mongo, storage, workers): env names, numbered switch-over and roll-back steps, [estimate]-labelled costs, a plain Hinglish shopping list table, and ADR-10/11/13 marked plan only (ADR-12 measured). CDN_RULES.md covers cache rules for /static, /api/packs, /api/media/pack, /api/media/feed, /api/live/status, the probe, and bypass for personal answers; bot/scraper limits (120/min, burst 40, 429 Retry-After), with auth/attempt paths exempt. INDEX_REVIEW_P100.md has the profiler table. Complete."
+}

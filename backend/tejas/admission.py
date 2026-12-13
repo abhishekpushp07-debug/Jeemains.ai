@@ -2,12 +2,14 @@ import asyncio, time
 from collections import deque
 from .contracts import error_response
 from .runtime import INFLIGHT_LIMITS, ADMISSION_WAIT
+from .exam_site import SITE
+from . import live_counters as LC
 
 BUCKETS = (0.005, 0.025, 0.1, 0.3, 1.0, 3.0, 10.0)
 
 
 def workload(path, method):
-    if path == '/api/health' and method == 'GET':
+    if path in ('/api/health', '/health') and method == 'GET':
         return None
     if path == '/api/ready':
         return 'probe'
@@ -26,6 +28,16 @@ def workload(path, method):
     return 'read'
 
 
+def board_wait(scope):
+    """Phase 96 (NeetLive board_live): a board read waits up to 3 s in line for a read slot instead of a 503 (a board is cheap now)."""
+    if scope['method'] != 'GET':
+        return None
+    from .exam_site import SITE
+    if scope['path'].endswith('/leaderboard'):
+        return 3.0 if SITE.get('board_live') else None
+    return 1.0 if SITE.get('read_wait') else None   # Phase 101 (NeetLive `read_wait`): no instant 503 on a short burst of reads
+
+
 class AdmissionGate:
     def __init__(self, app, owner):
         self.app = app
@@ -37,9 +49,9 @@ class AdmissionGate:
         self.waiting = {name: deque() for name in INFLIGHT_LIMITS}
         owner.state.admission = self
 
-    async def wait_slot(self, name, lane):
+    async def wait_slot(self, name, lane, seconds=None):
         """A short, bounded waiting line: a burst of sign-ins waits a few seconds for a free slot instead of being turned away."""
-        seconds, queue = ADMISSION_WAIT.get(name, 0), self.waiting[name]
+        seconds, queue = ADMISSION_WAIT.get(name, 0) if seconds is None else seconds, self.waiting[name]
         if not seconds or len(queue) >= lane['limit'] * 64:
             return False
         turn = asyncio.get_running_loop().create_future()
@@ -88,8 +100,10 @@ class AdmissionGate:
             return await self.app(scope, receive, send)
         lane = self.lanes[name]
         if lane['in_flight'] >= lane['limit']:
-            if not await self.wait_slot(name, lane):
+            if not await self.wait_slot(name, lane, board_wait(scope) if name == 'read' else None):
                 lane['rejected'] += 1
+                if SITE.get('live_day'):
+                    LC.busy(scope)
                 response = error_response('This service is busy. Your saved work is safe; retry shortly.', 503, 'capacity_busy')
                 response.headers['Retry-After'] = '2'
                 return await response(scope, receive, send)
@@ -114,6 +128,8 @@ class AdmissionGate:
             elapsed = (finished or time.monotonic()) - started
             bucket = next((i for i, upper in enumerate(BUCKETS) if elapsed <= upper), len(BUCKETS))
             lane['duration_buckets'][bucket] += 1
+            if SITE.get('live_day'):
+                LC.note(scope, status, elapsed)
 
         async def measured_send(message):
             nonlocal status, finished

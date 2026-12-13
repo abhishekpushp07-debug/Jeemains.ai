@@ -20,6 +20,7 @@ import book_publishing_iso170 as T  # noqa: E402,F401
 from book_publishing_iso170 import H, client, check, RESULTS  # noqa: E402
 from structure_iso173 import mkset, start  # noqa: E402
 from tejas import structure, jobs as JOBS  # noqa: E402
+from tejas.exam_site import SITE  # noqa: E402
 
 DB = H.TDB
 BASE, ORIGIN = str(client().base_url), client().headers['origin']
@@ -220,10 +221,19 @@ async def one_address(pa, pin, aid):
     left = 900 - time.time() % 900
     if left < 45:   # the count is per quarter of an hour: do not start across its edge
         await asyncio.sleep(left + 1)
+    cap = SITE.get('signup_ip_limit') or 60
     codes = [(await signup(app(), num(), '2468', headers=via(APP_ADDRESS))).status_code for _ in range(61)]
     r = await signup(app(), num(), '2468', headers=via(APP_ADDRESS, typed=PHONE_ADDRESS))
-    check("K AS BUILT TODAY: 60 sign-ups in a quarter of an hour that reach the website from ONE address pass; the 61st is refused (429, Retry-After), also when the app server names the phone's own address in front",
-          codes == [200] * 60 + [429] and r.status_code == 429 and r.headers.get('retry-after', '').isdigit(), (codes[-3:], r.status_code))
+    if cap == 60:
+        check("K AS BUILT TODAY: 60 sign-ups in a quarter of an hour that reach the website from ONE address pass; the 61st is refused (429, Retry-After), also when the app server names the phone's own address in front",
+              codes == [200] * 60 + [429] and r.status_code == 429 and r.headers.get('retry-after', '').isdigit(), (codes[-3:], r.status_code))
+    else:
+        check(f"K Phase 97 (NeetLive): 62 sign-ups from ONE address in a quarter of an hour all pass (the cap is {cap}, shared school Wi-Fi)",
+              codes == [200] * 61 and r.status_code == 200, (codes[-3:], r.status_code))
+        SITE['signup_ip_limit'] = 0
+        r0 = await signup(app(), num(), '2468', headers=via(APP_ADDRESS))
+        SITE['signup_ip_limit'] = cap
+        check('K flag off (JeeLive): the same address is past 60, so the next sign-up is refused (429, Retry-After)', r0.status_code == 429 and r0.headers.get('retry-after', '').isdigit(), r0.status_code)
     r = await signup(web(), num(), '2468', headers=via(HOME_ADDRESS)); r2 = await login(app(), pa, pin, headers=via(APP_ADDRESS))
     check('K at that moment a browser at another address still signs up, and a right PIN through the app address still signs in (sign-in is not in this count)', r.status_code == 200 and r2.status_code == 200, (r.status_code, r2.status_code))
     codes = []
@@ -231,10 +241,17 @@ async def one_address(pa, pin, aid):
         ghost = num()
         for _ in range(9 if i < 11 else 1):
             codes.append((await login(app(), ghost, '1234', headers=via(APP_ADDRESS))).status_code)
+    soft = SITE.get('auth_soft_address')
+    SITE['auth_soft_address'] = False
     r = await login(app(), pa, pin, headers=via(APP_ADDRESS)); r2 = await login(app(), pa, pin, headers=via(APP_ADDRESS, typed=PHONE_ADDRESS)); r3 = await login(web(), pa, pin, headers=via(HOME_ADDRESS))
-    check('K AS BUILT TODAY: 100 wrong PINs in a quarter of an hour from ONE address (any numbers) make that address wait: a RIGHT PIN through it is refused (429) for 15 minutes; a browser at another address signs in',
+    SITE['auth_soft_address'] = soft
+    check('K AS BUILT TODAY (flag off / JeeLive): 100 wrong PINs in a quarter of an hour from ONE address (any numbers) make that address wait: a RIGHT PIN through it is refused (429) for 15 minutes; a browser at another address signs in',
           len(codes) == 100 and set(codes) == {401} and r.status_code == 429 and r2.status_code == 429 and int(r.headers.get('retry-after', 0)) > 800 and r3.status_code == 200 and J(r3).get('id') == aid,
           (len(codes), sorted(set(codes)), r.status_code, r2.status_code, r3.status_code))
+    if soft:
+        r = await login(app(), pa, pin, headers=via(APP_ADDRESS)); w = await login(app(), num(), '1234', headers=via(APP_ADDRESS))
+        check('K Phase 97 (NeetLive): the waiting address is soft: a RIGHT PIN through it signs in, a wrong one still gets 429 with the same words',
+              r.status_code == 200 and J(r).get('id') == aid and w.status_code == 429 and 'Too many incorrect PINs' in w.text, (r.status_code, w.status_code, w.text[:120]))
 
 
 async def main():

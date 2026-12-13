@@ -380,6 +380,9 @@ def install_contracts(app):
     from .seo_pyq_neet import CONTRACTS as SEO_NEET, MODELS as SEO_NEET_MODELS
     from .seo_indexnow import CONTRACTS as INDEXNOW
     from .student_pack import CONTRACTS as STUDENT_PACK
+    from .answer_batch import CONTRACTS as ANSWER_BATCH, MODELS as ANSWER_BATCH_MODELS
+    from .board_live import CONTRACTS as BOARD_LIVE
+    from .live_day import CONTRACTS as LIVE_DAY, MODELS as LIVE_DAY_MODELS
     from .seo_students import CONTRACTS as SEO_STUDENTS
     from .rapid_fire_link import CONTRACTS as RAPID_FIRE, MODELS as RAPID_FIRE_MODELS
     from .request_contracts import CronEnvelope
@@ -392,6 +395,13 @@ def install_contracts(app):
     MODELS.update(SEO_PYQ_MODELS)
     SPEC.update(SEO_NEET)
     SPEC.update(STUDENT_PACK)
+    SPEC.update(ANSWER_BATCH)
+    SPEC.update(BOARD_LIVE)
+    SPEC.update(LIVE_DAY)
+    from .infra import CONTRACTS as INFRA
+    SPEC.update(INFRA)
+    MODELS.update(LIVE_DAY_MODELS)
+    MODELS.update(ANSWER_BATCH_MODELS)
     MODELS.update(SEO_NEET_MODELS)
     SPEC.update(GUIDES)
     MODELS.update(GUIDE_MODELS)
@@ -481,7 +491,7 @@ def install_contracts(app):
             limit = 64 * 1024
         elif key in ('written.save_question', 'written.paste'):
             limit = 512 * 1024
-        elif key in ('timeline.flush_timeline', 'answers.save_answer', 'attempts.submit'):
+        elif key in ('timeline.flush_timeline', 'answers.save_answer', 'attempts.submit', 'answer_batch.save_batch', 'answer_batch.answer_audit'):
             limit = 48 * 1024  # an answer save or submit may carry up to 200 time events
         limit = MATCHED_LIMITS.get(key, limit)
         if not writes or upload:

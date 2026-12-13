@@ -10,17 +10,21 @@ import re
 import time
 from datetime import datetime, timezone
 
-from pymongo import ReturnDocument
+from pymongo import ReturnDocument, UpdateOne
 from pymongo.errors import DuplicateKeyError
 
 from .db import db
 
 log = logging.getLogger('tejas.feed')
 KEY_ENV = 'WITCIRCLE_FEED_KEY'
+NEXT_ENV = 'WITCIRCLE_FEED_KEY_NEXT'       # Phase 99 F: a second key accepted during a switch-over, until the owner retires one
+SANDBOX_ENV = 'WITCIRCLE_SANDBOX_KEY'      # Phase 99 E: serves only the frozen TEST sandbox data set (never the database)
+RETIRED = 'witcircle_feed_retired'          # FLAGS doc: fingerprints of retired keys (never a key)
 SWITCH = 'witcircle_feed'
 SKEW = 300
 NONCE = re.compile(r'^[A-Za-z0-9_-]{16,64}$')
 FLAGS, NONCES, LOG, ITEMS, META = db.tejas_site_flags, db.tejas_feed_nonces, db.tejas_feed_log, db.tejas_feed_items, db.tejas_feed_meta
+RATES = db.tejas_feed_rate   # Phase 99 H: per key per minute (an hour kept)
 REFRESH_SECONDS = 30   # a pull rebuilds the ledger at most this often (one server at a time)
 _ready = {}
 
@@ -29,10 +33,45 @@ def key():
     return os.environ.get(KEY_ENV, '').strip()
 
 
+def fingerprint(k):
+    """A key's short public name (owner card / audit): sha256 prefix, never the key."""
+    return hashlib.sha256(('neetlive-feed-key:' + k).encode()).hexdigest()[:12] if k else None
+
+
+def sandbox_key():
+    return os.environ.get(SANDBOX_ENV, '').strip()
+
+
+_retired = {}
+
+
+async def retired():
+    hit = _retired.get('v')
+    if hit and hit[0] > time.monotonic():
+        return hit[1]
+    v = set((await FLAGS.find_one({'_id': RETIRED}, {'fps': 1}) or {}).get('fps') or [])
+    _retired['v'] = (time.monotonic() + 3, v)
+    return v
+
+
+async def slots():
+    """[(slot, key)] the feed accepts now: the current key and the optional next one, minus the retired."""
+    gone = await retired()
+    out = []
+    for slot, env in (('current', KEY_ENV), ('next', NEXT_ENV)):
+        k = os.environ.get(env, '').strip()
+        if k and fingerprint(k) not in gone and all(k != x for _, x in out):
+            out.append((slot, k))
+    return out
+
+
 async def ensure():
     if _ready.get('done'):
         return
+    d = await META.find_one_and_update({'_id': 'pseudonym_salt'}, {'$setOnInsert': {'v': os.urandom(32).hex()}}, upsert=True, return_document=ReturnDocument.AFTER)
+    _ready['salt'] = d['v']   # Phase 99 F: pseudonyms no longer hang on a key, so a key rotation keeps every student the same pseudonym
     await NONCES.create_index('at', expireAfterSeconds=SKEW * 2)
+    await RATES.create_index('at', expireAfterSeconds=3600)
     await LOG.create_index('at', expireAfterSeconds=30 * 86400)
     await ITEMS.create_index([('feed', 1), ('seq', 1)])
     _ready['done'] = True
@@ -52,6 +91,7 @@ async def is_on():
 
 def forget():
     _on.clear()
+    _retired.clear()
 
 
 def canonical(ts, nonce, method, path, query):
@@ -67,29 +107,31 @@ def query_of(params):
     return urlencode(sorted(params))
 
 
-async def verify(request):
-    """None when the request is signed right, else the reason (never echoing a value)."""
+async def verify(request, allowed=None):
+    """(None, slot) when the request is signed right with an allowed key, else (reason, None); never echoing a value."""
     h = request.headers
     ts, nonce, sig = h.get('x-feed-timestamp', ''), h.get('x-feed-nonce', ''), h.get('x-feed-signature', '')
     if not (ts and nonce and sig):
-        return 'unsigned'
+        return 'unsigned', None
     if not ts.isdigit() or abs(time.time() - int(ts)) > SKEW:
-        return 'stale'
+        return 'stale', None
     if not NONCE.fullmatch(nonce):
-        return 'bad_nonce'
-    want = sign(key(), ts, nonce, request.method, request.url.path, query_of(request.query_params.multi_items()))
-    if not hmac.compare_digest(want, sig.lower()):
-        return 'bad_signature'
+        return 'bad_nonce', None
+    q = query_of(request.query_params.multi_items())
+    slot = next((name for name, k in (allowed if allowed is not None else await slots())
+                 if hmac.compare_digest(sign(k, ts, nonce, request.method, request.url.path, q), sig.lower())), None)
+    if not slot:
+        return 'bad_signature', None
     try:
         await NONCES.insert_one({'_id': nonce, 'at': datetime.now(timezone.utc)})
     except DuplicateKeyError:
-        return 'replayed'
-    return None
+        return 'replayed', None
+    return None, slot
 
 
 def pseudonym(user_id):
     """A student is only ever this: stable while the shared key stays the same, never a phone, PIN, name or session."""
-    return 'p_' + hmac.new(key().encode(), f'neetlive-student:{user_id}'.encode(), hashlib.sha256).hexdigest()[:32]
+    return 'p_' + hmac.new(_ready['salt'].encode(), f'neetlive-student:{user_id}'.encode(), hashlib.sha256).hexdigest()[:32]
 
 
 async def refused(outcome):
@@ -131,12 +173,15 @@ async def store(feed, records):
         return 0
     seq = await _take(len(changed) + len(left))
     t = time.time()
+    ops = []
     for i in changed:
         seq += 1
-        await ITEMS.update_one({'_id': f'{feed}:{i}'}, {'$set': {'feed': feed, 'id': i, 'hash': hashes[i], 'gone': False, 'seq': seq, 'doc': records[i], 'at': t}}, upsert=True)
+        ops.append(UpdateOne({'_id': f'{feed}:{i}'}, {'$set': {'feed': feed, 'id': i, 'hash': hashes[i], 'gone': False, 'seq': seq, 'doc': records[i], 'at': t}}, upsert=True))
     for i in left:
         seq += 1
-        await ITEMS.update_one({'_id': f'{feed}:{i}'}, {'$set': {'gone': True, 'seq': seq, 'doc': None, 'hash': None, 'at': t}})
+        ops.append(UpdateOne({'_id': f'{feed}:{i}'}, {'$set': {'gone': True, 'seq': seq, 'doc': None, 'hash': None, 'at': t}}))
+    for n in range(0, len(ops), 1000):   # in order: a page never sees a later seq before an earlier one is written (the stamp moves after all)
+        await ITEMS.bulk_write(ops[n:n + 1000], ordered=True)
     await META.update_one({'_id': 'stamp'}, {'$inc': {'n': 1}}, upsert=True)   # pages cached before this write are stale now
     return len(changed) + len(left)
 

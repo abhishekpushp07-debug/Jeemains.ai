@@ -307,6 +307,9 @@ async def _start(id, data, u):
         if active["status"] == "active":
             await bind_start_alias(active, id, data)
             return await with_solution(active, u, attempt_view(active))
+    if not preview:   # Phase 98 F: "Naye start roko" stops only a NEW attempt; an open one above was already returned, saves / submits never ask
+        from .live_day import refuse
+        await refuse('starts')
     from .structure import hidden_from
     if not preview and (s["status"] != "published" or not permitted(s, u, at=started_at) or await hidden_from(s, u)):
         from .structure import visibility
@@ -653,7 +656,7 @@ async def submit(id: str, bg: BackgroundTasks, response: Response, data: SubmitB
 
 
 @router.get("/attempts/{id}/results")
-async def results(id: str, bg: BackgroundTasks, score_version: str = "latest", u=Depends(current), confidence_threshold: float = 0.2):
+async def results(id: str, bg: BackgroundTasks, request: Request, score_version: str = "latest", u=Depends(current), confidence_threshold: float = 0.2, view: str = ''):
     if not 0 <= confidence_threshold <= 1:
         raise HTTPException(422, 'Confidence threshold must be between 0 and 1.')
     from .corrections import with_grade
@@ -682,6 +685,14 @@ async def results(id: str, bg: BackgroundTasks, score_version: str = "latest", u
         if score_version in ('', 'latest'):   # Phase 46 T1: the latest key is the default (corrections.resolve, from the list read once)
             score_version = max(versions, key=lambda v: (v.get('key_version') or 0, v.get('created_at') or ''))['id'] if versions else 'original'
         a = await with_grade(a, score_version)
+        from .exam_site import SITE
+        if view == 'summary' and a['status'] == 'completed' and SITE.get('result_split') and request.headers.get('x-nl-result') == '1':
+            # Phase 95 E (opt-in): the score and subjects first; the full result (questions, analytics, review) is the same URL without view.
+            # The summary is the asked version's ledger (as the full result's), not the attempt's latest summary: "original" stays the original.
+            return {'id': id, 'title': a.get('title'), 'exam': a.get('exam'), 'status': a['status'], 'receipt': a.get('receipt'),
+                    'submitted_at': a.get('submitted_at'), 'series_id': a.get('series_id'), 'summary': a['ledger']['summary'], 'grade_versions': versions,
+                    'score_version': a.get('score_version', 'original'), 'change_note': a.get('change_note', 'Original scoring, preserved as submitted.'),
+                    'server_now': t, 'view': 'summary'}
     if a["status"] != "completed":
         raise HTTPException(403, "Solutions are released only after submission.")
     result = score_attempt(a)

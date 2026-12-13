@@ -97,6 +97,10 @@ from tejas import guides
 from tejas import seo_pyq
 from tejas import seo_pyq_neet
 from tejas import student_pack
+from tejas import answer_batch
+from tejas import board_live
+from tejas import live_day
+from tejas import infra
 from tejas import seo_indexnow
 from tejas import seo_students
 from tejas import rapid_fire_link
@@ -111,6 +115,8 @@ from tejas_storage import StorageError, StorageWaiting
 async def lifespan(app):
     await indexes()
     from tejas import shared_cache
+    from tejas import queue_adapter
+    await queue_adapter.start()   # Phase 100 K: QUEUE_URL wake-ups; unset -> nothing (MongoDB queue, today)
     await shared_cache.start()   # optional Upstash Redis for public data; absent or failing -> MongoDB, never an error
     await auth.seed_owner()
     await structure.seed()
@@ -119,6 +125,16 @@ async def lifespan(app):
     app.state.storage_watch = asyncio.create_task(storage_health.watch())
     from tejas.student_pack import prewarm_loop
     app.state.prewarm = asyncio.create_task(prewarm_loop())   # Phase 93 I: NeetLive only (split_pack); returns at once elsewhere
+    from tejas.exam_site import SITE as _SITE
+    if _SITE.get('live_day'):   # Phase 98: the live-day minute buckets (kept 2 days)
+        from tejas.live_counters import ensure as _live_ensure, flush_loop as _live_flush
+        try:
+            await _live_ensure()
+        except Exception:  # noqa: BLE001  the numbers are a help, never a start blocker
+            pass
+        app.state.live_flush = asyncio.create_task(_live_flush())
+    from tejas.grade_sweeper import sweep_loop
+    app.state.grade_sweep = asyncio.create_task(sweep_loop())   # Phase 95 C/D/P: NeetLive only (grade_sweep); returns at once elsewhere
     from tejas.live_window import apply_to_upcoming
     await apply_to_upcoming()
     try:
@@ -149,8 +165,11 @@ async def lifespan(app):
     yield
     app.state.storage_watch.cancel()
     app.state.prewarm.cancel()
+    app.state.grade_sweep.cancel()
     await app_connect.close()
     await shared_cache.close()
+    from tejas import queue_adapter
+    await queue_adapter.close()
     client.close()
 
 
@@ -203,7 +222,7 @@ class Protections:
         "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     }
 
-    PUBLIC = {"/api/series/all-india-jee/days", "/api/series/all-india-neet/days"}
+    PUBLIC = {"/api/series/all-india-jee/days", "/api/series/all-india-neet/days", "/api/live/status"}   # Phase 98: the live-day status (no personal data)
     PAGES = ("/api/pages/", "/api/public/neet-ug/pyq", "/api/packs/")   # /api/packs/: Phase 93 immutable student packs (no personal data)
 
     def __init__(self, app):
@@ -328,6 +347,7 @@ async def ready():
     return {'status': 'ready', 'capacity_qualified': False}
 
 
+@app.get("/health", include_in_schema=False)   # Phase 97 J: the platform probe's path; the same cheap answer, no DB work
 @app.get("/api/health")
 async def health():
     from tejas.exam_site import SITE
@@ -350,6 +370,10 @@ for module in [
     phone,
     content,
     answers,
+    answer_batch,
+    board_live,
+    live_day,
+    infra,
     attempts,
     jobs,
     reviewers,

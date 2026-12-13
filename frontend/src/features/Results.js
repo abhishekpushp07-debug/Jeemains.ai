@@ -51,7 +51,10 @@ import { MissionPopup } from '../components/mission/MissionPopup';
 import { isMissionDue, clearMissionDue } from '../components/mission/gate';
 import { ResultSparkle } from '../components/results/ResultSparkle';
 import '../choice.css';
+import SITE_95 from '../exam-site.json';
 import {PROFILE,PCT_WORDS} from '../lib/examProfile';
+const CALM = SITE_95.result_calm === true;   // Phase 95 L (NeetLive): the calm Hinglish line while grading takes its few seconds
+const SPLIT = SITE_95.result_split === true;   // Phase 95 E (NeetLive): the small summary first, then the full result
 // Phase 54: one plain helper line under the key note (which version the score shown uses)
 const versionHelp = (versions, shown) => {
   const latest = versions.reduce((m, g) => ((g.key_version || 0) > (m.key_version || 0) ? g : m), versions[0]);
@@ -59,6 +62,12 @@ const versionHelp = (versions, shown) => {
   if (shown === 'latest' || shown === latest.id) return 'The score shown uses the latest answer key. “Original score” is one tap away.';
   return 'The score shown uses an earlier answer key version. “Original score” is one tap away.';
 };
+
+const QuickScore = ({ summary }) => <div className="card" data-testid="results-quick-score">
+  <p className="eyebrow">SCORE</p>
+  <p className="text-3xl font-bold" data-testid="results-quick-score-total">{summary.score} / {summary.maximum}</p>
+  <p className="muted">{Object.entries(summary.subjects || {}).map(([name, g]) => `${name} ${g.score} / ${g.maximum}`).join(' · ')}</p>
+</div>;
 
 export default function Results() {
   const { id } = useParams();
@@ -105,6 +114,7 @@ function ResultsView() {
   const [busy, setBusy] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const [pending, setPending] = useState(null);
+  const [quick, setQuick] = useState(null);
   const recordedSolutions = useRef(new Set());
   const [solutionState,setSolutionState] = useState({});
   const [confidenceThreshold,setConfidenceThreshold] = useState(0.2);
@@ -170,11 +180,17 @@ function ResultsView() {
   useEffect(() => {
     const controller = new AbortController();
     let timer, polls = 0;
-    setR(null); setPending(null); setError('');
+    setR(null); setPending(null); setError(''); setQuick(null);
+    const url = '/attempts/' + id + '/results?score_version=' + encodeURIComponent(asked);
     const load = async () => {
       try {
-        const result = await api('/attempts/' + id + '/results?score_version=' + encodeURIComponent(asked), { signal: controller.signal });
+        let result = await api(SPLIT ? url + '&view=summary' : url, SPLIT ? { signal: controller.signal, headers: { 'X-NL-Result': '1' } } : { signal: controller.signal });
         if (controller.signal.aborted) return;
+        if (result.view === 'summary') {
+          setPending(null); setQuick(result);
+          result = await api(url, { signal: controller.signal });
+          if (controller.signal.aborted) return;
+        }
         if (result.status === 'deleted') setPending(result);
         else if (result.status === 'embargoed') {
           setPending(result);
@@ -211,7 +227,7 @@ function ResultsView() {
   if (pending) return <div className="container page" data-testid="results-grading-pending">
     <PageTitle eyebrow="SUBMISSION RECEIVED" title="Your answers are safely submitted." description="Your sealed answers are being graded in the background. You can leave this page and return from your exam’s Results section." />
     <div className="card">
-      <p data-testid="grading-status" role="status">{pending.grading_reason === 'answer_key' ? 'This paper’s answer key is being fixed. Your score will appear once it is fixed; your submitted answers have not changed.' : pending.grading_status === 'failed' ? 'Grading needs another try. Your submitted answers have not changed.' : 'Preparing your results and review…'}</p>
+      <p data-testid="grading-status" role="status">{pending.grading_reason === 'answer_key' ? 'This paper’s answer key is being fixed. Your score will appear once it is fixed; your submitted answers have not changed.' : pending.grading_status === 'failed' ? 'Grading needs another try. Your submitted answers have not changed.' : CALM ? 'Result taiyar ho raha hai…' : 'Preparing your results and review…'}</p>
       <p className="[overflow-wrap:anywhere]" data-testid="submission-receipt">Receipt: {pending.receipt}</p>
       <ErrorBox error={error} />
       <div className="form-actions">
@@ -228,6 +244,7 @@ function ResultsView() {
     return (
       <div className="container page">
         <ErrorBox error={error} retry={() => setRefresh(v => v + 1)} />
+        {quick?.summary && <QuickScore summary={quick.summary} />}
         {!error && <Loading text="Opening your completed attempt…" />}
       </div>
     );

@@ -1,0 +1,27 @@
+{
+  "iteration": 22,
+  "phase": "96",
+  "passed": 12,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "fixture_expired", "severity": "low", "detail": "The in-progress fixture for 6000000933 (attempt 74d89ee7, TEST_NEET_FIXTURE_MOCK_1) is now completed. submitted_at == deadline == started_at+10800 s, so the 180-minute timer ended it and the tester did not. Re-run seed_preview_g5.py before the next check that needs it. The tester ran no seeds, as instructed."},
+    {"type": "note", "severity": "low", "detail": "Witcircle feed 42/42 and inbound 31/31 were not run as their own suites; the briefing command list did not include them. The e1 g9 feed/inbound-off tests passed inside the 80/80 e1 run."},
+    {"type": "note", "severity": "low", "detail": "JRN-475 regression judgement. CAPACITY_91.json (200 students) has no submit_storm_wave2 or board_reads path, so --compare cannot compare them; the builder's old-code runs at the same CAP_N=300 were used as the baseline instead (/root/p2/p96_load2_before_{1,2}.log). Submit-storm p95: old code 425.8 / 365.9 ms (mean 396); tester runs 423.7 / 413.9 ms (mean 419, +6%); builder's own after-runs 500.2 / 461.7. The two old-code runs alone differ by 16%, so a regression above 5% is not shown beyond noise. Tester runs come in about 6% higher, much less than the builder's 15-25%. Board-read p50: old 239.0 / 228.2 (mean 234) vs tester 245.2 / 258.2 (mean 252, +8%); p95: old 606.8 / 579.9 vs tester 612.7 / 724.0. This is a small, possibly real slowdown, inside run-to-run noise. Not a bug: 0 503s, and all numbers are within the limits."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-469/470 correctness", "name": "tests/board_live_iso96.py 1000", "lane": "backend", "status": "passed", "evidence": "TOTAL 26 PASS 26 FAIL 0. 1000 students, 48 distinct scores (ties). v1: 41 boards == full computation. 50 graded one by one, each place == truth at once. Owner and test account not counted."},
+    {"criterion": "JRN-471 regrade switch", "name": "tests/board_live_iso96.py (JRN-471)", "lane": "backend", "status": "passed", "evidence": "Halfway (525 regraded) every board is the old one, unchanged. After: one class v2, no attempt left half-moved. v2: 42 boards == full computation."},
+    {"criterion": "JRN-472 cost", "name": "tests/board_live_iso96.py (JRN-472)", "lane": "backend", "status": "passed", "evidence": "middle_read: cpu_ms_in_process 10.4 ms, db_ops 10 (limits 95.9 ms / 23), place 478 of 999."},
+    {"criterion": "JRN-473/474 sealed + privacy", "name": "tests/board_live_iso96.py (JRN-473, REQ-530) + p96_board_walk.py", "lane": "backend", "status": "passed", "evidence": "Series board shut before release; after release 40,40 share #1, 20 is #3. No phone/pin/session/token field. BOARD WALK P96: 6 screens, 0 problems, same_as_old true, private_fields [], console_errors []."},
+    {"criterion": "JRN-473/474 preview UI 390/1440", "name": "p96-board-390-1440", "lane": "browser", "status": "passed", "evidence": "TEST student 6000000933, /results/e15c4c01: the visible a2-board-* testids and the board text are identical at 390 and 1440; own row a2-board-row-77dae274 shows '#2 Aap'; the leaderboard response has no phone/pin/session/token."},
+    {"criterion": "JRN-475 load", "name": "capacity_iso91 CAP_N=300 CAP_BOARD_READS=3000 x2", "lane": "backend", "status": "passed", "evidence": "Run 1: 18/18, board_reads 3000/3000 p50 245.2 p95 612.7, during_storm 3000/3000 p50 245.1 p95 653.5, submit_storm p95 423.7. Run 2: 18/18, board p50 258.2 p95 724.0, during_storm p95 711.2, submit_storm p95 413.9. SHED_503 {} in both runs. Q cache-off/Mongo boards == full computation (iso96)."},
+    {"criterion": "JRN-476 owner checker", "name": "e1_tests/test_tscheck_p96_board.py", "lane": "backend", "status": "passed", "evidence": "GET /api/admin/boards/TEST_NEET_FIXTURE_MOCK_1/check as owner -> 200, differences 0, read_only true, 3 classes []; as student -> 403 'Use authorized staff login...'. Student leaderboard: state ready, you.is_you, no private fields or phone numbers."},
+    {"criterion": "JRN-477 regression basis", "name": "tests/board_basis_iso54.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 17 PASS 17 FAIL 0"},
+    {"criterion": "JRN-477 regression sweep", "name": "tests/grade_sweep_iso95.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 18 PASS 18 FAIL 0; 200 attempts, 0 score differences, no job run twice"},
+    {"criterion": "JRN-477 regression e1", "name": "e1_tests -k 'not lifecycle'", "lane": "backend", "status": "passed", "evidence": "80 passed in 41.65s"},
+    {"criterion": "JRN-477 calm", "name": "scripts/neetlive/p95_calm.py", "lane": "backend", "status": "passed", "evidence": "CALM P95 screens 6 problems 0 · PASS; http_4xx [] and console_errors [] on every screen"},
+    {"criterion": "JRN-477 Student Choice tile", "name": "p93-choice-tile-closed", "lane": "browser", "status": "passed", "evidence": "re-ran persisted check: PASSED"}
+  ]
+}

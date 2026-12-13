@@ -126,6 +126,8 @@ async def shared_top(m, base):
 @router.get('/leaderboard')
 async def leaderboard(bg: BackgroundTasks, q: str = Query('', max_length=20), u=Depends(current)):
     """Top 50, the students around you, and a search by name or Rank. Names and totals only."""
+    from .live_day import refuse
+    await refuse('board')   # Phase 98 G: "Board baad mein" (Off: nothing changes)
     m, term = await table(bg), ' '.join(q.split()).lower()
     if not m or not m.get('gen') or not m.get('n'):
         return {'state': 'none', 'n': 0, 'days_counted': 0, 'maximum': 0, 'rows': [], 'around': [], 'found': [], 'query': term, 'you': None,

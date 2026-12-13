@@ -1,10 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLiveStatus, LIVE_DAY } from '../../lib/liveStatus';
 import { useNavigate, useLocation } from "react-router-dom";
 import { api, post, put } from "../../lib/api";
 import {takeStartedAttempt} from '../../lib/privateResources';
 import { PACK_HEADERS, withPack } from '../../lib/pack';
 import { createRecorder } from '../../lib/timeCapture';
 import { markMissionDue } from '../../components/mission/gate';
+import SITE from '../../exam-site.json';
+import { queueGet, queuePutSoon, queueDel } from '../../lib/answerQueue';
+// Phase 94 (NeetLive only): changed answers go as one batch (≤ 1.5 s window, or at once on question change / page hide / submit / last seconds).
+const BATCH = SITE.batch_save === true;
+const BATCH_HEADERS = { 'X-NL-Batch': '1' };
+const WINDOW_MS = 1500;
 const postpone = (state, error) => {
   state.current.failures = Math.min(6, state.current.failures + 1);
   state.current.after = Date.now() + Math.max(error?.retryAfterMs || 0, Math.min(30000, 1000 * 2 ** state.current.failures) + Math.random() * 1500);
@@ -31,7 +38,9 @@ export function useAttempt(id, user) {
     deadlineRetry = useRef({ failures: 0, after: 0 }),
     anchor = useRef({ server: 0, mono: 0 }),
     timer = useRef(null),
-    conflictRef = useRef(false);
+    conflictRef = useRef(false),
+    batchOff = useRef(!BATCH),   // the one-answer save, as before: sites without batch_save, or after the server asked for it
+    sentRev = useRef({});        // the highest revision sent per question (an unacknowledged batch may already be saved)
   const recorder = useRef(null), shown = useRef(null);
   const storage = `tejas-draft-${user.id}-${id}`;
   const confidenceStorage = `tejas-confidence-${user.id}-${id}`;
@@ -56,7 +65,9 @@ export function useAttempt(id, user) {
         localStorage.setItem(storage, encoded);
         localStorage.setItem(storage.replace('tejas-draft-', 'tejas-draft-meta-'), JSON.stringify({title:data.current?.title,updated_at:Date.now(),attempt_id:id}));
       }
+      if (BATCH) queuePutSoon(storage, encoded);
     } catch {
+      if (BATCH) queuePutSoon(storage, JSON.stringify(drafts.current));
       setError(
         "Browser storage is unavailable. Pending drafts cannot survive a refresh; stay connected.",
       );
@@ -95,7 +106,9 @@ export function useAttempt(id, user) {
         recorder.current = createRecorder(user.id, id, () => (anchor.current.server + performance.now() - anchor.current.mono) / 1000);
       let stored = {};
       try {
-        stored = JSON.parse(localStorage.getItem(storage) || "{}");
+        let raw = localStorage.getItem(storage);
+        if (raw == null && BATCH) raw = await queueGet(storage);   // the IndexedDB copy, when localStorage lost it
+        stored = JSON.parse(raw || "{}");
         if (!stored || typeof stored !== 'object' || Array.isArray(stored) || Object.values(stored).some(v=>!v || typeof v.value !== 'string' || typeof v.request_id !== 'string' || !Number.isInteger(v.revision))) throw new Error('Invalid draft');
       } catch {
         conflictRef.current = true; setConflict(true);
@@ -122,7 +135,76 @@ export function useAttempt(id, user) {
     if(data.current?.id!==id)load();
     return () => { loadController.current?.abort(); loading.current = false; };
   }, [load, id]);
-  const flush = useCallback(async () => {
+  const flushBatch = useCallback(async (opts = {}) => {
+    const sent = [];
+    for (const [qid, draft] of Object.entries(drafts.current)) {
+      if (!draft) continue;
+      const q = data.current.questions.find((q) => q.id === qid);
+      if (q?.type === "integer" && draft.value.trim() && !/^[+−-]?[0-9]{1,20}$/.test(draft.value.trim())) {
+        setError("Enter an exact integer. Decimal values such as 3.0 and pasted letters are not accepted. Your draft has not been scored.");
+        continue;
+      }
+      sent.push({ question_id: qid, ...draft });
+      sentRev.current[qid] = Math.max(sentRev.current[qid] || 0, draft.revision);
+    }
+    if (!sent.length) return true;
+    try {
+      const batch = recorder.current?.take();
+      const res = await post(`/attempts/${id}/answers/batch`, { batch_id: crypto.randomUUID(), answers: sent, ...(batch ? { timeline: batch } : {}) },
+        { headers: BATCH_HEADERS, ...(opts.keepalive ? { keepalive: true } : {}) });
+      recorder.current?.ack(res.timeline_cursor);
+      retryState.current = { failures: 0, after: 0 };
+      let newer = false;
+      for (const x of sent) {
+        const qid = x.question_id, got = res.answers[qid];
+        if (!got) continue;
+        if (got.request_id !== x.request_id) {   // the server holds another device's newer answer: the existing conflict view
+          if (drafts.current[qid]?.request_id === x.request_id) newer = true;
+          continue;
+        }
+        data.current.answers[qid] = got;
+        const normalized = got.normalized_value;
+        const observation = data.current.confidence_observations?.[qid];
+        if (!observation && normalized) {
+          data.current.confidence_observations = {...data.current.confidence_observations, [qid]: {probability: got.confidence ?? null, response: normalized}};
+        } else if (observation?.probability != null && observation.response !== normalized) {
+          data.current.confidence_changed_questions = [...new Set([...(data.current.confidence_changed_questions || []), qid])];
+        }
+        data.current.visited = [...new Set([...(data.current.visited || []), qid])];
+        if (drafts.current[qid]?.request_id === x.request_id) delete drafts.current[qid];
+        else if (drafts.current[qid]) drafts.current[qid].revision = Math.max(drafts.current[qid].revision, got.revision + 1);
+      }
+      setAttempt({ ...data.current, answers: { ...data.current.answers } });
+      syncClock(res.server_now);
+      persist();
+      if (newer) {
+        conflictRef.current = true;
+        setConflict(true);
+        setError('Another tab or device changed this answer. Reload the saved response before editing.');
+      } else setError("");
+      return true;
+    } catch (e) {
+      if (!e.status || e.status === 429 || e.status === 503 || e.retryAfterMs) {   // busy or offline: later, after Retry-After with jitter; nothing is dropped
+        postpone(retryState, e);
+        setError(e.message);
+        return true;
+      }
+      // anything else: the one-answer save decides, with its own rules and words (revisions back on the server's count)
+      batchOff.current = true;
+      for (const [qid, d] of Object.entries(drafts.current)) if (d) d.revision = (data.current.answers[qid]?.revision || 0) + 1;
+      persist();
+      return false;
+    }
+  }, [id, persist]);
+  const flush = useCallback(async (opts = {}) => {
+    if (!batchOff.current) {
+      if (running.current || (!opts.force && Date.now() < retryState.current.after) || !navigator.onLine || !data.current || conflictRef.current) return;
+      running.current = true;
+      setSaving(true);
+      let done;
+      try { done = await flushBatch(opts); } finally { running.current = false; setSaving(false); }
+      if (done) return;
+    }
     if (
       running.current ||
       Date.now() < retryState.current.after ||
@@ -208,7 +290,9 @@ export function useAttempt(id, user) {
       running.current = false;
       setSaving(false);
     }
-  }, [id, persist, openResult]);
+  }, [id, persist, openResult, flushBatch]);
+  const flushRef = useRef(null);
+  flushRef.current = flush;
   useEffect(() => {
     const recover = async () => {
       if (!navigator.onLine) return;
@@ -240,6 +324,19 @@ export function useAttempt(id, user) {
       clearTimeout(timer.current);
     };
   }, [flush, load]);
+  // Phase 98 (NeetLive live_day): the owner extended the day → take the server's later deadline in place (never an earlier one).
+  const later = useCallback(latest => {
+    if (!LIVE_DAY || latest?.status !== "active" || !data.current || !(latest.deadline > (data.current.deadline || 0) + 0.5)) return;
+    data.current = { ...data.current, deadline: latest.deadline };
+    setAttempt(data.current);
+  }, []);
+  const deadlineV = useLiveStatus().deadline_v;
+  const seenV = useRef(0);
+  useEffect(() => {
+    if (!LIVE_DAY || !deadlineV || deadlineV === seenV.current || !data.current?.deadline || data.current.status !== "active") return;
+    seenV.current = deadlineV;
+    api("/attempts/" + id + "/status").then(latest => { syncClock(latest.server_now); later(latest); }).catch(() => {});
+  }, [deadlineV, id, later]);
   useEffect(() => {
     if (!attempt?.deadline) return;
     let checking = false;
@@ -253,6 +350,7 @@ export function useAttempt(id, user) {
         setDeadlineError("");
         syncClock(latest.server_now);
         if (latest.status === "completed") openResult();
+        else later(latest);   // Phase 98: an extended day → the timer moves on in place, nothing is submitted
       } catch (e) {
         postpone(deadlineRetry, e);
         setDeadlineError(e.message);
@@ -268,6 +366,7 @@ export function useAttempt(id, user) {
         Math.ceil((attempt.deadline * 1000 - serverNow) / 1000),
       );
       setSeconds(left);
+      if (!batchOff.current && left > 0 && left <= 5 && Object.keys(drafts.current).length) flush({ force: true });   // O: the queue goes before time ends
       if (left === 0) confirmDeadline();
     };
     tick();
@@ -280,7 +379,7 @@ export function useAttempt(id, user) {
       clearInterval(interval);
       document.removeEventListener("visibilitychange", visible);
     };
-  }, [attempt?.deadline, id, openResult]);
+  }, [attempt?.deadline, id, openResult, flush, later]);
   const readyLeft = () => attempt?.ready_until && attempt.status === "active"
     ? Math.max(0, Math.ceil((attempt.ready_until * 1000 - (anchor.current.server + performance.now() - anchor.current.mono)) / 1000))
     : 0;
@@ -311,18 +410,25 @@ export function useAttempt(id, user) {
   }, []);
   useEffect(() => {
     const seen = () => recorder.current?.show(document.visibilityState === "visible" ? shown.current : null);
-    const away = () => recorder.current?.show(null);
+    const away = () => {
+      recorder.current?.show(null);
+      if (!batchOff.current && Object.keys(drafts.current).length) flushRef.current?.({ keepalive: true, force: true });
+    };
     const beat = setInterval(() => recorder.current?.beat(), 5000);
+    const hidden = () => { if (document.visibilityState === "hidden" && !batchOff.current && Object.keys(drafts.current).length) flushRef.current?.({ keepalive: true, force: true }); };
     document.addEventListener("visibilitychange", seen);
+    if (BATCH) document.addEventListener("visibilitychange", hidden);
     window.addEventListener("pagehide", away);
     return () => {
       clearInterval(beat);
       document.removeEventListener("visibilitychange", seen);
+      document.removeEventListener("visibilitychange", hidden);
       window.removeEventListener("pagehide", away);
       away();
     };
   }, []);
   const watch = useCallback((qid) => {
+    if (!batchOff.current && shown.current && shown.current !== qid && Object.keys(drafts.current).length) flushRef.current?.();   // C: question change
     shown.current = qid;
     if (document.visibilityState === "visible") recorder.current?.show(qid);
   }, []);
@@ -339,12 +445,16 @@ export function useAttempt(id, user) {
       value: old.value,
       marked: old.marked,
       ...change,
-      revision: (data.current.answers[qid]?.revision || 0) + 1,
+      revision: batchOff.current ? (data.current.answers[qid]?.revision || 0) + 1 : Math.max(data.current.answers[qid]?.revision || 0, sentRev.current[qid] || 0) + 1,
       request_id: crypto.randomUUID(),
     };
     if ("value" in change) recorder.current?.answer(qid, change.value);
     if ("marked" in change) recorder.current?.mark(qid, change.marked);
     persist();
+    if (!batchOff.current) {   // one window from the first change; later changes ride along
+      if (!timer.current) timer.current = setTimeout(() => { timer.current = null; flush(); }, WINDOW_MS);
+      return;
+    }
     clearTimeout(timer.current);
     timer.current = setTimeout(flush, 350);
   };
@@ -376,7 +486,12 @@ export function useAttempt(id, user) {
   };
   const submit = async () => {
     setError("");
-    await flush();
+    if (!batchOff.current) { clearTimeout(timer.current); timer.current = null; }
+    await flush(batchOff.current ? undefined : { force: true });
+    for (let i = 0; !batchOff.current && i < 30 && (running.current || Object.keys(drafts.current).length) && navigator.onLine; i++) {   // N: the last answers go first
+      if (running.current) await new Promise(r => setTimeout(r, 100));
+      else await flush({ force: true });
+    }
     if (running.current || Object.keys(drafts.current).length)
       throw new Error(
         "Wait for pending responses to be acknowledged before submitting.",
@@ -397,6 +512,7 @@ export function useAttempt(id, user) {
     localStorage.removeItem(storage);
     localStorage.removeItem(storage.replace('tejas-draft-', 'tejas-draft-meta-'));
     localStorage.removeItem(confidenceStorage);
+    if (BATCH) queueDel(storage);
     markMissionDue(receipt.id);
     navigate("/results/" + receipt.id, {state:navigationState.current});
   };

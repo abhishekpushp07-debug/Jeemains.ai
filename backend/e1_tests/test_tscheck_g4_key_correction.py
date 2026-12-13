@@ -3,7 +3,8 @@ from conftest import start_and_submit, get_results
 def _score(r):
     s=r.get("summary") if isinstance(r.get("summary"),dict) else r
     return s.get("score")
-def test_bonus_all_regrades(owner, student):
+def test_bonus_all_regrades(owner, runner):
+    student = runner   # a fresh TEST student: never the preview fixture students
     r=owner.post("/api/admin/master/types/neet-ug:mocks/written",json={"title":f"tscheck-key-{int(time.time())}"})
     assert r.status_code==200; W=r.json()["data"]["id"]
     opts=[{"text":x} for x in "abcd"]

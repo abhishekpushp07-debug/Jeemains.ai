@@ -6,14 +6,18 @@ player's own submit dialog, opens the result, the analysis view and the analysis
 Every step records the testids on screen and the visible words (ids and digits masked: receipts, timers and dates move), plus console errors.
 PASS when every step works in both builds, the answers are saved and graded the same, the testids and words are identical before vs after,
 the after build has no console error the before build did not have (existing ones are reported as inherited), and in the after build PostHog sends nothing while a player / result screen is open.
-Run: cd /app/backend && python ../scripts/neetlive/p92_journey.py [--before DIR --after DIR]   → memory/neetlive/JOURNEY_P92.json"""
+Run: cd /app/backend && python ../scripts/neetlive/p92_journey.py [--before DIR] [--after DIR] [--save-baseline]   → memory/neetlive/JOURNEY_P92.json\n(no arguments: builds its own AFTER, compares with the kept baseline, or stops loudly)"""
 import asyncio, json, os, re, sys, time, uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import p92_weight as W  # noqa: E402
 
-BEFORE = sys.argv[sys.argv.index('--before') + 1] if '--before' in sys.argv else '/tmp/p92_build_before'
-AFTER = sys.argv[sys.argv.index('--after') + 1] if '--after' in sys.argv else '/tmp/p92_build_after'
+# Phase 98 carry-over: with no arguments it needs nothing from earlier runs. AFTER is built here from /app/frontend into /root/p2/p92_after_build
+# whenever that build is missing or older than the sources (pointed at this script's own server). BEFORE is the kept baseline
+# /root/p2/p92_baseline_build (the last accepted phase's frontend); missing → it stops loudly. `--save-baseline` keeps a PASSing AFTER as the new baseline.
+BASELINE, OWN_AFTER = '/root/p2/p92_baseline_build', '/root/p2/p92_after_build'
+BEFORE = sys.argv[sys.argv.index('--before') + 1] if '--before' in sys.argv else BASELINE
+AFTER = sys.argv[sys.argv.index('--after') + 1] if '--after' in sys.argv else OWN_AFTER
 MODES = [(390, 844, 'light'), (340, 760, 'dark'), (1440, 900, 'dark')]
 BASE = f'http://127.0.0.1:{W.PORT}'
 SNAP = """() => ({ids: [...new Set([...document.querySelectorAll('[data-testid]')].filter(e => e.offsetWidth || e.offsetHeight).map(e => e.dataset.testid))].sort(),
@@ -63,7 +67,12 @@ async def journey(br, side, w, h, theme, student):
     await pg.wait_for_selector('[data-testid=player-question-stem]', timeout=30000)
     await snap('4 player')
     saves = []
-    pg.on('response', lambda r: saves.append(r.status) if '/answers/' in r.url and r.request.method == 'PUT' else None)
+    def saw(r):   # Phase 94: a NeetLive batch acknowledges every answer it carries; the one-answer save one each
+        if '/answers/' in r.url and r.request.method == 'PUT':
+            saves.append(r.status)
+        elif r.url.endswith('/answers/batch') and r.request.method == 'POST':
+            saves.extend([r.status] * len(json.loads(r.request.post_data or '{}').get('answers', [])))
+    pg.on('response', saw)
     for k in range(6):
         await pg.keyboard.press('abcd'[k % 4]); await pg.wait_for_timeout(350)
         await pg.click('[data-testid=player-next]'); await pg.wait_for_timeout(350)
@@ -132,8 +141,45 @@ def compare(out):
     return bad
 
 
+def newest_source():
+    t = 0.0
+    for top in [os.path.join(W.SRC, d) for d in ('src', 'public', 'package.json', 'craco.config.js', 'tailwind.config.js')]:
+        if os.path.isfile(top):
+            t = max(t, os.path.getmtime(top)); continue
+        for root, _, files in os.walk(top):
+            for f in files:
+                t = max(t, os.path.getmtime(os.path.join(root, f)))
+    return t
+
+
+def usable(build):
+    """Why a build cannot be used ([] = fine): it must exist and call this script's own server."""
+    if not os.path.exists(os.path.join(build, 'index.html')):
+        return [f'no build in {build}']
+    js = ''.join(open(os.path.join(r, f), errors='replace').read() for r, _, fs in os.walk(os.path.join(build, 'static', 'js')) for f in fs if f.endswith('.js'))
+    return [] if f'127.0.0.1:{W.PORT}' in js else [f'{build} does not call 127.0.0.1:{W.PORT} (built for another server)']
+
+
+def ensure_builds():
+    if AFTER == OWN_AFTER:
+        stamp = os.path.join(OWN_AFTER, '.p92_sources_mtime')
+        old = float(open(stamp).read()) if os.path.exists(stamp) else 0.0
+        if usable(OWN_AFTER) or old < newest_source():
+            print('building own AFTER bundle from', W.SRC, flush=True)
+            src_t, W.BUILD = newest_source(), OWN_AFTER
+            W.build()
+            open(stamp, 'w').write(str(src_t))
+    for side, b in (('BEFORE', BEFORE), ('AFTER', AFTER)):
+        bad = usable(b)
+        if bad:
+            hint = ' Keep an accepted build as the baseline: run once with --before DIR, or --save-baseline after a PASS.' if b == BASELINE else ''
+            print(f'{side} BUILD NOT USABLE:', '; '.join(bad) + hint, flush=True); sys.exit(2)
+    print('bundles OK  before', BEFORE, ' after', AFTER, flush=True)
+
+
 async def main():
     from playwright.async_api import async_playwright
+    ensure_builds()
     H, proc = await W.own_backend()
     srv = W.ThreadingHTTPServer(('127.0.0.1', W.PORT), W.Proxy)
     srv.handle_error = lambda *a: None
@@ -166,6 +212,10 @@ async def main():
     for x in bad:
         print('PROBLEM', json.dumps(x)[:500])
     print(f"JOURNEY P92 modes {len(MODES)} × before/after · problems {len(bad)} · {'PASS' if not bad else 'FAIL'}")
+    if not bad and '--save-baseline' in sys.argv and AFTER != BASELINE:
+        import shutil
+        shutil.rmtree(BASELINE, ignore_errors=True); shutil.copytree(AFTER, BASELINE)
+        print('baseline kept:', BASELINE, flush=True)
 
 
 if __name__ == '__main__':

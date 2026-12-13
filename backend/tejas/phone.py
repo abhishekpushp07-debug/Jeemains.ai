@@ -17,6 +17,7 @@ from .auth import BLOCKED, GONE, current, end_previous, forget_student, hash_pin
 from .documents import BaseDocument
 from .request_contracts import PhonePayload, PhoneSignupPayload, PinChangePayload, OwnerPinResetPayload
 from .rate_limits import increment, wrong_gate, count_wrong
+from .exam_site import SITE
 from .jl_track import track_server
 from .me_prefs import signup_consent
 
@@ -150,8 +151,8 @@ async def limit_pin(phone, request, action):
     window = int(stamp // 900)
     checks = []
     ip = client_ip(request)
-    if ip:
-        checks.append((f'pin:ip:{ip}', 60))
+    if ip:   # Phase 97 (NeetLive signup_ip_limit): a live morning's sign-ups from one school / hostel Wi-Fi are not capped at 60
+        checks.append((f'pin:ip:{ip}', SITE.get('signup_ip_limit') or 60 if action == 'signup' else 60))
     checks.append((f'{action}:number:{phone}', 5))
     account_key = hashlib.sha256(f'{action}:number:{phone}:{window}'.encode()).hexdigest()
     for identity, maximum in checks:
@@ -167,10 +168,24 @@ async def limit_pin(phone, request, action):
 async def access(data: PhonePayload, request: Request, response: Response):
     phone = normalize_phone(data.phone)
     keys = _wrong_pin_keys(phone, request)
-    await wrong_pin_gate(keys)
+    address_wait = False
+    if SITE.get('auth_soft_address') and len(keys) > 1:
+        # Phase 97 (NeetLive): the number's wait stays strict; the address's wait is soft, so on shared school / hostel Wi-Fi a
+        # correct PIN still signs in while a flood of wrong PINs from that address keeps getting the same 429.
+        await wrong_pin_gate(keys[:1])
+        try:
+            await wrong_pin_gate(keys[1:])
+        except HTTPException as e:
+            if e.status_code != 429:
+                raise
+            address_wait = True
+    else:
+        await wrong_pin_gate(keys)
     u = await db.tejas_phone_profiles.find_one({'phone': phone}, {'_id': 0})
     if not u or not u.get('pin_hash') or not await run_in_threadpool(verify, data.pin, u['pin_hash']):
         left = await count_wrong_pin(keys)
+        if address_wait:
+            await wrong_pin_gate(keys[1:])   # the address is still in its wait: the same 429 and words as before
         if not left:
             raise HTTPException(429, f'Too many incorrect PINs. Try again in {WRONG_PIN_WAIT // 60} min, or use Forgot PIN.',
                                 headers={'Retry-After': str(WRONG_PIN_WAIT)})

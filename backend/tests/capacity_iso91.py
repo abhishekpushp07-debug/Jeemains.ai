@@ -12,7 +12,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUTF = Path('/app/memory/neetlive/CAPACITY_91.json')
-W, N, AT_ONCE, SAVES = int(os.environ.get('CAP_WORKERS', '4')), int(os.environ.get('CAP_N', '200')), int(os.environ.get('CAP_AT_ONCE', '50')), 20
+W, N, AT_ONCE, SAVES = int(os.environ.get('CAP_WORKERS', '4')), int(os.environ.get('CAP_N', '200')), int(os.environ.get('CAP_AT_ONCE', '50')), int(os.environ.get('CAP_SAVES', '20'))
+SESSION = int(os.environ.get('CAP_SESSION_CHECKS', '0'))   # Phase 97: warm session checks + a sign-in wave (0 = off)
+BOARD = int(os.environ.get('CAP_BOARD_READS', '0'))   # Phase 96: board reads after grading, and again during a second wave's submits (0 = off)
+BATCH = int(os.environ.get('CAP_BATCH', '0'))   # Phase 94: answers per batch request on /answers/batch (0 = the one-answer save)
 BASE_PORT = 8910
 os.environ['TEJAS_SUITE_SITE'] = 'neet'
 os.environ.setdefault('ISO_TEST_DB_NAME', 'tejas_isolated_book170_cap91' + secrets.token_hex(3))
@@ -23,7 +26,7 @@ def worker(port):
     import iso_harness_book170 as H  # noqa: F401  (binds the shared disposable DB)
     import uvicorn
     H.use_neet()
-    uvicorn.Server(uvicorn.Config(H.app, host='127.0.0.1', port=port, log_level='warning', lifespan='off', access_log=False)).run()
+    uvicorn.Server(uvicorn.Config(H.app, host='127.0.0.1', port=port, log_level='warning', lifespan='off', access_log=False, timeout_keep_alive=120)).run()
 
 
 def proc_cpu_ms(pid):
@@ -53,7 +56,7 @@ async def main(compare):
     sid = await mkset('CAP91', exam='NEET UG', catalog_section_id='neet-ug:neet-2027', test_kind='mock', full_length=True, questions=paper(), rules=dict(RULES),
                       live_enabled=True, catalog_order=1)
     procs = [subprocess.Popen([sys.executable, '-u', __file__, '--worker', str(BASE_PORT + i)], env=dict(os.environ), cwd=str(HERE.parent),
-                              stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) for i in range(W)]
+                              stdout=subprocess.DEVNULL, stderr=open(f'/tmp/cap91_worker_{BASE_PORT + i}.log', 'w')) for i in range(W)]
     ports = [BASE_PORT + i for i in range(W)]
     out = {'where': f'this preview pod: {os.cpu_count()} vCPU shared, local MongoDB (one mongod), {W} uvicorn worker processes on 127.0.0.1, '
                     f'the load generator on the same pod; {N} TEST students, {AT_ONCE} requests in flight at most', 'workers': W, 'students': N,
@@ -123,9 +126,17 @@ async def main(compare):
         async def signup():
             r, t, b = await call('POST', '/api/auth/phone/signup', json={'phone': '93' + str(uuid.uuid4().int)[:8], 'pin': '8261', 'confirm_pin': '8261'})
             return r, t, b
-        res = await phase('signup', [signup() for _ in range(N)])
+        phones = ['93' + str(uuid.uuid4().int)[:8] for _ in range(N)]
+        res = await phase('signup', [call('POST', '/api/auth/phone/signup', json={'phone': ph, 'pin': '8261', 'confirm_pin': '8261'}) for ph in phones])
         jars = [dict(r.cookies) for r, _, _ in res if r.status_code == 200]
         await phase('session_check', [call('GET', '/api/auth/me', jar=j) for j in jars])
+        if SESSION:   # Phase 97 O / P: many warm session checks, then every student signs in again (correct PIN)
+            t_s = time.perf_counter()
+            await phase('session_checks_warm', [call('GET', '/api/auth/me', jar=jars[i % len(jars)]) for i in range(SESSION)])
+            out['session_checks_per_s'] = round(SESSION / (time.perf_counter() - t_s))
+            t_s = time.perf_counter()
+            await phase('signin', [call('POST', '/api/auth/phone', json={'phone': ph, 'pin': '8261'}) for ph in phones])
+            out['signins_per_min'] = round(len(phones) / (time.perf_counter() - t_s) * 60)
         await phase('preflight', [call('POST', f'/api/sets/{sid}/preflight', jar=j, json={}) for j in jars])
         PH = {'X-NL-Pack': '1'} if os.environ.get('CAP_PACK') == '1' else {}   # Phase 93: the questions by pack reference (the NeetLive website's way)
         res = await phase('start', [call('POST', f'/api/sets/{sid}/start', jar=j, headers=PH, json={'start_key': 'cap91-' + uuid.uuid4().hex[:10], 'device_checked': True}) for j in jars])
@@ -138,8 +149,15 @@ async def main(compare):
             qs = pres[0][0].json().get('questions') or (pres[0][0].json().get('data') or {}).get('questions')
             await phase('pack_304', [call('GET', '/api' + pk['url'], headers={'If-None-Match': pres[0][0].headers.get('etag')}) for j in jars])
         qids = [q['id'] for q in (qs or [])][:SAVES]
-        await phase('answer_save', [call('PUT', f'/api/attempts/{a}/answers/{q}', jar=j, json={'value': 'ABCD'[k % 4], 'revision': 1, 'request_id': str(uuid.uuid4())})
-                                    for a, j in zip(aids, jars) for k, q in enumerate(qids)])
+        if BATCH:
+            def items(ks):
+                return [{'question_id': qids[k], 'value': 'ABCD'[k % 4], 'marked': False, 'revision': 1, 'request_id': str(uuid.uuid4())} for k in ks]
+            await phase('answer_save', [call('POST', f'/api/attempts/{a}/answers/batch', jar=j, headers={'X-NL-Batch': '1'},
+                                             json={'batch_id': str(uuid.uuid4()), 'answers': items(range(k, min(k + BATCH, len(qids))))})
+                                        for a, j in zip(aids, jars) for k in range(0, len(qids), BATCH)])
+        else:
+            await phase('answer_save', [call('PUT', f'/api/attempts/{a}/answers/{q}', jar=j, json={'value': 'ABCD'[k % 4], 'revision': 1, 'request_id': str(uuid.uuid4())})
+                                        for a, j in zip(aids, jars) for k, q in enumerate(qids)])
         await phase('submit_and_grade', [call('POST', f'/api/attempts/{a}/submit', jar=j, json={'manual': True}) for a, j in zip(aids, jars)])
         t_sub, pending, polls = time.perf_counter(), list(zip(aids, jars)), 0
         while pending and time.perf_counter() - t_sub < 180:   # each student asks until the result is ready (202 = still grading)
@@ -152,6 +170,28 @@ async def main(compare):
         out['grading'] = {'all_ready_after_s': round(time.perf_counter() - t_sub, 1), 'result_polls': polls, 'note': 'grading runs in the workers as a background job after submit'}
         await phase('result', [call('GET', f'/api/attempts/{a}/results', jar=j) for a, j in zip(aids, jars)])
         await phase('leaderboard', [call('GET', f'/api/attempts/{a}/leaderboard', jar=j) for a, j in zip(aids, jars)])
+        if BOARD:   # Phase 96 O / P: many board reads once the class is ready, then the same during a second wave's submit storm
+            t_b = time.perf_counter()
+            while time.perf_counter() - t_b < 120:
+                r, _, _ = await call('GET', f'/api/attempts/{aids[0]}/leaderboard', jar=jars[0])
+                if (r.json().get('data') or r.json()).get('state') == 'ready':
+                    break
+                await asyncio.sleep(1)
+            out['board_ready_after_s'] = round(time.perf_counter() - t_b, 1)
+            reads = lambda k: [call('GET', f'/api/attempts/{aids[i % len(aids)]}/leaderboard', jar=jars[i % len(jars)]) for i in range(k)]  # noqa: E731
+            t_r = time.perf_counter()
+            res = await phase('board_reads', reads(BOARD))
+            out['board_reads_per_min'] = round(BOARD / (time.perf_counter() - t_r) * 60)
+            out['board_ready_rows'] = sum(1 for r, _, _ in res if r.status_code == 200 and ((r.json() or {}).get('data') or {}).get('state') == 'ready')
+            res = await phase('signup_wave2', [signup() for _ in range(N)])
+            jars2 = [dict(r.cookies) for r, _, _ in res if r.status_code == 200]
+            await phase('preflight_wave2', [call('POST', f'/api/sets/{sid}/preflight', jar=j, json={}) for j in jars2])
+            res = await phase('start_wave2', [call('POST', f'/api/sets/{sid}/start', jar=j, json={'start_key': 'cap96-' + uuid.uuid4().hex[:10], 'device_checked': True}) for j in jars2])
+            aids2 = [r.json().get('id') or (r.json().get('data') or {}).get('id') for r, _, _ in res]
+            await phase('answer_save_wave2', [call('PUT', f'/api/attempts/{a}/answers/{q}', jar=j, json={'value': 'ABCD'[k % 4], 'revision': 1, 'request_id': str(uuid.uuid4())})
+                                              for a, j in zip(aids2, jars2) for k, q in enumerate(qids)])
+            await asyncio.gather(phase('submit_storm_wave2', [call('POST', f'/api/attempts/{a}/submit', jar=j, json={'manual': True}) for a, j in zip(aids2, jars2)]),
+                                 phase('board_reads_during_storm', reads(BOARD)))
         pub = ['/api/series/all-india-neet/days', '/api/guides', '/api/public/neet-ug/pyq', '/api/health']
         await phase('public_routes', [call('GET', pub[i % len(pub)]) for i in range(N * 2)])
         out['worker_rss_mb'] = [round(proc_rss_mb(p.pid), 1) for p in procs]
@@ -188,6 +228,7 @@ async def main(compare):
     f = sum((m['requests'] - m['ok'] - m['codes'].get('503', 0)) > 0 or m['codes'].get('503', 0) > 0.05 * m['requests']
             for m in out['paths'].values()) + (out['graded'] != len(aids))
     print('SHED_503 (load shedding, allowed up to 5 % a path)', shed)
+    print('GRADING91', json.dumps(out.get('grading')))
     print('CAPACITY91', 'ALL OK' if not f else 'SOME FAILED', json.dumps({k: (v['ok'], v['requests']) for k, v in out['paths'].items()}))
     print(f'TOTAL {n} PASS {n - f} FAIL {f}')
     if f:

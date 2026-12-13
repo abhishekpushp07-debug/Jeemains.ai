@@ -12,6 +12,7 @@ Article text, top to bottom (only the "# " heading is required):
 import io
 import re
 import time
+from .live_counters import HITS
 from typing import Literal
 
 from fastapi import APIRouter, Depends, File, HTTPException, Path, Response, UploadFile
@@ -245,7 +246,9 @@ def card(d):
 async def cached(key, make):
     hit = _cache.get(key)
     if hit and time.monotonic() - hit[0] < 30:
+        HITS['public_hit'] += 1
         return hit[1]
+    HITS['public_miss'] += 1
     data = await make()
     _cache[key] = (time.monotonic(), data)
     return data

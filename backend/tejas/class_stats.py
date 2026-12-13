@@ -9,7 +9,7 @@ from .cohorts import identity, on_latest_key, basis, same_basis
 from .analysis import Group, entry_of, frame_for, stretches, clock
 from .analysis_rules import VERSION
 from tejas_core import score_attempt
-from . import test_accounts
+from . import test_accounts, board_live
 
 entries = db.tejas_class_entries
 stats = db.tejas_class_stats
@@ -64,9 +64,16 @@ async def record(a, t=None, touch=True):
         pass
     # An earlier attempt of the same student, or a late time record of this one, replaces what is stored.
     await entries.update_one({'_id': key, '$or': [{'submitted_at': {'$gt': a['submitted_at']}}, {'attempt_id': a['id'], 'stale': True}]}, {'$set': row})
+    await board_live.count(key)   # Phase 96 (NeetLive board_live): the board's counts follow this entry; flag off: nothing
     moved = await entries.distinct('cohort_id', {'attempt_id': a['id'], 'cohort_id': {'$ne': cid}})
-    if moved:   # regraded onto the latest key: this attempt leaves its old class
-        await entries.delete_many({'attempt_id': a['id'], 'cohort_id': {'$in': moved}})
+    if moved and board_live.on() and await board_live.regrading(a['set_id']):
+        # Phase 96 G: during a key-correction regrade the old row stays, so the old board shows whole until the new one is complete
+        await attempts.update_one({'id': a['id'], 'class_prev': {'$exists': False}}, {'$set': {'class_prev': moved[0]}})
+    elif moved:   # regraded onto the latest key: this attempt leaves its old class
+        if board_live.on():
+            await board_live.drop({'attempt_id': a['id'], 'cohort_id': {'$in': moved}})
+        else:
+            await entries.delete_many({'attempt_id': a['id'], 'cohort_id': {'$in': moved}})
         await stats.update_many({'_id': {'$in': moved}}, {'$set': {'dirty': True, 'generation': str(uuid.uuid4())}})
     change = {'set_id': a['set_id'], 'sample': a['id']}
     if touch:
@@ -81,6 +88,8 @@ async def recount(user_id):
     cids = await entries.distinct('cohort_id', {'user_id': user_id})
     if cids:
         await stats.update_many({'_id': {'$in': cids}}, {'$set': {'dirty': True, 'generation': str(uuid.uuid4())}})
+        if board_live.on():
+            await board_live._bump(cids)   # Phase 96: the live boards read the test accounts again
 
 
 async def still_in(head, cid, others):

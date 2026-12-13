@@ -37,7 +37,8 @@ async def remove_test_accounts(body: TestAccounts, u=Depends(owner)):
     cohorts = await db.tejas_cohort_entries.distinct('cohort_id', {'user_id': {'$in': ids}})
     removed = {'cohort_entries': (await db.tejas_cohort_entries.delete_many({'user_id': {'$in': ids}})).deleted_count}
     classes = await db.tejas_class_entries.distinct('cohort_id', {'user_id': {'$in': ids}})
-    removed['class_entries'] = (await db.tejas_class_entries.delete_many({'user_id': {'$in': ids}})).deleted_count
+    from . import board_live   # Phase 96: with live boards each counted score leaves its class's counts too
+    removed['class_entries'] = (await board_live.drop({'user_id': {'$in': ids}})) if board_live.on() else (await db.tejas_class_entries.delete_many({'user_id': {'$in': ids}})).deleted_count
     if classes:
         await db.tejas_class_stats.update_many({'_id': {'$in': classes}}, {'$set': {'dirty': True, 'generation': str(uuid.uuid4())}})
     for name in BY_USER:

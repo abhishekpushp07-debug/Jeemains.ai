@@ -171,8 +171,20 @@ async def main():
     r = await c4.get(f"/api/attempts/{v4['id']}", headers=PK); v = body(r)
     check('flag Off again: full response (rollback is the switch)', 'pack' not in v and len(v['questions']) == 180)
 
+    # K: the live-window state students poll is one public shared copy (≤ 10 s, memory → Redis (optional) → MongoDB), with nothing personal in it
+    from tejas import shared_cache, live_series
+    keep_tw = shared_cache._throwaway; shared_cache._throwaway = lambda: False   # throw-away DBs skip the cache; look at it as the live server would
+    try:
+        await live_series.schedule_data()
+    finally:
+        shared_cache._throwaway = keep_tw
+    blob = json.dumps(shared_cache._mem, default=str); shared_cache._mem.clear()
+    check('K: live-window state is in the public shared cache, without question text, allow-lists or phone numbers',
+          'aits:series-sets' in blob and not any(x in blob for x in ('allowed_phones', 'allowed_emails', '"questions"', '"pin', '"phone"')), len(blob))
+
     # REQ-488: MEDIA_CDN_URL unset -> no cdn field (as today); set (fake CDN host) -> the same immutable body at the CDN path
     from tejas import media as _m
+    exam_site.SITE['split_pack'] = True
     c6 = await student(); v6 = body(await start(c6, sid, PK))
     check('MEDIA_CDN_URL unset: the pack names only the API url', set(v6['pack']) == {'id', 'url', 'count'}, v6['pack'])
     _m.CDN = 'https://cdn.p93.test'

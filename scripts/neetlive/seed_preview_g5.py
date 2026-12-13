@@ -86,13 +86,31 @@ def corrected(o, c, uid, sid, extra):
     return aid
 
 
+FIXTURE_DAYS = 30
+
+
+def durable(uid, aid):
+    """Phase 97 carry-over: the TEST fixture's in-progress paper gets a 30-day window (TEST-only, this one attempt), and every seed
+    run pushes it out again, so it never runs out between checks. Refused unless the owner has marked this student a test account."""
+    prof = DB.tejas_phone_profiles.find_one({'id': uid}, {'test_account': 1})
+    if not aid or not (prof or {}).get('test_account'):
+        return False
+    until = time.time() + FIXTURE_DAYS * 86400
+    done = DB.tejas_attempts.update_one({'id': aid, 'user_id': uid, 'status': 'active', 'deadline': {'$lt': until - 86400}},
+                                        {'$set': {'deadline': until, 'fixture_window': f'TEST fixture: {FIXTURE_DAYS}-day window (seed_preview_g5)'}})
+    return bool(done.matched_count) or bool(DB.tejas_attempts.find_one({'id': aid, 'deadline': {'$gte': until - 86400}}))
+
+
 def in_progress(c, uid, sets):
     live = DB.tejas_attempts.find_one({'user_id': uid, 'status': 'active'})
     if live:
+        durable(uid, live['id'])
         return live['id']
     for sid in sets:
         try:
-            return sit(c, sid, False, 5)
+            aid = sit(c, sid, False, 5)
+            durable(uid, aid)
+            return aid
         except Exception as e:  # noqa: BLE001  (already sat and no retry) → the next TEST paper
             print('cannot start', sid, repr(e)[:120])
 
@@ -118,21 +136,47 @@ def retire_strays(sid, uids):
         print('retired stray TEST attempt', a['id'])
 
 
+AUDIT = '/app/memory/neetlive/FIXTURE_AUDIT.md'
+
+
+def state(uid):
+    return {'completed': DB.tejas_attempts.count_documents({'user_id': uid, 'status': 'completed'}),
+            'in_progress': [a['id'][:8] + ' ' + (a.get('title') or '')[:30] for a in DB.tejas_attempts.find({'user_id': uid, 'status': 'active'}, {'id': 1, 'title': 1})]}
+
+
+def audit(rows):
+    """Phase 95: every seed run leaves a before / after line per fixture student (TEST data only)."""
+    new = not os.path.exists(AUDIT)
+    with open(AUDIT, 'a') as f:
+        if new:
+            f.write('# Preview fixture audit (TEST students only; written by seed_preview_g5.py)\n\n| when (UTC) | student | before | after |\n|---|---|---|---|\n')
+        for who, b, a in rows:
+            f.write(f"| {time.strftime('%Y-%m-%d %H:%M', time.gmtime())} | {who} | {b['completed']} done, in progress {b['in_progress'] or 'none'} | {a['completed']} done, in progress {a['in_progress'] or 'none'} |\n")
+    for r in rows:
+        print('AUDIT', r[0], 'before', r[1], 'after', r[2])
+
+
 def main():
     o = owner(); sid = mock(o)
+    rows = []
     pyq = (DB.tejas_sets.find_one({'title': 'TEST NEET UG PYQ 2025 (fixture)', 'archived': {'$ne': True}}) or {}).get('id')
     c, uid = student()
+    b = state(uid)
     retire_strays(sid, [uid])
     aid = corrected(o, c, uid, sid, 100)
     show(c, aid, in_progress(c, uid, ['TEST_NEET_FIXTURE_MOCK_1', pyq]), NAME)
+    rows.append((f'{NAME} {PHONE}', b, state(uid)))
     c3, uid3 = student('6000000933', '4821', None)
+    b3 = state(uid3)
     aid3 = corrected(o, c3, uid3, sid, 101)
     show(c3, aid3, in_progress(c3, uid3, ['TEST_NEET_FIXTURE_MOCK_1', pyq]), 'TEST student 6000000933')
+    rows.append(('TEST student 6000000933', b3, state(uid3)))
     c2, uid2 = student('9000054055', '5455', 'TEST G5 Student Done')
     d2 = DB.tejas_attempts.find_one({'user_id': uid2, 'set_id': sid, 'status': 'completed'})
     aid2 = d2['id'] if d2 else sit(c2, sid, True, 20)
     print('done-only student', uid2, aid2, 'in progress', DB.tejas_attempts.count_documents({'user_id': uid2, 'status': 'active'}))
     print('set', sid)
+    audit(rows)
 
 if __name__ == '__main__':
     main()

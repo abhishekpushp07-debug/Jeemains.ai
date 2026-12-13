@@ -9,6 +9,7 @@ import { ErrorBox } from '../../components/Shared';
 import { Button } from '../../components/ui/button';
 import '../../components/player/solution.css';
 import '../../witcircle.css';
+import { WitcircleReady } from './WitcircleReady';
 
 const when = (t) => (t ? new Date(t * 1000).toLocaleString('en-IN') : 'Abhi tak koi pull nahi');
 
@@ -65,6 +66,7 @@ export default function AdminWitcircle() {
     <div className="sol-admin-row"><div><strong>Last pull</strong><small data-testid="witcircle-last-pull">{when(d.last_pull?.at)}</small></div></div>
     <div className="sol-admin-row"><div><strong>Errors (24 ghante)</strong><small data-testid="witcircle-errors">{d.errors_24h}</small></div></div>
     <div className="sol-admin-row"><div><strong>Mana kiye (aaj)</strong><small data-testid="witcircle-refused">{Object.entries(d.refused_today || {}).map(([k, v]) => `${k} ${v}`).join(' · ') || '0'}</small></div></div>
+    <WitcircleReady d={d} reload={load} />
     <Relays r={d.relays} reload={load} />
     <Log rows={d.log} />
   </section>;

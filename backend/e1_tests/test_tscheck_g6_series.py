@@ -1,8 +1,11 @@
+import os  # noqa: E402
+from dotenv import load_dotenv as _load_env  # noqa: E402
+_load_env(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.env'))   # the preview owner's password comes from backend/.env, never written here
 import httpx
 B="http://localhost:8001"; T="TEST-neet-g6-series"
 def own():
     c=httpx.Client(base_url=B,timeout=20)
-    r=c.post("/api/auth/login",json={"email":"preview-owner@neetlive.ai","password":"Nl-Z39OpybLpMPfGHFyyN33jAm2"}); assert r.status_code==200
+    r=c.post("/api/auth/login",json={"email":"preview-owner@neetlive.ai","password":os.environ['ADMIN_PASSWORD']}); assert r.status_code==200
     c.headers["Cookie"]="; ".join(f"{k}={v}" for k,v in r.cookies.items()); return c
 from datetime import datetime, timedelta, timezone
 def fixture_days():

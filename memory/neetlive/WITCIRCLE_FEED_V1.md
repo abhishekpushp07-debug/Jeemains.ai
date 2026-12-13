@@ -96,3 +96,9 @@ The key is the NEW shared `WITCIRCLE_FEED_KEY`, entered by the owner in the secr
 ## Not in v1 (Phases 84 / 86)
 - Rank and Rapid Fire coming back from Witcircle.
 - The real Witcircle address, the shared key and their contract (see PENDING_OWNER).
+
+
+## Frozen (Phase 99 D, 13 Dec 2026): the additive-only rule
+v1 is frozen. Inside v1 only additions are allowed: a new optional field, a new feed in the index, a new optional request header, or a new error code that clients may treat as "retry later". Forbidden inside v1: renaming, removing or retyping a field, changing what a cursor means, changing the signing text, and changing an id. Any of those needs `/api/feed/v1` to keep working while `/api/feed/v2` is added.
+Additions so far:
+- Phase 99: the `students` feed (pseudonym tombstones), 429 + Retry-After, the `X-Feed-Sandbox: 1` header (sandbox only), absolute CDN picture URLs when `MEDIA_CDN_URL` is set, and the second accepted key (`WITCIRCLE_FEED_KEY_NEXT`).

@@ -17,7 +17,9 @@ from .names import names_for
 from .request_contracts import LearningsPayload
 from . import class_stats, question_records, chapter_name
 from . import levels as card_levels
-from . import test_accounts
+from . import test_accounts, board_live
+from . import live_counters as LC
+from .live_day import refuse as live_refuse
 from tejas_core import score_attempt
 
 router = APIRouter(prefix='/api', tags=['Analysis'])
@@ -30,6 +32,7 @@ VERSION_NAME = r'^[A-Za-z0-9_-]{1,100}$'
 LABELS = {'topper': 'Topper', 'top10': 'Top 10% ka average', 'average': 'Class ka average'}
 ROW = {'_id': 0, 'user_id': 1, 'handle': 1, 'score': 1, 'submitted_at': 1, 'entry.o': 1, 'entry.secs': 1}
 ORDER = [('score', -1), ('submitted_at', 1)]
+ROW_TOP = {k.split('.')[0] for k in ROW if k != '_id'}
 
 
 async def released(id, u):
@@ -45,11 +48,12 @@ async def released(id, u):
     return a
 
 
-async def class_state(a, u, bg, version):
-    """(what the student is told about the class, class id or None)."""
+async def class_state(a, u, bg, version, latest=None, keep=None):
+    """(what the student is told about the class, class id or None). Phase 101: `latest` (already read by the caller) is not read again;
+    `keep` (a dict) receives the student's own entry, read once with the board's row fields."""
     t, least = a['_database_now'], RULES['compare']['min_finishers']
     from .corrections import resolve
-    latest = await resolve(a, 'latest')
+    latest = latest or await resolve(a, 'latest')
     if version != latest:   # Phase 46 T1: class stats and rank are on the latest key (the corrected one once a key is corrected)
         return {'state': 'latest_only' if latest != 'original' else 'original_only'}, None
     if a.get('mode') not in class_stats.MODES:
@@ -64,11 +68,19 @@ async def class_state(a, u, bg, version):
     head = await class_stats.ensure(cid, u['id'], a['set_id'], bg)
     if not head or not head.get('computed_at') or head.get('rules_version') != VERSION:
         return {'state': 'preparing', 'min_finishers': least}, cid
-    mine = await class_stats.entries.find_one({'_id': cid + ':' + u['id']}, {'_id': 0, 'updated_at': 1})
+    mine = await class_stats.entries.find_one({'_id': cid + ':' + u['id']}, {'_id': 0, 'updated_at': 1, 'counted': 1, **({k: 1 for k in ROW if k != '_id'} if keep is not None else {})})
+    if keep is not None:
+        keep['entry'] = mine
     included = bool(mine) and mine['updated_at'] <= head['computed_at']
+    live = await board_live.live_stats(cid, None) if board_live.on() else None
+    if live is not None:   # Phase 96: the live counts already hold this student once his entry is counted
+        included = bool(mine) and mine.get('counted') is not None
+        n = live['n'] + (0 if included else 1)
+    else:
+        n = head['n'] + (0 if included else 1)
     if not included and head.get('n', 0) < class_stats.SMALL_CLASS:
         return {'state': 'preparing', 'min_finishers': least}, cid
-    return {'state': 'ready', 'ranked': True, 'n': head['n'] + (0 if included else 1), 'computed_at': head['computed_at'],
+    return {'state': 'ready', 'ranked': True, 'n': n, 'computed_at': head['computed_at'],
             'min_finishers': least, 'included': included}, cid
 
 
@@ -99,10 +111,14 @@ async def load(a, u, bg, version='latest'):
     per, seen = seen_of(a)   # solution opened during the paper (fixed once it is submitted)
     floor = a.get('test_kind') == 'pyq' or a.get('exam') == 'BITSAT'   # owner, 30 Nov: no level yet = Medium on PYQ and BITSAT papers
     mark = [ANALYSIS_VERSION, VERSION, klass['state'], klass.get('computed_at', 0), tl.get('count', 0), name, klass.get('included', True)] + (['jod:' + jod] if jod else []) + (['lvl:' + lvl] if lvl else []) + (['floor:1'] if floor else []) + ([f"sol:{seen['count']}"] if seen['count'] else [])
+    if board_live.on() and klass['state'] == 'ready' and cid:
+        mark.append('bl:' + str(board_live.version(cid)))   # Phase 96: a change of the class's counts builds the analysis again
     hit = await cache.find_one({'_id': key, 'user_id': u['id'], 'mark': mark}, {'_id': 0, 'z': 1})
     if hit:
         return json.loads(zlib.decompress(hit['z'])), cid, key
     stats = await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'groups': 0}) if klass['state'] == 'ready' else None
+    if stats is not None and board_live.on():
+        stats = await board_live.live_stats(cid, stats)   # Phase 96: places from the live counts (the same as the board)
     graded = await with_grade(a, version)
     result = score_attempt(graded)
     if jod:
@@ -226,7 +242,7 @@ async def compare_with(analysis, cid, target):
     group = Group(stats['frame'], stats.get('duration') or 0).add(e['entry'])
     name = (await names_for([e['user_id']])).get(e['user_id']) or class_stats.learner(e['handle'])
     return await on_card_levels(analysis, cid, stats, 'user', e['entry'], versus(you, group.profile(you['maximum']), 'user', name, {
-        'score': e['score'], 'handle': e['handle'], 'times': times_of(stats['frame'], group.times()), **rank_at(stats, e['score'])}))
+        'score': e['score'], 'handle': e['handle'], 'times': times_of(stats['frame'], group.times()), **rank_at(await board_live.live_stats(cid, stats), e['score'])}))
 
 
 async def notes_for(a, u):
@@ -240,6 +256,7 @@ async def notes_for(a, u):
 @router.get('/attempts/{id}/analysis')
 async def read_analysis(id: str, bg: BackgroundTasks, mode: str = Query('personal', pattern='^(personal|comparative)$'),
                         compare: str = Query('topper', pattern=TARGET), score_version: str = Query('latest', pattern=VERSION_NAME), u=Depends(current)):
+    await live_refuse('analysis')   # Phase 98 G: "Analysis baad mein" (Off: nothing changes)
     a = await released(id, u)
     analysis, cid, _ = await load(a, u, bg, score_version)
     if mode == 'comparative':
@@ -250,6 +267,7 @@ async def read_analysis(id: str, bg: BackgroundTasks, mode: str = Query('persona
 @router.get('/attempts/{id}/analysis/questions')
 async def analysis_questions(id: str, bg: BackgroundTasks, filter: str = Query('all', pattern='^(all|' + '|'.join(FILTERS) + ')$'),
                              score_version: str = Query('latest', pattern=VERSION_NAME), u=Depends(current)):
+    await live_refuse('analysis')
     analysis, _, _ = await load(await released(id, u), u, bg, score_version)
     rows = [q for q in analysis['questions'] if filter == 'all' or FILTERS[filter](q)]
     return {'filter': filter, 'total': len(rows), 'time_data': analysis['time_data'], 'items': rows}
@@ -282,23 +300,48 @@ def board_row(e, names, stats, me, hidden=(), shown=()):
 @router.get('/attempts/{id}/leaderboard')
 async def leaderboard(id: str, bg: BackgroundTasks, q: str = Query('', max_length=20), u=Depends(current)):
     """This paper's leaderboard: top 50, the students around you, and a search by name or rank. Names and totals only."""
-    analysis, cid, _ = await load(await released(id, u), u, bg)
-    klass = analysis['class']
+    await live_refuse('board')   # Phase 98 G: "Board baad mein"
+    a = await released(id, u)
+    if board_live.on():   # Phase 96: no analysis build on a board read; the class state is the same one the analysis is built on
+        from .corrections import resolve
+        b = {**a, 'class_indexed': a['class_prev']} if a.get('class_prev') and await board_live.regrading(a['set_id']) else a   # G: the old board until the new key's is complete
+        v = await resolve(a, 'latest')
+        kept = {}
+        klass, cid = await class_state(b, u, bg, v, latest=v, keep=kept)
+        title = a.get('title')
+    else:
+        analysis, cid, _ = await load(a, u, bg)
+        klass, title = analysis['class'], analysis['title']
+        kept = None
     if klass['state'] != 'ready' or not cid:
         return {'state': klass['state'], 'n': 0, 'rows': [], 'around': [], 'found': [], 'release_at': klass.get('release_at')}
     E = class_stats.entries
-    stats = await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'scores': 1, 'n': 1, 'left_out': 1})
+    live = await board_live.live_stats(cid, {}) if board_live.on() else None   # Phase 96: n / scores / left_out all come from the live counts
+    stats = live if live else await class_stats.stats.find_one({'_id': cid}, {'_id': 0, 'scores': 1, 'n': 1, 'left_out': 1})
     # The owner's test accounts are left out of every other student's board (and out of the ranks shown on it); each one still sees itself.
     others = await test_accounts.others(u['id'])
     hide = {'user_id': {'$nin': others}} if others else {}
     hidden = await class_stats.still_in(stats, cid, others)
-    top = await E.find({'cohort_id': cid, **hide}, ROW).sort(ORDER).limit(50).to_list(50)
-    mine = await E.find_one({'cohort_id': cid, 'user_id': u['id']}, ROW)
+    top = await board_live.cached((cid, tuple(sorted(others)), 'top'), lambda: E.find({'cohort_id': cid, **hide}, ROW).sort(ORDER).limit(50).to_list(50))
+    if kept and 'entry' in kept:   # Phase 101: the entry class_state read (the same document), with the board's row fields only
+        mine = {k: v for k, v in kept['entry'].items() if k in ROW_TOP} if kept['entry'] else None
+    else:
+        mine = await E.find_one({'cohort_id': cid, 'user_id': u['id']}, ROW)
     around = []
     if mine:
         s, t = mine['score'], mine['submitted_at']
-        above = await E.find({'cohort_id': cid, **hide, '$or': [{'score': {'$gt': s}}, {'score': s, 'submitted_at': {'$lt': t}}]}, ROW).sort([('score', 1), ('submitted_at', -1)]).limit(5).to_list(5)
-        below = await E.find({'cohort_id': cid, **hide, '$or': [{'score': {'$lt': s}}, {'score': s, 'submitted_at': {'$gt': t}}]}, ROW).sort(ORDER).limit(5).to_list(5)
+        up = {'cohort_id': cid, **hide, '$or': [{'score': {'$gt': s}}, {'score': s, 'submitted_at': {'$lt': t}}]}
+        down = {'cohort_id': cid, **hide, '$or': [{'score': {'$lt': s}}, {'score': s, 'submitted_at': {'$gt': t}}]}
+        if board_live.on():   # Phase 101: the 5 above and the 5 below in one aggregate (each side its own indexed match, sort, limit)
+            got = await E.aggregate([{'$match': up}, {'$sort': {'score': 1, 'submitted_at': -1}}, {'$limit': 5}, {'$project': ROW}, {'$addFields': {'_side': 0}},
+                                     {'$unionWith': {'coll': E.name, 'pipeline': [{'$match': down}, {'$sort': {'score': -1, 'submitted_at': 1}}, {'$limit': 5},
+                                                                                  {'$project': ROW}, {'$addFields': {'_side': 1}}]}}]).to_list(10)
+            above, below = [], []
+            for x in got:
+                (above if x.pop('_side') == 0 else below).append(x)
+        else:
+            above = await E.find(up, ROW).sort([('score', 1), ('submitted_at', -1)]).limit(5).to_list(5)
+            below = await E.find(down, ROW).sort(ORDER).limit(5).to_list(5)
         around = above[::-1] + [mine] + below
     found, term = [], ' '.join(q.split()).lower()
     if term.isdigit() and len(term) <= 6 and int(term) >= 1:
@@ -313,7 +356,7 @@ async def leaderboard(id: str, bg: BackgroundTasks, q: str = Query('', max_lengt
     names = await names_for([e['user_id'] for e in top + around + found])
     shown = [mine['score']] if mine and u['id'] in await test_accounts.ids() and u['id'] in (stats.get('left_out') or ()) else []
     view = lambda items: [board_row(e, names, stats, u['id'], hidden, shown if e['user_id'] != u['id'] else ()) for e in items]
-    return {'state': 'ready', 'n': stats['n'] - len(hidden) + len(shown), 'title': analysis['title'], 'rows': view(top), 'around': view(around), 'found': view(found), 'query': term,
+    return {'state': 'ready', 'n': stats['n'] - len(hidden) + len(shown), 'title': title, 'rows': view(top), 'around': view(around), 'found': view(found), 'query': term,
             'you': board_row(mine, names, stats, u['id'], hidden) if mine else None, 'min_finishers': klass['min_finishers']}
 
 
@@ -328,19 +371,47 @@ async def stored(key, field, make):
     return data
 
 
+_pdf_asks = {}
+PDF_BUSY = 'PDF ban raha hai. Ek minute baad phir se try karo.'
+
+
+def pdf_wait(uid, t):
+    """Phase 95 H: at most SITE['pdf_limit'] report PDFs a minute per student, in each process (None: no limit, as before)."""
+    from .exam_site import SITE
+    limit = SITE.get('pdf_limit')
+    if not limit:
+        return 0
+    q = [x for x in _pdf_asks.get(uid, ()) if x > t - 60]
+    if len(q) >= limit:
+        _pdf_asks[uid] = q
+        return max(1, int(q[0] + 60 - t) + 1)
+    _pdf_asks[uid] = q + [t]
+    return 0
+
+
 @router.get('/attempts/{id}/analysis/report.pdf')
 async def report_pdf(id: str, bg: BackgroundTasks, score_version: str = Query('latest', pattern=VERSION_NAME), u=Depends(current)):
     from .analysis_pdf import render, file_name
+    import time as _t
+    await live_refuse('pdf')   # Phase 98 F: "PDF roko"
+    wait = pdf_wait(u['id'], _t.time())
+    if wait:
+        raise HTTPException(429, PDF_BUSY, headers={'Retry-After': str(wait)})
     a = await released(id, u)
     analysis, _, key = await load(a, u, bg, score_version)
     notes = await notes_for(a, u)
-    pdf = await stored(key, 'pdf', lambda: render(analysis, notes))
+    LC.GAUGE['pdf'] += 1
+    try:
+        pdf = await stored(key, 'pdf', lambda: render(analysis, notes))
+    finally:
+        LC.GAUGE['pdf'] -= 1
     return Response(pdf, media_type='application/pdf', headers={'Content-Disposition': f'attachment; filename="{file_name(analysis)}.pdf"', 'Cache-Control': 'private, no-store'})
 
 
 @router.get('/attempts/{id}/analysis/share.png')
 async def share_image(id: str, bg: BackgroundTasks, score_version: str = Query('latest', pattern=VERSION_NAME), u=Depends(current)):
     from .analysis_pdf import share_png, file_name
+    await live_refuse('share')   # Phase 98 F: "Share picture roko"
     analysis, _, key = await load(await released(id, u), u, bg, score_version)
     png = await stored(key, 'png', lambda: share_png(analysis))
     return Response(png, media_type='image/png', headers={'Content-Disposition': f'inline; filename="{file_name(analysis)}.png"', 'Cache-Control': 'private, no-store'})

@@ -147,7 +147,7 @@ async def identity(p):
 
 # Student session checks are reused for at most STUDENT_SESSION_SECONDS per process; JWT signature and expiry
 # are still verified on every request. Staff sessions are never cached. Logout/PIN changes clear this process at once.
-STUDENT_SESSION_SECONDS = 10
+STUDENT_SESSION_SECONDS = 20   # Phase 101: 10 → 20 s (polls come every 15 s); revocation still reaches every worker within 30 s (REQ-537)
 ACTIVE_EVERY = 600  # last_active_at is written at most once per 10 minutes per student
 _STUDENT_MAX = 20000
 _students = OrderedDict()
@@ -267,6 +267,7 @@ async def login(data: Credentials, request: Request, response: Response):
         or not await run_in_threadpool(verify, data.password, u["password_hash"])
     ):
         left = await count_wrong(db.tejas_login_limits, keys, t, STAFF_WAIT)
+        await staff_login_audit('staff_login_failed', u, email, request, 'locked' if not left else f'{left} left')
         if not left:
             raise HTTPException(429, f"{STAFF_WRONG_LIMIT} baar galat password dala gaya. {STAFF_WAIT // 60} minute baad dobara koshish kijiye.",
                                 headers={"Retry-After": str(STAFF_WAIT)})
@@ -277,7 +278,21 @@ async def login(data: Credentials, request: Request, response: Response):
     await db.tejas_login_limits.delete_one({"_id": keys[0][0]})
     result = await new_session(u, response)
     await end_previous(request)
+    await staff_login_audit('staff_login_succeeded', u, email, request, '')
     return result
+
+
+async def staff_login_audit(action, u, email, request, detail):
+    """Phase 97 F (NeetLive staff_login_audit): every staff sign-in try leaves an audit row: who (or a hash of the typed email), the
+    address hash, the outcome. Never the password or the typed email itself."""
+    from .exam_site import SITE
+    if not SITE.get('staff_login_audit'):
+        return
+    from .db import audit
+    from .phone import client_ip
+    ip = client_ip(request)
+    who = u['id'] if u else 'email:' + hashlib.sha256(email.encode()).hexdigest()[:16]
+    await audit(who, action, 'staff-login', (detail + ('; ip:' + hashlib.sha256(ip.encode()).hexdigest()[:12] if ip else '')).strip('; '))
 
 
 async def end_previous(request, reason='another_sign_in'):

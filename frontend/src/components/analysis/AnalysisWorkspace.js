@@ -1,3 +1,5 @@
+import { LiveLater } from '../LiveBanner';
+import { LIVE_WORDS } from '../../lib/liveStatus';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import { BookOpen, Users, User, WifiOff, RotateCcw, ArrowLeft, ArrowRight } from 'lucide-react';
@@ -97,6 +99,7 @@ export function AnalysisWorkspace({ id, state, onOpen, onSolutions, onRetry, ext
     if (Math.abs(dx) < 80 || Math.abs(dx) < 2.5 * Math.abs(dy)) return;
     step(dx < 0 ? 1 : -1);
   };
+  if (state.later && !an) return <div className="a2" data-testid="analysis2"><LiveLater kind="analysis" text={LIVE_WORDS.analysis} /></div>;
   if (!an) return <div className="a2" data-testid="analysis2"><ErrorBox error={error} retry={reload} />{!error && <Loading text="Analysis khul raha hai…" />}</div>;
   const at = SECTIONS.findIndex(s => s[0] === key);
   const [, label, Section, text] = SECTIONS[at];

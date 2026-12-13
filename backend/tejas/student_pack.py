@@ -12,6 +12,7 @@ import asyncio, hashlib, json, zlib
 from collections import OrderedDict
 from fastapi import APIRouter, HTTPException, Request, Response
 from .db import db, now
+from .live_counters import HITS
 
 router = APIRouter(prefix='/api', tags=['Student packs'])
 CONTRACTS = {'student_pack.serve': ('public_capability_immutable_student_pack', 'live', 'read')}
@@ -136,9 +137,9 @@ async def serve(pid: str, request: Request):
         d = await packs.find_one({'_id': pid}, {'body': 1})
         if not d:
             raise HTTPException(404, 'Not found.')
-        body = zlib.decompress(d['body']); _keep(pid, body); STATS['served_db'] += 1
+        body = zlib.decompress(d['body']); _keep(pid, body); STATS['served_db'] += 1; HITS['pack_miss'] += 1
     else:
-        STATS['served_cache'] += 1
+        STATS['served_cache'] += 1; HITS['pack_hit'] += 1
     return Response(content=body, media_type='application/json', headers=head)
 
 

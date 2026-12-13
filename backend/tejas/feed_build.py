@@ -1,5 +1,6 @@
 """Witcircle feed v1 builders: every named feed as {id: record}, built only from what students can see now (Live / released).
 Never Draft, Library, TEST-titled, TEST fixture, owner-only or restricted-audience material; never a key, solution or `correct` before release."""
+import os
 import asyncio
 import hashlib
 import json
@@ -28,7 +29,9 @@ def pic_path(sha):
 
 
 def pic_url(sha):
-    return f'/api/media/feed/v1/{sha}.png'
+    """A content-hash URL; on the CDN host when MEDIA_CDN_URL is set (Phase 99 K / REQ-569), else on the API host (unchanged)."""
+    cdn = os.environ.get('MEDIA_CDN_URL', '').strip().rstrip('/')
+    return f'{cdn}/api/media/feed/v1/{sha}.png' if cdn else f'/api/media/feed/v1/{sha}.png'
 
 
 def crop_bytes(source, ref):
@@ -251,7 +254,7 @@ async def attempts_of(ctx):
     t = time.time()
     from .test_accounts import ids as test_ids
     tests = await test_ids()
-    real = set(await db.tejas_phone_profiles.distinct('id', {'id': {'$in': list({a['user_id'] for a in rows})}}))   # students only, never a staff login
+    real = set(await db.tejas_phone_profiles.distinct('id', {'id': {'$in': list({a['user_id'] for a in rows})}, 'deleted_at': None}))   # students only, never a staff login; Phase 99 O: a deleted student's rows leave (tombstones)
     rows = [a for a in rows if not answers_sealed(a, t) and a['user_id'] in real and a['user_id'] not in tests
             # a series day's results and rank rows wait for its result release (the website holds the day's rank until then)
             and (not ctx['sets'][a['set_id']].get('series_id') or released(ctx['sets'][a['set_id']], t))]
@@ -282,6 +285,12 @@ async def b_rank(ctx):
     return out
 
 
+async def b_students(ctx):
+    """Phase 99 O (additive v1 feed): one record per pseudonym that has results. A deleted student's record leaves → its tombstone
+    {id: <pseudonym>, gone: true} is the sign to forget that pseudonym; no further record carries it."""
+    return {p: {'student': p} for p in sorted({pseudonym(a['user_id']) for a in await attempts_of(ctx)})}
+
+
 async def b_pictures(ctx):
     return {sha_url.rsplit('/', 1)[-1][:-4]: {'url': sha_url} for sha_url in sorted(ctx['pics'])}
 
@@ -289,10 +298,12 @@ async def b_pictures(ctx):
 # the named feeds, in build order (later ones read what earlier ones found)
 FEEDS = {'papers': b_papers, 'series': b_series, 'catalogue': b_catalogue, 'score650': b_score650, 'high-chance': b_high_chance,
          'chapter-wise': b_chapterwise, 'choice': b_choice, 'misfire': b_misfire, 'keys': b_keys, 'results': b_results, 'rank': b_rank,
-         'matched': b_matched, 'matched-cards': b_matched_cards, 'pictures': b_pictures}
+         'matched': b_matched, 'matched-cards': b_matched_cards, 'pictures': b_pictures, 'students': b_students}
 
 
 async def build():
+    from .feed_core import ensure
+    await ensure()   # the pseudonym salt is loaded
     from .yaad_sync import SITE_NAMES
     ctx = {'sets': {}, 'pics': set(), 'names': list(SITE_NAMES.get(EXAM, (EP.key(),)))}
     out = {}

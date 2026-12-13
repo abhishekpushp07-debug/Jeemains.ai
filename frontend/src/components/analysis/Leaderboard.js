@@ -3,6 +3,8 @@ import { Search, Users, ChevronDown, ChevronUp } from 'lucide-react';
 import { api } from '../../lib/api';
 import { DisplayName } from '../DisplayName';
 import { Block, mmss, pc } from './parts';
+import { useLiveStatus, LIVE_WORDS } from '../../lib/liveStatus';
+import { LiveLater } from '../LiveBanner';
 
 const seen = new Map();
 
@@ -11,6 +13,7 @@ export function useBoard(id, q = '', tick = 0) {
   const key = id + '|' + q;
   const [d, setD] = useState(() => seen.get(key)?.d || null);
   useEffect(() => {
+    if (!id) return undefined;
     const hit = seen.get(key);
     if (hit && Date.now() - hit.at < 60000) { setD(hit.d); return undefined; }
     let live = true;
@@ -42,7 +45,9 @@ export function Leaderboard({ id, value, onPick }) {
   const [all, setAll] = useState(false);
   const [tick, setTick] = useState(0);
   const term = q.trim();
-  const d = useBoard(id, term, tick);
+  const later = useLiveStatus().board;   // Phase 98 G: "Board baad mein"
+  const d = useBoard(later ? '' : id, term, tick);
+  if (later) return <LiveLater kind="board" text={LIVE_WORDS.board} />;
   if (!d || d.state !== 'ready') return null;
   const rows = term ? d.found : all ? d.rows : d.rows.slice(0, 10);
   const More = all ? ChevronUp : ChevronDown;

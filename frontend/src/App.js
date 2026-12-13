@@ -1,3 +1,4 @@
+import { LiveBanner } from './components/LiveBanner';
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import {
   BrowserRouter,
@@ -217,6 +218,7 @@ function Shell() {
       </a>
       <RouteHead />
       {!player && <Header />}
+      {user?.role === 'student' && <LiveBanner />}
       <main id="main" style={!player?{minHeight:'calc(100svh - 72px)'}:undefined}>
         <Suspense fallback={<div className="route-wait"><Loading /></div>}>
           <AppFirstGate>

@@ -184,6 +184,7 @@ def _num(x, lo=None, hi=None):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and (lo is None or x >= lo) and (hi is None or x <= hi)
 
 
+DEFAULTS = {'rank/predict': {'colleges': []}, 'dream': {'dreams': []}, 'rank/meta': {'categories': [], 'states': []}}
 SHAPES = {'rank/meta': lambda d: isinstance(d, dict) and d.get('exam') == EXAM and _num(d.get('max'), 720, 720),
           'rank/predict': lambda d: isinstance(d, dict) and isinstance(d.get('rank'), dict) and _num(d['rank'].get('expected'), 1)
           and isinstance(d.get('colleges'), list),
@@ -214,6 +215,8 @@ async def relay(door, service, method='GET', query=None, body=None):
         return calm()
     try:
         data = project(clean(r.json()), ALLOW[door])
+        if isinstance(data, dict):   # Phase 99 L: a missing optional list is an empty list, calmly
+            data = {**DEFAULTS.get(door, {}), **data}
         if not SHAPES[door](data):
             raise ValueError('shape')
     except (ValueError, TypeError, KeyError):
@@ -272,16 +275,19 @@ async def rank_predict(body: Predict, request: Request):
 
 @router.get('/witcircle/dream')
 async def dream(u=Depends(current)):
+    await FC.ensure()
     return await relay('dream', 'rank', query={'student': FC.pseudonym(u['id'])})
 
 
 @router.get('/witcircle/mission')
 async def mission(u=Depends(current)):
+    await FC.ensure()
     return await relay('mission', 'rank', query={'student': FC.pseudonym(u['id'])})
 
 
 @router.get('/witcircle/rapid-fire')
 async def rapid_fire(u=Depends(current)):
+    await FC.ensure()
     return await relay('rapid-fire', 'rapid_fire', query={'student': FC.pseudonym(u['id'])})
 
 

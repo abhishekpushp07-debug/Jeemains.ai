@@ -9,7 +9,8 @@ def d(r):
     return j.get("data", j) if isinstance(j, dict) else j
 
 
-def test_neet_scoring_720(student):
+def test_neet_scoring_720(runner):
+    student = runner   # a fresh TEST student: never the preview fixture students
     r = student.post(f"/api/sets/{SET}/start", json={"start_key": "tscheck-" + uuid.uuid4().hex, "device_checked": True})
     assert r.status_code == 200, r.text[:300]
     a = d(r)

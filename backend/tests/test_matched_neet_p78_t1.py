@@ -1,3 +1,6 @@
+import os  # noqa: E402
+from dotenv import load_dotenv as _load_env  # noqa: E402
+_load_env(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.env'))   # the preview owner's password comes from backend/.env, never written here
 # Phase 78 NeetLive Matched read-only checks (T1, iteration 409). Only GET + login; nothing saved.
 import os
 import re
@@ -5,7 +8,7 @@ import pytest
 import requests
 
 BASE_URL = os.environ.get('REACT_APP_BACKEND_URL').rstrip('/')
-OWNER = {"email": "preview-owner@neetlive.ai", "password": "Nl-Z39OpybLpMPfGHFyyN33jAm2"}
+OWNER = {"email": "preview-owner@neetlive.ai", "password": os.environ['ADMIN_PASSWORD']}
 STUDENT = {"phone": "9000062062", "pin": "6262"}
 UA = {"User-Agent": "Mozilla/5.0 T1-tester"}
 GUARDED = ["summary", "papers", "review", "issues", "trial"]  # no GET /settings route; settings live in /summary

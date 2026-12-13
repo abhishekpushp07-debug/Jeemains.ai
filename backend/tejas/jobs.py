@@ -54,7 +54,17 @@ async def enqueue(kind, user_id, set_id, payload):
         if existing['user_id'] != user_id and kind not in ('extract', 'regrade', 'cohort', 'class_stats'):
             raise HTTPException(404, 'Job not found.')
         return public_job(existing)
+    from . import queue_adapter
+    await queue_adapter.notify(j['id'], kind)   # Phase 100 K: a wake-up only where QUEUE_URL is set; otherwise nothing
     return public_job(j)
+
+
+def lease_for(kind):
+    """Phase 95: a site may give grade jobs a short lease (NeetLive 60 s) so a dead worker's job resumes soon; otherwise as before."""
+    if kind == 'grade':
+        from .exam_site import SITE
+        return SITE.get('grade_lease') or JOB_LEASE_SECONDS
+    return JOB_LEASE_SECONDS
 
 
 async def require_lease(j):
@@ -89,7 +99,7 @@ async def run_job(id, drain=True):
                 {'$or': [{'attempts': {'$lt': JOB_ATTEMPTS}}, {'attempts': {'$exists': False}}]},
                 {'$expr': {'$lte': [{'$ifNull': ['$next_run_at', 0]}, EPOCH_NOW]}},
             ]}, [{'$set': {'status': 'running', 'progress': 10, 'lease': lease,
-                           'lease_until': {'$add': [EPOCH_NOW, JOB_LEASE_SECONDS]},
+                           'lease_until': {'$add': [EPOCH_NOW, lease_for(kind)]},
                            'attempts': {'$add': [{'$ifNull': ['$attempts', 0]}, 1]}}}], return_document=ReturnDocument.AFTER)
         if not j:
             return
@@ -123,6 +133,13 @@ async def run_job(id, drain=True):
                     await record(a,ledger)
                 except Exception:
                     logging.getLogger(__name__).warning('Derived cohort indexing deferred; frozen grade is intact.')
+                from . import board_live
+                if board_live.on():   # Phase 96 C: the board counts this attempt now (flag off: on its first board read, as before)
+                    from .class_stats import record as class_record
+                    try:
+                        await class_record({**a, 'ledger': ledger, 'summary': ledger['summary'], 'grading_status': 'ready'})
+                    except Exception:
+                        logging.getLogger(__name__).warning('Board entry deferred to the first board read; frozen grade is intact.')
                 message = 'Your sealed answers have been graded.'
             elif kind == 'extract':
                 qf = await get(files, j['payload']['qfile'])

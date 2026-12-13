@@ -1,4 +1,6 @@
-# Witcircle handover pack (NeetLive → Witcircle team)
+# Witcircle handover pack v2 (NeetLive → Witcircle team, Phase 99, 13 Dec 2026)
+
+What is new in v2: two keys during a rotation, a sandbox, a rate limit with Retry-After, optional "changed" pings, the `students` feed (deletion tombstones), CDN picture URLs and a JavaScript example. The plain connect-day steps are in `WITCIRCLE_CONNECT_DAY.md`. Real connection is still **parked**: it waits for the owner (address, key and contract).
 
 ## 1. Feed v1: how to pull NEET (full contract: `WITCIRCLE_FEED_V1.md`)
 1. Get the shared key `WITCIRCLE_FEED_KEY` from the NeetLive owner. Never use a JeeLive key.
@@ -65,3 +67,54 @@ curl -s "$NEETLIVE$P?$Q" -H "X-Feed-Timestamp: $TS" -H "X-Feed-Nonce: $NONCE" -H
 - [ ] The Rank / Rapid Fire release rules on your side (when a day's All India rank opens).
 - [ ] Confirmation that you never call NeetLive with JeeLive keys, and never send JEE rows for `neet-ug`.
 - [ ] A TEST endpoint we can point the stand-in proof at before going live.
+
+
+## v2 additions (Phase 99)
+- **Feed v1 is frozen.** Changes are additive only: new fields, new feeds and new optional headers. Nothing is ever renamed, removed or retyped inside v1; that would need `/api/feed/v2`. Ignore fields you do not know.
+- **Two keys during a rotation.** NeetLive accepts `WITCIRCLE_FEED_KEY` and the optional `WITCIRCLE_FEED_KEY_NEXT` at the same time. The owner retires one on the card; the card shows only fingerprints and the audit row keeps only the fingerprint. NeetLive signs its own calls to you with `WITCIRCLE_FEED_KEY`. Pseudonyms do not depend on a key, so they stay the same through a rotation.
+- **Sandbox.** Sign with `WITCIRCLE_SANDBOX_KEY` and add the header `X-Feed-Sandbox: 1`. You get a frozen TEST data set with the real v1 shapes, even while the real feed is Off. The sandbox never reads NeetLive's database. Its cursor is a position in the list. It has no pictures.
+- **Rate limit.** 300 signed requests per key per minute, counted across all servers (`WITCIRCLE_FEED_RATE`). Above that you get `429 {error: slow_down, retry_after}` with a `Retry-After` header. Wait that many seconds, then continue from the same cursor; nothing is lost.
+- **"Changed" pings.** Off by default; the owner turns them On on the card. You get at most one signed `POST {your server}/inbound/v1/neet-ug/changed` per minute with body `{"version": "v1", "feeds": {"results": "<head cursor>", …}}`. The ping only says "pull now" and carries no records. Missing a ping loses nothing.
+- **`students` feed.** One record `{id: <pseudonym>, student: <pseudonym>}` per student with results. When a student deletes their account, the next delta carries `{id: <pseudonym>, gone: true}`, together with the tombstones of that student's `results` and `rank` rows. Forget the pseudonym; no later record carries it.
+- **Pictures.** URLs are content hashes. When NeetLive sets `MEDIA_CDN_URL`, the URL is absolute on the CDN host (`https://cdn…/api/media/feed/v1/<sha>.png`); otherwise it stays relative on the API host. Cache them forever either way.
+- **Inbound tolerance (your replies to NeetLive's relays).**
+  - Unknown fields are dropped.
+  - A missing optional list counts as `[]` (`colleges`, `dreams`, `categories`, `states`).
+  - A missing required part (for example `rank`) gives the student a calm "try again", never a sign-out.
+  - The breaker opens after repeated failures.
+  - Tested with 1,000 rank calls in 50.3 s with faults: 0 sign-outs, 0 unhandled 5xx.
+
+**Signing example (JavaScript, Node 18+):**
+```js
+import crypto from "node:crypto";
+// Python quote_plus: keeps A-Z a-z 0-9 _ . - ~, space → "+", everything else %XX (UTF-8). encodeURIComponent also keeps ! ' ( ) *.
+const qp = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase()).replace(/%20/g, "+");
+// Python compares code points; JS "<" compares UTF-16 units, which puts emoji / other non-BMP names before U+E000–U+FFFF.
+const byCodePoint = (a, b) => { const A = Array.from(a, (c) => c.codePointAt(0)), B = Array.from(b, (c) => c.codePointAt(0));
+  for (let i = 0; i < Math.min(A.length, B.length); i++) if (A[i] !== B[i]) return A[i] < B[i] ? -1 : 1; return A.length - B.length; };
+export function feedHeaders(key, path, params = {}, method = "GET", body = "") {
+  const ts = String(Math.floor(Date.now() / 1000)), nonce = crypto.randomBytes(12).toString("hex");
+  // the query exactly as Python urlencode(sorted(...)) writes it: code-point order, quote_plus escaping
+  const q = Object.entries(params).map(([k, v]) => [k, String(v)]).sort(([a], [b]) => byCodePoint(a, b)).map(([k, v]) => qp(k) + "=" + qp(v)).join("&");
+  let text = `${ts}\n${nonce}\n${method}\n${path}\n${q}`;
+  if (method !== "GET") text += "\n" + crypto.createHash("sha256").update(body).digest("hex");
+  return { "X-Feed-Timestamp": ts, "X-Feed-Nonce": nonce, "X-Feed-Signature": crypto.createHmac("sha256", key).update(text).digest("hex") };
+}
+// const r = await fetch(NEETLIVE + "/api/feed/v1/results?cursor=0&limit=500", { headers: feedHeaders(KEY, "/api/feed/v1/results", { cursor: 0, limit: 500 }) });
+// sandbox: { headers: { ...feedHeaders(SANDBOX_KEY, path, params), "X-Feed-Sandbox": "1" } }
+```
+
+**Signer edge cases (Phase 101 record):** the earlier JS line (`URLSearchParams` + `a < b`) matched Python only for plain names. Checked with node against Python `urlencode(sorted(...))` on `{"a~b": "x*y", "ｚ": "1", "😀": "2", "plain": "a b", "é": "ü"}`:
+- `~`: URLSearchParams writes `%7E`, Python keeps `~`.
+- `*`: URLSearchParams keeps `*`, Python writes `%2A`.
+- non-BMP (😀 vs ｚ U+FF5A): JS `<` sorts 😀 first (UTF-16 surrogates), Python sorts it last.
+
+The snippet above (`qp` + `byCodePoint`) gives the same bytes as Python for all of them. Today's feed parameters (`cursor`, `limit`, `since`) are plain ASCII, so no existing signature changes.
+
+**Checking a "changed" ping (Python):**
+```python
+import hashlib, hmac
+def ping_ok(key, headers, path, raw_body):
+    text = f"{headers['X-Feed-Timestamp']}\n{headers['X-Feed-Nonce']}\nPOST\n{path}\n\n" + hashlib.sha256(raw_body).hexdigest()
+    return hmac.compare_digest(hmac.new(key.encode(), text.encode(), hashlib.sha256).hexdigest(), headers['X-Feed-Signature'])
+```

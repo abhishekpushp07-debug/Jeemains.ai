@@ -6,7 +6,9 @@
 Off = 503 {off: true} with no data while the key is unset or the switch is Off. Bad signature = 401 with no data. A browser session is
 never enough: the feed reads only the signature, never a cookie."""
 import json
+import os
 import time
+from typing import Literal
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
@@ -16,6 +18,8 @@ from starlette.concurrency import run_in_threadpool
 from . import feed_build as FB
 from . import feed_core as FC
 from . import witcircle_relay as WR
+from . import feed_sandbox as SB
+from . import feed_ping as PING
 from .auth import owner
 from .db import audit
 from .request_contracts import Payload
@@ -28,7 +32,10 @@ _READ = ('witcircle_server_signed_released_content_pseudonymous', 'normal', 'rea
 CONTRACTS = {'feed_api.feed_index': _READ, 'feed_api.feed_page': _READ,
              'feed_api.feed_picture': ('public_immutable_released_picture_by_hash', 'normal', 'read'),
              'feed_api.owner_card': ('owner_only_witcircle_feed_card', 'normal', 'read'),
-             'feed_api.owner_switch': ('owner_only_witcircle_feed_switch', 'control', 'idempotent_set_audited')}
+             'feed_api.owner_switch': ('owner_only_witcircle_feed_switch', 'control', 'idempotent_set_audited'),
+             'feed_api.owner_keys': ('owner_only_witcircle_feed_key_retire_by_fingerprint', 'control', 'idempotent_set_audited'),
+             'feed_api.owner_pings': ('owner_only_witcircle_changed_pings_switch', 'control', 'idempotent_set_audited')}
+RATE = int(os.environ.get('WITCIRCLE_FEED_RATE', '300'))   # Phase 99 H: signed feed requests per key per minute
 _pics, _bodies = {}, {}
 
 
@@ -36,24 +43,50 @@ class Switch(Payload):
     on: bool
 
 
-MODELS = {'feed_api.owner_switch': Switch}
+class Retire(Payload):
+    retire: Literal['current', 'next']
+
+
+MODELS = {'feed_api.owner_switch': Switch, 'feed_api.owner_keys': Retire, 'feed_api.owner_pings': Switch}
 
 
 def off():
     return JSONResponse({'off': True}, status_code=503, headers={'Retry-After': '3600', **NO_STORE})
 
 
+async def limited(slot):
+    """Phase 99 H: over RATE signed requests in this minute for this key → (seconds to wait), counted across every server."""
+    t = time.time()
+    m = int(t // 60)
+    d = await FC.RATES.find_one_and_update({'_id': f'{slot}:{m}'}, {'$inc': {'n': 1}, '$setOnInsert': {'at': datetime.now(timezone.utc)}},
+                                          upsert=True, return_document=True)
+    return max(1, int(60 - t % 60) + 1) if d['n'] > RATE else 0
+
+
 async def gate(request, door, cursor=None):
-    """None when the request may read, else the refusal (logged)."""
+    """(None, slot) when the request may read, else (refusal, None) (logged). The sandbox key reads only the sandbox."""
     await FC.ensure()
-    if not FC.key() or not await FC.is_on():
-        await FC.refused('off')
-        return off()
-    why = await FC.verify(request)
-    if why:
-        await FC.refused('401:' + why)
-        return JSONResponse({'error': 'unauthorized'}, status_code=401, headers=NO_STORE)
-    return None
+    if SB.asked(request):
+        why, _ = await FC.verify(request, [('sandbox', FC.sandbox_key())] if FC.sandbox_key() else [])
+        if why:
+            await FC.refused('sandbox:' + why)
+            return (off() if not FC.sandbox_key() else JSONResponse({'error': 'unauthorized'}, status_code=401, headers=NO_STORE)), None
+        slot = 'sandbox'
+    else:
+        if not await FC.slots() or not await FC.is_on():
+            await FC.refused('off')
+            return off(), None
+        why, slot = await FC.verify(request)
+        if why:
+            await FC.refused('401:' + why)
+            return JSONResponse({'error': 'unauthorized'}, status_code=401, headers=NO_STORE), None
+    wait = await limited(slot)
+    if wait:
+        await FC.refused('429:' + slot)
+        return JSONResponse({'error': 'slow_down', 'retry_after': wait}, status_code=429, headers={'Retry-After': str(wait), **NO_STORE}), None
+    if slot != 'sandbox':
+        await FC.META.update_one({'_id': 'last_slot'}, {'$set': {'slot': slot, 'at': time.time()}}, upsert=True)
+    return None, slot
 
 
 async def refresh(force=False):
@@ -65,18 +98,23 @@ async def refresh(force=False):
     try:
         built = await FB.build()
         for feed, records in built.items():
-            await FC.store(feed, records)
+            if await FC.store(feed, records):
+                PING.dirty(feed)
         done = True
     finally:
         await FC.release(done)
+    if done:
+        await PING.maybe()   # Phase 99 J: Off by default → nothing is sent
 
 
 @router.get('/api/feed/v1')
 async def feed_index(request: Request):
     t0 = time.perf_counter()
-    no = await gate(request, 'index')
+    no, slot = await gate(request, 'index')
     if no:
         return no
+    if slot == 'sandbox':
+        return JSONResponse({**SB.index(), 'limit': LIMIT}, headers=NO_STORE)
     await FC.note('index', 'ok', None, len(FB.FEEDS), (time.perf_counter() - t0) * 1000)
     return JSONResponse({'version': VERSION, 'exam': FB.EXAM, 'feeds': list(FB.FEEDS), 'limit': LIMIT, 'pictures': '/api/media/feed/v1/{sha256}.png'}, headers=NO_STORE)
 
@@ -85,9 +123,11 @@ async def feed_index(request: Request):
 async def feed_page(request: Request, feed: str = Path(max_length=40), cursor: int = Query(0, ge=0, le=10**15),
                     limit: int = Query(LIMIT, ge=1, le=LIMIT)):
     t0 = time.perf_counter()
-    no = await gate(request, 'feed', cursor)   # refused before the name is even looked at: every door, any name, is 503 while Off
+    no, slot = await gate(request, 'feed', cursor)   # refused before the name is even looked at: every door, any name, is 503 while Off
     if no:
         return no
+    if slot == 'sandbox':
+        return SB.page(feed, cursor, limit, VERSION)
     if feed not in FB.FEEDS:
         await FC.note(feed, '404', cursor)
         return JSONResponse({'error': 'no_such_feed', 'feeds': list(FB.FEEDS)}, status_code=404, headers=NO_STORE)
@@ -109,14 +149,14 @@ async def feed_page(request: Request, feed: str = Path(max_length=40), cursor: i
         if len(_bodies) > 256:
             _bodies.clear()
         _bodies[etag] = body
-    await FC.note(feed, 'ok', cursor, len(items), (time.perf_counter() - t0) * 1000)
+    await FC.note(feed, 'ok', nxt, len(items), (time.perf_counter() - t0) * 1000)   # the cursor handed out (the owner card's lag)
     return Response(body, media_type='application/json', headers={'ETag': tag, **NO_STORE})
 
 
 @router.get('/api/media/feed/v1/{name}')
 async def feed_picture(name: str = Path(pattern=r'^[0-9a-f]{64}\.png$')):
     await FC.ensure()
-    if not FC.key() or not await FC.is_on():
+    if not await FC.slots() or not await FC.is_on():
         return off()
     sha = name[:64]
     rec = await FB.PICS.find_one({'_id': sha}, {'path': 1})
@@ -141,8 +181,51 @@ async def owner_card(u=Depends(owner)):
     refused = await FC.refusals(day)
     errors = await FC.LOG.count_documents({'at': {'$gte': since}, 'outcome': {'$nin': ['ok', '304']}}) + sum(v for k, v in refused.items() if k.startswith('401'))
     rows = await FC.LOG.find({}, {'_id': 0}).sort('at', -1).limit(20).to_list(20)
-    return {'on': await FC.is_on(), 'key_set': bool(FC.key()), 'last_pull': last and {'at': last['at'].timestamp(), 'door': last['door']},
+    t = time.time()
+    heads, cursors = {}, {}
+    for f in FB.FEEDS:
+        h = await FC.ITEMS.find_one({'feed': f}, {'seq': 1}, sort=[('seq', -1)])
+        heads[f] = h['seq'] if h else 0
+        r = await FC.LOG.find_one({'door': f, 'outcome': {'$in': ['ok', '304']}}, {'cursor': 1, 'at': 1}, sort=[('at', -1)])
+        cursors[f] = {'head': heads[f], 'last_cursor': int(r['cursor']) if r and r.get('cursor') and r['cursor'].isdigit() else None,
+                      'behind': max(0, heads[f] - int(r['cursor'])) if r and r.get('cursor') and r['cursor'].isdigit() else heads[f]}
+    lag = round(t - last['at'].timestamp()) if last else None
+    gone = await FC.retired()
+    keys = {s: {'set': bool(os.environ.get(e, '').strip()), 'fingerprint': FC.fingerprint(os.environ.get(e, '').strip()),
+                'retired': FC.fingerprint(os.environ.get(e, '').strip()) in gone} for s, e in (('current', FC.KEY_ENV), ('next', FC.NEXT_ENV))}
+    on = await FC.is_on()
+    health = 'off' if not (on and await FC.slots()) else ('waiting_for_first_pull' if not last else ('ok' if errors == 0 and lag < 3600 else 'check'))
+    used = await FC.META.find_one({'_id': 'last_slot'}, {'_id': 0}) or {}
+    return {'health': health, 'lag_seconds': lag, 'cursors': cursors, 'keys': keys, 'last_key_used': used.get('slot'),
+            'sandbox_set': bool(FC.sandbox_key()), 'pings': await PING.view(), 'rate_per_minute': RATE,
+            'on': on, 'key_set': bool(FC.key()), 'last_pull': last and {'at': last['at'].timestamp(), 'door': last['door']},
             'errors_24h': errors, 'refused_today': refused, 'relays': await WR.owner_view(), 'log': [{**r, 'at': r['at'].timestamp()} for r in rows], 'feeds': list(FB.FEEDS), 'version': VERSION}
+
+
+@router.put('/api/admin/witcircle-feed/keys')
+async def owner_keys(body: Retire, u=Depends(owner)):
+    """Phase 99 F: retire one of the two accepted keys (by its slot; only its fingerprint is kept). The last accepted key cannot go."""
+    k = os.environ.get(FC.KEY_ENV if body.retire == 'current' else FC.NEXT_ENV, '').strip()
+    live = await FC.slots()
+    if not k or all(x != k for _, x in live):
+        raise HTTPException(409, 'Yeh key set nahi hai ya pehle hi retire ho chuki hai.')
+    if len(live) < 2:
+        raise HTTPException(409, 'Yeh aakhri chalti key hai. Pehle nayi key (WITCIRCLE_FEED_KEY_NEXT) set karo, phir purani retire karo.')
+    fp = FC.fingerprint(k)
+    await FC.FLAGS.update_one({'_id': FC.RETIRED}, {'$addToSet': {'fps': fp}}, upsert=True)
+    FC.forget()
+    await audit(u['id'], 'Witcircle feed key retired', body.retire, 'fingerprint ' + fp)
+    return {'retired': body.retire, 'fingerprint': fp}
+
+
+@router.put('/api/admin/witcircle-feed/pings')
+async def owner_pings(body: Switch, u=Depends(owner)):
+    if body.on and not (WR.server() and FC.key()):
+        raise HTTPException(409, 'Pehle WITCIRCLE_SERVER_URL aur WITCIRCLE_FEED_KEY set karni hai, tabhi "changed" pings On ho sakte hain.')
+    await FC.FLAGS.update_one({'_id': PING.SWITCH}, {'$set': {'on': body.on, 'by': u['id'], 'at': time.time()}}, upsert=True)
+    PING.forget()
+    await audit(u['id'], 'Witcircle changed pings switch', PING.SWITCH, 'on' if body.on else 'off')
+    return await PING.view()
 
 
 @router.put('/api/admin/witcircle-feed')

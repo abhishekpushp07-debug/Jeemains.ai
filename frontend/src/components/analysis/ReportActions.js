@@ -3,6 +3,7 @@ import { Download, Share2, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { fetchWithSession } from '../../lib/api';
 import { token } from '../../lib/colours';
+import { useLiveStatus, LIVE_WORDS } from '../../lib/liveStatus';
 
 const save = (blob, name) => {
   const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -46,9 +47,10 @@ const Gate = () => <svg className="a2-report-gate" viewBox="0 0 160 110" aria-hi
 // The app's report card (5 Dec): crimson with a double gold edge, a PDF badge, India Gate lines and a gold download button.
 export function ReportCard({ files }) {
   const { busy, report } = files;
-  return <div className="a2-report-wrap"><span className="a2-report-tab" aria-hidden="true" /><button type="button" className="a2-report d6-face" data-testid="a2-download-report" disabled={!!busy} onClick={report} aria-label="Report download: poora analysis ek PDF mein">
+  const paused = useLiveStatus().pdf;   // Phase 98 F: "PDF roko" (Off: as before)
+  return <div className="a2-report-wrap"><span className="a2-report-tab" aria-hidden="true" /><button type="button" className="a2-report d6-face" data-testid="a2-download-report" disabled={!!busy || paused} onClick={report} aria-label="Report download: poora analysis ek PDF mein">
     <span className="a2-report-pdf" aria-hidden="true"><b>PDF</b></span>
-    <span className="a2-report-text"><strong>Report download</strong><small>Poora analysis ek PDF mein</small></span>
+    <span className="a2-report-text"><strong>Report download</strong><small data-testid={paused ? 'live-paused-pdf' : undefined}>{paused ? LIVE_WORDS.pdf : 'Poora analysis ek PDF mein'}</small></span>
     <Gate />
     <span className="a2-report-go" aria-hidden="true">{busy === 'pdf' ? <Loader2 size={20} className="spin" /> : <Download size={20} />}</span>
   </button></div>;
@@ -56,5 +58,6 @@ export function ReportCard({ files }) {
 
 export function ReportActions({ files }) {
   const { busy, share } = files;
-  return <button type="button" className="btn btn-secondary" data-testid="a2-share-scorecard" disabled={!!busy} onClick={share}>{busy === 'png' ? <Loader2 size={16} className="spin" /> : <Share2 size={16} />} Scorecard share</button>;
+  const paused = useLiveStatus().share;   // Phase 98 F: "Share picture roko"
+  return <button type="button" className="btn btn-secondary" data-testid="a2-share-scorecard" disabled={!!busy || paused} onClick={share}>{busy === 'png' ? <Loader2 size={16} className="spin" /> : <Share2 size={16} />} {paused ? <span data-testid="live-paused-share">{LIVE_WORDS.share}</span> : 'Scorecard share'}</button>;
 }

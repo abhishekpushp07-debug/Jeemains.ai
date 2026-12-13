@@ -3,7 +3,7 @@ A link is handed out only to a student whose paper is open; it carries no answer
 
 import asyncio, base64, hashlib, hmac, json, os, re, time
 from concurrent.futures import ThreadPoolExecutor
-from fastapi import APIRouter, HTTPException, Response
+from fastapi import APIRouter, HTTPException, Request, Response
 from starlette.concurrency import run_in_threadpool
 from .cache import ByteCache
 from .db import files
@@ -184,7 +184,7 @@ async def media_probe():
 
 
 @router.get("/media/pack/{pack_id}/{name}")
-async def media_pack(pack_id: str, name: str):
+async def media_pack(pack_id: str, name: str, request: Request):
     m = _NAME.fullmatch(name)
     t = time.time()
     if not _PACK.fullmatch(pack_id) or not m:
@@ -199,6 +199,11 @@ async def media_pack(pack_id: str, name: str):
         # Phase 38: a link made before a picture switch is gone: its name no longer matches the paper's pictures
         stats["rejected"] += 1
         raise HTTPException(404, "This picture was changed. Reload the paper to get fresh links.")
+    if request.headers.get("if-none-match") in (f'"{sig}"', f'W/"{sig}"'):
+        # Phase 93 REQ-486: the signed name fixes the bytes, so a revisit with its ETag needs none of them
+        stats["not_modified"] = stats.get("not_modified", 0) + 1
+        return Response(status_code=304, headers={"Cache-Control": f"public, max-age={YEAR}, s-maxage={min(DAY, int(exp - t))}, immutable",
+                                                  "ETag": f'"{sig}"', "Access-Control-Allow-Origin": "*", "Cross-Origin-Resource-Policy": "cross-origin"})
     body, complete = await part_bytes(pack_id, offset, limit, bonus)
     if body is None:
         raise HTTPException(404, "Picture not found.")

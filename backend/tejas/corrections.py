@@ -91,6 +91,14 @@ async def run_regrade(job):
     created = skipped = 0
     from .jobs import require_lease
     from starlette.concurrency import run_in_threadpool
+    from .exam_site import SITE
+    show = bool(SITE.get('regrade_progress'))   # Phase 95 J (NeetLive): job.regrade = how far the background regrade has got (job.progress stays the shared 0–100)
+    total = await attempts.count_documents({"set_id": s["id"], "status": "completed", "version": {"$lt": s["version"]}}) if show else 0
+
+    async def progress(final=False):
+        if show and (final or (created + skipped) % 25 == 0):
+            from .jobs import jobs as job_rows
+            await job_rows.update_one({"id": job["id"]}, {"$set": {"regrade": {"done": created + skipped, "total": total, "created": created, "skipped": skipped}}})
     async for record in attempts.find(
         {"set_id": s["id"], "status": "completed", "version": {"$lt": s["version"]}},
         {"_id": 0, "command_receipts": 0, "response_schema": 0, "start_receipts": 0},
@@ -131,6 +139,7 @@ async def run_regrade(job):
             for k in ["correct", "wrong", "skipped"]
         ):
             skipped += 1
+            await progress()
             continue
         graded = copy.deepcopy(a)
         graded["questions"] = qs
@@ -192,6 +201,10 @@ async def run_regrade(job):
         from .cohorts import record as cohort_record   # Phase 54 C1: Compare follows the latest key too (the cohort itself stays the paper's)
         await cohort_record({**a, "questions": qs, "key_version": s["version"], "graded_version": s["version"]}, ledger, replace=True)
         created += 1
+        await progress()
+    await progress(True)
+    from . import board_live
+    await board_live.finish_regrade(job, s['id'])   # Phase 96 G (NeetLive): the boards switch to the new key now; flag off: nothing
     return f"Correction versions created for {created} completed attempts. {skipped} incompatible content/rule snapshots were left unchanged. Original scores and reports are preserved."
 
 

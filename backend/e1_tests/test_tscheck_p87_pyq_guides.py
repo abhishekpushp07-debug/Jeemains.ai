@@ -1,4 +1,7 @@
 """Phase 87 G10: NEET PYQ public pages (TEST scope only) + NEET Guides. Restores TEST scope Off and any hold/key it changed."""
+import os  # noqa: E402
+from dotenv import load_dotenv as _load_env  # noqa: E402
+_load_env(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.env'))   # the preview owner's password comes from backend/.env, never written here
 import json, re, time, uuid
 import httpx, pytest
 
@@ -15,7 +18,7 @@ def D(r):
 @pytest.fixture(scope="module")
 def own():
     c = httpx.Client(base_url=B, timeout=30)
-    r = c.post("/api/auth/login", json={"email": "preview-owner@neetlive.ai", "password": "Nl-Z39OpybLpMPfGHFyyN33jAm2"})
+    r = c.post("/api/auth/login", json={"email": "preview-owner@neetlive.ai", "password": os.environ['ADMIN_PASSWORD']})
     assert r.status_code == 200
     c.headers["Cookie"] = "; ".join(f"{k}={v}" for k, v in r.cookies.items())
     yield c

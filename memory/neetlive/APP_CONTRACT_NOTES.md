@@ -81,3 +81,13 @@ For the app (Phase 84), in one place: exam profile NEET UG (180 = 45 × P / C / 
 - 3 s timeout, breaker 5 in 60 s → 30 s, calm 503 "Abhi jud nahi paaya…", never a sign-out. Replies are sanitised (no phone, no other student's name, no non-NEET row).
 - The proposal is in `WITCIRCLE_INBOUND_V1.md`; the handover is `WITCIRCLE_HANDOVER.md`.
 - The JeeLive app-server connector is blank on NeetLive.
+
+
+## Phase 99 (13 Dec 2026)
+The app door parity table and the optional opt-ins (X-NL-Pack, X-NL-Batch, view=summary + X-NL-Result) are in `WITCIRCLE_APP_PARITY.md`. An app that sends none of the headers gets exactly today's answers. Feed v1 is frozen and additive-only (`WITCIRCLE_FEED_V1.md`). The connect-day steps are in `WITCIRCLE_CONNECT_DAY.md`.
+
+## Phase 100 (13 Dec 2026)
+No app contract change. With `MEDIA_CDN_URL` set, `pack.cdn` and picture-part links point at the CDN host (Phase 93 contract, unchanged). The app should try them first and fall back to `pack.url` on the API host, as the web player does. New owner-only door: `GET /api/admin/infra` (NeetLive `infra_card`; students 403, JeeLive 404); the app never calls it.
+
+## Phase 101 (13 Dec 2026)
+No contract change. On NeetLive a GET read may now wait up to 1 s for a free slot before the calm `503 capacity_busy` (+ `Retry-After`) that apps already handle. The bodies of 200 answers are unchanged.

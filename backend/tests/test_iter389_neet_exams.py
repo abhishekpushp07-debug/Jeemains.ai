@@ -32,10 +32,15 @@ def owner():
 
 
 @pytest.fixture(scope='module')
-def student():
+def student(owner):
+    # Phase 95 fixture fix: a fresh disposable TEST student, never 6000000933 (starting a paper resumes the fixture's in-progress attempt)
+    import random
     s = requests.Session()
-    r = s.post(f"{BASE}/api/auth/phone", json={"phone": "6000000933", "pin": "4821"})
+    for _ in range(5):
+        r = s.post(f"{BASE}/api/auth/phone/signup", json={"phone": "60002" + str(random.randint(10000, 99999)), "pin": "4821", "confirm_pin": "4821"})
+        if r.status_code == 200: break
     assert r.status_code == 200, r.text[:300]
+    assert owner.post(f"{BASE}/api/admin/students/{d(r)['id']}/test-account").status_code == 200
     return s
 
 

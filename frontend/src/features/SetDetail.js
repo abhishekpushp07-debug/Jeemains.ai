@@ -7,6 +7,8 @@ import { rememberStartedAttempt } from '../lib/privateResources';
 import { loadPack, PACK_HEADERS } from '../lib/pack';
 import { useAuth } from '../lib/auth';
 import { PageTitle, Loading, ErrorBox } from '../components/Shared';
+import { LiveLater } from '../components/LiveBanner';
+import { LIVE_DAY } from '../lib/liveStatus';
 import { Button } from '../components/ui/button';
 import { SavePaperButton } from '../components/SavePaperButton';
 import { Card } from '../components/ui/card';
@@ -60,6 +62,7 @@ export default function SetDetail() {
   const previewBack = location.state?.previewBack || (backParam && backParam.startsWith('/super-admin') ? backParam : null);
   const [s, setS] = useState(null);
   const [error, setError] = useState('');
+  const [calm, setCalm] = useState(false);   // Phase 98 (NeetLive): a 429 on Start (paused starts, Phase 93 "Thoda ruko") is a calm note, not an error
   const [busy, setBusy] = useState(false);
   const [retry, setRetry] = useState(0);
   const key = useRef(null);
@@ -80,14 +83,14 @@ export default function SetDetail() {
     return () => controller.abort();
   }, [id, preview, userId, checking, retry]);
   async function start() {
-    setBusy(true); setError('');
+    setBusy(true); setError(''); setCalm(false);
     try {
       const a = await postWhenFree('/sets/' + id + '/start', { preview, start_key: key.current, get_ready: true }, 4, { headers: PACK_HEADERS });
       if (a.pack) loadPack(a.pack).catch(() => {});   // Phase 93: the shared pack starts loading while the player opens
       sessionStorage.removeItem('tejas-start-' + id);
       rememberStartedAttempt(userId, a);
       nav(a.status === 'completed' ? '/results/' + a.id : '/attempts/' + a.id, { state: { returnTo } });
-    } catch (e) { setError(e.message); setBusy(false); }
+    } catch (e) { setError(e.message); setCalm(LIVE_DAY && e.status === 429); setBusy(false); }
   }
   // A tap on a finished, unattempted series day starts its paper straight away (once).
   useEffect(() => {
@@ -112,7 +115,7 @@ export default function SetDetail() {
         {user
           ? <Button className="btn btn-primary full-width set-start-button" data-testid="set-preflight-start-button" disabled={busy} onClick={start}>{busy ? <Loader2 className="spin" size={18} /> : null}Start {preview ? 'private preview' : 'test'}<ArrowRight size={18} /></Button>
           : <Button asChild className="btn btn-primary full-width"><Link data-testid="preflight-login" to={'/login?next=' + encodeURIComponent('/sets/' + id)}>Sign in to start<ArrowRight size={17} /></Link></Button>}
-        <ErrorBox error={error} />
+        {calm && error ? <LiveLater kind="start" text={error} /> : <ErrorBox error={error} />}
         <small className="preflight-clock-note" data-testid="preflight-clock-notice"><Clock3 size={14} /> The clock starts only when your paper opens.</small>
         <small data-testid="preflight-profile-notice"><ShieldCheck size={14} /> Saved to this number’s practice profile.</small>
       </Card>

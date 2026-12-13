@@ -57,6 +57,11 @@ async def links_and_parts(own, stu, other):
     head, imgs, _ = unpack((await anon.get(parts[0])).content)
     check('part header total == links total, PNG pictures', head['total'] == total and imgs and all(i[:8] == b'\x89PNG\r\n\x1a\n' for i in imgs), head['total'])
     built = MEDIA.stats['built']; await anon.get(parts[0]); check('repeat request served from memory (no rebuild)', MEDIA.stats['built'] == built, MEDIA.stats)
+    r0 = await anon.get(parts[0]); tag = r0.headers.get('etag', '')
+    r = await anon.get(parts[0], headers={'If-None-Match': tag})
+    check('Phase 93 REQ-486: picture part has a strong ETag and answers 304 on a match (no body)', tag.startswith('"') and r.status_code == 304 and not r.content and r.headers.get('etag') == tag, (tag, r.status_code))
+    r = await anon.get(parts[0], headers={'If-None-Match': '"other"'})
+    check('Phase 93: a different ETag still gets the full part', r.status_code == 200 and r.content == r0.content, r.status_code)
     MEDIA._parts.data.clear(); MEDIA._parts.size = 0; built = MEDIA.stats['built']
     rs = await asyncio.gather(*(anon.get(parts[0]) for _ in range(20)))
     check('20 at once on a cold part -> built once, all 200', MEDIA.stats['built'] == built + 1 and all(x.status_code == 200 for x in rs), (MEDIA.stats, [x.status_code for x in rs]))

@@ -1,0 +1,130 @@
+# G12 gate (Phases 98–…)
+
+## Phase 98: the live-day control room (owner). CLOSED 13 Dec 2026: independently PASSED, iteration_24 12/12, 0 bugs (the extension-to-open-test fix verified; the edge rewriting /api/live/status to no-store is platform-side, Phase 101 note kept)
+NeetLive flag `live_day` (site.json true; the default in exam_site.py and JeeLive are false). Frontend `exam-site.json` › `live_day: true`.
+Code: `backend/tejas/live_day.py` (doors, switches, checklists, extend, integrity), `backend/tejas/live_counters.py` (per-minute buckets),
+hooks in admission.py (count), attempts.start (pause new starts), analysis_api (pdf / share / analysis / board), series_board (board),
+student_pack / board_live / guides (cache hits). Frontend: `features/admin/live/*` (page + runbook), `lib/liveStatus.js`, `components/LiveBanner.js`,
+the four analysis components (calm states), `live-day.css`.
+Proofs: `tests/live_day_iso98.py` 33 / 33 (in-process); `tests/live_rehearsal98.py` 7 / 7 (4 real workers, 1,000 TEST students);
+`scripts/neetlive/p98_live_walk.py` 22 screens, 0 problems; `scripts/neetlive/p98_extend_walk.py` 6 / 6 (own DB + own worker + own bundle).
+
+| Pocket | Status | Evidence |
+|---|---|---|
+| A · what the owner must see | ✅ | requirement + journeys read; numbers, queues, cache, switches, banner, checklists, extend, integrity, alerts, incidents, runbook |
+| B · live dashboard | ✅ | students in a test now (active attempts with time left), starts / saves / submits per minute from every worker; rehearsal: 900 in test = DB 900 |
+| C · errors + slow per path (5 min) | ✅ | ≥500 and >1 s per route path, summed over workers; iso98 JRN-497 (12 errors + 12 slow on one path named) |
+| D · queue depths | ✅ | grade / regrade queued + running (indexed counts), PDF renders in flight (per-worker gauge) |
+| E · cache hit rates | ✅ | pack (student pack LRU), board (live board snapshot), public (guides) hit / miss per 5 min |
+| F · kill switches | ✅ | starts / PDF / share: calm 429 words + Retry-After 300, audited; JRN-491 / 492 in iso98 and the rehearsal |
+| G · degrade modes | ✅ | analysis later / board later (paper + series board): the score still reads, the calm note shows (walk) |
+| H · student banner | ✅ | /api/live/status public max-age 5 + 5 s server cache + a 15 s poll: worst 25 s (≤ 30 s); walk shows it and its clearing |
+| I · pre-open checklist | ✅ | times vs series rules (+ extension), pictures (picture_proof), key hidden (no open copy of the questions, not open early, release ≥ close), packs warm (Phase 93 warm_set); JRN-494 healthy all pass, broken fails on picture + key with reasons |
+| J · post-close checklist | ✅ | submit vs started, still open, grading waiting + queue, release time; JRN-495 |
+| K · extend window | ✅ | one day only, +1…120 min (≤ 240 per day), never shorter (−5 → 422), close-capped open attempts get the minutes (never more than their paper time), results open later; audited with the reason |
+| L · late-start policy shown | ✅ | unchanged rule shown from the series times |
+| M · incident log | ✅ | owner notes + every switch / banner / extension, a timeline of 50 |
+| N · runbook | ✅ | Super Admin › Live day › Runbook, plain Hinglish, 7 steps (walk) |
+| O · alerts | ◐ email pending | in-app alerts (errors, slow, queue, switches on); email: no Emergent-managed email in this codebase, the switch refuses On (409) and nothing is sent; recorded pending |
+| P · daily integrity check | ✅ | read-only (attempts + results hash unchanged): no result record, score differs, answers ≠ result rows, open after time, waiting > 10 min; JRN-496 0 then exactly 1 |
+| Q · backup card | ✅ | "Platform se nahi milta" (the platform exposes no backup time to the app) |
+| R · owner-only | ✅ | student 403 / visitor 401 on all 7 doors; flag Off 404; the student browser sees no page |
+| S · dashboard ≤ 1 % CPU | ✅ | rehearsal: 22 ms CPU per fresh read, 5 polls in 47.5 s of 58.2 s worker CPU → 0.19 % (iso98: 5 ms in-process) |
+| T · TEST rehearsal | ✅ | 1,000 TEST students on 4 workers: dashboard = tool counts exactly (1000 / 2800 / 1000, 0 %); 100 paused starts got 429, 900 open attempts lost 0 answers |
+| U · owner screens 390 / 1440 | ✅ | walk: light + dark, all testids, no sideways scroll, no console errors |
+| V · Hinglish owner labels | ✅ | COPY_LEDGER Phase 98 rows |
+| W · student journey unaffected | ✅ | REQ-561 in iso98 (all Off = flag Off). p92_journey with no arguments: `JOURNEY P92 modes 3 × before/after · problems 0 · PASS`. p95_calm 6 / 0. p62 guards: all pass except the inherited test_iter135 + test_iter105 (also failing in Phase 95–97); weight_guard_iso92 caught 1 dead CSS rule in live-day.css, removed → 11 / 11. E1 90 passed (fresh students; preview fixture 6000000933 still active, 29.9 days). m75j as before (exam_pack_check 26 / 27 inherited). OpenAPI 529 → 537 (+8 live-day doors). A/B 20 interleaved rounds wtA39 → Phase 98, p50 paired: health 0 %, catalogue −20.4 %, start 0 %, save +1.6 %, submit 0 %, result −1.1 %: M_SAME (≤ +5 %) |
+| X · ops record | ✅ | memory/neetlive/LIVE_DAY_OPS.md |
+| Y · records | ✅ | this file, DECISIONS › Phase 98, CAPACITY_10M › Phase 98, REGRESSION_SET (+live_day_iso98), PRD |
+| fix 1 · extension reaches an open player | ✅ | `/api/live/status` carries a global `deadline_v` (bumped by each extension; public, max-age 5, the same for everyone, no cookie). An open player whose value changes re-reads its own `/attempts/{id}/status` and takes a LATER deadline in place; at the device's zero the existing server re-check does the same. `p98_extend_walk.py` 6 / 6: 2 min left → +15 → the timer jumps in 15.1 s without a reload; past the old deadline the test is still open and saves; a later submit grades normally; with the poll blocked the zero re-check moves it on; with no extension the timer end closes it exactly as before. Phase 94 answer_batch 30 / 30, Phase 95 grade_sweep 18 / 18 and JRN-465/466 16 / 16 still pass |
+| fix 2 · calm start notice | ✅ | a 429 on Start (paused starts, Phase 93 "Thoda ruko") is a soft amber note, same words; walk 340 / 390 / 1440 × light / dark for both: no red box, no sideways scroll |
+| fix 3 · "Sab theek" | ✅ | one owner button, asks "Sab switch band aur banner hatayein?", turns every switch Off and clears the banner, audited (`Live day all clear`) + incident row; extensions stay; iso98 + walk |
+| carry-over · p92_journey no arguments | ✅ | builds its own AFTER (/root/p2/p92_after_build, rebuilt when older than the sources) and compares with the kept baseline /root/p2/p92_baseline_build (Phase 96/97 accepted frontend); missing → stops loudly; `--save-baseline` keeps a PASSing AFTER |
+
+## Phase 99: Witcircle connection readiness. CLOSED 13 Dec 2026: independently PASSED, iteration_25 10/10, 0 bugs (the root's own signer from the handover text worked; JS sort + "1,000 in 50.3 s" wording fixed in Phase 100)
+The real connect pocket (V) stays **PARKED**: it needs the owner's address, shared key and contract. The preview has no keys, so every feed and sandbox door answers 503 `{off: true}`; the owner card shows "not set" for every key.
+Proof: `tests/witcircle_ready_iso99.py` 19 / 19 (disposable DB, TEST keys inside the test only). Phase 83 feed 42 / 42 and Phase 84 inbound (see the W row) still pass.
+
+| Pocket | Status | Evidence |
+|---|---|---|
+| A · read docs + code | ✅ | FEED_V1, INBOUND_V1, HANDOVER, FEED_INVENTORY, APP_CONTRACT_NOTES, feed_core / feed_api / feed_build / witcircle_relay |
+| B · app door parity table | ✅ | WITCIRCLE_APP_PARITY.md §1–3 (every JeeLive app door → NeetLive: same / replaced / not offered, with the proving suite) |
+| C · opt-ins documented | ✅ | WITCIRCLE_APP_PARITY.md §4: X-NL-Pack (Phase 93), X-NL-Batch (Phase 94), view=summary + X-NL-Result (Phase 95); an old client without headers gets today's answers |
+| D · feed v1 frozen | ✅ | WITCIRCLE_FEED_V1.md › Frozen: the additive-only rule + the list of Phase 99 additions |
+| E · sandbox | ✅ | `WITCIRCLE_SANDBOX_KEY` + `X-Feed-Sandbox: 1` serves assets/witcircle/sandbox_v1.json (built by the real builder from a disposable TEST DB); 0 reads of content collections while serving; the sandbox key cannot open the real feed and a real key cannot open the sandbox; no personal data, only TEST papers |
+| F · key rotation | ✅ | KEY + KEY_NEXT both accepted; the owner retires one (audited by fingerprint); the last key cannot be retired (409); pseudonyms use a stored salt, so they are unchanged through a rotation |
+| G · cursor stability (Q-55) | ✅ | 100,000 ledger rows paged 500 at a time, a "restart" (caches + connection) every 40 pages, a delta of 1,000 changed + 500 removed mid-pull: cursors only rise, copy = source, 0 mismatches |
+| H · back-pressure | ✅ | 300 requests / key / minute across servers (`WITCIRCLE_FEED_RATE`) → 429 `{slow_down}` + Retry-After, no data; the pull resumes from the same cursor without loss |
+| I · volumes (Q-56) | ✅ | 7.1 kB per result row + 0.2 kB per rank row (180-answer paper) → about 7.2 MB per 1,000 students per paper; 10M sittings ≈ 69 GB (CAPACITY_10M) |
+| J · "changed" pings | ✅ | Off by default (nothing sent); On (needs server + key) → one signed POST …/inbound/v1/neet-ug/changed per minute at most, body {version, feeds: cursors} only; proven against the stand-in transport only |
+| K · CDN pictures | ✅ | content-hash URLs; absolute on MEDIA_CDN_URL when set, else the API path (unchanged) |
+| L · inbound tolerance | ✅ | unknown fields dropped, missing optional lists = [], missing required rank = calm try-again (503), never a 401 |
+| M · inbound under load (Q-58) | ✅ | 1,000 rank calls in 50.3 s with stand-in faults (5xx, garbage, hang): 700 × 200 + 300 calm 503 (breaker), 0 × 401, 0 unhandled 5xx |
+| N · owner card | ✅ | health, puller lag, last cursor / head / behind per feed, key slots by fingerprint + last used, sandbox set, rate, pings; never a key (iso99 + preview screenshot: all "not set", health Off) |
+| O · deletion tombstone | ✅ | additive `students` feed: after the student deletes their account the next delta has {id: pseudonym, gone: true} plus their results / rank tombstones; no record carries the pseudonym after |
+| P · privacy re-scan (Q-57) | ✅ | iso99: the sandbox file, the pings and every relay request the stand-in saw: no phone, PIN, email, user id or key; iso83's feed scan still passes |
+| Q · handover v2 | ✅ | WITCIRCLE_HANDOVER.md v2 (rotation, sandbox, 429, pings, students feed, CDN, tolerance; Python + JS + shell examples) |
+| R · stand-in end to end | ✅ | iso83 stand-in 42 / 42 + iso99 (the stand-in pulls all 15 feeds, including students) |
+| S · Witcircle doors byte-compatible | ✅ | iso83 / iso84 unchanged expectations still pass; the new feed and 429 are additive v1 |
+| T · preview has no keys | ✅ | the preview card shows every key "not set" and the doors answer 503 off |
+| U · connect-day steps | ✅ | WITCIRCLE_CONNECT_DAY.md (plain steps, rotation, if something goes wrong) |
+| V · real connect | ⏸ PARKED | needs the owner's address, key and contract (G9 parked) |
+| W · nothing else changed | ✅ | p62 guards: all pass except the inherited test_iter135 + test_iter105 (also failing in Phase 95–98); iso83 42 / 42, iso84 31 / 31, iso99 19 / 19 inside the guards. E1 93 passed (fresh students). p92_journey (no arguments) problems 0, PASS. OpenAPI +3 owner / feed doors. A/B 40 interleaved rounds wtA39 → Phase 99, p50 paired: health 0 %, catalogue −23.7 %, start +4.5 %, save 0 %, submit +2.6 %, result −1.0 %: inside +5 % (start was not touched in Phase 99: +3.6 % P97, 0 % P98; watch it in Phase 101) |
+| X · contract notes + docs | ✅ | APP_CONTRACT_NOTES › Phase 99, WITCIRCLE_* above |
+| Y · records | ✅ | this section, DECISIONS, CAPACITY_10M, REGRESSION_SET (+iso99), PRD |
+
+## Phase 100: scale-infrastructure switch-over paths. CLOSED 13 Dec 2026: independently PASSED, iteration_26 12/12, 0 bugs (stand-ins only; nothing bought or connected)
+Every piece is opt-in by env **name**. With no infra env (preview and live today), the behaviour is exactly today's.
+- Stand-ins: a real `redis-server` 7.0.15 installed in this pod (apt), started per test on a random port with a TEST password and killed by the test; a real local HTTP stand-in CDN. Never a real account; no key set in preview.
+- Owner plan: INFRA_PLAN.md (env names, switch-over / roll-back runbooks, labelled cost, shopping list) and CDN_RULES.md.
+- Carry-overs from the Phase 99 check, done:
+  - The handover JS signer sorts in code-point order (`a < b ? -1 : 1`). Checked with node against Python: the same query and HMAC.
+  - The iso99 load comment now says "1,000 calls in 50.3 s (≈ 1,190 a minute; the requirement is 1,000 a minute)".
+
+| Pocket | Status | Evidence |
+|---|---|---|
+| A · read CAPACITY_10M, list each piece + switch | ✅ | INFRA_PLAN.md §1: CDN, shared cache, queue, MongoDB, object storage, workers; each with what / env / proof / switch / roll-back / cost / shopping line |
+| B · CDN config shape, cache rules, purge, runbook | ✅ | CDN_RULES.md §1–5: hashed static, `/api/packs`, `/api/media/pack`, `/api/media/feed`, `/api/live/status`, page routes no-cache, `/api/` bypass; bot / scraper limits for public pages (the Phase 97 carry-over); purge not needed (content-addressed) |
+| C · CDN stand-in on / off / fallback | ✅ | `tests/cdn_iso100.py` 7 / 7. Off: no `cdn` link, card "not set". On: 20 phones → 1 origin fetch + 19 HITs, body = the API's; probe MISS→HIT; live status 1 origin per 10. Personal answer never cached. Stand-in stopped → the same pack from the API; card fallback + Live day alert |
+| D · shared cache adapter + config | ✅ | `tejas/shared_cache.py` (Phase 93 adapter): `REDIS_URL` (redis:// / rediss://, redis-py 5.0.8) beside Upstash REST; same 150 ms / pause / doubling / single flight; `probe()` for the card |
+| E · stand-in proof (local Redis) | ✅ | `tests/infra_iso100.py` 9 / 9. A 2nd worker reads from Redis in 0.41 ms with no 2nd load; Redis killed → Mongo answer in 10.9 ms, card fallback + alert; back → connected; flag off → 404; no URL or password on the card |
+| F · index review, explain for every hot path | ✅ | `tests/index_review_iso100.py` 5 / 5 → INDEX_REVIEW_P100.md. Profiler: 200 shapes, 4,362 calls, **0 hot COLLSCAN**; no hot query reads > max(50, 5 × returned) docs. 3 owner config lists scanned (≤ 50 docs a call enforced); **no index added** (an index would reorder unsorted / tied rows; byte identity) |
+| G · read-preference plan | ✅ | INFRA_PLAN.md ADR-10 (primary for everything personal; `secondaryPreferred` ≤ 90 s staleness only for cached public data); not applied |
+| H · sharding / partitioning ADR | ✅ | ADR-11: attempts `{set_id, id hashed}`, jobs / users / sessions `id hashed`, board snapshot and content unsharded; not applied |
+| I · pool sizing measured | ✅ | `tests/pool_iso100.py` 3 / 3 → ADR-12. Pool 8 / 16 / 32 / 64 at the admission limit: 0 errors, the same latency, peak ≈ 18 connections; keep 32, recommend 16 for a big fleet |
+| J · worker / process ADR | ✅ | ADR-13: one process = one core, stateless apart from caches, coordination through Mongo claims, admission backpressure |
+| K · queue adapter (Mongo today, managed env named, stand-in proof) | ✅ | `tejas/queue_adapter.py` (`QUEUE_URL` wake-ups; Mongo stays the record); `tests/queue_iso100.py` 4 / 4. Orphan jobs: median 6.03 s → 0.42 s; stand-in killed mid-run → 40 / 40 graded, 0 failed, identical scores, card fallback + alert |
+| L · object-storage picture throughput | ✅ | `tests/storage_iso100.py` 3 / 3 (this app's Emergent storage; 2 TEST objects at fixed paths, overwritten each run). 3 KB: ≈ 21/s single, 46–66/s at 8–32 wide; 256 KB: 11–14 MB/s → warm-up + CDN required (INFRA_PLAN 1.5) |
+| M · env names per piece | ✅ | INFRA_PLAN.md §1 and the card: `MEDIA_CDN_URL`; `REDIS_URL` / `UPSTASH_REDIS_REST_URL` + `_TOKEN`; `QUEUE_URL`; `MONGO_URL`, `DB_NAME`, `TEJAS_DB_POOL_SIZE`; `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_BUCKET`, `STORAGE_ROOT` |
+| N · owner Infra card (NeetLive only, no secrets, students 403) | ✅ | `GET /api/admin/infra` (super admin, `infra_card` flag; JeeLive 404); `AdminInfra.js`. `scripts/neetlive/p100_infra_walk.py` 12 / 12: 340 / 390 / 1440 × light / dark "not set"; student 403; worker restarted on the stand-in "connected"; stand-in killed "fallback"; Live day alert; 0 console errors, no sideways scroll, no secret on screen |
+| O · fallback = today, failure shown | ✅ | Unset → no I/O (notify returns, wait = `asyncio.sleep`, cache skips Redis). Any error → 30 s pause + card fallback + Live day alert (E, K, C). COPY_LEDGER +3 new owner lines |
+| P · labelled cost | ✅ | INFRA_PLAN.md §1 per piece + §3, all [estimate] |
+| Q · plain shopping list | ✅ | INFRA_PLAN.md §3 (Hinglish / English, order to buy: CDN → Redis → MongoDB → autoscaling) |
+| R · switch-over runbooks | ✅ | INFRA_PLAN.md §1.1–1.6 "Switch-over" |
+| S · roll-back runbooks | ✅ | INFRA_PLAN.md §1.1–1.6 "Roll-back" |
+| T · proof: all fallback = today's numbers | ✅ | `tests/infra_rehearsal100.py` OFF: 4 workers, 300 + 1,000 students, 0 errors, all graded, every card "not set". A/B 40 interleaved rounds vs wtA39 (`scripts/neetlive/ab_summary.py`): health +0.0 %, catalogue −22.6 %, start +1.8 %, save +1.4 %, submit −1.1 %, result −1.1 %. Worst +1.8 % ≤ +5 % |
+| U · proof: stand-ins on = intended numbers | ✅ | Wake-ups 6.03 → 0.42 s; Redis read 0.41 ms; CDN 19/20 off the origin. Rehearsal with the stand-ins killed mid-load: 1,000 / 1,000 started + graded, 0 student-visible errors, every card fallback, Live day alert. On-vs-off p50 within pod noise (recorded, not claimed: Q-61). See the rehearsal note below |
+| V · secret scan of code, logs, audits | ✅ | `python /app/scripts/neetlive/secret_scan100.py` PASS: 2,668 files, ≈ 100k log lines, 2,969 audit rows, 0 findings. The preview owner-password literal was removed from 14 E1 / preview test files (now `os.environ['ADMIN_PASSWORD']`); `memory/test_credentials.md` is the allowed TEST credential store |
+| W · full journey + suites unaffected | ✅ | p62 guards: 116 / 118 suites pass. The 2 inherited failures (`test_iter135_hardening_isolated`, `test_iter105_live_series_isolated`) are the same 4 tests as in Phase 99 (identical md5 of the FAILED list): not Phase 100, not claimed fixed. E1 `pytest e1_tests` 128 passed; `p92_journey.py` (no arguments) 3 modes × before/after, 0 problems. OpenAPI 541 paths (+1 `/api/admin/infra`) |
+| X · CAPACITY_10M updated | ✅ | CAPACITY_10M.md › "Phase 100 switch-over paths" (+ ADR-10..13 in INFRA_PLAN §2) |
+| Y · records | ✅ | DECISIONS.md › Phase 100; APP_CONTRACT_NOTES › Phase 100 (no contract change); PRD; REGRESSION_SET +4 (infra / queue / cdn / index_review iso100); PHASE100_RESUME.md |
+
+Rehearsal note (`tests/infra_rehearsal100.py`, 4 workers, disposable DB). It has run 3 times, and the later two are clean:
+- Runs 2 and 3: 5 / 5, with 0 errors in every phase (OFF 300 + 1,000, ON 300, KILL 1,000).
+- Run 1 had a tool bug, since fixed: a submit's 202 was counted as an error. In its kill phase it also showed calm `503 capacity_busy` (per-worker admission shedding with `Retry-After`) on the schedule read at 50 in flight. That did not come back in runs 2–3, nor in the same-load OFF run. It is recorded as load shedding, not a stand-in failure.
+- On-vs-off p50 moves run to run: run 2 start +13 % / save −15 %, run 3 start +2.1 % / save +6.1 % / submit +17.3 % / board +0.6 %. This is shared-pod noise at 50 in flight; Q-61 numbers are recorded, not claimed.
+
+Commands (each holds the suite lock; disposable DBs; nothing touches preview data):
+```
+cd /app/backend
+bash /root/p2/solo.sh python -u tests/infra_iso100.py
+bash /root/p2/solo.sh python -u tests/queue_iso100.py
+bash /root/p2/solo.sh python -u tests/cdn_iso100.py
+bash /root/p2/solo.sh python -u tests/index_review_iso100.py
+bash /root/p2/solo.sh python -u tests/pool_iso100.py
+bash /root/p2/solo.sh python -u tests/storage_iso100.py
+bash /root/p2/solo.sh python -u tests/infra_rehearsal100.py
+bash /root/p2/solo.sh python -u ../scripts/neetlive/p100_infra_walk.py
+python /app/scripts/neetlive/secret_scan100.py
+bash /root/p2/p100_final.sh   # p62 guards, E1, p92_journey, A/B 8 × 5 rounds + ab_summary.py
+```

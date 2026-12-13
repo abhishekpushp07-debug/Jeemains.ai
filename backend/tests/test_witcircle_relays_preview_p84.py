@@ -1,3 +1,6 @@
+import os  # noqa: E402
+from dotenv import load_dotenv as _load_env  # noqa: E402
+_load_env(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.env'))   # the preview owner's password comes from backend/.env, never written here
 # Phase 84: Witcircle inbound relays on the PREVIEW (read-only; nothing is turned On, no env touched)
 import os
 import pytest
@@ -5,7 +8,7 @@ import requests
 
 BASE = os.environ['REACT_APP_BACKEND_URL'].rstrip('/')
 CALM = 'Abhi jud nahi paaya. Thodi der baad try karein.'
-OWNER = ('preview-owner@neetlive.ai', 'Nl-Z39OpybLpMPfGHFyyN33jAm2')
+OWNER = ('preview-owner@neetlive.ai', os.environ['ADMIN_PASSWORD'])
 STU = ('9000054055', '5455')
 
 

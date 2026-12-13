@@ -31,6 +31,10 @@ async def main():
             await timed('health', c.get('/api/health'))
             await timed('catalogue', c.get(f"/api/exam-navigation/{os.environ.get('SPEED_EXAM') or HOME}/catalogue"))
         for i in range(N):
+            if i and i % 10 == 0:   # Phase 93: a fresh TEST student every 10 starts (the per-student start limit is 10 a minute); both sides alike
+                r = await c.post('/api/auth/phone/signup', json={'phone': '94' + str(uuid.uuid4().int)[:8], 'pin': '8261', 'confirm_pin': '8261'})
+                if r.status_code == 200:
+                    c.headers['cookie'] = '; '.join(f"{h.split('=', 1)[0]}={h.split('=', 1)[1].split(';', 1)[0]}" for h in r.headers.get_list('set-cookie'))
             r = await timed('start', c.post(f"/api/sets/{SET['id']}/start", json={'start_key': str(uuid.uuid4())}))
             a = (r.json().get('data') or {}) if r.status_code < 300 else {}
             aid = a.get('id'); qs = a.get('questions') or []
@@ -48,7 +52,8 @@ async def main():
     for k, v in T.items():
         v = sorted(v)
         out[k] = {'n': len(v), 'p50_ms': round(statistics.median(v), 1) if v else None,
-                  'p95_ms': round(v[max(0, int(len(v) * 0.95) - 1)], 1) if v else None, 'max_ms': round(v[-1], 1) if v else None, 'codes': codes[k]}
+                  'p95_ms': round(v[max(0, int(len(v) * 0.95) - 1)], 1) if v else None, 'max_ms': round(v[-1], 1) if v else None, 'codes': codes[k],
+                  'mean_ms': round(statistics.mean(v), 2) if v else None, 'samples': [round(x, 2) for x in v]}
     out['questions_in_paper'] = len(SET.get('questions') or [])
     json.dump(out, open(os.environ.get('SPEED_OUT', '/root/p2/speed_api.json'), 'w'), indent=1); print(json.dumps(out))
 

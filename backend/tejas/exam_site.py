@@ -20,6 +20,20 @@ JEELIVE = {'builtin': ['jee-main', 'bitsat', 'comedk'], 'home': 'jee-main',
            'off_at_start': [],      # Phase 36: home-exam section kinds that start switched Off (hidden) until the owner turns them On (LOCAL NeetLive: chapters)
            'auto_reread': True,     # a book read by an older reader version is re-read by itself (LOCAL NeetLive: False, the owner chooses)
            'split_pack': False,
+           'batch_save': False,
+           'batch_limit': None,
+           'regrade_progress': False,   # Phase 95 I: a regrade job shows {done, total, created, skipped} as it runs (LOCAL NeetLive: True)
+           'staff_login_audit': False,   # Phase 97 F: an audit row per staff sign-in try, no password (LOCAL NeetLive: True)
+           'auth_soft_address': False,   # Phase 97: an address in its wrong-PIN wait still lets a correct PIN sign in (LOCAL NeetLive: True)
+           'signup_ip_limit': None,   # Phase 97: sign-ups per address per 15 min (None: 60 as before; LOCAL NeetLive: 600)
+           'infra_card': False,
+           'read_wait': False,   # Phase 101: GET reads wait ≤ 1 s for a read slot (LOCAL NeetLive: True)   # Phase 100: the owner's Infra card (LOCAL NeetLive: True)
+           'live_day': False,   # Phase 98: the owner's live-day control room, its switches and the student banner (LOCAL NeetLive: True)
+           'board_live': False,   # Phase 96: boards from live counts kept on each graded attempt, no analysis build per read (LOCAL NeetLive: True)
+           'pdf_limit': None,       # Phase 95 H: report PDFs a minute per student per process (LOCAL NeetLive: 5); None = no limit
+           'result_split': False,   # Phase 95 E: GET /results?view=summary + X-NL-Result: 1 gives the score first (LOCAL NeetLive: True)
+           'grade_sweep': False,    # Phase 95: each process sweeps the grade queue (LOCAL NeetLive: True); off = graded when the submit / result request dispatches, as before
+           'grade_lease': None,     # Phase 95: grade job lease seconds (LOCAL NeetLive: 60); None = TEJAS_JOB_LEASE_SECONDS (900)     # Phase 94 J: batch save requests a minute per student per process (LOCAL NeetLive: 240); None = no budget     # Phase 94: POST /api/attempts/{id}/answers/batch is served (LOCAL NeetLive: True); off = 404, the one-answer save as before
            'start_limit': None,     # Phase 93 N: start requests a minute per student per process (LOCAL NeetLive: 10); None = no limit, as before     # Phase 93: a start / read may send the questions by reference to one immutable pack (/api/packs/{id}) when the client asks (LOCAL NeetLive: True after proof)
            'service': 'jeemains.ai'}   # the name /api/health reports (LOCAL: NeetLive neetlive.ai)            # the home exam's subject profile (exam_profile.JEE when empty)           # papers carry a shift (JEE); False = one paper a year, the name leaves the shift out          # e.g. '{exam} PYQ · {year}'; empty = the PYQ keeps the title it was given
 FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'exams', 'site.json')

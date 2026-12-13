@@ -1,25 +1,25 @@
 {
  "n": 1000,
- "setup_s": 6.9,
+ "setup_s": 6.5,
  "days_cache_control": "private, no-store",
  "window_state_ms": {
-  "p50": 4.3,
-  "p95": 5.0,
+  "p50": 5.7,
+  "p95": 8.5,
   "n": 300
  },
  "rush": {
-  "seconds": 50.1,
+  "seconds": 50.0,
   "ok": 1000,
   "codes": {
    "200": 1000
   },
   "attempts_in_db": 1000,
   "start_ms": {
-   "p50": 60.3,
-   "p95": 64.2,
-   "max": 185.4
+   "p50": 64.9,
+   "p95": 73.5,
+   "max": 263.1
   }
  },
- "when": "2026-12-12 20:31",
+ "when": "2026-12-13 21:52",
  "note": "TEST copy on this preview machine (one uvicorn worker, local MongoDB, real HTTP on 127.0.0.1). A capacity note for Phase 91, not a production or 10M claim."
 }

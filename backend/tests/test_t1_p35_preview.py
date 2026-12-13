@@ -1,3 +1,6 @@
+import os  # noqa: E402
+from dotenv import load_dotenv as _load_env  # noqa: E402
+_load_env(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.env'))   # the preview owner's password comes from backend/.env, never written here
 # Phase 35 preview regression (T1): /api/health storage_root_ok, key-correction picker API guards, K4 hold switch, TEST fixture.
 import os, subprocess, time
 import pytest, requests
@@ -16,7 +19,7 @@ def _env(k):
 @pytest.fixture(scope='module')
 def owner():
     s = requests.Session()
-    r = s.post(f'{BASE_URL}/api/auth/login', json={'email': 'preview-owner@neetlive.ai', 'password': 'Nl-Z39OpybLpMPfGHFyyN33jAm2'})
+    r = s.post(f'{BASE_URL}/api/auth/login', json={'email': 'preview-owner@neetlive.ai', 'password': os.environ['ADMIN_PASSWORD']})
     if r.status_code != 200:
         pytest.skip('owner login failed')
     return s

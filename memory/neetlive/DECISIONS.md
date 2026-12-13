@@ -317,3 +317,116 @@ The home series' days live in the DB (`tejas_series_schedule`), seeded once from
   - `/api/choice/bank`'s 404 contract is unchanged (the app uses it).
 - **ChoiceCard (the second Home card):** unchanged.
 - The new line is recorded in COPY_LEDGER.csv.
+
+## Phase 93: paper delivery at scale (12 Dec 2026)
+- **One shared pack per paper revision.** The questions a student sees are one immutable body, `GET /api/packs/{sha256}`. It is public, has no cookies, uses a strong ETag with 304 and `max-age=31536000, immutable`, and is CDN-ready. An allow-list check stops any key, solution, correct flag, owner field or personal field from getting in.
+- **Additive and switched.** The start / attempt read leaves the questions out only when the site's `split_pack` is on (NeetLive site.json) AND the client sends `X-NL-Pack: 1` (the NeetLive website). In every other case the response is exactly as before: JeeLive, the app, old clients and finished attempts. Rollback is the switch.
+- **Start limit.** `start_limit: 10` start requests a minute per student, in each process, for NeetLive. The 11th gets a calm 429: "Thoda ruko, paper khul raha hai. Ek minute baad phir se Start dabao." It comes with Retry-After. JeeLive's default is None (no limit, as before).
+- **CDN optional.** `MEDIA_CDN_URL` unset gives exactly today's behaviour. When it is set, picture links and the pack's `cdn` field point at it, and the player falls back to the API by itself.
+- **Pre-open warm-up.** Every 5 min, a NeetLive-only loop builds the paper pack and pictures for papers opening in the next 30 min.
+- **Shared cache.** Each process keeps its own LRU (64 MB) with single-flight, and MongoDB `tejas_student_packs` is the shared back-up. Redis and a real CDN are Phase 100 switch-overs (owner-pending accounts).
+- **Picture 304.** `/api/media/pack/...` answers 304 on a matching ETag. This is shared-safe: it only happens when a client sends the tag.
+
+## Phase 94: answer saves at scale (13 Dec 2026)
+- **Additive and opt-in.** `POST /api/attempts/{id}/answers/batch` is served only when the site's `batch_save` is on (NeetLive site.json) AND the client sends `X-NL-Batch: 1`. The NeetLive website does this because `batch_save: true` is set in frontend exam-site.json. In every other case the one-answer save `PUT /answers/{qid}` is used, byte for byte as before: JeeLive, the Witcircle app, old clients.
+- **Device.**
+  - Changed answers wait at most 1.5 s from the first change (window ≤ 2 s). They are sent at once on a question change, page hide (keepalive), submit, and in the paper's last 5 seconds.
+  - The queue stays durable: the existing localStorage drafts (`tejas-draft-<user>-<attempt>`, written synchronously, read by Saved drafts) plus a second copy in IndexedDB (`nl-answer-queue`), written when the main thread is idle so it never holds up the tap's frame. The player reads the IndexedDB copy when localStorage has none.
+  - localStorage stays first because it survives a tab closed in the same instant, and an IndexedDB transaction may not. The CTO asked for "IndexedDB, falling back to localStorage"; both copies are kept, and either can restore the queue.
+- **Server.**
+  - The batch_id is the idempotency key. Its receipt lives in `command_receipts`, which every view already hides.
+  - Each answer's `revision` is its per-question sequence. An answer is applied only when it is NEWER than the stored one, so an old batch arriving late changes nothing. The device sends max(server revision, highest revision sent) + 1, so an edit made after a lost reply still wins.
+  - One `find_one_and_update` with the status, deadline, opening-second, save-limit and Solution guards inside its filter. There is no read first: owner, pack and question types are cached per process after the first batch.
+  - The stored answer has the same fields in the same order as the one-answer save writes, along with first_answers, visited, confidence_changed, server_seq and command_count. Grading is unchanged.
+- **Fallback.** A bonus-rule paper, an open or locked Solution, or an ended paper gets a 409. The device then uses the one-answer save, whose own rules and words decide. A paper still opening gets 409 + Retry-After 2 (wait).
+- **Back-pressure.** The batch path is in the existing admission lane `live` (503 + Retry-After under overload). There is a per-student budget of 240 batches a minute per process (`batch_limit`; 429 + Retry-After, with calm words). The device backs off with Retry-After + jitter and never drops an answer.
+- **Write concern (ADR, pocket L).** Unchanged: `w: majority, j: true` (tejas/db.py). Saves are made cheaper by doing fewer operations (no read, merged changes), not by weaker durability. A save is acknowledged only once it is on the majority and in the journal. The replica-set chaos run proves this through two step-downs.
+- **Indexes (M).** The batch update finds its attempt by the unique `id_1` index (checked by explain). No new index is needed.
+- **Owner audit (W).** `POST /api/owner/answer-audit/{attempt_id}` (owner only, read only) takes a device's answer log and lists every question where the device and server differ.
+
+## Phase 95: submit, grading and results (built 14 Dec 2026, waiting for the independent check)
+- **Save +19 % (from Phase 94) closed:** same build, batch_save OFF vs ON, 10 × 5 interleaved → no regression (pod's two-peak timing; G11_GATE Phase 95 A).
+- **Grading workers:** NeetLive's processes sweep the MongoDB grade queue (`grade_sweep`).
+  - A fresh job is left to the submit / result request that dispatched it (5 s settle).
+  - Older queued jobs, and jobs whose 60 s lease ran out (a dead worker), are taken in lane-width batches through the existing atomic claim.
+  - There is no new infrastructure; the managed queue is Phase 100. Grading code is unchanged, and the ledger is frozen once, so a resumed job gives the identical score.
+- **Summary first (server):** `view=summary` + `X-NL-Result: 1` returns 2.6 kB. Without both the switch and the header, the response is the same as before. The client screen is not switched yet.
+- **Limits and words:**
+  - PDF: 5 / min / student (`pdf_limit`), with calm Hinglish words.
+  - Regrade: shows owner progress (`regrade_progress`).
+  - While grading: "Result taiyar ho raha hai…" (`result_calm`).
+  - All three are recorded in COPY_LEDGER.
+- **Unchanged:** the corrected-default / original rule, series release, server auto-submit, leaderboard (Phase 96), My Tests paging (already paged).
+- 14 Dec: the NeetLive result screen reads `?view=summary` (X-NL-Result: 1) first, also for its grading polls, paints a SCORE card (score + subjects), then reads the full result once. The full result still drives the whole screen, so no screen field can go missing; JeeLive and old clients read the full result as before.
+- An open (unsubmitted) attempt gets the same 403 for the summary view as for the full result.
+- 13 Dec (iteration_20 fixes): the summary view returns the asked version's ledger summary (as the full result), so "original" stays the original after a key change. The regrade progress lives in job.regrade; job.progress stays the shared 0–100 number. The owner's Key sudhaaro page shows "Dobara jaanch chal rahi hai: done / total attempts." while it runs (NeetLive regrade_progress).
+- Preview checks that start papers never sit as the fixture students (starting resumes their in-progress paper); E1 uses a fresh TEST runner.
+
+## Phase 96: leaderboard and rank at scale (13 Dec 2026)
+- **ADR-B · live counts, not a stored copy of the board.**
+  - The board rows were already one Mongo entry per student per class (`tejas_class_entries`). The places came from `tejas_class_stats.scores`, a full rebuild every 5 s (small class) or 10 min (big class), and each board read built the whole analysis (≈ 97 ms CPU).
+  - With NeetLive `board_live`, each class keeps `tejas_board_counts` (class, score → count) and `tejas_board_meta` (v, ready).
+  - The entry's `counted` field and the count move in one atomic step per entry, so a retry or a race never counts twice.
+  - Place = 1 + the number of better scores; ties share a place.
+  - Test accounts are taken out at read, and the viewer is put back if he is one. Staff are never entries. Same G5 rules.
+- **Board reads** no longer build the analysis; they use the same class state the analysis is built on. The analysis, Compare and the result's place read the same live counts, so all agree; the analysis rebuilds when the counts change.
+- **Per process:** the counts of a class are kept while its version is unchanged (1 cheap meta read per request, TTL 2 s), and the top 50 rows likewise. There is no shared cache adapter to use for boards, so cache down → MongoDB, same values.
+- **Grading** now writes the student's class entry at once (flag on). Before, it was written on the first board read.
+- **Key correction (G):**
+  - During the regrade, moved attempts keep their old row (`class_prev`), so every board shows the old class whole.
+  - At the end, the job is marked `board_switched` (every process switches within 1 s); 1.2 s later the old rows leave.
+  - A student who first submits during the regrade sees the new, partial class.
+- **Owner checker** `GET /api/admin/boards/{set_id}/check`: owner only, read-only. It compares each class's counts with a fresh count of its entries.
+- **REQ-524 reading:** the live board is byte-identical to the old board whenever the class statistics are fresh. Between the old rebuilds it is the fresher one: the old board's places lagged up to 10 min on big classes, which JRN-470 does not allow.
+- **Unchanged:** the Witcircle `rank` feed, series-rank and the series board (their own rules).
+- **Flag off (JeeLive):** nothing is counted, and boards read exactly as before.
+- **question-tags 422:** the tags door's path rule allows only `[A-Za-z0-9_-]{3,80}` ids. TEST fixture ids with a space got 422 before `soft` was read. The client now does not ask for an id the door cannot answer (null, as the 422 gave); the server contract is unchanged.
+
+## Phase 97: sign-in, session and public routes (13 Dec 2026)
+- The session check stays as built: JWT signature + expiry first (HS256 pinned), then the per-process 10 s student session cache. Revocation (owner block, account delete) is seen on every worker within 10 s (measured 10.2 s on 4 workers; target ≤ 30 s). There is no separate revocation list: the 10 s cache already bounds it below 30 s.
+- NeetLive `auth_soft_address`: the number's wrong-PIN wait stays strict, the address's is soft (a correct PIN signs in; a wrong one gets the same 429 words). Residual risk R1 is in SECURITY_REVIEW_P97.md (edge rule in Phase 98 / 100).
+- NeetLive `signup_ip_limit` 600 per address per 15 min (was 60). PIN change / reset stay at 60.
+- NeetLive `staff_login_audit`: one audit row per staff sign-in try, with hashes only and never the password.
+- `/health` is an alias of `/api/health` (no DB work). Public max-age answers are unchanged and proven non-personal.
+- Carry-over: the TEST fixture 6000000933's in-progress paper gets a 30-day window from `seed_preview_g5.py`, which pushes it out again on every run. This is refused unless the owner marked the student a test account, and only that one active attempt is touched.
+
+## Phase 98: the live-day control room (13 Dec 2026)
+- NeetLive `live_day` flag. Counters are per-process per-minute buckets, added to MongoDB with `$inc` at most every 10 s per worker (lazily on a request, plus a 10 s loop where the app lifespan runs). There is no new infrastructure. The dashboard sums the buckets and polls every ≥ 10 s.
+- Switches: one document, a 5 s cache per worker, and calm 429 words with Retry-After 300. 429 (not 503) is used so the existing start retry (503 only) shows the words at once, and the error counters do not count a pause.
+- "Naye start roko" sits after every "return the open attempt" branch of start, so resumes, saves and submits never read it.
+- Students learn the banner and switches from one public, non-personal `GET /api/live/status` (max-age 5). They poll every 15 s while visible, and only on NeetLive. All other student answers are unchanged with every switch Off (iso98 REQ-561).
+- The extension moves that day's last start and close; it never shortens and is capped at 240 minutes per day. Open attempts that the close was cutting get the same minutes, capped at their own paper time.
+- The integrity check is a day-scoped, read-only aggregation (answers vs frozen result rows, compared with `$setEquals`).
+- Email alerts are pending (no Emergent-managed email here); alerts show in the app.
+
+## Phase 99: Witcircle connection readiness (13 Dec 2026)
+- Pseudonyms now use a random salt stored once in `tejas_feed_meta` (`pseudonym_salt`) instead of the feed key, so a key rotation never changes a student's pseudonym. There was no real consumer yet (the connection is parked), so changing it now costs nothing.
+- Two accepted keys (`WITCIRCLE_FEED_KEY`, optional `WITCIRCLE_FEED_KEY_NEXT`). Retirement is stored as fingerprints in `tejas_site_flags`. The last accepted key cannot be retired. NeetLive signs outbound calls with the current key.
+- The sandbox is a frozen JSON asset made by the real builder from a disposable TEST DB. The sandbox code path never reads the database.
+- Rate limit: per key per minute, counted in Mongo across workers (TTL 1 h), 300 by default.
+- The ledger `store()` uses ordered bulk writes (100k rows) and keeps the same seq order.
+- Deleted students leave the feed. The additive `students` feed gives the pseudonym tombstone.
+- Changed pings: one signed POST per minute at most, Off by default. A ping carries cursors only.
+
+## Phase 100 (13 Dec 2026): scale-infrastructure switch-over paths
+- No infra env = today, byte for byte. Each piece is opt-in by env name, read at worker start. Any runtime error → fallback (today's path) + Infra card "fallback" + a Live day alert.
+- Redis stand-in: a real `redis-server` 7.0.15 installed in this pod (apt), started per test on a random port with a TEST password, killed by the test. Not a protocol fake.
+- `REDIS_URL` is added to the Phase 93 shared-cache adapter (same commands, 150 ms, pause and doubling). Upstash REST wins if both are set.
+- Queue: MongoDB stays the queue of record. `QUEUE_URL` only carries wake-ups (job ids) for grade / regrade / report; the grade sweeper waits on them instead of sleeping. A lost or doubled wake-up is harmless (atomic claim + sweep).
+- Index review by MongoDB's own profiler over the whole hot path. No index added: 0 hot COLLSCAN. The 3 scanned owner config lists keep no index because an index changes the order of unsorted or tied rows (byte identity). Cap 50 docs a call, enforced by the suite.
+- Pool: keep `TEJAS_DB_POOL_SIZE` 32. Recommend 16 for a big fleet (measured peak ≈ 18 at the admission limit).
+- Read preference and sharding are plans only (ADR-10 / ADR-11). Nothing applied on one mongod.
+- The Infra card probes on view (one Redis / queue PING, a CDN probe at most every 30 s, 1 s timeout), so a dead piece shows at once. Students never trigger a probe.
+- Secret scan: preview owner password literals removed from 14 E1 / preview test files (now `os.environ['ADMIN_PASSWORD']` from backend/.env). `memory/test_credentials.md` stays the platform's required test credential store.
+
+## Phase 101 (13 Dec 2026): measured load rehearsal + bottleneck fixes
+- One load tool (`scripts/neetlive/load101.py`): spawn generator processes, real uvicorn workers, a disposable DB, a memory guard at 88 % of the pod's cgroup limit (a 5,000 try restarted the pod).
+- The board is measured only when it is ready (after the window closes). During the live window it is sealed, which is what the earlier sealed-path numbers showed.
+- Board fixes keep every answer the same:
+  - `class_state(latest=, keep=)` reuses reads;
+  - above + below come from one `$unionWith` aggregate (board_live on);
+  - the counts snapshot is held 2 s per process, and this process forgets it on its own count change.
+  - Places and ties are unchanged (iso96 / iso54).
+- `auth.STUDENT_SESSION_SECONDS` 10 → 20. REQ-537 (rejected within 30 s on every worker) still holds.
+- `read_wait` (NeetLive): GET reads wait ≤ 1 s for a read slot instead of an instant 503. JeeLive is unchanged (flag default False).
+- Not done: caching per-student board reads (ledger, attempt, names), a 30 s attempt-status poll, and Redis-backed status. Recorded in the gap list.

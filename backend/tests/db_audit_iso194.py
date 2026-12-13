@@ -90,7 +90,10 @@ async def gate_tests():
         print('race outcome', 'kept-slot' if got else 'cancelled')
         check('C1 gate: handed-over-then-cancelled waiter returns its slot', lane['in_flight'] == lane['limit'] - 1 and not g.waiting['auth'], lane['in_flight'])
 
-        # read/asset lanes reject immediately (no wait)
+        # read/asset lanes reject immediately (no wait): the base mechanics, i.e. JeeLive / `read_wait` Off
+        from tejas.exam_site import SITE
+        was = SITE.get('read_wait')
+        SITE['read_wait'] = False
         g = gate_with(0.5)
         rs = await asyncio.gather(*(hit(g, '/api/catalog', 'GET') for _ in range(20)))
         rb = [r for r in rs if r['status'] == 503]
@@ -99,6 +102,14 @@ async def gate_tests():
         rb = [r for r in rs if r['status'] == 503]
         check('C1 gate: asset lane 8 ok + 2 immediate 503', len(rb) == 2 and all(r['t'] < 0.1 for r in rb), [(r['status'], round(r['t'], 2)) for r in rs])
         check('C1 gate: read/asset waited 0, in_flight 0', g.lanes['read']['waited'] == 0 and g.lanes['asset']['waited'] == 0 and g.lanes['read']['in_flight'] == 0 and g.lanes['asset']['in_flight'] == 0, (g.lanes['read'], g.lanes['asset']))
+        # Phase 101 (NeetLive `read_wait` On): the same burst of 20 reads waits ≤ 1 s in line instead of 4 instant 503s
+        SITE['read_wait'] = True
+        g = gate_with(0.5)
+        rs = await asyncio.gather(*(hit(g, '/api/catalog', 'GET') for _ in range(20)))
+        check('C1 gate (read_wait on): 20 reads all 200, 4 waited in line, none rejected, in_flight 0',
+              all(r['status'] == 200 for r in rs) and g.lanes['read']['waited'] == 4 and g.lanes['read']['rejected'] == 0 and g.lanes['read']['in_flight'] == 0,
+              ([r['status'] for r in rs], g.lanes['read']))
+        SITE['read_wait'] = was
 
         # queue cap = limit*64 -> excess rejected immediately
         W['auth'] = 0.4

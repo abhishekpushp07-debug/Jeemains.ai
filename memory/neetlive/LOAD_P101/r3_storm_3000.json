@@ -1,0 +1,256 @@
+{
+ "name": "r3_storm_3000",
+ "shape": "storm",
+ "students": 3000,
+ "workers": 4,
+ "generators": 2,
+ "window_s": 180,
+ "compression": 60.0,
+ "chaos": [],
+ "infra": "none",
+ "pod": {
+  "cores": 4.0,
+  "mem_gb": 8.0,
+  "host_cores": 16,
+  "host_mem_gb": 62.7
+ },
+ "db": "tejas_isolated_book170_l101fa37e4",
+ "timeline": [
+  [
+   182.2,
+   "window closed: boards open"
+  ]
+ ],
+ "signup_s": 15.5,
+ "t0": 1797191412.294393,
+ "pod_mem_peak_gb": 6.47,
+ "crawler": {
+  "requests": 3512,
+  "codes": {
+   "200": 3501,
+   "503": 11
+  },
+  "p50": 6.4,
+  "p95": 112.9
+ },
+ "puller": {
+  "rounds": 47,
+  "calls": 756,
+  "errors": {
+   "RuntimeError('catalogue: 503 {\"data\":null,\"error\":{\"code\":\"capacity_busy\",\"messa": 1
+  },
+  "mismatches": 0,
+  "items": 4
+ },
+ "wall_s": 267.5,
+ "paths": {
+  "live_status": {
+   "n": 6999,
+   "p50": 10150.2,
+   "p95": 55337.7,
+   "p99": 82672.5,
+   "max": 122811.8
+  },
+  "pack": {
+   "n": 3001,
+   "p50": 7626.7,
+   "p95": 59228.1,
+   "p99": 94541.9,
+   "max": 132061.6
+  },
+  "paper_open": {
+   "n": 3313,
+   "p50": 9834.2,
+   "p95": 61162.3,
+   "p99": 96602.8,
+   "max": 150222.9
+  },
+  "preflight": {
+   "n": 3002,
+   "p50": 4730.8,
+   "p95": 29777.3,
+   "p99": 61309.7,
+   "max": 144758.7
+  },
+  "result": {
+   "n": 3891,
+   "p50": 13172.5,
+   "p95": 55130.9,
+   "p99": 72590.9,
+   "max": 91625.7
+  },
+  "save": {
+   "n": 5205,
+   "p50": 15129.3,
+   "p95": 69696.3,
+   "p99": 95119.9,
+   "max": 151767.5
+  },
+  "signup": {
+   "n": 3000,
+   "p50": 398.8,
+   "p95": 593.4,
+   "p99": 602.4,
+   "max": 681.5
+  },
+  "start": {
+   "n": 3000,
+   "p50": 6044.1,
+   "p95": 41662.8,
+   "p99": 85176.1,
+   "max": 152231.8
+  },
+  "status": {
+   "n": 6392,
+   "p50": 9347.8,
+   "p95": 52208.5,
+   "p99": 80822.4,
+   "max": 138185.1
+  },
+  "submit": {
+   "n": 3000,
+   "p50": 19743.9,
+   "p95": 70522.1,
+   "p99": 80610.1,
+   "max": 93108.1
+  }
+ },
+ "codes": {
+  "live_status 200": 6994,
+  "live_status 503": 5,
+  "pack 200": 3000,
+  "pack 503": 1,
+  "paper_open 200": 3309,
+  "paper_open 503": 4,
+  "preflight 200": 3000,
+  "preflight 503": 2,
+  "result 200": 3000,
+  "result 202": 238,
+  "result 503": 653,
+  "save 200": 5205,
+  "signup 200": 3000,
+  "start 200": 3000,
+  "status 200": 6392,
+  "submit 202": 3000
+ },
+ "events": {
+  "batches re-sent": 255,
+  "calm 503 live_status": 5,
+  "calm 503 pack retried": 1,
+  "calm 503 paper_open retried": 4,
+  "calm 503 preflight retried": 2,
+  "calm 503 result": 653,
+  "reloads": 309,
+  "save batches": 4950,
+  "started": 3000,
+  "submitted": 3000
+ },
+ "generator_cpu_share": [
+  0.78,
+  0.785
+ ],
+ "devices": {
+  "total": 3000,
+  "slow_4g": 750,
+  "reload": 309,
+  "offline_blip": 305,
+  "failed": {}
+ },
+ "answers": {
+  "answers_sent": 486036,
+  "answers_lost": 0,
+  "attempts_scored": 3000,
+  "score_differences": 0,
+  "score_differences_seen_on_phone": 0
+ },
+ "db_ops": {
+  "queries": 112675,
+  "getmore": 0,
+  "insert": 13748,
+  "update": 26115,
+  "remove": 0,
+  "commands": 32707,
+  "read_ms": 32378,
+  "write_ms": 83889,
+  "per_student": 61.7
+ },
+ "db_ops_per_student_by_collection": {
+  "tejas_attempts": 15.82,
+  "tejas_jobs": 9.83,
+  "tejas_phone_profiles": 8.15,
+  "tejas_sessions": 7.15,
+  "tejas_ledgers": 4.08,
+  "tejas_class_entries": 2.72,
+  "tejas_sets": 2.09,
+  "tejas_audits": 2.0,
+  "tejas_preflight": 1.0,
+  "tejas_reviews": 1.0,
+  "tejas_score_versions": 1.0,
+  "tejas_feed_meta": 0.73,
+  "tejas_attempt_timeline": 0.68,
+  "tejas_board_counts": 0.68,
+  "tejas_board_meta": 0.68,
+  "tejas_class_stats": 0.68,
+  "tejas_users": 0.68,
+  "tejas_catalog_sections": 0.53,
+  "tejas_catalog_exams": 0.48,
+  "tejas_series": 0.4,
+  "tejas_feed_log": 0.25,
+  "tejas_feed_nonces": 0.25,
+  "tejas_feed_rate": 0.25,
+  "tejas_site_flags": 0.22,
+  "tejas_series_schedule": 0.09,
+  "tejas_live_day": 0.08,
+  "tejas_operations": 0.07,
+  "tejas_feed_items": 0.05,
+  "tejas_live_minutes": 0.04,
+  "tejas_guides": 0.02,
+  "tejas_hc_settings": 0.01,
+  "tejas_choice_papers": 0.0,
+  "tejas_choice_settings": 0.0,
+  "tejas_hc_items": 0.0,
+  "tejas_matched_mocks": 0.0,
+  "tejas_matched_shifts": 0.0,
+  "tejas_matched_students": 0.0,
+  "tejas_yaad_cards": 0.0,
+  "tejas_packs": 0.0,
+  "tejas_profiles": 0.0,
+  "tejas_student_packs": 0.0
+ },
+ "cpu": {
+  "worker_cpu_s": 405.1,
+  "ms_per_student": 135.0,
+  "worker_util": 0.379,
+  "rss_peak_mb": [
+   250,
+   244,
+   248,
+   245
+  ]
+ },
+ "live_day_vs_tool": {
+  "dashboard": {
+   "starts": 3000,
+   "saves": 5205,
+   "submits": 3000
+  },
+  "tool": {
+   "starts": 3000,
+   "saves": 5205,
+   "submits": 3000
+  },
+  "off_pct": {
+   "starts": 0.0,
+   "saves": 0.0,
+   "submits": 0.0
+  },
+  "minutes_covered": 5
+ },
+ "verdict": {
+  "answers_lost_0": true,
+  "score_differences_0": true,
+  "student_visible_errors": 0,
+  "calm_states": 665
+ },
+ "db_dropped": true
+}

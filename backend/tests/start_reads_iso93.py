@@ -49,6 +49,10 @@ async def main():
     await db.command('profile', 0)
     for r in rows:
         print('WARM START reads', r[0], 'writes', r[1], 'bytes', r[2], '| reads', r[3], '| writes', r[4])
-    print('MEDIAN reads', sorted(r[0] for r in rows)[2], 'writes', sorted(r[1] for r in rows)[2])
+    med = sorted(r[0] for r in rows)[2]
+    print('MEDIAN reads', med, 'writes', sorted(r[1] for r in rows)[2])
+    ok = med <= 2   # REQ-R: ≤ 2 DB reads per warm start
+    print(('PASS' if ok else 'FAIL'), 'R: median warm start reads ≤ 2')
+    print(f'TOTAL 1 PASS {int(ok)} FAIL {int(not ok)}')
 
 asyncio.run(main())

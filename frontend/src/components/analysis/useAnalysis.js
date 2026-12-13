@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../lib/api';
 import { flushLeftover } from '../../lib/timeCapture';
+import { useLiveStatus } from '../../lib/liveStatus';
 
 // One request opens the whole analysis. The last one opened stays readable without internet.
 export function useAnalysis(id, userId, scoreVersion, enabled, compare, vs) {
   const [state, setState] = useState({ data: null, error: '', loading: false, offline: false });
   const [tick, setTick] = useState(0);
+  const later = useLiveStatus().analysis;   // Phase 98 G: "Analysis baad mein" (Off: as before)
   useEffect(() => {
-    if (!enabled) return undefined;
+    if (!enabled || later) return undefined;
     let stop = false, timer, tries = 0;
     const key = `tejas-analysis-last-${userId}`;
     const load = async () => {
@@ -29,6 +31,6 @@ export function useAnalysis(id, userId, scoreVersion, enabled, compare, vs) {
     };
     load();
     return () => { stop = true; clearTimeout(timer); };
-  }, [id, userId, scoreVersion, enabled, compare, vs, tick]);
-  return { ...state, reload: () => setTick(v => v + 1) };
+  }, [id, userId, scoreVersion, enabled, compare, vs, tick, later]);
+  return { ...state, ...(later ? { later: true } : {}), reload: () => setTick(v => v + 1) };
 }

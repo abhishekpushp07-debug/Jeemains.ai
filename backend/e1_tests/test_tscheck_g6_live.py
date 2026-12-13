@@ -1,8 +1,11 @@
+import os  # noqa: E402
+from dotenv import load_dotenv as _load_env  # noqa: E402
+_load_env(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.env'))   # the preview owner's password comes from backend/.env, never written here
 import httpx, uuid
 from conftest import B, get_results
 def _day1():
     """Day 1 of the rolling G6 TEST series (a fresh paper each new IST day, made by scripts/neetlive/seed_preview_g6.py)."""
-    o=httpx.Client(base_url=B,timeout=20); r=o.post("/api/auth/login",json={"email":"preview-owner@neetlive.ai","password":"Nl-Z39OpybLpMPfGHFyyN33jAm2"})
+    o=httpx.Client(base_url=B,timeout=20); r=o.post("/api/auth/login",json={"email":"preview-owner@neetlive.ai","password":os.environ['ADMIN_PASSWORD']})
     o.headers["Cookie"]="; ".join(f"{k}={v}" for k,v in r.cookies.items())
     s=o.get("/api/admin/master/series/TEST-neet-g6-series").json()["data"]["slots"][0]
     assert s["set_id"] and s["opened"], ("re-run seed_preview_g6.py", s)

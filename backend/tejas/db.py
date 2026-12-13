@@ -145,6 +145,10 @@ async def indexes():
     await db.tejas_class_entries.create_index('attempt_id')
     await db.tejas_class_entries.create_index('user_id')
     await db.tejas_class_entries.create_index([('cohort_id', 1), ('score', -1), ('submitted_at', 1)])
+    from .exam_site import SITE
+    if SITE.get('board_live'):   # Phase 96 (NeetLive): the live board's counts
+        from .board_live import indexes as board_indexes
+        await board_indexes()
     await db.tejas_learnings.create_index([('user_id', 1), ('submitted_at', -1)])
     await db.tejas_phone_profiles.create_index('display_key', sparse=True)
     await db.tejas_phone_profiles.create_index('purge_after', sparse=True, name='account_purge_due')
