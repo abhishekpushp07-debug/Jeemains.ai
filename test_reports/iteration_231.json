@@ -1,0 +1,39 @@
+{
+  "summary": "Frontend-only, read-only retest of the iteration-230 CardPicture fixes. Script: backend/tests/t1_iter231_ui_fit.py, a copy of iter230 with these changes: the floors are checked on the IMAGE height, not the panel; a letter-circle overlap check; options-one-per-row detection; the duel dock (duel-skip) counted as the bar; and a read of the CardPicture hook state (panelH, paperH). 15 UI runs, about 190 cards, about 130 picture cards. Runs at 340x720: solo and duel on Biological Classification, p-Block, Body Fluids and Anatomy of Flowering Plants. Regression runs at 390x844: NEET Biological Classification + Body Fluids, and JEE Magnetism. (1) Lettered figures at 340x720 solo PASS on size: the picture is always at least 124 px (124 at fit 115, otherwise 148-172 px). Slim cards have a one-line credit. Option D is 6-43 px above the Skip/Next bar (6 px at fit 115, 8, 14, 20, 33, 43). Letters still overlap on several figures at every size, from 124 to 172 px and also at 298 px wide on a 390-wide screen. On 'Which letter marks the vacuole?' (Leaf tissue structure flat), circle B is hidden under D, and B is one of the answer options. On the heart figure, F covers another letter. On the sickle-cell figure, C/E/G crowd together. The figure's letter positions are packed closer than the 9 px minimum letter radius allows. (2) Photo-identification cards PASS: about 45 cards, never a chip or link. The image is at least 112 px (112-115 at fit 115, 157-172 otherwise; wide photos limited by width are 117-147 px high at full width). All four options were above the bar on every photo card, including the duel card with options one per row (112 px, D 33 px above). (3) Duel PASS: the 104 px cap is gone. Pictures are 124-172 px (typically 157/163) and option D is 24-33 px above the duel dock. (4) Same room -> same size FAILS on web: CardPicture's panelH stays 0 on most cards, so chrome = 0 and cap = room. The panel then exceeds the measured room by 11-39 px (fit 235 -> panel 246; fit 229 -> 260; fit 223 -> 262), and the same room 235 gives 161 px on one card and 172 px on others. The margin still kept option D above the bar on every picture card, but by only 6 px on the worst one. (5) PASS: context pictures become a chip at fit 60-119 and a 'See the picture' link under 60. Zoom opened and closed with the credit in every mode (normal, slim, chip, link). The 390x844 layout is normal. JEE Magnetism: 8 cards, no pictures, no layout issues. No data changed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "CardPicture panel chrome (web)", "issue": "panelH is never measured on most cards, so chrome = 0, cap = room and the picture takes maxH 172. The panel is then 11-39 px taller than the measured room (fit 235 -> panel 246, fit 229 -> 260, fit 223 -> 262 with a 3-line credit). The same room gives different picture sizes: 161 px when panelH was measured, 172 px when it was not. RCA: CardPicture.tsx:112 attaches the panel's onLayout only when room !== undefined. PictureDiagram first renders with fit undefined, so the panel mounts without onLayout. react-native-web 0.21.4's useElementLayout calls ResizeObserver.observe only in a mount effect (deps [ref, observer]), so a handler added later is never observed. The CardPicture instance stays the same across cards, so panelH stays 0 until a chip or link card remounts it. Reproduced in about 25 of 30 'normal' cards.", "testID": "rf-card-diagram / duel-card-diagram", "priority": "HIGH"},
+      {"component": "Lettered figure letter overlap", "issue": "Letter circles overlap by 7-12 px at 124-172 px, and by 4 px even at 298 px wide. Leaf tissue structure flat: B is hidden under D on 'Which letter marks the vacuole?', where B is an answer option. Heart figure (ZooFari): F covers a neighbouring letter at 124 px in duel. Sickle-cell figure (Kep17): C/E/G crowd. The letter positions are closer together than the 9 px minimum letter radius.", "testID": "rf-card-diagram-letters", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Rapid solo/duel at 340x720 (cards too long by themselves, not picture problems)", "issues": [
+        "Biological Classification 'Match List I with List II' (link): 2 options under the bar by 83 px",
+        "Lichens statement card (link, 60 ch, long options): option D under the bar by 23 px",
+        "Body Fluids 'A specialised nodal tissue...' (link): 2 options under the bar by 116 px",
+        "Anatomy of Flowering Plants 'The transverse section of a plant shows following...' (316 ch, link): 4 options under the bar by 218 px",
+        "Duel 'Blood pressure in the pulmonary artery is' (link, options one per row): option D under the dock by 6 px",
+        "390x844 'Arrange the following formed elements...' (242 ch, link): option D under the bar by 25 px"
+      ]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/t1_iter231_ui_fit.py", "/tmp/i231/*.log", "/tmp/i231/*.jpg", "/tmp/tmp/i231/r390_*.jpg"],
+  "action_items": [
+    "HIGH: CardPicture.tsx:112: always attach the panel's onLayout, e.g. onLayout={(e) => setPanelH(Math.round(e.nativeEvent.layout.height))}, with no `room === undefined ? undefined :` condition. Or give CardPicture a key that changes when room goes from undefined to defined. react-native-web only starts observing onLayout at mount. Then retest that panel height <= fit and that the same fit gives the same image height.",
+    "MEDIUM: letter overlap on dense figures (Leaf tissue structure flat: B under D; heart figure F; sickle-cell C/E/G). Options: shrink r to keep circles at least ~2 px apart (min pairwise mark distance / 2), nudge the colliding marks in the factory data, or drop those figures for a letter-identification card where a hidden letter is an answer option.",
+    "LOW: PictureDiagram floor (CardPicture.tsx:147) uses diagram.target to choose the lettered floor. 'Which letter marks the X?' cards have marks but no target, so they get the photo floor (112/130) instead of 124/140. Use diagram.picture.marks?.length."
+  ],
+  "critical_code_review_comments": [
+    "CardPicture.tsx:112 conditional onLayout is the RCA of the remaining chrome mismatch on web (see ui_bugs).",
+    "CardPicture.tsx:147 floor keyed on target, not marks.",
+    "CardPicture.tsx:78 chrome = 0 while panelH/paperH are unmeasured: the first frame uses the full room for the picture, then shrinks. A conservative estimate (e.g. 30 slim / 74 normal) until measured would avoid the jump and the overshoot."
+  ],
+  "updated_files": ["/app/backend/tests/t1_iter231_ui_fit.py (new test script; no app code changed)"],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "~85% (picture floors, photo never chip, duel cap removed, chips/links, zoom, 390 and JEE pass; same-room consistency fails; letter overlap on 3 figures)"},
+  "seed_data_creation": "None. Guests only (POST /api/rf/guest routed with random X-Forwarded-For to avoid the 60 guests/hour limit).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Usage: CLS=11|12 [EXAM=jee] [STAB=1] python3 backend/tests/t1_iter231_ui_fit.py WxH solo|duel tab:slug[,tab:slug] [cards] [shotprefix]. The shot prefix is relative to /tmp, e.g. i231/x -> /tmp/i231/x_N.jpg. The JSON line has 'cps' (CardPicture props + hook state: room, maxH, minPic, w, panelH, paperH): panelH 0 means the panel was never measured. It also has 'ovl' (letter-circle overlaps), 'rows' (options one per row) and Dvsbar (negative = option D above the bar; duel-skip counts as the bar). The fiber fit can lag one card behind; treat the DOM kind as authoritative. NO CHAPTER on the first scope sometimes means the tab click was flaky; rerun."
+}

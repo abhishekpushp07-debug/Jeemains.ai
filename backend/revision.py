@@ -176,7 +176,7 @@ def topic_filter(exam, topics, held=()):
 async def weak_topic_deck(db, uid, exam, count, seen):
     """Up to `count` cards from the weak subtopics only, taken in turn from each subtopic: the student's own still-missed
     cards first, then cards they have not met yet, then the rest. No prompt twice."""
-    from rapid_deck import KINDS, fingerprint
+    from rapid_deck import KINDS, card_keys
     topics = await weak_topics(db, uid, exam)
     if not topics:
         return [], []
@@ -197,8 +197,9 @@ async def weak_topic_deck(db, uid, exam, count, seen):
         for lane in lanes.values():
             while lane and len(deck) < count:
                 c = lane.pop(0)
-                if fingerprint(c["prompt"]) not in prints:
-                    prints.add(fingerprint(c["prompt"]))
+                keys = card_keys(c)  # a picture card: its picture too (rapid_deck.card_keys)
+                if not any(k in prints for k in keys):
+                    prints.update(keys)
                     deck.append(c)
                     break
     return deck, topics

@@ -243,7 +243,7 @@ async def collect_photos(c, d, idx, chapter):
                     continue
                 data = await W.download(c, i["thumb"])
                 try:
-                    img = Image.open(io.BytesIO(data)).convert("RGB")
+                    img = W.flat(data)
                 except Exception:  # noqa: BLE001
                     continue
                 FIG_OUT.mkdir(parents=True, exist_ok=True)
@@ -374,7 +374,7 @@ async def check():
     await asyncio.gather(*jobs)
     pools = await group_pools(d)
     jobs = []
-    async for f in d.wc_factory_figures.find({"kind": "photo", "$or": [{"status": "found"}, {"status": "held", "check_v": {"$ne": PHOTO_V}}]}):
+    async for f in d.wc_factory_figures.find({"kind": "photo", "context_only": {"$ne": True}, "$or": [{"status": "found"}, {"status": "held", "check_v": {"$ne": PHOTO_V}}]}):
         jobs.append(check_photo(d, f, options_for(f, pools[(f["chapter"], f["group"])], random.Random(f["_id"]))))
     await asyncio.gather(*jobs)
 
@@ -382,7 +382,7 @@ async def check():
 async def group_pools(d) -> dict:
     """(chapter, group) -> the answers it has photos for; a group with fewer than 4 borrows from its chapter."""
     pools = {}
-    async for f in d.wc_factory_figures.find({"kind": "photo"}, {"chapter": 1, "group": 1, "answer": 1}):
+    async for f in d.wc_factory_figures.find({"kind": "photo", "context_only": {"$ne": True}}, {"chapter": 1, "group": 1, "answer": 1}):
         pools.setdefault((f["chapter"], f["group"]), set()).add(f["answer"])
     by_ch = {}
     for (ch, _), names in pools.items():
@@ -399,13 +399,72 @@ def tidy(name: str) -> str:
     """A label as a card option: "SPORE" -> "Spore", "TRNA" -> "tRNA" (an option alone in capitals gives itself away);
     abbreviations (DNA, ATP, SA node) stay as they are."""
     name = re.sub(r"(?<=\w)\(", " (", name)  # "Sporophyte(tree)" -> "Sporophyte (tree)"
+    name = re.sub(r"\bCO,(?=\s|$)", "CO₂", name)  # the 2 read as a comma ("CO, enters the Calvin Cycle", iteration 233)
     if name.upper() in CASE:
         return CASE[name.upper()]
     words = name.split()
     if name.isupper() and any(len(w) > 3 and w.strip("()+-") not in KEEP_CAPS for w in words):
         t = " ".join(w if w.strip("()+-,") in KEEP_CAPS else w.lower() for w in words)
         return t[:1].upper() + t[1:]  # "SA node", not "Sa node"
+    # Title Case, whole or in part, as some diagrams print it ("Middle Lamella", "Red Blood Cell with antigen", "ATP
+    # Synthase subunits"): sentence case as NCERT writes it; abbreviations and people's names kept ("Loop of Henle",
+    # "Islets of Langerhans", "Bundle of His") (iterations 232-233)
+    if len(words) >= 2 and not name.isupper():
+        def keep(i: int, w: str) -> bool:
+            core = w.strip("()+-,")
+            return (i == 0 or not re.fullmatch(r"[A-Z][a-z]+(['’]s)?", core) or core in KEEP_CAPS or core in PEOPLE
+                    or re.sub(r"['’]s$", "", core) in PEOPLE)
+        return " ".join(w if keep(i, w) else w.lower() for i, w in enumerate(words))
     return name
+
+
+# people (and places) in biology's names: kept capitalised in sentence case
+PEOPLE = {"Henle", "Malpighi", "Malpighian", "Golgi", "Sertoli", "Leydig", "Graafian", "Purkinje", "Eustachian", "Fallopian", "Cowper",
+          "Bartholin", "Peyer", "Brunner", "Langerhans", "Haversian", "Volkmann", "Ranvier", "Schwann", "Nissl", "Bowman", "Casparian",
+          "Krebs", "Calvin", "Hatch", "Slack", "Kranz", "Broca", "Wernicke", "Sylvius", "Monro", "Cajal", "Corti", "Reissner", "Meissner",
+          "Pacinian", "Auerbach", "Darwin", "Mendel", "Pasteur", "Miller", "Golgi's", "Bowman's", "Cowper's", "Peyer's", "Brunner's", "His",
+          # Physics and Chemistry (pictures_pc/ uses the same tidy)
+          "Newton", "Kepler", "Doppler", "Bernoulli", "Pascal", "Archimedes", "Hooke", "Joule", "Watt", "Volta", "Galvani", "Daniell", "Nernst",
+          "Hess", "Haber", "Ostwald", "Chatelier", "Hund", "Pauli", "Lewis", "Werner", "Ziegler", "Natta", "Grignard", "Wurtz", "Fittig",
+          "Friedel", "Crafts", "Kolbe", "Reimer", "Tiemann", "Cannizzaro", "Hofmann", "Gabriel", "Sandmeyer", "Gattermann", "Clemmensen",
+          "Wolff", "Kishner", "Tollens", "Fehling", "Benedict", "Lassaigne", "Kjeldahl", "Dumas", "Carius", "Kohlrausch", "Arrhenius",
+          "Freundlich", "Tyndall", "Brownian", "Schottky", "Frenkel", "Zener", "Hall", "Hertz", "Maxwell", "Lorentz", "Ampere", "Ampère",
+          "Biot", "Savart", "Gauss", "Huygens", "Fresnel", "Fraunhofer", "Brewster", "Malus", "Einstein", "Compton", "Millikan", "Davisson",
+          "Germer", "Franck", "Geiger", "Marsden", "Balmer", "Lyman", "Paschen", "Brackett", "Pfund", "Celsius", "Fahrenheit", "Kelvin",
+          "Faraday", "Coulomb", "Ohm", "Lenz", "Fleming", "Bohr", "Rutherford", "Thomson", "Planck", "Young", "Waals", "Leclanché", "Bunsen",
+          "Liebig", "Mohr", "Wheatstone", "Kirchhoff", "Weston", "Earth", "Sun", "Moon", "Ghats", "Himalaya", "Himalayas", "India", "Indian",
+          # in pictures' titles (iteration 234): people, and groups of living things NCERT capitalises
+          "Wiggers", "Slack", "Hatch–Slack", "Porifera", "Cnidaria", "Ctenophora", "Platyhelminthes", "Aschelminthes", "Annelida", "Arthropoda",
+          "Mollusca", "Echinodermata", "Hemichordata", "Chordata", "Fabaceae", "Solanaceae", "Liliaceae", "Brassicaceae", "Poaceae",
+          "Monera", "Protista", "Fungi", "Plantae", "Animalia", "Oxytropis"}
+
+
+def lead(text: str) -> str:
+    """A label inside a sentence ("Which letter marks the ...?"): its first letter lowered, unless it begins with an
+    abbreviation or a person's name ("SA node", "His bundle", "Golgi apparatus") (iteration 233: "the his bundle")."""
+    words = text.split()
+    first = re.sub(r"['’]s$", "", words[0].strip("()")) if words else ""
+    if text[:2].isupper() or first in PEOPLE or first in KEEP_CAPS or re.search(r"[0-9+\-₀-₉⁺⁻]", first):  # "Na+ channel", "Ca2+ ions"
+        return text
+    return text[:1].lower() + text[1:]
+
+
+# two letters' centres at least 13 px apart where a figure is shown smallest: 124 px high, and 248 px wide (the
+# solo picture area on a 340 px phone; iteration 233 measured it, 300 was too generous)
+GAP_PX, SMALLEST_H, SMALLEST_W = 13, 124, 248
+
+
+def spaced(marks: list, prefer: set, w: int, h: int) -> list:
+    """The letters a figure shows: none closer to another than GAP_PX on the phone where the figure is shown
+    smallest (124 px high, at most 300 px wide), so no letter circle hides another (iterations 231-232: a share of
+    the width alone failed on tall, narrow figures). The checked letters (`prefer`) are kept first; a letter too
+    close to one already kept is left off the picture, and no card asks about it."""
+    gap = GAP_PX / min(SMALLEST_W / w, SMALLEST_H / h)
+    out = []
+    for m in sorted(marks, key=lambda m: m["letter"] not in prefer):
+        if all(((m["x"] - o["x"]) ** 2 + (m["y"] - o["y"]) ** 2) ** 0.5 >= gap for o in out):
+            out.append(m)
+    return sorted(out, key=lambda m: m["letter"])
 
 
 def clean_title(raw: str, fallback: str = "Figure") -> str:
@@ -414,6 +473,8 @@ def clean_title(raw: str, fallback: str = "Figure") -> str:
     t = re.sub(r"^File:", "", raw)
     t = re.sub(r"\.(svg|png|jpe?g|gif|tiff?)$", "", t, flags=re.I).replace("_", " ")
     t = re.sub(r"^(Blausen \d+|\d{4}|Gray'?s? ?\d+|PSM\s+(V\d+\s+)?D\d+|CRUK\s+\d+)\s*", "", t, flags=re.I)
+    # makers' tags left in a file name: "Thermos (PSF)", "Thermometer CF", "... CRUK" (iteration 226); a known typo
+    t = re.sub(r"\s*\((PSF|CF|CRUK)\)|\s+\b(PSF|CF|CRUK)\b(\s+\d+)?", " ", t).replace("Pituiary", "Pituitary")
     t = re.sub(r"(?i)\bMIT\s+[\d.]+\b|\b(fall|spring|summer|winter)\s+\d{4}\b|\bfig\.?\s*\d+[a-z]?\b", " ", t)
     t = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", t)  # "SynapseIllustration2" -> "Synapse Illustration2"
     t = re.sub(r"(?<=[A-Za-z]{3})\d+\b|\s+\d+$", "", t)  # "Neuron3", "Wiggers Diagram 2"
@@ -425,7 +486,24 @@ def clean_title(raw: str, fallback: str = "Figure") -> str:
     t = re.sub(r"(?i)\s*\bfor quizzing\b|-\d+\b", "", t).strip(" -")
     if len(re.sub(r"[^A-Za-z]", "", t)) < 4 or any(len(w) > 20 for w in t.split()):  # "CRUK 299", "Conductionsystemofthe…": the topic
         t = fallback
+    t = t[:1].upper() + t[1:]
+    if t.startswith("NCERT Figure"):
+        return t  # NCERT's own caption, as the book prints it
+    # a title as a student reads it (iteration 234: 660 live picture cards had working names or Title Case): no
+    # working words ("Mature Flower Image", "Oogenesis Labeled", "... with Labels", "—Etc", "(cropped)"), no stray
+    # prefix ("Mechanisms of Drug Actions, - Human Circulatory System"), working names given a real one, sentence case
+    # with people's and groups' names kept ("Hatch–Slack pathway", "Wiggers diagram", "Porifera and Cnidaria")
+    t = re.sub(r"^.*,\s*-\s+", "", t)
+    t = re.sub(r"(?i)\s*\((cropped|labell?ed)\)|\s+with labels\b|\s+labell?ed\b|\s+image\b|\s*—\s*etc\b", "", t).strip(" -—,")
+    t = re.sub(r"\s+-\s+", ", ", t)  # "Female genital system - Sagittal view" -> "Female genital system, sagittal view"
+    t = re.sub(r"\bHatch[\s-]+Slack\b", "Hatch–Slack", t)
+    t = WORKING.get(t, t) or fallback
+    t = tidy(t)
     return t[:1].upper() + t[1:]
+
+
+# a file's working name, not a title a student can read (iteration 234); "" falls back to the topic
+WORKING = {"Ovule-Gymno-Angio": "Ovules of gymnosperms and angiosperms", "Classification Organization": ""}
 
 
 def explanation(idx, chapter, term, fallback):
@@ -438,6 +516,9 @@ VAGUE_HEAD = {"body", "side", "part", "region", "end", "surface", "flow", "direc
 AXIS = {"pressure", "volume", "time", "input", "inputs", "output", "outputs", "rate", "concentration", "temperature", "amount", "level",
         "day", "days", "hormone level", "hormone levels", "blood level"}
 HORMONES = {"fsh", "lh", "gnrh", "hcg", "hpl", "estrogen", "oestrogen", "progesterone", "oxytocin", "relaxin", "prolactin", "testosterone"}
+EVENT = re.compile(r"(?i)^\d+(st|nd|rd|th)?\s|\b(enters?|leaves|exits?|opens|closes|flows|chance|released|pumps|returns|moves|binds)\b"
+                   r"|\bvalves? (open|close)|\bclosing\b|\bstomat?a? opening\b|^nth\b")  # iteration 234: "Stoma closing", "Nth cycle"
+FRAGMENT = {"spongy", "palisade", "right bundle", "left bundle", "affected", "unaffected"}
 
 
 def vague(name: str) -> bool:
@@ -447,12 +528,16 @@ def vague(name: str) -> bool:
         return True
     if sum(w in HORMONES for w in ws) >= 2:  # "FSH LH estrogen": a graph's legend
         return True
+    # an event, a count or a cut-off word, not a part (iteration 233): "AV valves close", "2nd cycle", "2 pyruvic acid",
+    # "affected 1 in 4 chance", "direction of blood flow", "spongy" (of spongy parenchyma), "right bundle" (of its branch)
+    if EVENT.search(name) or " ".join(ws) in FRAGMENT or ws[:1] == ["direction"]:
+        return True
     return bool(ws) and ws[-1] in VAGUE_HEAD and all(w in HEAD_NOT or w in {"frontal", "sagittal", "transverse", "front", "back"} for w in ws[:-1])
 
 
 # two labels read as one that the book also prints side by side ("xylem, phloem"), seen in review (iteration 217)
 MERGED = {"xylem phloem", "cuticle upper epidermis", "free fern", "guard cell stoma", "cell wall cytoplasm", "lower epidermis cuticle",
-          "epididymis testis"}
+          "epididymis testis", "stigma style"}  # "Stigma style": iteration 234
 
 
 class Book:
@@ -519,12 +604,13 @@ async def cards():
     async for f in d.wc_factory_figures.find({"status": "ready", "kind": "label"}, {"marks": 1, "kept": 1}):
         names_all |= {N.norm(m["text"]) for m in f["marks"] if m["letter"] in set(f.get("kept") or [])}
     book = Book(idx, names_all)
-    async for f in d.wc_factory_figures.find({"status": "ready"}):
+    async for f in d.wc_factory_figures.find({"status": "ready", "context_only": {"$ne": True}}):  # context photos make no card (context.py)
         rnd = random.Random(f["_id"])
         base = {"batch": BATCH, "subject": "Biology", "chapter": f["chapter"], "source": "wikimedia-commons", "tier": "B",
                 "credit": f["credit"], "url": f["page"], "holds": [], "status": "ready", "year": None, "steps": {"key": {"verdict": "book label" if f["kind"] == "label" else "two eye-models"}, "explain": {"by": "NCERT sentence"}}}
         if f["kind"] == "label":
-            kept = [m for m in f["marks"] if m["letter"] in set(f["kept"]) and name_ok(m["text"]) and not vague(m["text"])
+            shown = spaced(f["marks"], set(f["kept"]), f["w"], f["h"])
+            kept = [m for m in shown if m["letter"] in set(f["kept"]) and name_ok(m["text"]) and not vague(m["text"])
                     and not book.half(m["text"]) and not book.joined(m["text"])]
             # "Corpus" in the figure that also names "Corpus luteum": one label read in halves
             kept = [m for m in kept if not (len(m["text"].split()) == 1 and any(
@@ -534,7 +620,7 @@ async def cards():
             kept = [{**m, "text": tidy(m["text"])} for m in kept]
             names = [m["text"] for m in kept]
             title = clean_title(f["title"], f.get("group") or f["chapter"])
-            pic = {"id": f["_id"], "marks": [{"letter": m["letter"], "x": m["x"], "y": m["y"]} for m in f["marks"]], "title": title, "credit": f["credit"]}
+            pic = {"id": f["_id"], "marks": [{"letter": m["letter"], "x": m["x"], "y": m["y"]} for m in shown], "title": title, "credit": f["credit"]}
             for i, m in enumerate(kept):
                 # no option inside another ("Phospholipid" beside "Phospholipid bilayer"): it would hint or confuse
                 pool = [n for n in names if not overlap(n, m["text"])]
@@ -547,7 +633,7 @@ async def cards():
                     continue
                 opts = [m["text"]] + picks[:3]
                 rnd.shuffle(opts)
-                why = explanation(idx, f["chapter"], m["text"], f"Letter {m['letter']} marks the {m['text'][:1].lower() + m['text'][1:] if not m['text'][:2].isupper() else m['text']}, as labelled in the original figure.")
+                why = explanation(idx, f["chapter"], m["text"], f"Letter {m['letter']} marks the {lead(m['text'])}, as labelled in the original figure.")
                 iid = f"wm:{f['_id']}:{m['letter']}"
                 produced.add(iid)
                 await d.wc_factory_items.update_one({"_id": iid}, {"$set": {**base, "card_id": card_id(iid), "topic": title, "ref": f"{title} {m['letter']}",
@@ -560,7 +646,7 @@ async def cards():
                     iid = f"wm:{f['_id']}:{m['letter']}:r"
                     produced.add(iid)
                     await d.wc_factory_items.update_one({"_id": iid}, {"$set": {**base, "card_id": card_id(iid), "topic": title, "ref": f"{title} ",
-                        "stem": f"Which letter marks the {m['text'][:1].lower() + m['text'][1:] if not m['text'][:2].isupper() else m['text']}?",
+                        "stem": f"Which letter marks the {lead(m['text'])}?",
                         "options": letters, "key": letters.index(m["letter"]), "explain": why, "picture": {**pic, "target": ""}}}, upsert=True)
                     made[f["chapter"]] += 1
         else:

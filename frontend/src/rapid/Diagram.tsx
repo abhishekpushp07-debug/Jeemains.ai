@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { LayoutChangeEvent, StyleSheet, useWindowDimensions } from "react-native";
 import { BiologyDiagram, Diagram as BioDiagramSpec } from "@/src/components/BiologyDiagram";
 import { ScientificDiagram, ScientificDiagramSpec } from "./ScientificDiagram";
@@ -38,9 +38,42 @@ export const figureOptions = StyleSheet.create({
   mark: { width: 16, alignItems: "center" }, // a grid cell's letter slot: on reveal the tick or cross takes the letter's place, over no text
   slot: { width: 20, alignItems: "center" }, // one option per row: the tick's place is kept, so the text does not reflow on reveal
 });
-export function RapidDiagram({ diagram, testID = "rf-scientific-diagram", ...props }: { diagram?: RapidDiagramSpec | null; testID?: string; compact?: boolean; height?: number }) {
+/** A long question (statements to judge, lists to match, a long text): its picture shows small (CardPicture's chip). */
+const LONG_PROMPT = /\bList[- ]?(I|1)\b|\bstatements?\b|\(i\)|\(ii\)|\bAssertion\b|\bcolumn\b/i;
+export const longCard = (prompt?: string | null, options?: string[] | null) =>
+  !!prompt && (prompt.length > 170 || LONG_PROMPT.test(prompt) || !!options?.some((o) => String(o).length > 60));
+/** How much height a card's picture may take so the question and all four options stay above the buttons: measured,
+ * not guessed (iteration 228: fixed sizes still hid option D on some cards). The scroll area, the card and the
+ * picture's own box are measured; the rest of the card is card - picture, the room is what is left. Measured once a
+ * layout frame has settled (both boxes changed together), and frozen once the card is answered (the explanation may
+ * then scroll). `fit` is undefined until measured, and for a card with no picture. */
+export function usePictureFit(cardId: string | undefined, locked: boolean, margin = 20) {
+  const view = useRef(0), card = useRef(0), pic = useRef(0), frame = useRef<number | null>(null), lockedNow = useRef(locked);
+  const [fit, setFit] = useState<number | undefined>(undefined);
+  lockedNow.current = locked;
+  // a new card: measured again; the picture's last box height is kept, since a box of the same height fires no new
+  // layout event (iteration 229: a zeroed height then left the new card unmeasured)
+  useEffect(() => { setFit(undefined); update(); }, [cardId]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { if (frame.current !== null) cancelAnimationFrame(frame.current); }, []);
+  const update = useCallback(() => {
+    if (frame.current !== null) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = null;
+      if (lockedNow.current || !view.current || !card.current || !pic.current) return;
+      const room = Math.floor(view.current - (card.current - pic.current) - margin);
+      setFit((f) => (f === undefined || Math.abs(f - room) > 3 ? room : f));
+    });
+  }, [margin]);
+  const on = (r: React.MutableRefObject<number>) => (e: LayoutChangeEvent) => { r.current = e.nativeEvent.layout.height; update(); };
+  return { fit, onView: on(view), onCard: on(card), onPic: on(pic) };
+}
+
+/** `rows`: the options sit one per row (long options), so a picture takes less height and all four stay on screen;
+ * `long`: a long question (longCard), its picture a small chip beside its credit; `fit`: the measured room
+ * (usePictureFit), which decides the picture's size. */
+export function RapidDiagram({ diagram, testID = "rf-scientific-diagram", rows, long, fit, ...props }: { diagram?: RapidDiagramSpec | null; testID?: string; compact?: boolean; height?: number; rows?: boolean; long?: boolean; fit?: number }) {
   if (!diagram) return null;
-  if (diagram.kind === "picture") return <PictureDiagram diagram={diagram as PictureSpec} testID={testID} compact={props.compact} />;
+  if (diagram.kind === "picture") return <PictureDiagram diagram={diagram as PictureSpec} testID={testID} compact={props.compact} rows={rows} long={long} fit={fit} />;
   if (["ydse", "ellipse", "charged_ring"].includes(diagram.kind)) return <ScientificDiagram spec={diagram as ScientificDiagramSpec} testID={testID} />;
   if (["plant_cell", "animal_cell", "neuron", "human_heart", "heart", "flower", "dna", "chloroplast", "mitochondrion", "nephron", "leaf_section"].includes(diagram.kind)) return <BiologyDiagram diagram={diagram as BioDiagramSpec} testID={testID} {...props} />;
   return <T testID={`${testID}-unavailable`}>This diagram cannot be displayed. Please exit and choose another round.</T>;

@@ -18,6 +18,15 @@ from dotenv import dotenv_values
 HERE = Path(__file__).resolve().parent
 PILOT_SRC = Path("/app/plan/witcircle/v8/pilot/src")
 BACKEND = Path("/app/backend")
+# The factory's large caches (downloads, figure images, the Physics/Chemistry books) live in /tmp: they can be made
+# again. The environment may wipe /tmp on a restart (it did on 13 Dec 2026), so their folders are made again at every
+# start, and nothing the factory must keep lives there: small outputs go to DATA, and a picture already released is
+# reused from object storage when its image is no longer cached (release.py).
+CACHE = Path("/tmp/wc_cache")
+for _d in ("commons/files", "factory_out/figures", "ncert_pc"):
+    (CACHE / _d).mkdir(parents=True, exist_ok=True)
+DATA = HERE / "data"
+DATA.mkdir(exist_ok=True)
 ENV = dotenv_values(BACKEND / ".env")
 os.environ.setdefault("EMERGENT_LLM_KEY", ENV.get("EMERGENT_LLM_KEY") or "")
 sys.path.insert(0, str(HERE))

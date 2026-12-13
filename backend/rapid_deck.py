@@ -18,6 +18,31 @@ def fingerprint(prompt):
     return hashlib.sha256(re.sub(r'\s+', ' ', prompt.strip().casefold()).encode()).hexdigest()
 
 
+def card_keys(c):
+    """What makes two cards the same question in one round: a round never deals two cards sharing a key. Usually the
+    prompt. A picture card's prompt is shared by every picture ("Which of these is shown in the picture?"), so a photo
+    card is the thing it shows (two photos of bromine are one question), and every card with a picture (a photo, a
+    lettered figure, a question's context picture) also has its picture as a key: one card per picture per round, so
+    a lettered figure's "marked A" and "which letter marks ..." never meet, and a question that names the photo's
+    answer never comes beside that photo's card (iterations 226-227)."""
+    d = c.get('diagram') or {}
+    p = d.get('picture') if d.get('kind') == 'picture' else None
+    if not p:
+        return [fingerprint(c['prompt'])]
+    keys = [fingerprint('picture|' + str(p.get('id')))]
+    if d.get('context'):
+        keys.append(fingerprint(c['prompt']))
+    elif not p.get('marks'):
+        opts, a = c.get('options') or [], c.get('answer')
+        keys.append(fingerprint(c['prompt'] + '|' + str(opts[a] if isinstance(a, int) and 0 <= a < len(opts) else p.get('id'))))
+    return keys
+
+
+def row_key(c):
+    """A pool row's keys, short and joined ("|"): 16 hex characters each."""
+    return '|'.join(k[:16] for k in card_keys(c))
+
+
 async def selection_pool(db, exam, subject):
     """One subject's playable cards, by chapter: {chapter: [[card id, short prompt fingerprint], ...]}.
     Kept small on purpose (a third of the size of one row per card with a full fingerprint) so every subject stays in memory."""
@@ -26,10 +51,11 @@ async def selection_pool(db, exam, subject):
     async def load():
         groups = {}
         async for c in db.rf_cards.find({'exam': exam, 'subject': real, 'retired': {'$ne': True}},
-                                        {'_id': 0, 'id': 1, 'chapter': 1, 'prompt': 1, 'diagram.kind': 1, 'batch': 1}).batch_size(2000):
+                                        {'_id': 0, 'id': 1, 'chapter': 1, 'prompt': 1, 'diagram.kind': 1, 'diagram.context': 1,
+                                         'diagram.picture.id': 1, 'diagram.picture.marks': 1, 'options': 1, 'answer': 1, 'batch': 1}).batch_size(2000):
             if not c.get('diagram') or c['diagram'].get('kind') in KINDS:
                 # V8: a third item (1) marks a card from the card factory (real sources), dealt before the older cards
-                groups.setdefault(c['chapter'], []).append([c['id'], fingerprint(c['prompt'])[:16]] + ([1] if c.get('batch') else []))
+                groups.setdefault(c['chapter'], []).append([c['id'], row_key(c)] + ([1] if c.get('batch') else []))
         return groups
     pool = (await metadata_cache.get_or_load(f'{db.name}:pool:{exam}:{real}', load, ttl=120))[0]
     on = await wc_neet.open_chapters(db, exam, subject)  # None for JEE: every chapter, as always
@@ -85,8 +111,9 @@ def choose(pools, picks, count, avoid=frozenset()):
                 lane['keys'].remove(key)
                 continue
             lane['turn'] += 1
-            if row[1] not in seen:
-                seen.add(row[1])
+            keys = row[1].split('|')
+            if not any(k in seen for k in keys):
+                seen.update(keys)
                 return row[0]
         return None
 
@@ -123,7 +150,8 @@ async def fresh_deck(db, exam, subject, chapter=None, count=30, picks=None, uid=
         docs = await db.rf_cards.find({'id': {'$in': ids}, 'exam': exam, 'subject': {'$in': list(dict.fromkeys(wc_neet.real_subject(s) for s in subjects))},
                                       'retired': {'$ne': True}}, {'_id': 0}).to_list(count)
         by_id = {c['id']: c for c in docs if not c.get('diagram') or c['diagram'].get('kind') in KINDS}
-        if len(by_id) == count and len({fingerprint(c['prompt']) for c in by_id.values()}) == count:
+        keys = [k for c in by_id.values() for k in card_keys(c)]
+        if len(by_id) == count and len(set(keys)) == len(keys):
             return [by_id[cid] for cid in ids]
         # Retired/deleted/changed cards are NEVER resurrected by a stale cache.
         await forget()

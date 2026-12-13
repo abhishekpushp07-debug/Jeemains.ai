@@ -2127,3 +2127,43 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - WHY SOME CHAPTERS STAY UNDER HALF: Neural Control, Reproductive Health, Plant Growth, Biomolecules, Structural Organisation, Biodiversity, Evolution are mostly concepts; the rationalised NCERT PDFs carry almost no labelled figures there (Neural: one brain figure), and Commons diagrams for them mostly fail the "4 NCERT-named parts" rule. Options for the owner: keep waiting cards back (current), or let them in and accept < 50% in those chapters, or add more photo/context pictures there (slow, model-checked).
 
 
+
+## 14 Dec 2026 — Picture Zoom, more checked context photos, NEET Physics + Chemistry pictures (owner: CTO call, pockets) — preview only
+- Picture Zoom (iterations 222-225 pass): src/components/PictureZoom.tsx — tap any picture: full screen, pinch / double-tap toward the tapped spot (to 4x), drag, safe areas, credit (author up to 3 lines + licence line), "close and try again" when a picture fails; the round's auto-advance pauses while a large picture is open (useZoomOpen).
+- Waiting text cards: CTO decision — they stay waiting and come back automatically chapter by chapter as pictures arrive (balance.py), never letting served Biology fall under half; nothing deleted.
+- Biology context-only photos (pictures/context.py): NCERT things the chapters' questions name (cheap model keeps only one-photo-showable "things"), Commons photos, two eye-models (typical, sharp, no visible text, suitable). Pairs on them (attach.py CONTEXT_ASK, CV=4): the photo's own Commons title shown, two makers' models must both pass (one model passed loose pairs: a Gram-stained pus smear on an Azotobacter question). 123 photos ready, 80 strong pairs live. attach.py + context.py now read Biology cards only (Chemistry has a "Biomolecules" chapter too).
+- NEET Physics + Chemistry pictures — own pocket plan/witcircle/v8/factory/pictures_pc/ (index_pc.py: 46 NCERT books in /tmp/wc_cache/ncert_pc, p-Block + Practical Chemistry from the cards' own words; topics_pc.py: diagram searches, photo groups, CLASH pairs never options together; run_pc.py: collect / check / cards, collection wc_factory_figures_pc, batch pc-pictures-1 approved + logged; attach_pc.py: context pictures on PC text cards, two models). Photo check adds "textbook" (a roadside kiosk passed as Transformer). Explanations: a clean NCERT sentence that says what the thing is, else "The picture shows X (group)". Live: 206 picture cards + ~150 context pictures.
+- Fixes from iterations 226-231: rapid_deck.card_keys (one card per picture per round, photo = the thing shown; pool rows '|'-joined keys; fresh_deck, revision.weak_topic_deck and sprints weak_revision dedupe by keys); transparent PNGs flattened on white (commons.flat, release.webp, raster_labels; 99 photos + 7 diagrams repaired, flattened: true); titles (Context -> what it shows, PSF/CF/CRUK, Pituitary); lost degree signs at release ("25o C" -> "25 °C"); measured picture fit (src/rapid/Diagram.tsx usePictureFit on solo / duel / offline: picture takes the room left so question + four options stay above the buttons; context pictures become a chip or a one-line "See the picture" button; a photo to name / lettered figure keeps a picture floor 112/124 px); letters never closer than 6.5% of the width (run.spaced in both card builders + release: 88 crowded Biology cards held, NCERT-figure cards whose asked letter would hide are not released).
+- Numbers (14 Dec): NEET 13,558 cards, originals 8,083 kept; Biology served 51% (waiting 2,348); release ~4,200 cards / ~1,240 pictures. Full-denominator Biology target (old + every added card) still short (~1,100 pictures): continue with more checked pictures per chapter.
+- Next pockets: JEE pictures (gate picture cards to Witcircle builds via witcircle._marked in every deal path, then JEE copies of PC pictures), JEE Maths graph cards (generated, exact), more Biology pictures for the thin chapters.
+
+## 14 Dec 2026 (2) — Picture-fit pocket closed (iterations 231–234), Biology coverage round 2 started
+- Fit/letters: CardPicture variants keyed per picture (stale panel measurement fixed); letters spaced >= 13 px at the
+  smallest display size (124 px high, 248 px wide); circle radius capped by nearest-neighbour gap; context pictures never
+  show letters (server sends none, app strips old copies). Iteration 234: all retests pass, 35 backend tests pass.
+- Labels/titles: Title Case -> sentence case with people/taxa kept; 'CO,'->'CO₂'; lead() keeps 'His bundle', 'Na+ channel';
+  event/count/fragment labels (valves close, Stoma opening, Nth cycle, spongy) never asked; 'Stigma style' merged;
+  flower figure wm-cf06e210670976 held (printed 'anther' uncovered); picture titles tidied (working words removed).
+- Release now 3,693 cards / 1,229 pictures; originals 8,083; NEET total 13,558; nothing deleted (retired cards held,
+  versions kept).
+- HONEST Biology figure (full denominator = old + every added card incl. waiting): 3,112 / 8,686 pictured = 35.8%;
+  served-only share 51%. Need ~1,231 more pictured cards. Round 2 (context photos): widen() up to 30 things/chapter from
+  stored mining (no calls), multi-query search, up to 9 looks/thing; SENSITIVE rule: no photos of sexual-disease
+  symptoms or genitals (held with reason).
+
+## 13 Dec 2026 01:00 — /tmp wiped by the environment (factory caches lost), factory made restart-proof
+- What was lost: factory/out (figure images), pilot/src/commons (Commons downloads) and the PC books — all symlinks into
+  /tmp/wc_cache. Nothing students use was lost: cards/history in MongoDB, released pictures in object storage,
+  backend/wc_cards_sourced.json in /app.
+- Fix: common.py recreates the /tmp cache folders at every start; small outputs kept in factory/data/ (ncert_bio.json,
+  ncert_pc.json, logs); release.py reuses a picture already in object storage when its cached image is gone (same bytes,
+  same address, letters rescaled). Proven: a release from an empty cache is byte-identical in content to the previous one
+  (1,229 pictures, 3,693 cards, 1,309 context pairs, 0 px letter shift). Backup: factory/data/wc_cards_sourced.before_tmp_wipe.json.
+- pictures_pc/fetch_pc.py: refetches the 47 NCERT Physics/Chemistry books in 1 MB ranges (certificate check probed once;
+  ncert.nic.in's chain cannot be verified here, so public books only are fetched unverified and must open as whole PDFs).
+- Context photos re-fetched from the library before their check when the cache is gone.
+- Note: the earlier PRD entries dated "14 Dec" were written on 13 Dec 2026.
+- 13 Dec 01:30: the Emergent LLM key reached its DAILY SPEND LIMIT (both gpt-5.4-mini and claude-haiku-5-5 refused).
+  Photo/pair checks paused; nothing wrongly held (13 photos put back to 'found'). Free Commons collection continues.
+  Resume when the limit resets: `python3 pictures/context.py check` (x3 with collect), then `python3 pictures/attach.py`,
+  then bio cards -> balance -> release (skip run_pc cards unless PC work), restart backend, retest.

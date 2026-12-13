@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="15" time="89.136" timestamp="2026-12-12T20:13:01.303322+00:00" hostname="agent-env-9ab3b696-28d7-4386-828c-c0fd9d3f24a1"><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_rounds_deal_several_picture_cards[Chemistry-p-Block-4]" time="6.380" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_rounds_deal_several_picture_cards[Physics-Ray Optics-2]" time="0.955" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_rounds_deal_several_picture_cards[Botany-Biological Classification-2]" time="1.094" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_thirty_card_round[Chemistry-p-Block]" time="0.314" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_thirty_card_round[Physics-Ray Optics]" time="0.296" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_thirty_card_round[Physics-Thermal Properties]" time="0.321" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_thirty_card_round[Botany-Biological Classification]" time="0.331" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_thirty_card_round[Chemistry-Alcohols Phenols &amp; Ethers]" time="0.336" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_whole_subject_round" time="0.350" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_weak_topic_and_revision_decks" time="1.865" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_molecular_models_white_background" time="75.116" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_pc_explanations_clean" time="0.012" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_titles_clean" time="0.188" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_held_and_option_pairs" time="0.145" /><testcase classname="tests.test_t1_iter227_pc_fixes" name="test_same_picture_repeats_in_round" time="0.968"><failure message="AssertionError: 12&#10;assert 12 &lt;= 3">def test_same_picture_repeats_in_round():
+        import collections
+        worst = 0
+        for _ in range(3):
+            cards = session(guest(), 'Chemistry', 'Alcohols Phenols &amp; Ethers', 30).json()['cards']
+            by = collections.Counter(c['diagram']['picture']['id'] for c in pics_of(cards))
+            worst = max([worst] + list(by.values()))
+        print('max times one picture is shown in a 30-card Alcohols round', worst)
+&gt;       assert worst &lt;= 3, worst
+E       AssertionError: 12
+E       assert 12 &lt;= 3
+
+tests/test_t1_iter227_pc_fixes.py:225: AssertionError</failure></testcase></testsuite></testsuites>

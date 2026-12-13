@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import httpx
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import common as C  # noqa: E402
@@ -173,3 +174,14 @@ def author(raw: str) -> str:
 def credit(i: dict) -> str:
     """What the card shows: the author (whole), the licence, and where the picture is from."""
     return f"{author(i['artist'])} · {i['licence']} · Wikimedia Commons"
+
+
+def flat(data):
+    """A picture on white: a transparent PNG (a molecule model, a drawing) converted straight to RGB turns its clear
+    background black (iteration 226). `data`: bytes or an open image."""
+    import io
+    im = Image.open(io.BytesIO(data)) if isinstance(data, (bytes, bytearray)) else data
+    if im.mode in ("RGBA", "LA", "PA") or (im.mode == "P" and "transparency" in im.info):
+        im = im.convert("RGBA")
+        im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im)
+    return im.convert("RGB")

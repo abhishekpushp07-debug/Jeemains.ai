@@ -1,0 +1,37 @@
+{
+  "summary": "RETEST of iteration_223 Picture Zoom fixes on the web preview. Guest play only: no QA learner or store-review account was used, and nothing was written to or deleted from the DB. (1) PASS, reveal zoom pauses the auto-advance. Tested in NEET solo, Morphology of Flowering Plants, at 390x844 and 340x720, two reveal cards per run. The large view stayed open for 15 s and the card did not change (390: Card 4 and 18; 340: 7 and 10). After ✕ the round moved on after 5.2 s at both sizes, which is the usual 5 s wait. Next after closing also worked. REVEAL_FULL=1 can now run the full gesture checks on the reveal zoom: 47/47. (2) PASS, long credits. At 340x720 and 390x844 the 481-, 304-, 271- and 200-character credits each show the author on 3 lines (cut with …). The licence · source is on its own line (<picture>-big-credit-licence, 15 px, not cut, in the viewport, white rgb(255,255,255)) and ends 16 px above the bottom. It does not overlap the help line or the stage. (3) PASS, failed load inside the zoom. With picture requests stopped after the thumbnail loaded, the zoom shows 'The picture did not load. / Close it and try again.' There is no <picture>-big-retry, and ✕ closes it. (4) Regression PASS: solo UNLET 390 25/25 and 340 25/25; duel 390 12/12 and 340 12/12 (answer counted after zoom); touch at 390 and 340; JEE Kinematics 340 1/1. These cover: double-tap at the centre (0,0/1) and at the quarter within 1 px of the expected point; drag clamped to ±room; single tap closes at 1×; pinch stays within 1–4×; the clock keeps running (19→15); no page errors. ONE GAP REMAINS. A timed-out card with a book figure still closes the large view after 2.4 s, because the timed-out advance in session.tsx does not check `zooming`. No deprecated Expo packages were found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "rapid/session.tsx timed-out auto-advance + rf-feedback-reveal zoom", "issue": "When a card with a book figure (reveal) times out, the feedback shows rf-feedback-reveal-open. Opening it gives the large view, but the view closes about 2.4 s later and the round goes to the next card. Measured at 390x844: Card 5 → Card 6, closed 2.4 s after opening. The effect at session.tsx:235-240 (`if (!timedOut || reporting) return; setTimeout(advance, 2400)`) does not check `zooming`; only the answered-path effect (line 226) does. The same effect also closes a pre-answer card zoom (rf-card-diagram-big) 2.4 s after the clock runs out. The offline PlainRound has no such gap: its single effect uses `locked`, which includes timedOut, and checks zooming. Reference: /app/frontend/app/rapid/session.tsx:236", "testID": "rf-feedback-reveal-big", "priority": "LOW-MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "PictureZoom failed-load state", "issues": ["Nit: when the large picture fails, the help line still says 'Pinch or double-tap to zoom · tap to close' over a blank white paper. This is harmless but could be hidden in that state."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/t1_iter224_reveal_timer.py",
+    "/app/backend/tests/t1_iter224_credit_fit.py",
+    "/app/backend/tests/t1_iter224_zoom_fail.py",
+    "/app/backend/tests/t1_iter223_zoom_ui.py",
+    "/app/backend/tests/t1_iter222_zoom_touch.py"
+  ],
+  "action_items": [
+    "LOW-MEDIUM: in app/rapid/session.tsx:235-240 add `zooming` to the timed-out auto-advance guard and to its dependencies: `if (!timedOut || reporting || zooming) return;` with deps `[timedOut, advance, reporting, zooming]`. Optionally give a timed-out reveal card the same 5 s as an answered one; it gets only 2.4 s today."
+  ],
+  "critical_code_review_comments": [
+    "PictureZoom.tsx:13-24: the module-level `opened` counter with useSyncExternalStore is fine. Mount and unmount keep it balanced, and getServerSnapshot returns false.",
+    "PlainRound.tsx:68-71 checks zooming in its single locked effect, which covers both answered and timed-out cards. The offline round has no AfterAnswer or reveal, only the card diagram. It was not exercised in the UI: that needs kept picture cards and no line.",
+    "CardPicture.tsx:46-52: the zoom's Drawn uses retry={false}, so the failed state is a plain message and the dead Pressable is gone.",
+    "No expo-av, expo-barcode-scanner or expo-background-fetch."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "All 4 requested items pass: reveal timer 2/2 sizes; credit fit 8/8; failed load 4/4; regression 25+25+47+12+12+1 checks plus touch x2. One new LOW-MEDIUM gap (timed-out path)."},
+  "seed_data_creation": "None. Guest play only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "t1_iter224_reveal_timer.py WxH: answered reveal stays open 15 s, then ✕ and the auto-advance is timed. Add the argument 'timeout' to check the timed-out reveal case (should print 'big still open after 10s: True' after the fix). t1_iter224_credit_fit.py WxH puts the author and licence into the split credit. t1_iter224_zoom_fail.py WxH stops /api/rf/pictures after the thumbnail loads. The card counter is testID rf-card-counter ('Card N of 30' at 390, 'N / 30' at 340).",
+  "rca_of_issue": "Timed-out gap: session.tsx has two auto-advance effects. The fix added `zooming` only to the answered one (line 226). The timed-out one (line 236) still fires advance after 2400 ms. The next card renders, CardPicture unmounts and the Modal goes with it. To reproduce: NEET solo, Morphology, do not answer a reveal card, let it time out, then tap rf-feedback-reveal-open. The view is gone after about 2.4 s."
+}

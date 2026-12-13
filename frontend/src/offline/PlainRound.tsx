@@ -5,7 +5,8 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { uuid } from "@/src/api/client";
 import { CardClock } from "@/src/rapid/CardClock";
-import { RapidDiagram, figureOptions, useOptionGrid } from "@/src/rapid/Diagram";
+import { RapidDiagram, figureOptions, longCard, useOptionGrid, usePictureFit } from "@/src/rapid/Diagram";
+import { useZoomOpen } from "@/src/components/PictureZoom";
 import { RapidText } from "@/src/rapid/RapidText";
 import { Button, Card, Icon, Press, Sheet, Stat, T, buzz, tap } from "@/src/rapid/ui";
 import { CARD_SECONDS, Pick, isBitsat } from "@/src/rapid/scope";
@@ -34,9 +35,11 @@ export function PlainRound({ uid, cards, picks, repeat, signedIn, onExit, onAgai
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const card = cards[i];
   const og = useOptionGrid(card?.diagram, card?.options);
+  const zooming = useZoomOpen();
   const choice = picked && picked.id === card?.id ? picked.k : null;
   const timedOut = !!card && expired === card.id;
   const locked = choice !== null || timedOut;
+  const pf = usePictureFit(card?.id, locked);
   const tint = subjectColor(card?.subject);
 
   useEffect(() => {
@@ -60,12 +63,13 @@ export function PlainRound({ uid, cards, picks, repeat, signedIn, onExit, onAgai
   advance.current = () => { if (i + 1 >= cards.length) void finish(); else setI(i + 1); };
   const record = (r: Res) => { results.current = [...results.current.filter((y) => y.card_id !== r.card_id), r]; };
 
-  // After an answer the next card comes by itself; a wrong answer stays longer so the note can be read.
+  // After an answer the next card comes by itself; a wrong answer stays longer so the note can be read; never while
+  // a picture is open large.
   useEffect(() => {
-    if (!locked || done || !card) return;
+    if (!locked || done || !card || zooming) return;
     const timer = setTimeout(() => advance.current(), choice !== null && choice === card.answer ? 1000 : 2400);
     return () => clearTimeout(timer);
-  }, [locked, card?.id, done]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [locked, card?.id, done, zooming]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!locked) return;
     const timer = setTimeout(() => scrollRef.current?.scrollToEnd({ animated: false }), 60);
@@ -148,11 +152,11 @@ export function PlainRound({ uid, cards, picks, repeat, signedIn, onExit, onAgai
       <CardClock key={card.id} startedAt={startedAt} limit={LIMIT} running={!locked} expired={timedOut} color={tint} onExpire={expire} />
     </View>
     <View testID="rf-progress" style={styles.track}><View style={[styles.fill, { width: `${(100 * i) / cards.length}%`, backgroundColor: tint }]} /></View>
-    <ScrollView ref={scrollRef} testID="rf-card-scroll" style={styles.flex} contentContainerStyle={styles.cardArea} showsVerticalScrollIndicator={false}>
-      <View testID="rf-card" style={[styles.card, { borderColor: locked ? (timedOut ? colors.warning : choice === card.answer ? colors.success : colors.error) : tint + "66" }]}>
+    <ScrollView ref={scrollRef} testID="rf-card-scroll" style={styles.flex} contentContainerStyle={styles.cardArea} showsVerticalScrollIndicator={false} onLayout={pf.onView}>
+      <View testID="rf-card" onLayout={pf.onCard} style={[styles.card, { borderColor: locked ? (timedOut ? colors.warning : choice === card.answer ? colors.success : colors.error) : tint + "66" }]}>
         <View style={[styles.mark, { backgroundColor: tint }]} />
         <RapidText text={card.prompt} size={20} testID="rf-card-prompt" />
-        <RapidDiagram diagram={card.diagram} testID="rf-card-diagram" />
+        {card.diagram ? <View onLayout={pf.onPic}><RapidDiagram diagram={card.diagram} testID="rf-card-diagram" rows={!og.grid} long={longCard(card.prompt, card.options)} fit={pf.fit} /></View> : null}
         {locked && card.formula ? <View style={styles.formula}><RapidText text={card.formula} size={21} testID="rf-card-formula" /></View> : null}
         <View onLayout={og.onLayout} style={[styles.options, og.grid ? figureOptions.grid : null]}>
           {card.options.map((o, k) => {

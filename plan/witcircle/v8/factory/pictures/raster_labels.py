@@ -40,7 +40,10 @@ def _words(img: Image.Image) -> list:
 def read(data: bytes) -> dict:
     """{"png": the picture with its labels covered (RGB), "labels": [{text, box}]} or {} when it has too few labels."""
     try:
-        img = Image.open(io.BytesIO(data)).convert("RGB")
+        img = Image.open(io.BytesIO(data))
+        if img.mode in ("RGBA", "LA", "PA") or (img.mode == "P" and "transparency" in img.info):  # a clear background on white, not black
+            img = Image.alpha_composite(Image.new("RGBA", img.size, "white"), img.convert("RGBA"))
+        img = img.convert("RGB")
     except Exception:  # noqa: BLE001
         return {}
     if img.width < 600:

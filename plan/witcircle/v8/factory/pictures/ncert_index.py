@@ -16,7 +16,7 @@ pymupdf.TOOLS.mupdf_display_errors(False)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import common as C  # noqa: E402
 
-OUT = C.HERE / "out" / "ncert_bio.json"
+OUT = C.DATA / "ncert_bio.json"  # kept (data/), not in the /tmp cache
 # The app's chapter -> NCERT Class 11 (kebo1NN) or Class 12 (lebo1NN) book chapter (the 2026-27 reprints)
 CHAPTERS = {
     "The Living World": "kebo101", "Biological Classification": "kebo102", "Plant Kingdom": "kebo103", "Animal Kingdom": "kebo104",

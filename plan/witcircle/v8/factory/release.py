@@ -21,12 +21,13 @@ from PIL import Image, ImageChops
 
 import common as C
 sys.path.insert(0, str(Path(__file__).resolve().parent / "pictures"))
-from run import clean_title  # noqa: E402
+from run import clean_title, spaced, tidy  # noqa: E402
 import figures as G
 from pipeline import FIG_OUT
 
 BATCHES = {"pilot-1": "Pilot: 4 chapters", "bio-pictures-1": "Biology pictures (open licence: Wikimedia Commons)",
-           "bio-text-1": "Biology: every other chapter (NCERT Exemplar, NEET past papers)"}
+           "bio-text-1": "Biology: every other chapter (NCERT Exemplar, NEET past papers)",
+           "pc-pictures-1": "Physics and Chemistry pictures (open licence: Wikimedia Commons)"}
 
 OUT = C.BACKEND / "wc_cards_sourced.json"
 STORAGE_URL = ((C.ENV.get("INTEGRATION_PROXY_URL") or os.environ.get("INTEGRATION_PROXY_URL") or "").strip()
@@ -40,7 +41,10 @@ SOURCES = {"ncert-exemplar": "NCERT Exemplar (official, with the book's answer k
 
 def webp(png: bytes, marks=None, trim=False) -> tuple:
     """(webp bytes, width, height, marks scaled to the saved size)."""
-    im = Image.open(io.BytesIO(png)).convert("RGB")
+    im = Image.open(io.BytesIO(png))
+    if im.mode in ("RGBA", "LA", "PA") or (im.mode == "P" and "transparency" in im.info):  # a clear background on white (iteration 226)
+        im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im.convert("RGBA"))
+    im = im.convert("RGB")
     if trim:  # a question's figure: the white page around it goes
         box = ImageChops.difference(im, Image.new("RGB", im.size, "white")).getbbox()
         if box:
@@ -75,15 +79,43 @@ async def main():
     def ncert(credit):  # NCERT's figures are not open licence: the card says whose they are
         return credit + " · © NCERT" if credit.startswith("NCERT") and "©" not in credit else credit
 
-    def add_picture(pid, data, w, h, title, credit):
+    def add_picture(pid, data, w, h, title, credit, stored=None):
         credit = ncert(credit)
+        if stored:  # reused from object storage (source): its bytes are there already, at the same address
+            pictures[pid] = {"id": pid, "path": stored["path"], "sha": stored["sha"], "w": w, "h": h, "type": "image/webp",
+                             "title": title, "credit": credit}
+            return pictures[pid]
         sha = hashlib.sha256(data).hexdigest()[:16]
         pictures[pid] = {"id": pid, "path": f"witcircle/cards/{pid}-{sha}.webp", "sha": sha, "w": w, "h": h, "type": "image/webp",
                          "title": title, "credit": credit}
         blobs[pid] = data
         return pictures[pid]
 
-    same = 0
+    async def source(pid, marks=None, orig_w=None):
+        """(webp bytes, w, h, marks scaled, stored): the figure's cached image made a WebP; or, when the image cache is
+        gone (/tmp wiped on 13 Dec 2026), the picture already in object storage, the same bytes at the same address,
+        its letters scaled from the figure's size to the stored one (bytes None, stored its record)."""
+        f = FIG_OUT / f"{pid}.png"
+        if f.exists():
+            data, w, h, m = webp(f.read_bytes(), marks)
+            return data, w, h, m, None
+        rec = await d.wc_pictures.find_one({"_id": pid})
+        if not rec or not await d.wc_factory_uploads.find_one({"_id": rec["path"]}):
+            raise FileNotFoundError(f"{f}: not cached and never stored")
+        if marks and not orig_w:
+            fig = await d.wc_factory_figures.find_one({"_id": pid}, {"w": 1}) or await d.wc_factory_figures_pc.find_one({"_id": pid}, {"w": 1})
+            orig_w = (fig or {}).get("w")
+            if not orig_w:
+                raise FileNotFoundError(f"{f}: not cached, and the figure's size to place its letters is unknown")
+        w, h = int(rec["w"]), int(rec["h"])
+        k = w / orig_w if marks else 1
+        return None, w, h, [{**m, "x": round(m["x"] * k), "y": round(m["y"] * k)} for m in marks or []], rec
+
+    def deg(t):
+        """A degree sign the source's print lost: "about 25o C" -> "about 25 °C" (iteration 228)."""
+        return re.sub(r"(\d)\s?o\s?C\b", r"\1 °C", t) if isinstance(t, str) else t
+
+    same = crowded = 0
     for it in items:
         if len({str(o).strip() for o in it["options"]}) < len(it["options"]):  # exact: "TtRr" and "TtRR" differ
             same += 1  # two options the same: never released (the item keeps its record)
@@ -91,16 +123,32 @@ async def main():
         if it.get("picture") and (it["picture"].get("target") or "target" not in it["picture"]) and inside(it["options"]):
             same += 1  # a lettered part whose name sits inside another option ("Activation" beside "Activation energy …")
             continue
+        # an NCERT figure's card (its letter in `ref`, no `target`): its options are the figure's printed labels, so they
+        # read as the other picture cards' do ("Cloacal Aperture" -> "Cloacal aperture", iteration 233)
+        fig_names = bool(it.get("picture")) and "target" not in it["picture"]
+        if fig_names and len({tidy(str(o)).lower() for o in it["options"]}) < len(it["options"]):
+            same += 1
+            continue
         card = {"id": it["card_id"], "batch": it["batch"], "subject": it["subject"], "chapter": it["chapter"], "topic": it.get("topic") or it["chapter"],
-                "prompt": it["stem"], "options": it["options"], "answer": it["key"], "explain": it.get("explain") or "",
+                "prompt": deg(it["stem"]), "options": [deg(tidy(o) if fig_names else o) for o in it["options"]], "answer": it["key"], "explain": deg(it.get("explain") or ""),
                 "year": it.get("year"), "sample": bool(it.get("sample")),
                 "source": {"id": it["source"], "tier": it["tier"], "credit": it["credit"], **({"url": it["url"]} if it.get("url") else {})},
                 "provenance": f"Witcircle card factory V8 · {it['_id']}", "twins": (it["steps"].get("dedupe") or {}).get("old_twins") or []}
         if it.get("picture"):  # an NCERT figure with Witcircle's letters over the covered labels
             p = it["picture"]
-            data, w, h, marks = webp((FIG_OUT / f"{p['id']}.png").read_bytes(), p["marks"])
-            pic = pictures.get(p["id"]) or add_picture(p["id"], data, w, h, p["title"], p["credit"])
+            data, w, h, marks, stored = await source(p["id"], p["marks"], p.get("w"))
             letter = p["target"] if "target" in p else it["ref"].rsplit(" ", 1)[-1]
+            # no letter hides another (run.spaced; iteration 231: 23 NCERT figures crowded): the asked letter first, and
+            # a card whose asked letter (or a letter option) would be left off is not released (the item keeps its record)
+            had = {m["letter"] for m in marks}
+            marks = spaced(marks, {letter} if letter else set(), w, h)
+            # asked: the target letter, or on a "Which letter marks ...?" card its letter options (a photo card's
+            # options are names, and it has no letters at all)
+            asked = {letter} if letter else {str(o) for o in it["options"]} & had
+            if not asked <= {m["letter"] for m in marks}:
+                crowded += 1
+                continue
+            pic = pictures.get(p["id"]) or add_picture(p["id"], data, w, h, p["title"], p["credit"], stored)
             card["diagram"] = {"kind": "picture", "target": letter, "title": p["title"], "note": f"Name the part marked {letter}." if letter else "",
                                "picture": {**{k: pic[k] for k in ("id", "sha", "w", "h")}, "marks": marks}, "credit": pic["credit"]}
         elif it.get("figure") and (it["steps"].get("clean") or {}).get("needs") == "picture":  # the question's own printed figure, only when the question needs it
@@ -113,23 +161,27 @@ async def main():
             r = it["reveal"]
             pic = pictures.get(r["id"])
             if pic is None:
-                data, w, h, _ = webp((FIG_OUT / f"{r['id']}.png").read_bytes())
-                pic = add_picture(r["id"], data, w, h, r["title"], r["credit"])
+                data, w, h, _, stored = await source(r["id"])
+                pic = add_picture(r["id"], data, w, h, r["title"], r["credit"], stored)
             card["reveal"] = {k: pic[k] for k in ("id", "sha", "w", "h", "title", "credit")}
         cards.append(card)
 
     attach = []  # V8: pictures shown with existing text cards (pictures/attach.py)
     # only pairs that passed the check (ok: true); a pair that failed keeps its record but is never shown
     for a in await d.wc_factory_attach.find({"batch": {"$in": list(BATCHES)}, "ok": True}).sort("_id", 1).to_list(None):
-        f = await d.wc_factory_figures.find_one({"_id": a["picture"], "status": "ready"})
+        f = (await d.wc_factory_figures.find_one({"_id": a["picture"], "status": "ready"})
+             or await d.wc_factory_figures_pc.find_one({"_id": a["picture"], "status": "ready"}))  # Physics and Chemistry (pictures_pc/)
         if not f:
             continue
         pic = pictures.get(f["_id"])
         if pic is None:
-            marks = [{"letter": m["letter"], "x": m["x"], "y": m["y"]} for m in f.get("marks", [])]
-            data, w, h, marks = webp((FIG_OUT / f"{f['_id']}.png").read_bytes(), marks)
-            title = f.get("group") or clean_title(f["title"])
-            pic = add_picture(f["_id"], data, w, h, title, f["credit"])
+            # no letter hides another (run.spaced), as on the figure's own cards
+            shown = spaced(f["marks"], set(f.get("kept") or []), f["w"], f["h"]) if f.get("marks") else []
+            marks = [{"letter": m["letter"], "x": m["x"], "y": m["y"]} for m in shown]
+            data, w, h, marks, stored = await source(f["_id"], marks, f["w"])
+            # a context photo: what it shows ("Islets of Langerhans"), not its group's working name "Context" (iteration 226)
+            title = f["answer"][:1].upper() + f["answer"][1:] if f.get("context_only") else f.get("group") or clean_title(f["title"])
+            pic = add_picture(f["_id"], data, w, h, title, f["credit"], stored)
             pic["marks"] = marks
         sourced = next((c for c in cards if c["id"] == a["_id"]), None)
         if sourced is None and a["_id"].startswith("wcf-"):
@@ -141,8 +193,9 @@ async def main():
         opts = [re.sub(r"[^a-z0-9]+", " ", o.lower()).strip() for o in card.get("options") or []]
         t = re.sub(r"[^a-z0-9]+", " ", pic["title"].lower()).strip()
         title = pic["title"] if not any(o and (o in t or t in o) for o in opts) else ""
+        # no letters on a context picture: they mean nothing for a text question and clash with its A-D options (iteration 233)
         diagram = {"kind": "picture", "target": "", "title": title, "note": "", "credit": pic["credit"], "context": True,
-                   "batch": a["batch"], "picture": {**{k: pic[k] for k in ("id", "sha", "w", "h")}, "marks": pic.get("marks", [])}}
+                   "batch": a["batch"], "picture": {**{k: pic[k] for k in ("id", "sha", "w", "h")}, "marks": []}}
         # old and factory cards alike: the server shows it while its batch is approved and its source on (apply_attach)
         attach.append({"card": a["_id"], "batch": a["batch"], "source": "wikimedia-commons", "diagram": diagram})
 
@@ -152,8 +205,8 @@ async def main():
         r.raise_for_status()
         storage = r.json()["storage_key"]
         for pid, pic in pictures.items():
-            if await d.wc_factory_uploads.find_one({"_id": pic["path"]}):
-                continue  # uploaded before: the same bytes (the path carries their hash)
+            if pid not in blobs or await d.wc_factory_uploads.find_one({"_id": pic["path"]}):
+                continue  # reused from storage, or uploaded before: the same bytes (the path carries their hash)
             r = await c.put(f"{STORAGE_URL}/objects/{pic['path']}", headers={"X-Storage-Key": storage, "Content-Type": "image/webp"}, content=blobs[pid])
             r.raise_for_status()
             await d.wc_factory_uploads.insert_one({"_id": pic["path"], "size": len(blobs[pid]), "picture": pid})
@@ -162,6 +215,7 @@ async def main():
             "cards": cards, "attach": attach}
     OUT.write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")) + "\n")  # compact: the server reads it at start
     print("left out: two options the same, or a part's name inside another option", same)
+    print("left out: the asked letter too close to another on the picture", crowded)
     print("cards", len(cards), "pictures", len(pictures), "bytes", sum(len(b) for b in blobs.values()), "->", OUT)
 
 

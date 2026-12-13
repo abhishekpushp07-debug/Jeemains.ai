@@ -1,0 +1,41 @@
+{
+  "summary": "Frontend-only retest of the iteration-229 picture-fit fixes, run with tests/t1_iter230_ui_fit.py (a copy of the iter229 script with corrected checks). 9 UI runs, about 120 cards, about 90 picture cards. Runs at 340x720: solo and duel on Biological Classification, solo and duel on p-Block, solo and duel on Body Fluids, solo on Anatomy of Flowering Plants. Regression runs at 390x844: Biological Classification (NEET) and Magnetism (JEE). RETEST 1 PASS: every picture card was sized from a measurement, and no card was left as a stale chip. Long context cards with under 60 px of room (Mucor, the (i)-(iv) statements card, Match List, the chordae tendineae card) became the one-line 'See the picture' button. Chips appeared only when the room was 60-119 px (Puccinia fit 62, contractile vacuole fit 73). Sizes stayed the same 2.5 s after showing and after answering. RETEST 2 mostly passes: no 'LABEL X' heading in slim mode, and the credit is one line. Solo option D is 28/36/39 px above the bar. Duel option D is 114-129 px above the bar. One solo card had a measured room of 115 px: the panel was raised to the 124 px floor, but the picture inside it is only 94 px and the letters crowd. In duel, every lettered picture is 104 px. RETEST 3 PASS on the main points: about 50 photo-identification cards, never a chip or link, credit with licence on every one, and all four options above the bar on every card. Picture height falls short of 112 px in some cases: solo cards with options one per row get 85 px (panel 115), and every duel photo is 104 px. Context cards still become chip/link when room is short. Zoom opens and closes from all four kinds (normal, slim, chip, link) with the large credit. Regression: 390x844 shows normal/slim, with option D 15-104 px above the bar. JEE plays 6 cards, no pictures, no issues. Deprecated packages detected: none.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PictureDiagram floor (CardPicture.tsx:143-144)", "issue": "The floor (lettered 124, photo 112 on a short screen) is passed as the room for the whole panel, not for the picture. CardPicture then takes away the panel's credit and padding (about 30 px). So at fit 115 the picture is 94 px for a lettered figure (Body Fluids 9/30, 'marked B': letters B/C/E overlap) and 85 px for a photo (Biological Classification 8/30, 12/30, 15/30). The panel meets the floor; the picture is below the requested ~124/~112. Option D still had 36-43 px of space above the bar on these cards.", "testID": "rf-card-diagram-image", "priority": "MEDIUM"},
+      {"component": "Duel picture cap (CardPicture.tsx:142)", "issue": "Duel at 340x720 caps every non-context picture at 104 px (cap = compact && small ? 104). The measured room is 181-193, and option D sits 114-129 px above the bar, so about 60-80 px of screen is unused. Photos and lettered figures in a duel never reach the ~112/124 targets.", "testID": "duel-card-diagram-image", "priority": "MEDIUM"},
+      {"component": "CardPicture chrome measurement (CardPicture.tsx:109)", "issue": "The result is not always the same. In one run, photo cards with fit 115 showed a 115 px picture in a 145 px panel. In another run, the same kind of card (fit 115) showed 85 px in a 115 px panel. The likely cause is that chrome is set to 0 when onLayout reports the panel from an earlier render (before w was known) against the newer height. Harmless for option D in the runs we saw (-15 vs -43 px), but the picture size changes from session to session.", "testID": "rf-card-diagram", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "rapid/session 340x720 (cards longer than the screen; not picture problems)", "issues": [
+        "Biological Classification 2/30 (statements (i)-(iv), 429 ch): already the link, but options are 272 px under the bar (solo) and 64 px (duel)",
+        "Biological Classification 3/30 Mucor (331 ch): link, options 164 px under the bar",
+        "Anatomy 4/30 (transverse section (i)..., 316 ch): link, 218 px under the bar; Anatomy 6/30 statements: the question alone is 648 px",
+        "Body Fluids 7/30 chordae tendineae (148 ch, long options one per row): link, 2 options 104 px under the bar",
+        "Duel Body Fluids 8/30 'Which one of the following statements is correct?': link, 2 options 113 px under the bar (long options)",
+        "390x844 Match List-I (332 ch): link, 1 option 52 px under the bar"
+      ]},
+      {"screen": "rapid/session 340x720 Body Fluids 3/30", "issues": ["2x2 grid option 'Frontal plane through heart' wraps to 4 lines, so the cell is about 95 px tall (looks unbalanced; minor)"]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/t1_iter230_ui_fit.py"],
+  "action_items": [
+    "MEDIUM: apply the floor to the picture's height, not the panel's (for example room = max(fit, floor + chrome), or a minimum picture height inside CardPicture), so that lettered figures get about 124 px and photos about 112 px of picture. On the measured cards there was 36-43 px of room under option D for this.",
+    "MEDIUM: in a duel with a measured fit, raise or remove the 104 px small-screen cap (CardPicture.tsx:142). The measured room is about 190 px and option D has more than 110 px of spare space.",
+    "LOW: make the CardPicture chrome measurement repeatable. Measure chrome as the panel height minus the measured picture box (use onLayout of the paper), instead of comparing against the render-time `height`."
+  ],
+  "critical_code_review_comments": [
+    "Diagram.tsx:56 calls update() from the cardId effect, before update is declared lower in the hook body. This works because effects run after render, but moving the useCallback above the effect would be clearer.",
+    "CardPicture.tsx:139-140: the decision between chip and link uses `fit`, the room for the panel. The chip's maxH is min(64, fit-12), so with fit 62 the chip is 50 px. This matches the design."
+  ],
+  "updated_files": ["/app/backend/tests/t1_iter230_ui_fit.py (new test script, copied from iter229; no app code changed)"],
+  "success_rate": {"backend": "not tested (frontend only)", "frontend": "about 90%: retests 1 and 3 pass; retest 2 and the photo floor fall short in some cases (see ui_bugs)"},
+  "seed_data_creation": "None. Guests only: guest creation is routed through localhost with random X-Forwarded-For addresses to stay under the per-network guest limit. No data was deleted or changed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "UI: CLS=11|12 [EXAM=jee] [STAB=1] python3 tests/t1_iter230_ui_fit.py WxH solo|duel tab:slug[,tab:slug] [cards] [shotprefix]. Chapter slugs: botany:biological-classification, botany:anatomy-of-flowering-plants, zoology:body-fluids-and-circulation (CLS=11); chemistry:p-block (CLS=12); JEE physics:magnetism-matter (EXAM=jee CLS=12). The probe reads fit, target and context from the React fiber, checking the alternate fiber too. The fiber can lag one render behind, so treat the DOM 'kind' as authoritative (for example, a 'link' always means fit < 60). Slim lettered cards no longer render the -target heading, so the target is read from the diagram props. STAB=1 checks the picture size again 2.5 s later.",
+  "rca_of_issue": "The floor values are clamped into `room`, and CardPicture treats `room` as the whole panel (cap = room - chrome). So the picture gets the floor minus about 30 px of chrome (heading, credit, paper padding). Separately, the duel 'compact && small' cap (104) still applies when the fit is measured, which leaves room unused."
+}

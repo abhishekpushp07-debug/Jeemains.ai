@@ -13,7 +13,7 @@ from database import BaseDocument, now_iso
 from exam_groups import Exam, require_active_exam, resolve_exam
 from gamify import phoenix
 from load_guard import arena_gate
-from rapid_deck import fresh_deck, seen_cards
+from rapid_deck import card_keys, fresh_deck, seen_cards
 from revision import record_learning, weak_chapters, weak_topic_deck
 from scope import CARD_SECONDS, MAX_PICKS, Pick, Subject, normalise, scope_fields
 import wc_neet
@@ -109,7 +109,14 @@ def make_router(db, rf_user, award):
                     raise HTTPException(404, "No missed cards left here. Play a sprint to build your revision list.")
                 docs = await db.rf_cards.find({"id": {"$in": selected["card_ids"], "$nin": held}, "exam": exam, "retired": {"$ne": True}}, {"_id": 0}).to_list(30)
                 docs.sort(key=lambda c: selected["card_ids"].index(c["id"]))
-                docs = docs[:min(30, data.count)]
+                # one card per picture, one per question (rapid_deck.card_keys, as a fresh round; iteration 228)
+                keep, keys = [], set()
+                for c in docs:
+                    ks = card_keys(c)
+                    if not any(k in keys for k in ks):
+                        keys.update(ks)
+                        keep.append(c)
+                docs = keep[:min(30, data.count)]
                 data.chapter = selected["chapter"]
                 mode = "weak_revision"
             elif data.card_ids:

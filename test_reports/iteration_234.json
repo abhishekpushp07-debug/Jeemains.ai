@@ -1,0 +1,45 @@
+{
+  "summary": "Retest of the picture pocket. All requested items PASS. (1) Context pictures show no letters: 25 context cards seen across 7 runs (340x720 solo and duel, 390x844 solo; chip, link, slim and normal) showed 0 drawn letters and 0 circles in the card, and 0 in the full-screen zoom (21 context zooms). This includes wm-f7f25a431b1dae ('Perigynous flowers' and 'Flowers are zygomorphic in') and wm-b9feb76f8e46a0 ('An acromian process'). With INJECT=1 the solo session answer was given old-style A-D marks on 4 context diagrams; the phone removed them, so the card and zoom showed 0 circles. That confirms the PictureDiagram guard works for cards a phone already holds. Backend: 1,315 context attachments in the release file and in the DB, 0 with marks. (2) Letter spacing at 340x720: 21 lettered cards in the card plus 14 lettered zooms (ZALL), 0 overlapping circles. Circle radius is 7-9 px. The smallest case, the sarcomere figure wm-cef7186861a407 (110x248 px, r=7), is still readable. DB: 1,094 live non-context lettered cards, 0 crowded at 248x124. (3) Labels: none of the banned labels or event/fragment labels appear in the DB or on any card seen. 'Bundle of His' and 'Calvin cycle' keep their names. New LOW leftovers were found (see action_items). (4) No regressions: every panel measured, no stale size, no picture changed size after answering, credit on every pictured card, zoom opens and closes every time, no repeats within the round (one full 30-card round plus six partial rounds), NEET Physics/Chemistry pictures shown (8 at 390x844, 0 issues), JEE Wave Optics round played 8 cards with 0 issues and crimson colours. Backend: 35/35 passed serially (-n0). Counts kept: originals 8,083, NEET total 13,558.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "release / factory labels (DB rf_cards)", "issue": "Lettered figure cards still ask a state, event or count as a 'part'. 'Stoma closing' is the answer for H in wcf-4b74323be051341a and 'Stoma opening' for G in wcf-c86ddcdab300151b; both are also options in wcf-5d456eeb76a63fcf, wcf-36561828d46f1ea0, wcf-8387696da690a16c and wcf-caf2f11733f7a1de (wm-d25c5a913532a6). 'Nth cycle' is the answer for C in wcf-2d4fc71cf4ea5f98 (PCR figure) and an option in 3 more cards. The EVENT regex catches 'closes' and '2nd' but not 'closing', 'opening' or 'Nth'."},
+      {"endpoint": "release / factory labels", "issue": "'Stigma style' is two labels read as one (stigma, style) on wm-cf06e210670976 (answer for C in wcf-c0746e3740973023; options in wcf-d9b1b84519efa1bb and wcf-06f35d4f8072f6e6). That figure also still shows the printed word 'anther' beside letter F in the image and the zoom."},
+      {"endpoint": "picture titles (diagram.title)", "issue": "Figure titles are not passed through tidy(). 660 live picture cards (53 distinct titles) use Title Case or working names: 'Mature Flower Image' (wcf-e7d909145e5f38ce), 'Meiosis Stages', 'Mitosis Stages', 'Pollination Diagram', 'Wiggers Diagram', 'Spindle Assembly Checkpoint', 'Classification Organization', 'Hatch Slack pathway' (wcf-f2344c11fad361f6, should be 'Hatch–Slack pathway'), 'Trophic Web', 'Ecological Pyramid'."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/rapid/duel 340x720 (by-design floor)", "issues": ["The photo-to-name card wm-d22273ed09433d (112x78 px, slim) puts option D 34 px under the Skip bar. This is the documented readable-floor behaviour, the same as in iteration 233."]},
+      {"screen": "'Which letter marks ...' cards", "issues": ["Option keys A-D sit next to answer letters, so options read 'C C' or 'D A' (for example wm-cef7186861a407 'Which letter marks the sarcomere?'). Readable, but a student may confuse the option key with the answer letter. INFO only."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_t1_iter233_pictures_sanity.py",
+    "/app/backend/tests/t1_iter234_ui_fit.py",
+    "/app/test_reports/pytest/iter234_backend.xml"
+  ],
+  "action_items": [
+    "LOW: Add 'closing', 'opening' and ordinal words such as 'Nth' to vague()/EVENT: 'Stoma closing' (wcf-4b74323be051341a), 'Stoma opening' (wcf-c86ddcdab300151b), 'Nth cycle' (wcf-2d4fc71cf4ea5f98). Hold these cards (keep them in the DB) or drop those labels from the option pools.",
+    "LOW: Add 'stigma style' to MERGED (wm-cf06e210670976: wcf-c0746e3740973023 and 2 cards that use it as an option). The printed word 'anther' is still visible on that figure.",
+    "LOW: Run figure titles (diagram.title) through tidy() and drop working words like 'Image'/'Diagram' ('Mature Flower Image', 'Meiosis Stages', 'Wiggers Diagram', 'Hatch Slack pathway' -> 'Hatch–Slack pathway'). This affects 660 live picture cards."
+  ],
+  "critical_code_review_comments": [
+    "CardPicture.tsx:148 strips marks for diagram.context before every branch (chip, link, fit, fixed), so the zoom also gets the stripped picture. Verified in the browser with injected marks.",
+    "CardPicture.tsx:160: the floor still checks diagram.picture.marks (not the stripped picture), but context is checked first (floor 48), so there is no effect.",
+    "pictures/run.py EVENT regex: verb forms only ('opens|closes'). Gerunds ('opening', 'closing') and 'Nth' slip through."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_t1_iter233_pictures_sanity.py (crowding check now uses 248x124 and excludes context pictures; added checks for context-no-marks in DB and release file, banned labels, and event labels)",
+    "/app/backend/tests/t1_iter234_ui_fit.py (new copy of iter233: context-letter checks in card and zoom, banned-label check, INJECT=1 mode that adds marks to context diagrams in the solo session answer)"
+  ],
+  "success_rate": {"backend": "100% (35/35)", "frontend": "100% of requested checks (7 UI runs, 91 cards, 59 picture cards; only by-design floor notes and test artefacts)"},
+  "seed_data_creation": "None. Only guest users were used (guest POST forwarded with a random X-Forwarded-For to get past the per-network limit). Nothing was written to or deleted from the DB.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "UI: CLS=11|12 [EXAM=jee] [ZALL=1] [INJECT=1] [CTXZ=n] python3 backend/tests/t1_iter234_ui_fit.py WxH solo|duel tab:slug,... [cards] [shot]. INJECT only hooks POST /api/rf/sessions (solo); duel cards come from another endpoint, so injection does not apply there. Context-heavy chapters: zoology:locomotion-and-movement, botany:morphology-of-flowering-plants, botany:anatomy-of-flowering-plants, zoology:body-fluids-and-circulation (CLS=11). NEET PC pictures: CLS=12 chemistry:alcohols-phenols-ethers,physics:magnetic-effects-of-current. JEE: EXAM=jee CLS=12 physics:wave-optics (JEE has no 'picture' diagrams). Known artefacts: NCERT credit 'lacks licence part'; 'PICTURE only N px' when imgW equals the paper width (248 at 340, 298 at 390). Backend: cd /app/backend && python3 -m pytest -n0 tests/test_t1_iter233_pictures_sanity.py tests/test_t1_iter228_pc_retest.py tests/test_t1_iter229_pc_retest.py tests/test_wc_bio_pictures.py tests/test_wc_factory_v8.py",
+  "rca_of_issue": "The iteration 233 MEDIUM issue is fixed. release.py sends marks [] for context diagrams (DB and release: 0 of 1,315 carry marks), and PictureDiagram drops any marks a phone already holds (proved by injection). The leftover LOW label issues come from vague()/EVENT matching only verb forms, from MERGED lacking 'stigma style', and from titles not going through tidy()."
+}

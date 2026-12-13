@@ -1790,6 +1790,103 @@ witcircle_v6_11dec:
     file: "frontend/src/rapid/Diagram.tsx (CELL_CHROME 48, WIDTH fallback 1000, figureOptions.mark), app/rapid/session.tsx, app/rapid/duel.tsx, src/offline/PlainRound.tsx; plan/witcircle/v8/factory/pictures/commons.py"
     verified: "main agent: lint clean; see retest"
     needs_retesting: true
+  - task: "Version 8: Picture Zoom — the large picture (tap a card's picture) now opens PictureZoom (src/components/PictureZoom.tsx): pinch to zoom up to 4×, double-tap to zoom 2.5× towards the tapped spot (double-tap again resets), drag to look around while zoomed (never past the edges), a single tap closes only when not zoomed, a ✕ button (testID <picture>-big-close) always closes, Android back closes; help line 'Pinch or double-tap to zoom · tap to close' + the credit; letters scale with the picture; GestureHandlerRootView inside the Modal (Android)"
+    file: "frontend/src/components/PictureZoom.tsx (new), src/components/CardPicture.tsx (uses it; bigW from the screen less the zoom view's chrome)"
+    verified: "main agent: lint + tsc clean"
+    needs_retesting: true
+  - task: "Version 8: Picture Zoom fixes after iteration 222 — double-tap zooms towards the tapped spot measured in the stage (its size from onLayout; the picture is centred in it); the large picture ignores pointer events (gestures only, no browser image drag on web); safe-area insets (✕ below the notch, help line above the home bar; the large picture's size allows for them); the help line is one line and the credit has its own up to 4 lines (testID <picture>-big-credit); backdrop 0.95; scheduleOnRN instead of the deprecated runOnJS"
+    file: "frontend/src/components/PictureZoom.tsx, src/components/CardPicture.tsx"
+    verified: "main agent: lint + tsc clean"
+    needs_retesting: true
+  - task: "Version 8: Picture Zoom fixes after iteration 223 — while a large picture is open the round waits: solo (app/rapid/session.tsx) and offline (src/offline/PlainRound.tsx) auto-advance pause (useZoomOpen from PictureZoom; the wait starts again on close); the zoom's credit uses the card's split (author up to 3 lines, licence · source on its own line, white; testIDs <picture>-big-credit and <picture>-big-credit-licence); a picture that fails inside the zoom says 'Close it and try again' (no dead button)"
+    file: "frontend/src/components/PictureZoom.tsx (useZoomOpen), src/components/CardPicture.tsx (Credit color, Drawn retry), app/rapid/session.tsx, src/offline/PlainRound.tsx"
+    verified: "main agent: lint + tsc clean"
+    needs_retesting: true
+  - task: "Version 8: Picture Zoom fix after iteration 224 — a timed-out card's wait also pauses while a large picture is open (session.tsx timed-out effect checks zooming); a timed-out card with the book's figure waits 5 s like an answered one"
+    file: "frontend/app/rapid/session.tsx"
+    verified: "main agent: lint + tsc clean"
+    needs_retesting: true
+  - task: "Version 8 pictures, iteration 225 — (1) Biology context-only photos (pictures/context.py: NCERT things the chapters' questions name, Commons photos, two eye-models, no visible text); every pair on them checked by TWO makers' models with the photo's own title (attach.py CONTEXT_ASK, CV=4); 80 such pairs live; Biology served 51%, waiting text cards 2,594 -> 2,261. (2) NEET Physics + Chemistry pictures, own pocket (pictures_pc/: NCERT Physics/Chemistry index of 46 books, topics, run_pc.py with own collection wc_factory_figures_pc, batch pc-pictures-1, approved and logged): 220 picture cards ('Which of these is shown in the picture?' photos + lettered diagrams), 143 context pictures on existing Physics/Chemistry text cards (two models must agree); photos also pass a 'textbook' check. Release 4,258 cards / 1,255 pictures; originals 8,083 kept; NEET total 13,540."
+    implemented: true
+    working: "NA"
+    file: "plan/witcircle/v8/factory/pictures/context.py, pictures/attach.py, pictures_pc/*.py, release.py, backend/wc_cards_sourced.json"
+    verified: "main agent: backend suites test_wc_bio_pictures + test_wc_factory_v8 + test_t1_wc205_neet_scope 27 passed serially; picture endpoint 200 image/webp; catalog 200"
+    needs_retesting: true
+  - task: "Fixes after iteration 226 — (1) rapid_deck.card_key: a picture card's sameness is its figure (lettered: one card per figure per round, so 'marked A' and 'which letter marks' never meet) or the thing a photo shows (prompt + correct option); used by selection_pool rows, fresh_deck's uniqueness check and revision.weak_topic_deck. (2) transparent PNGs flattened on white (commons.flat; release.webp; raster_labels) and 99 photos + 7 diagrams re-fetched and repaired (flattened: true). (7) PictureDiagram takes less height when the options sit one per row or the picture is context-only (rows prop from session/duel/PlainRound). Content: pc explanations only a clean NCERT sentence that says what the thing is, else 'The picture shows X'; titles 'Context' -> what the photo shows; PSF/CF/CRUK tags and 'Pituiary' cleaned; clashing options (Distillation/Fractional distillation, Optical fibre/TIR, Standing waves/Organ pipe/Ripples...) never together; thermometer figure, book-title-credit battery photo and mica capacitor held (25 pc cards factory_out). Release 4,251 cards / 1,246 pictures."
+    implemented: true
+    working: "NA"
+    file: "backend/rapid_deck.py, backend/revision.py, frontend/src/components/CardPicture.tsx, frontend/src/rapid/Diagram.tsx, app/rapid/session.tsx, app/rapid/duel.tsx, src/offline/PlainRound.tsx, factory pictures/commons.py, run.py, context.py, raster_labels.py, pictures_pc/run_pc.py, topics_pc.py, release.py"
+    verified: "main agent: p-Block 10-card round -> 10 picture cards, 10 different answers; suites bio_pictures + factory_v8 + iter226 (adjusted: live-count floor, 3 rounds for context, symbol-keeping option check) + wc205 scope pass serially"
+    needs_retesting: true
+  - task: "Fixes after iteration 227 — (A) rapid_deck.card_keys: every card with a picture (photo, lettered figure, context) has its picture as a key, so one card per picture per round (a question naming the photo's answer never meets that photo's card); a photo card also keys the thing shown; pool rows keep '|'-joined 16-hex keys; fresh_deck and revision check no key twice. (B) CardPicture: on short screens a tight picture (one-per-row options or context) is 'slim' (no heading, one-line credit with the licence first, maxH 84 / duel 64); a long question (longCard: >170 chars, statements, List-I, (i)/(ii), Assertion, column, or an option >60 chars) shows its picture as a 'chip' (64 px thumbnail beside 'Tap to see it large' and the credit; duel 52). (C) pc option sets: no two clashing options at all (topics_pc.bad), photos re-checked with new options. Release 4,244 cards / 1,239 pictures."
+    implemented: true
+    working: "NA"
+    file: "backend/rapid_deck.py, backend/revision.py, frontend/src/components/CardPicture.tsx, frontend/src/rapid/Diagram.tsx, app/rapid/session.tsx, app/rapid/duel.tsx, src/offline/PlainRound.tsx, factory pictures_pc/run_pc.py, topics_pc.py"
+    verified: "main agent: p-Block 10/10 picture cards (10 pictures), Biological Classification 30-card round 23 picture cards with 23 different pictures; suites iter227 + iter226 (adjusted: picture ids distinct; a context card may wait when the photo cards use its picture) + factory_v8 + wc205 + bio_pictures pass serially; lint + tsc clean"
+    needs_retesting: true
+  - task: "Fixes after iteration 228 — (1-3) measured picture fit: usePictureFit (src/rapid/Diagram.tsx) measures the scroll area, the card and the picture's box on solo, duel and offline rounds; room = view - (card - picture) - margin, measured after a settled frame, frozen once answered. PictureDiagram with a measured fit: a lettered figure keeps at least 140 px; any other picture takes the room (slim under 200 px), a 'chip' under 120 px or on a long question, and under 60 px a one-line 'See the picture' button (credit kept) that opens the zoom. (4) the revision deck (sprints.py weak_revision) keeps one card per picture/question (card_keys). (5) lost degree signs repaired at release ('25o C' -> '25 °C', 8 factory cards; old text in wc_card_versions)."
+    implemented: true
+    working: "NA"
+    file: "frontend/src/rapid/Diagram.tsx, frontend/src/components/CardPicture.tsx, app/rapid/session.tsx, app/rapid/duel.tsx, src/offline/PlainRound.tsx, backend/sprints.py, factory release.py"
+    verified: "main agent: lint + tsc clean; lost degree signs 0; originals 8,083"
+    needs_retesting: true
+  - task: "Fixes after iteration 229 — (1) usePictureFit keeps the picture's last box height on a card change and measures again right after the reset (a same-height box fires no layout event). (2-3) only a question's CONTEXT picture may become a chip or the one-line 'See the picture' button; when the picture is the question (a photo to name, a lettered figure) it keeps a floor: lettered 124 px on a short screen / 140, photo 112 / 130; in slim mode the 'LABEL A' heading is dropped (the question names the letter)."
+    implemented: true
+    working: "NA"
+    file: "frontend/src/rapid/Diagram.tsx, frontend/src/components/CardPicture.tsx"
+    verified: "main agent: lint + tsc clean"
+    needs_retesting: true
+  - task: "Fixes after iteration 230 — the floor belongs to the picture, not the panel (CardPicture minPic: lettered 124/140, photo 112/130, context 48); the panel's own heading + credit height (chrome) comes from the panel's and the picture box's heights of the same layout pass (no stale-render mismatch); no fixed duel cap (cap 172 short screen / 205), the measured room decides."
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/CardPicture.tsx"
+    verified: "main agent: lint + tsc clean"
+    needs_retesting: true
+  - task: "Fixes after iteration 231 — (1 HIGH) CardPicture's panel onLayout is always attached (react-native-web only watches a view's size from its first appearance), so the heading+credit height is always measured. (2 MEDIUM) letters never closer than 6.5% of the picture's width: run.spaced in both card builders (Biology run.py, pictures_pc/run_pc.py) and in release (NCERT-figure cards and context figures; the asked letter always kept, a card whose asked letter would be left off is not released); 88 crowded Biology lettered cards held (factory_out, not deleted); live lettered cards 1,324, crowded 0. (3 LOW) the lettered floor goes to any picture with letters (marks), not only cards with a target. Release 4,069 cards / 1,237 pictures."
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/CardPicture.tsx, factory pictures/run.py, pictures_pc/run_pc.py, release.py"
+    verified: "main agent: lint + tsc clean; originals 8,083; live crowded lettered cards 0"
+    needs_retesting: true
+
+  - task: "Fixes after iteration 232 — (1 HIGH) every CardPicture variant now keyed by picture id + variant (`-fit`, `-chip`, `-link`, `-fixed`) so the panel remounts per card and react-native-web always fires its onLayout (stale unmeasured panels fixed); (2 MEDIUM) letter spacing now by the figure's smallest on-screen size: spaced(marks, prefer, w, h) keeps letters >= 13 px apart where the figure is shown at 124 px high / <= 300 px wide (was 6.5% of width, failed on tall narrow figures); Drawn caps each circle at 0.48 x nearest-neighbour gap (never under 6 px) as a safety net; 122 Biology + 16 PC cards held as no longer made (kept in DB, not deleted); (3) typos: 'Ell membrane' -> 'Cell membrane' fixed in the figure record (original text kept), Title Case labels -> sentence case with people's names kept ('Middle Lamella' -> 'Middle lamella', 'Islets of Langerhans', 'Loop of Henle'); (4) by design: a lettered figure keeps its readable floor on very short screens and the card scrolls like a long text card"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/CardPicture.tsx, factory pictures/run.py, pictures_pc/run_pc.py, release.py"
+    verified: "main agent: lint + tsc clean; release 3,839 cards / 1,233 pictures; originals 8,083; NEET total 13,558; live lettered cards 1,248, crowded at smallest size 0, case/typo leftovers 0; backend suites 29 passed"
+    needs_retesting: true
+
+  - task: "Fixes after iteration 233 — (1 MEDIUM) context pictures (a small picture beside a text question) show no letters: release.py sends marks [] for every context diagram, and PictureDiagram strips any marks a phone already holds (letters meant nothing there and clashed with A-D options); (2) spacing width now the real solo picture area at 340 px: SMALLEST_W 248 (was 300); (3) labels: tidy() lowers any non-first Title Case word except abbreviations and people's names ('Red blood cell with antigen', 'ATP synthase subunits', 'Cytochrome oxidase subunits', 'Cloacal aperture', 'Calvin cycle', 'Islets of Langerhans', 'Bundle of His', 'Van der Waals'); 'CO,' read for CO2 -> 'CO₂'; lead() keeps a capital in question wording for people's names, abbreviations and ions ('His bundle', 'Golgi apparatus', 'Na+ channel', 'SA node'); NCERT-figure cards' name options now pass through tidy() at release; (4) event / count / fragment labels no longer asked (vague()): 'AV valves close', 'semilunar valves open/close', 'direction of blood flow', 'affected 1 in 4 chance', '2nd cycle', '2 pyruvic acid', 'spongy', 'palisade', 'right bundle'; 48 more Biology cards held as no longer made (kept in DB, never deleted)"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/CardPicture.tsx (PictureDiagram), factory pictures/run.py (tidy, lead, vague, PEOPLE, GAP), pictures_pc/run_pc.py, release.py"
+    verified: "main agent: lint + tsc clean; release 3,744 cards / 1,230 pictures; originals 8,083; NEET total 13,558; live lettered 1,094, crowded at 248x124 = 0; context cards with letters 0; live 'Cloacal Aperture' 0; test_t1_iter233_pictures_sanity + test_wc_bio_pictures 9 passed. Note: 'Ball and Socket joint' (wcf-6526e11fc012a85d) is a sourced exam question's own wording, kept as published, not a figure label"
+    needs_retesting: true
+
+  - task: "Fixes after iteration 234 (all LOW) — vague() also catches 'Stoma closing', 'Stoma opening', 'Nth cycle' (real openings such as 'Urethral opening' kept); 'Stigma style' added to MERGED (two labels read as one); flower figure wm-cf06e210670976 held (status held, held_from ready, reason kept: printed 'anther' left uncovered beside F) — record kept, not deleted; clean_title() tidies picture titles: working words removed ('Image', 'Labeled', 'with Labels', '—Etc', '(cropped)'), stray prefix removed, working names replaced ('Ovule-Gymno-Angio' -> 'Ovules of gymnosperms and angiosperms'), sentence case with people's and taxa names kept ('Hatch–Slack pathway', 'Wiggers diagram', 'Porifera and Cnidaria'); NCERT captions kept as printed"
+    implemented: true
+    working: true
+    file: "factory pictures/run.py (EVENT, MERGED, PEOPLE, clean_title, WORKING), wc_factory_figures (one figure held)"
+    verified: "main agent: release 3,693 cards / 1,229 pictures; originals 8,083; NEET total 13,558; live titles with stray inner capitals 2 (both correct proper names); leftover state/count/merged labels 0; held flower figure on 0 live cards; test_t1_iter233_pictures_sanity + test_wc_bio_pictures 11 passed"
+    needs_retesting: false
+
+  - task: "Factory restart-proofing (13 Dec 2026, after the environment wiped /tmp): common.py recreates /tmp/wc_cache folders at start; small outputs in factory/data/ (ncert_bio.json, ncert_pc.json, logs); release.py source() reuses a picture already in object storage when its cached image is gone (same path/sha, letters rescaled from the figure's width); pictures_pc/fetch_pc.py refetches the 47 NCERT PC books in 1 MB ranges; context.py check_one refetches a missing photo, and stops (leaving the photo 'found', never 'held') when a model call fails — 13 photos wrongly held by the key's daily spend limit were put back to 'found' (reason kept in why_before)"
+    implemented: true
+    working: true
+    file: "factory common.py, release.py, pictures/ncert_index.py, pictures_pc/index_pc.py, pictures_pc/fetch_pc.py, pictures/context.py"
+    verified: "main agent: release from an empty image cache identical to the previous one (1,229 pictures same path/sha/size, 3,693 cards, 1,309 context pairs, 0 px letter shift); 47/47 PC books fetched, ncert_pc.json rebuilt; originals 8,083, NEET total 13,558"
+    needs_retesting: false
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -1,0 +1,41 @@
+{
+  "summary": "RETEST of iteration_222 Picture Zoom fixes (PictureZoom.tsx / CardPicture.tsx) on the web preview, guest play only (no QA learner / store-review account, nothing written or deleted in the DB). Runs: NEET solo Plant Kingdom 390x844 x3 (one lettered, two unlettered) and 340x720 x2 (unlettered); NEET solo Morphology 390x844 (card + rf-feedback-reveal-open) and 340x720; NEET duel 390x844 and 340x720 (duel-card-diagram-open, lettered); CDP touch at 390 and 340; JEE Kinematics 340x720 regression. All 7 items pass. (1) Double-tap focal point: at the picture's centre tx/ty are within 1 px of 0 in every run (390: (0,1),(0,0),(0,-1),(0,0); 340: (0,1),(0,-1),(0,0); touch (0,1),(0,0)). At the top-left quarter it is +tx/+ty within 1 px of the expected (stageCentre - tap)*1.5 (for example 390: 137/127 vs 137/126; 340: 119/41 vs 118/41). (2) A mouse drag after zooming now moves unlettered photos. It worked in 5 of 5 unlettered runs and the lettered run, and is clamped exactly to ±room. (3) Safe area: ✕ at y=8 (insets.top+8), the credit ends 16 px above the bottom, and nothing overlaps (✕ / stage / help / credit) at either size. (4) The help line is one line (16 px), and the credit is its own <picture>-big-credit (line clamp 4). (5) The backdrop is rgba(0,0,0,0.95). The round's text behind it is now only luma 21/255 on 3, so it barely shows. (6) Single click/tap at 1x closes. Zoomed, a single click does nothing. ✕ closes while zoomed. Pinch stays within 1x..4x. (7) rf-card-diagram-open, duel-card-diagram-open and rf-feedback-reveal-open all open the view. Answer -> feedback -> next works after closing. The duel answer is counted. The clock keeps running (19 -> 15). There are no page errors. Two issues remain. NEW, MEDIUM: in solo, the after-answer (reveal) large picture closes itself about 5.3 s after the answer, because the round's 5 s auto-advance keeps running while it is open. LOW: credits longer than about 260 characters still lose their licence at 340, and longer than about 290 characters at 390. 8 credits in rf_cards are over 250 characters. No deprecated Expo packages are used. runOnJS has been replaced by scheduleOnRN.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Solo after-answer picture (AfterAnswer -> CardPicture rf-feedback-reveal) + rapid/session.tsx auto-advance", "issue": "Opening the book's figure large after answering does not stop the 5 s auto-advance (session.tsx:222-227, `card?.reveal ? 5000`). The round moves to the next card, CardPicture unmounts and the large view disappears about 5.3 s after the answer (measured at 390x844; reproduced at 340x720, where the round went from card 5 to 6 and then to 7 while the student was in the zoom). A student cannot study the zoomed figure. Reference: /app/frontend/app/rapid/session.tsx:225, /app/frontend/src/components/CardPicture.tsx:66,81", "testID": "rf-feedback-reveal-big", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "PictureZoom credit (<picture>-big-credit)", "issues": [
+        "numberOfLines=4 on the whole credit still cuts the licence and source of long credits. This was measured by putting real rf_cards credits into the live element: at 340x720 the 481-, 304- and 271-character credits are cut, and at 390x844 the 481- and 304-character ones are. 28 credits are over 200 characters and 8 are over 250 (for example the 481-character 'This image is a work by Mercy …' in Plant Kingdom). Suggest the same author/licence split as Credit() in CardPicture.tsx:53-61: author on up to 3 lines, then ' · licence · source' on its own line in white. Reference: PictureZoom.tsx:70"
+      ]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/t1_iter223_zoom_ui.py",
+    "/app/backend/tests/t1_iter222_zoom_touch.py",
+    "/app/backend/tests/t1_iter223_reveal_timer.py",
+    "/app/backend/tests/t1_iter223_reveal_debug.py",
+    "/app/backend/tests/t1_iter223_credit_fit.py"
+  ],
+  "action_items": [
+    "MEDIUM: pause the solo auto-advance while a picture's large view is open. For example, give CardPicture/AfterAnswer an onOpenChange(open) prop, and have session.tsx keep a `zooming` flag that the auto-advance effect checks like `reporting`, so the effect re-runs on close. Optionally also pause the pre-answer card clock, or keep it running by design.",
+    "LOW: in the PictureZoom footer, split the credit into author (numberOfLines 3) and ' · licence · source' (numberOfLines 1), as Credit() does, so the licence is always visible for the 8 credits over 250 characters.",
+    "Optional (carried over): pinch zooms about the centre, not about e.focalX/focalY."
+  ],
+  "critical_code_review_comments": [
+    "PictureZoom.tsx:17,46-47: `stage` is React state read inside the Tap worklet. That is fine because the Gesture objects are rebuilt every render, so the worklet gets the updated stage after onLayout. Shared values (sw/sh) would avoid the re-render, but this is not required.",
+    "PictureZoom.tsx:81: pointerEvents 'none' in the paper style also covers the big Drawn's retry Pressable (<picture>-big-retry). If the large picture fails to load, 'Tap to try again' cannot be tapped inside the zoom; only ✕ or reopening helps. This is a minor edge case.",
+    "CardPicture.tsx:70: bigH ≤ H-230-insets, and the stage at the worst case (4-line credit) is H-168-insets, so the picture always fits. The clamp uses the picture's width/height, not the paper's +8, which is negligible.",
+    "No expo-av, expo-barcode-scanner or expo-background-fetch. scheduleOnRN from react-native-worklets has replaced runOnJS."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "100% of the 7 retest items pass (25/25 x5 solo runs, 36/36 morphology 390, 12/12 duel x2, touch checks x2, JEE 1/1). New MEDIUM bug found outside the retest items (reveal zoom closed by auto-advance)."},
+  "seed_data_creation": "None. Guest play only; the database was read only (rf_cards credit lengths).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "python3 /app/backend/tests/t1_iter223_zoom_ui.py solo|duel|jee WxH [chapter-slug]. Set UNLET=1 to run the full gesture checks on a picture without letters. REVEAL_FULL=1 is not usable while the 5 s auto-advance closes the reveal zoom. t1_iter223_reveal_timer.py WxH should print 'still open after 15s: True' once the auto-advance pause is in. t1_iter223_credit_fit.py WxH puts real long credits into the live credit element and prints 'licence cut'. Touch: t1_iter222_zoom_touch.py WxH.",
+  "rca_of_issue": "Reveal zoom closes: session.tsx:222-227 starts setTimeout(fly(1), 5000) when a reveal card is answered. CardPicture's `big` state is local and invisible to the session, so the timer fires, the next card renders, AfterAnswer/CardPicture unmount and the Modal goes with them. Reproduce: NEET solo, Morphology of Flowering Plants, answer a card with rf-feedback-reveal-open, tap it, and wait: the view is gone at about 5.3 s."
+}

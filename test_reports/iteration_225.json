@@ -1,0 +1,22 @@
+{
+  "summary": "RETEST of iteration_224, the timed-out wait in rapid/session.tsx (the guard is now `if (!timedOut || reporting || zooming) return;`, zooming is in the deps, and reveal cards wait 5000 ms vs 2400 ms for others). Guest play only. No QA learner or store-review account was used, nothing was written to or deleted from the DB, and nothing was deployed. (1) PASS. `t1_iter224_reveal_timer.py 390x844 timeout` printed 'big still open after 10s: True', card 9 unchanged. The same run at 340x720 also printed True, card 1 unchanged. The new `t1_iter225_timeout_wait.py` checked the card counter every 200 ms while the view was open, and the card never changed at either size (390: card 8; 340: card 13). After ✕ the round moved on in 5.0 s at both sizes. Timed-out cards with the book's figure where no picture was opened moved on after 5.0 s (390) and 5.1 s (340). Other timed-out cards moved on after 2.4-2.5 s (6 cards at 390, 13 at 340). New check, PASS: the card diagram was opened large before the clock ran out, and it stayed open 6 s after the time-out with the card unchanged. After ✕ the round moved on in 2.5 s. (2) Regression PASS. The answered reveal still pauses: t1_iter223_reveal_timer showed the view still open after 15 s at 390 and 340. t1_iter224 answered mode at 390: auto-advance 5.2 s after ✕, and Next works. Solo UNLET 340: 25/25. Duel 390: 12/12 and duel 340: 12/12. JEE Kinematics 340: 1/1. No page errors in any run. No deprecated Expo packages.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/t1_iter225_timeout_wait.py",
+    "/app/backend/tests/t1_iter224_reveal_timer.py",
+    "/app/backend/tests/t1_iter223_reveal_timer.py",
+    "/app/backend/tests/t1_iter223_zoom_ui.py"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "session.tsx:235-241: the timed-out effect now returns early while zooming, and closing the view restarts the full wait. `card?.reveal` is read without being in the deps. That is safe, because timedOut only turns true for the card in view.",
+    "No expo-av, expo-barcode-scanner or expo-background-fetch in package.json."
+  ],
+  "updated_files": ["/app/backend/tests/t1_iter225_timeout_wait.py (new test only)"],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "100%: the timed-out reveal check passes at 2/2 sizes and the regression scripts all pass"},
+  "seed_data_creation": "None. Guest play only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "t1_iter225_timeout_wait.py WxH (NEET Morphology, guest) lets every card time out. It checks four things: a card diagram open while the time runs out, the timed-out reveal open for 10 s then ✕ (time to advance), plain timed-out cards (~2.4 s), and timed-out reveal cards where no picture was opened (~5 s). One run takes about 3-6 minutes, so start it with nohup."
+}

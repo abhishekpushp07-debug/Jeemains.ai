@@ -5,8 +5,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { FadeIn, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { CardClock } from "@/src/rapid/CardClock";
-import { RapidDiagram as BiologyDiagram, RapidDiagramSpec as Diagram, figureOptions, useOptionGrid } from "@/src/rapid/Diagram";
+import { RapidDiagram as BiologyDiagram, RapidDiagramSpec as Diagram, figureOptions, longCard, useOptionGrid, usePictureFit } from "@/src/rapid/Diagram";
 import { AfterAnswer, Reveal } from "@/src/components/CardPicture";
+import { useZoomOpen } from "@/src/components/PictureZoom";
 import { RewardPanel } from "@/src/components/game";
 import { useAuth } from "@/src/auth";
 import { ApiError, rf, uuid } from "@/src/api/client";
@@ -134,9 +135,11 @@ function RapidSessionRound() {
   const back = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)/rapid"));
   const card = cards[i];
   const og = useOptionGrid(card?.diagram, card?.options);
+  const zooming = useZoomOpen();
   const choice = picked && picked.id === card?.id ? picked.k : null;
   const timedOut = !!card && expired === card.id;
   const locked = choice !== null || timedOut;
+  const pf = usePictureFit(card?.id, locked);
   const fresh = session?.mode === "fresh";
 
   useEffect(() => {
@@ -218,23 +221,25 @@ function RapidSessionRound() {
     setExpired(card.id);
   };
 
-  // Auto-advance shortly after an answer locks (Next / swipe stay available); never while a report is being written.
+  // Auto-advance shortly after an answer locks (Next / swipe stay available); never while a report is being written
+  // or a picture is open large (the student is studying it; the wait starts again when it closes).
   useEffect(() => {
-    if (choice === null || timedOut || done || reporting) return;
+    if (choice === null || timedOut || done || reporting || zooming) return;
     // Wrong answers stay longer so the explanation can actually be read; a card with the book's figure (V8) longer still.
     const t = setTimeout(() => fly(1), card?.reveal ? 5000 : card && choice !== card.answer ? 2400 : 1000);
     return () => clearTimeout(t);
-  }, [choice, card?.id, reporting]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [choice, card?.id, reporting, zooming]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (timedOut) { playSfx("wrong", 0.6); buzz("warning"); }
   }, [timedOut]);
   useEffect(() => {
-    if (!timedOut || reporting) return;
-    // Same reading time as a wrong answer: the right option and the short note stay on screen.
-    const t = setTimeout(advance, 2400);
+    if (!timedOut || reporting || zooming) return;
+    // Same reading time as a wrong answer: the right option and the short note stay on screen (the book's figure: as
+    // long as after an answer); never while a picture is open large.
+    const t = setTimeout(advance, card?.reveal ? 5000 : 2400);
     return () => clearTimeout(t);
-  }, [timedOut, advance, reporting]);
+  }, [timedOut, advance, reporting, zooming]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Once a card locks, bring the explanation into view on short screens (it sits under the options).
   useEffect(() => {
@@ -312,13 +317,13 @@ function RapidSessionRound() {
 
       {done ? <Summary s={done} cards={cards} uid={uid} historical={!!p.review} onExit={back} onAgain={onAgain} onRepeat={(ids) => router.replace({ pathname: "/rapid/session", params: { exam: done.exam || p.exam, subject: cards[0]?.subject, ids: ids.join(",") } })} /> : card ? (
         <View style={{ flex: 1, paddingHorizontal: space.lg }}>
-          <ScrollView ref={scrollRef} testID="rf-card-scroll" style={styles.scroll} contentContainerStyle={styles.cardArea} showsVerticalScrollIndicator={false}>
+          <ScrollView ref={scrollRef} testID="rf-card-scroll" style={styles.scroll} contentContainerStyle={styles.cardArea} showsVerticalScrollIndicator={false} onLayout={pf.onView}>
             {cards[i + 1] ? <View pointerEvents="none" style={{ position: "absolute", left: 14, right: 14, top: 30, bottom: 6, borderRadius: radius.lg, backgroundColor: tint + "33", borderWidth: 1, borderColor: tint + "88", transform: [{ scale: 0.95 }] }} /> : null}
             <GestureDetector gesture={pan}>
-              <Animated.View entering={reduced ? undefined : FadeIn.duration(180)} testID="rf-card" style={[styles.questionCard, { borderColor: locked ? timedOut ? colors.warning : choice === card.answer ? colors.success : colors.error : tint + "66" }, cardStyle]}>
+              <Animated.View entering={reduced ? undefined : FadeIn.duration(180)} testID="rf-card" onLayout={pf.onCard} style={[styles.questionCard, { borderColor: locked ? timedOut ? colors.warning : choice === card.answer ? colors.success : colors.error : tint + "66" }, cardStyle]}>
                 <View style={{ height: 4, width: 48, borderRadius: 2, backgroundColor: tint }} />
                 <RapidText text={card.prompt} size={20} testID="rf-card-prompt" />
-                <BiologyDiagram diagram={card.diagram} testID="rf-card-diagram" />
+                {card.diagram ? <View onLayout={pf.onPic}><BiologyDiagram diagram={card.diagram} testID="rf-card-diagram" rows={!og.grid} long={longCard(card.prompt, card.options)} fit={pf.fit} /></View> : null}
                 {locked && card.formula ? <View style={styles.formula}><RapidText text={card.formula} size={21} testID="rf-card-formula" /></View> : null}
                 <View onLayout={og.onLayout} style={[{ gap: space.sm }, og.grid ? figureOptions.grid : null]}>
                   {card.options.map((o, k) => {

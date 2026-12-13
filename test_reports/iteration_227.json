@@ -1,0 +1,51 @@
+{
+  "summary": "Retest of the iteration-226 fixes on the preview (read-only; guests + TEST_ sessions only). FIX 1 (card_key) PASSES: a 10-card NEET Chemistry p-Block round dealt 10/10 picture cards in 3 of 3 rounds. Ray Optics dealt 6/6/6 and Botany Biological Classification 7/6/5. In 5 chapters of 30-card rounds and a whole-Chemistry round, no lettered figure was dealt twice and no two photo cards had the same answer. All 30 cards were unique. The weak-topic and revision decks return 200 with 30 cards and no held cards. FIX 2 PASSES: 77 molecular-model pictures used by live Chemistry cards were fetched via /api/rf/pictures/{id}?v={sha} and all have white corners and no black blocks. In the app, Phenol and Methanol balls show on white. Content fixes PASS: all 213 live pc-pictures-1 explanations are templated ('The picture shows X (group).' or 'Letter A marks ...') with no PDF junk. No 'Context', '(PSF)', 'CRUK' or 'Pituiary' titles remain. The thermometer cards, the Lead storage battery credit and the mica capacitor photo are all out of the live deck. No live card has Distillation/Fractional distillation or Optical fibre/TIR where one of them is the answer. FIX 7 is NOT FIXED: at 340x720, 6 of 20 picture cards still had option D under the Skip/Next bar (context and one-per-row photo cards). At 390x844, 3 of 9 Biology picture cards had options under the bar: long statement or match-list cards that carry a context photo, one with all 4 options hidden. NEW finding: one picture is shown on up to 10 of the 30 cards in an Alcohols round (one photo card plus many context cards using the same Phenol picture). The context prompts name the photo card's answer. Regression PASSES: JEE guest sees only JEE tabs and gets a JEE round. Zoom opens and ✕ closes. The duel vs Practice Rival plays at 340x720. The suites bio_pictures, factory_v8, wc205_scope and iter226 pass (39/39).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/rf/sessions (rapid_deck.card_key/choose)", "issue": "Context cards that reuse a photo card's picture are not limited. In 3 rounds of 30 Alcohols Phenols & Ethers cards, one picture (Phenol 3D balls) was shown on up to 10 cards of a round. Context prompts ('Phenol is more acidic than alcohol because…') name the photo card's answer. Sourced cards are dealt first inside a chapter, so the context card usually comes after the photo card: 0 of 10 Alcohols rounds had it first, but 1 of 5 Botany Biological Classification rounds did (Amoeba)."},
+      {"endpoint": "DB content (pc-pictures-1)", "issue": "4 live cards still put both halves of an ambiguous pair among the distractors. wcf-38cf81a890030b4d has Distillation + Fractional distillation (answer Column chromatography). wcf-51c7378a617e7f4a, wcf-9ca16f58c21ea8cd and wcf-c3032a8237d19083 have Optical fibre + Total internal reflection (answer Dispersion). The answer is not ambiguous, but the claim 'never pair' is not literally true."},
+      {"endpoint": "DB content (Biology context cards)", "issue": "18 live Biology context picture cards have an empty diagram.title. The app hides the heading, so nothing wrong is shown, but these are the 18 untitled cards from the iteration-226 action item."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PictureDiagram maxH (src/components/CardPicture.tsx:99-100)", "issue": "FIX 7 is not enough at 340x720. With one option per row (rows=true) or a context picture, maxH is 112 on small screens. The picture is about 110 px high, yet option D still sits about 30-45 px under the Skip/Next bar. Seen on Physics Magnetism & Matter cards 4 and 6 ('Magnets' context: B axial, B equatorial direction), Chemistry Alcohols card 12 ('Molecular models' context: phenol to benzene) and Botany Biological Classification cards 5, 7 and 10 (Fungi/Protists photo cards with names like Saccharomyces that do not fit the 2x2 grid, and the contractile-vacuole context card).", "testID": "rf-card-diagram / rf-option-3", "priority": "HIGH"},
+      {"component": "Context picture on long statement / match-list cards", "issue": "Biology Biological Classification cards like 'Select the correct combination of the statements (i-iv)…' and 'Match List-I with List-II…' carry a context photo. At 390x844 (solo) all 4 options were below the bar. In the 340x720 duel, all 4 options were below the viewport and the photo was still loading under a 12-line prompt. A long-option context card ('Lichens…', 40-char options) also had 1 option under the bar at 390x844.", "testID": "rf-card-diagram / duel-card-diagram", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_t1_iter227_pc_fixes.py",
+    "/app/backend/tests/t1_iter227_ui_pc_fixes.py",
+    "/app/backend/tests/t1_iter227_ui_duel_offline.py",
+    "/app/test_reports/pytest/iter227.xml",
+    "/app/test_reports/pytest/iter227_regression.xml"
+  ],
+  "action_items": [
+    "HIGH (FIX 7): at heights under 760 px, give a tight card (rows or context) a smaller picture, about 72-84 px like the duel's compact 84. Or show 1 credit line instead of 2 in solo on small screens, or hide the picture panel's title. Then re-run: CLS=12 python3 tests/t1_iter227_ui_pc_fixes.py 340x720 physics:magnetism-matter 12 (expect 'below' = 0 on every picture card).",
+    "MEDIUM: do not attach a context picture to cards whose prompt is long (statement lists '(i)…(iv)', 'Match List-I', more than about 150 characters), or hide the context picture when the prompt plus options cannot fit. Today these cards push every option below the bar or viewport (Biological Classification, in solo and in duel).",
+    "MEDIUM: limit how often one picture appears per round. Let card_key or choose count a context card's picture.id, for example at most 2 cards per picture per round. Also stop a context card from coming before a photo card with the same picture when its prompt names that photo's answer (Phenol was shown 10 times in one 30-card Alcohols round; one Amoeba leak was seen in Biological Classification).",
+    "LOW: replace the Distillation/Fractional distillation and Optical fibre/TIR distractor pairs on the 4 cards listed, if 'never pair' is meant literally.",
+    "LOW: give the 18 empty-titled Biology context cards real titles."
+  ],
+  "critical_code_review_comments": [
+    "rapid_deck.card_key: context cards are keyed by their own prompt, so nothing limits how many context cards share one picture, or a photo card and its context twins. This causes the repetition and leak above.",
+    "revision.weak_topic_deck applies card_key correctly; the weak-topic round showed no repeats.",
+    "CardPicture.PictureDiagram: maxH for small, tight cards is 112. The panel's fixed chrome (title row, 2 credit lines, padding, about 70 px) is what still pushes option D under the bar on a 340x720 screen.",
+    "Writing files into /app/backend/tests makes the backend reload (WatchFiles). Old 'datetime is not JSON serializable' tracebacks at gamify.py:415 (Dec 11-12) no longer reproduce: /api/rf/cards returns 200 for all NEET subjects."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_t1_iter227_pc_fixes.py (new)",
+    "/app/backend/tests/t1_iter227_ui_pc_fixes.py (new, from the iter226 UI script + junk/title/black checks)",
+    "/app/backend/tests/t1_iter227_ui_duel_offline.py (new, duel vs Practice Rival layout probe)"
+  ],
+  "success_rate": {"backend": "98% (53/54: 14/15 new + 39/39 regression; the failure is the new picture-repeat finding)", "frontend": "70% (FIX 2, zoom, JEE and duel flow pass; FIX 7 layout fails on 9 of 29 picture cards checked at 340x720 and 390x844)"},
+  "seed_data_creation": "None. Only guest users and TEST_-prefixed sprint and duel sessions were created by the API and UI runs. No approvals, holds or scopes were changed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend: cd /app/backend && python3 -m pytest -n 0 tests/test_t1_iter227_pc_fixes.py -v -s (about 90 s). test_same_picture_repeats_in_round is the open finding. UI: CLS=12 python3 tests/t1_iter227_ui_pc_fixes.py 340x720 tab:slug 12 shot (look for 'below the bar' issues; 'BLACK share' on graphite photos on black is a false positive). Duel: python3 tests/t1_iter227_ui_duel_offline.py 340x720 botany:biological-classification du (goes through rf-duel-ai, Practice Rival). The offline round (src/offline/PlainRound.tsx) was NOT tested in the UI. Its code passes rows={!og.grid} to the same PictureDiagram, so it is expected to behave like solo.",
+  "rca_of_issue": "FIX 7: in PictureDiagram, small and tight cards get maxH 112 (CardPicture.tsx:100). The picture shrinks, but the panel's fixed chrome (title, 2 credit lines, padding) plus four one-per-row options (60 px each) is still taller than the space left above the bar on 720 px. Long-prompt cards cannot fit at any picture size. Picture repetition: card_key returns the prompt fingerprint for context cards (rapid_deck.py:27-29), so the picture they share with a photo card is never treated as the same question."
+}

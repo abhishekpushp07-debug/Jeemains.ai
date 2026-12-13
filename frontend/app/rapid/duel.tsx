@@ -12,7 +12,7 @@ import { playSfx } from "@/src/sfx";
 import { arena, rapidColors as colors, radius, space, rapidSubjectColor as subjectColor } from "@/src/theme";
 import { GameIcon, GemColor } from "@/src/rapid/Art";
 import { ArenaBg, CloseButton, GoldTitle, RaisedButton } from "@/src/rapid/arena";
-import { RapidDiagram, figureOptions, useOptionGrid } from "@/src/rapid/Diagram";
+import { RapidDiagram, figureOptions, longCard, useOptionGrid, usePictureFit } from "@/src/rapid/Diagram";
 import { Radar } from "@/src/rapid/juice";
 import { Lineup, MatchPlayer, ScoreStrip, TeamBar, shownName } from "@/src/rapid/MatchParts";
 import { MatchResult } from "@/src/rapid/MatchResult";
@@ -135,6 +135,7 @@ function Match() {
   const screen = useWindowDimensions();
   const tight = screen.height < 760 && card?.diagram?.kind === "picture"; // a picture card on a short phone: all four options above the Skip bar
   const og = useOptionGrid(card?.diagram, card?.options);
+  const pf = usePictureFit(card?.id, choice !== null, 28);
   const verdict = fb && fb.index === idx ? fb : null;
   const playing = started && !!card;
   // Analytics: once per match, when card 1 opens (an old match opened for review is not a start).
@@ -266,8 +267,8 @@ function Match() {
         <ScoreStrip players={players} total={total} streak={streak} />
         {opp?.forfeit && players.length === 2 ? <View testID="duel-opponent-left" style={styles.leftNote}><T w="heavy" size={12} color={arena.badgeInk} style={styles.center}>{shownName(opp)} left. Finish your cards to take the win!</T></View> : null}
       </View>
-      <ScrollView ref={scroll} style={styles.flex} contentContainerStyle={styles.cardArea} showsVerticalScrollIndicator={false}>
-        <Animated.View key={card.id} entering={reduced ? undefined : FadeIn.duration(160)} testID="duel-card" style={[styles.questionCard, tight ? styles.tightCard : null, { borderColor: edge }]}>
+      <ScrollView ref={scroll} style={styles.flex} contentContainerStyle={styles.cardArea} showsVerticalScrollIndicator={false} onLayout={pf.onView}>
+        <Animated.View key={card.id} entering={reduced ? undefined : FadeIn.duration(160)} testID="duel-card" onLayout={pf.onCard} style={[styles.questionCard, tight ? styles.tightCard : null, { borderColor: edge }]}>
           {/* short phone, picture card: the header already names the chapter; the verdict floats in the corner */}
           <View style={tight ? styles.tightTop : styles.cardTop}>
             {tight ? null : <T w="bold" size={11} color={colors.muted} numberOfLines={1} style={styles.flex}>{card.chapter}</T>}
@@ -278,7 +279,7 @@ function Match() {
             </Animated.View> : null}
           </View>
           <RapidText text={card.prompt} size={tight ? 17 : 20} testID="duel-card-prompt" />
-          <RapidDiagram diagram={card.diagram} testID="duel-card-diagram" compact />
+          {card.diagram ? <View onLayout={pf.onPic}><RapidDiagram diagram={card.diagram} testID="duel-card-diagram" compact rows={!og.grid} long={longCard(card.prompt, card.options)} fit={pf.fit} /></View> : null}
           {verdict?.formula ? <View style={styles.formula}><RapidText text={verdict.formula} size={20} testID="duel-card-formula" /></View> : null}
           <View onLayout={og.onLayout} style={[styles.options, og.grid ? figureOptions.grid : null]}>
             {card.options.map((o: string, k: number) => {
