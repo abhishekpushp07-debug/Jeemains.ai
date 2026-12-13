@@ -2171,3 +2171,11 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
   stop-guard existed; 36 more photos wrongly held were put back to 'found' (why_before kept). Stop-guard now in place
   (context.py check_one raises SystemExit on a failed call). Collection finished: 930 photos found and waiting for
   checks, 143 ready, 629 held. Originals 8,083; NEET total 13,558.
+
+## NEET Rank = JEE Rank in NEET Blue pearl glass (14 Dec 2026) — DONE, iteration 235 passed
+- Owner: "Rank feature for neet will be same with rank feature of jee"; "Wahi design, NEET Blue rang mein; Pearl droplet glass"; JEE's gloss, running edge and diagonal glass ray on every tile; "MCC aur saare 36 states ek saath".
+- NEET's Rank tab (src/witcircle/rank/NeetRankTab.tsx) = JEE's tab structure: title, same 6 tiles (src/rank/ToolGrid.tsx `look` prop) as NEET Blue stones with pearl lustre + water droplets (look.tsx, Droplets.tsx), forms in each tile colour, night-navy page (theme.ts neetRank/neetRankEdges + NEET overlay of rankColors' dark neutrals). Design spec: plan/witcircle/part11/neet_rank_design.md.
+- Rank World works: Marks / Rank / Percentile -> pearl Rank Card (PearlCard.tsx), year rows 2026/2025/2024 (tap = card year), colleges link, WhatsApp share, sources; NTA official tables strip (Official.tsx; all 10 tables now matched to their PDFs and shown via /api/rank/neet).
+- Backend: POST /api/rank/neet/estimate (backend/wc_rank_estimate.py; NTA numbers only; same gate as /api/rank/neet). Tests: tests/test_wc_rank_estimate.py, tests/test_wc_rank.py, tests/test_t1_neet_rank_estimate_api.py (26 pass).
+- Cut off, Target marks, College world, Compare, Dream college: SOON panes until MCC (AIQ 15%, AIIMS, JIPMER, deemed, central, ESIC) + all 36 states/UTs 2024–2026 round-wise closing data is collected; they open together.
+- NEXT: collect MCC rounds 2024–2026 (official allotment PDFs) -> closing ranks per college/course/quota/category; then the 36 states/UTs; then build the 5 college tools on it.

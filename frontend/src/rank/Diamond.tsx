@@ -42,8 +42,8 @@ const RAYS = [
 ].join("");
 
 /** Hairline brilliant seen from above (the watermark of a black metal card). `size` is its width and height. */
-export function DiamondLine({ size, style }: { size: number; style?: StyleProp<ViewStyle> }) {
-  const line = { fill: "none", stroke: colors.custom_rankSparkle, strokeOpacity: 0.09, strokeWidth: 0.8 } as const;
+export function DiamondLine({ size, style, color = colors.custom_rankSparkle, opacity = 0.09 }: { size: number; style?: StyleProp<ViewStyle>; color?: string; opacity?: number }) {
+  const line = { fill: "none", stroke: color, strokeOpacity: opacity, strokeWidth: 0.8 } as const;
   return <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[{ width: size, height: size }, style]}>
     <Svg width={size} height={size} viewBox="0 0 200 200">
       <Circle cx={100} cy={100} r={96} {...line} />

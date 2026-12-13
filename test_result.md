@@ -1877,21 +1877,8 @@ witcircle_v6_11dec:
     verified: "main agent: release from an empty image cache identical to the previous one (1,229 pictures same path/sha/size, 3,693 cards, 1,309 context pairs, 0 px letter shift); 47/47 PC books fetched, ncert_pc.json rebuilt; originals 8,083, NEET total 13,558"
     needs_retesting: false
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  - task: "NEET Rank = JEE Rank in NEET Blue pearl glass (14 Dec 2026, owner: 'Rank feature for neet will be same with rank feature of jee'; 'Wahi design, NEET Blue rang mein; Pearl droplet glass'; 'MCC aur saare 36 states ek saath'). NEET's Rank tab is now JEE's Rank tab structure: title block, the same 6 tool tiles (Rank World, Cut off, Target marks, College world, College compare, Dream college) with JEE's gloss, running edge and corner-to-corner glass ray, in six NEET Blue stones with pearl lustre + water droplets; tool forms below in each tile's colour. Rank World works: Marks / Rank / Percentile switch -> pearl Rank Card (expected All India Rank range, percentile, qualifying cut-off by category/PwBD, № serial / candidates) + 'Saal ke hisaab se' rows 2026/2025/2024 (tap = card shows that year) + 'Is score se colleges dekho' + WhatsApp share + sources. The 5 college tools show a SOON pane (MCC + all 36 states/UTs open together). Backend POST /api/rank/neet/estimate (wc_rank_estimate.py, NTA numbers only, NEET builds only: 410 without X-WC-Type NEET). JEE Rank tab unchanged (ToolGrid/MetalCard/Diamond got optional props only)."
+    implemented: true
+    working: "NA"
+    file: "backend/wc_rank_estimate.py, backend/server.py, backend/tests/test_wc_rank_estimate.py, frontend/src/witcircle/rank/*, frontend/app/(tabs)/rank.tsx, frontend/src/rank/ToolGrid.tsx, frontend/src/rank/MetalCard.tsx, frontend/src/rank/Diamond.tsx, frontend/src/rank/JewelFace.tsx, frontend/src/theme.ts (neetRank, neetRankEdges, NEET night overlay of rankColors)"
+    needs_retesting: true

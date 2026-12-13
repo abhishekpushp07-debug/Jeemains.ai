@@ -40,7 +40,7 @@ import { MotionWhile, ScreenMotion } from "@/src/motion";
 import { X_ITEMS, XExam } from "@/src/rank/xApi";
 import { XColleges } from "@/src/rank/XTools";
 import { WC_EXAM } from "@/src/witcircle/shown";
-import { NeetRank } from "@/src/witcircle/NeetRank";
+import { NeetRankTab } from "@/src/witcircle/rank/NeetRankTab";
 
 type Exam = "jee" | "bitsat" | "comedk" | XExam;
 const COLLEGE_EXAMS: Exam[] = ["jee", "bitsat", "comedk", "adv", "wb"];
@@ -52,9 +52,9 @@ function summaryOf(b: FormBody) {
 }
 
 // JEELIVE.AI Rank: one text-only screen on pure black. The tool tiles are coloured metal cards; everything below stays quiet black. All cut-off data stays on our server.
-// Witcircle part 5: NEET's Rank tab shows the official tables (src/witcircle/NeetRank.tsx); JEE's is as before.
+// Witcircle NEET Rank: NEET's Rank tab is this same tab in NEET Blue pearl glass (src/witcircle/rank); JEE's is as before.
 export default function RankTabFor() {
-  return WC_EXAM === "NEET" ? <NeetRank /> : <RankTab />;
+  return WC_EXAM === "NEET" ? <NeetRankTab /> : <RankTab />;
 }
 
 function RankTab() {

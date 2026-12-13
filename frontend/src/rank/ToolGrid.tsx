@@ -9,14 +9,16 @@ import { IconName, Press, T } from "@/src/components/ui";
 import { Glyph } from "@/src/components/Glyph";
 import { Shine } from "@/src/analysis/Shine";
 import { rankColors as colors, space } from "@/src/theme";
-import { Jewel, JEWELS, JewelFace } from "./JewelFace";
-import { ACCENTS } from "./accent";
+import { Jewel, JEWELS, JewelFace, Tone } from "./JewelFace";
+import { Accent, ACCENTS } from "./accent";
 
 export type Tool = "rank" | "cutoff" | "target" | "college" | "compare" | "dream";
 export const TOOLS: Tool[] = ["rank", "cutoff", "target", "college", "compare", "dream"];
 /** A link that opens a tool on one exam (Stories 2.0, plan/plan.md §4): `at` makes the same link ask again. */
 export type Ask = { exam: string; at: string };
-type Tile = { key: Tool; icon: IconName; title: string; value: string; badge?: string };
+export type Tile = { key: Tool; icon: IconName; title: string; value: string; badge?: string };
+/** NEET's Rank tab (src/witcircle/rank) brings its own look to the same tiles: their stones, form colours, words and face. */
+export type ToolLook = { tones: Record<Tool, Tone>; accents: Record<Tool, Accent>; rows: Tile[][]; face: (t: Tool, on: boolean) => React.ReactNode };
 const ROWS: Tile[][] = [
   [{ key: "rank", icon: "podium", title: "RANK WORLD", value: "marks se rank" },
    { key: "cutoff", icon: "format-list-checks", title: "CUT OFF", value: "college / branch", badge: "NEW" }],
@@ -29,25 +31,25 @@ const ROWS: Tile[][] = [
 export const TOOL_JEWEL: Record<Tool, Jewel> = { rank: "maroon", cutoff: "indigo", target: "teal", college: "blood", compare: "champ", dream: "violet" };
 
 /** The chosen tile's edge: its form's colour and white, chasing each other. */
-const CHOSEN_EDGE = Object.fromEntries((Object.keys(TOOL_JEWEL) as Tool[]).map(k => [k, [ACCENTS[k].text, colors.custom_tileInk, ACCENTS[k].text, colors.custom_tileInk, ACCENTS[k].text]])) as unknown as Record<Tool, readonly [string, string, ...string[]]>;
+const chosenEdge = (a: Accent) => [a.text, colors.custom_tileInk, a.text, colors.custom_tileInk, a.text] as const;
 
-export function ToolGrid({ value, onChange, saved, colleges, dreams }: { value: Tool; onChange: (t: Tool) => void; saved: number; colleges: number; dreams: number }) {
+export function ToolGrid({ value, onChange, saved, colleges, dreams, look }: { value: Tool; onChange: (t: Tool) => void; saved: number; colleges: number; dreams: number; look?: ToolLook }) {
   const narrow = useWindowDimensions().width < 360;
   const compare = [colleges ? `${colleges} college` : null, saved ? `${saved} branch` : null].filter(Boolean).join(" · ");
   const valueOf = (t: Tile) => t.key === "compare" && compare ? compare : t.key === "dream" && dreams ? `${dreams} dream chune` : t.value;
   return <View accessibilityRole="tablist" style={styles.grid}>
-    {ROWS.map((row, r) => <View key={r} style={styles.row}>
-      {row.map((t, c) => <ToolTile key={t.key} t={t} on={t.key === value} narrow={narrow} order={r * 2 + c} onPress={() => onChange(t.key)} value={valueOf(t)} />)}
+    {(look?.rows ?? ROWS).map((row, r) => <View key={r} style={styles.row}>
+      {row.map((t, c) => <ToolTile key={t.key} t={t} on={t.key === value} narrow={narrow} order={r * 2 + c} onPress={() => onChange(t.key)} value={valueOf(t)} look={look} />)}
     </View>)}
   </View>;
 }
 
-function ToolTile({ t, on, narrow, value, order, onPress }: { t: Tile; on: boolean; narrow: boolean; value: string; order: number; onPress: () => void }) {
-  const jewel = TOOL_JEWEL[t.key], j = JEWELS[jewel];
+function ToolTile({ t, on, narrow, value, order, onPress, look }: { t: Tile; on: boolean; narrow: boolean; value: string; order: number; onPress: () => void; look?: ToolLook }) {
+  const jewel = TOOL_JEWEL[t.key], j = look?.tones[t.key] ?? JEWELS[jewel], a = (look?.accents ?? ACCENTS)[t.key];
   return <Press testID={`rank-tool-${t.key}`} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={`${t.title}. ${value}`}
-    onPress={onPress} scaleTo={0.97} style={[styles.press, { backgroundColor: j.to }, on && { ...glow, shadowColor: ACCENTS[t.key].text }]}>
+    onPress={onPress} scaleTo={0.97} style={[styles.press, { backgroundColor: j.to }, on && { ...glow, shadowColor: a.text }]}>
     {/* The glint reaches each tile a little after the one before it. */}
-    <Shine fill radius={18} ring={on ? 3 : 2} backdrop={<JewelFace jewel={jewel} on={on} />} edge={on ? CHOSEN_EDGE[t.key] : j.edge} gloss={j.gloss} glint={j.glint}
+    <Shine fill radius={18} ring={on ? 3 : 2} backdrop={look ? look.face(t.key, on) : <JewelFace jewel={jewel} on={on} />} edge={on ? chosenEdge(a) : j.edge} gloss={j.gloss} glint={j.glint}
       band={30} part={40} corner delay={order * 200} face={[on ? styles.tileOn : styles.tile, narrow && (on ? styles.tileOnNarrow : styles.tileNarrow)]}>
       <View style={[styles.icon, narrow && styles.iconNarrow, { backgroundColor: j.chip, borderColor: j.line }]}>
         <Glyph name={t.icon} size={narrow ? 15 : 17} color={j.ink} stroke={1.4} />

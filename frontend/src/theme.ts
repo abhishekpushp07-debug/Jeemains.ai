@@ -446,6 +446,43 @@ export const wc = {
   // NEET's Biology is Botany and Zoology: two greens (light screens; glows for the dark Quiz world).
   botany: "#15803D", zoology: "#4D7C0F", botanyGlow: "#4ADE80", zoologyGlow: "#A3E635",
 };
+// Witcircle NEET Rank (plan/witcircle/part11/neet_rank_design.md): the JEE Rank tab's world in NEET Blue pearl glass on
+// night navy. Six tool stones of one blue family (sapphire, aqua, ice pearl, cobalt, periwinkle, violet), their form
+// colours, the pearl Rank Card and the water droplets that sit on the glass. JEE never reads these.
+export const neetRank = {
+  page: "#040B1A", pageGlow: "rgba(47,107,255,0.20)", pageGlowSoft: "rgba(127,219,255,0.08)", pageClear: "rgba(4,11,26,0)",
+  title: "#F4F8FF", sub: "#8FA6D6", halo: "rgba(127,219,255,0.45)",
+  rank: "#2A5BE0", rankDeep: "#0B1F5C", rankChip: "#16399E", rankLine: "#9CC2FF", rankSoft: "#D6E4FF",
+  cutoff: "#0C8DB5", cutoffDeep: "#04435A", cutoffChip: "#08708F", cutoffLine: "#8BE3FA", cutoffSoft: "#D3F4FD",
+  target: "#F4F8FF", targetDeep: "#B4D0FF", targetChip: "#FFFFFF", targetLine: "#5C8FE6", targetSoft: "#24427F", targetInk: "#0B1A3A",
+  college: "#3B7BFF", collegeDeep: "#1440B8", collegeChip: "#2457D6", collegeLine: "#BFE9FF", collegeSoft: "#E1EEFF",
+  compare: "#5259D9", compareDeep: "#22286F", compareChip: "#3A40B0", compareLine: "#C3C6FF", compareSoft: "#E4E5FF",
+  dream: "#7547D6", dreamDeep: "#2D1673", dreamChip: "#5530B0", dreamLine: "#D3BFFF", dreamSoft: "#EDE4FF",
+  tileInk: "#FFFFFF", tileGloss: "rgba(255,255,255,0.22)", tileGlint: "rgba(255,255,255,0.55)",
+  lightGloss: "rgba(255,255,255,0.65)", lightGlint: "rgba(255,255,255,0.95)", lustre: "rgba(243,232,255,0.20)", lustreClear: "rgba(243,232,255,0)",
+  fRank: "#2456D8", fRankText: "#8FB6FF", fRankSoft: "rgba(36,86,216,0.22)", fRankLine: "rgba(143,182,255,0.65)",
+  fCutoff: "#1FB5DE", fCutoffText: "#6FDCF7", fCutoffSoft: "rgba(31,181,222,0.14)", fCutoffLine: "rgba(111,220,247,0.62)",
+  fTarget: "#BFD9FF", fTargetSoft: "rgba(191,217,255,0.13)", fTargetLine: "rgba(191,217,255,0.62)", fOn: "#0B1A3A",
+  fCollege: "#2F6BFF", fCollegeText: "#7FDBFF", fCollegeSoft: "rgba(47,107,255,0.18)", fCollegeLine: "rgba(127,219,255,0.7)",
+  fCompare: "#6E75F2", fCompareText: "#AEB3FF", fCompareSoft: "rgba(110,117,242,0.16)", fCompareLine: "rgba(174,179,255,0.62)",
+  fDream: "#7C4DFF", fDreamText: "#C2A8FF", fDreamSoft: "rgba(124,77,255,0.18)", fDreamLine: "rgba(194,168,255,0.65)",
+  fGloss: "rgba(255,255,255,0.45)", fGlint: "rgba(255,255,255,0.8)", fDeepGloss: "rgba(255,255,255,0.18)", fDeepGlint: "rgba(255,255,255,0.45)",
+  barFrom: "#2F6BFF", barTo: "#0E2F86", barGlow: "#4D8BFF", barHint: "#D6F3FF", barChip: "rgba(255,255,255,0.2)",
+  pearl0: "#FFFFFF", pearl1: "#EEF4FF", pearl2: "#F6ECFF", pearl3: "#D4E3FF", pearlSheen: "rgba(255,255,255,0.8)", pearlWater: "#1D4FD1",
+  pearlInk: "#0B1A3A", pearlMuted: "#55698F", pearlAccent: "#1D4FD1", pearlRule: "#6F9BFF", pearlLine: "rgba(29,79,209,0.16)",
+  pearlSpark: "#2F6BFF", pearlHalo: "rgba(255,255,255,0.9)", pearlGlow: "rgba(127,219,255,0.5)",
+  pearlClear: "rgba(255,255,255,0)", drop: "#FFFFFF", dropMid: "#D6E8FF", dropShade: "#0B1F5C", pearlBead: "#F6ECFF", pearlBeadDeep: "#B9C9F0",
+};
+// The colours that run round each NEET tile and form (the first comes back at the end), and round the pearl card.
+export const neetRankEdges = {
+  rank: ["#4D84FF", "#BFE9FF", "#F3E8FF", "#2F6BFF", "#4D84FF"],
+  cutoff: ["#2FC4EA", "#B9F1FF", "#4D84FF", "#2FC4EA"],
+  target: ["#FFFFFF", "#7FDBFF", "#F3E8FF", "#9CB7F0", "#FFFFFF"],
+  college: ["#7FDBFF", "#FFFFFF", "#2F6BFF", "#B9CCFF", "#7FDBFF"],
+  compare: ["#8C92FF", "#D9DBFF", "#4D84FF", "#8C92FF"],
+  dream: ["#A77BFF", "#F3E8FF", "#6F9BFF", "#A77BFF"],
+  pearl: ["#FFFFFF", "#9CC2FF", "#F3E6FF", "#7FDBFF", "#FFFFFF"],
+} as const;
 // The five streak diamonds, and the lights used by entry effects.
 export const gemColors = { red: "#FF4D5E", blue: "#4D7CFF", emerald: "#2FD27A", gold: "#FFD75E", kohinoor: "#F4F8FF" };
 export const fx = { fire: "#FF7A2F", ember: "#FFC24D", bolt: "#7DF9FF", white: "#FFFFFF", smoke: "#C9CED6", gold: "#FFD75E", crimson: "#FF4D5E", sky: "#4D7CFF", ice: "#9EF3E6", night: "#0B1026" };
@@ -662,6 +699,12 @@ if (PAINT === "NEET") {
       if (at && typeof at[last] === "string") at[last] = value;
     }
   }
+  // NEET's Rank tab is night navy, not black: its panels, fields, chips and sheets take a blue-black glass.
+  Object.assign(rankColors, {
+    surface: "#060E22", onSurfaceInverse: "#060E22", custom_card: "#0A1530", custom_cardRaised: "#102049", custom_cardLine: "#1A2B57",
+    custom_cardLineStrong: "#26407A", custom_barLine: "#142450", custom_rankBg: "#040B1A", custom_rankPanelSheen: "rgba(127,219,255,0.05)",
+    muted: "#93A3C6", custom_dim: "#8293B8", custom_eyebrow: "#8FA6D6", custom_softText: "#C6D1EA",
+  });
 }
 
 // The website's emblem draws its shield in three reds of its own (src/assets/brandLogo.ts); a NEET-painted run inks them

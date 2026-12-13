@@ -10,7 +10,7 @@ import { Diamond } from "./Diamond";
 export type Jewel = "maroon" | "indigo" | "teal" | "champ" | "blood" | "violet";
 /** from / to = the tile, corner to corner; ink = title and icon; soft = the small line; chip / line = the icon circle and its
  *  ring; badge = the word on the white NEW badge; edge = the colours that run round the tile; gloss / glint = its shine. */
-type Tone = { from: string; to: string; ink: string; soft: string; chip: string; line: string; badge: string;
+export type Tone = { from: string; to: string; ink: string; soft: string; chip: string; line: string; badge: string;
   edge: readonly [string, string, ...string[]]; gloss: string; glint: string };
 const deep = { ink: colors.custom_tileInk, gloss: colors.custom_tileGloss, glint: colors.custom_tileGlint };
 export const JEWELS: Record<Jewel, Tone> = {

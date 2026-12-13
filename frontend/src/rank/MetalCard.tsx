@@ -40,15 +40,15 @@ export const Eyebrow = ({ children }: { children: React.ReactNode }) =>
   <T w="bold" size={10.5} color={muted} style={styles.track}>{children}</T>;
 
 /** A 4-point sparkle star with curved sides. */
-const Star = ({ size, x, y }: { size: number; x: number; y: number }) => {
+const Star = ({ size, x, y, color }: { size: number; x: number; y: number; color: string }) => {
   const c = size / 2;
   return <Svg width={size} height={size} style={{ position: "absolute", left: x, top: y }}>
-    <Path d={`M${c} 0Q${c} ${c} ${size} ${c}Q${c} ${c} ${c} ${size}Q${c} ${c} 0 ${c}Q${c} ${c} ${c} 0Z`} fill={colors.custom_rankSparkle} />
+    <Path d={`M${c} 0Q${c} ${c} ${size} ${c}Q${c} ${c} ${c} ${size}Q${c} ${c} 0 ${c}Q${c} ${c} ${c} 0Z`} fill={color} />
   </Svg>;
 };
 
 /** Two silver glints beside the big number that slowly trade brightness (still under Reduce Motion). */
-function Sparkle() {
+function Sparkle({ color = colors.custom_rankSparkle }: { color?: string }) {
   const reduced = useStill();
   const glow = useSharedValue(1);
   useEffect(() => {
@@ -60,19 +60,20 @@ function Sparkle() {
   const big = useAnimatedStyle(() => ({ opacity: glow.value }));
   const small = useAnimatedStyle(() => ({ opacity: 1.25 - glow.value }));
   return <View style={styles.sparkle} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-    <Animated.View style={[StyleSheet.absoluteFill, big]}><Star size={15} x={4} y={0} /></Animated.View>
-    <Animated.View style={[StyleSheet.absoluteFill, small]}><Star size={8} x={15} y={18} /></Animated.View>
+    <Animated.View style={[StyleSheet.absoluteFill, big]}><Star size={15} x={4} y={0} color={color} /></Animated.View>
+    <Animated.View style={[StyleSheet.absoluteFill, small]}><Star size={8} x={15} y={18} color={color} /></Animated.View>
   </View>;
 }
 
-export const SerifBig = ({ children, testID }: { children: string; testID?: string }) => {
+/** `ink` / `spark` / `halo`: the number's colour, its glints and its glow on a card of another colour (NEET's pearl card). */
+export const SerifBig = ({ children, testID, ink = silver, spark, halo }: { children: string; testID?: string; ink?: string; spark?: string; halo?: string }) => {
   const { width } = useWindowDimensions();
   // Fits one line on every phone (web has no adjustsFontSizeToFit): screen + card padding and the glints, ~0.5em per serif digit.
   const room = Math.min(width, 560) - 2 * space.lg - 2 * space.xl - 26;
   const size = Math.max(22, Math.min(36, Math.floor(room / (children.length * 0.5))));
   return <View style={styles.bigRow}>
-    <T testID={testID} color={silver} numberOfLines={1} adjustsFontSizeToFit style={[styles.big, { fontSize: size, lineHeight: Math.round(size * 1.22) }]}>{children}</T>
-    <Sparkle />
+    <T testID={testID} color={ink} numberOfLines={1} adjustsFontSizeToFit style={[styles.big, { fontSize: size, lineHeight: Math.round(size * 1.22) }, halo ? { textShadowColor: halo, textShadowRadius: 6 } : null]}>{children}</T>
+    <Sparkle color={spark} />
   </View>;
 };
 

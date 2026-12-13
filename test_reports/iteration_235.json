@@ -1,0 +1,40 @@
+{
+  "summary": "NEET Rank tab (Witcircle, NEET Blue pearl) + POST /api/rank/neet/estimate tested over the public URL, plus JEE Rank regression. Backend: 16/16 core API checks pass (marks 550 UR/EWS -> 2026 rank 36,900-38,800 mid 37,700, pct 98.1173, qualifies {ok:true,cutoff:213}, candidates 1999895; 2024 ok:false with why; 715 -> mid 2; 200 UR ok:false/213, OBC ok:true/177, UR+PwBD ok:true/194; rank 50000 -> 2026 includes 535; rank 25000 -> 563-573; pct 99.5 -> 10000; 422 with Hinglish detail for 721, 10.5, rank 0, pct 101, 'GEN'; monotonic 715..165). Unit tests 9/9 pass. ONE MISMATCH with the review request: the route is gated only by X-WC-Build (neet_now); with X-WC-Build alone, or with X-WC-Type: jee.12, it still answers 200 (only no headers -> 410). Frontend NEET (390x844 and 340x720): page/title rule 'WITCIRCLE · NEET RANK', 6 tiles with SOON on the 5 college tiles, no text clipping/overlap, no horizontal scroll; empty -> 'Marks daalo.', 800 -> range error, 550 -> pearl card (badge 2026, rank range, PERCENTILE 98.12, '213+ marks · Qualified', serial 37,700 / 19,99,895), year 2025 tap moves the card to 2025, 2024 tap does nothing (why text shown), Rank 25000 -> '563 – 573 / 720', Percentile 99.5 -> '≤ 10,000', each mode keeps its own answer, Edit reopens with value, OBC/UR qualify texts correct, each SOON tile shows only its pane, 'Is score se colleges dekho' opens College SOON pane, WhatsApp share opens api.whatsapp.com with a 'Witcircle' caption, source opens the NTA PDF, error state (aborted call) shows ErrorBox + Retry works. JEE regression: JEELIVE.AI · Rank rule, same 6 tiles/colours with NEW badges, marks 180 -> rp-card (99.08-99.15, CRL 13,029-14,029), Cut off/Target/College/Compare/Dream panes open. No page errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/rank/neet/estimate", "issue": "Gate is X-WC-Build only (exam_groups.require_active_exam -> witcircle.neet_now checks the build mark + NEET switch, not the student type). Without X-WC-Type, or with X-WC-Type: jee.12, it answers 200; the review request expected 410 without X-WC-Type. No headers -> 410 as expected. Decide whether the type should be required; if not, the expectation is wrong."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "YearRows (RankWorld.tsx:183)", "issue": "A year that cannot be chosen (2024 for marks 550) has no aria-disabled on web: accessibilityState {disabled} does not reach the DOM through Press. Tapping it correctly does nothing.", "testID": "nr-years-2024", "priority": "low"},
+      {"component": "ErrorBox in RankWorld", "issue": "When the estimate call fails the box shows the raw browser text 'Failed to fetch' (English, technical) instead of a Hinglish line; Retry works.", "testID": "nr-error", "priority": "low"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "NEET Rank 340x720", "issues": ["Collapsed summary bar text is ellipsized ('550 / 720 marks · General / EWS · NEE...'): same shared Summary component as JEE, acceptable but the exam name is cut.", "Dream college pane header icon is 'bullseye-arrow' (same as Target marks) while its tile uses 'star-shooting-outline' (look.tsx NEET_ACCENTS.dream.icon)."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_t1_neet_rank_estimate_api.py", "/app/test_reports/pytest/pytest_t1_neet_rank.xml"],
+  "action_items": [
+    "Decide on the NEET estimate gate: require X-WC-Type neet.* (410 otherwise) as the review states, or keep build-only gating and update the expectation (tests marked xfail in test_t1_neet_rank_estimate_api.py).",
+    "Optional: forward accessibilityState.disabled (aria-disabled) for non-choosable year rows.",
+    "Optional: map network failures in the NEET estimate ErrorBox to a Hinglish message.",
+    "Optional: give the Dream college pane its own icon (star-shooting-outline) to match its tile."
+  ],
+  "critical_code_review_comments": [
+    "wc_rank_estimate.py: clean, pure arithmetic, Pydantic + manual 422s, no DB writes, Cache-Control no-store (ingress adds no-cache, must-revalidate).",
+    "RankWorld.tsx: per-mode queries/results/years work as designed; loading/error/retry present; testIDs complete.",
+    "ToolGrid/MetalCard/Diamond/JewelFace changes are optional props with JEE defaults; JEE render verified unchanged.",
+    "No deprecated Expo packages (expo-av / expo-barcode-scanner / expo-background-fetch) in package.json."
+  ],
+  "updated_files": ["/app/backend/tests/test_t1_neet_rank_estimate_api.py (new)"],
+  "success_rate": {"backend": "89% (16/18; 2 xfail = X-WC-Type gate expectation)", "frontend": "100% of tested NEET flows and JEE regression"},
+  "seed_data_creation": "None created. NOTE: the TEST account 9000004290's synced student type (wc type on the account) was changed by the chooser during testing (NEET -> JEE -> NEET, newest wins); it was last set to NEET 12. Local NEET form save key wc.neet.rank.world written in test browsers only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "To get NEET mode: in add_init_script set localStorage 'wc.paint.v1'='NEET' and 'wc.type.v1'=JSON.stringify(JSON.stringify({exam:'NEET',cls:'12',at:Date.now()})) INSIDE JS (Python json.dumps twice is only one JS level). Sign-in: wait for input[placeholder='Mobile number'], type with keyboard, then get_by_text('Sign in', exact=True).last. The account's synced type wins if newer: a JEE choice made later turns NEET contexts back to JEE on load. Save storage_state and reuse via browser.new_context(storage_state=...).",
+  "rca_of_issue": ""
+}
