@@ -7,8 +7,9 @@ import Svg, { Circle, Defs, G, Line, Marker, Path, Rect, SvgXml, Text as SvgText
 import { GlassCard, PressScale } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
 import { BounceIcon } from "@/src/kit/feedback";
-import { type Hue, useTheme } from "@/src/theme";
+import { type Hue, radius, useTheme, water } from "@/src/theme";
 import { useHues } from "@/src/tint/tint";
+import { WaterCardSkin } from "@/src/tint/water";
 import { T } from "@/src/type/Text";
 import type { DiagramItem, WitCard } from "@/src/witcards/data";
 
@@ -123,11 +124,13 @@ const glow = (c: string) =>
 /** Phase 34c: each section is a barely tinted glass band of its own hue with a fine marker and icon (the band reaches
  *  into the card's padding and gaps by negative margins, so no text moves). Light: the label in the hue's deep ink;
  *  Royal Navy: white text, colour on the marker, icon and rim only. */
-function Labelled({ testID, icon, label, text, hue }: { testID: string; icon: "bolt" | "info" | "target"; label: string; text: string; hue: Hue }) {
+function Labelled({ testID, icon, label, text, hue, water: onWater }: { testID: string; icon: "bolt" | "info" | "target"; label: string; text: string; hue: Hue; water?: boolean }) {
   const { colors, scheme } = useTheme();
   const light = scheme === "light";
+  // Phase 34e: on the water card the band's hue sits over a pearl underlay, so green / amber / coral read calm on the tint
+  const under = onWater && light ? ({ ...(Platform.OS === "web" ? { backgroundImage: `linear-gradient(${hue.wash}, ${hue.wash})` } : { experimental_backgroundImage: `linear-gradient(${hue.wash}, ${hue.wash})` }), backgroundColor: water.bandUnder.light } as ViewStyle) : null;
   return (
-    <View testID={testID} style={[styles.block, styles.band, { backgroundColor: hue.wash, borderColor: hue.wash.replace(/[\d.]+\)$/, light ? "0.22)" : "0.2)"), borderLeftColor: hue.stroke }]}>
+    <View testID={testID} style={[styles.block, styles.band, { backgroundColor: hue.wash, borderColor: hue.wash.replace(/[\d.]+\)$/, light ? "0.22)" : "0.2)"), borderLeftColor: hue.stroke }, under]}>
       <View style={styles.tag}>
         <Icon name={icon} size={13} color={hue.stroke} strokeWidth={icon === "bolt" ? 1.9 : 1.5} filled={icon === "bolt"} />
         <T variant="eyebrow" style={{ color: light ? hue.ink : colors.text }}>{label}</T>
@@ -137,14 +140,16 @@ function Labelled({ testID, icon, label, text, hue }: { testID: string; icon: "b
   );
 }
 
-export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, index, total, hue }: {
-  card: WitCard; glyphs: Glyphs; subtopic?: string; width: number; starred: boolean; onStar: () => void; index: number; total: number; hue?: Hue;
+/** `water` (Phase 34e): the water-card glass in the exam's lightest tint (JEE peach-apricot, NEET blush-rose). */
+export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, index, total, hue, water: onWater }: {
+  card: WitCard; glyphs: Glyphs; subtopic?: string; width: number; starred: boolean; onStar: () => void; index: number; total: number; hue?: Hue; water?: boolean;
 }) {
   const { colors } = useTheme();
   const h = useHues();
   const inner = width - 40;
   return (
-    <GlassCard testID={`witcard-${card.id}`} style={[styles.card, { width }]} tint={hue}>
+    <GlassCard testID={`witcard-${card.id}`} style={[styles.card, { width }]} tint={onWater ? undefined : hue}>
+      {onWater ? <WaterCardSkin radius={radius.xl} /> : null}
       <View style={styles.head}>
         <View style={styles.meta}>
           <T testID="witcard-count" variant="caption" tone="tertiary" numberOfLines={1} style={styles.count}>{index} / {total}</T>
@@ -164,9 +169,9 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
         </View>
       ) : null}
       <T testID="witcard-core" variant="body" style={{ color: colors.textSecondary }}>{card.core}</T>
-      <Labelled testID="witcard-shortcut" icon="bolt" label="EXAM SHORTCUT" text={card.shortcut} hue={h.green} />
-      <Labelled testID="witcard-insight" icon="target" label="EXAM INSIGHT" text={card.insight} hue={h.amber} />
-      {card.trap ? <Labelled testID="witcard-trap" icon="info" label="COMMON TRAP" text={card.trap} hue={h.coral} /> : null}
+      <Labelled testID="witcard-shortcut" icon="bolt" label="EXAM SHORTCUT" text={card.shortcut} hue={h.green} water={onWater} />
+      <Labelled testID="witcard-insight" icon="target" label="EXAM INSIGHT" text={card.insight} hue={h.amber} water={onWater} />
+      {card.trap ? <Labelled testID="witcard-trap" icon="info" label="COMMON TRAP" text={card.trap} hue={h.coral} water={onWater} /> : null}
       <T testID="witcard-ncert" variant="caption" tone="tertiary">{card.ncert}</T>
     </GlassCard>
   );

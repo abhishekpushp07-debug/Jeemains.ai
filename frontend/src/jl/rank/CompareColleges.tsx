@@ -179,7 +179,7 @@ function CollegeTable({ cols, notes }: { cols: CollegeCol[]; notes: string[] }) 
       <T testID={testID} color={colors.custom_rankSilver} style={tableStyles.serif}>{s.marks}</T>
       <T size={10.5} color={colors.muted}> / {FULL[exam]}</T>
     </View>
-    <T size={small} color={colors.custom_softText} numberOfLines={4}>{s.branch}</T>
+    <T size={small} color={colors.custom_softText}>{s.branch}</T>
     <T size={tight ? 9.5 : 10.5} color={colors.muted} numberOfLines={3}>{exam === "bitsat" ? `Cutoff ${s.close}` : `Closing ${fmt(s.close)} ${s.rank_label}`} · {s.label}</T>
   </View> : <Dash />;
   return <Strip title="College vs college" testID="cmp-college-table">

@@ -2,6 +2,7 @@
 Throwaway t20 guests and 600000xxxx throwaway accounts only."""
 import concurrent.futures as cf
 import random
+import threading
 import uuid
 
 import pymongo
@@ -12,6 +13,7 @@ from dotenv import dotenv_values
 ENV = dotenv_values("/app/backend/.env")
 M = pymongo.MongoClient(ENV["MONGO_URL"])[ENV["DB_NAME"]]
 B = dotenv_values("/app/frontend/.env")["EXPO_PUBLIC_BACKEND_URL"].rstrip("/") + "/api"
+LOCAL = "http://localhost:8001/api"
 S = requests.Session()
 
 
@@ -217,9 +219,16 @@ def test_quest_and_old_rid_once_after_many_refs():
 # iter34: parallel same rid charges once; failed buy (no coins) frees the rid
 def test_parallel_same_rid_and_failed_rid_reuse():
     h, uid = guest(coins=500)
+    # Phase 34d: the 5 buys race on the app server itself (not through the preview ingress, whose occasional 502 under a
+    # busy suite made this flaky), released together by a barrier so they truly overlap; any failure says what it got.
+    gate = threading.Barrier(5)
+
+    def buy(_):
+        gate.wait(timeout=10)
+        return requests.post(f"{LOCAL}/rf/shop/buy", headers=h, json={"id": "streak_freeze", "rid": "same"}, timeout=30)
     with cf.ThreadPoolExecutor(5) as ex:
-        rs = list(ex.map(lambda x: requests.post(f"{B}/rf/shop/buy", headers=h, json={"id": "streak_freeze", "rid": "same"}), range(5)))
-    assert all(r.status_code == 200 for r in rs)
+        rs = list(ex.map(buy, range(5)))
+    assert all(r.status_code == 200 for r in rs), [(r.status_code, r.text[:120]) for r in rs]
     assert prof(uid)["coins"] == 380 and prof(uid)["freezes"] == 1
     h2, uid2 = guest(coins=50)
     assert S.post(f"{B}/rf/shop/buy", headers=h2, json={"id": "streak_freeze", "rid": "k"}).status_code == 409

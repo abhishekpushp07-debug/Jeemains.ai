@@ -170,7 +170,7 @@ function XItemCard({ it, n, trend, testID, onPress }: { it: XItem; n?: number; t
       <T size={11.5} color={colors.muted}>{it.kind} · {it.place}</T>
     </View>
     <T w="bold" size={15} numberOfLines={3}>{it.college}</T>
-    <T size={12.5} color={colors.custom_softText} numberOfLines={3}>{it.branch}{it.degree ? ` (${it.degree})` : ""}</T>
+    <T size={12.5} color={colors.custom_softText}>{it.branch}{it.degree ? ` (${it.degree})` : ""}</T>
     <T size={12} color={colors.muted} numberOfLines={2}>{it.path} · closing {fmt(it.close)} {it.rank_type} ({it.round}){it.y25 ? ` · ${trend}: ${fmt(it.y25)}` : ""}</T>
     {it.gap ? <T w="semibold" size={12} color={colors.custom_flame}>{it.gap}</T> : null}
     <T w="semibold" size={12} color={colors.custom_rankSilver}>Har round ka cutoff ›</T>

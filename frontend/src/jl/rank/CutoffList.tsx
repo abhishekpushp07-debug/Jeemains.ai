@@ -120,8 +120,8 @@ function Row({ r, by, metric, n, testID, near, labelLines }: { r: CutoffRow; by:
     <View style={styles.head}>
       {n ? <T w="heavy" size={12} color={colors.custom_dim} style={styles.num}>{n}</T> : null}
       <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
-        <T testID={`${testID}-title`} w="bold" size={14.5} numberOfLines={3}>{by === "college" ? r.branch : r.college}</T>
-        {by === "branch" ? <T size={13} color={colors.custom_softText} numberOfLines={3}>{r.branch}</T> : null}
+        <T testID={`${testID}-title`} w="bold" size={14.5}>{by === "college" ? r.branch : r.college}</T>
+        {by === "branch" ? <T size={13} color={colors.custom_softText}>{r.branch}</T> : null}
         <T size={11.5} color={colors.muted} numberOfLines={2}>{by === "branch" ? `${r.place} · ${r.path}` : r.path}</T>
       </View>
       {r.tag ? <Tag testID={`${testID}-tag`} label={TAG[r.tag].label} ink={TAG[r.tag].ink} soft={TAG[r.tag].soft} /> : null}

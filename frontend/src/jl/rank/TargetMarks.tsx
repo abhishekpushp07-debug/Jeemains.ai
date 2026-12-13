@@ -133,7 +133,7 @@ function JeeRow({ r, rounds, open, onPress, testID }: { r: JeeTargetRow; rounds:
   return <View style={styles.row}>
     <Press testID={testID} onPress={onPress} scaleTo={0.99} accessibilityState={{ expanded: open }} accessibilityLabel={`${r.branch}: Normal paper ${f.marks.normal} marks`} style={styles.rowMain}>
       <View style={{ flex: 1, gap: 3 }}>
-        <T w="bold" size={14} numberOfLines={2}>{r.branch}{r.degree ? ` (${r.degree})` : ""}</T>
+        <T w="bold" size={14}>{r.branch}{r.degree ? ` (${r.degree})` : ""}</T>
         <T size={12} color={colors.muted}>{r.path}</T>
         <T size={12} color={colors.muted}>Closing {fmt(f.close)} {r.rank_type} · {f.label}{r.seats ? ` · ${r.seats} seats` : ""}</T>
       </View>

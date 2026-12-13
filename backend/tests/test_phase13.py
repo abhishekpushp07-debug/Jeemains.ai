@@ -4,6 +4,9 @@ import time
 import uuid
 
 import httpx
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from phones import free_phone  # noqa: E402
 
 API = "http://localhost:8001/api/rf"
 LOM = {"subject": "Physics", "chapter": "jee-phy-11-laws-of-motion"}
@@ -123,7 +126,7 @@ def test_guest_sprints_merge_once():  # JRN-127, REQ-234
     h = {"X-Guest-Id": gid}
     s = deal(h).json()
     httpx.post(f"{API}/sessions/{s['id']}/complete", headers=h, json={"results": []})
-    phone = f"600003{random.randint(0, 9999):04d}"
+    phone = free_phone()
     r = httpx.post("http://localhost:8001/api/account/create", json={"name": "RF Test", "phone": phone, "pin": "5172", "pin2": "5172", "guest_id": gid})
     if r.status_code == 409:  # number taken by an earlier run: sign in with the same guest (merge must not repeat)
         r = httpx.post("http://localhost:8001/api/account/signin", json={"phone": phone, "pin": "5172", "guest_id": gid})

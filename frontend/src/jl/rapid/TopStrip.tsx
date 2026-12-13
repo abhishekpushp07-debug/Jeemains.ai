@@ -52,5 +52,5 @@ const styles = StyleSheet.create({
   level: { position: "absolute", right: -4, bottom: -4, minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 4, alignItems: "center", justifyContent: "center", backgroundColor: arena.badge, borderWidth: 1.5, borderColor: arena.badgeInk },
   pill: { flexDirection: "row", alignItems: "center", gap: 4, height: 44, paddingHorizontal: 8, borderRadius: 22, backgroundColor: arena.panelEdge, borderWidth: 1.5, borderColor: arena.rim },
   pillNarrow: { paddingHorizontal: 5, gap: 3 },
-  plus: { width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: arena.teal, borderWidth: 1.5, borderColor: arena.tealOutline, marginLeft: 2 },
+  plus: { width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: arena.tealPlus, borderWidth: 1.5, borderColor: arena.tealOutline, marginLeft: 2 },
 });

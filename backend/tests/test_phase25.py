@@ -6,6 +6,9 @@ import uuid
 import requests
 
 from tests.test_phase20 import B
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from phones import free_phone  # noqa: E402
 
 CH = {"subject": "Physics", "chapter": "jee-phy-11-laws-of-motion"}
 
@@ -13,7 +16,7 @@ CH = {"subject": "Physics", "chapter": "jee-phy-11-laws-of-motion"}
 def account(name: str) -> dict:
     g = {"X-Guest-Id": "zz" + uuid.uuid4().hex[:12]}
     for _ in range(5):
-        r = requests.post(f"{B}/account/create", headers=g, json={"name": name, "phone": f"600008{uuid.uuid4().int % 10000:04d}", "pin": "5172", "pin2": "5172"})
+        r = requests.post(f"{B}/account/create", headers=g, json={"name": name, "phone": free_phone(), "pin": "5172", "pin2": "5172"})
         if r.status_code != 409:
             break
     assert r.status_code in (200, 201), r.text

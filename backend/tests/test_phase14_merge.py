@@ -2,6 +2,9 @@
 import os, random, uuid
 import requests
 from dotenv import load_dotenv
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from phones import free_phone  # noqa: E402
 
 load_dotenv('/app/frontend/.env')
 BASE = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/') + "/api"
@@ -15,7 +18,7 @@ def test_guest_xp_merges_once():
     res = [{"card_id": c["id"], "outcome": "correct", "choice": c["answer"], "ms": 2000} for c in s["cards"][:3]]
     done = requests.post(f"{BASE}/rf/sessions/{s['id']}/complete", headers=H, json={"results": res}).json()
     assert done["reward"]["xp"] == 30 and done["reward"]["coins"] == 6
-    phone = f"600006{random.randint(0, 9999):04d}"
+    phone = free_phone()
     r = requests.post(f"{BASE}/account/create", json={"name": "TEST Merge", "phone": phone, "pin": "5172", "pin2": "5172", "exam": "JEE"})
     if r.status_code != 200:
         r = requests.post(f"{BASE}/account/signin", json={"phone": phone, "pin": "5172"})

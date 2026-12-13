@@ -14,6 +14,9 @@ from pymongo import MongoClient
 from core.config import DB_NAME, MONGO_URL
 
 from features.accounts.test_accounts import T, seed_env  # TEST phones/PINs: untracked file, never in code
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from phones import free_phone  # noqa: E402
 API = "http://localhost:8001/api"
 db = MongoClient(MONGO_URL)[DB_NAME]
 T1, T2, T3 = (T.phone(1), T.pin(1), T.code(1)), (T.phone(2), T.pin(2), T.code(2)), (T.phone(3), T.pin(3), T.code(3))
@@ -41,8 +44,8 @@ def sign_in(phone, pin, **kw):
 
 
 def throwaway():
-    # 10,000 throwaway numbers (600002xxxx), so a rerun never lands on a number an earlier run left behind (409).
-    return f"600002{random.randint(0, 9999):04d}"
+    # Phase 34d: a free number in the wide 6001xxxxxx range (the 600002xxxx range filled up), marked is_test at exit
+    return free_phone()
 
 
 def test_create_and_messages():  # JRN-77, 78, 79

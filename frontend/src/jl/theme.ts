@@ -427,6 +427,8 @@ export const arena = {
   // Cards and player rows are near-black cherry glass with a ruby rim, so they stand clear of the blood-red stage.
   panel: "#16070A", panelHi: "#2B0C12", panelEdge: "#0A0304", rim: "#8E2231", rimHi: "#FF6B7A", bar: "#0D0406",
   teal: "#14B8A6", tealHi: "#3EE6D0", tealDeep: "#0B6F65", tealOutline: "#064E47",
+  // the "+" buttons' fill: the same teal a shade deeper, so their white "+" reads at 3.18:1 (was 2.49 on `teal`)
+  tealPlus: "#10A293",
   gold: "#FFD75E", goldDeep: "#C98A12", goldSoft: "rgba(255,215,94,0.16)",
   aqua: "#9EF3E6", text: "#FFFFFF", muted: "#EBBFC6", faint: "#C9929C",
   badge: "#FFE14D", badgeInk: "#3A0610", online: "#3DDC84", danger: "#FFB4B4", black: "#000000",

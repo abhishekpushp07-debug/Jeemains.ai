@@ -10,6 +10,7 @@ import { useNote } from "@/src/note/Note";
 import { encodePicks, uuid } from "@/src/rapid/api";
 import { useTheme } from "@/src/theme";
 import { soft, subjectHueKey, useExamHue, useHues } from "@/src/tint/tint";
+import { useWaterHue } from "@/src/tint/water";
 import { T } from "@/src/type/Text";
 import { Chapter, loadChapterCards, loadSyllabus, useMarks, WitCard } from "@/src/witcards/data";
 import { IconAction, Loading, Page } from "@/src/witcards/Page";
@@ -31,6 +32,7 @@ export default function ChapterPage() {
   const note = useNote();
   const { colors, scheme } = useTheme();
   const ex = useExamHue();
+  const wHue = useWaterHue(); // Phase 34e: the start card in the exam's water glass
   const hues = useHues(); // Phase 34c (before the early returns: hooks keep their order)
   const { seen, fav_chapters, toggleChapter } = useMarks();
   const exam = id?.startsWith("neet-") ? "NEET" : "JEE";
@@ -43,16 +45,16 @@ export default function ChapterPage() {
   }, [id, exam]);
   const perSub = useMemo(() => cards.reduce<Record<string, number>>((m, c) => ({ ...m, [c.subtopic_key]: (m[c.subtopic_key] ?? 0) + 1 }), {}), [cards]);
   const seenHere = cards.filter((c) => seen.includes(c.id)).length;
-  if (chapter === undefined) return <Page wash testID="chapter-page" title=""><Loading testID="chapter-loading" /></Page>;
-  if (chapter === null) return <Page wash testID="chapter-page" title="Chapter"><T variant="callout" tone="secondary">Chapter not found</T></Page>;
+  if (chapter === undefined) return <Page wash="water" testID="chapter-page" title=""><Loading testID="chapter-loading" /></Page>;
+  if (chapter === null) return <Page wash="water" testID="chapter-page" title="Chapter"><T variant="callout" tone="secondary">Chapter not found</T></Page>;
   const starred = fav_chapters.includes(chapter.id);
   const hue = hues[subjectHueKey(chapter.group ?? chapter.subject)];
   const open = (sub?: string) => (cards.length ? router.push({ pathname: "/cards/[id]", params: sub ? { id: chapter.id, sub } : { id: chapter.id } }) : note(offline ? OFFLINE_CARDS : SOON_CARDS));
 
   return (
-    <Page wash testID="chapter-page" title={chapter.name} subtitle={`${chapter.subject}${chapter.group ? ` · ${chapter.group}` : ""} · ${chapter.class}`}
+    <Page wash="water" testID="chapter-page" title={chapter.name} subtitle={`${chapter.subject}${chapter.group ? ` · ${chapter.group}` : ""} · ${chapter.class}`}
       right={<IconAction testID="chapter-star" icon="star" label={starred ? "Remove chapter from favourites" : "Add chapter to favourites"} on={starred} onPress={() => toggleChapter(chapter.id)} />}>
-      <GlassCard testID="chapter-start-card" style={styles.start} tint={hue}>
+      <GlassCard testID="chapter-start-card" style={styles.start} tint={wHue}>
         <T testID="chapter-seen" variant="callout" tone="secondary">{offline ? OFFLINE_CARDS : cards.length ? `Seen ${seenHere} / ${cards.length}` : SOON_CARDS}</T>
         <PrimaryButton testID="chapter-start-button" label="Start Wit Cards" onPress={() => open()} disabled={!cards.length} arrow glow accent={soft(ex)} />
         <PressScale testID="chapter-rapid-fire" accessibilityRole="button" style={[styles.rapid, { borderColor: colors.hairline }]}

@@ -125,7 +125,7 @@ function XCompareBody({ m }: { m: XMeta }) {
   const options = useMemo(() => collegeOptions(m), [m]);
   const cols = ids.length >= 2 && t.data ? t.data.items : null;
   const side = (s: XSide | null | undefined, testID: string) => s ? <View testID={testID} style={{ gap: 1 }}>
-    <T w="semibold" size={12.5} numberOfLines={3}>{s.branch}</T>
+    <T w="semibold" size={12.5}>{s.branch}</T>
     <T color={colors.custom_rankSilver} style={tableStyles.serif}>{fmt(s.close)}</T>
     <T size={11} color={colors.muted}>{s.label} · {s.rank_type}{s.need !== null ? ` · ${s.need}+ marks` : ""}</T>
   </View> : <Dash />;

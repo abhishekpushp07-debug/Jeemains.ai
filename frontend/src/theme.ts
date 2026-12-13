@@ -310,3 +310,73 @@ export const innerWash = {
 } as const;
 /** The pearl sheen along a tinted glass's top edge: a white hairline with a blush of pink just under it. */
 export const pearl = { light: { top: "rgba(255,255,255,0.95)", blush: "rgba(255,226,242,0.6)" }, dark: { top: "rgba(235,240,255,0.42)", blush: "rgba(255,215,235,0.28)" } } as const;
+
+// Phase 34e Water Glass (the owner's pick, Lab D) on the real study screens: a water-glass sheet over a pearl-aqua
+// page. JEE: the deep water-teal sheet (white text). NEET: a light baby-pink + light-teal sheet (deep ink); in navy
+// both are luminous glass with white text, the tints only as glows and rims. Insides add a whisper of champagne yellow.
+type Tri = readonly [string, string, string];
+export type WaterInk = { on: string; soft: string; faint: string; track: string };
+export const water = {
+  sheet: {
+    light: { JEE: ["rgba(14,104,118,0.96)", "rgba(22,88,134,0.96)", "rgba(28,70,136,0.96)"], NEET: ["rgba(255,221,234,0.97)", "rgba(245,236,244,0.97)", "rgba(203,240,234,0.97)"] },
+    dark: { JEE: ["rgba(58,160,184,0.30)", "rgba(48,118,176,0.26)", "rgba(40,84,160,0.24)"], NEET: ["rgba(240,150,190,0.28)", "rgba(150,140,200,0.20)", "rgba(66,186,176,0.28)"] },
+  } as Record<"light" | "dark", Record<"JEE" | "NEET", Tri>>,
+  rim: { light: { JEE: "rgba(200,245,250,0.85)", NEET: "rgba(255,255,255,0.95)" }, dark: { JEE: "rgba(150,225,240,0.42)", NEET: "rgba(245,190,220,0.42)" } },
+  /** only the light NEET sheet carries a soft lift (it is pale on a pale page) */
+  lift: "0 14px 30px -16px rgba(150,70,110,0.32), 0 2px 8px -3px rgba(40,120,120,0.16)",
+  ink: {
+    deep: { on: "#FFFFFF", soft: "rgba(255,255,255,0.84)", faint: "rgba(255,255,255,0.22)", track: "rgba(255,255,255,0.14)" },
+    pale: { on: "#1F3B5C", soft: "rgba(31,59,92,0.82)", faint: "rgba(31,59,92,0.16)", track: "rgba(255,255,255,0.55)" },
+  } as Record<"deep" | "pale", WaterInk>,
+  refraction: { deep: "rgba(255,255,255,0.15)", pale: "rgba(255,255,255,0.6)" },
+  /** a static caustic: a brighter thread inside the refraction band and a soft light ripple under the top edge */
+  caustic: { deep: { thread: "rgba(255,255,255,0.18)", ripple: "rgba(255,255,255,0.14)" }, pale: { thread: "rgba(255,255,255,0.75)", ripple: "rgba(255,255,255,0.7)" } },
+  /** the chosen Class pill's faint inner glow: teal for JEE, pink-teal for NEET */
+  pillGlow: { JEE: "inset 0 0 10px rgba(43,166,181,0.38)", NEET: "inset 3px 0 10px -2px rgba(236,140,180,0.42), inset -3px 0 10px -2px rgba(60,180,170,0.38)" },
+  page: { light: ["#EAF8F7", "#F2FAFA", "#F7FBFC"], dark: ["#0E2438", "#13204A", "#102540"] } as Record<"light" | "dark", Tri>,
+  /** page glows: NEET's pink in the top corner; the insides' champagne-yellow hint in the bottom corner */
+  glow: { light: { NEET: "rgba(253,221,235,0.8)", yellow: "rgba(255,248,220,0.9)" }, dark: { NEET: "rgba(247,179,204,0.10)", yellow: "rgba(255,236,170,0.06)" } },
+  /** the chips: pearl glass; the chosen one a water fill and the exam's ink */
+  chip: {
+    light: { base: "rgba(255,255,255,0.72)", rim: "rgba(14,104,118,0.16)", JEE: { fill: "rgba(14,104,118,0.10)", ink: "#0C5A66" }, NEET: { fill: "rgba(232,120,160,0.14)", ink: "#8E2F5C" } },
+    dark: { base: "rgba(214,226,255,0.08)", rim: "rgba(150,225,240,0.22)", JEE: { fill: "rgba(150,225,240,0.16)", ink: "#FFFFFF" }, NEET: { fill: "rgba(245,170,205,0.16)", ink: "#FFFFFF" } },
+  },
+  /** the Wit Card as water-card glass: JEE the lightest peach-apricot, NEET the lightest blush-rose */
+  card: {
+    light: { JEE: { base: "rgba(255,241,230,0.9)", deep: "rgba(255,233,216,0.88)", rim: "rgba(246,185,138,0.62)", glow: "rgba(246,185,138,0.28)" },
+      NEET: { base: "rgba(255,236,236,0.9)", deep: "rgba(255,226,228,0.88)", rim: "rgba(243,163,163,0.62)", glow: "rgba(243,163,163,0.28)" } },
+    dark: { JEE: { base: "rgba(255,196,150,0.05)", deep: "rgba(255,176,120,0.09)", rim: "rgba(246,185,138,0.40)", glow: "rgba(246,185,138,0.22)" },
+      NEET: { base: "rgba(255,170,170,0.05)", deep: "rgba(243,150,160,0.09)", rim: "rgba(243,163,163,0.40)", glow: "rgba(243,163,163,0.22)" } },
+  },
+  /** section bands on the water card: a pearl underlay so the green / amber / coral sit calmly on the tint */
+  bandUnder: { light: "rgba(255,255,255,0.55)", dark: "rgba(255,255,255,0)" },
+  /** the water hue for the insides' glass (start card, favourite rows): teal water for JEE, pink water for NEET */
+  hue: {
+    light: { JEE: { stroke: "#2BA6B5", ink: "#0C5A66", wash: "rgba(40,170,190,0.09)" }, NEET: { stroke: "#E58DB0", ink: "#8E2F5C", wash: "rgba(238,141,178,0.10)" } },
+    dark: { JEE: { stroke: "#86DDEA", ink: "#FFFFFF", wash: "rgba(134,221,234,0.10)" }, NEET: { stroke: "#F7B3CC", ink: "#FFFFFF", wash: "rgba(247,179,204,0.10)" } },
+  } as Record<"light" | "dark", Record<"JEE" | "NEET", Hue>>,
+} as const;
+
+// Phase 34d Design Lab (hidden /design-lab, for the owner to pick a chapter-selection look; no live screen uses these).
+// Deep fields carry white text only (all ≥ 7:1); pearl tiles carry the theme's text.
+export const lab = {
+  /** A: deep jewel header panels per subject, the same in both looks (white text). */
+  jewel: {
+    Physics: ["#1D3F95", "#122A68", "#0D1F52"], Chemistry: ["#4B2D93", "#321D68", "#24154F"], Mathematics: ["#8C5A12", "#633E0B", "#4A2E08"],
+    Biology: ["#0F6049", "#0A4535", "#073428"], Botany: ["#0F6049", "#0A4535", "#073428"], Zoology: ["#7C2B52", "#571C3A", "#41142B"],
+  } as Record<string, readonly [string, string, string]>,
+  /** B: the deep tinted field under the whole page (subject-tinted teal-indigo), per look. */
+  field: {
+    light: { Physics: ["#163A63", "#1A2D6B", "#132251"], Biology: ["#0F4A4C", "#123A57", "#0F2B45"] },
+    dark: { Physics: ["#0A1634", "#0F1A48", "#0A1230"], Biology: ["#072A2E", "#0B2240", "#081A30"] },
+  } as Record<"light" | "dark", Record<string, readonly [string, string, string]>>,
+  /** Glass that glows on a deep field (B tiles, A switch). */
+  pearl: { light: "rgba(255,255,255,0.93)", dark: "rgba(214,226,255,0.12)" },
+  pearlRim: { light: "rgba(255,255,255,1)", dark: "rgba(225,233,255,0.34)" },
+  onDeep: "#FFFFFF", onDeepSoft: "rgba(255,255,255,0.84)", onDeepFaint: "rgba(255,255,255,0.22)", deepTrack: "rgba(255,255,255,0.14)",
+  /** C: the frosted darker strip over the grid. */
+  strip: { light: "rgba(30,56,120,0.09)", dark: "rgba(3,6,26,0.46)" },
+  gloss: "rgba(255,255,255,0.16)",
+  tileShadow: { light: "0 6px 22px rgba(2,10,30,0.28)", dark: "0 6px 22px rgba(0,0,0,0.3)" },
+  tileSheen: { light: "rgba(255,255,255,1)", dark: "rgba(235,242,255,0.3)" },
+} as const;

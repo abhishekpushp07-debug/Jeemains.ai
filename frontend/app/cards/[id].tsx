@@ -7,7 +7,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PressScale } from "@/src/glass/Glass";
 import { DeckFan, DeckRise, OutlineDraw } from "@/src/kit/motion2";
 import { useTheme } from "@/src/theme";
-import { subjectHueKey, useExamHue, useHues } from "@/src/tint/tint";
+import { subjectHueKey, useHues } from "@/src/tint/tint";
+import { useWaterChip } from "@/src/tint/water";
 import { T } from "@/src/type/Text";
 import { loadChapterCards, loadSyllabus, useMarks, WitCard } from "@/src/witcards/data";
 import { WitCardView } from "@/src/witcards/WitCardView";
@@ -68,12 +69,12 @@ export default function CardsPage() {
   };
   const render = useCallback(({ item, index }: { item: WitCard; index: number }) => (
     <ScrollView style={{ width: cardW }} contentContainerStyle={{ paddingBottom: insets.bottom + 24 }} showsVerticalScrollIndicator={false}>
-      <WitCardView hue={hue} card={item} glyphs={glyphs} subtopic={names[item.subtopic_key]} width={cardW} index={index + 1} total={shown.length} starred={fav_cards.includes(item.id)} onStar={() => toggleCard(item.id)} />
+      <WitCardView hue={hue} water card={item} glyphs={glyphs} subtopic={names[item.subtopic_key]} width={cardW} index={index + 1} total={shown.length} starred={fav_cards.includes(item.id)} onStar={() => toggleCard(item.id)} />
     </ScrollView>
   ), [cardW, shown.length, fav_cards, toggleCard, insets.bottom, glyphs, names, hue]);
 
   return (
-    <Page wash testID="cards-page" title="Wit Cards" subtitle={shown.length ? `${at + 1} / ${shown.length}` : undefined} scroll={false}>
+    <Page wash="water" testID="cards-page" title="Wit Cards" subtitle={shown.length ? `${at + 1} / ${shown.length}` : undefined} scroll={false}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chips} contentContainerStyle={styles.chipRow}>
         {["all", ...subs].map((k) => <Chip key={k} k={k} label={k === "all" ? "All" : names[k] ?? k} selected={sel === k} onPick={choose} />)}
       </ScrollView>
@@ -98,13 +99,13 @@ export default function CardsPage() {
 }
 
 const Chip = memo(function Chip({ k, label, selected, onPick }: { k: string; label: string; selected: boolean; onPick: (k: string) => void }) {
-  const { colors, scheme } = useTheme();
-  const ex = useExamHue(); // Phase 34c: the selected chip's outline and label in the exam's hue (light: its deep ink)
+  const { colors } = useTheme();
+  const w = useWaterChip(selected); // Phase 34e: pearl water-glass chips; the chosen one a water fill in the exam's ink
   return (
     <PressScale testID={`cards-filter-${k}`} accessibilityRole="button" accessibilityState={{ selected }} onPress={() => onPick(k)}
-      style={[styles.chip, { borderColor: colors.hairline, backgroundColor: colors.glassTop }]}>
-      {selected ? <OutlineDraw on color={scheme === "light" ? ex.ink : ex.stroke} radius={18} /> : null}
-      <T variant="caption" numberOfLines={1} style={{ color: selected ? (scheme === "light" ? ex.ink : colors.text) : colors.textSecondary }}>{label}</T>
+      style={[styles.chip, w.style]}>
+      {selected ? <OutlineDraw on color={w.ink} radius={18} /> : null}
+      <T variant="caption" numberOfLines={1} style={{ color: selected ? w.ink : colors.textSecondary }}>{label}</T>
     </PressScale>
   );
 });

@@ -87,13 +87,21 @@ const NAME_W = 140, CELL_W = 76, ROW_H = 62;
 export function RoundTable({ rounds, rows, prevLabel, pick, onPick, prefix }: {
   rounds: string[]; rows: GridRow[]; prevLabel: string | null; pick: string | number | null; onPick: (k: string | number | null) => void; prefix: string;
 }) {
+  // A very long branch name (JoSAA dual degrees) wraps in full, never cut: its row grows, and the round cells beside it
+  // grow with it. Ordinary names keep the 62-pt row.
+  const [tall, setTall] = React.useState<Record<string, number>>({});
+  const grow = (k: string | number, textH: number) => {
+    const h = Math.max(ROW_H, Math.ceil(textH) + 16);
+    setTall((t) => (t[String(k)] === h ? t : { ...t, [String(k)]: h }));
+  };
+  const rowH = (k: string | number) => tall[String(k)] ?? ROW_H;
   return <View style={styles.table} testID={`${prefix}-table`}>
     <View style={{ width: NAME_W }}>
       <View style={styles.head}><T w="bold" size={11} color={colors.custom_eyebrow}>BRANCH</T></View>
       {rows.map(r => <Press key={r.key} testID={`${prefix}-branch-${r.key}`} onPress={() => onPick(r.key === pick ? null : r.key)} scaleTo={0.99}
-        accessibilityState={{ selected: r.key === pick }} accessibilityLabel={r.name} style={[styles.name, r.key === pick && styles.nameOn]}>
+        accessibilityState={{ selected: r.key === pick }} accessibilityLabel={r.name} style={[styles.name, r.key === pick && styles.nameOn, { height: rowH(r.key) }]}>
         {r.key === pick ? <View style={styles.pickBar} /> : null}
-        <T w={r.key === pick ? "bold" : "medium"} size={11.5} numberOfLines={4}>{r.name}</T>
+        <T w={r.key === pick ? "bold" : "medium"} size={11.5} onLayout={(e) => grow(r.key, e.nativeEvent.layout.height)}>{r.name}</T>
       </Press>)}
     </View>
     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -105,11 +113,11 @@ export function RoundTable({ rounds, rows, prevLabel, pick, onPick, prefix }: {
         {rows.map(r => <View key={r.key} style={styles.rowFlex}>
           {r.cells.map((c, i) => {
             const part = c.in && c.hi != null && !!c.close && c.close < c.hi;
-            return <View key={i} style={[styles.cell, c.in && (part ? styles.cellPart : styles.cellIn)]}>
+            return <View key={i} style={[styles.cell, c.in && (part ? styles.cellPart : styles.cellIn), { height: rowH(r.key) }]}>
               <T w={c.in ? "bold" : "regular"} size={12.5} color={c.in ? (part ? TAG.borderline.ink : TAG.safe.ink) : c.close ? colors.onSurface : colors.custom_dim}>{c.close ? fmt(c.close) : "—"}</T>
             </View>;
           })}
-          {prevLabel ? <View testID={`${prefix}-y25-${r.key}`} style={[styles.cell, styles.prev]}>
+          {prevLabel ? <View testID={`${prefix}-y25-${r.key}`} style={[styles.cell, styles.prev, { height: rowH(r.key) }]}>
             <T size={12.5} color={colors.custom_softText}>{r.prev ? fmt(r.prev) : "—"}</T>
           </View> : null}
         </View>)}

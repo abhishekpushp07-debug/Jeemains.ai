@@ -58,7 +58,7 @@ export function CollegeBranches({ college, profile, testID, onBranches }: { coll
       const on = ids.has(r.saved.id);
       return <View key={r.saved.id} testID={`${testID}-${j}`} style={styles.row}>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-          <T w="bold" size={13.5} numberOfLines={2}>{r.name}</T>
+          <T w="bold" size={13.5}>{r.name}</T>
           <T size={11.5} color={colors.custom_softText} numberOfLines={2}>{r.line}</T>
         </View>
         <View style={styles.marks}>

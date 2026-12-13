@@ -217,6 +217,17 @@ def qa(arg, *flags):
     time.sleep(1.3)
 
 
+def qa_at(hh, mm, ss):
+    """Like `qa_clock HH:MM` but to the second, on the same epoch (the QA row the backend reads within 1 s). Returns the
+    real time at which the QA clock reaches the next whole minute."""
+    from datetime import datetime, timedelta, timezone
+    ist = timezone(timedelta(hours=5, minutes=30))
+    now = time.time()
+    target = datetime.fromtimestamp(now, ist).replace(hour=hh, minute=mm, second=ss, microsecond=0).timestamp()
+    M.rf_qa.update_one({"_id": "cup_clock"}, {"$set": {"on": True, "offset": target - now, "set_ts": now, "is_test": True}}, upsert=True)
+    return now + (60 - ss)
+
+
 def test_cup_night_with_qa_clock():
     """Q-101 / JRN-193-194: doors, seat, guard, 7:55 reminder, the 8 pm draw with no app open, late join."""
     try:
@@ -240,18 +251,17 @@ def test_cup_night_with_qa_clock():
             time.sleep(0.5)
         rem = S.get(f"{B}/rf/cups/reminder", headers=h1).json()["notice"]
         assert rem and rem["time_label"] == "8:00 pm"
-        qa("19:59")
+        t8 = qa_at(19, 59, 57)  # Phase 34d: 3 s before 8 pm, to the second (no 60 s wall-clock wait in a busy suite)
         # 8:00 pm with no app open: nobody calls the API; the server's own tick must draw within 10 s
-        t8 = time.time() + 60
         while time.time() < t8 + 12:
-            nid = M.rf_cup_nights.find_one({"_id": {"$regex": "-JEE$"}, "status": {"$in": ["seated"]}, "start_ts": {"$gt": time.time() - 120}})
+            nid = M.rf_cup_nights.find_one({"_id": {"$regex": "-JEE$"}, "status": {"$in": ["seated"]}, "start_ts": {"$gt": t8 - 5}})
             if nid:
                 break
             time.sleep(0.5)
         assert nid and nid["seated_ts"] - nid["start_ts"] < 10, "Cup Night not drawn within 10 s"
         cups = list(M.rf_cups.find({"night": nid["_id"]}))
         assert len(cups) == 1 and cups[0]["status"] == "live" and len(cups[0]["players"]) == 4 and sum(p.get("bot", False) for p in cups[0]["players"]) == 2
-        assert M.rf_cups.find_one({"night": {"$regex": "-NEET$"}, "night_no": 1, "label": "PCB Mixed", "created_ts": {"$gt": time.time() - 120}})
+        assert M.rf_cups.find_one({"night": {"$regex": "-NEET$"}, "night_no": 1, "label": "PCB Mixed", "created_ts": {"$gt": t8 - 5}})
         n = S.get(f"{B}/rf/cups/night?exam=JEE", headers=h1).json()
         assert n["my_cup"] == cups[0]["id"] and n["status"] == "seated"
         late = S.post(f"{B}/rf/cups/night/join", headers=h4, json={"exam": "JEE"})
