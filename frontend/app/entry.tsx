@@ -8,6 +8,7 @@ import { useAccount } from "@/src/account/AccountProvider";
 import { AuthShell, ErrorLine, Field, LinkButton, PhoneField, PinField, PrimaryButton, useCountdown } from "@/src/account/ui";
 import { Segmented } from "@/src/glass/Glass";
 import { T } from "@/src/type/Text";
+import { soft, useExamHue } from "@/src/tint/tint";
 
 type Mode = "signin" | "signup";
 const TABS: { value: Mode; label: string; testID: string }[] = [
@@ -17,6 +18,7 @@ const TABS: { value: Mode; label: string; testID: string }[] = [
 const TAKEN = "This number already has an account. Sign in instead.";
 
 export default function Entry() {
+  const ex = useExamHue(); // Phase 34c: the button's rim in the exam's hue
   const router = useRouter();
   const params = useLocalSearchParams<{ mode?: string }>();
   const { create, signIn } = useAccount();
@@ -70,7 +72,7 @@ export default function Entry() {
           : <LinkButton testID="entry-forgot-pin" label="Forgot PIN?" align="flex-end" onPress={() => { setPin(""); router.push("/forgot-pin"); }} />}
         <ErrorLine testID="entry-error" text={error} />
         {error === TAKEN ? <LinkButton testID="entry-goto-signin" label="Go to Sign in" onPress={() => switchTo("signin")} /> : null}
-        <PrimaryButton testID="entry-submit" label={signup ? "Create account" : "Sign in"} onPress={() => void go()} busy={busy} disabled={left > 0}
+        <PrimaryButton accent={soft(ex)} testID="entry-submit" label={signup ? "Create account" : "Sign in"} onPress={() => void go()} busy={busy} disabled={left > 0}
           arrow={!signup} glow busyLabel={signup ? "Creating…" : "Checking…"} done={ready} doneLabel={signup ? "Account ready" : undefined} />
       </View>
       <View style={styles.footer}>

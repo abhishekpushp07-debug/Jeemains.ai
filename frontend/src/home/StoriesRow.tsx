@@ -1,5 +1,7 @@
-// Stories row (pockets q, w, x), soon state: one glass ring per subject and class (JEE 6, NEET 8), scrolling sideways
-// at a fixed height like the reference app's row; a tap shows the note. Labels: subject on line 1, class on line 2.
+// Stories row (pockets q, w, x): one glass ring per subject and class (JEE 6, NEET 8), scrolling sideways at a fixed
+// height like the reference app's row. Labels: subject on line 1, class on line 2. Phase 34b: a ring with a story opens
+// it full screen (src/stories): turning boundary = slides still unread, grey and still = all read. A ring with no story
+// yet keeps "Soon" and its note.
 import { router, useIsFocused } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
 
@@ -13,13 +15,17 @@ import { useNote } from "@/src/note/Note";
 import { GlassRing } from "@/src/objects/GlassObjects";
 import { radius, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+import { hasContent, isDone, useStoriesHome, useStoriesTick } from "@/src/stories/api";
 
 const ICON: Record<StorySubject, IconName> = { Physics: "atom", Chemistry: "flask", Maths: "pi", Botany: "leaf", Zoology: "paw" };
 
 /** `bleed` is the screen's side padding: the row scrolls edge to edge while its first ring lines up with the page. */
 export function StoriesRow({ stories, width, bleed, dream = false }: { stories: StoryItem[]; width: number; bleed: number; dream?: boolean }) {
   const note = useNote();
+  const { scheme } = useTheme();
   const running = useIsFocused(); // the boundaries turn only while Home is on screen
+  useStoriesHome(stories, scheme === "dark" ? "navy" : "light");
+  useStoriesTick();
   const col = width / 4; // the approved ring size; the fifth ring peeks in from the right
   const ring = Math.min(70, Math.floor(col - 10));
   return (
@@ -31,24 +37,27 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
       contentContainerStyle={{ paddingHorizontal: bleed - 2 }}
     >
       {dream ? <DreamRing col={col} ring={ring} running={running} /> : null}
-      {stories.map((s) => (
+      {stories.map((s) => {
+        const live = hasContent(s.id), done = live && isDone(s.id);
+        return (
         <PressScale
           key={s.id}
           testID={`story-ring-${s.id}`}
           accessibilityRole="button"
-          accessibilityLabel={`${s.subject}, Class ${s.cls}. ${STORIES_SOON_NOTE}`}
-          onPress={() => { tapFeedback(); note(STORIES_SOON_NOTE); }}
+          accessibilityLabel={live ? `${s.subject}, Class ${s.cls}. Story${done ? "" : ", nayi"}` : `${s.subject}, Class ${s.cls}. ${STORIES_SOON_NOTE}`}
+          onPress={() => { tapFeedback(); if (live) router.push(`/stories/${s.id}`); else note(STORIES_SOON_NOTE); }}
           style={[styles.item, { width: col }]}
         >
-          <View>
-            <GlassRing size={ring} running={running}>
+          <View testID={live ? `story-ring-${s.id}-${done ? "seen" : "new"}` : undefined}>
+            <GlassRing size={ring} running={running} seen={done}>
               <RingFace item={s} />
             </GlassRing>
-            <SoonTag />
+            {live ? null : <SoonTag />}
           </View>
           <T testID={`story-label-${s.id}`} variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{`${s.subject}\nClass ${s.cls}`}</T>
         </PressScale>
-      ))}
+        );
+      })}
     </ScrollView>
   );
 }

@@ -278,3 +278,35 @@ export const type = {
   eyebrow: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 14, letterSpacing: 1.2 },
 } as const;
 export type TypeVariant = keyof typeof type;
+
+// Phase 34c (Colour life, owner refinement: "a whisper inside glass"): the hues of the study screens. Never painted as
+// blocks: `stroke` = thin strokes, icons, markers, rings (non-text); `ink` = small tinted text (light: deep, ≥ 4.5:1 on
+// the pearl glass; Royal Navy: white, colour stays on fills / markers / strokes); `wash` = the faint glass tint.
+export type HueKey = "teal" | "coral" | "pink" | "sky" | "violet" | "amber" | "green" | "rose" | "indigo" | "cyan";
+export type Hue = { stroke: string; ink: string; wash: string };
+const hue = (stroke: string, ink: string, a: number): Hue => {
+  const n = parseInt(stroke.slice(1), 16);
+  return { stroke, ink, wash: `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})` };
+};
+export const hues: Record<"light" | "dark", Record<HueKey, Hue>> = {
+  light: {
+    teal: hue("#2BB5A8", "#0C6A62", 0.075), coral: hue("#EE7070", "#A23A3C", 0.07), pink: hue("#EE8DB2", "#963462", 0.07),
+    sky: hue("#46A3E0", "#1D5C8C", 0.075), violet: hue("#8F74DA", "#5737A0", 0.07), amber: hue("#D9982A", "#7A4E05", 0.08),
+    green: hue("#22B573", "#0B5E3B", 0.08), rose: hue("#E07595", "#962F4E", 0.07), indigo: hue("#6275DA", "#2F3E9E", 0.07), cyan: hue("#3BB7CC", "#0F6676", 0.075),
+  },
+  dark: {
+    teal: hue("#7FDCD2", "#FFFFFF", 0.1), coral: hue("#FF9C9C", "#FFFFFF", 0.09), pink: hue("#F7B3CC", "#FFFFFF", 0.09),
+    sky: hue("#8CCBF5", "#FFFFFF", 0.1), violet: hue("#B9A6F5", "#FFFFFF", 0.1), amber: hue("#F2C66B", "#FFFFFF", 0.09),
+    green: hue("#6FE0A8", "#FFFFFF", 0.1), rose: hue("#F5A3BB", "#FFFFFF", 0.09), indigo: hue("#A3B1FF", "#FFFFFF", 0.1), cyan: hue("#86DDEA", "#FFFFFF", 0.1),
+  },
+};
+/** The inner screens' light-teal base (light: a luminous pearl-aqua that lifts the page; navy: a faint teal glow)
+ *  and the exam's corner glow (JEE pale coral; NEET pale pink over the teal). */
+export const innerWash = {
+  // light: a luminous pearl-aqua (#EAF8F7 → #F7FBFC) laid nearly opaque over the backdrop, so the page reads lucid, never
+  // grey; a faint iridescent lavender-pink sheen rises from the bottom-left corner
+  light: { base: ["rgba(234,248,247,0.95)", "rgba(240,250,250,0.93)", "rgba(247,251,252,0.92)"], sheen: "rgba(236,228,255,0.55)", sheen2: "rgba(255,236,246,0.22)", JEE: "rgba(253,228,228,0.55)", NEET: "rgba(253,230,239,0.55)" },
+  dark: { base: ["rgba(92,184,208,0.12)", "rgba(92,184,208,0.07)", "rgba(92,184,208,0)"], sheen: null, sheen2: null, JEE: "rgba(255,156,156,0.09)", NEET: "rgba(247,179,204,0.09)" },
+} as const;
+/** The pearl sheen along a tinted glass's top edge: a white hairline with a blush of pink just under it. */
+export const pearl = { light: { top: "rgba(255,255,255,0.95)", blush: "rgba(255,226,242,0.6)" }, dark: { top: "rgba(235,240,255,0.42)", blush: "rgba(255,215,235,0.28)" } } as const;

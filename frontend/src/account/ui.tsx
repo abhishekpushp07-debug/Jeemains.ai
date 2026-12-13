@@ -14,6 +14,7 @@ import { ArrowChip, Confetti, PressGlow, useMoves } from "@/src/kit/motion2";
 import { PinBoxes } from "@/src/kit/PinBoxes";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+import { InnerWash } from "@/src/tint/tint";
 
 export function useCompact() {
   const { width, height } = useWindowDimensions();
@@ -27,6 +28,7 @@ export function AuthShell({ testID, title, subtitle, children }: { testID: strin
   const back = () => (router.canGoBack() ? router.back() : router.replace("/me"));
   return (
     <Screen testID={testID} opaque>
+      <InnerWash />
       <KeyboardAwareScrollView bottomOffset={24} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 28, paddingHorizontal: compact ? 18 : 20, gap: compact ? 14 : 16 }}>
         <View style={styles.backRow}>
@@ -72,19 +74,20 @@ export const PhoneField = forwardRef<ComponentRef<typeof TextInput>, Omit<FieldP
 /** The main button. Phase 27b opt-ins (Wit Cards screens; default unchanged): `arrow` = the Continue pill's sliding arrow
  * chip, `glow` = the screen's one soft-glow CTA, `busyLabel` ("Creating…") and `done` / `doneLabel` = the morph to
  * "Account ready ✓" with a small confetti burst. */
-export function PrimaryButton({ testID, label, onPress, busy, disabled, arrow, glow, busyLabel, done, doneLabel }: {
-  testID: string; label: string; onPress: () => void; busy?: boolean; disabled?: boolean; arrow?: boolean; glow?: boolean; busyLabel?: string; done?: boolean; doneLabel?: string;
+/** `accent` (Phase 34c, study screens only): the lit button's hairline rim in the exam's hue. */
+export function PrimaryButton({ testID, label, onPress, busy, disabled, arrow, glow, busyLabel, done, doneLabel, accent }: {
+  testID: string; label: string; onPress: () => void; busy?: boolean; disabled?: boolean; arrow?: boolean; glow?: boolean; busyLabel?: string; done?: boolean; doneLabel?: string; accent?: string;
 }) {
   const { colors, scheme } = useTheme();
   const extras = arrow || glow || busyLabel || doneLabel;
-  if (extras) return <MotionButton {...{ testID, label, onPress, busy, disabled, arrow, glow, busyLabel, done, doneLabel }} />;
+  if (extras) return <MotionButton {...{ testID, label, onPress, busy, disabled, arrow, glow, busyLabel, done, doneLabel, accent }} />;
   const off = disabled || busy;
   const flat = disabled && !busy && scheme === "dark"; // dark disabled: a plain frosted plate, never mistaken for the lit button
   return (
     <View style={{ opacity: disabled && !busy && scheme !== "dark" ? 0.5 : 1 }}>
       <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!off, busy: !!busy }} disabled={off} onPress={onPress}
         style={[styles.cta, flat ? { backgroundColor: colors.glassTop, borderColor: colors.hairline }
-          : { backgroundColor: colors.ctaFill, borderColor: scheme === "dark" ? colors.ctaRim : colors.hairline, borderWidth: scheme === "dark" ? 1.5 : 1, boxShadow: scheme === "dark" ? `0 0 18px ${colors.ctaGlow}` : undefined }]}>
+          : { backgroundColor: colors.ctaFill, borderColor: accent ?? (scheme === "dark" ? colors.ctaRim : colors.hairline), borderWidth: scheme === "dark" ? 1.5 : 1, boxShadow: scheme === "dark" ? `0 0 18px ${colors.ctaGlow}` : undefined }]}>
         {busy ? <ActivityIndicator color={colors.ctaLabel} /> : <T variant="headline" style={{ color: flat ? colors.textTertiary : colors.ctaLabel }}>{label}</T>}
       </PressScale>
     </View>
@@ -92,7 +95,7 @@ export function PrimaryButton({ testID, label, onPress, busy, disabled, arrow, g
 }
 
 /** PrimaryButton with the Phase 27b motion opt-ins (kept apart so plain buttons pay nothing for them). */
-function MotionButton({ testID, label, onPress, busy, disabled, arrow, glow, busyLabel, done, doneLabel }: Parameters<typeof PrimaryButton>[0]) {
+function MotionButton({ testID, label, onPress, busy, disabled, arrow, glow, busyLabel, done, doneLabel, accent }: Parameters<typeof PrimaryButton>[0]) {
   const { colors, scheme } = useTheme();
   const moves = useMoves();
   const press = useSharedValue(0);
@@ -107,7 +110,7 @@ function MotionButton({ testID, label, onPress, busy, disabled, arrow, glow, bus
       <PressScale testID={testID} accessibilityRole="button" accessibilityLabel={done && doneLabel ? doneLabel : label} accessibilityState={{ disabled: !!off, busy: !!busy }} disabled={off} onPress={onPress}
         onPressIn={() => to(1)} onPressOut={() => to(0)}
         style={[styles.cta, flat ? { backgroundColor: colors.glassTop, borderColor: colors.hairline }
-          : { backgroundColor: colors.ctaFill, borderColor: scheme === "dark" ? colors.ctaRim : colors.hairline, borderWidth: scheme === "dark" ? 1.5 : 1, boxShadow: scheme === "dark" ? `0 0 18px ${colors.ctaGlow}` : undefined }]}>
+          : { backgroundColor: colors.ctaFill, borderColor: accent ?? (scheme === "dark" ? colors.ctaRim : colors.hairline), borderWidth: scheme === "dark" ? 1.5 : 1, boxShadow: scheme === "dark" ? `0 0 18px ${colors.ctaGlow}` : undefined }]}>
         <View style={styles.ctaRow}>
           {busy ? <ActivityIndicator color={colors.ctaLabel} /> : null}
           {busy && !busyLabel ? null : <T variant="headline" style={{ color: ink }}>{(busy || done) && busyLabel ? busyLabel : label}</T>}

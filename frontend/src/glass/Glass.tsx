@@ -11,7 +11,7 @@ import Svg, { Defs, LinearGradient as SvgGradient, Rect, Stop } from "react-nati
 
 import { Icon, IconName } from "@/src/icons/Icon";
 import { useMotion } from "@/src/motion/MotionProvider";
-import { radius as R, useTheme } from "@/src/theme";
+import { type Hue, pearl, radius as R, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 
 export const tapFeedback = () => { if (Platform.OS !== "web") void Haptics.selectionAsync().catch(() => {}); };
@@ -70,8 +70,8 @@ export function Under({ radius, shadow }: { radius: number; shadow: string }) {
 /** Lucid glass card (Revision 3): see-through fill, frost (live blur on iOS / web; on Android the backdrop is already
  * blurred light), a glossy reflection band near the top, a soft inner shade at the bottom, a gradient rim and a wide
  * soft drop shadow. */
-export function GlassCard({ children, style, radius = R.xl, testID, blush }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; radius?: number; testID?: string; blush?: boolean }) {
-  const { colors } = useTheme();
+export function GlassCard({ children, style, radius = R.xl, testID, blush, tint }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; radius?: number; testID?: string; blush?: boolean; tint?: Hue }) {
+  const { colors, scheme } = useTheme();
   const { blur } = useMotion();
   const live = blur && Platform.OS !== "android";
   return (
@@ -82,12 +82,27 @@ export function GlassCard({ children, style, radius = R.xl, testID, blush }: { c
         <LinearGradient colors={[colors.glassTop, colors.glassBottom]} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={StyleSheet.absoluteFill} />
         {blush ? <LinearGradient colors={["transparent", hexA(colors.blush, colors.blushFill)]} start={{ x: 0.2, y: 0.1 }} end={{ x: 0.95, y: 1 }} style={StyleSheet.absoluteFill} /> : null}
         <LinearGradient colors={[colors.glassGloss, "transparent"]} locations={[0, 1]} start={{ x: 0, y: 0 }} end={{ x: 0.15, y: 0.42 }} style={StyleSheet.absoluteFill} />
-        <View style={[StyleSheet.absoluteFill, { borderRadius: radius, boxShadow: `inset 0 -14px 22px -14px ${colors.innerShade}, inset 0 1px 0 ${colors.innerLight}` }]} />
+        <View testID={tint ? "glass-tint" : undefined} style={[StyleSheet.absoluteFill, { borderRadius: radius, boxShadow: `inset 0 -14px 22px -14px ${colors.innerShade}, inset 0 1px 0 ${colors.innerLight}` },
+          tint ? tintStyle(tint, scheme === "light", `inset 0 -14px 22px -14px ${colors.innerShade}, inset 0 1px 0 ${colors.innerLight}`) : null]} />
       </View>
       <GlassRim radius={radius} blush={blush} />
       {children}
     </View>
   );
+}
+
+/** Phase 34c: a whisper of colour inside the glass, on the card's own inner-light layer (no extra view): a faint wash
+ *  of the hue from the top-left corner, the luminous hairline rim of the hue, a gentle inner glow of it and a pearl
+ *  sheen (white, then a blush) along the top edge. Only on surfaces given a `tint`. */
+function tintStyle(tint: Hue, light: boolean, base: string): ViewStyle {
+  const a = (v: number) => tint.wash.replace(/[\d.]+\)$/, `${v})`);
+  const p = light ? pearl.light : pearl.dark;
+  const wash = `linear-gradient(135deg, ${tint.wash} 0%, rgba(255,255,255,0) 85%)`;
+  return {
+    borderWidth: 1, borderColor: a(light ? 0.28 : 0.24),
+    boxShadow: `${base}, inset 0 0 18px -8px ${a(0.35)}, inset 0 1px 0 ${p.top}, inset 0 2.5px 2px -1px ${p.blush}`,
+    ...((Platform.OS === "web" ? { backgroundImage: wash } : { experimental_backgroundImage: wash }) as ViewStyle),
+  };
 }
 
 /** Large glass surface with real blur (tab bar, sheets). Android and Smooth Mode get still glass. */
@@ -143,8 +158,8 @@ export function useLensSlide(index: number, step: number, pop?: SharedValue<numb
 type Option<V extends string> = { value: V; label: string; icon?: IconName; testID: string };
 
 /** Glass segmented control with a lens on the selected option (ref 1's tab control). */
-export function Segmented<V extends string>({ options, value, onChange, size = "md", testID, accessibilityLabel }: {
-  options: Option<V>[]; value: V | null; onChange: (v: V) => void; size?: "sm" | "md"; testID?: string; accessibilityLabel?: string;
+export function Segmented<V extends string>({ options, value, onChange, size = "md", testID, accessibilityLabel, accent }: {
+  options: Option<V>[]; value: V | null; onChange: (v: V) => void; size?: "sm" | "md"; testID?: string; accessibilityLabel?: string; accent?: string;
 }) {
   const { colors } = useTheme();
   const [w, setW] = useState(0);
@@ -171,7 +186,7 @@ export function Segmented<V extends string>({ options, value, onChange, size = "
       style={{ height: h, borderRadius: R.pill, padding: pad, flexDirection: "row", backgroundColor: colors.track, borderWidth: 1, borderColor: colors.hairline }}
     >
       <Under radius={R.pill} shadow={`inset 0 1px 2px ${colors.shadow}`} />
-      {step > 0 && value !== null ? <Animated.View style={[{ position: "absolute", top: pad, left: pad, width: step, height: h - pad * 2 - 2 }, lensStyle]}><Lens style={StyleSheet.absoluteFill} /></Animated.View> : null}
+      {step > 0 && value !== null ? <Animated.View style={[{ position: "absolute", top: pad, left: pad, width: step, height: h - pad * 2 - 2 }, lensStyle]}><Lens style={StyleSheet.absoluteFill} />{accent ? <View testID={testID ? `${testID}-accent` : undefined} pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: R.pill, borderWidth: 1, borderColor: accent }]} /> : null}</Animated.View> : null}
       {options.map((o) => {
         const on = o.value === value;
         return (

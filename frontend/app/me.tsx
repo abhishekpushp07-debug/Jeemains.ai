@@ -9,6 +9,7 @@ import { PrimaryButton } from "@/src/account/ui";
 import { LogoMark } from "@/src/brand/Logo";
 import { EXAM_OPTIONS } from "@/src/exam/examCopy";
 import { GlassCard, PressScale, RoundButton, Segmented } from "@/src/glass/Glass";
+import { InnerWash, soft, useExamHue } from "@/src/tint/tint";
 import { Icon, IconName } from "@/src/icons/Icon";
 import { Screen } from "@/src/layout/Screen";
 import { Look, usePrefs } from "@/src/prefs/PrefsProvider";
@@ -30,16 +31,18 @@ export default function Me() {
   const { exam, setExam, look, setLook } = usePrefs();
   const compact = width < 370 || height < 760;
   const { account, signOut } = useAccount();
+  const ex = useExamHue();
 
   return (
     <Screen testID="me-screen" opaque>
+      <InnerWash />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 28, paddingHorizontal: compact ? 18 : 20 }}>
         <View style={styles.backRow}>
           <RoundButton testID="me-back" accessibilityLabel="Back" icon="chevronLeft" size={40} onPress={back} />
         </View>
         <T testID="me-title" variant="display" accessibilityRole="header">Me</T>
 
-        <GlassCard testID="me-profile-card" style={[styles.profile, compact && styles.profileCompact]}>
+        <GlassCard testID="me-profile-card" style={[styles.profile, compact && styles.profileCompact]} tint={ex}>
           <View style={[styles.avatar, { borderColor: colors.hairline, backgroundColor: colors.surfaceTertiary }]}>
             <Icon name="me" size={26} color={colors.onSurface} />
           </View>
@@ -59,17 +62,17 @@ export default function Me() {
           </GlassCard>
         ) : (
           <View style={styles.guestCta}>
-            <PrimaryButton testID="me-sign-in-button" label="Sign in / Create account" onPress={() => router.push("/entry")} />
+            <PrimaryButton testID="me-sign-in-button" label="Sign in / Create account" onPress={() => router.push("/entry")} accent={soft(ex)} />
             <T testID="me-guest-note" variant="caption" tone="tertiary" style={styles.center}>Everything works as a guest. An account keeps your progress on any phone.</T>
           </View>
         )}
 
         <Section title="Look" hint="System follows your phone.">
-          <Segmented testID="me-look-switch" accessibilityLabel="Look" options={LOOKS} value={look} onChange={setLook} />
+          <Segmented testID="me-look-switch" accessibilityLabel="Look" options={LOOKS} value={look} onChange={setLook} accent={ex.stroke} />
         </Section>
 
         <Section title="Exam" hint="Home, Rank and Quiz follow it.">
-          <Segmented testID="me-exam-switch" accessibilityLabel="Exam" options={EXAM_OPTIONS} value={exam} onChange={setExam} />
+          <Segmented testID="me-exam-switch" accessibilityLabel="Exam" options={EXAM_OPTIONS} value={exam} onChange={setExam} accent={ex.stroke} />
         </Section>
 
         <PressScale testID="me-privacy-link" accessibilityRole="link" accessibilityLabel="Privacy policy & account deletion" onPress={() => router.push("/privacy")} style={styles.privacy}>

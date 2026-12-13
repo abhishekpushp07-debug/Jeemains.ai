@@ -12,12 +12,12 @@ const uid = (raw: string) => raw.replace(/[^a-zA-Z0-9]/g, "");
 
 /** Instagram-style boundary (Revision 4): a ~2.75 px gradient ring in our palette, a thin gap, then the bubble.
  * It turns slowly (one turn per 12 s) while `running`; still under Reduce Motion / Smooth Mode. */
-function StoryBoundary({ size, running }: { size: number; running: boolean }) {
+function StoryBoundary({ size, running, seen }: { size: number; running: boolean; seen: boolean }) {
   const { colors } = useTheme();
   const { decor, appActive } = useMotion();
   const id = uid(useId());
   const turn = useSharedValue(0);
-  const run = running && decor && appActive;
+  const run = running && decor && appActive && !seen;
   useEffect(() => {
     if (run) turn.value = withRepeat(withTiming(turn.value + 1, { duration: 12000, easing: Easing.linear }), -1, false);
     else cancelAnimation(turn);
@@ -25,9 +25,9 @@ function StoryBoundary({ size, running }: { size: number; running: boolean }) {
   }, [run, turn]);
   const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value * 360}deg` }] }));
   const sw = (2.75 * 100) / size;
-  const stops = colors.storyRing;
+  const stops = seen ? [colors.muted, colors.muted] : colors.storyRing; // Phase 34b: a read story's ring is grey and still
   return (
-    <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, style]}>
+    <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, style, seen && { opacity: 0.45 }]}>
       <Svg width={size} height={size} viewBox="0 0 100 100">
         <Defs>
           <LinearGradient id={`${id}b`} x1="0.1" y1="0.9" x2="0.9" y2="0.1">
@@ -41,14 +41,14 @@ function StoryBoundary({ size, running }: { size: number; running: boolean }) {
 }
 
 /** Glossy glass ring (Stories) inside its turning boundary. Children sit in the centre. */
-export function GlassRing({ size: outer, children, running = false }: { size: number; children?: React.ReactNode; running?: boolean }) {
+export function GlassRing({ size: outer, children, running = false, seen = false }: { size: number; children?: React.ReactNode; running?: boolean; seen?: boolean }) {
   const { scheme } = useTheme();
   const id = uid(useId());
   const d = scheme === "dark";
   const size = Math.round(outer - 2 * (2.75 + 2.5)); // boundary + gap
   return (
     <View style={{ width: outer, height: outer, alignItems: "center", justifyContent: "center" }}>
-      <StoryBoundary size={outer} running={running} />
+      <StoryBoundary size={outer} running={running} seen={seen} />
     <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
       <Svg width={size} height={size} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
         <Defs>

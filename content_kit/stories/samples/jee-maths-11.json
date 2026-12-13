@@ -1,0 +1,98 @@
+{
+ "format": "story.v1",
+ "exam": "JEE",
+ "subject": "Maths",
+ "class": 11,
+ "slides": [
+  {
+   "id": "ap-sum",
+   "kind": "formula",
+   "title": "Sum of an AP",
+   "latex": "S_n = \\frac{n}{2}\\left[2a + (n-1)d\\right]",
+   "text": "The sum of the first n terms of an arithmetic progression with first term a and common difference d.",
+   "chapter": "Sequences and Series",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "gp-sum",
+   "kind": "formula",
+   "title": "Sum of a GP",
+   "latex": "S_n = \\frac{a(r^n - 1)}{r - 1},\\ r \\neq 1",
+   "text": "The sum of the first n terms of a geometric progression with ratio r.",
+   "chapter": "Sequences and Series",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "binomial",
+   "kind": "formula",
+   "title": "General term",
+   "latex": "T_{r+1} = \\binom{n}{r} a^{n-r} b^{r}",
+   "text": "The (r + 1)th term in the expansion of (a + b)ⁿ.",
+   "chapter": "Binomial Theorem",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "npr",
+   "kind": "formula",
+   "title": "Permutations",
+   "latex": "{}^{n}P_{r} = \\frac{n!}{(n-r)!}",
+   "text": "The number of ordered arrangements of r objects chosen from n different objects.",
+   "chapter": "Permutations and Combinations",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "ncr",
+   "kind": "formula",
+   "title": "Combinations",
+   "latex": "{}^{n}C_{r} = \\frac{n!}{r!\\,(n-r)!}",
+   "text": "The number of ways to choose r objects from n when order does not matter.",
+   "chapter": "Permutations and Combinations",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "iota",
+   "kind": "fact",
+   "title": "Powers of i",
+   "latex": "i^2 = -1,\\quad i^4 = 1",
+   "text": "Powers of i repeat every four: i, −1, −i, 1.",
+   "chapter": "Complex Numbers and Quadratic Equations",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "slope",
+   "kind": "formula",
+   "title": "Slope of a line",
+   "latex": "m = \\tan\\theta = \\frac{y_2 - y_1}{x_2 - x_1}",
+   "text": "θ is the angle the line makes with the positive x-axis.",
+   "chapter": "Straight Lines",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "circle",
+   "kind": "formula",
+   "title": "Circle",
+   "latex": "(x - h)^2 + (y - k)^2 = r^2",
+   "text": "The circle with centre (h, k) and radius r.",
+   "chapter": "Conic Sections",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "sin-limit",
+   "kind": "formula",
+   "title": "A standard limit",
+   "latex": "\\lim_{x \\to 0}\\frac{\\sin x}{x} = 1",
+   "text": "x is in radians; this limit gives the derivative of sin x.",
+   "chapter": "Limits and Derivatives",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "identity",
+   "kind": "formula",
+   "title": "Pythagorean identity",
+   "latex": "\\sin^2 x + \\cos^2 x = 1",
+   "text": "True for every real x; dividing by cos²x gives 1 + tan²x = sec²x.",
+   "chapter": "Trigonometric Functions",
+   "source": "https://ncert.nic.in/textbook.php"
+  }
+ ]
+}

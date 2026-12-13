@@ -9,6 +9,7 @@ import { Icon } from "@/src/icons/Icon";
 import { useNote } from "@/src/note/Note";
 import { encodePicks, uuid } from "@/src/rapid/api";
 import { useTheme } from "@/src/theme";
+import { soft, subjectHueKey, useExamHue, useHues } from "@/src/tint/tint";
 import { T } from "@/src/type/Text";
 import { Chapter, loadChapterCards, loadSyllabus, useMarks, WitCard } from "@/src/witcards/data";
 import { IconAction, Loading, Page } from "@/src/witcards/Page";
@@ -28,7 +29,9 @@ export default function ChapterPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const note = useNote();
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
+  const ex = useExamHue();
+  const hues = useHues(); // Phase 34c (before the early returns: hooks keep their order)
   const { seen, fav_chapters, toggleChapter } = useMarks();
   const exam = id?.startsWith("neet-") ? "NEET" : "JEE";
   const [chapter, setChapter] = useState<Chapter | null | undefined>(undefined);
@@ -40,17 +43,18 @@ export default function ChapterPage() {
   }, [id, exam]);
   const perSub = useMemo(() => cards.reduce<Record<string, number>>((m, c) => ({ ...m, [c.subtopic_key]: (m[c.subtopic_key] ?? 0) + 1 }), {}), [cards]);
   const seenHere = cards.filter((c) => seen.includes(c.id)).length;
-  if (chapter === undefined) return <Page testID="chapter-page" title=""><Loading testID="chapter-loading" /></Page>;
-  if (chapter === null) return <Page testID="chapter-page" title="Chapter"><T variant="callout" tone="secondary">Chapter not found</T></Page>;
+  if (chapter === undefined) return <Page wash testID="chapter-page" title=""><Loading testID="chapter-loading" /></Page>;
+  if (chapter === null) return <Page wash testID="chapter-page" title="Chapter"><T variant="callout" tone="secondary">Chapter not found</T></Page>;
   const starred = fav_chapters.includes(chapter.id);
+  const hue = hues[subjectHueKey(chapter.group ?? chapter.subject)];
   const open = (sub?: string) => (cards.length ? router.push({ pathname: "/cards/[id]", params: sub ? { id: chapter.id, sub } : { id: chapter.id } }) : note(offline ? OFFLINE_CARDS : SOON_CARDS));
 
   return (
-    <Page testID="chapter-page" title={chapter.name} subtitle={`${chapter.subject}${chapter.group ? ` · ${chapter.group}` : ""} · ${chapter.class}`}
+    <Page wash testID="chapter-page" title={chapter.name} subtitle={`${chapter.subject}${chapter.group ? ` · ${chapter.group}` : ""} · ${chapter.class}`}
       right={<IconAction testID="chapter-star" icon="star" label={starred ? "Remove chapter from favourites" : "Add chapter to favourites"} on={starred} onPress={() => toggleChapter(chapter.id)} />}>
-      <GlassCard testID="chapter-start-card" style={styles.start}>
+      <GlassCard testID="chapter-start-card" style={styles.start} tint={hue}>
         <T testID="chapter-seen" variant="callout" tone="secondary">{offline ? OFFLINE_CARDS : cards.length ? `Seen ${seenHere} / ${cards.length}` : SOON_CARDS}</T>
-        <PrimaryButton testID="chapter-start-button" label="Start Wit Cards" onPress={() => open()} disabled={!cards.length} arrow glow />
+        <PrimaryButton testID="chapter-start-button" label="Start Wit Cards" onPress={() => open()} disabled={!cards.length} arrow glow accent={soft(ex)} />
         <PressScale testID="chapter-rapid-fire" accessibilityRole="button" style={[styles.rapid, { borderColor: colors.hairline }]}
           onPress={() => router.push({ pathname: "/rapid/session", params: { exam, picks: encodePicks([{ subject: chapter.subject, chapter: chapter.id }]), n: "30", r: uuid() } })}>
           <Icon name="bolt" size={16} color={colors.gold} strokeWidth={1.6} />
@@ -64,7 +68,7 @@ export default function ChapterPage() {
         return (
           <PressScale key={s.id} testID={`subtopic-${key}`} accessibilityRole="button" accessibilityLabel={s.name} onPress={() => open(n ? key : undefined)}>
             <View style={[styles.sub, { borderBottomColor: colors.hairline }]}>
-              <T variant="caption" tone="tertiary" style={styles.num}>{s.section ?? "•"}</T>
+              <T variant="caption" tone="tertiary" style={[styles.num, scheme === "light" && { color: hue.ink }]}>{s.section ?? "•"}</T>
               <T variant="label" style={{ flex: 1 }}>{s.name}</T>
               <T variant="caption" tone="secondary">{offline ? "—" : n ? `${n}` : "Soon"}</T>
               <Icon name="chevronRight" size={14} color={colors.textSecondary} />

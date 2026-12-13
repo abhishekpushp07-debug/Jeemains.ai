@@ -1,0 +1,98 @@
+{
+ "format": "story.v1",
+ "exam": "JEE",
+ "subject": "Maths",
+ "class": 12,
+ "slides": [
+  {
+   "id": "product-rule",
+   "kind": "formula",
+   "title": "Product rule",
+   "latex": "\\frac{d}{dx}(uv) = u\\frac{dv}{dx} + v\\frac{du}{dx}",
+   "text": "The derivative of a product of two differentiable functions.",
+   "chapter": "Continuity and Differentiability",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chain-rule",
+   "kind": "formula",
+   "title": "Chain rule",
+   "latex": "\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}",
+   "text": "Differentiate the outer function, then multiply by the derivative of the inner one.",
+   "chapter": "Continuity and Differentiability",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "power-int",
+   "kind": "formula",
+   "title": "Power rule of integration",
+   "latex": "\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C,\\ n \\neq -1",
+   "text": "For n = −1 the integral is log |x| + C.",
+   "chapter": "Integrals",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "by-parts",
+   "kind": "formula",
+   "title": "Integration by parts",
+   "latex": "\\int u\\,v\\,dx = u\\int v\\,dx - \\int\\left(\\frac{du}{dx}\\int v\\,dx\\right)dx",
+   "text": "Choose u in the order ILATE: inverse, logarithmic, algebraic, trigonometric, exponential.",
+   "chapter": "Integrals",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "inverse-matrix",
+   "kind": "formula",
+   "title": "Inverse of a matrix",
+   "latex": "A^{-1} = \\frac{1}{|A|}\\,\\operatorname{adj} A",
+   "text": "A square matrix has an inverse only when its determinant is not zero.",
+   "chapter": "Matrices",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "det-product",
+   "kind": "fact",
+   "title": "Determinant of a product",
+   "latex": "|AB| = |A|\\,|B|",
+   "text": "For square matrices of the same order.",
+   "chapter": "Determinants",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "dot",
+   "kind": "formula",
+   "title": "Dot product",
+   "latex": "\\vec a \\cdot \\vec b = |\\vec a|\\,|\\vec b|\\cos\\theta",
+   "text": "Two non-zero vectors are perpendicular exactly when their dot product is zero.",
+   "chapter": "Vector Algebra",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "bayes",
+   "kind": "formula",
+   "title": "Bayes' theorem",
+   "latex": "P(E_i \\mid A) = \\frac{P(E_i)P(A \\mid E_i)}{\\sum_j P(E_j)P(A \\mid E_j)}",
+   "text": "Updates the probability of a cause Eᵢ once event A has happened.",
+   "chapter": "Probability",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "tan-inverse",
+   "kind": "formula",
+   "title": "A sum of inverse tangents",
+   "latex": "\\tan^{-1}x + \\cot^{-1}x = \\frac{\\pi}{2}",
+   "text": "True for every real x.",
+   "chapter": "Inverse Trigonometric Functions",
+   "source": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "area",
+   "kind": "formula",
+   "title": "Area under a curve",
+   "latex": "A = \\int_a^b y\\,dx",
+   "text": "The area between y = f(x) ≥ 0, the x-axis and the lines x = a and x = b.",
+   "chapter": "Application of Integrals",
+   "source": "https://ncert.nic.in/textbook.php"
+  }
+ ]
+}

@@ -80,7 +80,7 @@ function Outline({ on, color, radius }: { on: boolean; color: string; radius: nu
 }
 
 /** A thin circular progress ring (n1): the arc is drawn at its value; it eases in with opacity + rotation once. */
-export function ProgressRing({ value, size = 30, stroke = 3, testID }: { value: number; size?: number; stroke?: number; testID?: string }) {
+export function ProgressRing({ value, size = 30, stroke = 3, testID, color }: { value: number; size?: number; stroke?: number; testID?: string; color?: string }) {
   const { colors } = useTheme();
   const v = Math.max(0, Math.min(1, value));
   const r = (size - stroke) / 2, len = 2 * Math.PI * r;
@@ -88,7 +88,7 @@ export function ProgressRing({ value, size = 30, stroke = 3, testID }: { value: 
   return (
     <View testID={testID} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(v * 100) }} style={{ width: size, height: size }}>
       <Svg width={size} height={size} style={StyleSheet.absoluteFill}><Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.track} strokeWidth={stroke} fill="none" /></Svg>
-      {v > 0 && ready ? <RingArc size={size} r={r} stroke={stroke} dash={`${len * v} ${len}`} color={colors.sapphire} sweep={colors.ring} /> : null}
+      {v > 0 && ready ? <RingArc size={size} r={r} stroke={stroke} dash={`${len * v} ${len}`} color={color ?? colors.sapphire} sweep={color ? null : colors.ring} /> : null}
     </View>
   );
 }

@@ -125,6 +125,38 @@
      "name": "id_unique"
     }
    ]
+  },
+  "story_rings": {
+   "key": "key",
+   "file": "story_rings.jsonl.gz",
+   "count": 14,
+   "sha256": "b4e1c57d76a6eb54b86403b0255f71bf7a15bbdb029d2bd5b6f439f15e135157",
+   "indexes": [
+    {
+     "keys": [
+      [
+       "key",
+       1
+      ]
+     ],
+     "unique": true,
+     "name": "key_unique"
+    },
+    {
+     "keys": [
+      [
+       "id",
+       1
+      ],
+      [
+       "version",
+       -1
+      ]
+     ],
+     "unique": false,
+     "name": "id_version"
+    }
+   ]
   }
  }
 }

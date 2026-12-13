@@ -8,8 +8,10 @@ import { formError } from "@/src/account/api";
 import { useAccount } from "@/src/account/AccountProvider";
 import { AuthShell, Card, ErrorLine, PhoneField, PinField, PrimaryButton } from "@/src/account/ui";
 import { T } from "@/src/type/Text";
+import { soft, useExamHue } from "@/src/tint/tint";
 
 export default function ForgotPin() {
+  const ex = useExamHue(); // Phase 34c: the buttons' rim in the exam's hue
   const router = useRouter();
   const { forgotPin } = useAccount();
   const [phone, setPhone] = useState("");
@@ -38,7 +40,7 @@ export default function ForgotPin() {
       {done ? (
         <View style={{ gap: 14 }}>
           <Card testID="forgot-done"><T testID="forgot-done-text" variant="headline">Your new PIN is set.</T></Card>
-          <PrimaryButton testID="forgot-goto-signin" label="Go to sign in" onPress={toSignIn} />
+          <PrimaryButton accent={soft(ex)} testID="forgot-goto-signin" label="Go to sign in" onPress={toSignIn} />
         </View>
       ) : (
         <View style={{ gap: 14 }}>
@@ -46,7 +48,7 @@ export default function ForgotPin() {
           <PinField testID="forgot-pin-input" label="New 4-digit PIN" value={pin} onChangeText={setPin} />
           <PinField testID="forgot-confirm-pin-input" label="Confirm new PIN" value={pin2} onChangeText={setPin2} onSubmitEditing={() => void go()} />
           <ErrorLine testID="forgot-error" text={error} />
-          <PrimaryButton testID="forgot-submit" label="Set new PIN" onPress={() => void go()} busy={busy} />
+          <PrimaryButton accent={soft(ex)} testID="forgot-submit" label="Set new PIN" onPress={() => void go()} busy={busy} />
         </View>
       )}
     </AuthShell>

@@ -22,6 +22,7 @@ import { sendRounds } from "@/src/rapid/rounds";
 import { SoonScreen } from "@/src/soon/SoonScreen";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+import { InnerWash } from "@/src/tint/tint";
 
 type Match = { verdict: "win" | "tie" | "loss"; vs: string | null; their_score: number | null; place: number; players: number; mode: string; vs_bot: boolean };
 type Item = { id: string; label: string; summary: Pick<Summary, "score" | "total" | "accuracy">; completed_at: string; mode?: string; rival?: { score: number; verdict: "win" | "tie" | "loss" } | null; match?: Match };
@@ -74,6 +75,7 @@ export default function Battles() {
   }
   return (
     <Screen testID="battles-screen">
+      <InnerWash />
       <FlatList data={items ?? []} keyExtractor={(x) => x.id} testID="battles-list"
         contentContainerStyle={[styles.list, { paddingTop: insets.top + 16, paddingBottom: pad }]}
         refreshControl={<RefreshControl refreshing={busy} onRefresh={async () => { setBusy(true); await load(); setBusy(false); }} />}

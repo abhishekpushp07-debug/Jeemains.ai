@@ -8,10 +8,12 @@ import { Icon, IconName } from "@/src/icons/Icon";
 import { Screen } from "@/src/layout/Screen";
 import { BounceIcon, Skeleton } from "@/src/kit/feedback";
 import { useTheme } from "@/src/theme";
+import { InnerWash } from "@/src/tint/tint";
 import { T } from "@/src/type/Text";
 
-export function Page({ testID, title, subtitle, right, children, scroll = true }: {
-  testID: string; title: string; subtitle?: string; right?: React.ReactNode; children: React.ReactNode; scroll?: boolean;
+/** `wash` (Phase 34c): the study screens' light-teal base with the exam's faint glow (Rapid Fire's pages keep theirs). */
+export function Page({ testID, title, subtitle, right, children, scroll = true, wash = false }: {
+  testID: string; title: string; subtitle?: string; right?: React.ReactNode; children: React.ReactNode; scroll?: boolean; wash?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -27,6 +29,7 @@ export function Page({ testID, title, subtitle, right, children, scroll = true }
   );
   return (
     <Screen testID={testID}>
+      {wash ? <InnerWash /> : null}
       {head}
       {scroll ? <ScrollView contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + 24 }]} showsVerticalScrollIndicator={false}>{children}</ScrollView> : children}
     </Screen>

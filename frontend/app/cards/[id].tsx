@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PressScale } from "@/src/glass/Glass";
 import { DeckFan, DeckRise, OutlineDraw } from "@/src/kit/motion2";
 import { useTheme } from "@/src/theme";
+import { subjectHueKey, useExamHue, useHues } from "@/src/tint/tint";
 import { T } from "@/src/type/Text";
 import { loadChapterCards, loadSyllabus, useMarks, WitCard } from "@/src/witcards/data";
 import { WitCardView } from "@/src/witcards/WitCardView";
@@ -22,6 +23,8 @@ export default function CardsPage() {
   const [glyphs, setGlyphs] = useState<Record<string, string>>({});
   const [offline, setOffline] = useState(false);
   const [names, setNames] = useState<Record<string, string>>({});
+  const [hueOf, setHueOf] = useState(() => subjectHueKey(id)); // Phase 34c: the card's faint glass tint (Botany / Zoology once known)
+  const hue = useHues()[hueOf];
   const [filter, setFilter] = useState<string>(sub ?? "all");
   // Phase 27b (Q-201): the chip lights up in the tap frame; the deck swaps its cards on the next frame.
   const [sel, setSel] = useState<string>(filter);
@@ -34,6 +37,7 @@ export default function CardsPage() {
     void loadSyllabus(id?.startsWith("neet-") ? "NEET" : "JEE").then((s) => {
       const ch = findChapter(s, id ?? "");
       setNames(Object.fromEntries((ch?.subtopics ?? []).map((t) => [t.id.split("-").pop() ?? "", t.name])));
+      if (ch) setHueOf(subjectHueKey(ch.group ?? ch.subject));
     });
   }, [id]);
   const shown = useMemo(() => (cards ?? []).filter((c) => filter === "all" || c.subtopic_key === filter), [cards, filter]);
@@ -64,12 +68,12 @@ export default function CardsPage() {
   };
   const render = useCallback(({ item, index }: { item: WitCard; index: number }) => (
     <ScrollView style={{ width: cardW }} contentContainerStyle={{ paddingBottom: insets.bottom + 24 }} showsVerticalScrollIndicator={false}>
-      <WitCardView card={item} glyphs={glyphs} subtopic={names[item.subtopic_key]} width={cardW} index={index + 1} total={shown.length} starred={fav_cards.includes(item.id)} onStar={() => toggleCard(item.id)} />
+      <WitCardView hue={hue} card={item} glyphs={glyphs} subtopic={names[item.subtopic_key]} width={cardW} index={index + 1} total={shown.length} starred={fav_cards.includes(item.id)} onStar={() => toggleCard(item.id)} />
     </ScrollView>
-  ), [cardW, shown.length, fav_cards, toggleCard, insets.bottom, glyphs, names]);
+  ), [cardW, shown.length, fav_cards, toggleCard, insets.bottom, glyphs, names, hue]);
 
   return (
-    <Page testID="cards-page" title="Wit Cards" subtitle={shown.length ? `${at + 1} / ${shown.length}` : undefined} scroll={false}>
+    <Page wash testID="cards-page" title="Wit Cards" subtitle={shown.length ? `${at + 1} / ${shown.length}` : undefined} scroll={false}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chips} contentContainerStyle={styles.chipRow}>
         {["all", ...subs].map((k) => <Chip key={k} k={k} label={k === "all" ? "All" : names[k] ?? k} selected={sel === k} onPick={choose} />)}
       </ScrollView>
@@ -94,12 +98,13 @@ export default function CardsPage() {
 }
 
 const Chip = memo(function Chip({ k, label, selected, onPick }: { k: string; label: string; selected: boolean; onPick: (k: string) => void }) {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
+  const ex = useExamHue(); // Phase 34c: the selected chip's outline and label in the exam's hue (light: its deep ink)
   return (
     <PressScale testID={`cards-filter-${k}`} accessibilityRole="button" accessibilityState={{ selected }} onPress={() => onPick(k)}
       style={[styles.chip, { borderColor: colors.hairline, backgroundColor: colors.glassTop }]}>
-      {selected ? <OutlineDraw on color={colors.text} radius={18} /> : null}
-      <T variant="caption" numberOfLines={1} style={{ color: selected ? colors.text : colors.textSecondary }}>{label}</T>
+      {selected ? <OutlineDraw on color={scheme === "light" ? ex.ink : ex.stroke} radius={18} /> : null}
+      <T variant="caption" numberOfLines={1} style={{ color: selected ? (scheme === "light" ? ex.ink : colors.text) : colors.textSecondary }}>{label}</T>
     </PressScale>
   );
 });

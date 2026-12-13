@@ -1,13 +1,14 @@
 // Wit Card drawing (pockets h–j): the vector diagram on a glass plate, the pre-rendered formula (tinted at draw
 // time) and the card itself. Light, crisp, theme-aware; no raster pictures.
 import { memo } from "react";
-import { Platform, StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View, type ViewStyle } from "react-native";
 import Svg, { Circle, Defs, G, Line, Marker, Path, Rect, SvgXml, Text as SvgText } from "react-native-svg";
 
 import { GlassCard, PressScale } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
 import { BounceIcon } from "@/src/kit/feedback";
-import { useTheme } from "@/src/theme";
+import { type Hue, useTheme } from "@/src/theme";
+import { useHues } from "@/src/tint/tint";
 import { T } from "@/src/type/Text";
 import type { DiagramItem, WitCard } from "@/src/witcards/data";
 
@@ -119,26 +120,31 @@ const glow = (c: string) =>
     default: {},
   });
 
-function Labelled({ testID, icon, label, text }: { testID: string; icon: "sparkle" | "info" | "target"; label: string; text: string }) {
-  const { colors } = useTheme();
+/** Phase 34c: each section is a barely tinted glass band of its own hue with a fine marker and icon (the band reaches
+ *  into the card's padding and gaps by negative margins, so no text moves). Light: the label in the hue's deep ink;
+ *  Royal Navy: white text, colour on the marker, icon and rim only. */
+function Labelled({ testID, icon, label, text, hue }: { testID: string; icon: "bolt" | "info" | "target"; label: string; text: string; hue: Hue }) {
+  const { colors, scheme } = useTheme();
+  const light = scheme === "light";
   return (
-    <View testID={testID} style={styles.block}>
+    <View testID={testID} style={[styles.block, styles.band, { backgroundColor: hue.wash, borderColor: hue.wash.replace(/[\d.]+\)$/, light ? "0.22)" : "0.2)"), borderLeftColor: hue.stroke }]}>
       <View style={styles.tag}>
-        <Icon name={icon} size={13} color={colors.text} />
-        <T variant="eyebrow" style={{ color: colors.text }}>{label}</T>
+        <Icon name={icon} size={13} color={hue.stroke} strokeWidth={icon === "bolt" ? 1.9 : 1.5} filled={icon === "bolt"} />
+        <T variant="eyebrow" style={{ color: light ? hue.ink : colors.text }}>{label}</T>
       </View>
       <T variant="callout" style={{ color: colors.textSecondary }}>{text}</T>
     </View>
   );
 }
 
-export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, index, total }: {
-  card: WitCard; glyphs: Glyphs; subtopic?: string; width: number; starred: boolean; onStar: () => void; index: number; total: number;
+export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, index, total, hue }: {
+  card: WitCard; glyphs: Glyphs; subtopic?: string; width: number; starred: boolean; onStar: () => void; index: number; total: number; hue?: Hue;
 }) {
   const { colors } = useTheme();
+  const h = useHues();
   const inner = width - 40;
   return (
-    <GlassCard testID={`witcard-${card.id}`} style={[styles.card, { width }]}>
+    <GlassCard testID={`witcard-${card.id}`} style={[styles.card, { width }]} tint={hue}>
       <View style={styles.head}>
         <View style={styles.meta}>
           <T testID="witcard-count" variant="caption" tone="tertiary" numberOfLines={1} style={styles.count}>{index} / {total}</T>
@@ -152,14 +158,15 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
       <T testID="witcard-title" variant="title" style={styles.title}>{card.title}</T>
       {card.formula_svg ? <Formula svg={card.formula_svg} glyphs={glyphs} maxWidth={inner} /> : null}
       {card.diagram ? (
-        <View testID="witcard-diagram" style={[styles.plate, { borderColor: colors.hairline, backgroundColor: colors.glassBottom }]}>
+        <View testID="witcard-diagram" style={[styles.plate, { borderColor: h.cyan.wash.replace(/[\d.]+\)$/, "0.3)"), backgroundColor: colors.glassBottom },
+          (Platform.OS === "web" ? { backgroundImage: `linear-gradient(${h.cyan.wash}, ${h.cyan.wash})` } : { experimental_backgroundImage: `linear-gradient(${h.cyan.wash}, ${h.cyan.wash})` }) as ViewStyle]}>
           <Diagram spec={card.diagram} width={inner - 20} />
         </View>
       ) : null}
       <T testID="witcard-core" variant="body" style={{ color: colors.textSecondary }}>{card.core}</T>
-      <Labelled testID="witcard-shortcut" icon="sparkle" label="EXAM SHORTCUT" text={card.shortcut} />
-      <Labelled testID="witcard-insight" icon="target" label="EXAM INSIGHT" text={card.insight} />
-      {card.trap ? <Labelled testID="witcard-trap" icon="info" label="COMMON TRAP" text={card.trap} /> : null}
+      <Labelled testID="witcard-shortcut" icon="bolt" label="EXAM SHORTCUT" text={card.shortcut} hue={h.green} />
+      <Labelled testID="witcard-insight" icon="target" label="EXAM INSIGHT" text={card.insight} hue={h.amber} />
+      {card.trap ? <Labelled testID="witcard-trap" icon="info" label="COMMON TRAP" text={card.trap} hue={h.coral} /> : null}
       <T testID="witcard-ncert" variant="caption" tone="tertiary">{card.ncert}</T>
     </GlassCard>
   );
@@ -177,5 +184,11 @@ const styles = StyleSheet.create({
   formula: { alignItems: "center", paddingVertical: 4, minWidth: "100%" },
   plate: { borderRadius: 18, borderWidth: 1, padding: 10, alignItems: "center" },
   block: { gap: 4 },
+  // the band's padding and hairline are taken back by negative margins: the text stays exactly where it was
+  // the fine marker is the band's own left edge (no extra view); the left margin takes back edge + padding
+  band: {
+    marginLeft: -10.5, paddingLeft: 8, borderLeftWidth: 2.5, marginRight: -10 - StyleSheet.hairlineWidth, paddingRight: 10,
+    marginVertical: -5 - StyleSheet.hairlineWidth, paddingVertical: 5, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth,
+  },
   tag: { flexDirection: "row", alignItems: "center", gap: 6 },
 });

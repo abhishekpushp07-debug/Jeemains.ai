@@ -9,7 +9,7 @@ import json
 import logging
 from pathlib import Path
 
-from pymongo import ASCENDING, UpdateOne
+from pymongo import ASCENDING, ReplaceOne, UpdateOne
 from pymongo.errors import OperationFailure
 
 from core.db import get_db
@@ -22,6 +22,26 @@ state: dict = {"status": "pending", "inserted": {}, "files_ok": None}
 
 def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _mark(d: dict) -> str:
+    """When the Phase 33 sync last changed, hid, held or released this card ("" = never)."""
+    wc = d.get("wc") or {}
+    return max((wc.get("synced") or {}).get("at") or "", (wc.get("removed") or {}).get("at") or "")
+
+
+async def resync(col, raw: bytes) -> int:
+    """Phase 33: a database filled before a sync apply has old copies of the cards that apply changed, hid or held.
+    Replace exactly those whose bundle copy is newer (by wc.synced.at / wc.removed.at), insert any missing; content
+    cards only, never user data. Idempotent: once replaced, the marks are equal and nothing more happens."""
+    docs = [d for d in (json.loads(line) for line in raw.decode("utf-8").splitlines() if line) if _mark(d)]
+    have = {d["id"]: _mark(d) async for d in col.find({"id": {"$in": [d["id"] for d in docs]}}, {"_id": 0, "id": 1, "wc.synced": 1, "wc.removed": 1})}
+    ops = [ReplaceOne({"id": d["id"]}, d, upsert=True) for d in docs if _mark(d) > have.get(d["id"], "")]
+    for i in range(0, len(ops), 1000):
+        await col.bulk_write(ops[i:i + 1000], ordered=False)
+    if ops:
+        log.warning("bootstrap: content_cards re-applied %d synced cards", len(ops))
+    return len(ops)
 
 
 async def fill() -> dict:
@@ -37,6 +57,8 @@ async def fill() -> dict:
             except OperationFailure as e:
                 if e.code not in (85, 86):  # 85/86: the same index already exists under another name: fine
                     raise
+        if name == "content_cards" and m.get("sync_mark"):
+            state["resynced"] = await resync(db[name], raw)
         if await db[name].count_documents({}) >= m["count"]:
             state["inserted"][name] = 0
             continue

@@ -10,6 +10,7 @@ import { Icon } from "@/src/icons/Icon";
 import { ProgressRing } from "@/src/kit/motion2";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { useTheme } from "@/src/theme";
+import { Marker, subjectHueKey, useExamHue, useHues } from "@/src/tint/tint";
 import { T } from "@/src/type/Text";
 import { storage } from "@/src/utils/storage";
 import { Chapter, loadCounts, loadSyllabus, subjectChapters, useMarks } from "@/src/witcards/data";
@@ -47,11 +48,13 @@ export default function SubjectPage() {
   }, [cls]);
   const pick = (v: Cls) => { if (v === cls) return; setLimit(FIRST_ROWS); setCls(v); void storage.setItem(tabKey, v); };
   let left = limit;
+  const exHue = useExamHue();
+  const h = useHues();
 
   return (
-    <Page testID={`subject-${sid}`} title={name} subtitle={`${ex} · Wit Cards`}
+    <Page wash testID={`subject-${sid}`} title={name} subtitle={`${ex} · Wit Cards`}
       right={<IconAction testID="subject-favourites-button" icon="star" label="Favourites" onPress={() => router.push(`/favourites/${sid}`)} />}>
-      <Segmented testID="subject-class-tabs" accessibilityLabel="Class" options={TABS} value={cls} onChange={pick} />
+      <Segmented testID="subject-class-tabs" accessibilityLabel="Class" options={TABS} value={cls} onChange={pick} accent={exHue.stroke} />
       {syl === undefined ? <Loading testID="subject-loading" /> : syl === null ? (
         <T testID="subject-offline" variant="callout" tone="secondary">Internet nahi mil raha. Net check karke dobara try karo.</T>
       ) : blocks.map((b) => {
@@ -59,7 +62,12 @@ export default function SubjectPage() {
         left -= rows.length;
         return (
           <View key={b.group ?? "all"} style={{ gap: 10 }}>
-            {b.group ? <T testID={`subject-group-${b.group.toLowerCase()}`} variant="eyebrow" tone="tertiary" style={styles.group}>{b.group.toUpperCase()}</T> : null}
+            {b.group ? (
+              <View style={styles.groupRow}>
+                <View style={[styles.groupDot, { backgroundColor: h[subjectHueKey(b.group)].stroke }]} />
+                <T testID={`subject-group-${b.group.toLowerCase()}`} variant="eyebrow" tone="tertiary" style={h[subjectHueKey(b.group)].ink !== "#FFFFFF" ? { color: h[subjectHueKey(b.group)].ink } : undefined}>{b.group.toUpperCase()}</T>
+              </View>
+            ) : null}
             {rows.map((c) => <ChapterRow key={c.id} chapter={c} cards={counts[c.id] ?? 0} done={seenBy[c.id] ?? 0} fav={fav_chapters.includes(c.id)} />)}
           </View>
         );
@@ -73,9 +81,11 @@ const FIRST_ROWS = 6;
 const ChapterRow = memo(function ChapterRow({ chapter, cards, done, fav }: { chapter: Chapter; cards: number; done: number; fav: boolean }) {
   const { colors } = useTheme();
   const router = useRouter();
+  const hue = useHues()[subjectHueKey(chapter.group ?? chapter.subject)];
   return (
     <PressScale testID={`chapter-row-${chapter.id}`} accessibilityRole="button" accessibilityLabel={chapter.name} onPress={() => router.push(`/chapter/${chapter.id}`)}>
-      <GlassCard style={styles.row}>
+      <GlassCard style={styles.row} tint={hue}>
+        <Marker color={hue.stroke} top={18} bottom={18} left={7} />
         <View style={{ flex: 1, gap: 4 }}>
           <T variant="headline" numberOfLines={2}>{chapter.name}</T>
           <T testID={`chapter-row-${chapter.id}-meta`} variant="caption" tone="secondary">
@@ -84,7 +94,7 @@ const ChapterRow = memo(function ChapterRow({ chapter, cards, done, fav }: { cha
         </View>
         {/* Icons sit in a View: on web a bare svg would paint under the glass blur layer and look smudged. */}
         <View style={styles.icons}>
-          {cards ? <ProgressRing value={done / cards} size={26} testID={`chapter-row-${chapter.id}-ring`} /> : null}
+          {cards ? <ProgressRing value={done / cards} size={26} testID={`chapter-row-${chapter.id}-ring`} color={hue.stroke} /> : null}
           {fav ? <Icon testID={`chapter-row-${chapter.id}-star`} name="star" size={18} color={colors.textLarge} strokeWidth={2} filled /> : null}
           <Icon name="chevronRight" size={16} color={colors.textSecondary} />
         </View>
@@ -115,6 +125,7 @@ function useSeenByChapter(counts: Record<string, number>) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 14 },
-  group: { marginTop: 8 },
+  groupRow: { marginTop: 8, justifyContent: "center" },
+  groupDot: { position: "absolute", left: -11, width: 6, height: 6, borderRadius: 3 }, // in the margin: the label keeps its place
   icons: { flexDirection: "row", alignItems: "center", gap: 10 },
 });

@@ -5,6 +5,7 @@ import { useWindowDimensions } from "react-native";
 
 import { isSubjectId, SUBJECTS } from "@/src/explore/explore";
 import { GlassCard, PressScale } from "@/src/glass/Glass";
+import { subjectHueKey, useHues } from "@/src/tint/tint";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { T } from "@/src/type/Text";
 import { Chapter, loadChapterCards, loadCounts, loadSyllabus, subjectChapters, useMarks, WitCard } from "@/src/witcards/data";
@@ -33,18 +34,19 @@ export default function Favourites() {
       setGlyphs(Object.assign({}, ...loaded.map((r) => r?.glyphs ?? {})));
     })();
   }, [ex, sid]);
+  const h = useHues();
   const favChapters = chapters.filter((c) => fav_chapters.includes(c.id));
   const favCards = cards.filter((c) => fav_cards.includes(c.id));
 
   return (
-    <Page testID="favourites-page" title="Favourites" subtitle={SUBJECTS[sid].name}>
+    <Page wash testID="favourites-page" title="Favourites" subtitle={SUBJECTS[sid].name}>
       {!favChapters.length && !favCards.length ? <T testID="favourites-empty" variant="callout" tone="secondary">Star a card or chapter to keep it here</T> : null}
       {favChapters.map((c) => (
         <PressScale key={c.id} testID={`fav-chapter-${c.id}`} accessibilityRole="button" onPress={() => router.push(`/chapter/${c.id}`)}>
-          <GlassCard style={{ padding: 14 }}><T variant="headline">{c.name}</T><T variant="caption" tone="secondary">{c.class}</T></GlassCard>
+          <GlassCard style={{ padding: 14 }} tint={h[subjectHueKey(c.group ?? c.subject)]}><T variant="headline">{c.name}</T><T variant="caption" tone="secondary">{c.class}</T></GlassCard>
         </PressScale>
       ))}
-      {favCards.map((c, i) => <WitCardView key={c.id} card={c} glyphs={glyphs} width={width - 32} index={i + 1} total={favCards.length} starred onStar={() => toggleCard(c.id)} />)}
+      {favCards.map((c, i) => <WitCardView key={c.id} hue={h[subjectHueKey(c.chapter_id)]} card={c} glyphs={glyphs} width={width - 32} index={i + 1} total={favCards.length} starred onStar={() => toggleCard(c.id)} />)}
     </Page>
   );
 }
